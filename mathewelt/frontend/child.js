@@ -269,13 +269,7 @@ function renderTask(root, task, lastResult = null) {
       right.append(h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "Hinweis"),
         t.hints.map((x) => h("p", { html: mathHTML(x) }))));
     }
-    if (t.steps.length) {
-      right.append(h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "Schritt für Schritt"),
-        t.written ? h("div", { class: "written-wrap" }, writtenGrid(t.written)) : null,
-        h("ol", { class: "steps" + (t.written ? " detail" : "") }, t.steps.map((x) => /^\s{3}/.test(x)
-          ? h("li", { class: "sub", html: mathHTML(x.trim()) }) : h("li", { html: mathHTML(x) }))),
-        t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null));
-    }
+    if (t.steps.length) right.append(stepCard(t));
   };
   renderHelp(task);
 
@@ -343,6 +337,35 @@ function renderTask(root, task, lastResult = null) {
 
   async function next() { await reload(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   async function reload() { learn.session = await api(`child/session/${learn.session.id}`); renderLearn(root); }
+}
+
+// Rechenweg zum Durchklicken: ein Schritt nach dem anderen, das Raster wächst mit.
+function stepCard(t) {
+  const n = t.steps.length;
+  const walk = n >= 3 || !!t.written;
+  let k = walk ? 0 : n - 1;
+  const card = h("div", { class: "card" });
+  const draw = () => {
+    const at = t.written && t.written.upto ? t.written.upto[k] : null;
+    const li = (x, i) => {
+      const sub = /^\s{3}/.test(x);
+      const cls = [sub ? "sub" : "", walk && i === k ? "now" : "", walk && i < k ? "past" : ""].filter(Boolean).join(" ");
+      return h("li", { class: cls, html: mathHTML(sub ? x.trim() : x) });
+    };
+    const last = k >= n - 1;
+    card.replaceChildren(...[
+      h("div", { class: "row" }, h("h3", { style: { margin: 0 } }, "Schritt für Schritt"), h("span", { class: "spacer" }),
+        walk ? h("span", { class: "muted small" }, `Schritt ${k + 1} von ${n}`) : null),
+      t.written ? h("div", { class: "written-wrap" }, writtenGrid(t.written, at ? at[0] : null, at ? at[1] : null)) : null,
+      h("ol", { class: "steps" + (t.written ? " detail" : "") }, t.steps.slice(0, k + 1).map(li)),
+      walk ? h("div", { class: "actions step-nav" },
+        h("button", { class: "btn soft sm", disabled: k === 0, onclick: () => { k -= 1; draw(); } }, "Zurück"),
+        last ? null : h("button", { class: "btn sm", onclick: () => { k += 1; draw(); } }, "Nächster Schritt"),
+        last ? null : h("button", { class: "btn soft sm", onclick: () => { k = n - 1; draw(); } }, "Alles zeigen")) : null,
+      last && t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null].filter(Boolean));
+  };
+  draw();
+  return card;
 }
 
 function renderSummary(root, s) {

@@ -55,3 +55,16 @@ def test_grid_only_after_first_attempt(mw):
                 if json.loads(r["data"]).get("written")), None)
     if row:
         assert mw.session_view(v["id"], reveal=True)["tasks"][row["pos"]]["written"]
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_reveal_plan_grows(seed):
+    rng = random.Random(seed)
+    for g, steps in (written_mult(rng.randint(10, 9999), rng.randint(2, 999)),
+                     written_div(rng.randint(100, 99999), rng.randint(2, 48))):
+        up = g["upto"]
+        assert len(up) == len(steps)
+        assert all(a[0] <= b[0] for a, b in zip(up, up[1:]))
+        assert up[-1][0] == len(g["rows"])
+        if "qcols" in g:
+            assert up[0][1] == 0 and up[-1][1] == len(g["qcols"])

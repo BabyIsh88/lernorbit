@@ -290,3 +290,7 @@ table.written td.ul { border-bottom: 2px solid var(--ink); }
 table.written tr.carry td:not(.note) { font-size: .8rem; color: var(--muted); height: 1.1em; vertical-align: top; }
 table.written tr.result td:not(.note) { color: var(--brand); font-weight: 800; }
 ol.steps.detail li.sub { list-style: none; margin-left: -4px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--ink); font-size: .95em; }
+ol.steps li.now { background: var(--brand-soft); border-radius: 8px; padding: 4px 8px; }
+ol.steps li.past { color: var(--muted); }
+.step-nav { margin-top: 8px; }
+table.written tr.later td.ul { border-bottom-color: var(--line); border-bottom-width: 1px; }

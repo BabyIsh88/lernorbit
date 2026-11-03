@@ -66,23 +66,26 @@ export function math(text, cls = "") {
 }
 
 /** Schriftliche Rechnung als Kästchenraster wie im Rechenheft. */
-export function writtenGrid(w) {
+export function writtenGrid(w, rowsVisible = null, qVisible = null) {
   if (!w || !w.rows) return null;
   const tbl = document.createElement("table");
   tbl.className = "written";
-  w.rows.forEach((r) => {
+  const hidden = new Set(qVisible == null ? [] : (w.qcols || []).slice(qVisible));
+  w.rows.forEach((r, ri) => {
     const tr = document.createElement("tr");
     if (r.kind) tr.className = r.kind;
+    const show = rowsVisible == null || ri < rowsVisible;
+    if (!show) tr.classList.add("later");
     r.cells.forEach((c, i) => {
       const td = document.createElement("td");
-      td.textContent = c === "-" ? "−" : c;
+      td.textContent = !show || (ri === 0 && hidden.has(i)) ? "" : c === "-" ? "−" : c;
       const ln = r.line === true || (Array.isArray(r.line) && i >= r.line[0] && i <= r.line[1]);
       if (ln) td.classList.add("ul");
       tr.append(td);
     });
     const note = document.createElement("td");
     note.className = "note";
-    note.textContent = r.note || "";
+    note.textContent = show ? r.note || "" : "";
     tr.append(note);
     tbl.append(tr);
   });

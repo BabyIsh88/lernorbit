@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.5.2
+- „Schritt für Schritt“ zum Durchklicken: Mit „Nächster Schritt“ erscheint ein Schritt nach dem anderen, das Kästchenraster
+  wächst dabei Zeile für Zeile und die Ergebnisziffern beim Teilen kommen nach und nach. „Zurück“ und „Alles zeigen“ gibt es auch.
+
 ## 0.5.1
 - Schriftliches Malnehmen und Teilen zeigen den Rechenweg jetzt wie im Rechenheft: Kästchenraster mit Strichen,
   Überträgen und kurzen Notizen, darunter jeder Schritt einzeln (Ziffer für Ziffer mit „merke“, Abziehen und Herunterholen).
