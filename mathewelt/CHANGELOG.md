@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.4.1
+- Elternbereich: Jede Serie zeigt die Bearbeitungszeit und von wann bis wann gerechnet wurde, jede Aufgabe ihre eigene Zeit.
+  Lücken über 10 Minuten zählen als Pause und nicht mit. Die Zeiten werden aus den gespeicherten Antwortzeitpunkten berechnet,
+  gelten also auch für ältere Serien.
+
 ## 0.4.0
 - Klasse 11 und 12: Exponentialfunktion und Logarithmus, Differentialrechnung (Ableitung, Tangente,
   Extrem- und Wendestellen), Vektoren, Wahrscheinlichkeitsrechnung, Integralrechnung (19 neue Aufgabentypen, insgesamt 80).
