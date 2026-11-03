@@ -466,3 +466,18 @@ def test_task_and_session_durations(mw, clock):
     assert s["timing"]["pauses"] == 1
     assert s["timing"]["elapsed_seconds"] == 40 * (v["total"] - 1) + 25 * 60
     assert s["tasks"][0]["history"][0]["created_at"]
+
+
+def test_second_placement_same_day_is_new(mw):
+    mw.db.set_meta("placement_required", True)
+    first = mw.start_today("mia")
+    solve(mw, first["id"])
+    assert mw.session_view(first["id"])["status"] == "completed"
+    mw.require_placement("eltern")
+    second = mw.start_today("mia")
+    assert second["id"] != first["id"]
+    assert second["kind"] == "placement" and second["status"] == "open" and second["done"] == 0
+    assert mw.today_state()["placement_open"]["id"] == second["id"]
+    solve(mw, second["id"])
+    assert mw.session_view(second["id"])["status"] == "completed"
+    assert mw.start_today("mia")["kind"] != "placement"

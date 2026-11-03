@@ -74,7 +74,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.4.1"
+APP_VERSION = "0.4.2"
 
 
 class MathError(Exception):
@@ -920,7 +920,11 @@ class Mathewelt:
             if info["kind"] is None:
                 raise MathError("Heute ist lernfrei.", 409)
             if self.db.get_meta("placement_required", False):
-                sid = self._create_session(today, "placement", 0)
+                # Eine neue Einstufung am selben Tag braucht eine eigene Nummer,
+                # sonst würde die schon abgeschlossene wieder geöffnet.
+                seq = (self.db.one("SELECT MAX(seq) m FROM sessions WHERE day=? AND kind='placement'",
+                                   (today.isoformat(),))["m"])
+                sid = self._create_session(today, "placement", 0 if seq is None else seq + 1)
                 return self.session_view(sid)
             kind = info["kind"]
             row = self.db.one("SELECT * FROM sessions WHERE day=? AND kind=? AND seq=0", (today.isoformat(), kind))
