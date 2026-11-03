@@ -68,6 +68,11 @@ TOPICS = {
     "quad_funktionen": ("Quadratische Funktionen", "Scheitelpunkt, Funktionswerte, Nullstellen von Parabeln", 9, 10),
     "trigonometrie": ("Trigonometrie", "Sinus, Kosinus und Tangens im rechtwinkligen Dreieck", 10, 10),
     "wachstum": ("Exponentielles Wachstum", "Zinseszins, Wachstum und Abnahme in Prozent", 10, 10),
+    "exp_log": ("Exponentialfunktion und Logarithmus", "Logarithmen, Exponentialgleichungen, ln", 11, 11),
+    "ableitungen": ("Differentialrechnung", "Ableitungen, Tangenten, Extrem- und Wendestellen", 11, 12),
+    "vektoren": ("Vektoren", "Verbindungsvektor, Länge, Skalarprodukt, Mittelpunkt", 11, 12),
+    "stochastik": ("Wahrscheinlichkeitsrechnung", "Laplace, Baumdiagramm, Binomialverteilung", 11, 12),
+    "integrale": ("Integralrechnung", "Stammfunktionen, bestimmte Integrale, Flächen", 12, 12),
 }
 
 # Beim allerersten Start aktiv (ohne gewählte Klasse)
@@ -131,7 +136,7 @@ def by_topic() -> dict[str, list[GeneratorInfo]]:
     return out
 
 
-SCHOOL_GRADES = tuple(range(5, 11))  # wählbare Klassen (Etappe 1: bis Klasse 10)
+SCHOOL_GRADES = tuple(range(5, 13))  # wählbare Klassen 5 bis 12
 
 
 def topics_for_grade(grade: int) -> list[str]:

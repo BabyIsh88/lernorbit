@@ -89,13 +89,14 @@ def test_expr_samples_and_wrong_answers():
             t = generate(gid, rng, level)
             assert check(t.answer, t.sample).correct, (gid, t.sample)
             if t.answer["type"] == "expr":
-                assert not check(t.answer, {"text": f"({t.sample['text']})+1"}).correct
+                extra = "x" if t.answer.get("form") == "upto_const" else "1"  # Konstante zählt dort nicht
+                assert not check(t.answer, {"text": f"({t.sample['text']})+{extra}"}).correct
 
 
 def test_every_topic_has_generators():
     topics = {info.topic for info in REGISTRY.values()}
     assert set(TOPICS) == topics
-    for g in range(5, 11):
+    for g in range(5, 13):
         assert topics_for_grade(g), g
 
 
@@ -141,3 +142,41 @@ def test_own_topic_untouched_by_grade(mw):
     mw.update_settings({"child_grade": 10}, "eltern")
     cat = {t["id"]: t for t in mw.topic_catalog()}
     assert cat[tid]["status"] == "active"
+
+
+# ------------------------------------------------------------------ Klasse 11–12
+
+
+def test_antiderivative_any_constant():
+    spec = {"type": "expr", "value": "x^3+2x", "form": "upto_const"}
+    for ok in ["x^3+2x", "x³ + 2x + 5", "x^3+2x+C", "2x + x^3 - 7"]:
+        assert check(spec, {"text": ok}).correct, ok
+    assert not check(spec, {"text": "3x^2+2"}).correct
+
+
+def test_derivatives_are_exact():
+    from mathewelt.mathcore.algebra import p_diff, p_eval, p_integrate
+    p = parse_term("(1/3)x^3 - 2x^2 + 5").poly
+    assert p_diff(p) == parse_term("x^2-4x").poly
+    assert p_diff(p_integrate(p)) == p
+    assert p_eval(p, 3) == F(9 - 18 + 5)
+
+
+@pytest.mark.parametrize("gid", ["abl.extrem"])
+def test_extrema_have_zero_slope(gid):
+    from mathewelt.mathcore.algebra import p_diff, p_eval
+    rng = random.Random(3)
+    for level in (1, 2, 3):
+        for _ in range(100):
+            t = generate(gid, rng, level)
+            f = parse_term(t.prompt.split("f(x) = ")[1].rstrip(".").replace("−", "-")).poly
+            d1, d2 = p_diff(f), p_diff(p_diff(f))
+            for v in t.answer["values"]:
+                assert p_eval(d1, F(v)) == 0 and p_eval(d2, F(v)) != 0, t.prompt
+
+
+def test_grades_11_and_12(mw):
+    for g, must in ((11, {"ableitungen", "exp_log", "vektoren", "stochastik"}), (12, {"ableitungen", "integrale"})):
+        mw.update_settings({"child_grade": g}, "eltern")
+        active = {t["id"] for t in mw.topic_catalog() if t["status"] == "active"}
+        assert must <= active and active == set(topics_for_grade(g))

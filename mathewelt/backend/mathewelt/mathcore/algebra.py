@@ -265,3 +265,47 @@ def term_value(text: str) -> Poly:
     if p is None:
         raise TermError(f"Term nicht lesbar: {text}")
     return p.poly
+
+
+def p_diff(a: Poly, v: str = "x") -> Poly:
+    """Ableitung nach v."""
+    out: Poly = {}
+    for m, c in a.items():
+        d = dict(m)
+        e = d.get(v, 0)
+        if not e:
+            continue
+        if e == 1:
+            del d[v]
+        else:
+            d[v] = e - 1
+        mm = tuple(sorted(d.items()))
+        out[mm] = out.get(mm, F(0)) + c * e
+        if not out[mm]:
+            del out[mm]
+    return out
+
+
+def p_integrate(a: Poly, v: str = "x") -> Poly:
+    """Stammfunktion ohne Konstante."""
+    out: Poly = {}
+    for m, c in a.items():
+        d = dict(m)
+        e = d.get(v, 0)
+        d[v] = e + 1
+        out[tuple(sorted(d.items()))] = c / (e + 1)
+    return out
+
+
+def p_eval(a: Poly, x, v: str = "x") -> Fraction:
+    """Wert eines Polynoms in einer Variablen."""
+    x = F(x)
+    total = F(0)
+    for m, c in a.items():
+        term = c
+        for var, e in m:
+            if var != v:
+                raise TermError("weitere Variable")
+            term *= x ** e
+        total += term
+    return total

@@ -13,6 +13,7 @@ Spezifikationen:
         höchstens eine halbe Einheit der letzten Stelle vom exakten Wert entfernt
     {"type": "expr", "value": "x^2+5x+6", "form": "any"}
         Term; form: any | simplified (zusammengefasst, ohne Klammern) | factored (als Produkt)
+              | upto_const (Stammfunktion: konstanter Summand und "+ C" egal)
     {"type": "set", "values": ["2", "-3"], "ordered": false}
         mehrere Zahlen, getrennt durch ";" (ordered: Reihenfolge zählt, z. B. Punkt x; y)
 
@@ -227,6 +228,14 @@ def _check_expr(spec: dict, answer: dict) -> CheckResult:
     want = parse_term(spec["value"])
     if want is None:  # pragma: no cover - Generatorfehler
         raise ValueError(f"Lösungsterm nicht lesbar: {spec['value']}")
+    form = spec.get("form", "any")
+    if form == "upto_const":
+        # Stammfunktion: Konstante egal, "+ C" darf dastehen
+        def strip(poly):
+            return {m: c for m, c in poly.items() if m != () and not any(v == "c" for v, _ in m)}
+        if strip(p.poly) == strip(want.poly):
+            return CheckResult("correct", "ok")
+        return CheckResult("wrong", "wrong", "")
     if p.poly != want.poly:
         if p.poly == {m: -c for m, c in want.poly.items()}:
             return CheckResult("wrong", "sign", "Schau noch einmal auf die Vorzeichen.")

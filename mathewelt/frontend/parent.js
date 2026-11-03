@@ -490,7 +490,7 @@ export async function pSettings(root) {
   const s = c.settings;
   root.append(namesCard(people));
   const grade = h("select", {}, [h("option", { value: "", selected: !s.child_grade }, "nicht gewählt"),
-    ...[5, 6, 7, 8, 9, 10].map((g) => h("option", { value: g, selected: s.child_grade === g }, `Klasse ${g}`))]);
+    ...[5, 6, 7, 8, 9, 10, 11, 12].map((g) => h("option", { value: g, selected: s.child_grade === g }, `Klasse ${g}`))]);
   root.append(h("div", { class: "card" }, h("h2", {}, "Klasse"),
     h("p", { class: "small muted" }, `Wählst du eine Klasse, sind ab sofort genau die Themen dieser Klasse aktiv. Eigene Themen bleiben, wie sie sind. ${kid()} bekommt danach zuerst einen kurzen Einstufungstest ohne Stern. Unter „Themen“ kannst du alles weiter anpassen.`),
     h("div", { class: "row" }, h("label", { class: "inline" }, "Klasse ", grade),
