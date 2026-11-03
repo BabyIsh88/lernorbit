@@ -5,29 +5,9 @@ from __future__ import annotations
 from .build import dec_expr, number_task, remainder_task
 from .numbers import F, decimal_places, num, paren
 from .registry import generator
+from .written import written_div
 
 T = "division"
-
-
-def long_division_steps(dividend: int, divisor: int) -> list[str]:
-    """Schriftliches Dividieren Schritt für Schritt (deutsche Schreibweise)."""
-    steps = [f"Teile {num(dividend)} : {divisor} Stelle für Stelle von links."]
-    digits = str(dividend)
-    cur = 0
-    started = False
-    for ch in digits:
-        cur = cur * 10 + int(ch)
-        if not started and cur < divisor:
-            continue
-        started = True
-        q, r = divmod(cur, divisor)
-        steps.append(f"{cur} : {divisor} = {q}, denn {q} · {divisor} = {q * divisor}, Rest {r}")
-        cur = r
-    q, r = divmod(dividend, divisor)
-    if not started:
-        steps.append(f"{dividend} ist kleiner als {divisor}, das Ergebnis ist 0.")
-    steps.append(f"Ergebnis: {num(q)}" + (f" Rest {r}" if r else ""))
-    return steps
 
 
 @generator("div.ohne_rest", T, "Ohne Rest", "Teilen ohne Rest",
@@ -42,9 +22,11 @@ def ohne_rest(rng, level):
     n = d * q
     hints = [f"Frage dich: Welche Zahl mal {d} ergibt {num(n)}?",
              "Du kannst die Probe mit einer Malaufgabe machen."]
-    steps = long_division_steps(n, d) if n >= 100 else [f"{d} · {q} = {n}, also {n} : {d} = {q}"]
+    grid, steps = written_div(n, d) if n >= 100 else (None, [f"{d} · {q} = {n}, also {n} : {d} = {q}"])
     steps.append(f"Probe: {q} · {d} = {num(n)}")
-    return number_task(f"Berechne {num(n)} : {d}", q, hints, steps, f"dor:{n}:{d}", expr=f"F({n},{d})")
+    t = number_task(f"Berechne {num(n)} : {d}", q, hints, steps, f"dor:{n}:{d}", expr=f"F({n},{d})")
+    t.written = grid
+    return t
 
 
 @generator("div.mit_rest", T, "Mit Rest", "Teilen mit Rest",
@@ -62,12 +44,14 @@ def mit_rest(rng, level):
     q, r = divmod(n, d)
     hints = [f"Suche die größte Zahl, die mal {d} noch höchstens {num(n)} ergibt.",
              "Was dann bis zur Ausgangszahl fehlt, ist der Rest. Er ist immer kleiner als der Teiler."]
-    steps = long_division_steps(n, d) if n >= 100 else [
+    grid, steps = written_div(n, d) if n >= 100 else (None, [
         f"{q} · {d} = {q * d}, das passt noch in {n}.",
         f"{(q + 1)} · {d} = {(q + 1) * d}, das ist schon zu groß.",
-        f"Rest: {n} − {q * d} = {r}"]
+        f"Rest: {n} − {q * d} = {r}"])
     steps.append(f"Probe: {q} · {d} + {r} = {num(n)}")
-    return remainder_task(f"Berechne {num(n)} : {d} mit Rest", n, d, hints, steps, f"dmr:{n}:{d}")
+    t = remainder_task(f"Berechne {num(n)} : {d} mit Rest", n, d, hints, steps, f"dmr:{n}:{d}")
+    t.written = grid
+    return t
 
 
 @generator("div.schriftlich", T, "Schriftlich", "Schriftliches Dividieren",
@@ -82,9 +66,12 @@ def schriftlich(rng, level):
     n = d * q
     hints = ["Beginne links: Wie oft passt der Teiler in die ersten Ziffern?",
              "Schreibe den Rest auf und hole die nächste Ziffer herunter."]
-    steps = long_division_steps(n, d) + [f"Probe: {num(q)} · {d} = {num(n)}"]
-    return number_task(f"Rechne schriftlich: {num(n)} : {d}", q, hints, steps, f"dsc:{n}:{d}",
-                       expr=f"F({n},{d})")
+    grid, steps = written_div(n, d)
+    steps.append(f"Probe: {num(q)} · {d} = {num(n)}")
+    t = number_task(f"Rechne schriftlich: {num(n)} : {d}", q, hints, steps, f"dsc:{n}:{d}",
+                    expr=f"F({n},{d})")
+    t.written = grid
+    return t
 
 
 @generator("div.dezimal", T, "Dezimalzahlen", "Teilen mit Dezimalzahlen",

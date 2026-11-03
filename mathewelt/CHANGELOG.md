@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.5.1
+- Schriftliches Malnehmen und Teilen zeigen den Rechenweg jetzt wie im Rechenheft: Kästchenraster mit Strichen,
+  Überträgen und kurzen Notizen, darunter jeder Schritt einzeln (Ziffer für Ziffer mit „merke“, Abziehen und Herunterholen).
+- Schriftliches Malnehmen folgt der in Deutschland üblichen Reihenfolge: mit der ersten Ziffer des zweiten Faktors beginnen.
+
 ## 0.5.0
 - Neue Themen: Teilbarkeit (Teiler, ggT, kgV) und Flächen und Volumen (Rechteck, Dreieck, Parallelogramm, Quader) für Klasse 5–6,
   Zuordnungen (proportional, antiproportional, Wertetabellen) und rationale Zahlen (Vorzeichenregeln) für Klasse 7. 91 Aufgabentypen in 23 Themen.

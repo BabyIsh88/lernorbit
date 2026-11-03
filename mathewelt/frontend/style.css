@@ -280,3 +280,13 @@ td input[type=text] { width: 100%; min-width: 0; }
 .nt-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line, #e5e7eb); }
 .nt-row ul { margin: 4px 0 0; padding-left: 18px; }
 @media (max-width: 600px) { .nt-row { flex-direction: column; } }
+
+/* Schriftliches Rechnen wie im Heft */
+.written-wrap { overflow-x: auto; margin: 4px 0 12px; }
+table.written { border-collapse: collapse; font: 600 1.25rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; width: auto; }
+table.written td { width: 1.35em; height: 1.6em; text-align: center; padding: 0; border: 1px solid var(--line); }
+table.written td.note { width: auto; border: none; padding-left: 14px; text-align: left; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: .85rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+table.written td.ul { border-bottom: 2px solid var(--ink); }
+table.written tr.carry td:not(.note) { font-size: .8rem; color: var(--muted); height: 1.1em; vertical-align: top; }
+table.written tr.result td:not(.note) { color: var(--brand); font-weight: 800; }
+ol.steps.detail li.sub { list-style: none; margin-left: -4px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--ink); font-size: .95em; }
