@@ -65,6 +65,12 @@ export function math(text, cls = "") {
   return h("span", { class: cls, html: mathHTML(text) });
 }
 
+/** Vorschau eines Terms: 3x^2-2*x -> 3x² − 2·x */
+export function termPreviewHTML(text) {
+  return esc(String(text || ""))
+    .replace(/\^(\d+)/g, "<sup>$1</sup>").replace(/\*/g, "·").replace(/-/g, "−");
+}
+
 /** Vorschau der Eingabe: "1 1/2" -> gemischte Zahl, "3/4" -> Bruch. */
 export function inputPreviewHTML(text) {
   const t = String(text || "").trim().replace(/-/g, "−");

@@ -121,3 +121,42 @@ def dec_expr(x: Fraction) -> str:
     """Fraction-Ausdruck für die unabhängige Testrechnung."""
     x = F(x)
     return f"F({x.numerator},{x.denominator})"
+
+
+# ---------------------------------------------------------------- Klasse 8–10
+
+def expr_task(prompt: str, answer_ascii: str, hints, steps, signature, form: str = "any",
+              sample: str | None = None) -> Task:
+    """Antwort ist ein Term. ``answer_ascii`` ist lesbar für den Prüfer (z. B. 3x^2-2x+1)."""
+    from .algebra import poly_text, term_value
+    poly = term_value(answer_ascii)
+    shown = sample if sample else poly_text(poly)
+    if sample:
+        shown = sample.replace("^2", "²").replace("^3", "³").replace("*", "·").replace("-", "−")
+    return Task(prompt=prompt, answer={"type": "expr", "value": answer_ascii, "form": form},
+                solution=shown, hints=hints, steps=steps, signature=signature, input="expr",
+                sample={"text": sample or poly_text(poly, ascii_=True)})
+
+
+def set_task(prompt: str, values, hints, steps, signature, ordered: bool = False, solution: str = "") -> Task:
+    """Mehrere Zahlen als Antwort, getrennt durch ';'."""
+    vals = [F(v) for v in values]
+    if not ordered:
+        vals = sorted(set(vals))
+    text = "; ".join(plain(v).replace("−", "-") for v in vals)
+    return Task(prompt=prompt, answer={"type": "set", "values": [str(v) for v in vals], "ordered": ordered},
+                solution=solution or "; ".join(plain(v) for v in vals), hints=hints, steps=steps,
+                signature=signature, input="set", sample={"text": text})
+
+
+def rounded_task(prompt: str, exact: float, places: int, hints, steps, signature, unit: str = "") -> Task:
+    """Ergebnis gerundet auf ``places`` Nachkommastellen (Wurzeln, π, Winkelfunktionen)."""
+    from decimal import ROUND_HALF_UP, Decimal
+    q = Decimal(1).scaleb(-places)
+    r = F(Decimal(repr(exact)).quantize(q, rounding=ROUND_HALF_UP))
+    t = number_task(prompt, r, hints, steps, signature, form="any", unit=unit)
+    t.answer["round"] = places
+    t.answer["exact"] = repr(exact)
+    t.sample = {"text": fmt_decimal(r, places).replace("−", "-") if places else plain(r)}
+    t.solution = (fmt_decimal(r, places) if places else plain(r)) + (f" {unit}" if unit else "")
+    return t

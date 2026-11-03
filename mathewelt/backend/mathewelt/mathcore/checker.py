@@ -8,6 +8,13 @@ Spezifikationen:
         form: any | reduced | mixed | improper | decimal | integer | den:<n>
     {"type": "remainder", "q": 7, "r": 3}
     {"type": "compare", "value": "<"}          # "<", ">" oder "="
+    {"type": "number", ..., "round": 1, "exact": "5.385164807"}
+        gerundetes Ergebnis: richtig, wenn höchstens 1 Nachkommastelle und
+        höchstens eine halbe Einheit der letzten Stelle vom exakten Wert entfernt
+    {"type": "expr", "value": "x^2+5x+6", "form": "any"}
+        Term; form: any | simplified (zusammengefasst, ohne Klammern) | factored (als Produkt)
+    {"type": "set", "values": ["2", "-3"], "ordered": false}
+        mehrere Zahlen, getrennt durch ";" (ordered: Reihenfolge zählt, z. B. Punkt x; y)
 
 Ergebnis-Status:
     correct  richtig
@@ -18,11 +25,13 @@ Ergebnis-Status:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from fractions import Fraction
 from math import gcd
 
-from .numbers import parse_number
+from .algebra import parse_term
+from .numbers import decimal_places, is_finite_decimal, parse_number
 
 F = Fraction
 
@@ -72,6 +81,10 @@ def check(spec: dict, answer: dict) -> CheckResult:
         return _check_remainder(spec, answer)
     if kind == "compare":
         return _check_compare(spec, answer)
+    if kind == "expr":
+        return _check_expr(spec, answer)
+    if kind == "set":
+        return _check_set(spec, answer)
     raise ValueError(f"Unbekannter Antworttyp: {kind}")
 
 
@@ -89,7 +102,7 @@ def _diagnose(expected: Fraction, got: Fraction, spec: dict) -> tuple[str, str]:
 
 
 def _check_number(spec: dict, answer: dict) -> CheckResult:
-    text = str(answer.get("text", "")).strip()
+    text = _strip_var(str(answer.get("text", "")))
     if not text:
         return _invalid("Bitte gib zuerst eine Antwort ein.")
     p = parse_number(text)
@@ -97,6 +110,19 @@ def _check_number(spec: dict, answer: dict) -> CheckResult:
         return _invalid()
     expected = F(spec["value"])
     form = spec.get("form", "any")
+
+    if "round" in spec:
+        places = int(spec["round"])
+        exact = F(spec["exact"])
+        half = F(1, 2 * 10**places) + F(1, 10**9)
+        if abs(p.value - exact) <= half:
+            got_places = decimal_places(p.value) if is_finite_decimal(p.value) else 99
+            if got_places <= places:
+                return CheckResult("correct", "ok", normalized=str(p.value))
+            word = "eine Nachkommastelle" if places == 1 else f"{places} Nachkommastellen"
+            return CheckResult("form", "not_rounded", f"Fast! Runde bitte auf {word}.", normalized=str(p.value))
+        code, hint = _diagnose(expected, p.value, spec)
+        return CheckResult("wrong", code, hint, normalized=str(p.value))
 
     if p.value != expected:
         code, hint = _diagnose(expected, p.value, spec)
@@ -181,3 +207,65 @@ def _check_compare(spec: dict, answer: dict) -> CheckResult:
     if choice == spec["value"]:
         return CheckResult("correct", "ok", normalized=choice)
     return CheckResult("wrong", "wrong", "", normalized=choice)
+
+
+_VAR_PREFIX = re.compile(r"^\s*[a-z](?:_?\d)?\s*=\s*", re.I)
+
+
+def _strip_var(text: str) -> str:
+    """'x = 4' oder 'x1=4' als 4 lesen."""
+    return _VAR_PREFIX.sub("", text.strip()).strip()
+
+
+def _check_expr(spec: dict, answer: dict) -> CheckResult:
+    text = str(answer.get("text", "")).strip()
+    if not text:
+        return _invalid("Bitte gib zuerst eine Antwort ein.")
+    p = parse_term(text)
+    if p is None:
+        return _invalid("Diesen Term kann ich nicht lesen. Schreibe z. B. 3x^2 - 2x + 1 oder 2(x+3).")
+    want = parse_term(spec["value"])
+    if want is None:  # pragma: no cover - Generatorfehler
+        raise ValueError(f"Lösungsterm nicht lesbar: {spec['value']}")
+    if p.poly != want.poly:
+        if p.poly == {m: -c for m, c in want.poly.items()}:
+            return CheckResult("wrong", "sign", "Schau noch einmal auf die Vorzeichen.")
+        return CheckResult("wrong", "wrong", "")
+    form = spec.get("form", "any")
+    if form == "simplified" and (p.has_paren or p.summands != max(1, len(p.poly))):
+        return CheckResult("form", "not_simplified",
+                           "Der Term ist gleichwertig! Fasse ihn aber noch ganz zusammen, ohne Klammern.")
+    if form == "factored" and not p.factored:
+        return CheckResult("form", "not_factored",
+                           "Der Term ist gleichwertig! Schreibe ihn aber als Produkt mit Klammer, z. B. 3(x + 2).")
+    return CheckResult("correct", "ok")
+
+
+_SPLIT = re.compile(r"\s*(?:;|\||\bund\b|\boder\b)\s*")
+
+
+def _check_set(spec: dict, answer: dict) -> CheckResult:
+    text = str(answer.get("text", "")).strip()
+    if not text:
+        return _invalid("Bitte gib zuerst eine Antwort ein.")
+    parts = [x for x in _SPLIT.split(text) if x.strip()]
+    vals = []
+    for part in parts:
+        q = parse_number(_strip_var(part))
+        if q is None:
+            return _invalid("Trenne mehrere Zahlen mit einem Strichpunkt, z. B. 3; −2.")
+        vals.append(q.value)
+    want = [F(v) for v in spec["values"]]
+    ordered = spec.get("ordered", False)
+    if ordered:
+        if vals == want:
+            return CheckResult("correct", "ok")
+        if len(vals) == len(want) and sorted(vals) == sorted(want):
+            return CheckResult("wrong", "order", "Die Zahlen stimmen, aber die Reihenfolge nicht (erst x, dann y).")
+        return CheckResult("wrong", "wrong", "")
+    if sorted(set(vals)) == sorted(set(want)) and len(vals) <= len(want):
+        return CheckResult("correct", "ok")
+    if len(set(vals)) < len(set(want)) and set(vals) <= set(want):
+        n = len(set(want))
+        return CheckResult("wrong", "missing", f"Das stimmt schon, aber es gibt {n} Lösungen.")
+    return CheckResult("wrong", "wrong", "")

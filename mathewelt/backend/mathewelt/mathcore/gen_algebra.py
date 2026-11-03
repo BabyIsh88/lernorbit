@@ -1,0 +1,254 @@
+"""Generatoren: Terme und lineare Gleichungen (Klasse 8)."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+
+from .algebra import p_add, p_const, p_mul, p_var, poly_text, term_value
+from .build import dec_expr, expr_task, number_task
+from .numbers import F, fm, num, person
+from .registry import generator
+
+TT = "terme"
+TG = "gleichungen"
+
+
+def lin(a, b, v="x") -> str:
+    """Schreibweise a·v + b, z. B. 3x − 5."""
+    return poly_text(p_add(p_mul(p_const(a), p_var(v)), p_const(b)))
+
+
+def lin_ascii(a, b, v="x") -> str:
+    return poly_text(p_add(p_mul(p_const(a), p_var(v)), p_const(b)), ascii_=True)
+
+
+def nz(rng, lo, hi):
+    """Zufällige ganze Zahl ungleich 0."""
+    while True:
+        k = rng.randint(lo, hi)
+        if k:
+            return k
+
+
+def sgn(k) -> str:
+    """'+ 3' oder '− 3' für Anschluss in Termen."""
+    return f"+ {num(k)}" if k >= 0 else f"− {num(-k)}"
+
+
+# ---------------------------------------------------------------- Terme
+
+@generator("term.zusammenfassen", TT, "Zusammenfassen", "Terme zusammenfassen",
+           "Gleichartige Glieder addieren und subtrahieren")
+def zusammenfassen(rng, level):
+    if level == 1:
+        a, b, c = rng.randint(2, 9), rng.randint(2, 9), rng.randint(1, 9)
+        prompt_t = f"{a}x + {c} + {b}x"
+        res = f"{a + b}x+{c}"
+    elif level == 2:
+        a, b, c, d = rng.randint(2, 12), nz(rng, -9, 9), rng.randint(2, 9), nz(rng, -9, 9)
+        prompt_t = f"{a}x {sgn(c)} {sgn(b)}x {sgn(d)}"
+        res = lin_ascii(a + b, c + d)
+    else:
+        a, b, c, d = nz(rng, -6, 9), nz(rng, -6, 6), nz(rng, -9, 9), nz(rng, -9, 9)
+        prompt_t = f"{a}x² {sgn(c)}x {sgn(b)}x² {sgn(d)}x".replace("1x", "x")
+        res = poly_text(term_value(f"{a}x^2+{c}x+{b}x^2+{d}x"), ascii_=True)
+    import re
+    prompt_t = re.sub(r"(?<!\d)1x", "x", prompt_t).replace("-", "−")
+    hints = ["Fasse nur gleichartige Glieder zusammen: x mit x, x² mit x², Zahlen mit Zahlen.",
+             "Achte auf das Rechenzeichen vor jedem Glied."]
+    poly = term_value(res)
+    steps = ["Sortiere: erst die Glieder mit der höchsten Potenz, dann x, dann die Zahlen.",
+             f"Zusammengefasst: {poly_text(poly)}"]
+    return expr_task(f"Fasse zusammen: {prompt_t}", res, hints, steps, f"tz:{prompt_t}", form="simplified")
+
+
+@generator("term.ausmultiplizieren", TT, "Ausmultiplizieren", "Klammern ausmultiplizieren",
+           "Distributivgesetz, auch zwei Klammern")
+def ausmultiplizieren(rng, level):
+    if level == 1:
+        k, a, b = rng.randint(2, 9), rng.randint(1, 9), nz(rng, -9, 9)
+        shown = f"{k}({lin(a, b)})"
+        res = f"{k}*({a}x+{b})"
+        steps = [f"Multipliziere {k} mit jedem Glied in der Klammer.", f"{k} · {lin(a, 0)} und {k} · {num(b)}"]
+    elif level == 2:
+        k, a, b = nz(rng, -9, 9), rng.randint(1, 6), nz(rng, -9, 9)
+        if k > 0:
+            k = -k
+        shown = f"{num(k)}x·({lin(a, b)})"
+        res = f"{k}x*({a}x+{b})"
+        steps = [f"Multipliziere {num(k)}x mit jedem Glied.", "Minus mal minus ergibt plus."]
+    else:
+        a, b, c, d = rng.randint(1, 4), nz(rng, -9, 9), rng.randint(1, 4), nz(rng, -9, 9)
+        shown = f"({lin(a, b)})({lin(c, d)})"
+        res = f"({a}x+{b})*({c}x+{d})"
+        steps = ["Jedes Glied der ersten Klammer mal jedes Glied der zweiten Klammer.",
+                 "Danach gleichartige Glieder zusammenfassen."]
+    poly = term_value(res)
+    steps.append(f"Ergebnis: {poly_text(poly)}")
+    hints = ["Jedes Glied in der Klammer wird malgenommen.", "Fasse am Ende zusammen."]
+    return expr_task(f"Multipliziere aus: {shown}", poly_text(poly, ascii_=True), hints, steps,
+                     f"ta:{res}", form="simplified")
+
+
+@generator("term.binomisch", TT, "Binomische Formeln", "Binomische Formeln anwenden",
+           "(a + b)², (a − b)², (a + b)(a − b)")
+def binomisch(rng, level):
+    kind = rng.choice([1, 2, 3])
+    a = 1 if level == 1 else rng.randint(1, 3) if level == 2 else rng.randint(2, 5)
+    b = rng.randint(1, 9)
+    ax = "x" if a == 1 else f"{a}x"
+    if kind == 1:
+        shown, res, formel = f"({ax} + {b})²", f"({a}x+{b})^2", "(a + b)² = a² + 2ab + b²"
+    elif kind == 2:
+        shown, res, formel = f"({ax} − {b})²", f"({a}x-{b})^2", "(a − b)² = a² − 2ab + b²"
+    else:
+        shown, res, formel = f"({ax} + {b})({ax} − {b})", f"({a}x+{b})*({a}x-{b})", "(a + b)(a − b) = a² − b²"
+    poly = term_value(res)
+    hints = [f"Nutze die Formel {formel}.", f"Hier ist a = {ax} und b = {b}."]
+    steps = [formel, f"a = {ax}, b = {b}", f"Ergebnis: {poly_text(poly)}"]
+    return expr_task(f"Löse mit einer binomischen Formel auf: {shown}", poly_text(poly, ascii_=True),
+                     hints, steps, f"tb:{res}", form="simplified")
+
+
+@generator("term.ausklammern", TT, "Ausklammern", "Gemeinsamen Faktor ausklammern",
+           "Den größten gemeinsamen Faktor vor die Klammer schreiben")
+def ausklammern(rng, level):
+    k = rng.randint(2, 9)
+    a, b = rng.randint(1, 9), nz(rng, -9, 9)
+    from math import gcd
+    while gcd(a, abs(b)) != 1:
+        a, b = rng.randint(1, 9), nz(rng, -9, 9)
+    if level < 3:
+        inner_a = f"{a}x+{b}"
+        res = f"{k}*({inner_a})"
+        sample = f"{k}({lin_ascii(a, b)})"
+        steps = [f"Alle Glieder sind durch {k} teilbar.", f"{k} vor die Klammer: {k}({lin(a, b)})"]
+        if level == 2:
+            k2 = k
+            res = f"{k2}x*({inner_a})"
+            sample = f"{k2}x({lin_ascii(a, b)})"
+            steps = [f"Alle Glieder enthalten {k2}x.", f"{k2}x vor die Klammer: {k2}x({lin(a, b)})"]
+    else:
+        res = f"{k}x^2*({a}x+{b})"
+        sample = f"{k}x^2({lin_ascii(a, b)})"
+        steps = [f"Alle Glieder enthalten {k}x².", f"{k}x² vor die Klammer: {k}x²({lin(a, b)})"]
+    poly = term_value(res)
+    hints = ["Suche den größten Faktor, der in jedem Glied steckt (Zahl und x).",
+             "Teile jedes Glied durch diesen Faktor, das Ergebnis kommt in die Klammer."]
+    return expr_task(f"Klammere so viel wie möglich aus: {poly_text(poly)}", res, hints, steps,
+                     f"tk:{res}", form="factored", sample=sample)
+
+
+@generator("term.einsetzen", TT, "Termwert", "Termwert berechnen", "Eine Zahl für x einsetzen")
+def einsetzen(rng, level):
+    if level == 1:
+        a, b, x = rng.randint(2, 9), rng.randint(1, 20), rng.randint(1, 10)
+        t, val = f"{lin(a, b)}", a * x + b
+    elif level == 2:
+        a, b, x = nz(rng, -9, 9), nz(rng, -20, 20), nz(rng, -6, 6)
+        t, val = f"{lin(a, b)}", a * x + b
+    else:
+        a, b, c, x = nz(rng, -3, 3), nz(rng, -9, 9), nz(rng, -9, 9), nz(rng, -5, 5)
+        t = poly_text(term_value(f"{a}x^2+{b}x+{c}"))
+        val = a * x * x + b * x + c
+    xs = f"({num(x)})" if x < 0 else num(x)
+    hints = [f"Ersetze jedes x durch {xs}.", "Erst Potenzen, dann Punkt- vor Strichrechnung."]
+    if level < 3:
+        calc = f"{num(a)} · {xs} {sgn(b)} = {num(a * x)} {sgn(b)}"
+    else:
+        calc = f"{num(a)} · {xs}² {sgn(b)} · {xs} {sgn(c)} = {num(a * x * x)} {sgn(b * x)} {sgn(c)}"
+    steps = [f"Setze {xs} für x ein: {calc}", f"Ergebnis: {num(val)}"]
+    return number_task(f"Berechne den Wert des Terms {t} für x = {num(x)}.", val, hints, steps,
+                       f"te:{t}:{x}", expr=str(val))
+
+
+# ---------------------------------------------------------------- lineare Gleichungen
+
+def _eq_steps(a, b, c, d, x):
+    """Lösungsweg für a·x + b = c·x + d."""
+    steps = []
+    if c:
+        steps.append(f"Bringe alle x auf eine Seite: {'−' if c > 0 else '+'} {num(abs(c))}x auf beiden Seiten.")
+    steps.append(f"{lin(a - c, b)} = {num(d)}")
+    steps.append(f"{'−' if b > 0 else '+'} {num(abs(b))} auf beiden Seiten: {lin(a - c, 0)} = {num(d - b)}")
+    steps.append(f": {num(a - c)} auf beiden Seiten: x = {fm(F(x))}")
+    return steps
+
+
+@generator("gl.einfach", TG, "Einfache Gleichungen", "ax + b = c",
+           "Lineare Gleichung mit einem x-Glied")
+def gl_einfach(rng, level):
+    x = rng.randint(1, 12) if level == 1 else nz(rng, -12, 12)
+    a = rng.randint(2, 9) if level < 3 else nz(rng, -9, 9)
+    b = rng.randint(1, 20) if level == 1 else nz(rng, -20, 20)
+    if level == 3:
+        x = F(nz(rng, -9, 9), rng.choice([2, 3, 4, 5]))
+        if x.denominator == 1:
+            x = F(x.numerator * 2 + 1, 2)
+    c = a * x + b
+    hints = [f"Bringe zuerst die {num(abs(b))} auf die andere Seite.", f"Teile dann durch {num(a)}."]
+    steps = [f"{lin(a, b)} = {fm(c)}",
+             f"{'−' if b > 0 else '+'} {num(abs(b))}: {lin(a, 0)} = {fm(c - b)}",
+             f": {num(a)}: x = {fm(F(x))}"]
+    return number_task(f"Löse die Gleichung: {lin(a, b)} = {fm(c)}", x, hints, steps,
+                       f"ge:{a}:{b}:{c}", expr=dec_expr(F(x)))
+
+
+@generator("gl.beidseitig", TG, "x auf beiden Seiten", "ax + b = cx + d",
+           "x-Glieder auf beiden Seiten der Gleichung")
+def gl_beidseitig(rng, level):
+    x = rng.randint(1, 10) if level == 1 else nz(rng, -10, 10)
+    a = rng.randint(3, 9)
+    c = rng.randint(1, a - 1) if level == 1 else nz(rng, -6, 6)
+    while c == a:
+        c = nz(rng, -6, 6)
+    b = nz(rng, -15, 15)
+    d = (a - c) * x + b
+    hints = ["Sammle alle x auf einer Seite und alle Zahlen auf der anderen.",
+             "Was du links machst, musst du auch rechts machen."]
+    steps = _eq_steps(a, b, c, d, x)
+    return number_task(f"Löse die Gleichung: {lin(a, b)} = {lin(c, d)}", x, hints, steps,
+                       f"gb:{a}:{b}:{c}:{d}", expr=str(x))
+
+
+@generator("gl.klammern", TG, "Gleichungen mit Klammern", "Erst Klammern auflösen, dann lösen",
+           "k(ax + b) = cx + d")
+def gl_klammern(rng, level):
+    x = nz(rng, -8, 8)
+    k, a, b = rng.randint(2, 6), rng.randint(1, 4), nz(rng, -9, 9)
+    c = rng.randint(0, k * a - 1) if level < 3 else nz(rng, -5, 5)
+    while c == k * a:
+        c = nz(rng, -5, 5)
+    d = (k * a - c) * x + k * b
+    left = f"{k}({lin(a, b)})"
+    right = lin(c, d) if c else num(d)
+    hints = [f"Multipliziere zuerst die Klammer aus: {k} · jedes Glied.", "Danach wie gewohnt: x auf eine Seite."]
+    steps = [f"Klammer auflösen: {lin(k * a, k * b)} = {right}"] + _eq_steps(k * a, k * b, c, d, x)
+    return number_task(f"Löse die Gleichung: {left} = {right}", x, hints, steps,
+                       f"gk:{k}:{a}:{b}:{c}:{d}", expr=str(x))
+
+
+@generator("gl.sach", TG, "Zahlenrätsel und Sachaufgaben", "Gleichung aufstellen und lösen",
+           "Aus einem Text eine Gleichung machen")
+def gl_sach(rng, level):
+    name, pron = person(rng)
+    kind = rng.choice(["raetsel", "alter", "kosten"]) if level > 1 else "raetsel"
+    if kind == "raetsel":
+        x, a, b = rng.randint(2, 20), rng.randint(2, 6), rng.randint(1, 30)
+        prompt = f"{name} denkt sich eine Zahl, nimmt sie mal {a} und addiert {b}. Das Ergebnis ist {a * x + b}. Welche Zahl ist es?"
+        eq = f"{a}x + {b} = {a * x + b}"
+    elif kind == "alter":
+        x, diff = rng.randint(5, 14), rng.randint(20, 35)
+        prompt = (f"{name}s Mutter ist {diff} Jahre älter als {name}. Zusammen sind sie {2 * x + diff} Jahre alt. "
+                  f"Wie alt ist {name}?")
+        eq = f"x + (x + {diff}) = {2 * x + diff}"
+    else:
+        x, grund = rng.randint(2, 9), rng.choice([3, 4, 5, 6])
+        preis = F(rng.choice([150, 175, 200, 250]), 100)
+        total = grund + preis * x
+        prompt = (f"Ein Fahrradverleih kostet {grund} € Grundgebühr und {num(preis)} € pro Stunde. "
+                  f"{name} bezahlt {num(total)} €. Wie viele Stunden fährt {pron}?")
+        eq = f"{grund} + {num(preis)}x = {num(total)}"
+    hints = ["Nenne die gesuchte Zahl x und schreibe den Text als Gleichung.", f"Die Gleichung lautet: {eq}"]
+    steps = [f"Gleichung: {eq}", "Löse nach x auf.", f"x = {num(x)}"]
+    return number_task(prompt, x, hints, steps, f"gs:{kind}:{prompt}", expr=str(x))

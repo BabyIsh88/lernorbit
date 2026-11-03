@@ -17,7 +17,7 @@ from datetime import date, timedelta
 
 from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
-from .mathcore import LEVEL_NAMES, REGISTRY, TOPICS, check, generate
+from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
 from .planner import allocate
 
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
@@ -51,6 +51,7 @@ DEFAULT_SETTINGS = {
     "blitz_seconds": 60,
     "blitz_levels": "klein",
     "names": {},
+    "child_grade": None,
 }
 
 ERROR_LABELS = {
@@ -72,7 +73,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.2.2"
+APP_VERSION = "0.3.0"
 
 
 class MathError(Exception):
@@ -114,9 +115,10 @@ class Mathewelt:
             if self.db.get_meta("placement_required") is None:
                 self.db.set_meta("placement_required", True)
             now = self.clock.iso()
-            for sort, (tid, (name, desc)) in enumerate(TOPICS.items()):
+            for sort, (tid, (name, desc, lo, _hi)) in enumerate(TOPICS.items()):
                 self.db.x("INSERT OR IGNORE INTO topics(id,name,description,grade,builtin,sort,created_at) "
-                          "VALUES(?,?,?,?,1,?,?)", (tid, name, desc, 7, sort, now))
+                          "VALUES(?,?,?,?,1,?,?)", (tid, name, desc, lo, sort, now))
+                self.db.x("UPDATE topics SET grade=?, sort=? WHERE id=? AND builtin=1", (lo, sort, tid))
             for sort, info in enumerate(REGISTRY.values()):
                 self.db.x("INSERT OR IGNORE INTO subtopics(id,topic_id,name,description,generator,builtin,sort,created_at) "
                           "VALUES(?,?,?,?,?,1,?,?)",
@@ -125,8 +127,9 @@ class Mathewelt:
                 data = {"topics": {}}
                 for tid in TOPICS:
                     subs = self.db.q("SELECT id FROM subtopics WHERE topic_id=?", (tid,))
-                    data["topics"][tid] = {"status": "active", "weight": 1, "count": None, "difficulty": "auto",
-                                           "subtopics": {s["id"]: {"status": "active", "difficulty": "auto"} for s in subs}}
+                    st = "active" if tid in DEFAULT_ACTIVE else "inactive"
+                    data["topics"][tid] = {"status": st, "weight": 1, "count": None, "difficulty": "auto",
+                                           "subtopics": {s["id"]: {"status": st, "difficulty": "auto"} for s in subs}}
                 data["friday"] = {"mode": "practiced", "weights": {}}
                 self.db.x("INSERT INTO config_versions(effective_from,created_at,created_by,note,data) VALUES(?,?,?,?,?)",
                           ("2000-01-01", now, "system", "Startkonfiguration: je ein Drittel", _j(data)))
@@ -188,7 +191,7 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name"}
+                   "reward_name", "child_grade"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -196,6 +199,16 @@ class Mathewelt:
             raise MathError("Die Blitzrunde dauert 30, 60, 90 oder 120 Sekunden.")
         if "blitz_levels" in changes and changes["blitz_levels"] not in ("klein", "gross"):
             raise MathError("Blitzrunde: kleines oder großes Einmaleins wählen.")
+        grade_changed = False
+        if "child_grade" in changes:
+            try:
+                g = int(changes["child_grade"])
+            except (TypeError, ValueError):
+                raise MathError("Bitte eine Klasse auswählen.") from None
+            if g not in SCHOOL_GRADES:
+                raise MathError(f"Klasse {SCHOOL_GRADES[0]} bis {SCHOOL_GRADES[-1]} ist möglich.")
+            grade_changed = g != self.settings.get("child_grade")
+            changes = {**changes, "child_grade": g}
         if "reward_name" in changes:
             rn = str(changes["reward_name"] or "").strip()[:40]
             changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
@@ -205,7 +218,34 @@ class Mathewelt:
         s.update(changes)
         self.db.set_meta("settings", s)
         self.audit(user, "settings", changes)
+        if grade_changed:
+            self.apply_grade(s["child_grade"], user)
         return s
+
+    def apply_grade(self, grade: int, user: str) -> dict:
+        """Klasse des Kindes: Themen dieser Klasse aktiv, alle anderen eingebauten Themen aus.
+
+        Eigene Themen der Eltern bleiben, wie sie sind. Gilt sofort für noch nicht begonnene
+        Aufgaben; ein neuer Einstufungstest wird angesetzt (ohne Stern).
+        """
+        wanted = set(topics_for_grade(grade))
+        cfg = copy.deepcopy(self.latest_config())
+        supported = {s["id"] for s in self.db.q("SELECT id, generator FROM subtopics WHERE archived=0")
+                     if s["generator"] in REGISTRY and REGISTRY[s["generator"]].supported}
+        for tid in TOPICS:
+            tc = cfg["topics"].setdefault(tid, {"status": "inactive", "weight": 1, "count": None,
+                                                "difficulty": "auto", "subtopics": {}})
+            on = tid in wanted
+            tc["status"] = "active" if on else "inactive"
+            if on:
+                tc["weight"] = tc.get("weight") or 1
+                for s in self.db.q("SELECT id FROM subtopics WHERE topic_id=? AND builtin=1", (tid,)):
+                    sc = tc["subtopics"].setdefault(s["id"], {"status": "inactive", "difficulty": "auto"})
+                    if s["id"] in supported:
+                        sc["status"] = "active"
+        res = self.save_config(cfg, "immediate", user, f"Klasse {grade}")
+        self.db.set_meta("placement_required", True)
+        return {**res, "topics": sorted(wanted)}
 
     def _clean_names(self, names) -> dict:
         if not isinstance(names, dict):
@@ -353,6 +393,8 @@ class Mathewelt:
                 })
             out.append({
                 "id": t["id"], "name": t["name"], "description": t["description"], "grade": t["grade"],
+                "grades": (f"{TOPICS[t['id']][2]}–{TOPICS[t['id']][3]}" if t["id"] in TOPICS and TOPICS[t["id"]][2] != TOPICS[t["id"]][3]
+                           else str(t["grade"])),
                 "builtin": bool(t["builtin"]), "archived": bool(t["archived"]),
                 "status": tc["status"], "weight": tc["weight"], "count": tc["count"], "difficulty": tc["difficulty"],
                 "supported": any(s["supported"] and not s["archived"] for s in subs),

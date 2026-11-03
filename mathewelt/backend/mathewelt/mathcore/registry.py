@@ -51,11 +51,27 @@ class GeneratorInfo:
 
 REGISTRY: dict[str, GeneratorInfo] = {}
 
+# Themen: id -> (Name, Beschreibung, von Klasse, bis Klasse). Wählen die Eltern im
+# Elternbereich eine Klasse, werden genau die Themen aktiv, deren Bereich sie enthält.
 TOPICS = {
-    "multiplikation": ("Multiplikation", "Malnehmen vom Einmaleins bis zu Sachaufgaben"),
-    "division": ("Division", "Teilen mit und ohne Rest bis zu Sachaufgaben"),
-    "brueche": ("Bruchrechnung", "Brüche verstehen, umformen und damit rechnen"),
+    "multiplikation": ("Multiplikation", "Malnehmen vom Einmaleins bis zu Sachaufgaben", 5, 7),
+    "division": ("Division", "Teilen mit und ohne Rest bis zu Sachaufgaben", 5, 7),
+    "brueche": ("Bruchrechnung", "Brüche verstehen, umformen und damit rechnen", 6, 7),
+    "prozent": ("Prozentrechnung", "Prozentwert, Grundwert, Prozentsatz und Zinsen", 7, 8),
+    "terme": ("Terme", "Zusammenfassen, ausmultiplizieren, ausklammern, binomische Formeln", 8, 8),
+    "gleichungen": ("Lineare Gleichungen", "Gleichungen lösen, auch mit Klammern und Brüchen", 8, 9),
+    "lin_funktionen": ("Lineare Funktionen", "Steigung, Achsenabschnitt, Funktionswerte und Nullstellen", 8, 9),
+    "kreis": ("Kreis und Zylinder", "Umfang, Fläche, Oberfläche und Volumen mit π", 8, 9),
+    "potenzen": ("Potenzen und Wurzeln", "Potenzgesetze, Zehnerpotenzen und Quadratwurzeln", 9, 10),
+    "pythagoras": ("Satz des Pythagoras", "Seiten im rechtwinkligen Dreieck berechnen", 9, 9),
+    "quadratisch": ("Quadratische Gleichungen", "Reinquadratisch, Satz vom Nullprodukt, p-q-Formel", 9, 10),
+    "quad_funktionen": ("Quadratische Funktionen", "Scheitelpunkt, Funktionswerte, Nullstellen von Parabeln", 9, 10),
+    "trigonometrie": ("Trigonometrie", "Sinus, Kosinus und Tangens im rechtwinkligen Dreieck", 10, 10),
+    "wachstum": ("Exponentielles Wachstum", "Zinseszins, Wachstum und Abnahme in Prozent", 10, 10),
 }
+
+# Beim allerersten Start aktiv (ohne gewählte Klasse)
+DEFAULT_ACTIVE = ("multiplikation", "division", "brueche")
 
 
 def generator(gid: str, topic: str, subtopic: str, title: str, description: str = ""):
@@ -113,3 +129,10 @@ def by_topic() -> dict[str, list[GeneratorInfo]]:
     for info in REGISTRY.values():
         out.setdefault(info.topic, []).append(info)
     return out
+
+
+SCHOOL_GRADES = tuple(range(5, 11))  # wählbare Klassen (Etappe 1: bis Klasse 10)
+
+
+def topics_for_grade(grade: int) -> list[str]:
+    return [tid for tid, (_, _, lo, hi) in TOPICS.items() if lo <= grade <= hi]

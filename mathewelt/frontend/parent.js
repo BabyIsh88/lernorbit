@@ -182,7 +182,7 @@ export async function pTopics(root) {
       sw(tc.status === "active", (v) => { tc.status = v ? "active" : "inactive"; box.classList.toggle("off", !v); }, `${t.name} aktiv`),
       h("strong", { style: { fontSize: "1.1rem" } }, t.name),
       t.supported ? null : h("span", { class: "badge warn" }, "noch nicht unterstützt"),
-      h("span", { class: "muted small" }, `Klasse ${t.grade}`), h("span", { class: "spacer" }),
+      h("span", { class: "muted small" }, `Klasse ${t.grades || t.grade}`), h("span", { class: "spacer" }),
       h("label", { class: "inline small" }, "Gewicht ", h("input", { type: "number", min: 0, step: 5, value: tc.weight, onchange: (e) => { tc.weight = Number(e.target.value) || 0; preview(); } })),
       h("label", { class: "inline small" }, "feste Anzahl ", h("input", { type: "number", min: 0, max: 20, placeholder: "–", value: tc.count ?? "", onchange: (e) => { tc.count = e.target.value === "" ? null : Number(e.target.value); preview(); } })),
       h("label", { class: "inline small" }, "Schwierigkeit ", sel(tc.difficulty, (v) => { tc.difficulty = v; }))));
@@ -489,6 +489,17 @@ export async function pSettings(root) {
   const [c, people] = await Promise.all([api("parent/config"), api("parent/people")]);
   const s = c.settings;
   root.append(namesCard(people));
+  const grade = h("select", {}, [h("option", { value: "", selected: !s.child_grade }, "nicht gewählt"),
+    ...[5, 6, 7, 8, 9, 10].map((g) => h("option", { value: g, selected: s.child_grade === g }, `Klasse ${g}`))]);
+  root.append(h("div", { class: "card" }, h("h2", {}, "Klasse"),
+    h("p", { class: "small muted" }, `Wählst du eine Klasse, sind ab sofort genau die Themen dieser Klasse aktiv. Eigene Themen bleiben, wie sie sind. ${kid()} bekommt danach zuerst einen kurzen Einstufungstest ohne Stern. Unter „Themen“ kannst du alles weiter anpassen.`),
+    h("div", { class: "row" }, h("label", { class: "inline" }, "Klasse ", grade),
+      h("button", { class: "btn sm", onclick: async () => {
+        if (!grade.value) { toast("Bitte eine Klasse auswählen."); return; }
+        if (s.child_grade === Number(grade.value)) { toast("Diese Klasse ist schon eingestellt."); return; }
+        if (!confirm(`Themen für Klasse ${grade.value} einschalten? Themen anderer Klassen werden ausgeschaltet.`)) return;
+        try { await api("parent/settings", { method: "PUT", body: { child_grade: Number(grade.value) } }); s.child_grade = Number(grade.value); toast(`Klasse ${grade.value} eingestellt`); } catch (err) { toast(err.message); }
+      } }, "Übernehmen"))));
   const hol = h("input", { type: "checkbox", checked: s.holidays_free });
   const ents = h("input", { type: "text", value: (s.holiday_entities || []).join(", "), style: { width: "100%" } });
   const wd = h("input", { type: "text", value: s.workday_entity || "", style: { width: "100%" } });
