@@ -193,6 +193,21 @@ async def child_answer(tid: int, request: Request, u: User = Depends(child_or_pa
     return mw().answer(tid, body.get("answer") or {}, body.get("attempt_no"))
 
 
+@app.post("/api/child/task/{tid}/not_taught")
+def child_not_taught(tid: int, u: User = Depends(child_or_parent)):
+    return mw().not_taught(tid)
+
+
+@app.get("/api/parent/not_taught")
+def p_not_taught(u: User = Depends(parent_only)):
+    return {"items": mw().not_taught_list()}
+
+
+@app.post("/api/parent/not_taught/{sid}/reactivate")
+def p_not_taught_reactivate(sid: str, u: User = Depends(parent_only)):
+    return mw().reactivate_subtopic(sid, u.label)
+
+
 @app.post("/api/child/task/{tid}/help")
 def child_help(tid: int, u: User = Depends(child_or_parent)):
     return mw().help(tid)
@@ -260,6 +275,7 @@ def p_overview(u: User = Depends(parent_only)):
             "stats_week": m.topic_stats(mon, mon + timedelta(days=6)),
             "stats_4w": m.topic_stats(mon - timedelta(days=21), today),
             "errors_4w": m.error_stats(mon - timedelta(days=21), today)[:8],
+            "not_taught": m.not_taught_list(),
             "ha_connected": bool(m.ha)}
 
 

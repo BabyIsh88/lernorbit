@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.4.2-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.5.0-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -31,8 +31,9 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | 5 Sterne = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne). Es wird nichts automatisch freigeschaltet. |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit |
-| Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv. Einzelne Themen lassen sich frei dazu- oder abwählen. |
-| Aufgaben | 80 Aufgabentypen in 19 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
+| Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
+| Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. |
+| Aufgaben | 91 Aufgabentypen in 23 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2., Nachbearbeitung am selben Tag |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
@@ -43,11 +44,15 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 
 | Klasse | Thema | Beispiele |
 |---|---|---|
+| 5–6 | Teilbarkeit | Teiler, ggT, kgV |
+| 5–6 | Flächen und Volumen | Rechteck, Dreieck, Parallelogramm, Quader |
 | 5–7 | Multiplikation, Division | Einmaleins, schriftlich, Dezimalzahlen, negative Zahlen, Sachaufgaben |
 | 6–7 | Bruchrechnung | Kürzen, Erweitern, Vergleichen, alle Grundrechenarten, gemischte Zahlen |
+| 7 | Rationale Zahlen | Plus und Minus mit Vorzeichen, Klammern, Punkt vor Strich |
+| 7 | Zuordnungen | Proportional, antiproportional, Dreisatz, Wertetabellen |
 | 7–8 | Prozentrechnung | Prozentwert, Grundwert, Prozentsatz, Rabatt, Zinsen |
-| 8 | Terme | Zusammenfassen, Ausmultiplizieren, binomische Formeln, Ausklammern |
-| 8–9 | Lineare Gleichungen | ax + b = c, x auf beiden Seiten, Klammern, Zahlenrätsel |
+| 7–8 | Terme | Zusammenfassen, Ausmultiplizieren, Ausklammern, binomische Formeln (ab 8) |
+| 7–9 | Lineare Gleichungen | ax + b = c, x auf beiden Seiten, Klammern, Zahlenrätsel |
 | 8–9 | Lineare Funktionen | Steigung, Funktionswert, Nullstelle, Funktionsgleichung aufstellen |
 | 8–9 | Kreis und Zylinder | Umfang, Fläche, Volumen, Oberfläche |
 | 9–10 | Potenzen und Wurzeln | Potenzgesetze, Zehnerpotenzen, Quadratwurzeln |
@@ -104,7 +109,7 @@ Im Elternbereich gibt es zusätzlich „Sicherung herunterladen“ und „Wieder
 
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Sterne gesamt; Attribute fortschritt, ziel, genehmigt
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`
 
 ## Ordner
 

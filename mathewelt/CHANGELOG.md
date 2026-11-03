@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.5.0
+- Neue Themen: Teilbarkeit (Teiler, ggT, kgV) und Flächen und Volumen (Rechteck, Dreieck, Parallelogramm, Quader) für Klasse 5–6,
+  Zuordnungen (proportional, antiproportional, Wertetabellen) und rationale Zahlen (Vorzeichenregeln) für Klasse 7. 91 Aufgabentypen in 23 Themen.
+- Terme und lineare Gleichungen beginnen ab Klasse 7, binomische Formeln erst ab Klasse 8.
+- Klassenwahl mit „Stoff der Vorklasse wiederholen“: Die Themen der Vorklasse kommen mit halbem Gewicht dazu.
+- Knopf „Hatten wir noch nicht“ für das Kind: Die Aufgabe wird durch eine andere ersetzt und zählt nicht (höchstens 3-mal pro Serie).
+  Das Unterthema pausiert, bis die Eltern es in der Übersicht wieder freigeben. Ereignis `mathewelt_nicht_im_unterricht`.
+
 ## 0.4.2
 - Fehler behoben: Wenn die Eltern am selben Tag eine neue Einstufung auslösen, startet jetzt ein neuer Test statt des alten, schon fertigen.
 

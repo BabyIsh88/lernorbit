@@ -174,6 +174,21 @@ CREATE TABLE IF NOT EXISTS blitz_items (
     answered_at TEXT,
     UNIQUE(round_id, pos)
 );
+CREATE TABLE IF NOT EXISTS not_taught (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    subtopic_id TEXT NOT NULL,
+    topic_id    TEXT NOT NULL,
+    generator   TEXT NOT NULL,
+    prompt      TEXT NOT NULL,
+    session_id  INTEGER NOT NULL,
+    task_pos    INTEGER NOT NULL,
+    attempts    INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'open',  -- open = pausiert, reactivated = Eltern haben freigegeben
+    resolved_at TEXT,
+    resolved_by TEXT
+);
+CREATE INDEX IF NOT EXISTS not_taught_sub ON not_taught(subtopic_id, status);
 CREATE TABLE IF NOT EXISTS audit (
     id      INTEGER PRIMARY KEY AUTOINCREMENT,
     at      TEXT NOT NULL,

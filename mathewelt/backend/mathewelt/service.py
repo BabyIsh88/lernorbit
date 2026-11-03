@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta
 
 from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
-from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
+from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, generator_fits_grade, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
 from .planner import allocate
 
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
@@ -53,6 +53,7 @@ DEFAULT_SETTINGS = {
     "blitz_levels": "klein",
     "names": {},
     "child_grade": None,
+    "review_previous": False,
 }
 
 ERROR_LABELS = {
@@ -74,7 +75,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.4.2"
+APP_VERSION = "0.5.0"
 
 
 class MathError(Exception):
@@ -192,7 +193,7 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name", "child_grade"}
+                   "reward_name", "child_grade", "review_previous"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -210,6 +211,11 @@ class Mathewelt:
                 raise MathError(f"Klasse {SCHOOL_GRADES[0]} bis {SCHOOL_GRADES[-1]} ist möglich.")
             grade_changed = g != self.settings.get("child_grade")
             changes = {**changes, "child_grade": g}
+        if "review_previous" in changes:
+            rv = bool(changes["review_previous"])
+            grade_changed = grade_changed or (rv != bool(self.settings.get("review_previous"))
+                                              and (changes.get("child_grade") or self.settings.get("child_grade")))
+            changes = {**changes, "review_previous": rv}
         if "reward_name" in changes:
             rn = str(changes["reward_name"] or "").strip()[:40]
             changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
@@ -220,16 +226,20 @@ class Mathewelt:
         self.db.set_meta("settings", s)
         self.audit(user, "settings", changes)
         if grade_changed:
-            self.apply_grade(s["child_grade"], user)
+            self.apply_grade(s["child_grade"], user, bool(s.get("review_previous")))
         return s
 
-    def apply_grade(self, grade: int, user: str) -> dict:
+    def apply_grade(self, grade: int, user: str, review_previous: bool = False) -> dict:
         """Klasse des Kindes: Themen dieser Klasse aktiv, alle anderen eingebauten Themen aus.
 
-        Eigene Themen der Eltern bleiben, wie sie sind. Gilt sofort für noch nicht begonnene
-        Aufgaben; ein neuer Einstufungstest wird angesetzt (ohne Stern).
+        Mit ``review_previous`` kommen die Themen der Vorklasse als Wiederholung dazu
+        (halbes Gewicht). Aufgabentypen, die erst ab einer höheren Klasse drankommen,
+        bleiben aus. Eigene Themen der Eltern bleiben, wie sie sind. Gilt sofort für noch
+        nicht begonnene Aufgaben; ein neuer Einstufungstest wird angesetzt (ohne Stern).
         """
-        wanted = set(topics_for_grade(grade))
+        main = set(topics_for_grade(grade))
+        review = set(topics_for_grade(grade - 1)) - main if review_previous and grade > SCHOOL_GRADES[0] else set()
+        wanted = main | review
         cfg = copy.deepcopy(self.latest_config())
         supported = {s["id"] for s in self.db.q("SELECT id, generator FROM subtopics WHERE archived=0")
                      if s["generator"] in REGISTRY and REGISTRY[s["generator"]].supported}
@@ -239,14 +249,15 @@ class Mathewelt:
             on = tid in wanted
             tc["status"] = "active" if on else "inactive"
             if on:
-                tc["weight"] = tc.get("weight") or 1
-                for s in self.db.q("SELECT id FROM subtopics WHERE topic_id=? AND builtin=1", (tid,)):
+                tc["weight"] = 0.5 if tid in review else (tc.get("weight") if tc.get("weight") not in (None, 0.5) else 1)
+                for s in self.db.q("SELECT id, generator FROM subtopics WHERE topic_id=? AND builtin=1", (tid,)):
                     sc = tc["subtopics"].setdefault(s["id"], {"status": "inactive", "difficulty": "auto"})
-                    if s["id"] in supported:
-                        sc["status"] = "active"
-        res = self.save_config(cfg, "immediate", user, f"Klasse {grade}")
+                    fits = generator_fits_grade(s["generator"], grade)
+                    sc["status"] = "active" if s["id"] in supported and fits else "inactive"
+        note = f"Klasse {grade}" + (f" mit Wiederholung Klasse {grade - 1}" if review else "")
+        res = self.save_config(cfg, "immediate", user, note)
         self.db.set_meta("placement_required", True)
-        return {**res, "topics": sorted(wanted)}
+        return {**res, "topics": sorted(wanted), "review": sorted(review)}
 
     def _clean_names(self, names) -> dict:
         if not isinstance(names, dict):
@@ -634,6 +645,7 @@ class Mathewelt:
         """Aktive Themen mit ihren aktiven, unterstützten Unterthemen."""
         topics = {r["id"]: r for r in self.db.q("SELECT * FROM topics")}
         subs = {r["id"]: r for r in self.db.q("SELECT * FROM subtopics")}
+        paused = self.paused_subtopics()
         out = {}
         for tid, t in cfg["topics"].items():
             if t.get("status") != "active" or tid not in topics or topics[tid]["archived"]:
@@ -641,7 +653,7 @@ class Mathewelt:
             ok = []
             for sid, s in t.get("subtopics", {}).items():
                 row = subs.get(sid)
-                if (s.get("status") == "active" and row and not row["archived"] and row["generator"]
+                if (s.get("status") == "active" and row and not row["archived"] and row["generator"] and sid not in paused
                         and row["generator"] in REGISTRY and REGISTRY[row["generator"]].supported):
                     ok.append(sid)
             if ok:
@@ -1084,6 +1096,7 @@ class Mathewelt:
                        "subtopic_name": snames.get(t["subtopic_id"], t["subtopic_id"]),
                        "time": per_task.get(t["id"])} for t in tasks],
             "topic_names": names,
+            "not_taught": self.not_taught_for_session(session_id),
             "can_retry": (row["status"] == "completed" and not row["retry_used"] and row["kind"] in ("daily", "friday")
                           and row["day"] == self.clock.today().isoformat()
                           and summary["final_correct"] < summary["total"]),
@@ -1151,6 +1164,85 @@ class Mathewelt:
             self.publish()
             self._notify_finished(s["id"], finished)
         return out
+
+    # ---------------------------------------------------------------- "Hatten wir noch nicht"
+
+    NOT_TAUGHT_MAX = 3  # pro Serie
+
+    def paused_subtopics(self) -> set[str]:
+        return {r["subtopic_id"] for r in self.db.q("SELECT DISTINCT subtopic_id FROM not_taught WHERE status='open'")}
+
+    def not_taught(self, task_id: int) -> dict:
+        """Kind meldet: Das hatten wir noch nicht im Unterricht.
+
+        Die Aufgabe zählt nicht und wird durch eine Aufgabe aus einem anderen Unterthema
+        ersetzt. Das Unterthema pausiert, bis die Eltern es wieder freigeben.
+        """
+        with self.db.tx():
+            t, s = self._load_task_for_child(task_id)
+            if t["status"] != "open":
+                raise MathError("Diese Aufgabe ist schon fertig.", 409)
+            if t["retry_of"] is not None:
+                raise MathError("Bei der Nachbearbeitung geht das nicht.", 409)
+            used_n = self.db.one("SELECT COUNT(*) c FROM not_taught WHERE session_id=?", (s["id"],))["c"]
+            if used_n >= self.NOT_TAUGHT_MAX:
+                raise MathError(f"Das geht höchstens {self.NOT_TAUGHT_MAX}-mal pro Serie. "
+                                "Versuch es einfach, der Hinweis hilft dir.", 409)
+            data = json.loads(t["data"])
+            self.db.x("INSERT INTO not_taught(subtopic_id,topic_id,generator,prompt,session_id,task_pos,attempts,created_at) "
+                      "VALUES(?,?,?,?,?,?,?,?)", (t["subtopic_id"], t["topic_id"], t["generator"], data["prompt"],
+                                                  s["id"], t["pos"], t["attempts"], self.clock.iso()))
+            cfg = json.loads(s["config"])
+            day = date.fromisoformat(s["day"])
+            usable = self._usable(self.config_for(day))
+            usable = {tid: [x for x in subs if x != t["subtopic_id"]] for tid, subs in usable.items()}
+            usable = {tid: subs for tid, subs in usable.items() if subs}
+            if not usable:
+                raise MathError("Es gibt gerade kein anderes Thema. Sag deinen Eltern Bescheid.", 409)
+            rng = self._rng("not_taught", s["id"], t["pos"], used_n)
+            plan_topics = (cfg.get("plan") or {}).get("topics") or {}
+            weights = [(tid, (plan_topics.get(tid) or 0) + 1) for tid in sorted(usable)]
+            tid = rng.choices([w[0] for w in weights], [w[1] for w in weights])[0]
+            sid = rng.choice(usable[tid])
+            gen = self.db.one("SELECT generator FROM subtopics WHERE id=?", (sid,))["generator"]
+            level = 2 if s["kind"] == "placement" else self._level_for(self.config_for(day), tid, sid)
+            task = self._fresh_task(gen, rng, level, self._recent_signatures(day))
+            self.db.x("DELETE FROM attempts WHERE task_id=?", (t["id"],))
+            self.db.x("UPDATE tasks SET topic_id=?, subtopic_id=?, generator=?, level=?, data=?, signature=?, attempts=0, "
+                      "first_correct=NULL, final_correct=NULL, hint_level=0, steps_shown=0, hint_before_first=0 WHERE id=?",
+                      (tid, sid, gen, level, _j(task.as_dict()), task.signature, t["id"]))
+            sub = self.db.one("SELECT name FROM subtopics WHERE id=?", (t["subtopic_id"],))
+        self._event("nicht_im_unterricht", {"unterthema": sub["name"] if sub else t["subtopic_id"],
+                                             "aufgabe": data["prompt"]})
+        return self.session_view(s["id"])
+
+    def not_taught_list(self) -> list[dict]:
+        names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
+        snames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
+        out: dict[str, dict] = {}
+        for r in self.db.q("SELECT * FROM not_taught WHERE status='open' ORDER BY id"):
+            e = out.setdefault(r["subtopic_id"], {"subtopic_id": r["subtopic_id"], "topic": names.get(r["topic_id"], r["topic_id"]),
+                                                  "subtopic": snames.get(r["subtopic_id"], r["subtopic_id"]),
+                                                  "count": 0, "first": r["created_at"], "examples": []})
+            e["count"] += 1
+            e["last"] = r["created_at"]
+            if len(e["examples"]) < 3:
+                e["examples"].append(r["prompt"])
+        return list(out.values())
+
+    def not_taught_for_session(self, session_id: int) -> list[dict]:
+        snames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
+        return [{"pos": r["task_pos"], "prompt": r["prompt"], "attempts": r["attempts"], "at": r["created_at"],
+                 "subtopic": snames.get(r["subtopic_id"], r["subtopic_id"]), "status": r["status"]}
+                for r in self.db.q("SELECT * FROM not_taught WHERE session_id=? ORDER BY id", (session_id,))]
+
+    def reactivate_subtopic(self, subtopic_id: str, user: str) -> dict:
+        cur = self.db.x("UPDATE not_taught SET status='reactivated', resolved_at=?, resolved_by=? "
+                        "WHERE subtopic_id=? AND status='open'", (self.clock.iso(), user, subtopic_id))
+        if not cur.rowcount:
+            raise MathError("Dieses Unterthema ist nicht pausiert.", 404)
+        self.audit(user, "not_taught_reactivate", {"subtopic": subtopic_id})
+        return {"ok": True, "open": self.not_taught_list()}
 
     def help(self, task_id: int) -> dict:
         """'Hilfe'-Knopf: erst Hinweise, Lösungsweg frühestens nach dem ersten eigenen Versuch."""

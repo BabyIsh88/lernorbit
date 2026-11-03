@@ -1,0 +1,291 @@
+"""Generatoren: Teilbarkeit, Flächen und Volumen (Klasse 5–6), Zuordnungen und rationale Zahlen (Klasse 7)."""
+
+from __future__ import annotations
+
+from math import gcd
+
+from .build import dec_expr, number_task, set_task
+from .numbers import F, num, paren
+from .registry import generator
+
+TB = "teilbarkeit"
+FL = "flaechen"
+ZU = "zuordnungen"
+RA = "rationale"
+
+
+# ---------------------------------------------------------------- Teilbarkeit
+
+
+def _lcm(a: int, b: int) -> int:
+    return a * b // gcd(a, b)
+
+
+def _divisors(n: int) -> list[int]:
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+
+@generator("teil.teiler", TB, "Teiler", "Alle Teiler einer Zahl", "Teilermenge angeben")
+def teiler(rng, level):
+    pool = {1: range(6, 31), 2: range(30, 73), 3: range(72, 151)}[level]
+    n = rng.choice([x for x in pool if 3 <= len(_divisors(x)) <= (8 if level < 3 else 12)])
+    ds = _divisors(n)
+    pairs = [f"{d} · {n // d}" for d in ds if d * d <= n]
+    hints = ["Suche Paare von Zahlen, deren Produkt die Zahl ergibt.",
+             f"Fang bei 1 · {n} an und probiere dann 2, 3, 4, …"]
+    steps = [f"Teilerpaare: {', '.join(pairs)}", f"Teiler von {n}: {', '.join(str(d) for d in ds)}"]
+    return set_task(f"Gib alle Teiler von {n} an. Trenne sie mit ;", ds, hints, steps, f"t:{n}")
+
+
+@generator("teil.ggt", TB, "ggT", "Größter gemeinsamer Teiler", "ggT von zwei Zahlen")
+def ggt(rng, level):
+    g = rng.randint(2, 6) if level == 1 else rng.randint(3, 12) if level == 2 else rng.randint(4, 18)
+    hi = {1: 6, 2: 9, 3: 12}[level]
+    while True:
+        x, y = rng.randint(1, hi), rng.randint(1, hi)
+        if x != y and gcd(x, y) == 1:
+            break
+    a, b = g * x, g * y
+    hints = ["Schreibe die Teiler beider Zahlen auf und suche den größten, der in beiden vorkommt.",
+             f"Teiler von {a}: {', '.join(str(d) for d in _divisors(a))}"]
+    common = [d for d in _divisors(a) if b % d == 0]
+    steps = [f"Teiler von {a}: {', '.join(str(d) for d in _divisors(a))}",
+             f"Teiler von {b}: {', '.join(str(d) for d in _divisors(b))}",
+             f"Gemeinsame Teiler: {', '.join(str(d) for d in common)}. Der größte ist {g}."]
+    return number_task(f"Bestimme den ggT von {a} und {b}.", g, hints, steps, f"g:{a}:{b}", form="integer")
+
+
+@generator("teil.kgv", TB, "kgV", "Kleinstes gemeinsames Vielfaches", "kgV von zwei Zahlen")
+def kgv(rng, level):
+    hi = {1: 10, 2: 15, 3: 25}[level]
+    while True:
+        a, b = rng.randint(2, hi), rng.randint(2, hi)
+        if a != b and (level == 1 or (a % b and b % a)):
+            break
+    k = _lcm(a, b)
+    mult = [str(a * i) for i in range(1, k // a + 1)]
+    hints = [f"Schreibe die Vielfachen von {max(a, b)} auf und prüfe, welches auch durch {min(a, b)} teilbar ist.",
+             f"Vielfache von {a}: {', '.join(mult[:6])}, …"]
+    steps = [f"Vielfache von {a}: {', '.join(mult)}",
+             f"{k} ist das erste Vielfache von {a}, das auch durch {b} teilbar ist."]
+    return number_task(f"Bestimme das kgV von {a} und {b}.", k, hints, steps, f"k:{a}:{b}", form="integer")
+
+
+# ---------------------------------------------------------------- Flächen und Volumen
+
+
+@generator("fl.rechteck", FL, "Rechteck und Quadrat", "Fläche und Umfang von Rechtecken",
+           "Flächeninhalt, Umfang oder fehlende Seite")
+def rechteck(rng, level):
+    if level == 1:
+        a, b = rng.randint(2, 15), rng.randint(2, 15)
+    elif level == 2:
+        a, b = rng.randint(6, 40), rng.randint(3, 25)
+    else:
+        a, b = F(rng.randint(12, 95), 10), F(rng.randint(5, 60), 10)
+    a, b = F(a), F(b)
+    kind = rng.choice(["fläche", "umfang"] if level == 1 else ["fläche", "umfang", "seite"])
+    if kind == "fläche":
+        return number_task(f"Ein Rechteck ist {num(a)} cm lang und {num(b)} cm breit. Berechne den Flächeninhalt.",
+                           a * b, ["Flächeninhalt = Länge · Breite"], [f"A = {num(a)} cm · {num(b)} cm = {num(a * b)} cm²"],
+                           f"rf:{a}:{b}", expr=dec_expr(a * b), unit="cm²")
+    if kind == "umfang":
+        u = 2 * (a + b)
+        return number_task(f"Ein Rechteck ist {num(a)} cm lang und {num(b)} cm breit. Berechne den Umfang.",
+                           u, ["Umfang = alle vier Seiten zusammen", "u = 2 · (Länge + Breite)"],
+                           [f"u = 2 · ({num(a)} + {num(b)}) cm = 2 · {num(a + b)} cm = {num(u)} cm"],
+                           f"ru:{a}:{b}", expr=dec_expr(u), unit="cm")
+    return number_task(f"Ein Rechteck hat den Flächeninhalt {num(a * b)} cm² und ist {num(a)} cm lang. Wie breit ist es?",
+                       b, ["Flächeninhalt = Länge · Breite, also Breite = Flächeninhalt : Länge"],
+                       [f"b = {num(a * b)} cm² : {num(a)} cm = {num(b)} cm"], f"rs:{a}:{b}", expr=dec_expr(b), unit="cm")
+
+
+@generator("fl.dreieck", FL, "Dreieck und Parallelogramm", "Flächen von Dreieck und Parallelogramm",
+           "Grundseite mal Höhe")
+def dreieck(rng, level):
+    shape = rng.choice(["Dreieck", "Parallelogramm"])
+    if level == 1:
+        g, h = rng.randint(2, 12) * 2, rng.randint(2, 12)
+    elif level == 2:
+        g, h = rng.randint(5, 30), rng.randint(4, 25)
+    else:
+        g, h = F(rng.randint(25, 120), 10), F(rng.randint(15, 80), 10)
+    g, h = F(g), F(h)
+    a = g * h / 2 if shape == "Dreieck" else g * h
+    formula = "A = g · h : 2" if shape == "Dreieck" else "A = g · h"
+    calc = f"{num(g)} · {num(h)} : 2" if shape == "Dreieck" else f"{num(g)} · {num(h)}"
+    hints = [f"Beim {shape} gilt {formula}.",
+             "Die Höhe steht senkrecht auf der Grundseite."]
+    return number_task(f"Ein {shape} hat die Grundseite g = {num(g)} cm und die Höhe h = {num(h)} cm. "
+                       "Berechne den Flächeninhalt.", a, hints, [f"A = {calc} = {num(a)} cm²"],
+                       f"d:{shape}:{g}:{h}", expr=dec_expr(a), unit="cm²")
+
+
+@generator("fl.quader", FL, "Quader und Würfel", "Volumen und Oberfläche von Quadern",
+           "Volumen, Oberfläche oder fehlende Kante")
+def quader(rng, level):
+    hi = {1: 8, 2: 15, 3: 25}[level]
+    a, b, c = (F(rng.randint(2, hi)) for _ in range(3))
+    kind = "volumen" if level == 1 else rng.choice(["volumen", "oberfläche"] if level == 2 else ["oberfläche", "kante"])
+    dims = f"{num(a)} cm lang, {num(b)} cm breit und {num(c)} cm hoch"
+    if kind == "volumen":
+        v = a * b * c
+        return number_task(f"Ein Quader ist {dims}. Berechne das Volumen.", v,
+                           ["Volumen = Länge · Breite · Höhe"], [f"V = {num(a)} · {num(b)} · {num(c)} cm³ = {num(v)} cm³"],
+                           f"qv:{a}:{b}:{c}", expr=dec_expr(v), unit="cm³")
+    if kind == "oberfläche":
+        o = 2 * (a * b + a * c + b * c)
+        return number_task(f"Ein Quader ist {dims}. Berechne die Oberfläche.", o,
+                           ["Ein Quader hat 6 Flächen, je zwei sind gleich groß.", "O = 2 · (a·b + a·c + b·c)"],
+                           [f"a·b = {num(a * b)}, a·c = {num(a * c)}, b·c = {num(b * c)}",
+                            f"O = 2 · ({num(a * b)} + {num(a * c)} + {num(b * c)}) cm² = {num(o)} cm²"],
+                           f"qo:{a}:{b}:{c}", expr=dec_expr(o), unit="cm²")
+    v = a * b * c
+    return number_task(f"Ein Quader hat das Volumen {num(v)} cm³. Er ist {num(a)} cm lang und {num(b)} cm breit. "
+                       "Wie hoch ist er?", c, ["Volumen = Länge · Breite · Höhe", "Höhe = Volumen : (Länge · Breite)"],
+                       [f"Grundfläche: {num(a)} · {num(b)} = {num(a * b)} cm²", f"h = {num(v)} : {num(a * b)} = {num(c)} cm"],
+                       f"qk:{a}:{b}:{c}", expr=dec_expr(c), unit="cm")
+
+
+# ---------------------------------------------------------------- Zuordnungen
+
+GOODS = [("Äpfel", "kg", "€"), ("Hefte", "Stück", "€"), ("Benzin", "Liter", "€"), ("Stoff", "m", "€"),
+         ("Kekse", "Packungen", "€"), ("Saft", "Flaschen", "€")]
+
+
+@generator("zuord.prop", ZU, "Proportional (Dreisatz)", "Proportionale Zuordnung",
+           "Je mehr, desto mehr: Dreisatz")
+def proportional(rng, level):
+    good, unit, cur = rng.choice(GOODS)
+    if level == 1:
+        price = F(rng.randint(1, 9))
+        a = rng.randint(2, 6)
+        b = a * rng.randint(2, 4)
+    elif level == 2:
+        price = F(rng.randint(5, 40), 10) if rng.random() < .5 else F(rng.randint(2, 12))
+        a, b = rng.sample(range(2, 13), 2)
+    else:
+        price = F(rng.randint(11, 99), 20)
+        a, b = rng.sample(range(3, 25), 2)
+    pa, pb = price * a, price * b
+    hints = [f"Rechne zuerst aus, was 1 {unit} kostet.", "Proportional heißt: doppelt so viel kostet doppelt so viel."]
+    steps = [f"{a} {unit} kosten {num(pa)} {cur}.", f"1 {unit} kostet {num(pa)} : {a} = {num(price)} {cur}.",
+             f"{b} {unit} kosten {b} · {num(price)} = {num(pb)} {cur}."]
+    return number_task(f"{good}: {a} {unit} kosten {num(pa)} {cur}. Wie viel kosten {b} {unit}?", pb,
+                       hints, steps, f"zp:{good}:{price}:{a}:{b}", expr=dec_expr(pb), unit=cur)
+
+
+@generator("zuord.anti", ZU, "Antiproportional", "Antiproportionale Zuordnung",
+           "Je mehr, desto weniger: Dreisatz")
+def antiproportional(rng, level):
+    if level == 1:
+        total = rng.choice([12, 24, 36, 48, 60])
+    elif level == 2:
+        total = rng.choice([24, 30, 36, 40, 48, 60, 72, 84, 90, 120])
+    else:
+        total = rng.choice([60, 72, 90, 120, 144, 168, 180, 240, 360])
+    ds = [d for d in _divisors(total) if 2 <= d <= 20 and total // d >= 2]
+    a, b = rng.sample(ds, 2)
+    kind = rng.choice(["maler", "vorrat", "fahrt"])
+    if kind == "maler":
+        t = f"{a} Personen brauchen für eine Arbeit {total // a} Stunden. Wie lange brauchen {b} Personen gleich schnell?"
+        unit, ua = "h", "Personen"
+    elif kind == "vorrat":
+        t = f"Ein Futtervorrat reicht für {a} Tiere {total // a} Tage. Wie viele Tage reicht er für {b} Tiere?"
+        unit, ua = "Tage", "Tiere"
+    else:
+        t = (f"Bei {a * 10} km/h dauert eine Fahrt {total // a} Stunden. "
+             f"Wie lange dauert sie bei {b * 10} km/h?")
+        unit, ua = "h", "km/h"
+    ans = F(total, b)
+    hints = ["Antiproportional heißt: doppelt so viele brauchen halb so lange.",
+             "Rechne zuerst das Produkt aus, das immer gleich bleibt."]
+    first = (f"{a * 10} km/h · {total // a} h = {total * 10} km" if kind == "fahrt"
+             else f"{a} {ua} · {total // a} = {total}")
+    second = (f"{total * 10} km : {b * 10} km/h = {num(ans)} h" if kind == "fahrt"
+              else f"{total} : {b} = {num(ans)}")
+    return number_task(t, ans, hints, [first, second], f"za:{kind}:{total}:{a}:{b}", expr=dec_expr(ans), unit=unit)
+
+
+@generator("zuord.tabelle", ZU, "Wertetabelle", "Wertetabelle ergänzen",
+           "Proportional oder antiproportional ergänzen")
+def tabelle(rng, level):
+    anti = rng.random() < (0 if level == 1 else .5)
+    if anti:
+        k = rng.choice([24, 36, 48, 60, 72, 120] if level == 2 else [60, 90, 120, 144, 180, 240, 360])
+        xs = rng.sample([d for d in _divisors(k) if 2 <= d <= 30], 3)
+        ys = [F(k, x) for x in xs]
+        rule = "antiproportional"
+    else:
+        f = F(rng.randint(2, 9)) if level == 1 else F(rng.randint(3, 40), rng.choice([2, 4, 5, 10]))
+        xs = sorted(rng.sample(range(1, 13 if level < 3 else 25), 3))
+        ys = [f * x for x in xs]
+        rule = "proportional"
+    cells = " | ".join(f"x = {xs[i]} → y = {num(ys[i]) if i < 2 else '?'}" for i in range(3))
+    hint = ("Bei proportionalen Zuordnungen ist der Quotient y : x immer gleich."
+            if rule == "proportional" else "Bei antiproportionalen Zuordnungen ist das Produkt x · y immer gleich.")
+    step = (f"y : x = {num(ys[0])} : {xs[0]} = {num(ys[0] / xs[0])}, also y = {xs[2]} · {num(ys[0] / xs[0])} = {num(ys[2])}"
+            if rule == "proportional" else
+            f"x · y = {xs[0]} · {num(ys[0])} = {num(xs[0] * ys[0])}, also y = {num(xs[0] * ys[0])} : {xs[2]} = {num(ys[2])}")
+    return number_task(f"Die Zuordnung ist {rule}. Ergänze den fehlenden Wert: {cells}", ys[2],
+                       [hint], [step], f"zt:{rule}:{xs}:{ys[0]}", expr=dec_expr(ys[2]))
+
+
+# ---------------------------------------------------------------- Rationale Zahlen
+
+
+def _rat(rng, level):
+    if level == 1:
+        return F(rng.randint(-20, 20))
+    if level == 2:
+        return F(rng.randint(-99, 99))
+    return F(rng.randint(-150, 150), 10)
+
+
+@generator("rat.addsub", RA, "Addieren und Subtrahieren", "Plus und Minus mit negativen Zahlen",
+           "Rechnen mit Vorzeichen")
+def addsub(rng, level):
+    while True:
+        a, b = _rat(rng, level), _rat(rng, level)
+        if (a < 0 or b < 0) and a and b:
+            break
+    op = rng.choice(["+", "−"])
+    res = a + b if op == "+" else a - b
+    hints = ["Minus eine negative Zahl ist dasselbe wie plus die positive Zahl.",
+             "Stell dir eine Zahlengerade vor: plus heißt nach rechts, minus nach links."]
+    if op == "−" and b < 0:
+        step = f"{paren(a)} − {paren(b)} = {paren(a)} + {num(-b)} = {num(res)}"
+    elif op == "+" and b < 0:
+        step = f"{paren(a)} + {paren(b)} = {paren(a)} − {num(-b)} = {num(res)}"
+    else:
+        step = f"{paren(a)} {op} {paren(b)} = {num(res)}"
+    return number_task(f"Berechne {paren(a)} {op} {paren(b)}.", res, hints, [step],
+                       f"ra:{a}:{op}:{b}", expr=dec_expr(res))
+
+
+@generator("rat.gemischt", RA, "Rechenregeln", "Gemischte Aufgaben mit Vorzeichen",
+           "Punkt vor Strich und Klammern mit negativen Zahlen")
+def gemischt(rng, level):
+    hi = {1: 9, 2: 15, 3: 25}[level]
+
+    def z():
+        v = 0
+        while not v:
+            v = rng.randint(-hi, hi)
+        return F(v)
+    a, b, c = z(), z(), z()
+    form = rng.choice(["a+b*c", "(a+b)*c"] if level < 3 else ["a+b*c", "(a+b)*c", "a-(b-c)"])
+    if form == "a+b*c":
+        res = a + b * c
+        p = f"{num(a)} + {paren(b)} · {paren(c)}"
+        steps = [f"Punkt vor Strich: {paren(b)} · {paren(c)} = {num(b * c)}", f"{num(a)} + {paren(b * c)} = {num(res)}"]
+    elif form == "(a+b)*c":
+        res = (a + b) * c
+        p = f"({num(a)} + {paren(b)}) · {paren(c)}"
+        steps = [f"Klammer zuerst: {num(a)} + {paren(b)} = {num(a + b)}", f"{paren(a + b)} · {paren(c)} = {num(res)}"]
+    else:
+        res = a - (b - c)
+        p = f"{num(a)} − ({num(b)} − {paren(c)})"
+        steps = [f"Klammer zuerst: {num(b)} − {paren(c)} = {num(b - c)}", f"{num(a)} − {paren(b - c)} = {num(res)}"]
+    hints = ["Klammern zuerst, dann Punkt vor Strich.", "Minus mal minus ergibt plus, minus mal plus ergibt minus."]
+    return number_task(f"Berechne {p}.", res, hints, steps, f"rg:{form}:{a}:{b}:{c}", expr=dec_expr(res))
