@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from .algebra import p_add, p_const, p_mul, p_var, poly_text, term_value
 from .build import dec_expr, expr_task, number_task
-from .numbers import F, fm, num, person
+from .numbers import F, fm, num, paren, person
 from .registry import generator
 
 TT = "terme"
@@ -69,14 +69,15 @@ def ausmultiplizieren(rng, level):
         k, a, b = rng.randint(2, 9), rng.randint(1, 9), nz(rng, -9, 9)
         shown = f"{k}({lin(a, b)})"
         res = f"{k}*({a}x+{b})"
-        steps = [f"Multipliziere {k} mit jedem Glied in der Klammer.", f"{k} · {lin(a, 0)} und {k} · {num(b)}"]
+        steps = [f"Multipliziere {k} mit jedem Glied in der Klammer.", f"{k} · {lin(a, 0)} und {k} · {paren(b)}"]
     elif level == 2:
         k, a, b = nz(rng, -9, 9), rng.randint(1, 6), nz(rng, -9, 9)
         if k > 0:
             k = -k
-        shown = f"{num(k)}x·({lin(a, b)})"
+        kx = lin(k, 0)  # −x statt −1x
+        shown = f"{kx}·({lin(a, b)})"
         res = f"{k}x*({a}x+{b})"
-        steps = [f"Multipliziere {num(k)}x mit jedem Glied.", "Minus mal minus ergibt plus."]
+        steps = [f"Multipliziere {kx} mit jedem Glied.", "Minus mal minus ergibt plus, minus mal plus ergibt minus."]
     else:
         a, b, c, d = rng.randint(1, 4), nz(rng, -9, 9), rng.randint(1, 4), nz(rng, -9, 9)
         shown = f"({lin(a, b)})({lin(c, d)})"
@@ -168,10 +169,11 @@ def _eq_steps(a, b, c, d, x):
     """Lösungsweg für a·x + b = c·x + d."""
     steps = []
     if c:
-        steps.append(f"Bringe alle x auf eine Seite: {'−' if c > 0 else '+'} {num(abs(c))}x auf beiden Seiten.")
+        steps.append(f"Bringe alle x auf eine Seite: {'−' if c > 0 else '+'} {lin(abs(c), 0)} auf beiden Seiten.")
     steps.append(f"{lin(a - c, b)} = {num(d)}")
     steps.append(f"{'−' if b > 0 else '+'} {num(abs(b))} auf beiden Seiten: {lin(a - c, 0)} = {num(d - b)}")
-    steps.append(f": {num(a - c)} auf beiden Seiten: x = {fm(F(x))}")
+    if a - c != 1:
+        steps.append(f": {paren(a - c)} auf beiden Seiten: x = {fm(F(x))}")
     return steps
 
 

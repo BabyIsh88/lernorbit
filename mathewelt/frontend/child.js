@@ -285,7 +285,7 @@ function renderTask(root, task, lastResult = null) {
           : "Richtig! Toll, dass du drangeblieben bist.";
         fb.append(h("div", { class: "feedback ok" }, msg, res && res.note ? h("div", { class: "small" }, res.note) : null));
       } else {
-        fb.append(h("div", { class: "feedback info" }, "Diese Aufgabe war knifflig. Schau dir den Lösungsweg rechts in Ruhe an. Beim nächsten Mal klappt es!"));
+        fb.append(h("div", { class: "feedback info" }, "Diese Aufgabe war knifflig. Schau dir den Lösungsweg in Ruhe an. Beim nächsten Mal klappt es!"));
       }
     } else if (res) {
       const left = t.max_attempts - t.attempts;
@@ -451,12 +451,14 @@ export async function viewProgress(root) {
 }
 
 function legend(cls, text) {
-  return h("span", { class: "row", style: { gap: "4px" } }, h("span", { class: "cal" }, h("span", { class: "d " + cls, style: { width: "16px", height: "16px" } })), text);
+  return h("span", { class: "legend" }, h("span", { class: "d " + cls }), text);
 }
 
 function calendar(days) {
   const cal = h("div", { class: "cal" }, h("span"), WD.map((d) => h("span", { class: "center muted" }, d)));
   const today = days.length ? days[days.length - 1].day : null;
+  // Tage vor dem ersten Üben zählen nicht als verpasst (die App gab es da noch nicht)
+  const first = (days.find((d) => d.status || d.star) || {}).day || today;
   let week = [];
   const flush = () => {
     if (!week.length) return;
@@ -468,6 +470,7 @@ function calendar(days) {
       if (d.free) cls += " free";
       else if (d.star) cls += " star";
       else if (d.status === "completed") cls += " done";
+      else if (d.day < first) cls += " before";
       else if (d.day < today) cls += " miss";
       cal.append(h("span", { class: cls, title: d.day }, d.star ? "★" : ""));
     }

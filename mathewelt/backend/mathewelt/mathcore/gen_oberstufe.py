@@ -13,7 +13,7 @@ from fractions import Fraction
 from .algebra import p_diff, p_eval, p_integrate, poly_text, term_value
 from .build import dec_expr, expr_task, number_task, rounded_task, set_task
 from .gen_algebra import lin, lin_ascii, nz, sgn
-from .numbers import F, fm, num, person
+from .numbers import F, fm, num, paren, person
 from .registry import generator
 
 TA, TI, TE, TV, TS = "ableitungen", "integrale", "exp_log", "vektoren", "stochastik"
@@ -276,7 +276,7 @@ def vek_skalar(rng, level):
     if level < 3:
         val = sum(x * y for x, y in zip(a, b))
         hints = ["Multipliziere die Koordinaten paarweise und addiere."]
-        steps = [" + ".join(f"({x})·({y})" for x, y in zip(a, b)) + f" = {num(val)}"]
+        steps = [" + ".join(f"{paren(x)} · {paren(y)}" for x, y in zip(a, b)) + f" = {num(val)}"]
         return number_task(f"Berechne das Skalarprodukt von a = {vec(a)} und b = {vec(b)}.", val, hints, steps,
                            f"vs:{a}:{b}", expr=str(val))
     # t so wählen, dass a ⟂ (b1, b2, t): a1b1 + a2b2 + a3·t = 0
@@ -287,7 +287,7 @@ def vek_skalar(rng, level):
     a[0] = rng.choice([1, -1])
     b[0] = -(a[1] * b[1] + a[2] * t) * a[0]
     hints = ["Zwei Vektoren sind orthogonal, wenn ihr Skalarprodukt 0 ist.", "Stelle die Gleichung a · b = 0 auf und löse nach t."]
-    steps = [f"{a[0]}·({b[0]}) + {a[1]}·({b[1]}) + {a[2]}·t = 0", f"t = {num(t)}"]
+    steps = [f"{paren(a[0])} · {paren(b[0])} + {paren(a[1])} · {paren(b[1])} + {paren(a[2])} · t = 0", f"t = {num(t)}"]
     bt = f"({num(b[0])}; {num(b[1])}; t)"
     return number_task(f"Für welches t sind a = {vec(a)} und b = {bt} orthogonal?", t, hints, steps,
                        f"vo:{a}:{b[:2]}", expr=str(t))
