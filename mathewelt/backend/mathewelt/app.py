@@ -1,0 +1,497 @@
+"""HTTP-Schnittstelle (FastAPI) und Hintergrundaufgaben."""
+
+from __future__ import annotations
+
+import logging
+import os
+import shutil
+import tempfile
+import threading
+import time
+from contextlib import asynccontextmanager
+from datetime import date, timedelta
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from .auth import RoleResolver, User
+from .blitz import Blitz, BlitzError
+from .clock import Clock, iso_week, week_monday
+from .db import Database, validate_backup_file
+from .ha import HAClient
+from .mathcore import REGISTRY, run_selftests
+from .service import MathError, Mathewelt
+
+log = logging.getLogger("mathewelt")
+
+DATA_DIR = Path(os.environ.get("MATHEWELT_DATA", "/data"))
+FRONTEND_DIR = Path(os.environ.get("MATHEWELT_FRONTEND", Path(__file__).resolve().parents[2] / "frontend"))
+
+
+class State:
+    mw: Mathewelt
+    roles: RoleResolver
+    stop = threading.Event()
+
+
+state = State()
+
+
+def _scheduler() -> None:
+    """Läuft jede Minute: Tageswechsel, Ferien, HA-Sensoren, Sicherung, Wochenbericht."""
+    last_day = None
+    last_publish = 0.0
+    last_holiday = 0.0
+    while not state.stop.wait(60):
+        try:
+            mw = state.mw
+            now = mw.clock.now()
+            today = now.date()
+            if today != last_day:
+                mw.expire_old_sessions()
+                mw.sync_holidays()
+                last_holiday = time.monotonic()
+                last_day = today
+            if time.monotonic() - last_holiday > 1800:
+                mw.sync_holidays()
+                last_holiday = time.monotonic()
+            if time.monotonic() - last_publish > 600:
+                mw.publish()
+                last_publish = time.monotonic()
+            if now.hour == 2 and now.minute < 2 and mw.db.get_meta("last_backup") != today.isoformat():
+                mw.db.nightly_backup(DATA_DIR / "backups", today)
+                mw.db.set_meta("last_backup", today.isoformat())
+            if today.weekday() == 4 and now.hour >= 20:
+                week = iso_week(today)
+                if mw.weekly_report(week) is None:
+                    mw.build_weekly_report(week)
+        except Exception:  # noqa: BLE001 - Hintergrundaufgabe darf nicht sterben
+            log.exception("Fehler in der Hintergrundaufgabe")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    run_selftests()
+    bad = [g for g in REGISTRY.values() if not g.supported]
+    for g in bad:
+        log.error("Aufgabentyp %s deaktiviert: %s", g.id, g.selftest_error)
+    ha = HAClient() if os.environ.get("SUPERVISOR_TOKEN") else None
+    log.info("Home Assistant: %s", "verbunden über Supervisor" if ha else "kein SUPERVISOR_TOKEN, Sensoren aus")
+    db = Database(DATA_DIR / "mathewelt.sqlite")
+    state.mw = Mathewelt(db, Clock(), ha)
+    state.roles = RoleResolver(str(DATA_DIR / "options.json"))
+    if state.roles.dev and os.environ.get("MATHEWELT_DEV_NOW"):
+        from .clock import FixedClock
+        from datetime import datetime
+        state.mw.clock = FixedClock(datetime.fromisoformat(os.environ["MATHEWELT_DEV_NOW"]))
+    state.mw.sync_holidays()
+    state.mw.publish()
+    t = threading.Thread(target=_scheduler, name="scheduler", daemon=True)
+    t.start()
+    log.info("Mathewelt gestartet (%d Aufgabentypen, %d deaktiviert)", len(REGISTRY), len(bad))
+    yield
+    state.stop.set()
+    db.close()
+
+
+app = FastAPI(title="Mathewelt", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+
+
+@app.exception_handler(BlitzError)
+async def blitz_error(_, exc: BlitzError):
+    return JSONResponse({"detail": exc.message}, status_code=exc.status)
+
+
+@app.exception_handler(MathError)
+async def math_error(_, exc: MathError):
+    return JSONResponse({"detail": exc.message}, status_code=exc.status)
+
+
+def current_user(request: Request) -> User:
+    ip = request.client.host if request.client else None
+    dev_role = request.cookies.get("mw_dev_role") or request.query_params.get("as")
+    u = state.roles.resolve(ip, request.headers, dev_role)
+    if u.role == "none":
+        raise HTTPException(403, "Für dieses Konto ist die Mathewelt nicht freigeschaltet.")
+    return u
+
+
+def child_or_parent(u: User = Depends(current_user)) -> User:
+    return u
+
+
+def parent_only(u: User = Depends(current_user)) -> User:
+    if u.role != "parent":
+        raise HTTPException(403, "Dieser Bereich ist nur für Eltern.")
+    return u
+
+
+def mw() -> Mathewelt:
+    return state.mw
+
+
+def _date(s: str) -> date:
+    try:
+        return date.fromisoformat(s)
+    except (TypeError, ValueError):
+        raise MathError("Ungültiges Datum") from None
+
+
+# ====================================================================== allgemein
+
+@app.get("/api/me")
+def me(request: Request):
+    ip = request.client.host if request.client else None
+    dev_role = request.cookies.get("mw_dev_role") or request.query_params.get("as")
+    u = state.roles.resolve(ip, request.headers, dev_role)
+    if u.role == "none":
+        if not u.id:  # nicht über Home Assistant angemeldet
+            raise HTTPException(403, "Für dieses Konto ist die Mathewelt nicht freigeschaltet.")
+        # Nur die eigenen Kontodaten, damit ein Elternteil weiß, was in die App-Konfiguration gehört.
+        return {"role": "none", "configured": state.roles.configured(),
+                "account": {"id": u.id, "name": u.name, "display": u.display}}
+    m = mw()
+    m.remember_user(u.id, u.label, u.role)
+    return {"role": u.role, "name": m.name_for(u.id, u.label), "child_name": m.child_name, "dev": state.roles.dev,
+            "reward": m.settings["reward_name"]}
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True}
+
+
+# ====================================================================== Kind
+
+@app.get("/api/child/home")
+def child_home(u: User = Depends(child_or_parent)):
+    m = mw()
+    return {"today": m.today_state(), "stars": m.stars_summary(), "name": m.name_for(u.id, u.label)}
+
+
+@app.post("/api/child/start")
+def child_start(u: User = Depends(child_or_parent)):
+    return mw().start_today(u.label)
+
+
+@app.get("/api/child/session/{sid}")
+def child_session(sid: int, u: User = Depends(child_or_parent)):
+    return mw().session_view(sid)
+
+
+@app.post("/api/child/extra/{sid}")
+def child_extra(sid: int, u: User = Depends(child_or_parent)):
+    return mw().start_extra(sid)
+
+
+@app.post("/api/child/task/{tid}/answer")
+async def child_answer(tid: int, request: Request, u: User = Depends(child_or_parent)):
+    body = await request.json()
+    return mw().answer(tid, body.get("answer") or {}, body.get("attempt_no"))
+
+
+@app.post("/api/child/task/{tid}/help")
+def child_help(tid: int, u: User = Depends(child_or_parent)):
+    return mw().help(tid)
+
+
+@app.post("/api/child/session/{sid}/retry")
+def child_retry(sid: int, u: User = Depends(child_or_parent)):
+    return mw().retry_session(sid)
+
+
+@app.get("/api/child/stars")
+def child_stars(u: User = Depends(child_or_parent)):
+    return mw().stars_summary()
+
+
+def blitz() -> Blitz:
+    return Blitz(state.mw)
+
+
+@app.post("/api/child/blitz")
+def child_blitz_start(u: User = Depends(child_or_parent)):
+    return blitz().start()
+
+
+@app.get("/api/child/blitz")
+def child_blitz_overview(u: User = Depends(child_or_parent)):
+    return blitz().history(10)
+
+
+@app.get("/api/child/blitz/{rid}")
+def child_blitz_view(rid: int, u: User = Depends(child_or_parent)):
+    return blitz().view(rid)
+
+
+@app.post("/api/child/blitz/item/{iid}/answer")
+async def child_blitz_answer(iid: int, request: Request, u: User = Depends(child_or_parent)):
+    body = await request.json()
+    return blitz().answer(iid, str(body.get("text", ""))[:40])
+
+
+@app.post("/api/child/blitz/{rid}/finish")
+def child_blitz_finish(rid: int, u: User = Depends(child_or_parent)):
+    return blitz().finish(rid)
+
+
+@app.get("/api/parent/blitz")
+def parent_blitz(u: User = Depends(parent_only)):
+    return blitz().history(30)
+
+
+@app.get("/api/child/progress")
+def child_progress(u: User = Depends(child_or_parent)):
+    return mw().progress(8)
+
+
+# ====================================================================== Eltern
+
+@app.get("/api/parent/overview")
+def p_overview(u: User = Depends(parent_only)):
+    m = mw()
+    today = m.clock.today()
+    mon = week_monday(today)
+    return {"today": m.today_state(), "stars": m.stars_summary(),
+            "week": m.day_results(mon, mon + timedelta(days=6)),
+            "stats_week": m.topic_stats(mon, mon + timedelta(days=6)),
+            "stats_4w": m.topic_stats(mon - timedelta(days=21), today),
+            "errors_4w": m.error_stats(mon - timedelta(days=21), today)[:8],
+            "ha_connected": bool(m.ha)}
+
+
+@app.get("/api/parent/days")
+def p_days(start: str, end: str, u: User = Depends(parent_only)):
+    return mw().day_results(_date(start), _date(end))
+
+
+@app.get("/api/parent/session/{sid}")
+def p_session(sid: int, u: User = Depends(parent_only)):
+    return mw().session_view(sid, reveal=True)
+
+
+@app.get("/api/parent/stats")
+def p_stats(start: str, end: str, u: User = Depends(parent_only)):
+    m = mw()
+    return {"topics": m.topic_stats(_date(start), _date(end)), "errors": m.error_stats(_date(start), _date(end))}
+
+
+@app.get("/api/parent/progress")
+def p_progress(weeks: int = 8, u: User = Depends(parent_only)):
+    return mw().progress(max(1, min(26, weeks)))
+
+
+@app.get("/api/parent/config")
+def p_config(u: User = Depends(parent_only)):
+    m = mw()
+    return {"catalog": m.topic_catalog(), "config": m.latest_config(), "versions": m.config_versions(),
+            "generators": m.generators(), "settings": m.settings,
+            "effective": {mode: m.effective_date(mode).isoformat() for mode in ("immediate", "next_day", "next_week")}}
+
+
+@app.post("/api/parent/config")
+async def p_config_save(request: Request, u: User = Depends(parent_only)):
+    body = await request.json()
+    return mw().save_config(body.get("config") or {}, body.get("mode", "next_day"), u.label, body.get("note", ""))
+
+
+@app.post("/api/parent/config/preview")
+async def p_config_preview(request: Request, u: User = Depends(parent_only)):
+    """Zeigt, wie viele Aufgaben pro Thema bei dieser Einstellung entstehen."""
+    body = await request.json()
+    m = mw()
+    cfg = m.validate_config(body.get("config") or {})
+    out = {}
+    for kind in ("daily", "placement"):
+        try:
+            p = m.plan_for(m.clock.today(), kind, cfg) if kind != "daily" else None
+        except MathError as exc:
+            p = {"error": exc.message}
+        if kind == "daily":
+            try:
+                usable = m._usable(cfg)
+                from .planner import allocate
+                weights = {t: cfg["topics"][t].get("weight") or 0 for t in usable}
+                fixed = {t: cfg["topics"][t].get("count") for t in usable if cfg["topics"][t].get("count") is not None}
+                counts, explain = allocate(m.settings["daily_count"], weights, fixed)
+                p = {"topics": {k: v for k, v in counts.items() if v}, "explain": explain}
+                if not usable:
+                    p = {"error": "Es ist kein Thema mit unterstütztem Aufgabentyp aktiv."}
+            except MathError as exc:
+                p = {"error": exc.message}
+        out[kind] = p
+    return out
+
+
+@app.post("/api/parent/topics")
+async def p_topic_create(request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    return mw().create_topic(b.get("name", ""), b.get("description", ""), b.get("grade", 7), u.label)
+
+
+@app.patch("/api/parent/topics/{tid}")
+async def p_topic_update(tid: str, request: Request, u: User = Depends(parent_only)):
+    mw().update_topic(tid, await request.json(), u.label)
+    return {"ok": True}
+
+
+@app.post("/api/parent/topics/{tid}/subtopics")
+async def p_sub_create(tid: str, request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    return mw().create_subtopic(tid, b.get("name", ""), b.get("generator"), b.get("description", ""), u.label)
+
+
+@app.patch("/api/parent/subtopics/{sid}")
+async def p_sub_update(sid: str, request: Request, u: User = Depends(parent_only)):
+    mw().update_subtopic(sid, await request.json(), u.label)
+    return {"ok": True}
+
+
+@app.get("/api/parent/plans")
+def p_plans(start: str, end: str, u: User = Depends(parent_only)):
+    m = mw()
+    s, e = _date(start), _date(end)
+    days = []
+    d = s
+    while d <= e:
+        info = m.day_info(d)
+        days.append({"day": d.isoformat(), "weekday": d.weekday(), **info})
+        d += timedelta(days=1)
+    return {"days": days, "plans": m.day_plans(s, e), "free": m.free_days(s, e)}
+
+
+@app.get("/api/parent/plans/preview")
+def p_plan_preview(start: str, u: User = Depends(parent_only)):
+    m = mw()
+    d = _date(start)
+    return {"days": m.week_preview(week_monday(d)), "needs": m.subtopic_needs(),
+            "auto": m.latest_config().get("auto", True)}
+
+
+@app.put("/api/parent/plans/{day}")
+async def p_plan_set(day: str, request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    mw().set_day_plan(_date(day), b.get("plan"), u.label, b.get("note", ""))
+    return {"ok": True}
+
+
+@app.put("/api/parent/free/{day}")
+async def p_free_set(day: str, request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    mw().set_free_day(_date(day), bool(b.get("free")), b.get("reason", ""), u.label)
+    return {"ok": True}
+
+
+@app.post("/api/parent/placement")
+def p_placement(u: User = Depends(parent_only)):
+    mw().require_placement(u.label)
+    return {"ok": True}
+
+
+@app.post("/api/parent/extra")
+async def p_extra(request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    return mw().release_extra(b.get("count", 5), b.get("weights"), u.label)
+
+
+@app.get("/api/parent/stars")
+def p_stars(u: User = Depends(parent_only)):
+    m = mw()
+    return {"summary": m.stars_summary(), "ledger": m.ledger(),
+            "rewards": [dict(r) for r in m.db.q("SELECT * FROM rewards ORDER BY seq DESC")]}
+
+
+@app.post("/api/parent/stars/correct")
+async def p_stars_correct(request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    return mw().correct_stars(b.get("delta", 0), b.get("reason", ""), u.label)
+
+
+@app.post("/api/parent/rewards/{rid}/approve")
+async def p_reward_approve(rid: int, request: Request, u: User = Depends(parent_only)):
+    b = await request.json()
+    return mw().approve_reward(rid, _date(b.get("day")), u.label)
+
+
+@app.post("/api/parent/rewards/{rid}/redeem")
+def p_reward_redeem(rid: int, u: User = Depends(parent_only)):
+    return mw().redeem_reward(rid, u.label)
+
+
+@app.get("/api/parent/reports")
+def p_reports(u: User = Depends(parent_only)):
+    return mw().weekly_reports()
+
+
+@app.get("/api/parent/reports/{week}")
+def p_report(week: str, u: User = Depends(parent_only)):
+    r = mw().weekly_report(week)
+    if r is None:
+        raise HTTPException(404, "Für diese Woche gibt es noch keinen Bericht.")
+    return r
+
+
+@app.post("/api/parent/reports/{week}/build")
+def p_report_build(week: str, u: User = Depends(parent_only)):
+    return mw().build_weekly_report(week)
+
+
+@app.put("/api/parent/settings")
+async def p_settings(request: Request, u: User = Depends(parent_only)):
+    return mw().update_settings(await request.json(), u.label)
+
+
+@app.get("/api/parent/people")
+def p_people(u: User = Depends(parent_only)):
+    return mw().people()
+
+
+@app.get("/api/parent/audit")
+def p_audit(u: User = Depends(parent_only)):
+    return [dict(r) for r in mw().db.q("SELECT * FROM audit ORDER BY id DESC LIMIT 200")]
+
+
+@app.get("/api/parent/export")
+def p_export(u: User = Depends(parent_only)):
+    m = mw()
+    tmp = Path(tempfile.mkdtemp()) / f"mathewelt-export-{m.clock.today().isoformat()}.sqlite"
+    m.db.backup_to(tmp)
+    m.audit(u.label, "export", {})
+    return FileResponse(tmp, filename=tmp.name, media_type="application/vnd.sqlite3")
+
+
+@app.post("/api/parent/import")
+async def p_import(file: UploadFile = File(...), u: User = Depends(parent_only)):
+    tmpdir = Path(tempfile.mkdtemp())
+    path = tmpdir / "upload.sqlite"
+    with path.open("wb") as f:
+        shutil.copyfileobj(file.file, f)
+    if not validate_backup_file(path):
+        raise HTTPException(400, "Die Datei ist keine gültige Sicherung der Mathewelt.")
+    m = mw()
+    # aktuellen Stand vorher sichern
+    m.db.backup_to(DATA_DIR / "backups" / f"vor-import-{m.clock.iso().replace(':', '-')}.sqlite")
+    target = DATA_DIR / "mathewelt.sqlite"
+    with m.db.lock:
+        m.db.close()
+        for suffix in ("-wal", "-shm"):
+            Path(str(target) + suffix).unlink(missing_ok=True)
+        shutil.copyfile(path, target)
+        state.mw = Mathewelt(Database(target), m.clock, m.ha)
+    state.mw.audit(u.label, "import", {"file": file.filename})
+    state.mw.publish()
+    return {"ok": True}
+
+
+# ====================================================================== Oberfläche
+
+@app.get("/")
+def index():
+    return FileResponse(FRONTEND_DIR / "index.html", headers={"Cache-Control": "no-cache"})
+
+
+if FRONTEND_DIR.exists():
+    app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")

@@ -1,0 +1,11 @@
+# Beispiel-Kachel für ein Dashboard (optional). Braucht nur Bordmittel (Tile-Karte).
+# /XXXXXXXX_mathewelt durch den Pfad der Mathewelt in der Seitenleiste ersetzen.
+type: tile
+entity: sensor.mathewelt_heute
+name: Mathe
+icon: mdi:calculator-variant
+color: deep-purple
+features_position: bottom
+tap_action:
+  action: navigate
+  navigation_path: /XXXXXXXX_mathewelt

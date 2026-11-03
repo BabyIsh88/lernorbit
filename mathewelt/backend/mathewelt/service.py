@@ -1,0 +1,1486 @@
+"""Fachlogik der Mathewelt.
+
+Alle Regeln aus den Projektanweisungen sind hier umgesetzt und durch
+Tests abgesichert (``tests/``). Die API-Schicht (``app.py``) prüft nur
+die Rolle und reicht an diese Klasse weiter.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import random
+import secrets
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+
+from .clock import Clock, iso_week, parse_week, week_monday
+from .db import Database
+from .mathcore import LEVEL_NAMES, REGISTRY, TOPICS, check, generate
+from .planner import allocate
+
+WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+STARS_PER_REWARD = 5
+MAX_ATTEMPTS = 3
+
+def first_name(name: str) -> str:
+    """Erstes Wort des Anzeigenamens, z. B. "Mia Muster" -> "Mia"."""
+    parts = (name or "").strip().split()
+    return parts[0][:40] if parts else ""
+
+
+def genitive(name: str) -> str:
+    """Deutscher Genitiv eines Vornamens: Mia -> Mias, Max -> Max'."""
+    if not name:
+        return ""
+    return name + ("’" if name[-1].lower() in "sßxz" else "s")
+
+
+DEFAULT_SETTINGS = {
+    "daily_count": 15,
+    "friday_count": 20,
+    "placement_count": 12,
+    "daily_success_min": 12,
+    "friday_star_min": 16,
+    "holidays_free": True,
+    "holiday_entities": [],
+    "workday_entity": "",
+    "reward_name": "Belohnungstag",
+    "dedupe_days": 60,
+    "blitz_seconds": 60,
+    "blitz_levels": "klein",
+    "names": {},
+}
+
+ERROR_LABELS = {
+    "wrong": "Rechenfehler",
+    "sign": "Vorzeichen vertauscht",
+    "decimal_shift": "Komma an falscher Stelle",
+    "not_reduced": "nicht vollständig gekürzt",
+    "want_fraction": "falsche Form (Bruch verlangt)",
+    "want_mixed": "falsche Form (gemischte Zahl verlangt)",
+    "want_decimal": "falsche Form (Dezimalzahl verlangt)",
+    "wrong_denominator": "falscher Nenner beim Erweitern",
+    "added_denominators": "Nenner addiert",
+    "subtracted_denominators": "Nenner subtrahiert",
+    "multiplied": "beim Teilen malgenommen",
+    "remainder_wrong": "Rest falsch",
+    "remainder_too_big": "Rest zu groß",
+}
+
+GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
+
+
+APP_VERSION = "0.2.2"
+
+
+class MathError(Exception):
+    """Fachlicher Fehler mit verständlicher Meldung."""
+
+    def __init__(self, message: str, status: int = 400):
+        super().__init__(message)
+        self.message = message
+        self.status = status
+
+
+def grade_for(correct: int, total: int = 20) -> str:
+    scaled = correct if total == 20 else round(correct * 20 / max(total, 1))
+    for threshold, name in GRADES:
+        if scaled >= threshold:
+            return name
+    return "ungenügend"
+
+
+def _j(x) -> str:
+    return json.dumps(x, ensure_ascii=False)
+
+
+class Mathewelt:
+    def __init__(self, db: Database, clock: Clock | None = None, ha=None):
+        self.db = db
+        self.clock = clock or Clock()
+        self.ha = ha
+        self._seed()
+
+    # ================================================================ Grundlagen
+
+    def _seed(self) -> None:
+        with self.db.tx():
+            if self.db.get_meta("salt") is None:
+                self.db.set_meta("salt", secrets.token_hex(8))
+            if self.db.get_meta("settings") is None:
+                self.db.set_meta("settings", DEFAULT_SETTINGS)
+            if self.db.get_meta("placement_required") is None:
+                self.db.set_meta("placement_required", True)
+            now = self.clock.iso()
+            for sort, (tid, (name, desc)) in enumerate(TOPICS.items()):
+                self.db.x("INSERT OR IGNORE INTO topics(id,name,description,grade,builtin,sort,created_at) "
+                          "VALUES(?,?,?,?,1,?,?)", (tid, name, desc, 7, sort, now))
+            for sort, info in enumerate(REGISTRY.values()):
+                self.db.x("INSERT OR IGNORE INTO subtopics(id,topic_id,name,description,generator,builtin,sort,created_at) "
+                          "VALUES(?,?,?,?,?,1,?,?)",
+                          (info.id, info.topic, info.subtopic, info.description, info.id, sort, now))
+            if not self.db.one("SELECT 1 FROM config_versions"):
+                data = {"topics": {}}
+                for tid in TOPICS:
+                    subs = self.db.q("SELECT id FROM subtopics WHERE topic_id=?", (tid,))
+                    data["topics"][tid] = {"status": "active", "weight": 1, "count": None, "difficulty": "auto",
+                                           "subtopics": {s["id"]: {"status": "active", "difficulty": "auto"} for s in subs}}
+                data["friday"] = {"mode": "practiced", "weights": {}}
+                self.db.x("INSERT INTO config_versions(effective_from,created_at,created_by,note,data) VALUES(?,?,?,?,?)",
+                          ("2000-01-01", now, "system", "Startkonfiguration: je ein Drittel", _j(data)))
+            # Neue eingebaute Generatoren nach einem Update: als inaktiv ergänzen, nie automatisch aktivieren
+            latest = self.latest_config()
+            changed = False
+            for s in self.db.q("SELECT id, topic_id FROM subtopics"):
+                t = latest["topics"].setdefault(s["topic_id"], {"status": "inactive", "weight": 1, "count": None,
+                                                                "difficulty": "auto", "subtopics": {}})
+                if s["id"] not in t["subtopics"]:
+                    t["subtopics"][s["id"]] = {"status": "inactive", "difficulty": "auto"}
+                    changed = True
+            if changed:
+                self._insert_config(latest, self.clock.today().isoformat(), "system",
+                                    "Neue Aufgabentypen als inaktiv ergänzt")
+
+    # ------------------------------------------------------------ Namen
+
+    # Namen: Home Assistant meldet den Anzeigenamen des angemeldeten Kontos.
+    # Eltern können in den Einstellungen pro Konto einen eigenen Namen eintragen.
+
+    def remember_user(self, uid: str, ha_name: str, role: str) -> None:
+        if not uid or role not in ("parent", "child"):
+            return
+        seen = self.db.get_meta("seen_users", {})
+        entry = {"ha_name": (ha_name or "")[:60], "role": role, "last_seen": self.clock.today().isoformat()}
+        if seen.get(uid) != entry:
+            seen[uid] = entry
+            self.db.set_meta("seen_users", seen)
+
+    def name_for(self, uid: str, ha_name: str = "") -> str:
+        custom = (self.settings.get("names") or {}).get(uid, "")
+        if custom:
+            return custom
+        if not ha_name:
+            ha_name = self.db.get_meta("seen_users", {}).get(uid, {}).get("ha_name", "")
+        return first_name(ha_name)
+
+    @property
+    def child_name(self) -> str:
+        """Name des Kindes: eigener Eintrag der Eltern, sonst Vorname aus Home Assistant."""
+        seen = self.db.get_meta("seen_users", {})
+        kids = sorted(((v.get("last_seen", ""), uid) for uid, v in seen.items() if v.get("role") == "child"),
+                      reverse=True)
+        return self.name_for(kids[0][1]) if kids else ""
+
+    def people(self) -> list[dict]:
+        seen = self.db.get_meta("seen_users", {})
+        names = self.settings.get("names") or {}
+        out = [{"id": uid, "role": v.get("role"), "ha_name": v.get("ha_name", ""), "name": names.get(uid, ""),
+                "shown": self.name_for(uid)} for uid, v in seen.items()]
+        return sorted(out, key=lambda p: (p["role"] != "child", p["ha_name"].casefold()))
+
+    @property
+    def settings(self) -> dict:
+        s = dict(DEFAULT_SETTINGS)
+        s.update(self.db.get_meta("settings", {}))
+        return s
+
+    def update_settings(self, changes: dict, user: str) -> dict:
+        allowed = {"holidays_free", "holiday_entities", "workday_entity", "blitz_seconds", "blitz_levels", "names",
+                   "reward_name"}
+        bad = set(changes) - allowed
+        if bad:
+            raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
+        if "blitz_seconds" in changes and changes["blitz_seconds"] not in (30, 60, 90, 120):
+            raise MathError("Die Blitzrunde dauert 30, 60, 90 oder 120 Sekunden.")
+        if "blitz_levels" in changes and changes["blitz_levels"] not in ("klein", "gross"):
+            raise MathError("Blitzrunde: kleines oder großes Einmaleins wählen.")
+        if "reward_name" in changes:
+            rn = str(changes["reward_name"] or "").strip()[:40]
+            changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
+        if "names" in changes:
+            changes = {**changes, "names": self._clean_names(changes["names"])}
+        s = self.settings
+        s.update(changes)
+        self.db.set_meta("settings", s)
+        self.audit(user, "settings", changes)
+        return s
+
+    def _clean_names(self, names) -> dict:
+        if not isinstance(names, dict):
+            raise MathError("Namen bitte als Zuordnung Konto → Name angeben.")
+        seen = self.db.get_meta("seen_users", {})
+        out = {}
+        for uid, name in names.items():
+            if uid not in seen:
+                raise MathError("Unbekanntes Konto. Es muss die Mathewelt einmal geöffnet haben.")
+            name = " ".join(str(name or "").split())
+            if len(name) > 30:
+                raise MathError("Ein Name darf höchstens 30 Zeichen haben.")
+            if any(c in name for c in "<>{}\\"):
+                raise MathError("Der Name enthält ungültige Zeichen.")
+            if name:
+                out[uid] = name
+        return out
+
+    def audit(self, user: str, action: str, details) -> None:
+        self.db.x("INSERT INTO audit(at,user,action,details) VALUES(?,?,?,?)",
+                  (self.clock.iso(), user, action, _j(details)))
+
+    def _rng(self, *parts) -> random.Random:
+        salt = self.db.get_meta("salt")
+        h = hashlib.sha256((salt + ":" + ":".join(map(str, parts))).encode()).hexdigest()
+        return random.Random(int(h[:16], 16))
+
+    # ================================================================ Konfiguration
+
+    def _insert_config(self, data: dict, effective_from: str, user: str, note: str) -> None:
+        self.db.x("INSERT INTO config_versions(effective_from,created_at,created_by,note,data) VALUES(?,?,?,?,?)",
+                  (effective_from, self.clock.iso(), user, note, _j(data)))
+
+    def latest_config(self) -> dict:
+        row = self.db.one("SELECT data FROM config_versions ORDER BY effective_from DESC, id DESC LIMIT 1")
+        return json.loads(row["data"])
+
+    def config_for(self, day: date) -> dict:
+        row = self.db.one("SELECT data FROM config_versions WHERE effective_from<=? "
+                          "ORDER BY effective_from DESC, id DESC LIMIT 1", (day.isoformat(),))
+        return json.loads(row["data"])
+
+    def next_learning_day(self, after: date) -> date:
+        d = after + timedelta(days=1)
+        for _ in range(60):
+            if self.day_info(d)["kind"]:
+                return d
+            d += timedelta(days=1)
+        return after + timedelta(days=1)
+
+    def effective_date(self, mode: str) -> date:
+        today = self.clock.today()
+        if mode == "immediate":
+            return today
+        if mode == "next_day":
+            return self.next_learning_day(today)
+        if mode == "next_week":
+            return week_monday(today) + timedelta(days=7)
+        raise MathError("Unbekannter Übernahmezeitpunkt")
+
+    def validate_config(self, data: dict) -> dict:
+        data = copy.deepcopy(data)
+        topics = {r["id"]: r for r in self.db.q("SELECT * FROM topics")}
+        subs = {r["id"]: r for r in self.db.q("SELECT * FROM subtopics")}
+        out = {"topics": {}, "friday": {"mode": "practiced", "weights": {}}}
+        for tid, t in data.get("topics", {}).items():
+            if tid not in topics:
+                raise MathError(f"Unbekanntes Thema: {tid}")
+            status = t.get("status", "inactive")
+            if status not in ("active", "inactive"):
+                raise MathError("Status muss aktiv oder inaktiv sein")
+            diff = str(t.get("difficulty", "auto"))
+            if diff not in ("auto", "1", "2", "3"):
+                raise MathError("Schwierigkeit muss automatisch, leicht, mittel oder schwer sein")
+            weight = float(t.get("weight") or 0)
+            if weight < 0:
+                raise MathError("Gewichte dürfen nicht negativ sein")
+            count = t.get("count")
+            count = None if count in (None, "") else int(count)
+            if count is not None and not 0 <= count <= 20:
+                raise MathError("Feste Aufgabenzahl muss zwischen 0 und 20 liegen")
+            st = {}
+            for sid, s in t.get("subtopics", {}).items():
+                if sid not in subs or subs[sid]["topic_id"] != tid:
+                    raise MathError(f"Unbekanntes Unterthema: {sid}")
+                sst = s.get("status", "inactive")
+                if sst not in ("active", "inactive"):
+                    raise MathError("Status muss aktiv oder inaktiv sein")
+                sd = str(s.get("difficulty", "auto"))
+                if sd not in ("auto", "1", "2", "3"):
+                    raise MathError("Ungültige Schwierigkeit")
+                try:
+                    sw = float(s.get("weight", 1))
+                except (TypeError, ValueError):
+                    raise MathError("Gewicht eines Unterthemas muss eine Zahl sein") from None
+                if not 0 < sw <= 10:
+                    raise MathError("Gewicht eines Unterthemas muss zwischen 0,5 und 10 liegen")
+                st[sid] = {"status": sst, "difficulty": sd, "weight": sw}
+            out["topics"][tid] = {"status": status, "weight": weight, "count": count, "difficulty": diff,
+                                  "subtopics": st}
+        fr = data.get("friday", {})
+        mode = fr.get("mode", "practiced")
+        if mode not in ("practiced", "custom"):
+            raise MathError("Freitagsmodus muss 'geübte Themen' oder 'eigene Gewichtung' sein")
+        out["friday"] = {"mode": mode, "weights": {k: float(v) for k, v in fr.get("weights", {}).items()
+                                                   if k in topics}}
+        out["auto"] = bool(data.get("auto", True))
+        return out
+
+    def save_config(self, data: dict, mode: str, user: str, note: str = "") -> dict:
+        data = self.validate_config(data)
+        eff = self.effective_date(mode)
+        with self.db.tx():
+            # Neuere Planungen werden ersetzt: die neue Konfiguration baut auf dem neuesten Stand auf.
+            self.db.x("DELETE FROM config_versions WHERE effective_from>?", (eff.isoformat(),))
+            self._insert_config(data, eff.isoformat(), user, note)
+            self.audit(user, "config", {"mode": mode, "effective_from": eff.isoformat(), "note": note})
+            regenerated = 0
+            if mode == "immediate":
+                regenerated = self._regenerate_unstarted_today()
+        return {"effective_from": eff.isoformat(), "regenerated": regenerated}
+
+    def config_versions(self) -> list[dict]:
+        rows = self.db.q("SELECT id,effective_from,created_at,created_by,note FROM config_versions "
+                         "ORDER BY effective_from DESC, id DESC LIMIT 30")
+        return [dict(r) for r in rows]
+
+    # ---------------------------------------------------------------- Themen
+
+    def topic_catalog(self) -> list[dict]:
+        cfg = self.latest_config()
+        out = []
+        for t in self.db.q("SELECT * FROM topics ORDER BY archived, sort, name"):
+            tc = cfg["topics"].get(t["id"], {"status": "inactive", "weight": 0, "count": None,
+                                             "difficulty": "auto", "subtopics": {}})
+            subs = []
+            for s in self.db.q("SELECT * FROM subtopics WHERE topic_id=? ORDER BY archived, sort, name", (t["id"],)):
+                info = REGISTRY.get(s["generator"]) if s["generator"] else None
+                sc = tc["subtopics"].get(s["id"], {"status": "inactive", "difficulty": "auto"})
+                subs.append({"weight": sc.get("weight", 1),
+                    "id": s["id"], "name": s["name"], "description": s["description"], "generator": s["generator"],
+                    "supported": bool(info and info.supported), "archived": bool(s["archived"]),
+                    "builtin": bool(s["builtin"]), "status": sc["status"], "difficulty": sc["difficulty"],
+                    "level": self.skill_level(s["id"]),
+                })
+            out.append({
+                "id": t["id"], "name": t["name"], "description": t["description"], "grade": t["grade"],
+                "builtin": bool(t["builtin"]), "archived": bool(t["archived"]),
+                "status": tc["status"], "weight": tc["weight"], "count": tc["count"], "difficulty": tc["difficulty"],
+                "supported": any(s["supported"] and not s["archived"] for s in subs),
+                "subtopics": subs,
+            })
+        return out
+
+    def generators(self) -> list[dict]:
+        return [{"id": g.id, "topic": g.topic, "title": g.title, "description": g.description,
+                 "supported": g.supported} for g in REGISTRY.values()]
+
+    def _slug(self, name: str, table: str) -> str:
+        base = "".join(ch.lower() if ch.isalnum() else "_" for ch in name).strip("_")[:24] or "thema"
+        base = "eigen_" + base
+        slug, n = base, 2
+        while self.db.one(f"SELECT 1 FROM {table} WHERE id=?", (slug,)):  # noqa: S608 - Tabellenname fest
+            slug, n = f"{base}_{n}", n + 1
+        return slug
+
+    def create_topic(self, name: str, description: str, grade: int, user: str) -> dict:
+        name = (name or "").strip()
+        if not name:
+            raise MathError("Bitte gib einen Namen an.")
+        tid = self._slug(name, "topics")
+        with self.db.tx():
+            self.db.x("INSERT INTO topics(id,name,description,grade,builtin,sort,created_at) VALUES(?,?,?,?,0,500,?)",
+                      (tid, name, description or "", int(grade or 7), self.clock.iso()))
+            cfg = self.latest_config()
+            cfg["topics"][tid] = {"status": "inactive", "weight": 1, "count": None, "difficulty": "auto",
+                                  "subtopics": {}}
+            self._replace_latest(cfg, user, f"Neues Thema {name}")
+            self.audit(user, "topic_create", {"id": tid, "name": name})
+        return {"id": tid}
+
+    def update_topic(self, tid: str, changes: dict, user: str) -> None:
+        row = self.db.one("SELECT * FROM topics WHERE id=?", (tid,))
+        if not row:
+            raise MathError("Thema nicht gefunden", 404)
+        fields = {k: changes[k] for k in ("name", "description", "grade", "archived") if k in changes}
+        if "archived" in fields:
+            fields["archived"] = 1 if fields["archived"] else 0
+        with self.db.tx():
+            for k, v in fields.items():
+                self.db.x(f"UPDATE topics SET {k}=? WHERE id=?", (v, tid))  # noqa: S608 - Spalten fest
+            if fields.get("archived"):
+                cfg = self.latest_config()
+                if tid in cfg["topics"]:
+                    cfg["topics"][tid]["status"] = "inactive"
+                    self._replace_latest(cfg, user, "Thema archiviert")
+            self.audit(user, "topic_update", {"id": tid, **fields})
+
+    def create_subtopic(self, tid: str, name: str, generator: str | None, description: str, user: str) -> dict:
+        if not self.db.one("SELECT 1 FROM topics WHERE id=?", (tid,)):
+            raise MathError("Thema nicht gefunden", 404)
+        if generator and generator not in REGISTRY:
+            raise MathError("Unbekannter Aufgabentyp")
+        name = (name or "").strip()
+        if not name:
+            raise MathError("Bitte gib einen Namen an.")
+        sid = self._slug(name, "subtopics")
+        with self.db.tx():
+            self.db.x("INSERT INTO subtopics(id,topic_id,name,description,generator,builtin,sort,created_at) "
+                      "VALUES(?,?,?,?,?,0,500,?)", (sid, tid, name, description or "", generator or None,
+                                                     self.clock.iso()))
+            cfg = self.latest_config()
+            cfg["topics"].setdefault(tid, {"status": "inactive", "weight": 1, "count": None, "difficulty": "auto",
+                                           "subtopics": {}})
+            cfg["topics"][tid]["subtopics"][sid] = {"status": "inactive", "difficulty": "auto"}
+            self._replace_latest(cfg, user, f"Neues Unterthema {name}")
+            self.audit(user, "subtopic_create", {"id": sid, "topic": tid, "generator": generator})
+        return {"id": sid}
+
+    def update_subtopic(self, sid: str, changes: dict, user: str) -> None:
+        row = self.db.one("SELECT * FROM subtopics WHERE id=?", (sid,))
+        if not row:
+            raise MathError("Unterthema nicht gefunden", 404)
+        fields = {k: changes[k] for k in ("name", "description", "archived", "generator") if k in changes}
+        if "generator" in fields:
+            if row["builtin"]:
+                raise MathError("Bei eingebauten Unterthemen ist der Aufgabentyp fest.")
+            if fields["generator"] and fields["generator"] not in REGISTRY:
+                raise MathError("Unbekannter Aufgabentyp")
+        if "archived" in fields:
+            fields["archived"] = 1 if fields["archived"] else 0
+        with self.db.tx():
+            for k, v in fields.items():
+                self.db.x(f"UPDATE subtopics SET {k}=? WHERE id=?", (v, sid))  # noqa: S608
+            if fields.get("archived"):
+                cfg = self.latest_config()
+                t = cfg["topics"].get(row["topic_id"])
+                if t and sid in t["subtopics"]:
+                    t["subtopics"][sid]["status"] = "inactive"
+                    self._replace_latest(cfg, user, "Unterthema archiviert")
+            self.audit(user, "subtopic_update", {"id": sid, **fields})
+
+    def _replace_latest(self, cfg: dict, user: str, note: str) -> None:
+        """Stammdatenänderung in die neueste Version übernehmen (gilt ab heute)."""
+        today = self.clock.today().isoformat()
+        latest = self.db.one("SELECT id, effective_from FROM config_versions ORDER BY effective_from DESC, id DESC LIMIT 1")
+        if latest["effective_from"] > today:
+            self.db.x("UPDATE config_versions SET data=? WHERE id=?", (_j(cfg), latest["id"]))
+        else:
+            self._insert_config(cfg, today, user, note)
+
+    # ---------------------------------------------------------------- Tages- und Wochenpläne
+
+    def set_day_plan(self, day: date, plan: dict | None, user: str, note: str = "") -> None:
+        if plan is None:
+            self.db.x("DELETE FROM day_plans WHERE day=?", (day.isoformat(),))
+            self.audit(user, "day_plan_delete", {"day": day.isoformat()})
+            return
+        weights = {k: float(v) for k, v in (plan.get("weights") or {}).items() if float(v) > 0}
+        counts = {k: int(v) for k, v in (plan.get("counts") or {}).items() if v not in (None, "") and int(v) > 0}
+        known = {r["id"] for r in self.db.q("SELECT id FROM topics")}
+        if not (set(weights) | set(counts)) <= known:
+            raise MathError("Unbekanntes Thema im Plan")
+        if not weights and not counts:
+            raise MathError("Der Plan braucht mindestens ein Thema.")
+        self.db.x("INSERT INTO day_plans(day,data,note,updated_at,updated_by) VALUES(?,?,?,?,?) "
+                  "ON CONFLICT(day) DO UPDATE SET data=excluded.data, note=excluded.note, "
+                  "updated_at=excluded.updated_at, updated_by=excluded.updated_by",
+                  (day.isoformat(), _j({"weights": weights, "counts": counts}), note, self.clock.iso(), user))
+        self.audit(user, "day_plan", {"day": day.isoformat(), "weights": weights, "counts": counts})
+
+    def day_plans(self, start: date, end: date) -> dict:
+        rows = self.db.q("SELECT * FROM day_plans WHERE day BETWEEN ? AND ?", (start.isoformat(), end.isoformat()))
+        return {r["day"]: {**json.loads(r["data"]), "note": r["note"]} for r in rows}
+
+    def set_free_day(self, day: date, free: bool, reason: str, user: str, source: str = "manual") -> None:
+        if free:
+            self.db.x("INSERT INTO free_days(day,reason,source) VALUES(?,?,?) ON CONFLICT(day) DO UPDATE SET "
+                      "reason=excluded.reason, source=excluded.source", (day.isoformat(), reason, source))
+        else:
+            self.db.x("DELETE FROM free_days WHERE day=? AND source=?", (day.isoformat(), source))
+        if user != "system":
+            self.audit(user, "free_day", {"day": day.isoformat(), "free": free, "reason": reason})
+
+    def free_days(self, start: date, end: date) -> list[dict]:
+        return [dict(r) for r in self.db.q("SELECT * FROM free_days WHERE day BETWEEN ? AND ? ORDER BY day",
+                                           (start.isoformat(), end.isoformat()))]
+
+    def day_info(self, day: date) -> dict:
+        wd = day.weekday()
+        if wd >= 5:
+            return {"kind": None, "reason": "weekend", "label": "Wochenende"}
+        fd = self.db.one("SELECT * FROM free_days WHERE day=?", (day.isoformat(),))
+        if fd and (fd["source"] == "manual" or self.settings["holidays_free"]):
+            return {"kind": None, "reason": "free", "label": fd["reason"] or "lernfreier Tag"}
+        return {"kind": "friday" if wd == 4 else "daily", "reason": "", "label": WEEKDAYS[wd]}
+
+    # ================================================================ Lernstand
+
+    def skill_level(self, sid: str) -> int:
+        row = self.db.one("SELECT level FROM skills WHERE subtopic_id=?", (sid,))
+        return row["level"] if row else 2
+
+    def _set_skill(self, sid: str, level: int, source: str) -> None:
+        self.db.x("INSERT INTO skills(subtopic_id,level,since,source) VALUES(?,?,?,?) "
+                  "ON CONFLICT(subtopic_id) DO UPDATE SET level=excluded.level, since=excluded.since, "
+                  "source=excluded.source", (sid, max(1, min(3, level)), self.clock.iso(), source))
+
+    def _level_for(self, cfg: dict, tid: str, sid: str) -> int:
+        t = cfg["topics"].get(tid, {})
+        sd = t.get("subtopics", {}).get(sid, {}).get("difficulty", "auto")
+        if sd != "auto":
+            return int(sd)
+        td = t.get("difficulty", "auto")
+        if td != "auto":
+            return int(td)
+        return self.skill_level(sid)
+
+    def _recent_accuracy(self, sid: str, limit: int = 20) -> tuple[int, float]:
+        rows = self.db.q("SELECT t.first_correct FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                         "WHERE t.subtopic_id=? AND t.first_correct IS NOT NULL AND t.retry_of IS NULL "
+                         "ORDER BY t.id DESC LIMIT ?", (sid, limit))
+        if not rows:
+            return 0, 1.0
+        return len(rows), sum(r["first_correct"] for r in rows) / len(rows)
+
+    def need(self, sid: str, day: date | None = None) -> tuple[float, str]:
+        """Wie dringend sollte ein Unterthema geübt werden? (Faktor, Begründung)
+
+        Grundlage: Erstversuche der letzten Aufgaben (Einstufung eingeschlossen), aktuelle Stufe
+        und wie lange das Unterthema nicht dran war.
+        """
+        day = day or self.clock.today()
+        n, acc = self._recent_accuracy(sid, 15)
+        level = self.skill_level(sid)
+        last = self.db.one("SELECT MAX(s.day) d FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                           "WHERE t.subtopic_id=? AND t.attempts>0", (sid,))["d"]
+        pct = round(acc * 100)
+        if n == 0:
+            factor, why = 1.5, "noch keine Ergebnisse"
+        elif n >= 3 and acc < 0.6:
+            factor, why = 2.5, f"unsicher ({pct} % richtig)"
+        elif acc < 0.8:
+            factor, why = 1.6, f"noch üben ({pct} % richtig)"
+        elif n >= 5 and acc >= 0.9 and level == 3:
+            factor, why = 0.5, f"sitzt sicher ({pct} % auf Stufe schwer)"
+        else:
+            factor, why = 1.0, f"läuft gut ({pct} % richtig)"
+        if last and n and (day - date.fromisoformat(last)).days >= 7:
+            factor = min(3.0, factor * 1.5)
+            why += f", seit {(day - date.fromisoformat(last)).days} Tagen nicht dran"
+        return factor, why
+
+    def _adapt(self, session_id: int) -> list[dict]:
+        """Passt die Stufe pro Unterthema an (nur im Automatikmodus wirksam)."""
+        changes = []
+        subs = {r["subtopic_id"] for r in self.db.q("SELECT subtopic_id FROM tasks WHERE session_id=?", (session_id,))}
+        for sid in subs:
+            row = self.db.one("SELECT level, since FROM skills WHERE subtopic_id=?", (sid,))
+            level = row["level"] if row else 2
+            since = row["since"] if row else "0000"
+            res = self.db.q("SELECT t.first_correct FROM tasks t JOIN attempts a ON a.task_id=t.id AND a.n=1 "
+                            "WHERE t.subtopic_id=? AND t.level=? AND t.first_correct IS NOT NULL "
+                            "AND t.retry_of IS NULL AND a.created_at>? ORDER BY t.id DESC LIMIT 12",
+                            (sid, level, since))
+            n = len(res)
+            if not n:
+                continue
+            acc = sum(r["first_correct"] for r in res) / n
+            new = level
+            if n >= 5 and acc >= 0.85 and level < 3:
+                new = level + 1
+            elif n >= 4 and acc <= 0.4 and level > 1:
+                new = level - 1
+            if new != level:
+                self._set_skill(sid, new, "adaptiv")
+                changes.append({"subtopic": sid, "from": level, "to": new})
+        return changes
+
+    # ================================================================ Zusammenstellung
+
+    def _usable(self, cfg: dict) -> dict[str, list[str]]:
+        """Aktive Themen mit ihren aktiven, unterstützten Unterthemen."""
+        topics = {r["id"]: r for r in self.db.q("SELECT * FROM topics")}
+        subs = {r["id"]: r for r in self.db.q("SELECT * FROM subtopics")}
+        out = {}
+        for tid, t in cfg["topics"].items():
+            if t.get("status") != "active" or tid not in topics or topics[tid]["archived"]:
+                continue
+            ok = []
+            for sid, s in t.get("subtopics", {}).items():
+                row = subs.get(sid)
+                if (s.get("status") == "active" and row and not row["archived"] and row["generator"]
+                        and row["generator"] in REGISTRY and REGISTRY[row["generator"]].supported):
+                    ok.append(sid)
+            if ok:
+                out[tid] = sorted(ok)
+        return out
+
+    def plan_for(self, day: date, kind: str, cfg: dict | None = None) -> dict:
+        """Welche Themen mit wie vielen Aufgaben? (ohne Aufgaben zu erzeugen)"""
+        cfg = cfg or self.config_for(day)
+        s = self.settings
+        usable = self._usable(cfg)
+        if not usable:
+            raise MathError("Es ist kein Thema mit unterstütztem Aufgabentyp aktiv.", 409)
+        explain = []
+        total = {"daily": s["daily_count"], "friday": s["friday_count"], "placement": s["placement_count"]}.get(kind, 0)
+        auto = kind in ("daily", "extra") and cfg.get("auto", True)
+        needs: dict[str, dict[str, tuple[float, str]]] = {}
+        sub_weights: dict[str, dict[str, float]] = {
+            tid: {sid: float(cfg["topics"][tid]["subtopics"][sid].get("weight", 1) or 1) for sid in sids}
+            for tid, sids in usable.items()}
+
+        if kind == "friday":
+            mon = week_monday(day)
+            practiced = self.db.q(
+                "SELECT t.topic_id, t.subtopic_id, COUNT(*) n FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                "WHERE s.kind IN ('daily','extra') AND s.day>=? AND s.day<? AND t.attempts>0 "
+                "GROUP BY t.topic_id, t.subtopic_id", (mon.isoformat(), day.isoformat()))
+            fr = cfg.get("friday", {"mode": "practiced"})
+            if fr.get("mode") == "custom" and any(v > 0 for v in fr.get("weights", {}).values()):
+                weights = {k: v for k, v in fr["weights"].items() if k in usable and v > 0}
+                explain.append("Freitagskontrolle mit deiner eigenen Gewichtung.")
+            else:
+                weights = defaultdict(float)
+                psubs: dict[str, dict[str, float]] = defaultdict(dict)
+                for r in practiced:
+                    if r["topic_id"] in usable and r["subtopic_id"] in usable[r["topic_id"]]:
+                        weights[r["topic_id"]] += r["n"]
+                        psubs[r["topic_id"]][r["subtopic_id"]] = float(r["n"])
+                weights = dict(weights)
+                if weights:
+                    sub_weights.update(psubs)
+                    explain.append("Freitagskontrolle aus den in dieser Woche geübten Themen, "
+                                   "gewichtet nach Anzahl der geübten Aufgaben.")
+            if not weights:
+                weights = {tid: cfg["topics"][tid].get("weight", 1) or 1 for tid in usable}
+                explain.append("Diese Woche wurde noch nichts geübt, daher gilt die normale Gewichtung.")
+            counts, ex = allocate(total, weights)
+            explain += ex
+        elif kind == "placement":
+            counts, ex = allocate(total, {tid: 1 for tid in usable})
+            explain.append("Einstufungstest: gleichmäßig über alle aktiven Themen.")
+            explain += ex
+        else:
+            plan = self.day_plans(day, day).get(day.isoformat())
+            if plan:
+                weights = {k: v for k, v in plan.get("weights", {}).items() if k in usable}
+                fixed = {k: v for k, v in plan.get("counts", {}).items() if k in usable}
+                explain.append(f"Tagesplan für {WEEKDAYS[day.weekday()]} {day.strftime('%d.%m.')}.")
+                if not weights and not fixed:
+                    explain.append("Die Themen aus dem Tagesplan sind nicht aktiv, daher gilt die normale Verteilung.")
+                    plan = None
+            if not plan:
+                weights = {tid: cfg["topics"][tid].get("weight") or 0 for tid in usable}
+                fixed = {tid: cfg["topics"][tid].get("count") for tid in usable
+                         if cfg["topics"][tid].get("count") is not None}
+                if not any(float(v) > 0 for k, v in weights.items() if k not in fixed) and not fixed:
+                    weights = {tid: 1 for tid in usable}
+                if auto:
+                    # Automatik: Themen mit mehr Übungsbedarf bekommen mehr Aufgaben
+                    for tid in usable:
+                        needs[tid] = {sid: self.need(sid, day) for sid in usable[tid]}
+                        mean = sum(f for f, _ in needs[tid].values()) / len(needs[tid])
+                        weights[tid] = float(weights[tid]) * mean
+                    explain.append(f"Automatischer Plan nach {genitive(self.child_name) or 'den'} Ergebnissen: unsichere Unterthemen öfter, "
+                                   "sichere seltener, lange nicht geübte kommen wieder.")
+            counts, ex = allocate(total, weights, fixed)
+            explain += ex
+
+        # Innerhalb eines Themas: schwache Unterthemen doppelt gewichten
+        detail = {}
+        for tid, n in counts.items():
+            if not n:
+                continue
+            sw = dict(sub_weights.get(tid) or {sid: 1.0 for sid in usable[tid]})
+            if kind in ("daily", "extra"):
+                if auto:
+                    tn = needs.get(tid) or {sid: self.need(sid, day) for sid in sw}
+                    for sid in sw:
+                        sw[sid] *= tn[sid][0]
+                    focus = sorted((v[0], sid, v[1]) for sid, v in tn.items() if v[0] >= 1.6)[::-1][:2]
+                    calm = [sid for sid, v in tn.items() if v[0] < 1]
+                    names = self._sub_names()
+                    if focus:
+                        explain.append(f"{self._topic_name(tid)}: mehr " + ", ".join(
+                            f"{names.get(sid, sid)} – {why}" for _, sid, why in focus))
+                    if calm:
+                        explain.append(f"{self._topic_name(tid)}: seltener " + ", ".join(names.get(x, x) for x in calm)
+                                       + " (sitzt sicher, kommt zum Wiederholen trotzdem dran)")
+                else:
+                    for sid in sw:
+                        cnt, acc = self._recent_accuracy(sid)
+                        if cnt >= 3 and acc < 0.6:
+                            sw[sid] *= 2
+            if kind == "placement":
+                sw = {sid: 1.0 for sid in usable[tid]}
+            # Bei weniger Aufgaben als Unterthemen: gewichtete Zufallsauswahl ohne Zurücklegen
+            # (höheres Gewicht = öfter dabei, aber nicht jedes Mal dieselben)
+            if n < len(sw) and kind != "friday":
+                rng = self._rng("pick", day, kind, tid)
+                ranked = sorted(sw, key=lambda k: -(rng.random() ** (1.0 / sw[k])))
+                detail[tid] = {k: (1 if k in ranked[:n] else 0) for k in sw}
+            else:
+                detail[tid] = {k: v for k, v in allocate(n, sw)[0].items()}
+        tnames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
+        pretty = []
+        for line in explain:
+            for tid, name in tnames.items():
+                line = line.replace(f"{tid}:", f"{name}:").replace(f"{tid} ", f"{name} ")
+            pretty.append(line)
+        return {"total": total, "topics": {k: v for k, v in counts.items() if v}, "subtopics": detail,
+                "explain": pretty}
+
+    def _sub_names(self) -> dict[str, str]:
+        return {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
+
+    def _topic_name(self, tid: str) -> str:
+        r = self.db.one("SELECT name FROM topics WHERE id=?", (tid,))
+        return r["name"] if r else tid
+
+    def week_preview(self, monday: date) -> list[dict]:
+        """Vorschau Mo–Fr: welche Themen kämen nach heutigem Stand dran, und warum."""
+        out = []
+        cfg_cache = {}
+        for i in range(5):
+            d = monday + timedelta(days=i)
+            info = self.day_info(d)
+            entry = {"day": d.isoformat(), "kind": info["kind"], "free_label": info.get("free_label")}
+            if info["kind"] in ("daily", "friday"):
+                cfg = cfg_cache.setdefault(d, self.config_for(d))
+                try:
+                    p = self.plan_for(d, info["kind"], cfg)
+                    entry.update({"topics": p["topics"], "subtopics": {k: {s: n for s, n in v.items() if n}
+                                                                         for k, v in p["subtopics"].items()},
+                                  "explain": p["explain"]})
+                except MathError as exc:
+                    entry["error"] = exc.message
+            out.append(entry)
+        return out
+
+    def subtopic_needs(self) -> list[dict]:
+        out = []
+        cfg = self.latest_config()
+        usable = self._usable(cfg)
+        names = self._sub_names()
+        for tid, sids in usable.items():
+            for sid in sids:
+                f, why = self.need(sid)
+                out.append({"topic_id": tid, "topic": self._topic_name(tid), "subtopic_id": sid,
+                            "subtopic": names.get(sid, sid), "factor": f, "why": why,
+                            "level": self.skill_level(sid)})
+        return sorted(out, key=lambda x: -x["factor"])
+
+    def _recent_signatures(self, day: date) -> set[str]:
+        start = (day - timedelta(days=self.settings["dedupe_days"])).isoformat()
+        return {r["signature"] for r in self.db.q(
+            "SELECT t.signature FROM tasks t JOIN sessions s ON s.id=t.session_id WHERE s.day>=?", (start,))}
+
+    def _make_tasks(self, session_id: int, day: date, kind: str, plan: dict, cfg: dict, seq: int) -> None:
+        rng = self._rng("tasks", day, kind, seq, session_id)
+        used = self._recent_signatures(day)
+        gens = {r["id"]: r["generator"] for r in self.db.q("SELECT id, generator FROM subtopics")}
+        items = []
+        for tid, subs in plan["subtopics"].items():
+            for sid, n in subs.items():
+                for _ in range(n):
+                    items.append((tid, sid))
+        rng.shuffle(items)
+        for pos, (tid, sid) in enumerate(items):
+            level = 2 if kind == "placement" else self._level_for(cfg, tid, sid)
+            task = self._fresh_task(gens[sid], rng, level, used)
+            used.add(task.signature)
+            self.db.x("INSERT INTO tasks(session_id,pos,topic_id,subtopic_id,generator,level,data,signature) "
+                      "VALUES(?,?,?,?,?,?,?,?)",
+                      (session_id, pos, tid, sid, gens[sid], level, _j(task.as_dict()), task.signature))
+
+    @staticmethod
+    def _fresh_task(gid: str, rng: random.Random, level: int, used: set[str]):
+        task = None
+        for _ in range(30):
+            task = generate(gid, rng, level)
+            if task.signature not in used:
+                return task
+        return task  # sehr kleine Aufgabenräume: Wiederholung nach 30 Versuchen zulassen
+
+    def _regenerate_unstarted_today(self) -> int:
+        """Bei Übernahme 'sofort': unbearbeitete Aufgaben im heutigen Tagestraining neu zusammenstellen.
+
+        Begonnene Aufgaben, Freitagskontrollen und Einstufungstests bleiben unberührt.
+        """
+        today = self.clock.today()
+        sess = self.db.one("SELECT * FROM sessions WHERE day=? AND kind='daily' AND status='open' AND seq=0",
+                           (today.isoformat(),))
+        if not sess:
+            return 0
+        open_tasks = self.db.q("SELECT * FROM tasks WHERE session_id=? AND attempts=0 AND hint_level=0 "
+                               "AND retry_of IS NULL ORDER BY pos", (sess["id"],))
+        if not open_tasks:
+            return 0
+        cfg = self.config_for(today)
+        try:
+            plan = self.plan_for(today, "daily", cfg)
+        except MathError:
+            return 0
+        done = Counter(r["subtopic_id"] for r in self.db.q(
+            "SELECT subtopic_id FROM tasks WHERE session_id=? AND (attempts>0 OR hint_level>0) AND retry_of IS NULL",
+            (sess["id"],)))
+        want = []
+        for tid, subs in plan["subtopics"].items():
+            for sid, n in subs.items():
+                k = max(0, n - done.get(sid, 0))
+                done[sid] = max(0, done.get(sid, 0) - n)
+                want += [(tid, sid)] * k
+        rng = self._rng("regen", today, sess["id"], self.clock.iso())
+        rng.shuffle(want)
+        want = (want + [(r["topic_id"], r["subtopic_id"]) for r in open_tasks])[:len(open_tasks)]
+        used = self._recent_signatures(today)
+        gens = {r["id"]: r["generator"] for r in self.db.q("SELECT id, generator FROM subtopics")}
+        for row, (tid, sid) in zip(open_tasks, want):
+            level = self._level_for(cfg, tid, sid)
+            task = self._fresh_task(gens[sid], rng, level, used)
+            used.add(task.signature)
+            self.db.x("UPDATE tasks SET topic_id=?, subtopic_id=?, generator=?, level=?, data=?, signature=? "
+                      "WHERE id=?", (tid, sid, gens[sid], level, _j(task.as_dict()), task.signature, row["id"]))
+        cfgsnap = json.loads(sess["config"])
+        cfgsnap["regenerated_at"] = self.clock.iso()
+        cfgsnap["plan"] = plan
+        self.db.x("UPDATE sessions SET config=? WHERE id=?", (_j(cfgsnap), sess["id"]))
+        return len(open_tasks)
+
+    # ================================================================ Serien
+
+    def expire_old_sessions(self) -> int:
+        today = self.clock.today().isoformat()
+        cur = self.db.x("UPDATE sessions SET status='expired' WHERE status='open' AND day<? AND kind!='placement'",
+                        (today,))
+        return cur.rowcount
+
+    def today_state(self) -> dict:
+        """Was steht heute an? Erzeugt nichts."""
+        self.expire_old_sessions()
+        today = self.clock.today()
+        info = self.day_info(today)
+        placement = self.db.get_meta("placement_required", False)
+        sessions = [self._session_summary(r) for r in self.db.q(
+            "SELECT * FROM sessions WHERE day=? ORDER BY id", (today.isoformat(),))]
+        open_placement = self.db.one("SELECT * FROM sessions WHERE kind='placement' AND status='open' ORDER BY id DESC")
+        extras = [self._session_summary(r) for r in self.db.q(
+            "SELECT * FROM sessions WHERE kind='extra' AND status='open' ORDER BY id")]
+        return {
+            "date": today.isoformat(), "weekday": WEEKDAYS[today.weekday()], "kind": info["kind"],
+            "free_reason": info["reason"], "free_label": info["label"],
+            "placement_required": bool(placement) and info["kind"] is not None,
+            "placement_open": self._session_summary(open_placement) if open_placement else None,
+            "sessions": sessions, "extras": extras,
+        }
+
+    def start_today(self, user: str) -> dict:
+        """Startet bzw. setzt die heutige Pflichtserie fort. Idempotent."""
+        self.expire_old_sessions()
+        today = self.clock.today()
+        info = self.day_info(today)
+        with self.db.tx():
+            op = self.db.one("SELECT * FROM sessions WHERE kind='placement' AND status='open' ORDER BY id DESC")
+            if op:
+                return self.session_view(op["id"])
+            if info["kind"] is None:
+                raise MathError("Heute ist lernfrei.", 409)
+            if self.db.get_meta("placement_required", False):
+                sid = self._create_session(today, "placement", 0)
+                return self.session_view(sid)
+            kind = info["kind"]
+            row = self.db.one("SELECT * FROM sessions WHERE day=? AND kind=? AND seq=0", (today.isoformat(), kind))
+            if row:
+                return self.session_view(row["id"])
+            sid = self._create_session(today, kind, 0)
+            self.audit(user, "session_start", {"id": sid, "kind": kind})
+        self.publish()
+        return self.session_view(sid)
+
+    def _create_session(self, day: date, kind: str, seq: int, plan: dict | None = None) -> int:
+        cfg = self.config_for(day)
+        plan = plan or self.plan_for(day, kind, cfg)
+        snap = {"plan": plan, "settings": {k: self.settings[k] for k in
+                                           ("daily_count", "friday_count", "placement_count",
+                                            "daily_success_min", "friday_star_min")}}
+        try:
+            cur = self.db.x("INSERT INTO sessions(day,kind,seq,status,config,created_at) VALUES(?,?,?,'open',?,?)",
+                            (day.isoformat(), kind, seq, _j(snap), self.clock.iso()))
+        except Exception as exc:  # UNIQUE: gleichzeitig zweimal geöffnet
+            row = self.db.one("SELECT id FROM sessions WHERE day=? AND kind=? AND seq=?", (day.isoformat(), kind, seq))
+            if row:
+                return row["id"]
+            raise exc
+        sid = cur.lastrowid
+        self._make_tasks(sid, day, kind, plan, cfg, seq)
+        if kind == "placement":
+            self.db.set_meta("placement_required", False)
+        return sid
+
+    def release_extra(self, count: int, weights: dict[str, float] | None, user: str) -> dict:
+        """Eltern geben eine zusätzliche, freiwillige Übung frei (ohne Stern)."""
+        count = int(count)
+        if not 1 <= count <= 30:
+            raise MathError("Zusatzübungen: 1 bis 30 Aufgaben")
+        today = self.clock.today()
+        cfg = self.config_for(today)
+        usable = self._usable(cfg)
+        w = {k: float(v) for k, v in (weights or {}).items() if k in usable and float(v) > 0} or \
+            {tid: cfg["topics"][tid].get("weight") or 1 for tid in usable}
+        if not w:
+            raise MathError("Kein aktives Thema verfügbar", 409)
+        counts, explain = allocate(count, w)
+        subs = {tid: allocate(n, {sid: 1 for sid in usable[tid]})[0] for tid, n in counts.items() if n}
+        plan = {"total": count, "topics": {k: v for k, v in counts.items() if v}, "subtopics": subs,
+                "explain": ["Zusätzliche freiwillige Übung, freigegeben von den Eltern."] + explain}
+        with self.db.tx():
+            seq = (self.db.one("SELECT MAX(seq) m FROM sessions WHERE day=? AND kind='extra'",
+                               (today.isoformat(),))["m"] or 0) + 1
+            sid = self._create_session(today, "extra", seq, plan)
+            self.audit(user, "extra_release", {"session": sid, "count": count})
+        return {"session_id": sid}
+
+    def start_extra(self, session_id: int) -> dict:
+        row = self.db.one("SELECT * FROM sessions WHERE id=? AND kind='extra'", (session_id,))
+        if not row:
+            raise MathError("Diese Zusatzübung gibt es nicht.", 404)
+        return self.session_view(session_id)
+
+    def require_placement(self, user: str) -> None:
+        self.db.set_meta("placement_required", True)
+        self.audit(user, "placement_required", {})
+
+    # ---------------------------------------------------------------- Ansichten
+
+    def _session_summary(self, row) -> dict:
+        stats = self.db.one(
+            "SELECT COUNT(*) n, SUM(status='done') done, SUM(COALESCE(first_correct,0)) fc, "
+            "SUM(COALESCE(final_correct,0)) fin FROM tasks WHERE session_id=? AND retry_of IS NULL", (row["id"],))
+        return {"id": row["id"], "day": row["day"], "kind": row["kind"], "status": row["status"],
+                "total": stats["n"], "done": stats["done"] or 0, "first_correct": stats["fc"] or 0,
+                "final_correct": self._effective_correct(row["id"]),
+                "result": json.loads(row["result"]) if row["result"] else None,
+                "retry_used": bool(row["retry_used"])}
+
+    def _effective_correct(self, session_id: int) -> int:
+        """Richtig nach Nachbearbeitung: Original oder dessen Wiederholung richtig."""
+        rows = self.db.q("SELECT id, final_correct, retry_of FROM tasks WHERE session_id=?", (session_id,))
+        ok = {r["id"]: bool(r["final_correct"]) for r in rows if r["retry_of"] is None}
+        for r in rows:
+            if r["retry_of"] is not None and r["final_correct"]:
+                ok[r["retry_of"]] = True
+        return sum(ok.values())
+
+    def _task_public(self, row, reveal: bool = False) -> dict:
+        data = json.loads(row["data"])
+        done = row["status"] == "done"
+        attempts = [dict(a) for a in self.db.q("SELECT n, answer, status, code FROM attempts WHERE task_id=? ORDER BY n",
+                                               (row["id"],))]
+        for a in attempts:
+            a["answer"] = json.loads(a["answer"])
+        hints = data["hints"][:row["hint_level"]]
+        show_steps = bool(row["steps_shown"]) or done or reveal
+        out = {
+            "id": row["id"], "pos": row["pos"], "topic_id": row["topic_id"], "subtopic_id": row["subtopic_id"],
+            "level": row["level"], "level_name": LEVEL_NAMES.get(row["level"], ""),
+            "prompt": data["prompt"], "input": data["input"], "unit": data.get("unit", ""),
+            "status": row["status"], "attempts": row["attempts"], "max_attempts": MAX_ATTEMPTS,
+            "first_correct": row["first_correct"], "final_correct": row["final_correct"],
+            "hints": hints, "hints_total": len(data["hints"]),
+            "steps": data["steps"] if show_steps and row["attempts"] > 0 or reveal else [],
+            "solution": data["solution"] if (done or (show_steps and row["attempts"] > 0) or reveal) else None,
+            "history": attempts, "retry_of": row["retry_of"],
+            "can_get_steps": row["attempts"] >= 1 and not row["steps_shown"] and not done,
+        }
+        return out
+
+    def session_view(self, session_id: int, reveal: bool = False) -> dict:
+        row = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
+        if not row:
+            raise MathError("Serie nicht gefunden", 404)
+        tasks = self.db.q("SELECT * FROM tasks WHERE session_id=? ORDER BY pos", (session_id,))
+        summary = self._session_summary(row)
+        current = next((t for t in tasks if t["status"] == "open"), None)
+        cfg = json.loads(row["config"])
+        names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
+        snames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
+        return {
+            **summary,
+            "plan": cfg.get("plan"),
+            "current": self._task_public(current, reveal) if current else None,
+            "tasks": [{**self._task_public(t, reveal or row["status"] != "open"),
+                       "topic_name": names.get(t["topic_id"], t["topic_id"]),
+                       "subtopic_name": snames.get(t["subtopic_id"], t["subtopic_id"])} for t in tasks],
+            "topic_names": names,
+            "can_retry": (row["status"] == "completed" and not row["retry_used"] and row["kind"] in ("daily", "friday")
+                          and row["day"] == self.clock.today().isoformat()
+                          and summary["final_correct"] < summary["total"]),
+        }
+
+    # ---------------------------------------------------------------- Antworten
+
+    def _load_task_for_child(self, task_id: int):
+        t = self.db.one("SELECT * FROM tasks WHERE id=?", (task_id,))
+        if not t:
+            raise MathError("Aufgabe nicht gefunden", 404)
+        s = self.db.one("SELECT * FROM sessions WHERE id=?", (t["session_id"],))
+        if s["status"] == "expired":
+            raise MathError("Diese Serie ist abgelaufen.", 409)
+        if s["status"] == "completed" and t["retry_of"] is None:
+            raise MathError("Diese Serie ist schon abgeschlossen.", 409)
+        if s["kind"] != "placement" and s["day"] != self.clock.today().isoformat():
+            raise MathError("Diese Serie gehört zu einem anderen Tag.", 409)
+        first_open = self.db.one("SELECT id FROM tasks WHERE session_id=? AND status='open' ORDER BY pos LIMIT 1",
+                                 (s["id"],))
+        if t["status"] == "open" and first_open and first_open["id"] != t["id"]:
+            raise MathError("Bitte bearbeite die Aufgaben der Reihe nach.", 409)
+        return t, s
+
+    def answer(self, task_id: int, payload: dict, attempt_no: int | None = None) -> dict:
+        with self.db.tx():
+            t, s = self._load_task_for_child(task_id)
+            if t["status"] == "done":
+                return {"result": None, "duplicate": True, "task": self._task_public(t),
+                        "session": self._session_summary(s)}
+            if attempt_no is not None and int(attempt_no) != t["attempts"] + 1:
+                # doppelt abgeschickt (z. B. Doppeltipp oder Neuladen): nichts doppelt speichern
+                return {"result": None, "duplicate": True, "task": self._task_public(t),
+                        "session": self._session_summary(s)}
+            data = json.loads(t["data"])
+            res = check(data["answer"], payload or {})
+            if not res.counts:
+                return {"result": res.as_dict(), "task": self._task_public(t), "session": self._session_summary(s)}
+            n = t["attempts"] + 1
+            self.db.x("INSERT INTO attempts(task_id,n,answer,status,code,created_at) VALUES(?,?,?,?,?,?)",
+                      (t["id"], n, _j(payload), res.status, res.code, self.clock.iso()))
+            first = t["first_correct"] if n > 1 else int(res.correct)
+            done = res.correct or n >= MAX_ATTEMPTS
+            hint_level = t["hint_level"]
+            steps_shown = t["steps_shown"]
+            if not res.correct and not done:
+                if n == 1:
+                    hint_level = max(hint_level, 1)  # nach dem ersten Fehler: Hinweis
+                else:
+                    steps_shown = 1  # nach dem zweiten Fehler: Schritt-für-Schritt
+            self.db.x("UPDATE tasks SET attempts=?, first_correct=?, final_correct=?, status=?, hint_level=?, "
+                      "steps_shown=? WHERE id=?",
+                      (n, first, int(res.correct) if done else None, "done" if done else "open",
+                       hint_level, steps_shown, t["id"]))
+            finished = None
+            if done:
+                left = self.db.one("SELECT COUNT(*) c FROM tasks WHERE session_id=? AND status='open'", (s["id"],))["c"]
+                if left == 0:
+                    finished = self._finish_session(s["id"])
+            t2 = self.db.one("SELECT * FROM tasks WHERE id=?", (t["id"],))
+            s2 = self.db.one("SELECT * FROM sessions WHERE id=?", (s["id"],))
+            out = {"result": res.as_dict(), "task": self._task_public(t2), "session": self._session_summary(s2),
+                   "finished": finished}
+        if finished:
+            self.publish()
+            self._notify_finished(s["id"], finished)
+        return out
+
+    def help(self, task_id: int) -> dict:
+        """'Hilfe'-Knopf: erst Hinweise, Lösungsweg frühestens nach dem ersten eigenen Versuch."""
+        with self.db.tx():
+            t, s = self._load_task_for_child(task_id)
+            data = json.loads(t["data"])
+            if t["status"] == "done":
+                return {"task": self._task_public(t)}
+            if t["hint_level"] < len(data["hints"]):
+                self.db.x("UPDATE tasks SET hint_level=hint_level+1, hint_before_first=CASE WHEN attempts=0 "
+                          "THEN 1 ELSE hint_before_first END WHERE id=?", (t["id"],))
+                kind = "hint"
+            elif t["attempts"] >= 1:
+                self.db.x("UPDATE tasks SET steps_shown=1 WHERE id=?", (t["id"],))
+                kind = "steps"
+            else:
+                kind = "no_more"  # vor dem ersten eigenen Versuch gibt es keinen Lösungsweg
+            t2 = self.db.one("SELECT * FROM tasks WHERE id=?", (t["id"],))
+        return {"kind": kind, "task": self._task_public(t2)}
+
+    def _finish_session(self, session_id: int) -> dict:
+        s = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
+        cfg = json.loads(s["config"])
+        st = cfg["settings"]
+        summary = self._session_summary(s)
+        total = summary["total"]
+        fc = summary["first_correct"]
+        fin = self._effective_correct(session_id)
+        prev = json.loads(s["result"]) if s["result"] else {}
+        result = {"total": total, "first_correct": prev.get("first_correct", fc), "final_correct": fin,
+                  "completed_at": self.clock.iso()}
+        star = False
+        day = date.fromisoformat(s["day"])
+        if s["kind"] == "daily":
+            need = st["daily_success_min"] if total == st["daily_count"] else -(-st["daily_success_min"] * total // st["daily_count"])
+            result["needed"] = need
+            result["success"] = fin >= need
+            star = result["success"]
+        elif s["kind"] == "friday":
+            result["grade"] = prev.get("grade", grade_for(fc, total))
+            need = st["friday_star_min"] if total == st["friday_count"] else -(-st["friday_star_min"] * total // st["friday_count"])
+            result["needed"] = need
+            result["success"] = fin >= need
+            star = result["success"]
+        elif s["kind"] == "placement":
+            result["levels"] = self._apply_placement(session_id)
+        if s["kind"] in ("daily", "friday", "extra"):
+            result["adapted"] = self._adapt(session_id)
+        if star and day.weekday() < 5:
+            result["star_new"] = self._add_star(f"day:{s['day']}", 1, s["kind"], s["day"], "system",
+                                                "Lerntag geschafft" if s["kind"] == "daily" else "Freitagskontrolle bestanden")
+        self.db.x("UPDATE sessions SET status='completed', completed_at=?, result=? WHERE id=?",
+                  (self.clock.iso(), _j(result), session_id))
+        if s["kind"] == "friday":
+            self.build_weekly_report(iso_week(day))
+        return result
+
+    def retry_session(self, session_id: int) -> dict:
+        """Angeleitete Nachbearbeitung: neue, ähnliche Aufgaben zu den falsch gelösten (einmal pro Serie)."""
+        with self.db.tx():
+            s = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
+            if not s or s["kind"] not in ("daily", "friday"):
+                raise MathError("Nachbearbeitung ist hier nicht möglich.", 409)
+            if s["status"] != "completed" or s["retry_used"]:
+                raise MathError("Die Nachbearbeitung wurde schon genutzt.", 409)
+            if s["day"] != self.clock.today().isoformat():
+                raise MathError("Die Nachbearbeitung geht nur am selben Tag.", 409)
+            wrong = self.db.q("SELECT * FROM tasks WHERE session_id=? AND retry_of IS NULL AND final_correct=0 "
+                              "ORDER BY pos", (session_id,))
+            if not wrong:
+                raise MathError("Alle Aufgaben sind richtig, da gibt es nichts nachzuarbeiten.", 409)
+            rng = self._rng("retry", session_id)
+            used = self._recent_signatures(date.fromisoformat(s["day"]))
+            pos = self.db.one("SELECT MAX(pos) m FROM tasks WHERE session_id=?", (session_id,))["m"] + 1
+            for w in wrong:
+                level = max(1, w["level"] - 1)
+                task = self._fresh_task(w["generator"], rng, level, used)
+                used.add(task.signature)
+                self.db.x("INSERT INTO tasks(session_id,pos,topic_id,subtopic_id,generator,level,data,signature,retry_of) "
+                          "VALUES(?,?,?,?,?,?,?,?,?)", (session_id, pos, w["topic_id"], w["subtopic_id"], w["generator"],
+                                                        level, _j(task.as_dict()), task.signature, w["id"]))
+                pos += 1
+            self.db.x("UPDATE sessions SET status='open', retry_used=1 WHERE id=?", (session_id,))
+        return self.session_view(session_id)
+
+    def _apply_placement(self, session_id: int) -> dict:
+        rows = self.db.q("SELECT topic_id, subtopic_id, first_correct FROM tasks WHERE session_id=?", (session_id,))
+        by_topic = defaultdict(list)
+        for r in rows:
+            by_topic[r["topic_id"]].append(r["first_correct"] or 0)
+        levels = {}
+        for tid, vals in by_topic.items():
+            acc = sum(vals) / len(vals)
+            lvl = 3 if acc >= 0.9 else 2 if acc >= 0.5 else 1
+            levels[tid] = lvl
+            for s in self.db.q("SELECT id FROM subtopics WHERE topic_id=?", (tid,)):
+                self._set_skill(s["id"], lvl, "einstufung")
+        return levels
+
+    # ================================================================ Sterne und Belohnungen
+
+    def _add_star(self, key: str, delta: int, reason: str, day: str | None, user: str, note: str) -> bool:
+        cur = self.db.x("INSERT OR IGNORE INTO star_ledger(key,delta,reason,note,day,created_at,created_by) "
+                        "VALUES(?,?,?,?,?,?,?)", (key, delta, reason, note, day, self.clock.iso(), user))
+        if cur.rowcount:
+            self._sync_rewards()
+            return True
+        return False
+
+    def star_balance(self) -> int:
+        return self.db.one("SELECT COALESCE(SUM(delta),0) b FROM star_ledger")["b"]
+
+    def _sync_rewards(self) -> None:
+        balance = self.star_balance()
+        open_rows = self.db.q("SELECT * FROM rewards WHERE status IN ('earned','approved') ORDER BY seq")
+        while balance - STARS_PER_REWARD * len(open_rows) >= STARS_PER_REWARD:
+            seq = (self.db.one("SELECT MAX(seq) m FROM rewards")["m"] or 0) + 1
+            self.db.x("INSERT INTO rewards(seq,status,earned_at) VALUES(?,'earned',?)", (seq, self.clock.iso()))
+            open_rows = self.db.q("SELECT * FROM rewards WHERE status IN ('earned','approved') ORDER BY seq")
+            self._event("belohnung_verdient", {"seq": seq})
+        # Nach einer Korrektur nach unten: zuletzt verdiente, noch nicht genehmigte Belohnung zurücknehmen
+        while open_rows and balance < STARS_PER_REWARD * len(open_rows):
+            cand = [r for r in open_rows if r["status"] == "earned"]
+            if not cand:
+                break
+            self.db.x("UPDATE rewards SET status='cancelled', note='durch Sternkorrektur zurückgenommen' WHERE id=?",
+                      (cand[-1]["id"],))
+            open_rows = self.db.q("SELECT * FROM rewards WHERE status IN ('earned','approved') ORDER BY seq")
+
+    def stars_summary(self) -> dict:
+        balance = self.star_balance()
+        rewards = [dict(r) for r in self.db.q("SELECT * FROM rewards ORDER BY seq DESC")]
+        open_r = [r for r in rewards if r["status"] in ("earned", "approved")]
+        progress = min(STARS_PER_REWARD - 1, max(0, balance - STARS_PER_REWARD * len(open_r)))
+        return {
+            "balance": balance, "progress": progress, "goal": STARS_PER_REWARD,
+            "missing": STARS_PER_REWARD - progress,
+            "text": f"{progress} von {STARS_PER_REWARD}; noch {STARS_PER_REWARD - progress} bis zur Belohnung",
+            "open_rewards": open_r, "redeemed": [r for r in rewards if r["status"] == "redeemed"],
+        }
+
+    def ledger(self, limit: int = 200) -> list[dict]:
+        return [dict(r) for r in self.db.q("SELECT * FROM star_ledger ORDER BY id DESC LIMIT ?", (limit,))]
+
+    def correct_stars(self, delta: int, reason: str, user: str) -> dict:
+        delta = int(delta)
+        reason = (reason or "").strip()
+        if not delta or abs(delta) > 20:
+            raise MathError("Korrektur zwischen −20 und +20, nicht 0.")
+        if len(reason) < 3:
+            raise MathError("Bitte gib einen Grund für die Korrektur an.")
+        if self.star_balance() + delta < 0:
+            raise MathError("Der Sternestand darf nicht negativ werden.")
+        with self.db.tx():
+            self._add_star(f"corr:{secrets.token_hex(6)}", delta, "correction", None, user, reason)
+            self.audit(user, "star_correction", {"delta": delta, "reason": reason})
+        self.publish()
+        return self.stars_summary()
+
+    def approve_reward(self, reward_id: int, reward_day: date, user: str) -> dict:
+        if reward_day.weekday() < 5:
+            raise MathError("Der Belohnungstag muss ein Samstag oder Sonntag sein.")
+        if reward_day < self.clock.today():
+            raise MathError("Der Belohnungstag darf nicht in der Vergangenheit liegen.")
+        with self.db.tx():
+            r = self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,))
+            if not r:
+                raise MathError("Belohnung nicht gefunden", 404)
+            if r["status"] not in ("earned", "approved"):
+                raise MathError("Diese Belohnung kann nicht mehr geändert werden.", 409)
+            self.db.x("UPDATE rewards SET status='approved', approved_at=?, approved_by=?, reward_day=? WHERE id=?",
+                      (self.clock.iso(), user, reward_day.isoformat(), reward_id))
+            self.audit(user, "reward_approve", {"id": reward_id, "day": reward_day.isoformat()})
+        self._event("belohnung_genehmigt", {"id": reward_id, "day": reward_day.isoformat()})
+        self.publish()
+        return dict(self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,)))
+
+    def redeem_reward(self, reward_id: int, user: str) -> dict:
+        with self.db.tx():
+            r = self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,))
+            if not r:
+                raise MathError("Belohnung nicht gefunden", 404)
+            if r["status"] == "redeemed":
+                raise MathError("Diese Belohnung wurde bereits eingelöst.", 409)
+            if r["status"] != "approved":
+                raise MathError("Bitte genehmige die Belohnung zuerst und wähle einen Tag.", 409)
+            if self.star_balance() < STARS_PER_REWARD:
+                raise MathError("Es sind nicht genug Sterne vorhanden.", 409)
+            if not self._add_star(f"reward:{reward_id}", -STARS_PER_REWARD, "redeem", r["reward_day"], user,
+                                  f"{self.settings['reward_name']} {r['reward_day']} eingelöst"):
+                raise MathError("Diese Belohnung wurde bereits eingelöst.", 409)
+            self.db.x("UPDATE rewards SET status='redeemed', redeemed_at=?, redeemed_by=? WHERE id=?",
+                      (self.clock.iso(), user, reward_id))
+            self.audit(user, "reward_redeem", {"id": reward_id})
+        self.publish()
+        return dict(self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,)))
+
+    # ================================================================ Auswertungen
+
+    def day_results(self, start: date, end: date) -> list[dict]:
+        rows = self.db.q("SELECT * FROM sessions WHERE day BETWEEN ? AND ? ORDER BY day, id",
+                         (start.isoformat(), end.isoformat()))
+        return [self._session_summary(r) for r in rows]
+
+    def topic_stats(self, start: date, end: date) -> list[dict]:
+        rows = self.db.q(
+            "SELECT t.topic_id, t.subtopic_id, COUNT(*) n, SUM(COALESCE(t.first_correct,0)) fc, "
+            "SUM(COALESCE(t.final_correct,0)) fin FROM tasks t JOIN sessions s ON s.id=t.session_id "
+            "WHERE s.day BETWEEN ? AND ? AND t.attempts>0 AND t.retry_of IS NULL AND s.kind!='placement' "
+            "GROUP BY t.topic_id, t.subtopic_id", (start.isoformat(), end.isoformat()))
+        names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
+        snames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
+        topics: dict[str, dict] = {}
+        for r in rows:
+            t = topics.setdefault(r["topic_id"], {"id": r["topic_id"], "name": names.get(r["topic_id"], r["topic_id"]),
+                                                  "n": 0, "first_correct": 0, "final_correct": 0, "subtopics": []})
+            t["n"] += r["n"]
+            t["first_correct"] += r["fc"]
+            t["final_correct"] += r["fin"]
+            t["subtopics"].append({"id": r["subtopic_id"], "name": snames.get(r["subtopic_id"], r["subtopic_id"]),
+                                   "n": r["n"], "first_correct": r["fc"], "final_correct": r["fin"],
+                                   "rate": round(r["fc"] / r["n"] * 100), "level": self.skill_level(r["subtopic_id"])})
+        for t in topics.values():
+            t["rate"] = round(t["first_correct"] / t["n"] * 100) if t["n"] else 0
+            t["subtopics"].sort(key=lambda s: s["rate"])
+        return sorted(topics.values(), key=lambda t: t["name"])
+
+    def error_stats(self, start: date, end: date) -> list[dict]:
+        rows = self.db.q(
+            "SELECT a.code, t.subtopic_id, COUNT(*) n FROM attempts a JOIN tasks t ON t.id=a.task_id "
+            "JOIN sessions s ON s.id=t.session_id WHERE s.day BETWEEN ? AND ? AND a.status IN ('wrong','form') "
+            "GROUP BY a.code, t.subtopic_id ORDER BY n DESC", (start.isoformat(), end.isoformat()))
+        snames = {r["id"]: f'{r["name"]} ({r["tname"]})' for r in self.db.q(
+            "SELECT s.id, s.name, t.name tname FROM subtopics s JOIN topics t ON t.id=s.topic_id")}
+        return [{"code": r["code"], "label": ERROR_LABELS.get(r["code"], r["code"]),
+                 "subtopic": snames.get(r["subtopic_id"], r["subtopic_id"]), "n": r["n"]} for r in rows]
+
+    def progress(self, weeks: int = 8) -> dict:
+        today = self.clock.today()
+        start = week_monday(today) - timedelta(days=7 * (weeks - 1))
+        days = []
+        d = start
+        sessions = {(r["day"], r["kind"]): r for r in self.db.q(
+            "SELECT * FROM sessions WHERE day>=? AND kind IN ('daily','friday')", (start.isoformat(),))}
+        stars = {r["day"] for r in self.db.q("SELECT day FROM star_ledger WHERE reason IN ('daily','friday')")}
+        while d <= today:
+            info = self.day_info(d)
+            s = sessions.get((d.isoformat(), info["kind"])) if info["kind"] else None
+            res = json.loads(s["result"]) if s and s["result"] else None
+            days.append({"day": d.isoformat(), "weekday": d.weekday(), "kind": info["kind"],
+                         "free": info["kind"] is None, "status": s["status"] if s else None,
+                         "star": d.isoformat() in stars, "first_correct": res.get("first_correct") if res else None,
+                         "final_correct": res.get("final_correct") if res else None,
+                         "total": res.get("total") if res else None})
+            d += timedelta(days=1)
+        weekly = []
+        for i in range(weeks):
+            ws = start + timedelta(days=7 * i)
+            st = self.topic_stats(ws, ws + timedelta(days=6))
+            n = sum(t["n"] for t in st)
+            fc = sum(t["first_correct"] for t in st)
+            weekly.append({"week": iso_week(ws), "monday": ws.isoformat(), "n": n,
+                           "rate": round(fc / n * 100) if n else None})
+        return {"days": days, "weekly": weekly,
+                "topics": self.topic_stats(start, today),
+                "completed_days": sum(1 for x in days if x["star"])}
+
+    def build_weekly_report(self, week: str) -> dict:
+        mon = parse_week(week)
+        fri, sun = mon + timedelta(days=4), mon + timedelta(days=6)
+        stats = self.topic_stats(mon, sun)
+        prev = {t["id"]: t for t in self.topic_stats(mon - timedelta(days=7), mon - timedelta(days=1))}
+        errors = self.error_stats(mon, sun)[:6]
+        days = self.day_results(mon, sun)
+        friday = next((d for d in days if d["kind"] == "friday"), None)
+        strengths, needs = [], []
+        for t in stats:
+            p = prev.get(t["id"])
+            t["prev_rate"] = p["rate"] if p else None
+            t["trend"] = None if not p else t["rate"] - p["rate"]
+            for s in t["subtopics"]:
+                if s["n"] >= 3 and s["rate"] >= 85:
+                    strengths.append(f"{t['name']}: {s['name']} ({s['rate']} %)")
+                elif s["n"] >= 2 and s["rate"] < 60:
+                    needs.append(f"{t['name']}: {s['name']} ({s['rate']} %)")
+        cfg = self.config_for(fri)
+        usable = self._usable(cfg)
+        cur_w = {tid: float(cfg["topics"][tid].get("weight") or 0) for tid in usable}
+        s_w = sum(cur_w.values()) or 1
+        suggestion = {}
+        rates = {t["id"]: t["rate"] for t in stats}
+        for tid, w in cur_w.items():
+            base = w / s_w * 100
+            r = rates.get(tid)
+            factor = 1.0 if r is None else 1 + (80 - r) / 100
+            suggestion[tid] = max(5.0, base * factor)
+        s2 = sum(suggestion.values()) or 1
+        suggestion = {k: round(v / s2 * 100 / 5) * 5 for k, v in suggestion.items()}
+        diff = 100 - sum(suggestion.values())
+        if suggestion and diff:
+            k = max(suggestion, key=lambda x: suggestion[x])
+            suggestion[k] += diff
+        names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
+        text = []
+        if needs:
+            text.append("Mehr Übung bei: " + ", ".join(needs[:3]) + ".")
+        if strengths:
+            text.append("Sicher bei: " + ", ".join(strengths[:3]) + ".")
+        text.append("Vorschlag für die nächste Woche: " +
+                    ", ".join(f"{names.get(k, k)} {v} %" for k, v in suggestion.items()) + ".")
+        data = {
+            "week": week, "from": mon.isoformat(), "to": sun.isoformat(),
+            "days": days, "topics": stats, "errors": errors, "friday": friday,
+            "stars_week": sum(r["delta"] for r in self.db.q(
+                "SELECT delta FROM star_ledger WHERE day BETWEEN ? AND ? AND delta>0",
+                (mon.isoformat(), sun.isoformat()))),
+            "strengths": strengths, "needs": needs, "suggestion": suggestion,
+            "suggestion_names": {k: names.get(k, k) for k in suggestion}, "summary": text,
+        }
+        self.db.x("INSERT INTO weekly_reports(week,created_at,data) VALUES(?,?,?) ON CONFLICT(week) DO UPDATE SET "
+                  "created_at=excluded.created_at, data=excluded.data", (week, self.clock.iso(), _j(data)))
+        self._event("wochenbericht", {"week": week, "summary": " ".join(text),
+                                      "grade": (friday or {}).get("result", {}) and friday["result"].get("grade")})
+        return data
+
+    def weekly_reports(self) -> list[dict]:
+        return [{"week": r["week"], "created_at": r["created_at"]}
+                for r in self.db.q("SELECT week, created_at FROM weekly_reports ORDER BY week DESC")]
+
+    def weekly_report(self, week: str) -> dict | None:
+        r = self.db.one("SELECT data FROM weekly_reports WHERE week=?", (week,))
+        return json.loads(r["data"]) if r else None
+
+    # ================================================================ Home Assistant
+
+    def _event(self, name: str, data: dict) -> None:
+        if self.ha:
+            self.ha.fire_event(f"mathewelt_{name}", data)
+
+    def _notify_finished(self, session_id: int, result: dict) -> None:
+        s = self.db.one("SELECT kind, day FROM sessions WHERE id=?", (session_id,))
+        self._event("serie_abgeschlossen", {"kind": s["kind"], "day": s["day"], **{
+            k: result.get(k) for k in ("total", "first_correct", "final_correct", "success", "grade", "star_new")}})
+
+    def ha_state(self) -> dict:
+        """Werte für die HA-Sensoren und die Dashboard-Kachel."""
+        today = self.today_state()
+        stars = self.stars_summary()
+        main = next((x for x in today["sessions"] if x["kind"] in ("daily", "friday")), None)
+        if today["kind"] is None:
+            state = "lernfrei"
+        elif today["placement_required"] or today["placement_open"]:
+            state = "einstufung"
+        elif not main:
+            state = "offen"
+        elif main["status"] == "open":
+            state = "in_arbeit"
+        elif main["result"] and main["result"].get("success"):
+            state = "geschafft"
+        else:
+            state = "nicht_geschafft"
+        return {
+            "heute": {"state": state, "attributes": {
+                "friendly_name": "Mathewelt heute", "icon": "mdi:calculator-variant",
+                "art": {"daily": "Tagestraining", "friday": "Lernzielkontrolle"}.get(today["kind"], "lernfrei"),
+                "erledigt": main["done"] if main else 0,
+                "aufgaben": main["total"] if main else (self.settings["friday_count"] if today["kind"] == "friday"
+                                                        else self.settings["daily_count"] if today["kind"] else 0),
+                "richtig": main["final_correct"] if main else 0, "grund": today["free_label"],
+                "app_version": APP_VERSION}},
+            "sterne": {"state": stars["balance"], "attributes": {
+                "friendly_name": "Mathewelt Sterne", "icon": "mdi:star", "unit_of_measurement": "Sterne",
+                "fortschritt": stars["progress"], "ziel": stars["goal"], "text": stars["text"],
+                "offene_belohnungen": len(stars["open_rewards"]),
+                "genehmigt": [r["reward_day"] for r in stars["open_rewards"] if r["status"] == "approved"]}},
+        }
+
+    def publish(self) -> None:
+        if not self.ha:
+            return
+        try:
+            st = self.ha_state()
+        except MathError:
+            return
+        self.ha.set_state("sensor.mathewelt_heute", st["heute"]["state"], st["heute"]["attributes"])
+        self.ha.set_state("sensor.mathewelt_sterne", st["sterne"]["state"], st["sterne"]["attributes"])
+
+    def sync_holidays(self) -> None:
+        """Ferien/Feiertag für heute aus HA übernehmen (C1: lernfrei)."""
+        if not self.ha:
+            return
+        today = self.clock.today()
+        s = self.settings
+        reasons = []
+        complete = True  # nur entfernen, wenn alle Sensoren gelesen werden konnten
+        for ent in s.get("holiday_entities") or []:
+            st = self.ha.get_state(ent)
+            if st is None or st.get("state") in ("unknown", "unavailable"):
+                complete = False
+            elif st.get("state") == "on":
+                reasons.append("Schulferien")
+        wd_ent = s.get("workday_entity")
+        if wd_ent and today.weekday() < 5:
+            st = self.ha.get_state(wd_ent)
+            if st is None or st.get("state") in ("unknown", "unavailable"):
+                complete = False
+            elif st.get("state") == "off":
+                reasons.append("Feiertag")
+        if not reasons and not complete:
+            return
+        if reasons:
+            self.set_free_day(today, True, " und ".join(dict.fromkeys(reasons)), "system", "ha")
+        else:
+            self.set_free_day(today, False, "", "system", "ha")

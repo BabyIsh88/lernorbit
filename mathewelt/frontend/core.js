@@ -1,0 +1,120 @@
+// Gemeinsame Hilfsfunktionen: DOM, API, Mathe-Darstellung.
+
+export function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else if (v === true) el.setAttribute(k, "");
+    else el.setAttribute(k, v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+// Namen kommen von Home Assistant (angemeldetes Konto). Nichts ist fest eingetragen.
+export const names = { me: "", child: "", reward: "Belohnungstag" };
+// Anrede mit Komma, z. B. ", Mia" oder leer, wenn kein Name bekannt ist.
+export const comma = (n) => (n ? `, ${n}` : "");
+// Genitiv: Mia -> Mias, Max -> Max’
+export const gen = (n) => (n ? n + (/[sßxz]$/i.test(n) ? "’" : "s") : "");
+// Kind im Elternbereich: Name oder "Dein Kind"
+export const kid = (cap = true) => names.child || (cap ? "Dein Kind" : "dein Kind");
+
+export class ApiError extends Error {
+  constructor(message, status) { super(message); this.status = status; }
+}
+
+export async function api(path, { method = "GET", body, raw } = {}) {
+  const opts = { method, headers: {}, credentials: "same-origin" };
+  if (body instanceof FormData) opts.body = body;
+  else if (body !== undefined) { opts.body = JSON.stringify(body); opts.headers["Content-Type"] = "application/json"; }
+  const res = await fetch("api/" + path, opts);
+  if (raw) return res;
+  let data = null;
+  try { data = await res.json(); } catch { /* leer */ }
+  if (!res.ok) throw new ApiError((data && data.detail) || "Da ist etwas schiefgelaufen.", res.status);
+  return data;
+}
+
+export function toast(msg, ms = 2800) {
+  const t = h("div", { class: "toast", role: "status" }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** Wandelt Aufgaben-Markup ({{f:3/4}}, {{m:1 1/2}}) in HTML um. */
+export function mathHTML(text) {
+  if (text === null || text === undefined) return "";
+  let s = esc(text);
+  s = s.replace(/\{\{m:(\d+) (\d+)\/(\d+)\}\}/g, (_, w, n, d) =>
+    `<span class="mixed">${w}<span class="frac"><span>${n}</span><span>${d}</span></span></span>`);
+  s = s.replace(/\{\{f:(\d+)\/(\d+)\}\}/g, (_, n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`);
+  return s;
+}
+
+export function math(text, cls = "") {
+  return h("span", { class: cls, html: mathHTML(text) });
+}
+
+/** Vorschau der Eingabe: "1 1/2" -> gemischte Zahl, "3/4" -> Bruch. */
+export function inputPreviewHTML(text) {
+  const t = String(text || "").trim().replace(/-/g, "−");
+  let m = t.match(/^(−?)\s*(\d+)\s+(\d+)\s*\/\s*(\d*)$/);
+  if (m) return `${m[1]}${m[2]}<span class="frac"><span>${m[3]}</span><span>${m[4] || "&nbsp;"}</span></span>`;
+  m = t.match(/^(−?)\s*(\d+)\s*\/\s*(\d*)$/);
+  if (m) return `${m[1]}<span class="frac"><span>${m[2]}</span><span>${m[3] || "&nbsp;"}</span></span>`;
+  return esc(t);
+}
+
+export function starSVG(on) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", "M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z");
+  p.setAttribute("class", on ? "star-on" : "star-off");
+  p.setAttribute("stroke-linejoin", "round");
+  svg.append(p);
+  return svg;
+}
+
+export function starRow(progress, goal = 5, small = false) {
+  const row = h("div", { class: "stars" + (small ? " small" : ""), role: "img", "aria-label": `${progress} von ${goal} Sternen` });
+  for (let i = 0; i < goal; i++) row.append(starSVG(i < progress));
+  return row;
+}
+
+export const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+export const WDL = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+export const KIND = { daily: "Tagestraining", friday: "Lernzielkontrolle", placement: "Einstufungstest", extra: "Zusatzübung" };
+
+export function fmtDate(iso, withYear = false) {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const wd = WD[(dt.getUTCDay() + 6) % 7];
+  return `${wd} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${withYear ? y : ""}`;
+}
+
+export function addDays(iso, n) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + n));
+  return dt.toISOString().slice(0, 10);
+}
+
+export function mondayOf(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return addDays(iso, -((dt.getUTCDay() + 6) % 7));
+}
+
+export function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
