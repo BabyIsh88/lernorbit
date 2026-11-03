@@ -69,10 +69,30 @@ export async function pOverview(root) {
       o.stars.open_rewards.length ? h("a", { class: "btn sm", href: "#/eltern/sterne" }, `${o.stars.open_rewards.length} Belohnung(en) bearbeiten`) : null),
     h("div", { class: "card" }, h("h2", {}, "Home Assistant"),
       h("p", {}, o.ha_connected ? "Verbunden. Sensoren und Benachrichtigungen sind aktiv." : "Nicht verbunden (Vorschau oder Entwicklung)."))));
+  if (o.not_taught && o.not_taught.length) root.append(notTaughtCard(o.not_taught));
   root.append(h("div", { class: "card" }, h("h2", {}, "Diese Woche"), sessionTable(o.week)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Themen der letzten 4 Wochen"), topicTable(o.stats_4w)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Häufigste Fehler (4 Wochen)"),
     o.errors_4w.length ? h("ul", {}, o.errors_4w.map((e) => h("li", {}, `${e.label} bei ${e.subtopic}: ${e.n}×`))) : h("p", { class: "muted" }, "Keine Fehler erfasst.")));
+}
+
+function notTaughtCard(items) {
+  const card = h("div", { class: "card" }, h("h2", {}, "Noch nicht im Unterricht"),
+    h("p", { class: "small muted" }, `${kid()} hat diese Unterthemen als „Hatten wir noch nicht“ gemeldet. Sie sind pausiert und kommen erst wieder, wenn du sie freigibst.`));
+  const list = h("div", {});
+  const draw = (rows) => {
+    list.innerHTML = "";
+    if (!rows.length) { list.append(h("p", { class: "muted" }, "Nichts mehr pausiert.")); return; }
+    rows.forEach((x) => list.append(h("div", { class: "nt-row" },
+      h("div", {}, h("strong", {}, x.subtopic), h("span", { class: "muted" }, ` · ${x.topic} · ${x.count}× gemeldet, zuletzt ${fmtDate(x.last.slice(0, 10))}`),
+        h("ul", { class: "small" }, x.examples.map((e) => h("li", { html: mathHTML(e) })))),
+      h("button", { class: "btn sm", onclick: async () => {
+        try { const r = await api(`parent/not_taught/${encodeURIComponent(x.subtopic_id)}/reactivate`, { method: "POST" }); toast(`${x.subtopic} ist wieder aktiv`); draw(r.open); } catch (err) { toast(err.message); }
+      } }, "Jetzt im Unterricht, wieder aktivieren"))));
+  };
+  draw(items);
+  card.append(list);
+  return card;
 }
 
 // ---------------------------------------------------------------- Ergebnisse
@@ -148,6 +168,13 @@ export async function pSession(root, id) {
       h("td", {}, t.first_correct == null ? "" : t.first_correct ? "✓" : "✗"),
       h("td", {}, t.final_correct == null ? "" : t.final_correct ? "✓" : "✗")))));
   root.append(h("div", { class: "card scroll" }, tbl));
+  if (s.not_taught && s.not_taught.length) {
+    root.append(h("div", { class: "card" }, h("h2", {}, "Als „Hatten wir noch nicht“ gemeldet"),
+      h("p", { class: "small muted" }, "Diese Aufgaben wurden durch andere ersetzt und zählen nicht."),
+      h("table", {}, h("thead", {}, h("tr", {}, ["#", "Unterthema", "Aufgabe", "Versuche vorher", "Uhrzeit"].map((x) => h("th", {}, x)))),
+        h("tbody", {}, s.not_taught.map((x) => h("tr", {}, h("td", {}, x.pos + 1), h("td", {}, x.subtopic),
+          h("td", { html: mathHTML(x.prompt) }), h("td", {}, x.attempts), h("td", {}, fmtClock(x.at))))))));
+  }
 }
 
 function fmtDur(sec) {
@@ -526,15 +553,23 @@ export async function pSettings(root) {
   root.append(namesCard(people));
   const grade = h("select", {}, [h("option", { value: "", selected: !s.child_grade }, "nicht gewählt"),
     ...[5, 6, 7, 8, 9, 10, 11, 12].map((g) => h("option", { value: g, selected: s.child_grade === g }, `Klasse ${g}`))]);
+  const review = h("input", { type: "checkbox", checked: !!s.review_previous });
   root.append(h("div", { class: "card" }, h("h2", {}, "Klasse"),
     h("p", { class: "small muted" }, `Wählst du eine Klasse, sind ab sofort genau die Themen dieser Klasse aktiv. Eigene Themen bleiben, wie sie sind. ${kid()} bekommt danach zuerst einen kurzen Einstufungstest ohne Stern. Unter „Themen“ kannst du alles weiter anpassen.`),
     h("div", { class: "row" }, h("label", { class: "inline" }, "Klasse ", grade),
+      h("label", { class: "inline" }, review, "Stoff der Vorklasse wiederholen"),
       h("button", { class: "btn sm", onclick: async () => {
         if (!grade.value) { toast("Bitte eine Klasse auswählen."); return; }
-        if (s.child_grade === Number(grade.value)) { toast("Diese Klasse ist schon eingestellt."); return; }
-        if (!confirm(`Themen für Klasse ${grade.value} einschalten? Themen anderer Klassen werden ausgeschaltet.`)) return;
-        try { await api("parent/settings", { method: "PUT", body: { child_grade: Number(grade.value) } }); s.child_grade = Number(grade.value); toast(`Klasse ${grade.value} eingestellt`); } catch (err) { toast(err.message); }
-      } }, "Übernehmen"))));
+        const g = Number(grade.value), rv = review.checked;
+        if (s.child_grade === g && !!s.review_previous === rv) { toast("Das ist schon so eingestellt."); return; }
+        if (!confirm(`Themen für Klasse ${g}${rv ? ` mit Wiederholung Klasse ${g - 1}` : ""} einschalten? Themen anderer Klassen werden ausgeschaltet.`)) return;
+        try {
+          await api("parent/settings", { method: "PUT", body: { child_grade: g, review_previous: rv } });
+          s.child_grade = g; s.review_previous = rv;
+          toast(`Klasse ${g}${rv ? ` mit Wiederholung Klasse ${g - 1}` : ""} eingestellt`);
+        } catch (err) { toast(err.message); }
+      } }, "Übernehmen")),
+    h("p", { class: "small muted" }, "Mit Wiederholung kommen die Themen der Vorklasse mit halbem Gewicht dazu.")));
   const hol = h("input", { type: "checkbox", checked: s.holidays_free });
   const ents = h("input", { type: "text", value: (s.holiday_entities || []).join(", "), style: { width: "100%" } });
   const wd = h("input", { type: "text", value: s.workday_entity || "", style: { width: "100%" } });

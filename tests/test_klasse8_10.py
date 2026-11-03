@@ -116,7 +116,7 @@ def test_choose_grade_switches_topics(mw):
     assert "pythagoras" in active and "brueche" not in active
     assert all(s["status"] == "active" for s in cat["pythagoras"]["subtopics"] if s["supported"])
     assert mw.db.get_meta("placement_required") is True
-    assert cat["pythagoras"]["grades"] == "9" and cat["gleichungen"]["grades"] == "8–9"
+    assert cat["pythagoras"]["grades"] == "9" and cat["gleichungen"]["grades"] == "7–9"
     # Aufgaben kommen jetzt aus Klasse-9-Themen
     mw.db.set_meta("placement_required", False)
     v = mw.start_today("kind")
@@ -180,3 +180,63 @@ def test_grades_11_and_12(mw):
         mw.update_settings({"child_grade": g}, "eltern")
         active = {t["id"] for t in mw.topic_catalog() if t["status"] == "active"}
         assert must <= active and active == set(topics_for_grade(g))
+
+
+# ------------------------------------------------------------------ Klasse 7 mit Wiederholung, "Hatten wir noch nicht"
+
+
+def test_new_generators_supported():
+    from mathewelt.mathcore import run_selftests
+    run_selftests(samples=60)
+    for gid in ("teil.teiler", "teil.ggt", "teil.kgv", "fl.rechteck", "fl.dreieck", "fl.quader",
+                "zuord.prop", "zuord.anti", "zuord.tabelle", "rat.addsub", "rat.gemischt"):
+        assert REGISTRY[gid].supported, (gid, REGISTRY[gid].selftest_error)
+
+
+def test_grade7_with_review(mw):
+    mw.update_settings({"child_grade": 7, "review_previous": True}, "eltern")
+    cfg = mw.latest_config()
+    active = {t for t, c in cfg["topics"].items() if c["status"] == "active"}
+    assert active == set(topics_for_grade(7)) | set(topics_for_grade(6))
+    assert {"zuordnungen", "rationale", "terme", "gleichungen", "teilbarkeit", "flaechen"} <= active
+    assert cfg["topics"]["teilbarkeit"]["weight"] == 0.5 and cfg["topics"]["zuordnungen"]["weight"] == 1
+    subs = {s["generator"]: s["id"] for s in mw.db.q("SELECT id, generator FROM subtopics")}
+    assert cfg["topics"]["terme"]["subtopics"][subs["term.binomisch"]]["status"] == "inactive"
+    assert cfg["topics"]["terme"]["subtopics"][subs["term.zusammenfassen"]]["status"] == "active"
+    mw.update_settings({"review_previous": False}, "eltern")
+    cfg = mw.latest_config()
+    assert cfg["topics"]["teilbarkeit"]["status"] == "inactive"
+    assert cfg["topics"]["brueche"]["status"] == "active"  # gehört auch zu Klasse 7
+
+
+def test_not_taught_replaces_task_and_pauses_subtopic(mw):
+    mw.update_settings({"child_grade": 7}, "eltern")
+    mw.db.set_meta("placement_required", False)
+    v = mw.start_today("kind")
+    cur = v["current"]
+    old_sub, old_prompt = cur["subtopic_id"], cur["prompt"]
+    mw.answer(cur["id"], {"text": "999999"}, 1)  # erst falsch versucht
+    v2 = mw.not_taught(cur["id"])
+    new = v2["current"]
+    assert new["id"] == cur["id"] and new["subtopic_id"] != old_sub and new["attempts"] == 0 and new["history"] == []
+    assert v2["total"] == v["total"]
+    assert old_sub in mw.paused_subtopics()
+    items = mw.not_taught_list()
+    assert items[0]["subtopic_id"] == old_sub and items[0]["examples"] == [old_prompt]
+    assert v2["not_taught"][0]["attempts"] == 1
+    # pausiertes Unterthema kommt in neuen Serien nicht mehr vor
+    usable = mw._usable(mw.latest_config())
+    assert all(old_sub not in subs for subs in usable.values())
+    mw.reactivate_subtopic(old_sub, "eltern")
+    assert old_sub not in mw.paused_subtopics()
+
+
+def test_not_taught_limit(mw):
+    from mathewelt.service import MathError
+    mw.update_settings({"child_grade": 7}, "eltern")
+    mw.db.set_meta("placement_required", False)
+    v = mw.start_today("kind")
+    for _ in range(3):
+        v = mw.not_taught(v["current"]["id"])
+    with pytest.raises(MathError):
+        mw.not_taught(v["current"]["id"])

@@ -256,8 +256,10 @@ function renderTask(root, task, lastResult = null) {
   const checkBtn = h("button", { class: "btn big", disabled: true, onclick: () => submit() }, "Antwort prüfen");
   const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, "Hilfe");
   const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe");
+  const ntBtn = h("button", { class: "btn soft sm", onclick: () => notTaught() }, "Hatten wir noch nicht");
   const actions = h("div", { class: "actions" });
   if (done) actions.append(nextBtn); else actions.append(checkBtn, helpBtn);
+  if (!done && !task.retry_of) actions.append(ntBtn);
   left.append(fb, actions);
 
   // Hinweise / Lösungsweg rechts
@@ -325,6 +327,15 @@ function renderTask(root, task, lastResult = null) {
       task.hints = r.task.hints; task.steps = r.task.steps; task.solution = r.task.solution;
       renderHelp(r.task);
       right.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) { toast(err.message); }
+  }
+
+  async function notTaught() {
+    if (!confirm("Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. Deine Eltern sehen, welches Thema das war.")) return;
+    try {
+      learn.session = await api(`child/task/${task.id}/not_taught`, { method: "POST" });
+      toast("Alles klar, hier kommt eine andere Aufgabe.");
+      renderLearn(root);
     } catch (err) { toast(err.message); }
   }
 

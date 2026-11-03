@@ -54,12 +54,16 @@ REGISTRY: dict[str, GeneratorInfo] = {}
 # Themen: id -> (Name, Beschreibung, von Klasse, bis Klasse). Wählen die Eltern im
 # Elternbereich eine Klasse, werden genau die Themen aktiv, deren Bereich sie enthält.
 TOPICS = {
+    "teilbarkeit": ("Teilbarkeit", "Teiler, ggT und kgV", 5, 6),
+    "flaechen": ("Flächen und Volumen", "Rechteck, Dreieck, Parallelogramm und Quader", 5, 6),
     "multiplikation": ("Multiplikation", "Malnehmen vom Einmaleins bis zu Sachaufgaben", 5, 7),
     "division": ("Division", "Teilen mit und ohne Rest bis zu Sachaufgaben", 5, 7),
     "brueche": ("Bruchrechnung", "Brüche verstehen, umformen und damit rechnen", 6, 7),
+    "rationale": ("Rationale Zahlen", "Rechnen mit negativen Zahlen und Vorzeichenregeln", 7, 7),
+    "zuordnungen": ("Zuordnungen", "Proportional und antiproportional, Dreisatz, Wertetabellen", 7, 7),
     "prozent": ("Prozentrechnung", "Prozentwert, Grundwert, Prozentsatz und Zinsen", 7, 8),
-    "terme": ("Terme", "Zusammenfassen, ausmultiplizieren, ausklammern, binomische Formeln", 8, 8),
-    "gleichungen": ("Lineare Gleichungen", "Gleichungen lösen, auch mit Klammern und Brüchen", 8, 9),
+    "terme": ("Terme", "Zusammenfassen, ausmultiplizieren, ausklammern, binomische Formeln", 7, 8),
+    "gleichungen": ("Lineare Gleichungen", "Gleichungen lösen, auch mit Klammern und Brüchen", 7, 9),
     "lin_funktionen": ("Lineare Funktionen", "Steigung, Achsenabschnitt, Funktionswerte und Nullstellen", 8, 9),
     "kreis": ("Kreis und Zylinder", "Umfang, Fläche, Oberfläche und Volumen mit π", 8, 9),
     "potenzen": ("Potenzen und Wurzeln", "Potenzgesetze, Zehnerpotenzen und Quadratwurzeln", 9, 10),
@@ -74,6 +78,9 @@ TOPICS = {
     "stochastik": ("Wahrscheinlichkeitsrechnung", "Laplace, Baumdiagramm, Binomialverteilung", 11, 12),
     "integrale": ("Integralrechnung", "Stammfunktionen, bestimmte Integrale, Flächen", 12, 12),
 }
+
+# Aufgabentypen, die erst ab einer höheren Klasse als ihr Thema drankommen
+GENERATOR_MIN_GRADE = {"term.binomisch": 8}
 
 # Beim allerersten Start aktiv (ohne gewählte Klasse)
 DEFAULT_ACTIVE = ("multiplikation", "division", "brueche")
@@ -137,6 +144,10 @@ def by_topic() -> dict[str, list[GeneratorInfo]]:
 
 
 SCHOOL_GRADES = tuple(range(5, 13))  # wählbare Klassen 5 bis 12
+
+
+def generator_fits_grade(gid: str, grade: int) -> bool:
+    return GENERATOR_MIN_GRADE.get(gid, 0) <= grade
 
 
 def topics_for_grade(grade: int) -> list[str]:
