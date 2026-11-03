@@ -1,8 +1,8 @@
 # Home-Assistant-App (Add-on) "Mathewelt"
 name: Mathewelt
-version: "0.3.0"
+version: "0.4.0"
 slug: mathewelt
-description: Mathe-Training (Klasse 5–10) mit Sternen, Belohnungen und Elternbereich
+description: Mathe-Training (Klasse 5–12) mit Sternen, Belohnungen und Elternbereich
 url: https://github.com/BabyIsh88/mathewelt
 arch:
   - amd64

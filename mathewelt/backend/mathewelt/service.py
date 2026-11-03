@@ -73,7 +73,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.3.0"
+APP_VERSION = "0.4.0"
 
 
 class MathError(Exception):

@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <b>Mathe-Training für Klasse 5 bis 10 als Home-Assistant-App: jeden Tag ein paar Aufgaben, Sterne sammeln, Belohnungstag verdienen.</b>
+  <b>Mathe-Training für Klasse 5 bis 12 als Home-Assistant-App: jeden Tag ein paar Aufgaben, Sterne sammeln, Belohnungstag verdienen.</b>
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.3.0-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.4.0-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
-  <img alt="Klasse 5–10" src="https://img.shields.io/badge/Klasse-5%E2%80%9310-f59e0b">
+  <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
   <a href="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml/badge.svg"></a>
 </p>
 
@@ -31,9 +31,9 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | 5 Sterne = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne). Es wird nichts automatisch freigeschaltet. |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit |
-| Klasse | Eltern wählen die Klasse (5–10), dann sind genau die passenden Themen aktiv. Einzelne Themen lassen sich frei dazu- oder abwählen. |
-| Aufgaben | 61 Aufgabentypen in 14 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
-| Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), mehrere Lösungen (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
+| Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv. Einzelne Themen lassen sich frei dazu- oder abwählen. |
+| Aufgaben | 80 Aufgabentypen in 19 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
+| Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2., Nachbearbeitung am selben Tag |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
@@ -56,8 +56,11 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | 9–10 | Quadratische Funktionen | Scheitelpunkt, Nullstellen, Funktionswerte |
 | 10 | Trigonometrie | Seiten und Winkel mit sin, cos, tan, Sachaufgaben |
 | 10 | Exponentielles Wachstum | Zinseszins, Wachstum und Abnahme |
-
-Klasse 11 und 12 (Ableitungen, Integrale, Vektoren, Wahrscheinlichkeit) folgen.
+| 11 | Exponentialfunktion und Logarithmus | Logarithmen, Exponentialgleichungen, ln |
+| 11–12 | Differentialrechnung | Ableitungen, Steigung, Tangente, Extrem- und Wendestellen |
+| 11–12 | Vektoren | Verbindungsvektor, Länge, Skalarprodukt, Orthogonalität, Mittelpunkt |
+| 11–12 | Wahrscheinlichkeitsrechnung | Laplace, Baumdiagramm, Binomialkoeffizient, Binomialverteilung |
+| 12 | Integralrechnung | Stammfunktionen, bestimmte Integrale, Flächen |
 
 ## Installation in Home Assistant
 

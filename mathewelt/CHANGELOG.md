@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.4.0
+- Klasse 11 und 12: Exponentialfunktion und Logarithmus, Differentialrechnung (Ableitung, Tangente,
+  Extrem- und Wendestellen), Vektoren, Wahrscheinlichkeitsrechnung, Integralrechnung (19 neue Aufgabentypen, insgesamt 80).
+- Stammfunktionen werden mit beliebiger Konstante akzeptiert (auch mit „+ C“).
+- Klassenwahl im Elternbereich jetzt von 5 bis 12.
+
 ## 0.3.0
 - Neue Themen für Klasse 7 bis 10: Prozentrechnung, Terme, lineare Gleichungen, lineare Funktionen,
   Kreis und Zylinder, Potenzen und Wurzeln, Satz des Pythagoras, quadratische Gleichungen und Funktionen,
