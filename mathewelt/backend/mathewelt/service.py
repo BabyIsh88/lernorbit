@@ -75,7 +75,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.5.3"
+APP_VERSION = "0.5.4"
 
 
 class MathError(Exception):
@@ -97,6 +97,35 @@ def grade_for(correct: int, total: int = 20) -> str:
 
 def _j(x) -> str:
     return json.dumps(x, ensure_ascii=False)
+
+
+def _without_result(steps: list[str], written: dict | None) -> tuple[list[str], dict | None]:
+    """Rechenweg bis vor das Ergebnis: letzter Schritt weg, Raster nur so weit wie der vorletzte Schritt."""
+    keep = max(0, len(steps) - 1)
+    if not written or not written.get("upto"):
+        return steps[:keep], None if written and keep == 0 else written
+    qn = len(written.get("qcols") or [])
+    # Beim Teilen steht das Ergebnis oben Ziffer für Ziffer: bis vor die letzte Ergebnisziffer zurückgehen
+    while qn and keep > 0 and (written["upto"][keep - 1][1] or 0) >= qn:
+        keep -= 1
+    # Beim Malnehmen verraten die Teilschritte des Addierens jede Ergebnisziffer: nur die Anleitung zeigen
+    while keep > 0 and steps[keep - 1].startswith("   "):
+        keep -= 1
+    upto = written["upto"][:keep]
+    if not upto:
+        return [], None
+    rows_vis, q_vis = upto[-1]
+    hidden_q = set((written.get("qcols") or [])[q_vis:]) if q_vis is not None else set()
+    rows = []
+    for ri, r in enumerate(written["rows"]):
+        r = dict(r)
+        if ri >= rows_vis:
+            r["cells"] = [""] * len(r["cells"])
+            r.pop("note", None)
+        elif ri == 0 and hidden_q:
+            r["cells"] = ["" if i in hidden_q else c for i, c in enumerate(r["cells"])]
+        rows.append(r)
+    return steps[:keep], {**written, "rows": rows, "upto": upto}
 
 
 class Mathewelt:
@@ -1039,10 +1068,15 @@ class Mathewelt:
             "hints": hints, "hints_total": len(data["hints"]),
             "steps": data["steps"] if show_steps and row["attempts"] > 0 or reveal else [],
             "written": data.get("written") if show_steps and row["attempts"] > 0 or reveal else None,
-            "solution": data["solution"] if (done or (show_steps and row["attempts"] > 0) or reveal) else None,
+            "solution": data["solution"] if done or reveal else None,
             "history": attempts, "retry_of": row["retry_of"],
             "can_get_steps": row["attempts"] >= 1 and not row["steps_shown"] and not done,
+            "result_hidden": False,
         }
+        if not done and not reveal and out["steps"]:
+            # Noch ein Versuch offen: Rechenweg ohne den letzten Schritt (dort steht das Ergebnis)
+            out["steps"], out["written"] = _without_result(out["steps"], out["written"])
+            out["result_hidden"] = True
         return out
 
     def _durations(self, session_row) -> tuple[dict, dict]:

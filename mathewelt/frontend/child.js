@@ -362,7 +362,8 @@ function stepCard(t) {
         h("button", { class: "btn soft sm", disabled: k === 0, onclick: () => { k -= 1; draw(); } }, "Zurück"),
         last ? null : h("button", { class: "btn sm", onclick: () => { k += 1; draw(); } }, "Nächster Schritt"),
         last ? null : h("button", { class: "btn soft sm", onclick: () => { k = n - 1; draw(); } }, "Alles zeigen")) : null,
-      last && t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null].filter(Boolean));
+      last && t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null,
+      last && t.result_hidden ? h("p", { class: "small muted" }, "Den letzten Schritt rechnest du selbst. Das Ergebnis siehst du nach deinem letzten Versuch.") : null].filter(Boolean));
   };
   draw();
   return card;
