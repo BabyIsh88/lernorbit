@@ -435,3 +435,15 @@ def test_reward_name_setting(mw):
     assert mw.settings["reward_name"] == "Belohnungstag"
     assert mw.update_settings({"reward_name": "  Kinotag "}, "test")["reward_name"] == "Kinotag"
     assert mw.update_settings({"reward_name": ""}, "test")["reward_name"] == "Belohnungstag"
+
+
+def test_placement_summary_for_parents(mw):
+    mw.db.set_meta("placement_required", True)
+    v = mw.start_today("kind")
+    assert v["kind"] == "placement"
+    solve(mw, v["id"])
+    s = mw.session_view(v["id"], reveal=True)
+    rows = s["result"]["placement"]
+    assert sum(r["total"] for r in rows) == 12
+    assert all(r["correct"] == r["total"] and r["level"] == 3 and r["level_name"] == "schwer" for r in rows)
+    assert all(t["history"] for t in s["tasks"])
