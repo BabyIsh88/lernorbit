@@ -7,7 +7,7 @@
 - Eltern wählen im Elternbereich die Klasse des Kindes. Dann sind genau die passenden Themen aktiv.
 - Neue Antwortarten mit exakter Prüfung: Terme (z. B. 3x² − 2x + 1), mehrere Lösungen (3; −2), gerundete Ergebnisse.
 - Eigenes Tastenfeld für Terme mit x, Hochzahl und Klammern.
-- Neues Logo.
+- Neues Logo, auch als Favicon, Homescreen-Symbol und in der Kopfzeile.
 
 ## 0.2.2
 - Bessere Darstellung auf dem Smartphone: Lernen, Blitzrunde und Elternbereich.
