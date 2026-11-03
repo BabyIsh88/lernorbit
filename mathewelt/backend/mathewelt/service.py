@@ -1158,6 +1158,7 @@ class Mathewelt:
             star = result["success"]
         elif s["kind"] == "placement":
             result["levels"] = self._apply_placement(session_id)
+            result["placement"] = self._placement_summary(session_id, result["levels"])
         if s["kind"] in ("daily", "friday", "extra"):
             result["adapted"] = self._adapt(session_id)
         if star and day.weekday() < 5:
@@ -1210,6 +1211,15 @@ class Mathewelt:
             for s in self.db.q("SELECT id FROM subtopics WHERE topic_id=?", (tid,)):
                 self._set_skill(s["id"], lvl, "einstufung")
         return levels
+
+    def _placement_summary(self, session_id: int, levels: dict) -> list[dict]:
+        """Für den Elternbereich: pro Thema richtig im Erstversuch und die daraus gesetzte Stufe."""
+        names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
+        rows = self.db.q("SELECT topic_id, COUNT(*) n, SUM(COALESCE(first_correct,0)) fc FROM tasks "
+                         "WHERE session_id=? AND retry_of IS NULL GROUP BY topic_id", (session_id,))
+        return [{"topic_id": r["topic_id"], "topic": names.get(r["topic_id"], r["topic_id"]), "correct": r["fc"],
+                 "total": r["n"], "level": levels.get(r["topic_id"]), "level_name": LEVEL_NAMES.get(levels.get(r["topic_id"]), "")}
+                for r in rows]
 
     # ================================================================ Sterne und Belohnungen
 

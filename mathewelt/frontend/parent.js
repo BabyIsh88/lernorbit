@@ -122,6 +122,16 @@ export async function pSession(root, id) {
     h("p", {}, `Status: ${status[s.status]} · Erstversuch ${s.first_correct}/${s.total} · nach Nachbearbeitung ${s.final_correct}/${s.total}` +
       (r.grade ? ` · Stufe: ${r.grade}` : "") + (r.success !== undefined ? (r.success ? " · Stern" : " · kein Stern") : "")),
     s.plan ? h("details", {}, h("summary", {}, "Wie wurde die Serie zusammengestellt?"), h("ul", {}, (s.plan.explain || []).map((x) => h("li", {}, x)))) : null));
+  if (s.kind === "placement" && (r.placement || r.levels)) {
+    const rows = r.placement || Object.entries(r.levels).map(([topic, level]) => ({ topic, level, level_name: LEVEL[level] }));
+    root.append(h("div", { class: "card" }, h("h2", {}, "Ergebnis der Einstufung"),
+      h("p", { class: "small muted" }, "Pro Thema zählt der erste Versuch: ab 90 % richtig Stufe schwer, ab 50 % mittel, sonst leicht. Die Stufe gilt für alle Unterthemen des Themas und passt sich danach automatisch an."),
+      h("table", {}, h("thead", {}, h("tr", {}, ["Thema", "Richtig im Erstversuch", "Eingestuft als"].map((x) => h("th", {}, x)))),
+        h("tbody", {}, rows.map((x) => h("tr", {}, h("td", {}, x.topic),
+          h("td", {}, x.total ? `${x.correct} von ${x.total}` : "–"),
+          h("td", {}, h("span", { class: "badge" }, x.level_name || LEVEL[x.level] || "–")))))),
+      h("p", { class: "small muted" }, "Die aktuelle Stufe jedes Unterthemas siehst du unter „Themen“.")));
+  }
   const tbl = h("table", {},
     h("thead", {}, h("tr", {}, ["#", "Thema", "Aufgabe", "Lösung", "Antworten", "Erst", "End"].map((x) => h("th", {}, x)))),
     h("tbody", {}, s.tasks.map((t) => h("tr", {},
@@ -129,7 +139,9 @@ export async function pSession(root, id) {
       h("td", { class: "small" }, t.topic_name, h("br"), h("span", { class: "muted" }, `${t.subtopic_name} · ${t.level_name}`)),
       h("td", { html: mathHTML(t.prompt) }),
       h("td", {}, math(t.solution || "")),
-      h("td", { class: "small" }, t.history.map((a) => h("div", {}, `${a.n}. `, fmtAnswer(a.answer), " ", h("span", { class: "badge " + (a.status === "correct" ? "ok" : "bad") }, a.status === "correct" ? "richtig" : a.status === "form" ? "Form" : "falsch")))),
+      h("td", { class: "small" }, t.history.length ? null : h("span", { class: "muted" }, "nicht bearbeitet"),
+        t.history.map((a) => h("div", {}, `${a.n}. `, fmtAnswer(a.answer), " ", h("span", { class: "badge " + (a.status === "correct" ? "ok" : "bad") }, a.status === "correct" ? "richtig" : a.status === "form" ? "Form" : "falsch"))),
+        t.hints.length ? h("div", { class: "muted" }, `${t.hints.length} Hinweis${t.hints.length > 1 ? "e" : ""} gezeigt`) : null),
       h("td", {}, t.first_correct == null ? "" : t.first_correct ? "✓" : "✗"),
       h("td", {}, t.final_correct == null ? "" : t.final_correct ? "✓" : "✗")))));
   root.append(h("div", { class: "card scroll" }, tbl));

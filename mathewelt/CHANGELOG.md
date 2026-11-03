@@ -5,6 +5,8 @@
   Extrem- und Wendestellen), Vektoren, Wahrscheinlichkeitsrechnung, Integralrechnung (19 neue Aufgabentypen, insgesamt 80).
 - Stammfunktionen werden mit beliebiger Konstante akzeptiert (auch mit „+ C“).
 - Klassenwahl im Elternbereich jetzt von 5 bis 12.
+- Elternbereich: Beim Einstufungstest steht pro Thema, wie viele Aufgaben im Erstversuch richtig waren und welche Stufe daraus wurde.
+  In jeder Serie sieht man zusätzlich, wie viele Hinweise gezeigt wurden.
 
 ## 0.3.0
 - Neue Themen für Klasse 7 bis 10: Prozentrechnung, Terme, lineare Gleichungen, lineare Funktionen,
