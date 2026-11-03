@@ -1,0 +1,136 @@
+// Einstieg: Rolle vom Server holen, dann Hash-Router für Kind bzw. Eltern.
+// Die Rolle bestimmt nur, welche Oberfläche angezeigt wird. Der Schutz liegt im Server (403).
+
+import { api, h, names } from "./core.js";
+import { viewLearn, viewProgress, viewStart, viewStars } from "./child.js";
+import { viewBlitz, viewBlitzRound } from "./blitz.js";
+import { pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
+
+const app = document.getElementById("app");
+let me = null;
+
+const CHILD_TABS = [
+  ["start", "🏠", "Start"],
+  ["blitz", "⚡", "Blitzrunde"],
+  ["sterne", "⭐", "Meine Sterne"],
+  ["fortschritt", "📈", "Mein Fortschritt"],
+];
+
+function childTabbar(active) {
+  return h("nav", { class: "tabbar", "aria-label": "Navigation" },
+    CHILD_TABS.map(([id, ico, label]) =>
+      h("a", { href: `#/${id}`, class: id === active ? "on" : "" }, h("span", { class: "ico", "aria-hidden": "true" }, ico), label)));
+}
+
+function devBar() {
+  if (!me.dev) return null;
+  const set = (role) => { document.cookie = `mw_dev_role=${role}; path=/; SameSite=Lax`; location.hash = role === "parent" ? "#/eltern/uebersicht" : "#/start"; location.reload(); };
+  return h("div", { class: "devbar" }, "Vorschaumodus: ",
+    h("button", { class: "btn sm soft", onclick: () => set("child") }, "als Kind"),
+    h("button", { class: "btn sm soft", onclick: () => set("parent") }, "als Eltern"));
+}
+
+function header(title) {
+  return h("header", { class: "top" }, h("h1", {}, title), h("span", { class: "who" }, me.name || ""));
+}
+
+async function renderChild(parts, root) {
+  const [page, id] = parts;
+  root.append(header("Mathewelt"));
+  const main = h("main");
+  root.append(main);
+  if (page === "lernen" && id) await viewLearn(main, Number(id));
+  else if (page === "blitz" && id) await viewBlitzRound(main, Number(id));
+  else if (page === "blitz") await viewBlitz(main);
+  else if (page === "sterne") await viewStars(main);
+  else if (page === "fortschritt") await viewProgress(main);
+  else await viewStart(main);
+  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page || "start"));
+}
+
+async function renderParent(parts, root) {
+  const [, page = "uebersicht", arg] = parts;
+  root.append(header("Mathewelt Elternbereich"));
+  const tab = page === "serie" ? "ergebnisse" : page;
+  root.append(parentNav(tab));
+  const main = h("main");
+  root.append(main);
+  switch (page) {
+    case "ergebnisse": return pResults(main);
+    case "serie": return pSession(main, Number(arg));
+    case "themen": return pTopics(main);
+    case "wochenplan": return pPlan(main, arg);
+    case "sterne": return pStars(main);
+    case "berichte": return pReports(main, arg);
+    case "einstellungen": return pSettings(main);
+    default: return pOverview(main);
+  }
+}
+
+let renderId = 0;
+
+async function route() {
+  const my = ++renderId;
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const root = h("div");
+  const bar = devBar();
+  if (bar) root.append(bar);
+  try {
+    if (me.role === "parent") {
+      if (parts[0] !== "eltern") { location.replace("#/eltern/uebersicht"); return; }
+      await renderParent(parts, root);
+    } else if (me.role === "child") {
+      if (parts[0] === "eltern") { location.replace("#/start"); return; }
+      await renderChild(parts, root);
+    }
+  } catch (e) {
+    root.append(h("div", { class: "card" }, h("h2", {}, "Hoppla"), h("p", {}, e.message || String(e)),
+      h("button", { class: "btn", onclick: () => route() }, "Nochmal versuchen")));
+  }
+  if (my !== renderId) return; // inzwischen wurde weiter navigiert
+  app.replaceChildren(root);
+  window.scrollTo(0, 0);
+}
+
+// Hinweis für Konten ohne Rolle. Beim ersten Start ist noch niemand eingetragen.
+function setupCard(m) {
+  const a = m.account || {};
+  const card = h("div", { class: "card" }, h("h2", {}, m.configured === false ? "Willkommen in der Mathewelt" : "Kein Zugang"));
+  if (m.configured === false) {
+    card.append(h("p", {}, "Die Mathewelt ist noch nicht eingerichtet. Ein Administrator trägt einmalig ein, wer Elternteil und wer Kind ist:"),
+      h("ol", {},
+        h("li", {}, "Einstellungen → Apps → Mathewelt → Konfiguration öffnen."),
+        h("li", {}, "Unter „parent_users“ die Eltern eintragen, unter „child_user“ das Kind. Erlaubt sind Benutzername, Anzeigename oder Benutzer-ID aus Einstellungen → Personen → Benutzer."),
+        h("li", {}, "Speichern und die App neu starten, dann diese Seite neu laden.")));
+  } else {
+    card.append(h("p", {}, "Dieses Konto ist für die Mathewelt nicht freigeschaltet. Ein Elternteil kann es in der Konfiguration der App eintragen."));
+  }
+  if (a.id) {
+    card.append(h("p", { class: "small muted" }, "Dein Konto: ",
+      h("strong", {}, a.display || a.name || "ohne Namen"), a.name ? ` · Benutzername ${a.name}` : "", ` · ID ${a.id}`));
+  }
+  return card;
+}
+
+async function boot() {
+  try {
+    me = await api("me");
+  } catch (e) {
+    if (e.status === 403) me = { role: "none" };
+  }
+  if (!me) {
+    app.replaceChildren(h("div", { class: "card" }, h("h2", {}, "Keine Verbindung"), h("p", {}, "Die Mathewelt ist gerade nicht erreichbar. Bitte später nochmal versuchen.")));
+    return;
+  }
+  names.me = me.name || "";
+  names.child = me.role === "child" ? names.me : (me.child_name || "");
+  if (me.reward) names.reward = me.reward;
+  if (me.role === "none") {
+    app.replaceChildren(setupCard(me));
+    return;
+  }
+  window.addEventListener("hashchange", route);
+  route();
+}
+
+boot();

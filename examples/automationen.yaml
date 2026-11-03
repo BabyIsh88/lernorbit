@@ -1,0 +1,86 @@
+# Beispiel-Automationen für die Mathewelt (optional).
+# Anlegen: Einstellungen → Automationen → Neu → ⋮ → In YAML bearbeiten → je einen Block einfügen.
+# Ersetze vorher:
+#   notify.mobile_app_KIND     → Benachrichtigungsdienst vom Gerät des Kindes
+#   notify.mobile_app_ELTERN   → Benachrichtigungsdienst vom Gerät eines Elternteils
+#   /XXXXXXXX_mathewelt        → Pfad der Mathewelt in der Seitenleiste (App öffnen, Adresszeile ansehen)
+
+- alias: "Mathewelt: Erinnerung ans Kind"
+  description: "Mo–Fr nachmittags erinnern, wenn das Training noch offen ist."
+  mode: single
+  triggers:
+    - trigger: time
+      at: "15:30:00"
+    - trigger: time
+      at: "17:30:00"
+  conditions:
+    - condition: time
+      weekday: [mon, tue, wed, thu, fri]
+    - condition: state
+      entity_id: sensor.mathewelt_heute
+      state: [offen, einstufung, in_arbeit]
+  actions:
+    - action: notify.mobile_app_KIND
+      data:
+        title: "Mathewelt"
+        message: >-
+          {% if is_state('sensor.mathewelt_heute', 'in_arbeit') %}Du hast schon
+          {{ state_attr('sensor.mathewelt_heute', 'erledigt') }} von
+          {{ state_attr('sensor.mathewelt_heute', 'aufgaben') }} Aufgaben geschafft. Mach weiter!
+          {% else %}Dein {{ state_attr('sensor.mathewelt_heute', 'art') }} wartet auf dich. Du schaffst das!{% endif %}
+        data:
+          url: /XXXXXXXX_mathewelt
+
+- alias: "Mathewelt: Ergebnis an Eltern"
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_serie_abgeschlossen
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.event.data.kind in ['daily', 'friday'] }}"
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: >-
+          {{ 'Lernzielkontrolle' if trigger.event.data.kind == 'friday' else 'Tagestraining' }}:
+          {{ '⭐ Stern' if trigger.event.data.success else 'kein Stern' }}
+        message: >-
+          {{ trigger.event.data.first_correct }} von {{ trigger.event.data.total }} im ersten Versuch richtig
+          ({{ trigger.event.data.final_correct }} nach Hilfen).
+          {% if trigger.event.data.grade %}Stufe: {{ trigger.event.data.grade }}.{% endif %}
+
+- alias: "Mathewelt: Belohnung verdient"
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_belohnung_verdient
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "5 Sterne erreicht 🎉"
+        message: "Bitte im Elternbereich einen Belohnungstag (Sa oder So) genehmigen."
+        data:
+          url: /XXXXXXXX_mathewelt
+
+- alias: "Mathewelt: Belohnungstag genehmigt"
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_belohnung_genehmigt
+  actions:
+    - action: notify.mobile_app_KIND
+      data:
+        title: "Super gemacht!"
+        message: "Dein Belohnungstag ist am {{ as_datetime(trigger.event.data.day).strftime('%d.%m.') }}."
+
+- alias: "Mathewelt: Wochenbericht"
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_wochenbericht
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Mathewelt Wochenbericht {{ trigger.event.data.week }}"
+        message: "{{ trigger.event.data.summary | truncate(250) }}"

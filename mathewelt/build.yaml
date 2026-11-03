@@ -1,0 +1,5 @@
+# Basis-Image der offiziellen HA-Python-Images. Tag bei der Installation prüfen
+# (https://github.com/home-assistant/docker-base) und ggf. anpassen.
+build_from:
+  amd64: ghcr.io/home-assistant/amd64-base-python:3.12-alpine3.20
+  aarch64: ghcr.io/home-assistant/aarch64-base-python:3.12-alpine3.20

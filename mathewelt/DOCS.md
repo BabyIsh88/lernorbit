@@ -1,0 +1,34 @@
+# Mathewelt
+
+Mathe-Training für ein Kind (Klasse 5–7) mit Sternen, Belohnungstag und Elternbereich.
+Alles läuft lokal in Home Assistant, ohne Cloud und ohne eigenes Passwort.
+
+## Einrichtung (einmalig)
+
+Nach der Installation ist niemand eingetragen und niemand hat Zugriff.
+
+1. Unter **Einstellungen → Personen → Benutzer** nachsehen, wie die Konten heißen.
+   Das Kind braucht ein eigenes Konto, das **kein Administrator** ist.
+   Tipp: Öffnet ein Konto die Mathewelt, zeigt sie Benutzername und ID dieses Kontos an.
+2. Hier im Reiter **Konfiguration** eintragen:
+   - `parent_users`: ein oder mehrere Eltern (Benutzername, Anzeigename oder Benutzer-ID)
+   - `child_user`: das Konto des Kindes
+3. Speichern und die App **neu starten**.
+
+Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrage.
+
+## Danach im Elternbereich
+- **Einstellungen → Namen**: So spricht die App jede Person an (Standard: Vorname aus Home Assistant).
+- **Einstellungen → Belohnung**: Name der Belohnung für 5 Sterne (Standard „Belohnungstag“).
+- **Einstellungen → Lernfreie Tage**: optional Ferien-Sensor und Arbeitstag-Sensor (z. B. aus der Workday-Integration).
+- **Themen**: Themen, Gewichtung, Schwierigkeit und Wochenplan.
+
+## Daten
+`/data/mathewelt.sqlite`, nächtliche Kopien in `/data/backups/` (30 Tage). Teil jeder HA-Sicherung.
+
+## In Home Assistant
+- `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
+- `sensor.mathewelt_sterne`: Sterne gesamt, Attribute fortschritt, ziel, genehmigt
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`
+
+Die Mathewelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.

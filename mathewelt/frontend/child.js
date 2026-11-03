@@ -1,0 +1,453 @@
+// Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
+
+import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, mathHTML, names, pct, starRow, toast } from "./core.js";
+
+const learn = { session: null, sending: false };
+
+function greeting() {
+  const hr = new Date().getHours();
+  return hr < 11 ? "Guten Morgen" : hr < 17 ? "Hallo" : "Guten Abend";
+}
+
+function rewardBanner(stars) {
+  const open = stars.open_rewards || [];
+  if (!open.length) return null;
+  const approved = open.filter((r) => r.status === "approved");
+  return h("div", { class: "banner reward" },
+    `Super gemacht${comma(names.me)}! Du hast dir einen ${names.reward} verdient!`,
+    approved.length
+      ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
+      : h("div", { class: "small" }, "Deine Eltern suchen gleich einen Samstag oder Sonntag dafür aus."));
+}
+
+function starCard(stars) {
+  return h("div", { class: "card center" },
+    h("h2", {}, "Meine Sterne"),
+    starRow(stars.progress, stars.goal),
+    h("div", { class: "starnum" }, stars.text),
+    h("div", { class: "muted small" }, `Insgesamt gesammelt: ${stars.balance} Stern${stars.balance === 1 ? "" : "e"}`));
+}
+
+// ---------------------------------------------------------------- Start
+
+export async function viewStart(root) {
+  const data = await api("child/home");
+  const t = data.today;
+  const s = data.stars;
+  root.append(rewardBanner(s) || "");
+
+  if (!t.kind) {
+    const wk = t.free_reason === "weekend";
+    root.append(h("div", { class: "hero" },
+      h("h2", {}, wk ? `Schönes Wochenende${comma(names.me)}! Du hast heute lernfrei!` : `Heute ist lernfrei${comma(names.me)}!`),
+      h("p", {}, wk ? "Erhol dich gut. Deine Sterne und Belohnungen bleiben dir erhalten." : `Grund: ${t.free_label}. Genieß den Tag!`)));
+    root.append(starCard(s));
+    extrasCard(root, t);
+    blitzCard(root);
+    return;
+  }
+
+  const main = t.sessions.find((x) => x.kind === t.kind);
+  let title, text, btn;
+  if (t.placement_open || t.placement_required) {
+    title = "Erst einmal schauen, was du schon kannst";
+    text = "Ein kurzer Einstufungstest mit 12 Aufgaben. Ohne Note und ohne Druck. Danach passen deine Übungen besser zu dir.";
+    btn = t.placement_open ? "Einstufung fortsetzen" : "Einstufung starten";
+  } else if (!main) {
+    title = t.kind === "friday" ? "Heute ist Lernzielkontrolle" : "Deine Übungen für heute";
+    text = t.kind === "friday"
+      ? "20 Aufgaben zu dem, was du diese Woche geübt hast. Ab 16 richtigen gibt es einen Stern."
+      : "15 Aufgaben, etwa 20 bis 30 Minuten. Ab 12 richtigen gibt es einen Stern.";
+    btn = "Los geht's";
+  } else if (main.status === "open") {
+    title = "Weiter geht's!";
+    text = `Du hast schon ${main.done} von ${main.total} Aufgaben geschafft.`;
+    btn = "Weitermachen";
+  } else {
+    const r = main.result || {};
+    title = r.success ? "Für heute geschafft!" : "Heute fertig gerechnet";
+    text = r.success
+      ? `${r.final_correct} von ${r.total} richtig. Super! Dein Stern für heute ist da.`
+      : `${r.final_correct} von ${r.total} richtig. Mit der Nachbearbeitung kannst du es noch schaffen.`;
+    btn = null;
+  }
+  root.append(h("div", { class: "hero" },
+    h("h2", {}, `${greeting()}${comma(names.me)}!`),
+    h("p", {}, `${t.weekday}: ${title}`)));
+  const card = h("div", { class: "card" }, h("p", {}, text));
+  if (main && main.status === "completed") {
+    card.append(h("div", { class: "actions" },
+      h("a", { class: "btn soft", href: `#/lernen/${main.id}` }, "Ergebnis ansehen")));
+  }
+  if (main && main.status !== "completed") {
+    card.prepend(h("div", { class: "progress", "aria-hidden": "true" },
+      Array.from({ length: main.total }, (_, i) => h("span", { class: i < main.done ? "ok" : "" }))));
+  }
+  if (btn) {
+    card.append(h("button", {
+      class: "btn big", onclick: async (e) => {
+        e.target.disabled = true;
+        try {
+          const v = await api("child/start", { method: "POST" });
+          location.hash = `#/lernen/${v.id}`;
+        } catch (err) { toast(err.message); e.target.disabled = false; }
+      },
+    }, btn));
+  }
+  root.append(card);
+  root.append(starCard(s));
+  extrasCard(root, t);
+  blitzCard(root);
+}
+
+function blitzCard(root) {
+  root.append(h("a", { class: "card blitz-teaser", href: "#/blitz" },
+    h("span", { class: "big-ico", "aria-hidden": "true" }, "⚡"),
+    h("span", {}, h("strong", {}, "Blitzrunde Einmaleins"), h("br"),
+      h("span", { class: "small muted" }, "Wie viele schaffst du in einer Minute? Freiwillig, ohne Sterne."))));
+}
+
+function extrasCard(root, t) {
+  if (!t.extras || !t.extras.length) return;
+  root.append(h("div", { class: "card" }, h("h2", {}, "Zusatzübungen"),
+    h("p", { class: "muted" }, "Freiwillig, ohne Stern. Einfach zum Üben."),
+    t.extras.map((x) => h("div", { class: "row" },
+      h("span", {}, `${x.total} Aufgaben, ${x.done} erledigt`),
+      h("a", { class: "btn soft sm", href: `#/lernen/${x.id}` }, x.done ? "Weitermachen" : "Starten")))));
+}
+
+// ---------------------------------------------------------------- Lernen
+
+export async function viewLearn(root, id) {
+  if (!id) {
+    const home = await api("child/home");
+    const t = home.today;
+    const main = t.placement_open || t.sessions.find((x) => x.kind === t.kind && x.status !== "expired");
+    if (main) { location.hash = `#/lernen/${main.id}`; return; }
+    root.append(h("div", { class: "card" }, h("h2", {}, "Lernen"),
+      h("p", {}, t.kind ? "Starte deine Übungen auf der Startseite." : "Heute ist lernfrei."),
+      h("a", { class: "btn", href: "#/start" }, "Zur Startseite")));
+    return;
+  }
+  learn.session = await api(`child/session/${id}`);
+  renderLearn(root);
+}
+
+function progressBar(s) {
+  const originals = s.tasks.filter((t) => t.retry_of === null);
+  const retries = s.tasks.filter((t) => t.retry_of !== null);
+  const cur = s.current ? s.current.id : null;
+  const cls = (t) => t.id === cur ? "cur" : t.status !== "done" ? "" : t.first_correct ? "ok" : t.final_correct ? "fix" : "bad";
+  return h("div", {},
+    h("div", { class: "progress", "aria-label": `${s.done} von ${s.total} erledigt` }, originals.map((t) => h("span", { class: cls(t) }))),
+    retries.length ? h("div", { class: "small muted" }, "Nachbearbeitung") : null,
+    retries.length ? h("div", { class: "progress" }, retries.map((t) => h("span", { class: cls(t) }))) : null);
+}
+
+function renderLearn(root) {
+  root.innerHTML = "";
+  const s = learn.session;
+  const title = KIND[s.kind] || "Übung";
+  root.append(h("div", { class: "row" },
+    h("h2", { style: { margin: 0 } }, title),
+    h("span", { class: "spacer" }),
+    h("span", { class: "muted" }, `${s.done} von ${s.total}`)));
+  root.append(progressBar(s));
+  if (!s.current) { renderSummary(root, s); return; }
+  renderTask(root, s.current);
+}
+
+function renderTask(root, task, lastResult = null) {
+  const wrap = h("div", { class: "layout-learn" });
+  const left = h("div", { class: "card" });
+  const right = h("div", {});
+  wrap.append(left, right);
+  root.append(wrap);
+
+  const isRetry = task.retry_of !== null;
+  left.append(h("div", { class: "row small muted" },
+    h("span", {}, `Aufgabe ${task.pos + 1}`),
+    h("span", { class: "lvl" }, task.level_name),
+    isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null));
+  const long = task.prompt.length > 70;
+  left.append(h("div", { class: "task" + (long ? " long" : ""), html: mathHTML(task.prompt) }));
+
+  const done = task.status === "done";
+  const st = { text: "", q: "", r: "", choice: "", field: "text" };
+
+  // Eingabe
+  const inputs = h("div", {});
+  let mainInput = null;
+  const preview = h("div", { class: "preview", "aria-live": "polite" });
+  const upd = () => {
+    if (task.input === "number") preview.innerHTML = st.text ? "= " + inputPreviewHTML(st.text) : "";
+    checkBtn.disabled = done || !(task.input === "number" ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
+  };
+  if (task.input === "number") {
+    mainInput = h("input", {
+      class: "answer", type: "text", inputmode: "none", autocomplete: "off", autocapitalize: "off",
+      "aria-label": "Deine Antwort", placeholder: "Antwort", disabled: done,
+      oninput: (e) => { st.text = e.target.value; upd(); },
+      onkeydown: (e) => { if (e.key === "Enter") checkBtn.click(); },
+    });
+    inputs.append(h("div", { class: "answer-row" }, mainInput, task.unit ? h("span", { class: "unit" }, task.unit) : null), preview);
+  } else if (task.input === "remainder") {
+    const q = h("input", { class: "answer small", type: "text", inputmode: "none", placeholder: "Ergebnis", "aria-label": "Ergebnis", disabled: done,
+      onfocus: () => { st.field = "q"; }, oninput: (e) => { st.q = e.target.value; upd(); } });
+    const r = h("input", { class: "answer small", type: "text", inputmode: "none", placeholder: "Rest", "aria-label": "Rest", disabled: done,
+      onfocus: () => { st.field = "r"; }, oninput: (e) => { st.r = e.target.value; upd(); } });
+    mainInput = q;
+    st.field = "q";
+    inputs.append(h("div", { class: "answer-row" }, q, h("span", { class: "unit" }, "Rest"), r));
+    inputs._fields = { q, r };
+  } else {
+    const box = h("div", { class: "compare" });
+    for (const sym of ["<", "=", ">"]) {
+      box.append(h("button", {
+        type: "button", "aria-label": { "<": "kleiner als", "=": "gleich", ">": "größer als" }[sym], disabled: done,
+        onclick: (e) => { st.choice = sym; box.querySelectorAll("button").forEach((b) => b.classList.remove("sel")); e.currentTarget.classList.add("sel"); upd(); },
+      }, sym));
+    }
+    inputs.append(box);
+  }
+  left.append(inputs);
+
+  // Tastenfeld
+  if (task.input !== "compare" && !done) {
+    const keys = ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", "−", "0", ",", "␣", "C"];
+    const pad = h("div", { class: "keypad", "aria-label": "Zahlen-Tastatur" });
+    for (const k of keys) {
+      if (task.input === "remainder" && ["/", "−", ",", "␣"].includes(k)) { pad.append(h("span")); continue; }
+      pad.append(h("button", {
+        type: "button", class: /[0-9]/.test(k) ? "" : "op",
+        "aria-label": { "⌫": "löschen", "␣": "Leerzeichen für gemischte Zahl", C: "alles löschen", "−": "minus", "/": "Bruchstrich", ",": "Komma" }[k] || k,
+        onclick: () => {
+          const f = task.input === "remainder" ? st.field : "text";
+          let v = st[f];
+          if (k === "⌫") v = v.slice(0, -1);
+          else if (k === "C") v = "";
+          else if (k === "␣") v = v.endsWith(" ") || !v ? v : v + " ";
+          else if (k === "−") v = v.startsWith("-") ? v.slice(1) : "-" + v;
+          else v += k;
+          st[f] = v;
+          const el = task.input === "remainder" ? inputs._fields[f] : mainInput;
+          el.value = v.replace(/^-/, "−");
+          upd();
+        },
+      }, k === "␣" ? "Leer" : k));
+    }
+    left.append(pad);
+  }
+
+  const fb = h("div", {});
+  const checkBtn = h("button", { class: "btn big", disabled: true, onclick: () => submit() }, "Antwort prüfen");
+  const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, "Hilfe");
+  const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe");
+  const actions = h("div", { class: "actions" });
+  if (done) actions.append(nextBtn); else actions.append(checkBtn, helpBtn);
+  left.append(fb, actions);
+
+  // Hinweise / Lösungsweg rechts
+  const renderHelp = (t) => {
+    right.innerHTML = "";
+    if (t.hints.length) {
+      right.append(h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "Hinweis"),
+        t.hints.map((x) => h("p", { html: mathHTML(x) }))));
+    }
+    if (t.steps.length) {
+      right.append(h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "Schritt für Schritt"),
+        h("ol", { class: "steps" }, t.steps.map((x) => h("li", { html: mathHTML(x) }))),
+        t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null));
+    }
+  };
+  renderHelp(task);
+
+  if (lastResult) showResult(lastResult, task);
+  else if (done) showResult(null, task);
+
+  function showResult(res, t) {
+    fb.innerHTML = "";
+    if (res && res.status === "invalid") { fb.append(h("div", { class: "feedback warn" }, res.message)); return; }
+    if (t.status === "done") {
+      if (t.final_correct) {
+        const msg = t.attempts === 1 ? ["Super, richtig!", "Klasse!", "Genau richtig!", "Stark gerechnet!"][t.id % 4]
+          : "Richtig! Toll, dass du drangeblieben bist.";
+        fb.append(h("div", { class: "feedback ok" }, msg, res && res.note ? h("div", { class: "small" }, res.note) : null));
+      } else {
+        fb.append(h("div", { class: "feedback info" }, "Diese Aufgabe war knifflig. Schau dir den Lösungsweg rechts in Ruhe an. Beim nächsten Mal klappt es!"));
+      }
+    } else if (res) {
+      const left = t.max_attempts - t.attempts;
+      const base = res.status === "form" ? res.message : (res.message || "Noch nicht ganz.");
+      fb.append(h("div", { class: "feedback bad" }, base,
+        h("div", { class: "small" }, t.steps.length ? "Schau dir den Lösungsweg an und versuche es noch einmal." : "Lies den Hinweis und versuche es noch einmal.",
+          ` (noch ${left} Versuch${left === 1 ? "" : "e"})`)));
+    }
+  }
+
+  async function submit() {
+    if (learn.sending) return;
+    learn.sending = true;
+    checkBtn.disabled = true;
+    const answer = task.input === "number" ? { text: st.text } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
+    try {
+      const r = await api(`child/task/${task.id}/answer`, { method: "POST", body: { answer, attempt_no: task.attempts + 1 } });
+      if (r.duplicate) { await reload(); return; }
+      if (r.result.status === "invalid") { showResult(r.result, task); upd(); return; }
+      learn.session = await api(`child/session/${learn.session.id}`);
+      root.innerHTML = "";
+      const s = learn.session;
+      root.append(h("div", { class: "row" }, h("h2", { style: { margin: 0 } }, KIND[s.kind]), h("span", { class: "spacer" }), h("span", { class: "muted" }, `${s.done} von ${s.total}`)));
+      root.append(progressBar(s));
+      const t = s.tasks.find((x) => x.id === task.id);
+      renderTask(root, t, r.result);
+      if (t.status !== "done") setTimeout(() => root.querySelector(".answer")?.focus({ preventScroll: true }), 50);
+    } catch (err) { toast(err.message); upd(); } finally { learn.sending = false; }
+  }
+
+  async function askHelp() {
+    try {
+      const r = await api(`child/task/${task.id}/help`, { method: "POST" });
+      if (r.kind === "no_more") toast("Probier es jetzt selbst. Nach deinem ersten Versuch zeige ich dir den Lösungsweg.");
+      task.hints = r.task.hints; task.steps = r.task.steps; task.solution = r.task.solution;
+      renderHelp(r.task);
+      right.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) { toast(err.message); }
+  }
+
+  async function next() { await reload(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  async function reload() { learn.session = await api(`child/session/${learn.session.id}`); renderLearn(root); }
+}
+
+function renderSummary(root, s) {
+  const r = s.result || {};
+  const card = h("div", { class: "card center" });
+  if (s.kind === "placement") {
+    card.append(h("h2", {}, `Danke${comma(names.me)}!`), h("p", {}, "Die Einstufung ist fertig. Ab jetzt passen deine Aufgaben besser zu dir."),
+      h("a", { class: "btn big", href: "#/start" }, "Zur Startseite"));
+    root.append(card);
+    return;
+  }
+  if (r.success) {
+    card.append(h("h2", {}, s.kind === "friday" ? "Lernzielkontrolle geschafft!" : "Für heute geschafft!"),
+      starRow(1, 1), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`));
+    if (s.kind !== "extra") card.append(h("p", {}, "Dafür bekommst du einen Stern. Super gemacht!"));
+  } else if (s.kind === "extra") {
+    card.append(h("h2", {}, "Zusatzübung fertig!"), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`));
+  } else {
+    card.append(h("h2", {}, "Gut gekämpft!"), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`),
+      h("p", {}, `Für den Stern brauchst du ${r.needed}. Mit der Nachbearbeitung übst du die kniffligen Aufgaben noch einmal.`));
+  }
+  if (s.kind === "friday" && r.grade) card.append(h("p", { class: "muted" }, `Erster Versuch: ${r.first_correct} von ${r.total} (${r.grade})`));
+  if (s.can_retry) {
+    card.append(h("button", { class: "btn big", onclick: async (e) => {
+      e.target.disabled = true;
+      try { learn.session = await api(`child/session/${s.id}/retry`, { method: "POST" }); renderLearn(root); } catch (err) { toast(err.message); e.target.disabled = false; }
+    } }, "Nachbearbeitung starten"));
+  }
+  card.append(h("div", { class: "actions", style: { justifyContent: "center" } }, h("a", { class: "btn soft", href: "#/start" }, "Zur Startseite")));
+  root.append(card);
+
+  const wrong = s.tasks.filter((t) => t.retry_of === null && !t.first_correct);
+  if (wrong.length) {
+    root.append(h("div", { class: "card" }, h("h2", {}, "Fehler besprechen"),
+      h("p", { class: "muted" }, "Diese Aufgaben waren nicht gleich beim ersten Mal richtig. Schau sie dir mit deinen Eltern an."),
+      wrong.map((t) => h("details", { class: "topic" },
+        h("summary", { html: mathHTML(t.prompt) }),
+        h("ol", { class: "steps" }, t.steps.map((x) => h("li", { html: mathHTML(x) }))),
+        h("p", {}, h("strong", {}, "Lösung: "), math(t.solution))))));
+  }
+}
+
+// ---------------------------------------------------------------- Sterne
+
+export async function viewStars(root) {
+  const s = await api("child/stars");
+  root.append(rewardBanner(s) || "");
+  root.append(starCard(s));
+  const card = h("div", { class: "card" }, h("h2", {}, "Meine Belohnungen"));
+  if (!s.open_rewards.length && !s.redeemed.length) {
+    card.append(h("p", { class: "muted" }, `Bei 5 Sternen bekommst du einen ${names.reward}. Deine Eltern suchen dafür einen Samstag oder Sonntag aus.`));
+  }
+  for (const r of s.open_rewards) {
+    card.append(h("div", { class: "row" }, h("span", { style: { fontSize: "1.6rem" } }, "🎮"),
+      h("span", {}, r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : "Verdient! Wartet auf deine Eltern."),
+      h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? "geplant" : "verdient")));
+  }
+  if (s.redeemed.length) {
+    card.append(h("h3", {}, "Schon eingelöst"));
+    for (const r of s.redeemed) card.append(h("div", { class: "row small" }, "✓ ", `${names.reward} am ${fmtDate(r.reward_day, true)}`));
+  }
+  card.append(h("p", { class: "small muted" }, "Den Belohnungstag geben deine Eltern frei. Die gewohnten Regeln für Sicherheit und Schlafenszeit gelten weiter."));
+  root.append(card);
+}
+
+// ---------------------------------------------------------------- Fortschritt
+
+export async function viewProgress(root) {
+  const p = await api("child/progress");
+  root.append(h("div", { class: "card" }, h("h2", {}, "Mein Fortschritt"),
+    h("p", {}, `Erfolgreiche Lerntage in den letzten 8 Wochen: `, h("strong", {}, p.completed_days)), calendar(p.days),
+    h("div", { class: "row small muted", style: { marginTop: "8px" } },
+      legend("star", "Stern"), legend("done", "bearbeitet"), legend("miss", "verpasst"), legend("free", "lernfrei"))));
+  root.append(h("div", { class: "card" }, h("h2", {}, "Richtig beim ersten Versuch"), weekBars(p.weekly)));
+  const tc = h("div", { class: "card" }, h("h2", {}, "Meine Themen"));
+  if (!p.topics.length) tc.append(h("p", { class: "muted" }, "Sobald du übst, siehst du hier, wie gut es läuft."));
+  for (const t of p.topics) {
+    tc.append(h("div", { style: { margin: "10px 0" } },
+      h("div", { class: "row" }, h("strong", {}, t.name), h("span", { class: "spacer" }), h("span", {}, `${t.rate} %`)),
+      h("div", { class: "meter" }, h("i", { style: { width: `${t.rate}%` } }))));
+  }
+  root.append(tc);
+}
+
+function legend(cls, text) {
+  return h("span", { class: "row", style: { gap: "4px" } }, h("span", { class: "cal" }, h("span", { class: "d " + cls, style: { width: "16px", height: "16px" } })), text);
+}
+
+function calendar(days) {
+  const cal = h("div", { class: "cal" }, h("span"), WD.map((d) => h("span", { class: "center muted" }, d)));
+  const today = days.length ? days[days.length - 1].day : null;
+  let week = [];
+  const flush = () => {
+    if (!week.length) return;
+    cal.append(h("span", { class: "wk" }, week[0].day.slice(8, 10) + "." + week[0].day.slice(5, 7) + "."));
+    for (let i = 0; i < 7; i++) {
+      const d = week[i];
+      if (!d) { cal.append(h("span", { class: "d future" })); continue; }
+      let cls = "d";
+      if (d.free) cls += " free";
+      else if (d.star) cls += " star";
+      else if (d.status === "completed") cls += " done";
+      else if (d.day < today) cls += " miss";
+      cal.append(h("span", { class: cls, title: d.day }, d.star ? "★" : ""));
+    }
+    week = [];
+  };
+  for (const d of days) { if (d.weekday === 0) flush(); week.push(d); }
+  flush();
+  return cal;
+}
+
+function weekBars(weekly) {
+  const ns = "http://www.w3.org/2000/svg";
+  const W = 640, H = 200, pad = 28, bw = (W - pad * 2) / weekly.length;
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("class", "bars");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Anteil richtig beim ersten Versuch pro Woche");
+  const mk = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; svg.append(e); return e; };
+  mk("line", { x1: pad, x2: W - pad, y1: H - pad, y2: H - pad, stroke: "currentColor", "stroke-opacity": .2 });
+  weekly.forEach((w, i) => {
+    const x = pad + i * bw + bw * .18, wdt = bw * .64;
+    const v = w.rate ?? 0;
+    const hgt = (H - pad * 2) * v / 100;
+    if (w.rate !== null) {
+      mk("rect", { x, y: H - pad - hgt, width: wdt, height: Math.max(hgt, 2), rx: 6, fill: "var(--brand)" });
+      mk("text", { x: x + wdt / 2, y: H - pad - hgt - 6, "text-anchor": "middle", class: "bar-label" }, `${v} %`);
+    }
+    mk("text", { x: x + wdt / 2, y: H - 8, "text-anchor": "middle", class: "bar-label" }, w.monday.slice(8, 10) + "." + w.monday.slice(5, 7) + ".");
+  });
+  return svg;
+}
