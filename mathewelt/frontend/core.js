@@ -58,6 +58,9 @@ export function mathHTML(text) {
   s = s.replace(/\{\{m:(\d+) (\d+)\/(\d+)\}\}/g, (_, w, n, d) =>
     `<span class="mixed">${w}<span class="frac"><span>${n}</span><span>${d}</span></span></span>`);
   s = s.replace(/\{\{f:(\d+)\/(\d+)\}\}/g, (_, n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`);
+  // Vorzeichen, Klammern und Satzzeichen bleiben beim Bruch (kein „?“ allein in der nächsten Zeile)
+  s = s.replace(/([−(]*)(<span class="(?:mixed|frac)">(?:[^<]|<span>[^<]*<\/span>|<span class="frac">(?:<span>[^<]*<\/span>)+<\/span>)*?<\/span>)([)?.!,;:]*)/g,
+    (all, pre, f, post) => (pre || post ? `<span class="nowrap">${pre}${f}${post}</span>` : all));
   return s;
 }
 

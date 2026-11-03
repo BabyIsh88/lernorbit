@@ -108,8 +108,8 @@ a { color: var(--brand); }
 .banner.info { background: var(--brand-soft); color: var(--brand); }
 
 /* Lernen */
-.progress { display: flex; gap: 6px; margin: 4px 0 16px; flex-wrap: wrap; }
-.progress span { flex: 1; min-width: 14px; height: 12px; border-radius: 6px; background: var(--line); }
+.progress { display: flex; gap: clamp(2px, 0.8vw, 6px); margin: 4px 0 16px; flex-wrap: wrap; }
+.progress span { flex: 1; min-width: 5px; height: 12px; border-radius: 6px; background: var(--line); }
 .progress span.ok { background: var(--ok); }
 .progress span.fix { background: var(--warn); }
 .progress span.bad { background: var(--bad); }
@@ -294,3 +294,16 @@ ol.steps li.now { background: var(--brand-soft); border-radius: 8px; padding: 4p
 ol.steps li.past { color: var(--muted); }
 .step-nav { margin-top: 8px; }
 table.written tr.later td.ul { border-bottom-color: var(--line); border-bottom-width: 1px; }
+
+/* Dateiauswahl als normaler Knopf (statt „Choose File“ des Browsers) */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+label.btn { position: relative; cursor: pointer; }
+.card > p:first-child { margin-top: 0; }
+.nowrap { white-space: nowrap; }
+.cal .d.before { background: transparent; border: 2px solid var(--line); opacity: .45; }
+.legend { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.legend .d { width: 16px; height: 16px; border-radius: 5px; background: var(--line); display: inline-block; }
+.legend .d.star { background: var(--star); }
+.legend .d.done { background: var(--ok-soft); }
+.legend .d.miss { background: var(--bad-soft); }
+.legend .d.free { background: transparent; border: 2px dashed var(--line); }

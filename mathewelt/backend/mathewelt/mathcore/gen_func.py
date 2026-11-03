@@ -5,7 +5,7 @@ from __future__ import annotations
 from .algebra import poly_text, term_value
 from .build import dec_expr, expr_task, number_task, set_task
 from .gen_algebra import lin, lin_ascii, nz, sgn
-from .numbers import F, fm, num
+from .numbers import F, fm, num, paren
 from .registry import generator
 
 TL = "lin_funktionen"
@@ -38,7 +38,7 @@ def lf_steigung(rng, level):
     x2, y2 = x1 + dx, y1 + m * dx
     hints = ["Steigung = Höhenunterschied : Seitenunterschied", "m = (y₂ − y₁) : (x₂ − x₁)"]
     steps = [f"y₂ − y₁ = {fm(y2)} − ({num(y1)}) = {fm(y2 - y1)}", f"x₂ − x₁ = {num(x2)} − ({num(x1)}) = {num(dx)}",
-             f"m = {fm(y2 - y1)} : {num(dx)} = {fm(m)}"]
+             f"m = {fm(y2 - y1)} : {paren(dx)} = {fm(m)}"]
     return number_task(f"Eine Gerade geht durch P{pt(x1, y1)} und Q{pt(x2, y2)}. Berechne die Steigung m.",
                        m, hints, steps, f"ls:{x1}:{y1}:{x2}:{y2}", expr=dec_expr(m))
 
@@ -56,7 +56,7 @@ def lf_wert(rng, level):
                            f"lw:{m}:{b}:{x}", expr=str(val))
     x0 = F(-b, m)
     hints = ["An der Nullstelle ist f(x) = 0.", f"Löse {f} = 0 nach x auf."]
-    steps = [f"{f} = 0", f"{lin(m, 0)} = {num(-b)}", f"x = {num(-b)} : {num(m)} = {fm(x0)}"]
+    steps = [f"{f} = 0", f"{lin(m, 0)} = {num(-b)}", f"x = {num(-b)} : {paren(m)} = {fm(x0)}"]
     return number_task(f"Berechne die Nullstelle von f(x) = {f}.", x0, hints, steps, f"ln:{m}:{b}",
                        expr=dec_expr(x0))
 
@@ -78,8 +78,8 @@ def lf_gleichung(rng, level):
         x2 = x1 + rng.randint(1, 4)
         y2 = m * x2 + b
         prompt = f"Eine Gerade geht durch P{pt(x1, y1)} und Q{pt(x2, y2)}. Gib die Funktionsgleichung an."
-        steps = [f"m = ({num(y2)} − ({num(y1)})) : ({num(x2)} − ({num(x1)})) = {num(m)}",
-                 f"P einsetzen: b = {num(y1)} − {num(m)} · ({num(x1)}) = {num(b)}", f"y = {lin(m, b)}"]
+        steps = [f"m = ({num(y2)} − {paren(y1)}) : ({num(x2)} − {paren(x1)}) = {num(m)}",
+                 f"P einsetzen: b = {num(y1)} − {paren(m)} · {paren(x1)} = {num(b)}", f"y = {lin(m, b)}"]
     hints = ["Die Form ist y = m·x + b. m ist die Steigung, b der y-Achsenabschnitt.",
              "Schreibe nur den Term, z. B. 2x - 3 (oder y = 2x - 3)."]
     return expr_task(prompt, lin_ascii(m, b), hints, steps, f"lg:{level}:{m}:{b}:{x1}")
@@ -119,7 +119,7 @@ def qg_nullprodukt(rng, level):
         p = 0
     hints = ["Ein Produkt ist 0, wenn einer der Faktoren 0 ist.",
              "Bei x² + bx = 0 zuerst x ausklammern. Trenne die Lösungen mit ;"]
-    steps = ([f"x ausklammern: x · (...) = 0"] if level == 3 else []) + \
+    steps = ([f"x ausklammern: {lin(k, 0)} · (x {sgn(-q)}) = 0"] if level == 3 else []) + \
             [f"Erster Faktor 0: x = {num(p)}", f"Zweiter Faktor 0: x = {num(q)}"]
     return set_task(f"Löse: {shown} = 0", [p, q], hints, steps, f"qn:{level}:{p}:{q}")
 
@@ -161,7 +161,7 @@ def qf_scheitel(rng, level):
         shown = quad(a, -2 * a * d_, a * d_ * d_ + e)
         hints = ["Bringe die Funktion mit quadratischer Ergänzung in die Form a(x − d)² + e.",
              f"Der x-Wert des Scheitels ist −b : (2a)."]
-        steps = [f"x_S = −({num(-2 * a * d_)}) : (2 · {num(a)}) = {num(d_)}",
+        steps = [f"x_S = −({num(-2 * a * d_)}) : (2 · {paren(a)}) = {num(d_)}",
                  f"y_S = f({num(d_)}) = {num(e)}", f"S{pt(d_, e)}"]
     hints.append("Gib den Scheitelpunkt so ein: x; y (z. B. 2; −3).")
     return set_task(f"Bestimme den Scheitelpunkt von f(x) = {shown}.", [d_, e], hints, steps,
@@ -192,6 +192,12 @@ def qf_wert(rng, level):
     val = a * x * x + b * x + c
     xs = f"({num(x)})" if x < 0 else num(x)
     hints = [f"Setze {xs} für jedes x ein.", "Erst quadrieren, dann malnehmen, dann addieren."]
-    steps = [f"f({num(x)}) = {num(a)} · {xs}² {sgn(b)} · {xs} {sgn(c)}", f"= {num(a * x * x)} {sgn(b * x)} {sgn(c)} = {num(val)}"]
+    first = f"{num(a)} · {xs}²" + (f" {sgn(b)} · {xs}" if b else "") + (f" {sgn(c)}" if c else "")
+    second = num(a * x * x) + (f" {sgn(b * x)}" if b * x else "") + (f" {sgn(c)}" if c else "")
+    steps = [f"f({num(x)}) = {first}"]
+    if second != num(val):
+        steps.append(f"= {second} = {num(val)}")
+    else:
+        steps.append(f"= {num(val)}")
     return number_task(f"Gegeben ist f(x) = {shown}. Berechne f({num(x)}).", val, hints, steps,
                        f"qw:{a}:{b}:{c}:{x}", expr=str(val))

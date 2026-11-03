@@ -347,12 +347,13 @@ export async function pPlan(root, weekStart) {
     const [p, auto] = await Promise.all([api(`parent/plans?start=${mon}&end=${addDays(mon, 6)}`), api(`parent/plans/preview?start=${mon}`)]);
     const names = Object.fromEntries(cfg.catalog.map((t) => [t.id, t.name]));
     const subNames = Object.fromEntries(cfg.catalog.flatMap((t) => t.subtopics.map((s) => [s.id, s.name])));
-    box.append(h("div", { class: "row card" },
-      h("button", { class: "btn ghost sm", onclick: () => { mon = addDays(mon, -7); load(); } }, "← Woche"),
-      h("strong", {}, `Woche ${fmtDate(mon, true)} bis ${fmtDate(fri, true)}`),
-      h("button", { class: "btn ghost sm", onclick: () => { mon = addDays(mon, 7); load(); } }, "Woche →"),
-      h("span", { class: "spacer" }),
-      h("button", { class: "btn soft sm", onclick: () => copyWeek() }, "Montag-Plan auf Di–Do übertragen")));
+    box.append(h("div", { class: "card" },
+      h("div", { class: "row", style: { flexWrap: "nowrap" } },
+        h("button", { class: "btn ghost sm", "aria-label": "Vorige Woche", onclick: () => { mon = addDays(mon, -7); load(); } }, "←"),
+        h("strong", { style: { flex: "1", textAlign: "center" } }, `Woche ${fmtDate(mon, true)} bis ${fmtDate(fri, true)}`),
+        h("button", { class: "btn ghost sm", "aria-label": "Nächste Woche", onclick: () => { mon = addDays(mon, 7); load(); } }, "→")),
+      h("div", { class: "row", style: { marginTop: "10px" } },
+        h("button", { class: "btn soft sm", onclick: () => copyWeek() }, "Montag-Plan auf Di–Do übertragen"))));
     box.append(h("div", { class: "card" }, h("h2", {}, auto.auto ? "Automatischer Wochenplan" : "Wochenplan"),
       h("p", { class: "small muted" }, auto.auto
         ? `Die App stellt jeden Tag nach ${kidGen()} Ergebnissen zusammen: Unsicheres öfter, Sicheres seltener, lange nicht Geübtes kommt wieder. Ein eigener Tagesplan unten geht vor. Die Vorschau zeigt den heutigen Stand und ändert sich mit jedem Ergebnis.`
@@ -379,7 +380,9 @@ export async function pPlan(root, weekStart) {
         card.append(h("div", { class: "plan-preview" },
           h("div", {}, h("strong", {}, plan ? "Mit deinem Tagesplan: " : d.weekday === 4 ? "Voraussichtlich: " : "Automatisch: "),
             Object.entries(prev.topics).map(([k, v]) => `${names[k] || k} ${v}`).join(" · ")),
-          h("div", { class: "small muted" }, Object.entries(prev.subtopics).flatMap(([, subs]) => Object.entries(subs).map(([sid, n]) => `${subNames[sid] || sid} ${n}`)).join(", ")),
+          Object.entries(prev.subtopics).map(([tid, subs]) => h("div", { class: "small muted" },
+            h("span", { style: { fontWeight: 600 } }, `${names[tid] || tid}: `),
+            Object.entries(subs).map(([sid, n]) => `${subNames[sid] || sid} ${n}`).join(", "))),
           h("details", {}, h("summary", { class: "small" }, "Warum so?"), h("ul", { class: "small" }, prev.explain.map((x) => h("li", {}, x))))));
       } else if (prev && prev.error) {
         card.append(h("p", { class: "err small" }, prev.error));
@@ -589,7 +592,7 @@ export async function pSettings(root) {
     } }, "Speichern"))));
 
   const bsec = h("select", {}, [30, 60, 90, 120].map((x) => h("option", { value: x, selected: s.blitz_seconds === x }, `${x} Sekunden`)));
-  const blev = h("select", {}, [["klein", "Kleines Einmaleins (auch mit fehlender Zahl)"], ["gross", "Mit großem Einmaleins (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
+  const blev = h("select", {}, [["klein", "Kleines 1×1 (auch mit Lücke)"], ["gross", "Mit großem 1×1 (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
   root.append(h("div", { class: "card" }, h("h2", {}, "⚡ Blitzrunde Einmaleins"),
     h("p", { class: "small muted" }, "Freiwillige Kopfrechen-Runde auf Zeit, ohne Sterne. Ein Rekord zählt jeweils für dieselbe Dauer."),
     h("div", { class: "row" }, h("label", { class: "inline" }, "Dauer ", bsec), h("label", { class: "inline" }, "Aufgaben ", blev),
@@ -606,11 +609,14 @@ export async function pSettings(root) {
     h("p", { class: "small muted" }, `Nach größeren Themenwechseln sinnvoll. ${kid()} bekommt beim nächsten Lerntag zuerst 12 unbenotete Aufgaben aus den aktiven Themen, ohne Stern.`),
     h("button", { class: "btn soft sm", onclick: async () => { if (!confirm("Neuen Einstufungstest auslösen?")) return; await api("parent/placement", { method: "POST" }); toast("Einstufungstest ausgelöst"); } }, "Neuen Einstufungstest auslösen")));
 
-  const file = h("input", { type: "file", accept: ".sqlite,application/octet-stream" });
+  const fileName = h("span", { class: "small muted" }, "Keine Datei gewählt");
+  const file = h("input", { type: "file", accept: ".sqlite,application/octet-stream", class: "visually-hidden",
+    onchange: () => { fileName.textContent = file.files[0] ? file.files[0].name : "Keine Datei gewählt"; } });
+  const picker = h("label", { class: "btn soft sm" }, file, "Datei wählen");
   root.append(h("div", { class: "card" }, h("h2", {}, "Sicherung"),
     h("p", { class: "small muted" }, "Die Daten sind in deinen Home-Assistant-Backups enthalten. Zusätzlich legt die App jede Nacht eine Kopie an (30 Tage). Hier kannst du eine Sicherung herunterladen oder wiederherstellen."),
     h("div", { class: "row" }, h("a", { class: "btn soft sm", href: "api/parent/export" }, "Sicherung herunterladen")),
-    h("div", { class: "row", style: { marginTop: "10px" } }, file, h("button", { class: "btn danger sm", onclick: async () => {
+    h("div", { class: "row", style: { marginTop: "10px" } }, picker, fileName, h("button", { class: "btn danger sm", onclick: async () => {
       if (!file.files[0]) { toast("Bitte zuerst eine Datei wählen."); return; }
       if (!confirm("Alle aktuellen Daten durch diese Sicherung ersetzen? Der jetzige Stand wird vorher gesichert.")) return;
       const fd = new FormData(); fd.append("file", file.files[0]);
@@ -619,5 +625,28 @@ export async function pSettings(root) {
 
   const audit = await api("parent/audit");
   root.append(h("div", { class: "card scroll" }, h("h2", {}, "Protokoll der Elternänderungen"), h("table", {}, h("tbody", {},
-    audit.map((a) => h("tr", {}, h("td", { class: "small" }, a.at.slice(0, 16).replace("T", " ")), h("td", {}, a.user), h("td", {}, a.action), h("td", { class: "small muted" }, a.details)))))));
+    audit.map((a) => h("tr", {}, h("td", { class: "small nowrap" }, `${a.at.slice(8, 10)}.${a.at.slice(5, 7)}. ${a.at.slice(11, 16)}`), h("td", {}, a.user), h("td", {}, AUDIT_LABELS[a.action] || a.action), h("td", { class: "small muted" }, auditDetails(a.details))))))));
+}
+
+const AUDIT_LABELS = {
+  topic_update: "Thema geändert", topic_create: "Thema angelegt", subtopic_update: "Unterthema geändert",
+  subtopic_create: "Unterthema angelegt", star_correction: "Sterne korrigiert", settings: "Einstellungen",
+  session_start: "Übung gestartet", reward_redeem: "Belohnung eingelöst", reward_approve: "Belohnung bestätigt",
+  placement_required: "Einstufung ausgelöst", not_taught_reactivate: "Unterthema wieder aktiv",
+  free_day: "Lernfreier Tag", extra_release: "Zusatzübung freigegeben", day_plan_delete: "Tagesplan gelöscht",
+  day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
+};
+
+// Details aus dem Protokoll lesbar machen: {"id": 5, "kind": "daily"} → id 5 · kind daily
+function auditDetails(d) {
+  if (!d) return "";
+  try {
+    const o = JSON.parse(d);
+    if (o && typeof o === "object" && !Array.isArray(o)) {
+      const KINDS = { daily: "Tagestraining", friday: "Lernzielkontrolle", placement: "Einstufungstest", extra: "Zusatzübung" };
+      return Object.entries(o).filter(([k]) => k !== "id")
+        .map(([k, v]) => (k === "kind" && KINDS[v] ? KINDS[v] : `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`)).join(" · ");
+    }
+  } catch { /* kein JSON */ }
+  return d;
 }

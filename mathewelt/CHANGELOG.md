@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.5.3
+- Rechenwege: Negative Zahlen stehen nach Mal- und Geteiltzeichen in Klammern („4 · (−1)“ statt „4 · −1“), auch bei
+  linearen Funktionen, Scheitelpunkt und Skalarprodukt. Keine „1x“, „+ 0“ oder überflüssiges „: 1“ mehr in den Schritten.
+- Brüche: Satzzeichen und Vorzeichen bleiben beim Bruch, ein „?“ rutscht nicht mehr allein in die nächste Zeile.
+- Fortschrittsbalken bricht auf dem Handy bei 20 Aufgaben nicht mehr in eine zweite Zeile um.
+- „Mein Fortschritt“: Tage vor dem ersten Üben gelten nicht mehr als verpasst; Legende ordentlich ausgerichtet.
+- Elternbereich: Wochenwechsel kompakt in einer Zeile, Wochenvorschau nach Themen gegliedert, Protokoll mit deutschen
+  Bezeichnungen und kurzem Datum, Dateiauswahl für die Wiederherstellung als deutscher Knopf.
+
 ## 0.5.2
 - „Schritt für Schritt“ zum Durchklicken: Mit „Nächster Schritt“ erscheint ein Schritt nach dem anderen, das Kästchenraster
   wächst dabei Zeile für Zeile und die Ergebnisziffern beim Teilen kommen nach und nach. „Zurück“ und „Alles zeigen“ gibt es auch.
