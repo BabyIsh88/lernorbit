@@ -447,3 +447,22 @@ def test_placement_summary_for_parents(mw):
     assert sum(r["total"] for r in rows) == 12
     assert all(r["correct"] == r["total"] and r["level"] == 3 and r["level_name"] == "schwer" for r in rows)
     assert all(t["history"] for t in s["tasks"])
+
+
+def test_task_and_session_durations(mw, clock):
+    import json
+    from datetime import timedelta
+    v = mw.start_today("mia")
+    for i in range(v["total"]):
+        cur = mw.session_view(v["id"])["current"]
+        clock.set(clock.now() + timedelta(seconds=(25 * 60 if i == 3 else 40)))  # vor Aufgabe 4 eine Pause
+        sample = json.loads(mw.db.one("SELECT data FROM tasks WHERE id=?", (cur["id"],))["data"])["sample"]
+        mw.answer(cur["id"], sample, cur["attempts"] + 1)
+    s = mw.session_view(v["id"], reveal=True)
+    times = [t["time"] for t in s["tasks"]]
+    assert times[0] == {"seconds": 40, "pause": False}
+    assert times[3] == {"seconds": 0, "pause": True}
+    assert s["timing"]["active_seconds"] == 40 * (v["total"] - 1)
+    assert s["timing"]["pauses"] == 1
+    assert s["timing"]["elapsed_seconds"] == 40 * (v["total"] - 1) + 25 * 60
+    assert s["tasks"][0]["history"][0]["created_at"]

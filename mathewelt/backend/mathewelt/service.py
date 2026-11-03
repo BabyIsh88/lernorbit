@@ -13,7 +13,7 @@ import json
 import random
 import secrets
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
@@ -23,6 +23,7 @@ from .planner import allocate
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 STARS_PER_REWARD = 5
 MAX_ATTEMPTS = 3
+PAUSE_SECONDS = 600  # längere Lücken zählen als Pause
 
 def first_name(name: str) -> str:
     """Erstes Wort des Anzeigenamens, z. B. "Mia Muster" -> "Mia"."""
@@ -73,7 +74,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.4.0"
+APP_VERSION = "0.4.1"
 
 
 class MathError(Exception):
@@ -1007,7 +1008,7 @@ class Mathewelt:
     def _task_public(self, row, reveal: bool = False) -> dict:
         data = json.loads(row["data"])
         done = row["status"] == "done"
-        attempts = [dict(a) for a in self.db.q("SELECT n, answer, status, code FROM attempts WHERE task_id=? ORDER BY n",
+        attempts = [dict(a) for a in self.db.q("SELECT n, answer, status, code, created_at FROM attempts WHERE task_id=? ORDER BY n",
                                                (row["id"],))]
         for a in attempts:
             a["answer"] = json.loads(a["answer"])
@@ -1027,6 +1028,37 @@ class Mathewelt:
         }
         return out
 
+    def _durations(self, session_row) -> tuple[dict, dict]:
+        """Bearbeitungszeit aus den Zeitpunkten der Antworten, rückwirkend berechenbar.
+
+        Jede Antwort zählt die Zeit seit der vorigen Antwort der Serie (bei der ersten
+        seit dem Start der Serie). Lücken über PAUSE_SECONDS gelten als Pause und
+        zählen nicht mit.
+        """
+        rows = self.db.q("SELECT a.task_id, a.created_at FROM attempts a JOIN tasks t ON t.id=a.task_id "
+                         "WHERE t.session_id=? ORDER BY a.created_at, a.id", (session_row["id"],))
+        per_task: dict[int, dict] = {}
+        prev = datetime.fromisoformat(session_row["created_at"])
+        active = 0
+        pauses = 0
+        for r in rows:
+            ts = datetime.fromisoformat(r["created_at"])
+            gap = max(0, int((ts - prev).total_seconds()))
+            d = per_task.setdefault(r["task_id"], {"seconds": 0, "pause": False})
+            if gap > PAUSE_SECONDS:
+                d["pause"] = True
+                pauses += 1
+            else:
+                d["seconds"] += gap
+                active += gap
+            prev = ts
+        end = session_row["completed_at"] or (rows[-1]["created_at"] if rows else None)
+        total = (max(0, int((datetime.fromisoformat(end) - datetime.fromisoformat(session_row["created_at"]))
+                            .total_seconds())) if end else None)
+        return per_task, {"active_seconds": active if rows else None, "elapsed_seconds": total,
+                          "pauses": pauses, "started_at": session_row["created_at"],
+                          "completed_at": session_row["completed_at"]}
+
     def session_view(self, session_id: int, reveal: bool = False) -> dict:
         row = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
         if not row:
@@ -1037,13 +1069,16 @@ class Mathewelt:
         cfg = json.loads(row["config"])
         names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
         snames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
+        per_task, timing = self._durations(row)
         return {
             **summary,
+            "timing": timing,
             "plan": cfg.get("plan"),
             "current": self._task_public(current, reveal) if current else None,
             "tasks": [{**self._task_public(t, reveal or row["status"] != "open"),
                        "topic_name": names.get(t["topic_id"], t["topic_id"]),
-                       "subtopic_name": snames.get(t["subtopic_id"], t["subtopic_id"])} for t in tasks],
+                       "subtopic_name": snames.get(t["subtopic_id"], t["subtopic_id"]),
+                       "time": per_task.get(t["id"])} for t in tasks],
             "topic_names": names,
             "can_retry": (row["status"] == "completed" and not row["retry_used"] and row["kind"] in ("daily", "friday")
                           and row["day"] == self.clock.today().isoformat()

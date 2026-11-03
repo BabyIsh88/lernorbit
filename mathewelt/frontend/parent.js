@@ -121,6 +121,7 @@ export async function pSession(root, id) {
     h("h2", {}, `${KIND[s.kind]} am ${fmtDate(s.day, true)}`),
     h("p", {}, `Status: ${status[s.status]} · Erstversuch ${s.first_correct}/${s.total} · nach Nachbearbeitung ${s.final_correct}/${s.total}` +
       (r.grade ? ` · Stufe: ${r.grade}` : "") + (r.success !== undefined ? (r.success ? " · Stern" : " · kein Stern") : "")),
+    timingLine(s.timing),
     s.plan ? h("details", {}, h("summary", {}, "Wie wurde die Serie zusammengestellt?"), h("ul", {}, (s.plan.explain || []).map((x) => h("li", {}, x)))) : null));
   if (s.kind === "placement" && (r.placement || r.levels)) {
     const rows = r.placement || Object.entries(r.levels).map(([topic, level]) => ({ topic, level, level_name: LEVEL[level] }));
@@ -133,7 +134,7 @@ export async function pSession(root, id) {
       h("p", { class: "small muted" }, "Die aktuelle Stufe jedes Unterthemas siehst du unter „Themen“.")));
   }
   const tbl = h("table", {},
-    h("thead", {}, h("tr", {}, ["#", "Thema", "Aufgabe", "Lösung", "Antworten", "Erst", "End"].map((x) => h("th", {}, x)))),
+    h("thead", {}, h("tr", {}, ["#", "Thema", "Aufgabe", "Lösung", "Antworten", "Zeit", "Erst", "End"].map((x) => h("th", {}, x)))),
     h("tbody", {}, s.tasks.map((t) => h("tr", {},
       h("td", {}, t.retry_of ? `N${t.pos + 1}` : t.pos + 1),
       h("td", { class: "small" }, t.topic_name, h("br"), h("span", { class: "muted" }, `${t.subtopic_name} · ${t.level_name}`)),
@@ -142,9 +143,31 @@ export async function pSession(root, id) {
       h("td", { class: "small" }, t.history.length ? null : h("span", { class: "muted" }, "nicht bearbeitet"),
         t.history.map((a) => h("div", {}, `${a.n}. `, fmtAnswer(a.answer), " ", h("span", { class: "badge " + (a.status === "correct" ? "ok" : "bad") }, a.status === "correct" ? "richtig" : a.status === "form" ? "Form" : "falsch"))),
         t.hints.length ? h("div", { class: "muted" }, `${t.hints.length} Hinweis${t.hints.length > 1 ? "e" : ""} gezeigt`) : null),
+      h("td", { class: "small nowrap" }, !t.time ? "–" : t.time.pause && !t.time.seconds ? "nach Pause" : fmtDur(t.time.seconds),
+        t.time && t.time.pause && t.time.seconds ? h("div", { class: "muted" }, "+ Pause") : null),
       h("td", {}, t.first_correct == null ? "" : t.first_correct ? "✓" : "✗"),
       h("td", {}, t.final_correct == null ? "" : t.final_correct ? "✓" : "✗")))));
   root.append(h("div", { class: "card scroll" }, tbl));
+}
+
+function fmtDur(sec) {
+  if (sec == null) return "–";
+  if (sec < 60) return `${sec} s`;
+  const m = Math.floor(sec / 60), r = sec % 60;
+  if (m < 60) return r ? `${m} min ${r} s` : `${m} min`;
+  return `${Math.floor(m / 60)} h ${m % 60} min`;
+}
+
+function fmtClock(iso) {
+  return iso ? new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "";
+}
+
+function timingLine(t) {
+  if (!t || t.active_seconds == null) return null;
+  const parts = [`Bearbeitungszeit: ${fmtDur(t.active_seconds)}`];
+  if (t.pauses) parts.push(`${t.pauses} Pause${t.pauses > 1 ? "n" : ""} über 10 min nicht mitgezählt`);
+  parts.push(`${fmtClock(t.started_at)} bis ${fmtClock(t.completed_at) || "noch offen"} Uhr`);
+  return h("p", { class: "small muted" }, parts.join(" · "));
 }
 
 function fmtAnswer(a) {
