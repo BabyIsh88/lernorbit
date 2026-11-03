@@ -272,3 +272,7 @@ label.inline { flex-wrap: wrap; max-width: 100%; }
 .keypad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .blitz-pad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 td input[type=text] { width: 100%; min-width: 0; }
+
+/* Logo in der Kopfzeile */
+.brand-logo { height: 36px; width: 36px; flex: 0 0 auto; }
+.top .brand-logo + h1 { flex: 1 1 auto; }

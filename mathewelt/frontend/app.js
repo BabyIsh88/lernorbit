@@ -31,7 +31,7 @@ function devBar() {
 }
 
 function header(title) {
-  return h("header", { class: "top" }, h("h1", {}, title), h("span", { class: "who" }, me.name || ""));
+  return h("header", { class: "top" }, h("img", { class: "brand-logo", src: "static/logo-symbol.svg", alt: "" }), h("h1", {}, title), h("span", { class: "who" }, me.name || ""));
 }
 
 async function renderChild(parts, root) {
