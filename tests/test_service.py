@@ -115,8 +115,13 @@ def test_hint_then_steps_then_third_try(mw):
     assert not r1["result"]["correct"] and r1["task"]["hints"] and r1["task"]["steps"] == []
     r2 = mw.answer(t["id"], bad, 2)
     assert r2["task"]["steps"] and r2["task"]["status"] == "open"
+    # Vor dem letzten Versuch: kein Ergebnis, letzter Schritt fehlt
+    assert r2["task"]["solution"] is None and r2["task"]["result_hidden"]
+    st = r2["task"]["steps"]
+    assert len(st) < len(data["steps"]) and st == data["steps"][:len(st)]
     r3 = mw.answer(t["id"], data["sample"], 3)
     assert r3["task"]["status"] == "done"
+    assert r3["task"]["solution"] and r3["task"]["steps"] == data["steps"] and not r3["task"]["result_hidden"]
     row = mw.db.one("SELECT * FROM tasks WHERE id=?", (t["id"],))
     assert row["first_correct"] == 0 and row["final_correct"] == 1
 

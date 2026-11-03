@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.5.4
+- Lösungsweg vor dem letzten Versuch ohne Ergebnis: Der Rechenweg endet vor dem letzten Schritt, beim schriftlichen
+  Malnehmen vor dem Addieren der Zeilen, beim Teilen vor der letzten Ergebnisziffer. Das Ergebnis erscheint erst,
+  wenn die Aufgabe fertig ist. So kann das Kind die Lösung nicht einfach abtippen.
+
 ## 0.5.3
 - Rechenwege: Negative Zahlen stehen nach Mal- und Geteiltzeichen in Klammern („4 · (−1)“ statt „4 · −1“), auch bei
   linearen Funktionen, Scheitelpunkt und Skalarprodukt. Keine „1x“, „+ 0“ oder überflüssiges „: 1“ mehr in den Schritten.

@@ -68,3 +68,23 @@ def test_reveal_plan_grows(seed):
         assert up[-1][0] == len(g["rows"])
         if "qcols" in g:
             assert up[0][1] == 0 and up[-1][1] == len(g["qcols"])
+
+
+@pytest.mark.parametrize("n,d", [(20160, 48), (987, 7), (1234, 5)])
+def test_grid_without_result_hides_quotient(n, d):
+    from mathewelt.service import _without_result
+    g, steps = written_div(n, d)
+    st, w = _without_result(steps, g)
+    assert 0 < len(st) < len(steps) and len(st) == len(w["upto"])
+    q = str(n // d)
+    top = "".join(c or " " for c in w["rows"][0]["cells"])
+    assert not top.rstrip().endswith(q)  # Ergebnis steht nicht vollständig oben
+    assert all(not any(r["cells"]) for r in w["rows"][w["upto"][-1][0]:])
+
+
+def test_grid_without_result_mult():
+    from mathewelt.service import _without_result
+    g, steps = written_mult(347, 26)
+    st, w = _without_result(steps, g)
+    assert str(347 * 26) not in grid_text(w)
+    assert st[-1].startswith("Jetzt addierst du") and not any(str(347 * 26) in x for x in st)
