@@ -130,6 +130,7 @@ a { color: var(--brand); }
   background: var(--bg); min-width: 220px; max-width: 100%; flex: 1; min-height: 72px; text-align: center;
 }
 .answer:focus { outline: none; border-color: var(--brand); }
+.answer.wide { flex: 1 1 260px; }
 .answer.small { min-width: 120px; flex: 0 1 160px; }
 .unit { font-size: 1.4rem; font-weight: 700; color: var(--muted); }
 .preview { min-height: 2.4rem; font-size: 1.5rem; color: var(--muted); margin: 6px 0; text-align: center; }

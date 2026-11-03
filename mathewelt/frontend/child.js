@@ -1,6 +1,6 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
-import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, mathHTML, names, pct, starRow, toast } from "./core.js";
+import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast } from "./core.js";
 
 const learn = { session: null, sending: false };
 
@@ -179,18 +179,22 @@ function renderTask(root, task, lastResult = null) {
   const inputs = h("div", {});
   let mainInput = null;
   const preview = h("div", { class: "preview", "aria-live": "polite" });
+  const textual = ["number", "expr", "set"].includes(task.input);
   const upd = () => {
     if (task.input === "number") preview.innerHTML = st.text ? "= " + inputPreviewHTML(st.text) : "";
-    checkBtn.disabled = done || !(task.input === "number" ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
+    if (task.input === "expr") preview.innerHTML = st.text ? termPreviewHTML(st.text) : "";
+    checkBtn.disabled = done || !(textual ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
   };
-  if (task.input === "number") {
+  if (textual) {
+    const ph = { number: "Antwort", expr: "z. B. 3x^2 − 2x + 1", set: "z. B. 3; −2" }[task.input];
     mainInput = h("input", {
-      class: "answer", type: "text", inputmode: "none", autocomplete: "off", autocapitalize: "off",
-      "aria-label": "Deine Antwort", placeholder: "Antwort", disabled: done,
+      class: "answer" + (task.input === "number" ? "" : " wide"), type: "text", inputmode: "none", autocomplete: "off", autocapitalize: "off",
+      "aria-label": "Deine Antwort", placeholder: ph, disabled: done,
       oninput: (e) => { st.text = e.target.value; upd(); },
       onkeydown: (e) => { if (e.key === "Enter") checkBtn.click(); },
     });
     inputs.append(h("div", { class: "answer-row" }, mainInput, task.unit ? h("span", { class: "unit" }, task.unit) : null), preview);
+    if (task.input === "set") inputs.append(h("p", { class: "small muted" }, "Mehrere Zahlen trennst du mit ; (Strichpunkt)."));
   } else if (task.input === "remainder") {
     const q = h("input", { class: "answer small", type: "text", inputmode: "none", placeholder: "Ergebnis", "aria-label": "Ergebnis", disabled: done,
       onfocus: () => { st.field = "q"; }, oninput: (e) => { st.q = e.target.value; upd(); } });
@@ -214,24 +218,33 @@ function renderTask(root, task, lastResult = null) {
 
   // Tastenfeld
   if (task.input !== "compare" && !done) {
-    const keys = ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", "−", "0", ",", "␣", "C"];
+    const keys = task.input === "expr"
+      ? ["7", "8", "9", "⌫", "4", "5", "6", "x", "1", "2", "3", "²", "0", ",", "^", "C", "+", "−", "·", "/", "(", ")"]
+      : task.input === "set"
+        ? ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", "−", "0", ",", ";", "C"]
+        : ["7", "8", "9", "⌫", "4", "5", "6", "/", "1", "2", "3", "−", "0", ",", "␣", "C"];
+    const inline = task.input !== "number"; // Minus wird angehängt statt umgeschaltet
     const pad = h("div", { class: "keypad", "aria-label": "Zahlen-Tastatur" });
     for (const k of keys) {
       if (task.input === "remainder" && ["/", "−", ",", "␣"].includes(k)) { pad.append(h("span")); continue; }
       pad.append(h("button", {
         type: "button", class: /[0-9]/.test(k) ? "" : "op",
-        "aria-label": { "⌫": "löschen", "␣": "Leerzeichen für gemischte Zahl", C: "alles löschen", "−": "minus", "/": "Bruchstrich", ",": "Komma" }[k] || k,
+        "aria-label": { "⌫": "löschen", "␣": "Leerzeichen für gemischte Zahl", C: "alles löschen", "−": "minus", "/": "Bruchstrich", ",": "Komma",
+          ";": "Strichpunkt, trennt mehrere Lösungen", "^": "hoch", "²": "hoch zwei", "·": "mal", "+": "plus", "(": "Klammer auf", ")": "Klammer zu" }[k] || k,
         onclick: () => {
           const f = task.input === "remainder" ? st.field : "text";
           let v = st[f];
           if (k === "⌫") v = v.slice(0, -1);
           else if (k === "C") v = "";
           else if (k === "␣") v = v.endsWith(" ") || !v ? v : v + " ";
-          else if (k === "−") v = v.startsWith("-") ? v.slice(1) : "-" + v;
+          else if (k === "−" && !inline) v = v.startsWith("-") ? v.slice(1) : "-" + v;
+          else if (k === "−") v += "-";
+          else if (k === "²") v += "^2";
+          else if (k === ";") v += "; ";
           else v += k;
           st[f] = v;
           const el = task.input === "remainder" ? inputs._fields[f] : mainInput;
-          el.value = v.replace(/^-/, "−");
+          el.value = inline ? v.replace(/-/g, "−") : v.replace(/^-/, "−");
           upd();
         },
       }, k === "␣" ? "Leer" : k));
@@ -289,7 +302,7 @@ function renderTask(root, task, lastResult = null) {
     if (learn.sending) return;
     learn.sending = true;
     checkBtn.disabled = true;
-    const answer = task.input === "number" ? { text: st.text } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
+    const answer = textual ? { text: st.text } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
     try {
       const r = await api(`child/task/${task.id}/answer`, { method: "POST", body: { answer, attempt_no: task.attempts + 1 } });
       if (r.duplicate) { await reload(); return; }

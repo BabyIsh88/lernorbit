@@ -1,6 +1,6 @@
 # Mathewelt
 
-Mathe-Training für ein Kind (Klasse 5–7) mit Sternen, Belohnungstag und Elternbereich.
+Mathe-Training für ein Kind (Klasse 5–10) mit Sternen, Belohnungstag und Elternbereich.
 Alles läuft lokal in Home Assistant, ohne Cloud und ohne eigenes Passwort.
 
 ## Einrichtung (einmalig)
@@ -18,6 +18,7 @@ Nach der Installation ist niemand eingetragen und niemand hat Zugriff.
 Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrage.
 
 ## Danach im Elternbereich
+- **Einstellungen → Klasse**: Klasse des Kindes (5–10). Danach sind genau die Themen dieser Klasse aktiv.
 - **Einstellungen → Namen**: So spricht die App jede Person an (Standard: Vorname aus Home Assistant).
 - **Einstellungen → Belohnung**: Name der Belohnung für 5 Sterne (Standard „Belohnungstag“).
 - **Einstellungen → Lernfreie Tage**: optional Ferien-Sensor und Arbeitstag-Sensor (z. B. aus der Workday-Integration).

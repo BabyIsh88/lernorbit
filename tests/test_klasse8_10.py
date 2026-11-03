@@ -1,0 +1,143 @@
+"""Klasse 7–10: Termprüfung, Lösungsmengen, gerundete Ergebnisse und Klassenwahl."""
+import random
+import re
+from fractions import Fraction as F
+
+import pytest
+
+from mathewelt.mathcore import REGISTRY, TOPICS, check, generate, topics_for_grade
+from mathewelt.mathcore.algebra import parse_term
+
+# ------------------------------------------------------------------ Terme
+
+
+@pytest.mark.parametrize("answer", ["5x+6", "6+5x", "5*x+6", "5·x + 6", "y = 5x + 6", "f(x)=6+5x"])
+def test_expr_equivalent_forms(answer):
+    assert check({"type": "expr", "value": "5x+6", "form": "simplified"}, {"text": answer}).correct
+
+
+def test_expr_forms():
+    spec = {"type": "expr", "value": "x^2+5x+6", "form": "simplified"}
+    assert check(spec, {"text": "x²+5x+6"}).correct
+    assert check(spec, {"text": "(x+2)(x+3)"}).status == "form"
+    assert check(spec, {"text": "x^2+2x+3x+6"}).status == "form"
+    assert check(spec, {"text": "x^2+5x+7"}).status == "wrong"
+    fac = {"type": "expr", "value": "3*(x+2)", "form": "factored"}
+    assert check(fac, {"text": "3(x+2)"}).correct
+    assert check(fac, {"text": "(x+2)·3"}).correct
+    assert check(fac, {"text": "3x+6"}).status == "form"
+    assert check(fac, {"text": "3(x+3)"}).status == "wrong"
+    assert check({"type": "expr", "value": "x-2"}, {"text": "2-x"}).code == "sign"
+    assert check({"type": "expr", "value": "x"}, {"text": "x++"}).status == "invalid"
+    assert check({"type": "expr", "value": "x"}, {"text": "1/(x)"}).status == "invalid"
+
+
+def test_parse_term_exact():
+    assert parse_term("(x+1)^2").poly == parse_term("x^2+2x+1").poly
+    assert parse_term("0,5x").poly == parse_term("x/2").poly
+    assert parse_term("2x³").poly == parse_term("2*x*x*x").poly
+
+
+# ------------------------------------------------------------------ Mengen und Runden
+
+
+def test_set_answers():
+    spec = {"type": "set", "values": ["-3", "2"], "ordered": False}
+    for ok in ["2; -3", "-3;2", "x1 = 2; x2 = -3", "2 oder −3"]:
+        assert check(spec, {"text": ok}).correct, ok
+    assert check(spec, {"text": "2"}).code == "missing"
+    assert check(spec, {"text": "2; 3"}).status == "wrong"
+    assert check(spec, {"text": "2; 3; -3"}).status == "wrong"
+    pt = {"type": "set", "values": ["2", "-3"], "ordered": True}
+    assert check(pt, {"text": "2; -3"}).correct
+    assert check(pt, {"text": "-3; 2"}).code == "order"
+
+
+def test_rounded_answers():
+    spec = {"type": "number", "value": "5.4", "form": "any", "round": 1, "exact": "5.385164807134504"}
+    assert check(spec, {"text": "5,4"}).correct
+    assert check(spec, {"text": "5,39"}).status == "form"
+    assert check(spec, {"text": "5,3"}).status == "wrong"
+    whole = {"type": "number", "value": "12", "form": "any", "round": 1, "exact": "12.0"}
+    assert check(whole, {"text": "12"}).correct
+
+
+# ------------------------------------------------------------------ unabhängige Probe der Lösungsmengen
+
+EQ = re.compile(r"(?:Löse|Nullstellen von f\(x\) =)\s*:?\s*(.+?)(?:\s*=\s*(.+?))?\.?$")
+
+
+@pytest.mark.parametrize("gid", ["qg.rein", "qg.nullprodukt", "qg.pq", "qf.nullstellen"])
+def test_solution_sets_solve_equation(gid):
+    rng = random.Random(8)
+    for level in (1, 2, 3):
+        for _ in range(100):
+            t = generate(gid, rng, level)
+            m = EQ.search(t.prompt)
+            lhs = parse_term(m.group(1).replace("−", "-")).poly
+            rhs = F(m.group(2).replace("−", "-").replace(",", ".")) if m.group(2) else F(0)
+            for v in t.answer["values"]:
+                x = F(v)
+                val = sum(c * x ** dict(mono).get("x", 0) for mono, c in lhs.items())
+                assert val == rhs, (t.prompt, v)
+
+
+def test_expr_samples_and_wrong_answers():
+    rng = random.Random(11)
+    for gid, info in REGISTRY.items():
+        for level in (1, 2, 3):
+            t = generate(gid, rng, level)
+            assert check(t.answer, t.sample).correct, (gid, t.sample)
+            if t.answer["type"] == "expr":
+                assert not check(t.answer, {"text": f"({t.sample['text']})+1"}).correct
+
+
+def test_every_topic_has_generators():
+    topics = {info.topic for info in REGISTRY.values()}
+    assert set(TOPICS) == topics
+    for g in range(5, 11):
+        assert topics_for_grade(g), g
+
+
+# ------------------------------------------------------------------ Klassenwahl im Elternbereich
+
+
+def test_fresh_install_only_default_topics(mw):
+    cat = {t["id"]: t["status"] for t in mw.topic_catalog()}
+    assert [k for k, v in cat.items() if v == "active"] == ["multiplikation", "division", "brueche"]
+
+
+def test_choose_grade_switches_topics(mw):
+    mw.update_settings({"child_grade": 9}, "eltern")
+    cat = {t["id"]: t for t in mw.topic_catalog()}
+    active = {k for k, t in cat.items() if t["status"] == "active"}
+    assert active == set(topics_for_grade(9))
+    assert "pythagoras" in active and "brueche" not in active
+    assert all(s["status"] == "active" for s in cat["pythagoras"]["subtopics"] if s["supported"])
+    assert mw.db.get_meta("placement_required") is True
+    assert cat["pythagoras"]["grades"] == "9" and cat["gleichungen"]["grades"] == "8–9"
+    # Aufgaben kommen jetzt aus Klasse-9-Themen
+    mw.db.set_meta("placement_required", False)
+    v = mw.start_today("kind")
+    tops = {r["topic_id"] for r in mw.db.q("SELECT topic_id FROM tasks WHERE session_id=?", (v["id"],))}
+    assert tops <= set(topics_for_grade(9))
+
+
+def test_grade_validation(mw):
+    from mathewelt.service import MathError
+    with pytest.raises(MathError):
+        mw.update_settings({"child_grade": 13}, "eltern")
+    with pytest.raises(MathError):
+        mw.update_settings({"child_grade": "abc"}, "eltern")
+
+
+def test_own_topic_untouched_by_grade(mw):
+    tid = mw.create_topic("Wiederholung", "", 7, "eltern")["id"]
+    sid = mw.create_subtopic(tid, "Kürzen", "frac.kuerzen", "", "eltern")["id"]
+    cfg = mw.latest_config()
+    cfg["topics"][tid]["status"] = "active"
+    cfg["topics"][tid]["subtopics"][sid]["status"] = "active"
+    mw.save_config(cfg, "immediate", "eltern")
+    mw.update_settings({"child_grade": 10}, "eltern")
+    cat = {t["id"]: t for t in mw.topic_catalog()}
+    assert cat[tid]["status"] == "active"

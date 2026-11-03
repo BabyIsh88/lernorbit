@@ -1,8 +1,26 @@
-# Mathewelt für Home Assistant
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/readme-banner-dunkel.png">
+    <img alt="Mathewelt" src="docs/logo/readme-banner-hell.png" width="100%">
+  </picture>
+</p>
 
-Mathe-Training für ein Kind der Klassen 5–7 als Home-Assistant-App (früher „Add-on“).
+<p align="center">
+  <b>Mathe-Training für Klasse 5 bis 10 als Home-Assistant-App: jeden Tag ein paar Aufgaben, Sterne sammeln, Belohnungstag verdienen.</b>
+</p>
+
+<p align="center">
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.3.0-6d4aff"></a>
+  <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
+  <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
+  <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
+  <img alt="Klasse 5–10" src="https://img.shields.io/badge/Klasse-5%E2%80%9310-f59e0b">
+  <a href="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml/badge.svg"></a>
+</p>
+
 Das Kind lernt auf dem Tablet in der Home-Assistant-App, die Eltern steuern alles im Elternbereich derselben App.
 Alles läuft lokal, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Port.
+Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvollziehbar, nie eine KI.
 
 ## Was die App macht
 
@@ -13,12 +31,33 @@ Alles läuft lokal, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Po
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | 5 Sterne = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne). Es wird nichts automatisch freigeschaltet. |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit |
-| Aufgaben | 23 Aufgabentypen: Multiplikation, Division, Bruchrechnung, je 3 Stufen |
-| Prüfung | exakt und deterministisch (Brüche, gemischte Zahlen, Dezimalzahlen mit Komma), mit Fehlerdiagnose, keine KI-Bewertung |
+| Klasse | Eltern wählen die Klasse (5–10), dann sind genau die passenden Themen aktiv. Einzelne Themen lassen sich frei dazu- oder abwählen. |
+| Aufgaben | 61 Aufgabentypen in 14 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
+| Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), mehrere Lösungen (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2., Nachbearbeitung am selben Tag |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
 | Elternbereich | Übersicht, Ergebnisse, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Einstellungen, Sicherung/Wiederherstellung |
+
+## Themen
+
+| Klasse | Thema | Beispiele |
+|---|---|---|
+| 5–7 | Multiplikation, Division | Einmaleins, schriftlich, Dezimalzahlen, negative Zahlen, Sachaufgaben |
+| 6–7 | Bruchrechnung | Kürzen, Erweitern, Vergleichen, alle Grundrechenarten, gemischte Zahlen |
+| 7–8 | Prozentrechnung | Prozentwert, Grundwert, Prozentsatz, Rabatt, Zinsen |
+| 8 | Terme | Zusammenfassen, Ausmultiplizieren, binomische Formeln, Ausklammern |
+| 8–9 | Lineare Gleichungen | ax + b = c, x auf beiden Seiten, Klammern, Zahlenrätsel |
+| 8–9 | Lineare Funktionen | Steigung, Funktionswert, Nullstelle, Funktionsgleichung aufstellen |
+| 8–9 | Kreis und Zylinder | Umfang, Fläche, Volumen, Oberfläche |
+| 9–10 | Potenzen und Wurzeln | Potenzgesetze, Zehnerpotenzen, Quadratwurzeln |
+| 9 | Satz des Pythagoras | Hypotenuse, Kathete, Leiter und Diagonale |
+| 9–10 | Quadratische Gleichungen | x² = c, Satz vom Nullprodukt, p-q-Formel |
+| 9–10 | Quadratische Funktionen | Scheitelpunkt, Nullstellen, Funktionswerte |
+| 10 | Trigonometrie | Seiten und Winkel mit sin, cos, tan, Sachaufgaben |
+| 10 | Exponentielles Wachstum | Zinseszins, Wachstum und Abnahme |
+
+Klasse 11 und 12 (Ableitungen, Integrale, Vektoren, Wahrscheinlichkeit) folgen.
 
 ## Installation in Home Assistant
 
@@ -41,7 +80,8 @@ Frisch installiert ist niemand eingetragen, deshalb hat zunächst niemand Zugrif
    - `parent_users`: ein oder mehrere Eltern (Benutzername, Anzeigename oder Benutzer-ID)
    - `child_user`: das Konto des Kindes
 3. Speichern, App **neu starten**, Mathewelt neu öffnen.
-4. Im Elternbereich unter **Einstellungen** optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren.
+4. Im Elternbereich unter **Einstellungen → Klasse** die Klasse des Kindes wählen.
+5. Optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren.
 
 Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in [`examples/`](examples/).
 
@@ -73,7 +113,8 @@ mathewelt/frontend/          Oberfläche (ohne Build-Schritt, ES-Module)
 tests/                       pytest
 examples/                    Beispiel-Automationen und Dashboard-Kachel
 tools/demo_data.py           Beispielwoche für die lokale Vorschau
-docs/                        Wartung, neue Aufgabentypen
+docs/                        Wartung, neue Aufgabentypen, Logo
+.github/                     Tests (GitHub Actions) und Vorlagen für Issues
 ```
 
 ## Entwickeln und lokal ausprobieren
@@ -91,3 +132,12 @@ Der Vorschaumodus ist in der HA-App abgeschaltet (`run.sh` entfernt die Variable
 
 Neue Version veröffentlichen: Änderungen hochladen und `version` in `mathewelt/config.yaml` erhöhen. Home Assistant bietet dann ein Update an.
 Neue Aufgabentypen: [docs/erweitern.md](docs/erweitern.md).
+
+## Mitmachen
+
+Fehler, Ideen und neue Aufgabentypen sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md) und den [Verhaltenskodex](CODE_OF_CONDUCT.md).
+Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md).
+
+## Lizenz
+
+[MIT](LICENSE)
