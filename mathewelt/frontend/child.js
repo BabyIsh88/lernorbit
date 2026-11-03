@@ -1,6 +1,6 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
-import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast } from "./core.js";
+import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
 
 const learn = { session: null, sending: false };
 
@@ -271,7 +271,9 @@ function renderTask(root, task, lastResult = null) {
     }
     if (t.steps.length) {
       right.append(h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "Schritt für Schritt"),
-        h("ol", { class: "steps" }, t.steps.map((x) => h("li", { html: mathHTML(x) }))),
+        t.written ? h("div", { class: "written-wrap" }, writtenGrid(t.written)) : null,
+        h("ol", { class: "steps" + (t.written ? " detail" : "") }, t.steps.map((x) => /^\s{3}/.test(x)
+          ? h("li", { class: "sub", html: mathHTML(x.trim()) }) : h("li", { html: mathHTML(x) }))),
         t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null));
     }
   };

@@ -5,6 +5,7 @@ from __future__ import annotations
 from .build import dec_expr, number_task
 from .numbers import F, decimal_places, num, paren, person
 from .registry import generator
+from .written import written_mult
 
 T = "multiplikation"
 
@@ -89,25 +90,6 @@ def gross(rng, level):
                        f"mgr:{min(a, b)}*{max(a, b)}", expr=f"F({a})*F({b})")
 
 
-def _written_mult_steps(a: int, b: int) -> list[str]:
-    steps = [f"Schreibe {num(a)} · {num(b)} und multipliziere {num(a)} mit jeder Ziffer von {num(b)}."]
-    digits = str(b)
-    partials = []
-    for idx, ch in enumerate(digits):
-        d = int(ch)
-        shift = len(digits) - idx - 1
-        part = a * d * 10**shift
-        partials.append(part)
-        stelle = ["Einer", "Zehner", "Hunderter", "Tausender"][shift]
-        steps.append(f"{num(a)} · {d} = {num(a * d)}"
-                     + (f", um {shift} Stelle{'n' if shift > 1 else ''} nach links gerückt (wegen der {stelle})" if shift else ""))
-    if len(partials) > 1:
-        steps.append("Teilergebnisse addieren: " + " + ".join(num(p) for p in partials) + f" = {num(a * b)}")
-    else:
-        steps.append(f"Ergebnis: {num(a * b)}")
-    return steps
-
-
 @generator("mult.schriftlich", T, "Schriftlich", "Schriftliches Multiplizieren",
            "Mehrstellige Zahlen schriftlich malnehmen")
 def schriftlich(rng, level):
@@ -123,10 +105,14 @@ def schriftlich(rng, level):
     if b % 10 == 0:
         b += 1
     p = a * b
-    hints = [f"Beginne mit der letzten Ziffer von {num(b)} und multipliziere {num(a)} damit.",
-             "Für die nächste Ziffer rückst du eine Stelle nach links. Am Ende addierst du alles."]
-    return number_task(f"Rechne schriftlich: {num(a)} · {num(b)}", p, hints,
-                       _written_mult_steps(a, b), f"msc:{a}*{b}", expr=f"F({a})*F({b})")
+    hints = [f"Beginne mit der ersten Ziffer von {num(b)} und multipliziere {num(a)} damit. "
+             "Die letzte Ziffer des Ergebnisses steht unter dieser Ziffer.",
+             "Für jede weitere Ziffer rückst du eine Stelle nach rechts. Am Ende addierst du alle Zeilen."]
+    grid, steps = written_mult(a, b)
+    t = number_task(f"Rechne schriftlich: {num(a)} · {num(b)}", p, hints, steps, f"msc:{a}*{b}",
+                    expr=f"F({a})*F({b})")
+    t.written = grid
+    return t
 
 
 @generator("mult.dezimal", T, "Dezimalzahlen", "Multiplizieren mit Dezimalzahlen",

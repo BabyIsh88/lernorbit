@@ -32,6 +32,7 @@ class Task:
     sample: dict = field(default_factory=dict)  # eine korrekte Beispielantwort
     expr: str | None = None  # unabhängige Rechnung für Tests (Fraction-Ausdruck)
     unit: str = ""  # Einheit, die neben dem Eingabefeld steht
+    written: dict | None = None  # Stellenraster für schriftliches Rechnen (siehe written.py)
 
     def as_dict(self) -> dict:
         return asdict(self)

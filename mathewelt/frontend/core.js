@@ -65,6 +65,30 @@ export function math(text, cls = "") {
   return h("span", { class: cls, html: mathHTML(text) });
 }
 
+/** Schriftliche Rechnung als Kästchenraster wie im Rechenheft. */
+export function writtenGrid(w) {
+  if (!w || !w.rows) return null;
+  const tbl = document.createElement("table");
+  tbl.className = "written";
+  w.rows.forEach((r) => {
+    const tr = document.createElement("tr");
+    if (r.kind) tr.className = r.kind;
+    r.cells.forEach((c, i) => {
+      const td = document.createElement("td");
+      td.textContent = c === "-" ? "−" : c;
+      const ln = r.line === true || (Array.isArray(r.line) && i >= r.line[0] && i <= r.line[1]);
+      if (ln) td.classList.add("ul");
+      tr.append(td);
+    });
+    const note = document.createElement("td");
+    note.className = "note";
+    note.textContent = r.note || "";
+    tr.append(note);
+    tbl.append(tr);
+  });
+  return tbl;
+}
+
 /** Vorschau eines Terms: 3x^2-2*x -> 3x² − 2·x */
 export function termPreviewHTML(text) {
   return esc(String(text || ""))

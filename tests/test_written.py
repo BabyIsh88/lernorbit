@@ -1,0 +1,57 @@
+"""Schriftliches Rechnen: Raster und Rechenweg passen zur Aufgabe."""
+import random
+
+import pytest
+
+from mathewelt.mathcore import generate
+from mathewelt.mathcore.written import grid_text, written_div, written_mult
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_written_mult_grid(seed):
+    rng = random.Random(seed)
+    a, b = rng.randint(10, 9999), rng.randint(2, 999)
+    g, steps = written_mult(a, b)
+    rows = grid_text(g)
+    assert rows[0].strip() == f"{a}·{b}"
+    assert rows[-1].strip() == str(a * b) and g["rows"][-1]["kind"] == "result"
+    partials = [r for r in g["rows"] if r.get("note", "").startswith(f"{a} · ")]
+    assert [int("".join(r["cells"]).strip()) for r in partials] == [a * int(c) for c in str(b)]
+    # jede Teilzeile endet unter ihrer Ziffer von b
+    for i, r in enumerate(partials):
+        assert r["cells"][len(str(a)) + 1 + i] != "" and all(c == "" for c in r["cells"][len(str(a)) + 2 + i:])
+    assert steps[-1] == f"Ergebnis: {a * b}"
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_written_div_grid(seed):
+    rng = random.Random(seed)
+    d = rng.randint(2, 48)
+    n = d * rng.randint(10, 2000) + rng.randint(0, d - 1)
+    q, r = divmod(n, d)
+    g, steps = written_div(n, d)
+    assert grid_text(g)[0].strip() == f"{n}:{d}={q}"
+    assert g["rows"][-1]["kind"] == "result" and "".join(g["rows"][-1]["cells"]).strip() == str(r)
+    subs = [int("".join(x["cells"]).replace("−", "").strip()) for x in g["rows"] if x.get("note", "").count("·")]
+    digits = [s // d for s in subs]
+    assert int("".join(map(str, digits))) == q
+
+
+def test_generators_carry_grid():
+    rng = random.Random(5)
+    for gid in ("mult.schriftlich", "div.schriftlich"):
+        for level in (1, 2, 3):
+            t = generate(gid, rng, level)
+            assert t.written and t.written["rows"], gid
+
+
+def test_grid_only_after_first_attempt(mw):
+    mw.db.set_meta("placement_required", False)
+    import json
+    v = mw.start_today("kind")
+    for t in v["tasks"]:
+        assert t["written"] is None
+    row = next((r for r in mw.db.q("SELECT * FROM tasks WHERE session_id=?", (v["id"],))
+                if json.loads(r["data"]).get("written")), None)
+    if row:
+        assert mw.session_view(v["id"], reveal=True)["tasks"][row["pos"]]["written"]

@@ -75,7 +75,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.5.0"
+APP_VERSION = "0.5.1"
 
 
 class MathError(Exception):
@@ -1038,6 +1038,7 @@ class Mathewelt:
             "first_correct": row["first_correct"], "final_correct": row["final_correct"],
             "hints": hints, "hints_total": len(data["hints"]),
             "steps": data["steps"] if show_steps and row["attempts"] > 0 or reveal else [],
+            "written": data.get("written") if show_steps and row["attempts"] > 0 or reveal else None,
             "solution": data["solution"] if (done or (show_steps and row["attempts"] > 0) or reveal) else None,
             "history": attempts, "retry_of": row["retry_of"],
             "can_get_steps": row["attempts"] >= 1 and not row["steps_shown"] and not done,
