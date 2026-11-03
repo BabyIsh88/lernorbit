@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.4.2
+- Fehler behoben: Wenn die Eltern am selben Tag eine neue Einstufung auslösen, startet jetzt ein neuer Test statt des alten, schon fertigen.
+
 ## 0.4.1
 - Elternbereich: Jede Serie zeigt die Bearbeitungszeit und von wann bis wann gerechnet wurde, jede Aufgabe ihre eigene Zeit.
   Lücken über 10 Minuten zählen als Pause und nicht mit. Die Zeiten werden aus den gespeicherten Antwortzeitpunkten berechnet,
