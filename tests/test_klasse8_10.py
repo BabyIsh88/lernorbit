@@ -215,7 +215,11 @@ def test_not_taught_replaces_task_and_pauses_subtopic(mw):
     v = mw.start_today("kind")
     cur = v["current"]
     old_sub, old_prompt = cur["subtopic_id"], cur["prompt"]
-    mw.answer(cur["id"], {"text": "999999"}, 1)  # erst falsch versucht
+    import json
+    from conftest import wrong_answer
+    data = json.loads(mw.db.one("SELECT data FROM tasks WHERE id=?", (cur["id"],))["data"])
+    r = mw.answer(cur["id"], wrong_answer(data), 1)  # erst falsch versucht (gültige, falsche Eingabe)
+    assert r["task"]["attempts"] == 1
     v2 = mw.not_taught(cur["id"])
     new = v2["current"]
     assert new["id"] == cur["id"] and new["subtopic_id"] != old_sub and new["attempts"] == 0 and new["history"] == []

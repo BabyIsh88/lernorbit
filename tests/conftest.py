@@ -78,4 +78,8 @@ def wrong_answer(task):
         return {"text": str(Fraction(a["value"]) + 1001).replace("/", "/")}
     if a["type"] == "remainder":
         return {"q": str(a["q"] + 1), "r": "0"}
+    if a["type"] == "set":
+        return {"text": "; ".join(str(9990 + i) for i in range(max(1, len(a["values"]))))}
+    if a["type"] == "expr":
+        return {"text": "999"}
     return {"choice": {"<": ">", ">": "=", "=": "<"}[a["value"]]}
