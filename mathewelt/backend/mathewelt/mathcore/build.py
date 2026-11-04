@@ -63,6 +63,7 @@ def number_task(
     expr: str | None = None,
     unit: str = "",
     misconceptions: list[dict] | None = None,
+    visual: dict | None = None,
 ) -> Task:
     value = F(value)
     answer = {"type": "number", "value": str(value), "form": form}
@@ -90,6 +91,7 @@ def number_task(
         sample={"text": sample_for(value, form)},
         expr=expr,
         unit=unit,
+        visual=visual,
     )
 
 

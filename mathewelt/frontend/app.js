@@ -4,7 +4,7 @@
 import { api, h, names } from "./core.js";
 import { viewLearn, viewProgress, viewStart, viewStars } from "./child.js";
 import { viewBlitz, viewBlitzRound } from "./blitz.js";
-import { pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
+import { pGrades, pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
 
 const app = document.getElementById("app");
 let me = null;
@@ -62,6 +62,7 @@ async function renderParent(parts, root) {
     case "wochenplan": return pPlan(main, arg);
     case "sterne": return pStars(main);
     case "berichte": return pReports(main, arg);
+    case "noten": return pGrades(main);
     case "einstellungen": return pSettings(main);
     default: return pOverview(main);
   }

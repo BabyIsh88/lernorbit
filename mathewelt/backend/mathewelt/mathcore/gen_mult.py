@@ -52,8 +52,11 @@ def einmaleins(rng, level):
         steps = [f"{t * 10} · {b} = {t * 10 * b}", f"{o} · {b} = {o * b}", f"{t * 10 * b} + {o * b} = {p}"]
     if rng.random() < 0.5:
         a, b = b, a
-    return number_task(f"Berechne {num(a)} · {num(b)}", p, hints, steps,
-                       f"m1x:{min(a, b)}*{max(a, b)}", expr=f"F({a})*F({b})")
+    t = number_task(f"Berechne {num(a)} · {num(b)}", p, hints, steps,
+                    f"m1x:{min(a, b)}*{max(a, b)}", expr=f"F({a})*F({b})")
+    if level == 1:
+        t.visual = {"kind": "dots", "rows": a, "cols": b}
+    return t
 
 
 @generator("mult.gross", T, "Große Zahlen", "Große Zahlen",

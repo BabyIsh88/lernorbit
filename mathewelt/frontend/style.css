@@ -311,3 +311,36 @@ label.btn { position: relative; cursor: pointer; }
 /* Protokoll im Elternbereich: lange Angaben umbrechen statt aus der Karte zu laufen */
 .audit td:last-child { overflow-wrap: anywhere; min-width: 12em; }
 .audit label.inline { margin: 0 0 8px; }
+
+/* Bildhilfen */
+.badge.review { background: #e3f1ff; color: #1f6fc2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.review { background: #18304a; color: #8cc4ff; } }
+:root[data-theme="dark"] .badge.review { background: #18304a; color: #8cc4ff; }
+.vis-wrap { display: flex; justify-content: center; margin: 4px 0 10px; }
+.vis { width: 100%; max-width: 340px; height: auto; }
+.vis-on { fill: var(--brand); stroke: var(--card); stroke-width: 1.5; }
+.vis-off { fill: var(--brand-soft); stroke: var(--card); stroke-width: 1.5; }
+.vis-frame { fill: none; stroke: var(--brand); stroke-width: 2; }
+.vis-dot { fill: var(--brand); }
+.vis-axis { stroke: var(--ink); stroke-width: 2; }
+.vis-arrow { fill: var(--ink); }
+.vis-grid { stroke: var(--line); stroke-width: 1; }
+.vis-point { fill: var(--warn); stroke: var(--card); stroke-width: 2; }
+.vis-text { fill: var(--ink); font-size: 15px; font-family: inherit; }
+.vis-text.small { font-size: 12px; fill: var(--muted); }
+.vis-text.tiny { font-size: 10px; fill: var(--muted); }
+.vis-text.strong { font-weight: 700; fill: var(--warn); font-size: 13px; }
+
+/* Abzeichen */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.badge-item { text-align: center; font-size: .82rem; line-height: 1.25; }
+.badge-item .bname { font-weight: 700; margin-top: 4px; }
+.badge-item .bhow { color: var(--muted); font-size: .74rem; margin-top: 2px; }
+.badge-item.locked .bname { color: var(--muted); }
+.badge-svg.locked { opacity: .55; }
+.badge-new { display: flex; gap: 14px; align-items: center; }
+.badge-new .badge-svg { flex: none; animation: pop .5s ease-out; }
+@keyframes pop { 0% { transform: scale(.4); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .badge-new .badge-svg { animation: none; } }
+.badge-strip { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.grade-cmp { display: grid; gap: 4px; font-size: .9rem; }

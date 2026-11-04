@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.5.5-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.0-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -37,8 +37,11 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken (Schritt für Schritt, schriftliches Rechnen im Kästchenraster wie im Heft). Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
+| Bildhilfen | Zum Hinweis Bruchkreise und -streifen, Punktefeld beim Einmaleins, Zahlenstrahl bei negativen Zahlen |
+| Fehlerheft | Was beim ersten Versuch falsch war, kommt 3 Tage später mit neuen Zahlen wieder (bis 3 pro Tag, einstellbar) |
+| Abzeichen | 15 Abzeichen mit eigener Grafik plus „Profi“ je Thema; ohne Einfluss auf Sterne |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
-| Elternbereich | Übersicht, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Einstellungen, Sicherung/Wiederherstellung |
+| Elternbereich | Übersicht mit Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 
 ## Themen
 
@@ -109,7 +112,7 @@ Im Elternbereich gibt es zusätzlich „Sicherung herunterladen“ und „Wieder
 
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Sterne gesamt; Attribute fortschritt, ziel, genehmigt
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
 
 ## Ordner
 

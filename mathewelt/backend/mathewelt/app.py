@@ -92,6 +92,8 @@ async def lifespan(app: FastAPI):
         state.mw.clock = FixedClock(datetime.fromisoformat(os.environ["MATHEWELT_DEV_NOW"]))
     state.mw.sync_holidays()
     state.mw.publish()
+    from . import badges
+    badges.award_new(state.mw)  # Abzeichen auch rückwirkend aus bisherigen Ergebnissen
     t = threading.Thread(target=_scheduler, name="scheduler", daemon=True)
     t.start()
     log.info("Mathewelt gestartet (%d Aufgabentypen, %d deaktiviert)", len(REGISTRY), len(bad))
@@ -172,7 +174,24 @@ def health():
 @app.get("/api/child/home")
 def child_home(u: User = Depends(child_or_parent)):
     m = mw()
-    return {"today": m.today_state(), "stars": m.stars_summary(), "name": m.name_for(u.id, u.label)}
+    from . import badges, review
+    return {"today": m.today_state(), "stars": m.stars_summary(), "name": m.name_for(u.id, u.label),
+            "badges_unseen": badges.unseen(m), "fehlerheft": review.summary(m)}
+
+
+@app.get("/api/child/badges")
+def child_badges(u: User = Depends(child_or_parent)):
+    from . import badges, review
+    m = mw()
+    return {"badges": badges.catalog(m), "fehlerheft": review.summary(m)}
+
+
+@app.post("/api/child/badges/seen")
+def child_badges_seen(u: User = Depends(child_or_parent)):
+    from . import badges
+    if u.role == "child":  # Eltern sehen nur zu, das Kind soll die Freude selbst haben
+        badges.mark_seen(mw())
+    return {"ok": True}
 
 
 @app.post("/api/child/start")
@@ -279,7 +298,40 @@ def p_overview(u: User = Depends(parent_only)):
             "stats_4w": m.topic_stats(mon - timedelta(days=21), today),
             "errors_4w": m.error_stats(mon - timedelta(days=21), today)[:8],
             "not_taught": m.not_taught_list(),
+            "badges": [b for b in _badges().catalog(m) if b["earned"]],
+            "fehlerheft": {**_review().summary(m), "recent": _review().recent(m, 12)},
             "ha_connected": bool(m.ha)}
+
+
+def _badges():
+    from . import badges
+    return badges
+
+
+def _review():
+    from . import review
+    return review
+
+
+def _grades():
+    from . import grades
+    return grades
+
+
+@app.get("/api/parent/grades")
+def p_grades(u: User = Depends(parent_only)):
+    return _grades().listing(mw())
+
+
+@app.post("/api/parent/grades")
+async def p_grades_add(request: Request, u: User = Depends(parent_only)):
+    body = await request.json()
+    return _grades().add(mw(), body or {}, u.label)
+
+
+@app.delete("/api/parent/grades/{gid}")
+def p_grades_delete(gid: int, u: User = Depends(parent_only)):
+    return _grades().delete(mw(), gid, u.label)
 
 
 @app.get("/api/parent/days")

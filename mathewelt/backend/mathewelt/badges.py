@@ -1,0 +1,153 @@
+"""Abzeichen: kleine Auszeichnungen ohne Sterne.
+
+Jedes Abzeichen gibt es genau einmal (Tabelle ``badges``, Schlüssel ``code``). Ob es
+verdient ist, wird immer aus den gespeicherten Ergebnissen berechnet. Deshalb kann
+``award_new`` beliebig oft laufen (nach jeder Serie, nach der Blitzrunde, beim Start)
+und vergibt nie doppelt. Abzeichen ändern nichts an Sternen oder Belohnungen.
+
+Die Grafik zeichnet die Oberfläche anhand von ``icon`` und ``color``.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date, timedelta
+
+# code: (Name, so bekommt man es, Symbol, Farbe)
+BADGES: dict[str, tuple[str, str, str, str]] = {
+    "erster_stern": ("Erster Stern", "Deinen ersten Stern verdient", "star", "gold"),
+    "sterne_10": ("Sternensammler", "10 Sterne gesammelt", "stars", "gold"),
+    "sterne_25": ("Sternenhimmel", "25 Sterne gesammelt", "moon", "violet"),
+    "serie_3": ("Dranbleiber", "3 erfolgreiche Lerntage hintereinander", "flame", "orange"),
+    "serie_5": ("Feuer und Flamme", "5 erfolgreiche Lerntage hintereinander", "flame", "red"),
+    "serie_10": ("Unaufhaltsam", "10 erfolgreiche Lerntage hintereinander", "rocket", "red"),
+    "woche_voll": ("Volle Woche", "Eine ganze Woche (Mo–Fr) jeden Tag einen Stern", "calendar", "green"),
+    "fehlerfrei": ("Fehlerfrei", "Ein Tagestraining komplett beim ersten Versuch richtig", "check", "green"),
+    "kontrolle_sehr_gut": ("Kontroll-Ass", "Lernzielkontrolle mit „sehr gut“", "trophy", "gold"),
+    "fehlerheft_1": ("Fehler-Detektiv", "Die erste Aufgabe aus dem Fehlerheft ausgebügelt", "magnifier", "blue"),
+    "fehlerheft_10": ("Fehler-Profi", "10 Aufgaben aus dem Fehlerheft ausgebügelt", "book", "blue"),
+    "aufgaben_100": ("Fleißig", "100 Aufgaben gelöst", "pencil", "teal"),
+    "aufgaben_500": ("Super fleißig", "500 Aufgaben gelöst", "mountain", "teal"),
+    "blitz_15": ("Blitzschnell", "15 richtige in einer Blitzrunde", "bolt", "orange"),
+    "belohnung": ("Belohnung!", "Die ersten 5 Sterne für eine Belohnung", "gift", "pink"),
+}
+PROFI_RUN = 10  # so viele Aufgaben eines Themas hintereinander beim ersten Versuch richtig
+TOPIC_ICONS = {"brueche": "pie", "multiplikation": "times", "division": "divide", "rationale": "plusminus",
+               "zuordnungen": "scale", "terme": "letter", "gleichungen": "scale", "koordinaten": "grid",
+               "prozent": "percent", "flaechen": "square", "teilbarkeit": "divide"}
+
+
+def _stats(mw) -> dict:
+    db = mw.db
+    stars = db.one("SELECT COUNT(*) c FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0")["c"]
+    solved = db.one("SELECT COUNT(*) c FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                    "WHERE t.status='done' AND t.final_correct=1 AND s.kind!='placement'")["c"]
+    fixed = db.one("SELECT COUNT(*) c FROM review_items WHERE status='done'")["c"]
+    rewards = db.one("SELECT COUNT(*) c FROM rewards WHERE status!='cancelled'")["c"]
+    blitz = db.one("SELECT MAX(correct) m FROM blitz_rounds WHERE status='done'")["m"] or 0
+    flawless = db.one(
+        "SELECT COUNT(*) c FROM sessions s WHERE s.kind='daily' AND s.status='completed' AND NOT EXISTS ("
+        "SELECT 1 FROM tasks t WHERE t.session_id=s.id AND t.retry_of IS NULL AND COALESCE(t.first_correct,0)=0)")["c"]
+    very_good = any((json.loads(r["result"]) if r["result"] else {}).get("grade") == "sehr gut"
+                    for r in db.q("SELECT result FROM sessions WHERE kind='friday' AND status='completed'"))
+    return {"stars": stars, "solved": solved, "fixed": fixed, "rewards": rewards, "blitz": blitz,
+            "flawless": flawless, "very_good": very_good, **_streaks(mw)}
+
+
+def _streaks(mw) -> dict:
+    """Längste Folge erfolgreicher Lerntage; Wochenende, Ferien, Feiertage unterbrechen nicht."""
+    star_days = {r["day"] for r in mw.db.q("SELECT day FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0")}
+    first = mw.db.one("SELECT MIN(day) d FROM sessions WHERE kind IN ('daily','friday')")["d"]
+    best = cur = 0
+    full_week = False
+    if first:
+        today = mw.clock.today()
+        d = date.fromisoformat(first)
+        week_stars: dict[date, int] = {}
+        while d <= today:
+            if d.isoformat() in star_days:
+                cur += 1
+                best = max(best, cur)
+                monday = d - timedelta(days=d.weekday())
+                week_stars[monday] = week_stars.get(monday, 0) + 1
+            elif mw.day_info(d)["kind"] is not None and d < today:
+                cur = 0  # Lerntag ohne Stern (heute zählt erst, wenn er vorbei ist)
+            d += timedelta(days=1)
+        full_week = any(n >= 5 for n in week_stars.values())
+    return {"best_streak": best, "streak": cur, "full_week": full_week}
+
+
+def _profi_topics(mw) -> set[str]:
+    rows = mw.db.q("SELECT t.topic_id, t.first_correct FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                   "WHERE s.kind IN ('daily','friday','extra') AND t.retry_of IS NULL AND t.status='done' "
+                   "ORDER BY s.day, s.id, t.pos")
+    run: dict[str, int] = {}
+    out = set()
+    for r in rows:
+        run[r["topic_id"]] = run.get(r["topic_id"], 0) + 1 if r["first_correct"] else 0
+        if run[r["topic_id"]] >= PROFI_RUN:
+            out.add(r["topic_id"])
+    return out
+
+
+def earned_codes(mw) -> set[str]:
+    st = _stats(mw)
+    rules = {
+        "erster_stern": st["stars"] >= 1, "sterne_10": st["stars"] >= 10, "sterne_25": st["stars"] >= 25,
+        "serie_3": st["best_streak"] >= 3, "serie_5": st["best_streak"] >= 5, "serie_10": st["best_streak"] >= 10,
+        "woche_voll": st["full_week"], "fehlerfrei": st["flawless"] >= 1, "kontrolle_sehr_gut": st["very_good"],
+        "fehlerheft_1": st["fixed"] >= 1, "fehlerheft_10": st["fixed"] >= 10,
+        "aufgaben_100": st["solved"] >= 100, "aufgaben_500": st["solved"] >= 500,
+        "blitz_15": st["blitz"] >= 15, "belohnung": st["rewards"] >= 1,
+    }
+    codes = {c for c, ok in rules.items() if ok}
+    codes |= {f"profi:{t}" for t in _profi_topics(mw)}
+    return codes
+
+
+def award_new(mw) -> list[dict]:
+    """Neu verdiente Abzeichen eintragen und zurückgeben (idempotent)."""
+    have = {r["code"] for r in mw.db.q("SELECT code FROM badges")}
+    new = sorted(earned_codes(mw) - have)
+    out = []
+    for code in new:
+        cur = mw.db.x("INSERT OR IGNORE INTO badges(code, earned_at, day) VALUES(?,?,?)",
+                      (code, mw.clock.iso(), mw.clock.today().isoformat()))
+        if cur.rowcount:
+            out.append(describe(mw, code))
+    for b in out:
+        mw._event("abzeichen", {"code": b["code"], "name": b["name"]})
+    return out
+
+
+def describe(mw, code: str, row=None) -> dict:
+    if code.startswith("profi:"):
+        tid = code[6:]
+        t = mw.db.one("SELECT name FROM topics WHERE id=?", (tid,))
+        name = t["name"] if t else tid
+        info = (f"Profi: {name}", f"{PROFI_RUN} Aufgaben aus {name} hintereinander beim ersten Versuch richtig",
+                TOPIC_ICONS.get(tid, "medal"), "violet")
+    else:
+        info = BADGES.get(code, (code, "", "medal", "gray"))
+    return {"code": code, "name": info[0], "how": info[1], "icon": info[2], "color": info[3],
+            "earned": row is not None, "earned_at": row["earned_at"] if row else None,
+            "seen": bool(row["seen"]) if row else False}
+
+
+def catalog(mw) -> list[dict]:
+    """Alle Abzeichen: verdiente zuerst, dann die noch offenen (auch Profi für aktive Themen)."""
+    rows = {r["code"]: r for r in mw.db.q("SELECT * FROM badges ORDER BY earned_at")}
+    codes = list(BADGES)
+    active = mw._usable(mw.config_for(mw.clock.today()))
+    codes += [f"profi:{t}" for t in sorted(active)]
+    codes += [c for c in rows if c not in codes]
+    items = [describe(mw, c, rows.get(c)) for c in codes]
+    return sorted(items, key=lambda b: (not b["earned"], b["earned_at"] or ""))
+
+
+def unseen(mw) -> list[dict]:
+    return [describe(mw, r["code"], r) for r in mw.db.q("SELECT * FROM badges WHERE seen=0 ORDER BY earned_at")]
+
+
+def mark_seen(mw) -> None:
+    mw.db.x("UPDATE badges SET seen=1 WHERE seen=0")

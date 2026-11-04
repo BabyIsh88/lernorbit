@@ -2,6 +2,7 @@
 // Die Zeit zählt der Server. Hier läuft nur die Anzeige mit.
 
 import { api, comma, fmtDate, h, mathHTML, names, toast } from "./core.js";
+import { newBadgesCard } from "./visual.js";
 
 let timer = null;
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
@@ -122,4 +123,6 @@ function renderResult(root, r) {
     h("button", { class: "btn big", onclick: async () => { const v = await api("child/blitz", { method: "POST" }); location.hash = `#/blitz/${v.id}`; } }, "Nochmal"),
     h("a", { class: "btn soft", href: "#/start" }, "Zur Startseite")));
   root.append(card);
+  const nb = newBadgesCard(r.badges_new, true);
+  if (nb) root.append(nb);
 }

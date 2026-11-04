@@ -1,6 +1,7 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
 import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
+import { badgeGrid, newBadgesCard, visualSVG } from "./visual.js";
 
 const learn = { session: null, sending: false };
 
@@ -35,6 +36,8 @@ export async function viewStart(root) {
   const t = data.today;
   const s = data.stars;
   root.append(rewardBanner(s) || "");
+  const nb = newBadgesCard(data.badges_unseen, true);
+  if (nb) root.append(nb);
   if (t.carry) {
     root.append(h("div", { class: "card" },
       h("h3", {}, "Von gestern ist noch etwas offen"),
@@ -174,7 +177,8 @@ function renderTask(root, task, lastResult = null) {
   left.append(h("div", { class: "row small muted" },
     h("span", {}, `Aufgabe ${task.pos + 1}`),
     h("span", { class: "lvl" }, task.level_name),
-    isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null));
+    isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null,
+    task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor ein paar Tagen knifflig. Jetzt kommt sie noch einmal." }, "Aus deinem Fehlerheft") : null));
   const long = task.prompt.length > 70;
   left.append(h("div", { class: "task" + (long ? " long" : ""), html: mathHTML(task.prompt) }));
 
@@ -271,8 +275,10 @@ function renderTask(root, task, lastResult = null) {
   // Hinweise / Lösungsweg rechts
   const renderHelp = (t) => {
     right.innerHTML = "";
-    if (t.hints.length) {
+    const pic = visualSVG(t.visual);
+    if (t.hints.length || pic) {
       right.append(h("div", { class: "card" }, h("h3", { style: { marginTop: 0 } }, "Hinweis"),
+        pic ? h("div", { class: "vis-wrap" }, pic) : null,
         t.hints.map((x) => h("p", { html: mathHTML(x) }))));
     }
     if (t.steps.length) right.append(stepCard(t));
@@ -326,7 +332,7 @@ function renderTask(root, task, lastResult = null) {
     try {
       const r = await api(`child/task/${task.id}/help`, { method: "POST" });
       if (r.kind === "no_more") toast("Probier es jetzt selbst. Nach deinem ersten Versuch zeige ich dir den Lösungsweg.");
-      task.hints = r.task.hints; task.steps = r.task.steps; task.solution = r.task.solution;
+      task.hints = r.task.hints; task.steps = r.task.steps; task.solution = r.task.solution; task.visual = r.task.visual;
       renderHelp(r.task);
       right.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (err) { toast(err.message); }
@@ -403,6 +409,8 @@ function renderSummary(root, s) {
   }
   card.append(h("div", { class: "actions", style: { justifyContent: "center" } }, h("a", { class: "btn soft", href: "#/start" }, "Zur Startseite")));
   root.append(card);
+  const nb = newBadgesCard(r.badges_new, true);
+  if (nb) root.append(nb);
 
   const wrong = s.tasks.filter((t) => t.retry_of === null && !t.first_correct);
   if (wrong.length) {
@@ -436,6 +444,14 @@ export async function viewStars(root) {
   }
   card.append(h("p", { class: "small muted" }, "Den Belohnungstag geben deine Eltern frei. Die gewohnten Regeln für Sicherheit und Schlafenszeit gelten weiter."));
   root.append(card);
+  try {
+    const b = await api("child/badges");
+    const got = b.badges.filter((x) => x.earned).length;
+    root.append(h("div", { class: "card" }, h("h2", {}, "Meine Abzeichen"),
+      h("p", { class: "muted" }, got ? `${got} von ${b.badges.length} gesammelt. Die grauen kannst du noch bekommen.` : "Hier sammelst du Abzeichen. Wie du sie bekommst, steht darunter."),
+      badgeGrid(b.badges)));
+    if (b.badges.some((x) => x.earned && !x.seen)) api("child/badges/seen", { method: "POST" }).catch(() => {});
+  } catch { /* Abzeichen sind nur Zugabe */ }
 }
 
 // ---------------------------------------------------------------- Fortschritt
@@ -447,6 +463,15 @@ export async function viewProgress(root) {
     h("div", { class: "row small muted", style: { marginTop: "8px" } },
       legend("star", "Stern"), legend("done", "bearbeitet"), legend("miss", "verpasst"), legend("free", "lernfrei"))));
   root.append(h("div", { class: "card" }, h("h2", {}, "Richtig beim ersten Versuch"), weekBars(p.weekly)));
+  try {
+    const f = (await api("child/badges")).fehlerheft;
+    root.append(h("div", { class: "card" }, h("h2", {}, "Mein Fehlerheft"),
+      h("p", { class: "muted" }, "Aufgaben, die beim ersten Versuch nicht geklappt haben, kommen ein paar Tage später noch einmal, mit anderen Zahlen."),
+      f.total ? h("div", { class: "row" },
+        h("span", {}, h("strong", {}, f.done), " ausgebügelt"),
+        h("span", {}, h("strong", {}, f.open), " kommen noch"))
+        : h("p", {}, "Noch leer. Gut so!")));
+  } catch { /* optional */ }
   const tc = h("div", { class: "card" }, h("h2", {}, "Meine Themen"));
   if (!p.topics.length) tc.append(h("p", { class: "muted" }, "Sobald du übst, siehst du hier, wie gut es läuft."));
   for (const t of p.topics) {

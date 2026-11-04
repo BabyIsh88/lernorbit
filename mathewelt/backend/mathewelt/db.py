@@ -189,6 +189,40 @@ CREATE TABLE IF NOT EXISTS not_taught (
     resolved_by TEXT
 );
 CREATE INDEX IF NOT EXISTS not_taught_sub ON not_taught(subtopic_id, status);
+-- Fehlerheft: falsch gelöste Aufgaben kommen ein paar Tage später in neuer Form wieder
+CREATE TABLE IF NOT EXISTS review_items (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_task_id INTEGER NOT NULL UNIQUE REFERENCES tasks(id),
+    topic_id       TEXT NOT NULL,
+    subtopic_id    TEXT NOT NULL,
+    generator      TEXT NOT NULL,
+    level          INTEGER NOT NULL,
+    prompt         TEXT NOT NULL,
+    due_day        TEXT NOT NULL,
+    tries          INTEGER NOT NULL DEFAULT 0,
+    status         TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','dropped')),
+    created_at     TEXT NOT NULL,
+    done_at        TEXT
+);
+CREATE INDEX IF NOT EXISTS review_due ON review_items(status, due_day);
+-- Abzeichen: jedes genau einmal
+CREATE TABLE IF NOT EXISTS badges (
+    code      TEXT PRIMARY KEY,
+    earned_at TEXT NOT NULL,
+    day       TEXT,
+    seen      INTEGER NOT NULL DEFAULT 0
+);
+-- Schulnoten zum Vergleich mit dem Lernstand in der App
+CREATE TABLE IF NOT EXISTS school_grades (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    day        TEXT NOT NULL,
+    title      TEXT NOT NULL,
+    topics     TEXT NOT NULL DEFAULT '[]',
+    grade      TEXT NOT NULL,
+    note       TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    created_by TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS audit (
     id      INTEGER PRIMARY KEY AUTOINCREMENT,
     at      TEXT NOT NULL,
