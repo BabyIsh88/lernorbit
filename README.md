@@ -22,7 +22,46 @@ Das Kind lernt auf dem Tablet in der Home-Assistant-App, die Eltern steuern alle
 Alles läuft lokal, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Port.
 Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvollziehbar, nie eine KI.
 
-## Was die App macht
+## Warum die Mathewelt?
+
+- **Jeden Tag ein bisschen statt Stress vor der Arbeit.** 15 Aufgaben an Schultagen, freitags eine kleine Lernzielkontrolle, am Wochenende frei. Ferien und Feiertage erkennt die App über Home Assistant.
+- **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
+- **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der Rechenweg zum Durchklicken. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
+- **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben ein paar Tage später mit neuen Zahlen zurück.
+- **Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
+- **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, die häufigsten Fehler, ein Wochenbericht und der Vergleich mit den echten Schulnoten.
+- **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Konten bei Dritten, keine Werbung, keine KI.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/bilder/aufgabe-bildhilfe.png" alt="Aufgabe mit Bruchstreifen als Bildhilfe"></td>
+    <td width="50%"><img src="docs/bilder/abzeichen.png" alt="Abzeichen unter Meine Sterne"></td>
+  </tr>
+  <tr>
+    <td><b>Bildhilfen:</b> Zum Hinweis gibt es Bruchstreifen und -kreise, ein Punktefeld beim Einmaleins und einen Zahlenstrahl bei negativen Zahlen.</td>
+    <td><b>Abzeichen:</b> 15 Medaillen mit eigener Grafik und ein Profi-Abzeichen je Thema. Sie zeigen Fortschritt, ohne an den Sternen etwas zu ändern.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/bilder/kind-start.png" alt="Startseite des Kindes mit neuen Abzeichen"></td>
+    <td><img src="docs/bilder/fortschritt.png" alt="Mein Fortschritt mit Kalender und Wochenbalken"></td>
+  </tr>
+  <tr>
+    <td><b>Startseite:</b> Was heute dran ist, die Sterne bis zur Belohnung und neue Abzeichen auf einen Blick.</td>
+    <td><b>Mein Fortschritt:</b> Kalender mit Sternen, Wochenbalken und wie gut jedes Thema läuft.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/bilder/eltern-uebersicht.png" alt="Elternbereich Übersicht mit Fehlerheft und Abzeichen"></td>
+    <td><img src="docs/bilder/schulnoten.png" alt="Schulnoten im Vergleich mit dem App-Lernstand"></td>
+  </tr>
+  <tr>
+    <td><b>Elternbereich:</b> Heute, Sterne, Fehlerheft, Abzeichen, Wochentabelle und Themen mit Trend.</td>
+    <td><b>Schulnoten:</b> Noten aus Klassenarbeiten eintragen und sehen, ob sie zum Lernstand in der App passen.</td>
+  </tr>
+</table>
+
+<sub>Bilder aus der Vorschau mit Beispieldaten (iPad).</sub>
+
+## Alle Regeln im Überblick
 
 | Bereich | Regel |
 |---|---|
@@ -124,7 +163,7 @@ mathewelt/frontend/          Oberfläche (ohne Build-Schritt, ES-Module)
 tests/                       pytest
 examples/                    Beispiel-Automationen und Dashboard-Kachel
 tools/demo_data.py           Beispielwoche für die lokale Vorschau
-docs/                        Wartung, neue Aufgabentypen, Logo
+docs/                        Wartung, neue Aufgabentypen, Logo, Bilder für diese Seite
 .github/                     Tests (GitHub Actions) und Vorlagen für Issues
 ```
 
