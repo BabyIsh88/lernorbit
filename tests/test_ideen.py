@@ -293,3 +293,11 @@ def test_placement_partly_skipped_counts_rest(mw):
     solve(mw, v["id"])
     v = mw.session_view(v["id"])
     assert v["status"] == "completed" and v["total"] == 12
+
+
+def test_backfill_without_events(mw, ha):
+    solve(mw, mw.start_today("mia")["id"])
+    mw.db.x("DELETE FROM badges")
+    ha.events.clear()
+    assert badges.award_new(mw, notify=False)
+    assert not [e for e in ha.events if e[0].endswith("abzeichen")]

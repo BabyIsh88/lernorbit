@@ -19,4 +19,18 @@ Ab Klasse 8 gibt es zusätzlich (in `mathcore/build.py`):
 - `set_task`: mehrere Zahlen, getrennt durch `;`. Mit `ordered=True` zählt die Reihenfolge (z. B. Scheitelpunkt x; y).
 - `rounded_task`: gerundetes Ergebnis (π, Wurzeln, sin/cos/tan). Richtig ist jede Antwort mit höchstens so vielen Nachkommastellen, die höchstens eine halbe Einheit der letzten Stelle vom exakten Wert abweicht.
 
+## Bildhilfe zu einer Aufgabe
+`number_task(..., visual={...})` oder danach `task.visual = {...}`. Das Bild erscheint erst mit dem Hinweis.
+- `{"kind": "bars", "bars": [{"n": 2, "d": 5, "label": "2/5"}]}`: Bruchstreifen (bis 3 Streifen)
+- `{"kind": "pie", "n": 3, "d": 8}`: Bruchkreis
+- `{"kind": "dots", "rows": 4, "cols": 7}`: Punktefeld (bis 12 × 12)
+- `{"kind": "numberline", "min": -10, "max": 10, "points": [{"x": -3, "label": "Start"}]}`: Zahlenstrahl
+- `{"kind": "coord", "min": -6, "max": 6, "points": [{"x": 2, "y": -3, "label": "P"}]}`: Koordinatensystem
+
+Das Bild darf helfen, aber nicht die Lösung verraten. Gezeichnet wird es in `frontend/visual.js`.
+
+## Abzeichen
+Liste in `backend/mathewelt/badges.py` (`BADGES`: Name, wie man es bekommt, Symbol, Farbe). Ob ein Abzeichen verdient ist,
+wird immer aus den gespeicherten Ergebnissen berechnet (`earned_codes`). Symbole stehen in `frontend/visual.js` (`ICONS`).
+
 Neue Themen kommen in `TOPICS` in `mathcore/registry.py`, mit Klassenbereich (von, bis). Die Klassenwahl im Elternbereich nutzt diesen Bereich.

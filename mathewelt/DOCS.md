@@ -25,9 +25,19 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 - **Einstellungen → Fehlerheft**: wie viele Wiederholungsaufgaben pro Tagestraining (0 bis 5, Standard 3).
 - **Themen**: Themen, Gewichtung, Schwierigkeit und Wochenplan.
 - **Schulnoten**: Noten aus Klassenarbeiten eintragen und mit dem App-Lernstand vergleichen.
+- **Einstellungen → Neu anfangen**: Lernverlauf löschen und mit dem Einstufungstest neu beginnen. Themen und Einstellungen bleiben, Sterne wahlweise. Vorher wird automatisch gesichert.
+- **Übersicht → Noch nicht im Unterricht**: Unterthemen, die das Kind mit „Hatten wir noch nicht“ gemeldet hat, wieder freigeben.
+
+## So läuft ein Tag
+- Mo–Do 15 Aufgaben, Stern ab 12 richtigen. Freitag Lernzielkontrolle mit 20 Aufgaben, Stern ab 16.
+- Bis zu 3 Versuche je Aufgabe: Hinweis (auf Wunsch mit Bild), dann Rechenweg Schritt für Schritt, das Ergebnis erst am Ende.
+- Was beim ersten Versuch falsch war, kommt nach 3 Tagen mit neuen Zahlen aus dem Fehlerheft wieder.
+- Abzeichen gibt es zusätzlich, sie ändern nichts an Sternen und Belohnungen.
+- Eine Serie, die vor Mitternacht begonnen wurde, kann bis 1 Uhr fertig gemacht werden.
 
 ## Daten
 `/data/mathewelt.sqlite`, nächtliche Kopien in `/data/backups/` (30 Tage). Teil jeder HA-Sicherung.
+Vor „Wiederherstellen“ und „Neu anfangen“ legt die App zusätzlich eine Kopie des alten Stands an.
 
 ## In Home Assistant
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
