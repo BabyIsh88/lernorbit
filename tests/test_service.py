@@ -107,8 +107,12 @@ def test_no_solution_before_first_attempt(mw):
 
 
 def test_hint_then_steps_then_third_try(mw):
+    import random as _r
+    from mathewelt.mathcore import generate as _gen
     v = mw.start_today("mia")
     t = v["current"]
+    # feste Aufgabe mit mehrschrittigem Rechenweg, damit der Test nicht vom Zufall abhängt
+    mw.db.x("UPDATE tasks SET data=? WHERE id=?", (json.dumps(_gen("frac.addieren", _r.Random(3), 2).as_dict()), t["id"]))
     data = json.loads(mw.db.one("SELECT data FROM tasks WHERE id=?", (t["id"],))["data"])
     bad = wrong_answer(data)
     r1 = mw.answer(t["id"], bad, 1)

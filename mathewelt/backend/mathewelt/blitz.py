@@ -158,7 +158,10 @@ class Blitz:
         if not r:
             raise BlitzError("Blitzrunde nicht gefunden", 404)
         self._finish(rid)  # auch vorzeitig: zählt, wie es ist
-        return self.view(rid)
+        from . import badges
+        out = self.view(rid)
+        out["badges_new"] = badges.award_new(self.mw)
+        return out
 
     # ------------------------------------------------------------ Auswertung
 

@@ -1,12 +1,13 @@
 // Elternbereich der Mathewelt. Die Rechte prüft der Server; hier nur Oberfläche.
 
 import { KIND, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
+import { badgeSVG } from "./visual.js";
 
 const kidGen = () => gen(names.child) || "den";
 
 const TABS = [
   ["uebersicht", "Übersicht"], ["ergebnisse", "Ergebnisse"], ["themen", "Themen"], ["wochenplan", "Wochenplan"],
-  ["sterne", "Sterne & Belohnungen"], ["berichte", "Wochenberichte"], ["einstellungen", "Einstellungen"],
+  ["sterne", "Sterne & Belohnungen"], ["berichte", "Wochenberichte"], ["noten", "Schulnoten"], ["einstellungen", "Einstellungen"],
 ];
 const LEVEL = { auto: "automatisch", 1: "leicht", 2: "mittel", 3: "schwer" };
 
@@ -70,10 +71,38 @@ export async function pOverview(root) {
     h("div", { class: "card" }, h("h2", {}, "Home Assistant"),
       h("p", {}, o.ha_connected ? "Verbunden. Sensoren und Benachrichtigungen sind aktiv." : "Nicht verbunden (Vorschau oder Entwicklung)."))));
   if (o.not_taught && o.not_taught.length) root.append(notTaughtCard(o.not_taught));
+  if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft));
+  if (o.badges) {
+    root.append(h("div", { class: "card" }, h("h2", {}, "Abzeichen"),
+      o.badges.length ? h("div", { class: "badge-strip" }, o.badges.map((b) => h("div", { class: "badge-item", title: b.how, style: { width: "96px" } },
+        badgeSVG(b, 48), h("div", { class: "bname" }, b.name), h("div", { class: "bhow" }, fmtDate(b.earned_at.slice(0, 10))))))
+        : h("p", { class: "muted" }, `${kid()} hat noch keine Abzeichen. Das erste gibt es für den ersten Stern.`)));
+  }
   root.append(h("div", { class: "card" }, h("h2", {}, "Diese Woche"), sessionTable(o.week)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Themen der letzten 4 Wochen"), topicTable(o.stats_4w)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Häufigste Fehler (4 Wochen)"),
     o.errors_4w.length ? h("ul", {}, o.errors_4w.map((e) => h("li", {}, `${e.label} bei ${e.subtopic}: ${e.n}×`))) : h("p", { class: "muted" }, "Keine Fehler erfasst.")));
+}
+
+const REVIEW_STATUS = { open: ["kommt noch", "warn"], done: ["ausgebügelt", "ok"], dropped: ["aufgegeben", "bad"] };
+
+function fehlerheftCard(f) {
+  const card = h("div", { class: "card" }, h("h2", {}, "Fehlerheft"),
+    h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt ${f.delay_days || 3} Tage später mit neuen Zahlen wieder. Klappt es dann, ist die Aufgabe ausgebügelt. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen.`),
+    h("div", { class: "row" },
+      h("span", {}, h("strong", {}, f.open), " offen", f.due ? ` (${f.due} fällig)` : ""),
+      h("span", {}, h("strong", {}, f.done), " ausgebügelt"),
+      f.dropped ? h("span", {}, h("strong", {}, f.dropped), " aufgegeben") : null));
+  if (f.recent && f.recent.length) {
+    card.append(h("details", {}, h("summary", {}, "Letzte Einträge"),
+      h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, f.recent.map((r) => h("tr", {},
+        h("td", { class: "small nowrap" }, fmtDate(r.created_at.slice(0, 10))),
+        h("td", { class: "small" }, r.subtopic),
+        h("td", { class: "small", html: mathHTML(r.prompt) }),
+        h("td", {}, h("span", { class: "badge " + REVIEW_STATUS[r.status][1] }, REVIEW_STATUS[r.status][0]),
+          r.status === "open" ? h("span", { class: "small muted" }, ` ab ${fmtDate(r.due_day)}`) : null))))))));
+  }
+  return card;
 }
 
 function notTaughtCard(items) {
@@ -626,6 +655,14 @@ export async function pSettings(root) {
         try { await api("parent/settings", { method: "PUT", body: { blitz_seconds: Number(bsec.value), blitz_levels: blev.value } }); toast("Gespeichert"); } catch (err) { toast(err.message); }
       } }, "Speichern"))));
 
+  const rpd = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.review_per_day ?? 3) === x }, x === 0 ? "aus" : `bis zu ${x}`)));
+  root.append(h("div", { class: "card" }, h("h2", {}, "Fehlerheft"),
+    h("p", { class: "small muted" }, "So viele Aufgaben aus dem Fehlerheft kommen höchstens pro Tagestraining dazu. Sie ersetzen normale Aufgaben, das Training wird also nicht länger."),
+    h("div", { class: "row" }, h("label", { class: "inline" }, "Pro Tag ", rpd),
+      h("button", { class: "btn sm", onclick: async () => {
+        try { await api("parent/settings", { method: "PUT", body: { review_per_day: Number(rpd.value) } }); toast("Gespeichert"); } catch (err) { toast(err.message); }
+      } }, "Speichern"))));
+
   const cnt = h("input", { type: "number", value: 5, min: 1, max: 30 });
   root.append(h("div", { class: "card" }, h("h2", {}, "Zusätzliche Übungen freigeben"),
     h("p", { class: "small muted" }, "Freiwillig für heute, ohne Stern. Verteilung nach der aktuellen Gewichtung."),
@@ -680,6 +717,7 @@ const AUDIT_LABELS = {
   placement_required: "Einstufung ausgelöst", not_taught_reactivate: "Unterthema wieder aktiv",
   free_day: "Lernfreier Tag", extra_release: "Zusatzübung freigegeben", day_plan_delete: "Tagesplan gelöscht",
   day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
+  school_grade: "Schulnote eingetragen", school_grade_delete: "Schulnote gelöscht",
 };
 
 // Details aus dem Protokoll lesbar machen: {"mode": "immediate", "effective_from": "2026-11-04"} → sofort · gilt ab Mi 04.11.
@@ -690,6 +728,7 @@ const AUDIT_KEYS = {
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
+  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag",
 };
 const AUDIT_VALUES = {
   immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",
@@ -726,4 +765,65 @@ function auditDetails(d, idNames = {}) {
     }
   } catch { /* kein JSON */ }
   return d;
+}
+
+// ---------------------------------------------------------------- Schulnoten
+
+export async function pGrades(root) {
+  const [list, cfg] = await Promise.all([api("parent/grades"), api("parent/config")]);
+  const topics = (cfg.catalog || []).filter((t) => !t.archived).sort((a, b) => (b.status === "active") - (a.status === "active"));
+  const day = h("input", { type: "date", value: localToday(), max: localToday() });
+  const title = h("input", { type: "text", maxlength: 80, placeholder: "z. B. Klassenarbeit Brüche", style: { width: "100%" } });
+  const grade = h("select", {}, ["1+", "1", "1-", "2+", "2", "2-", "3+", "3", "3-", "4+", "4", "4-", "5+", "5", "5-", "6"].map((g) => h("option", { value: g, selected: g === "3" }, g)));
+  const note = h("input", { type: "text", maxlength: 200, placeholder: "optional", style: { width: "100%" } });
+  const boxes = topics.map((t) => ({ id: t.id, el: h("input", { type: "checkbox" }), name: t.name, active: t.status === "active" }));
+  const listBox = h("div", {});
+  root.append(h("div", { class: "card" }, h("h2", {}, "Schulnote eintragen"),
+    h("p", { class: "small muted" }, `Trag Noten aus Klassenarbeiten oder Tests ein. Die App vergleicht sie mit dem, was ${kid()} in den ${list.window_days} Tagen davor in denselben Themen geübt hat.`),
+    h("div", { class: "row" }, h("label", { class: "inline" }, "Datum ", day), h("label", { class: "inline" }, "Note ", grade)),
+    h("p", { class: "small", style: { marginBottom: "4px" } }, "Was war es?"), title,
+    h("p", { class: "small", style: { marginBottom: "4px" } }, "Welche Themen kamen dran?"),
+    h("div", { class: "row", style: { flexWrap: "wrap" } }, boxes.filter((b) => b.active).map((b) => h("label", { class: "inline small" }, b.el, b.name))),
+    boxes.some((b) => !b.active) ? h("details", { class: "small" }, h("summary", { class: "muted" }, "Weitere Themen (gerade nicht aktiv)"),
+      h("div", { class: "row", style: { flexWrap: "wrap" } }, boxes.filter((b) => !b.active).map((b) => h("label", { class: "inline small muted" }, b.el, b.name)))) : null,
+    h("p", { class: "small", style: { marginBottom: "4px" } }, "Notiz"), note,
+    h("div", { class: "actions" }, h("button", { class: "btn sm", onclick: async (e) => {
+      e.target.disabled = true;
+      try {
+        const r = await api("parent/grades", { method: "POST", body: { day: day.value, title: title.value, grade: grade.value, note: note.value,
+          topics: boxes.filter((b) => b.el.checked).map((b) => b.id) } });
+        title.value = ""; note.value = ""; boxes.forEach((b) => { b.el.checked = false; });
+        toast("Eingetragen"); draw(r);
+      } catch (err) { toast(err.message); } finally { e.target.disabled = false; }
+    } }, "Eintragen"))));
+  root.append(listBox);
+
+  function draw(l) {
+    listBox.innerHTML = "";
+    const card = h("div", { class: "card" }, h("h2", {}, "Noten und App-Lernstand"));
+    if (!l.grades.length) card.append(h("p", { class: "muted" }, "Noch keine Noten eingetragen."));
+    for (const g of l.grades) {
+      const a = g.app;
+      const tone = a.verdict === "passt" ? "ok" : a.verdict ? "warn" : "";
+      card.append(h("div", { class: "card", style: { boxShadow: "none", border: "1px solid var(--line)", margin: "10px 0" } },
+        h("div", { class: "row" }, h("strong", {}, g.title), h("span", { class: "badge brand" }, `Note ${g.grade}`),
+          h("span", { class: "muted small" }, fmtDate(g.day, true)), h("span", { class: "spacer" }),
+          h("button", { class: "btn ghost sm", onclick: async () => {
+            if (!confirm(`„${g.title}“ (Note ${g.grade}) löschen?`)) return;
+            try { draw(await api(`parent/grades/${g.id}`, { method: "DELETE" })); toast("Gelöscht"); } catch (err) { toast(err.message); }
+          } }, "Löschen")),
+        g.topic_names.length ? h("div", { class: "small muted" }, "Themen: " + g.topic_names.join(", ")) : h("div", { class: "small muted" }, "Themen: alle"),
+        g.note ? h("div", { class: "small" }, g.note) : null,
+        h("div", { class: "grade-cmp", style: { marginTop: "8px" } },
+          a.tasks
+            ? h("div", {}, `App vom ${fmtDate(a.from)} bis ${fmtDate(a.to)}: ${a.tasks} Aufgaben, ${a.rate} % beim ersten Versuch richtig, das entspricht etwa `, h("strong", {}, a.stufe), ".")
+            : h("div", { class: "muted" }, "In den Tagen davor gab es in der App keine Aufgaben zu diesen Themen."),
+          a.friday ? h("div", { class: "small" }, `Lernzielkontrolle am ${fmtDate(a.friday.day)}: ${a.friday.first_correct} von ${a.friday.total}` + (a.friday.grade ? ` (${a.friday.grade})` : "")) : null,
+          a.verdict ? h("div", {}, h("span", { class: "badge " + tone }, a.verdict)) : null,
+          a.per_topic.length > 1 ? h("div", { class: "small muted" }, a.per_topic.map((t) => `${t.name}: ${t.n} Aufg., ${t.rate ?? "–"} %`).join(" · ")) : null)));
+    }
+    card.append(h("p", { class: "small muted" }, "Die Stufe der App ist nur ein grober Anhaltspunkt und keine Schulnote. In der Schule zählen auch Zeitdruck, Textaufgaben und Aufregung. Zeigt die Schule ein deutlich schlechteres Bild, lohnt sich ein Blick, woran es lag."));
+    listBox.append(card);
+  }
+  draw(list);
 }

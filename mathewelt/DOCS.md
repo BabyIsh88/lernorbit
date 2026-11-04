@@ -22,7 +22,9 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 - **Einstellungen → Namen**: So spricht die App jede Person an (Standard: Vorname aus Home Assistant).
 - **Einstellungen → Belohnung**: Name der Belohnung für 5 Sterne (Standard „Belohnungstag“).
 - **Einstellungen → Lernfreie Tage**: optional Ferien-Sensor und Arbeitstag-Sensor (z. B. aus der Workday-Integration).
+- **Einstellungen → Fehlerheft**: wie viele Wiederholungsaufgaben pro Tagestraining (0 bis 5, Standard 3).
 - **Themen**: Themen, Gewichtung, Schwierigkeit und Wochenplan.
+- **Schulnoten**: Noten aus Klassenarbeiten eintragen und mit dem App-Lernstand vergleichen.
 
 ## Daten
 `/data/mathewelt.sqlite`, nächtliche Kopien in `/data/backups/` (30 Tage). Teil jeder HA-Sicherung.
@@ -30,6 +32,6 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 ## In Home Assistant
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Sterne gesamt, Attribute fortschritt, ziel, genehmigt
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
 
 Die Mathewelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.
