@@ -672,6 +672,22 @@ export async function pSettings(root) {
     h("p", { class: "small muted" }, `Nach größeren Themenwechseln sinnvoll. ${kid()} bekommt beim nächsten Lerntag zuerst 12 unbenotete Aufgaben aus den aktiven Themen, ohne Stern.`),
     h("button", { class: "btn soft sm", onclick: async () => { if (!confirm("Neuen Einstufungstest auslösen?")) return; await api("parent/placement", { method: "POST" }); toast("Einstufungstest ausgelöst"); } }, "Neuen Einstufungstest auslösen")));
 
+  const keep = h("input", { type: "checkbox", checked: true });
+  const word = h("input", { type: "text", maxlength: 3, placeholder: "NEU", autocomplete: "off", style: { width: "5em" } });
+  root.append(h("div", { class: "card" }, h("h2", {}, "Neu anfangen"),
+    h("p", { class: "small muted" }, `Löscht den Lernverlauf von ${kid(false)}: alle Übungen, Ergebnisse, Stufen, Fehlerheft, Blitzrunden und Wochenberichte. ${kid()} beginnt beim nächsten Öffnen mit dem Einstufungstest. Themen, Einstellungen, Wochenpläne, Schulnoten und das Protokoll bleiben. Vorher legt die App automatisch eine Sicherung im Ordner /data/backups an.`),
+    h("label", { class: "inline" }, keep, "Sterne, Belohnungen und Abzeichen behalten"),
+    h("div", { class: "row", style: { marginTop: "8px" } }, h("span", { class: "small" }, "Zur Bestätigung NEU eingeben:"), word,
+      h("button", { class: "btn danger sm", onclick: async (e) => {
+        if (word.value.trim().toUpperCase() !== "NEU") { toast("Bitte NEU eingeben."); return; }
+        if (!confirm(keep.checked ? "Lernverlauf wirklich löschen? Die Sterne bleiben." : "Lernverlauf UND alle Sterne, Belohnungen und Abzeichen wirklich löschen?")) return;
+        e.target.disabled = true;
+        try {
+          await api("parent/reset", { method: "POST", body: { confirm: "NEU", keep_stars: keep.checked } });
+          toast(`Erledigt. ${kid()} startet mit dem Einstufungstest.`); word.value = "";
+        } catch (err) { toast(err.message); } finally { e.target.disabled = false; }
+      } }, "Neu anfangen"))));
+
   const fileName = h("span", { class: "small muted" }, "Keine Datei gewählt");
   const file = h("input", { type: "file", accept: ".sqlite,application/octet-stream", class: "visually-hidden",
     onchange: () => { fileName.textContent = file.files[0] ? file.files[0].name : "Keine Datei gewählt"; } });
@@ -717,7 +733,7 @@ const AUDIT_LABELS = {
   placement_required: "Einstufung ausgelöst", not_taught_reactivate: "Unterthema wieder aktiv",
   free_day: "Lernfreier Tag", extra_release: "Zusatzübung freigegeben", day_plan_delete: "Tagesplan gelöscht",
   day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
-  school_grade: "Schulnote eingetragen", school_grade_delete: "Schulnote gelöscht",
+  school_grade: "Schulnote eingetragen", school_grade_delete: "Schulnote gelöscht", reset_progress: "Neu angefangen",
 };
 
 // Details aus dem Protokoll lesbar machen: {"mode": "immediate", "effective_from": "2026-11-04"} → sofort · gilt ab Mi 04.11.
@@ -728,7 +744,7 @@ const AUDIT_KEYS = {
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
-  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag",
+  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
 };
 const AUDIT_VALUES = {
   immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",

@@ -462,6 +462,16 @@ def p_placement(u: User = Depends(parent_only)):
     return {"ok": True}
 
 
+@app.post("/api/parent/reset")
+async def p_reset(request: Request, u: User = Depends(parent_only)):
+    body = await request.json()
+    if (body or {}).get("confirm") != "NEU":
+        raise HTTPException(400, "Bitte zur Bestätigung NEU eingeben.")
+    m = mw()
+    m.db.backup_to(DATA_DIR / "backups" / f"vor-neuanfang-{m.clock.iso().replace(':', '-')}.sqlite")
+    return m.reset_progress(u.label, keep_stars=bool(body.get("keep_stars", True)))
+
+
 @app.post("/api/parent/extra")
 async def p_extra(request: Request, u: User = Depends(parent_only)):
     b = await request.json()
