@@ -51,12 +51,18 @@ def lf_wert(rng, level):
         x = rng.randint(-6, 6) if level > 1 else rng.randint(0, 8)
         val = m * x + b
         hints = [f"Setze {num(x)} für x ein."]
-        steps = [f"f({num(x)}) = {num(m)} · {'(' + num(x) + ')' if x < 0 else num(x)} {sgn(b)} = {num(val)}"]
+        xs = '(' + num(x) + ')' if x < 0 else num(x)
+        mx = xs if m == 1 else f"−{xs}" if m == -1 else f"{num(m)} · {xs}"
+        steps = [f"f({num(x)}) = {mx} {sgn(b)} = {num(val)}"]
         return number_task(f"Gegeben ist f(x) = {f}. Berechne f({num(x)}).", val, hints, steps,
                            f"lw:{m}:{b}:{x}", expr=str(val))
     x0 = F(-b, m)
     hints = ["An der Nullstelle ist f(x) = 0.", f"Löse {f} = 0 nach x auf."]
-    steps = [f"{f} = 0", f"{lin(m, 0)} = {num(-b)}", f"x = {num(-b)} : {paren(m)} = {fm(x0)}"]
+    steps = [f"{f} = 0", f"{lin(m, 0)} = {num(-b)}"]
+    if m == -1:
+        steps.append(f"x = {fm(x0)}")
+    elif m != 1:
+        steps.append(f"x = {num(-b)} : {paren(m)} = {fm(x0)}")
     return number_task(f"Berechne die Nullstelle von f(x) = {f}.", x0, hints, steps, f"ln:{m}:{b}",
                        expr=dec_expr(x0))
 
@@ -161,7 +167,10 @@ def qf_scheitel(rng, level):
         shown = quad(a, -2 * a * d_, a * d_ * d_ + e)
         hints = ["Bringe die Funktion mit quadratischer Ergänzung in die Form a(x − d)² + e.",
              f"Der x-Wert des Scheitels ist −b : (2a)."]
-        steps = [f"x_S = −({num(-2 * a * d_)}) : (2 · {paren(a)}) = {num(d_)}",
+        bb = -2 * a * d_
+        minus_b = f"−({num(bb)})" if bb < 0 else num(-bb)
+        two_a = "2" if a == 1 else f"(2 · {paren(a)})"
+        steps = [f"x_S = {minus_b} : {two_a} = {num(d_)}",
                  f"y_S = f({num(d_)}) = {num(e)}", f"S{pt(d_, e)}"]
     hints.append("Gib den Scheitelpunkt so ein: x; y (z. B. 2; −3).")
     return set_task(f"Bestimme den Scheitelpunkt von f(x) = {shown}.", [d_, e], hints, steps,

@@ -51,13 +51,14 @@ export function toast(msg, ms = 2800) {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/** Wandelt Aufgaben-Markup ({{f:3/4}}, {{m:1 1/2}}) in HTML um. */
+/** Wandelt Aufgaben-Markup ({{f:3/4}}, {{m:1 1/2}}, {{^:2}}) in HTML um. */
 export function mathHTML(text) {
   if (text === null || text === undefined) return "";
   let s = esc(text);
   s = s.replace(/\{\{m:(\d+) (\d+)\/(\d+)\}\}/g, (_, w, n, d) =>
     `<span class="mixed">${w}<span class="frac"><span>${n}</span><span>${d}</span></span></span>`);
   s = s.replace(/\{\{f:(\d+)\/(\d+)\}\}/g, (_, n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`);
+  s = s.replace(/\{\{\^:([^}]*)\}\}/g, (_, e) => `<sup>${e}</sup>`);  // Hochzahl: 2{{^:x}} -> 2ˣ
   // Vorzeichen, Klammern und Satzzeichen bleiben beim Bruch (kein „?“ allein in der nächsten Zeile)
   s = s.replace(/([−(]*)(<span class="(?:mixed|frac)">(?:[^<]|<span>[^<]*<\/span>|<span class="frac">(?:<span>[^<]*<\/span>)+<\/span>)*?<\/span>)([)?.!,;:]*)/g,
     (all, pre, f, post) => (pre || post ? `<span class="nowrap">${pre}${f}${post}</span>` : all));
@@ -154,3 +155,16 @@ export function mondayOf(iso) {
 }
 
 export function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+
+/** Heutiges Datum in Ortszeit als JJJJ-MM-TT (toISOString wäre UTC und kurz nach Mitternacht noch gestern). */
+export function localToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** "2026-11-06" -> "Freitag, 06.11.2026" */
+export function longDate(iso) {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  const wd = WDL[(new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7];
+  return `${wd}, ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}`;
+}

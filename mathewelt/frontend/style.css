@@ -135,7 +135,7 @@ a { color: var(--brand); }
 .unit { font-size: 1.4rem; font-weight: 700; color: var(--muted); }
 .preview { min-height: 2.4rem; font-size: 1.5rem; color: var(--muted); margin: 6px 0; text-align: center; }
 
-.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; max-width: 520px; }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px auto; max-width: 640px; }
 .keypad button {
   min-height: 62px; border-radius: 16px; border: 0; background: var(--brand-soft); color: var(--ink);
   font-size: 1.6rem; font-weight: 700; cursor: pointer; touch-action: manipulation;
@@ -307,3 +307,7 @@ label.btn { position: relative; cursor: pointer; }
 .legend .d.done { background: var(--ok-soft); }
 .legend .d.miss { background: var(--bad-soft); }
 .legend .d.free { background: transparent; border: 2px dashed var(--line); }
+
+/* Protokoll im Elternbereich: lange Angaben umbrechen statt aus der Karte zu laufen */
+.audit td:last-child { overflow-wrap: anywhere; min-width: 12em; }
+.audit label.inline { margin: 0 0 8px; }

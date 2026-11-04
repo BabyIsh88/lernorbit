@@ -486,3 +486,36 @@ def test_second_placement_same_day_is_new(mw):
     solve(mw, second["id"])
     assert mw.session_view(second["id"])["status"] == "completed"
     assert mw.start_today("mia")["kind"] != "placement"
+
+
+def _answer_n(mw, sid, n):
+    import json as _json
+    for _ in range(n):
+        cur = mw.session_view(sid)["current"]
+        row = _json.loads(mw.db.one("SELECT data FROM tasks WHERE id=?", (cur["id"],))["data"])
+        mw.answer(cur["id"], row["sample"], cur["attempts"] + 1)
+
+
+def test_started_series_can_be_finished_shortly_after_midnight(mw, clock):
+    clock.set(datetime(2026, 11, 12, 23, 50, tzinfo=TZ))  # Donnerstag
+    sid = mw.start_today("mia")["id"]
+    _answer_n(mw, sid, 14)
+    clock.set(datetime(2026, 11, 13, 0, 20, tzinfo=TZ))  # Freitag kurz nach Mitternacht
+    st = mw.today_state()
+    assert st["carry"]["id"] == sid
+    assert mw.start_today("mia")["id"] == sid
+    _answer_n(mw, sid, 1)
+    v = mw.session_view(sid)
+    assert v["status"] == "completed" and mw.star_balance() == 1
+    assert mw.db.one("SELECT day FROM sessions WHERE id=?", (sid,))["day"] == "2026-11-12"
+    # danach gibt es die Freitagskontrolle ganz normal
+    assert mw.start_today("mia")["kind"] == "friday"
+
+
+def test_unstarted_or_late_series_still_expires(mw, clock):
+    clock.set(datetime(2026, 11, 12, 23, 50, tzinfo=TZ))
+    sid = mw.start_today("mia")["id"]
+    _answer_n(mw, sid, 3)
+    clock.set(datetime(2026, 11, 13, 1, 5, tzinfo=TZ))  # nach der Kulanzzeit
+    assert mw.today_state()["carry"] is None
+    assert mw.db.one("SELECT status FROM sessions WHERE id=?", (sid,))["status"] == "expired"

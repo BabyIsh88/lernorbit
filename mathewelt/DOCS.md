@@ -11,8 +11,8 @@ Nach der Installation ist niemand eingetragen und niemand hat Zugriff.
    Das Kind braucht ein eigenes Konto, das **kein Administrator** ist.
    Tipp: Öffnet ein Konto die Mathewelt, zeigt sie Benutzername und ID dieses Kontos an.
 2. Hier im Reiter **Konfiguration** eintragen:
-   - `parent_users`: ein oder mehrere Eltern (Benutzername, Anzeigename oder Benutzer-ID)
-   - `child_user`: das Konto des Kindes
+   - `parent_users`: ein oder mehrere Eltern als Benutzer-ID (32 Zeichen, Einstellungen → Personen → Benutzer, oder auf der Startseite der App ablesen). Namen werden aus Sicherheitsgründen nicht akzeptiert
+   - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
 3. Speichern und die App **neu starten**.
 
 Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrage.

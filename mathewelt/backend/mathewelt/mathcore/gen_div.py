@@ -86,6 +86,8 @@ def dezimal(rng, level):
     else:
         d = F(rng.choice([12, 15, 25, 5, 4, 8]), rng.choice([10, 100]))
         q = F(rng.randint(11, 99), rng.choice([1, 10]))
+    if q == 1:  # „0,7 : 0,7“ wäre zu leicht
+        q = F(rng.randint(11, 99), 10)
     n = q * d
     shift = decimal_places(d)
     if shift == 0:
