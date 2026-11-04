@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.6.2
+- Einstufungstest: „Hatten wir noch nicht“ geht ohne Begrenzung. Ist nichts mehr übrig, fällt die Aufgabe weg und die
+  Einstufung wird kürzer. Im Tagestraining bleibt es bei höchstens 3 pro Serie.
+
 ## 0.6.1
 - Elternbereich → Einstellungen → „Neu anfangen“: löscht den Lernverlauf (Übungen, Ergebnisse, Stufen, Fehlerheft,
   Blitzrunden, Wochenberichte) und startet mit dem Einstufungstest. Themen, Einstellungen, Wochenpläne, Schulnoten und
