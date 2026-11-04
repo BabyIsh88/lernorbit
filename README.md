@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.1-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.2-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -71,7 +71,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Sterne | 5 Sterne = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne). Es wird nichts automatisch freigeschaltet. |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
-| Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. |
+| Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
 | Aufgaben | 91 Aufgabentypen in 23 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken (Schritt für Schritt, schriftliches Rechnen im Kästchenraster wie im Heft). Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |

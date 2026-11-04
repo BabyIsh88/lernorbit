@@ -252,3 +252,44 @@ def test_reset_without_stars(mw):
     assert _balance(mw) == 0
     assert mw.db.one("SELECT COUNT(*) c FROM badges")["c"] == 0
     assert badges.award_new(mw) == []                 # nichts kommt von allein zurück
+
+
+# ------------------------------------------------------------------ Einstufung: alles überspringen
+
+def test_placement_skip_has_no_limit(mw):
+    mw.db.set_meta("placement_required", True)
+    v = mw.start_today("mia")
+    assert v["kind"] == "placement"
+    for _ in range(5):
+        v = mw.not_taught(v["current"]["id"])
+    assert len(mw.paused_subtopics()) == 5 and v["total"] == 12
+
+
+def test_daily_skip_still_limited(mw):
+    v = mw.start_today("mia")
+    for _ in range(3):
+        v = mw.not_taught(v["current"]["id"])
+    with pytest.raises(MathError):
+        mw.not_taught(v["current"]["id"])
+
+
+def test_placement_skip_everything_finishes(mw):
+    mw.db.set_meta("placement_required", True)
+    v = mw.start_today("mia")
+    for _ in range(200):
+        if not v["current"]:
+            break
+        v = mw.not_taught(v["current"]["id"])
+    assert v["status"] == "completed" and v["total"] == 0
+    assert mw.db.get_meta("placement_required") is False
+    poss = [r["pos"] for r in mw.db.q("SELECT pos FROM tasks WHERE session_id=? ORDER BY pos", (v["id"],))]
+    assert poss == list(range(len(poss)))
+
+
+def test_placement_partly_skipped_counts_rest(mw):
+    mw.db.set_meta("placement_required", True)
+    v = mw.start_today("mia")
+    v = mw.not_taught(v["current"]["id"])
+    solve(mw, v["id"])
+    v = mw.session_view(v["id"])
+    assert v["status"] == "completed" and v["total"] == 12

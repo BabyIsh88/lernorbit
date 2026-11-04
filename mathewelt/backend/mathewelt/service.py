@@ -81,7 +81,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.6.1"
+APP_VERSION = "0.6.2"
 
 
 class MathError(Exception):
@@ -1300,7 +1300,9 @@ class Mathewelt:
             if t["retry_of"] is not None:
                 raise MathError("Bei der Nachbearbeitung geht das nicht.", 409)
             used_n = self.db.one("SELECT COUNT(*) c FROM not_taught WHERE session_id=?", (s["id"],))["c"]
-            if used_n >= self.NOT_TAUGHT_MAX:
+            placement = s["kind"] == "placement"
+            # Beim Einstufungstest darf das Kind alles überspringen, was es noch nicht hatte.
+            if not placement and used_n >= self.NOT_TAUGHT_MAX:
                 raise MathError(f"Das geht höchstens {self.NOT_TAUGHT_MAX}-mal pro Serie. "
                                 "Versuch es einfach, der Hinweis hilft dir.", 409)
             data = json.loads(t["data"])
@@ -1312,23 +1314,37 @@ class Mathewelt:
             usable = self._usable(self.config_for(day))
             usable = {tid: [x for x in subs if x != t["subtopic_id"]] for tid, subs in usable.items()}
             usable = {tid: subs for tid, subs in usable.items() if subs}
-            if not usable:
+            if not usable and placement:
+                # Nichts mehr übrig: Aufgabe fällt weg, die Einstufung wird entsprechend kürzer.
+                self.db.x("DELETE FROM attempts WHERE task_id=?", (t["id"],))
+                self.db.x("DELETE FROM tasks WHERE id=?", (t["id"],))
+                for r in self.db.q("SELECT id, pos FROM tasks WHERE session_id=? AND pos>? ORDER BY pos", (s["id"], t["pos"])):
+                    self.db.x("UPDATE tasks SET pos=? WHERE id=?", (r["pos"] - 1, r["id"]))
+                left = self.db.one("SELECT COUNT(*) c FROM tasks WHERE session_id=? AND status='open'", (s["id"],))["c"]
+                if left == 0:
+                    self._finish_session(s["id"])
+                sub = self.db.one("SELECT name FROM subtopics WHERE id=?", (t["subtopic_id"],))
+                usable = None
+            elif not usable:
                 raise MathError("Es gibt gerade kein anderes Thema. Sag deinen Eltern Bescheid.", 409)
-            rng = self._rng("not_taught", s["id"], t["pos"], used_n)
-            plan_topics = (cfg.get("plan") or {}).get("topics") or {}
-            weights = [(tid, (plan_topics.get(tid) or 0) + 1) for tid in sorted(usable)]
-            tid = rng.choices([w[0] for w in weights], [w[1] for w in weights])[0]
-            sid = rng.choice(usable[tid])
-            gen = self.db.one("SELECT generator FROM subtopics WHERE id=?", (sid,))["generator"]
-            level = 2 if s["kind"] == "placement" else self._level_for(self.config_for(day), tid, sid)
-            task = self._fresh_task(gen, rng, level, self._recent_signatures(day))
-            self.db.x("DELETE FROM attempts WHERE task_id=?", (t["id"],))
-            self.db.x("UPDATE tasks SET topic_id=?, subtopic_id=?, generator=?, level=?, data=?, signature=?, attempts=0, "
-                      "first_correct=NULL, final_correct=NULL, hint_level=0, steps_shown=0, hint_before_first=0 WHERE id=?",
-                      (tid, sid, gen, level, _j(task.as_dict()), task.signature, t["id"]))
-            sub = self.db.one("SELECT name FROM subtopics WHERE id=?", (t["subtopic_id"],))
+            if usable is not None:
+                rng = self._rng("not_taught", s["id"], t["pos"], used_n)
+                plan_topics = (cfg.get("plan") or {}).get("topics") or {}
+                weights = [(tid, (plan_topics.get(tid) or 0) + 1) for tid in sorted(usable)]
+                tid = rng.choices([w[0] for w in weights], [w[1] for w in weights])[0]
+                sid = rng.choice(usable[tid])
+                gen = self.db.one("SELECT generator FROM subtopics WHERE id=?", (sid,))["generator"]
+                level = 2 if s["kind"] == "placement" else self._level_for(self.config_for(day), tid, sid)
+                task = self._fresh_task(gen, rng, level, self._recent_signatures(day))
+                self.db.x("DELETE FROM attempts WHERE task_id=?", (t["id"],))
+                self.db.x("UPDATE tasks SET topic_id=?, subtopic_id=?, generator=?, level=?, data=?, signature=?, attempts=0, "
+                          "first_correct=NULL, final_correct=NULL, hint_level=0, steps_shown=0, hint_before_first=0 WHERE id=?",
+                          (tid, sid, gen, level, _j(task.as_dict()), task.signature, t["id"]))
+                sub = self.db.one("SELECT name FROM subtopics WHERE id=?", (t["subtopic_id"],))
         self._event("nicht_im_unterricht", {"unterthema": sub["name"] if sub else t["subtopic_id"],
                                              "aufgabe": data["prompt"]})
+        if usable is None:
+            self.publish()
         return self.session_view(s["id"])
 
     def not_taught_list(self) -> list[dict]:
