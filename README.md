@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.2-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.3-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -69,7 +69,8 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Freitag | Lernzielkontrolle mit 20 Aufgaben zu den Wochenthemen, Stern ab 16, Lernstandsstufe |
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | 5 Sterne = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne). Es wird nichts automatisch freigeschaltet. |
-| Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit |
+| Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
+| Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
 | Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
 | Aufgaben | 91 Aufgabentypen in 23 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
@@ -108,6 +109,45 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | 11–12 | Vektoren | Verbindungsvektor, Länge, Skalarprodukt, Orthogonalität, Mittelpunkt |
 | 11–12 | Wahrscheinlichkeitsrechnung | Laplace, Baumdiagramm, Binomialkoeffizient, Binomialverteilung |
 | 12 | Integralrechnung | Stammfunktionen, bestimmte Integrale, Flächen |
+
+## Häufige Fragen
+
+**Braucht die App Internet oder ein Konto bei einem Anbieter?**
+Nein. Sie läuft vollständig in deinem Home Assistant. Zum Installieren lädt Home Assistant den Code einmal von GitHub.
+
+**Kann das Kind schummeln?**
+Die Lösung erscheint erst, wenn eine Aufgabe fertig ist. Vor dem letzten Versuch zeigt der Rechenweg alles außer dem Ergebnis.
+Rollen prüft der Server, das Kinderkonto kommt nicht in den Elternbereich. Das Kind darf nur kein Administrator sein.
+
+**Was ist, wenn ein Thema in der Schule noch gar nicht dran war?**
+Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das Unterthema pausiert, bis die Eltern es freigeben.
+Im Tagestraining geht das bis zu dreimal pro Serie, im Einstufungstest ohne Grenze.
+
+**Unser Kind wechselt die Klasse oder hatte lange Pause. Wie fangen wir neu an?**
+Elternbereich → Einstellungen → Klasse wählen, oder „Neu anfangen“. Danach kommt ein neuer Einstufungstest.
+
+**Was zeigt der Vergleich mit den Schulnoten?**
+Die App legt den Anteil „beim ersten Versuch richtig“ der 14 Tage vor der Arbeit neben die Note. Das ist ein grober Anhaltspunkt, keine Notenvorhersage.
+
+**Kann ich eigene Aufgaben hinzufügen?**
+Themen und Unterthemen legst du im Elternbereich an. Neue Aufgabentypen brauchen etwas Python, siehe [docs/erweitern.md](docs/erweitern.md).
+Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/mathewelt/issues/new/choose).
+
+**Funktioniert das auch für mehrere Kinder?**
+Noch nicht. Eine App-Installation ist für ein Kind gedacht.
+
+## Geplant
+
+Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
+
+- **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
+- **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
+- **Vorlesen** von Textaufgaben mit der Stimme des Geräts
+- **Klassenarbeit-Training**: Datum eintragen, die Woche davor übt genau diese Themen und endet mit einer Probearbeit
+- **Themen-Fahrplan**: Themen schalten sich zum geplanten Datum selbst ein
+- **Druckansicht**: Lernzielkontrolle oder Übungsblatt als PDF
+- **Abend-Hinweis an die Eltern**, wenn um 19 Uhr noch nicht angefangen wurde
+- **Mehrere Kinder** in einer Installation
 
 ## Installation in Home Assistant
 

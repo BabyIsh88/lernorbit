@@ -93,7 +93,7 @@ async def lifespan(app: FastAPI):
     state.mw.sync_holidays()
     state.mw.publish()
     from . import badges
-    badges.award_new(state.mw)  # Abzeichen auch rückwirkend aus bisherigen Ergebnissen
+    badges.award_new(state.mw, notify=False)  # rückwirkend, ohne Benachrichtigungsflut
     t = threading.Thread(target=_scheduler, name="scheduler", daemon=True)
     t.start()
     log.info("Mathewelt gestartet (%d Aufgabentypen, %d deaktiviert)", len(REGISTRY), len(bad))

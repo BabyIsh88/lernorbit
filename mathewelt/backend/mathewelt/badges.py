@@ -105,8 +105,12 @@ def earned_codes(mw) -> set[str]:
     return codes
 
 
-def award_new(mw) -> list[dict]:
-    """Neu verdiente Abzeichen eintragen und zurückgeben (idempotent)."""
+def award_new(mw, notify: bool = True) -> list[dict]:
+    """Neu verdiente Abzeichen eintragen und zurückgeben (idempotent).
+
+    ``notify=False`` beim Start: rückwirkend vergebene Abzeichen lösen kein HA-Ereignis aus,
+    sonst käme nach einem Update eine Flut von Benachrichtigungen.
+    """
     have = {r["code"] for r in mw.db.q("SELECT code FROM badges")}
     new = sorted(earned_codes(mw) - have)
     out = []
@@ -115,7 +119,7 @@ def award_new(mw) -> list[dict]:
                       (code, mw.clock.iso(), mw.clock.today().isoformat()))
         if cur.rowcount:
             out.append(describe(mw, code))
-    for b in out:
+    for b in out if notify else []:
         mw._event("abzeichen", {"code": b["code"], "name": b["name"]})
     return out
 

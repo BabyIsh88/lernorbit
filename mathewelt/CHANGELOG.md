@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.6.3
+- Abzeichen, die nach einem Update rückwirkend vergeben werden, lösen kein Home-Assistant-Ereignis mehr aus
+  (sonst kämen viele Benachrichtigungen auf einmal).
+- Dokumentation: häufige Fragen und geplante Funktionen in der README, Ablauf eines Tages und „Neu anfangen“ in der
+  App-Dokumentation, Bildhilfen und Abzeichen in docs/erweitern.md, zwei neue Beispiel-Automationen
+  (neues Abzeichen, „Hatten wir noch nicht“).
+
 ## 0.6.2
 - Einstufungstest: „Hatten wir noch nicht“ geht ohne Begrenzung. Ist nichts mehr übrig, fällt die Aufgabe weg und die
   Einstufung wird kürzer. Im Tagestraining bleibt es bei höchstens 3 pro Serie.
