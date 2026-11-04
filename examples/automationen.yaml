@@ -84,3 +84,29 @@
       data:
         title: "Mathewelt Wochenbericht {{ trigger.event.data.week }}"
         message: "{{ trigger.event.data.summary | truncate(250) }}"
+
+- alias: "Mathewelt: Neues Abzeichen"
+  description: "Kurze Glückwunsch-Nachricht ans Kind (nur für neu verdiente Abzeichen, nicht beim Update)."
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_abzeichen
+  actions:
+    - action: notify.mobile_app_KIND
+      data:
+        title: "Neues Abzeichen!"
+        message: "Du hast „{{ trigger.event.data.name }}“ bekommen."
+        data:
+          url: /XXXXXXXX_mathewelt
+
+- alias: "Mathewelt: Hatten wir noch nicht"
+  description: "Eltern erfahren, welches Unterthema das Kind als „noch nicht im Unterricht“ gemeldet hat."
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_nicht_im_unterricht
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Mathewelt: noch nicht im Unterricht"
+        message: "Gemeldet: {{ trigger.event.data.unterthema }}. Freigeben im Elternbereich unter Übersicht."
