@@ -74,9 +74,9 @@ def test_session_expires_next_day(mw, clock):
 
 
 def test_holiday_from_ha_is_free(mw, ha):
-    mw.update_settings({"holiday_entities": ["binary_sensor.schulferien"], "workday_entity": "binary_sensor.arbeitstag"}, "test")
+    mw.update_settings({"holiday_entities": ["binary_sensor.schulferien"], "workday_entity": "binary_sensor.workday_sensor"}, "test")
     ha.states["binary_sensor.schulferien"] = {"state": "on"}
-    ha.states["binary_sensor.arbeitstag"] = {"state": "on"}
+    ha.states["binary_sensor.workday_sensor"] = {"state": "on"}
     mw.sync_holidays()
     assert mw.today_state()["kind"] is None
     ha.states["binary_sensor.schulferien"] = {"state": "off"}
