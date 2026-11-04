@@ -381,13 +381,18 @@ def dezimal(rng, level):
         while (X.denominator * 1) % 1 == 0 and (10**k) % X.denominator != 0:
             k += 1
         factor = 10**k // X.denominator
+        if factor == 1:  # Nenner ist schon 10, 100 oder 1000: kein Erweitern nötig
+            hints = [f"Der Nenner ist schon {10**k}.",
+                     f"{10**k} hat {k} Null{'en' if k > 1 else ''}, also {k} Nachkommastelle{'n' if k > 1 else ''}."]
+            steps = [f"{fx(X.numerator, X.denominator)} = {fmt_decimal(X)}"]
+        else:
+            hints = ["Erweitere den Bruch so, dass im Nenner 10, 100 oder 1000 steht.",
+                     f"{X.denominator} · {factor} = {10**k}."]
+            steps = [f"Erweitern mit {factor}: {fx(X.numerator, X.denominator)} = {fx(X.numerator * factor, 10**k)}",
+                     f"{fx(X.numerator * factor, 10**k)} = {fmt_decimal(X)}"]
         return number_task(
             f"Schreibe {fm(X) if X < 1 else fx(X.numerator, X.denominator)} als Dezimalzahl.", X,
-            [f"Erweitere den Bruch so, dass im Nenner 10, 100 oder 1000 steht.",
-             f"{X.denominator} · {factor} = {10**k}."],
-            [f"Erweitern mit {factor}: {fx(X.numerator, X.denominator)} = {fx(X.numerator * factor, 10**k)}",
-             f"{fx(X.numerator * factor, 10**k)} = {fmt_decimal(X)}"],
-            f"fdz1:{X}", form="decimal", expr=fe(X))
+            hints, steps, f"fdz1:{X}", form="decimal", expr=fe(X))
     places = len(fmt_decimal(X).split(",")[1]) if "," in fmt_decimal(X) else 0
     den = 10**places
     num_ = int(X * den)
@@ -396,7 +401,8 @@ def dezimal(rng, level):
         f"Schreibe {fmt_decimal(X)} als vollständig gekürzten Bruch.", X,
         [f"{fmt_decimal(X)} hat {places} Nachkommastelle{'n' if places > 1 else ''}, also Nenner {den}.",
          "Kürze dann so weit wie möglich."],
-        [f"{fmt_decimal(X)} = {fx(num_, den)}", f"Kürzen mit {g}: {fx(num_ // g, den // g)}"],
+        [f"{fmt_decimal(X)} = {fx(num_, den)}",
+         f"Kürzen mit {g}: {fx(num_ // g, den // g)}" if g > 1 else "Der Bruch lässt sich nicht weiter kürzen."],
         f"fdz2:{X}", form="reduced", expr=fe(X))
 
 

@@ -35,6 +35,12 @@ export async function viewStart(root) {
   const t = data.today;
   const s = data.stars;
   root.append(rewardBanner(s) || "");
+  if (t.carry) {
+    root.append(h("div", { class: "card" },
+      h("h3", {}, "Von gestern ist noch etwas offen"),
+      h("p", {}, `Du hast schon ${t.carry.done} von ${t.carry.total} Aufgaben geschafft. Bis 1 Uhr kannst du sie noch fertig machen.`),
+      h("a", { class: "btn big", href: `#/lernen/${t.carry.id}` }, "Fertig machen")));
+  }
 
   if (!t.kind) {
     const wk = t.free_reason === "weekend";
@@ -463,6 +469,8 @@ function calendar(days) {
   let week = [];
   const flush = () => {
     if (!week.length) return;
+    // Wochen vor dem ersten Üben weglassen, statt leere Zeilen zu zeigen
+    if (week.every((d) => d.day < first && !d.star && !d.status)) { week = []; return; }
     cal.append(h("span", { class: "wk" }, week[0].day.slice(8, 10) + "." + week[0].day.slice(5, 7) + "."));
     for (let i = 0; i < 7; i++) {
       const d = week[i];
@@ -482,9 +490,13 @@ function calendar(days) {
   return cal;
 }
 
-function weekBars(weekly) {
+function weekBars(all) {
   const ns = "http://www.w3.org/2000/svg";
-  const W = 640, H = 200, pad = 28, bw = (W - pad * 2) / weekly.length;
+  const start = all.findIndex((w) => w.rate !== null);
+  const weekly = start > 0 ? all.slice(start) : all;  // erst ab der ersten Übungswoche
+  const slots = Math.max(weekly.length, 4);
+  const W = 640, H = 200, pad = 28, bw = (W - pad * 2) / slots;
+  const off = (slots - weekly.length) * bw / 2;
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("class", "bars");
@@ -493,7 +505,7 @@ function weekBars(weekly) {
   const mk = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; svg.append(e); return e; };
   mk("line", { x1: pad, x2: W - pad, y1: H - pad, y2: H - pad, stroke: "currentColor", "stroke-opacity": .2 });
   weekly.forEach((w, i) => {
-    const x = pad + i * bw + bw * .18, wdt = bw * .64;
+    const x = pad + off + i * bw + bw * .18, wdt = bw * .64;
     const v = w.rate ?? 0;
     const hgt = (H - pad * 2) * v / 100;
     if (w.rate !== null) {

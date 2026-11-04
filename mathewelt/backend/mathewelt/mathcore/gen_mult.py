@@ -81,11 +81,12 @@ def gross(rng, level):
     ca, za = strip(a)
     cb, zb = strip(b)
     z = za + zb
+    nullen = "einer Null" if z == 1 else f"{z} Nullen"
     hints = [f"Rechne zuerst ohne die Nullen: {ca} · {cb}.",
-             f"Hänge danach alle {z} Nullen an."]
+             "Hänge danach die Null an." if z == 1 else f"Hänge danach alle {z} Nullen an."]
     steps = [f"Ohne Nullen: {ca} · {cb} = {ca * cb}",
              f"Nullen zählen: {za} + {zb} = {z}",
-             f"{ca * cb} mit {z} Nullen: {num(p)}"]
+             f"{ca * cb} mit {nullen}: {num(p)}"]
     return number_task(f"Berechne {num(a)} · {num(b)}", p, hints, steps,
                        f"mgr:{min(a, b)}*{max(a, b)}", expr=f"F({a})*F({b})")
 
@@ -193,7 +194,7 @@ def _sach_hefte(rng, level):
         price = F(rng.randint(2, 9))
     else:
         price = F(rng.randint(45, 395), 100) if level == 2 else F(rng.randint(105, 995), 100)
-        while (price * 100) % 5:
+        while (price * 100) % 5 or price.denominator == 1:  # glatte Preise wie 1 € wären zu leicht
             price += F(1, 100)
     total = price * n
     who, pr = person(rng)

@@ -1,6 +1,6 @@
 // Elternbereich der Mathewelt. Die Rechte prüft der Server; hier nur Oberfläche.
 
-import { KIND, WDL, addDays, api, fmtDate, gen, h, kid, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
+import { KIND, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
 
 const kidGen = () => gen(names.child) || "den";
 
@@ -21,20 +21,20 @@ const status = { open: "offen", completed: "abgeschlossen", expired: "abgelaufen
 function sessionRow(s) {
   const r = s.result || {};
   return h("tr", {},
-    h("td", {}, fmtDate(s.day, true)),
+    h("td", { class: "nowrap" }, h("a", { href: `#/eltern/serie/${s.id}`, title: "Details ansehen" }, fmtDate(s.day))),
     h("td", {}, KIND[s.kind]),
     h("td", {}, status[s.status]),
     h("td", {}, `${s.done}/${s.total}`),
     h("td", {}, `${s.first_correct} (${rate(s.first_correct, s.total)})`),
     h("td", {}, `${s.final_correct}`),
     h("td", {}, r.grade || (r.success === true ? h("span", { class: "badge ok" }, "Stern") : r.success === false ? h("span", { class: "badge warn" }, "kein Stern") : "")),
-    h("td", {}, h("a", { href: `#/eltern/serie/${s.id}` }, "Details")));
+    h("td", {}, h("a", { href: `#/eltern/serie/${s.id}`, class: "nowrap" }, "Details")));
 }
 
 function sessionTable(list) {
   if (!list.length) return h("p", { class: "muted" }, "Noch keine Serien in diesem Zeitraum.");
   return h("div", { class: "scroll" }, h("table", {},
-    h("thead", {}, h("tr", {}, ["Tag", "Art", "Status", "Bearbeitet", "Erstversuch richtig", "Nach Nachbearbeitung", "Ergebnis", ""].map((x) => h("th", {}, x)))),
+    h("thead", {}, h("tr", {}, ["Tag", "Art", "Status", "Bearbeitet", "Erstversuch", "Nach Nach\u00ADbearbeitung", "Ergebnis", ""].map((x) => h("th", {}, x)))),
     h("tbody", {}, list.map(sessionRow))));
 }
 
@@ -63,7 +63,7 @@ export async function pOverview(root) {
     : !main ? "Noch nicht begonnen" : main.status === "open" ? `In Arbeit: ${main.done} von ${main.total}`
     : `${main.final_correct} von ${main.total} richtig` + (main.result?.success ? " · Stern verdient" : " · kein Stern");
   root.append(h("div", { class: "grid" },
-    h("div", { class: "card" }, h("h2", {}, "Heute"), h("div", { class: "kpi" }, todayText), h("p", { class: "muted" }, `${t.weekday}, ${fmtDate(t.date, true)}`)),
+    h("div", { class: "card" }, h("h2", {}, "Heute"), h("div", { class: "kpi" }, todayText), h("p", { class: "muted" }, longDate(t.date))),
     h("div", { class: "card" }, h("h2", {}, "Sterne"), starRow(o.stars.progress, o.stars.goal, true),
       h("p", {}, `${o.stars.balance} Sterne gesamt · ${o.stars.text}`),
       o.stars.open_rewards.length ? h("a", { class: "btn sm", href: "#/eltern/sterne" }, `${o.stars.open_rewards.length} Belohnung(en) bearbeiten`) : null),
@@ -98,7 +98,7 @@ function notTaughtCard(items) {
 // ---------------------------------------------------------------- Ergebnisse
 
 export async function pResults(root) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   let start = addDays(mondayOf(today), -21), end = addDays(mondayOf(today), 6);
   const box = h("div", {});
   const form = h("div", { class: "row card" },
@@ -334,7 +334,7 @@ export async function pTopics(root) {
 // ---------------------------------------------------------------- Wochenplan
 
 export async function pPlan(root, weekStart) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   let mon = weekStart || mondayOf(today);
   const box = h("div", {});
   root.append(box);
@@ -344,7 +344,8 @@ export async function pPlan(root, weekStart) {
   async function load() {
     box.innerHTML = "";
     const fri = addDays(mon, 4);
-    const [p, auto] = await Promise.all([api(`parent/plans?start=${mon}&end=${addDays(mon, 6)}`), api(`parent/plans/preview?start=${mon}`)]);
+    const [p, auto, done] = await Promise.all([api(`parent/plans?start=${mon}&end=${addDays(mon, 6)}`), api(`parent/plans/preview?start=${mon}`),
+      api(`parent/days?start=${mon}&end=${addDays(mon, 6)}`)]);
     const names = Object.fromEntries(cfg.catalog.map((t) => [t.id, t.name]));
     const subNames = Object.fromEntries(cfg.catalog.flatMap((t) => t.subtopics.map((s) => [s.id, s.name])));
     box.append(h("div", { class: "card" },
@@ -368,15 +369,38 @@ export async function pPlan(root, weekStart) {
       const counts = {};
       for (const t of topics) counts[t.id] = plan?.counts?.[t.id] ?? "";
       const card = h("div", { class: "card" });
+      const practiced = done.find((x) => x.day === d.day && (x.kind === "daily" || x.kind === "friday"));
+      if (practiced) {
+        // Vergangene bzw. begonnene Tage: zeigen, was wirklich geübt wurde, statt einer Vorschau
+        const r = practiced.result || {};
+        card.append(h("div", { class: "row" },
+          h("h3", { style: { margin: 0 } }, longDate(d.day).replace(/\.\d{4}$/, ".")),
+          h("span", { class: "badge brand" }, KIND[practiced.kind]),
+          practiced.status === "open" ? h("span", { class: "badge" }, `in Arbeit: ${practiced.done} von ${practiced.total}`)
+            : r.success === true ? h("span", { class: "badge ok" }, "Stern") : r.success === false ? h("span", { class: "badge warn" }, "kein Stern") : null,
+          h("span", { class: "spacer" }),
+          h("a", { class: "btn ghost sm", href: `#/eltern/serie/${practiced.id}` }, "Details")));
+        const pt = practiced.plan || {};
+        card.append(h("div", { class: "plan-preview" },
+          h("div", {}, h("strong", {}, practiced.status === "open" ? "Aufgaben: " : "Geübt: "), Object.entries(pt.topics || {}).filter(([, v]) => v).map(([k, v]) => `${names[k] || k} ${v}`).join(" · ")),
+          Object.entries(pt.subtopics || {}).map(([tid, subs]) => h("div", { class: "small muted" },
+            h("span", { style: { fontWeight: 600 } }, `${names[tid] || tid}: `),
+            Object.entries(subs).filter(([, n]) => n).map(([sid, n]) => `${subNames[sid] || sid} ${n}`).join(", ")))));
+        box.append(card);
+        continue;
+      }
+      const past = d.day < today;
       const reason = h("input", { type: "text", placeholder: "Grund (z. B. Krank, Ausflug)", value: free?.reason || "" });
       card.append(h("div", { class: "row" },
-        h("h3", { style: { margin: 0 } }, `${WDL[d.weekday]}, ${fmtDate(d.day)}`),
+        h("h3", { style: { margin: 0 } }, longDate(d.day).replace(/\.\d{4}$/, ".")),
         d.weekday === 4 ? h("span", { class: "badge brand" }, "Lernzielkontrolle") : null,
         free ? h("span", { class: "badge warn" }, `lernfrei: ${free.reason || "ja"}${free.source === "ha" ? " (aus Home Assistant)" : ""}`) : null,
         h("span", { class: "spacer" }),
         reason,
         h("button", { class: "btn ghost sm", onclick: async () => { await api(`parent/free/${d.day}`, { method: "PUT", body: { free: !free || free.source === "ha", reason: reason.value || "lernfrei" } }); load(); } }, free && free.source === "manual" ? "Lernfrei aufheben" : "Als lernfrei markieren")));
-      if (prev && prev.topics) {
+      if (past) {
+        if (!free) card.append(h("p", { class: "small muted" }, "An diesem Tag wurde nicht geübt."));
+      } else if (prev && prev.topics) {
         card.append(h("div", { class: "plan-preview" },
           h("div", {}, h("strong", {}, plan ? "Mit deinem Tagesplan: " : d.weekday === 4 ? "Voraussichtlich: " : "Automatisch: "),
             Object.entries(prev.topics).map(([k, v]) => `${names[k] || k} ${v}`).join(" · ")),
@@ -387,7 +411,9 @@ export async function pPlan(root, weekStart) {
       } else if (prev && prev.error) {
         card.append(h("p", { class: "err small" }, prev.error));
       }
-      if (d.weekday < 4) {
+      if (past) {
+        // kein Tagesplan mehr für vergangene Tage
+      } else if (d.weekday < 4) {
         const inputs = topics.map((t) => h("label", { class: "inline", style: { marginRight: "14px" } }, t.name, " ",
           h("input", { type: "number", min: 0, step: 5, value: weights[t.id], title: "Gewicht", onchange: (e) => { weights[t.id] = Number(e.target.value) || 0; } }),
           h("span", { class: "small muted" }, " oder fest "),
@@ -490,7 +516,7 @@ export async function pStars(root) {
 
 export async function pReports(root, week) {
   const list = await api("parent/reports");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const sel = h("select", { onchange: (e) => { location.hash = `#/eltern/berichte/${e.target.value}`; } },
     list.map((r) => h("option", { value: r.week, selected: r.week === week }, r.week)));
   root.append(h("div", { class: "card row" }, h("strong", {}, "Wochenbericht"), list.length ? sel : h("span", { class: "muted" }, "Noch keine Berichte. Der erste entsteht nach der Freitagskontrolle."),
@@ -623,9 +649,28 @@ export async function pSettings(root) {
       try { await api("parent/import", { method: "POST", body: fd }); toast("Sicherung wiederhergestellt"); } catch (err) { toast(err.message); }
     } }, "Wiederherstellen"))));
 
-  const audit = await api("parent/audit");
-  root.append(h("div", { class: "card scroll" }, h("h2", {}, "Protokoll der Elternänderungen"), h("table", {}, h("tbody", {},
-    audit.map((a) => h("tr", {}, h("td", { class: "small nowrap" }, `${a.at.slice(8, 10)}.${a.at.slice(5, 7)}. ${a.at.slice(11, 16)}`), h("td", {}, a.user), h("td", {}, AUDIT_LABELS[a.action] || a.action), h("td", { class: "small muted" }, auditDetails(a.details))))))));
+  const [audit, cfg] = await Promise.all([api("parent/audit"), api("parent/config")]);
+  const idNames = {};
+  for (const t of cfg.catalog || []) {
+    idNames[t.id] = t.name;
+    for (const st of t.subtopics || []) idNames[st.id] = `${t.name}: ${st.name}`;
+  }
+  let showStarts = false;
+  const body = h("tbody", {});
+  const draw = () => {
+    body.innerHTML = "";
+    const rows = audit.filter((a) => showStarts || a.action !== "session_start");
+    if (!rows.length) body.append(h("tr", {}, h("td", { class: "muted" }, "Noch keine Einträge.")));
+    rows.forEach((a) => body.append(h("tr", {},
+      h("td", { class: "small nowrap" }, `${a.at.slice(8, 10)}.${a.at.slice(5, 7)}. ${a.at.slice(11, 16)}`),
+      h("td", { class: "small" }, a.user), h("td", {}, AUDIT_LABELS[a.action] || a.action),
+      h("td", { class: "small muted" }, auditDetails(a.details, idNames)))));
+  };
+  draw();
+  root.append(h("div", { class: "card audit" }, h("h2", {}, "Protokoll"),
+    h("label", { class: "inline small" }, h("input", { type: "checkbox", onchange: (e) => { showStarts = e.target.checked; draw(); } }),
+      ` Auch Übungsstarts von ${kid()} zeigen`),
+    h("div", { class: "scroll" }, h("table", {}, body))));
 }
 
 const AUDIT_LABELS = {
@@ -637,15 +682,47 @@ const AUDIT_LABELS = {
   day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
 };
 
-// Details aus dem Protokoll lesbar machen: {"id": 5, "kind": "daily"} → id 5 · kind daily
-function auditDetails(d) {
+// Details aus dem Protokoll lesbar machen: {"mode": "immediate", "effective_from": "2026-11-04"} → sofort · gilt ab Mi 04.11.
+const AUDIT_KEYS = {
+  effective_from: "gilt ab", note: "", day: "Tag", reason: "Grund", delta: "Sterne", count: "Anzahl", name: "Name",
+  topic: "Thema", subtopic: "Unterthema", generator: "Aufgabentyp", file: "Datei", topics: "Themen", status: "Status",
+  weight: "Gewicht", difficulty: "Schwierigkeit", archived: "archiviert", description: "Beschreibung", grade: "Klasse",
+  child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", weights: "Gewichte",
+  counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor",
+  holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
+};
+const AUDIT_VALUES = {
+  immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",
+  active: "aktiv", inactive: "aus", auto: "automatisch",
+};
+const AUDIT_LEVELS = { 1: "leicht", 2: "mittel", 3: "schwer", auto: "automatisch" };
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+function auditValue(v, idNames, key = "") {
+  if (key === "difficulty" && AUDIT_LEVELS[v]) return AUDIT_LEVELS[v];
+  if (key === "delta" && typeof v === "number") return v > 0 ? `+${v}` : String(v);
+  if (v === true) return "ja";
+  if (v === false) return "nein";
+  if (v === null || v === undefined || v === "") return "–";
+  if (Array.isArray(v)) return v.length ? v.map((x) => auditValue(x, idNames)).join(", ") : "keine";
+  if (typeof v === "object") return Object.entries(v).map(([k, x]) => `${idNames[k] || AUDIT_KEYS[k] || k} ${auditValue(x, idNames)}`).join(", ");
+  if (typeof v === "string" && ISO_DAY.test(v)) return fmtDate(v);
+  if (idNames[v]) return idNames[v];
+  return AUDIT_VALUES[v] || String(v);
+}
+
+function auditDetails(d, idNames = {}) {
   if (!d) return "";
   try {
     const o = JSON.parse(d);
     if (o && typeof o === "object" && !Array.isArray(o)) {
-      const KINDS = { daily: "Tagestraining", friday: "Lernzielkontrolle", placement: "Einstufungstest", extra: "Zusatzübung" };
-      return Object.entries(o).filter(([k]) => k !== "id")
-        .map(([k, v]) => (k === "kind" && KINDS[v] ? KINDS[v] : `${k} ${typeof v === "object" ? JSON.stringify(v) : v}`)).join(" · ");
+      return Object.entries(o).filter(([k]) => k !== "id" && (k !== "kind" || KIND[o.kind]))
+        .map(([k, v]) => {
+          if (k === "kind") return KIND[v];
+          if (k === "mode") return AUDIT_VALUES[v] || v;
+          const label = AUDIT_KEYS[k] ?? k.replace(/_/g, " ");
+          return label ? `${label}: ${auditValue(v, idNames, k)}` : auditValue(v, idNames, k);
+        }).filter(Boolean).join(" · ");
     }
   } catch { /* kein JSON */ }
   return d;

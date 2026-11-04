@@ -20,6 +20,9 @@ from .db import Database
 from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, generator_fits_grade, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
 from .planner import allocate
 
+# Eine angefangene Serie darf nach Mitternacht noch so viele Stunden fertig gemacht werden.
+CARRY_OVER_HOURS = 1
+
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 STARS_PER_REWARD = 5
 MAX_ATTEMPTS = 3
@@ -75,7 +78,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.5.4"
+APP_VERSION = "0.5.5"
 
 
 class MathError(Exception):
@@ -924,10 +927,27 @@ class Mathewelt:
 
     # ================================================================ Serien
 
+    def _carry_day(self) -> str:
+        """Vortag, dessen angefangene Serie kurz nach Mitternacht noch fertig werden darf ('' sonst)."""
+        now = self.clock.now()
+        if now.hour < CARRY_OVER_HOURS:
+            return (now.date() - timedelta(days=1)).isoformat()
+        return ""
+
+    def _carry_session(self):
+        cd = self._carry_day()
+        if not cd:
+            return None
+        return self.db.one(
+            "SELECT * FROM sessions s WHERE day=? AND status='open' AND kind IN ('daily','friday','extra') "
+            "AND EXISTS (SELECT 1 FROM tasks t JOIN attempts a ON a.task_id=t.id WHERE t.session_id=s.id) "
+            "ORDER BY id LIMIT 1", (cd,))
+
     def expire_old_sessions(self) -> int:
         today = self.clock.today().isoformat()
-        cur = self.db.x("UPDATE sessions SET status='expired' WHERE status='open' AND day<? AND kind!='placement'",
-                        (today,))
+        keep = self._carry_session()
+        cur = self.db.x("UPDATE sessions SET status='expired' WHERE status='open' AND day<? AND kind!='placement' "
+                        "AND id!=?", (today, keep["id"] if keep else -1))
         return cur.rowcount
 
     def today_state(self) -> dict:
@@ -947,6 +967,7 @@ class Mathewelt:
             "placement_required": bool(placement) and info["kind"] is not None,
             "placement_open": self._session_summary(open_placement) if open_placement else None,
             "sessions": sessions, "extras": extras,
+            "carry": self._session_summary(carry) if (carry := self._carry_session()) else None,
         }
 
     def start_today(self, user: str) -> dict:
@@ -958,6 +979,9 @@ class Mathewelt:
             op = self.db.one("SELECT * FROM sessions WHERE kind='placement' AND status='open' ORDER BY id DESC")
             if op:
                 return self.session_view(op["id"])
+            carry = self._carry_session()
+            if carry:  # kurz nach Mitternacht: erst die angefangene Serie von gestern fertig machen
+                return self.session_view(carry["id"])
             if info["kind"] is None:
                 raise MathError("Heute ist lernfrei.", 409)
             if self.db.get_meta("placement_required", False):
@@ -1148,7 +1172,8 @@ class Mathewelt:
             raise MathError("Diese Serie ist abgelaufen.", 409)
         if s["status"] == "completed" and t["retry_of"] is None:
             raise MathError("Diese Serie ist schon abgeschlossen.", 409)
-        if s["kind"] != "placement" and s["day"] != self.clock.today().isoformat():
+        if s["kind"] != "placement" and s["day"] != self.clock.today().isoformat() and not (
+                s["status"] == "open" and s["day"] == self._carry_day()):
             raise MathError("Diese Serie gehört zu einem anderen Tag.", 409)
         first_open = self.db.one("SELECT id FROM tasks WHERE session_id=? AND status='open' ORDER BY pos LIMIT 1",
                                  (s["id"],))
@@ -1490,7 +1515,12 @@ class Mathewelt:
     def day_results(self, start: date, end: date) -> list[dict]:
         rows = self.db.q("SELECT * FROM sessions WHERE day BETWEEN ? AND ? ORDER BY day, id",
                          (start.isoformat(), end.isoformat()))
-        return [self._session_summary(r) for r in rows]
+        out = []
+        for r in rows:
+            plan = (json.loads(r["config"]) if r["config"] else {}).get("plan") or {}
+            out.append({**self._session_summary(r),
+                        "plan": {"topics": plan.get("topics", {}), "subtopics": plan.get("subtopics", {})}})
+        return out
 
     def topic_stats(self, start: date, end: date) -> list[dict]:
         rows = self.db.q(

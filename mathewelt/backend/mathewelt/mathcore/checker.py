@@ -103,14 +103,24 @@ def _diagnose(expected: Fraction, got: Fraction, spec: dict) -> tuple[str, str]:
 
 
 def _check_number(spec: dict, answer: dict) -> CheckResult:
-    text = _strip_var(str(answer.get("text", "")))
+    text = _strip_unit(_strip_parens(_strip_var(str(answer.get("text", "")))))
     if not text:
         return _invalid("Bitte gib zuerst eine Antwort ein.")
+    expected = F(spec["value"])
+    form = spec.get("form", "any")
+    if _RE_DOT_GROUPS.match(text) and "round" not in spec:
+        # „1.200“: In der Schule ist der Punkt ein Tausendertrenner, im Englischen ein Komma.
+        # Stimmt eine der beiden Lesarten, ist die Antwort richtig, sonst einfach falsch
+        # (ohne den irreführenden Komma-Hinweis).
+        grouped = parse_number(text.replace(".", ""))
+        dotted = parse_number(text)
+        for cand in (grouped, dotted):
+            if cand is not None and cand.value == expected:
+                return CheckResult("correct", "ok", normalized=str(cand.value))
+        return CheckResult("wrong", "wrong", "", normalized=str(grouped.value if grouped else ""))
     p = parse_number(text)
     if p is None:
         return _invalid()
-    expected = F(spec["value"])
-    form = spec.get("form", "any")
 
     if "round" in spec:
         places = int(spec["round"])
@@ -213,6 +223,23 @@ def _check_compare(spec: dict, answer: dict) -> CheckResult:
 _VAR_PREFIX = re.compile(r"^\s*[a-z](?:_?\d)?\s*=\s*", re.I)
 
 
+_RE_DOT_GROUPS = re.compile(r"^[+\-−–]?\d{1,3}(\.\d{3})+$")
+_RE_UNIT = re.compile(r"(?<=[\d/,])\s*(€|%|°|[A-Za-zÄÖÜäöüß]{1,10}[²³]?)\.?$")
+
+
+def _strip_parens(text: str) -> str:
+    """'(−3)' als −3 lesen: Kinder setzen negative Zahlen oft in Klammern."""
+    t = text.strip()
+    while len(t) > 2 and t[0] == "(" and t[-1] == ")" and "(" not in t[1:-1] and ")" not in t[1:-1]:
+        t = t[1:-1].strip()
+    return t
+
+
+def _strip_unit(text: str) -> str:
+    """'12,50 €' oder '8 cm' als Zahl lesen (die Einheit steht ohnehin neben dem Feld)."""
+    return _RE_UNIT.sub("", text.strip()).strip()
+
+
 def _strip_var(text: str) -> str:
     """'x = 4' oder 'x1=4' als 4 lesen."""
     return _VAR_PREFIX.sub("", text.strip()).strip()
@@ -270,7 +297,7 @@ def _check_set(spec: dict, answer: dict) -> CheckResult:
         if vals == want:
             return CheckResult("correct", "ok")
         if len(vals) == len(want) and sorted(vals) == sorted(want):
-            return CheckResult("wrong", "order", "Die Zahlen stimmen, aber die Reihenfolge nicht (erst x, dann y).")
+            return CheckResult("wrong", "order", spec.get("order_hint") or "Die Zahlen stimmen, aber die Reihenfolge nicht (erst x, dann y).")
         return CheckResult("wrong", "wrong", "")
     if sorted(set(vals)) == sorted(set(want)) and len(vals) <= len(want):
         return CheckResult("correct", "ok")

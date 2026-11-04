@@ -275,6 +275,8 @@ def gemischt(rng, level):
         return F(v)
     a, b, c = z(), z(), z()
     form = rng.choice(["a+b*c", "(a+b)*c"] if level < 3 else ["a+b*c", "(a+b)*c", "a-(b-c)"])
+    while form != "a-(b-c)" and (abs(c) == 1 or (form == "a+b*c" and abs(b) == 1)):  # „· 1“ wäre zu leicht
+        b, c = z(), z()
     if form == "a+b*c":
         res = a + b * c
         p = f"{num(a)} + {paren(b)} · {paren(c)}"
