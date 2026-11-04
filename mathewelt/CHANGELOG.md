@@ -1,5 +1,17 @@
 # Änderungen
 
+## 0.6.0
+- Fehlerheft: Was beim ersten Versuch nicht geklappt hat, kommt drei Tage später mit neuen Zahlen im Tagestraining
+  wieder (bis zu 3 pro Tag, einstellbar 0 bis 5, ersetzt normale Aufgaben). Klappt es, ist es ausgebügelt; nach drei
+  Fehlversuchen gibt die App die Aufgabe auf. Das Kind sieht „Aus deinem Fehlerheft“, die Eltern eine Übersicht.
+- Abzeichen: 15 Abzeichen mit eigener Grafik (erster Stern, Serien, volle Woche, fehlerfrei, Fehlerheft, Blitzrunde …)
+  und „Profi“ je Thema. Neue Abzeichen erscheinen auf der Startseite und nach der Serie, alle unter „Meine Sterne“.
+  Abzeichen ändern nichts an Sternen und Belohnungen. Home-Assistant-Ereignis `…_abzeichen`.
+- Bildhilfen: Zum Hinweis gibt es bei Brüchen Kreise und Streifen, beim Einmaleins ein Punktefeld und bei negativen
+  Zahlen einen Zahlenstrahl (Koordinatensystem als Vorlage vorhanden).
+- Schulnoten: Neuer Elternbereich „Schulnoten“. Noten aus Tests eintragen, die App vergleicht sie mit dem Lernstand der
+  14 Tage davor in denselben Themen.
+
 ## 0.5.5
 - Sicherheit: Eltern und Kind werden nur noch über die Benutzer-ID erkannt, nicht mehr über Benutzer- oder Anzeigenamen.
   Wer in der Konfiguration Namen eingetragen hat, muss sie durch die 32-stellige ID ersetzen (steht auch auf der

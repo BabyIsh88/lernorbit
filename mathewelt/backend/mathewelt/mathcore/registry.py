@@ -33,6 +33,13 @@ class Task:
     expr: str | None = None  # unabhängige Rechnung für Tests (Fraction-Ausdruck)
     unit: str = ""  # Einheit, die neben dem Eingabefeld steht
     written: dict | None = None  # Stellenraster für schriftliches Rechnen (siehe written.py)
+    # Bild als Hilfe (erscheint mit dem ersten Hinweis), z. B.
+    #   {"kind": "bars", "bars": [{"n": 3, "d": 4}]}          Bruchstreifen
+    #   {"kind": "pie", "n": 5, "d": 8}                        Kreis (Pizza)
+    #   {"kind": "dots", "rows": 3, "cols": 4}                 Punktefeld fürs Einmaleins
+    #   {"kind": "numberline", "min": -10, "max": 10, "points": [{"x": -3, "label": "a"}]}
+    #   {"kind": "coord", "min": -6, "max": 6, "points": [{"x": 2, "y": -3, "label": "P"}]}
+    visual: dict | None = None
 
     def as_dict(self) -> dict:
         return asdict(self)

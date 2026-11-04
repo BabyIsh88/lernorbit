@@ -18,6 +18,8 @@ from datetime import date, datetime, timedelta
 from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
 from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, generator_fits_grade, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
+from . import badges as abzeichen
+from . import review as fehlerheft
 from .planner import allocate
 
 # Eine angefangene Serie darf nach Mitternacht noch so viele Stunden fertig gemacht werden.
@@ -57,6 +59,7 @@ DEFAULT_SETTINGS = {
     "names": {},
     "child_grade": None,
     "review_previous": False,
+    "review_per_day": 3,  # Fehlerheft: höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
 }
 
 ERROR_LABELS = {
@@ -78,7 +81,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.5.5"
+APP_VERSION = "0.6.0"
 
 
 class MathError(Exception):
@@ -225,7 +228,7 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name", "child_grade", "review_previous"}
+                   "reward_name", "child_grade", "review_previous", "review_per_day"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -248,6 +251,14 @@ class Mathewelt:
             grade_changed = grade_changed or (rv != bool(self.settings.get("review_previous"))
                                               and (changes.get("child_grade") or self.settings.get("child_grade")))
             changes = {**changes, "review_previous": rv}
+        if "review_per_day" in changes:
+            try:
+                rpd = int(changes["review_per_day"])
+            except (TypeError, ValueError):
+                raise MathError("Fehlerheft: bitte eine Zahl von 0 bis 5.") from None
+            if not 0 <= rpd <= 5:
+                raise MathError("Fehlerheft: 0 bis 5 Aufgaben pro Tag.")
+            changes = {**changes, "review_per_day": rpd}
         if "reward_name" in changes:
             rn = str(changes["reward_name"] or "").strip()[:40]
             changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
@@ -863,7 +874,24 @@ class Mathewelt:
                 for _ in range(n):
                     items.append((tid, sid))
         rng.shuffle(items)
+        reviews = {}
+        if kind == "daily":
+            reviews = fehlerheft.pick(self, day, items, self._usable(cfg), int(self.settings.get("review_per_day", 3)))
         for pos, (tid, sid) in enumerate(items):
+            rv = reviews.get(pos)
+            if rv:  # Fehlerheft: neue Aufgabe vom selben Typ, mit anderen Zahlen
+                tid, sid = rv["topic_id"], rv["subtopic_id"]
+                level = min(rv["level"], self._level_for(cfg, tid, sid))
+                src = self.db.one("SELECT signature FROM tasks WHERE id=?", (rv["source_task_id"],))
+                task = self._fresh_task(rv["generator"], rng, level, used | ({src["signature"]} if src else set()))
+                used.add(task.signature)
+                data = task.as_dict()
+                data["review_id"] = rv["id"]
+                data["review_from"] = rv["prompt"]
+                self.db.x("INSERT INTO tasks(session_id,pos,topic_id,subtopic_id,generator,level,data,signature) "
+                          "VALUES(?,?,?,?,?,?,?,?)",
+                          (session_id, pos, tid, sid, rv["generator"], level, _j(data), task.signature))
+                continue
             level = 2 if kind == "placement" else self._level_for(cfg, tid, sid)
             task = self._fresh_task(gens[sid], rng, level, used)
             used.add(task.signature)
@@ -1094,6 +1122,9 @@ class Mathewelt:
             "written": data.get("written") if show_steps and row["attempts"] > 0 or reveal else None,
             "solution": data["solution"] if done or reveal else None,
             "history": attempts, "retry_of": row["retry_of"],
+            "review": bool(data.get("review_id")),
+            # Bild als Hilfe: zusammen mit dem ersten Hinweis (nie vor dem ersten Versuch oder der Bitte um Hilfe)
+            "visual": data.get("visual") if (row["hint_level"] > 0 or done or reveal) else None,
             "can_get_steps": row["attempts"] >= 1 and not row["steps_shown"] and not done,
             "result_hidden": False,
         }
@@ -1213,6 +1244,7 @@ class Mathewelt:
                        hint_level, steps_shown, t["id"]))
             finished = None
             if done:
+                fehlerheft.enqueue(self, self.db.one("SELECT * FROM tasks WHERE id=?", (t["id"],)), s)
                 left = self.db.one("SELECT COUNT(*) c FROM tasks WHERE session_id=? AND status='open'", (s["id"],))["c"]
                 if left == 0:
                     finished = self._finish_session(s["id"])
@@ -1357,6 +1389,10 @@ class Mathewelt:
                                                 "Lerntag geschafft" if s["kind"] == "daily" else "Freitagskontrolle bestanden")
         self.db.x("UPDATE sessions SET status='completed', completed_at=?, result=? WHERE id=?",
                   (self.clock.iso(), _j(result), session_id))
+        new_badges = abzeichen.award_new(self)
+        if new_badges:
+            result["badges_new"] = new_badges
+            self.db.x("UPDATE sessions SET result=? WHERE id=?", (_j(result), session_id))
         if s["kind"] == "friday":
             self.build_weekly_report(iso_week(day))
         return result

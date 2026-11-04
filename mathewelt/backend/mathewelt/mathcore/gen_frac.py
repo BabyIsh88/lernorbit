@@ -49,7 +49,7 @@ def verstehen(rng, level):
              "Der Zähler sagt, wie viele Teile genommen werden."],
             [f"Das Ganze hat {n} Teile, also Nenner {n}.", f"Genommen werden {k} Teile, also Zähler {k}.",
              f"Bruchteil: {fx(k, n)}" + (f" = {fm(F(k, n))}" if gcd(k, n) > 1 else "")],
-            f"fve1:{k}/{n}", expr=f"F({k},{n})")
+            f"fve1:{k}/{n}", expr=f"F({k},{n})", visual={"kind": "pie", "n": k, "d": n})
     if level == 2:
         n, d = _proper(rng, 2, 10)
         whole = d * rng.randint(2, 12)
@@ -61,7 +61,8 @@ def verstehen(rng, level):
              f"Nimm das Ergebnis dann {n}-mal."],
             [f"{fx(1, d)} von {whole} = {whole} : {d} = {whole // d}",
              f"{fx(n, d)} von {whole} = {whole // d} · {n} = {res}"],
-            f"fve2:{n}/{d}*{whole}", expr=f"F({n},{d})*{whole}")
+            f"fve2:{n}/{d}*{whole}", expr=f"F({n},{d})*{whole}",
+            visual={"kind": "bars", "bars": [{"n": n, "d": d, "label": f"{n}/{d} von {whole}"}]})
     n, d = _proper(rng, 3, 10)
     if n == 1:
         n, d = 2, max(d, 3) if gcd(2, max(d, 3)) == 1 else 5
@@ -75,7 +76,8 @@ def verstehen(rng, level):
          f"{fx(1, d)} ist {part} : {n} = {unit}. Das Ganze hat {d} solche Teile."],
         [f"{fx(1, d)} der Zahl: {part} : {n} = {unit}",
          f"Die ganze Zahl ({fx(d, d)}): {unit} · {d} = {whole}"],
-        f"fve3:{n}/{d}={part}", expr=f"F({part})/F({n},{d})")
+        f"fve3:{n}/{d}={part}", expr=f"F({part})/F({n},{d})",
+        visual={"kind": "bars", "bars": [{"n": n, "d": d, "label": f"{n}/{d} = {part}"}]})
 
 
 # ------------------------------------------------------------------ Kürzen / Erweitern
@@ -102,7 +104,7 @@ def kuerzen(rng, level):
          f"{N} : {g} = {N // g} und {D} : {g} = {D // g}",
          f"{fx(N, D)} = {fx(N // g, D // g)}"],
         f"fku:{N}/{D}", form="reduced", expr=f"F({N},{D})",
-        misconceptions=[])
+        misconceptions=[], visual={"kind": "bars", "bars": [{"n": N, "d": D}]} if D <= 24 else None)
 
 
 @generator("frac.erweitern", T, "Erweitern", "Brüche erweitern", "Auf einen vorgegebenen Nenner erweitern")
@@ -124,7 +126,8 @@ def erweitern(rng, level):
          f"Nimm den Zähler mit derselben Zahl ({k}) mal."],
         [f"{D} : {d} = {k}, also erweitern mit {k}",
          f"Zähler: {n} · {k} = {n * k}", f"{fx(n, d)} = {fx(n * k, D)}"],
-        f"fer:{n}/{d}->{D}", form=f"den:{D}", expr=f"F({n},{d})")
+        f"fer:{n}/{d}->{D}", form=f"den:{D}", expr=f"F({n},{d})",
+        visual={"kind": "bars", "bars": [{"n": n, "d": d}, {"n": 0, "d": D, "label": f"?/{D}"}]} if D <= 30 else None)
 
 
 # ------------------------------------------------------------------ Vergleichen
@@ -170,8 +173,11 @@ def vergleichen(rng, level):
     steps = [f"Gemeinsamer Nenner: {m}",
              f"{fx(*left)} = {fx(ln, m)} und {fx(*right)} = {fx(rn, m)}",
              f"Vergleiche die Zähler {ln} und {rn}: {fx(*left)} {sym} {fx(*right)}"]
-    return compare_task(f"Setze <, > oder = ein: {fx(*left)} ☐ {fx(*right)}", L, R, hints, steps,
-                        f"fvg:{left}?{right}")
+    t = compare_task(f"Setze <, > oder = ein: {fx(*left)} ☐ {fx(*right)}", L, R, hints, steps,
+                     f"fvg:{left}?{right}")
+    if L <= 1 and R <= 1 and max(left[1], right[1]) <= 24:
+        t.visual = {"kind": "bars", "bars": [{"n": left[0], "d": left[1]}, {"n": right[0], "d": right[1]}]}
+    return t
 
 
 # ------------------------------------------------------------------ Addieren / Subtrahieren
@@ -384,7 +390,8 @@ def dezimal(rng, level):
         if factor == 1:  # Nenner ist schon 10, 100 oder 1000: kein Erweitern nötig
             hints = [f"Der Nenner ist schon {10**k}.",
                      f"{10**k} hat {k} Null{'en' if k > 1 else ''}, also {k} Nachkommastelle{'n' if k > 1 else ''}."]
-            steps = [f"{fx(X.numerator, X.denominator)} = {fmt_decimal(X)}"]
+            steps = [f"Der Nenner ist schon {10**k}, also {k} Nachkommastelle{'n' if k > 1 else ''}.",
+                     f"{fx(X.numerator, X.denominator)} = {fmt_decimal(X)}"]
         else:
             hints = ["Erweitere den Bruch so, dass im Nenner 10, 100 oder 1000 steht.",
                      f"{X.denominator} · {factor} = {10**k}."]

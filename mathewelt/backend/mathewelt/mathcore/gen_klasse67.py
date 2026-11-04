@@ -259,8 +259,12 @@ def addsub(rng, level):
         step = f"{paren(a)} + {paren(b)} = {paren(a)} − {num(-b)} = {num(res)}"
     else:
         step = f"{paren(a)} {op} {paren(b)} = {num(res)}"
-    return number_task(f"Berechne {paren(a)} {op} {paren(b)}.", res, hints, [step],
-                       f"ra:{a}:{op}:{b}", expr=dec_expr(res))
+    t = number_task(f"Berechne {paren(a)} {op} {paren(b)}.", res, hints, [step],
+                    f"ra:{a}:{op}:{b}", expr=dec_expr(res))
+    if a.denominator == 1 and abs(a) <= 20 and abs(res) <= 20:
+        lo, hi = min(-10, int(a) - 2, int(res) - 2), max(10, int(a) + 2, int(res) + 2)
+        t.visual = {"kind": "numberline", "min": lo, "max": hi, "points": [{"x": int(a), "label": "Start"}]}
+    return t
 
 
 @generator("rat.gemischt", RA, "Rechenregeln", "Gemischte Aufgaben mit Vorzeichen",
