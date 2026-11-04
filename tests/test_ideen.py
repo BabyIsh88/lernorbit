@@ -217,3 +217,38 @@ def test_visuals_are_consistent(gid, level):
         elif v["kind"] == "numberline":
             assert v["min"] < v["max"] and all(v["min"] <= p["x"] <= v["max"] for p in v["points"])
     assert seen
+
+
+# ------------------------------------------------------------------ Neu anfangen
+
+def _balance(mw):
+    return mw.db.one("SELECT COALESCE(SUM(delta),0) s FROM star_ledger")["s"]
+
+
+def test_reset_keeps_stars_and_starts_placement(mw, clock):
+    v = mw.start_today("mia")
+    solve(mw, v["id"], wrong_first=True)
+    solve(mw, mw.retry(v["id"])["id"]) if hasattr(mw, "retry") and mw.session_view(v["id"]).get("can_retry") else None
+    at(clock, 2026, 11, 10)
+    solve(mw, mw.start_today("mia")["id"])
+    stars = _balance(mw)
+    assert stars >= 1 and review.summary(mw)["total"] > 0
+    grades.add(mw, {"day": "2026-11-10", "title": "Test", "grade": "2"}, "eltern")
+    r = mw.reset_progress("eltern", keep_stars=True)
+    assert r["deleted"]["sessions"] == 2
+    for t in ("sessions", "tasks", "attempts", "skills", "review_items"):
+        assert mw.db.one(f"SELECT COUNT(*) c FROM {t}")["c"] == 0
+    assert _balance(mw) == stars and badges.earned_codes(mw) is not None
+    assert len(grades.listing(mw)["grades"]) == 1
+    v2 = mw.start_today("mia")
+    assert v2["kind"] == "placement"
+    assert "reset_progress" in [a["action"] for a in mw.db.q("SELECT action FROM audit")]
+
+
+def test_reset_without_stars(mw):
+    solve(mw, mw.start_today("mia")["id"])
+    assert _balance(mw) == 1 and badges.unseen(mw)
+    mw.reset_progress("eltern", keep_stars=False)
+    assert _balance(mw) == 0
+    assert mw.db.one("SELECT COUNT(*) c FROM badges")["c"] == 0
+    assert badges.award_new(mw) == []                 # nichts kommt von allein zurück

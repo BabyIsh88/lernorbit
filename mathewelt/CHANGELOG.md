@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.6.1
+- Elternbereich → Einstellungen → „Neu anfangen“: löscht den Lernverlauf (Übungen, Ergebnisse, Stufen, Fehlerheft,
+  Blitzrunden, Wochenberichte) und startet mit dem Einstufungstest. Themen, Einstellungen, Wochenpläne, Schulnoten und
+  Protokoll bleiben, Sterne, Belohnungen und Abzeichen wahlweise auch. Vorher wird automatisch gesichert.
+
 ## 0.6.0
 - Fehlerheft: Was beim ersten Versuch nicht geklappt hat, kommt drei Tage später mit neuen Zahlen im Tagestraining
   wieder (bis zu 3 pro Tag, einstellbar 0 bis 5, ersetzt normale Aufgaben). Klappt es, ist es ausgebügelt; nach drei

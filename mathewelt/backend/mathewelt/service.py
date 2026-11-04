@@ -81,7 +81,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.6.0"
+APP_VERSION = "0.6.1"
 
 
 class MathError(Exception):
@@ -1080,6 +1080,29 @@ class Mathewelt:
     def require_placement(self, user: str) -> None:
         self.db.set_meta("placement_required", True)
         self.audit(user, "placement_required", {})
+
+    # Lernverlauf: was beim Neuanfang gelöscht wird. Themen, Einstellungen, Namen, Wochenpläne,
+    # lernfreie Tage, „Hatten wir noch nicht“, Schulnoten und das Protokoll bleiben.
+    RESET_TABLES = ("attempts", "blitz_items", "blitz_rounds", "review_items", "tasks", "sessions",
+                    "skills", "weekly_reports")
+    RESET_STAR_TABLES = ("star_ledger", "rewards", "badges")
+
+    def reset_progress(self, user: str, keep_stars: bool = True) -> dict:
+        """Neu anfangen: Lernverlauf löschen, Stufen zurück, Einstufungstest beim nächsten Öffnen."""
+        tables = self.RESET_TABLES + (() if keep_stars else self.RESET_STAR_TABLES)
+        counts = {}
+        with self.db.lock:
+            for t in tables:
+                counts[t] = self.db.one(f"SELECT COUNT(*) c FROM {t}")["c"]
+                self.db.x(f"DELETE FROM {t}")
+        self.db.set_meta("placement_required", True)
+        self.audit(user, "reset_progress", {"keep_stars": keep_stars, "sessions": counts.get("sessions", 0),
+                                             "tasks": counts.get("tasks", 0)})
+        try:
+            self.publish()
+        except Exception:  # noqa: BLE001  Home Assistant ist optional
+            pass
+        return {"ok": True, "deleted": counts, "keep_stars": keep_stars}
 
     # ---------------------------------------------------------------- Ansichten
 
