@@ -129,3 +129,14 @@ def test_compare_independent():
             left, right = F(int(fr[0][0]), int(fr[0][1])), F(int(fr[1][0]), int(fr[1][1]))
             sym = "<" if left < right else ">" if left > right else "="
             assert t.answer["value"] == sym
+
+
+def test_dot_thousands_parens_and_units():
+    from mathewelt.mathcore.checker import check
+    num = lambda v, t: check({"type": "number", "value": v, "form": "any"}, {"text": t})
+    assert num("1200", "1.200").correct          # Tausenderpunkt wie in der Schule
+    assert num("1.2", "1.200").correct           # Punkt als Komma bleibt erlaubt
+    r = num("1200", "1.300")
+    assert r.status == "wrong" and "Komma" not in r.message
+    assert num("-3", "(−3)").correct and num("-3", "(-3)").correct
+    assert num("12.5", "12,50 €").correct and num("8", "8 cm").correct and num("8", "8cm²").correct

@@ -100,7 +100,7 @@ function setupCard(m) {
     card.append(h("p", {}, "Die Mathewelt ist noch nicht eingerichtet. Ein Administrator trägt einmalig ein, wer Elternteil und wer Kind ist:"),
       h("ol", {},
         h("li", {}, "Einstellungen → Apps → Mathewelt → Konfiguration öffnen."),
-        h("li", {}, "Unter „parent_users“ die Eltern eintragen, unter „child_user“ das Kind. Erlaubt sind Benutzername, Anzeigename oder Benutzer-ID aus Einstellungen → Personen → Benutzer."),
+        h("li", {}, "Unter „parent_users“ die Eltern eintragen, unter „child_user“ das Kind. Eingetragen wird die Benutzer-ID (32 Zeichen) aus Einstellungen → Personen → Benutzer. Jedes Konto sieht seine ID auch hier unten auf dieser Seite."),
         h("li", {}, "Speichern und die App neu starten, dann diese Seite neu laden.")));
   } else {
     card.append(h("p", {}, "Dieses Konto ist für die Mathewelt nicht freigeschaltet. Ein Elternteil kann es in der Konfiguration der App eintragen."));

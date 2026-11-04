@@ -13,7 +13,7 @@ from fractions import Fraction
 from .algebra import p_diff, p_eval, p_integrate, poly_text, term_value
 from .build import dec_expr, expr_task, number_task, rounded_task, set_task
 from .gen_algebra import lin, lin_ascii, nz, sgn
-from .numbers import F, fm, num, paren, person
+from .numbers import F, fm, frac_markup, num, paren, person, pw
 from .registry import generator
 
 TA, TI, TE, TV, TS = "ableitungen", "integrale", "exp_log", "vektoren", "stochastik"
@@ -188,7 +188,7 @@ def log_berechnen(rng, level):
     x = F(b) ** k
     shown = num(x) if x.denominator == 1 or b == 10 else fm(x)
     hints = [f"Frage: {b} hoch wie viel ergibt {shown}?", "Ein Ergebnis kleiner als 1 bedeutet eine negative Hochzahl."]
-    steps = [f"{b}^{k} = {shown}", f"Also {_log_word(b)}({shown}) = {k}"]
+    steps = [f"{pw(b, k)} = {shown}", f"Also {_log_word(b)}({shown}) = {num(k)}"]
     return number_task(f"Berechne ohne Taschenrechner: {_log_word(b)}({shown})", k, hints, steps,
                        f"lb:{b}:{k}", expr=str(k))
 
@@ -204,11 +204,11 @@ def log_gleichung(rng, level):
         s = nz(rng, -3, 3)
         x = k - s
         hints = [f"Schreibe {rhs} als Potenz von {b}.", "Vergleiche dann die Hochzahlen."]
-        steps = [f"{rhs} = {b}^{k}", f"x {sgn(s)} = {k}", f"x = {num(x)}"]
-        return number_task(f"Löse: {b}^(x {sgn(s)}) = {rhs}", x, hints, steps, f"lgs:{b}:{s}:{k}", expr=str(x))
-    left = f"{a} · {b}^x" if a != 1 else f"{b}^x"
+        steps = [f"{rhs} = {pw(b, k)}", f"x {sgn(s)} = {k}", f"x = {num(x)}"]
+        return number_task(f"Löse: {pw(b, f'x {sgn(s)}')} = {rhs}", x, hints, steps, f"lgs:{b}:{s}:{k}", expr=str(x))
+    left = f"{a} · {pw(b, 'x')}" if a != 1 else pw(b, "x")
     hints = ([f"Teile zuerst durch {a}."] if a != 1 else []) + [f"Schreibe {rhs // a} als Potenz von {b}, oder nutze den Logarithmus."]
-    steps = ([f": {a}: {b}^x = {rhs // a}"] if a != 1 else []) + [f"{rhs // a} = {b}^{k}", f"x = {k}"]
+    steps = ([f": {a}: {pw(b, 'x')} = {rhs // a}"] if a != 1 else []) + [f"{rhs // a} = {pw(b, k)}", f"x = {k}"]
     return number_task(f"Löse: {left} = {rhs}", k, hints, steps, f"lg:{a}:{b}:{k}", expr=str(k))
 
 
@@ -220,10 +220,10 @@ def log_ln(rng, level):
     rhs = a * c
     x = math.log(c) / float(k)
     ex = "x" if k == 1 else f"{fm(F(k))}·x" if isinstance(k, Fraction) else f"{k}x"
-    left = f"e^({ex})" if k != 1 else "eˣ"
+    left = pw("e", ex) if k != 1 else "eˣ"
     left = f"{a} · {left}" if a != 1 else left
     hints = ([f"Teile zuerst durch {a}."] if a != 1 else []) + ["Wende auf beiden Seiten ln an: ln(eᵘ) = u."]
-    steps = ([f"e^({ex}) = {c}"] if a != 1 else []) + [f"{ex} = ln({c}) ≈ {math.log(c):.4f}".replace(".", ","),
+    steps = ([f"{pw('e', ex)} = {c}"] if a != 1 else []) + [f"{ex} = ln({c}) ≈ {math.log(c):.4f}".replace(".", ","),
                                                      f"x ≈ {x:.4f}".replace(".", ",")]
     return rounded_task(f"Löse: {left} = {rhs}. Runde auf zwei Nachkommastellen.", x, 2, hints, steps,
                         f"ll:{a}:{c}:{k}")
@@ -317,20 +317,20 @@ def sto_laplace(rng, level):
                         ("eine Primzahl", 3)])
         p = F(k[1], 6)
         prompt = f"Ein Würfel wird einmal geworfen. Wie groß ist die Wahrscheinlichkeit für {k[0]}?"
-        steps = [f"Günstig: {k[1]}, möglich: 6", f"P = {k[1]}/6 = {fm(p)}"]
+        steps = [f"Günstig: {k[1]}, möglich: 6", f"P = {frac_markup(k[1], 6)} = {fm(p)}"]
     elif kind == "urne":
         r, b, g = rng.randint(1, 8), rng.randint(1, 8), rng.choice([0, 2, 3, 4, 5, 6])
         n = r + b + g
         p = F(r, n)
         prompt = (f"In einer Urne liegen {r} rote, {b} blaue" + (f" und {g} grüne" if g else "") +
                   " Kugeln. Du ziehst eine Kugel. Wie groß ist die Wahrscheinlichkeit für Rot?")
-        steps = [f"Günstig: {r}, möglich: {n}", f"P = {r}/{n} = {fm(p)}"]
+        steps = [f"Günstig: {r}, möglich: {n}", f"P = {frac_markup(r, n)} = {fm(p)}"]
     else:
         s = rng.randint(3, 11)
         fav = sum(1 for a in range(1, 7) for b in range(1, 7) if a + b == s)
         p = F(fav, 36)
         prompt = f"Zwei Würfel werden geworfen. Wie groß ist die Wahrscheinlichkeit, dass die Augensumme {s} ist?"
-        steps = [f"Paare mit Summe {s}: {fav} von 36", f"P = {fav}/36 = {fm(p)}"]
+        steps = [f"Paare mit Summe {s}: {fav} von 36", f"P = {frac_markup(fav, 36)} = {fm(p)}"]
     hints = ["P = Anzahl günstiger Ergebnisse : Anzahl möglicher Ergebnisse",
              "Du kannst als Bruch (z. B. 1/6) oder Dezimalzahl antworten."]
     return number_task(prompt, p, hints, steps, f"sl:{prompt}", expr=dec_expr(p))
@@ -344,15 +344,17 @@ def sto_baum(rng, level):
     kind = rng.choice(["rr", "verschieden"]) if level == 3 else "rr"
     if back:
         p = F(r, n) ** 2
-        steps = [f"P(rot) = {r}/{n}", f"P(rot, rot) = {r}/{n} · {r}/{n} = {fm(p)}"]
+        steps = [f"P(rot) = {frac_markup(r, n)}", f"P(rot, rot) = {frac_markup(r, n)} · {frac_markup(r, n)} = {fm(p)}"]
         how = "mit Zurücklegen"
     elif kind == "rr":
         p = F(r, n) * F(r - 1, n - 1)
-        steps = [f"1. Zug: {r}/{n}", f"2. Zug: noch {r - 1} rote von {n - 1}", f"P = {r}/{n} · {r - 1}/{n - 1} = {fm(p)}"]
+        steps = [f"1. Zug: {frac_markup(r, n)}", f"2. Zug: noch {r - 1} rote von {n - 1}",
+                 f"P = {frac_markup(r, n)} · {frac_markup(r - 1, n - 1)} = {fm(p)}"]
         how = "ohne Zurücklegen"
     else:
         p = F(r, n) * F(b, n - 1) + F(b, n) * F(r, n - 1)
-        steps = [f"P(rot, blau) = {r}/{n} · {b}/{n - 1}", f"P(blau, rot) = {b}/{n} · {r}/{n - 1}",
+        steps = [f"P(rot, blau) = {frac_markup(r, n)} · {frac_markup(b, n - 1)}",
+                 f"P(blau, rot) = {frac_markup(b, n)} · {frac_markup(r, n - 1)}",
                  f"Summe = {fm(p)}"]
         how = "ohne Zurücklegen"
     what = "zwei rote Kugeln" if kind == "rr" or back else "zwei verschiedenfarbige Kugeln"
@@ -392,7 +394,7 @@ def sto_binomial(rng, level):
     k = rng.randint(0, n)
     exact = math.comb(n, k) * float(p) ** k * float(1 - p) ** (n - k)
     hints = ["P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ", "Runde auf vier Nachkommastellen."]
-    steps = [f"P(X = {k}) = ({n} über {k}) · ({fm(p)})^{k} · ({fm(1 - p)})^{n - k}",
+    steps = [f"P(X = {k}) = ({n} über {k}) · {pw(f'({fm(p)})', k)} · {pw(f'({fm(1 - p)})', n - k)}",
              f"= {math.comb(n, k)} · … ≈ {exact:.6f}".replace(".", ",")]
     return rounded_task(f"X ist binomialverteilt mit n = {n} und p = {fm(p)}. Berechne P(X = {k}). "
                         "Runde auf vier Nachkommastellen.", exact, 4, hints, steps, f"sbin:{n}:{p}:{k}")

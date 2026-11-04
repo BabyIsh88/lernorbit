@@ -8,19 +8,31 @@ from mathewelt import app as appmod
 from mathewelt import auth
 from mathewelt.auth import RoleResolver
 
-H_PARENT = {"X-Remote-User-Id": "u1", "X-Remote-User-Name": "tom", "X-Remote-User-Display-Name": "Tom"}
-H_CHILD = {"X-Remote-User-Id": "u3", "X-Remote-User-Name": "mia", "X-Remote-User-Display-Name": "Mia"}
-H_OTHER = {"X-Remote-User-Id": "u9", "X-Remote-User-Name": "gast", "X-Remote-User-Display-Name": "Gast"}
+ID_PARENT, ID_CHILD = "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1", "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+H_PARENT = {"X-Remote-User-Id": ID_PARENT, "X-Remote-User-Name": "tom", "X-Remote-User-Display-Name": "Tom"}
+H_CHILD = {"X-Remote-User-Id": ID_CHILD, "X-Remote-User-Name": "mia", "X-Remote-User-Display-Name": "Mia"}
+H_OTHER = {"X-Remote-User-Id": "f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9", "X-Remote-User-Name": "gast", "X-Remote-User-Display-Name": "Gast"}
 
 
 def test_resolver_rejects_headers_from_wrong_ip(tmp_path):
     f = tmp_path / "o.json"
-    f.write_text(json.dumps({"parent_users": ["Tom"], "child_user": "Mia"}))
+    f.write_text(json.dumps({"parent_users": [ID_PARENT], "child_user": ID_CHILD}))
     r = RoleResolver(str(f), dev=False)
     assert r.resolve("192.168.1.50", {k.lower(): v for k, v in H_PARENT.items()}).role == "none"
     assert r.resolve(auth.INGRESS_PROXY, {k.lower(): v for k, v in H_PARENT.items()}).role == "parent"
     assert r.resolve(auth.INGRESS_PROXY, {k.lower(): v for k, v in H_CHILD.items()}).role == "child"
     assert r.resolve(auth.INGRESS_PROXY, {}).role == "none"
+
+
+def test_names_are_not_accepted(tmp_path):
+    """Nur Benutzer-IDs zählen; ein gleichlautender Anzeigename macht niemanden zum Elternteil."""
+    f = tmp_path / "o.json"
+    f.write_text(json.dumps({"parent_users": ["Tom", ID_PARENT], "child_user": "mia"}))
+    r = RoleResolver(str(f), dev=False)
+    fake = {"x-remote-user-id": "d4" * 16, "x-remote-user-name": "tom", "x-remote-user-display-name": "Tom"}
+    assert r.resolve(auth.INGRESS_PROXY, fake).role == "none"
+    assert r.resolve(auth.INGRESS_PROXY, {k.lower(): v for k, v in H_CHILD.items()}).role == "none"
+    assert r.name_entries() == ["Tom", "mia"]
 
 
 def test_resolver_ignores_dev_role_outside_dev(tmp_path):
@@ -30,7 +42,7 @@ def test_resolver_ignores_dev_role_outside_dev(tmp_path):
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    (tmp_path / "options.json").write_text(json.dumps({"parent_users": ["Tom", "anna"], "child_user": "mia"}))
+    (tmp_path / "options.json").write_text(json.dumps({"parent_users": [ID_PARENT, "b2" * 16], "child_user": ID_CHILD}))
     monkeypatch.delenv("MATHEWELT_DEV", raising=False)
     monkeypatch.delenv("SUPERVISOR_TOKEN", raising=False)
     monkeypatch.setattr(appmod, "DATA_DIR", tmp_path)
@@ -50,7 +62,7 @@ def test_api_roles_via_ingress(client, monkeypatch):
     assert client.get("/api/me", headers=H_PARENT).json()["role"] == "parent"
     assert client.get("/api/me", headers=H_CHILD).json()["role"] == "child"
     other = client.get("/api/me", headers=H_OTHER).json()
-    assert other["role"] == "none" and other["configured"] is True and other["account"]["id"] == "u9"
+    assert other["role"] == "none" and other["configured"] is True and other["account"]["id"] == "f9" * 16
     assert client.get("/api/child/home", headers=H_OTHER).status_code == 403
     assert client.get("/api/child/home", headers=H_CHILD).status_code == 200
     for path in ["parent/overview", "parent/config", "parent/stars", "parent/export", "parent/audit", "parent/blitz"]:
@@ -85,6 +97,6 @@ def test_fresh_install_has_no_roles(tmp_path, monkeypatch):
     with TestClient(appmod.app) as c:
         me = c.get("/api/me", headers=H_PARENT).json()
         assert me == {"role": "none", "configured": False,
-                      "account": {"id": "u1", "name": "tom", "display": "Tom"}}
+                      "account": {"id": ID_PARENT, "name": "tom", "display": "Tom"}}
         assert c.get("/api/parent/overview", headers=H_PARENT).status_code == 403
         assert c.get("/api/child/home", headers=H_CHILD).status_code == 403

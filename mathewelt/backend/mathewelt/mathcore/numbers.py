@@ -167,6 +167,12 @@ def frac_markup(n: int, d: int, sign: bool = False) -> str:
     return f"{'−' if sign else ''}{{{{f:{n}/{d}}}}}"
 
 
+def pw(base, exp) -> str:
+    """Markup für eine Potenz mit hochgestellter Hochzahl: pw(2, -3) -> 2{{^:−3}}."""
+    e = num(exp) if isinstance(exp, (int, Fraction)) else str(exp).replace("-", "−")
+    return f"{base}{{{{^:{e}}}}}"
+
+
 def fm(x: Fraction) -> str:
     """Markup für einen gekürzten Bruch bzw. eine ganze Zahl."""
     if x.denominator == 1:

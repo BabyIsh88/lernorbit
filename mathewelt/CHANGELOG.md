@@ -1,5 +1,21 @@
 # Änderungen
 
+## 0.5.5
+- Sicherheit: Eltern und Kind werden nur noch über die Benutzer-ID erkannt, nicht mehr über Benutzer- oder Anzeigenamen.
+  Wer in der Konfiguration Namen eingetragen hat, muss sie durch die 32-stellige ID ersetzen (steht auch auf der
+  Startseite der App). Namen werden ignoriert und im Protokoll der App gemeldet.
+- Antwortprüfung: „1.200“ mit Tausenderpunkt gilt als 1200 (der Punkt als Komma bleibt erlaubt), Antworten wie „(−3)“
+  und „12,50 €“ oder „8 cm“ werden gelesen.
+- Eine Serie, die vor Mitternacht begonnen wurde, kann bis 1 Uhr fertig gemacht werden und zählt für den Vortag.
+- Elternbereich: Datum in Ortszeit (kurz nach Mitternacht nicht mehr der Vortag), Wochentabelle passt auf das
+  iPad hochkant, Protokoll in verständlichen Worten und ohne Übungsstarts des Kindes (zuschaltbar), Wochenplan zeigt
+  für vergangene Tage die tatsächlich geübten Aufgaben, kein doppelter Wochentag mehr.
+- „Mein Fortschritt“ beginnt mit der ersten Übungswoche statt mit leeren Wochen; Zifferntastatur auf dem iPad breiter.
+- Aufgaben: „mit einer Null“ statt „mit 1 Nullen“, kein „Erweitern mit 1“, „Kürzen mit 1“ oder „Teilen durch 1“,
+  keine zu leichten Aufgaben wie „· 1“, „0,7 : 0,7“ oder „kostet 1 €“, keine sichtbare 1 vor dem x beim Einsetzen.
+- Oberstufe: Hochzahlen hochgestellt statt mit ^, Brüche als echte Brüche, Minuszeichen statt Bindestrich,
+  Scheitelpunkt ohne überflüssige Klammer, Grad ohne Leerzeichen (60,0°).
+
 ## 0.5.4
 - Lösungsweg vor dem letzten Versuch ohne Ergebnis: Der Rechenweg endet vor dem letzten Schritt, beim schriftlichen
   Malnehmen vor dem Addieren der Zeilen, beim Teilen vor der letzten Ergebnisziffer. Das Ergebnis erscheint erst,

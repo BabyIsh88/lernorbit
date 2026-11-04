@@ -48,6 +48,11 @@ def solution_markup(value: Fraction, form: str, display: str = "fraction") -> st
     return fm(value) if value.denominator != 1 else plain(value)
 
 
+def unit_sep(unit: str) -> str:
+    """Grad ohne Leerzeichen (60°), alle anderen Einheiten mit (5 cm, 3 %)."""
+    return "" if unit == "°" else " "
+
+
 def number_task(
     prompt: str,
     value,
@@ -73,7 +78,7 @@ def number_task(
         display = "decimal"
     sol = solution_markup(value, form, display)
     if unit:
-        sol = f"{sol} {unit}"
+        sol = f"{sol}{unit_sep(unit)}{unit}"
     return Task(
         prompt=prompt,
         answer=answer,
@@ -158,5 +163,5 @@ def rounded_task(prompt: str, exact: float, places: int, hints, steps, signature
     t.answer["round"] = places
     t.answer["exact"] = repr(exact)
     t.sample = {"text": fmt_decimal(r, places).replace("−", "-") if places else plain(r)}
-    t.solution = (fmt_decimal(r, places) if places else plain(r)) + (f" {unit}" if unit else "")
+    t.solution = (fmt_decimal(r, places) if places else plain(r)) + (f"{unit_sep(unit)}{unit}" if unit else "")
     return t

@@ -96,7 +96,7 @@ def pot_zehner(rng, level):
                            f"pz:{mant}:{e}", expr=dec_expr(val))
     hints = ["Schiebe das Komma, bis genau eine Ziffer (nicht 0) davor steht.",
              "Zählst du nach links, ist die Hochzahl positiv; nach rechts negativ."]
-    steps = [f"{num(val)} = {num(mant)} · 10{sup(e)}", f"Die Hochzahl ist {e}."]
+    steps = [f"{num(val)} = {num(mant)} · 10{sup(e)}", f"Die Hochzahl ist {num(e)}."]
     return number_task(f"Schreibe {num(val)} in der Form {num(mant)} · 10ⁿ. Wie groß ist n?", e, hints, steps,
                        f"pn:{mant}:{e}", expr=str(e))
 

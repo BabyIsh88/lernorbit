@@ -154,10 +154,16 @@ def einsetzen(rng, level):
         val = a * x * x + b * x + c
     xs = f"({num(x)})" if x < 0 else num(x)
     hints = [f"Ersetze jedes x durch {xs}.", "Erst Potenzen, dann Punkt- vor Strichrechnung."]
+
+    def times(k, v):  # 1 · x als x zeigen, −1 · x als −x
+        return v if k == 1 else f"−{v}" if k == -1 else f"{num(k)} · {v}"
+
+    def plus_times(k, v):
+        return f"{'+' if k > 0 else '−'} {times(abs(k), v)}"
     if level < 3:
-        calc = f"{num(a)} · {xs} {sgn(b)} = {num(a * x)} {sgn(b)}"
+        calc = f"{times(a, xs)} {sgn(b)} = {num(a * x)} {sgn(b)}"
     else:
-        calc = f"{num(a)} · {xs}² {sgn(b)} · {xs} {sgn(c)} = {num(a * x * x)} {sgn(b * x)} {sgn(c)}"
+        calc = f"{times(a, xs + '²')} {plus_times(b, xs)} {sgn(c)} = {num(a * x * x)} {sgn(b * x)} {sgn(c)}"
     steps = [f"Setze {xs} für x ein: {calc}", f"Ergebnis: {num(val)}"]
     return number_task(f"Berechne den Wert des Terms {t} für x = {num(x)}.", val, hints, steps,
                        f"te:{t}:{x}", expr=str(val))
@@ -181,7 +187,7 @@ def _eq_steps(a, b, c, d, x):
            "Lineare Gleichung mit einem x-Glied")
 def gl_einfach(rng, level):
     x = rng.randint(1, 12) if level == 1 else nz(rng, -12, 12)
-    a = rng.randint(2, 9) if level < 3 else nz(rng, -9, 9)
+    a = rng.randint(2, 9) if level < 3 else rng.choice([-1, 1]) * rng.randint(2, 9)  # nie „teile durch 1“
     b = rng.randint(1, 20) if level == 1 else nz(rng, -20, 20)
     if level == 3:
         x = F(nz(rng, -9, 9), rng.choice([2, 3, 4, 5]))
@@ -191,7 +197,7 @@ def gl_einfach(rng, level):
     hints = [f"Bringe zuerst die {num(abs(b))} auf die andere Seite.", f"Teile dann durch {num(a)}."]
     steps = [f"{lin(a, b)} = {fm(c)}",
              f"{'−' if b > 0 else '+'} {num(abs(b))}: {lin(a, 0)} = {fm(c - b)}",
-             f": {num(a)}: x = {fm(F(x))}"]
+             f": {paren(a)}: x = {fm(F(x))}"]
     return number_task(f"Löse die Gleichung: {lin(a, b)} = {fm(c)}", x, hints, steps,
                        f"ge:{a}:{b}:{c}", expr=dec_expr(F(x)))
 

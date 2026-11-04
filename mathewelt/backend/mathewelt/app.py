@@ -83,6 +83,9 @@ async def lifespan(app: FastAPI):
     db = Database(DATA_DIR / "mathewelt.sqlite")
     state.mw = Mathewelt(db, Clock(), ha)
     state.roles = RoleResolver(str(DATA_DIR / "options.json"))
+    for entry in state.roles.name_entries():
+        log.warning("Konfiguration: „%s“ ist keine Benutzer-ID und wird ignoriert. "
+                    "Bitte die 32-stellige ID aus Einstellungen → Personen → Benutzer eintragen.", entry)
     if state.roles.dev and os.environ.get("MATHEWELT_DEV_NOW"):
         from .clock import FixedClock
         from datetime import datetime

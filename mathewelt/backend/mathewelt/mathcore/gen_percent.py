@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .build import dec_expr, number_task, rounded_task
-from .numbers import F, num, person
+from .numbers import F, frac_markup, num, person, pw
 from .registry import generator
 
 T = "prozent"
@@ -95,7 +95,7 @@ def zinsen(rng, level):
     zeit = "ein Jahr" if months == 12 else f"{months} Monate"
     hints = ["Jahreszinsen = Kapital · Zinssatz : 100"]
     if months != 12:
-        hints.append(f"Für {months} Monate gibt es nur {months}/12 der Jahreszinsen.")
+        hints.append(f"Für {months} Monate gibt es nur {frac_markup(months, 12)} der Jahreszinsen.")
     steps = [f"Jahreszinsen: {num(k)} · {num(p)} : 100 = {num(k * p / 100)} €"]
     if months != 12:
         steps.append(f"Für {months} Monate: {num(k * p / 100)} · {months} : 12 = {num(z)} €")
@@ -114,8 +114,8 @@ def zinseszins(rng, level):
     exact = k * q ** n
     hints = [f"Jedes Jahr wird das Kapital mit {str(q).replace('.', ',')} malgenommen.",
              "Kapital nach n Jahren = Anfangskapital · qⁿ. Runde auf Cent."]
-    steps = [f"Wachstumsfaktor q = 1 + {num(F(str(p)))}/100 = {str(q).replace('.', ',')}",
-             f"{k} · {str(q).replace('.', ',')}^{n} ≈ {exact:.4f}".replace(".", ","),
+    steps = [f"Wachstumsfaktor q = 1 + {num(F(str(p)))} : 100 = {str(q).replace('.', ',')}",
+             f"{k} · {pw(str(q).replace('.', ','), n)} ≈ {exact:.2f}".replace(".", ","),
              "Auf zwei Nachkommastellen runden."]
     return rounded_task(f"{num(k)} € werden {n} Jahre lang mit {num(F(str(p)))} % Zinseszins angelegt. "
                         "Wie viel Geld ist es dann? Runde auf Cent.", exact, 2, hints, steps,
@@ -140,7 +140,7 @@ def abnahme(rng, level):
     qs = str(q).replace(".", ",")
     hints = [f"Der Wachstumsfaktor ist {qs}." if up else f"Es bleiben jedes Jahr {100 - p} % übrig, der Faktor ist {qs}.",
              "Bestand nach n Schritten = Anfang · qⁿ. Runde auf eine Nachkommastelle."]
-    steps = [f"q = {qs}", f"{num(b if up else b * 10)} · {qs}^{n} ≈ {exact:.4f}".replace(".", ","),
+    steps = [f"q = {qs}", f"{num(b if up else b * 10)} · {pw(qs, n)} ≈ {exact:.2f}".replace(".", ","),
              "Auf eine Nachkommastelle runden."]
     return rounded_task(prompt + " Runde auf eine Nachkommastelle.", exact, 1, hints, steps,
                         f"ab:{up}:{b}:{p}:{n}", unit=unit)

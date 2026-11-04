@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.5.4-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.5.5-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -85,8 +85,8 @@ Frisch installiert ist niemand eingetragen, deshalb hat zunächst niemand Zugrif
 
 1. Das Kind braucht ein eigenes Home-Assistant-Konto, das **kein Administrator** ist (Einstellungen → Personen → Benutzer).
 2. Einstellungen → Apps → Mathewelt → **Konfiguration**:
-   - `parent_users`: ein oder mehrere Eltern (Benutzername, Anzeigename oder Benutzer-ID)
-   - `child_user`: das Konto des Kindes
+   - `parent_users`: ein oder mehrere Eltern als Benutzer-ID (32 Zeichen, Einstellungen → Personen → Benutzer, oder auf der Startseite der App ablesen). Namen werden aus Sicherheitsgründen nicht akzeptiert
+   - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
 3. Speichern, App **neu starten**, Mathewelt neu öffnen.
 4. Im Elternbereich unter **Einstellungen → Klasse** die Klasse des Kindes wählen.
 5. Optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren.
