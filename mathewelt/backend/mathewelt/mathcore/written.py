@@ -1,148 +1,208 @@
-"""Schriftliches Rechnen wie im Heft: Stellenraster plus ausführlicher Rechenweg.
+"""Schriftliches Rechnen wie im Heft: Stellenraster plus vollständiger Rechenweg.
 
-Ein Raster ist ein Dict ``{"cols": n, "rows": [...]}``. Jede Zeile hat
-``cells`` (ein Zeichen pro Spalte, leer = frei), optional ``kind``
-("carry" für kleine Überträge, "result" für das Ergebnis), ``line``
-(Strich unter der Zeile: True für die ganze Breite oder [von, bis]) und
-``note`` (kurze Erklärung rechts daneben). Das Frontend zeichnet daraus
-Kästchen wie im Rechenheft.
+Ein Raster ist ein Dict ``{"v": 2, "cols": n, "rows": [...], "focus": [...], "reveal": k}``.
+Jede Zeile hat ``cells`` (ein Zeichen pro Spalte, leer = frei) und ``at``
+(pro Kästchen der Schritt, in dem die Ziffer geschrieben wird). Optional:
+``kind`` ("carry" für kleine Überträge, "result" für das Ergebnis), ``line``
+(Strich unter der Zeile: True für die ganze Breite oder [von, bis]) mit
+``line_at``, und ``note`` (kurze Erklärung rechts daneben) mit ``note_at``.
+
+``focus`` enthält pro Schritt die Kästchen ``[zeile, spalte]``, mit denen in
+diesem Schritt gerechnet wird; das Frontend hebt sie farbig hervor. ``reveal``
+ist der erste Schritt, der das Ergebnis verrät: vor dem letzten Versuch zeigt
+die App den Rechenweg nur bis davor.
+
+So entsteht das Raster beim Durchklicken Ziffer für Ziffer, genau in der
+Reihenfolge, in der man im Heft rechnet.
 """
 
 from __future__ import annotations
 
-
-def _num(n: int) -> str:
-    return str(n)
-
-
-def _grid(cols: int) -> dict:
-    return {"cols": cols, "rows": []}
+ORDINAL = ["erste", "zweite", "dritte", "vierte", "fünfte", "sechste"]
+STELLEN = ["Einer", "Zehner", "Hunderter", "Tausender", "Zehntausender", "Hunderttausender",
+           "Millionen", "Zehnmillionen"]
 
 
-def _row(grid: dict, placements: list[tuple[int, str]], **extra) -> dict:
-    """placements: (letzte Spalte, Text) – Text endet rechtsbündig in dieser Spalte."""
-    cells = [""] * grid["cols"]
-    for end, text in placements:
+class _Builder:
+    """Raster plus Rechenweg. Erst ``step()``, dann die Ziffern dieses Schritts mit ``put()``."""
+
+    def __init__(self, cols: int):
+        self.grid = {"v": 2, "cols": cols, "rows": [], "focus": []}
+        self.steps: list[str] = []
+
+    @property
+    def k(self) -> int:
+        return len(self.steps) - 1
+
+    def row(self, **extra) -> int:
+        cols = self.grid["cols"]
+        self.grid["rows"].append({"cells": [""] * cols, "at": [None] * cols,
+                                  **{k: v for k, v in extra.items() if v not in (None, False, "")}})
+        return len(self.grid["rows"]) - 1
+
+    def step(self, text: str, focus=()) -> int:
+        self.steps.append(text)
+        self.grid["focus"].append([list(x) for x in focus])
+        return self.k
+
+    def put(self, r: int, end: int, text: str) -> list[tuple[int, int]]:
+        """Text rechtsbündig bis Spalte ``end`` in Zeile ``r`` schreiben (im aktuellen Schritt)."""
+        row = self.grid["rows"][r]
+        placed = []
         for i, ch in enumerate(reversed(text)):
-            if not 0 <= end - i < len(cells):
+            c = end - i
+            if not 0 <= c < self.grid["cols"]:
                 raise ValueError("Raster zu schmal")
-            cells[end - i] = ch
-    row = {"cells": cells, **{k: v for k, v in extra.items() if v not in (None, False, "")}}
-    grid["rows"].append(row)
-    return row
+            row["cells"][c] = ch
+            row["at"][c] = max(self.k, 0)
+            placed.append((r, c))
+        return placed
+
+    def note(self, r: int, text: str) -> None:
+        self.grid["rows"][r].update(note=text, note_at=max(self.k, 0))
+
+    def line(self, r: int, span=True) -> None:
+        self.grid["rows"][r].update(line=span, line_at=max(self.k, 0))
+
+    def done(self, reveal: int) -> tuple[dict, list[str]]:
+        self.grid["reveal"] = reveal
+        return self.grid, self.steps
 
 
-def _mult_one_digit(a: int, d: int) -> list[str]:
-    """Kleine Schritte für a · d (eine Ziffer), von rechts nach links mit Merkzahl."""
-    out = []
-    carry = 0
-    digits = [int(c) for c in str(a)]
-    for i, x in enumerate(reversed(digits)):
-        p = x * d + carry
-        last = i == len(digits) - 1
-        txt = f"{d} · {x} = {x * d}" + (f", plus gemerkte {carry} = {p}" if carry else "")
-        if last:
-            out.append(f"{txt}. Schreibe {p}.")
-        else:
-            carry, w = divmod(p, 10)
-            out.append(f"{txt}. Schreibe {w}" + (f", merke {carry}." if carry else "."))
-    return out
+def _cells(r: int, end: int, length: int) -> list[tuple[int, int]]:
+    return [(r, c) for c in range(end - length + 1, end + 1)]
 
 
-class _Steps:
-    """Rechenweg mit Fortschritt: zu jedem Schritt merken, wie viel vom Raster schon zu sehen ist."""
-
-    def __init__(self, grid: dict):
-        self.grid = grid
-        self.items: list[str] = []
-        self.q = None  # Anzahl schon sichtbarer Ergebnisziffern (nur beim Teilen)
-        grid["upto"] = []
-
-    def add(self, text: str) -> None:
-        self.items.append(text)
-        self.grid["upto"].append([len(self.grid["rows"]), self.q])
-
+# ------------------------------------------------------------------ Malnehmen
 
 def written_mult(a: int, b: int) -> tuple[dict, list[str]]:
-    """Schriftliche Multiplikation (deutsche Schreibweise, mit der ersten Ziffer von b beginnen)."""
+    """Schriftliche Multiplikation (deutsche Schreibweise, mit der ersten Ziffer von b beginnen).
+
+    Jede Ziffer jeder Teilzeile ist ein eigener Schritt mit Merkzahl, danach wird
+    Spalte für Spalte addiert.
+    """
     sa, sb = str(a), str(b)
     top = sa + "·" + sb
     cols = len(top)
-    g = _grid(cols)
-    st = _Steps(g)
-    _row(g, [(cols - 1, top)], line=True)
-    st.add(f"Schreibe die Aufgabe nebeneinander: {a} · {b}. Darunter kommt ein Strich.")
+    W = _Builder(cols)
+    r_top = W.row()
+    W.step(f"Schreibe die Aufgabe nebeneinander: {a} · {b}. Darunter ziehst du einen Strich.")
+    W.put(r_top, cols - 1, top)
+    W.line(r_top)
+    a_cell = {k: (r_top, len(sa) - 1 - k) for k in range(len(sa))}  # k-te Ziffer von a von rechts
+    multi = len(sb) > 1
+    partial_rows = []
     partials = []
-    names = ["Erste", "Zweite", "Dritte", "Vierte"]
     for i, ch in enumerate(sb):
         d = int(ch)
-        end = len(sa) + 1 + i  # Spalte dieser Ziffer von b
-        p = a * d
-        partials.append((end, p))
-        where = "unter der " + ch + (" (eine Stelle weiter rechts als die Zeile darüber)" if i else "")
-        st.add(f"{names[i] if i < 4 else str(i + 1) + '.'} Ziffer von {b} ist {d}. Rechne {a} · {d} von rechts nach links:")
-        for x in _mult_one_digit(a, d):
-            st.add("   " + x)
-        _row(g, [(end, _num(p))], note=f"{a} · {d}")
-        st.add(f"   Ergebnis {p}. Die letzte Ziffer steht genau {where}.")
-    if len(partials) == 1:  # einstelliger Faktor: die Teilzeile ist schon das Ergebnis
-        g["rows"][-1].update(kind="result", note=f"{a} · {b} = {a * b}")
-        st.add(f"Ergebnis: {a * b}")
-        return g, st.items
-    # Spaltenweise addieren, Überträge klein darunter
-    col_digits = {c: [] for c in range(cols)}
-    for end, p in partials:
+        end = len(sa) + 1 + i  # Spalte dieser Ziffer von b: dort steht die letzte Ziffer der Teilzeile
+        r = W.row(note=None)
+        partial_rows.append(r)
+        partials.append((end, a * d))
+        name = ORDINAL[i] if i < len(ORDINAL) else f"{i + 1}."
+        shift = "" if i == 0 else " Diese Zeile beginnt eine Stelle weiter rechts als die Zeile darüber."
+        W.step(f"Jetzt kommt die {name} Ziffer von {b}: die {d}. Du rechnest {a} · {d}, "
+               f"immer von rechts nach links. Die erste Ziffer, die du ausrechnest, schreibst du genau unter die {d}.{shift}",
+               focus=[(r_top, end)])
+        if i == 0 or not multi:
+            first_digit_step = W.k + 1
+        carry = 0
+        digits = [int(c) for c in reversed(sa)]
+        for k, x in enumerate(digits):
+            p = x * d + carry
+            last = k == len(digits) - 1
+            plus = f" Dazu die gemerkte {carry}: {x * d} + {carry} = {p}." if carry else ""
+            stelle = STELLEN[k] if k < len(STELLEN) else f"{k + 1}. Stelle"
+            if last:
+                txt = f"   {stelle}: {d} · {x} = {x * d}.{plus} Das ist die letzte Ziffer, also schreibst du {p} hin."
+                carry_new, w_ = 0, p
+            else:
+                carry_new, w_ = divmod(p, 10)
+                keep = f" Schreibe {w_}, merke {carry_new}." if carry_new else f" Schreibe {w_}."
+                txt = f"   {stelle}: {d} · {x} = {x * d}.{plus}{keep}"
+            W.step(txt, focus=[a_cell[k], (r_top, end)])
+            W.put(r, end - k, str(w_))
+            carry = carry_new
+        W.step(f"   Fertig mit der {d}: {a} · {d} = {a * d}.", focus=_cells(r, end, len(str(a * d))))
+        W.note(r, f"{a} · {d}")
+    if not multi:  # einstelliger Faktor: die Teilzeile ist schon das Ergebnis
+        r = partial_rows[0]
+        W.grid["rows"][r]["kind"] = "result"
+        W.step(f"Ergebnis: {a} · {b} = {a * b}", focus=_cells(r, cols - 1, len(str(a * b))))
+        W.note(r, f"{a} · {b} = {a * b}")
+        return W.done(first_digit_step)
+
+    # Spaltenweise addieren, Überträge klein in eine eigene Zeile
+    col_digits: dict[int, list[tuple[int, int]]] = {c: [] for c in range(cols)}  # Spalte -> [(Zeile, Ziffer)]
+    for r, (end, p) in zip(partial_rows, partials):
         for k, ch in enumerate(reversed(str(p))):
-            col_digits[end - k].append(int(ch))
+            col_digits[end - k].append((r, int(ch)))
+    carries_needed = False
     carry = 0
-    carries = {}
-    add_steps = []
-    stellen = ["Einer", "Zehner", "Hunderter", "Tausender", "Zehntausender", "Hunderttausender", "Millionen"]
+    for c in range(cols - 1, -1, -1):
+        s = sum(x for _, x in col_digits[c]) + carry
+        more = any(col_digits[x] for x in range(c))
+        carry = s // 10 if more else 0
+        carries_needed |= bool(carry)
+    r_carry = W.row(kind="carry") if carries_needed else None
+    r_res = W.row(kind="result")
+    W.step("Jetzt addierst du alle Zeilen. Ziehe einen Strich darunter und rechne Spalte für Spalte "
+           "von rechts nach links. Überträge schreibst du klein in die Zeile über dem Ergebnis.",
+           focus=[(r, c) for r in partial_rows for c in range(cols) if W.grid["rows"][r]["cells"][c]])
+    W.line(r_carry if r_carry is not None else partial_rows[-1])
+    if r_carry is not None:
+        W.note(r_carry, "Übertrag")
+    reveal = W.k + 1
+    carry = 0
     for k, c in enumerate(range(cols - 1, -1, -1)):
         ds = col_digits[c]
         if not ds and not carry:
             continue
-        s = sum(ds) + carry
-        parts = " + ".join(str(x) for x in ds) + (f" + {carry} (Übertrag)" if carry else "")
-        new_carry, w = divmod(s, 10)
-        name = stellen[k] if k < len(stellen) else f"{k + 1}. Stelle von rechts"
+        s = sum(x for _, x in ds) + carry
+        name = STELLEN[k] if k < len(STELLEN) else f"{k + 1}. Stelle von rechts"
         more = any(col_digits[x] for x in range(c))
+        focus = [(r, c) for r, _ in ds] + ([(r_carry, c)] if carry and r_carry is not None else [])
+        parts = " + ".join(str(x) for _, x in ds)
+        if carry:
+            parts = (parts + " + " if parts else "") + f"{carry} (Übertrag)"
+        new_carry, w_ = divmod(s, 10)
         if len(ds) == 1 and not carry:
-            add_steps.append(f"   {name}: Hier steht nur die {ds[0]}. Schreibe {ds[0]}.")
+            W.step(f"   {name}: Hier steht nur die {ds[0][1]}. Schreibe {ds[0][1]}.", focus)
+            W.put(r_res, c, str(s))
+            new_carry = 0
         elif new_carry and more:
-            add_steps.append(f"   {name}: {parts} = {s}. Schreibe {w}, Übertrag {new_carry}.")
-            carries[c - 1] = str(new_carry)
+            W.step(f"   {name}: {parts} = {s}. Schreibe {w_}, die {new_carry} kommt als Übertrag in die nächste Spalte.", focus)
+            W.put(r_res, c, str(w_))
+            W.put(r_carry, c - 1, str(new_carry))
         else:
-            add_steps.append(f"   {name}: {parts} = {s}. Schreibe {s if not more else w}.")
-            if new_carry and not more:
-                new_carry = 0
+            W.step(f"   {name}: {parts} = {s}. Schreibe {s}.", focus)
+            W.put(r_res, c, str(s))
+            new_carry = 0
         carry = new_carry
-    if carries:
-        _row(g, [(c, v) for c, v in carries.items()], kind="carry", note="Übertrag", line=True)
-    else:
-        g["rows"][-1]["line"] = True
-    st.add("Jetzt addierst du die Zeilen Spalte für Spalte von rechts nach links. Überträge schreibst du klein darunter:")
-    for x in add_steps:
-        st.add(x)
-    _row(g, [(cols - 1, _num(a * b))], kind="result", note="Summe")
-    st.add(f"Ergebnis: {a * b}")
-    return g, st.items
+    W.step(f"Ergebnis: {a} · {b} = {a * b}", focus=_cells(r_res, cols - 1, len(str(a * b))))
+    W.note(r_res, "Summe")
+    return W.done(reveal)
 
+
+# ------------------------------------------------------------------ Teilen
 
 def written_div(n: int, d: int) -> tuple[dict, list[str]]:
-    """Schriftliche Division wie im Heft (geht auf oder mit Rest)."""
+    """Schriftliche Division wie im Heft (geht auf oder mit Rest).
+
+    Jede Runde hat vier Schritte: Teilen, Malnehmen, Abziehen, Herunterholen.
+    """
     sn, sd = str(n), str(d)
     q, r_final = divmod(n, d)
     sq = str(q)
     off = 1  # Spalte 0 für das Minuszeichen
-    top = sn + ":" + sd + "=" + sq
-    cols = off + len(top)
-    g = _grid(cols)
-    g["qcols"] = list(range(cols - len(sq), cols))  # Ergebnisziffern, die nach und nach erscheinen
-    st = _Steps(g)
-    st.q = 0
-    _row(g, [(off + len(top) - 1, top)])
-    st.add(f"Schreibe {n} : {d} = und rechne von links nach rechts.")
+    top = sn + ":" + sd + "="
+    cols = off + len(top) + len(sq)
+    W = _Builder(cols)
+    r_top = W.row()
+    qcols = list(range(cols - len(sq), cols))
+    dcells = [(r_top, off + len(sn) + 1 + i) for i in range(len(sd))]
+    W.step(f"Schreibe die Aufgabe hin: {n} : {d} =. Beim Teilen rechnest du von links nach rechts.")
+    W.put(r_top, off + len(top) - 1, top)
     # Startzahl: so viele Ziffern, bis der Teiler hineinpasst
     j = 0
     cur = int(sn[0])
@@ -150,36 +210,87 @@ def written_div(n: int, d: int) -> tuple[dict, list[str]]:
         j += 1
         cur = cur * 10 + int(sn[j])
     if cur < d:
-        st.q = len(sq)
-        st.add(f"{d} passt nicht in {n}. Ergebnis 0 Rest {n}.")
-        return g, st.items
-    st.add(f"{d} passt nicht in {sn[:j]}. Nimm deshalb die ersten {j + 1} Ziffern: {cur}."
-           if j > 0 else f"Beginne mit der ersten Ziffer: {cur}.")
+        W.step(f"{d} passt nicht in {n}. Ergebnis 0 Rest {n}.")
+        W.put(r_top, cols - 1, "0")
+        return W.done(W.k)
+    first = [(r_top, off + i) for i in range(j + 1)]
+    if j > 0:
+        W.step(f"{d} passt nicht in {sn[:j]}, weil {sn[:j]} kleiner als {d} ist. "
+               f"Nimm deshalb die ersten {j + 1} Ziffern zusammen: {cur}.", focus=first + dcells)
+    else:
+        W.step(f"Beginne mit der ersten Ziffer: {cur}. Passt {d} hinein? Ja, denn {cur} ist nicht kleiner als {d}.",
+               focus=first + dcells)
+    cur_cells = first
+    qi = 0
+    reveal = None
     while True:
         qd = cur // d
         sub = qd * d
         rem = cur - sub
         end = off + j
-        start = end - len(str(sub)) + 1
-        _row(g, [(end, str(sub)), (start - 1, "−")], note=f"{qd} · {d} = {sub}", line=[start - 1, end])
-        st.q += 1
-        too_much = f", {qd + 1} · {d} = {(qd + 1) * d} wäre zu viel" if (qd + 1) * d > cur else ""
-        st.add(f"Wie oft passt {d} in {cur}? {qd}-mal, denn {qd} · {d} = {sub}{too_much}. "
-               f"Schreibe {qd} ins Ergebnis und {sub} darunter.")
-        if j == len(sn) - 1:
-            _row(g, [(end, str(rem))], kind="result", note="Rest")
-            st.add(f"Ziehe ab: {cur} − {sub} = {rem}. Es gibt keine Ziffer mehr zum Herunterholen.")
-            st.add(f"Ergebnis: {q}" + (f" Rest {r_final}" if r_final else ", Rest 0, die Aufgabe geht auf."))
+        last_round = j == len(sn) - 1
+        # 1. Teilen
+        tries = []
+        if qd > 0:
+            tries.append(f"{qd} · {d} = {sub}")
+        tries.append(f"{qd + 1} · {d} = {(qd + 1) * d} wäre zu viel")
+        if last_round:
+            reveal = W.k + 1
+        W.step(f"Teilen: Wie oft passt {d} in {cur}? {qd}-mal ({', '.join(tries)}). "
+               f"Schreibe {qd} oben ins Ergebnis.", focus=cur_cells + dcells)
+        W.put(r_top, qcols[qi], str(qd))
+        q_cell = (r_top, qcols[qi])
+        qi += 1
+        # 2. Malnehmen
+        r_sub = W.row()
+        W.step(f"   Malnehmen: {qd} · {d} = {sub}. Schreibe {sub} unter die {cur}, rechtsbündig.",
+               focus=[q_cell] + dcells)
+        sub_cells = W.put(r_sub, end, str(sub))
+        W.put(r_sub, end - len(str(sub)), "−")
+        W.note(r_sub, f"{qd} · {d} = {sub}")
+        # 3. Abziehen
+        r_rem = W.row(kind="result" if last_round else None)
+        W.step(f"   Abziehen: Ziehe einen Strich. {cur} − {sub} = {rem}. Schreibe {rem} darunter."
+               + (f" Der Rest {rem} ist kleiner als {d}, das passt." if rem else ""),
+               focus=cur_cells + sub_cells)
+        W.line(r_sub, [end - len(str(cur)), end])
+        rem_cells = W.put(r_rem, end, str(rem))
+        if last_round:
+            W.note(r_rem, "Rest")
+            W.step(f"   Es gibt keine Ziffer mehr zum Herunterholen. Der Rest ist {rem}.", focus=rem_cells)
+            W.step(f"Ergebnis: {n} : {d} = {q}" + (f" Rest {r_final}" if r_final else ". Rest 0, die Aufgabe geht auf."),
+                   focus=[(r_top, c) for c in qcols])
             break
+        # 4. Herunterholen
         j += 1
         nxt = int(sn[j])
         new = rem * 10 + nxt
-        _row(g, [(off + j, str(new) if rem else str(nxt))], note=f"Rest {rem}, {nxt} herunterholen")
-        st.add(f"Ziehe ab: {cur} − {sub} = {rem}. Hole die nächste Ziffer {nxt} herunter: {new}.")
+        also = f" Das ist {new}." if rem else f" Vorne steht eine 0, also hast du jetzt {new}."
+        W.step(f"   Herunterholen: Hole die nächste Ziffer {nxt} herunter und schreibe sie neben die {rem}.{also}",
+               focus=[(r_top, off + j)])
+        W.put(r_rem, off + j, str(nxt))
+        W.note(r_rem, f"{nxt} heruntergeholt")
         cur = new
-    return g, st.items
+        cur_cells = rem_cells + [(r_rem, off + j)]
+        if not rem:
+            cur_cells = [(r_rem, off + j)]
+    return W.done(reveal)
 
 
 def grid_text(grid: dict) -> list[str]:
     """Textform des Rasters (für Tests und zur Kontrolle)."""
     return ["".join(c or " " for c in r["cells"]).rstrip() for r in grid["rows"]]
+
+
+def grid_upto(grid: dict, k: int) -> dict:
+    """Raster so, wie es nach Schritt ``k`` aussieht (spätere Ziffern, Striche und Notizen leer)."""
+    rows = []
+    for r in grid["rows"]:
+        r = dict(r)
+        r["cells"] = [c if a is not None and a <= k else "" for c, a in zip(r["cells"], r["at"])]
+        if r.get("note_at", 0) > k:
+            r.pop("note", None)
+        if r.get("line_at", 0) > k:
+            r.pop("line", None)
+        rows.append(r)
+    return {**grid, "rows": rows, "focus": grid["focus"][:k + 1]}

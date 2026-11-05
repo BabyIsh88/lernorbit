@@ -5,6 +5,7 @@ from __future__ import annotations
 from math import gcd
 
 from .build import compare_task, dec_expr, number_task
+from .fracsteps import Way, teile
 from .numbers import F, fm, fmt_decimal, frac_markup, genitive, mixed_markup, num, person
 from .registry import generator
 
@@ -95,16 +96,19 @@ def kuerzen(rng, level):
         k = rng.choice([12, 14, 15, 16, 18, 21, 24, 25, 28])
     N, D = n * k, d * k
     g = gcd(N, D)
-    return number_task(
+    way = Way()
+    way.add("Beim Kürzen teilst du Zähler und Nenner durch dieselbe Zahl. Der Wert des Bruchs bleibt gleich.")
+    rn, rd = way.reduce(N, D)
+    # Ab dem ersten Schritt, in dem durch etwas geteilt wird, steht (ein Teil) des Ergebnisses da
+    way.reveal = next(i for i, x in enumerate(way.steps) if " : " in x and "Teiler" not in x)
+    way.add(f"Ergebnis: {fx(rn, rd)}. Probe: {rn} und {rd} haben außer 1 keinen gemeinsamen Teiler mehr.")
+    return way.apply(number_task(
         f"Kürze {fx(N, D)} vollständig.",
         F(N, D),
         ["Suche eine Zahl, durch die Zähler und Nenner beide teilbar sind.",
          f"Der größte gemeinsame Teiler von {N} und {D} ist {g}."],
-        [f"Gemeinsamer Teiler von {N} und {D}: {g}",
-         f"{N} : {g} = {N // g} und {D} : {g} = {D // g}",
-         f"{fx(N, D)} = {fx(N // g, D // g)}"],
-        f"fku:{N}/{D}", form="reduced", expr=f"F({N},{D})",
-        misconceptions=[], visual={"kind": "bars", "bars": [{"n": N, "d": D}]} if D <= 24 else None)
+        [], f"fku:{N}/{D}", form="reduced", expr=f"F({N},{D})",
+        misconceptions=[], visual={"kind": "bars", "bars": [{"n": N, "d": D}]} if D <= 24 else None))
 
 
 @generator("frac.erweitern", T, "Erweitern", "Brüche erweitern", "Auf einen vorgegebenen Nenner erweitern")
@@ -124,9 +128,13 @@ def erweitern(rng, level):
         F(n, d),
         [f"Mit welcher Zahl musst du {d} malnehmen, um {D} zu erhalten?",
          f"Nimm den Zähler mit derselben Zahl ({k}) mal."],
-        [f"{D} : {d} = {k}, also erweitern mit {k}",
-         f"Zähler: {n} · {k} = {n * k}", f"{fx(n, d)} = {fx(n * k, D)}"],
-        f"fer:{n}/{d}->{D}", form=f"den:{D}", expr=f"F({n},{d})",
+        [f"Der Nenner soll von {d} auf {D} wachsen. Frage: {d} · ? = {D}",
+         f"   Rechne {D} : {d} = {k}. Du erweiterst also mit {k}.",
+         "Beim Erweitern nimmst du Zähler und Nenner mit derselben Zahl mal:",
+         f"   Nenner: {d} · {k} = {D}",
+         f"   Zähler: {n} · {k} = {n * k}",
+         f"Ergebnis: {fx(n, d)} = {fx(n * k, D)}. Die Teile sind kleiner, dafür sind es mehr. Der Wert bleibt gleich."],
+        f"fer:{n}/{d}->{D}", form=f"den:{D}", expr=f"F({n},{d})", reveal=4,
         visual={"kind": "bars", "bars": [{"n": n, "d": d}, {"n": 0, "d": D, "label": f"?/{D}"}]} if D <= 30 else None)
 
 
@@ -170,9 +178,23 @@ def vergleichen(rng, level):
     m = lcm(left[1], right[1])
     ln, rn = left[0] * (m // left[1]), right[0] * (m // right[1])
     sym = "<" if L < R else ">" if L > R else "="
-    steps = [f"Gemeinsamer Nenner: {m}",
-             f"{fx(*left)} = {fx(ln, m)} und {fx(*right)} = {fx(rn, m)}",
-             f"Vergleiche die Zähler {ln} und {rn}: {fx(*left)} {sym} {fx(*right)}"]
+    way = Way()
+    word = {"<": "kleiner als", ">": "größer als", "=": "gleich groß wie"}[sym]
+    if left[1] == right[1]:
+        way.add(f"Beide Brüche haben den Nenner {m}. Die Teile sind also gleich groß.",
+                f"   Vergleiche nur die Zähler: {left[0]} und {right[0]}.")
+    elif left[0] == right[0]:
+        way.add(f"Beide Brüche haben den Zähler {left[0]}. Du hast also gleich viele Teile.",
+                f"   Je größer der Nenner, desto kleiner die Teile. {fx(1, left[1])} ist "
+                f"{'größer' if left[1] < right[1] else 'kleiner'} als {fx(1, right[1])}.")
+    else:
+        way.common_denominator(left[1], right[1])
+        way.add("Erweitere beide Brüche auf diesen Nenner:")
+        way.expand(*left, m)
+        way.expand(*right, m)
+        way.add(f"Jetzt haben beide den Nenner {m}. Vergleiche die Zähler: {ln} und {rn}.")
+    way.add(f"Also ist {fx(*left)} {word} {fx(*right)}: {fx(*left)} {sym} {fx(*right)}")
+    steps = way.steps
     t = compare_task(f"Setze <, > oder = ein: {fx(*left)} ☐ {fx(*right)}", L, R, hints, steps,
                      f"fvg:{left}?{right}")
     if L <= 1 and R <= 1 and max(left[1], right[1]) <= 24:
@@ -218,19 +240,29 @@ def _addsub(rng, level, op):
     m = lcm(x[1], y[1])
     xn, yn = x[0] * (m // x[1]), y[0] * (m // y[1])
     rn = xn + yn if op == "add" else xn - yn
-    show = (lambda f: mixed_markup(f)) if mixed else (lambda f: fm(f))
     left = mixed_markup(X) if mixed else fx(*x)
     right = mixed_markup(Y) if mixed else fx(*y)
-    steps = []
+    way = Way()
     if mixed:
-        steps.append(f"Gemischte Zahlen in Brüche umwandeln: {left} = {fx(*x)} und {right} = {fx(*y)}")
+        way.add("Wandle die gemischten Zahlen in Brüche um.")
+        for f_, (nn, dd) in ((X, x), (Y, y)):
+            w_ = nn // dd
+            if w_:
+                way.mixed_to_improper(w_, nn - w_ * dd, dd, title=False)
+        way.add(f"Die Aufgabe heißt jetzt: {fx(*x)} {sign} {fx(*y)}")
     if x[1] == y[1]:
-        steps.append(f"Gleicher Nenner {m}: Zähler {'addieren' if op == 'add' else 'subtrahieren'}, Nenner bleibt.")
+        way.add(f"Beide Brüche haben schon den gleichen Nenner {m}. Du kannst direkt rechnen.")
     else:
-        steps.append(f"Gemeinsamer Nenner: {m}. {fx(*x)} = {fx(xn, m)} und {fx(*y)} = {fx(yn, m)}")
-    steps.append(f"{fx(xn, m)} {sign} {fx(yn, m)} = {fx(rn, m)}")
-    if gcd(abs(rn), m) > 1 or (mixed and abs(rn) >= m):
-        steps.append(f"Kürzen bzw. umwandeln: {fx(rn, m)} = {show(res)}")
+        way.common_denominator(x[1], y[1])
+        way.add("Erweitere beide Brüche auf den Nenner " + str(m) + ":")
+        way.expand(*x, m)
+        way.expand(*y, m)
+        way.add(f"Die Aufgabe heißt jetzt: {fx(xn, m)} {sign} {fx(yn, m)}")
+    way.result_here()
+    way.add(f"{'Addiere' if op == 'add' else 'Subtrahiere'} die Zähler, der Nenner {m} bleibt gleich:",
+            f"   {xn} {sign} {yn} = {rn}, also {fx(xn, m)} {sign} {fx(yn, m)} = {fx(rn, m)}")
+    way.finish(rn, m, mixed=mixed)
+    steps = way.steps
     hints = (["Bei gleichem Nenner rechnest du nur mit den Zählern. Der Nenner bleibt gleich."] if x[1] == y[1] else
              ["Du brauchst zuerst einen gemeinsamen Nenner.", f"Ein gemeinsamer Nenner ist {m}."])
     if mixed:
@@ -247,7 +279,7 @@ def _addsub(rng, level, op):
     if mixed:
         prompt += " (als Bruch oder gemischte Zahl)"
     return number_task(prompt, res, hints, steps, f"f{op}:{x}{sign}{y}",
-                       expr=f"{fe(X)}{'+' if op == 'add' else '-'}{fe(Y)}", misconceptions=misc)
+                       expr=f"{fe(X)}{'+' if op == 'add' else '-'}{fe(Y)}", misconceptions=misc, reveal=way.reveal)
 
 
 @generator("frac.addieren", T, "Addieren", "Brüche addieren", "Gleichnamige und ungleichnamige Brüche addieren")
@@ -271,12 +303,16 @@ def multiplizieren(rng, level):
         k = rng.randint(2, 9)
         X = F(*x)
         res = X * k
-        return number_task(
+        way = Way()
+        way.add(f"Bruch mal Zahl: Du nimmst {k}-mal {fx(*x)}. Das sind {k}-mal so viele {teile(x[1])}.",
+                f"   Deshalb nimmst du nur den Zähler mal {k}. Der Nenner {x[1]} bleibt gleich.")
+        way.result_here()
+        way.add(f"   Zähler: {x[0]} · {k} = {x[0] * k}, also {fx(*x)} · {k} = {fx(x[0] * k, x[1])}")
+        way.finish(x[0] * k, x[1])
+        return way.apply(number_task(
             f"Berechne {fx(*x)} · {k}", res,
             ["Bei Bruch mal Zahl nimmst du nur den Zähler mal.", f"Rechne {x[0]} · {k} im Zähler."],
-            [f"{fx(*x)} · {k} = {fx(x[0] * k, x[1])}"] +
-            ([f"Kürzen bzw. umwandeln: {fx(x[0] * k, x[1])} = {fm(res)}"] if F(x[0] * k, x[1]) != F(x[0] * k, x[1]) or gcd(x[0] * k, x[1]) > 1 else []),
-            f"fmu1:{x}*{k}", expr=f"{fe(X)}*{k}")
+            [], f"fmu1:{x}*{k}", expr=f"{fe(X)}*{k}"))
     if level == 2:
         x, y = _proper(rng, 2, 10), _proper(rng, 2, 10)
         left, right = fx(*x), fx(*y)
@@ -290,17 +326,25 @@ def multiplizieren(rng, level):
         left, right = mixed_markup(X), fx(*y)
     res = X * Y
     pn, pd = x[0] * y[0], x[1] * y[1]
-    steps = []
+    way = Way()
     if level == 3:
-        steps.append(f"Gemischte Zahl als Bruch: {left} = {fx(*x)}")
-    steps += [f"Zähler mal Zähler: {x[0]} · {y[0]} = {pn}", f"Nenner mal Nenner: {x[1]} · {y[1]} = {pd}",
-              f"Ergebnis: {fx(pn, pd)}" + (f" = {fm(res)}" if gcd(pn, pd) > 1 else "")]
+        w_ = x[0] // x[1]
+        way.add(f"Wandle {left} in einen Bruch um. Mit gemischten Zahlen kann man nicht direkt malnehmen.")
+        way.mixed_to_improper(w_, x[0] - w_ * x[1], x[1], title=False)
+        way.add(f"Die Aufgabe heißt jetzt: {fx(*x)} · {right}")
+    way.add("Brüche malnehmen: Zähler mal Zähler und Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.")
+    way.result_here()
+    way.add(f"   Zähler: {x[0]} · {y[0]} = {pn}",
+            f"   Nenner: {x[1]} · {y[1]} = {pd}",
+            f"   Also {fx(*x)} · {right} = {fx(pn, pd)}")
+    way.finish(pn, pd, mixed=level == 3)
+    steps = way.steps
     hints = ["Rechne Zähler mal Zähler und Nenner mal Nenner.",
              "Du kannst vor dem Ausrechnen über Kreuz kürzen, das macht die Zahlen kleiner."]
     if level == 3:
         hints = ["Wandle die gemischte Zahl zuerst in einen Bruch um."] + hints[:1]
     return number_task(f"Berechne {left} · {right}", res, hints, steps, f"fmu:{x}*{y}",
-                       expr=f"{fe(X)}*{fe(Y)}")
+                       expr=f"{fe(X)}*{fe(Y)}", reveal=way.reveal)
 
 
 @generator("frac.dividieren", T, "Dividieren", "Brüche dividieren", "Durch eine Zahl und durch einen Bruch teilen")
@@ -310,13 +354,19 @@ def dividieren(rng, level):
         k = rng.randint(2, 6)
         X = F(*x)
         res = X / k
-        return number_task(
+        way = Way()
+        way.add(f"Bruch durch Zahl: Du teilst jedes Stück noch einmal in {k} gleiche Teile. "
+                f"Die Teile werden {k}-mal kleiner.",
+                f"   Deshalb nimmst du den Nenner mal {k}. Der Zähler {x[0]} bleibt gleich.",
+                f"   Das ist dasselbe wie: mal den Kehrwert {fx(1, k)}.")
+        way.result_here()
+        way.add(f"   Nenner: {x[1]} · {k} = {x[1] * k}, also {fx(*x)} : {k} = {fx(x[0], x[1] * k)}")
+        way.finish(x[0], x[1] * k)
+        return way.apply(number_task(
             f"Berechne {fx(*x)} : {k}", res,
             ["Teilen durch eine Zahl heißt: Nenner mit der Zahl malnehmen.",
              f"Rechne {x[1]} · {k} im Nenner (oder teile den Zähler, wenn es aufgeht)."],
-            [f"{fx(*x)} : {k} = {fx(x[0], x[1] * k)}"] +
-            ([f"Kürzen: {fx(x[0], x[1] * k)} = {fm(res)}"] if gcd(x[0], x[1] * k) > 1 else []),
-            f"fdi1:{x}:{k}", expr=f"{fe(X)}/{k}")
+            [], f"fdi1:{x}:{k}", expr=f"{fe(X)}/{k}"))
     if level == 2:
         x, y = _proper(rng, 2, 10), _proper(rng, 2, 10)
         X, Y = F(*x), F(*y)
@@ -329,19 +379,29 @@ def dividieren(rng, level):
         X, Y = F(*x), F(*y)
         left = mixed_markup(X)
     res = X / Y
-    steps = []
+    way = Way()
     if level == 3:
-        steps.append(f"Gemischte Zahl als Bruch: {left} = {fx(*x)}")
+        w_ = x[0] // x[1]
+        way.add(f"Wandle {left} in einen Bruch um.")
+        way.mixed_to_improper(w_, x[0] - w_ * x[1], x[1], title=False)
+        way.add(f"Die Aufgabe heißt jetzt: {fx(*x)} : {fx(*y)}")
     pn, pd = x[0] * y[1], x[1] * y[0]
-    steps += [f"Mit dem Kehrwert malnehmen: {fx(*x)} · {fx(y[1], y[0])}",
-              f"Zähler: {x[0]} · {y[1]} = {pn}, Nenner: {x[1]} · {y[0]} = {pd}",
-              f"Ergebnis: {fx(pn, pd)}" + (f" = {fm(res)}" if gcd(pn, pd) > 1 else "")]
+    way.add("Durch einen Bruch teilst du, indem du mit seinem Kehrwert malnimmst.",
+            f"   Kehrwert von {fx(*y)}: Zähler und Nenner tauschen die Plätze. Das ergibt {fx(y[1], y[0])}.",
+            f"   Aus dem Geteiltzeichen wird ein Malzeichen: {fx(*x)} : {fx(*y)} = {fx(*x)} · {fx(y[1], y[0])}",
+            "Jetzt malnehmen: Zähler mal Zähler und Nenner mal Nenner.")
+    way.result_here()
+    way.add(f"   Zähler: {x[0]} · {y[1]} = {pn}",
+            f"   Nenner: {x[1]} · {y[0]} = {pd}",
+            f"   Also {fx(*x)} · {fx(y[1], y[0])} = {fx(pn, pd)}")
+    way.finish(pn, pd, mixed=level == 3)
+    steps = way.steps
     hints = ["Durch einen Bruch teilt man, indem man mit dem Kehrwert malnimmt.",
              f"Der Kehrwert von {fx(*y)} ist {fx(y[1], y[0])}."]
     if level == 3:
         hints = ["Wandle die gemischte Zahl zuerst in einen Bruch um."] + hints
     return number_task(f"Berechne {left} : {fx(*y)}", res, hints[:2], steps, f"fdi:{x}:{y}",
-                       expr=f"{fe(X)}/{fe(Y)}",
+                       expr=f"{fe(X)}/{fe(Y)}", reveal=way.reveal,
                        misconceptions=[{"value": X * Y, "code": "multiplied",
                                         "hint": "Du hast malgenommen. Beim Teilen nimmst du mit dem Kehrwert mal."}])
 
@@ -356,17 +416,26 @@ def gemischt(rng, level):
     X = F(w * d + n, d)
     if level == 1 or (level == 3 and rng.random() < 0.5):
         N = w * d + n
-        return number_task(
+        way = Way()
+        way.add(f"{fx(N, d)} heißt: {N} {teile(d)}. {fx(d, d)} sind ein Ganzes. "
+                f"Du suchst, wie viele Ganze darin stecken und was übrig bleibt.")
+        way.result_here()
+        way.improper_to_mixed(N, d, title=False)
+        way.add(f"Probe: {w} · {d} + {n} = {N}. Stimmt!")
+        return way.apply(number_task(
             f"Schreibe {fx(N, d)} als gemischte Zahl.", X,
             [f"Wie oft passt {d} in {N}? Das ist der ganze Teil.", "Der Rest kommt in den Zähler, der Nenner bleibt."],
-            [f"{N} : {d} = {w} Rest {n}", f"{fx(N, d)} = {mixed_markup(X)}"],
-            f"fgm1:{N}/{d}", form="mixed", expr=f"F({N},{d})")
-    return number_task(
+            [], f"fgm1:{N}/{d}", form="mixed", expr=f"F({N},{d})"))
+    way = Way()
+    way.add(f"{mixed_markup(X)} heißt: {w} Ganze und noch {fx(n, d)}. Zähle, wie viele {teile(d)} das insgesamt sind.")
+    way.result_here()
+    way.mixed_to_improper(w, n, d, title=False)
+    way.add(f"Kurz gerechnet: Ganze mal Nenner plus Zähler: {w} · {d} + {n} = {w * d + n}. Der Nenner {d} bleibt.")
+    return way.apply(number_task(
         f"Schreibe {mixed_markup(X)} als Bruch.", X,
         ["Ein Ganzes hat so viele Teile, wie der Nenner angibt.",
          f"{w} Ganze sind {w} · {d} = {w * d} Teile. Zähle die {n} Teile dazu."],
-        [f"{w} Ganze = {fx(w * d, d)}", f"{fx(w * d, d)} + {fx(n, d)} = {fx(w * d + n, d)}"],
-        f"fgm2:{w} {n}/{d}", form="improper", expr=f"F({w * d + n},{d})")
+        [], f"fgm2:{w} {n}/{d}", form="improper", expr=f"F({w * d + n},{d})"))
 
 
 # ------------------------------------------------------------------ Dezimalzahlen
@@ -437,7 +506,10 @@ def _s_geld(rng, level):
         f"{who} hat {money} € Taschengeld. {pr.capitalize()} gibt {fx(n, d)} davon für ein Buch aus. "
         f"Wie viel Euro hat {pr} noch?",
         rest, [f"Berechne zuerst, wie viel {fx(n, d)} von {money} € sind.", "Ziehe das dann vom Taschengeld ab."],
-        [f"{fx(n, d)} von {money} € = {num(spent)} €", f"{money} € − {num(spent)} € = {num(rest)} €"],
+        [f"Wie viel sind {fx(n, d)} von {money} €?",
+         f"   {fx(1, d)} von {money} €: {money} : {d} = {num(F(money, d))} €",
+         f"   {fx(n, d)} von {money} €: {num(F(money, d))} · {n} = {num(spent)} €",
+         f"Dann: Ziehe das vom Taschengeld ab: {money} € − {num(spent)} € = {num(rest)} €"],
         f"fsa:geld:{n}/{d}*{money}", unit="€", expr=f"{money}-F({n},{d})*{money}")
 
 
@@ -453,9 +525,22 @@ def _s_kuchen(rng, level):
     return number_task(
         f"Von einem Kuchen isst Oma {fx(*a)} und {who} {fx(*b)}. Welcher Bruchteil des Kuchens ist noch übrig?",
         rest, ["Rechne zuerst aus, wie viel zusammen gegessen wurde.", "Der ganze Kuchen ist 1. Ziehe das Gegessene davon ab."],
-        [f"Zusammen: {fx(*a)} + {fx(*b)} = {fx(a[0] * (m // a[1]) + b[0] * (m // b[1]), m)}",
-         f"Übrig: 1 − {fm(A + B)} = {fm(rest)}"],
+        _kuchen_steps(a, b, m),
         f"fsa:ku:{a}+{b}", expr=f"1-{fe(A)}-{fe(B)}")
+
+
+def _kuchen_steps(a, b, m):
+    way = Way()
+    way.add("Wie viel wurde zusammen gegessen?")
+    way.common_denominator(a[1], b[1])
+    way.expand(*a, m)
+    way.expand(*b, m)
+    an, bn = a[0] * (m // a[1]), b[0] * (m // b[1])
+    way.add(f"   Zusammen: {fx(an, m)} + {fx(bn, m)} = {fx(an + bn, m)}",
+            f"Dann: Der ganze Kuchen ist 1 = {fx(m, m)}.",
+            f"   Übrig: {fx(m, m)} − {fx(an + bn, m)} = {fx(m - an - bn, m)}")
+    way.finish(m - an - bn, m)
+    return way.steps
 
 
 def _s_strecke(rng, level):

@@ -19,6 +19,22 @@ Ab Klasse 8 gibt es zusätzlich (in `mathcore/build.py`):
 - `set_task`: mehrere Zahlen, getrennt durch `;`. Mit `ordered=True` zählt die Reihenfolge (z. B. Scheitelpunkt x; y).
 - `rounded_task`: gerundetes Ergebnis (π, Wurzeln, sin/cos/tan). Richtig ist jede Antwort mit höchstens so vielen Nachkommastellen, die höchstens eine halbe Einheit der letzten Stelle vom exakten Wert abweicht.
 
+## Rechenweg
+Jeder Schritt ist ein Text in `steps`. Beginnt er mit drei Leerzeichen, ist er ein Teilschritt und wird eingerückt.
+Das Kind klickt sich Schritt für Schritt durch. `reveal` (Index des ersten Schritts, der das Ergebnis verrät) sorgt dafür,
+dass der Weg vor dem letzten Versuch genau davor endet. Ohne `reveal` wird nur der letzte Schritt zurückgehalten.
+
+- Brüche: `mathcore/fracsteps.py` mit `Way()` und den Bausteinen `mixed_to_improper`, `improper_to_mixed`,
+  `common_denominator`, `expand`, `reduce` (Teilerlisten, große Zahlen schrittweise) und `finish`. `way.result_here()`
+  vor dem verratenden Schritt aufrufen, am Ende `way.apply(task)`.
+- Schriftlich: `mathcore/written.py` (`written_mult`, `written_div`) liefert Raster und Schritte. Im Raster steht pro
+  Kästchen, in welchem Schritt die Ziffer geschrieben wird (`at`), pro Schritt die Kästchen, mit denen gerechnet wird
+  (`focus`), und `reveal`. Das Frontend (`writtenGrid` in `frontend/core.js`) baut daraus das wachsende Raster.
+
+## Textmarker
+`frontend/marker.js`. Erscheint bei Unterthemen mit „sach“ im Namen und bei Aufgabentexten ab 12 Wörtern.
+Rechen-Markup wie `{{f:3/4}}` bleibt beim Markieren ein Wort. Gespeichert wird im Browser (`localStorage`) pro Aufgabe.
+
 ## Bildhilfe zu einer Aufgabe
 `number_task(..., visual={...})` oder danach `task.visual = {...}`. Das Bild erscheint erst mit dem Hinweis.
 - `{"kind": "bars", "bars": [{"n": 2, "d": 5, "label": "2/5"}]}`: Bruchstreifen (bis 3 Streifen)
