@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.7.0
+## 0.6.4
 - Vollständiger Rechenweg beim schriftlichen Malnehmen: Jede Ziffer jeder Teilzeile ist ein eigener Schritt mit
   Merkzahl („2 · 4 = 8, dazu die gemerkte 1 = 9“), danach wird Spalte für Spalte mit Übertrag addiert.
 - Vollständiger Rechenweg beim schriftlichen Teilen: jede Runde mit den vier Schritten Teilen, Malnehmen, Abziehen,
@@ -12,6 +12,7 @@
   (große Zahlen Schritt für Schritt), Kehrwert beim Teilen, Ergebnis auch als gemischte Zahl.
 - Vor dem letzten Versuch endet der Rechenweg genau vor dem Schritt, der das Ergebnis verrät (neues Feld `reveal`).
   Aufgaben aus älteren Versionen werden wie bisher angezeigt.
+- Die Versionsnummer steht klein ganz unten auf jeder Seite (Kind und Eltern).
 - Textmarker bei Sachaufgaben und längeren Texten: Wörter antippen oder darüberwischen, in Gelb, Grün oder Blau,
   mit Radierer. Die Markierungen bleiben auf dem Gerät gespeichert, auch nach dem Neuladen.
 

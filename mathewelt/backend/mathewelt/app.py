@@ -22,7 +22,7 @@ from .clock import Clock, iso_week, week_monday
 from .db import Database, validate_backup_file
 from .ha import HAClient
 from .mathcore import REGISTRY, run_selftests
-from .service import MathError, Mathewelt
+from .service import APP_VERSION, MathError, Mathewelt
 
 log = logging.getLogger("mathewelt")
 
@@ -161,7 +161,7 @@ def me(request: Request):
     m = mw()
     m.remember_user(u.id, u.label, u.role)
     return {"role": u.role, "name": m.name_for(u.id, u.label), "child_name": m.child_name, "dev": state.roles.dev,
-            "reward": m.settings["reward_name"]}
+            "reward": m.settings["reward_name"], "version": APP_VERSION}
 
 
 @app.get("/api/health")
