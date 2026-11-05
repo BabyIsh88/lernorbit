@@ -89,6 +89,7 @@ async function route() {
       h("button", { class: "btn", onclick: () => route() }, "Nochmal versuchen")));
   }
   if (my !== renderId) return; // inzwischen wurde weiter navigiert
+  if (me.version) root.append(h("p", { class: "app-version" }, `Mathewelt ${me.version}`));
   app.replaceChildren(root);
   window.scrollTo(0, 0);
 }

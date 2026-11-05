@@ -81,7 +81,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.7.0"
+APP_VERSION = "0.6.4"
 
 
 class MathError(Exception):
@@ -118,7 +118,7 @@ def _without_result(steps: list[str], written: dict | None, reveal: int | None =
         keep = max(0, min(keep, reveal))
     if not written or not written.get("upto"):
         return steps[:keep], None if written and keep == 0 else written
-    # Älteres Raster (vor 0.7.0): Zeilen- statt Ziffernfortschritt
+    # Älteres Raster (vor 0.6.4): Zeilen- statt Ziffernfortschritt
     qn = len(written.get("qcols") or [])
     # Beim Teilen steht das Ergebnis oben Ziffer für Ziffer: bis vor die letzte Ergebnisziffer zurückgehen
     while qn and keep > 0 and (written["upto"][keep - 1][1] or 0) >= qn:

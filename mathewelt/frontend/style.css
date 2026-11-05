@@ -376,3 +376,6 @@ label.btn { position: relative; cursor: pointer; }
 .mk-btn.mk-g .mk-dot { background: var(--mark-green); }
 .mk-btn.mk-b .mk-dot { background: var(--mark-blue); }
 .mk-tip { margin: 0; }
+
+/* Versionsnummer ganz unten */
+.app-version { text-align: center; color: var(--muted); font-size: .75rem; margin: 24px 0 8px; }
