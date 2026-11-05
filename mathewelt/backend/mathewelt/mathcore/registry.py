@@ -40,6 +40,9 @@ class Task:
     #   {"kind": "numberline", "min": -10, "max": 10, "points": [{"x": -3, "label": "a"}]}
     #   {"kind": "coord", "min": -6, "max": 6, "points": [{"x": 2, "y": -3, "label": "P"}]}
     visual: dict | None = None
+    # Erster Schritt im Lösungsweg, der das Ergebnis verrät. Vor dem letzten Versuch zeigt die
+    # App den Rechenweg nur bis davor. None = nur der letzte Schritt wird zurückgehalten.
+    reveal: int | None = None
 
     def as_dict(self) -> dict:
         return asdict(self)

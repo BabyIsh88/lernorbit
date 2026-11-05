@@ -30,7 +30,8 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 
 ## So läuft ein Tag
 - Mo–Do 15 Aufgaben, Stern ab 12 richtigen. Freitag Lernzielkontrolle mit 20 Aufgaben, Stern ab 16.
-- Bis zu 3 Versuche je Aufgabe: Hinweis (auf Wunsch mit Bild), dann Rechenweg Schritt für Schritt, das Ergebnis erst am Ende.
+- Bis zu 3 Versuche je Aufgabe: Hinweis (auf Wunsch mit Bild), dann der vollständige Rechenweg Schritt für Schritt (schriftlich Ziffer für Ziffer, Brüche mit jedem Zwischenschritt), das Ergebnis erst am Ende.
+- Bei Sachaufgaben gibt es einen Textmarker (Gelb, Grün, Blau, Radierer). Die Markierungen bleiben auf dem Tablet gespeichert.
 - Was beim ersten Versuch falsch war, kommt nach 3 Tagen mit neuen Zahlen aus dem Fehlerheft wieder.
 - Abzeichen gibt es zusätzlich, sie ändern nichts an Sternen und Belohnungen.
 - Eine Serie, die vor Mitternacht begonnen wurde, kann bis 1 Uhr fertig gemacht werden.

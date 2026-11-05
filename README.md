@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.3-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.7.0-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -26,7 +26,8 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 
 - **Jeden Tag ein bisschen statt Stress vor der Arbeit.** 15 Aufgaben an Schultagen, freitags eine kleine Lernzielkontrolle, am Wochenende frei. Ferien und Feiertage erkennt die App über Home Assistant.
 - **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
-- **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der Rechenweg zum Durchklicken. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
+- **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der vollständige Rechenweg zum Durchklicken: schriftlich Ziffer für Ziffer wie im Heft, bei Brüchen jeder Zwischenschritt. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
+- **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben ein paar Tage später mit neuen Zahlen zurück.
 - **Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, die häufigsten Fehler, ein Wochenbericht und der Vergleich mit den echten Schulnoten.
@@ -57,6 +58,22 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
     <td><b>Elternbereich:</b> Heute, Sterne, Fehlerheft, Abzeichen, Wochentabelle und Themen mit Trend.</td>
     <td><b>Schulnoten:</b> Noten aus Klassenarbeiten eintragen und sehen, ob sie zum Lernstand in der App passen.</td>
   </tr>
+  <tr>
+    <td><img src="docs/bilder/rechenweg-schriftlich.png" alt="Schriftliches Malnehmen Ziffer für Ziffer im Kästchenraster"></td>
+    <td><img src="docs/bilder/rechenweg-brueche.png" alt="Rechenweg mit gemischter Zahl und Kehrwert"></td>
+  </tr>
+  <tr>
+    <td><b>Schriftlich rechnen:</b> Das Raster wächst Ziffer für Ziffer. Blau umrandet ist, womit gerade gerechnet wird, gelb die neue Ziffer.</td>
+    <td><b>Brüche:</b> Jeder Zwischenschritt einzeln, vom Umwandeln der gemischten Zahl bis zum Kürzen.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/bilder/textmarker.png" alt="Sachaufgabe mit Textmarker"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><b>Textmarker:</b> Zahlen und Angaben gelb, die Frage grün. Antippen oder darüberwischen.</td>
+    <td></td>
+  </tr>
 </table>
 
 <sub>Bilder aus der Vorschau mit Beispieldaten (iPad).</sub>
@@ -75,7 +92,8 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
 | Aufgaben | 91 Aufgabentypen in 23 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
-| Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken (Schritt für Schritt, schriftliches Rechnen im Kästchenraster wie im Heft). Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
+| Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
+| Textmarker | Bei Sachaufgaben und längeren Texten Wörter in Gelb, Grün oder Blau markieren (tippen oder wischen), mit Radierer. Bleibt auf dem Gerät gespeichert |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
 | Bildhilfen | Zum Hinweis Bruchkreise und -streifen, Punktefeld beim Einmaleins, Zahlenstrahl bei negativen Zahlen |
 | Fehlerheft | Was beim ersten Versuch falsch war, kommt 3 Tage später mit neuen Zahlen wieder (bis 3 pro Tag, einstellbar) |
@@ -116,7 +134,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 Nein. Sie läuft vollständig in deinem Home Assistant. Zum Installieren lädt Home Assistant den Code einmal von GitHub.
 
 **Kann das Kind schummeln?**
-Die Lösung erscheint erst, wenn eine Aufgabe fertig ist. Vor dem letzten Versuch zeigt der Rechenweg alles außer dem Ergebnis.
+Die Lösung erscheint erst, wenn eine Aufgabe fertig ist. Vor dem letzten Versuch endet der Rechenweg genau vor dem Schritt, der das Ergebnis verrät.
 Rollen prüft der Server, das Kinderkonto kommt nicht in den Elternbereich. Das Kind darf nur kein Administrator sein.
 
 **Was ist, wenn ein Thema in der Schule noch gar nicht dran war?**
