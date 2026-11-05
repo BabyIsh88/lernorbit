@@ -81,7 +81,7 @@ ERROR_LABELS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.6.3"
+APP_VERSION = "0.7.0"
 
 
 class MathError(Exception):
@@ -105,11 +105,20 @@ def _j(x) -> str:
     return json.dumps(x, ensure_ascii=False)
 
 
-def _without_result(steps: list[str], written: dict | None) -> tuple[list[str], dict | None]:
-    """Rechenweg bis vor das Ergebnis: letzter Schritt weg, Raster nur so weit wie der vorletzte Schritt."""
+def _without_result(steps: list[str], written: dict | None, reveal: int | None = None) -> tuple[list[str], dict | None]:
+    """Rechenweg bis vor das Ergebnis: alles ab dem Schritt, der das Ergebnis verrät, bleibt verborgen."""
+    if written and written.get("v") == 2:
+        from .mathcore.written import grid_upto
+        keep = max(0, min(len(steps), written.get("reveal", len(steps) - 1)))
+        if keep == 0:
+            return [], None
+        return steps[:keep], grid_upto(written, keep - 1)
     keep = max(0, len(steps) - 1)
+    if reveal is not None:
+        keep = max(0, min(keep, reveal))
     if not written or not written.get("upto"):
         return steps[:keep], None if written and keep == 0 else written
+    # Älteres Raster (vor 0.7.0): Zeilen- statt Ziffernfortschritt
     qn = len(written.get("qcols") or [])
     # Beim Teilen steht das Ergebnis oben Ziffer für Ziffer: bis vor die letzte Ergebnisziffer zurückgehen
     while qn and keep > 0 and (written["upto"][keep - 1][1] or 0) >= qn:
@@ -1153,7 +1162,7 @@ class Mathewelt:
         }
         if not done and not reveal and out["steps"]:
             # Noch ein Versuch offen: Rechenweg ohne den letzten Schritt (dort steht das Ergebnis)
-            out["steps"], out["written"] = _without_result(out["steps"], out["written"])
+            out["steps"], out["written"] = _without_result(out["steps"], out["written"], data.get("reveal"))
             out["result_hidden"] = True
         return out
 

@@ -69,27 +69,39 @@ export function math(text, cls = "") {
   return h("span", { class: cls, html: mathHTML(text) });
 }
 
-/** Schriftliche Rechnung als Kästchenraster wie im Rechenheft. */
-export function writtenGrid(w, rowsVisible = null, qVisible = null) {
+/** Schriftliche Rechnung als Kästchenraster wie im Rechenheft.
+ *  Neues Raster (v: 2): ``step`` ist der aktuelle Schritt. Es erscheinen nur Ziffern bis zu diesem
+ *  Schritt; neu geschriebene Ziffern und die Ziffern, mit denen gerade gerechnet wird, sind farbig.
+ *  Älteres Raster: ``rowsVisible``/``qVisible`` wie bisher (zeilenweise). */
+export function writtenGrid(w, rowsVisible = null, qVisible = null, step = null) {
   if (!w || !w.rows) return null;
   const tbl = document.createElement("table");
   tbl.className = "written";
+  const v2 = w.v === 2;
+  const k = step == null ? Infinity : step;
+  const focus = new Set(v2 && step != null ? (w.focus[step] || []).map(([r, c]) => `${r}:${c}`) : []);
   const hidden = new Set(qVisible == null ? [] : (w.qcols || []).slice(qVisible));
   w.rows.forEach((r, ri) => {
     const tr = document.createElement("tr");
     if (r.kind) tr.className = r.kind;
-    const show = rowsVisible == null || ri < rowsVisible;
+    const show = v2 || rowsVisible == null || ri < rowsVisible;
     if (!show) tr.classList.add("later");
+    const lineOn = !v2 || (r.line_at ?? 0) <= k;
     r.cells.forEach((c, i) => {
       const td = document.createElement("td");
-      td.textContent = !show || (ri === 0 && hidden.has(i)) ? "" : c === "-" ? "−" : c;
-      const ln = r.line === true || (Array.isArray(r.line) && i >= r.line[0] && i <= r.line[1]);
+      let vis = show && !(ri === 0 && hidden.has(i));
+      if (v2) vis = r.at[i] != null && r.at[i] <= k;
+      td.textContent = vis ? (c === "-" ? "−" : c) : "";
+      if (v2 && vis && step != null && r.at[i] === step) td.classList.add("new");
+      if (focus.has(`${ri}:${i}`)) td.classList.add("focus");
+      const ln = lineOn && (r.line === true || (Array.isArray(r.line) && i >= r.line[0] && i <= r.line[1]));
       if (ln) td.classList.add("ul");
       tr.append(td);
     });
     const note = document.createElement("td");
     note.className = "note";
-    note.textContent = show ? r.note || "" : "";
+    const noteOn = v2 ? (r.note_at ?? 0) <= k : show;
+    note.textContent = noteOn ? r.note || "" : "";
     tr.append(note);
     tbl.append(tr);
   });

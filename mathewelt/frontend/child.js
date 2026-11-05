@@ -2,6 +2,7 @@
 
 import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
 import { badgeGrid, newBadgesCard, visualSVG } from "./visual.js";
+import { markablePrompt, wantsMarker } from "./marker.js";
 
 const learn = { session: null, sending: false };
 
@@ -180,7 +181,8 @@ function renderTask(root, task, lastResult = null) {
     isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null,
     task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor ein paar Tagen knifflig. Jetzt kommt sie noch einmal." }, "Aus deinem Fehlerheft") : null));
   const long = task.prompt.length > 70;
-  left.append(h("div", { class: "task" + (long ? " long" : ""), html: mathHTML(task.prompt) }));
+  const taskCls = "task" + (long ? " long" : "");
+  left.append(wantsMarker(task) ? markablePrompt(task, taskCls) : h("div", { class: taskCls, html: mathHTML(task.prompt) }));
 
   const done = task.status === "done";
   const st = { text: "", q: "", r: "", choice: "", field: "text" };
@@ -352,30 +354,40 @@ function renderTask(root, task, lastResult = null) {
 }
 
 // Rechenweg zum Durchklicken: ein Schritt nach dem anderen, das Raster wächst mit.
+// Beim neuen Raster (v: 2) erscheint jede Ziffer in ihrem eigenen Schritt; die Ziffern,
+// mit denen gerade gerechnet wird, sind blau umrandet, die neu geschriebene ist gelb.
 function stepCard(t) {
   const n = t.steps.length;
   const walk = n >= 3 || !!t.written;
   let k = walk ? 0 : n - 1;
   const card = h("div", { class: "card" });
+  const v2 = t.written && t.written.v === 2;
   const draw = () => {
-    const at = t.written && t.written.upto ? t.written.upto[k] : null;
+    const at = !v2 && t.written && t.written.upto ? t.written.upto[k] : null;
     const li = (x, i) => {
       const sub = /^\s{3}/.test(x);
-      const cls = [sub ? "sub" : "", walk && i === k ? "now" : "", walk && i < k ? "past" : ""].filter(Boolean).join(" ");
+      const cls = [sub ? "substep" : "", walk && i === k ? "now" : "", walk && i < k ? "past" : ""].filter(Boolean).join(" ");
       return h("li", { class: cls, html: mathHTML(sub ? x.trim() : x) });
     };
     const last = k >= n - 1;
+    const grid = t.written ? writtenGrid(t.written, at ? at[0] : null, at ? at[1] : null, v2 ? Math.min(k, t.written.focus.length - 1) : null) : null;
+    const list = h("ol", { class: "steps" + (t.written ? " detail" : "") + (walk ? " walk" : "") }, t.steps.slice(0, k + 1).map(li));
     card.replaceChildren(...[
       h("div", { class: "row" }, h("h3", { style: { margin: 0 } }, "Schritt für Schritt"), h("span", { class: "spacer" }),
         walk ? h("span", { class: "muted small" }, `Schritt ${k + 1} von ${n}`) : null),
-      t.written ? h("div", { class: "written-wrap" }, writtenGrid(t.written, at ? at[0] : null, at ? at[1] : null)) : null,
-      h("ol", { class: "steps" + (t.written ? " detail" : "") }, t.steps.slice(0, k + 1).map(li)),
+      grid ? h("div", { class: "written-wrap" }, grid) : null,
+      v2 && walk ? h("div", { class: "legend small muted" }, h("span", { class: "lg focus" }), "damit rechnest du gerade ",
+        h("span", { class: "lg new" }), "das schreibst du hin") : null,
       walk ? h("div", { class: "actions step-nav" },
         h("button", { class: "btn soft sm", disabled: k === 0, onclick: () => { k -= 1; draw(); } }, "Zurück"),
         last ? null : h("button", { class: "btn sm", onclick: () => { k += 1; draw(); } }, "Nächster Schritt"),
         last ? null : h("button", { class: "btn soft sm", onclick: () => { k = n - 1; draw(); } }, "Alles zeigen")) : null,
+      list,
       last && t.solution ? h("p", {}, h("strong", {}, "Lösung: "), math(t.solution)) : null,
       last && t.result_hidden ? h("p", { class: "small muted" }, "Den letzten Schritt rechnest du selbst. Das Ergebnis siehst du nach deinem letzten Versuch.") : null].filter(Boolean));
+    // Der aktuelle Schritt bleibt im Blick, auch wenn die Liste lang wird
+    const now = list.querySelector("li.now");
+    if (now && walk) list.scrollTop = now.offsetTop - list.clientHeight + now.offsetHeight + 8;
   };
   draw();
   return card;
