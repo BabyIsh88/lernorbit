@@ -11,6 +11,16 @@ wenn ihm ein geprüfter Aufgabentyp zugeordnet ist. Sonst steht dort „noch nic
 2. Beim Start prüft der Selbsttest jeden Typ mehrfach: Die Beispielantwort muss akzeptiert werden und `expr` muss denselben Wert ergeben. Ein fehlerhafter Typ wird deaktiviert und im Log genannt.
 3. Neue Typen werden nie automatisch aktiviert. Sie erscheinen im Elternbereich ausgeschaltet.
 4. Tests laufen lassen: `python -m pytest -q tests`.
+5. `tests/test_aufgaben_check.py` erzeugt viele Aufgaben aller Typen und sucht typische Fehler, die der Selbsttest nicht
+   sieht: Einzahl/Mehrzahl („1 Flaschen“), Geld ohne Cent, Klammern um positive Zahlen, Beispiele, die die Lösung
+   verraten, und Näherungswerte im Rechenweg, die beim Runden zur falschen Lösung führen.
+
+Tipps für Texte und Rechenwege:
+- Geldbeträge mit `eur(x)` schreiben (3,60), negative Zahlen mit `paren(x)` bzw. `pfm(x)` in Klammern.
+- Näherungswerte im Rechenweg mit `approx(x, stellen)` (build.py) oder `approx_text` (numbers.py): mindestens zwei
+  Stellen mehr als die Lösung, damit man beim Abschreiben richtig rundet. Wenn möglich exakt mit `Fraction` rechnen
+  und den Bruch an `rounded_task` geben.
+- Teilrechnungen in derselben Reihenfolge wie die Aufgabe schreiben.
 
 Antwortformen: `any`, `reduced` (gekürzt), `mixed`, `improper`, `decimal`, `integer`, `den:N` (bestimmter Nenner), Division mit Rest, Vergleich (<, >, =).
 

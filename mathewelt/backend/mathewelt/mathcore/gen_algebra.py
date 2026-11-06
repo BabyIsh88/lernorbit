@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from .algebra import p_add, p_const, p_mul, p_var, poly_text, term_value
 from .build import dec_expr, expr_task, number_task
-from .numbers import F, fm, num, paren, person
+from .numbers import F, fm, eur, num, paren, person
 from .registry import generator
 
 TT = "terme"
@@ -254,8 +254,8 @@ def gl_sach(rng, level):
         x, grund = rng.randint(2, 9), rng.choice([3, 4, 5, 6])
         preis = F(rng.choice([150, 175, 200, 250]), 100)
         total = grund + preis * x
-        prompt = (f"Ein Fahrradverleih kostet {grund} € Grundgebühr und {num(preis)} € pro Stunde. "
-                  f"{name} bezahlt {num(total)} €. Wie viele Stunden fährt {pron}?")
+        prompt = (f"Ein Fahrradverleih kostet {grund} € Grundgebühr und {eur(preis)} € pro Stunde. "
+                  f"{name} bezahlt {eur(total)} €. Wie viele Stunden fährt {pron}?")
         eq = f"{grund} + {num(preis)}x = {num(total)}"
     hints = ["Nenne die gesuchte Zahl x und schreibe den Text als Gleichung.", f"Die Gleichung lautet: {eq}"]
     steps = [f"Gleichung: {eq}", "Löse nach x auf.", f"x = {num(x)}"]

@@ -44,11 +44,11 @@ def verstehen(rng, level):
         who, _ = person(rng)
         return number_task(
             f"{thing[0]} ist in {n} gleich große {thing[1]} geteilt. {who} isst {k} davon. "
-            "Welcher Bruchteil ist das? (als Bruch, z. B. 3/8)",
+            "Welcher Bruchteil ist das? (als Bruch, z. B. 5/7)",
             F(k, n),
             ["Der Nenner sagt, in wie viele gleiche Teile das Ganze geteilt ist.",
              "Der Zähler sagt, wie viele Teile genommen werden."],
-            [f"Das Ganze hat {n} Teile, also Nenner {n}.", f"Genommen werden {k} Teile, also Zähler {k}.",
+            [f"Das Ganze hat {n} Teile, also Nenner {n}.", (f"Genommen wird 1 Teil, also Zähler 1." if k == 1 else f"Genommen werden {k} Teile, also Zähler {k}."),
              f"Bruchteil: {fx(k, n)}" + (f" = {fm(F(k, n))}" if gcd(k, n) > 1 else "")],
             f"fve1:{k}/{n}", expr=f"F({k},{n})", visual={"kind": "pie", "n": k, "d": n})
     if level == 2:
@@ -124,7 +124,7 @@ def erweitern(rng, level):
         k = rng.randint(6, 15)
     D = d * k
     return number_task(
-        f"Erweitere {fx(n, d)} auf den Nenner {D}. (Schreibe den ganzen Bruch, z. B. 6/{D})",
+        f"Erweitere {fx(n, d)} auf den Nenner {D}. (Schreibe den ganzen Bruch mit Zähler und Nenner.)",
         F(n, d),
         [f"Mit welcher Zahl musst du {d} malnehmen, um {D} zu erhalten?",
          f"Nimm den Zähler mit derselben Zahl ({k}) mal."],
@@ -434,7 +434,8 @@ def gemischt(rng, level):
     return way.apply(number_task(
         f"Schreibe {mixed_markup(X)} als Bruch.", X,
         ["Ein Ganzes hat so viele Teile, wie der Nenner angibt.",
-         f"{w} Ganze sind {w} · {d} = {w * d} Teile. Zähle die {n} Teile dazu."],
+         f"{w} {'Ganzes ist' if w == 1 else 'Ganze sind'} {w} · {d} = {w * d} Teile. "
+         f"Zähle {'den 1 Teil' if n == 1 else f'die {n} Teile'} dazu."],
         [], f"fgm2:{w} {n}/{d}", form="improper", expr=f"F({w * d + n},{d})"))
 
 
@@ -492,7 +493,8 @@ def _s_klasse(rng, level):
     return number_task(
         f"In {genitive(who)} Klasse sind {kids} Kinder. {fx(n, d)} davon kommen mit dem Fahrrad. Wie viele Kinder sind das?",
         res, [f"Berechne {fx(n, d)} von {kids}.", f"{fx(1, d)} von {kids} ist {kids} : {d} = {kids // d}."],
-        [f"{fx(1, d)} von {kids} = {kids // d}", f"{fx(n, d)} von {kids} = {kids // d} · {n} = {res}"],
+        [f"{fx(1, d)} von {kids} = {kids} : {d} = {kids // d}"]
+        + ([f"{fx(n, d)} von {kids} = {kids // d} · {n} = {res}"] if n != 1 else []),
         f"fsa:kl:{n}/{d}*{kids}", unit="Kinder", expr=f"F({n},{d})*{kids}")
 
 
@@ -508,7 +510,7 @@ def _s_geld(rng, level):
         rest, [f"Berechne zuerst, wie viel {fx(n, d)} von {money} € sind.", "Ziehe das dann vom Taschengeld ab."],
         [f"Wie viel sind {fx(n, d)} von {money} €?",
          f"   {fx(1, d)} von {money} €: {money} : {d} = {num(F(money, d))} €",
-         f"   {fx(n, d)} von {money} €: {num(F(money, d))} · {n} = {num(spent)} €",
+         *([f"   {fx(n, d)} von {money} €: {num(F(money, d))} · {n} = {num(spent)} €"] if n != 1 else []),
          f"Dann: Ziehe das vom Taschengeld ab: {money} € − {num(spent)} € = {num(rest)} €"],
         f"fsa:geld:{n}/{d}*{money}", unit="€", expr=f"{money}-F({n},{d})*{money}")
 
@@ -551,8 +553,8 @@ def _s_strecke(rng, level):
     res = km * F(n, d)
     who, _ = person(rng)
     return number_task(
-        f"Der Schulweg ist {num(km) if km.denominator == 1 else fmt_decimal(km)} km lang. "
-        f"{who} ist schon {fx(n, d)} des Weges gelaufen. Wie viele Kilometer sind das?",
+        f"Eine Radtour ist {num(km) if km.denominator == 1 else fmt_decimal(km)} km lang. "
+        f"{who} ist schon {fx(n, d)} der Strecke gefahren. Wie viele Kilometer sind das?",
         res, [f"Berechne {fx(n, d)} von {num(km) if km.denominator == 1 else fmt_decimal(km)} km.",
               "Teile durch den Nenner und nimm mit dem Zähler mal."],
         [f"{fx(n, d)} · {num(km) if km.denominator == 1 else fmt_decimal(km)} km = {fmt_decimal(res)} km"],

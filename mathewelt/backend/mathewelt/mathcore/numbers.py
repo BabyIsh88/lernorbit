@@ -216,6 +216,34 @@ def num(x: Fraction | int, places: int | None = None) -> str:
     return fmt_decimal(x, places)
 
 
+def approx_text(x, places: int) -> str:
+    """Näherungswert für Lösungswege (deutsches Komma). Endet die Anzeige auf 5 oder 50,
+    kommt eine Stelle dazu, damit Kinder beim Runden nicht falsch aufrunden
+    (18,8496 statt 18,850, wenn 18,8 die richtige Lösung ist)."""
+    import re as _re
+    s = f"{float(x):.{places}f}"
+    while _re.search(r"\.\d*50*$", s) and places < 8:
+        places += 1
+        s = f"{float(x):.{places}f}"
+    return s.replace(".", ",")
+
+
+def eur(x: Fraction | int) -> str:
+    """Geldbetrag: ganze Euro ohne Komma (12), sonst immer mit Cent (3,60)."""
+    x = F(x)
+    if x.denominator == 1:
+        return fmt_int(x.numerator)
+    if (x * 100).denominator == 1:
+        return fmt_decimal(x, 2)
+    return fmt_decimal(x) if is_finite_decimal(x) else frac_text(x)
+
+
+def pfm(x: Fraction | int) -> str:
+    """Wie ``fm``, negative Werte aber in Klammern: (−3), ({{f:…}} mit Minus)."""
+    s = fm(F(x))
+    return f"({s})" if F(x) < 0 else s
+
+
 def paren(x: Fraction | int, places: int | None = None) -> str:
     """Negative Zahlen in Klammern, wie im Schulbuch: (−7)."""
     s = num(x, places)

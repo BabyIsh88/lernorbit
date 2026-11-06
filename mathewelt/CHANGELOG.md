@@ -1,5 +1,33 @@
 # Änderungen
 
+## 0.6.5
+Aufgaben-Check: Aus allen Aufgabentypen wurden je 180 Aufgaben erzeugt und unabhängig nachgerechnet. Alle Lösungen
+stimmten. Gefunden und behoben wurden Fehler in Rechenwegen, Texten und bei der Prüfung:
+- Einmaleins: Die Teilrechnungen im Rechenweg standen manchmal mit vertauschten Zahlen da (Aufgabe 8 · 4, Rechenweg
+  „4 · 4 + 4 · 4“ ohne Erklärung). Jetzt steht zuerst, welche Zahl zerlegt wird, und die Teilrechnungen haben dieselbe
+  Reihenfolge wie die Aufgabe. Zerlegt wird wie in der Schule: ab 11 in Zehner und Einer, 6 bis 9 in 5 + Rest
+  (Kernaufgaben). Mal 10 wird direkt gerechnet.
+- Rundungsfallen: Einige Rechenwege zeigten Zwischenergebnisse, die beim Abschreiben zur falschen Lösung führen
+  (z. B. Leiter „h ≈ 3,75 m“, richtig gerundet 3,7 m; Zylinder „≈ 2261,95“, richtig 2261,9). Näherungswerte stehen
+  jetzt mit genug Stellen da. Zinseszins, Wachstum und Binomialverteilung rechnen exakt mit Brüchen, damit genau
+  kaufmännisch gerundet wird (3306,25 wird 3306,3).
+- Wertverlust beim Auto wird auf Cent gerundet statt auf eine Nachkommastelle.
+- Geldbeträge stehen immer mit Cent da: 3,60 € statt 3,6 €, in Aufgaben, Rechenwegen und Lösungen.
+- Die Lösung steht als Bruch da, wenn der Rechenweg mit einem Bruch endet (3/4 statt 0,75, z. B. bei Bruchteilen,
+  Gleichungen und Wahrscheinlichkeiten).
+- Bruchteil-Aufgaben: Das Beispiel „z. B. 3/8“ war manchmal genau die Lösung. Jetzt steht dort ein Beispiel, das nie
+  die Lösung ist. Beim Erweitern steht kein irreführendes Beispiel wie „6/6“ mehr.
+- Einzahl und Mehrzahl: „1 Flasche kostet“, „Genommen wird 1 Teil“, „Für das übrige 1 Kind“, „1 Ganzes ist …“.
+- Bruch-Sachaufgaben: kein doppelter Schritt mehr, wenn der Zähler 1 ist. Statt „Schulweg 45 km gelaufen“ gibt es
+  eine Radtour.
+- Malnehmen mit Kommazahlen: „Komma setzen: 15,450 = 15,45“ statt nur „15,45“ nach „15 450“.
+- Funktionswerte: kein „1 · x²“ mehr. Steigung, Tangente und Integral: keine Klammern mehr um positive Zahlen
+  („6 − 2“ statt „6 − (2)“). Logarithmus: kein doppelter letzter Schritt.
+- Prüfung: Koordinaten und Punkte so, wie sie in der Lösung stehen, werden angenommen (P'(2 | −3), S(−3 | 6),
+  M = (1; 2; 3)), beim Ordnen auch „−7 < −2 < 4“. Terme mit hochgestellten Zahlen wie x⁷ oder x¹², mit x^(7) und mit
+  Namen davor („u = 2x + 20“) werden gelesen.
+- Neuer Test `tests/test_aufgaben_check.py` prüft das alles bei jedem Lauf.
+
 ## 0.6.4
 - Vollständiger Rechenweg beim schriftlichen Malnehmen: Jede Ziffer jeder Teilzeile ist ein eigener Schritt mit
   Merkzahl („2 · 4 = 8, dazu die gemerkte 1 = 9“), danach wird Spalte für Spalte mit Übertrag addiert.

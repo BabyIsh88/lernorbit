@@ -278,13 +278,20 @@ def _check_expr(spec: dict, answer: dict) -> CheckResult:
 
 
 _SPLIT = re.compile(r"\s*(?:;|\||\bund\b|\boder\b)\s*")
+_SPLIT_ORDERED = re.compile(r"\s*(?:;|\||<|\bund\b|\boder\b)\s*")
+# Punkt- oder Vektorname vor einer Klammer: P'(2 | 3), S(−1|4), M = (1; 2; 3), AB = (…)
+_RE_POINT = re.compile(r"^\s*(?:[A-Za-z]{1,2}['’′]*\s*=?\s*)?\((.*)\)\s*$")
 
 
 def _check_set(spec: dict, answer: dict) -> CheckResult:
     text = str(answer.get("text", "")).strip()
     if not text:
         return _invalid("Bitte gib zuerst eine Antwort ein.")
-    parts = [x for x in _SPLIT.split(text) if x.strip()]
+    m = _RE_POINT.match(text)
+    if m and "(" not in m.group(1) and ")" not in m.group(1):
+        text = m.group(1).strip()  # Koordinaten wie in der Lösung abgeschrieben
+    splitter = _SPLIT_ORDERED if spec.get("ordered", False) else _SPLIT
+    parts = [x for x in splitter.split(text) if x.strip()]
     vals = []
     for part in parts:
         q = parse_number(_strip_var(part))
