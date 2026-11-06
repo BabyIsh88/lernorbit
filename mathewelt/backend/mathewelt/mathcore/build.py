@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from .numbers import F, fmt_decimal, is_finite_decimal, fm, frac_text, mixed_markup, mixed_text, plain
+from .numbers import F, eur, fmt_decimal, is_finite_decimal, fm, frac_text, mixed_markup, mixed_text, plain
 from .registry import Task
 
 
@@ -76,9 +76,14 @@ def number_task(
         display = "mixed"
     elif "{{f:" in prompt:
         display = "fraction"
+    elif any("{{f:" in s or "{{m:" in s for s in steps):
+        # Der Rechenweg endet mit einem Bruch (z. B. 3/4): Lösung genauso zeigen, nicht als 0,75
+        display = "fraction"
     else:
         display = "decimal"
     sol = solution_markup(value, form, display)
+    if unit == "€" and form == "any" and (value * 100).denominator == 1:
+        sol = eur(value)  # Geld immer mit Cent: 3,60 €
     if unit:
         sol = f"{sol}{unit_sep(unit)}{unit}"
     return Task(
@@ -158,14 +163,36 @@ def set_task(prompt: str, values, hints, steps, signature, ordered: bool = False
                 signature=signature, input="set", sample={"text": text})
 
 
-def rounded_task(prompt: str, exact: float, places: int, hints, steps, signature, unit: str = "") -> Task:
-    """Ergebnis gerundet auf ``places`` Nachkommastellen (Wurzeln, π, Winkelfunktionen)."""
+def round_half_up(x, places: int) -> Fraction:
+    """Kaufmännisch runden. Brüche werden exakt gerundet (3306,25 -> 3306,3), Kommazahlen
+    aus Wurzeln, π oder Winkelfunktionen über ihre kürzeste Darstellung."""
     from decimal import ROUND_HALF_UP, Decimal
-    q = Decimal(1).scaleb(-places)
-    r = F(Decimal(repr(exact)).quantize(q, rounding=ROUND_HALF_UP))
+    if isinstance(x, Fraction):
+        k = 10 ** places
+        n = abs(x) * k
+        r = F(int(n + F(1, 2)), k)
+        return -r if x < 0 else r
+    return F(Decimal(repr(x)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
+
+
+def approx(x, places: int) -> str:
+    """Zwischenergebnis für Lösungswege: „= 3306,25“, wenn genau, sonst „≈ 3306,2499“."""
+    if isinstance(x, Fraction) and is_finite_decimal(x) and (x * 10 ** places).denominator == 1:
+        return "= " + fmt_decimal(x)
+    s = fmt_decimal(round_half_up(x, places), places)
+    while s.endswith(("5", "50", "500")) and places < 10:  # sonst rundet man beim Abschreiben falsch auf
+        places += 1
+        s = fmt_decimal(round_half_up(x, places), places)
+    return "≈ " + s
+
+
+def rounded_task(prompt: str, exact, places: int, hints, steps, signature, unit: str = "") -> Task:
+    """Ergebnis gerundet auf ``places`` Nachkommastellen (Wurzeln, π, Winkelfunktionen).
+    ``exact`` ist ein float oder, wenn möglich, ein exakter Bruch (Zinseszins)."""
+    r = round_half_up(exact, places)
     t = number_task(prompt, r, hints, steps, signature, form="any", unit=unit)
     t.answer["round"] = places
-    t.answer["exact"] = repr(exact)
+    t.answer["exact"] = str(exact) if isinstance(exact, Fraction) else repr(exact)
     t.sample = {"text": fmt_decimal(r, places).replace("−", "-") if places else plain(r)}
     t.solution = (fmt_decimal(r, places) if places else plain(r)) + (f"{unit_sep(unit)}{unit}" if unit else "")
     return t

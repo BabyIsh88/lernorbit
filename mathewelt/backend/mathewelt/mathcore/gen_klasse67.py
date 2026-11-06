@@ -5,7 +5,7 @@ from __future__ import annotations
 from math import gcd
 
 from .build import dec_expr, number_task, set_task
-from .numbers import F, num, paren
+from .numbers import F, eur, num, paren
 from .registry import generator
 
 TB = "teilbarkeit"
@@ -151,6 +151,7 @@ def quader(rng, level):
 
 GOODS = [("Äpfel", "kg", "€"), ("Hefte", "Stück", "€"), ("Benzin", "Liter", "€"), ("Stoff", "m", "€"),
          ("Kekse", "Packungen", "€"), ("Saft", "Flaschen", "€")]
+SINGULAR = {"Packungen": "Packung", "Flaschen": "Flasche"}  # „1 Flasche kostet“, nicht „1 Flaschen“
 
 
 @generator("zuord.prop", ZU, "Proportional (Dreisatz)", "Proportionale Zuordnung",
@@ -168,10 +169,11 @@ def proportional(rng, level):
         price = F(rng.randint(11, 99), 20)
         a, b = rng.sample(range(3, 25), 2)
     pa, pb = price * a, price * b
-    hints = [f"Rechne zuerst aus, was 1 {unit} kostet.", "Proportional heißt: doppelt so viel kostet doppelt so viel."]
-    steps = [f"{a} {unit} kosten {num(pa)} {cur}.", f"1 {unit} kostet {num(pa)} : {a} = {num(price)} {cur}.",
-             f"{b} {unit} kosten {b} · {num(price)} = {num(pb)} {cur}."]
-    return number_task(f"{good}: {a} {unit} kosten {num(pa)} {cur}. Wie viel kosten {b} {unit}?", pb,
+    one = SINGULAR.get(unit, unit)
+    hints = [f"Rechne zuerst aus, was 1 {one} kostet.", "Proportional heißt: doppelt so viel kostet doppelt so viel."]
+    steps = [f"{a} {unit} kosten {eur(pa)} {cur}.", f"1 {one} kostet {num(pa)} : {a} = {eur(price)} {cur}.",
+             f"{b} {unit} kosten {b} · {num(price)} = {eur(pb)} {cur}."]
+    return number_task(f"{good}: {a} {unit} kosten {eur(pa)} {cur}. Wie viel kosten {b} {unit}?", pb,
                        hints, steps, f"zp:{good}:{price}:{a}:{b}", expr=dec_expr(pb), unit=cur)
 
 
