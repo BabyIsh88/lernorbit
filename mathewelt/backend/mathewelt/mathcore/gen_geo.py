@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 
 from .build import number_task, rounded_task
-from .numbers import F, num, person
+from .numbers import F, approx_text, num, person
 from .registry import generator
 
 TP = "pythagoras"
@@ -21,8 +21,8 @@ TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (6, 8, 10), (9, 12,
 
 
 def d(x: float, places: int = 2) -> str:
-    """Kommazahl für Lösungswege."""
-    return f"{x:.{places}f}".replace(".", ",")
+    """Kommazahl für Lösungswege (mit Zusatzstelle, wenn die Anzeige sonst falsch aufrunden lässt)."""
+    return approx_text(x, places)
 
 
 # ---------------------------------------------------------------- Pythagoras
@@ -79,14 +79,14 @@ def pyth_sach(rng, level):
         h = math.sqrt(l * l - float(w) ** 2)
         prompt = (f"Eine {l} m lange Leiter lehnt an einer Wand. Ihr Fuß steht {num(w)} m von der Wand entfernt. "
                   "In welcher Höhe berührt sie die Wand? Runde auf eine Nachkommastelle.")
-        steps = [f"Die Leiter ist die Hypotenuse: h² = {l}² − {num(w)}²", f"h ≈ {d(h)} m"]
+        steps = [f"Die Leiter ist die Hypotenuse: h² = {l}² − {num(w)}²", f"h = √{num(l * l - w * w)} ≈ {d(h, 3)} m"]
         return rounded_task(prompt, h, 1, ["Zeichne ein Dreieck: Wand, Boden, Leiter.", "Die Leiter ist die längste Seite."],
                             steps, f"psl:{l}:{w}", unit="m")
     if kind == "diagonale":
         a, b = rng.randint(30, 80), rng.randint(20, 60)
         diag = math.sqrt(a * a + b * b)
         prompt = f"Ein Bildschirm ist {a} cm breit und {b} cm hoch. Wie lang ist die Diagonale? Runde auf eine Nachkommastelle."
-        steps = [f"d² = {a}² + {b}² = {a * a + b * b}", f"d ≈ {d(diag)} cm"]
+        steps = [f"d² = {a}² + {b}² = {a * a + b * b}", f"d = √{a * a + b * b} ≈ {d(diag, 3)} cm"]
         return rounded_task(prompt, diag, 1, ["Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke."],
                             steps, f"psd:{a}:{b}", unit="cm")
     a, b, c = rng.choice(TRIPLES)
@@ -132,14 +132,14 @@ def zylinder(rng, level):
     if level < 3 or rng.random() < 0.5:
         v = math.pi * r * r * h
         hints = ["Volumen = Grundfläche · Höhe", "Die Grundfläche ist ein Kreis: π · r²."]
-        steps = [f"G = π · {r}² ≈ {d(math.pi * r * r)} cm²", f"V = G · {h} ≈ {d(v)} cm³"]
+        steps = [f"G = π · {r}² ≈ {d(math.pi * r * r, 3)} cm²", f"V = π · {r}² · {h} ≈ {d(v, 3)} cm³"]
         return rounded_task(f"Eine Dose (Zylinder) hat den Radius {r} cm und die Höhe {h} cm. "
                             "Wie groß ist ihr Volumen? Runde auf eine Nachkommastelle.", v, 1, hints, steps,
                             f"kzv:{r}:{h}", unit="cm³")
     o = 2 * math.pi * r * r + 2 * math.pi * r * h
     hints = ["Oberfläche = 2 · Grundfläche + Mantel", "Mantel = Umfang · Höhe = 2 · π · r · h"]
-    steps = [f"2 · G = 2 · π · {r}² ≈ {d(2 * math.pi * r * r)}", f"M = 2 · π · {r} · {h} ≈ {d(2 * math.pi * r * h)}",
-             f"O ≈ {d(o)} cm²"]
+    steps = [f"2 · G = 2 · π · {r}² ≈ {d(2 * math.pi * r * r, 3)} cm²",
+             f"M = 2 · π · {r} · {h} ≈ {d(2 * math.pi * r * h, 3)} cm²", f"O ≈ {d(o, 3)} cm²"]
     return rounded_task(f"Ein Zylinder hat den Radius {r} cm und die Höhe {h} cm. Wie groß ist seine Oberfläche? "
                         "Runde auf eine Nachkommastelle.", o, 1, hints, steps, f"kzo:{r}:{h}", unit="cm²")
 
@@ -203,7 +203,7 @@ def trig_sach(rng, level):
         h = l * math.sin(math.radians(alpha))
         prompt = (f"Eine {l} m lange Rampe steigt mit einem Winkel von {alpha}° an. Wie hoch ist ihr Ende? "
                   "Runde auf zwei Nachkommastellen.")
-        steps = [f"Die Rampe ist die Hypotenuse, die Höhe ist die Gegenkathete.", f"h = {l} · sin({alpha}°) ≈ {d(h, 3)} m"]
+        steps = [f"Die Rampe ist die Hypotenuse, die Höhe ist die Gegenkathete.", f"h = {l} · sin({alpha}°) ≈ {d(h, 4)} m"]
         return rounded_task(prompt, h, 2, ["Welche Seite ist bekannt, welche gesucht? Dann sin, cos oder tan wählen."],
                             steps, f"tsr:{l}:{alpha}", unit="m")
     s, alpha = rng.randint(5, 30), rng.randint(20, 70)

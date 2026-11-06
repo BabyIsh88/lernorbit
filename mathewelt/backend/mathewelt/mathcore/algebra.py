@@ -88,7 +88,8 @@ def p_degree(a: Poly) -> int:
 # ---------------------------------------------------------------- Einlesen
 
 _TOKEN = re.compile(r"\s*(?:(\d+(?:[.,]\d+)?|[.,]\d+)|([a-z])|(\*\*|[-+*/^()]))")
-_SUP = {"²": "^2", "³": "^3", "⁴": "^4"}
+_SUP_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+_RE_SUP = re.compile(f"[{_SUP_DIGITS}]+")
 
 
 def normalize_term(text: str) -> str:
@@ -98,11 +99,12 @@ def normalize_term(text: str) -> str:
     for ch in "·×⋅∙":
         s = s.replace(ch, "*")
     s = s.replace(":", "/")
-    for k, v in _SUP.items():
-        s = s.replace(k, v)
+    # Hochgestellte Ziffern (x², x⁷, x¹²) wie ^2, ^7, ^12 lesen
+    s = _RE_SUP.sub(lambda m: "^" + "".join(str(_SUP_DIGITS.index(c)) for c in m.group()), s)
     s = s.replace("**", "^")
-    # "y =", "f(x) =", "t =" vorne weglassen
-    s = re.sub(r"^\s*(?:[a-z]\s*\(\s*[a-z]\s*\)|y)\s*=\s*", "", s)
+    s = re.sub(r"\^\s*\(\s*(\d+)\s*\)", r"^\1", s)  # x^(7)
+    # "y =", "f(x) =", "u =", "t(x) =" vorne weglassen
+    s = re.sub(r"^\s*[a-z]\s*(?:\(\s*[a-z]\s*\))?\s*=\s*", "", s)
     return s
 
 

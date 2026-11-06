@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .build import dec_expr, number_task
-from .numbers import F, decimal_places, num, paren, person
+from .numbers import F, decimal_places, eur, num, paren, person
 from .registry import generator
 from .written import written_mult
 
@@ -39,19 +39,29 @@ def einmaleins(rng, level):
     else:
         a, b = rng.randint(11, 19), rng.randint(3, 9)
     p = a * b
-    b1 = b // 2
-    b2 = b - b1
-    hints = [
-        f"Zerlege eine Zahl: {a} · {b} = {a} · {b1} + {a} · {b2}." if b1 > 0 else f"Zähle {a} in {b}er-Schritten.",
-        f"{a} · {b1} = {a * b1}. Jetzt noch {a} · {b2} dazurechnen.",
-    ]
-    steps = [f"{a} · {b1} = {a * b1}", f"{a} · {b2} = {a * b2}", f"{a * b1} + {a * b2} = {p}"]
-    if level == 3:
-        t, o = divmod(a, 10)
-        hints = [f"Zerlege {a} in {t * 10} + {o}.", f"Rechne {t * 10} · {b} und {o} · {b} getrennt."]
-        steps = [f"{t * 10} · {b} = {t * 10 * b}", f"{o} · {b} = {o * b}", f"{t * 10 * b} + {o * b} = {p}"]
+    # Zerlegt wird der größere Faktor: ab 11 in Zehner + Einer, 6 bis 9 in 5 + Rest
+    # (Kernaufgaben), kleine Zahlen in zwei Hälften
+    split, other = (a, b) if level == 3 else (max(a, b), min(a, b))
+    if split >= 11:
+        p1, p2 = split // 10 * 10, split % 10
+    elif split >= 6 and split != 10:
+        p1, p2 = 5, split - 5
+    else:
+        p1, p2 = split // 2, split - split // 2
     if rng.random() < 0.5:
         a, b = b, a
+    # Teilrechnungen in derselben Reihenfolge wie die Aufgabe (keine vertauschten Faktoren)
+    first = split == a
+
+    def part(q):
+        return f"{q} · {other}" if first else f"{other} · {q}"
+
+    hints = [f"Zerlege {split} in {p1} + {p2}.", f"Rechne {part(p1)} und {part(p2)} getrennt und addiere."]
+    steps = [f"Zerlege {split} = {p1} + {p2}.", f"{part(p1)} = {p1 * other}", f"{part(p2)} = {p2 * other}",
+             f"{p1 * other} + {p2 * other} = {p}"]
+    if 10 in (a, b) and level < 3:
+        hints = ["Mal 10: Hänge an die andere Zahl eine Null an."]
+        steps = [f"Mal 10 heißt: eine Null anhängen.", f"{a} · {b} = {p}"]
     t = number_task(f"Berechne {num(a)} · {num(b)}", p, hints, steps,
                     f"m1x:{min(a, b)}*{max(a, b)}", expr=f"F({a})*F({b})")
     if level == 1:
@@ -146,7 +156,7 @@ def dezimal(rng, level):
              f"Zähle dann die Nachkommastellen beider Zahlen zusammen: {pa} + {pb} = {pa + pb}."]
     steps = [f"Ohne Komma: {num(ia)} · {num(ib)} = {num(ia * ib)}",
              f"Nachkommastellen: {pa} + {pb} = {pa + pb}",
-             f"Komma setzen: {num(p)}"]
+             f"Komma setzen: {num(p, pa + pb)}" + (f" = {num(p)}" if num(p, pa + pb) != num(p) else "")]
     if b.denominator == 1 and b.numerator in (10, 100, 1000):
         k = len(str(b.numerator)) - 1
         hints = [f"Beim Malnehmen mit {num(b)} rückt das Komma um {k} Stelle{'n' if k > 1 else ''} nach rechts.",
@@ -202,12 +212,12 @@ def _sach_hefte(rng, level):
     total = price * n
     who, pr = person(rng)
     return number_task(
-        f"Ein Heft kostet {num(price, 2 if price.denominator != 1 else None)} €. "
+        f"Ein Heft kostet {eur(price)} €. "
         f"{who} kauft {n} Hefte. Wie viel muss {pr} bezahlen?",
         total,
         ["Gleich viele gleiche Dinge: Das ist eine Malaufgabe.",
          f"Rechne Preis · Anzahl: {num(price, 2 if price.denominator != 1 else None)} · {n}."],
-        [f"Gesucht: Preis von {n} Heften", f"{num(price, 2 if price.denominator != 1 else None)} € · {n} = {num(total, 2 if total.denominator != 1 else None)} €"],
+        [f"Gesucht: Preis von {n} Heften", f"{eur(price)} € · {n} = {eur(total)} €"],
         f"msa:hefte:{price}*{n}", unit="€", expr=f"{dec_expr(price)}*F({n})")
 
 
@@ -218,26 +228,26 @@ def _sach_kino(rng, level):
         karte = F(rng.randint(5, 9))
         total = karte * kinder
         return number_task(
-            f"Eine Kinokarte kostet {num(karte)} €. {kinder} Kinder gehen ins Kino. Wie viel kosten alle Karten zusammen?",
+            f"Eine Kinokarte kostet {eur(karte)} €. {kinder} Kinder gehen ins Kino. Wie viel kosten alle Karten zusammen?",
             total, ["Jedes Kind braucht eine Karte.", f"Rechne {num(karte)} · {kinder}."],
-            [f"{num(karte)} € · {kinder} = {num(total)} €"], f"msa:kino1:{karte}*{kinder}",
+            [f"{eur(karte)} € · {kinder} = {eur(total)} €"], f"msa:kino1:{karte}*{kinder}",
             unit="€", expr=f"{dec_expr(karte)}*F({kinder})")
     pop = F(rng.choice([250, 300, 350, 400, 450]), 100)
     if level == 2:
         total = karte * kinder
         return number_task(
-            f"Eine Kinokarte kostet {num(karte, 2)} €. {kinder} Kinder gehen ins Kino. Wie viel kosten alle Karten zusammen?",
+            f"Eine Kinokarte kostet {eur(karte)} €. {kinder} Kinder gehen ins Kino. Wie viel kosten alle Karten zusammen?",
             total, ["Jedes Kind braucht eine Karte.", f"Rechne {num(karte, 2)} · {kinder}."],
-            [f"{num(karte, 2)} € · {kinder} = {num(total, 2)} €"], f"msa:kino2:{karte}*{kinder}",
+            [f"{eur(karte)} € · {kinder} = {eur(total)} €"], f"msa:kino2:{karte}*{kinder}",
             unit="€", expr=f"{dec_expr(karte)}*F({kinder})")
     total = (karte + pop) * kinder
     return number_task(
-        f"Eine Kinokarte kostet {num(karte, 2)} €, eine Tüte Popcorn {num(pop, 2)} €. "
+        f"Eine Kinokarte kostet {eur(karte)} €, eine Tüte Popcorn {eur(pop)} €. "
         f"{kinder} Kinder kaufen jeweils eine Karte und eine Tüte Popcorn. Wie viel bezahlen sie zusammen?",
         total,
-        ["Rechne zuerst aus, was ein Kind bezahlt.", f"Ein Kind: {num(karte, 2)} € + {num(pop, 2)} €. Dann mal {kinder}."],
-        [f"Ein Kind: {num(karte, 2)} € + {num(pop, 2)} € = {num(karte + pop, 2)} €",
-         f"{kinder} Kinder: {num(karte + pop, 2)} € · {kinder} = {num(total, 2)} €"],
+        ["Rechne zuerst aus, was ein Kind bezahlt.", f"Ein Kind: {eur(karte)} € + {eur(pop)} €. Dann mal {kinder}."],
+        [f"Ein Kind: {eur(karte)} € + {eur(pop)} € = {eur(karte + pop)} €",
+         f"{kinder} Kinder: {eur(karte + pop)} € · {kinder} = {eur(total)} €"],
         f"msa:kino3:{karte}+{pop}*{kinder}", unit="€",
         expr=f"({dec_expr(karte)}+{dec_expr(pop)})*F({kinder})")
 

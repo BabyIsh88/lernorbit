@@ -5,7 +5,7 @@ from __future__ import annotations
 from .algebra import poly_text, term_value
 from .build import dec_expr, expr_task, number_task, set_task
 from .gen_algebra import lin, lin_ascii, nz, sgn
-from .numbers import F, fm, num, paren
+from .numbers import F, fm, num, paren, pfm
 from .registry import generator
 
 TL = "lin_funktionen"
@@ -37,7 +37,7 @@ def lf_steigung(rng, level):
     y1 = rng.randint(-6, 6)
     x2, y2 = x1 + dx, y1 + m * dx
     hints = ["Steigung = Höhenunterschied : Seitenunterschied", "m = (y₂ − y₁) : (x₂ − x₁)"]
-    steps = [f"y₂ − y₁ = {fm(y2)} − ({num(y1)}) = {fm(y2 - y1)}", f"x₂ − x₁ = {num(x2)} − ({num(x1)}) = {num(dx)}",
+    steps = [f"y₂ − y₁ = {fm(y2)} − {pfm(y1)} = {fm(y2 - y1)}", f"x₂ − x₁ = {num(x2)} − {paren(x1)} = {num(dx)}",
              f"m = {fm(y2 - y1)} : {paren(dx)} = {fm(m)}"]
     return number_task(f"Eine Gerade geht durch P{pt(x1, y1)} und Q{pt(x2, y2)}. Berechne die Steigung m.",
                        m, hints, steps, f"ls:{x1}:{y1}:{x2}:{y2}", expr=dec_expr(m))
@@ -201,7 +201,9 @@ def qf_wert(rng, level):
     val = a * x * x + b * x + c
     xs = f"({num(x)})" if x < 0 else num(x)
     hints = [f"Setze {xs} für jedes x ein.", "Erst quadrieren, dann malnehmen, dann addieren."]
-    first = f"{num(a)} · {xs}²" + (f" {sgn(b)} · {xs}" if b else "") + (f" {sgn(c)}" if c else "")
+    lead = f"{xs}²" if a == 1 else f"−{xs}²" if a == -1 else f"{num(a)} · {xs}²"
+    mid = "" if not b else f" + {xs}" if b == 1 else f" − {xs}" if b == -1 else f" {sgn(b)} · {xs}"
+    first = lead + mid + (f" {sgn(c)}" if c else "")
     second = num(a * x * x) + (f" {sgn(b * x)}" if b * x else "") + (f" {sgn(c)}" if c else "")
     steps = [f"f({num(x)}) = {first}"]
     if second != num(val):

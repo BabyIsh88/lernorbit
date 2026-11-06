@@ -11,9 +11,9 @@ import math
 from fractions import Fraction
 
 from .algebra import p_diff, p_eval, p_integrate, poly_text, term_value
-from .build import dec_expr, expr_task, number_task, rounded_task, set_task
+from .build import approx, dec_expr, expr_task, number_task, rounded_task, set_task
 from .gen_algebra import lin, lin_ascii, nz, sgn
-from .numbers import F, fm, frac_markup, num, paren, person, pw
+from .numbers import F, approx_text, fm, pfm, frac_markup, num, paren, person, pw
 from .registry import generator
 
 TA, TI, TE, TV, TS = "ableitungen", "integrale", "exp_log", "vektoren", "stochastik"
@@ -80,7 +80,7 @@ def abl_tangente(rng, level):
     hints = ["Die Tangente hat die Steigung m = f'(a) und geht durch den Punkt (a | f(a)).",
              "Tangente: y = f'(a) · (x − a) + f(a). Gib nur den Term an, z. B. 3x - 2."]
     steps = [f"f({num(a)}) = {fm(fa)}", f"f'(x) = {show(p_diff(f))}, also m = f'({num(a)}) = {fm(m)}",
-             f"b = f(a) − m · a = {fm(fa)} − ({fm(m)}) · ({num(a)}) = {fm(b)}", f"t(x) = {lin(m, b)}"]
+             f"b = f(a) − m · a = {fm(fa)} − {pfm(m)} · {paren(a)} = {fm(b)}", f"t(x) = {lin(m, b)}"]
     return expr_task(f"Bestimme die Gleichung der Tangente an f(x) = {show(f)} im Punkt mit x = {num(a)}.",
                      lin_ascii(m, b), hints, steps, f"at:{ascii_(f)}:{a}")
 
@@ -152,7 +152,7 @@ def int_bestimmt(rng, level):
     val = p_eval(big, b) - p_eval(big, a)
     hints = ["Bilde eine Stammfunktion F.", f"Rechne F({num(b)}) − F({num(a)})."]
     steps = [f"F(x) = {show(big)}", f"F({num(b)}) = {fm(p_eval(big, b))}", f"F({num(a)}) = {fm(p_eval(big, a))}",
-             f"Integral = {fm(p_eval(big, b))} − ({fm(p_eval(big, a))}) = {fm(val)}"]
+             f"Integral = {fm(p_eval(big, b))} − {pfm(p_eval(big, a))} = {fm(val)}"]
     return number_task(f"Berechne das Integral von {num(a)} bis {num(b)} über f(x) = {show(f)}.", val, hints, steps,
                        f"ib:{ascii_(f)}:{a}:{b}", expr=dec_expr(val))
 
@@ -223,8 +223,9 @@ def log_ln(rng, level):
     left = pw("e", ex) if k != 1 else "eˣ"
     left = f"{a} · {left}" if a != 1 else left
     hints = ([f"Teile zuerst durch {a}."] if a != 1 else []) + ["Wende auf beiden Seiten ln an: ln(eᵘ) = u."]
-    steps = ([f"{pw('e', ex)} = {c}"] if a != 1 else []) + [f"{ex} = ln({c}) ≈ {math.log(c):.4f}".replace(".", ","),
-                                                     f"x ≈ {x:.4f}".replace(".", ",")]
+    steps = ([f"{pw('e', ex)} = {c}"] if a != 1 else []) + [f"{ex} = ln({c}) ≈ {math.log(c):.4f}".replace(".", ",")]
+    if k != 1:
+        steps.append(f"x ≈ {x:.4f}".replace(".", ","))
     return rounded_task(f"Löse: {left} = {rhs}. Runde auf zwei Nachkommastellen.", x, 2, hints, steps,
                         f"ll:{a}:{c}:{k}")
 
@@ -264,7 +265,7 @@ def vek_betrag(rng, level):
     s = sum(x * x for x in v) or 1
     v = v if any(v) else [1, 0, 0]
     hints = ["|v| = √(x² + y² + z²)", "Runde auf eine Nachkommastelle."]
-    steps = [f"x² + y² + z² = {s}", f"|v| = √{s} ≈ {math.sqrt(s):.3f}".replace(".", ",")]
+    steps = [f"x² + y² + z² = {s}", f"|v| = √{s} ≈ {approx_text(math.sqrt(s), 3)}"]
     return rounded_task(f"Berechne die Länge des Vektors v = {vec(v)}. Runde auf eine Nachkommastelle.", math.sqrt(s), 1,
                         hints, steps, f"vbr:{v}")
 
@@ -392,9 +393,9 @@ def sto_binomial(rng, level):
                            "Wie viele Treffer erwartest du (Erwartungswert)?", e, hints, steps, f"se:{n}:{p}",
                            expr=dec_expr(e))
     k = rng.randint(0, n)
-    exact = math.comb(n, k) * float(p) ** k * float(1 - p) ** (n - k)
+    exact = math.comb(n, k) * F(p) ** k * (1 - F(p)) ** (n - k)  # exakt, damit genau gerundet wird
     hints = ["P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ", "Runde auf vier Nachkommastellen."]
     steps = [f"P(X = {k}) = ({n} über {k}) · {pw(f'({fm(p)})', k)} · {pw(f'({fm(1 - p)})', n - k)}",
-             f"= {math.comb(n, k)} · … ≈ {exact:.6f}".replace(".", ",")]
+             f"= {math.comb(n, k)} · … {approx(exact, 6)}"]
     return rounded_task(f"X ist binomialverteilt mit n = {n} und p = {fm(p)}. Berechne P(X = {k}). "
                         "Runde auf vier Nachkommastellen.", exact, 4, hints, steps, f"sbin:{n}:{p}:{k}")

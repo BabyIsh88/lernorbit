@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from .build import dec_expr, number_task, rounded_task
-from .numbers import F, frac_markup, num, person, pw
+from .build import approx, dec_expr, number_task, rounded_task
+from .numbers import F, frac_markup, eur, num, person, pw
 from .registry import generator
 
 T = "prozent"
@@ -35,7 +35,7 @@ def prozentwert(rng, level):
              "Prozentwert = Grundwert · Prozentsatz : 100"]
     steps = [f"1 % von {num(g)} ist {num(g / 100)}.",
              f"{num(p)} % sind {num(p)} · {num(g / 100)} = {num(w)}."]
-    return number_task(f"Berechne {num(p)} % von {num(g)} €.", w, hints, steps, f"pw:{p}:{g}",
+    return number_task(f"Berechne {num(p)} % von {eur(g)} €.", w, hints, steps, f"pw:{p}:{g}",
                        expr=dec_expr(w), unit="€")
 
 
@@ -58,7 +58,7 @@ def prozentsatz(rng, level):
     name, pron = person(rng)
     hints = ["Teile den Teil durch das Ganze.", "Prozentsatz = Prozentwert : Grundwert · 100"]
     steps = [f"{num(w)} : {num(g)} = {num(w / g)}", f"{num(w / g)} · 100 = {num(p)}, also {num(p)} %."]
-    return number_task(f"{name} hat {num(g)} € gespart und gibt davon {num(w)} € aus. "
+    return number_task(f"{name} hat {eur(g)} € gespart und gibt davon {eur(w)} € aus. "
                        f"Wie viel Prozent des Ersparten sind das?", p, hints, steps, f"ps:{p}:{g}",
                        expr=dec_expr(p), unit="%")
 
@@ -70,15 +70,15 @@ def rabatt(rng, level):
     up = level == 3 and rng.random() < 0.5
     neu = g * (100 + p) / 100 if up else g * (100 - p) / 100
     if up:
-        prompt = f"Ein Fahrrad kostet {num(g)} €. Der Preis steigt um {num(p)} %. Wie viel kostet es jetzt?"
+        prompt = f"Ein Fahrrad kostet {eur(g)} €. Der Preis steigt um {num(p)} %. Wie viel kostet es jetzt?"
         hints = [f"Der neue Preis ist {num(100 + p)} % vom alten Preis."]
-        steps = [f"{num(p)} % von {num(g)} € sind {num(g * p / 100)} €.",
-                 f"{num(g)} € + {num(g * p / 100)} € = {num(neu)} €"]
+        steps = [f"{num(p)} % von {eur(g)} € sind {eur(g * p / 100)} €.",
+                 f"{eur(g)} € + {eur(g * p / 100)} € = {eur(neu)} €"]
     else:
-        prompt = f"Eine Jacke kostet {num(g)} €. Im Sale gibt es {num(p)} % Rabatt. Wie viel kostet sie jetzt?"
+        prompt = f"Eine Jacke kostet {eur(g)} €. Im Sale gibt es {num(p)} % Rabatt. Wie viel kostet sie jetzt?"
         hints = [f"Du zahlst noch {num(100 - p)} % des Preises."]
-        steps = [f"{num(p)} % von {num(g)} € sind {num(g * p / 100)} €.",
-                 f"{num(g)} € − {num(g * p / 100)} € = {num(neu)} €"]
+        steps = [f"{num(p)} % von {eur(g)} € sind {eur(g * p / 100)} €.",
+                 f"{eur(g)} € − {eur(g * p / 100)} € = {eur(neu)} €"]
     hints.append("Rechne zuerst aus, wie viel Euro die Prozente sind.")
     return number_task(prompt, neu, hints, steps, f"rb:{up}:{p}:{g}", expr=dec_expr(neu), unit="€")
 
@@ -96,10 +96,10 @@ def zinsen(rng, level):
     hints = ["Jahreszinsen = Kapital · Zinssatz : 100"]
     if months != 12:
         hints.append(f"Für {months} Monate gibt es nur {frac_markup(months, 12)} der Jahreszinsen.")
-    steps = [f"Jahreszinsen: {num(k)} · {num(p)} : 100 = {num(k * p / 100)} €"]
+    steps = [f"Jahreszinsen: {num(k)} · {num(p)} : 100 = {eur(k * p / 100)} €"]
     if months != 12:
-        steps.append(f"Für {months} Monate: {num(k * p / 100)} · {months} : 12 = {num(z)} €")
-    return number_task(f"Du legst {num(k)} € für {zeit} zu {num(p)} % Zinsen an. Wie viele Zinsen bekommst du?",
+        steps.append(f"Für {months} Monate: {num(k * p / 100)} · {months} : 12 = {eur(z)} €")
+    return number_task(f"Du legst {eur(k)} € für {zeit} zu {num(p)} % Zinsen an. Wie viele Zinsen bekommst du?",
                        z, hints, steps, f"zi:{k}:{p}:{months}", expr=dec_expr(z), unit="€")
 
 
@@ -108,16 +108,16 @@ def zinsen(rng, level):
 @generator("wachs.zinseszins", W, "Zinseszins", "Kapital nach n Jahren", "K·(1 + p/100)ⁿ, auf Cent gerundet")
 def zinseszins(rng, level):
     k = rng.choice([500, 1000, 1500, 2000, 5000])
-    p = rng.choice([1, 2, 3, 4, 5]) if level < 3 else rng.choice([1.5, 2.5, 3.5])
+    p = F(rng.choice([1, 2, 3, 4, 5])) if level < 3 else F(rng.choice([15, 25, 35]), 10)
     n = rng.randint(2, 3) if level == 1 else rng.randint(3, 8)
     q = 1 + p / 100
-    exact = k * q ** n
-    hints = [f"Jedes Jahr wird das Kapital mit {str(q).replace('.', ',')} malgenommen.",
+    exact = k * q ** n  # exakt als Bruch, damit genau auf Cent gerundet wird
+    hints = [f"Jedes Jahr wird das Kapital mit {num(q)} malgenommen.",
              "Kapital nach n Jahren = Anfangskapital · qⁿ. Runde auf Cent."]
-    steps = [f"Wachstumsfaktor q = 1 + {num(F(str(p)))} : 100 = {str(q).replace('.', ',')}",
-             f"{k} · {pw(str(q).replace('.', ','), n)} ≈ {exact:.2f}".replace(".", ","),
-             "Auf zwei Nachkommastellen runden."]
-    return rounded_task(f"{num(k)} € werden {n} Jahre lang mit {num(F(str(p)))} % Zinseszins angelegt. "
+    steps = [f"Wachstumsfaktor q = 1 + {num(p)} : 100 = {num(q)}",
+             f"{num(k)} · {pw(num(q), n)} {approx(exact, 4)}",
+             "Auf zwei Nachkommastellen (Cent) runden."]
+    return rounded_task(f"{eur(k)} € werden {n} Jahre lang mit {num(p)} % Zinseszins angelegt. "
                         "Wie viel Geld ist es dann? Runde auf Cent.", exact, 2, hints, steps,
                         f"zz:{k}:{p}:{n}", unit="€")
 
@@ -129,18 +129,19 @@ def abnahme(rng, level):
     b = rng.choice([200, 400, 800, 1000, 2500])
     p = rng.choice([10, 20, 25, 50]) if level == 1 else rng.choice([5, 8, 12, 15, 20])
     n = rng.randint(2, 3) if level < 3 else rng.randint(4, 6)
-    q = (100 + p) / 100 if up else (100 - p) / 100
-    exact = b * q ** n
+    q = F(100 + p, 100) if up else F(100 - p, 100)
+    start = b if up else b * 10
+    exact = start * q ** n  # exakt als Bruch
     if up:
-        prompt = f"Eine Algenfläche ist {b} cm² groß und wächst jede Woche um {p} %. Wie groß ist sie nach {n} Wochen?"
+        prompt = (f"Eine Algenfläche ist {num(b)} cm² groß und wächst jede Woche um {p} %. "
+                  f"Wie groß ist sie nach {n} Wochen? Runde auf eine Nachkommastelle.")
+        places, unit, rule = 1, "cm²", "Runde auf eine Nachkommastelle."
     else:
-        prompt = f"Ein Auto ist {num(b * 10)} € wert und verliert jedes Jahr {p} % an Wert. Wie viel ist es nach {n} Jahren wert?"
-        exact *= 10
-    unit = "cm²" if up else "€"
-    qs = str(q).replace(".", ",")
-    hints = [f"Der Wachstumsfaktor ist {qs}." if up else f"Es bleiben jedes Jahr {100 - p} % übrig, der Faktor ist {qs}.",
-             "Bestand nach n Schritten = Anfang · qⁿ. Runde auf eine Nachkommastelle."]
-    steps = [f"q = {qs}", f"{num(b if up else b * 10)} · {pw(qs, n)} ≈ {exact:.2f}".replace(".", ","),
-             "Auf eine Nachkommastelle runden."]
-    return rounded_task(prompt + " Runde auf eine Nachkommastelle.", exact, 1, hints, steps,
-                        f"ab:{up}:{b}:{p}:{n}", unit=unit)
+        prompt = (f"Ein Auto ist {eur(start)} € wert und verliert jedes Jahr {p} % an Wert. "
+                  f"Wie viel ist es nach {n} Jahren wert? Runde auf Cent.")
+        places, unit, rule = 2, "€", "Runde auf Cent."
+    hints = [f"Der Wachstumsfaktor ist {num(q)}." if up else f"Es bleiben jedes Jahr {100 - p} % übrig, der Faktor ist {num(q)}.",
+             "Bestand nach n Schritten = Anfang · qⁿ. " + rule]
+    steps = [f"q = {num(q)}", f"{num(start)} · {pw(num(q), n)} {approx(exact, places + 2)}",
+             "Auf eine Nachkommastelle runden." if places == 1 else "Auf zwei Nachkommastellen (Cent) runden."]
+    return rounded_task(prompt, exact, places, hints, steps, f"ab:{up}:{b}:{p}:{n}", unit=unit)

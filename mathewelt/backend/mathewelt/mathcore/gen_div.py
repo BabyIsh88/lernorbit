@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .build import dec_expr, number_task, remainder_task
-from .numbers import F, decimal_places, num, paren
+from .numbers import F, decimal_places, eur, num, paren
 from .registry import generator
 from .written import written_div
 
@@ -134,19 +134,19 @@ def _sach_teilen(rng, level):
         k, each = rng.randint(2, 6), rng.randint(3, 9)
         money = F(k * each)
         return number_task(
-            f"{k} Kinder teilen sich {num(money)} € gerecht. Wie viel bekommt jedes Kind?",
+            f"{k} Kinder teilen sich {eur(money)} € gerecht. Wie viel bekommt jedes Kind?",
             each, ["Gerecht teilen heißt: durch die Anzahl der Kinder teilen.", f"Rechne {num(money)} : {k}."],
-            [f"{num(money)} € : {k} = {each} €"], f"dsa:teil:{money}:{k}", unit="€", expr=f"F({money.numerator},{k})")
+            [f"{eur(money)} € : {k} = {each} €"], f"dsa:teil:{money}:{k}", unit="€", expr=f"F({money.numerator},{k})")
     k = rng.randint(3, 8)
     each = F(rng.randint(150, 1250), 100)
     while (each * 100) % 5:
         each += F(1, 100)
     total = each * k
     return number_task(
-        f"{k} Freundinnen bezahlen zusammen {num(total, 2)} € für eine Pizza-Party und teilen gerecht. "
+        f"{k} Freundinnen bezahlen zusammen {eur(total)} € für eine Pizza-Party und teilen gerecht. "
         "Wie viel bezahlt jede?",
         each, ["Teile den Gesamtbetrag durch die Anzahl der Personen.", f"Rechne {num(total, 2)} : {k}."],
-        [f"{num(total, 2)} € : {k} = {num(each, 2)} €", f"Probe: {num(each, 2)} € · {k} = {num(total, 2)} €"],
+        [f"{eur(total)} € : {k} = {eur(each)} €", f"Probe: {eur(each)} € · {k} = {eur(total)} €"],
         f"dsa:party:{total}:{k}", unit="€", expr=f"{dec_expr(total)}/F({k})")
 
 
@@ -174,7 +174,8 @@ def _sach_busse(rng, level):
         need,
         [f"Rechne {kids} : {seats}.", "Bleiben Kinder übrig, brauchen sie auch noch einen Bus."],
         [f"{kids} : {seats} = {full} Rest {kids - full * seats}",
-         f"Für die übrigen {kids - full * seats} Kinder braucht man noch einen Bus.", f"Also {need} Busse"],
+         (f"Für das übrige 1 Kind braucht man noch einen Bus." if kids - full * seats == 1 else
+          f"Für die übrigen {kids - full * seats} Kinder braucht man noch einen Bus."), f"Also {need} Busse"],
         f"dsa:bus:{kids}:{seats}", unit="Busse", expr=f"F({need})")
 
 
