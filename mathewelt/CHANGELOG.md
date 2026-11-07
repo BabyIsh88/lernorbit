@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.6.6
+- Aufgaben mit Rest: Über jedem Feld steht jetzt „Ergebnis“ bzw. „Rest“, und das Feld, in das das Zahlenfeld
+  gerade schreibt, bleibt farbig umrandet. Vorher verschwand die Markierung beim ersten Tastendruck, und man sah
+  nicht mehr, ob die Ziffer ins Ergebnis oder in den Rest geht. So landeten Zahlen leicht im falschen Feld.
+- Die Tasten des Zahlenfelds nehmen dem Eingabefeld den Fokus nicht mehr weg (gilt für alle Aufgaben).
+- Rest-Aufgaben nachgeprüft: Aufgabe, Lösung, Rechenweg, Probe und Kästchenraster nennen immer dieselben Zahlen.
+  Neuer Test dafür in `tests/test_aufgaben_check.py`.
+
 ## 0.6.5
 Aufgaben-Check: Aus allen Aufgabentypen wurden je 180 Aufgaben erzeugt und unabhängig nachgerechnet. Alle Lösungen
 stimmten. Gefunden und behoben wurden Fehler in Rechenwegen, Texten und bei der Prüfung:
