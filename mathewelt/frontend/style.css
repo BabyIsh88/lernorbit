@@ -134,7 +134,12 @@ a { color: var(--brand); }
   font-size: 2rem; font-weight: 700; padding: 12px 18px; border-radius: 18px; border: 3px solid var(--line);
   background: var(--bg); min-width: 220px; max-width: 100%; flex: 1; min-height: 72px; text-align: center;
 }
-.answer:focus { outline: none; border-color: var(--brand); }
+.answer:focus, .answer.active { outline: none; border-color: var(--brand); }
+.answer.active { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+.answer-row.remainder { align-items: flex-end; }
+.answer-row.remainder .field { display: flex; flex-direction: column; gap: 4px; flex: 0 1 180px; min-width: 0; }
+.answer-row.remainder .answer.small { min-width: 0; width: 100%; flex: none; }
+.field-label { font-size: .85rem; font-weight: 600; color: var(--muted, #667); }
 .answer.wide { flex: 1 1 260px; }
 .answer.small { min-width: 120px; flex: 0 1 160px; }
 .unit { font-size: 1.4rem; font-weight: 700; color: var(--muted); }
