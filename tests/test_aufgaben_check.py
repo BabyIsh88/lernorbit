@@ -126,3 +126,23 @@ def test_geld_mit_cent_in_der_loesung():
 def test_coefficient_eins_nicht_hingeschrieben():
     for t in _tasks("qf.wert", 60):
         assert not re.search(r"(?<![\d,])1 · ", t.steps[0]), t.steps
+
+
+def test_rest_aufgaben_zahlen_nicht_vertauscht():
+    """Aufgabe, Lösung, Rechenweg und Kästchenraster nennen bei Rest-Aufgaben dieselben Zahlen."""
+    for gid in ("div.mit_rest", "div.sach"):
+        for t in _tasks(gid, 60):
+            if t.answer["type"] != "remainder":
+                continue
+            nums = [int(x.replace(" ", "")) for x in re.findall(r"\d+(?: \d{3})*", t.prompt)]
+            a, b = nums[0], nums[1]
+            q, r = t.answer["q"], t.answer["r"]
+            assert (q, r) == divmod(a, b) and t.answer["divisor"] == b, t.prompt
+            assert t.solution == f"{q} Rest {r}"
+            for s in t.steps:
+                for m in re.finditer(r"Probe: (\d+) · (\d+) \+ (\d+) = (\d+)", s.replace(" ", "")):
+                    assert tuple(map(int, m.groups())) == (q, b, r, a), (t.prompt, s)
+            if t.written and t.written.get("v") == 2:
+                head = "".join(t.written["rows"][0]["cells"])
+                assert head == f"{a}:{b}={q}", (t.prompt, head)
+                assert "".join(t.written["rows"][-1]["cells"]).strip() == str(r)

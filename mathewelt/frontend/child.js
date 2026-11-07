@@ -208,14 +208,23 @@ function renderTask(root, task, lastResult = null) {
     inputs.append(h("div", { class: "answer-row" }, mainInput, task.unit ? h("span", { class: "unit" }, task.unit) : null), preview);
     if (task.input === "set") inputs.append(h("p", { class: "small muted" }, "Mehrere Zahlen trennst du mit ; (Strichpunkt)."));
   } else if (task.input === "remainder") {
+    // Zwei Felder: Das aktive Feld bleibt sichtbar markiert, auch wenn gerade eine Taste des Zahlenfelds
+    // gedrückt wird (sonst sieht man nicht, ob die Ziffer ins Ergebnis oder in den Rest geht).
+    const setField = (f) => {
+      st.field = f;
+      q.classList.toggle("active", f === "q");
+      r.classList.toggle("active", f === "r");
+    };
     const q = h("input", { class: "answer small", type: "text", inputmode: "none", placeholder: "Ergebnis", "aria-label": "Ergebnis", disabled: done,
-      onfocus: () => { st.field = "q"; }, oninput: (e) => { st.q = e.target.value; upd(); } });
+      onfocus: () => setField("q"), onclick: () => setField("q"), oninput: (e) => { st.q = e.target.value; upd(); } });
     const r = h("input", { class: "answer small", type: "text", inputmode: "none", placeholder: "Rest", "aria-label": "Rest", disabled: done,
-      onfocus: () => { st.field = "r"; }, oninput: (e) => { st.r = e.target.value; upd(); } });
+      onfocus: () => setField("r"), onclick: () => setField("r"), oninput: (e) => { st.r = e.target.value; upd(); } });
     mainInput = q;
-    st.field = "q";
-    inputs.append(h("div", { class: "answer-row" }, q, h("span", { class: "unit" }, "Rest"), r));
+    inputs.append(h("div", { class: "answer-row remainder" },
+      h("label", { class: "field" }, h("span", { class: "field-label" }, "Ergebnis"), q),
+      h("label", { class: "field" }, h("span", { class: "field-label" }, "Rest"), r)));
     inputs._fields = { q, r };
+    setField("q");
   } else {
     const box = h("div", { class: "compare" });
     for (const sym of ["<", "=", ">"]) {
@@ -241,6 +250,8 @@ function renderTask(root, task, lastResult = null) {
       if (task.input === "remainder" && ["/", "−", ",", "␣"].includes(k)) { pad.append(h("span")); continue; }
       pad.append(h("button", {
         type: "button", class: /[0-9]/.test(k) ? "" : "op",
+        // Fokus bleibt im Eingabefeld, die Taste stiehlt ihn nicht
+        onpointerdown: (e) => e.preventDefault(), onmousedown: (e) => e.preventDefault(),
         "aria-label": { "⌫": "löschen", "␣": "Leerzeichen für gemischte Zahl", C: "alles löschen", "−": "minus", "/": "Bruchstrich", ",": "Komma",
           ";": "Strichpunkt, trennt mehrere Lösungen", "^": "hoch", "²": "hoch zwei", "·": "mal", "+": "plus", "(": "Klammer auf", ")": "Klammer zu" }[k] || k,
         onclick: () => {
