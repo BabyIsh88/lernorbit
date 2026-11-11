@@ -146,6 +146,8 @@ export function starRow(progress, goal = 5, small = false) {
 export const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 export const WDL = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 export const KIND = { daily: "Tagestraining", friday: "Lernzielkontrolle", placement: "Einstufungstest", extra: "Zusatzübung" };
+/** Art einer Serie für Überschriften; Probearbeiten sind Zusatzübungen mit eigenem Modus. */
+export const kindLabel = (s) => s.mode === "probe" ? `Probearbeit${s.probe_topic ? " " + s.probe_topic : ""}` : KIND[s.kind] || "Übung";
 
 export function fmtDate(iso, withYear = false) {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
@@ -180,3 +182,14 @@ export function longDate(iso) {
   const wd = WDL[(new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7];
   return `${wd}, ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}`;
 }
+
+/** Wochenziele mit Fortschrittsbalken (gleiche Karte wie beim Kind). */
+export function goalsCard(g, title) {
+  return h("div", { class: "card" }, h("h2", {}, title),
+    h("p", { class: "small muted" }, g.all_done ? "Alle Ziele dieser Woche geschafft!" : `${g.done} von ${g.total} geschafft. Die Ziele gelten bis Sonntag.`),
+    h("div", { class: "goals" }, g.goals.map((x) => h("div", { class: "goal" + (x.done ? " done" : "") },
+      h("div", { class: "goal-head" }, h("span", {}, x.done ? "✓ " : "", x.title), h("span", { class: "small muted" }, `${x.value}/${x.target}`)),
+      h("div", { class: "goal-bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": x.target, "aria-valuenow": x.value },
+        h("span", { style: { width: `${Math.round(x.value / x.target * 100)}%` } }))))));
+}
+
