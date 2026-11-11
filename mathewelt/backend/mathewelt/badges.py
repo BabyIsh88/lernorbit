@@ -30,6 +30,23 @@ BADGES: dict[str, tuple[str, str, str, str]] = {
     "aufgaben_500": ("Super fleißig", "500 Aufgaben gelöst", "mountain", "teal"),
     "blitz_15": ("Blitzschnell", "15 richtige in einer Blitzrunde", "bolt", "orange"),
     "belohnung": ("Belohnung!", "Die ersten 5 Sterne für eine Belohnung", "gift", "pink"),
+    # 0.6.8
+    "sterne_50": ("Sternenmeer", "50 Sterne gesammelt", "stars", "violet"),
+    "sterne_100": ("Galaxie", "100 Sterne gesammelt", "planet", "violet"),
+    "serie_20": ("Legende", "20 erfolgreiche Lerntage hintereinander", "crown", "gold"),
+    "fehlerfrei_5": ("Perfektionist", "5 Tagestrainings komplett beim ersten Versuch richtig", "check", "teal"),
+    "fehlerheft_25": ("Fehler-Meister", "25 Aufgaben aus dem Fehlerheft ausgebügelt", "book", "violet"),
+    "aufgaben_1000": ("Mathe-Marathon", "1000 Aufgaben gelöst", "mountain", "gold"),
+    "blitz_25": ("Rechenrakete", "25 richtige in einer Blitzrunde", "rocket", "orange"),
+    "blitz_runden_10": ("Blitz-Fan", "10 Blitzrunden gespielt", "bolt", "blue"),
+    "probe_1": ("Generalprobe", "Die erste Probe-Klassenarbeit geschrieben", "clock", "blue"),
+    "probe_gut": ("Gut vorbereitet", "Eine Probe-Klassenarbeit mit „gut“ oder besser", "clock", "green"),
+    "probe_sehr_gut": ("Klassenarbeits-Ass", "Eine Probe-Klassenarbeit mit „sehr gut“", "trophy", "violet"),
+    "wochenziel_1": ("Ziel erreicht", "Alle Wochenziele einer Woche geschafft", "target", "green"),
+    "wochenziel_4": ("Zielstrebig", "In 4 Wochen alle Wochenziele geschafft", "target", "gold"),
+    "comeback": ("Nicht aufgegeben", "Mit der Nachbearbeitung doch noch einen Stern geholt", "heart", "pink"),
+    "allrounder": ("Allrounder", "In 5 verschiedenen Themen je 20 Aufgaben gelöst", "compass", "teal"),
+    "gipfel": ("Gipfelstürmer", "In einem Unterthema die Stufe „schwer“ erreicht", "mountain", "blue"),
 }
 PROFI_RUN = 10  # so viele Aufgaben eines Themas hintereinander beim ersten Versuch richtig
 TOPIC_ICONS = {"brueche": "pie", "multiplikation": "times", "division": "divide", "rationale": "plusminus",
@@ -50,8 +67,23 @@ def _stats(mw) -> dict:
         "SELECT 1 FROM tasks t WHERE t.session_id=s.id AND t.retry_of IS NULL AND COALESCE(t.first_correct,0)=0)")["c"]
     very_good = any((json.loads(r["result"]) if r["result"] else {}).get("grade") == "sehr gut"
                     for r in db.q("SELECT result FROM sessions WHERE kind='friday' AND status='completed'"))
+    rounds = db.one("SELECT COUNT(*) c FROM blitz_rounds WHERE status='done'")["c"]
+    probes = [(json.loads(r["result"]) or {}).get("probe") for r in db.q(
+        "SELECT result FROM sessions WHERE kind='extra' AND status='completed' AND result LIKE '%\"probe\"%'")]
+    probes = [p for p in probes if p]
+    comeback = any((json.loads(r["result"]) if r["result"] else {}).get("success") for r in db.q(
+        "SELECT result FROM sessions WHERE kind IN ('daily','friday') AND retry_used=1 AND status='completed'")
+        if (json.loads(r["result"]) if r["result"] else {}).get("first_correct", 0)
+        < (json.loads(r["result"]) if r["result"] else {}).get("needed", 0))
+    topics20 = db.one("SELECT COUNT(*) c FROM (SELECT t.topic_id FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                      "WHERE t.final_correct=1 AND s.kind!='placement' GROUP BY t.topic_id HAVING COUNT(*)>=20)")["c"]
+    top = db.one("SELECT COUNT(*) c FROM skills WHERE level=3 AND source='adaptiv'")["c"]
+    from .goals import weeks_all_done
     return {"stars": stars, "solved": solved, "fixed": fixed, "rewards": rewards, "blitz": blitz,
-            "flawless": flawless, "very_good": very_good, **_streaks(mw)}
+            "flawless": flawless, "very_good": very_good, "rounds": rounds,
+            "probes": len(probes), "probe_grades": {p.get("grade") for p in probes},
+            "comeback": comeback, "topics20": topics20, "top_level": top,
+            "goal_weeks": weeks_all_done(mw), **_streaks(mw)}
 
 
 def _streaks(mw) -> dict:
@@ -99,6 +131,13 @@ def earned_codes(mw) -> set[str]:
         "fehlerheft_1": st["fixed"] >= 1, "fehlerheft_10": st["fixed"] >= 10,
         "aufgaben_100": st["solved"] >= 100, "aufgaben_500": st["solved"] >= 500,
         "blitz_15": st["blitz"] >= 15, "belohnung": st["rewards"] >= 1,
+        "sterne_50": st["stars"] >= 50, "sterne_100": st["stars"] >= 100, "serie_20": st["best_streak"] >= 20,
+        "fehlerfrei_5": st["flawless"] >= 5, "fehlerheft_25": st["fixed"] >= 25, "aufgaben_1000": st["solved"] >= 1000,
+        "blitz_25": st["blitz"] >= 25, "blitz_runden_10": st["rounds"] >= 10,
+        "probe_1": st["probes"] >= 1, "probe_gut": bool(st["probe_grades"] & {"gut", "sehr gut"}),
+        "probe_sehr_gut": "sehr gut" in st["probe_grades"],
+        "wochenziel_1": st["goal_weeks"] >= 1, "wochenziel_4": st["goal_weeks"] >= 4,
+        "comeback": st["comeback"], "allrounder": st["topics20"] >= 5, "gipfel": st["top_level"] >= 1,
     }
     codes = {c for c, ok in rules.items() if ok}
     codes |= {f"profi:{t}" for t in _profi_topics(mw)}

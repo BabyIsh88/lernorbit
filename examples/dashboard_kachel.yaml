@@ -9,3 +9,23 @@ features_position: bottom
 tap_action:
   action: navigate
   navigation_path: /XXXXXXXX_mathewelt
+
+---
+# Zweite Kachel (optional): Wochenziele und Neuigkeiten aus der Woche. Nur Bordmittel (Markdown-Karte).
+type: markdown
+title: Mathe diese Woche
+content: >-
+  {% set w = 'sensor.mathewelt_woche' %}
+  **{{ state_attr(w, 'text') }}**
+  {% for z in state_attr(w, 'ziele') or [] %}
+  {{ z }}
+  {% endfor %}
+  🏅 {{ state_attr(w, 'abzeichen') }} Abzeichen{% if state_attr(w, 'neuestes_abzeichen') %}, zuletzt „{{ state_attr(w, 'neuestes_abzeichen') }}“{% endif %}
+
+  📒 Fehlerheft: {{ state_attr(w, 'fehlerheft_faellig') }} fällig, {{ state_attr(w, 'fehlerheft_offen') }} offen
+  {% if state_attr(w, 'lehrstoff') %}
+
+  📚 Lehrstoff: {{ state_attr(w, 'lehrstoff') }}{% endif %}
+  {% if state_attr(w, 'probearbeit') %}
+
+  📝 Probearbeit: {{ state_attr(w, 'probearbeit') }}{% endif %}

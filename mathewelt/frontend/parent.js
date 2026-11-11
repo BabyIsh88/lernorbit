@@ -1,6 +1,6 @@
 // Elternbereich der Mathewelt. Die Rechte prüft der Server; hier nur Oberfläche.
 
-import { KIND, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
+import { KIND, goalsCard, kindLabel, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
 import { badgeSVG } from "./visual.js";
 
 const kidGen = () => gen(names.child) || "den";
@@ -23,7 +23,7 @@ function sessionRow(s) {
   const r = s.result || {};
   return h("tr", {},
     h("td", { class: "nowrap" }, h("a", { href: `#/eltern/serie/${s.id}`, title: "Details ansehen" }, fmtDate(s.day))),
-    h("td", {}, KIND[s.kind]),
+    h("td", {}, kindLabel(s)),
     h("td", {}, status[s.status]),
     h("td", {}, `${s.done}/${s.total}`),
     h("td", {}, `${s.first_correct} (${rate(s.first_correct, s.total)})`),
@@ -71,6 +71,7 @@ export async function pOverview(root) {
     h("div", { class: "card" }, h("h2", {}, "Home Assistant"),
       h("p", {}, o.ha_connected ? "Verbunden. Sensoren und Benachrichtigungen sind aktiv." : "Nicht verbunden (Vorschau oder Entwicklung)."))));
   root.append(lehrstoffCard(o.lehrstoff || {}));
+  if (o.goals) root.append(goalsCard(o.goals, "Wochenziele"));
   if (o.not_taught && o.not_taught.length) root.append(notTaughtCard(o.not_taught));
   if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft));
   if (o.badges) {

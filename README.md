@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.7-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.8-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -29,6 +29,8 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der vollständige Rechenweg zum Durchklicken: schriftlich Ziffer für Ziffer wie im Heft, bei Brüchen jeder Zwischenschritt. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen mit neuen Zahlen zurück.
+- **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
+- **Wochenziele und Abzeichen.** Kleine Ziele für jede Woche und 31 Abzeichen plus „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht und der Vergleich mit den echten Schulnoten.
@@ -102,7 +104,9 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Fehlerheft | Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen mit neuen Zahlen wieder. Erst nach drei richtigen Runden ausgebügelt, bei einem Fehler wieder von vorn (bis 3 pro Tag, einstellbar) |
 | Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und kommen dreimal so oft. Optional aus einem `input_text`-Helfer in Home Assistant |
 | Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
-| Abzeichen | 15 Abzeichen mit eigener Grafik plus „Profi“ je Thema; ohne Einfluss auf Sterne |
+| Abzeichen | 31 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer …); ohne Einfluss auf Sterne |
+| Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
+| Wochenziele | Automatisch aus dem Lernstand: Sterne der Woche, Fehlerheft-Aufgaben richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
 | Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 
@@ -172,7 +176,7 @@ Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
-- **Klassenarbeit-Training**: Datum eintragen, die Woche davor übt genau diese Themen und endet mit einer Probearbeit
+- **Klassenarbeit-Training**: Datum eintragen, die Woche davor übt genau diese Themen (die Probearbeit gibt es schon)
 - **Themen-Fahrplan**: Themen schalten sich zum geplanten Datum selbst ein
 - **Druckansicht**: Lernzielkontrolle oder Übungsblatt als PDF
 - **Abend-Hinweis an die Eltern**, wenn um 19 Uhr noch nicht angefangen wurde
@@ -220,6 +224,7 @@ Im Elternbereich gibt es zusätzlich „Sicherung herunterladen“ und „Wieder
 
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Sterne gesamt; Attribute fortschritt, ziel, genehmigt
+- `sensor.mathewelt_woche`: erreichte Wochenziele; Attribute ziele (Liste mit ✓/○), ziele_gesamt, alle_geschafft, abzeichen, neuestes_abzeichen, fehlerheft_offen, fehlerheft_faellig, lehrstoff, probearbeit (letzte Note), probearbeit_tag
 - Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
 
 ## Ordner
