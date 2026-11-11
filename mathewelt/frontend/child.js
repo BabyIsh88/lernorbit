@@ -179,7 +179,7 @@ function renderTask(root, task, lastResult = null) {
     h("span", {}, `Aufgabe ${task.pos + 1}`),
     h("span", { class: "lvl" }, task.level_name),
     isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null,
-    task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor ein paar Tagen knifflig. Jetzt kommt sie noch einmal." }, "Aus deinem Fehlerheft") : null));
+    task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor Kurzem knifflig. Sie kommt noch ein paarmal wieder, bis sie sitzt." }, "Aus deinem Fehlerheft") : null));
   const long = task.prompt.length > 70;
   const taskCls = "task" + (long ? " long" : "");
   left.append(wantsMarker(task) ? markablePrompt(task, taskCls) : h("div", { class: taskCls, html: mathHTML(task.prompt) }));
@@ -236,6 +236,7 @@ function renderTask(root, task, lastResult = null) {
     inputs.append(box);
   }
   left.append(inputs);
+  if (task.grid_blank && !done) left.append(selfGrid(task));
 
   // Tastenfeld
   if (task.input !== "compare" && !done) {
@@ -364,6 +365,73 @@ function renderTask(root, task, lastResult = null) {
   async function reload() { learn.session = await api(`child/session/${learn.session.id}`); renderLearn(root); }
 }
 
+// Selbst rechnen im Rechenkästchen wie im Heft. Die App prüft auf Wunsch, ohne dass es als Versuch zählt,
+// und markiert nur das erste falsche Kästchen. Eingaben bleiben erhalten, solange die Seite offen ist.
+const gridMemory = new Map();
+
+function selfGrid(task) {
+  const g = task.grid_blank;
+  const mem = gridMemory.get(task.id) || { open: false, cells: {}, sel: null, bad: [] };
+  gridMemory.set(task.id, mem);
+  const wrap = h("div", { class: "selfgrid" });
+  const msg = h("p", { class: "small", "aria-live": "polite" });
+  const tbl = h("table", { class: "written self" });
+  const key = (r, c) => `${r}:${c}`;
+  const draw = () => {
+    tbl.innerHTML = "";
+    g.rows.forEach((row, r) => {
+      const tr = h("tr", { class: row.kind || "" });
+      row.cells.forEach((given, c) => {
+        if (!row.edit[c]) { tr.append(h("td", { class: "given" }, given === "-" ? "−" : given)); return; }
+        const k = key(r, c);
+        const cls = ["cell", mem.sel === k ? "sel" : "", mem.bad.includes(k) ? "bad" : ""].filter(Boolean).join(" ");
+        tr.append(h("td", { class: cls, role: "button", tabindex: 0, "aria-label": `Zeile ${r + 1}, Spalte ${c + 1}`,
+          onclick: () => { mem.sel = k; draw(); } }, mem.cells[k] || ""));
+      });
+      tbl.append(tr);
+    });
+  };
+  const move = (k) => {
+    const [r, c] = k.split(":").map(Number);
+    const step = g.dir === "ltr" ? 1 : -1;
+    for (let x = c + step; x >= 0 && x < g.cols; x += step) if (g.rows[r].edit[x]) return key(r, x);
+    return k;
+  };
+  const type = (d) => {
+    if (!mem.sel) { msg.textContent = "Tippe zuerst ein Kästchen an."; return; }
+    if (d === "⌫") { delete mem.cells[mem.sel]; }
+    else { mem.cells[mem.sel] = d; mem.sel = move(mem.sel); }
+    mem.bad = [];
+    draw();
+  };
+  const check = async () => {
+    const cells = Object.entries(mem.cells).filter(([, v]) => v).map(([k, v]) => [...k.split(":").map(Number), v]);
+    try {
+      const r = await api(`child/task/${task.id}/grid`, { method: "POST", body: { cells } });
+      mem.bad = r.cells.map(([a, b]) => key(a, b));
+      if (mem.bad.length) mem.sel = mem.bad[0];
+      msg.className = "small feedback " + ({ complete: "ok", wrong: "bad", misplaced: "warn" }[r.status] || "info");
+      msg.textContent = r.message + (r.need && r.status !== "complete" ? ` (${r.ok} von ${r.need} Ziffern richtig)` : "");
+      draw();
+    } catch (err) { toast(err.message); }
+  };
+  const pad = h("div", { class: "keypad grid-keys" }, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "⌫"].map((d) =>
+    h("button", { type: "button", class: d === "⌫" ? "op" : "", "aria-label": d === "⌫" ? "Kästchen löschen" : d, onclick: () => type(d) }, d)));
+  const body = h("div", { class: "card", hidden: !mem.open },
+    h("p", { class: "small muted", style: { marginTop: 0 } }, g.dir === "ltr"
+      ? "Rechne wie im Heft: Tippe ein Kästchen an und schreibe die Ziffer. Beim Teilen geht es von links nach rechts."
+      : "Rechne wie im Heft: Tippe ein Kästchen an und schreibe die Ziffer. Beim Malnehmen geht es von rechts nach links. Überträge (kleine Zeile) darfst du weglassen."),
+    h("div", { class: "written-wrap" }, tbl), pad, msg,
+    h("div", { class: "actions" },
+      h("button", { class: "btn sm", onclick: check }, "Kästchen prüfen"),
+      h("button", { class: "btn soft sm", onclick: () => { mem.cells = {}; mem.bad = []; msg.textContent = ""; draw(); } }, "Alles löschen")));
+  const toggle = h("button", { class: "btn soft sm", onclick: () => { mem.open = !mem.open; body.hidden = !mem.open; toggle.textContent = mem.open ? "Rechenkästchen zuklappen" : "Im Rechenkästchen rechnen"; } },
+    mem.open ? "Rechenkästchen zuklappen" : "Im Rechenkästchen rechnen");
+  draw();
+  wrap.append(toggle, body);
+  return wrap;
+}
+
 // Rechenweg zum Durchklicken: ein Schritt nach dem anderen, das Raster wächst mit.
 // Beim neuen Raster (v: 2) erscheint jede Ziffer in ihrem eigenen Schritt; die Ziffern,
 // mit denen gerade gerechnet wird, sind blau umrandet, die neu geschriebene ist gelb.
@@ -489,7 +557,7 @@ export async function viewProgress(root) {
   try {
     const f = (await api("child/badges")).fehlerheft;
     root.append(h("div", { class: "card" }, h("h2", {}, "Mein Fehlerheft"),
-      h("p", { class: "muted" }, "Aufgaben, die beim ersten Versuch nicht geklappt haben, kommen ein paar Tage später noch einmal, mit anderen Zahlen."),
+      h("p", { class: "muted" }, "Aufgaben, die beim ersten Versuch nicht geklappt haben, kommen mit anderen Zahlen wieder: am nächsten Tag, dann nach 3 und nach 7 Tagen. Klappt es dreimal, ist die Aufgabe ausgebügelt."),
       f.total ? h("div", { class: "row" },
         h("span", {}, h("strong", {}, f.done), " ausgebügelt"),
         h("span", {}, h("strong", {}, f.open), " kommen noch"))

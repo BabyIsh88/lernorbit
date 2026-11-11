@@ -199,7 +199,8 @@ CREATE TABLE IF NOT EXISTS review_items (
     level          INTEGER NOT NULL,
     prompt         TEXT NOT NULL,
     due_day        TEXT NOT NULL,
-    tries          INTEGER NOT NULL DEFAULT 0,
+    tries          INTEGER NOT NULL DEFAULT 0,    -- Fehlversuche beim Wiederholen
+    stage          INTEGER NOT NULL DEFAULT 0,    -- erledigte Wiederholungsrunden (1, 3, 7 Tage)
     status         TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','dropped')),
     created_at     TEXT NOT NULL,
     done_at        TEXT
@@ -233,6 +234,12 @@ CREATE TABLE IF NOT EXISTS audit (
 """
 
 
+# Spalten, die nach der ersten Version dazugekommen sind (ältere Datenbanken bekommen sie beim Start)
+ADDED_COLUMNS = [
+    ("review_items", "stage", "INTEGER NOT NULL DEFAULT 0"),  # 0.6.7: Wiederholen nach 1, 3, 7 Tagen
+]
+
+
 class Database:
     """Dünne Hülle um sqlite3 mit einer Verbindung und einer Sperre.
 
@@ -256,6 +263,10 @@ class Database:
     def _migrate(self) -> None:
         with self.lock:
             self.conn.executescript(SCHEMA)
+            for table, col, ddl in ADDED_COLUMNS:
+                have = {r[1] for r in self.conn.execute(f"PRAGMA table_info({table})")}
+                if col not in have:
+                    self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}")
             row = self.conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
             if row is None:
                 self.conn.execute("INSERT INTO meta(key, value) VALUES('schema_version', ?)", (str(SCHEMA_VERSION),))
