@@ -21,6 +21,10 @@ Tipps für Texte und Rechenwege:
   Stellen mehr als die Lösung, damit man beim Abschreiben richtig rundet. Wenn möglich exakt mit `Fraction` rechnen
   und den Bruch an `rounded_task` geben.
 - Teilrechnungen in derselben Reihenfolge wie die Aufgabe schreiben.
+- Typische Fehler als `misconceptions` an die Antwort hängen: `[{"value": "16x+9", "code": "first_only", "hint": "…"}]`
+  (bei Zahlen über `number_task(..., misconceptions=…)`, bei Termen direkt in `task.answer`). Trifft eine Antwort
+  genau diesen Wert, sieht das Kind den Hinweis und die Eltern sehen den Fehler unter „Fehlerarten“. Für neue Codes
+  einen Text in `ERROR_LABELS` und einen Tipp in `ERROR_TIPS` (service.py) eintragen.
 
 Antwortformen: `any`, `reduced` (gekürzt), `mixed`, `improper`, `decimal`, `integer`, `den:N` (bestimmter Nenner), Division mit Rest, Vergleich (<, >, =).
 

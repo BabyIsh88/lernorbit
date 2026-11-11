@@ -294,3 +294,72 @@ def grid_upto(grid: dict, k: int) -> dict:
             r.pop("line", None)
         rows.append(r)
     return {**grid, "rows": rows, "focus": grid["focus"][:k + 1]}
+
+
+# ------------------------------------------------------------------ Selbst ins Raster schreiben (0.6.7)
+
+def blank_grid(grid: dict) -> dict:
+    """Leeres Rechenkästchen-Raster zum Selbstrechnen: nur die Aufgabe steht schon da.
+
+    Alle anderen Kästchen sind frei beschreibbar (wie im Heft), es wird nichts verraten:
+    keine Striche, keine Notizen, keine Ergebnisstellen.
+    """
+    rows = []
+    for r in grid["rows"]:
+        given = [c if a == 0 else "" for c, a in zip(r["cells"], r["at"])]
+        rows.append({"cells": given, "edit": [a != 0 for a in r["at"]], "kind": r.get("kind", "")})
+    head = "".join(grid["rows"][0]["cells"])
+    return {"cols": grid["cols"], "rows": rows, "dir": "ltr" if ":" in head else "rtl"}
+
+
+def _step_label(text: str) -> str:
+    """„   Abziehen: 12 − 10 = 2 …“ -> „Abziehen“, „   Zehner: …“ -> „Zehner“."""
+    head = text.strip().split(":", 1)[0]
+    return head if ":" in text and len(head) <= 14 and " " not in head else ""
+
+
+def check_grid(grid: dict, steps: list[str], filled: dict[tuple[int, int], str]) -> dict:
+    """Selbst geschriebene Ziffern mit dem Raster vergleichen.
+
+    Gemeldet wird nur das erste falsche Kästchen in Rechenreihenfolge (sonst wäre es ein
+    Ratespiel um einzelne Ziffern). Überträge darf man weglassen; Minuszeichen sind egal.
+    """
+    wrong, extra, need, ok = [], [], 0, 0
+    for (r, c), v in filled.items():
+        if not (0 <= r < len(grid["rows"]) and 0 <= c < grid["cols"]) or not v:
+            continue
+        row = grid["rows"][r]
+        want, at = row["cells"][c], row["at"][c]
+        if at == 0:
+            continue  # gehört zur Aufgabe
+        if at is None or not want.isdigit():
+            if at is None:
+                extra.append((r, c))
+            continue
+        if v != want:
+            wrong.append((at, r, c))
+    for r, row in enumerate(grid["rows"]):
+        if row.get("kind") == "carry":
+            continue
+        for c, (want, at) in enumerate(zip(row["cells"], row["at"])):
+            if at and want.isdigit():
+                need += 1
+                ok += filled.get((r, c)) == want
+    if wrong:
+        at, r, c = min(wrong)
+        label = _step_label(steps[at]) if at < len(steps) else ""
+        where = {"Einer": "bei den Einern", "Zehner": "bei den Zehnern", "Hunderter": "bei den Hundertern",
+                 "Tausender": "bei den Tausendern", "Malnehmen": "beim Malnehmen", "Abziehen": "beim Abziehen",
+                 "Teilen": "beim Teilen", "Herunterholen": "beim Herunterholen"}.get(label, "")
+        msg = "Das markierte Kästchen stimmt noch nicht." + (f" Schau {where} noch einmal genau hin." if where else
+                                                             " Rechne diesen Schritt noch einmal.")
+        return {"status": "wrong", "cells": [[r, c]], "message": msg, "ok": ok, "need": need}
+    if extra:
+        r, c = min(extra)
+        return {"status": "misplaced", "cells": [[r, c]], "ok": ok, "need": need,
+                "message": "In dieses Kästchen gehört keine Ziffer. Achte darauf, dass die Stellen genau untereinander stehen."}
+    if need and ok == need:
+        return {"status": "complete", "cells": [], "ok": ok, "need": need,
+                "message": "Alles richtig gerechnet! Trag dein Ergebnis jetzt unten ein."}
+    return {"status": "ok_so_far", "cells": [], "ok": ok, "need": need,
+            "message": "Bis hierhin stimmt alles. Rechne weiter." if ok else "Fang an zu rechnen: Tippe ein Kästchen an."}

@@ -70,6 +70,7 @@ export async function pOverview(root) {
       o.stars.open_rewards.length ? h("a", { class: "btn sm", href: "#/eltern/sterne" }, `${o.stars.open_rewards.length} Belohnung(en) bearbeiten`) : null),
     h("div", { class: "card" }, h("h2", {}, "Home Assistant"),
       h("p", {}, o.ha_connected ? "Verbunden. Sensoren und Benachrichtigungen sind aktiv." : "Nicht verbunden (Vorschau oder Entwicklung)."))));
+  root.append(lehrstoffCard(o.lehrstoff || {}));
   if (o.not_taught && o.not_taught.length) root.append(notTaughtCard(o.not_taught));
   if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft));
   if (o.badges) {
@@ -80,15 +81,58 @@ export async function pOverview(root) {
   }
   root.append(h("div", { class: "card" }, h("h2", {}, "Diese Woche"), sessionTable(o.week)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Themen der letzten 4 Wochen"), topicTable(o.stats_4w)));
-  root.append(h("div", { class: "card" }, h("h2", {}, "Häufigste Fehler (4 Wochen)"),
-    o.errors_4w.length ? h("ul", {}, o.errors_4w.map((e) => h("li", {}, `${e.label} bei ${e.subtopic}: ${e.n}×`))) : h("p", { class: "muted" }, "Keine Fehler erfasst.")));
+  root.append(errorTypesCard(o.error_types_4w || [], "Fehlerarten (4 Wochen)"));
+}
+
+/** Fehlerarten: was dahintersteckt, wo es auftritt und echte Beispiele mit Antwort und Lösung. */
+function errorTypesCard(types, title) {
+  const card = h("div", { class: "card" }, h("h2", {}, title));
+  if (!types.length) { card.append(h("p", { class: "muted" }, "Keine Fehler erfasst.")); return card; }
+  card.append(h("p", { class: "small muted" }, `Erkannte Fehlermuster in ${kidGen()} Antworten. Tippe auf eine Zeile für Beispiele und einen Tipp.`));
+  for (const t of types) {
+    const where = t.subtopics.slice(0, 3).map((x) => `${x.name} (${x.n})`).join(", ");
+    card.append(h("details", { class: "errtype" },
+      h("summary", {}, h("strong", {}, t.label), ` · ${t.n}×`, h("span", { class: "small muted" }, ` · ${where}`)),
+      t.tip ? h("p", { class: "small" }, t.tip) : null,
+      h("div", { class: "scroll" }, h("table", { class: "small" },
+        h("thead", {}, h("tr", {}, h("th", {}, "Aufgabe"), h("th", {}, "Antwort"), h("th", {}, "Richtig"))),
+        h("tbody", {}, t.examples.map((e) => h("tr", {},
+          h("td", { html: mathHTML(e.prompt) }), h("td", { class: "nowrap bad-text" }, e.given), h("td", { class: "nowrap", html: mathHTML(e.solution) }))))))));
+  }
+  return card;
+}
+
+const LEVEL_WORD = { 1: "leicht", 2: "mittel", 3: "schwer", auto: "automatisch" };
+
+/** Lehrstoff der Woche: was gerade in der Schule dran ist, kommt öfter (und auf Wunsch auf einer festen Stufe). */
+function lehrstoffCard(l) {
+  const input = h("input", { type: "text", value: l.text || "", placeholder: "z. B. Ausmultiplizieren:leicht, Zusammenfassen", style: { width: "100%" } });
+  const info = h("div", {});
+  const draw = (x) => {
+    info.innerHTML = "";
+    if (x.on && x.on.length) {
+      info.append(h("p", { class: "small" }, h("strong", {}, "Schwerpunkt: "),
+        x.on.map((e) => `${e.name} (${e.topic}${e.level ? ", " + LEVEL_WORD[e.level] : ""})`).join(" · ")));
+    }
+    if (x.off && x.off.length) info.append(h("p", { class: "small" }, h("strong", {}, "Ausgeschaltet: "), x.off.map((e) => e.name).join(", ")));
+    if (x.unknown && x.unknown.length) info.append(h("p", { class: "small err" }, "Nicht erkannt: " + x.unknown.join(", ")));
+    if (x.error) info.append(h("p", { class: "small err" }, `Aus Home Assistant nicht übernommen („${x.error_text}“): ${x.error}`));
+    if (x.at) info.append(h("p", { class: "small muted" }, `Zuletzt geändert am ${fmtDate(x.at.slice(0, 10))} von ${x.by}.`));
+  };
+  draw(l);
+  return h("div", { class: "card" }, h("h2", {}, "Lehrstoff der Woche"),
+    h("p", { class: "small muted" }, "Was gerade in der Schule dran ist: Diese Unterthemen werden eingeschaltet und kommen im Tagestraining deutlich öfter. Namen oder Themen mit Komma trennen. Mit „:leicht“, „:mittel“ oder „:schwer“ legst du die Stufe fest, ein Minus davor schaltet ein Unterthema aus. Der Schwerpunkt der Vorwoche bleibt eingeschaltet, aber mit normalem Gewicht."),
+    input, info,
+    h("div", { class: "actions" }, h("button", { class: "btn sm", onclick: async () => {
+      try { const r = await api("parent/lehrstoff", { method: "POST", body: { text: input.value } }); draw(r); toast("Lehrstoff übernommen, gilt ab sofort"); } catch (err) { toast(err.message); }
+    } }, "Übernehmen")));
 }
 
 const REVIEW_STATUS = { open: ["kommt noch", "warn"], done: ["ausgebügelt", "ok"], dropped: ["aufgegeben", "bad"] };
 
 function fehlerheftCard(f) {
   const card = h("div", { class: "card" }, h("h2", {}, "Fehlerheft"),
-    h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt ${f.delay_days || 3} Tage später mit neuen Zahlen wieder. Klappt es dann, ist die Aufgabe ausgebügelt. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen.`),
+    h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt mit neuen Zahlen wieder: nach ${(f.stages || [1, 3, 7]).join(", ").replace(/, (\d+)$/, " und $1")} Tagen. Erst wenn es ${f.rounds || 3}-mal hintereinander klappt, ist die Aufgabe ausgebügelt. Geht es wieder schief, beginnt es von vorn. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen.`),
     h("div", { class: "row" },
       h("span", {}, h("strong", {}, f.open), " offen", f.due ? ` (${f.due} fällig)` : ""),
       h("span", {}, h("strong", {}, f.done), " ausgebügelt"),
@@ -100,7 +144,7 @@ function fehlerheftCard(f) {
         h("td", { class: "small" }, r.subtopic),
         h("td", { class: "small", html: mathHTML(r.prompt) }),
         h("td", {}, h("span", { class: "badge " + REVIEW_STATUS[r.status][1] }, REVIEW_STATUS[r.status][0]),
-          r.status === "open" ? h("span", { class: "small muted" }, ` ab ${fmtDate(r.due_day)}`) : null))))))));
+          r.status === "open" ? h("span", { class: "small muted" }, ` Runde ${(r.stage || 0) + 1} von ${f.rounds || 3}, ab ${fmtDate(r.due_day)}`) : null))))))));
   }
   return card;
 }
@@ -139,8 +183,7 @@ export async function pResults(root) {
     const [days, stats] = await Promise.all([api(`parent/days?start=${start}&end=${end}`), api(`parent/stats?start=${start}&end=${end}`)]);
     box.append(h("div", { class: "card" }, h("h2", {}, "Tagesergebnisse und Lernzielkontrollen"), sessionTable(days.slice().reverse())));
     box.append(h("div", { class: "card" }, h("h2", {}, "Erfolgsquoten pro Thema und Unterthema"), topicTable(stats.topics)));
-    box.append(h("div", { class: "card" }, h("h2", {}, "Fehlerarten"),
-      stats.errors.length ? h("ul", {}, stats.errors.map((e) => h("li", {}, `${e.label} bei ${e.subtopic}: ${e.n}×`))) : h("p", { class: "muted" }, "Keine.")));
+    box.append(errorTypesCard(stats.error_types || [], "Fehlerarten"));
   }
   await load();
   root.append(await blitzCardParent());
@@ -638,6 +681,12 @@ export async function pSettings(root) {
     h("div", { class: "actions" }, h("button", { class: "btn sm", onclick: async () => {
       try { await api("parent/settings", { method: "PUT", body: { holidays_free: hol.checked, holiday_entities: ents.value.split(",").map((x) => x.trim()).filter(Boolean), workday_entity: wd.value.trim() } }); toast("Gespeichert"); } catch (err) { toast(err.message); }
     } }, "Speichern"))));
+  const lse = h("input", { type: "text", value: s.lehrstoff_entity || "", placeholder: "input_text.mathewelt_lehrstoff", style: { width: "100%" } });
+  root.append(h("div", { class: "card" }, h("h2", {}, "Lehrstoff der Woche aus Home Assistant"),
+    h("p", { class: "small muted" }, "Optional: Ein Textfeld-Helfer in Home Assistant. Ändert sich sein Text, übernimmt die App ihn innerhalb von 5 Minuten als Lehrstoff der Woche (gleiches Format wie auf der Übersicht)."), lse,
+    h("div", { class: "actions" }, h("button", { class: "btn sm", onclick: async () => {
+      try { await api("parent/settings", { method: "PUT", body: { lehrstoff_entity: lse.value.trim() } }); toast("Gespeichert"); } catch (err) { toast(err.message); }
+    } }, "Speichern"))));
 
   const rname = h("input", { type: "text", maxlength: 40, value: s.reward_name || "", placeholder: "Belohnungstag" });
   root.append(h("div", { class: "card" }, h("h2", {}, "Belohnung"),
@@ -734,6 +783,7 @@ const AUDIT_LABELS = {
   free_day: "Lernfreier Tag", extra_release: "Zusatzübung freigegeben", day_plan_delete: "Tagesplan gelöscht",
   day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
   school_grade: "Schulnote eingetragen", school_grade_delete: "Schulnote gelöscht", reset_progress: "Neu angefangen",
+  lehrstoff: "Lehrstoff der Woche",
 };
 
 // Details aus dem Protokoll lesbar machen: {"mode": "immediate", "effective_from": "2026-11-04"} → sofort · gilt ab Mi 04.11.
@@ -742,7 +792,7 @@ const AUDIT_KEYS = {
   topic: "Thema", subtopic: "Unterthema", generator: "Aufgabentyp", file: "Datei", topics: "Themen", status: "Status",
   weight: "Gewicht", difficulty: "Schwierigkeit", archived: "archiviert", description: "Beschreibung", grade: "Klasse",
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", weights: "Gewichte",
-  counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor",
+  counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor", lehrstoff_entity: "Lehrstoff-Textfeld", text: "Text", unknown: "nicht erkannt",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
   title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
 };

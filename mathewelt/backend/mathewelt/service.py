@@ -11,6 +11,7 @@ import copy
 import hashlib
 import json
 import random
+import re
 import secrets
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
@@ -52,6 +53,7 @@ DEFAULT_SETTINGS = {
     "holidays_free": True,
     "holiday_entities": [],
     "workday_entity": "",
+    "lehrstoff_entity": "",  # z. B. input_text.mathewelt_lehrstoff: Lehrstoff der Woche aus Home Assistant
     "reward_name": "Belohnungstag",
     "dedupe_days": 60,
     "blitz_seconds": 60,
@@ -76,12 +78,46 @@ ERROR_LABELS = {
     "multiplied": "beim Teilen malgenommen",
     "remainder_wrong": "Rest falsch",
     "remainder_too_big": "Rest zu groß",
+    "not_rounded": "nicht gerundet",
+    "not_simplified": "Term nicht ganz zusammengefasst",
+    "not_factored": "nicht als Produkt geschrieben",
+    "order": "Reihenfolge vertauscht (x und y)",
+    "missing": "nicht alle Lösungen angegeben",
+    "swapped_digits": "Zahlendreher",
+    "off_by_one": "um 1 daneben",
+    "first_only": "nur das erste Glied malgenommen",
+    "minus_klammer": "Minus vor der Klammer nicht auf alle Glieder angewendet",
+    "two_products": "bei zwei Klammern nur zwei statt vier Produkte",
+    "sign_term": "Vorzeichenfehler in einem Glied",
+    "power": "Hochzahl falsch (x statt x²)",
+    "missing_term": "ein Glied vergessen",
+}
+
+# Was hinter einem Fehler meistens steckt und wie man zu Hause helfen kann (Elternübersicht)
+ERROR_TIPS = {
+    "wrong": "Kein typisches Muster erkannt, meist ein Rechen- oder Flüchtigkeitsfehler. Schaut euch die Beispiele an.",
+    "sign": "Das Ergebnis stimmt bis aufs Vorzeichen. Regel üben: Minus mal Minus ergibt Plus.",
+    "sign_term": "Ein einzelnes Vorzeichen kippt, meist beim Malnehmen mit einer negativen Zahl. Jedes Teilprodukt einzeln mit Vorzeichen aufschreiben lassen.",
+    "decimal_shift": "Ziffern richtig, Komma an der falschen Stelle. Vorher überschlagen lassen: Wie groß ungefähr?",
+    "swapped_digits": "Ziffern vertauscht, oft beim Abschreiben aus dem Heft oder beim Eintippen. Ergebnis laut vorlesen lassen.",
+    "off_by_one": "Knapp daneben, häufig ein vergessener Übertrag oder verzählt. Den letzten Schritt gemeinsam nachrechnen.",
+    "not_reduced": "Rechnung richtig, nur nicht fertig gekürzt. Am Ende immer fragen: Geht noch Kürzen?",
+    "not_rounded": "Richtig gerechnet, aber zu viele Nachkommastellen. Auf die Rundungsangabe in der Aufgabe achten.",
+    "not_simplified": "Term richtig, aber noch nicht ganz zusammengefasst.",
+    "first_only": "Nur das erste Glied in der Klammer wurde malgenommen. Mit Bögen vom Faktor zu jedem Glied einzeichnen lassen.",
+    "minus_klammer": "Das Minus vor der Klammer wurde nur beim ersten Glied beachtet. Merksatz: Minus vor der Klammer dreht alle Vorzeichen um.",
+    "two_products": "Bei (a + b)(c + d) nur vorne mal vorne und hinten mal hinten gerechnet. Es sind vier Produkte.",
+    "power": "x · x als 2x oder x statt x² gerechnet. Kurz wiederholen: x · x = x².",
+    "missing_term": "Ein Glied fehlt im Ergebnis, meist beim Zusammenfassen verloren gegangen.",
+    "added_denominators": "Nenner addiert statt gleichnamig gemacht. Bruchstreifen helfen beim Verständnis.",
+    "subtracted_denominators": "Nenner subtrahiert statt gleichnamig gemacht. Bruchstreifen helfen beim Verständnis.",
+    "remainder_too_big": "Der Rest war größer als der Teiler, also passt die Zahl noch einmal mehr hinein.",
 }
 
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.6.6"
+APP_VERSION = "0.6.7"
 
 
 class MathError(Exception):
@@ -103,6 +139,13 @@ def grade_for(correct: int, total: int = 20) -> str:
 
 def _j(x) -> str:
     return json.dumps(x, ensure_ascii=False)
+
+
+def _blank(written: dict | None) -> dict | None:
+    if not written or written.get("v") != 2:
+        return None
+    from .mathcore.written import blank_grid
+    return blank_grid(written)
 
 
 def _without_result(steps: list[str], written: dict | None, reveal: int | None = None) -> tuple[list[str], dict | None]:
@@ -236,7 +279,7 @@ class Mathewelt:
         return s
 
     def update_settings(self, changes: dict, user: str) -> dict:
-        allowed = {"holidays_free", "holiday_entities", "workday_entity", "blitz_seconds", "blitz_levels", "names",
+        allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
                    "reward_name", "child_grade", "review_previous", "review_per_day"}
         bad = set(changes) - allowed
         if bad:
@@ -1158,6 +1201,8 @@ class Mathewelt:
             # Bild als Hilfe: zusammen mit dem ersten Hinweis (nie vor dem ersten Versuch oder der Bitte um Hilfe)
             "visual": data.get("visual") if (row["hint_level"] > 0 or done or reveal) else None,
             "can_get_steps": row["attempts"] >= 1 and not row["steps_shown"] and not done,
+            # Leeres Rechenkästchen zum Selbstrechnen (nur beim neuen Raster, solange die Aufgabe offen ist)
+            "grid_blank": _blank(data.get("written")) if not done and not reveal else None,
             "result_hidden": False,
         }
         if not done and not reveal and out["steps"]:
@@ -1403,6 +1448,25 @@ class Mathewelt:
             t2 = self.db.one("SELECT * FROM tasks WHERE id=?", (t["id"],))
         return {"kind": kind, "task": self._task_public(t2)}
 
+    def check_grid(self, task_id: int, cells) -> dict:
+        """Selbst gerechnetes Rechenkästchen prüfen (zählt nicht als Versuch)."""
+        from .mathcore.written import check_grid
+        t, _ = self._load_task_for_child(task_id)
+        data = json.loads(t["data"])
+        w = data.get("written")
+        if t["status"] == "done" or not w or w.get("v") != 2:
+            raise MathError("Für diese Aufgabe gibt es kein Rechenkästchen.", 409)
+        filled = {}
+        for item in cells or []:
+            try:
+                r, c, v = int(item[0]), int(item[1]), str(item[2]).strip()
+            except (TypeError, ValueError, IndexError):
+                raise MathError("Ungültige Eingabe im Rechenkästchen") from None
+            if v and (len(v) != 1 or not v.isdigit()):
+                raise MathError("In jedes Kästchen gehört genau eine Ziffer.")
+            filled[(r, c)] = v
+        return check_grid(w, data["steps"], filled)
+
     def _finish_session(self, session_id: int) -> dict:
         s = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
         cfg = json.loads(s["config"])
@@ -1639,6 +1703,38 @@ class Mathewelt:
         return [{"code": r["code"], "label": ERROR_LABELS.get(r["code"], r["code"]),
                  "subtopic": snames.get(r["subtopic_id"], r["subtopic_id"]), "n": r["n"]} for r in rows]
 
+    def error_overview(self, start: date, end: date, examples: int = 3) -> list[dict]:
+        """Fehlerarten mit Erklärung, betroffenen Unterthemen und Beispielen (Aufgabe, Antwort, Lösung)."""
+        rows = self.db.q(
+            "SELECT a.code, a.answer, a.created_at, t.id task_id, t.subtopic_id, t.data FROM attempts a "
+            "JOIN tasks t ON t.id=a.task_id JOIN sessions s ON s.id=t.session_id "
+            "WHERE s.day BETWEEN ? AND ? AND a.status IN ('wrong','form') ORDER BY a.id DESC",
+            (start.isoformat(), end.isoformat()))
+        snames = {r["id"]: f'{r["name"]} ({r["tname"]})' for r in self.db.q(
+            "SELECT s.id, s.name, t.name tname FROM subtopics s JOIN topics t ON t.id=s.topic_id")}
+        groups: dict[str, dict] = {}
+        seen: set[tuple[str, int]] = set()
+        for r in rows:
+            g = groups.setdefault(r["code"], {"code": r["code"], "label": ERROR_LABELS.get(r["code"], r["code"]),
+                                              "tip": ERROR_TIPS.get(r["code"], ""), "n": 0, "subtopics": {},
+                                              "examples": []})
+            g["n"] += 1
+            name = snames.get(r["subtopic_id"], r["subtopic_id"])
+            g["subtopics"][name] = g["subtopics"].get(name, 0) + 1
+            if len(g["examples"]) < examples and (r["code"], r["task_id"]) not in seen:  # pro Aufgabe ein Beispiel
+                seen.add((r["code"], r["task_id"]))
+                data = json.loads(r["data"])
+                ans = json.loads(r["answer"] or "{}")
+                given = ans.get("text") if "text" in ans else (
+                    f"{ans.get('q', '')} Rest {ans.get('r', '')}" if "q" in ans else ans.get("choice", ""))
+                g["examples"].append({"prompt": data["prompt"], "given": str(given or "").replace("-", "−"),
+                                      "solution": data["solution"], "day": r["created_at"][:10]})
+        out = []
+        for g in sorted(groups.values(), key=lambda g: (g["code"] == "wrong", -g["n"])):
+            g["subtopics"] = [{"name": k, "n": v} for k, v in sorted(g["subtopics"].items(), key=lambda kv: -kv[1])]
+            out.append(g)
+        return out
+
     def progress(self, weeks: int = 8) -> dict:
         today = self.clock.today()
         start = week_monday(today) - timedelta(days=7 * (weeks - 1))
@@ -1788,6 +1884,131 @@ class Mathewelt:
             return
         self.ha.set_state("sensor.mathewelt_heute", st["heute"]["state"], st["heute"]["attributes"])
         self.ha.set_state("sensor.mathewelt_sterne", st["sterne"]["state"], st["sterne"]["attributes"])
+
+    # ================================================================ Lehrstoff der Woche
+
+    LEHRSTOFF_FOCUS_WEIGHT = 3.0
+    _LEVEL_WORDS = {"1": "1", "2": "2", "3": "3", "leicht": "1", "mittel": "2", "schwer": "3", "auto": "auto"}
+
+    def parse_lehrstoff(self, text: str) -> dict:
+        """„term.ausmultiplizieren:leicht, terme, -term.binomisch“ -> Unterthemen.
+
+        Ein Eintrag ist eine Unterthema-ID, ein Aufgabentyp, ein Thema (ID oder Name) oder der Name
+        eines Unterthemas. ``:leicht``/``:mittel``/``:schwer`` (oder 1–3) legt die Stufe fest,
+        ein Minus davor schaltet das Unterthema aus.
+        """
+        subs = [dict(r) for r in self.db.q("SELECT * FROM subtopics WHERE archived=0")]
+        topics = {r["id"]: dict(r) for r in self.db.q("SELECT * FROM topics WHERE archived=0")}
+        supported = {g for g, info in REGISTRY.items() if info.supported}
+        by_key: dict[str, list[str]] = {}
+        for sb in subs:
+            for key in (sb["id"], sb["generator"] or "", sb["name"]):
+                if key:
+                    by_key.setdefault(key.lower(), []).append(sb["id"])
+        topic_keys = {k.lower(): tid for tid, t in topics.items() for k in (tid, t["name"])}
+        cfg = self.latest_config()
+        on: dict[str, str | None] = {}
+        off: list[str] = []
+        unknown: list[str] = []
+        for raw in re.split(r"[,;\n]+", text or ""):
+            item = raw.strip()
+            if not item:
+                continue
+            neg = item.startswith(("-", "−"))
+            item = item.lstrip("-−").strip()
+            level = None
+            if ":" in item:
+                item, lv = (x.strip() for x in item.rsplit(":", 1))
+                level = self._LEVEL_WORDS.get(lv.lower())
+                if level is None:
+                    unknown.append(raw.strip())
+                    continue
+            key = item.lower()
+            if key in topic_keys:
+                tid = topic_keys[key]
+                tsubs = [sb["id"] for sb in subs if sb["topic_id"] == tid and sb["generator"] in supported]
+                act = [sid for sid in tsubs
+                       if cfg["topics"].get(tid, {}).get("subtopics", {}).get(sid, {}).get("status") == "active"]
+                found = act or tsubs
+            else:
+                found = [sid for sid in dict.fromkeys(by_key.get(key, []))]
+            if len(found) != 1 and key not in topic_keys or not found:
+                unknown.append(raw.strip())  # unbekannt oder mehrdeutig (gleicher Name in zwei Themen)
+                continue
+            for sid in found:
+                if neg:
+                    off.append(sid)
+                    on.pop(sid, None)
+                else:
+                    on[sid] = level
+        return {"on": on, "off": off, "unknown": unknown}
+
+    def lehrstoff(self) -> dict:
+        return self.db.get_meta("lehrstoff", {}) or {}
+
+    def apply_lehrstoff(self, text: str, user: str) -> dict:
+        """Lehrstoff der Woche übernehmen: einschalten, Stufe setzen und für den Tagesmix bevorzugen.
+
+        Die genannten Unterthemen bekommen das Gewicht ``LEHRSTOFF_FOCUS_WEIGHT``. Was beim letzten
+        Mal Schwerpunkt war, bekommt sein altes Gewicht zurück und bleibt eingeschaltet.
+        """
+        p = self.parse_lehrstoff(text)
+        if not p["on"] and not p["off"]:
+            raise MathError("Kein bekanntes Thema gefunden" + (f": {', '.join(p['unknown'])}" if p["unknown"] else "."))
+        subs = {r["id"]: dict(r) for r in self.db.q("SELECT * FROM subtopics")}
+        cfg = self.latest_config()
+        before = self.lehrstoff().get("focus", {})
+
+        def sub_cfg(sid):
+            tid = subs[sid]["topic_id"]
+            t = cfg["topics"].setdefault(tid, {"status": "inactive", "weight": 1, "count": None,
+                                               "difficulty": "auto", "subtopics": {}})
+            return t, t.setdefault("subtopics", {}).setdefault(sid, {"status": "inactive", "difficulty": "auto",
+                                                                      "weight": 1})
+
+        for sid, w in before.items():
+            if sid in subs and sid not in p["on"]:
+                sub_cfg(sid)[1]["weight"] = w
+        focus = {}
+        for sid, level in p["on"].items():
+            t, sc = sub_cfg(sid)
+            focus[sid] = before.get(sid, sc.get("weight", 1) if sc.get("weight", 1) != self.LEHRSTOFF_FOCUS_WEIGHT else 1)
+            t["status"] = "active"
+            if not t.get("weight"):
+                t["weight"] = 1
+            sc.update(status="active", weight=self.LEHRSTOFF_FOCUS_WEIGHT)
+            if level:
+                sc["difficulty"] = level
+        for sid in p["off"]:
+            sub_cfg(sid)[1]["status"] = "inactive"
+            focus.pop(sid, None)
+        names = [subs[s]["name"] for s in p["on"]]
+        note = "Lehrstoff der Woche: " + ", ".join(names) if names else "Lehrstoff der Woche"
+        res = self.save_config(cfg, "immediate", user, note)
+        info = {"text": text.strip(), "at": self.clock.iso(), "by": user, "focus": focus,
+                "on": [{"id": s, "name": subs[s]["name"], "topic": self._topic_name(subs[s]["topic_id"]),
+                        "level": lv} for s, lv in p["on"].items()],
+                "off": [{"id": s, "name": subs[s]["name"]} for s in p["off"]], "unknown": p["unknown"]}
+        self.db.set_meta("lehrstoff", info)
+        self.audit(user, "lehrstoff", {"text": text.strip(), "unknown": p["unknown"]})
+        return {**info, **res}
+
+    def sync_lehrstoff(self) -> bool:
+        """Lehrstoff aus einem Home-Assistant-Textfeld übernehmen, sobald sich der Text ändert."""
+        ent = (self.settings.get("lehrstoff_entity") or "").strip()
+        if not self.ha or not ent:
+            return False
+        st = self.ha.get_state(ent)
+        text = (st or {}).get("state", "")
+        last = self.lehrstoff()
+        if not text or text in ("unknown", "unavailable") or text.strip() in (last.get("text"), last.get("error_text")):
+            return False
+        try:
+            self.apply_lehrstoff(text, "Home Assistant")
+        except MathError as exc:
+            self.db.set_meta("lehrstoff", {**self.lehrstoff(), "error": str(exc), "error_text": text.strip()})
+            return False
+        return True
 
     def sync_holidays(self) -> None:
         """Ferien/Feiertag für heute aus HA übernehmen (C1: lernfrei)."""

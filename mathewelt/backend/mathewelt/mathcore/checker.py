@@ -99,6 +99,12 @@ def _diagnose(expected: Fraction, got: Fraction, spec: dict) -> tuple[str, str]:
         for k in (1, 2, 3):
             if got == expected * 10**k or got * 10**k == expected:
                 return "decimal_shift", "Die Ziffern stimmen fast, prüfe die Stelle des Kommas."
+    if expected.denominator == 1 and got.denominator == 1 and abs(expected) >= 10:
+        a, b = str(abs(expected.numerator)), str(abs(got.numerator))
+        if a != b and sorted(a) == sorted(b) and (expected < 0) == (got < 0):
+            return "swapped_digits", "Die Ziffern stimmen, aber nicht ihre Reihenfolge. Schau genau hin."
+        if abs(expected - got) == 1:
+            return "off_by_one", "Ganz knapp daneben. Prüfe den letzten Schritt (Übertrag oder Zählen)."
     return "wrong", ""
 
 
@@ -245,6 +251,23 @@ def _strip_var(text: str) -> str:
     return _VAR_PREFIX.sub("", text.strip()).strip()
 
 
+def _diagnose_expr(got: dict, want: dict, spec: dict) -> tuple[str, str]:
+    """Typische Fehler bei Termen erkennen (für Hinweis und Elternübersicht)."""
+    for mc in spec.get("misconceptions", []):
+        mp = parse_term(mc["value"])
+        if mp is not None and mp.poly == got:
+            return mc.get("code", "misconception"), mc.get("hint", "")
+    if got == {m: -c for m, c in want.items()}:
+        return "sign", "Schau noch einmal auf die Vorzeichen."
+    if set(got) == set(want) and all(abs(got[m]) == abs(want[m]) for m in want):
+        return "sign_term", "Fast! Bei einem Glied stimmt das Vorzeichen nicht. Minus mal Minus ergibt Plus."
+    if sorted(got.values()) == sorted(want.values()):
+        return "power", "Die Zahlen stimmen, aber prüfe die Hochzahlen: x · x = x²."
+    if set(got) < set(want) and all(got[m] == want[m] for m in got):
+        return "missing_term", "Das stimmt schon teilweise, aber es fehlt noch ein Glied."
+    return "wrong", ""
+
+
 def _check_expr(spec: dict, answer: dict) -> CheckResult:
     text = str(answer.get("text", "")).strip()
     if not text:
@@ -264,9 +287,8 @@ def _check_expr(spec: dict, answer: dict) -> CheckResult:
             return CheckResult("correct", "ok")
         return CheckResult("wrong", "wrong", "")
     if p.poly != want.poly:
-        if p.poly == {m: -c for m, c in want.poly.items()}:
-            return CheckResult("wrong", "sign", "Schau noch einmal auf die Vorzeichen.")
-        return CheckResult("wrong", "wrong", "")
+        code, hint = _diagnose_expr(p.poly, want.poly, spec)
+        return CheckResult("wrong", code, hint)
     form = spec.get("form", "any")
     if form == "simplified" and (p.has_paren or p.summands != max(1, len(p.poly))):
         return CheckResult("form", "not_simplified",

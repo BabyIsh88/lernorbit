@@ -1,5 +1,25 @@
 # Änderungen
 
+## 0.6.7
+- Ausmultiplizieren in Stufen wie im Unterricht: leicht nur Zahl · Klammer, mittel Minus vor der Klammer und x · Klammer,
+  schwer zwei Klammern und Summen wie 3(x + 2) − 2(x − 4). Der Rechenweg zeigt jedes Teilprodukt einzeln
+  („(−2) · (−5) = 10“). Vor dem letzten Versuch steht nur die Anleitung, nicht die Teilprodukte.
+- Typische Fehler bei Termen werden erkannt und bekommen einen passenden Hinweis: nur das erste Glied malgenommen,
+  Minus vor der Klammer nicht auf alle Glieder angewendet, bei zwei Klammern nur zwei statt vier Produkte, ein
+  Vorzeichen falsch, Hochzahl falsch, ein Glied vergessen. Bei Zahlen neu: Zahlendreher und „um 1 daneben“.
+- Elternbereich: „Fehlerarten“ statt einer reinen Liste. Zu jedem Fehlermuster stehen die betroffenen Unterthemen,
+  bis zu drei echte Beispiele (Aufgabe, Antwort, Lösung) und ein Tipp, wie man zu Hause helfen kann.
+- Lehrstoff der Woche (Elternübersicht): eintragen, was in der Schule dran ist, z. B.
+  `Ausmultiplizieren:leicht, Zusammenfassen`. Die Unterthemen werden sofort eingeschaltet, kommen dreimal so oft und
+  auf Wunsch auf einer festen Stufe. Der Schwerpunkt der Vorwoche bleibt eingeschaltet, mit seinem alten Gewicht.
+  Optional liest die App den Text aus einem `input_text`-Helfer in Home Assistant (Einstellungen → Lehrstoff-Textfeld).
+- Rechenkästchen: Schriftliches Malnehmen und Teilen kann das Kind selbst im Kästchenraster rechnen. „Kästchen prüfen“
+  zählt nicht als Versuch und markiert nur das erste falsche Kästchen, mit einem Hinweis wie „Schau beim Abziehen
+  noch einmal genau hin“. Überträge darf man weglassen.
+- Fehlerheft mit verteiltem Wiederholen: Eine falsche Aufgabe kommt nach 1, 3 und 7 Tagen wieder und ist erst nach
+  drei richtigen Runden ausgebügelt. Bei einem Fehler beginnt es wieder bei Runde 1. Ältere Datenbanken bekommen die
+  neue Spalte beim Start automatisch.
+
 ## 0.6.6
 - Aufgaben mit Rest: Über jedem Feld steht jetzt „Ergebnis“ bzw. „Rest“, und das Feld, in das das Zahlenfeld
   gerade schreibt, bleibt farbig umrandet. Vorher verschwand die Markierung beim ersten Tastendruck, und man sah

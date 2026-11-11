@@ -1,15 +1,16 @@
-"""Fehlerheft: Was beim ersten Versuch falsch war, kommt ein paar Tage später in neuer Form wieder.
+"""Fehlerheft: Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen in neuer Form wieder.
 
-Ablauf
+Ablauf (verteiltes Wiederholen, 0.6.7)
     * Eine Aufgabe aus Tagestraining oder Lernzielkontrolle ist beim ersten Versuch falsch
-      -> Eintrag im Fehlerheft, fällig nach ``REVIEW_DELAY_DAYS`` Tagen.
+      -> Eintrag im Fehlerheft, fällig nach ``REVIEW_STAGES[0]`` Tag(en).
     * Beim Erzeugen eines Tagestrainings werden bis zu ``review_per_day`` fällige Einträge
       eingebaut. Sie ersetzen eine Aufgabe desselben Unterthemas (sonst desselben Themas),
       damit Aufgabenzahl und Verteilung gleich bleiben. Es entsteht eine neue Aufgabe vom
       selben Typ mit anderen Zahlen.
-    * Diesmal beim ersten Versuch richtig -> erledigt („ausgebügelt“). Wieder falsch -> erneut
-      fällig nach ``REVIEW_DELAY_DAYS`` Tagen, nach ``REVIEW_MAX_TRIES`` Versuchen bleibt es
-      beim normalen Üben.
+    * Beim ersten Versuch richtig -> nächste Runde, fällig nach 3 und dann nach 7 Tagen.
+      Nach der letzten Runde ist der Eintrag erledigt („ausgebügelt“).
+    * Wieder falsch -> zurück auf Runde 1 (morgen wieder). Nach ``REVIEW_MAX_TRIES``
+      Fehlversuchen bleibt es beim normalen Üben („aufgegeben“).
     * Ausgeschaltete, archivierte oder pausierte Unterthemen kommen nicht über das Fehlerheft
       zurück.
 """
@@ -19,8 +20,9 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-REVIEW_DELAY_DAYS = 3
-REVIEW_MAX_TRIES = 3
+REVIEW_STAGES = (1, 3, 7)  # Abstand in Tagen vor der 1., 2. und 3. Wiederholung
+REVIEW_DELAY_DAYS = REVIEW_STAGES[0]
+REVIEW_MAX_TRIES = 3  # so viele Fehlversuche, dann aufgegeben
 
 
 def enqueue(mw, task_row, session_row) -> None:
@@ -30,24 +32,33 @@ def enqueue(mw, task_row, session_row) -> None:
     data = json.loads(task_row["data"])
     rid = data.get("review_id")
     day = date.fromisoformat(session_row["day"])
-    due = (day + timedelta(days=REVIEW_DELAY_DAYS)).isoformat()
+
+    def due(stage: int) -> str:
+        return (day + timedelta(days=REVIEW_STAGES[stage])).isoformat()
+
     if rid:  # Aufgabe kam aus dem Fehlerheft
         item = mw.db.one("SELECT * FROM review_items WHERE id=?", (rid,))
         if not item or item["status"] != "open":
             return
-        tries = item["tries"] + 1
         if task_row["first_correct"]:
-            mw.db.x("UPDATE review_items SET status='done', tries=?, done_at=? WHERE id=?", (tries, mw.clock.iso(), rid))
-        elif tries >= REVIEW_MAX_TRIES:
+            stage = item["stage"] + 1
+            if stage >= len(REVIEW_STAGES):
+                mw.db.x("UPDATE review_items SET status='done', stage=?, done_at=? WHERE id=?",
+                        (stage, mw.clock.iso(), rid))
+            else:
+                mw.db.x("UPDATE review_items SET stage=?, due_day=? WHERE id=?", (stage, due(stage), rid))
+            return
+        tries = item["tries"] + 1
+        if tries >= REVIEW_MAX_TRIES:
             mw.db.x("UPDATE review_items SET status='dropped', tries=?, done_at=? WHERE id=?", (tries, mw.clock.iso(), rid))
         else:
-            mw.db.x("UPDATE review_items SET tries=?, due_day=? WHERE id=?", (tries, due, rid))
+            mw.db.x("UPDATE review_items SET tries=?, stage=0, due_day=? WHERE id=?", (tries, due(0), rid))
         return
     if task_row["first_correct"]:
         return
     mw.db.x("INSERT OR IGNORE INTO review_items(source_task_id,topic_id,subtopic_id,generator,level,prompt,due_day,created_at) "
             "VALUES(?,?,?,?,?,?,?,?)", (task_row["id"], task_row["topic_id"], task_row["subtopic_id"], task_row["generator"],
-                                        task_row["level"], data["prompt"], due, mw.clock.iso()))
+                                        task_row["level"], data["prompt"], due(0), mw.clock.iso()))
 
 
 def pick(mw, day: date, items: list[tuple[str, str]], usable: dict[str, list[str]], limit: int) -> dict[int, dict]:
@@ -80,7 +91,7 @@ def summary(mw) -> dict:
     due = mw.db.one("SELECT COUNT(*) c FROM review_items WHERE status='open' AND due_day<=?",
                     (mw.clock.today().isoformat(),))["c"]
     return {"open": row["open"] or 0, "done": row["done"] or 0, "dropped": row["dropped"] or 0,
-            "total": row["total"] or 0, "due": due}
+            "total": row["total"] or 0, "due": due, "stages": list(REVIEW_STAGES), "rounds": len(REVIEW_STAGES)}
 
 
 def recent(mw, limit: int = 30) -> list[dict]:

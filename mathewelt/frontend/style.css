@@ -384,3 +384,21 @@ label.btn { position: relative; cursor: pointer; }
 
 /* Versionsnummer ganz unten */
 .app-version { text-align: center; color: var(--muted); font-size: .75rem; margin: 24px 0 8px; }
+
+/* Fehlerarten (Elternbereich) */
+details.errtype { border-top: 1px solid var(--line, #e3e6ee); padding: 8px 0; }
+details.errtype summary { cursor: pointer; }
+details.errtype table { margin-top: 6px; }
+.bad-text { color: var(--bad); }
+
+/* Selbst rechnen im Rechenkästchen */
+.selfgrid { margin: 10px 0; }
+.selfgrid .card { margin-top: 8px; }
+table.written.self td { width: 1.6em; height: 1.8em; }
+table.written.self td.given { background: var(--brand-soft); }
+table.written.self td.cell { cursor: pointer; background: var(--card, #fff); }
+table.written.self td.cell.sel { box-shadow: inset 0 0 0 3px var(--brand); border-radius: 4px; }
+table.written.self td.cell.bad { background: var(--bad-soft); color: var(--bad); }
+table.written.self tr.carry td { height: 1.2em; font-size: .85rem; }
+.keypad.grid-keys { grid-template-columns: repeat(6, 1fr); max-width: 360px; margin-top: 8px; }
+.keypad.grid-keys button { min-height: 48px; font-size: 1.3rem; }

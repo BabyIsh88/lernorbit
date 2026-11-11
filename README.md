@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.6-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.7-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -28,9 +28,11 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
 - **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der vollständige Rechenweg zum Durchklicken: schriftlich Ziffer für Ziffer wie im Heft, bei Brüchen jeder Zwischenschritt. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
-- **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben ein paar Tage später mit neuen Zahlen zurück.
+- **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen mit neuen Zahlen zurück.
+- **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
-- **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, die häufigsten Fehler, ein Wochenbericht und der Vergleich mit den echten Schulnoten.
+- **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht und der Vergleich mit den echten Schulnoten.
+- **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das kommt öfter dran.
 - **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Konten bei Dritten, keine Werbung, keine KI.
 
 <table>
@@ -93,13 +95,16 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Aufgaben | 91 Aufgabentypen in 23 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
+| Rechenkästchen | Schriftliche Aufgaben selbst im Kästchenraster rechnen. „Kästchen prüfen“ zählt nicht als Versuch und markiert nur das erste falsche Kästchen |
 | Textmarker | Bei Sachaufgaben und längeren Texten Wörter in Gelb, Grün oder Blau markieren (tippen oder wischen), mit Radierer. Bleibt auf dem Gerät gespeichert |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
 | Bildhilfen | Zum Hinweis Bruchkreise und -streifen, Punktefeld beim Einmaleins, Zahlenstrahl bei negativen Zahlen |
-| Fehlerheft | Was beim ersten Versuch falsch war, kommt 3 Tage später mit neuen Zahlen wieder (bis 3 pro Tag, einstellbar) |
+| Fehlerheft | Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen mit neuen Zahlen wieder. Erst nach drei richtigen Runden ausgebügelt, bei einem Fehler wieder von vorn (bis 3 pro Tag, einstellbar) |
+| Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und kommen dreimal so oft. Optional aus einem `input_text`-Helfer in Home Assistant |
+| Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
 | Abzeichen | 15 Abzeichen mit eigener Grafik plus „Profi“ je Thema; ohne Einfluss auf Sterne |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
-| Elternbereich | Übersicht mit Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
+| Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 
 ## Themen
 
@@ -136,6 +141,12 @@ Nein. Sie läuft vollständig in deinem Home Assistant. Zum Installieren lädt H
 **Kann das Kind schummeln?**
 Die Lösung erscheint erst, wenn eine Aufgabe fertig ist. Vor dem letzten Versuch endet der Rechenweg genau vor dem Schritt, der das Ergebnis verrät.
 Rollen prüft der Server, das Kinderkonto kommt nicht in den Elternbereich. Das Kind darf nur kein Administrator sein.
+
+**Wie bringe ich die App auf den Stand des Unterrichts?**
+Im Elternbereich unter „Lehrstoff der Woche“ eintragen, was dran war, z. B. `Ausmultiplizieren:leicht, Zusammenfassen`.
+Die Unterthemen werden eingeschaltet, bekommen das dreifache Gewicht und auf Wunsch eine feste Stufe. Ein Minus davor
+(`-Binomische Formeln`) schaltet ein Unterthema aus. Mit einem `input_text`-Helfer (Einstellungen → Lehrstoff-Textfeld)
+geht das auch aus Home Assistant, z. B. per Sprachassistent oder Automation.
 
 **Was ist, wenn ein Thema in der Schule noch gar nicht dran war?**
 Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das Unterthema pausiert, bis die Eltern es freigeben.
@@ -189,7 +200,7 @@ Frisch installiert ist niemand eingetragen, deshalb hat zunächst niemand Zugrif
    - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
 3. Speichern, App **neu starten**, Mathewelt neu öffnen.
 4. Im Elternbereich unter **Einstellungen → Klasse** die Klasse des Kindes wählen.
-5. Optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren.
+5. Optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren, ein Textfeld für den Lehrstoff der Woche.
 
 Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in [`examples/`](examples/).
 
