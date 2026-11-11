@@ -14,7 +14,7 @@ tap_action:
 # Zweite Kachel (optional): Wochenziele und Neuigkeiten aus der Woche. Nur Bordmittel (Markdown-Karte).
 type: markdown
 title: Mathe diese Woche
-content: >-
+content: |
   {% set w = 'sensor.mathewelt_woche' %}
   **{{ state_attr(w, 'text') }}**
   {% for z in state_attr(w, 'ziele') or [] %}
