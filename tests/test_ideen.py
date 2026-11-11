@@ -35,7 +35,7 @@ def test_wrong_first_try_goes_to_fehlerheft(mw):
     solve(mw, v["id"], wrong_first=True)
     s = review.summary(mw)
     assert s["open"] == 15 and s["due"] == 0
-    assert {r["due_day"] for r in review.recent(mw)} == {"2026-11-12"}
+    assert {r["due_day"] for r in review.recent(mw)} == {"2026-11-10"}   # Runde 1: am nächsten Tag
 
 
 def test_correct_tasks_and_extras_not_in_fehlerheft(mw):
@@ -51,11 +51,9 @@ def test_correct_tasks_and_extras_not_in_fehlerheft(mw):
 def test_review_tasks_come_back_and_get_done(mw, clock):
     v = mw.start_today("mia")
     solve(mw, v["id"], wrong_first=True)
-    at(clock, 2026, 11, 10)
     v2 = mw.start_today("mia")
-    assert _review_tasks(mw, v2["id"]) == []          # noch nicht fällig
-    solve(mw, v2["id"])
-    at(clock, 2026, 11, 12)
+    assert v2["id"] == v["id"]                          # heute nichts Neues
+    at(clock, 2026, 11, 10)
     v3 = mw.start_today("mia")
     rt = _review_tasks(mw, v3["id"])
     assert len(rt) == 3                                # Standard: bis zu 3 pro Tag
@@ -63,14 +61,50 @@ def test_review_tasks_come_back_and_get_done(mw, clock):
     assert any(t["review"] for t in v3["tasks"])
     assert v3["total"] == 15                            # ersetzt, nicht zusätzlich
     solve(mw, v3["id"])
-    assert review.summary(mw)["done"] == 3
+    assert review.summary(mw)["done"] == 0              # erst nach drei Runden ausgebügelt
+
+
+def test_review_spaced_1_3_7_days(mw, clock):
+    """Richtig wiederholt: nach 3 und dann 7 Tagen noch einmal, danach ausgebügelt."""
+    v = mw.start_today("mia")
+    solve(mw, v["id"], wrong_first=True)
+    keep = mw.db.one("SELECT MIN(id) i FROM review_items")["i"]
+    mw.db.x("DELETE FROM review_items WHERE id<>?", (keep,))
+    # 13.11. ist ein Freitag (Lernzielkontrolle ohne Fehlerheft): die Aufgabe kommt am Montag
+    days = [((2026, 11, 10), 1, "2026-11-13"), ((2026, 11, 16), 2, "2026-11-23"), ((2026, 11, 23), 3, None)]
+    for d, stage, due in days:
+        at(clock, *d)
+        s = mw.start_today("mia")
+        assert [t["review_id"] for t in _review_tasks(mw, s["id"])] == [keep]
+        solve(mw, s["id"])
+        item = mw.db.one("SELECT * FROM review_items WHERE id=?", (keep,))
+        assert item["stage"] == stage
+        if due:
+            assert item["status"] == "open" and item["due_day"] == due
+            at(clock, 2026, d[1], d[2] + 1)
+            s = mw.start_today("mia")
+            assert _review_tasks(mw, s["id"]) == []    # dazwischen nicht
+    assert item["status"] == "done"
+
+
+def test_review_wrong_resets_round(mw, clock):
+    v = mw.start_today("mia")
+    solve(mw, v["id"], wrong_first=True)
+    keep = mw.db.one("SELECT MIN(id) i FROM review_items")["i"]
+    mw.db.x("DELETE FROM review_items WHERE id<>?", (keep,))
+    at(clock, 2026, 11, 10)
+    solve(mw, mw.start_today("mia")["id"])
+    at(clock, 2026, 11, 16)
+    solve(mw, mw.start_today("mia")["id"], wrong_first=True)
+    item = mw.db.one("SELECT * FROM review_items WHERE id=?", (keep,))
+    assert (item["stage"], item["tries"], item["due_day"], item["status"]) == (0, 1, "2026-11-17", "open")
 
 
 def test_review_wrong_again_reschedules_then_drops(mw, clock):
     v = mw.start_today("mia")
     solve(mw, v["id"], wrong_first=True)
     keep = mw.db.one("SELECT MIN(id) i FROM review_items")["i"]
-    days = [((2026, 11, 12), "2026-11-15"), ((2026, 11, 16), "2026-11-19"), ((2026, 11, 19), None)]
+    days = [((2026, 11, 10), "2026-11-11"), ((2026, 11, 11), "2026-11-12"), ((2026, 11, 12), None)]
     for d, due in days:
         mw.db.x("DELETE FROM review_items WHERE id<>?", (keep,))   # nur einen Eintrag verfolgen
         at(clock, *d)

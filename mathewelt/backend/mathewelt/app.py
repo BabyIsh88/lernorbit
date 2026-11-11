@@ -44,6 +44,7 @@ def _scheduler() -> None:
     last_day = None
     last_publish = 0.0
     last_holiday = 0.0
+    last_lehrstoff = 0.0
     while not state.stop.wait(60):
         try:
             mw = state.mw
@@ -57,6 +58,9 @@ def _scheduler() -> None:
             if time.monotonic() - last_holiday > 1800:
                 mw.sync_holidays()
                 last_holiday = time.monotonic()
+            if time.monotonic() - last_lehrstoff > 300:
+                mw.sync_lehrstoff()
+                last_lehrstoff = time.monotonic()
             if time.monotonic() - last_publish > 600:
                 mw.publish()
                 last_publish = time.monotonic()
@@ -235,6 +239,12 @@ def child_help(tid: int, u: User = Depends(child_or_parent)):
     return mw().help(tid)
 
 
+@app.post("/api/child/task/{tid}/grid")
+async def child_grid(tid: int, request: Request, u: User = Depends(child_or_parent)):
+    body = await request.json()
+    return mw().check_grid(tid, body.get("cells", []))
+
+
 @app.post("/api/child/session/{sid}/retry")
 def child_retry(sid: int, u: User = Depends(child_or_parent)):
     return mw().retry_session(sid)
@@ -297,9 +307,11 @@ def p_overview(u: User = Depends(parent_only)):
             "stats_week": m.topic_stats(mon, mon + timedelta(days=6)),
             "stats_4w": m.topic_stats(mon - timedelta(days=21), today),
             "errors_4w": m.error_stats(mon - timedelta(days=21), today)[:8],
+            "error_types_4w": m.error_overview(mon - timedelta(days=21), today),
             "not_taught": m.not_taught_list(),
             "badges": [b for b in _badges().catalog(m) if b["earned"]],
             "fehlerheft": {**_review().summary(m), "recent": _review().recent(m, 12)},
+            "lehrstoff": m.lehrstoff(),
             "ha_connected": bool(m.ha)}
 
 
@@ -347,7 +359,8 @@ def p_session(sid: int, u: User = Depends(parent_only)):
 @app.get("/api/parent/stats")
 def p_stats(start: str, end: str, u: User = Depends(parent_only)):
     m = mw()
-    return {"topics": m.topic_stats(_date(start), _date(end)), "errors": m.error_stats(_date(start), _date(end))}
+    return {"topics": m.topic_stats(_date(start), _date(end)), "errors": m.error_stats(_date(start), _date(end)),
+            "error_types": m.error_overview(_date(start), _date(end))}
 
 
 @app.get("/api/parent/progress")
@@ -523,6 +536,18 @@ def p_report_build(week: str, u: User = Depends(parent_only)):
 @app.put("/api/parent/settings")
 async def p_settings(request: Request, u: User = Depends(parent_only)):
     return mw().update_settings(await request.json(), u.label)
+
+
+@app.get("/api/parent/lehrstoff")
+def p_lehrstoff(u: User = Depends(parent_only)):
+    m = mw()
+    return {**m.lehrstoff(), "entity": m.settings.get("lehrstoff_entity", "")}
+
+
+@app.post("/api/parent/lehrstoff")
+async def p_lehrstoff_set(request: Request, u: User = Depends(parent_only)):
+    body = await request.json()
+    return mw().apply_lehrstoff(str(body.get("text", "")), u.label)
 
 
 @app.get("/api/parent/people")

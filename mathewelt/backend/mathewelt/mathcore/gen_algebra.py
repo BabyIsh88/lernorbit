@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from .algebra import p_add, p_const, p_mul, p_var, poly_text, term_value
+from .algebra import Poly, p_add, p_const, p_mul, p_var, poly_text, term_value
 from .build import dec_expr, expr_task, number_task
 from .numbers import F, fm, eur, num, paren, person
 from .registry import generator
@@ -62,33 +62,143 @@ def zusammenfassen(rng, level):
     return expr_task(f"Fasse zusammen: {prompt_t}", res, hints, steps, f"tz:{prompt_t}", form="simplified")
 
 
+def _xpow(d: int) -> Poly:
+    p = p_const(1)
+    for _ in range(d):
+        p = p_mul(p, p_var("x"))
+    return p
+
+
+def _mono(c, d: int) -> str:
+    """Ein Glied wie 6x, −12 oder 3x²."""
+    return poly_text(p_mul(p_const(c), _xpow(d)))
+
+
+def _fac(c, d: int) -> str:
+    """Faktor in einem Produkt: negative Glieder in Klammern, z. B. (−3x)."""
+    t = _mono(c, d)
+    return f"({t})" if c < 0 else t
+
+
+def _poly(terms) -> Poly:
+    out: Poly = {}
+    for c, d in terms:
+        out = p_add(out, p_mul(p_const(c), _xpow(d)))
+    return out
+
+
+def _ascii(terms) -> str:
+    return poly_text(_poly(terms), ascii_=True)
+
+
+def _products(left, right) -> tuple[list[str], Poly]:
+    """Jedes Glied links mal jedes Glied rechts: Rechenzeilen und Ergebnis."""
+    lines, total = [], {}
+    for c1, d1 in left:
+        for c2, d2 in right:
+            lines.append(f"{_fac(c1, d1)} · {_fac(c2, d2)} = {_mono(c1 * c2, d1 + d2)}")
+            total = p_add(total, _poly([(c1 * c2, d1 + d2)]))
+    return lines, total
+
+
+def _raw_sum(terms) -> str:
+    """Glieder ohne Zusammenfassen hintereinander: 2x² − 16x − 5x + 40."""
+    out = ""
+    for c, d in terms:
+        t = _mono(c, d)
+        out = t if not out else f"{out} − {t[1:]}" if t.startswith("−") else f"{out} + {t}"
+    return out
+
+
+def _bracket(terms) -> str:
+    return f"({poly_text(_poly(terms))})"
+
+
+def _factor_shown(c, d: int) -> str:
+    """Faktor vor der Klammer: 3, −2, −, x, −4x (ohne Malpunkt, wie im Heft)."""
+    if d == 0:
+        return "−" if c == -1 else num(c).replace("-", "−")
+    return _mono(c, d)
+
+
+MC_FIRST_ONLY = ("first_only", "Nimm jedes Glied in der Klammer mal, nicht nur das erste.")
+MC_MINUS = ("minus_klammer", "Das Minus vor der Klammer gilt für jedes Glied in der Klammer: Alle Vorzeichen drehen sich um.")
+MC_TWO = ("two_products", "Jedes Glied der ersten Klammer mal jedes Glied der zweiten: Das sind vier Produkte.")
+
+
 @generator("term.ausmultiplizieren", TT, "Ausmultiplizieren", "Klammern ausmultiplizieren",
-           "Distributivgesetz, auch zwei Klammern")
+           "Leicht: Zahl mal Klammer · mittel: Minus vor der Klammer, x mal Klammer · schwer: zwei Klammern")
 def ausmultiplizieren(rng, level):
-    if level == 1:
-        k, a, b = rng.randint(2, 9), rng.randint(1, 9), nz(rng, -9, 9)
-        shown = f"{k}({lin(a, b)})"
-        res = f"{k}*({a}x+{b})"
-        steps = [f"Multipliziere {k} mit jedem Glied in der Klammer.", f"{k} · {lin(a, 0)} und {k} · {paren(b)}"]
-    elif level == 2:
-        k, a, b = nz(rng, -9, 9), rng.randint(1, 6), nz(rng, -9, 9)
-        if k > 0:
-            k = -k
-        kx = lin(k, 0)  # −x statt −1x
-        shown = f"{kx}·({lin(a, b)})"
-        res = f"{k}x*({a}x+{b})"
-        steps = [f"Multipliziere {kx} mit jedem Glied.", "Minus mal minus ergibt plus, minus mal plus ergibt minus."]
-    else:
-        a, b, c, d = rng.randint(1, 4), nz(rng, -9, 9), rng.randint(1, 4), nz(rng, -9, 9)
-        shown = f"({lin(a, b)})({lin(c, d)})"
-        res = f"({a}x+{b})*({c}x+{d})"
-        steps = ["Jedes Glied der ersten Klammer mal jedes Glied der zweiten Klammer.",
-                 "Danach gleichartige Glieder zusammenfassen."]
-    poly = term_value(res)
-    steps.append(f"Ergebnis: {poly_text(poly)}")
+    """Stufen wie im Unterricht: erst Zahl · Klammer, dann Minus und x vor der Klammer, dann zwei Klammern."""
+    a, b = rng.randint(1, 9), nz(rng, -9, 9)
+    br = [(a, 1), (b, 0)]
+    kind = "zahl" if level == 1 else rng.choice(["minus", "minus", "x"]) if level == 2 else rng.choice(["minusx", "zwei", "zwei", "summe"])
+    misc = []
     hints = ["Jedes Glied in der Klammer wird malgenommen.", "Fasse am Ende zusammen."]
-    return expr_task(f"Multipliziere aus: {shown}", poly_text(poly, ascii_=True), hints, steps,
-                     f"ta:{res}", form="simplified")
+    if kind in ("zahl", "minus", "x", "minusx"):
+        if kind == "zahl":
+            f = (rng.randint(2, 9), 0)
+        elif kind == "minus":
+            f = (-rng.choice([1, 1, 2, 3, 4, 5, 6, 7, 8, 9]), 0)
+            hints = ["Ein Minus vor der Klammer heißt: mal (−1). Jedes Vorzeichen in der Klammer dreht sich um.",
+                     "Minus mal Minus ergibt Plus, Minus mal Plus ergibt Minus."]
+        elif kind == "x":
+            f = (rng.choice([1, 1, 2, 3, 4, 5]), 1)
+            hints = ["Nimm x mit jedem Glied in der Klammer mal.", "x · x = x²"]
+        else:
+            f = (-rng.randint(1, 6), 1)
+            hints = ["Nimm den Faktor vor der Klammer mit jedem Glied mal. x · x = x².",
+                     "Minus mal Minus ergibt Plus, Minus mal Plus ergibt Minus."]
+        shown = f"{_factor_shown(*f)}{_bracket(br)}"
+        lines, poly = _products([f], br)
+        what = "das Minus (also −1)" if f == (-1, 0) else _factor_shown(*f)
+        steps = [f"Nimm {what} mit jedem Glied in der Klammer mal:", *lines, f"Zusammen: {poly_text(poly)}"]
+        if f == (-1, 0):
+            steps = ["Ein Minus vor der Klammer heißt: mal (−1). Jedes Vorzeichen in der Klammer dreht sich um.",
+                     *lines, f"Zusammen: {poly_text(poly)}"]
+        c, d = f
+        misc.append({"value": _ascii([(c * a, d + 1), (b, 0)]), **dict(zip(("code", "hint"), MC_FIRST_ONLY))})
+        if c < 0:
+            misc.append({"value": _ascii([(c * a, d + 1), (-c * b, d)]), **dict(zip(("code", "hint"), MC_MINUS))})
+        res = _ascii([(c * a, d + 1), (c * b, d)])
+    elif kind == "zwei":
+        cc, dd = rng.randint(1, 4), nz(rng, -9, 9)
+        br = [(rng.randint(1, 4), 1), (b, 0)]
+        br2 = [(cc, 1), (dd, 0)]
+        shown = f"{_bracket(br)}{_bracket(br2)}"
+        lines, poly = _products(br, br2)
+        raw = [(c1 * c2, d1 + d2) for c1, d1 in br for c2, d2 in br2]
+        steps = ["Jedes Glied der ersten Klammer mal jedes Glied der zweiten Klammer:", *lines,
+                 f"Alles zusammen: {_raw_sum(raw)}", f"Gleichartige Glieder zusammengefasst: {poly_text(poly)}"]
+        hints = ["Jedes Glied der ersten Klammer mal jedes Glied der zweiten: Das sind vier Produkte.",
+                 "Fasse danach die Glieder mit x zusammen."]
+        misc.append({"value": _ascii([(br[0][0] * cc, 2), (b * dd, 0)]), **dict(zip(("code", "hint"), MC_TWO))})
+        res = poly_text(poly, ascii_=True)
+    else:  # summe: 3(x + 2) − 2(x − 4)
+        k1, k2 = rng.randint(2, 9), nz(rng, -6, 6)
+        br2 = [(rng.randint(1, 5), 1), (nz(rng, -9, 9), 0)]
+        l1, p1 = _products([(k1, 0)], br)
+        l2, p2 = _products([(k2, 0)], br2)
+        poly = p_add(p1, p2)
+        if len(poly) < 2:
+            return ausmultiplizieren(rng, level)
+        op = "+" if k2 > 0 else "−"
+        shown = f"{k1}{_bracket(br)} {op} {abs(k2) if abs(k2) != 1 else ''}{_bracket(br2)}"
+        steps = [f"Erste Klammer: {k1} mit jedem Glied malnehmen:", *l1,
+                 f"Zweite Klammer: {'das Minus (also −1)' if k2 == -1 else num(k2).replace('-', '−')} mit jedem Glied malnehmen (das Rechenzeichen davor gehört dazu):", *l2,
+                 f"Alles zusammen: {_raw_sum([(k1 * c, d) for c, d in br] + [(k2 * c, d) for c, d in br2])}",
+                 f"Zusammengefasst: {poly_text(poly)}"]
+        hints = ["Multipliziere jede Klammer einzeln aus. Das Rechenzeichen vor der zweiten Zahl gehört zum Faktor.",
+                 "Fasse danach die Glieder mit x und die Zahlen zusammen."]
+        if k2 < 0:
+            wrong = p_add(p1, p_add(_poly([(k2 * br2[0][0], 1)]), _poly([(-k2 * br2[1][0], 0)])))
+            misc.append({"value": poly_text(wrong, ascii_=True), **dict(zip(("code", "hint"), MC_MINUS))})
+        res = poly_text(poly, ascii_=True)
+    task = expr_task(f"Multipliziere aus: {shown}", res, hints, steps, f"ta:{shown}", form="simplified")
+    task.reveal = 1  # vor dem letzten Versuch nur die Anleitung, nicht die Teilprodukte
+    want = term_value(res)
+    task.answer["misconceptions"] = [m for m in misc if term_value(m["value"]) != want]
+    return task
 
 
 @generator("term.binomisch", TT, "Binomische Formeln", "Binomische Formeln anwenden",
