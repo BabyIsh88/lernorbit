@@ -29,6 +29,9 @@ CARRY_OVER_HOURS = 1
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 STARS_PER_REWARD = 5
 MAX_ATTEMPTS = 3
+PROBE_MINUTES = 20  # Probe-Klassenarbeit: Zeit
+PROBE_COUNT = 10    # Probe-Klassenarbeit: Aufgaben (3 leicht, 4 mittel, 3 schwer)
+PROBE_GRACE_SECONDS = 30  # Antworten kurz nach Ablauf zählen noch (Netz, letzter Tipp)
 PAUSE_SECONDS = 600  # längere Lücken zählen als Pause
 
 def first_name(name: str) -> str:
@@ -117,7 +120,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.6.7"
+APP_VERSION = "0.6.8"
 
 
 class MathError(Exception):
@@ -944,7 +947,8 @@ class Mathewelt:
                           "VALUES(?,?,?,?,?,?,?,?)",
                           (session_id, pos, tid, sid, rv["generator"], level, _j(data), task.signature))
                 continue
-            level = 2 if kind == "placement" else self._level_for(cfg, tid, sid)
+            level = 2 if kind == "placement" else plan["levels"][pos] if plan.get("levels") else \
+                self._level_for(cfg, tid, sid)
             task = self._fresh_task(gens[sid], rng, level, used)
             used.add(task.signature)
             self.db.x("INSERT INTO tasks(session_id,pos,topic_id,subtopic_id,generator,level,data,signature) "
@@ -1129,6 +1133,81 @@ class Mathewelt:
             raise MathError("Diese Zusatzübung gibt es nicht.", 404)
         return self.session_view(session_id)
 
+    # ---------------------------------------------------------------- Probe-Klassenarbeit
+
+    @staticmethod
+    def _plan_of(session_row) -> dict:
+        return (json.loads(session_row["config"]) if session_row["config"] else {}).get("plan") or {}
+
+    def _is_probe(self, session_row) -> bool:
+        return self._plan_of(session_row).get("mode") == "probe"
+
+    def probe_topics(self) -> list[dict]:
+        usable = self._usable(self.config_for(self.clock.today()))
+        return [{"id": tid, "name": self._topic_name(tid), "subtopics": len(sids)} for tid, sids in
+                sorted(usable.items(), key=lambda kv: self._topic_name(kv[0]))]
+
+    def start_probe(self, topic_id: str, user: str) -> dict:
+        """Probe-Klassenarbeit: 10 gemischte Aufgaben zu einem Thema, 20 Minuten, ein Versuch pro Aufgabe.
+
+        Ohne Hilfe und ohne Rückmeldung während der Arbeit, am Ende eine Note als Einschätzung.
+        Zählt nicht für Sterne, Stufen oder das Fehlerheft.
+        """
+        today = self.clock.today()
+        usable = self._usable(self.config_for(today))
+        if topic_id not in usable:
+            raise MathError("Dieses Thema ist gerade nicht aktiv.", 409)
+        open_probe = [r for r in self.db.q("SELECT * FROM sessions WHERE kind='extra' AND status='open' AND day=?",
+                                           (today.isoformat(),)) if self._is_probe(r)]
+        if open_probe:
+            return {"session_id": open_probe[0]["id"]}
+        subs = allocate(PROBE_COUNT, {sid: 1 for sid in usable[topic_id]})[0]
+        n1, n3 = round(PROBE_COUNT * 0.3), round(PROBE_COUNT * 0.3)
+        levels = [1] * n1 + [2] * (PROBE_COUNT - n1 - n3) + [3] * n3
+        ends = self.clock.now() + timedelta(minutes=PROBE_MINUTES)
+        plan = {"total": PROBE_COUNT, "topics": {topic_id: PROBE_COUNT}, "subtopics": {topic_id: {k: v for k, v in subs.items() if v}},
+                "mode": "probe", "levels": levels, "minutes": PROBE_MINUTES, "ends_at": ends.isoformat(),
+                "topic": topic_id, "topic_name": self._topic_name(topic_id),
+                "explain": [f"Probe-Klassenarbeit {self._topic_name(topic_id)}: {PROBE_COUNT} Aufgaben, "
+                            f"{PROBE_MINUTES} Minuten, von leicht nach schwer."]}
+        with self.db.tx():
+            seq = (self.db.one("SELECT MAX(seq) m FROM sessions WHERE day=? AND kind='extra'",
+                               (today.isoformat(),))["m"] or 0) + 1
+            sid = self._create_session(today, "extra", seq, plan)
+            self.audit(user, "probe_start", {"session": sid, "topic": topic_id})
+        return {"session_id": sid}
+
+    def _probe_timeout(self, session_row) -> bool:
+        """Zeit abgelaufen: offene Aufgaben zählen als falsch, die Arbeit wird abgegeben."""
+        if session_row["status"] != "open" or not self._is_probe(session_row):
+            return False
+        ends = datetime.fromisoformat(self._plan_of(session_row)["ends_at"])
+        if self.clock.now() < ends + timedelta(seconds=PROBE_GRACE_SECONDS):
+            return False
+        with self.db.tx():
+            self.db.x("UPDATE tasks SET status='done', first_correct=0, final_correct=0 "
+                      "WHERE session_id=? AND status='open'", (session_row["id"],))
+            fresh = self.db.one("SELECT status FROM sessions WHERE id=?", (session_row["id"],))
+            if fresh["status"] == "open":
+                self._finish_session(session_row["id"], timeout=True)
+        return True
+
+    def _probe_result(self, session_id: int, timeout: bool) -> dict:
+        rows = self.db.q("SELECT t.*, s.name sname FROM tasks t JOIN subtopics s ON s.id=t.subtopic_id "
+                         "WHERE t.session_id=? AND t.retry_of IS NULL ORDER BY t.pos", (session_id,))
+        by: dict[str, dict] = {}
+        for r in rows:
+            b = by.setdefault(r["subtopic_id"], {"subtopic": r["sname"], "n": 0, "correct": 0})
+            b["n"] += 1
+            b["correct"] += r["final_correct"] or 0
+        correct = sum(r["final_correct"] or 0 for r in rows)
+        answered = sum(1 for r in rows if r["attempts"])
+        s = self.db.one("SELECT created_at FROM sessions WHERE id=?", (session_id,))
+        used = int((self.clock.now() - datetime.fromisoformat(s["created_at"])).total_seconds())
+        return {"grade": grade_for(correct, len(rows)), "correct": correct, "answered": answered,
+                "timeout": timeout, "seconds": min(used, PROBE_MINUTES * 60),
+                "by_subtopic": sorted(by.values(), key=lambda b: b["correct"] / b["n"])}
+
     def require_placement(self, user: str) -> None:
         self.db.set_meta("placement_required", True)
         self.audit(user, "placement_required", {})
@@ -1162,7 +1241,11 @@ class Mathewelt:
         stats = self.db.one(
             "SELECT COUNT(*) n, SUM(status='done') done, SUM(COALESCE(first_correct,0)) fc, "
             "SUM(COALESCE(final_correct,0)) fin FROM tasks WHERE session_id=? AND retry_of IS NULL", (row["id"],))
-        return {"id": row["id"], "day": row["day"], "kind": row["kind"], "status": row["status"],
+        plan = (json.loads(row["config"]) if row["config"] else {}).get("plan") or {}
+        extra = {"mode": plan["mode"], "ends_at": plan.get("ends_at"), "probe_topic": plan.get("topic_name"),
+                 "seconds_left": max(0, int((datetime.fromisoformat(plan["ends_at"]) - self.clock.now()).total_seconds()))
+                 if plan.get("ends_at") else None} if plan.get("mode") else {}
+        return {**extra, "id": row["id"], "day": row["day"], "kind": row["kind"], "status": row["status"],
                 "total": stats["n"], "done": stats["done"] or 0, "first_correct": stats["fc"] or 0,
                 "final_correct": self._effective_correct(row["id"]),
                 "result": json.loads(row["result"]) if row["result"] else None,
@@ -1246,6 +1329,8 @@ class Mathewelt:
         row = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
         if not row:
             raise MathError("Serie nicht gefunden", 404)
+        if self._probe_timeout(row):
+            row = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
         tasks = self.db.q("SELECT * FROM tasks WHERE session_id=? ORDER BY pos", (session_id,))
         summary = self._session_summary(row)
         current = next((t for t in tasks if t["status"] == "open"), None)
@@ -1253,7 +1338,7 @@ class Mathewelt:
         names = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
         snames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
         per_task, timing = self._durations(row)
-        return {
+        out = {
             **summary,
             "timing": timing,
             "plan": cfg.get("plan"),
@@ -1268,6 +1353,16 @@ class Mathewelt:
                           and row["day"] == self.clock.today().isoformat()
                           and summary["final_correct"] < summary["total"]),
         }
+        if self._is_probe(row) and row["status"] == "open" and not reveal:
+            # Wie in einer echten Arbeit: während der Arbeit keine Rückmeldung, ob etwas richtig war
+            for t in out["tasks"]:
+                for k in ("first_correct", "final_correct", "solution", "history"):
+                    t[k] = None if k != "history" else []
+                t["steps"], t["written"] = [], None
+            if out["current"]:
+                out["current"]["max_attempts"] = 1
+                out["current"]["hints_total"] = 0
+        return out
 
     # ---------------------------------------------------------------- Antworten
 
@@ -1290,8 +1385,13 @@ class Mathewelt:
         return t, s
 
     def answer(self, task_id: int, payload: dict, attempt_no: int | None = None) -> dict:
+        trow = self.db.one("SELECT session_id FROM tasks WHERE id=?", (task_id,))
+        srow = self.db.one("SELECT * FROM sessions WHERE id=?", (trow["session_id"],)) if trow else None
+        if srow and self._probe_timeout(srow):
+            raise MathError("Die Zeit ist um. Deine Probearbeit wurde abgegeben.", 409)
         with self.db.tx():
             t, s = self._load_task_for_child(task_id)
+            probe = self._is_probe(s)
             if t["status"] == "done":
                 return {"result": None, "duplicate": True, "task": self._task_public(t),
                         "session": self._session_summary(s)}
@@ -1307,7 +1407,7 @@ class Mathewelt:
             self.db.x("INSERT INTO attempts(task_id,n,answer,status,code,created_at) VALUES(?,?,?,?,?,?)",
                       (t["id"], n, _j(payload), res.status, res.code, self.clock.iso()))
             first = t["first_correct"] if n > 1 else int(res.correct)
-            done = res.correct or n >= MAX_ATTEMPTS
+            done = res.correct or n >= (1 if probe else MAX_ATTEMPTS)
             hint_level = t["hint_level"]
             steps_shown = t["steps_shown"]
             if not res.correct and not done:
@@ -1349,6 +1449,8 @@ class Mathewelt:
         """
         with self.db.tx():
             t, s = self._load_task_for_child(task_id)
+            if self._is_probe(s):
+                raise MathError("In der Probearbeit geht das nicht. Lass die Aufgabe einfach leer.", 409)
             if t["status"] != "open":
                 raise MathError("Diese Aufgabe ist schon fertig.", 409)
             if t["retry_of"] is not None:
@@ -1434,6 +1536,8 @@ class Mathewelt:
         with self.db.tx():
             t, s = self._load_task_for_child(task_id)
             data = json.loads(t["data"])
+            if self._is_probe(s):
+                raise MathError("In der Probearbeit gibt es keine Hilfe, wie in einer echten Klassenarbeit.", 409)
             if t["status"] == "done":
                 return {"task": self._task_public(t)}
             if t["hint_level"] < len(data["hints"]):
@@ -1451,7 +1555,9 @@ class Mathewelt:
     def check_grid(self, task_id: int, cells) -> dict:
         """Selbst gerechnetes Rechenkästchen prüfen (zählt nicht als Versuch)."""
         from .mathcore.written import check_grid
-        t, _ = self._load_task_for_child(task_id)
+        t, s = self._load_task_for_child(task_id)
+        if self._is_probe(s):
+            raise MathError("In der Probearbeit prüft niemand nach, wie in einer echten Klassenarbeit.", 409)
         data = json.loads(t["data"])
         w = data.get("written")
         if t["status"] == "done" or not w or w.get("v") != 2:
@@ -1467,8 +1573,9 @@ class Mathewelt:
             filled[(r, c)] = v
         return check_grid(w, data["steps"], filled)
 
-    def _finish_session(self, session_id: int) -> dict:
+    def _finish_session(self, session_id: int, timeout: bool = False) -> dict:
         s = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
+        probe = self._is_probe(s)
         cfg = json.loads(s["config"])
         st = cfg["settings"]
         summary = self._session_summary(s)
@@ -1494,7 +1601,10 @@ class Mathewelt:
         elif s["kind"] == "placement":
             result["levels"] = self._apply_placement(session_id)
             result["placement"] = self._placement_summary(session_id, result["levels"])
-        if s["kind"] in ("daily", "friday", "extra"):
+        if probe:
+            result["probe"] = self._probe_result(session_id, timeout)
+            result["grade"] = result["probe"]["grade"]
+        elif s["kind"] in ("daily", "friday", "extra"):
             result["adapted"] = self._adapt(session_id)
         if star and day.weekday() < 5:
             result["star_new"] = self._add_star(f"day:{s['day']}", 1, s["kind"], s["day"], "system",
@@ -1873,7 +1983,34 @@ class Mathewelt:
                 "fortschritt": stars["progress"], "ziel": stars["goal"], "text": stars["text"],
                 "offene_belohnungen": len(stars["open_rewards"]),
                 "genehmigt": [r["reward_day"] for r in stars["open_rewards"] if r["status"] == "approved"]}},
+            "woche": self._ha_week(),
         }
+
+    def _ha_week(self) -> dict:
+        """Tagesübersicht für das Dashboard: Wochenziele, Abzeichen, Fehlerheft, Lehrstoff, letzte Probearbeit."""
+        from . import goals as wochenziele
+        from . import review
+        g = wochenziele.week_goals(self)
+        got = self.db.q("SELECT code FROM badges ORDER BY earned_at DESC, code")
+        last_probe = next((r for r in self.db.q(
+            "SELECT day, result FROM sessions WHERE kind='extra' AND status='completed' AND result LIKE '%\"probe\"%' "
+            "ORDER BY id DESC LIMIT 1")), None)
+        probe = json.loads(last_probe["result"])["probe"] if last_probe else None
+        plan = self._plan_of(self.db.one("SELECT config FROM sessions WHERE kind='extra' AND result LIKE '%\"probe\"%' "
+                                         "ORDER BY id DESC LIMIT 1")) if last_probe else {}
+        fh = review.summary(self)
+        return {"state": g["done"], "attributes": {
+            "friendly_name": "Mathewelt Woche", "icon": "mdi:flag-checkered", "unit_of_measurement": "Ziele",
+            "ziele_gesamt": g["total"], "alle_geschafft": g["all_done"],
+            "ziele": [f"{'✓' if x['done'] else '○'} {x['title']} ({x['value']}/{x['target']})" for x in g["goals"]],
+            "text": f"{g['done']} von {g['total']} Wochenzielen",
+            "abzeichen": len(got),
+            "neuestes_abzeichen": abzeichen.describe(self, got[0]["code"])["name"] if got else None,
+            "fehlerheft_offen": fh["open"], "fehlerheft_faellig": fh["due"],
+            "lehrstoff": ", ".join(e["name"] for e in self.lehrstoff().get("on", [])),
+            "probearbeit": (f"{plan.get('topic_name', '')}: {probe['grade']} ({probe['correct']} von "
+                            f"{sum(b['n'] for b in probe['by_subtopic'])})") if probe else None,
+            "probearbeit_tag": last_probe["day"] if last_probe else None}}
 
     def publish(self) -> None:
         if not self.ha:
@@ -1884,6 +2021,7 @@ class Mathewelt:
             return
         self.ha.set_state("sensor.mathewelt_heute", st["heute"]["state"], st["heute"]["attributes"])
         self.ha.set_state("sensor.mathewelt_sterne", st["sterne"]["state"], st["sterne"]["attributes"])
+        self.ha.set_state("sensor.mathewelt_woche", st["woche"]["state"], st["woche"]["attributes"])
 
     # ================================================================ Lehrstoff der Woche
 

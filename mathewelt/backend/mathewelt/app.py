@@ -178,9 +178,10 @@ def health():
 @app.get("/api/child/home")
 def child_home(u: User = Depends(child_or_parent)):
     m = mw()
-    from . import badges, review
+    from . import badges, goals, review
     return {"today": m.today_state(), "stars": m.stars_summary(), "name": m.name_for(u.id, u.label),
-            "badges_unseen": badges.unseen(m), "fehlerheft": review.summary(m)}
+            "badges_unseen": badges.unseen(m), "fehlerheft": review.summary(m),
+            "probe_topics": m.probe_topics(), "goals": goals.week_goals(m)}
 
 
 @app.get("/api/child/badges")
@@ -243,6 +244,12 @@ def child_help(tid: int, u: User = Depends(child_or_parent)):
 async def child_grid(tid: int, request: Request, u: User = Depends(child_or_parent)):
     body = await request.json()
     return mw().check_grid(tid, body.get("cells", []))
+
+
+@app.post("/api/child/probe")
+async def child_probe(request: Request, u: User = Depends(child_or_parent)):
+    body = await request.json()
+    return mw().start_probe(str(body.get("topic", "")), u.label)
 
 
 @app.post("/api/child/session/{sid}/retry")
@@ -312,7 +319,13 @@ def p_overview(u: User = Depends(parent_only)):
             "badges": [b for b in _badges().catalog(m) if b["earned"]],
             "fehlerheft": {**_review().summary(m), "recent": _review().recent(m, 12)},
             "lehrstoff": m.lehrstoff(),
+            "goals": _goals().week_goals(m),
             "ha_connected": bool(m.ha)}
+
+
+def _goals():
+    from . import goals
+    return goals
 
 
 def _badges():

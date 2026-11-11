@@ -1,6 +1,6 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
-import { KIND, WD, api, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
+import { KIND, WD, api, goalsCard, kindLabel, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
 import { badgeGrid, newBadgesCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 
@@ -52,7 +52,9 @@ export async function viewStart(root) {
       h("h2", {}, wk ? `Schönes Wochenende${comma(names.me)}! Du hast heute lernfrei!` : `Heute ist lernfrei${comma(names.me)}!`),
       h("p", {}, wk ? "Erhol dich gut. Deine Sterne und Belohnungen bleiben dir erhalten." : `Grund: ${t.free_label}. Genieß den Tag!`)));
     root.append(starCard(s));
+    if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
     extrasCard(root, t);
+    probeCard(root, t, data.probe_topics);
     blitzCard(root);
     return;
   }
@@ -106,8 +108,33 @@ export async function viewStart(root) {
   }
   root.append(card);
   root.append(starCard(s));
+  if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
   extrasCard(root, t);
+  probeCard(root, t, data.probe_topics);
   blitzCard(root);
+}
+
+// Probe-Klassenarbeit: freiwillig, 20 Minuten, ohne Hilfe, am Ende eine Note als Einschätzung.
+function probeCard(root, t, topics) {
+  const open = (t.extras || []).find((x) => x.mode === "probe");
+  if (open) {
+    root.append(h("div", { class: "card" }, h("h2", {}, "Probe-Klassenarbeit"),
+      h("p", {}, `${open.probe_topic}: ${open.done} von ${open.total} Aufgaben bearbeitet. Die Uhr läuft weiter.`),
+      h("a", { class: "btn big", href: `#/lernen/${open.id}` }, "Weiterschreiben")));
+    return;
+  }
+  if (!topics || !topics.length) return;
+  const sel = h("select", { id: "probe-topic", "aria-label": "Thema der Probearbeit" }, topics.map((x) => h("option", { value: x.id }, x.name)));
+  root.append(h("div", { class: "card" }, h("h2", {}, "Probe-Klassenarbeit"),
+    h("p", { class: "muted" }, "Wie eine echte Arbeit: 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten Zeit. Keine Hilfe, ein Versuch pro Aufgabe, am Ende bekommst du eine Note. Freiwillig und ohne Sterne."),
+    h("div", { class: "row" }, sel,
+      h("button", { class: "btn", onclick: async (e) => {
+        e.target.disabled = true;
+        try {
+          const r = await api("child/probe", { method: "POST", body: { topic: sel.value } });
+          location.hash = `#/lernen/${r.session_id}`;
+        } catch (err) { toast(err.message); e.target.disabled = false; }
+      } }, "Probearbeit starten"))));
 }
 
 function blitzCard(root) {
@@ -118,7 +145,8 @@ function blitzCard(root) {
 }
 
 function extrasCard(root, t) {
-  if (!t.extras || !t.extras.length) return;
+  t = { ...t, extras: (t.extras || []).filter((x) => x.mode !== "probe") };
+  if (!t.extras.length) return;
   root.append(h("div", { class: "card" }, h("h2", {}, "Zusatzübungen"),
     h("p", { class: "muted" }, "Freiwillig, ohne Stern. Einfach zum Üben."),
     t.extras.map((x) => h("div", { class: "row" },
@@ -143,11 +171,34 @@ export async function viewLearn(root, id) {
   renderLearn(root);
 }
 
+// Restzeit der Probearbeit. Bei 0 lädt die Seite neu, der Server gibt die Arbeit ab.
+let probeTick = null;
+function probeTimer(s, root) {
+  clearInterval(probeTick);
+  const el = h("span", { class: "probe-timer", "aria-live": "off" });
+  // Restzeit kommt vom Server (Uhr des Tablets kann abweichen)
+  const end = Date.now() + (s.seconds_left ?? 0) * 1000;
+  const draw = () => {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    el.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    el.classList.toggle("low", left <= 120);
+    if (!document.body.contains(el) && left > 0) { clearInterval(probeTick); return; }
+    if (left === 0) {
+      clearInterval(probeTick);
+      setTimeout(async () => { learn.session = await api(`child/session/${s.id}`); renderLearn(root); toast("Die Zeit ist um. Deine Arbeit ist abgegeben."); }, 1500);
+    }
+  };
+  draw();
+  probeTick = setInterval(draw, 1000);
+  return el;
+}
+
 function progressBar(s) {
   const originals = s.tasks.filter((t) => t.retry_of === null);
   const retries = s.tasks.filter((t) => t.retry_of !== null);
   const cur = s.current ? s.current.id : null;
-  const cls = (t) => t.id === cur ? "cur" : t.status !== "done" ? "" : t.first_correct ? "ok" : t.final_correct ? "fix" : "bad";
+  const hide = s.mode === "probe" && s.status === "open"; // während der Probearbeit keine Rückmeldung
+  const cls = (t) => t.id === cur ? "cur" : t.status !== "done" ? "" : hide ? "fix" : t.first_correct ? "ok" : t.final_correct ? "fix" : "bad";
   return h("div", {},
     h("div", { class: "progress", "aria-label": `${s.done} von ${s.total} erledigt` }, originals.map((t) => h("span", { class: cls(t) }))),
     retries.length ? h("div", { class: "small muted" }, "Nachbearbeitung") : null,
@@ -157,17 +208,19 @@ function progressBar(s) {
 function renderLearn(root) {
   root.innerHTML = "";
   const s = learn.session;
-  const title = KIND[s.kind] || "Übung";
+  const title = kindLabel(s);
+  const probe = s.mode === "probe" && s.status === "open";
   root.append(h("div", { class: "row" },
     h("h2", { style: { margin: 0 } }, title),
     h("span", { class: "spacer" }),
+    probe ? probeTimer(s, root) : null,
     h("span", { class: "muted" }, `${s.done} von ${s.total}`)));
   root.append(progressBar(s));
   if (!s.current) { renderSummary(root, s); return; }
-  renderTask(root, s.current);
+  renderTask(root, s.current, null, s.mode === "probe");
 }
 
-function renderTask(root, task, lastResult = null) {
+function renderTask(root, task, lastResult = null, probe = false) {
   const wrap = h("div", { class: "layout-learn" });
   const left = h("div", { class: "card" });
   const right = h("div", {});
@@ -236,7 +289,7 @@ function renderTask(root, task, lastResult = null) {
     inputs.append(box);
   }
   left.append(inputs);
-  if (task.grid_blank && !done) left.append(selfGrid(task));
+  if (task.grid_blank && !done) left.append(selfGrid(task, probe));
 
   // Tastenfeld
   if (task.input !== "compare" && !done) {
@@ -282,8 +335,9 @@ function renderTask(root, task, lastResult = null) {
   const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe");
   const ntBtn = h("button", { class: "btn soft sm", onclick: () => notTaught() }, "Hatten wir noch nicht");
   const actions = h("div", { class: "actions" });
-  if (done) actions.append(nextBtn); else actions.append(checkBtn, helpBtn);
-  if (!done && !task.retry_of) actions.append(ntBtn);
+  if (probe) checkBtn.textContent = "Antwort abgeben";
+  if (done) actions.append(nextBtn); else { actions.append(checkBtn); if (!probe) actions.append(helpBtn); }
+  if (!done && !task.retry_of && !probe) actions.append(ntBtn);
   left.append(fb, actions);
 
   // Hinweise / Lösungsweg rechts
@@ -332,6 +386,7 @@ function renderTask(root, task, lastResult = null) {
       if (r.duplicate) { await reload(); return; }
       if (r.result.status === "invalid") { showResult(r.result, task); upd(); return; }
       learn.session = await api(`child/session/${learn.session.id}`);
+      if (probe) { renderLearn(root); window.scrollTo({ top: 0, behavior: "smooth" }); return; } // ohne Rückmeldung weiter
       root.innerHTML = "";
       const s = learn.session;
       root.append(h("div", { class: "row" }, h("h2", { style: { margin: 0 } }, KIND[s.kind]), h("span", { class: "spacer" }), h("span", { class: "muted" }, `${s.done} von ${s.total}`)));
@@ -339,7 +394,11 @@ function renderTask(root, task, lastResult = null) {
       const t = s.tasks.find((x) => x.id === task.id);
       renderTask(root, t, r.result);
       if (t.status !== "done") setTimeout(() => root.querySelector(".answer")?.focus({ preventScroll: true }), 50);
-    } catch (err) { toast(err.message); upd(); } finally { learn.sending = false; }
+    } catch (err) {
+      toast(err.message);
+      if (probe) { learn.session = await api(`child/session/${learn.session.id}`); renderLearn(root); return; }
+      upd();
+    } finally { learn.sending = false; }
   }
 
   async function askHelp() {
@@ -369,7 +428,7 @@ function renderTask(root, task, lastResult = null) {
 // und markiert nur das erste falsche Kästchen. Eingaben bleiben erhalten, solange die Seite offen ist.
 const gridMemory = new Map();
 
-function selfGrid(task) {
+function selfGrid(task, probe = false) {
   const g = task.grid_blank;
   const mem = gridMemory.get(task.id) || { open: false, cells: {}, sel: null, bad: [] };
   gridMemory.set(task.id, mem);
@@ -423,7 +482,7 @@ function selfGrid(task) {
       : "Rechne wie im Heft: Tippe ein Kästchen an und schreibe die Ziffer. Beim Malnehmen geht es von rechts nach links. Überträge (kleine Zeile) darfst du weglassen."),
     h("div", { class: "written-wrap" }, tbl), pad, msg,
     h("div", { class: "actions" },
-      h("button", { class: "btn sm", onclick: check }, "Kästchen prüfen"),
+      probe ? null : h("button", { class: "btn sm", onclick: check }, "Kästchen prüfen"),
       h("button", { class: "btn soft sm", onclick: () => { mem.cells = {}; mem.bad = []; msg.textContent = ""; draw(); } }, "Alles löschen")));
   const toggle = h("button", { class: "btn soft sm", onclick: () => { mem.open = !mem.open; body.hidden = !mem.open; toggle.textContent = mem.open ? "Rechenkästchen zuklappen" : "Im Rechenkästchen rechnen"; } },
     mem.open ? "Rechenkästchen zuklappen" : "Im Rechenkästchen rechnen");
@@ -481,13 +540,22 @@ function renderSummary(root, s) {
     root.append(card);
     return;
   }
-  if (r.success) {
+  if (r.probe) {
+    const p = r.probe;
+    const mins = Math.max(1, Math.round(p.seconds / 60));
+    card.append(h("h2", {}, `Probearbeit ${s.probe_topic || ""}: ${p.grade}`),
+      h("p", { class: "starnum" }, `${p.correct} von ${r.total} richtig`),
+      h("p", { class: "muted" }, p.timeout ? `Die 20 Minuten waren um, ${p.answered} von ${r.total} Aufgaben hast du bearbeitet.` : `Fertig nach ${mins} Minute${mins === 1 ? "" : "n"}.`),
+      h("p", { class: "small muted" }, "Die Note ist eine Einschätzung wie bei einer Klassenarbeit, sie zählt nicht für Sterne."),
+      h("table", { class: "small probe-table" }, h("tbody", {}, p.by_subtopic.map((b) => h("tr", {},
+        h("td", {}, b.subtopic), h("td", { class: "nowrap" }, `${b.correct} von ${b.n}`))))));
+  } else if (r.success) {
     card.append(h("h2", {}, s.kind === "friday" ? "Lernzielkontrolle geschafft!" : "Für heute geschafft!"),
       starRow(1, 1), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`));
     if (s.kind !== "extra") card.append(h("p", {}, "Dafür bekommst du einen Stern. Super gemacht!"));
-  } else if (s.kind === "extra") {
+  } else if (s.kind === "extra" && !r.probe) {
     card.append(h("h2", {}, "Zusatzübung fertig!"), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`));
-  } else {
+  } else if (!r.probe) {
     card.append(h("h2", {}, "Gut gekämpft!"), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`),
       h("p", {}, `Für den Stern brauchst du ${r.needed}. Mit der Nachbearbeitung übst du die kniffligen Aufgaben noch einmal.`));
   }

@@ -402,3 +402,17 @@ table.written.self td.cell.bad { background: var(--bad-soft); color: var(--bad);
 table.written.self tr.carry td { height: 1.2em; font-size: .85rem; }
 .keypad.grid-keys { grid-template-columns: repeat(6, 1fr); max-width: 360px; margin-top: 8px; }
 .keypad.grid-keys button { min-height: 48px; font-size: 1.3rem; }
+
+/* Wochenziele */
+.goals { display: grid; gap: 10px; }
+.goal-head { display: flex; justify-content: space-between; gap: 8px; }
+.goal-bar { height: 10px; border-radius: 6px; background: var(--brand-soft); overflow: hidden; margin-top: 4px; }
+.goal-bar span { display: block; height: 100%; background: var(--brand); border-radius: 6px; }
+.goal.done .goal-bar span { background: var(--ok, #22a06b); }
+.goal.done .goal-head > span:first-child { font-weight: 700; }
+
+/* Probe-Klassenarbeit */
+.probe-timer { font-variant-numeric: tabular-nums; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); }
+.probe-timer.low { background: var(--bad-soft); color: var(--bad); }
+.probe-table { margin: 8px auto 0; text-align: left; }
+.probe-table td { padding: 4px 10px; }

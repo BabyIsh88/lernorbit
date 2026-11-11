@@ -176,9 +176,13 @@ def test_streak_ignores_weekend(mw, clock):
 
 
 def test_badge_icons_known():
-    icons = {"star", "stars", "moon", "flame", "rocket", "calendar", "check", "trophy", "magnifier", "book",
-             "pencil", "mountain", "bolt", "gift", "pie", "times", "divide", "plusminus", "scale", "letter",
-             "grid", "percent", "square", "medal"}
+    """Jedes Symbol, das ein Abzeichen nennt, ist im Frontend gezeichnet (visual.js, ICONS)."""
+    import re
+    from pathlib import Path
+    js = (Path(__file__).resolve().parents[1] / "mathewelt" / "frontend" / "visual.js").read_text()
+    block = js[js.index("const ICONS = {"):js.index("};", js.index("const ICONS = {"))]
+    icons = set(re.findall(r"^  (\w+): \"", block, re.M))
+    assert {"star", "medal", "clock", "target"} <= icons
     assert {b[2] for b in badges.BADGES.values()} <= icons
     assert set(badges.TOPIC_ICONS.values()) <= icons
 

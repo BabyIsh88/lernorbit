@@ -1,5 +1,22 @@
 # Änderungen
 
+## 0.6.8
+- Probe-Klassenarbeit: Das Kind wählt ein Thema und schreibt 10 Aufgaben von leicht bis schwer in 20 Minuten.
+  Wie in einer echten Arbeit gibt es keine Hilfe, einen Versuch pro Aufgabe und keine Rückmeldung während der Arbeit.
+  Die Restzeit läuft oben mit (die Zeit kommt vom Server, nicht von der Uhr des Tablets). Ist die Zeit um, wird
+  abgegeben. Danach gibt es Note, Auswertung pro Unterthema und die Fehler mit Lösungsweg. Keine Sterne, kein
+  Fehlerheft, keine Stufenänderung.
+- Wochenziele auf der Startseite und im Elternbereich, automatisch aus dem Lernstand: Sterne der Woche (bei 4 oder 5
+  Lerntagen darf einer fehlen), 3 Fehlerheft-Aufgaben richtig wiederholen, 10 Aufgaben aus dem Lehrstoff der Woche
+  gleich richtig, 3 Blitzrunden.
+- 16 neue Abzeichen (jetzt 31 plus „Profi“ je Thema): Sternenmeer, Galaxie, Legende, Perfektionist, Fehler-Meister,
+  Mathe-Marathon, Rechenrakete, Blitz-Fan, Generalprobe, Gut vorbereitet, Klassenarbeits-Ass, Ziel erreicht,
+  Zielstrebig, Nicht aufgegeben, Allrounder und Gipfelstürmer. Neue Symbole: Uhr, Zielscheibe, Krone, Herz, Planet,
+  Kompass.
+- Neuer Sensor `sensor.mathewelt_woche` für eine Tagesübersicht im Dashboard (Wochenziele, Abzeichen, Fehlerheft,
+  Lehrstoff, letzte Probearbeit). Beispielkarte in `examples/dashboard_kachel.yaml`.
+- Elternbereich: Probearbeiten stehen in den Tabellen als „Probearbeit Thema“ mit Note.
+
 ## 0.6.7
 - Ausmultiplizieren in Stufen wie im Unterricht: leicht nur Zahl · Klammer, mittel Minus vor der Klammer und x · Klammer,
   schwer zwei Klammern und Summen wie 3(x + 2) − 2(x − 4). Der Rechenweg zeigt jedes Teilprodukt einzeln

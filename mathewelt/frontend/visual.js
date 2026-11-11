@@ -164,9 +164,15 @@ const ICONS = {
   grid: "M9 9h22v22H9zM9 16h22M9 24h22M16 9v22M24 9v22",
   percent: "M29 9L11 31M13 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM27 23a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
   square: "M10 10h20v20H10zM10 10l20 20",
+  clock: "M20 8a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM20 13v8l5 3",
+  target: "M20 8a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM20 13a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  crown: "M8 28l-2-16 8 7 6-10 6 10 8-7-2 16zM9 32h22",
+  heart: "M20 32S7 24 7 15a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z",
+  planet: "M20 11a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5 25c3 3 27-5 30-11 1-3-4-3-8-2",
+  compass: "M20 7a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM25 15l-3 7-7 3 3-7z",
   medal: "M20 12a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM20 16l1.8 3.7 4 .6-2.9 2.8.7 4L20 25.2l-3.6 1.9.7-4-2.9-2.8 4-.6z",
 };
-const FILLED = new Set(["star", "stars", "moon", "flame", "rocket", "bolt"]);
+const FILLED = new Set(["star", "stars", "moon", "flame", "rocket", "bolt", "crown", "heart"]);
 
 const COLORS = { gold: "#e0a100", violet: "#7b55e8", orange: "#ec7a12", red: "#d9434e", green: "#22a06b",
   blue: "#2f7fd8", teal: "#139a9a", pink: "#e0559a", gray: "#8a84a0" };
