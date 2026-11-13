@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.6.9
+- Dreisatz-Aufgaben in ganzen Sätzen: „6 m Stoff kosten 18 €. Wie viel kosten 9 m Stoff?“ statt
+  „Stoff: 6 m kosten 18 €“. Auch Rechenweg und Tipp nennen die Ware („1 Heft kostet …“ statt „1 Stück kostet …“).
+  Ein neuer Test prüft, dass keine Aufgabe mehr mit „Wort: Zahl“ beginnt („Stoff: 6 m kosten …“).
+
 ## 0.6.8
 - Probe-Klassenarbeit: Das Kind wählt ein Thema und schreibt 10 Aufgaben von leicht bis schwer in 20 Minuten.
   Wie in einer echten Arbeit gibt es keine Hilfe, einen Versuch pro Aufgabe und keine Rückmeldung während der Arbeit.

@@ -149,15 +149,24 @@ def quader(rng, level):
 
 # ---------------------------------------------------------------- Zuordnungen
 
-GOODS = [("Äpfel", "kg", "€"), ("Hefte", "Stück", "€"), ("Benzin", "Liter", "€"), ("Stoff", "m", "€"),
-         ("Kekse", "Packungen", "€"), ("Saft", "Flaschen", "€")]
-SINGULAR = {"Packungen": "Packung", "Flaschen": "Flasche"}  # „1 Flasche kostet“, nicht „1 Flaschen“
+# (Ware, Einheit Mehrzahl, Einheit Einzahl); ohne Einheit wird die Ware selbst gezählt („3 Hefte“, „1 Heft“)
+GOODS = [("Äpfel", "kg", "kg"), ("Hefte", None, "Heft"), ("Benzin", "Liter", "Liter"), ("Stoff", "m", "m"),
+         ("Kekse", "Packungen", "Packung"), ("Saft", "Flaschen", "Flasche")]
+
+
+def _menge(n, good) -> str:
+    """Ganze Mengenangabe wie „6 m Stoff“, „4 Packungen Kekse“, „3 Hefte“, „1 Heft“."""
+    name, many, one = good
+    if many is None:
+        return f"{n} {name if n != 1 else one}"
+    return f"{n} {many if n != 1 else one} {name}"
 
 
 @generator("zuord.prop", ZU, "Proportional (Dreisatz)", "Proportionale Zuordnung",
            "Je mehr, desto mehr: Dreisatz")
 def proportional(rng, level):
-    good, unit, cur = rng.choice(GOODS)
+    good = rng.choice(GOODS)
+    cur = "€"
     if level == 1:
         price = F(rng.randint(1, 9))
         a = rng.randint(2, 6)
@@ -169,12 +178,11 @@ def proportional(rng, level):
         price = F(rng.randint(11, 99), 20)
         a, b = rng.sample(range(3, 25), 2)
     pa, pb = price * a, price * b
-    one = SINGULAR.get(unit, unit)
-    hints = [f"Rechne zuerst aus, was 1 {one} kostet.", "Proportional heißt: doppelt so viel kostet doppelt so viel."]
-    steps = [f"{a} {unit} kosten {eur(pa)} {cur}.", f"1 {one} kostet {num(pa)} : {a} = {eur(price)} {cur}.",
-             f"{b} {unit} kosten {b} · {num(price)} = {eur(pb)} {cur}."]
-    return number_task(f"{good}: {a} {unit} kosten {eur(pa)} {cur}. Wie viel kosten {b} {unit}?", pb,
-                       hints, steps, f"zp:{good}:{price}:{a}:{b}", expr=dec_expr(pb), unit=cur)
+    hints = [f"Rechne zuerst aus, was {_menge(1, good)} kostet.", "Proportional heißt: doppelt so viel kostet doppelt so viel."]
+    steps = [f"{_menge(a, good)} kosten {eur(pa)} {cur}.", f"{_menge(1, good)} kostet {num(pa)} : {a} = {eur(price)} {cur}.",
+             f"{_menge(b, good)} kosten {b} · {num(price)} = {eur(pb)} {cur}."]
+    return number_task(f"{_menge(a, good)} kosten {eur(pa)} {cur}. Wie viel kosten {_menge(b, good)}?", pb,
+                       hints, steps, f"zp:{good[0]}:{price}:{a}:{b}", expr=dec_expr(pb), unit=cur)
 
 
 @generator("zuord.anti", ZU, "Antiproportional", "Antiproportionale Zuordnung",
