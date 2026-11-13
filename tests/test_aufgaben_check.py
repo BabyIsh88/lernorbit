@@ -146,3 +146,15 @@ def test_rest_aufgaben_zahlen_nicht_vertauscht():
                 head = "".join(t.written["rows"][0]["cells"])
                 assert head == f"{a}:{b}={q}", (t.prompt, head)
                 assert "".join(t.written["rows"][-1]["cells"]).strip() == str(r)
+
+
+def test_sachaufgaben_in_ganzen_saetzen():
+    """Sachaufgaben beginnen nicht mit „Stoff: …“, sondern sagen es im Satz: „6 m Stoff kosten 18 €.“"""
+    from mathewelt.mathcore.registry import by_topic
+    for gens in by_topic().values():
+        for g in gens:
+            for t in _tasks(g.gid if hasattr(g, "gid") else g.id, 20):
+                assert not re.match(r"[A-ZÄÖÜ][a-zäöüß]+: \d[^.]* (kostet|kosten)", t.prompt), t.prompt
+    for t in _tasks("zuord.prop", 60):
+        assert re.fullmatch(r"\d+ [^:]+ kosten [\d,]+ €\. Wie viel kosten \d+ [^:]+\?", t.prompt), t.prompt
+        assert "1 Stück" not in " ".join(t.steps + t.hints)
