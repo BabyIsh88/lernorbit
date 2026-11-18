@@ -1,5 +1,20 @@
 # Änderungen
 
+## 0.1.1
+- Neue Startseite der Lernwelt: Begrüßung, „Mein Plan für heute“ über alle Fächer und sechs farbige Fachkacheln
+  (Hochformat 2, Querformat 3 je Zeile) mit Sternreihe, Stand und ob das Fach heute Pflicht ist. Die bisherige
+  Mathe-Startseite liegt jetzt hinter der Mathe-Kachel bzw. „Los geht's“.
+- „Meine Sterne“ zeigt alle sechs Sternenkonten untereinander, mit offenen und eingelösten Belohnungen und einem
+  aufklappbaren Verlauf. Liegt in einem Fach eine Belohnung bereit, nennt die Glückwunschmeldung das Fach.
+- Elternbereich → „Fächer & Lernplan“: Fächer einschalten (erst, wenn es geprüfte Aufgaben gibt), Erfolgsregel
+  (Stern ab x % richtig, Nachbearbeitung zählt ja/nein) und Farbe. Lernplan als Raster Wochentag × Fach mit
+  Aufgabenzahl und Pflicht; gilt sofort, ab morgen oder ab nächster Woche. Mathematik ist fest (15/15/15/15/20) und
+  wird durch andere Fächer nie gekürzt.
+- Übersicht im Elternbereich: „Heute je Fach“ und offene Belohnungen aller Fächer. Die Reiter für Mathe heißen jetzt
+  „Mathe-Themen“ und „Mathe-Wochenplan“.
+- Neue Tabelle `subject_plans` (versionierter Lernplan), Änderungen stehen im Protokoll.
+- 14 neue Tests (insgesamt 674).
+
 ## 0.1.0 (Lernwelt)
 Aus der Mathewelt wird die **Lernwelt**. Die Versionszählung beginnt neu; die Mathewelt endet mit 0.6.9.
 Wie der Umstieg geht, steht in `docs/wartung.md` unter „Umstieg von der Mathewelt 0.6.x“.

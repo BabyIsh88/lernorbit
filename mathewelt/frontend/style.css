@@ -416,3 +416,27 @@ table.written.self tr.carry td { height: 1.2em; font-size: .85rem; }
 .probe-timer.low { background: var(--bad-soft); color: var(--bad); }
 .probe-table { margin: 8px auto 0; text-align: left; }
 .probe-table td { padding: 4px 10px; }
+
+/* Lernwelt: Fachkacheln, Tagesplan, Sternenkonten, Lernplan */
+.section-title { font-size: 1.25rem; margin: 8px 4px 12px; }
+.subject-tiles { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
+@media (orientation: landscape) and (min-width: 760px) { .subject-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.subject-tile { display: flex; flex-direction: column; gap: 8px; min-height: 148px; padding: 16px; border-radius: var(--radius);
+  background: var(--card); box-shadow: var(--shadow); border-top: 6px solid var(--brand); color: var(--ink); text-decoration: none; }
+a.subject-tile:active { transform: scale(.98); }
+.subject-tile.off { opacity: .6; }
+.subject-tile .stars.small svg { width: 22px; height: 22px; }
+.tile-head { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.tile-ico { font-size: 1.6rem; line-height: 1; }
+.tile-foot { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.subject-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+.plan-row { min-height: 48px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; }
+.plan-row:first-of-type { border-top: 0; }
+.subject-stars { border-left: 6px solid var(--brand); }
+.subject-stars.off { opacity: .7; }
+.plan-grid td, .plan-grid th { text-align: center; padding: 6px 4px; }
+.plan-grid td:first-child { text-align: left; white-space: nowrap; }
+.plan-num { width: 4.2em; min-height: 40px; text-align: center; }
+.plan-req { display: block; margin-top: 4px; }
+@media (max-width: 600px) { .subject-tiles { gap: 10px; } .subject-tile { min-height: 132px; padding: 12px; } }
+.subject-tile .stars { justify-content: flex-start; margin: 2px 0; gap: 4px; }

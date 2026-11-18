@@ -2,8 +2,9 @@
 // Die Rolle bestimmt nur, welche Oberfläche angezeigt wird. Der Schutz liegt im Server (403).
 
 import { api, h, names } from "./core.js";
-import { viewLearn, viewProgress, viewStart, viewStars } from "./child.js";
+import { viewLearn, viewProgress, viewStart } from "./child.js";
 import { viewBlitz, viewBlitzRound } from "./blitz.js";
+import { pSubjects, viewLernwelt, viewStarsAll } from "./lernwelt.js";
 import { pGrades, pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
 
 const app = document.getElementById("app");
@@ -42,10 +43,11 @@ async function renderChild(parts, root) {
   if (page === "lernen" && id) await viewLearn(main, Number(id));
   else if (page === "blitz" && id) await viewBlitzRound(main, Number(id));
   else if (page === "blitz") await viewBlitz(main);
-  else if (page === "sterne") await viewStars(main);
+  else if (page === "sterne") await viewStarsAll(main);
   else if (page === "fortschritt") await viewProgress(main);
-  else await viewStart(main);
-  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page || "start"));
+  else if (page === "mathe") await viewStart(main);
+  else await viewLernwelt(main);
+  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page === "mathe" ? "start" : page || "start"));
 }
 
 async function renderParent(parts, root) {
@@ -58,6 +60,7 @@ async function renderParent(parts, root) {
   switch (page) {
     case "ergebnisse": return pResults(main);
     case "serie": return pSession(main, Number(arg));
+    case "faecher": return pSubjects(main);
     case "themen": return pTopics(main);
     case "wochenplan": return pPlan(main, arg);
     case "sterne": return pStars(main);
