@@ -258,6 +258,17 @@ CREATE TABLE IF NOT EXISTS subjects (
     rules      TEXT NOT NULL DEFAULT '{}',
     created_at TEXT NOT NULL
 );
+-- Lernplan der Fächer außer Mathe: Aufgaben je Wochentag (0 = Montag … 4 = Freitag).
+-- Versioniert: es gilt jeweils der neueste Eintrag mit valid_from <= Tag.
+CREATE TABLE IF NOT EXISTS subject_plans (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id TEXT NOT NULL REFERENCES subjects(id),
+    valid_from TEXT NOT NULL,
+    plan       TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    created_by TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_subject_plans ON subject_plans(subject_id, valid_from, id);
 """
 STAR_LEDGER_V2 = """
 CREATE TABLE star_ledger_v2 (

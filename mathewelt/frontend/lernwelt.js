@@ -1,0 +1,200 @@
+// Lernwelt-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
+// Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
+
+import { api, comma, fmtDate, h, names, starRow, toast } from "./core.js";
+import { badgeGrid } from "./visual.js";
+
+export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
+const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
+
+const STATUS = {
+  offen: ["noch offen", "warn"], in_arbeit: ["angefangen", "warn"], einstufung: ["Einstufung", "warn"],
+  geschafft: ["geschafft", "ok"], bearbeitet: ["bearbeitet", "ok"], frei: ["frei", ""],
+  nicht_dran: ["heute nicht dran", ""], bald: ["kommt bald", ""], aus: ["aus", ""],
+};
+
+function statusBadge(st) {
+  const [label, cls] = STATUS[st] || [st, ""];
+  return h("span", { class: "badge " + cls }, label);
+}
+
+function greeting() {
+  const hr = new Date().getHours();
+  return hr < 11 ? "Guten Morgen" : hr < 17 ? "Hallo" : "Guten Abend";
+}
+
+// Glückwunsch für jedes Fach, in dem eine Belohnung bereitliegt
+export function rewardBanners(subjects) {
+  return subjects.filter((s) => (s.open_rewards || []).length).map((s) => {
+    const approved = s.open_rewards.filter((r) => r.status === "approved");
+    return h("div", { class: "banner reward" },
+      `${emoji(s.subject)} Super gemacht${comma(names.me)}! 5 Sterne in ${s.subject_name}: Du hast dir einen ${names.reward} verdient!`,
+      approved.length
+        ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
+        : h("div", { class: "small" }, "Deine Eltern suchen dafür einen Samstag oder Sonntag aus."));
+  });
+}
+
+// ---------------------------------------------------------------- Kind: Startseite
+
+export async function viewLernwelt(root) {
+  const d = await api("child/lernwelt");
+  const p = d.plan;
+  const stars = Object.fromEntries(d.subjects.map((s) => [s.subject, s]));
+  for (const b of rewardBanners(d.subjects)) root.append(b);
+
+  let line;
+  if (p.free) line = p.free_reason === "weekend" ? "Schönes Wochenende! Heute ist lernfrei." : `Heute ist lernfrei: ${p.free_label}.`;
+  else if (p.done) line = `${p.weekday}: Alles für heute geschafft. Super!`;
+  else line = `${p.weekday}: Heute auf dem Plan: ` + p.planned.map((i) => `${i.name} ${i.count}`).join(", ");
+  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line)));
+
+  if (p.planned.length) {
+    const card = h("div", { class: "card" }, h("h2", {}, "Mein Plan für heute"));
+    for (const i of p.planned) {
+      const go = i.subject === "mathe" ? h("a", { class: "btn sm", href: "#/mathe" },
+        i.status === "geschafft" || i.status === "bearbeitet" ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Los geht's") : null;
+      card.append(h("div", { class: "row plan-row" },
+        h("span", { class: "subject-dot", style: { background: i.color } }),
+        h("strong", {}, `${emoji(i.subject)} ${i.name}`),
+        h("span", { class: "muted" }, `${i.count} Aufgaben${i.required ? "" : ", freiwillig"}`),
+        h("span", { class: "spacer" }), statusBadge(i.status), go));
+    }
+    root.append(card);
+  }
+
+  const tiles = h("div", { class: "subject-tiles" });
+  for (const i of p.items) {
+    const s = stars[i.subject] || { progress: 0, goal: 5, text: "" };
+    const inner = [
+      h("div", { class: "tile-head" }, h("span", { class: "tile-ico", "aria-hidden": "true" }, emoji(i.subject)), h("strong", {}, i.name)),
+      starRow(s.progress, s.goal, true),
+      i.enabled ? h("div", { class: "small muted" }, s.text) : null,
+      h("div", { class: "tile-foot" }, i.enabled && i.count && !p.free
+        ? [statusBadge(i.status), i.required ? h("span", { class: "badge review" }, "Pflicht") : null]
+        : statusBadge(i.status)),
+    ];
+    const attrs = { class: "subject-tile" + (i.enabled ? "" : " off"), style: { borderTopColor: i.color } };
+    tiles.append(i.subject === "mathe" ? h("a", { ...attrs, href: "#/mathe" }, inner) : h("div", attrs, inner));
+  }
+  root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
+}
+
+// ---------------------------------------------------------------- Kind: Meine Sterne
+
+const REASON = { daily: "Lerntag", friday: "Lernzielkontrolle", redeem: "Eingelöst", correction: "Korrektur" };
+
+export async function viewStarsAll(root) {
+  const d = await api("child/stars/all");
+  for (const b of rewardBanners(d.subjects)) root.append(b);
+  root.append(h("div", { class: "card" }, h("h2", {}, "Meine Sterne"),
+    h("p", { class: "muted" }, `Jedes Fach hat sein eigenes Sternenkonto. Pro Fach gibt es höchstens einen Stern am Tag. Bei 5 Sternen im selben Fach bekommst du einen ${names.reward}.`)));
+  for (const s of d.subjects) {
+    const card = h("div", { class: "card subject-stars" + (s.enabled ? "" : " off"), style: { borderLeftColor: s.color } },
+      h("div", { class: "row" }, h("span", { class: "tile-ico", "aria-hidden": "true" }, emoji(s.subject)), h("h3", { style: { margin: 0 } }, s.subject_name),
+        h("span", { class: "spacer" }), h("span", { class: "muted small" }, s.enabled ? `${s.balance} Stern${s.balance === 1 ? "" : "e"}` : "kommt bald")),
+      starRow(s.progress, s.goal, true),
+      h("div", {}, s.text));
+    const open = s.open_rewards || [];
+    for (const r of open) {
+      card.append(h("div", { class: "row small" }, "🎮 ",
+        r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : "Verdient! Wartet auf deine Eltern.",
+        h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? "geplant" : "verdient")));
+    }
+    if (s.redeemed.length) card.append(h("div", { class: "small muted" }, `Schon eingelöst: ${s.redeemed.length}`));
+    if (s.history && s.history.length) {
+      card.append(h("details", { class: "errtype" }, h("summary", {}, "Verlauf"),
+        h("table", {}, h("tbody", {}, s.history.map((x) => h("tr", {},
+          h("td", { class: "nowrap" }, fmtDate(x.day, true)), h("td", {}, x.delta > 0 ? `+${x.delta}` : String(x.delta)),
+          h("td", {}, REASON[x.reason] || x.reason)))))));
+    }
+    root.append(card);
+  }
+  try {
+    const b = await api("child/badges");
+    const got = b.badges.filter((x) => x.earned).length;
+    root.append(h("div", { class: "card" }, h("h2", {}, "Meine Abzeichen"),
+      h("p", { class: "muted" }, got ? `${got} von ${b.badges.length} gesammelt. Die grauen kannst du noch bekommen.` : "Hier sammelst du Abzeichen. Wie du sie bekommst, steht darunter."),
+      badgeGrid(b.badges)));
+    if (b.badges.some((x) => x.earned && !x.seen)) api("child/badges/seen", { method: "POST" }).catch(() => {});
+  } catch { /* Abzeichen sind nur Zugabe */ }
+}
+
+// ---------------------------------------------------------------- Eltern: Heute je Fach
+
+export function todayCard(p) {
+  const card = h("div", { class: "card" }, h("h2", {}, `Heute je Fach (${p.weekday})`));
+  if (p.free) card.append(h("p", { class: "muted" }, `Lernfrei: ${p.free_label}.`));
+  card.append(h("table", {}, h("tbody", {}, p.items.map((i) => h("tr", {},
+    h("td", {}, h("span", { class: "subject-dot", style: { background: i.color } }), ` ${i.name}`),
+    h("td", {}, i.enabled && i.count ? `${i.count} Aufgaben${i.required ? ", Pflicht" : ", freiwillig"}` : "–"),
+    h("td", {}, statusBadge(i.status)))))));
+  return card;
+}
+
+// ---------------------------------------------------------------- Eltern: Fächer und Lernplan
+
+export async function pSubjects(root) {
+  const d = await api("parent/lernwelt");
+  render(d);
+
+  function render(v) {
+    root.innerHTML = "";
+    root.append(todayCard(v.today));
+
+    // Fächer
+    const sc = h("div", { class: "card" }, h("h2", {}, "Fächer"),
+      h("p", { class: "small muted" }, "Mathematik ist fest eingestellt. Die anderen Fächer lassen sich einschalten, sobald es für sie geprüfte Aufgaben gibt. Die Erfolgsregel sagt, wie viel Prozent richtig sein müssen, damit es einen Stern gibt."));
+    for (const s of v.subjects) {
+      const pctIn = h("input", { type: "number", min: 50, max: 100, value: s.rules.success_pct ?? 80, style: { width: "5em" }, disabled: s.fixed });
+      const retry = h("input", { type: "checkbox", checked: s.rules.retry_counts !== false, disabled: s.fixed });
+      const color = h("input", { type: "color", value: s.color });
+      const on = h("input", { type: "checkbox", checked: s.enabled, disabled: s.fixed || (!s.available && !s.enabled) });
+      const save = async () => {
+        const body = { color: color.value, enabled: on.checked };
+        if (!s.fixed) Object.assign(body, { success_pct: Number(pctIn.value), retry_counts: retry.checked });
+        try { const nv = await api(`parent/subjects/${s.id}`, { method: "PUT", body }); toast("Gespeichert"); render(nv); } catch (err) { toast(err.message); }
+      };
+      sc.append(h("div", { class: "topic" },
+        h("div", { class: "row" }, h("span", { class: "subject-dot", style: { background: s.color } }), h("strong", {}, `${emoji(s.id)} ${s.name}`),
+          h("span", { class: "badge " + (s.enabled ? "ok" : "") }, s.enabled ? "an" : s.available ? "aus" : "noch keine Aufgaben")),
+        s.fixed
+          ? h("p", { class: "small muted" }, "Immer an. 15 Aufgaben Montag bis Donnerstag (Stern ab 12), freitags Lernzielkontrolle mit 20 (Stern ab 16). Lässt sich nicht kürzen.")
+          : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),
+            h("label", {}, retry, " Nachbearbeitung zählt")),
+        h("div", { class: "row small" }, h("label", {}, "Farbe ", color), h("button", { class: "btn sm soft", onclick: save }, "Speichern"))));
+    }
+    root.append(sc);
+
+    // Lernplan
+    const grid = {};
+    const head = h("tr", {}, h("th", {}, "Fach"), v.weekdays.map((w) => h("th", {}, w.slice(0, 2))));
+    const rows = v.subjects.map((s) => {
+      grid[s.id] = s.plan.map((d) => ({ ...d }));
+      return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`), s.plan.map((d, i) => {
+        if (s.fixed) return h("td", { class: "center" }, h("strong", {}, d.count), h("div", { class: "small muted" }, "fest"));
+        const n = h("input", { type: "number", min: 0, max: v.max_count, value: d.count, class: "plan-num",
+          oninput: (e) => { grid[s.id][i].count = Number(e.target.value); } });
+        const req = h("input", { type: "checkbox", checked: !!d.required, title: "Pflicht",
+          onchange: (e) => { grid[s.id][i].required = e.target.checked; } });
+        return h("td", { class: "center" }, n, h("label", { class: "small muted plan-req" }, req, " Pflicht"));
+      }));
+    });
+    const ab = h("select", {},
+      h("option", { value: "morgen" }, "ab morgen"), h("option", { value: "sofort" }, "sofort (heute)"),
+      h("option", { value: "naechste_woche" }, "ab nächster Woche"));
+    const savePlan = async () => {
+      const plans = Object.fromEntries(v.subjects.filter((s) => !s.fixed).map((s) => [s.id, grid[s.id]]));
+      try { const nv = await api("parent/lernplan", { method: "PUT", body: { plans, ab: ab.value } }); toast("Lernplan gespeichert"); render(nv); } catch (err) { toast(err.message); }
+    };
+    const pc = h("div", { class: "card scroll" }, h("h2", {}, "Lernplan"),
+      h("p", { class: "small muted" }, "Wie viele Aufgaben an welchem Wochentag kommen und ob sie Pflicht sind. Mathe ist fest und wird durch andere Fächer nie gekürzt. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+      h("table", { class: "plan-grid" }, h("thead", {}, head), h("tbody", {}, rows)),
+      h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")));
+    if (v.pending.length) {
+      const nm = Object.fromEntries(v.subjects.map((s) => [s.id, s.name]));
+      pc.append(h("p", { class: "small muted" }, "Vorgemerkt: " + v.pending.map((x) => `${nm[x.subject]} ab ${fmtDate(x.valid_from, true)}`).join(", ")));
+    }
+    root.append(pc);
+  }
+}
