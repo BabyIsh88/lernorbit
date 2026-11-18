@@ -494,3 +494,5 @@ a.subject-tile:active { transform: scale(.98); }
 .kat-task { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 4px; }
 .kat-task.off, .card.topic.off { opacity: .65; }
 .answer-quote { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--brand); background: var(--brand-soft); border-radius: 8px; white-space: pre-wrap; }
+.dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; vertical-align: middle; }
+.report-subjects td:not(:first-child), .report-subjects th:not(:first-child) { text-align: right; }

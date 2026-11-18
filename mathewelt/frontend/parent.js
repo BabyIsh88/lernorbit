@@ -628,7 +628,8 @@ export async function pReports(root, week) {
     h("p", {}, `Sterne diese Woche: ${r.stars_week}`),
     fr && fr.result ? h("p", {}, h("strong", {}, "Lernzielkontrolle: "),
       `Erstversuch ${fr.result.first_correct} von ${fr.result.total} (${fr.result.grade}), nach Nachbearbeitung ${fr.result.final_correct}`) : h("p", { class: "muted" }, "Keine abgeschlossene Lernzielkontrolle in dieser Woche.")));
-  root.append(h("div", { class: "card" }, h("h2", {}, "Ergebnisse pro Thema (mit Vergleich zur Vorwoche)"), topicTable(r.topics)));
+  if (r.faecher) root.append(subjectsReport(r.faecher));
+  root.append(h("div", { class: "card" }, h("h2", {}, "Mathe: Ergebnisse pro Thema (mit Vergleich zur Vorwoche)"), topicTable(r.topics)));
   root.append(h("div", { class: "grid" },
     h("div", { class: "card" }, h("h2", {}, "Stärken"), r.strengths.length ? h("ul", {}, r.strengths.map((x) => h("li", {}, x))) : h("p", { class: "muted" }, "Noch zu wenig Daten.")),
     h("div", { class: "card" }, h("h2", {}, "Förderbedarf"), r.needs.length ? h("ul", {}, r.needs.map((x) => h("li", {}, x))) : h("p", { class: "muted" }, "Nichts Auffälliges.")),
@@ -637,6 +638,31 @@ export async function pReports(root, week) {
     h("p", {}, Object.entries(r.suggestion).map(([k, v]) => `${r.suggestion_names[k]} ${v} %`).join(" · ")),
     h("p", { class: "small muted" }, "Übernehmen kannst du den Vorschlag unter „Themen“ mit „ab der kommenden Woche“.")));
   root.append(h("div", { class: "card" }, h("h2", {}, "Tage"), sessionTable(r.days)));
+}
+
+function subjectsReport(f) {
+  const pct = (x) => (x === null || x === undefined ? "–" : `${x} %`);
+  const wrap = h("div", {});
+  wrap.append(h("div", { class: "card" }, h("h2", {}, "Alle Fächer"),
+    h("p", {}, h("strong", {}, f.total.text)),
+    h("table", { class: "report-subjects" }, h("thead", {}, h("tr", {}, ["Fach", "Serien geschafft", "Aufgaben", "Erster Versuch", "Sterne"].map((x) => h("th", {}, x)))),
+      h("tbody", {}, f.subjects.map((w) => h("tr", {},
+        h("td", {}, h("span", { class: "dot", style: `background:${w.color}` }), " ", w.name),
+        h("td", {}, w.sessions ? `${w.success} von ${w.sessions}` : "–"), h("td", {}, w.tasks || "–"),
+        h("td", {}, pct(w.rate)), h("td", {}, w.stars)))))));
+  for (const w of f.subjects) {
+    if (w.subject === "mathe" || !w.tasks) continue;
+    const card = h("div", { class: "card" }, h("h2", {}, `${w.name}: ${w.tasks} Aufgaben, ${pct(w.rate)} im ersten Versuch`));
+    card.append(h("table", {}, h("thead", {}, h("tr", {}, ["Thema", "Aufgaben", "Erster Versuch"].map((x) => h("th", {}, x)))),
+      h("tbody", {}, w.topics.map((t) => h("tr", {}, h("td", {}, t.name), h("td", {}, t.n), h("td", {}, pct(t.rate)))))));
+    if (w.strengths.length) card.append(h("p", {}, h("strong", {}, "Sicher: "), w.strengths.join(", ")));
+    if (w.needs.length) card.append(h("p", {}, h("strong", {}, "Mehr Übung: "), w.needs.join(", ")));
+    if (w.wrong.length) card.append(h("details", {}, h("summary", {}, `Falsch gelöst (${w.wrong.length})`),
+      h("ul", {}, w.wrong.map((x) => h("li", {}, h("span", { class: "muted" }, `${x.topic}: `), x.q)))));
+    if (w.review_open) card.append(h("p", { class: "small muted" }, `${w.review_open} Serie wartet noch auf deine Prüfung (Übersicht → „Jetzt prüfen“).`));
+    wrap.append(card);
+  }
+  return wrap;
 }
 
 function isoWeek(iso) {

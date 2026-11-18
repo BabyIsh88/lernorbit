@@ -58,7 +58,7 @@
   actions:
     - action: notify.mobile_app_ELTERN
       data:
-        title: "5 Sterne erreicht 🎉"
+        title: "5 Sterne in {{ trigger.event.data.fach_name | default('Mathe') }} 🎉"
         message: "Bitte im Elternbereich einen Belohnungstag (Sa oder So) genehmigen."
         data:
           url: /XXXXXXXX_mathewelt
@@ -82,8 +82,10 @@
   actions:
     - action: notify.mobile_app_ELTERN
       data:
-        title: "Mathewelt Wochenbericht {{ trigger.event.data.week }}"
-        message: "{{ trigger.event.data.summary | truncate(250) }}"
+        title: "Wochenbericht {{ trigger.event.data.week }}"
+        message: >-
+          {{ trigger.event.data.gesamt | default('') }}
+          {{ trigger.event.data.faecher | default(trigger.event.data.summary) | truncate(400) }}
 
 - alias: "Mathewelt: Neues Abzeichen"
   description: "Kurze Glückwunsch-Nachricht ans Kind (nur für neu verdiente Abzeichen, nicht beim Update)."
@@ -110,3 +112,54 @@
       data:
         title: "Mathewelt: noch nicht im Unterricht"
         message: "Gemeldet: {{ trigger.event.data.unterthema }}. Freigeben im Elternbereich unter Übersicht."
+
+# ---------------------------------------------------------------- Lernwelt: alle Fächer (ab 0.1.7)
+
+- alias: "Lernwelt: Erinnerung an offene Pflichtfächer"
+  description: "Mo–Fr um 17 Uhr erinnern, wenn ein Pflichtfach heute noch offen ist."
+  mode: single
+  triggers:
+    - trigger: time
+      at: "17:00:00"
+  conditions:
+    - condition: time
+      weekday: [mon, tue, wed, thu, fri]
+    - condition: template
+      value_template: "{{ state_attr('sensor.lernwelt_heute', 'pflicht_offen') | default([], true) | count > 0 }}"
+  actions:
+    - action: notify.mobile_app_KIND
+      data:
+        title: "Lernwelt"
+        message: >-
+          Noch offen: {{ state_attr('sensor.lernwelt_heute', 'pflicht_offen') | join(', ') }}.
+          {{ state_attr('sensor.lernwelt_heute', 'text') }}. Du schaffst das!
+        data:
+          url: /XXXXXXXX_mathewelt
+
+- alias: "Lernwelt: Fach geschafft"
+  description: "Eltern erfahren, wie eine Serie in Deutsch, Geografie, Chemie, Physik oder Biologie lief."
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_fach_serie_abgeschlossen
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "{{ trigger.event.data.fach_name }}: {{ '⭐ Stern' if trigger.event.data.stern else 'kein Stern' }}"
+        message: "{{ trigger.event.data.richtig }} von {{ trigger.event.data.gesamt }} richtig."
+
+- alias: "Lernwelt: Alles geschafft"
+  description: "Einmal am Tag, sobald alle geplanten Fächer erledigt sind."
+  mode: single
+  triggers:
+    - trigger: event
+      event_type: mathewelt_alles_geschafft
+  actions:
+    - action: notify.mobile_app_KIND
+      data:
+        title: "Alles geschafft! 🎉"
+        message: "Für heute bist du fertig. Genieß den Nachmittag!"
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Lernwelt: heute alles erledigt"
+        message: "{{ state_attr('sensor.lernwelt_heute', 'text') }}."

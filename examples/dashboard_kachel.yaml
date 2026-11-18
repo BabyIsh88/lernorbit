@@ -29,3 +29,17 @@ content: |
   {% if state_attr(w, 'probearbeit') %}
 
   📝 Probearbeit: {{ state_attr(w, 'probearbeit') }}{% endif %}
+
+---
+# Dritte Kachel (optional, ab 0.1.7): alle Fächer auf einen Blick. Nur Bordmittel (Markdown-Karte).
+type: markdown
+title: Lernwelt heute
+content: |
+  {% set h = 'sensor.lernwelt_heute' %}
+  **{{ state_attr(h, 'text') }}**
+  {% for f in ['mathe', 'deutsch', 'geografie', 'chemie', 'physik', 'biologie'] %}
+  {%- set e = 'sensor.lernwelt_' ~ f %}
+  {%- if state_attr(e, 'eingeschaltet') %}
+  {{ '✅' if state_attr(e, 'heute') in ['geschafft', 'bearbeitet'] else '⬜' if state_attr(e, 'aufgaben_heute') else '➖' }} {{ state_attr(e, 'fach_name') }}: {{ state_attr(e, 'heute_text') }} · ⭐ {{ state_attr(e, 'fortschritt') }}/5{% if state_attr(e, 'offene_belohnungen') %} 🎁{% endif %}
+  {%- endif %}
+  {% endfor %}
