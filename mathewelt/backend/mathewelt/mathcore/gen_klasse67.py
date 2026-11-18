@@ -5,7 +5,7 @@ from __future__ import annotations
 from math import gcd
 
 from .build import dec_expr, number_task, set_task
-from .numbers import F, eur, num, paren
+from .numbers import F, eur, num, paren, person
 from .registry import generator
 
 TB = "teilbarkeit"
@@ -27,7 +27,7 @@ def _divisors(n: int) -> list[int]:
 
 @generator("teil.teiler", TB, "Teiler", "Alle Teiler einer Zahl", "Teilermenge angeben")
 def teiler(rng, level):
-    pool = {1: range(6, 31), 2: range(30, 73), 3: range(72, 151)}[level]
+    pool = {1: range(6, 61), 2: range(30, 121), 3: range(72, 241)}[level]
     n = rng.choice([x for x in pool if 3 <= len(_divisors(x)) <= (8 if level < 3 else 12)])
     ds = _divisors(n)
     pairs = [f"{d} · {n // d}" for d in ds if d * d <= n]
@@ -57,7 +57,7 @@ def ggt(rng, level):
 
 @generator("teil.kgv", TB, "kgV", "Kleinstes gemeinsames Vielfaches", "kgV von zwei Zahlen")
 def kgv(rng, level):
-    hi = {1: 10, 2: 15, 3: 25}[level]
+    hi = {1: 13, 2: 20, 3: 30}[level]
     while True:
         a, b = rng.randint(2, hi), rng.randint(2, hi)
         if a != b and (level == 1 or (a % b and b % a)):
@@ -151,7 +151,10 @@ def quader(rng, level):
 
 # (Ware, Einheit Mehrzahl, Einheit Einzahl); ohne Einheit wird die Ware selbst gezählt („3 Hefte“, „1 Heft“)
 GOODS = [("Äpfel", "kg", "kg"), ("Hefte", None, "Heft"), ("Benzin", "Liter", "Liter"), ("Stoff", "m", "m"),
-         ("Kekse", "Packungen", "Packung"), ("Saft", "Flaschen", "Flasche")]
+         ("Kekse", "Packungen", "Packung"), ("Saft", "Flaschen", "Flasche"), ("Tomaten", "kg", "kg"),
+         ("Brötchen", None, "Brötchen"), ("Stifte", None, "Stift"), ("Kabel", "m", "m"),
+         ("Farbe", "Eimer", "Eimer"), ("Joghurt", "Becher", "Becher"), ("Eintrittskarten", None, "Eintrittskarte"),
+         ("Briefmarken", None, "Briefmarke")]
 
 
 def _menge(n, good) -> str:
@@ -196,24 +199,44 @@ def antiproportional(rng, level):
         total = rng.choice([60, 72, 90, 120, 144, 168, 180, 240, 360])
     ds = [d for d in _divisors(total) if 2 <= d <= 20 and total // d >= 2]
     a, b = rng.sample(ds, 2)
-    kind = rng.choice(["maler", "vorrat", "fahrt"])
-    if kind == "maler":
-        t = f"{a} Personen brauchen für eine Arbeit {total // a} Stunden. Wie lange brauchen {b} Personen gleich schnell?"
-        unit, ua = "h", "Personen"
-    elif kind == "vorrat":
-        t = f"Ein Futtervorrat reicht für {a} Tiere {total // a} Tage. Wie viele Tage reicht er für {b} Tiere?"
-        unit, ua = "Tage", "Tiere"
-    else:
-        t = (f"Bei {a * 10} km/h dauert eine Fahrt {total // a} Stunden. "
-             f"Wie lange dauert sie bei {b * 10} km/h?")
-        unit, ua = "h", "km/h"
+    kind = rng.choice(["maler", "vorrat", "fahrt", "pumpen", "bagger", "busmiete", "kisten", "lesen"])
+    x = total // a
     ans = F(total, b)
+    if kind == "maler":
+        t = f"{a} Personen brauchen für eine Arbeit {x} Stunden. Wie lange brauchen {b} Personen gleich schnell?"
+        unit, first = "h", f"{a} Personen · {x} = {total}"
+    elif kind == "vorrat":
+        t = f"Ein Futtervorrat reicht für {a} Tiere {x} Tage. Wie viele Tage reicht er für {b} Tiere?"
+        unit, first = "Tage", f"{a} Tiere · {x} = {total}"
+    elif kind == "fahrt":
+        t = f"Bei {a * 10} km/h dauert eine Fahrt {x} Stunden. Wie lange dauert sie bei {b * 10} km/h?"
+        unit, first = "h", f"{a * 10} km/h · {x} h = {total * 10} km"
+    elif kind == "pumpen":
+        t = f"{a} gleich starke Pumpen füllen ein Schwimmbecken in {x} Stunden. Wie lange brauchen {b} Pumpen?"
+        unit, first = "h", f"{a} Pumpen · {x} = {total}"
+    elif kind == "bagger":
+        t = f"{a} Bagger heben eine Baugrube in {x} Tagen aus. Wie viele Tage brauchen {b} gleiche Bagger?"
+        unit, first = "Tage", f"{a} Bagger · {x} = {total}"
+    elif kind == "busmiete":
+        t = (f"Ein Bus für einen Ausflug kostet immer gleich viel. Fahren {a} Personen mit, zahlt jede {x * 10} €. "
+             f"Wie viel zahlt jede Person, wenn {b} Personen mitfahren?")
+        unit, first = "€", f"{a} · {x * 10} € = {total * 10} €"
+    elif kind == "kisten":
+        t = (f"Äpfel werden verpackt. Mit {a} kg pro Kiste braucht man {x} Kisten. "
+             f"Wie viele Kisten braucht man mit {b} kg pro Kiste?")
+        unit, first = "Kisten", f"{a} kg · {x} = {total} kg Äpfel"
+    else:
+        who, pr = person(rng)
+        t = (f"Liest {who} jeden Tag {a} Seiten, ist {pr} mit einem Buch nach {x} Tagen fertig. "
+             f"Wie viele Tage braucht {pr} bei {b} Seiten am Tag?")
+        unit, first = "Tage", f"{a} Seiten · {x} = {total} Seiten"
+    if kind == "busmiete":
+        ans = ans * 10
     hints = ["Antiproportional heißt: doppelt so viele brauchen halb so lange.",
              "Rechne zuerst das Produkt aus, das immer gleich bleibt."]
-    first = (f"{a * 10} km/h · {total // a} h = {total * 10} km" if kind == "fahrt"
-             else f"{a} {ua} · {total // a} = {total}")
-    second = (f"{total * 10} km : {b * 10} km/h = {num(ans)} h" if kind == "fahrt"
-              else f"{total} : {b} = {num(ans)}")
+    second = {"fahrt": f"{total * 10} km : {b * 10} km/h = {num(ans)} h",
+              "busmiete": f"{total * 10} € : {b} = {num(ans)} €",
+              "kisten": f"{total} kg : {b} kg = {num(ans)} Kisten"}.get(kind, f"{total} : {b} = {num(ans)}")
     return number_task(t, ans, hints, [first, second], f"za:{kind}:{total}:{a}:{b}", expr=dec_expr(ans), unit=unit)
 
 

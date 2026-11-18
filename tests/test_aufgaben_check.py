@@ -158,3 +158,22 @@ def test_sachaufgaben_in_ganzen_saetzen():
     for t in _tasks("zuord.prop", 60):
         assert re.fullmatch(r"\d+ [^:]+ kosten [\d,]+ €\. Wie viel kosten \d+ [^:]+\?", t.prompt), t.prompt
         assert "1 Stück" not in " ".join(t.steps + t.hints)
+
+
+def test_sachaufgaben_abwechslungsreich():
+    """0.1.6: Doppelt so viele Vorlagen, damit sich Sachaufgaben nicht ständig wiederholen."""
+    want = {"zuord.anti": 8, "zuord.prop": 14, "div.sach": 7, "mult.sach": 8, "frac.sach": 7}
+    for gid, n in want.items():
+        kinds = set()
+        for t in _tasks(gid, 150):
+            sig = t.signature.split(":")
+            kinds.add(sig[1])
+        assert len(kinds) >= n, (gid, sorted(kinds))
+
+
+def test_kleine_zahlenraeume_vergroessert():
+    """Auf Stufe 1 gibt es genug verschiedene Aufgaben für 60 Tage ohne Wiederholung."""
+    for gid in ("teil.teiler", "teil.kgv", "frac.kuerzen", "frac.erweitern", "frac.dezimal", "frac.verstehen"):
+        rng = random.Random(1)
+        sigs = {generate(gid, rng, 1).signature for _ in range(800)}
+        assert len(sigs) >= 35, (gid, len(sigs))
