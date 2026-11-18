@@ -124,7 +124,7 @@ def current_user(request: Request) -> User:
     dev_role = request.cookies.get("mw_dev_role") or request.query_params.get("as")
     u = state.roles.resolve(ip, request.headers, dev_role)
     if u.role == "none":
-        raise HTTPException(403, "Für dieses Konto ist die Mathewelt nicht freigeschaltet.")
+        raise HTTPException(403, "Für dieses Konto ist die Lernwelt nicht freigeschaltet.")
     return u
 
 
@@ -158,7 +158,7 @@ def me(request: Request):
     u = state.roles.resolve(ip, request.headers, dev_role)
     if u.role == "none":
         if not u.id:  # nicht über Home Assistant angemeldet
-            raise HTTPException(403, "Für dieses Konto ist die Mathewelt nicht freigeschaltet.")
+            raise HTTPException(403, "Für dieses Konto ist die Lernwelt nicht freigeschaltet.")
         # Nur die eigenen Kontodaten, damit ein Elternteil weiß, was in die App-Konfiguration gehört.
         return {"role": "none", "configured": state.roles.configured(),
                 "account": {"id": u.id, "name": u.name, "display": u.display}}
@@ -260,6 +260,12 @@ def child_retry(sid: int, u: User = Depends(child_or_parent)):
 @app.get("/api/child/stars")
 def child_stars(u: User = Depends(child_or_parent)):
     return mw().stars_summary()
+
+
+@app.get("/api/child/stars/all")
+def child_stars_all(u: User = Depends(child_or_parent)):
+    """Sternenkonten aller Fächer, jedes für sich."""
+    return {"subjects": mw().stars_all()}
 
 
 def blitz() -> Blitz:
@@ -508,13 +514,14 @@ async def p_extra(request: Request, u: User = Depends(parent_only)):
 def p_stars(u: User = Depends(parent_only)):
     m = mw()
     return {"summary": m.stars_summary(), "ledger": m.ledger(),
-            "rewards": [dict(r) for r in m.db.q("SELECT * FROM rewards ORDER BY seq DESC")]}
+            "rewards": [dict(r) for r in m.db.q("SELECT * FROM rewards ORDER BY id DESC")],
+            "subjects": m.stars_all()}
 
 
 @app.post("/api/parent/stars/correct")
 async def p_stars_correct(request: Request, u: User = Depends(parent_only)):
     b = await request.json()
-    return mw().correct_stars(b.get("delta", 0), b.get("reason", ""), u.label)
+    return mw().correct_stars(b.get("delta", 0), b.get("reason", ""), u.label, b.get("subject") or "mathe")
 
 
 @app.post("/api/parent/rewards/{rid}/approve")
@@ -589,17 +596,27 @@ async def p_import(file: UploadFile = File(...), u: User = Depends(parent_only))
     with path.open("wb") as f:
         shutil.copyfileobj(file.file, f)
     if not validate_backup_file(path):
-        raise HTTPException(400, "Die Datei ist keine gültige Sicherung der Mathewelt.")
+        raise HTTPException(400, "Die Datei ist keine gültige Sicherung der Lernwelt (oder Mathewelt).")
     m = mw()
     # aktuellen Stand vorher sichern
-    m.db.backup_to(DATA_DIR / "backups" / f"vor-import-{m.clock.iso().replace(':', '-')}.sqlite")
+    before = DATA_DIR / "backups" / f"vor-import-{m.clock.iso().replace(':', '-')}.sqlite"
+    m.db.backup_to(before)
     target = DATA_DIR / "mathewelt.sqlite"
     with m.db.lock:
         m.db.close()
         for suffix in ("-wal", "-shm"):
             Path(str(target) + suffix).unlink(missing_ok=True)
         shutil.copyfile(path, target)
-        state.mw = Mathewelt(Database(target), m.clock, m.ha)
+        try:
+            state.mw = Mathewelt(Database(target), m.clock, m.ha)
+        except Exception:
+            # Umstellung der eingespielten Sicherung gescheitert: vorherigen Stand zurückholen
+            log.exception("Wiederherstellen fehlgeschlagen, vorheriger Stand wird zurückgeholt")
+            for suffix in ("-wal", "-shm"):
+                Path(str(target) + suffix).unlink(missing_ok=True)
+            shutil.copyfile(before, target)
+            state.mw = Mathewelt(Database(target), m.clock, m.ha)
+            raise HTTPException(409, "Die Sicherung ließ sich nicht umstellen. Der vorherige Stand ist wiederhergestellt.")
     state.mw.audit(u.label, "import", {"file": file.filename})
     state.mw.publish()
     return {"ok": True}

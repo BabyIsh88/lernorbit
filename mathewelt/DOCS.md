@@ -1,6 +1,7 @@
-# Mathewelt
+# Lernwelt
 
-Mathe-Training für ein Kind (Klasse 5–12) mit Sternen, Belohnungstag und Elternbereich.
+Lernen für ein Kind in sechs Fächern (Start mit Mathematik, Klasse 5–12) mit Sternen je Fach, Belohnungstag und Elternbereich.
+Bis Version 0.6.9 hieß die App „Mathewelt“. Umstieg siehe unten unter „Daten“.
 Alles läuft lokal in Home Assistant, ohne Cloud und ohne eigenes Passwort.
 
 ## Einrichtung (einmalig)
@@ -9,7 +10,7 @@ Nach der Installation ist niemand eingetragen und niemand hat Zugriff.
 
 1. Unter **Einstellungen → Personen → Benutzer** nachsehen, wie die Konten heißen.
    Das Kind braucht ein eigenes Konto, das **kein Administrator** ist.
-   Tipp: Öffnet ein Konto die Mathewelt, zeigt sie Benutzername und ID dieses Kontos an.
+   Tipp: Öffnet ein Konto die Lernwelt, zeigt sie Benutzername und ID dieses Kontos an.
 2. Hier im Reiter **Konfiguration** eintragen:
    - `parent_users`: ein oder mehrere Eltern als Benutzer-ID (32 Zeichen, Einstellungen → Personen → Benutzer, oder auf der Startseite der App ablesen). Namen werden aus Sicherheitsgründen nicht akzeptiert
    - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
@@ -33,6 +34,7 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 - Bis zu 3 Versuche je Aufgabe: Hinweis (auf Wunsch mit Bild), dann der vollständige Rechenweg Schritt für Schritt (schriftlich Ziffer für Ziffer, Brüche mit jedem Zwischenschritt), das Ergebnis erst am Ende.
 - Bei Sachaufgaben gibt es einen Textmarker (Gelb, Grün, Blau, Radierer). Die Markierungen bleiben auf dem Tablet gespeichert.
 - Was beim ersten Versuch falsch war, kommt nach 3 Tagen mit neuen Zahlen aus dem Fehlerheft wieder.
+- Jedes Fach hat ein eigenes Sternenkonto: höchstens ein Stern je Fach und Tag, 5 Sterne im selben Fach = Belohnung. Bisher ist nur Mathematik eingeschaltet.
 - Abzeichen gibt es zusätzlich, sie ändern nichts an Sternen und Belohnungen.
 - Eine Serie, die vor Mitternacht begonnen wurde, kann bis 1 Uhr fertig gemacht werden.
 
@@ -40,9 +42,14 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 `/data/mathewelt.sqlite`, nächtliche Kopien in `/data/backups/` (30 Tage). Teil jeder HA-Sicherung.
 Vor „Wiederherstellen“ und „Neu anfangen“ legt die App zusätzlich eine Kopie des alten Stands an.
 
+Umstieg von der Mathewelt 0.6.x: Weil die Lernwelt neu bei 0.1.0 beginnt, bietet Home Assistant kein Update an.
+Vorher „Sicherung herunterladen“, App deinstallieren, Lernwelt installieren, Benutzer-IDs eintragen und die Datei
+über „Wiederherstellen“ einspielen. Alle Sterne und Belohnungen landen im Konto Mathematik. Ausführlich in
+`docs/wartung.md` im Repository.
+
 ## In Home Assistant
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
-- `sensor.mathewelt_sterne`: Sterne gesamt, Attribute fortschritt, ziel, genehmigt
+- `sensor.mathewelt_sterne`: Mathesterne, Attribute fortschritt, ziel, genehmigt
 - Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
 
-Die Mathewelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.
+Die Lernwelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.

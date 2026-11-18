@@ -1,8 +1,9 @@
-# Home-Assistant-App (Add-on) "Mathewelt"
-name: Mathewelt
-version: "0.6.9"
+# Home-Assistant-App (Add-on) "Lernwelt" (früher "Mathewelt")
+name: Lernwelt
+version: "0.1.0"
+# Der Slug bleibt "mathewelt": daran hängen /data, Sensoren und Ereignisse.
 slug: mathewelt
-description: Mathe-Training (Klasse 5–12) mit Sternen, Belohnungen und Elternbereich
+description: Lernen in sechs Fächern (Start mit Mathe, Klasse 5–12) mit Sternen je Fach, Belohnungen und Elternbereich
 url: https://github.com/BabyIsh88/mathewelt
 arch:
   - amd64
@@ -13,8 +14,8 @@ boot: auto
 # Nur über Home Assistant (Ingress) erreichbar, kein offener Port im Netz.
 ingress: true
 ingress_port: 8099
-panel_icon: mdi:calculator-variant
-panel_title: Mathewelt
+panel_icon: mdi:school
+panel_title: Lernwelt
 # Auch Nicht-Administratoren (das Kind) dürfen das Panel öffnen.
 # Wer welche Rolle hat, entscheidet der Server anhand der Optionen unten.
 panel_admin: false

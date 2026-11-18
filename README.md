@@ -1,16 +1,16 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/readme-banner-dunkel.png">
-    <img alt="Mathewelt" src="docs/logo/readme-banner-hell.png" width="100%">
+    <img alt="Lernwelt" src="docs/logo/readme-banner-hell.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <b>Mathe-Training für Klasse 5 bis 12 als Home-Assistant-App: jeden Tag ein paar Aufgaben, Sterne sammeln, Belohnungstag verdienen.</b>
+  <b>Lernen für Klasse 5 bis 12 als Home-Assistant-App: jeden Tag ein paar Aufgaben, Sterne je Fach sammeln, Belohnungstag verdienen.</b>
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.6.9-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -22,7 +22,13 @@ Das Kind lernt auf dem Tablet in der Home-Assistant-App, die Eltern steuern alle
 Alles läuft lokal, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Port.
 Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvollziehbar, nie eine KI.
 
-## Warum die Mathewelt?
+> **Aus der Mathewelt wird die Lernwelt.** Ab 0.1.0 gibt es sechs Fächer (Mathematik, Deutsch, Geografie, Chemie,
+> Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher, die anderen Fächer sind angelegt
+> und bekommen ihre Aufgaben in den nächsten Versionen. Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
+> installiert hat, steigt einmalig per Neuinstallation und „Wiederherstellen“ um, siehe
+> [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
+
+## Warum die Lernwelt?
 
 - **Jeden Tag ein bisschen statt Stress vor der Arbeit.** 15 Aufgaben an Schultagen, freitags eine kleine Lernzielkontrolle, am Wochenende frei. Ferien und Feiertage erkennt die App über Home Assistant.
 - **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
@@ -89,7 +95,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Mo–Do | Tagestraining mit 15 Aufgaben, Stern ab 12 richtigen |
 | Freitag | Lernzielkontrolle mit 20 Aufgaben zu den Wochenthemen, Stern ab 16, Lernstandsstufe |
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
-| Sterne | 5 Sterne = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne). Es wird nichts automatisch freigeschaltet. |
+| Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
@@ -173,6 +179,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
+- **Weitere Fächer**: Deutsch, Geografie, Chemie, Physik und Biologie mit geprüften Aufgabenpaketen (Begriffe, Karten, Texte), eigenem Wochenplan und 80-%-Regel
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
@@ -189,7 +196,7 @@ Voraussetzung: Home Assistant OS oder Supervised (dort gibt es den Bereich **App
 1. **Einstellungen → Apps → App-Store** öffnen.
 2. Oben rechts **⋮ → Repositories**, die Adresse dieses Repositorys einfügen
    (`https://github.com/BabyIsh88/mathewelt`) und **Hinzufügen**.
-3. Liste neu laden (⋮ → Nach Updates suchen). Die **Mathewelt** erscheint unten in einem eigenen Abschnitt.
+3. Liste neu laden (⋮ → Nach Updates suchen). Die **Lernwelt** erscheint unten in einem eigenen Abschnitt.
 4. **Installieren**. Home Assistant baut die App dabei selbst; auf kleinen Geräten dauert das einige Minuten.
 5. **In Seitenleiste anzeigen** einschalten und **Starten**.
 6. Einrichtung wie unten beschrieben.
@@ -199,10 +206,10 @@ Voraussetzung: Home Assistant OS oder Supervised (dort gibt es den Bereich **App
 Frisch installiert ist niemand eingetragen, deshalb hat zunächst niemand Zugriff. Die App zeigt dann eine Einrichtungshilfe mit dem Benutzernamen des eigenen Kontos.
 
 1. Das Kind braucht ein eigenes Home-Assistant-Konto, das **kein Administrator** ist (Einstellungen → Personen → Benutzer).
-2. Einstellungen → Apps → Mathewelt → **Konfiguration**:
+2. Einstellungen → Apps → Lernwelt → **Konfiguration**:
    - `parent_users`: ein oder mehrere Eltern als Benutzer-ID (32 Zeichen, Einstellungen → Personen → Benutzer, oder auf der Startseite der App ablesen). Namen werden aus Sicherheitsgründen nicht akzeptiert
    - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
-3. Speichern, App **neu starten**, Mathewelt neu öffnen.
+3. Speichern, App **neu starten**, Lernwelt neu öffnen.
 4. Im Elternbereich unter **Einstellungen → Klasse** die Klasse des Kindes wählen.
 5. Optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren, ein Textfeld für den Lehrstoff der Woche.
 
@@ -219,11 +226,12 @@ Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in 
 
 `/data/mathewelt.sqlite` in der App, jede Nacht eine Kopie in `/data/backups/` (30 Tage). Die App ist Teil jeder HA-Sicherung.
 Im Elternbereich gibt es zusätzlich „Sicherung herunterladen“ und „Wiederherstellen“. Mehr in [docs/wartung.md](docs/wartung.md).
+Der Dateiname bleibt `mathewelt.sqlite`; beim ersten Start der Lernwelt wird eine Mathewelt-Datenbank automatisch auf die Fächer umgestellt (vorher Sicherung `vor-lernwelt-<Zeit>.sqlite`).
 
 ## Sensoren und Ereignisse
 
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
-- `sensor.mathewelt_sterne`: Sterne gesamt; Attribute fortschritt, ziel, genehmigt
+- `sensor.mathewelt_sterne`: Mathesterne; Attribute fortschritt, ziel, genehmigt
 - `sensor.mathewelt_woche`: erreichte Wochenziele; Attribute ziele (Liste mit ✓/○), ziele_gesamt, alle_geschafft, abzeichen, neuestes_abzeichen, fehlerheft_offen, fehlerheft_faellig, lehrstoff, probearbeit (letzte Note), probearbeit_tag
 - Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
 

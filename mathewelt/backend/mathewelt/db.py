@@ -7,10 +7,10 @@ import os
 import sqlite3
 import threading
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -237,7 +237,86 @@ CREATE TABLE IF NOT EXISTS audit (
 # Spalten, die nach der ersten Version dazugekommen sind (ältere Datenbanken bekommen sie beim Start)
 ADDED_COLUMNS = [
     ("review_items", "stage", "INTEGER NOT NULL DEFAULT 0"),  # 0.6.7: Wiederholen nach 1, 3, 7 Tagen
+] + [
+    # Lernwelt 0.1.0: alles Bisherige gehört zum Fach Mathematik
+    (t, "subject_id", "TEXT NOT NULL DEFAULT 'mathe'")
+    for t in ("topics", "skills", "review_items", "badges", "weekly_reports", "sessions", "tasks",
+              "not_taught", "blitz_rounds", "school_grades")
 ]
+
+# Schema 2 (Lernwelt): Fächer, getrennte Sternenkonten und Belohnungen je Fach
+SUBJECTS_TABLE = """
+CREATE TABLE IF NOT EXISTS subjects (
+    id         TEXT PRIMARY KEY,
+    name       TEXT NOT NULL,
+    color      TEXT NOT NULL,
+    icon       TEXT NOT NULL,
+    enabled    INTEGER NOT NULL DEFAULT 0,
+    archived   INTEGER NOT NULL DEFAULT 0,
+    sort       INTEGER NOT NULL DEFAULT 100,
+    builtin    INTEGER NOT NULL DEFAULT 1,
+    rules      TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL
+);
+"""
+STAR_LEDGER_V2 = """
+CREATE TABLE star_ledger_v2 (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id TEXT NOT NULL REFERENCES subjects(id),
+    key        TEXT NOT NULL,            -- day:<Datum>, reward:<id>, corr:<zufall>
+    delta      INTEGER NOT NULL,
+    reason     TEXT NOT NULL,            -- daily | friday | redeem | correction
+    note       TEXT NOT NULL DEFAULT '',
+    day        TEXT,
+    session_id INTEGER,
+    reward_id  INTEGER,
+    created_at TEXT NOT NULL,
+    created_by TEXT NOT NULL,
+    UNIQUE (subject_id, key)             -- höchstens ein Tagesstern je Fach und Tag
+)"""
+REWARDS_V2 = """
+CREATE TABLE rewards_v2 (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id  TEXT NOT NULL REFERENCES subjects(id),
+    seq         INTEGER NOT NULL,
+    status      TEXT NOT NULL CHECK (status IN ('earned','approved','redeemed','cancelled')),
+    earned_at   TEXT NOT NULL,
+    approved_at TEXT,
+    approved_by TEXT,
+    reward_day  TEXT,
+    redeemed_at TEXT,
+    redeemed_by TEXT,
+    note        TEXT NOT NULL DEFAULT '',
+    seen        INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (subject_id, seq)
+)"""
+STARS_PER_REWARD = 5
+CHECK_TABLES = ("attempts", "audit", "badges", "blitz_items", "blitz_rounds", "config_versions", "day_plans",
+                "free_days", "not_taught", "review_items", "rewards", "school_grades", "sessions", "skills",
+                "star_ledger", "subtopics", "tasks", "topics", "weekly_reports")
+
+
+class MigrationError(RuntimeError):
+    """Die Umstellung hat eine Abweichung gefunden; die Datenbank blieb unverändert."""
+
+
+def _star_snapshot(conn: sqlite3.Connection, subject: str | None = None) -> dict:
+    """Prüfwerte für Sterne und Belohnungen (vor und nach der Umstellung)."""
+    w = " WHERE subject_id=?" if subject else ""
+    p = (subject,) if subject else ()
+    led = [tuple(r) for r in conn.execute(
+        f"SELECT id,key,delta,reason,note,day,created_at,created_by FROM star_ledger{w} ORDER BY id", p)]
+    rew = [tuple(r) for r in conn.execute(
+        "SELECT id,seq,status,earned_at,approved_at,approved_by,reward_day,redeemed_at,redeemed_by,note "
+        f"FROM rewards{w} ORDER BY id", p)]
+    balance = sum(r[2] for r in led)
+    by_reason: dict[str, int] = {}
+    for r in led:
+        by_reason[r[3]] = by_reason.get(r[3], 0) + r[2]
+    open_n = sum(1 for r in rew if r[2] in ("earned", "approved"))
+    progress = min(STARS_PER_REWARD - 1, max(0, balance - STARS_PER_REWARD * open_n))
+    return {"ledger": led, "rewards": rew, "balance": balance, "by_reason": by_reason,
+            "open_rewards": open_n, "progress": progress}
 
 
 class Database:
@@ -262,14 +341,93 @@ class Database:
 
     def _migrate(self) -> None:
         with self.lock:
+            row = self.conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").fetchone()
+            existing = bool(row) and self.conn.execute(
+                "SELECT value FROM meta WHERE key='schema_version'").fetchone()
             self.conn.executescript(SCHEMA)
+            self.conn.executescript(SUBJECTS_TABLE)
+            self._seed_subjects()
             for table, col, ddl in ADDED_COLUMNS:
                 have = {r[1] for r in self.conn.execute(f"PRAGMA table_info({table})")}
                 if col not in have:
                     self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}")
-            row = self.conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
-            if row is None:
-                self.conn.execute("INSERT INTO meta(key, value) VALUES('schema_version', ?)", (str(SCHEMA_VERSION),))
+            if not existing:
+                # Neue Datenbank: wie eine alte anlegen und denselben Umstellungsweg gehen
+                self.conn.execute("INSERT INTO meta(key, value) VALUES('schema_version', '1')")
+            version = int(self.conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0])
+            if version < 2:
+                self._migrate_v2(backup=bool(existing))
+
+    def _seed_subjects(self) -> None:
+        from .subjects import DEFAULT_RULES, MATH, MATH_RULES, SUBJECTS
+        for sid, name, color, icon, enabled, sort in SUBJECTS:
+            rules = MATH_RULES if sid == MATH else DEFAULT_RULES
+            self.conn.execute(
+                "INSERT OR IGNORE INTO subjects(id,name,color,icon,enabled,sort,builtin,rules,created_at) "
+                "VALUES(?,?,?,?,?,?,1,?,datetime('now'))", (sid, name, color, icon, enabled, sort, json.dumps(rules)))
+
+    def _migrate_v2(self, backup: bool = True) -> dict:
+        """Lernwelt: Sterne und Belohnungen bekommen ein Fach; alles Bisherige wird Mathematik.
+
+        Vorher wird die Datenbank nach backups/vor-lernwelt-<Zeit>.sqlite kopiert. Die Umstellung
+        läuft in einer Transaktion; weichen Prüfwerte vorher/nachher ab, wird alles zurückgerollt.
+        """
+        c = self.conn
+        if backup and self.path != ":memory:":
+            stamp = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
+            self.backup_to(Path(self.path).parent / "backups" / f"vor-lernwelt-{stamp}.sqlite")
+        before = _star_snapshot(c)
+        counts = {t: c.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] for t in CHECK_TABLES}
+        c.execute("BEGIN IMMEDIATE")
+        try:
+            c.execute(STAR_LEDGER_V2)
+            c.execute("INSERT INTO star_ledger_v2(id,subject_id,key,delta,reason,note,day,session_id,reward_id,"
+                      "created_at,created_by) SELECT id,'mathe',key,delta,reason,note,day,NULL,"
+                      "CASE WHEN key LIKE 'reward:%' THEN CAST(substr(key,8) AS INTEGER) END,"
+                      "created_at,created_by FROM star_ledger ORDER BY id")
+            c.execute("DROP TABLE star_ledger")
+            c.execute("ALTER TABLE star_ledger_v2 RENAME TO star_ledger")
+            c.execute("CREATE INDEX IF NOT EXISTS idx_ledger_subject ON star_ledger(subject_id, day)")
+            c.execute(REWARDS_V2)
+            c.execute("INSERT INTO rewards_v2(id,subject_id,seq,status,earned_at,approved_at,approved_by,reward_day,"
+                      "redeemed_at,redeemed_by,note,seen) SELECT id,'mathe',seq,status,earned_at,approved_at,"
+                      "approved_by,reward_day,redeemed_at,redeemed_by,note,1 FROM rewards ORDER BY id")
+            c.execute("DROP TABLE rewards")
+            c.execute("ALTER TABLE rewards_v2 RENAME TO rewards")
+            # Nummernzähler mitnehmen, damit keine Buchungsnummer doppelt vergeben wird
+            for t in ("star_ledger", "rewards"):
+                c.execute("DELETE FROM sqlite_sequence WHERE name IN (?,?)", (t, t + "_v2"))
+                m = c.execute(f"SELECT MAX(id) FROM {t}").fetchone()[0]
+                if m:
+                    c.execute("INSERT INTO sqlite_sequence(name,seq) VALUES(?,?)", (t, m))
+            after = _star_snapshot(c, "mathe")
+            problems = [k for k in ("ledger", "rewards", "balance", "by_reason", "open_rewards", "progress")
+                        if before[k] != after[k]]
+            for t, n in counts.items():
+                if c.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] != n:
+                    problems.append(f"Anzahl {t}")
+            if c.execute("SELECT COUNT(*) FROM star_ledger WHERE subject_id<>'mathe'").fetchone()[0]:
+                problems.append("Sterne in anderen Fächern")
+            if c.execute("PRAGMA foreign_key_check").fetchall():
+                problems.append("Fremdschlüssel")
+            if problems:
+                raise MigrationError("Umstellung auf die Lernwelt abgebrochen, Daten unverändert: "
+                                     + ", ".join(problems))
+            report = {"from": 1, "to": 2, "stars": after["balance"], "entries": len(after["ledger"]),
+                      "rewards": len(after["rewards"]), "open_rewards": after["open_rewards"],
+                      "progress": after["progress"]}
+            c.execute("UPDATE meta SET value='2' WHERE key='schema_version'")
+            c.execute("INSERT INTO meta(key,value) VALUES('migration_lernwelt',?) "
+                      "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (json.dumps(report),))
+            c.execute("INSERT INTO audit(at,user,action,details) VALUES(?,?,?,?)",
+                      (datetime.now().astimezone().isoformat(timespec="seconds"), "system",
+                       "migration_lernwelt", json.dumps(report)))
+            c.execute("COMMIT")
+        except BaseException:
+            c.execute("ROLLBACK")
+            raise
+        return report
 
     @contextmanager
     def tx(self):

@@ -1,5 +1,29 @@
 # Änderungen
 
+## 0.1.0 (Lernwelt)
+Aus der Mathewelt wird die **Lernwelt**. Die Versionszählung beginnt neu; die Mathewelt endet mit 0.6.9.
+Wie der Umstieg geht, steht in `docs/wartung.md` unter „Umstieg von der Mathewelt 0.6.x“.
+- Sechs Fächer: Mathematik, Deutsch, Geografie, Chemie, Physik und Biologie. Mathematik ist eingeschaltet und läuft
+  genau wie bisher (15 Aufgaben Mo–Do, 20 am Freitag, Stern ab 12 bzw. 16). Die anderen Fächer sind angelegt, aber
+  noch aus; ihre Aufgaben kommen in den nächsten Versionen.
+- Jedes Fach hat ein eigenes Sternenkonto. Pro Fach gibt es höchstens einen Stern am Tag, mehrere Fächer am selben Tag
+  sind möglich. 5 Sterne im selben Fach ergeben eine Belohnung; Sterne verschiedener Fächer werden nie zusammengezählt.
+  Beim Einlösen werden nur die 5 Sterne dieses Fachs abgezogen.
+- Belohnungen zählen je Fach (Mathematik Nr. 1, Physik Nr. 1 …). Das Ereignis `mathewelt_belohnung_verdient` nennt
+  zusätzlich `fach` und `fach_name`.
+- Elternbereich → Sterne & Belohnungen: Übersicht aller Sternenkonten, Korrektur mit Fachauswahl, Fach in der Liste
+  der Sternbewegungen und bei den Belohnungen. Das Kind sieht seine „Mathesterne“.
+- Bestehende Daten werden beim ersten Start automatisch umgestellt: alle Sterne, Einlösungen und offenen Belohnungen
+  kommen unverändert ins Konto Mathematik. Vorher entsteht `/data/backups/vor-lernwelt-<Zeit>.sqlite`. Die Umstellung
+  läuft in einem Schritt und prüft Sternestand, Fortschritt, offene Belohnungen und Anzahl der Buchungen vorher und
+  nachher; weicht etwas ab, wird alles zurückgenommen.
+- Wiederherstellen einer Sicherung stellt alte Mathewelt-Sicherungen ebenfalls um. Klappt das nicht, holt die App den
+  Stand vor dem Wiederherstellen automatisch zurück.
+- „Neu anfangen“ löscht nur Mathe-Daten; Sterne anderer Fächer bleiben.
+- Name in Home Assistant jetzt „Lernwelt“ mit Schul-Symbol. Der Slug `mathewelt`, die Sensoren und Ereignisse bleiben
+  gleich, damit Dashboards und Automationen weiterlaufen.
+- 15 neue Tests für Fächer, Sternenkonten und die Umstellung (insgesamt 660).
+
 ## 0.6.9
 - Dreisatz-Aufgaben in ganzen Sätzen: „6 m Stoff kosten 18 €. Wie viel kosten 9 m Stoff?“ statt
   „Stoff: 6 m kosten 18 €“. Auch Rechenweg und Tipp nennen die Ware („1 Heft kostet …“ statt „1 Stück kostet …“).
