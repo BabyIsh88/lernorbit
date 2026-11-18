@@ -542,8 +542,371 @@ multi("Wo werden Elektromagnete genutzt?", ["Lautsprecher", "Elektromotor", "Rel
       "Lautsprecher, Motoren, Relais, Klingeln und Türöffner arbeiten mit Elektromagneten.")
 
 
+# ================================================================== Zweite Runde (0.1.5): mehr Aufgaben je Thema
+def more(tid):
+    """Setzt ein Thema fort, die Nummern laufen weiter (alte Kennungen bleiben gleich)."""
+    cur["topic"], cur["n"] = tid, sum(t["topic"] == tid for t in T)
+
+
+more("kennenlernen")
+mc("Was ist ein Lichtjahr?", ["die Strecke, die das Licht in einem Jahr zurücklegt", "die Zeit, bis ein Stern verglüht",
+                              "ein besonders helles Jahr", "die Dauer eines Erdumlaufs"], 0,
+   "Ein Lichtjahr ist eine Entfernung, keine Zeit: etwa 9,5 Billionen Kilometer.")
+tf("Ein Lichtjahr ist eine Zeitangabe.", False,
+   "Falsch. Das Lichtjahr ist eine Längeneinheit für sehr große Entfernungen im Weltall.")
+match("Ordne jeder Größe ein passendes Messgerät zu.",
+      [["Länge", "Maßband"], ["Zeit", "Stoppuhr"], ["Temperatur", "Thermometer"], ["Masse", "Waage"]],
+      "Für jede physikalische Größe gibt es ein eigenes Messgerät.")
+order("Bringe die Schritte eines Experiments in die richtige Reihenfolge.",
+      ["Frage und Vermutung aufschreiben", "Versuchsaufbau planen", "Versuch durchführen und beobachten",
+       "Messwerte notieren", "Ergebnis auswerten und Vermutung prüfen"],
+      "Erst kommt die Frage mit Vermutung, am Ende prüft man, ob die Vermutung stimmt.")
+mc("Warum misst man in der Physik oft mehrmals und bildet einen Mittelwert?",
+   ["damit zufällige Messfehler weniger ins Gewicht fallen", "weil die erste Messung immer falsch ist",
+    "damit das Protokoll länger wird", "weil das Messgerät sonst kaputtgeht"], 0,
+   "Jede Messung schwankt ein wenig. Der Mittelwert aus mehreren Messungen ist zuverlässiger.")
+calc("Nele misst dreimal die Zeit für eine Pendelschwingung: 2,1 s, 1,9 s und 2,0 s. Wie groß ist der Mittelwert in s?",
+     "2 s", "(2,1 + 1,9 + 2,0) : 3 = 6,0 : 3 = 2,0 s.", "Addiere alle Werte und teile durch die Anzahl der Messungen.")
+multi("Welche davon sind physikalische Größen, die man messen kann?", ["Länge", "Zeit", "Temperatur", "Schönheit"], [0, 1, 2],
+      "Eine physikalische Größe hat einen Zahlenwert und eine Einheit, zum Beispiel 3 m oder 20 °C. Schönheit kann man nicht messen.")
+mc("Warum scheinen die Sterne im Laufe der Nacht über den Himmel zu wandern?",
+   ["weil sich die Erde um sich selbst dreht", "weil die Sterne um die Erde fliegen", "weil der Mond sie anzieht",
+    "weil die Sonne sie verschiebt"], 0,
+   "Die Sterne stehen fast fest. Die Drehung der Erde lässt sie scheinbar von Osten nach Westen ziehen.")
+
+more("masse_dichte")
+calc("Ein Holzklotz hat eine Masse von 24 g und ein Volumen von 40 cm³. Berechne seine Dichte in g/cm³.", "0,6 g/cm³",
+     "ρ = m : V = 24 g : 40 cm³ = 0,6 g/cm³. Das ist weniger als bei Wasser, darum schwimmt das Holz.", "Dichte = Masse : Volumen")
+calc("Ein Goldstück hat eine Masse von 38,6 g. Gold hat die Dichte 19,3 g/cm³. Wie groß ist sein Volumen in cm³?", "2 cm³",
+     "V = m : ρ = 38,6 g : 19,3 g/cm³ = 2 cm³.", "Volumen = Masse : Dichte")
+calc("Wie viele Kilogramm sind 750 g?", "0,75 kg", "1 kg = 1000 g, also 750 g = 0,75 kg.", "Teile durch 1000.")
+mc("Welche Größe bleibt gleich, wenn man einen Körper von der Erde auf den Mond bringt?",
+   ["die Masse", "die Gewichtskraft", "beide ändern sich", "keine von beiden"], 0,
+   "Die Masse ist überall gleich. Die Gewichtskraft ist auf dem Mond etwa sechsmal kleiner.")
+order("Ordne die Stoffe nach ihrer Dichte, den mit der kleinsten Dichte zuerst.",
+      ["Luft", "Kiefernholz", "Wasser", "Aluminium", "Eisen", "Gold"],
+      "Luft etwa 0,0013 g/cm³, Holz etwa 0,5, Wasser 1, Aluminium 2,7, Eisen 7,9, Gold 19,3 g/cm³.")
+mc("Wie liest man einen Messzylinder richtig ab?", ["auf Augenhöhe am tiefsten Punkt der Wölbung",
+                                                    "von oben am Rand des Glases", "von unten durch den Boden",
+                                                    "am höchsten Tropfen an der Wand"], 0,
+   "Wasser wölbt sich am Rand nach oben. Man liest auf Augenhöhe in der Mitte am tiefsten Punkt ab.")
+tf("Sägt man einen Eisenstab in zwei Hälften, hat jede Hälfte nur noch die halbe Dichte.", False,
+   "Falsch. Masse und Volumen halbieren sich beide, die Dichte bleibt gleich. Sie hängt nur vom Stoff ab.")
+match("Ordne die gleich großen Angaben einander zu.",
+      [["1 kg", "1000 g"], ["1 t", "1000 kg"], ["1 l", "1 dm³"], ["1 ml", "1 cm³"]],
+      "Diese Umrechnungen braucht man bei Dichteaufgaben oft.")
+mc("Öl schwimmt auf Wasser. Was folgt daraus?", ["Öl hat eine kleinere Dichte als Wasser", "Öl ist schwerer als Wasser",
+                                                 "Öl hat eine größere Dichte als Wasser", "Öl hat keine Masse"], 0,
+   "Ein Stoff mit kleinerer Dichte schwimmt auf einem Stoff mit größerer Dichte.")
+
+more("bewegung")
+calc("Eine Schwimmerin schwimmt 50 m in 25 s. Wie groß ist ihre Geschwindigkeit in m/s?", "2 m/s",
+     "v = s : t = 50 m : 25 s = 2 m/s.", "v = s : t")
+calc("Wie viele m/s sind 36 km/h?", "10 m/s", "36 km/h = 36 000 m : 3600 s = 10 m/s. Kurz: km/h durch 3,6 teilen.",
+     "Teile die Zahl in km/h durch 3,6.")
+calc("Eine Schnecke kriecht 2 mm pro Sekunde. Wie viele Millimeter schafft sie in 60 s?", "120 mm",
+     "s = v · t = 2 mm/s · 60 s = 120 mm.", "Weg = Geschwindigkeit · Zeit")
+calc("Nele fährt mit dem Fahrrad 15 km/h. Wie viele Minuten braucht sie für 5 km zur Schule?", "20 min",
+     "t = s : v = 5 km : 15 km/h = 1/3 h = 20 min.", "Rechne erst in Stunden, dann in Minuten um.")
+mc("Was zeigt eine steigende Gerade in einem Weg-Zeit-Diagramm?", ["eine Bewegung mit gleichbleibender Geschwindigkeit",
+                                                                  "einen ruhenden Körper", "einen Körper, der immer schneller wird",
+                                                                  "einen Körper, der rückwärts fährt"], 0,
+   "In gleichen Zeiten wird der gleiche Weg zurückgelegt. Das heißt gleichförmige Bewegung.")
+mc("Was zeigt eine waagerechte Linie in einem Weg-Zeit-Diagramm?", ["Der Körper ruht.", "Der Körper wird schneller.",
+                                                                    "Der Körper fährt sehr schnell.", "Der Körper fällt."], 0,
+   "Die Zeit läuft weiter, aber der Weg ändert sich nicht. Der Körper steht still.")
+match("Ordne jeder Bewegungsform ein Beispiel zu.",
+      [["geradlinige Bewegung", "ein Zug auf einer geraden Strecke"], ["Kreisbewegung", "ein Kind im Karussell"],
+       ["Schwingung", "eine Schaukel"]],
+      "Bewegungen unterscheidet man nach der Form der Bahn.")
+tf("Ob sich ein Körper bewegt, hängt davon ab, von wo aus man ihn beobachtet.", True,
+   "Richtig. Im fahrenden Zug sitzt du für deinen Nachbarn still, für jemanden am Bahnsteig bewegst du dich. Man braucht einen Bezugskörper.")
+mc("Ein Auto fährt an der Ampel los und wird immer schneller. Wie nennt man diese Bewegung?",
+   ["beschleunigte Bewegung", "gleichförmige Bewegung", "Schwingung", "Ruhe"], 0,
+   "Ändert sich die Geschwindigkeit, ist die Bewegung beschleunigt. Bremsen ist auch eine beschleunigte Bewegung.")
+
+more("kraft")
+calc("Welche Gewichtskraft wirkt auf der Erde auf eine Tasche mit 2,5 kg (rechne mit 10 N pro kg)?", "25 N",
+     "F = m · 10 N/kg = 2,5 kg · 10 N/kg = 25 N.", "Gewichtskraft = Masse · 10 N/kg")
+calc("Auf einen Hund wirkt auf der Erde eine Gewichtskraft von 300 N (10 N pro kg). Welche Masse hat er in kg?", "30 kg",
+     "m = F : 10 N/kg = 300 N : 10 N/kg = 30 kg.", "Teile die Gewichtskraft durch 10 N/kg.")
+calc("Auf dem Mond ist die Gewichtskraft etwa sechsmal kleiner als auf der Erde. Auf einen Astronauten wirken auf der Erde 840 N. "
+     "Wie groß ist seine Gewichtskraft auf dem Mond in N?", "140 N", "840 N : 6 = 140 N. Seine Masse bleibt gleich.",
+     "Teile durch 6.")
+mc("Wie funktioniert ein Federkraftmesser?", ["Je größer die Kraft, desto weiter dehnt sich die Feder.",
+                                              "Die Feder wird bei Kraft kürzer und leuchtet.", "Er misst die Masse mit einem Magneten.",
+                                              "Er wiegt den Körper mit Wasser."], 0,
+   "Die Dehnung der Feder ist proportional zur Kraft. Darum kann man eine gleichmäßige Skala anbringen.")
+mc("Was gehört zur vollständigen Beschreibung einer Kraft?", ["Betrag, Richtung und Angriffspunkt", "nur der Betrag",
+                                                              "Farbe und Form", "Masse und Volumen"], 0,
+   "Deshalb zeichnet man Kräfte als Pfeile: Länge = Betrag, Pfeilspitze = Richtung, Anfang = Angriffspunkt.")
+tf("Drückst du gegen eine Wand, drückt die Wand mit gleich großer Kraft zurück.", True,
+   "Richtig. Kräfte treten immer paarweise auf (Wechselwirkung).")
+mc("Zwei Kinder ziehen an einem Seil in entgegengesetzte Richtungen, eines mit 100 N, das andere mit 80 N. Was passiert?",
+   ["Es bleibt eine Kraft von 20 N in Richtung des stärkeren Kindes.", "Es bleibt eine Kraft von 180 N.",
+    "Nichts, die Kräfte heben sich ganz auf.", "Das Seil bewegt sich zum schwächeren Kind."], 0,
+   "Entgegengesetzte Kräfte werden voneinander abgezogen: 100 N − 80 N = 20 N.")
+mc("Du willst mit einer Brechstange (Hebel) einen schweren Stein anheben. Wo fasst du an, um möglichst wenig Kraft zu brauchen?",
+   ["möglichst weit weg vom Drehpunkt", "direkt am Drehpunkt", "genau in der Mitte", "das ist egal"], 0,
+   "Je länger der Kraftarm, desto kleiner die nötige Kraft. Das ist das Hebelgesetz.")
+multi("Womit kann man Reibung verringern?", ["Öl oder Schmierfett", "Kugellager", "glatte Oberflächen", "Sand streuen"], [0, 1, 2],
+      "Sand streuen erhöht die Reibung, zum Beispiel bei Glatteis.")
+
+more("druck")
+calc("Ein Kind mit der Gewichtskraft 600 N steht mit beiden Füßen auf einer Fläche von 300 cm². Wie groß ist der Druck in N/cm²?",
+     "2 N/cm²", "p = F : A = 600 N : 300 cm² = 2 N/cm².", "Druck = Kraft : Fläche")
+calc("Ein Ziegelstein drückt mit 40 N auf eine Fläche von 200 cm². Berechne den Druck in N/cm².", "0,2 N/cm²",
+     "p = F : A = 40 N : 200 cm² = 0,2 N/cm².", "Druck = Kraft : Fläche")
+mc("Wie heißt die Einheit des Drucks?", ["Pascal (Pa)", "Newton (N)", "Joule (J)", "Watt (W)"], 0,
+   "1 Pa = 1 N/m². Beim Wetter gibt man den Luftdruck in Hektopascal (hPa) an.")
+calc("Ein Stein hängt an einem Kraftmesser. In Luft zeigt er 5 N, im Wasser nur noch 3 N. Wie groß ist die Auftriebskraft in N?",
+     "2 N", "Das Wasser drückt mit 5 N − 3 N = 2 N nach oben.", "Ziehe den Wert im Wasser vom Wert in Luft ab.")
+mc("Ein Körper hat eine Gewichtskraft von 3 N. Ganz untergetaucht erfährt er eine Auftriebskraft von 2 N. Was passiert?",
+   ["Er sinkt.", "Er steigt.", "Er schwebt.", "Er löst sich auf."], 0,
+   "Die Gewichtskraft ist größer als der Auftrieb, darum sinkt er.")
+tf("Auf einem hohen Berg ist der Luftdruck größer als am Meer.", False,
+   "Falsch. Oben liegt weniger Luft über einem, darum ist der Luftdruck kleiner.")
+mc("Wie kann eine hydraulische Hebebühne mit kleiner Kraft ein Auto heben?",
+   ["Der Druck in der Flüssigkeit ist überall gleich, am großen Kolben entsteht deshalb eine große Kraft.",
+    "Die Flüssigkeit wird beim Pumpen leichter.", "Ein Magnet zieht das Auto nach oben.", "Die Luft im Raum hilft mit."], 0,
+   "Kraft = Druck · Fläche. Bei gleichem Druck bekommt der Kolben mit der größeren Fläche die größere Kraft.")
+mc("Womit misst man den Luftdruck?", ["mit einem Barometer", "mit einem Thermometer", "mit einem Tachometer", "mit einem Voltmeter"], 0,
+   "Barometer zeigen den Luftdruck an. Fallender Luftdruck deutet oft auf schlechtes Wetter hin.")
+mc("Warum kannst du mit einem Trinkhalm trinken?", ["Beim Saugen wird der Druck im Halm kleiner, der äußere Luftdruck drückt das Getränk hoch.",
+                                                    "Der Mund zieht das Getränk mit Magnetkraft an.", "Das Getränk ist leichter als Luft.",
+                                                    "Der Halm erwärmt das Getränk."], 0,
+   "Nicht das Saugen zieht, sondern der Luftdruck außen drückt die Flüssigkeit in den Halm.")
+
+more("licht")
+image("Tippe auf eine Stelle, die überhaupt nicht im Schatten liegt.", "phy_schatten", "hell",
+      "Dort kommt das Licht beider Lampen an.")
+mc("Was sagt das Reflexionsgesetz?", ["Einfallswinkel und Reflexionswinkel sind gleich groß.",
+                                      "Der Reflexionswinkel ist immer 90°.", "Licht wird nur von Spiegeln reflektiert.",
+                                      "Der Reflexionswinkel ist doppelt so groß wie der Einfallswinkel."], 0,
+   "Beide Winkel misst man zum Lot, der Senkrechten auf dem Spiegel.")
+calc("Ein Lichtstrahl trifft mit 50° zum Lot auf einen Spiegel. Wie groß ist der Winkel zwischen einfallendem und reflektiertem Strahl in Grad?",
+     "100°", "Einfallswinkel 50° + Reflexionswinkel 50° = 100°.", "Einfallswinkel = Reflexionswinkel")
+mc("Warum sehen wir ein Buch, obwohl es selbst nicht leuchtet?", ["Es wirft Licht zurück, das in unser Auge fällt.",
+                                                                 "Unsere Augen senden Licht aus.", "Das Buch speichert Licht.",
+                                                                 "Das Papier leuchtet schwach von selbst."], 0,
+   "Beleuchtete Körper streuen Licht in alle Richtungen. Ein Teil davon gelangt ins Auge.")
+tf("Ein Stab, der schräg im Wasser steht, sieht an der Wasseroberfläche geknickt aus, weil das Licht gebrochen wird.", True,
+   "Richtig. Beim Übergang von Wasser in Luft ändert das Licht seine Richtung.")
+mc("Welches Bild erzeugt eine Lochkamera?", ["ein umgekehrtes, seitenvertauschtes Bild", "ein aufrechtes Bild",
+                                             "gar kein Bild", "nur einen hellen Punkt"], 0,
+   "Die Lichtstrahlen kreuzen sich im Loch. Was oben war, landet unten, was links war, rechts.")
+match("Ordne zu.", [["weißes Licht durch ein Prisma", "zerlegt sich in die Spektralfarben"],
+                    ["rote Folie", "lässt nur rotes Licht durch"], ["schwarzer Gegenstand", "verschluckt fast alles Licht"]],
+      "Weißes Licht ist eine Mischung aus allen Farben.")
+mc("Welche Farbe hat ein weißes Blatt Papier, wenn es nur mit rotem Licht beleuchtet wird?", ["rot", "weiß", "grün", "blau"], 0,
+   "Das Papier wirft das Licht zurück, das ankommt. Kommt nur rotes Licht an, sieht es rot aus.")
+multi("Wo nutzt man Totalreflexion?", ["Glasfaserkabel fürs Internet", "Endoskop beim Arzt", "Umlenkprisma im Fernglas", "Lupe"],
+      [0, 1, 2], "In Glasfasern wird das Licht immer wieder an der Wand totalreflektiert und so weitergeleitet. Die Lupe bricht nur Licht.")
+
+more("linsen")
+image("Parallele Lichtstrahlen fallen auf eine Sammellinse. Tippe auf die Mitte der Linse.", "phy_brennpunkt", "p1",
+      "Durch die Linsenmitte geht ein Strahl ohne Knick hindurch.")
+mc("Womit korrigiert man Weitsichtigkeit?", ["mit einer Sammellinse", "mit einer Zerstreuungslinse", "mit einem Spiegel",
+                                             "mit einer Glasscheibe ohne Wölbung"], 0,
+   "Bei Weitsichtigkeit liegt das scharfe Bild hinter der Netzhaut. Die Sammellinse hilft, es nach vorn zu holen.")
+mc("Was passiert mit parallelen Lichtstrahlen hinter einer Zerstreuungslinse?", ["Sie laufen auseinander.",
+                                                                                 "Sie treffen sich in einem Punkt.",
+                                                                                 "Sie bleiben parallel.", "Sie werden zurückgeworfen."], 0,
+   "Darum heißt sie Zerstreuungslinse. Die Strahlen scheinen von einem Punkt vor der Linse zu kommen.")
+mc("Wann wirkt eine Sammellinse als Lupe?", ["wenn der Gegenstand näher an der Linse ist als der Brennpunkt",
+                                             "wenn der Gegenstand sehr weit weg ist", "wenn die Linse nass ist",
+                                             "nur bei Sonnenschein"], 0,
+   "Liegt der Gegenstand innerhalb der Brennweite, sieht man ein vergrößertes, aufrechtes Bild.")
+calc("Eine Linse hat eine Brennweite von 0,5 m. Wie groß ist ihre Brechkraft in Dioptrien (dpt)?", "2 dpt",
+     "D = 1 : f = 1 : 0,5 m = 2 dpt.", "Brechkraft = 1 geteilt durch die Brennweite in Metern")
+tf("Bei hellem Licht wird die Pupille größer.", False,
+   "Falsch. Bei hellem Licht macht die Iris die Pupille kleiner, damit weniger Licht ins Auge fällt.")
+match("Ordne jedem Teil des Auges seine Aufgabe zu.",
+      [["Hornhaut", "durchsichtige Schutzschicht vorne"], ["Iris", "regelt, wie viel Licht hineinkommt"],
+       ["Netzhaut", "hier liegen die Lichtsinneszellen"], ["Sehnerv", "leitet die Signale zum Gehirn"]],
+      "Erst im Gehirn wird das umgekehrte Netzhautbild richtig herum wahrgenommen.")
+mc("Welches Gerät nutzt zwei Sammellinsen, um weit entfernte Dinge vergrößert zu sehen?", ["Fernrohr", "Lochkamera",
+                                                                                           "Spiegel", "Taschenlampe"], 0,
+   "Das Keplersche Fernrohr hat ein Objektiv und ein Okular, beides Sammellinsen.")
+
+more("erde_mond")
+image("Tippe auf den Vollmond.", "phy_mondphasen", "voll", "Bei Vollmond sehen wir die ganze beleuchtete Seite des Mondes.")
+image("Tippe auf den abnehmenden Halbmond.", "phy_mondphasen", "abnehmend",
+      "Der abnehmende Halbmond ist links beleuchtet. Merkhilfe: Er sieht aus wie die Rundung eines kleinen a.")
+mc("Wie lange braucht die Erde für eine Umdrehung um sich selbst?", ["etwa 24 Stunden", "etwa eine Woche", "etwa einen Monat",
+                                                                     "etwa ein Jahr"], 0,
+   "Eine Erddrehung ergibt einen Tag mit Tag und Nacht.")
+mc("Warum gibt es alle vier Jahre ein Schaltjahr?", ["Ein Erdumlauf um die Sonne dauert etwa 365 ¼ Tage.",
+                                                     "Weil der Mond alle vier Jahre langsamer wird.", "Damit der Februar länger Ferien hat.",
+                                                     "Weil die Erde alle vier Jahre stehen bleibt."], 0,
+   "Vier Vierteltage ergeben einen ganzen Tag. Er wird als 29. Februar eingefügt.")
+mc("In welcher Himmelsrichtung geht die Sonne ungefähr auf?", ["im Osten", "im Westen", "im Norden", "im Süden"], 0,
+   "Die Sonne geht im Osten auf, steht mittags im Süden und geht im Westen unter.")
+tf("Bei einer Mondfinsternis steht die Erde zwischen Sonne und Mond.", True,
+   "Richtig. Der Mond wandert durch den Erdschatten. Das geht nur bei Vollmond.")
+mc("Was hat der Mond mit Ebbe und Flut zu tun?", ["Seine Anziehungskraft hebt das Meerwasser an.", "Er leuchtet das Wasser warm.",
+                                                  "Er hat damit nichts zu tun.", "Er bläst mit Wind über das Meer."], 0,
+   "Die Gravitation des Mondes (und etwas auch der Sonne) verursacht die Gezeiten.")
+mc("Wie weit ist der Mond ungefähr von der Erde entfernt?", ["etwa 384 000 km", "etwa 400 km", "etwa 150 Millionen km", "etwa 38 km"], 0,
+   "Licht braucht für diese Strecke gut eine Sekunde. 150 Millionen km ist der Abstand zur Sonne.")
+mc("Was ist die ISS?", ["eine Raumstation, die in etwa 400 km Höhe um die Erde kreist", "ein Planet", "ein Mond des Mars",
+                        "ein Teleskop auf dem Mond"], 0,
+   "Auf der Internationalen Raumstation leben und forschen Astronautinnen und Astronauten aus vielen Ländern.")
+
+more("energie")
+calc("Eine LED bekommt 10 J elektrische Energie und gibt 4 J als Licht ab. Wie groß ist ihr Wirkungsgrad in Prozent?", "40 %",
+     "η = 4 J : 10 J = 0,4 = 40 %. Der Rest wird zu Wärme.", "Wirkungsgrad = nutzbare Energie : zugeführte Energie")
+calc("Nele trägt einen Rucksack mit der Gewichtskraft 50 N eine 6 m hohe Treppe hinauf. Wie groß ist die Hubarbeit am Rucksack in J?",
+     "300 J", "W = F · h = 50 N · 6 m = 300 J.", "Hubarbeit = Gewichtskraft · Höhe")
+calc("Ein Motor verrichtet in 10 s eine Arbeit von 600 J. Wie groß ist seine Leistung in Watt?", "60 W",
+     "P = W : t = 600 J : 10 s = 60 W.", "Leistung = Arbeit : Zeit")
+calc("Ein Wasserkocher mit 2 kW Leistung läuft 0,1 Stunden. Wie viel Energie braucht er in kWh?", "0,2 kWh",
+     "E = P · t = 2 kW · 0,1 h = 0,2 kWh.", "Energie = Leistung · Zeit")
+mc("Was ist eine Kilowattstunde (kWh)?", ["eine Einheit für Energie", "eine Einheit für Zeit", "eine Einheit für Spannung",
+                                          "eine Einheit für Geschwindigkeit"], 0,
+   "Auf der Stromrechnung steht, wie viele Kilowattstunden verbraucht wurden. 1 kWh = 3 600 000 J.")
+order("Ordne die Energieumwandlungen beim Fahrrad mit Dynamo in die richtige Reihenfolge.",
+      ["chemische Energie in der Nahrung", "Bewegungsenergie der Pedale und Räder", "elektrische Energie im Dynamo",
+       "Lichtenergie der Lampe"],
+      "Die Muskeln wandeln Nahrungsenergie in Bewegung um, der Dynamo macht daraus Strom, die Lampe Licht.")
+tf("Beim Bremsen eines Fahrrads verschwindet die Bewegungsenergie spurlos.", False,
+   "Falsch. Sie wird zu Wärme an Bremsen und Reifen. Energie geht nie verloren.")
+mc("Ein Ball fällt von einem Turm. Welche Energieumwandlung findet statt?", ["Lageenergie wird zu Bewegungsenergie.",
+                                                                            "Bewegungsenergie wird zu Lageenergie.",
+                                                                            "Lichtenergie wird zu chemischer Energie.",
+                                                                            "Es findet keine Umwandlung statt."], 0,
+   "Je tiefer er fällt, desto weniger Lageenergie und desto mehr Bewegungsenergie hat er.")
+multi("Wie kann man im Haushalt Energie sparen?", ["LED-Lampen nutzen", "Geräte ganz ausschalten statt Stand-by",
+                                                   "kurz und kräftig stoßlüften", "Fenster im Winter dauernd gekippt lassen"], [0, 1, 2],
+      "Ein dauernd gekipptes Fenster kühlt die Wand aus und verschwendet viel Heizenergie.")
+
+more("sonnensystem")
+image("Tippe auf den Planeten, der zwischen Merkur und Erde kreist.", "phy_sonnensystem", "venus",
+      "Das ist die Venus, der zweite Planet von der Sonne aus.")
+image("Tippe auf unseren Heimatplaneten.", "phy_sonnensystem", "erde", "Die Erde ist der dritte Planet von der Sonne aus.")
+image("Tippe auf den Planeten, der am weitesten von der Sonne entfernt ist.", "phy_sonnensystem", "neptun",
+      "Neptun ist der äußerste Planet. Pluto zählt heute als Zwergplanet.")
+mc("Welcher Planet ist an der Oberfläche am heißesten?", ["Venus", "Merkur", "Mars", "Jupiter"], 0,
+   "Merkur ist näher an der Sonne, aber die dichte Atmosphäre der Venus hält die Wärme fest (über 400 °C).")
+mc("Wer entdeckte 1610 mit einem Fernrohr vier große Monde des Jupiter?", ["Galileo Galilei", "Ptolemäus", "Isaac Newton",
+                                                                           "Albert Einstein"], 0,
+   "Diese Monde kreisen nicht um die Erde. Das sprach gegen das geozentrische Weltbild.")
+mc("Welche Form haben die Planetenbahnen nach Johannes Kepler?", ["Ellipsen", "genaue Kreise", "Quadrate", "gerade Linien"], 0,
+   "Kepler fand heraus, dass die Bahnen leicht ovale Ellipsen sind, mit der Sonne in einem Brennpunkt.")
+tf("Pluto gilt seit 2006 als Zwergplanet.", True, "Richtig. Er hat seine Umlaufbahn nicht von anderen Körpern freigeräumt.")
+mc("Wo liegt der Asteroidengürtel?", ["zwischen Mars und Jupiter", "zwischen Erde und Mond", "hinter Neptun",
+                                      "zwischen Sonne und Merkur"], 0,
+   "Dort kreisen sehr viele kleine Gesteinsbrocken um die Sonne.")
+mc("Wie heißt die Galaxie, in der unser Sonnensystem liegt?", ["Milchstraße", "Andromeda", "Großer Wagen", "Orion"], 0,
+   "Die Milchstraße hat mehr als 100 Milliarden Sterne. Andromeda ist eine Nachbargalaxie.")
+mc("Woraus besteht der Schweif eines Kometen?", ["aus Gas und Staub, den die Sonne aus dem Kometen löst",
+                                                 "aus Feuer", "aus flüssigem Wasser", "aus Sternen"], 0,
+   "Kometen sind Brocken aus Eis und Staub. Nahe der Sonne verdampft Eis, der Schweif zeigt von der Sonne weg.")
+
+more("stromkreis")
+image("Tippe auf das Schaltzeichen für einen Widerstand.", "phy_schaltzeichen", "widerstand",
+      "Ein Widerstand wird als Rechteck gezeichnet.")
+image("Tippe auf das Schaltzeichen für eine Diode.", "phy_schaltzeichen", "diode",
+      "Die Diode ist ein Dreieck mit einem Strich. Sie lässt Strom nur in eine Richtung durch.")
+mc("Was muss ein einfacher Stromkreis mindestens enthalten?", ["Spannungsquelle, Leitungen und ein elektrisches Gerät",
+                                                               "nur eine Lampe", "nur eine Batterie", "einen Magneten"], 0,
+   "Ohne Spannungsquelle fließt kein Strom, ohne geschlossene Leitungen auch nicht.")
+mc("Was ist ein Kurzschluss?", ["Der Strom fließt direkt von Pol zu Pol, fast ohne Widerstand, und wird sehr groß.",
+                                "Ein sehr kurzes Kabel.", "Eine Lampe, die schnell blinkt.", "Ein ausgeschalteter Stromkreis."], 0,
+   "Bei einem Kurzschluss können Leitungen sehr heiß werden. Darum gibt es Sicherungen.")
+mc("Wozu dient eine Sicherung?", ["Sie unterbricht den Stromkreis, wenn der Strom zu groß wird.", "Sie macht den Strom stärker.",
+                                  "Sie speichert Strom für später.", "Sie misst die Spannung."], 0,
+   "So schützt sie Leitungen vor Überhitzung und Brand.")
+multi("Welche Stoffe sind Isolatoren?", ["Gummi", "Kunststoff", "Glas", "Kupfer"], [0, 1, 2],
+      "Isolatoren leiten den Strom kaum. Kupfer ist ein sehr guter Leiter.")
+mc("Welche Aufgabe hat eine Diode im Stromkreis?", ["Sie lässt Strom nur in eine Richtung durch.", "Sie verstärkt den Strom.",
+                                                     "Sie erzeugt Spannung.", "Sie macht aus Strom Magnetismus."], 0,
+   "Leuchtdioden (LEDs) leuchten deshalb nur, wenn man sie richtig herum anschließt.")
+mc("Eine Glimmlampe leuchtet kurz auf, wenn man sie an einen geriebenen Luftballon hält. Was zeigt das?",
+   ["Der Luftballon ist elektrisch geladen.", "Der Luftballon ist heiß.", "Der Luftballon ist magnetisch.",
+    "Der Luftballon enthält eine Batterie."], 0,
+   "Mit einer Glimmlampe kann man Ladung nachweisen. Durch Reibung wurde der Ballon geladen.")
+
+more("strom_spannung")
+image("Tippe auf das Schaltzeichen für einen Spannungsmesser.", "phy_schaltzeichen", "voltmeter",
+      "Ein Kreis mit V ist das Voltmeter, ein Kreis mit A das Amperemeter.")
+image("Tippe auf die Reihenschaltung.", "phy_schaltungen", "reihe",
+      "In der Reihenschaltung liegen die Lampen hintereinander in einem einzigen Stromkreis.")
+calc("Zwei Widerstände mit 30 Ω und 20 Ω sind in Reihe geschaltet. Wie groß ist der Gesamtwiderstand in Ω?", "50 Ω",
+     "In Reihe addieren sich die Widerstände: 30 Ω + 20 Ω = 50 Ω.", "In Reihe: Widerstände addieren")
+calc("In einer Reihenschaltung liegen an Lampe 1 eine Spannung von 4 V und an Lampe 2 von 8 V. Wie groß ist die Gesamtspannung in V?",
+     "12 V", "In Reihe teilt sich die Spannung auf: 4 V + 8 V = 12 V.", "In Reihe: Teilspannungen addieren")
+calc("In einer Parallelschaltung fließen durch Lampe 1 0,2 A und durch Lampe 2 0,3 A. Wie groß ist die Gesamtstromstärke in A?",
+     "0,5 A", "Parallel teilt sich der Strom auf die Zweige auf: 0,2 A + 0,3 A = 0,5 A.", "Parallel: Teilströme addieren")
+calc("Eine Lampe liegt an 12 V, es fließen 2 A. Wie groß ist ihre elektrische Leistung in Watt?", "24 W",
+     "P = U · I = 12 V · 2 A = 24 W.", "Leistung = Spannung · Stromstärke")
+mc("Wie wird ein Strommesser (Amperemeter) angeschlossen?", ["in Reihe zum Gerät", "parallel zum Gerät",
+                                                             "gar nicht, er misst ohne Kabel", "direkt an die Steckdose"], 0,
+   "Der ganze Strom soll durch das Messgerät fließen. Spannungsmesser schließt man parallel an.")
+tf("In einer Parallelschaltung liegt an jedem Zweig dieselbe Spannung.", True,
+   "Richtig. Darum bekommt jedes Gerät im Haushalt die vollen 230 V.")
+mc("Welche Spannung hat eine Steckdose in Deutschland?", ["230 V", "1,5 V", "12 V", "9 V"], 0,
+   "230 V sind lebensgefährlich. Eine Batterie hat oft 1,5 V oder 9 V, ein Autoakku 12 V.")
+mc("In einer Parallelschaltung wird eine weitere Lampe dazugeschaltet. Was passiert mit der Gesamtstromstärke?",
+   ["Sie wird größer.", "Sie wird kleiner.", "Sie bleibt gleich.", "Sie wird null."], 0,
+   "Durch jeden zusätzlichen Zweig fließt zusätzlicher Strom. Darum darf man Mehrfachsteckdosen nicht überlasten.")
+
+more("waerme")
+image("Tippe auf die Teilchen einer Flüssigkeit.", "phy_teilchen", "fluessig",
+      "In Flüssigkeiten liegen die Teilchen dicht, können sich aber gegeneinander verschieben.")
+image("Tippe auf den Abschnitt, in dem Eis erwärmt wird, aber noch nicht schmilzt.", "phy_erwaermung", "eis",
+      "Im ersten Abschnitt steigt die Temperatur des Eises bis 0 °C.")
+image("Tippe auf den Abschnitt, in dem Wasserdampf weiter erwärmt wird.", "phy_erwaermung", "dampf",
+      "Nach dem Sieden steigt die Temperatur des Dampfes wieder an.")
+mc("Bei welcher Temperatur siedet Wasser bei normalem Luftdruck?", ["100 °C", "0 °C", "50 °C", "273 °C"], 0,
+   "Auf hohen Bergen ist der Luftdruck kleiner, dort siedet Wasser schon unter 100 °C.")
+calc("Wie viel Kelvin sind 20 °C? Rechne mit 273.", "293 K", "T = 20 + 273 = 293 K.", "Kelvin = Grad Celsius + 273")
+calc("Die Temperatur steigt von 15 °C auf 23 °C. Um wie viel Kelvin ist sie gestiegen?", "8 K",
+     "23 − 15 = 8. Ein Temperaturunterschied von 8 °C ist genau 8 K.", "Ein Kelvin Unterschied ist gleich einem Grad Celsius Unterschied.")
+mc("Warum haben Brücken Dehnungsfugen?", ["Die Brücke dehnt sich im Sommer aus und zieht sich im Winter zusammen.",
+                                          "Damit Regen abfließen kann.", "Damit Autos leiser fahren.", "Damit die Brücke leichter wird."], 0,
+   "Ohne Fugen könnte sich der Belag verbiegen oder reißen.")
+mc("Beim Schmelzen von Eis bleibt die Temperatur bei 0 °C, obwohl weiter Wärme zugeführt wird. Warum?",
+   ["Die Energie wird gebraucht, um den Zusammenhalt der Teilchen zu lösen.", "Das Thermometer ist kaputt.",
+    "Die Wärme verschwindet.", "Eis kann keine Wärme aufnehmen."], 0,
+   "Erst wenn alles Eis geschmolzen ist, steigt die Temperatur weiter.")
+tf("Je höher die Temperatur eines Körpers, desto schneller bewegen sich seine Teilchen.", True,
+   "Richtig. Die Temperatur ist ein Maß für die Bewegung der Teilchen.")
+mc("Warum hält eine Thermoskanne Tee lange heiß?", ["Zwischen den zwei Wänden ist fast keine Luft, das bremst Wärmeleitung und Wärmeströmung.",
+                                                     "Der Deckel erzeugt Wärme.", "Das Glas ist besonders dick.", "Der Tee leuchtet innen."], 0,
+   "Die verspiegelte Innenwand hält zusätzlich die Wärmestrahlung zurück.")
+
+more("magnetismus")
+image("Tippe auf das Schaltzeichen für einen Elektromotor.", "phy_schaltzeichen", "motor",
+      "Der Elektromotor ist ein Kreis mit einem M.")
+mc("Wie kann man das Magnetfeld eines Magneten sichtbar machen?", ["mit Eisenfeilspänen", "mit Wasser", "mit Salz",
+                                                                   "mit einer Taschenlampe"], 0,
+   "Die Späne ordnen sich entlang der Feldlinien an.")
+tf("Die Erde hat ein Magnetfeld.", True, "Richtig. Danach richtet sich die Kompassnadel aus. Es schützt uns auch vor Teilchen von der Sonne.")
+mc("Wo liegt der magnetische Südpol der Erde?", ["in der Nähe des geografischen Nordpols", "in der Nähe des geografischen Südpols",
+                                                 "am Äquator", "im Erdmittelpunkt"], 0,
+   "Der Nordpol der Kompassnadel wird angezogen, also muss im Norden ein magnetischer Südpol liegen.")
+mc("Was passiert, wenn man einen Stabmagneten in der Mitte durchbricht?", ["Es entstehen zwei Magnete mit je einem Nord- und Südpol.",
+                                                                           "Man hat einen einzelnen Nordpol und einen einzelnen Südpol.",
+                                                                           "Beide Teile sind nicht mehr magnetisch.",
+                                                                           "Die Teile stoßen alles Eisen ab."], 0,
+   "Das passt zum Modell der Elementarmagnete: Jedes Stück besteht weiter aus vielen kleinen Magneten.")
+mc("Wer entdeckte 1820, dass ein elektrischer Strom eine Kompassnadel ablenkt?", ["Hans Christian Ørsted", "Galileo Galilei",
+                                                                                  "Nikolaus Kopernikus", "Carl Zeiss"], 0,
+   "Damit war klar: Jeder elektrische Strom erzeugt ein Magnetfeld.")
+mc("Welche Form haben die Feldlinien um einen geraden stromdurchflossenen Draht?", ["Kreise um den Draht", "gerade Linien parallel zum Draht",
+                                                                                     "Sterne", "es gibt keine Feldlinien"], 0,
+   "Die Feldlinien bilden Kreise. Ihre Richtung hängt von der Stromrichtung ab.")
+multi("Was braucht man für einen einfachen Elektromagneten?", ["eine Spule aus Draht", "einen Eisenkern", "eine Stromquelle",
+                                                               "einen Holzkern"], [0, 1, 2],
+      "Der Eisenkern verstärkt das Magnetfeld der Spule stark. Holz würde nichts verstärken.")
+mc("Wie kann man die Pole eines Elektromagneten vertauschen?", ["indem man die Stromrichtung umkehrt", "indem man ihn erwärmt",
+                                                                 "indem man ihn schüttelt", "das geht nicht"], 0,
+   "Ändert sich die Stromrichtung in der Spule, tauschen Nord- und Südpol ihren Platz.")
+
+
 def main(out):
-    pack = {"subject": "physik", "version": 1, "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "physik", "version": 2, "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

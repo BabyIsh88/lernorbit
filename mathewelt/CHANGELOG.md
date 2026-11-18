@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.5
+- **Physik**: 126 neue Aufgaben, jetzt 281 (18 bis 23 je Thema). Mehr Rechenaufgaben (41 statt 15), zum Beispiel
+  Mittelwert, Dichte, km/h in m/s, Gewichtskraft auf dem Mond, Druck in N/cm², Auftrieb, Brechkraft, Leistung,
+  Kilowattstunden, Reihen- und Parallelschaltung sowie Kelvin. 15 weitere Bildaufgaben mit den vorhandenen Bildern.
+
 ## 0.1.4
 - **Physik und Astronomie** ist da: 155 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen, Lehrplan 2026/27)
   in 14 Themen: Physik und Astronomie kennenlernen, Masse und Dichte, Geschwindigkeit, Kraft und Reibung, Druck und

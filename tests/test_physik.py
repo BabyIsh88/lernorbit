@@ -19,13 +19,13 @@ def phy_ready(mw, topics, count=5):
 def test_physik_paket_ist_gueltig():
     pack = katalog.load_pack(katalog.PACK_DIR / "physik.json")
     assert katalog.validate_pack(pack) == []
-    assert len(pack["tasks"]) >= 140
+    assert len(pack["tasks"]) >= 270
     ids = {t["id"] for t in pack["topics"]}
     assert {"bewegung", "licht", "erde_mond", "sonnensystem", "stromkreis", "waerme", "magnetismus"} <= ids
     for topic in ids:
-        assert sum(t["topic"] == topic for t in pack["tasks"]) >= 8, topic
+        assert sum(t["topic"] == topic for t in pack["tasks"]) >= 18, topic
     rechnen = [t for t in pack["tasks"] if t["format"] == "short" and t.get("strict")]
-    assert len(rechnen) >= 12
+    assert len(rechnen) >= 40
 
 
 def test_bilder_passen_und_verraten_nichts():
