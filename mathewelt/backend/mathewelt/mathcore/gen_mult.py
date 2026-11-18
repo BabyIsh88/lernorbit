@@ -37,7 +37,7 @@ def einmaleins(rng, level):
                  f"{p} : {a} = {b}", f"Probe: {a} · {b} = {p}"],
                 f"m1x:{a}*?={p}", expr=f"F({p},{a})")
     else:
-        a, b = rng.randint(11, 19), rng.randint(3, 9)
+        a, b = rng.randint(11, 20), rng.randint(3, 12)
     p = a * b
     # Zerlegt wird der größere Faktor: ab 11 in Zehner + Einer, 6 bis 9 in 5 + Rest
     # (Kernaufgaben), kleine Zahlen in zwei Hälften
@@ -286,7 +286,54 @@ def _sach_kisten(rng, level):
         [f"{k} · {n} = {num(total)}"], f"msa:ki:{k}*{n}", unit="Äpfel", expr=f"F({k})*F({n})")
 
 
+def _sach_zug(rng, level):
+    w = rng.randint(3, 6) if level == 1 else rng.randint(4, 9) if level == 2 else rng.randint(8, 14)
+    s = rng.choice([20, 30, 40, 50]) if level == 1 else rng.randint(48, 96) if level == 2 else rng.randint(56, 124)
+    total = w * s
+    return number_task(
+        f"Ein Zug hat {w} Wagen. In jeden Wagen passen {s} Fahrgäste. Wie viele Fahrgäste passen in den ganzen Zug?",
+        total, ["Jeder Wagen hat gleich viele Plätze.", f"Rechne {s} · {w}."],
+        [f"{s} · {w} = {num(total)}"], f"msa:zug:{s}*{w}", unit="Fahrgäste", expr=f"F({s})*F({w})")
+
+
+def _sach_taschengeld(rng, level):
+    weeks = rng.randint(3, 8) if level < 3 else rng.randint(6, 15)
+    per = F(rng.randint(3, 9)) if level == 1 else F(rng.randint(250, 950), 100)
+    while per.denominator != 1 and (per * 100) % 50:
+        per += F(1, 100)
+    total = per * weeks
+    who, _ = person(rng)
+    return number_task(
+        f"{who} bekommt jede Woche {eur(per)} € Taschengeld. Wie viel Euro sind das in {weeks} Wochen?",
+        total, ["Jede Woche gibt es gleich viel.", f"Rechne {num(per, 2 if per.denominator != 1 else None)} · {weeks}."],
+        [f"{eur(per)} € · {weeks} = {eur(total)} €"], f"msa:tg:{per}*{weeks}", unit="€",
+        expr=f"{dec_expr(per)}*F({weeks})")
+
+
+def _sach_wasser(rng, level):
+    liter = rng.randint(3, 9) * 10 if level == 1 else rng.randint(95, 180) if level == 2 else rng.randint(110, 260)
+    days = rng.randint(2, 7) if level == 1 else rng.choice([7, 14, 30, 31])
+    total = liter * days
+    return number_task(
+        f"Eine Familie verbraucht am Tag etwa {liter} Liter Wasser. Wie viele Liter sind das in {days} Tagen?",
+        total, ["Jeden Tag wird gleich viel verbraucht.", f"Rechne {liter} · {days}."],
+        [f"{liter} Liter · {days} = {num(total)} Liter"], f"msa:wa:{liter}*{days}", unit="Liter",
+        expr=f"F({liter})*F({days})")
+
+
+def _sach_runden(rng, level):
+    bahn = 400 if level < 3 else rng.choice([250, 300, 400])
+    r = rng.randint(2, 6) if level == 1 else rng.randint(5, 12) if level == 2 else rng.randint(9, 25)
+    total = bahn * r
+    who, pr = person(rng)
+    return number_task(
+        f"Eine Laufbahn ist {bahn} m lang. {who} läuft {r} Runden. Wie viele Meter läuft {pr}?",
+        total, ["Jede Runde ist gleich lang.", f"Rechne {bahn} · {r}."],
+        [f"{bahn} m · {r} = {num(total)} m"], f"msa:lauf:{bahn}*{r}", unit="m", expr=f"F({bahn})*F({r})")
+
+
 @generator("mult.sach", T, "Sachaufgaben", "Sachaufgaben zur Multiplikation",
            "Alltagsaufgaben mit Preisen, Flächen und Mengen")
 def sach(rng, level):
-    return rng.choice([_sach_hefte, _sach_kino, _sach_flaeche, _sach_kisten])(rng, level)
+    return rng.choice([_sach_hefte, _sach_kino, _sach_flaeche, _sach_kisten, _sach_zug, _sach_taschengeld,
+                       _sach_wasser, _sach_runden])(rng, level)

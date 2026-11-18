@@ -38,9 +38,10 @@ def fe(x: F) -> str:
            "Bruchteile erkennen und von Größen berechnen")
 def verstehen(rng, level):
     if level == 1:
-        n = rng.choice([4, 6, 8, 10, 12])
+        n = rng.choice([3, 4, 5, 6, 8, 9, 10, 12])
         k = rng.randint(1, n - 1)
-        thing = rng.choice([("Eine Pizza", "Stücke"), ("Eine Schokoladentafel", "Stücke"), ("Ein Kuchen", "Stücke")])
+        thing = rng.choice([("Eine Pizza", "Stücke"), ("Eine Schokoladentafel", "Stücke"), ("Ein Kuchen", "Stücke"),
+                            ("Eine Torte", "Stücke"), ("Ein Blech Pizza", "Stücke"), ("Ein Laib Brot", "Scheiben")])
         who, _ = person(rng)
         return number_task(
             f"{thing[0]} ist in {n} gleich große {thing[1]} geteilt. {who} isst {k} davon. "
@@ -86,8 +87,8 @@ def verstehen(rng, level):
 @generator("frac.kuerzen", T, "Kürzen", "Brüche kürzen", "Brüche vollständig kürzen")
 def kuerzen(rng, level):
     if level == 1:
-        n, d = _proper(rng, 2, 6)
-        k = rng.randint(2, 5)
+        n, d = _proper(rng, 2, 7)
+        k = rng.randint(2, 7)
     elif level == 2:
         n, d = _proper(rng, 3, 12)
         k = rng.randint(3, 12)
@@ -114,8 +115,8 @@ def kuerzen(rng, level):
 @generator("frac.erweitern", T, "Erweitern", "Brüche erweitern", "Auf einen vorgegebenen Nenner erweitern")
 def erweitern(rng, level):
     if level == 1:
-        n, d = _proper(rng, 2, 6)
-        k = rng.randint(2, 4)
+        n, d = _proper(rng, 2, 7)
+        k = rng.randint(2, 6)
     elif level == 2:
         n, d = _proper(rng, 2, 10)
         k = rng.randint(3, 10)
@@ -441,7 +442,7 @@ def gemischt(rng, level):
 
 # ------------------------------------------------------------------ Dezimalzahlen
 
-_NICE_DEN = {1: [2, 4, 5, 10], 2: [4, 8, 20, 25, 50], 3: [8, 16, 40, 125, 200]}
+_NICE_DEN = {1: [2, 4, 5, 10, 20, 25], 2: [4, 8, 20, 25, 50], 3: [8, 16, 40, 125, 200]}
 
 
 @generator("frac.dezimal", T, "Dezimalzahlen", "Brüche und Dezimalzahlen",
@@ -561,10 +562,50 @@ def _s_strecke(rng, level):
         f"fsa:st:{n}/{d}*{km}", unit="km", expr=f"F({n},{d})*{fe(km)}")
 
 
+def _s_zeit(rng, level):
+    d = rng.choice([2, 3, 4, 5, 6, 10, 12] if level < 3 else [3, 4, 5, 6, 10, 12, 15, 20])
+    n = rng.randint(1, d - 1)
+    while gcd(n, d) != 1:
+        n = rng.randint(1, d - 1)
+    res = 60 * n // d
+    return number_task(
+        f"Wie viele Minuten sind {fx(n, d)} Stunde?",
+        res, ["Eine Stunde hat 60 Minuten.", f"Berechne {fx(n, d)} von 60."],
+        [f"{fx(1, d)} Stunde = 60 : {d} = {60 // d} Minuten"]
+        + ([f"{fx(n, d)} Stunde = {60 // d} · {n} = {res} Minuten"] if n != 1 else []),
+        f"fsa:zeit:{n}/{d}", unit="min", expr=f"F({n},{d})*60")
+
+
+def _s_tank(rng, level):
+    n, d = _proper(rng, 2, 5 if level == 1 else 8)
+    liter = d * rng.randint(2, 10) * (1 if level == 1 else 5)
+    res = F(n, d) * liter
+    return number_task(
+        f"Ein Wassertank fasst {liter} Liter. Er ist zu {fx(n, d)} gefüllt. Wie viele Liter Wasser sind darin?",
+        res, [f"Berechne {fx(n, d)} von {liter} Litern.", f"{fx(1, d)} von {liter} ist {liter} : {d} = {liter // d}."],
+        [f"{fx(1, d)} von {liter} Litern = {liter} : {d} = {liter // d} Liter"]
+        + ([f"{fx(n, d)} von {liter} Litern = {liter // d} · {n} = {res} Liter"] if n != 1 else []),
+        f"fsa:tank:{n}/{d}*{liter}", unit="Liter", expr=f"F({n},{d})*{liter}")
+
+
+def _s_ganzes(rng, level):
+    n, d = _proper(rng, 3, 10)
+    while n == 1:
+        n, d = _proper(rng, 3, 10)
+    unit = rng.randint(3, 15)
+    part, whole = n * unit, d * unit
+    return number_task(
+        f"Bei einem Schulfest sind {part} Kinder aus Klasse 7. Das sind {fx(n, d)} aller Gäste. "
+        "Wie viele Gäste sind insgesamt da?",
+        whole, [f"{fx(n, d)} sind {part}. Wie viel ist dann {fx(1, d)}?", f"Teile {part} durch {n} und nimm das Ergebnis mal {d}."],
+        [f"{fx(1, d)} aller Gäste: {part} : {n} = {unit}", f"Alle Gäste ({fx(d, d)}): {unit} · {d} = {whole}"],
+        f"fsa:ganz:{n}/{d}={part}", unit="Gäste", expr=f"F({part})/F({n},{d})")
+
+
 @generator("frac.sach", T, "Sachaufgaben", "Sachaufgaben mit Brüchen", "Bruchteile im Alltag")
 def sach(rng, level):
     if level == 1:
-        return _s_klasse(rng, level)
+        return rng.choice([_s_klasse, _s_zeit, _s_tank])(rng, level)
     if level == 2:
-        return rng.choice([_s_klasse, _s_geld, _s_kuchen])(rng, level)
-    return rng.choice([_s_geld, _s_kuchen, _s_strecke])(rng, level)
+        return rng.choice([_s_klasse, _s_geld, _s_kuchen, _s_zeit, _s_tank])(rng, level)
+    return rng.choice([_s_geld, _s_kuchen, _s_strecke, _s_zeit, _s_tank, _s_ganzes])(rng, level)

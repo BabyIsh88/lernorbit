@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.6
+- **Mathe abwechslungsreicher**: doppelt so viele Vorlagen für Sachaufgaben, damit sich Texte nicht ständig
+  wiederholen. Antiproportionale Zuordnung 8 statt 3 Geschichten (Pumpen, Bagger, Busmiete, Kisten, Lesen …),
+  proportionale Zuordnung 14 statt 6 Waren, Sachaufgaben zur Division 7 statt 3 (Geschenkband, Wandern, Tische,
+  Packungspreis), zur Multiplikation 8 statt 4 (Zug, Taschengeld, Wasserverbrauch, Laufbahn), mit Brüchen 7 statt 4
+  (Minuten einer Stunde, Wassertank, vom Teil aufs Ganze). Größere Zahlenräume auf Stufe 1 bei Teilern, kgV,
+  Kürzen, Erweitern, Brüchen und Dezimalzahlen sowie beim großen Einmaleins.
+- Rechenweg sagt jetzt „1 Ei übrig“ statt „1 Eier übrig“.
+
 ## 0.1.5
 - **Chemie** ist da: 222 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen, Lehrplan 2026/27) in 18 Themen:
   Laborgeräte, Brenner und Sicherheit, chemische Reaktion und Energie, Atombau und Schalenmodell, Periodensystem,
