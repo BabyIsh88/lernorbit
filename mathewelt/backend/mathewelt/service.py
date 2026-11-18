@@ -122,7 +122,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.6"
+APP_VERSION = "0.1.7"
 
 
 class MathError(Exception):
@@ -1923,6 +1923,7 @@ class Mathewelt:
                 "completed_days": sum(1 for x in days if x["star"])}
 
     def build_weekly_report(self, week: str) -> dict:
+        from . import berichte
         mon = parse_week(week)
         fri, sun = mon + timedelta(days=4), mon + timedelta(days=6)
         stats = self.topic_stats(mon, sun)
@@ -1973,11 +1974,14 @@ class Mathewelt:
                 (mon.isoformat(), sun.isoformat()))),
             "strengths": strengths, "needs": needs, "suggestion": suggestion,
             "suggestion_names": {k: names.get(k, k) for k in suggestion}, "summary": text,
+            "faecher": berichte.week_subjects(self, mon, sun),
         }
         self.db.x("INSERT INTO weekly_reports(week,created_at,data) VALUES(?,?,?) ON CONFLICT(week) DO UPDATE SET "
                   "created_at=excluded.created_at, data=excluded.data", (week, self.clock.iso(), _j(data)))
         self._event("wochenbericht", {"week": week, "summary": " ".join(text),
-                                      "grade": (friday or {}).get("result", {}) and friday["result"].get("grade")})
+                                      "grade": (friday or {}).get("result", {}) and friday["result"].get("grade"),
+                                      "faecher": " ".join(w["text"] for w in data["faecher"]["subjects"]),
+                                      "gesamt": data["faecher"]["total"]["text"]})
         return data
 
     def weekly_reports(self) -> list[dict]:
@@ -1985,8 +1989,15 @@ class Mathewelt:
                 for r in self.db.q("SELECT week, created_at FROM weekly_reports ORDER BY week DESC")]
 
     def weekly_report(self, week: str) -> dict | None:
+        from . import berichte
         r = self.db.one("SELECT data FROM weekly_reports WHERE week=?", (week,))
-        return json.loads(r["data"]) if r else None
+        if not r:
+            return None
+        data = json.loads(r["data"])
+        if "faecher" not in data:  # Berichte vor 0.1.7: Fächerteil nachträglich berechnen
+            mon = parse_week(week)
+            data["faecher"] = berichte.week_subjects(self, mon, mon + timedelta(days=6))
+        return data
 
     # ================================================================ Home Assistant
 
@@ -2069,6 +2080,8 @@ class Mathewelt:
         self.ha.set_state("sensor.mathewelt_heute", st["heute"]["state"], st["heute"]["attributes"])
         self.ha.set_state("sensor.mathewelt_sterne", st["sterne"]["state"], st["sterne"]["attributes"])
         self.ha.set_state("sensor.mathewelt_woche", st["woche"]["state"], st["woche"]["attributes"])
+        from . import berichte
+        berichte.publish(self)
 
     # ================================================================ Lehrstoff der Woche
 

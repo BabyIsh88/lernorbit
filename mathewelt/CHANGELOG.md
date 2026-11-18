@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.7
+- **Wochenbericht für alle Fächer**: Eine Übersicht zeigt je Fach Serien, Aufgaben, Quote im ersten Versuch und
+  Sterne. Für Deutsch, Geografie, Chemie, Physik und Biologie gibt es zusätzlich die Themen, Stärken, Förderbedarf
+  und die falsch gelösten Aufgaben. Ältere Berichte bekommen die Übersicht beim Öffnen dazu.
+- **Neue Sensoren**: `sensor.lernwelt_<fach>` je Fach (Sternenstand, heutiger Stand, Pflicht, Belohnungen) und
+  `sensor.lernwelt_heute` (wie viele Fächer heute geschafft sind, was noch offen ist). Die Mathe-Sensoren bleiben
+  unverändert.
+- **Neues Ereignis** `mathewelt_alles_geschafft`, einmal am Tag, sobald alle geplanten Fächer erledigt sind. Das
+  Ereignis `mathewelt_wochenbericht` enthält jetzt eine Zeile je Fach.
+- **Vorlagen**: Benachrichtigungen (Erinnerung an offene Pflichtfächer, Fach geschafft, alles geschafft) und eine
+  Dashboard-Kachel mit allen Fächern in `examples/`.
+- 6 neue Tests (insgesamt 725).
+
 ## 0.1.6
 - **Deutsch** ist da, damit sind alle sechs Fächer fertig: 214 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen,
   Lehrplan 2026/27) in 18 Themen: Aktiv und Passiv, Konjunktiv I und II mit indirekter Rede, Pronomen, Attribute und

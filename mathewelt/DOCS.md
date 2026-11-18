@@ -52,6 +52,9 @@ Vorher „Sicherung herunterladen“, App deinstallieren, Lernwelt installieren,
 ## In Home Assistant
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Mathesterne, Attribute fortschritt, ziel, genehmigt
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
+- `sensor.lernwelt_<fach>` (mathe, deutsch, geografie, chemie, physik, biologie): Sternenstand des Fachs; Attribute heute, heute_text, aufgaben_heute, pflicht, eingeschaltet, fortschritt, ziel, offene_belohnungen
+- `sensor.lernwelt_heute`: Zahl der heute geschafften Fächer; Attribute geplant, offen, pflicht_offen, alles_geschafft, lernfrei, faecher, sterne, text
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
+- Vorlagen für Benachrichtigungen und eine Kachel mit allen Fächern: `examples/` im Repository
 
 Die Lernwelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.
