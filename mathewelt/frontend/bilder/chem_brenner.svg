@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" role="img" aria-label="Gasbrenner mit rauschender Flamme und fünf nummerierten Stellen">
+<rect width="600" height="540" fill="#fff"/>
+<rect x="210" y="496" width="180" height="24" rx="6" fill="#9aa3b5" stroke="#222" stroke-width="3"/>
+<rect x="282" y="220" width="36" height="276" fill="#c7ccd6" stroke="#222" stroke-width="3"/>
+<rect x="274" y="410" width="52" height="40" rx="4" fill="#9aa3b5" stroke="#222" stroke-width="3"/>
+<circle cx="300" cy="430" r="9" fill="#222"/>
+<path d="M318 470 L420 470" stroke="#222" stroke-width="16" stroke-linecap="round"/>
+<path d="M318 470 L420 470" stroke="#e8b04a" stroke-width="10" stroke-linecap="round"/>
+<path d="M300 218 C245 160 275 70 300 20 C325 70 355 160 300 218 Z" fill="#a9c8ff" stroke="#4a7fd6" stroke-width="2"/>
+<path d="M300 218 C276 190 288 150 300 128 C312 150 324 190 300 218 Z" fill="#3e6fe0"/>
+<g data-region="spitze"><line x1="300" y1="122" x2="458" y2="122" stroke="#1f5fa8" stroke-width="2"/><circle cx="300" cy="122" r="7" fill="#1f5fa8"/><circle cx="480" cy="122" r="22" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><text x="480" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5fa8" font-family="sans-serif">1</text></g>
+<g data-region="kern"><line x1="300" y1="185" x2="458" y2="185" stroke="#1f5fa8" stroke-width="2"/><circle cx="300" cy="185" r="7" fill="#1f5fa8"/><circle cx="480" cy="185" r="22" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><text x="480" y="192" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5fa8" font-family="sans-serif">2</text></g>
+<g data-region="rohr"><line x1="300" y1="320" x2="458" y2="320" stroke="#1f5fa8" stroke-width="2"/><circle cx="300" cy="320" r="7" fill="#1f5fa8"/><circle cx="480" cy="320" r="22" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><text x="480" y="327" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5fa8" font-family="sans-serif">3</text></g>
+<g data-region="luft"><line x1="300" y1="430" x2="458" y2="430" stroke="#1f5fa8" stroke-width="2"/><circle cx="300" cy="430" r="7" fill="#1f5fa8"/><circle cx="480" cy="430" r="22" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><text x="480" y="437" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5fa8" font-family="sans-serif">4</text></g>
+<g data-region="gas"><line x1="405" y1="470" x2="458" y2="505" stroke="#1f5fa8" stroke-width="2"/><circle cx="405" cy="470" r="7" fill="#1f5fa8"/><circle cx="480" cy="505" r="22" fill="#fff" stroke="#1f5fa8" stroke-width="3"/><text x="480" y="512" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5fa8" font-family="sans-serif">5</text></g>
+</svg>
