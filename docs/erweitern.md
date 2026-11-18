@@ -11,7 +11,7 @@ Die Fächer außer Mathe holen ihre Aufgaben aus geprüften Paketen in `mathewel
 | `mc` | `options`, `answer` (Index) |
 | `multi` | `options`, `answer` (Liste von Indizes) |
 | `tf` | `answer` (true/false) |
-| `short` | `answers` (erlaubte Schreibweisen; `"strict": true` schaltet die Tippfehler-Toleranz ab) |
+| `short` | `answers` (erlaubte Schreibweisen; `"strict": true` schaltet die Tippfehler-Toleranz ab). Beginnt eine Antwort mit einer Zahl („2,7 g/cm³“), wird genau verglichen: 2,7 = 2.7 = 2,70, die Einheit darf fehlen, aber nicht falsch sein, und es gibt nie eine Tippfehler-Toleranz |
 | `cloze` | `q` mit `___` je Lücke, `gaps` (je Lücke erlaubte Schreibweisen) |
 | `match` | `pairs` ([[links, rechts], …], rechte Seiten verschieden), optional `distractors` |
 | `order` | `items` in richtiger Reihenfolge |
@@ -31,6 +31,9 @@ Geografie: `tools/gen_karten.mjs` baut die Karten aus Natural Earth (Anleitung i
 einige npm-Pakete) und schreibt die deutschen Staatennamen nach `tools/karten_regionen.json`.
 `tools/gen_geo_bilder.py` zeichnet Klimadiagramme, Bevölkerungsdiagramme und Schemabilder, `tools/gen_geografie.py`
 erzeugt das Paket. `tests/test_geografie.py` prüft, dass jede Kartenaufgabe zu ihrer Karte passt.
+
+Physik: `tools/gen_physik_bilder.py` zeichnet Schaltzeichen, Schaltungen, Optik- und Astronomiebilder,
+`tools/gen_physik.py` erzeugt das Paket (Rechenaufgaben mit `calc(...)`).
 
 ## Thema ohne Programmierung
 Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,

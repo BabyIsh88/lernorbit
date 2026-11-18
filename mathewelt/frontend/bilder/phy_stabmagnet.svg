@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Stabmagnet mit Feldlinien und vier Punkten A bis D">
+<rect width="760" height="420" fill="#fff"/>
+<path d="M280 206 C188 68.8 572 68.8 480 206" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 214 C188 351.2 572 351.2 480 214" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 206 C156 33.599999999999994 604 33.599999999999994 480 206" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 214 C156 386.4 604 386.4 480 214" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 206 C124 -1.6000000000000227 636 -1.6000000000000227 480 206" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 214 C124 421.6 636 421.6 480 214" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 206 C92 -36.80000000000001 668 -36.80000000000001 480 206" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<path d="M280 214 C92 456.8 668 456.8 480 214" fill="none" stroke="#8a93a8" stroke-width="2"/>
+<line x1="80" y1="210" x2="280" y2="210" stroke="#8a93a8" stroke-width="2"/><line x1="480" y1="210" x2="680" y2="210" stroke="#8a93a8" stroke-width="2"/>
+<rect x="280" y="188" width="100" height="44" fill="#d94040"/><rect x="380" y="188" width="100" height="44" fill="#3aa35a"/><text x="330" y="219" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="sans-serif">N</text><text x="430" y="219" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="sans-serif">S</text>
+<g data-region="nah" stroke="#1f5fa8"><circle cx="255" cy="186" r="16" fill="#fff" stroke-width="3"/><text x="255" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#1f5fa8" stroke="none" font-family="sans-serif">A</text></g>
+<g data-region="weit" stroke="#1f5fa8"><circle cx="380" cy="30" r="16" fill="#fff" stroke-width="3"/><text x="380" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#1f5fa8" stroke="none" font-family="sans-serif">B</text></g>
+<g data-region="mitte" stroke="#1f5fa8"><circle cx="380" cy="150" r="16" fill="#fff" stroke-width="3"/><text x="380" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#1f5fa8" stroke="none" font-family="sans-serif">C</text></g>
+<g data-region="rand" stroke="#1f5fa8"><circle cx="710" cy="50" r="16" fill="#fff" stroke-width="3"/><text x="710" y="56" text-anchor="middle" font-size="17" font-weight="700" fill="#1f5fa8" stroke="none" font-family="sans-serif">D</text></g>
+</svg>

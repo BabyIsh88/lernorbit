@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Temperaturverlauf beim Erwärmen mit fünf Abschnitten">
+<rect width="760" height="420" fill="#fff"/>
+<line x1="80" y1="40" x2="80" y2="360" stroke="#333" stroke-width="2"/>
+<line x1="80" y1="360" x2="730" y2="360" stroke="#333" stroke-width="2"/>
+<text x="720" y="390" text-anchor="end" font-size="15" font-family="sans-serif">zugeführte Wärme →</text>
+<text x="70" y="26" font-size="15" font-family="sans-serif">Temperatur in °C</text>
+<line x1="80" x2="720" y1="340.0" y2="340.0" stroke="#eee"/><text x="72" y="345.0" text-anchor="end" font-size="13" font-family="sans-serif">-20</text>
+<line x1="80" x2="720" y1="300.0" y2="300.0" stroke="#eee"/><text x="72" y="305.0" text-anchor="end" font-size="13" font-family="sans-serif">0</text>
+<line x1="80" x2="720" y1="260.0" y2="260.0" stroke="#eee"/><text x="72" y="265.0" text-anchor="end" font-size="13" font-family="sans-serif">20</text>
+<line x1="80" x2="720" y1="220.0" y2="220.0" stroke="#eee"/><text x="72" y="225.0" text-anchor="end" font-size="13" font-family="sans-serif">40</text>
+<line x1="80" x2="720" y1="180.0" y2="180.0" stroke="#eee"/><text x="72" y="185.0" text-anchor="end" font-size="13" font-family="sans-serif">60</text>
+<line x1="80" x2="720" y1="140.0" y2="140.0" stroke="#eee"/><text x="72" y="145.0" text-anchor="end" font-size="13" font-family="sans-serif">80</text>
+<line x1="80" x2="720" y1="100.0" y2="100.0" stroke="#eee"/><text x="72" y="105.0" text-anchor="end" font-size="13" font-family="sans-serif">100</text>
+<line x1="80" x2="720" y1="60.0" y2="60.0" stroke="#eee"/><text x="72" y="65.0" text-anchor="end" font-size="13" font-family="sans-serif">120</text>
+<g data-region="eis" stroke="#c0392b"><line x1="80" y1="340.0" x2="170" y2="300.0" stroke-width="5"/><line x1="80" y1="340.0" x2="170" y2="300.0" stroke="transparent" stroke-width="34" pointer-events="stroke"/><circle cx="125.0" cy="294.0" r="14" fill="#fff" stroke-width="2"/><text x="125.0" y="300.0" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" stroke="none" font-family="sans-serif">1</text></g>
+<g data-region="schmelzen" stroke="#c0392b"><line x1="170" y1="300.0" x2="300" y2="300.0" stroke-width="5"/><line x1="170" y1="300.0" x2="300" y2="300.0" stroke="transparent" stroke-width="34" pointer-events="stroke"/><circle cx="235.0" cy="274.0" r="14" fill="#fff" stroke-width="2"/><text x="235.0" y="280.0" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" stroke="none" font-family="sans-serif">2</text></g>
+<g data-region="wasser" stroke="#c0392b"><line x1="300" y1="300.0" x2="470" y2="100.0" stroke-width="5"/><line x1="300" y1="300.0" x2="470" y2="100.0" stroke="transparent" stroke-width="34" pointer-events="stroke"/><circle cx="385.0" cy="174.0" r="14" fill="#fff" stroke-width="2"/><text x="385.0" y="180.0" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" stroke="none" font-family="sans-serif">3</text></g>
+<g data-region="sieden" stroke="#c0392b"><line x1="470" y1="100.0" x2="650" y2="100.0" stroke-width="5"/><line x1="470" y1="100.0" x2="650" y2="100.0" stroke="transparent" stroke-width="34" pointer-events="stroke"/><circle cx="560.0" cy="74.0" r="14" fill="#fff" stroke-width="2"/><text x="560.0" y="80.0" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" stroke="none" font-family="sans-serif">4</text></g>
+<g data-region="dampf" stroke="#c0392b"><line x1="650" y1="100.0" x2="710" y2="60.0" stroke-width="5"/><line x1="650" y1="100.0" x2="710" y2="60.0" stroke="transparent" stroke-width="34" pointer-events="stroke"/><circle cx="680.0" cy="54.0" r="14" fill="#fff" stroke-width="2"/><text x="680.0" y="60.0" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" stroke="none" font-family="sans-serif">5</text></g>
+</svg>

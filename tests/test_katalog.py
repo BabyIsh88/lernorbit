@@ -230,10 +230,10 @@ def test_nachbearbeitung_zaehlt_nicht(mw):
 
 
 def test_elternpruefung_haelt_den_stern_zurueck(mw):
-    bio_ready(mw, topics=("insekten", "zellen", "ernaehrung"), count=30)
+    bio_ready(mw, topics=("insekten", "ernaehrung"), count=28)      # 28 = alle Aufgaben beider Themen
     s = katalog.start(mw, "biologie", "Mia")
     free = [t for t in s["tasks"] if t["format"] == "free"]
-    assert free, "Bei 30 Aufgaben aus drei Themen ist mindestens eine freie Antwort dabei"
+    assert free, "Beide Themen haben eine freie Antwort"
     for t in s["tasks"]:
         katalog.answer(mw, t["id"], correct_answer(mw, t))
     assert katalog.session_view(mw, s["id"])["status"] == "review"
@@ -269,7 +269,7 @@ def test_gesperrte_aufgaben_und_themen(mw):
 def test_wiederholung_falscher_aufgaben(mw, clock):
     bio_ready(mw, topics=("zellen", "insekten", "wirbellose", "weichtiere"), count=5)
     s = katalog.start(mw, "biologie", "Mia")
-    wrong = s["tasks"][0]
+    wrong = next(t for t in s["tasks"] if t["format"] != "free")     # freie Antworten bewerten die Eltern
     katalog.answer(mw, wrong["id"], wrong_answer(mw, wrong))
     katalog.answer(mw, wrong["id"], wrong_answer(mw, wrong))
     bank_wrong = katalog._task_row(mw, wrong["id"])["bank_id"]

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" role="img" aria-label="Zwei Lampen, ein Gegenstand und ein Schirm mit Schatten">
+<rect width="660" height="420" fill="#eef3f8"/>
+<defs><marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect x="540" y="40" width="22" height="340" fill="#fffbe6" stroke="#999"/>
+<g data-region="halbschatten" fill="#b9b9b9"><rect x="540" y="63.8" width="22" height="105.0"/><rect x="540" y="251.2" width="22" height="105.0"/></g>
+<rect data-region="kernschatten" x="540" y="168.8" width="22" height="82.5" fill="#444"/>
+<line x1="90" y1="150" x2="540" y2="168.8" stroke="#f0b400" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>
+<line x1="90" y1="150" x2="540" y2="356.2" stroke="#f0b400" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>
+<circle cx="90" cy="150" r="18" fill="#ffd84d" stroke="#c99a00" stroke-width="2" pointer-events="none"/>
+<line x1="90" y1="270" x2="540" y2="63.8" stroke="#f0b400" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>
+<line x1="90" y1="270" x2="540" y2="251.2" stroke="#f0b400" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>
+<circle cx="90" cy="270" r="18" fill="#ffd84d" stroke="#c99a00" stroke-width="2" pointer-events="none"/>
+<rect x="322" y="160" width="16" height="100" fill="#5a4632" pointer-events="none"/>
+<rect data-region="hell" x="540" y="40" width="22" height="23.8" fill="transparent"/>
+<rect data-region="hell" x="540" y="356.2" width="22" height="23.8" fill="transparent"/>
+<rect data-region="kernschatten" x="562" y="168.8" width="60" height="82.5" fill="transparent"/>
+<g data-region="halbschatten" fill="transparent"><rect x="562" y="63.8" width="60" height="105.0"/><rect x="562" y="251.2" width="60" height="105.0"/></g>
+</svg>

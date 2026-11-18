@@ -1,0 +1,2304 @@
+{
+ "subject": "physik",
+ "version": 1,
+ "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
+ "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27",
+ "topics": [
+  {
+   "id": "kennenlernen",
+   "name": "Physik und Astronomie kennenlernen",
+   "grade": "7/8"
+  },
+  {
+   "id": "masse_dichte",
+   "name": "Masse, Volumen und Dichte",
+   "grade": "7/8"
+  },
+  {
+   "id": "bewegung",
+   "name": "Weg, Zeit und Geschwindigkeit",
+   "grade": "7/8"
+  },
+  {
+   "id": "kraft",
+   "name": "Kraft, Gewichtskraft und Reibung",
+   "grade": "7/8"
+  },
+  {
+   "id": "druck",
+   "name": "Druck und Auftrieb",
+   "grade": "7/8"
+  },
+  {
+   "id": "licht",
+   "name": "Licht: Schatten, Reflexion und Brechung",
+   "grade": "7/8"
+  },
+  {
+   "id": "linsen",
+   "name": "Linsen, Auge und Kamera",
+   "grade": "7/8"
+  },
+  {
+   "id": "erde_mond",
+   "name": "Erde, Mond und Raumfahrt",
+   "grade": "7/8"
+  },
+  {
+   "id": "energie",
+   "name": "Energie, Arbeit und Wirkungsgrad",
+   "grade": "7/8"
+  },
+  {
+   "id": "sonnensystem",
+   "name": "Sonnensystem und Weltbilder",
+   "grade": "7/8"
+  },
+  {
+   "id": "stromkreis",
+   "name": "Ladung und Stromkreis",
+   "grade": "7/8"
+  },
+  {
+   "id": "strom_spannung",
+   "name": "Stromstärke, Spannung und Widerstand",
+   "grade": "7/8"
+  },
+  {
+   "id": "waerme",
+   "name": "Wärmelehre",
+   "grade": "7/8"
+  },
+  {
+   "id": "magnetismus",
+   "name": "Magnetismus und Elektromotor",
+   "grade": "7/8"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "phy-kennenlernen-01",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Womit beschäftigt sich die Astronomie?",
+   "options": [
+    "mit den Himmelskörpern und dem Weltall",
+    "mit Horoskopen",
+    "mit Gesteinen",
+    "mit Pflanzen"
+   ],
+   "answer": 0,
+   "explain": "Die Astronomie ist die Wissenschaft von Sternen, Planeten, Monden und dem Weltall."
+  },
+  {
+   "id": "phy-kennenlernen-02",
+   "topic": "kennenlernen",
+   "format": "tf",
+   "q": "Astronomie und Astrologie sind dasselbe.",
+   "answer": false,
+   "explain": "Falsch. Astronomie ist eine Naturwissenschaft. Astrologie (Horoskope) behauptet einen Einfluss der Sterne auf das Leben, das ist wissenschaftlich nicht belegt."
+  },
+  {
+   "id": "phy-kennenlernen-03",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Wie findet man nachts die Nordrichtung?",
+   "options": [
+    "mit dem Polarstern",
+    "mit dem Mond",
+    "mit der Venus",
+    "mit dem Orion"
+   ],
+   "answer": 0,
+   "explain": "Der Polarstern steht fast genau über dem Nordpol. Man findet ihn, indem man die Hinterkante des Großen Wagens etwa fünfmal verlängert."
+  },
+  {
+   "id": "phy-kennenlernen-04",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Wofür brauchten Menschen früher die Astronomie besonders?",
+   "options": [
+    "Kalender und Navigation",
+    "Kochen",
+    "Hausbau",
+    "Medizin"
+   ],
+   "answer": 0,
+   "explain": "Sonne, Mond und Sterne zeigten die Jahreszeiten an und halfen Seefahrern, ihren Weg zu finden."
+  },
+  {
+   "id": "phy-kennenlernen-05",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Woher stammen viele Namen heutiger Sternbilder, zum Beispiel Orion, Perseus oder Andromeda?",
+   "options": [
+    "aus der griechischen Mythologie",
+    "aus der Bibel",
+    "aus Märchen der Brüder Grimm",
+    "aus dem Englischen"
+   ],
+   "answer": 0,
+   "explain": "Die alten Griechen sahen in Sterngruppen Helden und Tiere aus ihren Sagen."
+  },
+  {
+   "id": "phy-kennenlernen-06",
+   "topic": "kennenlernen",
+   "format": "match",
+   "q": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "Kohäsion",
+     "Teilchen desselben Stoffes halten zusammen"
+    ],
+    [
+     "Adhäsion",
+     "Teilchen verschiedener Stoffe haften aneinander"
+    ],
+    [
+     "Kapillarität",
+     "Wasser steigt in engen Röhrchen nach oben"
+    ]
+   ],
+   "explain": "Wassertropfen halten durch Kohäsion zusammen, Wasser haftet durch Adhäsion am Glas, in dünnen Röhrchen steigt es (Kapillarität)."
+  },
+  {
+   "id": "phy-kennenlernen-07",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Warum ist die Beobachtung in der Astronomie so wichtig?",
+   "options": [
+    "Man kann mit Sternen keine Experimente machen, nur beobachten.",
+    "weil Sterne laut sind",
+    "weil man zu Sternen hinfahren kann",
+    "weil es Pflicht ist"
+   ],
+   "answer": 0,
+   "explain": "Sterne sind unerreichbar weit weg. Alles, was wir über sie wissen, stammt aus Licht und anderer Strahlung, die bei uns ankommt."
+  },
+  {
+   "id": "phy-kennenlernen-08",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Was zeigt ein Schattenstab im Laufe eines Tages?",
+   "options": [
+    "dass sich die Erde dreht: Der Schatten wandert und ändert seine Länge",
+    "dass die Sonne stillsteht",
+    "dass es regnet",
+    "die Mondphase"
+   ],
+   "answer": 0,
+   "explain": "Weil sich die Erde dreht, scheint die Sonne über den Himmel zu wandern. Mittags ist der Schatten am kürzesten."
+  },
+  {
+   "id": "phy-kennenlernen-09",
+   "topic": "kennenlernen",
+   "format": "tf",
+   "q": "In der Physik schreibt man über ein Experiment ein Protokoll mit Aufbau, Durchführung, Beobachtung und Auswertung.",
+   "answer": true,
+   "explain": "Richtig. So kann jeder das Experiment nachvollziehen und wiederholen."
+  },
+  {
+   "id": "phy-kennenlernen-10",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Welche Beobachtung zeigt, dass sich Körper beim Erwärmen ausdehnen?",
+   "options": [
+    "Eisenbahnschienen haben Lücken (Dehnungsfugen).",
+    "Wasser ist nass.",
+    "Ein Ball fällt nach unten.",
+    "Glas ist durchsichtig."
+   ],
+   "answer": 0,
+   "explain": "Im Sommer dehnen sich die Schienen aus. Ohne Lücken würden sie sich verbiegen."
+  },
+  {
+   "id": "phy-masse_dichte-01",
+   "topic": "masse_dichte",
+   "format": "match",
+   "q": "Ordne jeder Größe ihre Einheit zu.",
+   "pairs": [
+    [
+     "Masse",
+     "Kilogramm (kg)"
+    ],
+    [
+     "Volumen",
+     "Kubikmeter (m³)"
+    ],
+    [
+     "Dichte",
+     "Gramm pro Kubikzentimeter (g/cm³)"
+    ],
+    [
+     "Zeit",
+     "Sekunde (s)"
+    ]
+   ],
+   "explain": "Jede physikalische Größe hat ein Formelzeichen und eine Einheit, zum Beispiel m für Masse in kg."
+  },
+  {
+   "id": "phy-masse_dichte-02",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Womit misst man die Masse?",
+   "options": [
+    "mit einer Waage",
+    "mit einem Messzylinder",
+    "mit einem Thermometer",
+    "mit einem Lineal"
+   ],
+   "answer": 0,
+   "explain": "Die Masse misst man mit einer Waage. Das Volumen von Flüssigkeiten misst man mit dem Messzylinder."
+  },
+  {
+   "id": "phy-masse_dichte-03",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Wie bestimmt man das Volumen eines unregelmäßigen Steins?",
+   "options": [
+    "Man taucht ihn in einen Messzylinder mit Wasser und liest ab, um wie viel der Wasserstand steigt.",
+    "Man wiegt ihn.",
+    "Man misst seine Temperatur.",
+    "Das geht gar nicht."
+   ],
+   "answer": 0,
+   "explain": "Der Stein verdrängt so viel Wasser, wie er selbst Volumen hat (Verdrängungsmethode)."
+  },
+  {
+   "id": "phy-masse_dichte-04",
+   "topic": "masse_dichte",
+   "format": "cloze",
+   "q": "Die Dichte berechnet man so: Dichte = ___ geteilt durch ___.",
+   "gaps": [
+    [
+     "Masse"
+    ],
+    [
+     "Volumen"
+    ]
+   ],
+   "explain": "ρ = m : V. Ein Körper mit großer Masse auf kleinem Raum hat eine große Dichte."
+  },
+  {
+   "id": "phy-masse_dichte-05",
+   "topic": "masse_dichte",
+   "format": "short",
+   "q": "Ein Würfel aus Aluminium hat eine Masse von 54 g und ein Volumen von 20 cm³. Berechne seine Dichte in g/cm³.",
+   "answers": [
+    "2,7 g/cm³"
+   ],
+   "strict": true,
+   "hint": "Teile die Masse durch das Volumen.",
+   "explain": "ρ = m : V = 54 g : 20 cm³ = 2,7 g/cm³. Das ist die Dichte von Aluminium."
+  },
+  {
+   "id": "phy-masse_dichte-06",
+   "topic": "masse_dichte",
+   "format": "short",
+   "q": "Ein Stein hat eine Masse von 75 g und ein Volumen von 30 cm³. Wie groß ist seine Dichte in g/cm³?",
+   "answers": [
+    "2,5 g/cm³"
+   ],
+   "strict": true,
+   "explain": "ρ = 75 g : 30 cm³ = 2,5 g/cm³."
+  },
+  {
+   "id": "phy-masse_dichte-07",
+   "topic": "masse_dichte",
+   "format": "short",
+   "q": "Wie viel Gramm wiegen 3 cm³ Eisen? Eisen hat die Dichte 7,9 g/cm³.",
+   "answers": [
+    "23,7 g"
+   ],
+   "strict": true,
+   "hint": "Masse = Dichte mal Volumen.",
+   "explain": "m = ρ · V = 7,9 g/cm³ · 3 cm³ = 23,7 g."
+  },
+  {
+   "id": "phy-masse_dichte-08",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Welche Dichte hat Wasser ungefähr?",
+   "options": [
+    "1 g/cm³",
+    "0,1 g/cm³",
+    "10 g/cm³",
+    "100 g/cm³"
+   ],
+   "answer": 0,
+   "explain": "1 cm³ Wasser hat eine Masse von etwa 1 g. 1 Liter Wasser wiegt also etwa 1 kg."
+  },
+  {
+   "id": "phy-masse_dichte-09",
+   "topic": "masse_dichte",
+   "format": "tf",
+   "q": "Ein Kilogramm Federn ist schwerer als ein Kilogramm Eisen.",
+   "answer": false,
+   "explain": "Falsch. Beide haben dieselbe Masse (1 kg). Federn brauchen aber viel mehr Platz, weil ihre Dichte viel kleiner ist."
+  },
+  {
+   "id": "phy-masse_dichte-10",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Warum schwimmt Holz auf Wasser?",
+   "options": [
+    "weil seine Dichte kleiner ist als die von Wasser",
+    "weil es braun ist",
+    "weil es leicht brennt",
+    "weil es Wurzeln hat"
+   ],
+   "answer": 0,
+   "explain": "Körper mit kleinerer Dichte als Wasser schwimmen, Körper mit größerer Dichte gehen unter."
+  },
+  {
+   "id": "phy-masse_dichte-11",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Wie viele Milliliter sind ein Liter?",
+   "options": [
+    "10 ml",
+    "100 ml",
+    "1000 ml",
+    "10 000 ml"
+   ],
+   "answer": 2,
+   "explain": "1 l = 1000 ml. Außerdem gilt 1 ml = 1 cm³ und 1 l = 1 dm³."
+  },
+  {
+   "id": "phy-bewegung-01",
+   "topic": "bewegung",
+   "format": "cloze",
+   "q": "Die Durchschnittsgeschwindigkeit ist der zurückgelegte ___ geteilt durch die benötigte ___.",
+   "gaps": [
+    [
+     "Weg",
+     "Strecke"
+    ],
+    [
+     "Zeit"
+    ]
+   ],
+   "explain": "v = s : t. Wer in kurzer Zeit einen langen Weg schafft, ist schnell."
+  },
+  {
+   "id": "phy-bewegung-02",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Ein Radfahrer fährt 30 km in 2 Stunden. Wie groß ist seine Durchschnittsgeschwindigkeit in km/h?",
+   "answers": [
+    "15 km/h"
+   ],
+   "strict": true,
+   "hint": "Teile den Weg durch die Zeit.",
+   "explain": "v = s : t = 30 km : 2 h = 15 km/h."
+  },
+  {
+   "id": "phy-bewegung-03",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Ein Läufer schafft 100 m in 20 s. Berechne seine Geschwindigkeit in m/s.",
+   "answers": [
+    "5 m/s"
+   ],
+   "strict": true,
+   "explain": "v = 100 m : 20 s = 5 m/s."
+  },
+  {
+   "id": "phy-bewegung-04",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Ein Zug fährt mit 120 km/h. Wie weit kommt er in 3 Stunden (in km)?",
+   "answers": [
+    "360 km"
+   ],
+   "strict": true,
+   "hint": "Weg = Geschwindigkeit mal Zeit.",
+   "explain": "s = v · t = 120 km/h · 3 h = 360 km."
+  },
+  {
+   "id": "phy-bewegung-05",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Wie lange braucht ein Auto mit 80 km/h für 240 km (in Stunden)?",
+   "answers": [
+    "3 h"
+   ],
+   "strict": true,
+   "hint": "Zeit = Weg geteilt durch Geschwindigkeit.",
+   "explain": "t = s : v = 240 km : 80 km/h = 3 h."
+  },
+  {
+   "id": "phy-bewegung-06",
+   "topic": "bewegung",
+   "format": "mc",
+   "q": "Wie viele km/h sind 10 m/s?",
+   "options": [
+    "10 km/h",
+    "36 km/h",
+    "100 km/h",
+    "3,6 km/h"
+   ],
+   "answer": 1,
+   "explain": "1 m/s = 3,6 km/h, weil eine Stunde 3600 s hat und ein Kilometer 1000 m. 10 m/s = 36 km/h."
+  },
+  {
+   "id": "phy-bewegung-07",
+   "topic": "bewegung",
+   "format": "match",
+   "q": "Ordne Größe, Formelzeichen und Einheit zu.",
+   "pairs": [
+    [
+     "Weg",
+     "s in Meter (m)"
+    ],
+    [
+     "Zeit",
+     "t in Sekunde (s)"
+    ],
+    [
+     "Geschwindigkeit",
+     "v in Meter pro Sekunde (m/s)"
+    ]
+   ],
+   "explain": "s kommt von lateinisch spatium (Raum), t von tempus (Zeit), v von velocitas (Schnelligkeit)."
+  },
+  {
+   "id": "phy-bewegung-08",
+   "topic": "bewegung",
+   "format": "mc",
+   "q": "Was bedeutet „Durchschnittsgeschwindigkeit“?",
+   "options": [
+    "die Geschwindigkeit, wenn man gleichmäßig gefahren wäre",
+    "die höchste Geschwindigkeit",
+    "die Geschwindigkeit beim Start",
+    "die erlaubte Geschwindigkeit"
+   ],
+   "answer": 0,
+   "explain": "Unterwegs fährt man mal schneller, mal langsamer. Der Durchschnitt tut so, als wäre man immer gleich schnell gewesen."
+  },
+  {
+   "id": "phy-bewegung-09",
+   "topic": "bewegung",
+   "format": "tf",
+   "q": "Wer doppelt so schnell fährt, braucht für denselben Weg nur halb so lange.",
+   "answer": true,
+   "explain": "Richtig. Bei gleichem Weg halbiert sich die Zeit, wenn sich die Geschwindigkeit verdoppelt."
+  },
+  {
+   "id": "phy-bewegung-10",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Schall legt in Luft etwa 340 m pro Sekunde zurück. Wie weit ist ein Gewitter entfernt, wenn der Donner 3 s nach dem Blitz kommt (in m)?",
+   "answers": [
+    "1020 m"
+   ],
+   "strict": true,
+   "explain": "s = 340 m/s · 3 s = 1020 m, also etwa 1 km. Faustregel: Sekunden durch 3 ergibt Kilometer."
+  },
+  {
+   "id": "phy-kraft-01",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "Woran erkennt man, dass eine Kraft wirkt?",
+   "options": [
+    "Ein Körper wird verformt oder ändert seine Bewegung.",
+    "Ein Körper wird wärmer.",
+    "Ein Körper wird farbig.",
+    "Gar nicht."
+   ],
+   "answer": 0,
+   "explain": "Kräfte können verformen, beschleunigen, bremsen oder die Richtung ändern."
+  },
+  {
+   "id": "phy-kraft-02",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "In welcher Einheit misst man Kräfte?",
+   "options": [
+    "Newton (N)",
+    "Kilogramm (kg)",
+    "Watt (W)",
+    "Joule (J)"
+   ],
+   "answer": 0,
+   "explain": "Die Einheit der Kraft ist das Newton, benannt nach Isaac Newton. Gemessen wird mit dem Federkraftmesser."
+  },
+  {
+   "id": "phy-kraft-03",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "Welche Gewichtskraft wirkt auf der Erde ungefähr auf einen Körper mit 1 kg Masse?",
+   "options": [
+    "1 N",
+    "10 N",
+    "100 N",
+    "0,1 N"
+   ],
+   "answer": 1,
+   "explain": "Auf der Erde wirken auf 1 kg etwa 10 N (genauer 9,81 N)."
+  },
+  {
+   "id": "phy-kraft-04",
+   "topic": "kraft",
+   "format": "short",
+   "q": "Welche Gewichtskraft wirkt auf der Erde auf einen Rucksack mit 5 kg (rechne mit 10 N pro kg)?",
+   "answers": [
+    "50 N"
+   ],
+   "strict": true,
+   "explain": "F = m · g = 5 kg · 10 N/kg = 50 N."
+  },
+  {
+   "id": "phy-kraft-05",
+   "topic": "kraft",
+   "format": "tf",
+   "q": "Auf dem Mond hat ein Astronaut eine kleinere Masse als auf der Erde.",
+   "answer": false,
+   "explain": "Falsch. Die Masse bleibt gleich. Kleiner ist die Gewichtskraft: Auf dem Mond nur etwa ein Sechstel."
+  },
+  {
+   "id": "phy-kraft-06",
+   "topic": "kraft",
+   "format": "match",
+   "q": "Ordne jeder Reibungsart ein Beispiel zu.",
+   "pairs": [
+    [
+     "Haftreibung",
+     "Ein schwerer Schrank lässt sich kaum anschieben."
+    ],
+    [
+     "Gleitreibung",
+     "Ein Schlitten rutscht über den Schnee."
+    ],
+    [
+     "Rollreibung",
+     "Ein Fahrrad rollt über die Straße."
+    ]
+   ],
+   "explain": "Haftreibung ist am größten, Rollreibung am kleinsten. Darum gibt es Räder."
+  },
+  {
+   "id": "phy-kraft-07",
+   "topic": "kraft",
+   "format": "multi",
+   "q": "Wo ist Reibung erwünscht?",
+   "options": [
+    "Bremsen am Fahrrad",
+    "Schuhsohlen auf glattem Boden",
+    "Streusand auf Eis",
+    "Achse eines Rades",
+    "Schlittschuhkufen auf Eis"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Bei Bremsen, Sohlen und Streusand brauchen wir Reibung. An Achsen und Kufen soll sie möglichst klein sein."
+  },
+  {
+   "id": "phy-kraft-08",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "Eine Feder wird mit 2 N um 4 cm gedehnt. Wie weit dehnt sie sich bei 4 N?",
+   "options": [
+    "2 cm",
+    "4 cm",
+    "8 cm",
+    "16 cm"
+   ],
+   "answer": 2,
+   "explain": "Bei einer Feder sind Kraft und Verlängerung proportional: doppelte Kraft, doppelte Verlängerung (hookesches Gesetz)."
+  },
+  {
+   "id": "phy-kraft-09",
+   "topic": "kraft",
+   "format": "tf",
+   "q": "Masse und Gewichtskraft sind dasselbe.",
+   "answer": false,
+   "explain": "Falsch. Die Masse (kg) gibt an, wie schwer und träge ein Körper ist, überall gleich. Die Gewichtskraft (N) hängt vom Ort ab."
+  },
+  {
+   "id": "phy-kraft-10",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "Wie stellt man eine Kraft in einer Zeichnung dar?",
+   "options": [
+    "als Pfeil",
+    "als Kreis",
+    "als Wellenlinie",
+    "als Punkt"
+   ],
+   "answer": 0,
+   "explain": "Der Pfeil zeigt Angriffspunkt, Richtung und mit seiner Länge den Betrag der Kraft."
+  },
+  {
+   "id": "phy-druck-01",
+   "topic": "druck",
+   "format": "cloze",
+   "q": "Druck ist ___ geteilt durch ___.",
+   "gaps": [
+    [
+     "Kraft"
+    ],
+    [
+     "Fläche"
+    ]
+   ],
+   "explain": "p = F : A. Dieselbe Kraft auf einer kleinen Fläche ergibt einen großen Druck."
+  },
+  {
+   "id": "phy-druck-02",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Warum sinkt man mit Schneeschuhen weniger tief ein?",
+   "options": [
+    "Die Kraft verteilt sich auf eine größere Fläche, der Druck wird kleiner.",
+    "Schneeschuhe sind leichter.",
+    "Der Schnee wird härter.",
+    "Man wird kleiner."
+   ],
+   "answer": 0,
+   "explain": "Größere Auflagefläche, kleinerer Auflagedruck."
+  },
+  {
+   "id": "phy-druck-03",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Warum ist ein Messer scharf, wenn die Schneide dünn ist?",
+   "options": [
+    "Die Kraft wirkt auf eine winzige Fläche, dadurch ist der Druck sehr groß.",
+    "weil Metall kalt ist",
+    "weil es spitz aussieht",
+    "weil das Messer schwer ist"
+   ],
+   "answer": 0,
+   "explain": "Kleine Fläche, großer Druck: So schneidet das Messer."
+  },
+  {
+   "id": "phy-druck-04",
+   "topic": "druck",
+   "format": "short",
+   "q": "Eine Kiste drückt mit 600 N auf eine Fläche von 2 m². Berechne den Auflagedruck in N/m².",
+   "answers": [
+    "300 N/m²"
+   ],
+   "strict": true,
+   "explain": "p = F : A = 600 N : 2 m² = 300 N/m². 1 N/m² heißt auch 1 Pascal (Pa)."
+  },
+  {
+   "id": "phy-druck-05",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Wie ändert sich der Druck im Wasser, wenn man tiefer taucht?",
+   "options": [
+    "Er wird größer.",
+    "Er wird kleiner.",
+    "Er bleibt gleich.",
+    "Er wird null."
+   ],
+   "answer": 0,
+   "explain": "Je tiefer, desto mehr Wasser liegt darüber und drückt mit seiner Gewichtskraft. Pro 10 m Wassertiefe kommt etwa 1 bar dazu."
+  },
+  {
+   "id": "phy-druck-06",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Was ist die Ursache des Luftdrucks?",
+   "options": [
+    "die Gewichtskraft der Luft über uns",
+    "der Wind",
+    "die Sonne",
+    "der Mond"
+   ],
+   "answer": 0,
+   "explain": "Über uns liegt eine kilometerdicke Luftschicht. Ihre Gewichtskraft erzeugt den Luftdruck."
+  },
+  {
+   "id": "phy-druck-07",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Wann schwimmt ein Körper?",
+   "options": [
+    "wenn die Auftriebskraft größer ist als die Gewichtskraft",
+    "wenn er schwerer als Wasser ist",
+    "wenn er nass ist",
+    "immer"
+   ],
+   "answer": 0,
+   "explain": "Ist der Auftrieb größer, steigt der Körper und schwimmt. Sind beide gleich, schwebt er. Ist die Gewichtskraft größer, sinkt er."
+  },
+  {
+   "id": "phy-druck-08",
+   "topic": "druck",
+   "format": "match",
+   "q": "Ordne zu.",
+   "pairs": [
+    [
+     "Auftrieb größer als Gewichtskraft",
+     "Steigen"
+    ],
+    [
+     "Auftrieb gleich Gewichtskraft",
+     "Schweben"
+    ],
+    [
+     "Auftrieb kleiner als Gewichtskraft",
+     "Sinken"
+    ]
+   ],
+   "explain": "Ein U-Boot nutzt das: Es füllt Tanks mit Wasser oder Luft und steigt, schwebt oder sinkt."
+  },
+  {
+   "id": "phy-druck-09",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Wie groß ist die Auftriebskraft nach dem archimedischen Prinzip?",
+   "options": [
+    "so groß wie die Gewichtskraft der verdrängten Flüssigkeit",
+    "immer 10 N",
+    "so groß wie das Volumen",
+    "null"
+   ],
+   "answer": 0,
+   "explain": "Ein Körper verliert scheinbar so viel Gewicht, wie die von ihm verdrängte Flüssigkeit wiegt."
+  },
+  {
+   "id": "phy-druck-10",
+   "topic": "druck",
+   "format": "tf",
+   "q": "Ein Schiff aus Stahl kann schwimmen, weil es durch seine Form viel Wasser verdrängt.",
+   "answer": true,
+   "explain": "Richtig. Der hohle Rumpf verdrängt so viel Wasser, dass der Auftrieb die Gewichtskraft trägt."
+  },
+  {
+   "id": "phy-druck-11",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Warum lassen sich Gase leicht zusammendrücken, Flüssigkeiten aber kaum?",
+   "options": [
+    "In Gasen sind die Teilchen weit voneinander entfernt.",
+    "Gase sind wärmer.",
+    "Flüssigkeiten sind nass.",
+    "Gase sind leichter."
+   ],
+   "answer": 0,
+   "explain": "Im Teilchenmodell haben Gasteilchen viel Platz zwischen sich. In Flüssigkeiten liegen die Teilchen dicht beieinander."
+  },
+  {
+   "id": "phy-licht-01",
+   "topic": "licht",
+   "format": "multi",
+   "q": "Welche dieser Körper sind Lichtquellen (selbstleuchtend)?",
+   "options": [
+    "Sonne",
+    "Kerzenflamme",
+    "Glühlampe (eingeschaltet)",
+    "Mond",
+    "Spiegel"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Der Mond und ein Spiegel leuchten nicht selbst. Sie werden beleuchtet und werfen Licht zurück."
+  },
+  {
+   "id": "phy-licht-02",
+   "topic": "licht",
+   "format": "tf",
+   "q": "Licht breitet sich von einer Lichtquelle geradlinig und nach allen Seiten aus.",
+   "answer": true,
+   "explain": "Richtig. Deshalb zeichnen wir Licht als gerade Lichtstrahlen. Das ist ein Modell, eine Vereinfachung."
+  },
+  {
+   "id": "phy-licht-03",
+   "topic": "licht",
+   "format": "image",
+   "q": "Zwei Lampen beleuchten einen Gegenstand. Tippe auf den Kernschatten.",
+   "image": "phy_schatten",
+   "regions": {
+    "kernschatten": "Kernschatten (dunkelste Stelle)",
+    "halbschatten": "Halbschatten",
+    "hell": "beleuchtete Stelle"
+   },
+   "answer": "kernschatten",
+   "explain": "In den Kernschatten fällt Licht von keiner der beiden Lampen. Er ist am dunkelsten."
+  },
+  {
+   "id": "phy-licht-04",
+   "topic": "licht",
+   "format": "image",
+   "q": "Tippe auf eine Stelle im Halbschatten.",
+   "image": "phy_schatten",
+   "regions": {
+    "kernschatten": "Kernschatten (dunkelste Stelle)",
+    "halbschatten": "Halbschatten",
+    "hell": "beleuchtete Stelle"
+   },
+   "answer": "halbschatten",
+   "explain": "In den Halbschatten fällt Licht von nur einer der beiden Lampen."
+  },
+  {
+   "id": "phy-licht-05",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Der Lichtstrahl trifft mit 35° zum Lot auf den Spiegel. Wie groß ist der Reflexionswinkel?",
+   "options": [
+    "35°",
+    "55°",
+    "70°",
+    "90°"
+   ],
+   "answer": 0,
+   "image": "phy_reflexion",
+   "explain": "Reflexionsgesetz: Einfallswinkel gleich Reflexionswinkel. Beide misst man zum Lot."
+  },
+  {
+   "id": "phy-licht-06",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Was passiert, wenn Licht schräg von Luft in Wasser übergeht?",
+   "options": [
+    "Es wird an der Grenzfläche gebrochen und ändert seine Richtung.",
+    "Es bleibt stehen.",
+    "Es wird zu Wärme.",
+    "Es wird immer vollständig reflektiert."
+   ],
+   "answer": 0,
+   "explain": "Das nennt man Brechung. Darum sieht ein Stab im Wasser geknickt aus."
+  },
+  {
+   "id": "phy-licht-07",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Was ist Totalreflexion?",
+   "options": [
+    "Licht wird beim Übergang in einen „dünneren“ Stoff ab einem bestimmten Winkel vollständig reflektiert.",
+    "Licht wird verschluckt.",
+    "Licht wird bunt.",
+    "Licht wird schneller."
+   ],
+   "answer": 0,
+   "explain": "Totalreflexion gibt es beim Übergang von Glas oder Wasser in Luft bei flachem Einfall. Lichtleiter (Glasfaserkabel) nutzen sie."
+  },
+  {
+   "id": "phy-licht-08",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Warum entsteht ein Regenbogen?",
+   "options": [
+    "Sonnenlicht wird in Regentropfen gebrochen und in Farben zerlegt.",
+    "Wolken sind bunt.",
+    "Der Himmel spiegelt Blumen.",
+    "Die Sonne ist bunt."
+   ],
+   "answer": 0,
+   "explain": "Weißes Licht besteht aus vielen Farben. Sie werden unterschiedlich stark gebrochen (Dispersion)."
+  },
+  {
+   "id": "phy-licht-09",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Welche Stadt in Thüringen ist durch Carl Zeiss, Ernst Abbe und Otto Schott für Optik und Glas bekannt?",
+   "options": [
+    "Jena",
+    "Erfurt",
+    "Eisenach",
+    "Suhl"
+   ],
+   "answer": 0,
+   "explain": "In Jena entstanden im 19. Jahrhundert Weltfirmen für Mikroskope, Linsen und Spezialglas. Bis heute ist Jena ein Optik-Standort."
+  },
+  {
+   "id": "phy-licht-10",
+   "topic": "licht",
+   "format": "tf",
+   "q": "Der Mond ist eine Lichtquelle.",
+   "answer": false,
+   "explain": "Falsch. Der Mond wird von der Sonne beleuchtet und wirft ihr Licht zurück."
+  },
+  {
+   "id": "phy-licht-11",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Wie schnell ist Licht ungefähr?",
+   "options": [
+    "300 000 km pro Sekunde",
+    "300 km pro Stunde",
+    "340 m pro Sekunde",
+    "1000 km pro Sekunde"
+   ],
+   "answer": 0,
+   "explain": "Licht ist das Schnellste, was es gibt. Vom Mond zur Erde braucht es nur gut eine Sekunde."
+  },
+  {
+   "id": "phy-linsen-01",
+   "topic": "linsen",
+   "format": "image",
+   "q": "Tippe auf die Sammellinse.",
+   "image": "phy_linsen",
+   "regions": {
+    "sammellinse": "Bild A: Sammellinse",
+    "zerstreuungslinse": "Bild B: Zerstreuungslinse"
+   },
+   "answer": "sammellinse",
+   "explain": "Eine Sammellinse ist in der Mitte dicker als am Rand (konvex). Sie bündelt parallele Strahlen in einem Punkt."
+  },
+  {
+   "id": "phy-linsen-02",
+   "topic": "linsen",
+   "format": "image",
+   "q": "Tippe auf die Zerstreuungslinse.",
+   "image": "phy_linsen",
+   "regions": {
+    "sammellinse": "Bild A: Sammellinse",
+    "zerstreuungslinse": "Bild B: Zerstreuungslinse"
+   },
+   "answer": "zerstreuungslinse",
+   "explain": "Eine Zerstreuungslinse ist in der Mitte dünner (konkav). Die Strahlen laufen hinter ihr auseinander."
+  },
+  {
+   "id": "phy-linsen-03",
+   "topic": "linsen",
+   "format": "image",
+   "q": "Parallele Lichtstrahlen fallen auf eine Sammellinse. Tippe auf den Brennpunkt.",
+   "image": "phy_brennpunkt",
+   "regions": {
+    "p4": "Punkt 1",
+    "p1": "Punkt 2 (Mitte der Linse)",
+    "p2": "Punkt 3 (Brennpunkt)",
+    "p3": "Punkt 4"
+   },
+   "answer": "p2",
+   "explain": "Im Brennpunkt treffen sich alle Strahlen, die parallel zur optischen Achse einfallen."
+  },
+  {
+   "id": "phy-linsen-04",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Was ist die Brennweite einer Linse?",
+   "options": [
+    "der Abstand von der Linsenmitte zum Brennpunkt",
+    "die Dicke der Linse",
+    "die Farbe der Linse",
+    "der Durchmesser der Linse"
+   ],
+   "answer": 0,
+   "explain": "Je stärker eine Sammellinse gewölbt ist, desto kleiner ist ihre Brennweite."
+  },
+  {
+   "id": "phy-linsen-05",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Wie lassen sich Sammellinse und Zerstreuungslinse ertasten?",
+   "options": [
+    "Sammellinse in der Mitte dicker, Zerstreuungslinse in der Mitte dünner",
+    "Sammellinse ist eckig",
+    "Zerstreuungslinse ist schwerer",
+    "gar nicht"
+   ],
+   "answer": 0,
+   "explain": "Sammellinsen sind konvex, Zerstreuungslinsen konkav."
+  },
+  {
+   "id": "phy-linsen-06",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Welches Bild entsteht im Auge auf der Netzhaut?",
+   "options": [
+    "verkleinert und auf dem Kopf stehend",
+    "vergrößert und aufrecht",
+    "gleich groß und aufrecht",
+    "gar keins"
+   ],
+   "answer": 0,
+   "explain": "Die Augenlinse erzeugt ein umgekehrtes, verkleinertes Bild. Das Gehirn dreht es für uns richtig herum."
+  },
+  {
+   "id": "phy-linsen-07",
+   "topic": "linsen",
+   "format": "match",
+   "q": "Vergleiche Auge und Kamera. Ordne zu.",
+   "pairs": [
+    [
+     "Augenlinse",
+     "Objektiv"
+    ],
+    [
+     "Netzhaut",
+     "Bildsensor"
+    ],
+    [
+     "Pupille (Iris)",
+     "Blende"
+    ]
+   ],
+   "explain": "Auge und Kamera arbeiten ähnlich: Eine Sammellinse erzeugt ein Bild auf einer lichtempfindlichen Fläche."
+  },
+  {
+   "id": "phy-linsen-08",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Wie stellt das Auge auf nahe Gegenstände scharf?",
+   "options": [
+    "Die Augenlinse wird stärker gewölbt.",
+    "Das Auge wird größer.",
+    "Die Pupille wird farbig.",
+    "Man schließt ein Auge."
+   ],
+   "answer": 0,
+   "explain": "Ein Muskel verändert die Wölbung der Linse. Beim Fotoapparat verschiebt man dagegen das Objektiv."
+  },
+  {
+   "id": "phy-linsen-09",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Womit korrigiert man Kurzsichtigkeit?",
+   "options": [
+    "mit einer Zerstreuungslinse",
+    "mit einer Sammellinse",
+    "mit einem Spiegel",
+    "mit einem Prisma"
+   ],
+   "answer": 0,
+   "explain": "Bei Kurzsichtigkeit entsteht das Bild vor der Netzhaut. Eine Zerstreuungslinse verschiebt es nach hinten."
+  },
+  {
+   "id": "phy-linsen-10",
+   "topic": "linsen",
+   "format": "tf",
+   "q": "Eine Lupe ist eine Sammellinse.",
+   "answer": true,
+   "explain": "Richtig. Hält man einen Gegenstand innerhalb der Brennweite, sieht man ihn vergrößert."
+  },
+  {
+   "id": "phy-erde_mond-01",
+   "topic": "erde_mond",
+   "format": "mc",
+   "q": "Warum gibt es Tag und Nacht?",
+   "options": [
+    "weil sich die Erde um sich selbst dreht",
+    "weil sich die Sonne um die Erde dreht",
+    "weil der Mond die Sonne verdeckt",
+    "weil die Sonne nachts ausgeht"
+   ],
+   "answer": 0,
+   "explain": "Die Erde dreht sich in etwa 24 Stunden einmal um ihre Achse (Rotation). Die Seite zur Sonne hat Tag."
+  },
+  {
+   "id": "phy-erde_mond-02",
+   "topic": "erde_mond",
+   "format": "mc",
+   "q": "Warum gibt es Jahreszeiten?",
+   "options": [
+    "weil die Erdachse schräg steht",
+    "weil die Erde im Sommer näher an der Sonne ist",
+    "weil der Mond warm ist",
+    "weil sich die Sonne dreht"
+   ],
+   "answer": 0,
+   "explain": "Die Erdachse ist um etwa 23,5° geneigt. Im Sommer ist unsere Halbkugel der Sonne zugeneigt: Die Sonne steht höher und scheint länger."
+  },
+  {
+   "id": "phy-erde_mond-03",
+   "topic": "erde_mond",
+   "format": "tf",
+   "q": "Im Juli ist die Erde der Sonne am nächsten.",
+   "answer": false,
+   "explain": "Falsch. Am nächsten ist sie Anfang Januar. Die Jahreszeiten entstehen durch die schräge Erdachse, nicht durch den Abstand."
+  },
+  {
+   "id": "phy-erde_mond-04",
+   "topic": "erde_mond",
+   "format": "image",
+   "q": "Tippe auf den zunehmenden Halbmond.",
+   "image": "phy_mondphasen",
+   "regions": {
+    "voll": "A: Vollmond",
+    "abnehmend": "B: abnehmender Halbmond",
+    "neu": "C: Neumond",
+    "zunehmend": "D: zunehmender Halbmond"
+   },
+   "answer": "zunehmend",
+   "explain": "Bei uns ist der zunehmende Mond rechts hell. Merkhilfe: Der abnehmende Mond ist links hell und sieht aus wie die Rundung eines kleinen „a“."
+  },
+  {
+   "id": "phy-erde_mond-05",
+   "topic": "erde_mond",
+   "format": "image",
+   "q": "Tippe auf den Neumond.",
+   "image": "phy_mondphasen",
+   "regions": {
+    "voll": "A: Vollmond",
+    "abnehmend": "B: abnehmender Halbmond",
+    "neu": "C: Neumond",
+    "zunehmend": "D: zunehmender Halbmond"
+   },
+   "answer": "neu",
+   "explain": "Bei Neumond steht der Mond zwischen Erde und Sonne. Wir sehen seine unbeleuchtete Seite."
+  },
+  {
+   "id": "phy-erde_mond-06",
+   "topic": "erde_mond",
+   "format": "image",
+   "q": "Das Sonnenlicht kommt von links. Tippe auf die Position des Mondes bei Vollmond.",
+   "image": "phy_mondbahn",
+   "regions": {
+    "pos1": "Position 1 (Neumond)",
+    "pos2": "Position 2 (abnehmender Halbmond)",
+    "pos3": "Position 3 (Vollmond)",
+    "pos4": "Position 4 (zunehmender Halbmond)"
+   },
+   "answer": "pos3",
+   "explain": "Bei Vollmond steht der Mond auf der sonnenabgewandten Seite der Erde. Wir sehen seine ganze beleuchtete Hälfte."
+  },
+  {
+   "id": "phy-erde_mond-07",
+   "topic": "erde_mond",
+   "format": "image",
+   "q": "Das Sonnenlicht kommt von links. Tippe auf die Position des Mondes bei Neumond.",
+   "image": "phy_mondbahn",
+   "regions": {
+    "pos1": "Position 1 (Neumond)",
+    "pos2": "Position 2 (abnehmender Halbmond)",
+    "pos3": "Position 3 (Vollmond)",
+    "pos4": "Position 4 (zunehmender Halbmond)"
+   },
+   "answer": "pos1",
+   "explain": "Bei Neumond steht der Mond zwischen Sonne und Erde. Uns zugewandt ist seine dunkle Seite."
+  },
+  {
+   "id": "phy-erde_mond-08",
+   "topic": "erde_mond",
+   "format": "image",
+   "q": "Tippe auf das Bild, das eine Sonnenfinsternis zeigt.",
+   "image": "phy_finsternis",
+   "regions": {
+    "sonnenfinsternis": "Bild A: Sonnenfinsternis",
+    "mondfinsternis": "Bild B: Mondfinsternis"
+   },
+   "answer": "sonnenfinsternis",
+   "explain": "Bei einer Sonnenfinsternis steht der Mond zwischen Sonne und Erde. Sein Schatten fällt auf die Erde."
+  },
+  {
+   "id": "phy-erde_mond-09",
+   "topic": "erde_mond",
+   "format": "image",
+   "q": "Tippe auf das Bild, das eine Mondfinsternis zeigt.",
+   "image": "phy_finsternis",
+   "regions": {
+    "sonnenfinsternis": "Bild A: Sonnenfinsternis",
+    "mondfinsternis": "Bild B: Mondfinsternis"
+   },
+   "answer": "mondfinsternis",
+   "explain": "Bei einer Mondfinsternis steht die Erde zwischen Sonne und Mond. Der Mond wandert durch den Erdschatten und leuchtet oft rötlich."
+  },
+  {
+   "id": "phy-erde_mond-10",
+   "topic": "erde_mond",
+   "format": "mc",
+   "q": "Wie lange dauert es ungefähr von Vollmond zu Vollmond?",
+   "options": [
+    "etwa 1 Woche",
+    "etwa 29,5 Tage",
+    "etwa 1 Jahr",
+    "etwa 24 Stunden"
+   ],
+   "answer": 1,
+   "explain": "Der Mondphasenzyklus dauert etwa 29,5 Tage. Davon kommt unser Wort „Monat“."
+  },
+  {
+   "id": "phy-erde_mond-11",
+   "topic": "erde_mond",
+   "format": "multi",
+   "q": "Wie unterscheiden sich die Bedingungen auf dem Mond von denen auf der Erde?",
+   "options": [
+    "keine Atmosphäre zum Atmen",
+    "nur etwa ein Sechstel der Gewichtskraft",
+    "sehr große Temperaturunterschiede",
+    "viel flüssiges Wasser an der Oberfläche"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Ohne Lufthülle gibt es keinen Schutz vor Strahlung und Meteoriten, tagsüber über 100 °C, nachts unter −150 °C."
+  },
+  {
+   "id": "phy-erde_mond-12",
+   "topic": "erde_mond",
+   "format": "mc",
+   "q": "Wer betrat 1969 als erster Mensch den Mond?",
+   "options": [
+    "Neil Armstrong",
+    "Juri Gagarin",
+    "Sigmund Jähn",
+    "Alexander Gerst"
+   ],
+   "answer": 0,
+   "explain": "Neil Armstrong landete mit Apollo 11. Juri Gagarin war 1961 der erste Mensch im All, Sigmund Jähn 1978 der erste Deutsche."
+  },
+  {
+   "id": "phy-erde_mond-13",
+   "topic": "erde_mond",
+   "format": "mc",
+   "q": "Woher stammen die Krater auf dem Mond hauptsächlich?",
+   "options": [
+    "von Einschlägen von Gesteinsbrocken",
+    "von Vulkanen auf der Erde",
+    "von Raketen",
+    "von Erdbeben"
+   ],
+   "answer": 0,
+   "explain": "Ohne Atmosphäre verglühen Meteoriten nicht. Sie schlagen auf und hinterlassen Krater, die nicht verwittern."
+  },
+  {
+   "id": "phy-erde_mond-14",
+   "topic": "erde_mond",
+   "format": "tf",
+   "q": "Wir sehen vom Mond immer dieselbe Seite.",
+   "answer": true,
+   "explain": "Richtig. Der Mond dreht sich in genau der Zeit einmal um sich selbst, in der er die Erde umkreist."
+  },
+  {
+   "id": "phy-energie-01",
+   "topic": "energie",
+   "format": "match",
+   "q": "Ordne jedem Beispiel die Energieform zu.",
+   "pairs": [
+    [
+     "gespannter Bogen",
+     "Spannenergie"
+    ],
+    [
+     "fahrendes Fahrrad",
+     "Bewegungsenergie"
+    ],
+    [
+     "Wasser im Stausee",
+     "Lageenergie"
+    ],
+    [
+     "Batterie",
+     "chemische Energie"
+    ]
+   ],
+   "explain": "Energie steckt in Bewegung, Lage, Spannung, chemischen Stoffen, Wärme, Licht und Elektrizität."
+  },
+  {
+   "id": "phy-energie-02",
+   "topic": "energie",
+   "format": "mc",
+   "q": "In welcher Einheit misst man Energie?",
+   "options": [
+    "Joule (J)",
+    "Newton (N)",
+    "Volt (V)",
+    "Meter (m)"
+   ],
+   "answer": 0,
+   "explain": "Energie und Arbeit misst man in Joule. Beim Strom rechnet man oft in Kilowattstunden (kWh)."
+  },
+  {
+   "id": "phy-energie-03",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was sagt der Energieerhaltungssatz?",
+   "options": [
+    "Energie geht nie verloren, sie wird nur umgewandelt.",
+    "Energie verschwindet mit der Zeit.",
+    "Energie entsteht aus nichts.",
+    "Nur Strom ist Energie."
+   ],
+   "answer": 0,
+   "explain": "Die Gesamtenergie bleibt gleich. „Verbrauchte“ Energie ist in eine weniger nutzbare Form übergegangen, meist Wärme."
+  },
+  {
+   "id": "phy-energie-04",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Welche Energieumwandlung findet in einer Glühlampe statt?",
+   "options": [
+    "elektrische Energie → Licht und Wärme",
+    "Licht → elektrische Energie",
+    "Wärme → Bewegungsenergie",
+    "chemische Energie → Lageenergie"
+   ],
+   "answer": 0,
+   "explain": "Eine Glühlampe macht aus elektrischer Energie nur wenig Licht und viel Wärme. LEDs sind viel effizienter."
+  },
+  {
+   "id": "phy-energie-05",
+   "topic": "energie",
+   "format": "short",
+   "q": "Ein Motor bekommt 200 J elektrische Energie und gibt 150 J Bewegungsenergie ab. Wie groß ist sein Wirkungsgrad in Prozent?",
+   "answers": [
+    "75 %"
+   ],
+   "strict": true,
+   "hint": "Teile die nutzbare durch die zugeführte Energie.",
+   "explain": "η = nutzbare Energie : zugeführte Energie = 150 J : 200 J = 0,75 = 75 %."
+  },
+  {
+   "id": "phy-energie-06",
+   "topic": "energie",
+   "format": "tf",
+   "q": "Ein Wirkungsgrad von 120 % ist möglich.",
+   "answer": false,
+   "explain": "Falsch. Keine Maschine gibt mehr Energie ab, als sie bekommt. Der Wirkungsgrad ist immer kleiner als 100 %."
+  },
+  {
+   "id": "phy-energie-07",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was bedeutet Energieentwertung?",
+   "options": [
+    "Energie wird in eine weniger nutzbare Form umgewandelt, meist Wärme an die Umgebung.",
+    "Energie wird teurer.",
+    "Energie verschwindet.",
+    "Energie wird gespeichert."
+   ],
+   "answer": 0,
+   "explain": "Die Wärme, die bei Reibung entsteht, verteilt sich in der Umgebung und lässt sich kaum noch nutzen."
+  },
+  {
+   "id": "phy-energie-08",
+   "topic": "energie",
+   "format": "short",
+   "q": "Ein Kran hebt eine Last mit der Gewichtskraft 500 N um 4 m an. Welche Hubarbeit verrichtet er (in J)?",
+   "answers": [
+    "2000 J"
+   ],
+   "strict": true,
+   "hint": "Arbeit = Kraft mal Weg.",
+   "explain": "W = F · s = 500 N · 4 m = 2000 J (= 2000 Nm)."
+  },
+  {
+   "id": "phy-energie-09",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was gibt die Leistung an?",
+   "options": [
+    "wie viel Arbeit in einer bestimmten Zeit verrichtet wird",
+    "wie schwer etwas ist",
+    "wie schnell etwas fährt",
+    "wie warm etwas ist"
+   ],
+   "answer": 0,
+   "explain": "Leistung = Arbeit : Zeit. Die Einheit ist Watt (W): 1 W = 1 J pro Sekunde."
+  },
+  {
+   "id": "phy-energie-10",
+   "topic": "energie",
+   "format": "multi",
+   "q": "Welche Energiequellen sind erneuerbar?",
+   "options": [
+    "Sonne",
+    "Wind",
+    "Wasserkraft",
+    "Erdöl",
+    "Kohle"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Sonne, Wind und Wasser stehen immer wieder zur Verfügung. Erdöl und Kohle gehen zur Neige und setzen CO₂ frei."
+  },
+  {
+   "id": "phy-energie-11",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Welches Pumpspeicherwerk in Thüringen speichert Energie, indem es Wasser nach oben pumpt?",
+   "options": [
+    "Goldisthal",
+    "Wartburg",
+    "Kyffhäuser",
+    "Inselsberg"
+   ],
+   "answer": 0,
+   "explain": "Das Pumpspeicherwerk Goldisthal im Thüringer Schiefergebirge gehört zu den größten in Europa. Bei Strombedarf fließt das Wasser zurück und treibt Turbinen an."
+  },
+  {
+   "id": "phy-sonnensystem-01",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Was besagt das geozentrische Weltbild (Ptolemäus)?",
+   "options": [
+    "Die Erde steht im Mittelpunkt, alles kreist um sie.",
+    "Die Sonne steht im Mittelpunkt.",
+    "Die Erde ist eine Scheibe auf Elefanten.",
+    "Es gibt keine Planeten."
+   ],
+   "answer": 0,
+   "explain": "Über 1000 Jahre glaubten die Menschen, die Erde sei der Mittelpunkt der Welt."
+  },
+  {
+   "id": "phy-sonnensystem-02",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Wer begründete das heliozentrische Weltbild mit der Sonne im Mittelpunkt?",
+   "options": [
+    "Nikolaus Kopernikus",
+    "Ptolemäus",
+    "Albert Einstein",
+    "Isaac Newton"
+   ],
+   "answer": 0,
+   "explain": "Kopernikus veröffentlichte es 1543. Galilei und Kepler lieferten später wichtige Belege."
+  },
+  {
+   "id": "phy-sonnensystem-03",
+   "topic": "sonnensystem",
+   "format": "order",
+   "q": "Ordne die Planeten nach ihrem Abstand von der Sonne, den nächsten zuerst.",
+   "items": [
+    "Merkur",
+    "Venus",
+    "Erde",
+    "Mars",
+    "Jupiter",
+    "Saturn",
+    "Uranus",
+    "Neptun"
+   ],
+   "explain": "Merkspruch: „Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel.“"
+  },
+  {
+   "id": "phy-sonnensystem-04",
+   "topic": "sonnensystem",
+   "format": "image",
+   "q": "Tippe auf den größten Planeten des Sonnensystems.",
+   "image": "phy_sonnensystem",
+   "regions": {
+    "merkur": "Merkur",
+    "venus": "Venus",
+    "erde": "Erde",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptun": "Neptun"
+   },
+   "answer": "jupiter",
+   "explain": "Jupiter ist der größte Planet. In ihn würden über 1000 Erden passen."
+  },
+  {
+   "id": "phy-sonnensystem-05",
+   "topic": "sonnensystem",
+   "format": "image",
+   "q": "Tippe auf den Planeten mit dem auffälligsten Ringsystem.",
+   "image": "phy_sonnensystem",
+   "regions": {
+    "merkur": "Merkur",
+    "venus": "Venus",
+    "erde": "Erde",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptun": "Neptun"
+   },
+   "answer": "saturn",
+   "explain": "Saturns Ringe bestehen aus Eis- und Gesteinsbrocken. Auch Jupiter, Uranus und Neptun haben Ringe, aber sehr schwache."
+  },
+  {
+   "id": "phy-sonnensystem-06",
+   "topic": "sonnensystem",
+   "format": "image",
+   "q": "Tippe auf den Planeten, der der Sonne am nächsten ist.",
+   "image": "phy_sonnensystem",
+   "regions": {
+    "merkur": "Merkur",
+    "venus": "Venus",
+    "erde": "Erde",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptun": "Neptun"
+   },
+   "answer": "merkur",
+   "explain": "Merkur ist der sonnennächste und kleinste Planet."
+  },
+  {
+   "id": "phy-sonnensystem-07",
+   "topic": "sonnensystem",
+   "format": "image",
+   "q": "Tippe auf den roten Planeten, unseren äußeren Nachbarn.",
+   "image": "phy_sonnensystem",
+   "regions": {
+    "merkur": "Merkur",
+    "venus": "Venus",
+    "erde": "Erde",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptun": "Neptun"
+   },
+   "answer": "mars",
+   "explain": "Mars ist rot, weil sein Boden viel Eisenoxid (Rost) enthält."
+  },
+  {
+   "id": "phy-sonnensystem-08",
+   "topic": "sonnensystem",
+   "format": "match",
+   "q": "Ordne jedem Begriff die richtige Beschreibung zu.",
+   "pairs": [
+    [
+     "Planet",
+     "großer Himmelskörper, der die Sonne umkreist und seine Bahn freigeräumt hat"
+    ],
+    [
+     "Zwergplanet",
+     "kreist um die Sonne, hat seine Bahn aber nicht freigeräumt, z. B. Pluto"
+    ],
+    [
+     "Mond",
+     "Himmelskörper, der einen Planeten umkreist"
+    ],
+    [
+     "Komet",
+     "Brocken aus Eis und Staub, der in Sonnennähe einen Schweif bildet"
+    ]
+   ],
+   "explain": "Seit 2006 zählt Pluto als Zwergplanet. Unser Sonnensystem hat acht Planeten."
+  },
+  {
+   "id": "phy-sonnensystem-09",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Welche Planeten sind Gesteinsplaneten (erdähnlich)?",
+   "options": [
+    "Merkur, Venus, Erde, Mars",
+    "Jupiter, Saturn, Uranus, Neptun",
+    "nur die Erde",
+    "alle acht"
+   ],
+   "answer": 0,
+   "explain": "Die vier inneren Planeten haben eine feste Oberfläche. Die vier äußeren sind Gasplaneten (Riesenplaneten)."
+  },
+  {
+   "id": "phy-sonnensystem-10",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Was ist eine Sternschnuppe?",
+   "options": [
+    "ein kleiner Brocken, der in der Atmosphäre verglüht",
+    "ein Stern, der herunterfällt",
+    "ein Flugzeug",
+    "ein Satellit"
+   ],
+   "answer": 0,
+   "explain": "Ein Meteoroid tritt in die Atmosphäre ein und verglüht. Erreicht ein Rest den Boden, heißt er Meteorit."
+  },
+  {
+   "id": "phy-sonnensystem-11",
+   "topic": "sonnensystem",
+   "format": "tf",
+   "q": "Die Sonne ist ein Stern.",
+   "answer": true,
+   "explain": "Richtig. Die Sonne ist ein ganz normaler Stern, nur viel näher als alle anderen."
+  },
+  {
+   "id": "phy-sonnensystem-12",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Wie lange braucht das Sonnenlicht ungefähr bis zur Erde?",
+   "options": [
+    "8 Minuten",
+    "8 Sekunden",
+    "8 Stunden",
+    "8 Tage"
+   ],
+   "answer": 0,
+   "explain": "Die Sonne ist etwa 150 Millionen km entfernt. Licht braucht dafür gut 8 Minuten."
+  },
+  {
+   "id": "phy-stromkreis-01",
+   "topic": "stromkreis",
+   "format": "image",
+   "q": "Tippe auf das Schaltzeichen für eine Lampe.",
+   "image": "phy_schaltzeichen",
+   "regions": {
+    "lampe": "Lampe",
+    "batterie": "Batterie (Spannungsquelle)",
+    "schalter": "Schalter",
+    "widerstand": "Widerstand",
+    "amperemeter": "Strommesser (Amperemeter)",
+    "voltmeter": "Spannungsmesser (Voltmeter)",
+    "motor": "Elektromotor",
+    "diode": "Diode"
+   },
+   "answer": "lampe",
+   "explain": "Eine Lampe zeichnet man als Kreis mit einem Kreuz."
+  },
+  {
+   "id": "phy-stromkreis-02",
+   "topic": "stromkreis",
+   "format": "image",
+   "q": "Tippe auf das Schaltzeichen für eine Batterie (Spannungsquelle).",
+   "image": "phy_schaltzeichen",
+   "regions": {
+    "lampe": "Lampe",
+    "batterie": "Batterie (Spannungsquelle)",
+    "schalter": "Schalter",
+    "widerstand": "Widerstand",
+    "amperemeter": "Strommesser (Amperemeter)",
+    "voltmeter": "Spannungsmesser (Voltmeter)",
+    "motor": "Elektromotor",
+    "diode": "Diode"
+   },
+   "answer": "batterie",
+   "explain": "Die Batterie hat einen langen dünnen Strich (Pluspol) und einen kurzen dicken Strich (Minuspol)."
+  },
+  {
+   "id": "phy-stromkreis-03",
+   "topic": "stromkreis",
+   "format": "image",
+   "q": "Tippe auf das Schaltzeichen für einen geöffneten Schalter.",
+   "image": "phy_schaltzeichen",
+   "regions": {
+    "lampe": "Lampe",
+    "batterie": "Batterie (Spannungsquelle)",
+    "schalter": "Schalter",
+    "widerstand": "Widerstand",
+    "amperemeter": "Strommesser (Amperemeter)",
+    "voltmeter": "Spannungsmesser (Voltmeter)",
+    "motor": "Elektromotor",
+    "diode": "Diode"
+   },
+   "answer": "schalter",
+   "explain": "Beim geöffneten Schalter ist die Verbindung unterbrochen, es fließt kein Strom."
+  },
+  {
+   "id": "phy-stromkreis-04",
+   "topic": "stromkreis",
+   "format": "image",
+   "q": "Tippe auf das Schaltzeichen eines Messgeräts für die Stromstärke.",
+   "image": "phy_schaltzeichen",
+   "regions": {
+    "lampe": "Lampe",
+    "batterie": "Batterie (Spannungsquelle)",
+    "schalter": "Schalter",
+    "widerstand": "Widerstand",
+    "amperemeter": "Strommesser (Amperemeter)",
+    "voltmeter": "Spannungsmesser (Voltmeter)",
+    "motor": "Elektromotor",
+    "diode": "Diode"
+   },
+   "answer": "amperemeter",
+   "explain": "Die Stromstärke misst man mit dem Strommesser (Amperemeter), Zeichen: Kreis mit A."
+  },
+  {
+   "id": "phy-stromkreis-05",
+   "topic": "stromkreis",
+   "format": "mc",
+   "q": "Wodurch wird ein Körper negativ geladen?",
+   "options": [
+    "durch einen Überschuss an Elektronen",
+    "durch einen Mangel an Elektronen",
+    "durch Wärme",
+    "durch Licht"
+   ],
+   "answer": 0,
+   "explain": "Elektronen sind negativ. Wer Elektronen dazubekommt, ist negativ geladen, wer welche abgibt, positiv."
+  },
+  {
+   "id": "phy-stromkreis-06",
+   "topic": "stromkreis",
+   "format": "tf",
+   "q": "Gleichnamige Ladungen (+ und +) ziehen sich an.",
+   "answer": false,
+   "explain": "Falsch. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an."
+  },
+  {
+   "id": "phy-stromkreis-07",
+   "topic": "stromkreis",
+   "format": "mc",
+   "q": "Was ist elektrischer Strom in einem Metalldraht?",
+   "options": [
+    "die gerichtete Bewegung von Elektronen",
+    "fließendes Wasser",
+    "Licht im Draht",
+    "Wärme im Draht"
+   ],
+   "answer": 0,
+   "explain": "In Metallen gibt es frei bewegliche Elektronen. Liegt eine Spannung an, wandern sie gemeinsam in eine Richtung."
+  },
+  {
+   "id": "phy-stromkreis-08",
+   "topic": "stromkreis",
+   "format": "multi",
+   "q": "Welche Stoffe leiten den elektrischen Strom gut?",
+   "options": [
+    "Kupfer",
+    "Eisen",
+    "Graphit (Bleistiftmine)",
+    "Kunststoff",
+    "Glas",
+    "trockenes Holz"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Metalle und Graphit sind Leiter. Kunststoff, Glas und trockenes Holz sind Isolatoren."
+  },
+  {
+   "id": "phy-stromkreis-09",
+   "topic": "stromkreis",
+   "format": "mc",
+   "q": "Warum leuchtet eine Lampe nur, wenn der Stromkreis geschlossen ist?",
+   "options": [
+    "Strom kann nur in einem geschlossenen Kreis fließen.",
+    "weil die Lampe sonst kalt ist",
+    "weil der Schalter Licht macht",
+    "Das stimmt nicht."
+   ],
+   "answer": 0,
+   "explain": "Die Elektronen brauchen einen geschlossenen Weg von einem Pol der Quelle zum anderen."
+  },
+  {
+   "id": "phy-stromkreis-10",
+   "topic": "stromkreis",
+   "format": "multi",
+   "q": "Welche Wirkungen hat der elektrische Strom?",
+   "options": [
+    "Wärmewirkung",
+    "Lichtwirkung",
+    "magnetische Wirkung",
+    "chemische Wirkung",
+    "Schwerkraftwirkung"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Wasserkocher (Wärme), Lampe (Licht), Elektromagnet (Magnetismus) und Akku laden (chemisch)."
+  },
+  {
+   "id": "phy-stromkreis-11",
+   "topic": "stromkreis",
+   "format": "multi",
+   "q": "Was ist im Umgang mit Strom gefährlich?",
+   "options": [
+    "mit nassen Händen an Steckdosen fassen",
+    "auf Strommasten klettern",
+    "Drachen unter Hochspannungsleitungen steigen lassen",
+    "eine 1,5-V-Batterie anfassen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Die Netzspannung von 230 V ist lebensgefährlich, Hochspannung erst recht. Eine 1,5-V-Batterie ist ungefährlich."
+  },
+  {
+   "id": "phy-strom_spannung-01",
+   "topic": "strom_spannung",
+   "format": "match",
+   "q": "Ordne jeder Größe ihre Einheit zu.",
+   "pairs": [
+    [
+     "Stromstärke I",
+     "Ampere (A)"
+    ],
+    [
+     "Spannung U",
+     "Volt (V)"
+    ],
+    [
+     "Widerstand R",
+     "Ohm (Ω)"
+    ]
+   ],
+   "explain": "Die Einheiten sind nach den Forschern Ampère, Volta und Ohm benannt."
+  },
+  {
+   "id": "phy-strom_spannung-02",
+   "topic": "strom_spannung",
+   "format": "image",
+   "q": "Tippe auf die Parallelschaltung.",
+   "image": "phy_schaltungen",
+   "regions": {
+    "reihe": "Bild A: Reihenschaltung",
+    "parallel": "Bild B: Parallelschaltung"
+   },
+   "answer": "parallel",
+   "explain": "In der Parallelschaltung hat jede Lampe ihren eigenen Zweig. Geht eine kaputt, leuchtet die andere weiter."
+  },
+  {
+   "id": "phy-strom_spannung-03",
+   "topic": "strom_spannung",
+   "format": "mc",
+   "q": "In einer Reihenschaltung geht eine Lampe kaputt. Was passiert mit der anderen?",
+   "options": [
+    "Sie geht auch aus.",
+    "Sie leuchtet heller.",
+    "Nichts.",
+    "Sie explodiert."
+   ],
+   "answer": 0,
+   "image": "phy_schaltungen",
+   "explain": "In der Reihenschaltung gibt es nur einen Weg für den Strom. Ist er unterbrochen, fließt nirgends Strom."
+  },
+  {
+   "id": "phy-strom_spannung-04",
+   "topic": "strom_spannung",
+   "format": "mc",
+   "q": "Wie werden die Lampen und Geräte im Haushalt geschaltet?",
+   "options": [
+    "parallel",
+    "in Reihe",
+    "gar nicht",
+    "abwechselnd"
+   ],
+   "answer": 0,
+   "explain": "Jedes Gerät bekommt die volle Spannung von 230 V und lässt sich unabhängig ein- und ausschalten."
+  },
+  {
+   "id": "phy-strom_spannung-05",
+   "topic": "strom_spannung",
+   "format": "cloze",
+   "q": "Das ohmsche Gesetz: Widerstand = ___ geteilt durch ___.",
+   "gaps": [
+    [
+     "Spannung"
+    ],
+    [
+     "Stromstärke",
+     "Strom"
+    ]
+   ],
+   "explain": "R = U : I. Daraus folgt auch U = R · I und I = U : R."
+  },
+  {
+   "id": "phy-strom_spannung-06",
+   "topic": "strom_spannung",
+   "format": "short",
+   "q": "An einem Widerstand liegen 12 V, es fließen 0,5 A. Berechne den Widerstand in Ohm.",
+   "answers": [
+    "24 Ω"
+   ],
+   "strict": true,
+   "hint": "R = U geteilt durch I.",
+   "explain": "R = U : I = 12 V : 0,5 A = 24 Ω."
+  },
+  {
+   "id": "phy-strom_spannung-07",
+   "topic": "strom_spannung",
+   "format": "short",
+   "q": "Ein Widerstand von 100 Ω liegt an 230 V. Wie groß ist die Stromstärke in Ampere?",
+   "answers": [
+    "2,3 A"
+   ],
+   "strict": true,
+   "explain": "I = U : R = 230 V : 100 Ω = 2,3 A."
+  },
+  {
+   "id": "phy-strom_spannung-08",
+   "topic": "strom_spannung",
+   "format": "short",
+   "q": "Durch einen 20-Ω-Widerstand fließen 0,3 A. Welche Spannung liegt an (in Volt)?",
+   "answers": [
+    "6 V"
+   ],
+   "strict": true,
+   "explain": "U = R · I = 20 Ω · 0,3 A = 6 V."
+  },
+  {
+   "id": "phy-strom_spannung-09",
+   "topic": "strom_spannung",
+   "format": "mc",
+   "q": "Wie wird ein Spannungsmesser angeschlossen?",
+   "options": [
+    "parallel zum Bauteil",
+    "in Reihe zum Bauteil",
+    "gar nicht",
+    "an die Steckdose"
+   ],
+   "answer": 0,
+   "explain": "Der Spannungsmesser misst den Unterschied zwischen zwei Punkten, darum parallel. Der Strommesser kommt in Reihe in den Stromkreis."
+  },
+  {
+   "id": "phy-strom_spannung-10",
+   "topic": "strom_spannung",
+   "format": "mc",
+   "q": "Wie ändert sich der Widerstand eines Drahtes, wenn er länger wird?",
+   "options": [
+    "Er wird größer.",
+    "Er wird kleiner.",
+    "Er bleibt gleich.",
+    "Er wird null."
+   ],
+   "answer": 0,
+   "explain": "Längerer Draht, größerer Widerstand. Dickerer Draht (größerer Querschnitt), kleinerer Widerstand. Auch das Material spielt eine Rolle."
+  },
+  {
+   "id": "phy-strom_spannung-11",
+   "topic": "strom_spannung",
+   "format": "tf",
+   "q": "In einer Reihenschaltung ist die Stromstärke überall gleich groß.",
+   "answer": true,
+   "explain": "Richtig. Es gibt nur einen Weg, also fließt überall derselbe Strom. Die Spannung teilt sich auf die Bauteile auf."
+  },
+  {
+   "id": "phy-waerme-01",
+   "topic": "waerme",
+   "format": "image",
+   "q": "Tippe auf die Teilchen eines Gases.",
+   "image": "phy_teilchen",
+   "regions": {
+    "gasfoermig": "A: gasförmig",
+    "fest": "B: fest",
+    "fluessig": "C: flüssig"
+   },
+   "answer": "gasfoermig",
+   "explain": "In Gasen sind die Teilchen weit voneinander entfernt und bewegen sich schnell und frei durch den Raum."
+  },
+  {
+   "id": "phy-waerme-02",
+   "topic": "waerme",
+   "format": "image",
+   "q": "Tippe auf die Teilchen eines festen Körpers.",
+   "image": "phy_teilchen",
+   "regions": {
+    "gasfoermig": "A: gasförmig",
+    "fest": "B: fest",
+    "fluessig": "C: flüssig"
+   },
+   "answer": "fest",
+   "explain": "In festen Körpern sitzen die Teilchen dicht und geordnet auf festen Plätzen und schwingen nur hin und her."
+  },
+  {
+   "id": "phy-waerme-03",
+   "topic": "waerme",
+   "format": "image",
+   "q": "Tippe auf den Abschnitt, in dem das Eis schmilzt.",
+   "image": "phy_erwaermung",
+   "regions": {
+    "eis": "Abschnitt 1: Eis wird erwärmt",
+    "schmelzen": "Abschnitt 2: Eis schmilzt",
+    "wasser": "Abschnitt 3: Wasser wird erwärmt",
+    "sieden": "Abschnitt 4: Wasser siedet",
+    "dampf": "Abschnitt 5: Wasserdampf wird erwärmt"
+   },
+   "answer": "schmelzen",
+   "explain": "Während das Eis schmilzt, bleibt die Temperatur bei 0 °C, obwohl Wärme zugeführt wird. Die Wärme löst die Teilchen aus ihrer festen Ordnung."
+  },
+  {
+   "id": "phy-waerme-04",
+   "topic": "waerme",
+   "format": "image",
+   "q": "Tippe auf den Abschnitt, in dem das Wasser siedet.",
+   "image": "phy_erwaermung",
+   "regions": {
+    "eis": "Abschnitt 1: Eis wird erwärmt",
+    "schmelzen": "Abschnitt 2: Eis schmilzt",
+    "wasser": "Abschnitt 3: Wasser wird erwärmt",
+    "sieden": "Abschnitt 4: Wasser siedet",
+    "dampf": "Abschnitt 5: Wasserdampf wird erwärmt"
+   },
+   "answer": "sieden",
+   "explain": "Beim Sieden bleibt die Temperatur bei 100 °C. Die zugeführte Wärme wird gebraucht, um Wasser in Dampf zu verwandeln."
+  },
+  {
+   "id": "phy-waerme-05",
+   "topic": "waerme",
+   "format": "mc",
+   "q": "Was ist der absolute Nullpunkt?",
+   "options": [
+    "−273 °C, die tiefste mögliche Temperatur",
+    "0 °C",
+    "−100 °C",
+    "die Temperatur im Weltall bei Tag"
+   ],
+   "answer": 0,
+   "explain": "Am absoluten Nullpunkt (0 K = −273,15 °C) würden sich die Teilchen gar nicht mehr bewegen. Kälter geht es nicht."
+  },
+  {
+   "id": "phy-waerme-06",
+   "topic": "waerme",
+   "format": "match",
+   "q": "Ordne jeder Art der Wärmeübertragung ein Beispiel zu.",
+   "pairs": [
+    [
+     "Wärmeleitung",
+     "Ein Metalllöffel im heißen Tee wird am Griff warm."
+    ],
+    [
+     "Wärmeströmung (Konvektion)",
+     "Warme Luft steigt über dem Heizkörper auf."
+    ],
+    [
+     "Wärmestrahlung",
+     "Die Sonne wärmt uns durch das leere Weltall."
+    ]
+   ],
+   "explain": "Leitung braucht einen Stoff, Strömung ein bewegliches Gas oder eine Flüssigkeit, Strahlung braucht gar keinen Stoff."
+  },
+  {
+   "id": "phy-waerme-07",
+   "topic": "waerme",
+   "format": "mc",
+   "q": "Welche Besonderheit (Anomalie) hat Wasser?",
+   "options": [
+    "Es hat bei 4 °C die größte Dichte und dehnt sich beim Gefrieren aus.",
+    "Es siedet bei 50 °C.",
+    "Es ist bei 0 °C gasförmig.",
+    "Es leitet keine Wärme."
+   ],
+   "answer": 0,
+   "explain": "Darum schwimmt Eis oben, und Seen frieren von oben zu. Am Grund bleibt 4 °C warmes Wasser, Fische überleben."
+  },
+  {
+   "id": "phy-waerme-08",
+   "topic": "waerme",
+   "format": "mc",
+   "q": "Warum kühlt Schwitzen den Körper?",
+   "options": [
+    "Beim Verdunsten nimmt der Schweiß Wärme von der Haut auf.",
+    "weil Schweiß kalt ist",
+    "weil Schweiß blau ist",
+    "Schwitzen kühlt nicht."
+   ],
+   "answer": 0,
+   "explain": "Zum Verdunsten braucht Wasser Energie. Die holt es sich als Wärme von der Haut."
+  },
+  {
+   "id": "phy-waerme-09",
+   "topic": "waerme",
+   "format": "match",
+   "q": "Ordne die Übergänge zu.",
+   "pairs": [
+    [
+     "fest → flüssig",
+     "Schmelzen"
+    ],
+    [
+     "flüssig → gasförmig",
+     "Verdampfen"
+    ],
+    [
+     "gasförmig → flüssig",
+     "Kondensieren"
+    ],
+    [
+     "flüssig → fest",
+     "Erstarren"
+    ]
+   ],
+   "explain": "Beim Schmelzen und Verdampfen muss Wärme zugeführt werden, beim Kondensieren und Erstarren wird sie wieder frei."
+  },
+  {
+   "id": "phy-waerme-10",
+   "topic": "waerme",
+   "format": "mc",
+   "q": "Was gibt die spezifische Wärmekapazität eines Stoffes an?",
+   "options": [
+    "wie viel Wärme man braucht, um 1 kg des Stoffes um 1 K zu erwärmen",
+    "wie schwer der Stoff ist",
+    "wie heiß der Stoff höchstens werden kann",
+    "welche Farbe der Stoff hat"
+   ],
+   "answer": 0,
+   "explain": "Wasser hat eine sehr große Wärmekapazität. Darum speichern Meere viel Wärme und gleichen das Klima aus."
+  },
+  {
+   "id": "phy-waerme-11",
+   "topic": "waerme",
+   "format": "mc",
+   "q": "Wie funktioniert eine Wärmepumpe?",
+   "options": [
+    "Sie holt Wärme aus der Umgebung und bringt sie mit elektrischer Energie auf eine höhere Temperatur.",
+    "Sie verbrennt Kohle.",
+    "Sie erzeugt Wärme aus dem Nichts.",
+    "Sie kühlt nur."
+   ],
+   "answer": 0,
+   "explain": "Ein Kühlschrank arbeitet genauso, nur pumpt er Wärme aus dem Innenraum nach außen."
+  },
+  {
+   "id": "phy-waerme-12",
+   "topic": "waerme",
+   "format": "tf",
+   "q": "Mehr Treibhausgase in der Luft halten mehr Wärmestrahlung der Erde zurück, dadurch wird es wärmer.",
+   "answer": true,
+   "explain": "Richtig. Das ist der verstärkte Treibhauseffekt, die Hauptursache des heutigen Klimawandels."
+  },
+  {
+   "id": "phy-magnetismus-01",
+   "topic": "magnetismus",
+   "format": "image",
+   "q": "Tippe auf den Punkt, an dem das Magnetfeld am stärksten ist.",
+   "image": "phy_stabmagnet",
+   "regions": {
+    "nah": "Punkt A (direkt am Pol)",
+    "weit": "Punkt B",
+    "mitte": "Punkt C",
+    "rand": "Punkt D"
+   },
+   "answer": "nah",
+   "explain": "An den Polen liegen die Feldlinien am dichtesten. Dort ist die Kraftwirkung am größten."
+  },
+  {
+   "id": "phy-magnetismus-02",
+   "topic": "magnetismus",
+   "format": "tf",
+   "q": "Zwei Nordpole ziehen sich an.",
+   "answer": false,
+   "explain": "Falsch. Gleichnamige Pole stoßen sich ab, ungleichnamige (Nord und Süd) ziehen sich an."
+  },
+  {
+   "id": "phy-magnetismus-03",
+   "topic": "magnetismus",
+   "format": "multi",
+   "q": "Welche Stoffe werden von einem Magneten angezogen?",
+   "options": [
+    "Eisen",
+    "Nickel",
+    "Kobalt",
+    "Kupfer",
+    "Aluminium",
+    "Holz"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Eisen, Nickel und Kobalt sind ferromagnetisch. Kupfer, Aluminium und Holz werden nicht angezogen."
+  },
+  {
+   "id": "phy-magnetismus-04",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Was erklärt das Modell der Elementarmagnete?",
+   "options": [
+    "Ein Magnet besteht aus vielen winzigen, gleich ausgerichteten Magneten.",
+    "Magnete sind aus Strom gemacht.",
+    "Magnete sind immer rund.",
+    "Magnete wirken nur im Wasser."
+   ],
+   "answer": 0,
+   "explain": "Zerbricht man einen Magneten, hat jedes Stück wieder einen Nord- und einen Südpol."
+  },
+  {
+   "id": "phy-magnetismus-05",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Wo zeigt der Nordpol einer Kompassnadel hin?",
+   "options": [
+    "nach Norden, weil dort ein magnetischer Südpol der Erde liegt",
+    "nach Süden",
+    "zur Sonne",
+    "nach Osten"
+   ],
+   "answer": 0,
+   "explain": "Der magnetische Pol der Erde in der Arktis ist physikalisch ein Südpol. Er zieht den Nordpol der Nadel an."
+  },
+  {
+   "id": "phy-magnetismus-06",
+   "topic": "magnetismus",
+   "format": "multi",
+   "q": "Wie wird das Magnetfeld einer Spule stärker?",
+   "options": [
+    "größere Stromstärke",
+    "mehr Windungen",
+    "Eisenkern in die Spule",
+    "dünnere Isolierung",
+    "Spule anmalen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Mehr Strom, mehr Windungen und ein Eisenkern verstärken das Feld. So entsteht ein starker Elektromagnet."
+  },
+  {
+   "id": "phy-magnetismus-07",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Was ist der Vorteil eines Elektromagneten gegenüber einem Dauermagneten?",
+   "options": [
+    "Man kann ihn ein- und ausschalten.",
+    "Er ist immer schwächer.",
+    "Er braucht keinen Strom.",
+    "Er zieht auch Holz an."
+   ],
+   "answer": 0,
+   "explain": "Ein Schrottkran hebt mit einem Elektromagneten Eisenteile an und lässt sie durch Abschalten wieder fallen."
+  },
+  {
+   "id": "phy-magnetismus-08",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Welche Energieumwandlung findet in einem Elektromotor statt?",
+   "options": [
+    "elektrische Energie → Bewegungsenergie",
+    "Bewegungsenergie → elektrische Energie",
+    "Licht → Wärme",
+    "chemische Energie → Licht"
+   ],
+   "answer": 0,
+   "explain": "Im Motor erzeugt der Strom in einer Spule ein Magnetfeld. Die Kräfte zwischen Spule und Dauermagnet drehen den Anker."
+  },
+  {
+   "id": "phy-magnetismus-09",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Wozu dient der Stromwender (Kommutator) im Gleichstrommotor?",
+   "options": [
+    "Er polt den Strom in der Spule bei jeder halben Drehung um.",
+    "Er kühlt den Motor.",
+    "Er misst die Spannung.",
+    "Er macht Licht."
+   ],
+   "answer": 0,
+   "explain": "Ohne Umpolen würde der Anker stehen bleiben, sobald sich die Pole gegenüberstehen."
+  },
+  {
+   "id": "phy-magnetismus-10",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Wie sehen die Feldlinien im Inneren einer langen stromdurchflossenen Spule aus?",
+   "options": [
+    "parallel und gleichmäßig verteilt",
+    "kreisförmig um einen Punkt",
+    "gar keine",
+    "zickzack"
+   ],
+   "answer": 0,
+   "explain": "Innen ist das Feld fast überall gleich stark (homogen). Außen ähnelt es dem Feld eines Stabmagneten."
+  },
+  {
+   "id": "phy-magnetismus-11",
+   "topic": "magnetismus",
+   "format": "multi",
+   "q": "Wo werden Elektromagnete genutzt?",
+   "options": [
+    "Lautsprecher",
+    "Elektromotor",
+    "Relais",
+    "Kerze"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Lautsprecher, Motoren, Relais, Klingeln und Türöffner arbeiten mit Elektromagneten."
+  }
+ ]
+}

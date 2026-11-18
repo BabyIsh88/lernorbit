@@ -161,16 +161,38 @@ def _lev(a: str, b: str, limit: int) -> int:
     return prev[-1]
 
 
+_NUM = re.compile(r"^\s*(-?\d+(?:[.,]\d+)?)\s*(.*?)\s*$")
+
+
+def _num_unit(text: str):
+    """Zahl mit optionaler Einheit: „2,5 m/s“ → (2.5, "m/s"). Sonst None."""
+    m = _NUM.match(str(text or ""))
+    if not m:
+        return None
+    unit = m.group(2).lower().replace(" ", "").replace("³", "3").replace("²", "2").rstrip(".")
+    return float(m.group(1).replace(",", ".")), unit
+
+
 def text_matches(given: str, allowed: list[str], tolerant: bool = True) -> tuple[bool, bool]:
-    """(richtig, mit Tippfehler). Tippfehler nur in Sachfächern und erst ab 5 Buchstaben."""
+    """(richtig, mit Tippfehler). Tippfehler nur in Sachfächern und erst ab 5 Buchstaben.
+    Zahlen werden genau verglichen (2,5 = 2.5), die Einheit darf fehlen, aber nicht falsch sein.
+    Bei Zahlen gibt es nie eine Tippfehler-Toleranz (sonst wäre 13 m/s „fast“ 12 m/s)."""
     g = norm(given)
     if not g:
         return False, False
+    gn = _num_unit(given)
     for a in allowed:
+        an = _num_unit(a)
+        if an is not None:
+            if gn is not None and abs(gn[0] - an[0]) < 1e-9 and gn[1] in ("", an[1]):
+                return True, False
+            continue
         if g == norm(a):
             return True, False
     if tolerant:
         for a in allowed:
+            if _num_unit(a) is not None or any(ch.isdigit() for ch in a):
+                continue
             n = norm(a)
             limit = 2 if len(n) >= 10 else 1 if len(n) >= 5 else 0
             if limit and _lev(g, n, limit) <= limit:
