@@ -1,5 +1,5 @@
 # Home-Assistant-App-Repository (Add-on-Repository)
 # In HA: Einstellungen → Apps → App-Store → ⋮ → Repositories → URL dieses GitHub-Repos einfügen.
-name: Mathewelt
+name: Lernwelt
 url: https://github.com/BabyIsh88/mathewelt
 maintainer: BabyIsh88

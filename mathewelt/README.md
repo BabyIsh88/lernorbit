@@ -1,6 +1,8 @@
-# Mathewelt
+# Lernwelt
 
-Mathe-Training für Klasse 5 bis 12, das lokal in Home Assistant läuft. Jeden Tag ein paar Aufgaben, Sterne sammeln und einen Belohnungstag verdienen.
+Lernen für Klasse 5 bis 12, das lokal in Home Assistant läuft (früher „Mathewelt“). Jeden Tag ein paar Aufgaben, Sterne je Fach sammeln und einen Belohnungstag verdienen.
+
+- Sechs Fächer mit eigenem Sternenkonto; Mathematik ist fertig, die anderen Fächer folgen
 
 - Tagestraining an Schultagen, freitags Lernzielkontrolle, Wochenende und Ferien frei
 - 91 Aufgabentypen in 23 Themen, Schwierigkeit passt sich an

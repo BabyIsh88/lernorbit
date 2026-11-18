@@ -1,4 +1,4 @@
-// Elternbereich der Mathewelt. Die Rechte prüft der Server; hier nur Oberfläche.
+// Elternbereich der Lernwelt. Die Rechte prüft der Server; hier nur Oberfläche.
 
 import { KIND, goalsCard, kindLabel, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
 import { badgeSVG } from "./visual.js";
@@ -546,18 +546,27 @@ function nextWeekendDays() {
 export async function pStars(root) {
   const d = await api("parent/stars");
   const s = d.summary;
-  root.append(h("div", { class: "card center" }, h("h2", {}, "Sternestand"), starRow(s.progress, s.goal),
+  root.append(h("div", { class: "card center" }, h("h2", {}, "Mathesterne"), starRow(s.progress, s.goal),
     h("p", { class: "starnum" }, `${s.balance} Sterne gesamt · ${s.text}`)));
+  const subs = d.subjects || [];
+  const subName = Object.fromEntries(subs.map((x) => [x.subject, x.subject_name]));
+  if (subs.length > 1) {
+    root.append(h("div", { class: "card" }, h("h2", {}, "Sternenkonten je Fach"),
+      h("p", { class: "small muted" }, "Jedes Fach hat ein eigenes Konto. Pro Fach gibt es höchstens einen Stern am Tag, 5 Sterne im selben Fach ergeben eine Belohnung. Fächer, die noch aus sind, bekommen erst Aufgaben, wenn du sie einschaltest."),
+      h("table", {}, h("tbody", {}, subs.map((x) => h("tr", {},
+        h("td", {}, h("span", { style: { color: x.color } }, "● "), x.subject_name),
+        h("td", {}, `${x.balance} Sterne`), h("td", { class: "small muted" }, x.enabled ? x.text : "noch aus")))))));
+  }
 
   const rw = h("div", { class: "card" }, h("h2", {}, "Belohnungen"),
-    h("p", { class: "small muted" }, "Die Mathewelt verwaltet nur die Belohnung. Was am Belohnungstag erlaubt ist (z. B. mehr Spielzeit), gibst du selbst frei; sie schaltet nichts automatisch frei."));
+    h("p", { class: "small muted" }, "Die Lernwelt verwaltet nur die Belohnung. Was am Belohnungstag erlaubt ist (z. B. mehr Spielzeit), gibst du selbst frei; sie schaltet nichts automatisch frei."));
   const open = d.rewards.filter((r) => r.status === "earned" || r.status === "approved");
   if (!open.length) rw.append(h("p", {}, "Keine offenen Belohnungen."));
   for (const r of open) {
     const days = nextWeekendDays();
     const pick = h("select", {}, days.map((x) => h("option", { value: x, selected: x === r.reward_day }, fmtDate(x, true))));
     rw.append(h("div", { class: "topic" },
-      h("div", { class: "row" }, h("strong", {}, `Belohnung Nr. ${r.seq}`), h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? `genehmigt für ${fmtDate(r.reward_day, true)}` : "verdient, wartet auf Freigabe"),
+      h("div", { class: "row" }, h("strong", {}, `${subName[r.subject_id] || "Mathematik"}: Belohnung Nr. ${r.seq}`), h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? `genehmigt für ${fmtDate(r.reward_day, true)}` : "verdient, wartet auf Freigabe"),
         h("span", { class: "small muted" }, `verdient am ${fmtDate(r.earned_at, true)}`)),
       h("div", { class: "row", style: { marginTop: "8px" } }, "Tag: ", pick,
         h("button", { class: "btn sm", onclick: async () => { try { await api(`parent/rewards/${r.id}/approve`, { method: "POST", body: { day: pick.value } }); toast("Genehmigt"); rerender(); } catch (err) { toast(err.message); } } }, r.status === "approved" ? "Tag ändern" : "Genehmigen"),
@@ -566,20 +575,21 @@ export async function pStars(root) {
   const done = d.rewards.filter((r) => r.status === "redeemed" || r.status === "cancelled");
   if (done.length) {
     rw.append(h("h3", {}, "Bereits eingelöst"), h("table", {}, h("tbody", {}, done.map((r) => h("tr", {},
-      h("td", {}, `Nr. ${r.seq}`), h("td", {}, r.status === "redeemed" ? `${names.reward} ${fmtDate(r.reward_day, true)}` : `zurückgenommen: ${r.note}`),
+      h("td", {}, `${subName[r.subject_id] || "Mathematik"} Nr. ${r.seq}`), h("td", {}, r.status === "redeemed" ? `${names.reward} ${fmtDate(r.reward_day, true)}` : `zurückgenommen: ${r.note}`),
       h("td", { class: "small muted" }, r.redeemed_by ? `bestätigt von ${r.redeemed_by}` : ""))))));
   }
   root.append(rw);
 
   const delta = h("input", { type: "number", value: 1, min: -20, max: 20 });
   const reason = h("input", { type: "text", placeholder: "Grund (Pflicht)", style: { flex: 1 } });
+  const fach = h("select", {}, (subs.length ? subs : [{ subject: "mathe", subject_name: "Mathematik" }]).map((x) => h("option", { value: x.subject }, x.subject_name)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Sterne korrigieren"),
-    h("div", { class: "row" }, "Änderung ", delta, reason,
-      h("button", { class: "btn sm", onclick: async () => { try { await api("parent/stars/correct", { method: "POST", body: { delta: Number(delta.value), reason: reason.value } }); toast("Korrektur gespeichert"); rerender(); } catch (err) { toast(err.message); } } }, "Buchen"))));
+    h("div", { class: "row" }, "Fach ", fach, "Änderung ", delta, reason,
+      h("button", { class: "btn sm", onclick: async () => { try { await api("parent/stars/correct", { method: "POST", body: { delta: Number(delta.value), reason: reason.value, subject: fach.value } }); toast("Korrektur gespeichert"); rerender(); } catch (err) { toast(err.message); } } }, "Buchen"))));
 
   root.append(h("div", { class: "card scroll" }, h("h2", {}, "Sternbewegungen"), h("table", {},
-    h("thead", {}, h("tr", {}, ["Datum", "Änderung", "Grund", "Notiz", "von"].map((x) => h("th", {}, x)))),
-    h("tbody", {}, d.ledger.map((l) => h("tr", {}, h("td", {}, l.created_at.slice(0, 16).replace("T", " ")), h("td", {}, l.delta > 0 ? `+${l.delta}` : l.delta),
+    h("thead", {}, h("tr", {}, ["Datum", "Fach", "Änderung", "Grund", "Notiz", "von"].map((x) => h("th", {}, x)))),
+    h("tbody", {}, d.ledger.map((l) => h("tr", {}, h("td", {}, l.created_at.slice(0, 16).replace("T", " ")), h("td", {}, subName[l.subject_id] || "Mathematik"), h("td", {}, l.delta > 0 ? `+${l.delta}` : l.delta),
       h("td", {}, { daily: "Lerntag", friday: "Freitagskontrolle", redeem: "Einlösung", correction: "Korrektur" }[l.reason] || l.reason), h("td", {}, l.note), h("td", { class: "small" }, l.created_by)))))));
 
   function rerender() { root.innerHTML = ""; pStars(root); }
@@ -635,13 +645,13 @@ function namesCard(people) {
   const ROLE = { child: "Kind", parent: "Eltern" };
   const fields = people.map((p) => [p, h("input", { type: "text", maxlength: 30, value: p.name, placeholder: p.ha_name || "Name", "aria-label": `Name für ${p.ha_name || ROLE[p.role]}` })]);
   const card = h("div", { class: "card" }, h("h2", {}, "Namen"),
-    h("p", { class: "small muted" }, "So spricht die Mathewelt die angemeldete Person an. Leer lassen = Name aus Home Assistant."));
+    h("p", { class: "small muted" }, "So spricht die Lernwelt die angemeldete Person an. Leer lassen = Name aus Home Assistant."));
   if (!people.length) { card.append(h("p", { class: "muted" }, "Noch kein Konto bekannt.")); return card; }
   card.append(h("table", {}, h("tbody", {}, fields.map(([p, inp]) => h("tr", {},
     h("td", {}, h("span", { class: "badge" }, ROLE[p.role] || p.role)),
     h("td", { class: "small muted" }, p.ha_name || "ohne Namen"),
     h("td", {}, inp))))),
-    h("p", { class: "small muted" }, "Ein Konto erscheint hier, sobald es die Mathewelt einmal geöffnet hat."),
+    h("p", { class: "small muted" }, "Ein Konto erscheint hier, sobald es die Lernwelt einmal geöffnet hat."),
     h("div", { class: "actions" }, h("button", { class: "btn sm", onclick: async () => {
       const body = { names: Object.fromEntries(fields.map(([p, inp]) => [p.id, inp.value.trim()])) };
       try { await api("parent/settings", { method: "PUT", body }); toast("Gespeichert. Gilt beim nächsten Öffnen."); } catch (err) { toast(err.message); }

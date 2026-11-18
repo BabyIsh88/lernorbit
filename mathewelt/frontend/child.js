@@ -24,7 +24,7 @@ function rewardBanner(stars) {
 
 function starCard(stars) {
   return h("div", { class: "card center" },
-    h("h2", {}, "Meine Sterne"),
+    h("h2", {}, "Meine Mathesterne"),
     starRow(stars.progress, stars.goal),
     h("div", { class: "starnum" }, stars.text),
     h("div", { class: "muted small" }, `Insgesamt gesammelt: ${stars.balance} Stern${stars.balance === 1 ? "" : "e"}`));

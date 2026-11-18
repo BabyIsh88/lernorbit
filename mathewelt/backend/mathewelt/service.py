@@ -13,11 +13,13 @@ import json
 import random
 import re
 import secrets
+import sqlite3
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 
 from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
+from .subjects import MATH
 from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, generator_fits_grade, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
 from . import badges as abzeichen
 from . import review as fehlerheft
@@ -120,7 +122,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.6.9"
+APP_VERSION = "0.1.0"
 
 
 class MathError(Exception):
@@ -364,7 +366,7 @@ class Mathewelt:
         out = {}
         for uid, name in names.items():
             if uid not in seen:
-                raise MathError("Unbekanntes Konto. Es muss die Mathewelt einmal geöffnet haben.")
+                raise MathError("Unbekanntes Konto. Es muss die Lernwelt einmal geöffnet haben.")
             name = " ".join(str(name or "").split())
             if len(name) > 30:
                 raise MathError("Ein Name darf höchstens 30 Zeichen haben.")
@@ -1217,6 +1219,9 @@ class Mathewelt:
     RESET_TABLES = ("attempts", "blitz_items", "blitz_rounds", "review_items", "tasks", "sessions",
                     "skills", "weekly_reports")
     RESET_STAR_TABLES = ("star_ledger", "rewards", "badges")
+    # Tabellen ohne eigene Fachspalte hängen an einer Tabelle mit Fachspalte
+    RESET_WHERE = {"attempts": "task_id IN (SELECT id FROM tasks WHERE subject_id=?)",
+                   "blitz_items": "round_id IN (SELECT id FROM blitz_rounds WHERE subject_id=?)"}
 
     def reset_progress(self, user: str, keep_stars: bool = True) -> dict:
         """Neu anfangen: Lernverlauf löschen, Stufen zurück, Einstufungstest beim nächsten Öffnen."""
@@ -1224,8 +1229,10 @@ class Mathewelt:
         counts = {}
         with self.db.lock:
             for t in tables:
-                counts[t] = self.db.one(f"SELECT COUNT(*) c FROM {t}")["c"]
-                self.db.x(f"DELETE FROM {t}")
+                # Neu anfangen betrifft nur Mathematik; Daten und Sterne anderer Fächer bleiben
+                where = self.RESET_WHERE.get(t, "subject_id=?")
+                counts[t] = self.db.one(f"SELECT COUNT(*) c FROM {t} WHERE {where}", (MATH,))["c"]
+                self.db.x(f"DELETE FROM {t} WHERE {where}", (MATH,))
         self.db.set_meta("placement_required", True)
         self.audit(user, "reset_progress", {"keep_stars": keep_stars, "sessions": counts.get("sessions", 0),
                                              "tasks": counts.get("tasks", 0)})
@@ -1608,7 +1615,8 @@ class Mathewelt:
             result["adapted"] = self._adapt(session_id)
         if star and day.weekday() < 5:
             result["star_new"] = self._add_star(f"day:{s['day']}", 1, s["kind"], s["day"], "system",
-                                                "Lerntag geschafft" if s["kind"] == "daily" else "Freitagskontrolle bestanden")
+                                                "Lerntag geschafft" if s["kind"] == "daily" else "Freitagskontrolle bestanden",
+                                                subject=MATH, session_id=session_id)
         self.db.x("UPDATE sessions SET status='completed', completed_at=?, result=? WHERE id=?",
                   (self.clock.iso(), _j(result), session_id))
         new_badges = abzeichen.award_new(self)
@@ -1672,25 +1680,44 @@ class Mathewelt:
 
     # ================================================================ Sterne und Belohnungen
 
-    def _add_star(self, key: str, delta: int, reason: str, day: str | None, user: str, note: str) -> bool:
-        cur = self.db.x("INSERT OR IGNORE INTO star_ledger(key,delta,reason,note,day,created_at,created_by) "
-                        "VALUES(?,?,?,?,?,?,?)", (key, delta, reason, note, day, self.clock.iso(), user))
+    def _subject(self, subject: str) -> sqlite3.Row:
+        row = self.db.one("SELECT * FROM subjects WHERE id=?", (subject,))
+        if not row:
+            raise MathError("Unbekanntes Fach", 404)
+        return row
+
+    def _add_star(self, key: str, delta: int, reason: str, day: str | None, user: str, note: str,
+                  subject: str = MATH, session_id: int | None = None, reward_id: int | None = None) -> bool:
+        """Bucht eine Sternbewegung im Konto eines Fachs.
+
+        Der Schlüssel ist je Fach eindeutig (z. B. ``day:2026-11-18``): Ein zweiter Versuch, für denselben
+        Tag im selben Fach einen Stern zu buchen, ändert nichts. Andere Fächer bleiben unberührt.
+        """
+        cur = self.db.x("INSERT OR IGNORE INTO star_ledger(subject_id,key,delta,reason,note,day,session_id,reward_id,"
+                        "created_at,created_by) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                        (subject, key, delta, reason, note, day, session_id, reward_id, self.clock.iso(), user))
         if cur.rowcount:
-            self._sync_rewards()
+            self._sync_rewards(subject)
             return True
         return False
 
-    def star_balance(self) -> int:
-        return self.db.one("SELECT COALESCE(SUM(delta),0) b FROM star_ledger")["b"]
+    def star_balance(self, subject: str = MATH) -> int:
+        return self.db.one("SELECT COALESCE(SUM(delta),0) b FROM star_ledger WHERE subject_id=?", (subject,))["b"]
 
-    def _sync_rewards(self) -> None:
-        balance = self.star_balance()
-        open_rows = self.db.q("SELECT * FROM rewards WHERE status IN ('earned','approved') ORDER BY seq")
+    def _open_rewards(self, subject: str) -> list:
+        return self.db.q("SELECT * FROM rewards WHERE subject_id=? AND status IN ('earned','approved') ORDER BY seq",
+                         (subject,))
+
+    def _sync_rewards(self, subject: str = MATH) -> None:
+        balance = self.star_balance(subject)
+        open_rows = self._open_rewards(subject)
         while balance - STARS_PER_REWARD * len(open_rows) >= STARS_PER_REWARD:
-            seq = (self.db.one("SELECT MAX(seq) m FROM rewards")["m"] or 0) + 1
-            self.db.x("INSERT INTO rewards(seq,status,earned_at) VALUES(?,'earned',?)", (seq, self.clock.iso()))
-            open_rows = self.db.q("SELECT * FROM rewards WHERE status IN ('earned','approved') ORDER BY seq")
-            self._event("belohnung_verdient", {"seq": seq})
+            seq = (self.db.one("SELECT MAX(seq) m FROM rewards WHERE subject_id=?", (subject,))["m"] or 0) + 1
+            self.db.x("INSERT INTO rewards(subject_id,seq,status,earned_at) VALUES(?,?,'earned',?)",
+                      (subject, seq, self.clock.iso()))
+            open_rows = self._open_rewards(subject)
+            self._event("belohnung_verdient", {"seq": seq, "fach": subject,
+                                               "fach_name": self._subject(subject)["name"]})
         # Nach einer Korrektur nach unten: zuletzt verdiente, noch nicht genehmigte Belohnung zurücknehmen
         while open_rows and balance < STARS_PER_REWARD * len(open_rows):
             cand = [r for r in open_rows if r["status"] == "earned"]
@@ -1698,37 +1725,54 @@ class Mathewelt:
                 break
             self.db.x("UPDATE rewards SET status='cancelled', note='durch Sternkorrektur zurückgenommen' WHERE id=?",
                       (cand[-1]["id"],))
-            open_rows = self.db.q("SELECT * FROM rewards WHERE status IN ('earned','approved') ORDER BY seq")
+            open_rows = self._open_rewards(subject)
 
-    def stars_summary(self) -> dict:
-        balance = self.star_balance()
-        rewards = [dict(r) for r in self.db.q("SELECT * FROM rewards ORDER BY seq DESC")]
+    def stars_summary(self, subject: str = MATH) -> dict:
+        sub = self._subject(subject)
+        balance = self.star_balance(subject)
+        rewards = [dict(r) for r in self.db.q("SELECT * FROM rewards WHERE subject_id=? ORDER BY seq DESC", (subject,))]
         open_r = [r for r in rewards if r["status"] in ("earned", "approved")]
         progress = min(STARS_PER_REWARD - 1, max(0, balance - STARS_PER_REWARD * len(open_r)))
         return {
+            "subject": subject, "subject_name": sub["name"], "color": sub["color"], "icon": sub["icon"],
+            "enabled": bool(sub["enabled"]),
             "balance": balance, "progress": progress, "goal": STARS_PER_REWARD,
             "missing": STARS_PER_REWARD - progress,
             "text": f"{progress} von {STARS_PER_REWARD}; noch {STARS_PER_REWARD - progress} bis zur Belohnung",
             "open_rewards": open_r, "redeemed": [r for r in rewards if r["status"] == "redeemed"],
+            "earned_total": len([r for r in rewards if r["status"] != "cancelled"]),
         }
 
-    def ledger(self, limit: int = 200) -> list[dict]:
+    def subjects(self, include_disabled: bool = True) -> list[dict]:
+        w = "" if include_disabled else " WHERE enabled=1"
+        return [{**dict(r), "rules": json.loads(r["rules"] or "{}")}
+                for r in self.db.q(f"SELECT * FROM subjects{w} ORDER BY sort, name")]
+
+    def stars_all(self) -> list[dict]:
+        """Sternenkonten aller Fächer, getrennt (für „Meine Sterne“ und die Lernverwaltung)."""
+        return [self.stars_summary(s["id"]) for s in self.subjects() if not s["archived"]]
+
+    def ledger(self, limit: int = 200, subject: str | None = None) -> list[dict]:
+        if subject:
+            return [dict(r) for r in self.db.q("SELECT * FROM star_ledger WHERE subject_id=? ORDER BY id DESC LIMIT ?",
+                                               (subject, limit))]
         return [dict(r) for r in self.db.q("SELECT * FROM star_ledger ORDER BY id DESC LIMIT ?", (limit,))]
 
-    def correct_stars(self, delta: int, reason: str, user: str) -> dict:
+    def correct_stars(self, delta: int, reason: str, user: str, subject: str = MATH) -> dict:
+        self._subject(subject)
         delta = int(delta)
         reason = (reason or "").strip()
         if not delta or abs(delta) > 20:
             raise MathError("Korrektur zwischen −20 und +20, nicht 0.")
         if len(reason) < 3:
             raise MathError("Bitte gib einen Grund für die Korrektur an.")
-        if self.star_balance() + delta < 0:
+        if self.star_balance(subject) + delta < 0:
             raise MathError("Der Sternestand darf nicht negativ werden.")
         with self.db.tx():
-            self._add_star(f"corr:{secrets.token_hex(6)}", delta, "correction", None, user, reason)
-            self.audit(user, "star_correction", {"delta": delta, "reason": reason})
+            self._add_star(f"corr:{secrets.token_hex(6)}", delta, "correction", None, user, reason, subject=subject)
+            self.audit(user, "star_correction", {"delta": delta, "reason": reason, "subject": subject})
         self.publish()
-        return self.stars_summary()
+        return self.stars_summary(subject)
 
     def approve_reward(self, reward_id: int, reward_day: date, user: str) -> dict:
         if reward_day.weekday() < 5:
@@ -1743,8 +1787,9 @@ class Mathewelt:
                 raise MathError("Diese Belohnung kann nicht mehr geändert werden.", 409)
             self.db.x("UPDATE rewards SET status='approved', approved_at=?, approved_by=?, reward_day=? WHERE id=?",
                       (self.clock.iso(), user, reward_day.isoformat(), reward_id))
-            self.audit(user, "reward_approve", {"id": reward_id, "day": reward_day.isoformat()})
-        self._event("belohnung_genehmigt", {"id": reward_id, "day": reward_day.isoformat()})
+            self.audit(user, "reward_approve", {"id": reward_id, "day": reward_day.isoformat(),
+                                                "subject": r["subject_id"]})
+        self._event("belohnung_genehmigt", {"id": reward_id, "day": reward_day.isoformat(), "fach": r["subject_id"]})
         self.publish()
         return dict(self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,)))
 
@@ -1757,14 +1802,16 @@ class Mathewelt:
                 raise MathError("Diese Belohnung wurde bereits eingelöst.", 409)
             if r["status"] != "approved":
                 raise MathError("Bitte genehmige die Belohnung zuerst und wähle einen Tag.", 409)
-            if self.star_balance() < STARS_PER_REWARD:
+            subject = r["subject_id"]
+            if self.star_balance(subject) < STARS_PER_REWARD:
                 raise MathError("Es sind nicht genug Sterne vorhanden.", 409)
             if not self._add_star(f"reward:{reward_id}", -STARS_PER_REWARD, "redeem", r["reward_day"], user,
-                                  f"{self.settings['reward_name']} {r['reward_day']} eingelöst"):
+                                  f"{self.settings['reward_name']} {r['reward_day']} eingelöst",
+                                  subject=subject, reward_id=reward_id):
                 raise MathError("Diese Belohnung wurde bereits eingelöst.", 409)
             self.db.x("UPDATE rewards SET status='redeemed', redeemed_at=?, redeemed_by=? WHERE id=?",
                       (self.clock.iso(), user, reward_id))
-            self.audit(user, "reward_redeem", {"id": reward_id})
+            self.audit(user, "reward_redeem", {"id": reward_id, "subject": subject})
         self.publish()
         return dict(self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,)))
 
@@ -1852,7 +1899,7 @@ class Mathewelt:
         d = start
         sessions = {(r["day"], r["kind"]): r for r in self.db.q(
             "SELECT * FROM sessions WHERE day>=? AND kind IN ('daily','friday')", (start.isoformat(),))}
-        stars = {r["day"] for r in self.db.q("SELECT day FROM star_ledger WHERE reason IN ('daily','friday')")}
+        stars = {r["day"] for r in self.db.q("SELECT day FROM star_ledger WHERE subject_id='mathe' AND reason IN ('daily','friday')")}
         while d <= today:
             info = self.day_info(d)
             s = sessions.get((d.isoformat(), info["kind"])) if info["kind"] else None
@@ -1922,7 +1969,7 @@ class Mathewelt:
             "week": week, "from": mon.isoformat(), "to": sun.isoformat(),
             "days": days, "topics": stats, "errors": errors, "friday": friday,
             "stars_week": sum(r["delta"] for r in self.db.q(
-                "SELECT delta FROM star_ledger WHERE day BETWEEN ? AND ? AND delta>0",
+                "SELECT delta FROM star_ledger WHERE subject_id='mathe' AND day BETWEEN ? AND ? AND delta>0",
                 (mon.isoformat(), sun.isoformat()))),
             "strengths": strengths, "needs": needs, "suggestion": suggestion,
             "suggestion_names": {k: names.get(k, k) for k in suggestion}, "summary": text,
