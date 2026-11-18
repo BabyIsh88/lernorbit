@@ -11,8 +11,8 @@ Die Fächer außer Mathe holen ihre Aufgaben aus geprüften Paketen in `mathewel
 | `mc` | `options`, `answer` (Index) |
 | `multi` | `options`, `answer` (Liste von Indizes) |
 | `tf` | `answer` (true/false) |
-| `short` | `answers` (erlaubte Schreibweisen; `"strict": true` schaltet die Tippfehler-Toleranz ab). Beginnt eine Antwort mit einer Zahl („2,7 g/cm³“), wird genau verglichen: 2,7 = 2.7 = 2,70, die Einheit darf fehlen, aber nicht falsch sein, und es gibt nie eine Tippfehler-Toleranz |
-| `cloze` | `q` mit `___` je Lücke, `gaps` (je Lücke erlaubte Schreibweisen) |
+| `short` | `answers` (erlaubte Schreibweisen; `"strict": true` schaltet die Tippfehler-Toleranz ab, `"exact": true` zählt zusätzlich Groß- und Kleinschreibung und ß, gut für Rechtschreibung). Beginnt eine Antwort mit einer Zahl („2,7 g/cm³“), wird genau verglichen: 2,7 = 2.7 = 2,70, die Einheit darf fehlen, aber nicht falsch sein, und es gibt nie eine Tippfehler-Toleranz |
+| `cloze` | `q` mit `___` je Lücke, `gaps` (je Lücke erlaubte Schreibweisen), optional `"exact": true` wie bei `short` |
 | `match` | `pairs` ([[links, rechts], …], rechte Seiten verschieden), optional `distractors` |
 | `order` | `items` in richtiger Reihenfolge |
 | `image` | `image` (Datei in `frontend/bilder/` ohne .svg), `regions` (Kennung → Name), `answer` (Kennung) |
@@ -39,6 +39,10 @@ Physik: `tools/gen_physik_bilder.py` zeichnet Schaltzeichen, Schaltungen, Optik-
 Chemie: `tools/gen_chemie_bilder.py` zeichnet Laborgeräte, Gasbrenner, Trennverfahren, Schalenmodell, Periodensystem,
 pH-Skala und Energiediagramme. `tools/gen_chemie.py` erzeugt das Paket; `formula(...)` legt Formel-Antworten an, bei
 denen H₂O und H2O beide zählen.
+
+Deutsch: `tools/gen_deutsch.py` erzeugt das Paket. Jede Aufgabe kann ein Feld `text` haben, einen Lesetext, der in
+einem Kasten über der Frage steht. `spell(...)` und `cloze(..., exact=True)` legen Rechtschreibaufgaben an, bei denen
+Groß- und Kleinschreibung zählen und es keine Tippfehler-Toleranz gibt. Alle Lesetexte sind selbst geschrieben.
 
 ## Thema ohne Programmierung
 Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,

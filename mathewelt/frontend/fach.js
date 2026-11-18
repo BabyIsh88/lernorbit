@@ -112,6 +112,7 @@ function runSession(root, s) {
     const pl = t.payload;
     const card = h("div", { class: "card task-card" },
       h("div", { class: "small muted" }, `Aufgabe ${t.idx + 1} von ${s.total}`),
+      pl.text ? h("div", { class: "lesetext" }, pl.text) : null,
       h("h2", { class: "task-q" }, pl.format === "cloze" ? "Fülle die Lücken." : pl.q),
       pl.image && pl.format !== "image" ? svgFigure(pl.image) : null);
     const fb = feedback && feedback.taskId === t.id ? feedback : null;
@@ -304,6 +305,7 @@ export async function pKatalog(root, subject) {
     } });
     return h("div", { class: "kat-task" + (x.locked ? " off" : "") },
       h("div", { class: "row small muted" }, h("span", {}, FORMAT[x.format] || x.format), h("span", { class: "spacer" }), h("label", {}, lock, " sperren")),
+      x.text ? h("div", { class: "lesetext small" }, x.text) : null,
       h("div", {}, x.q),
       x.options ? h("div", { class: "small muted" }, "Auswahl: ", x.options.join(" · ")) : null,
       h("div", { class: "small" }, h("strong", {}, x.format === "free" ? "Musterlösung: " : "Lösung: "), x.solution),
