@@ -1,5 +1,27 @@
 # Neue Aufgabentypen und Themen
 
+## Aufgabenpaket für ein Fach (Biologie, Geografie, …)
+Die Fächer außer Mathe holen ihre Aufgaben aus geprüften Paketen in `mathewelt/backend/mathewelt/packs/<fach>.json`
+(Beispiel: `biologie.json`, erzeugt mit `tools/gen_biologie.py`). Ein Paket hat `subject`, `version`, `topics`
+(`id`, `name`, `grade`, optional `sensitive` und `note`) und `tasks`. Jede Aufgabe hat `id`, `topic`, `format`, `q`,
+`explain` und optional `hint`, je nach Format:
+
+| Format | Felder |
+|---|---|
+| `mc` | `options`, `answer` (Index) |
+| `multi` | `options`, `answer` (Liste von Indizes) |
+| `tf` | `answer` (true/false) |
+| `short` | `answers` (erlaubte Schreibweisen; `"strict": true` schaltet die Tippfehler-Toleranz ab) |
+| `cloze` | `q` mit `___` je Lücke, `gaps` (je Lücke erlaubte Schreibweisen) |
+| `match` | `pairs` ([[links, rechts], …], rechte Seiten verschieden), optional `distractors` |
+| `order` | `items` in richtiger Reihenfolge |
+| `image` | `image` (Datei in `frontend/bilder/` ohne .svg), `regions` (Kennung → Name), `answer` (Kennung) |
+| `free` | `model` (Musterlösung), `criteria` (Prüfpunkte für die Eltern) |
+
+Beim Start wird das Paket geprüft (`katalog.validate_pack`) und übernommen; Freigaben und Sperren der Eltern bleiben.
+Aufgaben, die aus dem Paket verschwinden, werden nicht mehr gestellt. In SVG-Bildern trägt jedes antippbare Teil
+`data-region="<kennung>"`; `tests/test_katalog.py` prüft, dass jede Kennung im Bild vorkommt.
+
 ## Thema ohne Programmierung
 Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
 wenn ihm ein geprüfter Aufgabentyp zugeordnet ist. Sonst steht dort „noch nicht unterstützt“.

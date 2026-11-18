@@ -1,0 +1,565 @@
+"""Aufgabenkatalog für die Fächer außer Mathe.
+
+Die Aufgaben stehen als geprüfte Pakete in ``packs/<fach>.json`` und werden beim
+Start in die Tabelle ``task_bank`` übernommen. Gestellt wird eine Aufgabe nur, wenn
+ihr Thema eingeschaltet ist (das ist die Freigabe durch die Eltern) und sie nicht
+gesperrt ist. Die Lösung bleibt immer auf dem Server; das Tablet bekommt nur die
+Frage. Ob eine Antwort stimmt, entscheidet diese Datei nach festen Regeln, keine KI.
+
+Formate
+  mc      eine richtige Antwort aus mehreren       answer: Index
+  multi   mehrere richtige Antworten               answer: Liste von Indizes
+  tf      richtig oder falsch                      answer: true/false
+  short   kurze Textantwort                        answers: erlaubte Schreibweisen
+  cloze   Lückentext mit ___                       gaps: je Lücke erlaubte Schreibweisen
+  match   Zuordnung links → rechts                 pairs: [[links, rechts], …]
+  order   Reihenfolge                              items: in richtiger Reihenfolge
+  image   Bereich in einer Zeichnung antippen      image, regions, answer
+  free    freie Antwort, prüfen die Eltern         model: Musterlösung für die Eltern
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from datetime import date, timedelta
+from pathlib import Path
+
+from .subjects import MATH
+
+PACK_DIR = Path(__file__).parent / "packs"
+FORMATS = {"mc", "multi", "tf", "short", "cloze", "match", "order", "image", "free"}
+MAX_ATTEMPTS = 2
+RECENT_DAYS = 21  # so lange kommt eine Aufgabe möglichst nicht wieder
+
+
+def _err(msg: str, status: int = 400):
+    from .service import MathError
+    return MathError(msg, status)
+
+
+# ====================================================================== Pakete
+
+
+def load_pack(path: Path) -> dict:
+    pack = json.loads(path.read_text(encoding="utf-8"))
+    problems = validate_pack(pack)
+    if problems:
+        raise ValueError(f"{path.name}: " + "; ".join(problems[:5]))
+    return pack
+
+
+def validate_pack(pack: dict) -> list[str]:
+    """Prüft ein Paket auf Vollständigkeit. Leere Liste = alles in Ordnung."""
+    out = []
+    topics = {t["id"] for t in pack.get("topics", [])}
+    seen = set()
+    for t in pack.get("tasks", []):
+        tid = t.get("id", "?")
+        if tid in seen:
+            out.append(f"{tid}: doppelte Kennung")
+        seen.add(tid)
+        f = t.get("format")
+        if f not in FORMATS:
+            out.append(f"{tid}: unbekanntes Format {f}")
+            continue
+        if t.get("topic") not in topics:
+            out.append(f"{tid}: unbekanntes Thema")
+        if not str(t.get("q", "")).strip():
+            out.append(f"{tid}: keine Frage")
+        if f != "free" and not str(t.get("explain", "")).strip():
+            out.append(f"{tid}: keine Erklärung")
+        opts = t.get("options", [])
+        if f == "mc" and not (isinstance(t.get("answer"), int) and 0 <= t["answer"] < len(opts) and len(opts) >= 2):
+            out.append(f"{tid}: mc braucht Optionen und gültigen Index")
+        if f == "multi" and not (t.get("answer") and all(0 <= i < len(opts) for i in t["answer"])):
+            out.append(f"{tid}: multi braucht gültige Indizes")
+        if f == "tf" and not isinstance(t.get("answer"), bool):
+            out.append(f"{tid}: tf braucht true/false")
+        if f == "short" and not t.get("answers"):
+            out.append(f"{tid}: short braucht erlaubte Antworten")
+        if f == "cloze" and (t["q"].count("___") != len(t.get("gaps", [])) or not t.get("gaps")):
+            out.append(f"{tid}: Lücken und ___ passen nicht zusammen")
+        if f == "match" and len(t.get("pairs", [])) < 2:
+            out.append(f"{tid}: match braucht mindestens zwei Paare")
+        if f == "match" and len({p[1] for p in t.get("pairs", [])}) != len(t.get("pairs", [])):
+            out.append(f"{tid}: match braucht verschiedene rechte Seiten")
+        if f == "order" and len(t.get("items", [])) < 3:
+            out.append(f"{tid}: order braucht mindestens drei Schritte")
+        if f == "image" and (t.get("answer") not in (t.get("regions") or {}) or not t.get("image")):
+            out.append(f"{tid}: image braucht Bild, Bereiche und Lösung")
+        if f == "free" and not t.get("model"):
+            out.append(f"{tid}: free braucht eine Musterlösung")
+    return out
+
+
+def sync(m) -> None:
+    """Übernimmt die Pakete in die Datenbank. Freigaben und Sperren bleiben erhalten."""
+    if getattr(m, "_packs_synced", False):
+        return
+    now = m.clock.iso()
+    with m.db.tx():
+        for path in sorted(PACK_DIR.glob("*.json")):
+            pack = load_pack(path)
+            sid = pack["subject"]
+            if sid == MATH or not m.db.one("SELECT 1 FROM subjects WHERE id=?", (sid,)):
+                continue
+            for i, t in enumerate(pack["topics"]):
+                m.db.x("INSERT INTO subject_topics(subject_id,id,name,grade,sort,sensitive,note) VALUES(?,?,?,?,?,?,?) "
+                       "ON CONFLICT(subject_id,id) DO UPDATE SET name=excluded.name, grade=excluded.grade, "
+                       "sort=excluded.sort, sensitive=excluded.sensitive, note=excluded.note",
+                       (sid, t["id"], t["name"], t.get("grade", ""), (i + 1) * 10, int(bool(t.get("sensitive"))),
+                        t.get("note", "")))
+            ids = []
+            for t in pack["tasks"]:
+                ids.append(t["id"])
+                data = {k: v for k, v in t.items() if k not in ("id", "topic", "format")}
+                m.db.x("INSERT INTO task_bank(id,subject_id,topic_id,format,data,pack_version,updated_at) "
+                       "VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET topic_id=excluded.topic_id, "
+                       "format=excluded.format, data=excluded.data, pack_version=excluded.pack_version, retired=0, "
+                       "updated_at=CASE WHEN task_bank.data=excluded.data THEN task_bank.updated_at ELSE excluded.updated_at END",
+                       (t["id"], sid, t["topic"], t["format"], json.dumps(data, ensure_ascii=False),
+                        pack.get("version", 1), now))
+            # Aus dem Paket entfernte Aufgaben werden nicht mehr gestellt, bleiben aber für alte Serien erhalten
+            m.db.x(f"UPDATE task_bank SET retired=1 WHERE subject_id=? AND id NOT IN ({','.join('?' * len(ids))})",
+                   (sid, *ids))
+    m._packs_synced = True
+
+
+def has_catalog(m, subject: str) -> bool:
+    sync(m)
+    return bool(m.db.one("SELECT 1 FROM subject_topics WHERE subject_id=? LIMIT 1", (subject,)))
+
+
+def available_count(m, subject: str) -> int:
+    sync(m)
+    row = m.db.one("SELECT COUNT(*) c FROM task_bank b JOIN subject_topics t ON t.subject_id=b.subject_id AND t.id=b.topic_id "
+                   "WHERE b.subject_id=? AND t.enabled=1 AND b.locked=0 AND b.retired=0", (subject,))
+    return row["c"] if row else 0
+
+
+# ====================================================================== Prüfen
+
+
+def norm(text: str) -> str:
+    t = unicodedata.normalize("NFC", str(text or "")).strip().lower()
+    t = re.sub(r"[.,;:!?\"'„“”()]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return re.sub(r"^(der|die|das|ein|eine|den|dem) ", "", t)
+
+
+def _lev(a: str, b: str, limit: int) -> int:
+    if abs(len(a) - len(b)) > limit:
+        return limit + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def text_matches(given: str, allowed: list[str], tolerant: bool = True) -> tuple[bool, bool]:
+    """(richtig, mit Tippfehler). Tippfehler nur in Sachfächern und erst ab 5 Buchstaben."""
+    g = norm(given)
+    if not g:
+        return False, False
+    for a in allowed:
+        if g == norm(a):
+            return True, False
+    if tolerant:
+        for a in allowed:
+            n = norm(a)
+            limit = 2 if len(n) >= 10 else 1 if len(n) >= 5 else 0
+            if limit and _lev(g, n, limit) <= limit:
+                return True, True
+    return False, False
+
+
+def check(fmt: str, data: dict, payload: dict, answer, tolerant: bool = True) -> dict:
+    """Prüft eine Antwort. Rückgabe: {"correct": bool, "typo": bool, "parts": [...]?}."""
+    if fmt == "mc":
+        try:
+            shown = int(answer)
+            return {"correct": payload["order"][shown] == data["answer"]}
+        except (TypeError, ValueError, IndexError, KeyError):
+            return {"correct": False}
+    if fmt == "multi":
+        try:
+            chosen = {payload["order"][int(i)] for i in (answer or [])}
+        except (TypeError, ValueError, IndexError):
+            return {"correct": False}
+        return {"correct": chosen == set(data["answer"])}
+    if fmt == "tf":
+        return {"correct": answer is not None and bool(answer) == bool(data["answer"]) and isinstance(answer, bool)}
+    if fmt == "short":
+        ok, typo = text_matches(answer if isinstance(answer, str) else "", data["answers"], tolerant)
+        return {"correct": ok, "typo": typo}
+    if fmt == "cloze":
+        given = answer if isinstance(answer, list) else []
+        parts, typo = [], False
+        for i, allowed in enumerate(data["gaps"]):
+            ok, t = text_matches(given[i] if i < len(given) else "", allowed, tolerant)
+            parts.append(ok)
+            typo = typo or t
+        return {"correct": all(parts), "typo": typo, "parts": parts}
+    if fmt == "match":
+        given = answer if isinstance(answer, dict) else {}
+        parts = []
+        for i, (_, right) in enumerate(data["pairs"]):
+            try:
+                parts.append(payload["rights"][int(given.get(str(i)))] == right)
+            except (TypeError, ValueError, IndexError):
+                parts.append(False)
+        return {"correct": all(parts), "parts": parts}
+    if fmt == "order":
+        try:
+            seq = [payload["items"][int(i)] for i in (answer or [])]
+        except (TypeError, ValueError, IndexError):
+            return {"correct": False}
+        return {"correct": seq == data["items"]}
+    if fmt == "image":
+        return {"correct": str(answer) == data["answer"]}
+    raise ValueError(fmt)
+
+
+def solution_text(fmt: str, data: dict) -> str:
+    if fmt in ("mc",):
+        return data["options"][data["answer"]]
+    if fmt == "multi":
+        return ", ".join(data["options"][i] for i in sorted(data["answer"]))
+    if fmt == "tf":
+        return "richtig" if data["answer"] else "falsch"
+    if fmt == "short":
+        return data["answers"][0]
+    if fmt == "cloze":
+        return " · ".join(g[0] for g in data["gaps"])
+    if fmt == "match":
+        return "; ".join(f"{a} → {b}" for a, b in data["pairs"])
+    if fmt == "order":
+        return " → ".join(data["items"])
+    if fmt == "image":
+        return data["regions"][data["answer"]]
+    if fmt == "free":
+        return data.get("model", "")
+    return ""
+
+
+def make_payload(fmt: str, data: dict, rng) -> dict:
+    """Was das Tablet sieht (ohne Lösung). Reihenfolgen werden gemischt und gemerkt."""
+    p: dict = {"format": fmt, "q": data["q"]}
+    if data.get("image") and fmt != "image":
+        p["image"] = data["image"]
+    if fmt in ("mc", "multi"):
+        order = list(range(len(data["options"])))
+        if not data.get("keep_order"):
+            rng.shuffle(order)
+        p["order"] = order
+        p["options"] = [data["options"][i] for i in order]
+        if fmt == "multi":
+            p["hint_count"] = len(data["answer"])
+    elif fmt == "cloze":
+        p["gaps"] = len(data["gaps"])
+        if data.get("bank"):
+            p["bank"] = sorted(data["bank"], key=lambda _: rng.random())
+    elif fmt == "match":
+        p["lefts"] = [a for a, _ in data["pairs"]]
+        rights = [b for _, b in data["pairs"]] + list(data.get("distractors", []))
+        rng.shuffle(rights)
+        p["rights"] = rights
+    elif fmt == "order":
+        items = list(data["items"])
+        while items == data["items"]:
+            rng.shuffle(items)
+        p["items"] = items
+    elif fmt == "image":
+        p["image"] = data["image"]
+        p["regions"] = sorted(data["regions"].keys())
+    return p
+
+
+def public_payload(p: dict) -> dict:
+    """Ohne interne Zuordnungen (Reihenfolge der Optionen)."""
+    return {k: v for k, v in p.items() if k != "order"}
+
+
+# ====================================================================== Serien
+
+
+def _subject_row(m, subject: str):
+    if subject == MATH:
+        raise _err("Mathe läuft über die Mathe-Seite.")
+    return m._subject(subject)
+
+
+def _rules(row) -> dict:
+    r = json.loads(row["rules"] or "{}")
+    return {"success_pct": int(r.get("success_pct", 80)), "retry_counts": r.get("retry_counts", True) is not False}
+
+
+def today_session(m, subject: str):
+    return m.db.one("SELECT * FROM lw_sessions WHERE subject_id=? AND day=? AND kind='daily'",
+                    (subject, m.clock.today().isoformat()))
+
+
+def start(m, subject: str, user: str) -> dict:
+    """Startet bzw. setzt die heutige Serie eines Fachs fort. Idempotent."""
+    from . import lernwelt
+    row = _subject_row(m, subject)
+    sync(m)
+    today = m.clock.today()
+    existing = today_session(m, subject)
+    if existing:
+        return session_view(m, existing["id"])
+    if not row["enabled"]:
+        raise _err(f"{row['name']} ist noch nicht eingeschaltet.", 409)
+    if m.day_info(today)["kind"] is None:
+        raise _err("Heute ist lernfrei.", 409)
+    count = lernwelt.plan_for(m, subject, today)[today.weekday()]["count"]
+    if not count:
+        raise _err(f"{row['name']} steht heute nicht auf dem Plan.", 409)
+    picks = _pick(m, subject, count, today)
+    if not picks:
+        raise _err(f"Für {row['name']} sind noch keine Themen freigegeben.", 409)
+    rng = m._rng("lw", subject, today.isoformat())
+    with m.db.tx():
+        again = today_session(m, subject)
+        if again:
+            return session_view(m, again["id"])
+        cur = m.db.x("INSERT INTO lw_sessions(subject_id,day,kind,status,total,created_at) VALUES(?,?,'daily','open',?,?)",
+                     (subject, today.isoformat(), len(picks), m.clock.iso()))
+        sid = cur.lastrowid
+        for i, b in enumerate(picks):
+            payload = make_payload(b["format"], json.loads(b["data"]), rng)
+            m.db.x("INSERT INTO lw_tasks(session_id,idx,bank_id,payload) VALUES(?,?,?,?)",
+                   (sid, i, b["id"], json.dumps(payload, ensure_ascii=False)))
+        m.audit(user, "fach_serie_start", {"subject": subject, "id": sid, "total": len(picks)})
+    return session_view(m, sid)
+
+
+def _pick(m, subject: str, count: int, day: date) -> list:
+    rows = m.db.q("SELECT b.* FROM task_bank b JOIN subject_topics t ON t.subject_id=b.subject_id AND t.id=b.topic_id "
+                  "WHERE b.subject_id=? AND t.enabled=1 AND b.locked=0 AND b.retired=0 ORDER BY b.id", (subject,))
+    if not rows:
+        return []
+    since = (day - timedelta(days=RECENT_DAYS)).isoformat()
+    recent = {r["bank_id"]: r["wrong"] for r in m.db.q(
+        "SELECT t.bank_id, MAX(COALESCE(t.first_correct,1)=0) wrong FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
+        "WHERE s.subject_id=? AND s.day>=? GROUP BY t.bank_id", (subject, since))}
+    rng = m._rng("lw-pick", subject, day.isoformat())
+    fresh = [r for r in rows if r["id"] not in recent]
+    retry = [r for r in rows if recent.get(r["id"])]          # zuletzt falsch: gern wieder
+    seen = [r for r in rows if r["id"] in recent and not recent[r["id"]]]
+    for group in (fresh, retry, seen):
+        rng.shuffle(group)
+    # Etwa ein Fünftel Wiederholung falsch gelöster Aufgaben, Rest neu, dann Bekanntes
+    n_retry = min(len(retry), max(1, count // 5)) if retry else 0
+    out = retry[:n_retry] + fresh[:count - n_retry]
+    if len(out) < count:
+        rest = [r for r in retry[n_retry:] + seen if r not in out]
+        out += rest[:count - len(out)]
+    # Themen mischen, damit nicht fünf Fragen zum selben Thema hintereinander kommen
+    rng.shuffle(out)
+    return out[:count]
+
+
+def _task_row(m, tid: int):
+    row = m.db.one("SELECT t.*, s.subject_id, s.day, s.status AS session_status, b.format, b.data, b.topic_id "
+                   "FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id JOIN task_bank b ON b.id=t.bank_id WHERE t.id=?",
+                   (tid,))
+    if not row:
+        raise _err("Aufgabe nicht gefunden", 404)
+    return row
+
+
+def _task_view(row, with_solution: bool = False) -> dict:
+    payload = json.loads(row["payload"])
+    data = json.loads(row["data"])
+    v = {"id": row["id"], "idx": row["idx"], "format": row["format"], "payload": public_payload(payload),
+         "attempts": row["attempts"], "done": bool(row["done"]), "answer": json.loads(row["answer"]) if row["answer"] else None,
+         "first_correct": row["first_correct"], "final_correct": row["final_correct"], "review": row["review"],
+         "review_note": row["review_note"], "max_attempts": 1 if row["format"] == "free" else MAX_ATTEMPTS}
+    if row["attempts"] and not row["done"]:
+        v["hint"] = data.get("hint") or "Lies die Frage noch einmal genau."
+    if row["done"] or with_solution:
+        if row["format"] != "free" or row["review"] in ("ok", "wrong") or with_solution:
+            v["solution"] = solution_text(row["format"], data)
+        v["explain"] = data.get("explain", "")
+    return v
+
+
+def session_view(m, sid: int) -> dict:
+    s = m.db.one("SELECT * FROM lw_sessions WHERE id=?", (sid,))
+    if not s:
+        raise _err("Serie nicht gefunden", 404)
+    sub = m._subject(s["subject_id"])
+    rows = m.db.q("SELECT t.*, b.format, b.data, b.topic_id FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
+                  "WHERE t.session_id=? ORDER BY t.idx", (sid,))
+    tasks = [_task_view(r) for r in rows]
+    return {"id": sid, "subject": s["subject_id"], "subject_name": sub["name"], "color": sub["color"], "day": s["day"],
+            "status": s["status"], "total": s["total"], "done": sum(1 for t in tasks if t["done"]),
+            "result": json.loads(s["result"]) if s["result"] else None, "tasks": tasks, "rules": _rules(sub)}
+
+
+def answer(m, tid: int, given) -> dict:
+    row = _task_row(m, tid)
+    if row["session_status"] != "open":
+        raise _err("Diese Serie ist schon abgeschlossen.", 409)
+    if row["day"] != m.clock.today().isoformat() and not _carry_ok(m, row["day"]):
+        raise _err("Diese Serie ist von einem anderen Tag.", 409)
+    if row["done"]:
+        return {"task": _task_view(row), "session": session_view(m, row["session_id"])}
+    fmt, data = row["format"], json.loads(row["data"])
+    now = m.clock.iso()
+    with m.db.tx():
+        if fmt == "free":
+            text = str(given or "").strip()
+            if len(text) < 3:
+                raise _err("Bitte schreib eine Antwort.")
+            m.db.x("UPDATE lw_tasks SET answer=?, attempts=1, done=1, review='pending', answered_at=? WHERE id=?",
+                   (json.dumps(text[:2000], ensure_ascii=False), now, tid))
+            res = {"correct": None, "review": True}
+        else:
+            tolerant = not data.get("strict", False)
+            res = check(fmt, data, json.loads(row["payload"]), given, tolerant)
+            attempts = row["attempts"] + 1
+            first = row["first_correct"] if row["attempts"] else int(res["correct"])
+            done = res["correct"] or attempts >= MAX_ATTEMPTS
+            m.db.x("UPDATE lw_tasks SET answer=?, attempts=?, first_correct=?, final_correct=?, done=?, answered_at=? WHERE id=?",
+                   (json.dumps(given, ensure_ascii=False), attempts, first, int(res["correct"]), int(done), now, tid))
+        _maybe_finish(m, row["session_id"])
+    m.publish()
+    task = _task_view(_task_row(m, tid))
+    return {"result": res, "task": task, "session": session_view(m, row["session_id"])}
+
+
+def _carry_ok(m, day: str) -> bool:
+    """Wie in Mathe: eine vor Mitternacht begonnene Serie darf bis 1 Uhr fertig werden."""
+    now = m.clock.now()
+    return now.hour < 1 and day == (now.date() - timedelta(days=1)).isoformat()
+
+
+def _maybe_finish(m, sid: int) -> None:
+    s = m.db.one("SELECT * FROM lw_sessions WHERE id=?", (sid,))
+    if s["status"] not in ("open", "review"):
+        return
+    rows = m.db.q("SELECT * FROM lw_tasks WHERE session_id=?", (sid,))
+    if not all(r["done"] for r in rows):
+        return
+    if any(r["review"] == "pending" for r in rows):
+        if s["status"] != "review":
+            m.db.x("UPDATE lw_sessions SET status='review' WHERE id=?", (sid,))
+        return
+    sub = m._subject(s["subject_id"])
+    rules = _rules(sub)
+    total = len(rows)
+
+    def ok(r, final):
+        if r["review"]:
+            return r["review"] == "ok"
+        return bool(r["final_correct"] if final else r["first_correct"])
+
+    first = sum(1 for r in rows if ok(r, False))
+    final = sum(1 for r in rows if ok(r, True))
+    counted = final if rules["retry_counts"] else first
+    pct = round(100 * counted / total) if total else 0
+    success = pct >= rules["success_pct"]
+    result = {"first_correct": first, "final_correct": final, "total": total, "pct": pct,
+              "needed_pct": rules["success_pct"], "success": success, "star": False}
+    if success:
+        result["star"] = m._add_star(f"day:{s['day']}", 1, "daily", s["day"], "system",
+                                     f"{sub['name']}: Lerntag geschafft", subject=s["subject_id"])
+    m.db.x("UPDATE lw_sessions SET status='completed', completed_at=?, result=? WHERE id=?",
+           (m.clock.iso(), json.dumps(result), sid))
+    m._event("fach_serie_abgeschlossen", {"fach": s["subject_id"], "fach_name": sub["name"], "richtig": counted,
+                                          "gesamt": total, "stern": result["star"]})
+
+
+def status_for_today(m, subject: str) -> str | None:
+    s = today_session(m, subject)
+    if not s:
+        return None
+    if s["status"] == "open":
+        return "in_arbeit"
+    if s["status"] == "review":
+        return "pruefung"
+    res = json.loads(s["result"] or "{}")
+    return "geschafft" if res.get("success") else "bearbeitet"
+
+
+# ====================================================================== Eltern
+
+
+def catalog(m, subject: str) -> dict:
+    row = _subject_row(m, subject)
+    sync(m)
+    topics = []
+    for t in m.db.q("SELECT * FROM subject_topics WHERE subject_id=? ORDER BY sort", (subject,)):
+        tasks = []
+        for b in m.db.q("SELECT * FROM task_bank WHERE subject_id=? AND topic_id=? AND retired=0 ORDER BY id",
+                        (subject, t["id"])):
+            data = json.loads(b["data"])
+            tasks.append({"id": b["id"], "format": b["format"], "q": data["q"], "options": data.get("options"),
+                          "solution": solution_text(b["format"], data), "hint": data.get("hint", ""),
+                          "explain": data.get("explain", ""), "locked": bool(b["locked"]), "image": data.get("image")})
+        stats = m.db.one("SELECT COUNT(*) n, SUM(COALESCE(t.first_correct,0)) ok FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
+                         "WHERE b.subject_id=? AND b.topic_id=? AND t.done=1 AND t.review IS NULL", (subject, t["id"]))
+        topics.append({"id": t["id"], "name": t["name"], "grade": t["grade"], "sensitive": bool(t["sensitive"]),
+                       "note": t["note"], "enabled": bool(t["enabled"]), "tasks": tasks,
+                       "answered": stats["n"] or 0, "first_correct": stats["ok"] or 0})
+    return {"subject": subject, "name": row["name"], "color": row["color"], "enabled": bool(row["enabled"]),
+            "topics": topics, "available": available_count(m, subject)}
+
+
+def set_topic(m, subject: str, topic: str, enabled: bool, user: str) -> dict:
+    _subject_row(m, subject)
+    sync(m)
+    t = m.db.one("SELECT * FROM subject_topics WHERE subject_id=? AND id=?", (subject, topic))
+    if not t:
+        raise _err("Thema nicht gefunden", 404)
+    if bool(t["enabled"]) != bool(enabled):
+        with m.db.tx():
+            m.db.x("UPDATE subject_topics SET enabled=? WHERE subject_id=? AND id=?", (int(bool(enabled)), subject, topic))
+            m.audit(user, "fach_thema", {"subject": subject, "topic": topic, "enabled": bool(enabled)})
+            # Ohne freigegebene Aufgaben kann das Fach nicht eingeschaltet bleiben
+            if not enabled and not available_count(m, subject):
+                m.db.x("UPDATE subjects SET enabled=0 WHERE id=?", (subject,))
+    return catalog(m, subject)
+
+
+def set_task_locked(m, task_id: str, locked: bool, user: str) -> dict:
+    b = m.db.one("SELECT * FROM task_bank WHERE id=?", (task_id,))
+    if not b or b["subject_id"] == MATH:
+        raise _err("Aufgabe nicht gefunden", 404)
+    with m.db.tx():
+        m.db.x("UPDATE task_bank SET locked=? WHERE id=?", (int(bool(locked)), task_id))
+        m.audit(user, "fach_aufgabe_sperren", {"task": task_id, "locked": bool(locked)})
+    return catalog(m, b["subject_id"])
+
+
+def pending_reviews(m) -> list[dict]:
+    out = []
+    for r in m.db.q("SELECT t.*, s.subject_id, s.day, b.format, b.data, b.topic_id FROM lw_tasks t "
+                    "JOIN lw_sessions s ON s.id=t.session_id JOIN task_bank b ON b.id=t.bank_id "
+                    "WHERE t.review='pending' ORDER BY t.answered_at"):
+        data = json.loads(r["data"])
+        out.append({"id": r["id"], "subject": r["subject_id"], "subject_name": m._subject(r["subject_id"])["name"],
+                    "day": r["day"], "q": data["q"], "model": data.get("model", ""), "criteria": data.get("criteria", []),
+                    "answer": json.loads(r["answer"]) if r["answer"] else ""})
+    return out
+
+
+def review(m, tid: int, ok: bool, note: str, user: str) -> dict:
+    row = _task_row(m, tid)
+    if row["review"] != "pending":
+        raise _err("Diese Antwort ist schon bewertet.", 409)
+    with m.db.tx():
+        m.db.x("UPDATE lw_tasks SET review=?, review_by=?, review_at=?, review_note=?, first_correct=?, final_correct=? "
+               "WHERE id=?", ("ok" if ok else "wrong", user, m.clock.iso(), (note or "").strip()[:500],
+                              int(ok), int(ok), tid))
+        m.audit(user, "elternpruefung", {"task": tid, "ok": bool(ok)})
+        _maybe_finish(m, row["session_id"])
+    m.publish()
+    return {"pending": pending_reviews(m)}

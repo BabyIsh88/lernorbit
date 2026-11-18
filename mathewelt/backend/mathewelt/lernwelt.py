@@ -35,14 +35,11 @@ def empty_plan() -> list[dict]:
 
 
 def has_tasks(m, subject: str) -> bool:
-    """Gibt es für das Fach geprüfte Aufgaben? Bisher nur für Mathematik."""
+    """Gibt es für das Fach freigegebene Aufgaben (eingeschaltete Themen)?"""
     if subject == MATH:
         return True
-    try:
-        row = m.db.one("SELECT COUNT(*) c FROM task_bank WHERE subject_id=? AND status='approved'", (subject,))
-        return bool(row and row["c"])
-    except Exception:  # Aufgabenkatalog gibt es erst ab einer späteren Version
-        return False
+    from . import katalog
+    return katalog.available_count(m, subject) > 0
 
 
 def plan_for(m, subject: str, day: date | None = None) -> list[dict]:
@@ -118,7 +115,7 @@ def update_subject(m, subject: str, data: dict, user: str) -> dict:
         if subject == MATH and not want:
             raise _err("Mathematik bleibt immer eingeschaltet.")
         if want and not enabled and not has_tasks(m, subject):
-            raise _err(f"Für {row['name']} gibt es noch keine geprüften Aufgaben. Das Fach kommt in einer der nächsten Versionen.")
+            raise _err(f"Für {row['name']} ist noch kein Thema freigegeben. Schalte zuerst im Aufgabenkatalog die Themen ein, die {row['name']} schon hatte.")
         if want != enabled:
             changes["enabled"] = want
             enabled = want
@@ -176,7 +173,8 @@ def today_plan(m) -> dict:
         elif not entry["count"]:
             item["status"] = "nicht_dran"
         else:
-            item["status"] = "offen"
+            from . import katalog
+            item["status"] = katalog.status_for_today(m, sid) or "offen"
         items.append(item)
     planned = [i for i in items if i["enabled"] and i["count"] and i["status"] != "frei"]
     return {"date": today.isoformat(), "weekday": t["weekday"], "free": info["kind"] is None,
@@ -208,12 +206,14 @@ def stars_detail(m, history: int = 30) -> list[dict]:
 
 
 def parent_view(m) -> dict:
+    from . import katalog
     subs = []
     for s in m.subjects():
         if s["archived"]:
             continue
         subs.append({"id": s["id"], "name": s["name"], "color": s["color"], "icon": s["icon"],
                      "enabled": bool(s["enabled"]), "fixed": s["id"] == MATH, "rules": s["rules"],
-                     "available": has_tasks(m, s["id"]), "plan": plan_for(m, s["id"])})
+                     "available": 1 if s["id"] == MATH else katalog.available_count(m, s["id"]),
+                     "has_catalog": s["id"] != MATH and katalog.has_catalog(m, s["id"]), "plan": plan_for(m, s["id"])})
     return {"subjects": subs, "pending": pending_plans(m), "weekdays": WEEKDAY_NAMES,
-            "max_count": MAX_COUNT, "today": today_plan(m)}
+            "max_count": MAX_COUNT, "today": today_plan(m), "reviews": len(katalog.pending_reviews(m))}

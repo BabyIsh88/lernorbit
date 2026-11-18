@@ -325,8 +325,9 @@ def p_overview(u: User = Depends(parent_only)):
     m = mw()
     today = m.clock.today()
     mon = week_monday(today)
-    from . import lernwelt
+    from . import katalog, lernwelt
     return {"today": m.today_state(), "stars": m.stars_summary(), "lernwelt": lernwelt.today_plan(m),
+            "reviews": len(katalog.pending_reviews(m)),
             "subjects": m.stars_all(),
             "week": m.day_results(mon, mon + timedelta(days=6)),
             "stats_week": m.topic_stats(mon, mon + timedelta(days=6)),
@@ -528,6 +529,65 @@ def p_stars(u: User = Depends(parent_only)):
     return {"summary": m.stars_summary(), "ledger": m.ledger(),
             "rewards": [dict(r) for r in m.db.q("SELECT * FROM rewards ORDER BY id DESC")],
             "subjects": m.stars_all()}
+
+
+# ---------------------------------------------------------------- Fächer mit Aufgabenkatalog
+
+@app.post("/api/child/fach/{subject}/start")
+def child_fach_start(subject: str, u: User = Depends(child_or_parent)):
+    from . import katalog
+    return katalog.start(mw(), subject, u.label)
+
+
+@app.get("/api/child/fach/{subject}")
+def child_fach(subject: str, u: User = Depends(child_or_parent)):
+    """Fachseite: heutige Serie (falls schon begonnen), Plan und Sterne des Fachs."""
+    from . import katalog, lernwelt
+    m = mw()
+    s = katalog.today_session(m, subject)
+    plan = next((i for i in lernwelt.today_plan(m)["items"] if i["subject"] == subject), None)
+    if not plan or subject == "mathe":
+        raise HTTPException(404, "Fach nicht gefunden")
+    return {"plan": plan, "stars": m.stars_summary(subject),
+            "session": katalog.session_view(m, s["id"]) if s else None}
+
+
+@app.post("/api/child/fach/task/{tid}/answer")
+async def child_fach_answer(tid: int, request: Request, u: User = Depends(child_or_parent)):
+    from . import katalog
+    body = await request.json()
+    return katalog.answer(mw(), tid, body.get("answer"))
+
+
+@app.get("/api/parent/katalog/{subject}")
+def p_katalog(subject: str, u: User = Depends(parent_only)):
+    from . import katalog
+    return katalog.catalog(mw(), subject)
+
+
+@app.put("/api/parent/katalog/{subject}/topics/{topic}")
+async def p_katalog_topic(subject: str, topic: str, request: Request, u: User = Depends(parent_only)):
+    from . import katalog
+    return katalog.set_topic(mw(), subject, topic, bool((await request.json()).get("enabled")), u.label)
+
+
+@app.put("/api/parent/katalog/task/{task_id}")
+async def p_katalog_task(task_id: str, request: Request, u: User = Depends(parent_only)):
+    from . import katalog
+    return katalog.set_task_locked(mw(), task_id, bool((await request.json()).get("locked")), u.label)
+
+
+@app.get("/api/parent/reviews")
+def p_reviews(u: User = Depends(parent_only)):
+    from . import katalog
+    return {"pending": katalog.pending_reviews(mw())}
+
+
+@app.post("/api/parent/reviews/{tid}")
+async def p_review(tid: int, request: Request, u: User = Depends(parent_only)):
+    from . import katalog
+    b = await request.json()
+    return katalog.review(mw(), tid, bool(b.get("ok")), b.get("note", ""), u.label)
 
 
 @app.get("/api/parent/lernwelt")

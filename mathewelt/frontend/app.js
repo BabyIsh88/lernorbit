@@ -5,6 +5,7 @@ import { api, h, names } from "./core.js";
 import { viewLearn, viewProgress, viewStart } from "./child.js";
 import { viewBlitz, viewBlitzRound } from "./blitz.js";
 import { pSubjects, viewLernwelt, viewStarsAll } from "./lernwelt.js";
+import { pKatalog, pReviews, viewFach } from "./fach.js";
 import { pGrades, pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
 
 const app = document.getElementById("app");
@@ -46,14 +47,15 @@ async function renderChild(parts, root) {
   else if (page === "sterne") await viewStarsAll(main);
   else if (page === "fortschritt") await viewProgress(main);
   else if (page === "mathe") await viewStart(main);
+  else if (page === "fach" && id) await viewFach(main, id);
   else await viewLernwelt(main);
-  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page === "mathe" ? "start" : page || "start"));
+  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page === "mathe" || page === "fach" ? "start" : page || "start"));
 }
 
 async function renderParent(parts, root) {
   const [, page = "uebersicht", arg] = parts;
   root.append(header("Lernwelt Elternbereich"));
-  const tab = page === "serie" ? "ergebnisse" : page;
+  const tab = page === "serie" ? "ergebnisse" : page === "katalog" || page === "pruefen" ? "faecher" : page;
   root.append(parentNav(tab));
   const main = h("main");
   root.append(main);
@@ -61,6 +63,8 @@ async function renderParent(parts, root) {
     case "ergebnisse": return pResults(main);
     case "serie": return pSession(main, Number(arg));
     case "faecher": return pSubjects(main);
+    case "katalog": return pKatalog(main, arg);
+    case "pruefen": return pReviews(main);
     case "themen": return pTopics(main);
     case "wochenplan": return pPlan(main, arg);
     case "sterne": return pStars(main);

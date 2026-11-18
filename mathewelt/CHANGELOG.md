@@ -1,5 +1,28 @@
 # Änderungen
 
+## 0.1.2
+- **Biologie** ist das erste Fach nach Mathe: 122 geprüfte Aufgaben in 11 Themen für Klasse 7/8 (Gymnasium
+  Thüringen): Wirbellose, Weichtiere, Ringelwürmer, Insekten, Spinnen- und Krebstiere, Pflanzen- und Tierzelle,
+  Mikroskopieren, Bakterien und Viren, Sinnesorgane und Nerven, Ernährung und Verdauung sowie Pubertät, Sexualität
+  und Verhütung. Alle Themen sind zuerst aus; das Thema Pubertät ist als sensibel markiert und fragt vor dem
+  Einschalten nach.
+- **Aufgabenkatalog** im Elternbereich (Fächer & Lernplan → Aufgabenkatalog): jedes Thema mit allen Aufgaben,
+  Lösungen, Tipps und Erklärungen ansehen, Themen freigeben (= einschalten), einzelne Aufgaben sperren. Ein Fach lässt
+  sich einschalten, sobald mindestens ein Thema freigegeben ist.
+- **Neun Aufgabenformate**: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort (kleine Tippfehler werden in
+  Sachfächern akzeptiert), Lückentext, Zuordnung, Reihenfolge, Bild antippen (Tier- und Pflanzenzelle, Insekt) und
+  freie Antwort. Zwei Versuche je Aufgabe, nach dem ersten ein Tipp, danach Lösung und Erklärung. Die Lösung bleibt
+  immer auf dem Server.
+- **Fachserien**: Am Lerntag kommen so viele Aufgaben, wie im Lernplan stehen, gemischt aus den freigegebenen
+  Themen. Falsch gelöste Aufgaben kommen in den nächsten Tagen gezielt wieder. Der Stern gibt es nach der
+  Erfolgsregel des Fachs (Standard 80 %, Nachbearbeitung zählt), höchstens einen je Fach und Tag.
+- **Elternprüfung**: Freie Antworten landen in der Prüfliste (Übersicht → „Jetzt prüfen“). Der Stern kommt, wenn alle
+  Antworten der Serie bewertet sind. Ein Hinweis an das Kind ist möglich.
+- Startseite und Fachkacheln führen direkt zur Fachseite. Neues Ereignis `mathewelt_fach_serie_abgeschlossen`.
+- Neue Tabellen `subject_topics`, `task_bank`, `lw_sessions`, `lw_tasks`. Aufgabenpakete liegen als JSON in
+  `backend/mathewelt/packs/`, Bilder in `frontend/bilder/`.
+- 19 neue Tests (insgesamt 693), darunter Paketprüfung, alle Formate, Sternregel und Elternprüfung.
+
 ## 0.1.1
 - Neue Startseite der Lernwelt: Begrüßung, „Mein Plan für heute“ über alle Fächer und sechs farbige Fachkacheln
   (Hochformat 2, Querformat 3 je Zeile) mit Sternreihe, Stand und ob das Fach heute Pflicht ist. Die bisherige
