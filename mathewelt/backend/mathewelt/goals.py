@@ -30,7 +30,7 @@ def week_goals(mw, day: date | None = None) -> dict:
 
     learning = [mon + timedelta(days=i) for i in range(5) if mw.day_info(mon + timedelta(days=i))["kind"]]
     if learning:
-        stars = mw.db.one("SELECT COUNT(*) c FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0 "
+        stars = mw.db.one("SELECT COUNT(*) c FROM star_ledger WHERE subject_id='mathe' AND reason IN ('daily','friday') AND delta>0 "
                           "AND day BETWEEN ? AND ?", (a, b))["c"]
         target = len(learning) - (1 if len(learning) >= 4 else 0)
         goals.append({"code": "sterne", "icon": "star", "title": f"{target} Stern{'e' if target != 1 else ''} sammeln",

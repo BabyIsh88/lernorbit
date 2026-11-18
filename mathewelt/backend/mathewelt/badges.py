@@ -56,11 +56,11 @@ TOPIC_ICONS = {"brueche": "pie", "multiplikation": "times", "division": "divide"
 
 def _stats(mw) -> dict:
     db = mw.db
-    stars = db.one("SELECT COUNT(*) c FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0")["c"]
+    stars = db.one("SELECT COUNT(*) c FROM star_ledger WHERE subject_id='mathe' AND reason IN ('daily','friday') AND delta>0")["c"]
     solved = db.one("SELECT COUNT(*) c FROM tasks t JOIN sessions s ON s.id=t.session_id "
                     "WHERE t.status='done' AND t.final_correct=1 AND s.kind!='placement'")["c"]
     fixed = db.one("SELECT COUNT(*) c FROM review_items WHERE status='done'")["c"]
-    rewards = db.one("SELECT COUNT(*) c FROM rewards WHERE status!='cancelled'")["c"]
+    rewards = db.one("SELECT COUNT(*) c FROM rewards WHERE subject_id='mathe' AND status!='cancelled'")["c"]
     blitz = db.one("SELECT MAX(correct) m FROM blitz_rounds WHERE status='done'")["m"] or 0
     flawless = db.one(
         "SELECT COUNT(*) c FROM sessions s WHERE s.kind='daily' AND s.status='completed' AND NOT EXISTS ("
@@ -88,7 +88,7 @@ def _stats(mw) -> dict:
 
 def _streaks(mw) -> dict:
     """Längste Folge erfolgreicher Lerntage; Wochenende, Ferien, Feiertage unterbrechen nicht."""
-    star_days = {r["day"] for r in mw.db.q("SELECT day FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0")}
+    star_days = {r["day"] for r in mw.db.q("SELECT day FROM star_ledger WHERE subject_id='mathe' AND reason IN ('daily','friday') AND delta>0")}
     first = mw.db.one("SELECT MIN(day) d FROM sessions WHERE kind IN ('daily','friday')")["d"]
     best = cur = 0
     full_week = False
