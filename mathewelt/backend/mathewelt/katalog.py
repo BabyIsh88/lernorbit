@@ -11,11 +11,14 @@ Formate
   multi   mehrere richtige Antworten               answer: Liste von Indizes
   tf      richtig oder falsch                      answer: true/false
   short   kurze Textantwort                        answers: erlaubte Schreibweisen
+          (exact: true = Groß- und Kleinschreibung zählt, keine Tippfehler-Toleranz, z. B. Rechtschreibung)
   cloze   Lückentext mit ___                       gaps: je Lücke erlaubte Schreibweisen
   match   Zuordnung links → rechts                 pairs: [[links, rechts], …]
   order   Reihenfolge                              items: in richtiger Reihenfolge
   image   Bereich in einer Zeichnung antippen      image, regions, answer
   free    freie Antwort, prüfen die Eltern         model: Musterlösung für die Eltern
+
+Jede Aufgabe kann zusätzlich ein Bild (image) oder einen Lesetext (text) über der Frage zeigen.
 """
 
 from __future__ import annotations
@@ -173,10 +176,19 @@ def _num_unit(text: str):
     return float(m.group(1).replace(",", ".")), unit
 
 
-def text_matches(given: str, allowed: list[str], tolerant: bool = True) -> tuple[bool, bool]:
+def _exact(text: str) -> str:
+    t = unicodedata.normalize("NFC", str(text or "")).strip()
+    return re.sub(r"\s+", " ", t).rstrip(".")
+
+
+def text_matches(given: str, allowed: list[str], tolerant: bool = True, exact: bool = False) -> tuple[bool, bool]:
     """(richtig, mit Tippfehler). Tippfehler nur in Sachfächern und erst ab 5 Buchstaben.
     Zahlen werden genau verglichen (2,5 = 2.5), die Einheit darf fehlen, aber nicht falsch sein.
-    Bei Zahlen gibt es nie eine Tippfehler-Toleranz (sonst wäre 13 m/s „fast“ 12 m/s)."""
+    Bei Zahlen gibt es nie eine Tippfehler-Toleranz (sonst wäre 13 m/s „fast“ 12 m/s).
+    exact: Groß- und Kleinschreibung zählt, keine Toleranz (Rechtschreibaufgaben in Deutsch)."""
+    if exact:
+        g = _exact(given)
+        return bool(g) and any(g == _exact(a) for a in allowed), False
     g = norm(given)
     if not g:
         return False, False
@@ -217,13 +229,14 @@ def check(fmt: str, data: dict, payload: dict, answer, tolerant: bool = True) ->
     if fmt == "tf":
         return {"correct": answer is not None and bool(answer) == bool(data["answer"]) and isinstance(answer, bool)}
     if fmt == "short":
-        ok, typo = text_matches(answer if isinstance(answer, str) else "", data["answers"], tolerant)
+        ok, typo = text_matches(answer if isinstance(answer, str) else "", data["answers"], tolerant,
+                                data.get("exact", False))
         return {"correct": ok, "typo": typo}
     if fmt == "cloze":
         given = answer if isinstance(answer, list) else []
         parts, typo = [], False
         for i, allowed in enumerate(data["gaps"]):
-            ok, t = text_matches(given[i] if i < len(given) else "", allowed, tolerant)
+            ok, t = text_matches(given[i] if i < len(given) else "", allowed, tolerant, data.get("exact", False))
             parts.append(ok)
             typo = typo or t
         return {"correct": all(parts), "typo": typo, "parts": parts}
@@ -274,6 +287,8 @@ def make_payload(fmt: str, data: dict, rng) -> dict:
     p: dict = {"format": fmt, "q": data["q"]}
     if data.get("image") and fmt != "image":
         p["image"] = data["image"]
+    if data.get("text"):
+        p["text"] = data["text"]
     if fmt in ("mc", "multi"):
         order = list(range(len(data["options"])))
         if not data.get("keep_order"):
@@ -528,6 +543,7 @@ def catalog(m, subject: str) -> dict:
             tasks.append({"id": b["id"], "format": b["format"], "q": data["q"], "options": data.get("options"),
                           "solution": solution_text(b["format"], data), "hint": data.get("hint", ""),
                           "explain": data.get("explain", ""), "locked": bool(b["locked"]), "image": data.get("image"),
+                          "text": data.get("text"),
                           "region": data.get("answer") if b["format"] == "image" else None})
         stats = m.db.one("SELECT COUNT(*) n, SUM(COALESCE(t.first_correct,0)) ok FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
                          "WHERE b.subject_id=? AND b.topic_id=? AND t.done=1 AND t.review IS NULL", (subject, t["id"]))
