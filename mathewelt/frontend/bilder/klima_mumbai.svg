@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" aria-label="Klimadiagramm Mumbai">
+<rect width="460" height="400" fill="#fff"/>
+<text x="230.0" y="24" text-anchor="middle" font-size="17" font-weight="700" font-family="sans-serif">Mumbai, Indien (11 m)</text>
+<text x="230.0" y="46" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#444">Jahresmittel 27,4 °C · Jahresniederschlag 2375 mm</text>
+<line x1="60" x2="400" y1="360.0" y2="360.0" stroke="#e3e3e3"/>
+<text x="54" y="364.0" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">-10</text>
+<line x1="60" x2="400" y1="331.0" y2="331.0" stroke="#e3e3e3"/>
+<text x="54" y="335.0" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">0</text>
+<text x="406" y="335.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">0</text>
+<line x1="60" x2="400" y1="302.0" y2="302.0" stroke="#e3e3e3"/>
+<text x="54" y="306.0" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">10</text>
+<text x="406" y="306.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">20</text>
+<line x1="60" x2="400" y1="273.0" y2="273.0" stroke="#e3e3e3"/>
+<text x="54" y="277.0" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">20</text>
+<text x="406" y="277.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">40</text>
+<line x1="60" x2="400" y1="244.0" y2="244.0" stroke="#e3e3e3"/>
+<text x="54" y="248.0" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">30</text>
+<text x="406" y="248.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">60</text>
+<line x1="60" x2="400" y1="215.0" y2="215.0" stroke="#e3e3e3"/>
+<text x="54" y="219.0" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">40</text>
+<text x="406" y="219.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">80</text>
+<line x1="60" x2="400" y1="186.0" y2="186.0" stroke="#e3e3e3"/>
+<text x="406" y="190.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">100</text>
+<line x1="60" x2="400" y1="157.0" y2="157.0" stroke="#e3e3e3"/>
+<text x="406" y="161.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">300</text>
+<line x1="60" x2="400" y1="128.0" y2="128.0" stroke="#e3e3e3"/>
+<text x="406" y="132.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">500</text>
+<line x1="60" x2="400" y1="99.0" y2="99.0" stroke="#e3e3e3"/>
+<text x="406" y="103.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">700</text>
+<line x1="60" x2="400" y1="70.0" y2="70.0" stroke="#e3e3e3"/>
+<text x="406" y="74.0" font-size="12" fill="#1f5fa8" font-family="sans-serif">900</text>
+<text x="54" y="60" text-anchor="end" font-size="12" fill="#c0392b" font-family="sans-serif">°C</text>
+<text x="406" y="60" font-size="12" fill="#1f5fa8" font-family="sans-serif">mm</text>
+<line x1="60" x2="400" y1="186.0" y2="186.0" stroke="#1f5fa8" stroke-dasharray="4 3"/>
+<rect x="64.0" y="329.6" width="20.3" height="1.4" fill="#4a90d9" opacity=".85"/>
+<rect x="92.3" y="329.6" width="20.3" height="1.4" fill="#4a90d9" opacity=".85"/>
+<rect x="149.0" y="329.6" width="20.3" height="1.4" fill="#4a90d9" opacity=".85"/>
+<rect x="177.3" y="309.2" width="20.3" height="21.8" fill="#4a90d9" opacity=".85"/>
+<rect x="205.7" y="125.1" width="20.3" height="205.9" fill="#4a90d9" opacity=".85"/>
+<rect x="234.0" y="78.7" width="20.3" height="252.3" fill="#4a90d9" opacity=".85"/>
+<rect x="262.3" y="116.4" width="20.3" height="214.6" fill="#4a90d9" opacity=".85"/>
+<rect x="290.7" y="152.7" width="20.3" height="178.3" fill="#4a90d9" opacity=".85"/>
+<rect x="319.0" y="222.2" width="20.3" height="108.8" fill="#4a90d9" opacity=".85"/>
+<rect x="347.3" y="316.5" width="20.3" height="14.5" fill="#4a90d9" opacity=".85"/>
+<rect x="375.7" y="328.1" width="20.3" height="2.9" fill="#4a90d9" opacity=".85"/>
+<polyline points="74.2,260.2 102.5,257.9 130.8,252.7 159.2,247.8 187.5,243.7 215.8,246.9 244.2,251.0 272.5,251.8 300.8,250.7 329.2,247.8 357.5,251.0 385.8,256.8" fill="none" stroke="#c0392b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="74.2" cy="260.2" r="3" fill="#c0392b"/>
+<circle cx="102.5" cy="257.9" r="3" fill="#c0392b"/>
+<circle cx="130.8" cy="252.7" r="3" fill="#c0392b"/>
+<circle cx="159.2" cy="247.8" r="3" fill="#c0392b"/>
+<circle cx="187.5" cy="243.7" r="3" fill="#c0392b"/>
+<circle cx="215.8" cy="246.9" r="3" fill="#c0392b"/>
+<circle cx="244.2" cy="251.0" r="3" fill="#c0392b"/>
+<circle cx="272.5" cy="251.8" r="3" fill="#c0392b"/>
+<circle cx="300.8" cy="250.7" r="3" fill="#c0392b"/>
+<circle cx="329.2" cy="247.8" r="3" fill="#c0392b"/>
+<circle cx="357.5" cy="251.0" r="3" fill="#c0392b"/>
+<circle cx="385.8" cy="256.8" r="3" fill="#c0392b"/>
+<line x1="60" x2="400" y1="331.0" y2="331.0" stroke="#555"/>
+<line x1="60" x2="60" y1="70" y2="360" stroke="#555"/>
+<line x1="400" x2="400" y1="70" y2="360" stroke="#555"/>
+<text x="74.2" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">J</text>
+<text x="102.5" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">F</text>
+<text x="130.8" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">M</text>
+<text x="159.2" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">A</text>
+<text x="187.5" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">M</text>
+<text x="215.8" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">J</text>
+<text x="244.2" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">J</text>
+<text x="272.5" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">A</text>
+<text x="300.8" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">S</text>
+<text x="329.2" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">O</text>
+<text x="357.5" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">N</text>
+<text x="385.8" y="378" text-anchor="middle" font-size="13" font-family="sans-serif">D</text>
+</svg>

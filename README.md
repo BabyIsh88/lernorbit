@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.2-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.3-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -23,8 +23,8 @@ Alles läuft lokal, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Po
 Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvollziehbar, nie eine KI.
 
 > **Aus der Mathewelt wird die Lernwelt.** Ab 0.1.0 gibt es sechs Fächer (Mathematik, Deutsch, Geografie, Chemie,
-> Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher, die anderen Fächer sind angelegt
-> und bekommen ihre Aufgaben in den nächsten Versionen. Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
+> Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher. Biologie (seit 0.1.2) und
+> Geografie mit Karten (seit 0.1.3) haben geprüfte Aufgaben, die übrigen Fächer folgen in den nächsten Versionen. Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
 > installiert hat, steigt einmalig per Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
 
@@ -78,11 +78,11 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
   </tr>
   <tr>
     <td><img src="docs/bilder/textmarker.png" alt="Sachaufgabe mit Textmarker"></td>
-    <td></td>
+    <td><img src="docs/bilder/geografie-karte.png" alt="Geografie: Karte von Afrika, richtige Stelle grün markiert"></td>
   </tr>
   <tr>
     <td><b>Textmarker:</b> Zahlen und Angaben gelb, die Frage grün. Antippen oder darüberwischen.</td>
-    <td></td>
+    <td><b>Geografie:</b> Land auf der Karte antippen. Nach der Auflösung ist die richtige Stelle grün, die angetippte rot.</td>
   </tr>
 </table>
 
@@ -98,6 +98,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
 | Fächer und Lernplan | Startseite mit Tagesplan und sechs Fachkacheln. Eltern legen je Fach und Wochentag Aufgabenzahl und Pflicht fest (sofort, ab morgen oder ab nächster Woche) und die Erfolgsregel (Standard: Stern ab 80 % richtig). Mathe bleibt fest bei 15/15/15/15/20. Ein Fach lässt sich erst einschalten, wenn es geprüfte Aufgaben dafür gibt |
 | Biologie und Aufgabenkatalog | 122 geprüfte Aufgaben Klasse 7/8 in 11 Themen, alle zuerst aus. Eltern sehen jede Aufgabe mit Lösung, geben Themen frei und sperren einzelne Aufgaben. Neun Formate: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort, Lückentext, Zuordnung, Reihenfolge, Bild antippen, freie Antwort (Elternprüfung). Zwei Versuche, Tipp, Erklärung |
+| Geografie mit Karten | 171 geprüfte Aufgaben Klasse 7/8 in 15 Themen (Gradnetz, Plattentektonik, Klima und Klimadiagramme, Vegetationszonen, Tourismus, Landwirtschaft, Energie, Bevölkerung, Gesteine, Kontinente und Staaten). Echte Karten (Welt, Europa, Afrika, Lateinamerika, Asien) zum Antippen, vergrößerbar; Klimadiagramme, Bevölkerungsdiagramme und Schemazeichnungen. Nach der Auflösung zeigt die Karte die richtige Stelle grün |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
@@ -181,7 +182,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
-- **Weitere Fächer**: Geografie (mit Karten), Physik, Chemie und Deutsch mit geprüften Aufgabenpaketen. Biologie gibt es seit 0.1.2
+- **Weitere Fächer**: Physik, Chemie und Deutsch mit geprüften Aufgabenpaketen. Biologie gibt es seit 0.1.2, Geografie mit Karten seit 0.1.3
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
@@ -275,3 +276,6 @@ Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md).
 ## Lizenz
 
 [MIT](LICENSE)
+
+Kartengrundlage: [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei), aufbereitet über das npm-Paket
+world-atlas. Deutsche Staatennamen aus [world-countries](https://github.com/mledoze/countries) (ODbL).

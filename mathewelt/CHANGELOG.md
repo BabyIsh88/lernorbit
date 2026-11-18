@@ -1,5 +1,22 @@
 # Änderungen
 
+## 0.1.3
+- **Geografie** ist da: 171 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen) in 15 Themen: Kontinente und
+  Ozeane, Staaten Europas (beide als Wiederholung aus Klasse 5/6), Gradnetz, Schalenbau und Plattentektonik, Vulkane
+  und Erdbeben, Beleuchtungszonen und Klimafaktoren, Klimadiagramme lesen, Klima- und Vegetationszonen, Tourismus,
+  Landwirtschaft, Energierohstoffe, Weltbevölkerung, Gesteine und Erdgeschichte, Eis, Wasser und Wind sowie Afrika,
+  Lateinamerika und Asien auf der Karte. Alle Themen sind zuerst aus.
+- **Karten zum Antippen**: Welt mit Kontinenten, Ozeanen, Gradnetz, Beleuchtungszonen und Punkten A–F, dazu Europa,
+  Afrika, Mittel- und Südamerika sowie Süd- und Südostasien mit allen Staaten. Grundlage sind echte Kartendaten
+  (Natural Earth). Mit + und − lässt sich die Karte vergrößern und verschieben.
+- **Bilder zu Aufgaben**: Auswahl- und Richtig/falsch-Aufgaben können ein Bild zeigen, etwa acht Klimadiagramme
+  (Erfurt, Moskau, Brest, Jakutsk, Kairo, Kano, Manaus, Mumbai). Neu gezeichnet: Schalenbau der Erde, Plattengrenzen,
+  Gesteinskreislauf und drei Formen von Bevölkerungsdiagrammen.
+- Nach der Auflösung zeigt das Bild die richtige Stelle grün und eine falsch angetippte rot. Im Aufgabenkatalog
+  sehen Eltern jedes Bild mit markierter Lösung.
+- 8 neue Tests (insgesamt 701), darunter: Jede Kartenaufgabe passt zu ihrer Karte, Karten verraten keine Namen,
+  die richtige Stelle kommt erst nach der Auflösung aufs Tablet.
+
 ## 0.1.2
 - **Biologie** ist das erste Fach nach Mathe: 122 geprüfte Aufgaben in 11 Themen für Klasse 7/8 (Gymnasium
   Thüringen): Wirbellose, Weichtiere, Ringelwürmer, Insekten, Spinnen- und Krebstiere, Pflanzen- und Tierzelle,
