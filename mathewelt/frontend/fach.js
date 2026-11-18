@@ -16,6 +16,51 @@ async function loadSvg(name) {
   return svgCache[name];
 }
 
+// Bild oder Karte. Karten (karte_*) lassen sich vergrößern und verschieben. pick: Antippen erlaubt,
+// selected: angetippte Stelle, correct: richtige Stelle (erst nach der Auflösung bekannt).
+export function svgFigure(name, { pick = false, selected = null, correct = null, onPick = null } = {}) {
+  const isMap = name.startsWith("karte_");
+  const box = h("div", { class: "image-task" + (isMap ? " map" : "") }, "Bild wird geladen …");
+  const wrap = h("div", { class: "image-wrap" + (isMap ? " map" : "") }, box);
+  const mark = () => box.querySelectorAll("[data-region]").forEach((el) => {
+    const r = el.dataset.region;
+    el.classList.toggle("sel", correct === null && r === selected);
+    el.classList.toggle("correct", correct !== null && r === correct);
+    el.classList.toggle("wrong", correct !== null && selected !== null && selected !== correct && r === selected);
+  });
+  loadSvg(name).then((svg) => {
+    box.innerHTML = svg || "Das Bild fehlt.";
+    if (pick) {
+      box.addEventListener("click", (e) => {
+        const el = e.target.closest("[data-region]");
+        if (!el) return;
+        selected = el.dataset.region;
+        mark();
+        if (onPick) onPick(selected);
+      });
+    }
+    mark();
+  });
+  if (!isMap) return wrap;
+
+  let zoom = 1;
+  const label = h("span", { class: "small muted" }, "100 %");
+  const setZoom = (z) => {
+    const cx = (wrap.scrollLeft + wrap.clientWidth / 2) / wrap.scrollWidth;
+    const cy = (wrap.scrollTop + wrap.clientHeight / 2) / wrap.scrollHeight;
+    zoom = Math.min(4, Math.max(1, z));
+    box.style.width = `${zoom * 100}%`;
+    label.textContent = `${Math.round(zoom * 100)} %`;
+    minus.disabled = zoom <= 1;
+    plus.disabled = zoom >= 4;
+    wrap.scrollLeft = cx * wrap.scrollWidth - wrap.clientWidth / 2;
+    wrap.scrollTop = cy * wrap.scrollHeight - wrap.clientHeight / 2;
+  };
+  const minus = h("button", { type: "button", class: "btn sm soft", disabled: true, "aria-label": "Karte verkleinern", onclick: () => setZoom(zoom / 1.5) }, "−");
+  const plus = h("button", { type: "button", class: "btn sm soft", "aria-label": "Karte vergrößern", onclick: () => setZoom(zoom * 1.5) }, "+");
+  return h("div", { class: "map-figure" }, wrap, h("div", { class: "zoom-tools" }, minus, label, plus));
+}
+
 // ---------------------------------------------------------------- Kind: Fachseite
 
 export async function viewFach(root, subject) {
@@ -67,7 +112,8 @@ function runSession(root, s) {
     const pl = t.payload;
     const card = h("div", { class: "card task-card" },
       h("div", { class: "small muted" }, `Aufgabe ${t.idx + 1} von ${s.total}`),
-      h("h2", { class: "task-q" }, pl.format === "cloze" ? "Fülle die Lücken." : pl.q));
+      h("h2", { class: "task-q" }, pl.format === "cloze" ? "Fülle die Lücken." : pl.q),
+      pl.image && pl.format !== "image" ? svgFigure(pl.image) : null);
     const fb = feedback && feedback.taskId === t.id ? feedback : null;
     const locked = t.done || (fb && fb.wait);
     const input = renderInput(pl, t, locked);
@@ -204,21 +250,9 @@ function renderInput(pl, t, locked) {
     }
     case "image": {
       let sel = typeof prev === "string" ? prev : null;
-      const box = h("div", { class: "image-task" }, "Bild wird geladen …");
-      loadSvg(pl.image).then((svg) => {
-        box.innerHTML = svg;
-        const mark = () => box.querySelectorAll("[data-region]").forEach((el) => el.classList.toggle("sel", el.dataset.region === sel));
-        if (!locked) {
-          box.addEventListener("click", (e) => {
-            const el = e.target.closest("[data-region]");
-            if (!el) return;
-            sel = el.dataset.region;
-            mark();
-          });
-        }
-        mark();
-      });
-      return { el: h("div", {}, box, h("p", { class: "small muted center" }, "Tippe auf die richtige Stelle.")), value: () => (sel === null ? undefined : sel),
+      const fig = svgFigure(pl.image, { pick: !locked, selected: sel, correct: t.solution_region ?? null, onPick: (r) => { sel = r; } });
+      const help = pl.image.startsWith("karte_") ? "Tippe auf die richtige Stelle. Mit + und − vergrößerst du die Karte." : "Tippe auf die richtige Stelle.";
+      return { el: h("div", {}, fig, h("p", { class: "small muted center" }, help)), value: () => (sel === null ? undefined : sel),
         missing: "Bitte tippe zuerst auf das Bild." };
     }
     case "free": {
@@ -273,9 +307,18 @@ export async function pKatalog(root, subject) {
       h("div", {}, x.q),
       x.options ? h("div", { class: "small muted" }, "Auswahl: ", x.options.join(" · ")) : null,
       h("div", { class: "small" }, h("strong", {}, x.format === "free" ? "Musterlösung: " : "Lösung: "), x.solution),
+      x.image ? imageDetails(x) : null,
       x.hint ? h("div", { class: "small muted" }, "Tipp: ", x.hint) : null,
       x.explain ? h("div", { class: "small muted" }, "Erklärung: ", x.explain) : null);
   }
+}
+
+function imageDetails(x) {
+  const det = h("details", { class: "kat-image" }, h("summary", { class: "small" }, x.region ? "Bild mit Lösung ansehen" : "Bild ansehen"));
+  det.addEventListener("toggle", () => {
+    if (det.open && det.children.length === 1) det.append(svgFigure(x.image, { correct: x.region || null }));
+  });
+  return det;
 }
 
 // ---------------------------------------------------------------- Eltern: Elternprüfung

@@ -20,7 +20,17 @@ Die Fächer außer Mathe holen ihre Aufgaben aus geprüften Paketen in `mathewel
 
 Beim Start wird das Paket geprüft (`katalog.validate_pack`) und übernommen; Freigaben und Sperren der Eltern bleiben.
 Aufgaben, die aus dem Paket verschwinden, werden nicht mehr gestellt. In SVG-Bildern trägt jedes antippbare Teil
-`data-region="<kennung>"`; `tests/test_katalog.py` prüft, dass jede Kennung im Bild vorkommt.
+`data-region="<kennung>"`; `tests/test_katalog.py` prüft, dass jede Kennung im Bild vorkommt. Auch `mc`, `tf` und
+die anderen Formate können mit `image` ein Bild zeigen (zum Beispiel ein Klimadiagramm).
+
+Bilder und Karten tragen keine `<title>` und keine Namen, sonst könnte man die Lösung ablesen. Felder mit Rahmen
+(Diagramme A/B/C) bekommen `class="panel"` und ihr Rahmen `class="frame"`, dann wird beim Antippen nur der Rahmen
+markiert. Dateien, die mit `karte_` beginnen, zeigt die App als Karte: Fläche einfärben statt Rand, mit Vergrößern.
+
+Geografie: `tools/gen_karten.mjs` baut die Karten aus Natural Earth (Anleitung im Kopf der Datei, braucht Node und
+einige npm-Pakete) und schreibt die deutschen Staatennamen nach `tools/karten_regionen.json`.
+`tools/gen_geo_bilder.py` zeichnet Klimadiagramme, Bevölkerungsdiagramme und Schemabilder, `tools/gen_geografie.py`
+erzeugt das Paket. `tests/test_geografie.py` prüft, dass jede Kartenaufgabe zu ihrer Karte passt.
 
 ## Thema ohne Programmierung
 Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
