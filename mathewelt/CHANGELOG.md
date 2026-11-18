@@ -1,6 +1,16 @@
 # Änderungen
 
 ## 0.1.6
+- **Deutsch** ist da, damit sind alle sechs Fächer fertig: 214 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen,
+  Lehrplan 2026/27) in 18 Themen: Aktiv und Passiv, Konjunktiv I und II mit indirekter Rede, Pronomen, Attribute und
+  Appositionen, Satzreihe und Satzgefüge, Zeichensetzung, Rechtschreibung, Wortbedeutung und Wortbildung,
+  Sprachebenen und Sprachwandel, Erzähltexte (Kurzgeschichte, Anekdote, Novelle), Gedichte und Balladen, Stilmittel,
+  Sachtexte und Medien, Schreiben (Inhaltsangabe, Bericht, Erörterung) und Textverstehen. Dazu drei
+  Wiederholungsthemen aus Klasse 5/6 (Wortarten, Zeitformen, Satzglieder). Alle Themen sind zuerst aus.
+- **Lesetexte**: Eine Aufgabe kann einen kurzen Text mitbringen, der in einem Kasten über der Frage steht. Alle Texte
+  und Gedichte sind für die Lernwelt geschrieben.
+- **Genaue Rechtschreibprüfung**: Bei Rechtschreibaufgaben zählen Groß- und Kleinschreibung, das/dass und ß, ohne
+  Tippfehler-Toleranz. Andere Aufgaben bleiben tolerant.
 - **Mathe abwechslungsreicher**: doppelt so viele Vorlagen für Sachaufgaben, damit sich Texte nicht ständig
   wiederholen. Antiproportionale Zuordnung 8 statt 3 Geschichten (Pumpen, Bagger, Busmiete, Kisten, Lesen …),
   proportionale Zuordnung 14 statt 6 Waren, Sachaufgaben zur Division 7 statt 3 (Geschenkband, Wandern, Tische,
@@ -8,6 +18,7 @@
   (Minuten einer Stunde, Wassertank, vom Teil aufs Ganze). Größere Zahlenräume auf Stufe 1 bei Teilern, kgV,
   Kürzen, Erweitern, Brüchen und Dezimalzahlen sowie beim großen Einmaleins.
 - Rechenweg sagt jetzt „1 Ei übrig“ statt „1 Eier übrig“.
+- 7 neue Tests (insgesamt 719).
 
 ## 0.1.5
 - **Chemie** ist da: 222 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen, Lehrplan 2026/27) in 18 Themen:
