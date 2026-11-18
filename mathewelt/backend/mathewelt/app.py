@@ -264,8 +264,18 @@ def child_stars(u: User = Depends(child_or_parent)):
 
 @app.get("/api/child/stars/all")
 def child_stars_all(u: User = Depends(child_or_parent)):
-    """Sternenkonten aller Fächer, jedes für sich."""
-    return {"subjects": mw().stars_all()}
+    """Sternenkonten aller Fächer, jedes für sich, mit kurzer Historie."""
+    from . import lernwelt
+    return {"subjects": lernwelt.stars_detail(mw())}
+
+
+@app.get("/api/child/lernwelt")
+def child_lernwelt(u: User = Depends(child_or_parent)):
+    """Startseite der Lernwelt: Tagesplan über alle Fächer und die Sternenkonten."""
+    from . import badges, lernwelt
+    m = mw()
+    return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
+            "badges_unseen": badges.unseen(m)}
 
 
 def blitz() -> Blitz:
@@ -315,7 +325,9 @@ def p_overview(u: User = Depends(parent_only)):
     m = mw()
     today = m.clock.today()
     mon = week_monday(today)
-    return {"today": m.today_state(), "stars": m.stars_summary(),
+    from . import lernwelt
+    return {"today": m.today_state(), "stars": m.stars_summary(), "lernwelt": lernwelt.today_plan(m),
+            "subjects": m.stars_all(),
             "week": m.day_results(mon, mon + timedelta(days=6)),
             "stats_week": m.topic_stats(mon, mon + timedelta(days=6)),
             "stats_4w": m.topic_stats(mon - timedelta(days=21), today),
@@ -516,6 +528,25 @@ def p_stars(u: User = Depends(parent_only)):
     return {"summary": m.stars_summary(), "ledger": m.ledger(),
             "rewards": [dict(r) for r in m.db.q("SELECT * FROM rewards ORDER BY id DESC")],
             "subjects": m.stars_all()}
+
+
+@app.get("/api/parent/lernwelt")
+def p_lernwelt(u: User = Depends(parent_only)):
+    from . import lernwelt
+    return lernwelt.parent_view(mw())
+
+
+@app.put("/api/parent/subjects/{sid}")
+async def p_subject(sid: str, request: Request, u: User = Depends(parent_only)):
+    from . import lernwelt
+    return lernwelt.update_subject(mw(), sid, await request.json(), u.label)
+
+
+@app.put("/api/parent/lernplan")
+async def p_lernplan(request: Request, u: User = Depends(parent_only)):
+    from . import lernwelt
+    b = await request.json()
+    return lernwelt.set_plan(mw(), b.get("plans") or {}, b.get("ab") or "morgen", u.label)
 
 
 @app.post("/api/parent/stars/correct")

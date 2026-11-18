@@ -2,11 +2,12 @@
 
 import { KIND, goalsCard, kindLabel, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
 import { badgeSVG } from "./visual.js";
+import { todayCard } from "./lernwelt.js";
 
 const kidGen = () => gen(names.child) || "den";
 
 const TABS = [
-  ["uebersicht", "Übersicht"], ["ergebnisse", "Ergebnisse"], ["themen", "Themen"], ["wochenplan", "Wochenplan"],
+  ["uebersicht", "Übersicht"], ["faecher", "Fächer & Lernplan"], ["ergebnisse", "Ergebnisse"], ["themen", "Mathe-Themen"], ["wochenplan", "Mathe-Wochenplan"],
   ["sterne", "Sterne & Belohnungen"], ["berichte", "Wochenberichte"], ["noten", "Schulnoten"], ["einstellungen", "Einstellungen"],
 ];
 const LEVEL = { auto: "automatisch", 1: "leicht", 2: "mittel", 3: "schwer" };
@@ -64,12 +65,18 @@ export async function pOverview(root) {
     : !main ? "Noch nicht begonnen" : main.status === "open" ? `In Arbeit: ${main.done} von ${main.total}`
     : `${main.final_correct} von ${main.total} richtig` + (main.result?.success ? " · Stern verdient" : " · kein Stern");
   root.append(h("div", { class: "grid" },
-    h("div", { class: "card" }, h("h2", {}, "Heute"), h("div", { class: "kpi" }, todayText), h("p", { class: "muted" }, longDate(t.date))),
-    h("div", { class: "card" }, h("h2", {}, "Sterne"), starRow(o.stars.progress, o.stars.goal, true),
+    h("div", { class: "card" }, h("h2", {}, "Heute in Mathe"), h("div", { class: "kpi" }, todayText), h("p", { class: "muted" }, longDate(t.date))),
+    h("div", { class: "card" }, h("h2", {}, "Mathesterne"), starRow(o.stars.progress, o.stars.goal, true),
       h("p", {}, `${o.stars.balance} Sterne gesamt · ${o.stars.text}`),
       o.stars.open_rewards.length ? h("a", { class: "btn sm", href: "#/eltern/sterne" }, `${o.stars.open_rewards.length} Belohnung(en) bearbeiten`) : null),
     h("div", { class: "card" }, h("h2", {}, "Home Assistant"),
       h("p", {}, o.ha_connected ? "Verbunden. Sensoren und Benachrichtigungen sind aktiv." : "Nicht verbunden (Vorschau oder Entwicklung)."))));
+  const otherRewards = (o.subjects || []).filter((x) => x.subject !== "mathe" && x.open_rewards.length);
+  if (otherRewards.length) {
+    root.append(h("div", { class: "banner reward" }, "Offene Belohnungen: " + otherRewards.map((x) => `${x.subject_name} (${x.open_rewards.length})`).join(", "),
+      " ", h("a", { class: "btn sm", href: "#/eltern/sterne" }, "Bearbeiten")));
+  }
+  if (o.lernwelt) root.append(todayCard(o.lernwelt));
   root.append(lehrstoffCard(o.lehrstoff || {}));
   if (o.goals) root.append(goalsCard(o.goals, "Wochenziele"));
   if (o.not_taught && o.not_taught.length) root.append(notTaughtCard(o.not_taught));
