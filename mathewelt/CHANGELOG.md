@@ -1,9 +1,19 @@
 # Änderungen
 
 ## 0.1.5
+- **Chemie** ist da: 222 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen, Lehrplan 2026/27) in 18 Themen:
+  Laborgeräte, Brenner und Sicherheit, chemische Reaktion und Energie, Atombau und Schalenmodell, Periodensystem,
+  Stoffmenge und molare Masse, Luft, Sauerstoff und Verbrennung, Wasserstoff, Wasser und Stoffgemische, Metalle und
+  Ionenbindung, Redoxreaktion, Hochofen und Korrosion, Säuren, Basen, Neutralisation, Salze sowie Teilchen, Bindungen
+  und Stoffgruppen. Dazu drei Wiederholungsthemen aus Mensch-Natur-Technik (Stoffe, Teilchenmodell, Trennverfahren).
+  Alle Themen sind zuerst aus.
+- **7 neue Bilder**: Laborgeräte, Gasbrenner mit Flamme, vier Trennverfahren, Schalenmodell, Periodensystem der ersten
+  20 Elemente, pH-Skala mit Universalindikator-Farben und Energiediagramme (exotherm/endotherm).
+- **Formeln** dürfen mit normalen Ziffern getippt werden: H2O zählt wie H₂O, Ca(OH)2 wie Ca(OH)₂.
 - **Physik**: 126 neue Aufgaben, jetzt 281 (18 bis 23 je Thema). Mehr Rechenaufgaben (41 statt 15), zum Beispiel
   Mittelwert, Dichte, km/h in m/s, Gewichtskraft auf dem Mond, Druck in N/cm², Auftrieb, Brechkraft, Leistung,
   Kilowattstunden, Reihen- und Parallelschaltung sowie Kelvin. 15 weitere Bildaufgaben mit den vorhandenen Bildern.
+- 6 neue Tests (insgesamt 712).
 
 ## 0.1.4
 - **Physik und Astronomie** ist da: 155 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen, Lehrplan 2026/27)

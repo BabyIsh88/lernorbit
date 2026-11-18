@@ -33,7 +33,12 @@ einige npm-Pakete) und schreibt die deutschen Staatennamen nach `tools/karten_re
 erzeugt das Paket. `tests/test_geografie.py` prüft, dass jede Kartenaufgabe zu ihrer Karte passt.
 
 Physik: `tools/gen_physik_bilder.py` zeichnet Schaltzeichen, Schaltungen, Optik- und Astronomiebilder,
-`tools/gen_physik.py` erzeugt das Paket (Rechenaufgaben mit `calc(...)`).
+`tools/gen_physik.py` erzeugt das Paket (Rechenaufgaben mit `calc(...)`, neue Aufgaben für ein bestehendes Thema mit
+`more(...)`, damit die alten Kennungen gleich bleiben).
+
+Chemie: `tools/gen_chemie_bilder.py` zeichnet Laborgeräte, Gasbrenner, Trennverfahren, Schalenmodell, Periodensystem,
+pH-Skala und Energiediagramme. `tools/gen_chemie.py` erzeugt das Paket; `formula(...)` legt Formel-Antworten an, bei
+denen H₂O und H2O beide zählen.
 
 ## Thema ohne Programmierung
 Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,

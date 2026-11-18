@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.4-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.5-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -24,8 +24,8 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 
 > **Aus der Mathewelt wird die Lernwelt.** Ab 0.1.0 gibt es sechs Fächer (Mathematik, Deutsch, Geografie, Chemie,
 > Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher. Biologie (seit 0.1.2),
-> Geografie mit Karten (seit 0.1.3) und Physik mit Astronomie (seit 0.1.4) haben geprüfte Aufgaben, Chemie und
-> Deutsch folgen in den nächsten Versionen. Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
+> Geografie mit Karten (seit 0.1.3), Physik mit Astronomie (seit 0.1.4) und Chemie (seit 0.1.5) haben geprüfte
+> Aufgaben, Deutsch folgt in der nächsten Version. Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
 > installiert hat, steigt einmalig per Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
 
@@ -85,6 +85,14 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
     <td><b>Textmarker:</b> Zahlen und Angaben gelb, die Frage grün. Antippen oder darüberwischen.</td>
     <td><b>Geografie:</b> Land auf der Karte antippen. Nach der Auflösung ist die richtige Stelle grün, die angetippte rot.</td>
   </tr>
+  <tr>
+    <td><img src="docs/bilder/chemie-periodensystem.png" alt="Chemie: Element im Periodensystem antippen"></td>
+    <td><img src="docs/bilder/chemie-trennverfahren.png" alt="Chemie: vier Trennverfahren zum Antippen"></td>
+  </tr>
+  <tr>
+    <td><b>Chemie:</b> Elemente im Periodensystem finden, nach Periode und Hauptgruppe oder nach Namen.</td>
+    <td><b>Trennverfahren:</b> Filtrieren, Eindampfen, Destillieren und Dekantieren erkennen. Die Bilder verraten keine Namen.</td>
+  </tr>
 </table>
 
 <sub>Bilder aus der Vorschau mit Beispieldaten (iPad).</sub>
@@ -101,6 +109,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Biologie und Aufgabenkatalog | 122 geprüfte Aufgaben Klasse 7/8 in 11 Themen, alle zuerst aus. Eltern sehen jede Aufgabe mit Lösung, geben Themen frei und sperren einzelne Aufgaben. Neun Formate: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort, Lückentext, Zuordnung, Reihenfolge, Bild antippen, freie Antwort (Elternprüfung). Zwei Versuche, Tipp, Erklärung |
 | Geografie mit Karten | 171 geprüfte Aufgaben Klasse 7/8 in 15 Themen (Gradnetz, Plattentektonik, Klima und Klimadiagramme, Vegetationszonen, Tourismus, Landwirtschaft, Energie, Bevölkerung, Gesteine, Kontinente und Staaten). Echte Karten (Welt, Europa, Afrika, Lateinamerika, Asien) zum Antippen, vergrößerbar; Klimadiagramme, Bevölkerungsdiagramme und Schemazeichnungen. Nach der Auflösung zeigt die Karte die richtige Stelle grün |
 | Physik und Astronomie | 281 geprüfte Aufgaben Klasse 7/8 in 14 Themen (Dichte, Geschwindigkeit, Kraft, Druck, Licht, Linsen, Erde und Mond, Energie, Sonnensystem, Stromkreis, ohmsches Gesetz, Wärme, Magnetismus). Bilder zum Antippen: Schaltzeichen, Schaltungen, Schatten, Linsen, Mondphasen, Finsternisse, Planeten, Teilchenmodell, Erwärmungskurve. Rechenaufgaben werden genau geprüft: 2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein |
+| Chemie | 222 geprüfte Aufgaben Klasse 7/8 in 18 Themen (Laborgeräte und Sicherheit, chemische Reaktion und Energie, Atombau, Periodensystem, Stoffmenge, Sauerstoff, Wasserstoff, Wasser, Metalle, Redoxreaktion und Hochofen, Säuren, Basen, Neutralisation, Salze), dazu drei Wiederholungsthemen aus Mensch-Natur-Technik. Bilder zum Antippen: Laborgeräte, Gasbrenner, Trennverfahren, Schalenmodell, Periodensystem, pH-Skala, Energiediagramme. Formeln dürfen mit normalen Ziffern getippt werden (H2O) |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
@@ -184,7 +193,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
-- **Weitere Fächer**: Chemie und Deutsch mit geprüften Aufgabenpaketen. Biologie gibt es seit 0.1.2, Geografie mit Karten seit 0.1.3, Physik seit 0.1.4
+- **Weitere Fächer**: Deutsch mit geprüften Aufgabenpaketen. Biologie gibt es seit 0.1.2, Geografie mit Karten seit 0.1.3, Physik seit 0.1.4, Chemie seit 0.1.5
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
