@@ -79,7 +79,7 @@ def test_gleicher_plan_wird_nicht_doppelt_gespeichert(mw):
 def test_fach_ohne_aufgaben_laesst_sich_nicht_einschalten(mw):
     with pytest.raises(MathError) as e:
         lernwelt.update_subject(mw, "geografie", {"enabled": True}, "Papa")
-    assert "noch keine geprüften Aufgaben" in str(e.value)
+    assert "noch kein Thema freigegeben" in str(e.value)
     assert not mw.db.one("SELECT enabled FROM subjects WHERE id='geografie'")["enabled"]
 
 

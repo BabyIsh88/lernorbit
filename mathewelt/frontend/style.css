@@ -440,3 +440,37 @@ a.subject-tile:active { transform: scale(.98); }
 .plan-req { display: block; margin-top: 4px; }
 @media (max-width: 600px) { .subject-tiles { gap: 10px; } .subject-tile { min-height: 132px; padding: 12px; } }
 .subject-tile .stars { justify-content: flex-start; margin: 2px 0; gap: 4px; }
+
+/* Fächer mit Aufgabenkatalog */
+.banner.bad { background: var(--bad-soft); color: var(--bad); }
+.progress span.bad { background: var(--bad); }
+.fach-head { border-top: 6px solid var(--brand); }
+.task-q { font-size: 1.3rem; line-height: 1.4; }
+.choices { display: grid; gap: 10px; }
+.choices.two { grid-template-columns: 1fr 1fr; }
+.choice { min-height: 56px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--card);
+  color: var(--ink); font: inherit; font-size: 1.1rem; text-align: left; cursor: pointer; }
+.choice.big-choice { text-align: center; font-weight: 700; }
+.choice.on { border-color: var(--brand); background: var(--brand-soft); }
+.choice:disabled { cursor: default; }
+.answer-text, .answer-free { width: 100%; font: inherit; font-size: 1.2rem; padding: 12px 14px; min-height: 52px; border-radius: 14px;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.cloze { font-size: 1.2rem; line-height: 2.4; }
+.cloze .gap { font: inherit; width: 9em; min-height: 44px; padding: 4px 8px; margin: 0 4px; border-radius: 10px; border: 2px solid var(--line);
+  background: var(--card); color: var(--ink); }
+.match { display: grid; gap: 10px; }
+.match-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; align-items: center; }
+.match-row select { min-height: 48px; font: inherit; width: 100%; }
+@media (max-width: 600px) { .match-row { grid-template-columns: 1fr; } }
+.order-list { padding-left: 1.4em; display: grid; gap: 8px; }
+.order-list li { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 14px; }
+.order-list li > span:first-child { flex: 1; }
+.order-btns { display: flex; gap: 6px; }
+.order-btns .btn { min-width: 44px; min-height: 44px; }
+.image-task { max-width: 560px; margin: 0 auto; }
+.image-task svg { width: 100%; height: auto; display: block; }
+.image-task [data-region] { cursor: pointer; }
+.image-task [data-region].sel { stroke: var(--brand); stroke-width: 6; filter: drop-shadow(0 0 6px var(--brand)); }
+.kat-task { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 4px; }
+.kat-task.off, .card.topic.off { opacity: .65; }
+.answer-quote { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--brand); background: var(--brand-soft); border-radius: 8px; white-space: pre-wrap; }
