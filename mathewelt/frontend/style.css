@@ -467,10 +467,28 @@ a.subject-tile:active { transform: scale(.98); }
 .order-list li > span:first-child { flex: 1; }
 .order-btns { display: flex; gap: 6px; }
 .order-btns .btn { min-width: 44px; min-height: 44px; }
+.image-wrap { margin: 8px 0; }
 .image-task { max-width: 560px; margin: 0 auto; }
 .image-task svg { width: 100%; height: auto; display: block; }
 .image-task [data-region] { cursor: pointer; }
 .image-task [data-region].sel { stroke: var(--brand); stroke-width: 6; filter: drop-shadow(0 0 6px var(--brand)); }
+.image-task [data-region].correct { stroke: #2e9d58; stroke-width: 6; filter: drop-shadow(0 0 6px #2e9d58); }
+.image-task [data-region].wrong { stroke: #d64545; stroke-width: 6; }
+/* Felder mit Rahmen (Diagramme A/B/C, Gesteinskreislauf): nur den Rahmen markieren */
+.image-task [data-region].panel.sel, .image-task [data-region].panel.correct, .image-task [data-region].panel.wrong { stroke: none; filter: none; }
+.image-task [data-region].panel.sel > .frame { stroke: var(--brand); stroke-width: 6; }
+.image-task [data-region].panel.correct > .frame { stroke: #2e9d58; stroke-width: 6; fill: #e3f6ea; }
+.image-task [data-region].panel.wrong > .frame { stroke: #d64545; stroke-width: 6; }
+/* Karten: Fläche einfärben statt dicker Ränder, vergrößern und verschieben */
+.image-wrap.map { overflow: auto; max-height: 72vh; border-radius: 12px; border: 1px solid var(--line, #ddd); -webkit-overflow-scrolling: touch; }
+.image-task.map { max-width: none; width: 100%; }
+.image-task.map [data-region].sel { fill: #7c5cff; stroke: #2e1a99; stroke-width: 3; filter: none; }
+.image-task.map [data-region].correct { fill: #12a150; stroke: #0b5d2e; stroke-width: 3; filter: none; }
+.image-task.map [data-region].wrong { fill: #d32f2f; stroke: #7a1414; stroke-width: 3; filter: none; }
+.zoom-tools { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 6px; }
+.zoom-tools .btn { min-width: 44px; font-size: 1.2em; }
+.kat-image summary { cursor: pointer; color: var(--brand); }
+.kat-image .image-task { max-width: 420px; }
 .kat-task { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 4px; }
 .kat-task.off, .card.topic.off { opacity: .65; }
 .answer-quote { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--brand); background: var(--brand-soft); border-radius: 8px; white-space: pre-wrap; }

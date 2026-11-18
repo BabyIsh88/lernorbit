@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="Gesteinskreislauf mit vier Feldern">
+<defs><marker id="sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="760" height="520" fill="#fff"/>
+<line x1="300" y1="410" x2="210" y2="300" stroke="#555" stroke-width="3" marker-end="url(#sp)"/><text x="170" y="380" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#333">Abkühlung, Erstarrung</text>
+<line x1="180" y1="220" x2="290" y2="110" stroke="#555" stroke-width="3" marker-end="url(#sp)"/><text x="150" y="140" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#333">Verwitterung, Abtragung,</text>
+<text x="150" y="158" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#333">Ablagerung</text>
+<line x1="470" y1="110" x2="580" y2="220" stroke="#555" stroke-width="3" marker-end="url(#sp)"/><text x="610" y="150" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#333">Druck und Hitze</text>
+<line x1="590" y1="300" x2="470" y2="410" stroke="#555" stroke-width="3" marker-end="url(#sp)"/><text x="610" y="390" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#333">Aufschmelzen</text>
+<line x1="240" y1="265" x2="515" y2="265" stroke="#555" stroke-width="3" marker-end="url(#sp)"/><text x="380" y="255" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#333">Druck und Hitze</text>
+<g data-region="magma" class="panel"><rect class="frame" x="290" y="400" width="180" height="80" rx="16" fill="#f6efe2" stroke="#9c7a54" stroke-width="2"/><text x="380" y="452" text-anchor="middle" font-size="32" font-weight="700" font-family="sans-serif" fill="#6b4f2f">1</text></g>
+<g data-region="magmatisch" class="panel"><rect class="frame" x="60" y="230" width="180" height="80" rx="16" fill="#f6efe2" stroke="#9c7a54" stroke-width="2"/><text x="150" y="282" text-anchor="middle" font-size="32" font-weight="700" font-family="sans-serif" fill="#6b4f2f">2</text></g>
+<g data-region="sediment" class="panel"><rect class="frame" x="290" y="40" width="180" height="80" rx="16" fill="#f6efe2" stroke="#9c7a54" stroke-width="2"/><text x="380" y="92" text-anchor="middle" font-size="32" font-weight="700" font-family="sans-serif" fill="#6b4f2f">3</text></g>
+<g data-region="metamorph" class="panel"><rect class="frame" x="520" y="230" width="180" height="80" rx="16" fill="#f6efe2" stroke="#9c7a54" stroke-width="2"/><text x="610" y="282" text-anchor="middle" font-size="32" font-weight="700" font-family="sans-serif" fill="#6b4f2f">4</text></g>
+</svg>

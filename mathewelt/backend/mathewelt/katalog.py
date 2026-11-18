@@ -386,6 +386,8 @@ def _task_view(row, with_solution: bool = False) -> dict:
     if row["done"] or with_solution:
         if row["format"] != "free" or row["review"] in ("ok", "wrong") or with_solution:
             v["solution"] = solution_text(row["format"], data)
+            if row["format"] == "image":
+                v["solution_region"] = data["answer"]      # richtige Stelle im Bild markieren
         v["explain"] = data.get("explain", "")
     return v
 
@@ -503,7 +505,8 @@ def catalog(m, subject: str) -> dict:
             data = json.loads(b["data"])
             tasks.append({"id": b["id"], "format": b["format"], "q": data["q"], "options": data.get("options"),
                           "solution": solution_text(b["format"], data), "hint": data.get("hint", ""),
-                          "explain": data.get("explain", ""), "locked": bool(b["locked"]), "image": data.get("image")})
+                          "explain": data.get("explain", ""), "locked": bool(b["locked"]), "image": data.get("image"),
+                          "region": data.get("answer") if b["format"] == "image" else None})
         stats = m.db.one("SELECT COUNT(*) n, SUM(COALESCE(t.first_correct,0)) ok FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
                          "WHERE b.subject_id=? AND b.topic_id=? AND t.done=1 AND t.review IS NULL", (subject, t["id"]))
         topics.append({"id": t["id"], "name": t["name"], "grade": t["grade"], "sensitive": bool(t["sensitive"]),
