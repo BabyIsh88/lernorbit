@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.4
+- **Physik und Astronomie** ist da: 155 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen, Lehrplan 2026/27)
+  in 14 Themen: Physik und Astronomie kennenlernen, Masse und Dichte, Geschwindigkeit, Kraft und Reibung, Druck und
+  Auftrieb, Licht, Linsen und Auge, Erde und Mond, Energie und Wirkungsgrad, Sonnensystem und Weltbilder, Ladung und
+  Stromkreis, Stromstärke, Spannung und Widerstand, Wärmelehre sowie Magnetismus. Alle Themen sind zuerst aus.
+- **13 neue Bilder**: Schaltzeichen, Reihen- und Parallelschaltung, Kern- und Halbschatten, Spiegel, Sammel- und
+  Zerstreuungslinse, Brennpunkt, Mondphasen, Mondbahn, Sonnen- und Mondfinsternis, Planeten, Teilchenmodell,
+  Erwärmungskurve von Wasser und Stabmagnet mit Feldlinien.
+- **Rechenaufgaben** (Dichte, Geschwindigkeit, ohmsches Gesetz, Wirkungsgrad …): Zahlen werden genau geprüft.
+  2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein. Bei Zahlen gibt es keine
+  Tippfehler-Toleranz mehr, auch nicht in anderen Fächern.
+- Zwei Tests, die je nach Zufallsauswahl selten fehlschlugen, sind jetzt stabil. 5 neue Tests (insgesamt 706).
+
 ## 0.1.3
 - **Geografie** ist da: 171 geprüfte Aufgaben für Klasse 7/8 (Gymnasium Thüringen) in 15 Themen: Kontinente und
   Ozeane, Staaten Europas (beide als Wiederholung aus Klasse 5/6), Gradnetz, Schalenbau und Plattentektonik, Vulkane
