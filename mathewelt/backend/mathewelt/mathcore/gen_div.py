@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .build import dec_expr, number_task, remainder_task
-from .numbers import F, decimal_places, eur, num, paren
+from .numbers import F, decimal_places, eur, num, paren, person
 from .registry import generator
 from .written import written_div
 
@@ -159,7 +159,7 @@ def _sach_rest(rng, level):
         "und wie viele Eier bleiben übrig?",
         n, per,
         [f"Rechne {n} : {per}.", "Das Ergebnis sind die vollen Schachteln, der Rest sind die übrigen Eier."],
-        [f"{q} · {per} = {q * per}", f"{n} − {q * per} = {r}", f"{q} volle Schachteln, {r} Eier übrig"],
+        [f"{q} · {per} = {q * per}", f"{n} − {q * per} = {r}", f"{q} volle Schachteln, " + ("1 Ei übrig" if r == 1 else f"{r} Eier übrig")],
         f"dsa:eier:{n}:{per}")
 
 
@@ -179,11 +179,72 @@ def _sach_busse(rng, level):
         f"dsa:bus:{kids}:{seats}", unit="Busse", expr=f"F({need})")
 
 
+def _sach_band(rng, level):
+    piece = rng.choice(range(10, 65, 5)) if level < 3 else rng.choice(range(12, 96, 4))
+    k = rng.randint(2, 6) if level == 1 else rng.randint(3, 9)
+    cm = piece * k
+    who, pr = person(rng)
+    return number_task(
+        f"Ein Geschenkband ist {num(F(cm, 100))} m lang. {who} schneidet es in {k} gleich lange Stücke. "
+        "Wie viele Zentimeter ist jedes Stück lang?",
+        piece, ["Rechne die Länge zuerst in Zentimeter um: 1 m = 100 cm.", f"Teile dann durch {k}."],
+        [f"{num(F(cm, 100))} m = {cm} cm", f"{cm} cm : {k} = {piece} cm"],
+        f"dsa:band:{cm}:{k}", unit="cm", expr=f"F({cm},{k})")
+
+
+def _sach_wandern(rng, level):
+    days = rng.randint(2, 5) if level < 3 else rng.randint(3, 7)
+    per = F(rng.randint(8, 18)) if level < 3 else F(rng.randint(150, 290), 10)
+    while per.denominator != 1 and (per * 10) % 5:
+        per += F(1, 10)
+    km = per * days
+    return number_task(
+        f"Eine Wandergruppe will {num(km)} km in {days} Tagen schaffen und jeden Tag gleich weit gehen. "
+        "Wie viele Kilometer sind das pro Tag?",
+        per, ["Die ganze Strecke wird gleichmäßig auf die Tage verteilt.", f"Rechne {num(km)} : {days}."],
+        [f"{num(km)} km : {days} = {num(per)} km", f"Probe: {num(per)} km · {days} = {num(km)} km"],
+        f"dsa:wandern:{km}:{days}", unit="km", expr=f"{dec_expr(km)}/F({days})")
+
+
+def _sach_tische(rng, level):
+    seats = rng.choice([4, 6, 8]) if level < 3 else rng.choice([6, 8, 10, 12])
+    full = rng.randint(3, 8) if level < 3 else rng.randint(6, 15)
+    guests = seats * full + rng.randint(1, seats - 1)
+    need = full + 1
+    left = guests - full * seats
+    return number_task(
+        f"Zu einem Fest kommen {guests} Gäste. An einen Tisch passen {seats} Personen. "
+        "Wie viele Tische braucht man mindestens?",
+        need,
+        [f"Rechne {guests} : {seats}.", "Bleiben Gäste übrig, brauchen sie auch noch einen Tisch."],
+        [f"{guests} : {seats} = {full} Rest {left}",
+         ("Für den übrigen Gast braucht man noch einen Tisch." if left == 1 else
+          f"Für die übrigen {left} Gäste braucht man noch einen Tisch."), f"Also {need} Tische"],
+        f"dsa:tisch:{guests}:{seats}", unit="Tische", expr=f"F({need})")
+
+
+def _sach_packung(rng, level):
+    k = rng.choice([4, 5, 6, 8, 10]) if level < 3 else rng.choice([6, 8, 12, 15, 20])
+    if level == 1:
+        each, many, one = F(rng.randint(1, 3)), "Heften", "ein Heft"
+    else:
+        each, many, one = F(rng.randint(25, 120), 100), "Joghurts", "ein Joghurt"
+    while each.denominator != 1 and (each * 100) % 5:
+        each += F(1, 100)
+    total = each * k
+    return number_task(
+        f"Eine Packung mit {k} {many} kostet {eur(total)} €. Wie viel kostet {one}?",
+        each, ["Teile den Preis der Packung durch die Anzahl in der Packung.", f"Rechne {num(total, 2)} : {k}."],
+        [f"{eur(total)} € : {k} = {eur(each)} €", f"Probe: {eur(each)} € · {k} = {eur(total)} €"],
+        f"dsa:pack:{total}:{k}", unit="€", expr=f"{dec_expr(total)}/F({k})")
+
+
 @generator("div.sach", T, "Sachaufgaben", "Sachaufgaben zur Division",
            "Gerecht teilen, verpacken, Plätze verteilen")
 def sach(rng, level):
     if level == 1:
-        return rng.choice([_sach_teilen, _sach_rest])(rng, level)
+        return rng.choice([_sach_teilen, _sach_rest, _sach_band, _sach_wandern, _sach_packung])(rng, level)
     if level == 2:
-        return rng.choice([_sach_teilen, _sach_rest])(rng, level)
-    return rng.choice([_sach_teilen, _sach_busse, _sach_rest])(rng, level)
+        return rng.choice([_sach_teilen, _sach_rest, _sach_band, _sach_wandern, _sach_tische, _sach_packung])(rng, level)
+    return rng.choice([_sach_teilen, _sach_busse, _sach_rest, _sach_band, _sach_wandern, _sach_tische,
+                       _sach_packung])(rng, level)
