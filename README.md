@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.6-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.7-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -40,7 +40,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Wochenziele und Abzeichen.** Kleine Ziele für jede Woche und 31 Abzeichen plus „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
-- **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht und der Vergleich mit den echten Schulnoten.
+- **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das kommt öfter dran.
 - **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Konten bei Dritten, keine Werbung, keine KI.
 
@@ -133,7 +133,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
 | Wochenziele | Automatisch aus dem Lernstand: Sterne der Woche, Fehlerheft-Aufgaben richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
-| Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte, Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
+| Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte (Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 
 ## Themen
 
@@ -251,8 +251,12 @@ Der Dateiname bleibt `mathewelt.sqlite`; beim ersten Start der Lernwelt wird ein
 
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Mathesterne; Attribute fortschritt, ziel, genehmigt
+- `sensor.lernwelt_<fach>` (mathe, deutsch, geografie, chemie, physik, biologie): Sternenstand des Fachs; Attribute heute, heute_text, aufgaben_heute, pflicht, eingeschaltet, fortschritt, ziel, offene_belohnungen
+- `sensor.lernwelt_heute`: Zahl der heute geschafften Fächer; Attribute geplant, offen, pflicht_offen, alles_geschafft, lernfrei, faecher, sterne, text
 - `sensor.mathewelt_woche`: erreichte Wochenziele; Attribute ziele (Liste mit ✓/○), ziele_gesamt, alle_geschafft, abzeichen, neuestes_abzeichen, fehlerheft_offen, fehlerheft_faellig, lehrstoff, probearbeit (letzte Note), probearbeit_tag
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_belohnung_verdient`, `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht`, `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
+
+Vorlagen für Benachrichtigungen (Erinnerung an offene Pflichtfächer, Fach geschafft, alles geschafft, Wochenbericht) stehen in [examples/automationen.yaml](examples/automationen.yaml), eine Kachel mit allen Fächern in [examples/dashboard_kachel.yaml](examples/dashboard_kachel.yaml).
 
 ## Ordner
 
