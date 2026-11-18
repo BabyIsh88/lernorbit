@@ -76,6 +76,10 @@ export async function pOverview(root) {
     root.append(h("div", { class: "banner reward" }, "Offene Belohnungen: " + otherRewards.map((x) => `${x.subject_name} (${x.open_rewards.length})`).join(", "),
       " ", h("a", { class: "btn sm", href: "#/eltern/sterne" }, "Bearbeiten")));
   }
+  if (o.reviews) {
+    root.append(h("div", { class: "banner info" }, `${o.reviews} freie Antwort${o.reviews === 1 ? "" : "en"} warten auf deine Bewertung. `,
+      h("a", { class: "btn sm", href: "#/eltern/pruefen" }, "Jetzt prüfen")));
+  }
   if (o.lernwelt) root.append(todayCard(o.lernwelt));
   root.append(lehrstoffCard(o.lehrstoff || {}));
   if (o.goals) root.append(goalsCard(o.goals, "Wochenziele"));

@@ -269,6 +269,63 @@ CREATE TABLE IF NOT EXISTS subject_plans (
     created_by TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_subject_plans ON subject_plans(subject_id, valid_from, id);
+-- Aufgabenkatalog der Fächer außer Mathe (geprüfte Aufgabenpakete aus packs/*.json).
+-- Ein Thema wird erst gestellt, wenn die Eltern es einschalten (= Freigabe).
+CREATE TABLE IF NOT EXISTS subject_topics (
+    subject_id TEXT NOT NULL REFERENCES subjects(id),
+    id         TEXT NOT NULL,
+    name       TEXT NOT NULL,
+    grade      TEXT NOT NULL DEFAULT '',
+    sort       INTEGER NOT NULL DEFAULT 100,
+    sensitive  INTEGER NOT NULL DEFAULT 0,
+    note       TEXT NOT NULL DEFAULT '',
+    enabled    INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (subject_id, id)
+);
+CREATE TABLE IF NOT EXISTS task_bank (
+    id         TEXT PRIMARY KEY,
+    subject_id TEXT NOT NULL REFERENCES subjects(id),
+    topic_id   TEXT NOT NULL,
+    format     TEXT NOT NULL,
+    data       TEXT NOT NULL,
+    pack_version INTEGER NOT NULL DEFAULT 1,
+    locked     INTEGER NOT NULL DEFAULT 0,
+    retired    INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_task_bank ON task_bank(subject_id, topic_id);
+-- Serien und Aufgaben der Katalogfächer (getrennt von den Mathe-Serien)
+CREATE TABLE IF NOT EXISTS lw_sessions (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id   TEXT NOT NULL REFERENCES subjects(id),
+    day          TEXT NOT NULL,
+    kind         TEXT NOT NULL DEFAULT 'daily',
+    status       TEXT NOT NULL DEFAULT 'open',
+    total        INTEGER NOT NULL,
+    created_at   TEXT NOT NULL,
+    completed_at TEXT,
+    result       TEXT,
+    UNIQUE (subject_id, day, kind)
+);
+CREATE TABLE IF NOT EXISTS lw_tasks (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id    INTEGER NOT NULL REFERENCES lw_sessions(id),
+    idx           INTEGER NOT NULL,
+    bank_id       TEXT NOT NULL,
+    payload       TEXT NOT NULL,
+    answer        TEXT,
+    attempts      INTEGER NOT NULL DEFAULT 0,
+    first_correct INTEGER,
+    final_correct INTEGER,
+    done          INTEGER NOT NULL DEFAULT 0,
+    review        TEXT,
+    review_by     TEXT,
+    review_at     TEXT,
+    review_note   TEXT,
+    answered_at   TEXT,
+    UNIQUE (session_id, idx)
+);
+CREATE INDEX IF NOT EXISTS idx_lw_tasks_review ON lw_tasks(review);
 """
 STAR_LEDGER_V2 = """
 CREATE TABLE star_ledger_v2 (

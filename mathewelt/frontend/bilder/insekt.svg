@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Insekt von oben">
+  <g data-region="fluegel" fill="#cfe6ff" stroke="#7ea6cf" stroke-width="2" opacity=".9">
+    <ellipse cx="150" cy="105" rx="70" ry="26" transform="rotate(-25 150 105)"/>
+    <ellipse cx="250" cy="105" rx="70" ry="26" transform="rotate(25 250 105)"/>
+  </g>
+  <g data-region="bein" stroke="#5a4632" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M185 150 L140 135 L118 112"/><path d="M215 150 L260 135 L282 112"/>
+    <path d="M185 160 L135 170 L110 190"/><path d="M215 160 L265 170 L290 190"/>
+    <path d="M188 170 L150 205 L140 240"/><path d="M212 170 L250 205 L260 240"/>
+  </g>
+  <g data-region="fuehler" stroke="#5a4632" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M192 52 Q170 20 150 12"/><path d="M208 52 Q230 20 250 12"/>
+  </g>
+  <!-- breitere, unsichtbare Tippflächen für dünne Teile -->
+  <g data-region="bein" stroke="transparent" stroke-width="26" stroke-linecap="round" fill="none" pointer-events="stroke">
+    <path d="M185 150 L140 135 L118 112"/><path d="M215 150 L260 135 L282 112"/>
+    <path d="M185 160 L135 170 L110 190"/><path d="M215 160 L265 170 L290 190"/>
+    <path d="M188 170 L150 205 L140 240"/><path d="M212 170 L250 205 L260 240"/>
+  </g>
+  <g data-region="fuehler" stroke="transparent" stroke-width="26" stroke-linecap="round" fill="none" pointer-events="stroke">
+    <path d="M192 52 Q170 20 150 12"/><path d="M208 52 Q230 20 250 12"/>
+  </g>
+  <ellipse data-region="hinterleib" cx="200" cy="225" rx="34" ry="60" fill="#d9822b"/>
+  <ellipse data-region="brust" cx="200" cy="148" rx="28" ry="26" fill="#a85a18"/>
+  <circle data-region="kopf" cx="200" cy="85" r="26" fill="#7a3f10"/>
+</svg>

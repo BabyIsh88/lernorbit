@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-label="Tierzelle">
+  <ellipse data-region="zellmembran" cx="200" cy="140" rx="185" ry="125" fill="#c0587a"/>
+  <ellipse data-region="zellplasma" cx="200" cy="140" rx="176" ry="116" fill="#fbe3ea"/>
+  <g data-region="zellplasma" fill="#e9b7c6" opacity=".7">
+    <circle cx="90" cy="95" r="4"/><circle cx="300" cy="200" r="5"/><circle cx="150" cy="210" r="3"/><circle cx="320" cy="90" r="4"/>
+  </g>
+  <g data-region="mitochondrium">
+    <ellipse cx="300" cy="150" rx="34" ry="16" fill="#e8913c" transform="rotate(-20 300 150)"/>
+    <path d="M276 156 q8-14 14 0 q6 14 12 0 q6-14 12 0" fill="none" stroke="#a85a18" stroke-width="3" transform="rotate(-20 300 150)"/>
+    <ellipse cx="110" cy="185" rx="30" ry="14" fill="#e8913c" transform="rotate(25 110 185)"/>
+    <path d="M90 190 q7-12 13 0 q6 12 12 0 q6-12 12 0" fill="none" stroke="#a85a18" stroke-width="3" transform="rotate(25 110 185)"/>
+  </g>
+  <g data-region="zellkern">
+    <circle cx="190" cy="125" r="48" fill="#7b5cc4"/>
+    <circle cx="200" cy="118" r="14" fill="#4b3290"/>
+  </g>
+</svg>

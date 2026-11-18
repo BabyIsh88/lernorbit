@@ -10,7 +10,7 @@ const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
 const STATUS = {
   offen: ["noch offen", "warn"], in_arbeit: ["angefangen", "warn"], einstufung: ["Einstufung", "warn"],
   geschafft: ["geschafft", "ok"], bearbeitet: ["bearbeitet", "ok"], frei: ["frei", ""],
-  nicht_dran: ["heute nicht dran", ""], bald: ["kommt bald", ""], aus: ["aus", ""],
+  nicht_dran: ["heute nicht dran", ""], bald: ["kommt bald", ""], aus: ["aus", ""], pruefung: ["wird geprüft", "review"],
 };
 
 function statusBadge(st) {
@@ -52,8 +52,8 @@ export async function viewLernwelt(root) {
   if (p.planned.length) {
     const card = h("div", { class: "card" }, h("h2", {}, "Mein Plan für heute"));
     for (const i of p.planned) {
-      const go = i.subject === "mathe" ? h("a", { class: "btn sm", href: "#/mathe" },
-        i.status === "geschafft" || i.status === "bearbeitet" ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Los geht's") : null;
+      const go = h("a", { class: "btn sm", href: i.subject === "mathe" ? "#/mathe" : `#/fach/${i.subject}` },
+        ["geschafft", "bearbeitet", "pruefung"].includes(i.status) ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Los geht's");
       card.append(h("div", { class: "row plan-row" },
         h("span", { class: "subject-dot", style: { background: i.color } }),
         h("strong", {}, `${emoji(i.subject)} ${i.name}`),
@@ -75,7 +75,8 @@ export async function viewLernwelt(root) {
         : statusBadge(i.status)),
     ];
     const attrs = { class: "subject-tile" + (i.enabled ? "" : " off"), style: { borderTopColor: i.color } };
-    tiles.append(i.subject === "mathe" ? h("a", { ...attrs, href: "#/mathe" }, inner) : h("div", attrs, inner));
+    const href = i.subject === "mathe" ? "#/mathe" : i.enabled ? `#/fach/${i.subject}` : null;
+    tiles.append(href ? h("a", { ...attrs, href }, inner) : h("div", attrs, inner));
   }
   root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
 }
@@ -140,6 +141,10 @@ export async function pSubjects(root) {
 
   function render(v) {
     root.innerHTML = "";
+    if (v.reviews) {
+      root.append(h("div", { class: "banner info" }, `${v.reviews} freie Antwort${v.reviews === 1 ? "" : "en"} warten auf deine Bewertung. `,
+        h("a", { class: "btn sm", href: "#/eltern/pruefen" }, "Jetzt prüfen")));
+    }
     root.append(todayCard(v.today));
 
     // Fächer
@@ -149,7 +154,8 @@ export async function pSubjects(root) {
       const pctIn = h("input", { type: "number", min: 50, max: 100, value: s.rules.success_pct ?? 80, style: { width: "5em" }, disabled: s.fixed });
       const retry = h("input", { type: "checkbox", checked: s.rules.retry_counts !== false, disabled: s.fixed });
       const color = h("input", { type: "color", value: s.color });
-      const on = h("input", { type: "checkbox", checked: s.enabled, disabled: s.fixed || (!s.available && !s.enabled) });
+      const on = h("input", { type: "checkbox", checked: s.enabled, disabled: s.fixed || (!s.available && !s.enabled),
+        title: s.available || s.enabled ? "" : "Erst im Aufgabenkatalog Themen freigeben" });
       const save = async () => {
         const body = { color: color.value, enabled: on.checked };
         if (!s.fixed) Object.assign(body, { success_pct: Number(pctIn.value), retry_counts: retry.checked });
@@ -157,7 +163,8 @@ export async function pSubjects(root) {
       };
       sc.append(h("div", { class: "topic" },
         h("div", { class: "row" }, h("span", { class: "subject-dot", style: { background: s.color } }), h("strong", {}, `${emoji(s.id)} ${s.name}`),
-          h("span", { class: "badge " + (s.enabled ? "ok" : "") }, s.enabled ? "an" : s.available ? "aus" : "noch keine Aufgaben")),
+          h("span", { class: "badge " + (s.enabled ? "ok" : "") }, s.enabled ? "an" : s.available ? "aus" : s.has_catalog ? "noch kein Thema freigegeben" : "noch keine Aufgaben"),
+          s.has_catalog ? h("a", { class: "btn sm soft", href: `#/eltern/katalog/${s.id}` }, `Aufgabenkatalog (${s.available} freigegeben)`) : null),
         s.fixed
           ? h("p", { class: "small muted" }, "Immer an. 15 Aufgaben Montag bis Donnerstag (Stern ab 12), freitags Lernzielkontrolle mit 20 (Stern ab 16). Lässt sich nicht kürzen.")
           : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),
