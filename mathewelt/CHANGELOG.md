@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.11
+- **18 neue Abzeichen** (jetzt 53 plus die Abzeichen je Fach): Universalgenie (5 Fächer an einem Tag),
+  Pflichtbewusst (20 Tage alles erledigt), Sternschnuppen, Milchstraße und Universum (50, 150, 300 Sterne in allen
+  Fächern zusammen), Treue Seele, Gewohnheitstier und Hundert Tage (an 10, 30, 100 Tagen gelernt), Wochenend-Held
+  (am Wochenende freiwillig geübt), Monatsheld (30 Lerntage in Folge), Makellos (10 fehlerfreie Serien in allen
+  Fächern), Fehler-Bezwinger (50 aus dem Fehlerheft), Wissensdurst und Bücherwurm (100 und 500 Aufgaben ohne Mathe),
+  Wissensriese (2000 Aufgaben), Blitz-Meister (25 Blitzrunden), Zielprofi (10 Wochen alle Ziele), Prüfungsprofi
+  (3 Probearbeiten).
+- **Vier neue Abzeichen je Fach**: „<Fach>-Experte“ (25 Sterne), „<Fach>-Meister“ (50 Sterne), „<Fach>-Entdecker“
+  (in 3 Themen je 5 Aufgaben richtig) und „<Fach>-Fehlerjäger“ (5 Fehlerheft-Aufgaben im Fach ausgebügelt).
+- Drei neue Symbole: Sonne, Unendlich, Gehirn.
+- 5 neue Tests (insgesamt 762).
+
 ## 0.1.10
 - **Abzeichen für alle Fächer**: Je eingeschaltetes Fach „<Fach>-Start“ (erster Stern), „<Fach>-Fan“ (10 Sterne) und
   „<Fach> fehlerfrei“ (eine Serie komplett beim ersten Versuch richtig), jeweils mit eigenem Symbol und eigener Farbe.
