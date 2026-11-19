@@ -180,3 +180,61 @@ def test_ganzes_schuljahr_je_thema(mw, edupage, monkeypatch):
     assert cfg["subtopics"]["term.zusammenfassen"]["status"] == "active"   # im September dran: frei
     assert mw.lehrstoff()["focus"].keys() == {"term.ausklammern"}           # letzte Woche: Lehrstoff der Woche
     assert {x["status"] for x in res["topics"]} == {"frei", "unbekannt"}
+
+
+def test_edupage_anbindung_mit_attrappe(monkeypatch):
+    """Prüft den echten Abrufweg (Anmeldung, Kind wählen, Stunden lesen) mit einer nachgebauten Bibliothek."""
+    import sys
+    import types
+    from datetime import date, time
+    from types import SimpleNamespace as NS
+
+    log = []
+
+    class Edupage:
+        def __init__(self, request_timeout=5):
+            self.uid = "Student123"
+
+        def login(self, user, pw, sub):
+            log.append(("login", user, sub))
+            if user == "eltern":
+                self.uid = "Rodic456"
+            return None
+
+        def get_user_id(self):
+            return self.uid
+
+        def get_students(self):
+            return [NS(name="Mia Muster", person_id=1), NS(name="Max Muster", person_id=2)]
+
+        def switch_to_child(self, child):
+            log.append(("child", child.name))
+
+        def get_my_timetable(self, d):
+            if d.weekday() == 2:
+                raise RuntimeError("kein Plan")
+            return NS(lessons=[
+                NS(period=5, start_time=time(11, 40), subject=NS(name="Mathematik"), curriculum="Terme ausklammern",
+                   is_cancelled=False),
+                NS(period=6, start_time=time(12, 25), subject=NS(name="Sport"), curriculum=None, is_cancelled=False),
+                NS(period=7, start_time=time(13, 0), subject=NS(name="Physik"), curriculum="Linsen", is_cancelled=True),
+                NS(period=None, start_time=time(8, 0), subject=None, curriculum="Wandertag", is_cancelled=False)])
+
+    monkeypatch.setitem(sys.modules, "edupage_api", types.SimpleNamespace(Edupage=Edupage))
+    days = [date(2026, 11, 16), date(2026, 11, 18)]
+    rows = klassenbuch.edupage_fetch({"username": "mia", "password": "x", "subdomain": "https://schule.edupage.org/",
+                                      "child": ""}, days)
+    assert log[0] == ("login", "mia", "schule")
+    assert rows == [{"day": "2026-11-16", "period": "5", "subject": "Mathematik", "curriculum": "Terme ausklammern"},
+                    {"day": "2026-11-16", "period": "6", "subject": "Sport", "curriculum": ""}]
+    klassenbuch.edupage_fetch({"username": "eltern", "password": "x", "subdomain": "schule", "child": "mia"}, days)
+    assert ("child", "Mia Muster") in log
+    with pytest.raises(MathError, match="edupage_child"):
+        klassenbuch.edupage_fetch({"username": "eltern", "password": "x", "subdomain": "schule", "child": ""}, days)
+
+    class TwoFactor(Edupage):
+        def login(self, *a):
+            return object()
+    monkeypatch.setitem(sys.modules, "edupage_api", types.SimpleNamespace(Edupage=TwoFactor))
+    with pytest.raises(MathError, match="Zwei-Faktor"):
+        klassenbuch.edupage_fetch({"username": "mia", "password": "x", "subdomain": "schule", "child": ""}, days)
