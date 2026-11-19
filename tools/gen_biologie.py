@@ -460,6 +460,396 @@ tf("In der Pubertät entwickeln sich alle Jugendlichen gleich schnell.", False,
    "Falsch. Bei manchen beginnt die Pubertät früher, bei anderen später. Das ist ganz normal.")
 
 
+def more(tid):
+    """Setzt ein Thema fort, die Nummern laufen weiter (alte Kennungen bleiben gleich)."""
+    cur["topic"], cur["n"] = tid, sum(t["topic"] == tid for t in T)
+
+
+# ================================================================== Erweiterung 0.1.9: mindestens 24 Aufgaben je Thema
+
+# ------------------------------------------------------------------ Wirbellose (+14)
+more("wirbellose")
+mc("Welches dieser Tiere ist ein Wirbeltier?", ["Forelle", "Kreuzspinne", "Weinbergschnecke", "Maikäfer"], 0,
+   "Die Forelle ist ein Fisch und hat eine Wirbelsäule. Spinne, Schnecke und Käfer sind Wirbellose.")
+tf("Alle Wirbellosen sind kleiner als eine Maus.", False,
+   "Falsch. Der Riesenkalmar, ein Tintenfisch, kann über zehn Meter lang werden. Er ist ein Wirbelloser.")
+mc("Wie viele Beine hat ein Insekt, wie viele eine Spinne?", ["6 und 8", "8 und 6", "6 und 10", "4 und 8"], 0,
+   "Insekten haben sechs Beine, Spinnentiere acht. Daran kannst du die beiden Gruppen gut unterscheiden.")
+short("Wie heißt der Vorgang, bei dem ein Gliederfüßer sein zu klein gewordenes Außenskelett abstreift?",
+      ["Häutung", "Haeutung", "häuten"],
+      "Bei der Häutung wird das alte Außenskelett abgestreift. Bis das neue ausgehärtet ist, ist das Tier weich und verletzlich.")
+tf("Ein Tier ohne Wirbelsäule hat überhaupt kein Skelett.", False,
+   "Falsch. Viele Wirbellose haben ein Stützskelett, zum Beispiel das Außenskelett der Gliederfüßer oder die Kalkschale der Schnecken.")
+multi("Welche Tiere sind Gliederfüßer?", ["Hummel", "Hummer", "Weberknecht", "Tausendfüßer", "Nacktschnecke", "Blutegel"],
+      [0, 1, 2, 3],
+      "Hummel (Insekt), Hummer (Krebstier), Weberknecht (Spinnentier) und Tausendfüßer haben gegliederte Beine. Nacktschnecke (Weichtier) und Blutegel (Ringelwurm) nicht.")
+mc("Welche Gruppe der Wirbellosen hat die meisten Arten?", ["Insekten", "Weichtiere", "Ringelwürmer", "Krebstiere"], 0,
+   "Die Insekten sind mit rund einer Million beschriebenen Arten die artenreichste Tiergruppe überhaupt.")
+match("Ordne jedem Tier ein typisches Merkmal zu.",
+      [["Weinbergschnecke", "Kalkgehäuse"], ["Regenwurm", "Körper aus vielen Ringen"], ["Honigbiene", "sechs Beine"],
+       ["Kreuzspinne", "Spinnwarzen"]],
+      "Schnecken tragen ein Kalkgehäuse, Ringelwürmer bestehen aus vielen Segmenten, Insekten haben sechs Beine, Spinnen Spinnwarzen.")
+tf("Wirbellose kommen an Land, im Süßwasser und im Meer vor.", True,
+   "Richtig. Wirbellose leben fast überall: Insekten an Land, Muscheln im Meer, Wasserflöhe im Teich.")
+mc("Welchen Vorteil hat das Außenskelett der Gliederfüßer?", ["Es schützt den Körper und verhindert Austrocknung.",
+   "Es wächst automatisch mit.", "Es macht die Tiere besonders schwer.", "Es ersetzt die Atmung."], 0,
+   "Der Chitinpanzer schützt vor Verletzungen und vor dem Austrocknen. Nachteil: Er wächst nicht mit, deshalb die Häutung.")
+cloze("Der Körper der Gliederfüßer ist in ___ gegliedert. Auch ihre ___ bestehen aus mehreren Gliedern.",
+      [["Abschnitte", "Segmente", "Körperabschnitte"], ["Beine", "Gliedmaßen", "Gliedmassen"]],
+      "Gliederfüßer haben einen gegliederten Körper (Segmente, Abschnitte) und gegliederte Beine.")
+mc("Zu welcher Gruppe gehört die Assel, die oft unter Steinen lebt?", ["Krebstiere", "Insekten", "Spinnentiere", "Weichtiere"], 0,
+   "Die Kellerassel ist ein Krebstier, das an Land lebt. Sie braucht trotzdem Feuchtigkeit und atmet mit kiemenähnlichen Organen.")
+tf("Der Tausendfüßer hat genau tausend Beine.", False,
+   "Falsch. Die meisten Tausendfüßer haben deutlich weniger Beine, oft zwischen 30 und 400. Der Name übertreibt.")
+order("Ordne die Tiere nach der Anzahl ihrer Beine, von wenigen zu vielen.",
+      ["Regenwurm", "Marienkäfer", "Kreuzspinne", "Flusskrebs"],
+      "Der Regenwurm hat keine Beine, Insekten haben 6, Spinnentiere 8 und Zehnfußkrebse wie der Flusskrebs 10.")
+
+# ------------------------------------------------------------------ Weichtiere (+16)
+more("weichtiere")
+mc("Welche Aufgabe hat das Gehäuse der Weinbergschnecke?", ["Schutz vor Feinden und Austrocknung", "Es dient zum Atmen",
+   "Es speichert Wasser für die Verdauung", "Es hilft beim Schwimmen"], 0,
+   "In ihr Gehäuse aus Kalk kann sich die Schnecke zurückziehen. Es schützt sie vor Feinden und vor dem Austrocknen.")
+mc("Welches Körperteil bildet das Schneckengehäuse?", ["der Mantel", "der Fuß", "die Fühler", "die Raspelzunge"], 0,
+   "Der Mantel scheidet Kalk ab und baut damit das Gehäuse immer weiter aus.")
+mc("Wie atmet die Weinbergschnecke?", ["mit einer Lunge in der Mantelhöhle", "mit Kiemen", "nur über die Haut", "mit Tracheen"], 0,
+   "Landschnecken sind Lungenschnecken. Am Atemloch gelangt Luft in die Mantelhöhle, die als Lunge dient.")
+tf("Nacktschnecken haben kein äußeres Gehäuse.", True,
+   "Richtig. Nacktschnecken haben kein Gehäuse oder nur einen kleinen Rest davon unter der Haut. Sie sind deshalb auf Feuchtigkeit angewiesen.")
+mc("Warum sind Schnecken vor allem nachts und bei Regen unterwegs?", ["Sie würden sonst austrocknen.",
+   "Sie sehen im Dunkeln besser.", "Tagsüber schlafen ihre Fühler.", "Bei Regen ist ihr Gehäuse leichter."], 0,
+   "Schnecken verlieren über ihre feuchte Haut und den Schleim viel Wasser. Bei Feuchtigkeit und Kühle ist das Risiko geringer.")
+mc("Wie viele Arme hat ein Krake (Oktopus)?", ["8", "6", "10", "12"], 0,
+   "Der Krake hat acht Arme mit Saugnäpfen, daher der Name Oktopus (okto = acht).")
+tf("Tintenfische gehören zu den Fischen.", False,
+   "Falsch. Tintenfische sind Weichtiere (Kopffüßer). Sie haben keine Wirbelsäule und keine Flossen wie Fische.")
+mc("Wie heißt die Gruppe der Weichtiere, zu der Kraken und Kalmare gehören?", ["Kopffüßer", "Schnecken", "Muscheln", "Ringelwürmer"], 0,
+   "Kopffüßer heißen so, weil ihre Arme direkt am Kopf sitzen.")
+mc("Wie atmen Muscheln?", ["mit Kiemen", "mit einer Lunge", "mit Tracheen", "über das Gehäuse"], 0,
+   "Muscheln leben im Wasser und atmen mit Kiemen. Über die Kiemen filtern sie auch ihre Nahrung.")
+mc("Wie viele Schalenhälften hat eine Muschel?", ["zwei", "eine", "drei", "vier"], 0,
+   "Muscheln haben zwei Schalenhälften, die durch ein Schloss und ein Band zusammengehalten werden.")
+short("Wie heißt das schimmernde Material, das Muscheln um einen Fremdkörper herum bilden?",
+      ["Perlmutt", "Perlmutter", "Perle"],
+      "Gelangt ein Fremdkörper zwischen Mantel und Schale, umhüllt ihn die Muschel mit Perlmutt. So entsteht eine Perle.")
+tf("Muscheln können Gewässer sauberer machen.", True,
+   "Richtig. Muscheln filtern große Mengen Wasser und holen dabei Schwebteilchen und Algen heraus.")
+match("Ordne jedem Weichtier seine Gruppe zu.",
+      [["Weinbergschnecke", "Schnecken"], ["Miesmuschel", "Muscheln"], ["Krake", "Kopffüßer"]],
+      "Weinbergschnecke: Schnecke. Miesmuschel: Muschel. Krake: Kopffüßer.")
+mc("Was machen viele Tintenfische bei Gefahr?", ["Sie stoßen eine dunkle Tintenwolke aus.", "Sie bauen ein Gehäuse.",
+   "Sie graben sich in die Erde ein.", "Sie häuten sich."], 0,
+   "Die Tintenwolke verwirrt den Angreifer. Der Tintenfisch schwimmt mit Rückstoß davon.")
+cloze("Die Weinbergschnecke kriecht auf ihrem ___. Ihre Nahrung raspelt sie mit der ___ ab.",
+      [["Fuß", "Kriechfuß", "Fuss", "Kriechfuss"], ["Raspelzunge", "Radula"]],
+      "Der muskulöse Fuß dient zur Fortbewegung, die Raspelzunge mit vielen Zähnchen zum Fressen.")
+tf("Schnecken legen Eier.", True,
+   "Richtig. Die Weinbergschnecke legt ihre Eier in eine kleine Erdgrube. Daraus schlüpfen fertige kleine Schnecken mit dünnem Gehäuse.")
+
+# ------------------------------------------------------------------ Ringelwürmer (+16)
+more("ringelwuermer")
+mc("Wozu dienen die kleinen Borsten am Körper des Regenwurms?", ["Er hält sich damit in der Erde fest.",
+   "Er atmet damit.", "Er riecht damit.", "Er wehrt damit Feinde ab."], 0,
+   "Mit den Borsten stemmt sich der Regenwurm gegen die Gangwände, damit er beim Kriechen nicht zurückrutscht.")
+multi("Welche Muskeln braucht der Regenwurm zum Kriechen?", ["Ringmuskeln", "Längsmuskeln", "Flugmuskeln", "Kaumuskeln"], [0, 1],
+      "Ziehen sich die Ringmuskeln zusammen, wird der Wurm lang und dünn. Ziehen sich die Längsmuskeln zusammen, wird er kurz und dick.")
+mc("Was frisst der Regenwurm?", ["abgestorbene Pflanzenteile und Erde", "Insekten", "lebende Wurzeln", "Pilze an Bäumen"], 0,
+   "Der Regenwurm zieht Laub in seine Gänge und frisst Erde mit Pflanzenresten. Seine Ausscheidungen sind wertvoller Humus.")
+tf("Im Regenwurm fließt Blut in Blutgefäßen.", True,
+   "Richtig. Der Regenwurm hat ein geschlossenes Blutgefäßsystem mit mehreren pumpenden Gefäßabschnitten, den Herzen.")
+mc("Warum braucht der Regenwurm eine feuchte Haut?", ["Nur durch feuchte Haut gelangt Sauerstoff in den Körper.",
+   "Damit er besser gleiten kann, sonst nichts.", "Damit Vögel ihn nicht sehen.", "Damit er Licht sieht."], 0,
+   "Sauerstoff kann nur durch eine feuchte Haut ins Blut gelangen. Trocknet die Haut aus, erstickt der Regenwurm.")
+mc("Wie nimmt der Regenwurm Licht wahr?", ["mit Lichtsinneszellen in der Haut", "mit Facettenaugen", "mit zwei Augen am Kopf", "gar nicht"], 0,
+   "Der Regenwurm hat keine Augen, aber Lichtsinneszellen in der Haut. Er meidet helles Licht.")
+tf("Wenn man einen Regenwurm in zwei Teile schneidet, entstehen immer zwei neue Würmer.", False,
+   "Falsch. Meist überlebt höchstens das Vorderende, wenn genug Segmente erhalten sind. Zwei vollständige Würmer entstehen in der Regel nicht.")
+mc("Wie heißen die Häufchen, die Regenwürmer an der Oberfläche hinterlassen?", ["Kothäufchen (Wurmlosung)", "Maulwurfshügel",
+   "Ameisenhaufen", "Schleimspuren"], 0,
+   "Die kleinen Erdhäufchen sind die Ausscheidungen des Regenwurms. Sie sind reich an Nährstoffen für Pflanzen.")
+multi("Welche Tiere sind Fressfeinde des Regenwurms?", ["Amsel", "Maulwurf", "Igel", "Marienkäfer", "Kuh"], [0, 1, 2],
+      "Amseln, Maulwürfe und Igel fressen Regenwürmer. Marienkäfer fressen Blattläuse, Kühe fressen Gras.")
+mc("Welches Tier ist ebenfalls ein Ringelwurm?", ["Blutegel", "Schnecke", "Raupe", "Tausendfüßer"], 0,
+   "Auch der Blutegel besteht aus vielen Ringen (Segmenten). Raupen sind Insektenlarven, Tausendfüßer Gliederfüßer.")
+short("Wie heißen die vielen gleichartigen Abschnitte, aus denen der Körper des Regenwurms besteht?",
+      ["Segmente", "Ringe", "Segment", "Körpersegmente"],
+      "Der Regenwurm besteht aus über 100 gleichartigen Segmenten. Deshalb heißt die Gruppe Ringelwürmer.")
+tf("Regenwurmgänge helfen, dass Regenwasser besser im Boden versickert.", True,
+   "Richtig. Die Gänge lockern den Boden und lassen Luft und Wasser hinein. Das hilft den Pflanzenwurzeln.")
+order("Bring die Kriechbewegung des Regenwurms in die richtige Reihenfolge.",
+      ["Borsten hinten halten fest", "Ringmuskeln ziehen sich zusammen, der Vorderteil wird lang und schiebt sich vor",
+       "Borsten vorne halten fest", "Längsmuskeln ziehen sich zusammen, der Hinterteil wird nachgezogen"],
+      "Abwechselnd strecken Ringmuskeln den Körper nach vorn und Längsmuskeln ziehen das Hinterende nach. Die Borsten verhindern das Zurückrutschen.")
+mc("Wie viele Regenwürmer können ungefähr unter einem Quadratmeter Wiese leben?", ["bis zu einige hundert", "höchstens zwei",
+   "etwa zehn Millionen", "keiner, sie leben nur im Wald"], 0,
+   "In gutem Wiesenboden leben oft 100 bis 400 Regenwürmer pro Quadratmeter.")
+tf("Der Regenwurm ist ein Insekt.", False,
+   "Falsch. Er hat keine Beine, keine Fühler und kein Außenskelett. Er ist ein Ringelwurm.")
+cloze("Regenwürmer ziehen ___ in ihre Gänge und machen daraus fruchtbaren ___.",
+      [["Laub", "Blätter", "Pflanzenreste"], ["Humus", "Boden", "Humusboden"]],
+      "Aus Laub und Pflanzenresten entsteht im Darm des Regenwurms nährstoffreicher Humus.")
+
+# ------------------------------------------------------------------ Insekten (+9)
+more("insekten")
+mc("Wie heißen die Atemöffnungen an der Seite des Insektenkörpers?", ["Stigmen (Atemlöcher)", "Kiemen", "Nasenlöcher", "Poren der Lunge"], 0,
+   "Über die Stigmen gelangt Luft in ein verzweigtes Röhrensystem, die Tracheen. Insekten haben keine Lunge.")
+match("Ordne jedem Insekt die Art seiner Entwicklung zu.",
+      [["Schmetterling", "vollständige Verwandlung (mit Puppe)"], ["Heuschrecke", "unvollständige Verwandlung (ohne Puppe)"]],
+      "Schmetterlinge, Käfer, Bienen und Fliegen machen eine vollständige Verwandlung mit Puppe. Heuschrecken und Libellen nicht.")
+mc("Welches Insekt macht eine vollständige Verwandlung?", ["Marienkäfer", "Heuschrecke", "Libelle", "Grille"], 0,
+   "Käfer entwickeln sich über Ei, Larve und Puppe zum Käfer. Heuschrecken, Libellen und Grillen haben kein Puppenstadium.")
+tf("Bei der unvollständigen Verwandlung sieht die Larve dem erwachsenen Tier schon ähnlich.", True,
+   "Richtig. Die Larven der Heuschrecke sehen aus wie kleine Heuschrecken ohne Flügel. Sie häuten sich mehrmals und werden größer.")
+mc("Wie heißt die Larve der Stubenfliege?", ["Made", "Raupe", "Engerling", "Nymphe"], 0,
+   "Fliegenlarven heißen Maden. Raupen sind Schmetterlingslarven, Engerlinge die Larven mancher Käfer wie des Maikäfers.")
+multi("Was tun Honigbienen?", ["Sie sammeln Nektar und Pollen.", "Sie bestäuben Blüten.", "Sie stellen Honig und Wachs her.",
+      "Sie fressen Blattläuse."], [0, 1, 2],
+      "Bienen sammeln Nektar und Pollen, bestäuben dabei Blüten und stellen Honig und Wachs her. Blattläuse fressen zum Beispiel Marienkäfer.")
+mc("Wie teilen Honigbienen anderen Bienen mit, wo Futter zu finden ist?", ["durch einen Tanz", "durch Summen eines Liedes",
+   "durch Farbwechsel", "durch Klopfen auf Holz"], 0,
+   "Mit dem Rundtanz und dem Schwänzeltanz zeigen Sammlerinnen Richtung und Entfernung der Futterquelle.")
+mc("Welche Bienen gibt es in einem Bienenvolk?", ["Königin, Arbeiterinnen und Drohnen", "nur Arbeiterinnen",
+   "König, Königin und Soldaten", "nur Drohnen"], 0,
+   "Die Königin legt die Eier, die Arbeiterinnen erledigen fast alle Arbeiten, die Drohnen sind die männlichen Bienen.")
+tf("Insekten haben ein Innenskelett aus Knochen.", False,
+   "Falsch. Insekten haben ein Außenskelett aus Chitin und keine Knochen.")
+
+# ------------------------------------------------------------------ Spinnen und Krebse (+16)
+more("spinnen_krebse")
+multi("Wie unterscheiden sich Spinnen von Insekten?", ["Spinnen haben acht Beine.", "Spinnen haben keine Fühler.",
+      "Der Spinnenkörper hat zwei Abschnitte.", "Spinnen haben Flügel."], [0, 1, 2],
+      "Spinnen haben 8 Beine, keine Fühler und nur zwei Körperabschnitte (Kopfbruststück und Hinterleib). Flügel haben sie nie.")
+mc("In welche zwei Abschnitte ist der Körper einer Spinne gegliedert?", ["Kopfbruststück und Hinterleib",
+   "Kopf und Brust", "Brust und Schwanz", "Kopf, Brust und Hinterleib"], 0,
+   "Bei Spinnen sind Kopf und Brust zum Kopfbruststück verwachsen. Dahinter liegt der Hinterleib mit den Spinnwarzen.")
+mc("Womit tötet die Kreuzspinne ihre Beute?", ["mit Giftklauen (Kieferklauen)", "mit dem Stachel am Hinterleib",
+   "mit ihren Fühlern", "durch Erdrücken mit dem Netz"], 0,
+   "Die Kreuzspinne beißt mit ihren Kieferklauen zu und spritzt Gift ein. Für Menschen ist das Gift harmlos.")
+tf("Alle Spinnen bauen Netze.", False,
+   "Falsch. Viele Spinnen jagen ohne Netz, zum Beispiel Springspinnen und Wolfsspinnen.")
+mc("Wie heißt das Netz der Kreuzspinne?", ["Radnetz", "Trichternetz", "Baldachinnetz", "Fangschlauch"], 0,
+   "Die Kreuzspinne baut ein Radnetz mit Speichen und einer klebrigen Fangspirale.")
+mc("Welche Krankheit kann eine Zecke übertragen?", ["Borreliose", "Grippe", "Masern", "Windpocken"], 0,
+   "Zecken können Borreliose (durch Bakterien) und FSME (durch Viren) übertragen. Deshalb nach dem Aufenthalt im Grünen absuchen.")
+tf("Nach einem Spaziergang durch hohes Gras sollte man sich nach Zecken absuchen.", True,
+   "Richtig. Je früher eine Zecke entfernt wird, desto geringer ist das Risiko einer Infektion.")
+mc("Wie viele Laufbeine hat ein Flusskrebs?", ["10", "8", "6", "14"], 0,
+   "Der Flusskrebs gehört zu den Zehnfußkrebsen: fünf Beinpaare, das vorderste mit großen Scheren.")
+multi("Welche Tiere sind Krebstiere?", ["Garnele", "Hummer", "Wasserfloh", "Kellerassel", "Wasserläufer", "Skorpion"], [0, 1, 2, 3],
+      "Garnele, Hummer, Wasserfloh und Kellerassel sind Krebstiere. Der Wasserläufer ist ein Insekt, der Skorpion ein Spinnentier.")
+mc("Woran erkennt man Krebstiere gut?", ["an zwei Paar Fühlern", "an acht Beinen", "an Flügeln", "an einem Kalkgehäuse wie bei Schnecken"], 0,
+   "Krebstiere haben zwei Fühlerpaare. Insekten haben eins, Spinnen gar keins.")
+tf("Ein Skorpion ist ein Spinnentier.", True,
+   "Richtig. Der Skorpion hat acht Laufbeine und gehört zu den Spinnentieren. Die Scheren sind umgewandelte Mundwerkzeuge.")
+mc("Warum ist der Panzer eines Krebses besonders hart?", ["Im Chitin ist Kalk eingelagert.", "Er besteht aus Knochen.",
+   "Er ist aus Holz.", "Er ist mit Sand gefüllt."], 0,
+   "Bei Krebsen ist in das Chitin des Außenskeletts Kalk eingelagert. Das macht den Panzer hart.")
+match("Ordne jedem Tier seine Gruppe zu.",
+      [["Wolfsspinne", "Spinnentiere"], ["Krabbe", "Krebstiere"], ["Libelle", "Insekten"], ["Nacktschnecke", "Weichtiere"]],
+      "Die Wolfsspinne ist ein Spinnentier, die Krabbe ein Krebstier, die Libelle ein Insekt und die Nacktschnecke ein Weichtier.")
+short("Wie heißt das Organ am Hinterleib der Spinne, aus dem die Spinnfäden kommen?",
+      ["Spinnwarzen", "Spinnwarze", "Spinndrüsen"],
+      "Aus den Spinnwarzen tritt flüssige Spinnseide aus, die an der Luft zu Fäden erhärtet.")
+tf("Krebstiere leben ausschließlich im Meer.", False,
+   "Falsch. Es gibt Krebstiere im Süßwasser (Flusskrebs, Wasserfloh) und sogar an Land (Kellerassel).")
+mc("Wie atmen Spinnen?", ["mit Fächerlungen und Tracheen", "mit Kiemen", "nur durch die Haut", "mit einer Lunge wie Menschen"], 0,
+   "Spinnen haben Fächerlungen (Buchlungen) und oft zusätzlich Tracheen.")
+
+# ------------------------------------------------------------------ Zellen (+8)
+more("zellen")
+mc("Welcher Zellbestandteil ist das Kraftwerk der Zelle?", ["Mitochondrium", "Vakuole", "Zellwand", "Zellkern"], 0,
+   "In den Mitochondrien wird aus Nährstoffen Energie für die Zelle freigesetzt (Zellatmung).")
+tf("Pflanzenzellen haben auch Mitochondrien.", True,
+   "Richtig. Pflanzenzellen haben Chloroplasten für die Fotosynthese und zusätzlich Mitochondrien für die Zellatmung.")
+mc("Wozu dient die große Vakuole in der Pflanzenzelle?", ["Sie speichert Zellsaft und hält die Zelle prall.",
+   "Sie steuert die Zelle.", "Sie betreibt Fotosynthese.", "Sie ist die äußere Hülle."], 0,
+   "Die Vakuole ist mit Zellsaft gefüllt. Sie drückt von innen gegen die Zellwand und gibt der Pflanze Festigkeit.")
+mc("Welcher grüne Farbstoff steckt in den Chloroplasten?", ["Chlorophyll", "Hämoglobin", "Melanin", "Karotin"], 0,
+   "Chlorophyll fängt das Sonnenlicht ein, das die Pflanze für die Fotosynthese braucht.")
+tf("Die Zellmembran lässt alle Stoffe ungehindert hindurch.", False,
+   "Falsch. Die Zellmembran kontrolliert, welche Stoffe in die Zelle hinein- und wieder hinausgelangen.")
+match("Ordne die Beispiele richtig zu.", [["Muskelzelle", "Zelle"], ["Muskelgewebe", "Gewebe"], ["Herz", "Organ"],
+      ["Blutkreislauf", "Organsystem"]],
+      "Viele gleichartige Zellen bilden ein Gewebe, Gewebe bilden Organe, mehrere Organe arbeiten in einem Organsystem zusammen.")
+mc("Warum fehlen Chloroplasten in den Zellen einer Zwiebel?", ["Die Zwiebel wächst unter der Erde ohne Licht.",
+   "Zwiebeln sind Tiere.", "Zwiebelzellen haben keine Zellwand.", "Chloroplasten gibt es nur in Wurzeln."], 0,
+   "Die Zwiebel ist ein Speicherorgan, das im Dunkeln liegt. Ohne Licht ist keine Fotosynthese möglich, Chloroplasten wären nutzlos.")
+cloze("Pflanzenzellen werden von einer festen ___ umgeben. Grüne Pflanzenzellen enthalten ___.",
+      [["Zellwand"], ["Chloroplasten", "Chloroplasten (Blattgrünkörner)", "Blattgrünkörner"]],
+      "Zellwand und Chloroplasten (dazu die große Vakuole) unterscheiden Pflanzenzellen von Tierzellen.")
+
+# ------------------------------------------------------------------ Mikroskop (+16)
+more("mikroskop")
+short("Das Okular vergrößert 10-fach, das Objektiv 10-fach. Wie groß ist die Gesamtvergrößerung? (Nur die Zahl)",
+      ["100", "100-fach", "100fach"], "Gesamtvergrößerung = Okular mal Objektiv: 10 · 10 = 100.")
+short("Das Okular vergrößert 15-fach, das Objektiv 40-fach. Wie groß ist die Gesamtvergrößerung? (Nur die Zahl)",
+      ["600", "600-fach", "600fach"], "15 · 40 = 600. Das Präparat erscheint 600-mal größer.")
+short("Die Gesamtvergrößerung beträgt 400, das Okular vergrößert 10-fach. Wie stark vergrößert das Objektiv? (Nur die Zahl)",
+      ["40", "40-fach", "40fach"], "400 : 10 = 40. Das Objektiv vergrößert 40-fach.")
+mc("Wozu dient der Grobtrieb?", ["zum groben Scharfstellen bei kleiner Vergrößerung", "zum Wechseln des Objektivs",
+   "zum Einschalten der Lampe", "zum Festklemmen des Objektträgers"], 0,
+   "Mit dem Grobtrieb stellst du bei kleiner Vergrößerung grob scharf. Mit dem Feintrieb stellst du genau scharf.")
+mc("Was regelt die Blende am Mikroskop?", ["die Helligkeit und den Kontrast", "die Vergrößerung", "die Schärfe", "die Größe des Präparats"], 0,
+   "Mit der Blende stellst du ein, wie viel Licht durch das Präparat fällt. Weniger Licht kann den Kontrast verbessern.")
+tf("Beim Scharfstellen mit dem Grobtrieb schaut man zuerst von der Seite, damit das Objektiv das Präparat nicht berührt.", True,
+   "Richtig. So verhinderst du, dass Objektiv oder Deckglas beschädigt werden.")
+mc("Warum gibt man einen Tropfen Wasser auf den Objektträger?", ["Damit das Präparat nicht austrocknet und flach liegt.",
+   "Damit es glänzt.", "Damit es größer wirkt.", "Damit Bakterien sterben."], 0,
+   "Das Wasser verhindert das Austrocknen und sorgt dafür, dass das dünne Präparat unter dem Deckglas glatt liegt.")
+mc("Wozu färbt man Präparate, zum Beispiel mit Methylenblau oder Jodlösung?", ["damit Zellbestandteile wie der Zellkern besser sichtbar werden",
+   "damit die Zellen wachsen", "damit das Mikroskop heller leuchtet", "damit das Präparat länger hält"], 0,
+   "Viele Zellbestandteile sind fast durchsichtig. Durch Färben treten zum Beispiel Zellkerne deutlich hervor.")
+tf("Unter dem Mikroskop erscheint das Bild meist seitenverkehrt und auf dem Kopf.", True,
+   "Richtig. Schiebst du den Objektträger nach links, wandert das Bild nach rechts. Das ist anfangs ungewohnt.")
+mc("Was ist ein Präparat?", ["das Objekt, das unter dem Mikroskop betrachtet wird", "eine Linse im Mikroskop",
+   "der Lichtschalter", "ein Teil des Stativs"], 0,
+   "Ein Präparat ist das vorbereitete Untersuchungsobjekt, zum Beispiel ein Stück Zwiebelhaut auf dem Objektträger.")
+mc("Welche Linse befindet sich nahe am Auge?", ["das Okular", "das Objektiv", "der Kondensor", "die Blende"], 0,
+   "Das Okular ist die Linse am oberen Ende des Tubus, durch die du schaust. Das Objektiv ist nahe am Objekt.")
+order("Bring die Schritte zum Herstellen eines Zwiebelhaut-Präparats in die richtige Reihenfolge.",
+      ["Wassertropfen auf den Objektträger geben", "dünnes Häutchen von der Zwiebel abziehen",
+       "Häutchen flach in den Tropfen legen", "Deckgläschen schräg auflegen"],
+      "Erst der Wassertropfen, dann das Häutchen hinein, zum Schluss das Deckgläschen schräg auflegen, damit keine Luftblasen entstehen.")
+tf("Nach dem Mikroskopieren stellt man wieder das kleinste Objektiv ein.", True,
+   "Richtig. So ist das Mikroskop für den Nächsten bereit und das empfindliche große Objektiv geschützt.")
+mc("Wie trägt man ein Mikroskop richtig?", ["mit einer Hand am Stativ und der anderen unter dem Fuß",
+   "nur am Okular", "am Objekttisch mit einer Hand", "am Kabel"], 0,
+   "Ein Mikroskop ist schwer und empfindlich. Mit einer Hand am Stativ (Arm) und einer unter dem Fuß ist es sicher.")
+mc("Welches Gerät nutzt man, um Insekten oder Blüten 10- bis 40-fach räumlich zu betrachten?", ["Stereolupe (Binokular)", "Fernrohr",
+   "Lichtmikroskop mit 1000-facher Vergrößerung", "Brille"], 0,
+   "Die Stereolupe vergrößert schwächer, zeigt aber ein räumliches Bild. Dafür muss das Objekt nicht durchsichtig sein.")
+cloze("Die Linse, durch die du hineinschaust, heißt ___. Die Linse dicht über dem Präparat heißt ___.",
+      [["Okular"], ["Objektiv"]],
+      "Okular = Augenlinse (oculus: Auge). Objektiv = Linse am Objekt. Gesamtvergrößerung = Okular mal Objektiv.")
+
+# ------------------------------------------------------------------ Bakterien und Viren (+15)
+more("bakterien_viren")
+mc("Wie groß sind Bakterien ungefähr?", ["etwa ein bis wenige Tausendstel Millimeter", "etwa einen Millimeter",
+   "etwa einen Zentimeter", "so groß wie ein Sandkorn"], 0,
+   "Bakterien sind etwa 1 bis 5 Mikrometer groß. Man sieht sie nur mit dem Mikroskop.")
+tf("Viren sind viel kleiner als Bakterien.", True,
+   "Richtig. Viren sind meist 10- bis 100-mal kleiner als Bakterien. Man sieht sie nur mit dem Elektronenmikroskop.")
+mc("Wie lange braucht ein Bakterium unter guten Bedingungen ungefähr, um sich zu teilen?", ["etwa 20 Minuten", "etwa einen Tag",
+   "etwa eine Woche", "etwa ein Jahr"], 0,
+   "Manche Bakterien teilen sich alle 20 Minuten. Aus einem Bakterium können so in wenigen Stunden Millionen werden.")
+short("Aus einem Bakterium entstehen bei jeder Teilung zwei. Wie viele Bakterien sind es nach drei Teilungen? (Nur die Zahl)",
+      ["8", "acht"], "1 → 2 → 4 → 8. Nach drei Teilungen sind es 8 Bakterien.")
+multi("Welche Lebensmittel werden mit Hilfe von Bakterien hergestellt?", ["Joghurt", "Sauerkraut", "Käse", "Zucker", "Salz"], [0, 1, 2],
+      "Milchsäurebakterien machen aus Milch Joghurt und Käse und aus Kohl Sauerkraut. Zucker und Salz entstehen ohne Bakterien.")
+mc("Welche Krankheit wird durch Bakterien verursacht?", ["Scharlach", "Grippe", "Masern", "Windpocken"], 0,
+   "Scharlach wird durch Bakterien (Streptokokken) ausgelöst und kann mit Antibiotika behandelt werden. Die anderen sind Viruskrankheiten.")
+multi("Wie kannst du dich vor Ansteckung schützen?", ["Hände gründlich mit Seife waschen", "in die Armbeuge niesen",
+      "Abstand zu Kranken halten", "Antibiotika vorbeugend schlucken"], [0, 1, 2],
+      "Händewaschen, Niesen in die Armbeuge und Abstand helfen. Antibiotika nimmt man nur auf ärztliche Anweisung, nie vorbeugend.")
+tf("Ein Antibiotikum nimmt man so lange, wie die Ärztin es sagt, auch wenn es einem schon besser geht.", True,
+   "Richtig. Bricht man zu früh ab, können widerstandsfähige Bakterien überleben und sich vermehren.")
+mc("Was sind Antikörper?", ["Abwehrstoffe des Körpers gegen bestimmte Erreger", "Bakterien im Darm",
+   "Medikamente aus der Apotheke", "Viren, die Bakterien fressen"], 0,
+   "Antikörper werden vom Immunsystem gebildet. Sie erkennen bestimmte Erreger und helfen, sie unschädlich zu machen.")
+mc("Was ist der Unterschied zwischen aktiver und passiver Impfung?", ["Bei der aktiven bildet der Körper selbst Antikörper, bei der passiven bekommt er fertige.",
+   "Die aktive wirkt nur im Sommer.", "Die passive Impfung bekommt man beim Sport.", "Es gibt keinen Unterschied."], 0,
+   "Aktive Impfung: abgeschwächte oder tote Erreger regen den Körper an, selbst Antikörper zu bilden (lange Schutz). Passive: fertige Antikörper, schneller, aber kurzer Schutz.")
+tf("Fieber kann ein Zeichen dafür sein, dass der Körper Krankheitserreger bekämpft.", True,
+   "Richtig. Die höhere Körpertemperatur hilft der Abwehr und bremst viele Erreger.")
+mc("Woraus besteht ein Virus im Wesentlichen?", ["aus Erbinformation in einer Eiweißhülle", "aus einer Zelle mit Zellkern",
+   "aus Zellwand und Chloroplasten", "aus Mitochondrien"], 0,
+   "Ein Virus ist keine Zelle. Es besteht aus Erbinformation, umhüllt von einer Eiweißhülle.")
+multi("Welche Krankheiten werden durch Viren ausgelöst?", ["Grippe", "Masern", "Windpocken", "Scharlach", "Borreliose"], [0, 1, 2],
+      "Grippe, Masern und Windpocken sind Viruskrankheiten. Scharlach und Borreliose werden durch Bakterien ausgelöst.")
+mc("Wo leben die meisten Bakterien in deinem Körper?", ["im Darm", "im Gehirn", "in den Knochen", "im Blut"], 0,
+   "Im Darm leben Billionen nützlicher Bakterien. Sie helfen bei der Verdauung und schützen vor Krankheitserregern.")
+cloze("Bakterien vermehren sich durch ___. Gegen Bakterien helfen ___, gegen Viren nicht.",
+      [["Teilung", "Zweiteilung", "Zellteilung"], ["Antibiotika", "Antibiotikum"]],
+      "Bakterien teilen sich. Antibiotika wirken gegen Bakterien, aber nicht gegen Viren.")
+
+# ------------------------------------------------------------------ Sinne und Nerven (+11)
+more("sinne_nerven")
+mc("Welche Aufgabe hat die Linse im Auge?", ["Sie bündelt das Licht, damit auf der Netzhaut ein scharfes Bild entsteht.",
+   "Sie färbt das Auge.", "Sie regelt die Lichtmenge.", "Sie leitet Signale zum Gehirn."], 0,
+   "Die Linse bricht das Licht so, dass auf der Netzhaut ein scharfes Bild entsteht. Die Lichtmenge regelt die Pupille.")
+tf("Das Bild auf der Netzhaut steht auf dem Kopf.", True,
+   "Richtig. Die Linse erzeugt ein umgekehrtes Bild. Erst das Gehirn verarbeitet es so, dass wir die Welt richtig herum sehen.")
+mc("Was ist der blinde Fleck?", ["die Stelle, an der der Sehnerv das Auge verlässt", "ein Fleck auf der Linse",
+   "eine Augenkrankheit", "die Mitte der Pupille"], 0,
+   "Am blinden Fleck gibt es keine Lichtsinneszellen, weil dort der Sehnerv das Auge verlässt.")
+mc("Welche Sinneszellen in der Netzhaut sind für das Farbensehen zuständig?", ["Zapfen", "Stäbchen", "Haarzellen", "Riechzellen"], 0,
+   "Zapfen ermöglichen das Farbensehen bei Helligkeit. Stäbchen sind sehr lichtempfindlich und für das Sehen in der Dämmerung zuständig.")
+mc("Wie heißt die Fähigkeit, mit der Linse nah und fern scharf zu sehen?", ["Akkommodation", "Adaptation", "Reflex", "Kontrast"], 0,
+   "Bei der Akkommodation verändert die Linse ihre Wölbung. Die Anpassung an Helligkeit heißt Adaptation.")
+mc("Was ist eine Kurzsichtigkeit?", ["Man sieht in der Nähe scharf, in der Ferne unscharf.", "Man sieht in der Ferne scharf, in der Nähe unscharf.",
+   "Man kann keine Farben sehen.", "Man sieht nur kurze Zeit."], 0,
+   "Bei Kurzsichtigkeit entsteht das Bild ferner Gegenstände vor der Netzhaut. Eine Brille mit Zerstreuungslinsen hilft.")
+mc("Wo liegen die Sinneszellen für das Hören?", ["in der Schnecke im Innenohr", "im Trommelfell", "in der Ohrmuschel", "im Gehörgang"], 0,
+   "In der Hörschnecke des Innenohrs wandeln Haarsinneszellen die Schwingungen in elektrische Signale um.")
+match("Ordne jedem Teil des Nervensystems seine Aufgabe zu.",
+      [["Sinnesnerv", "leitet Signale von den Sinneszellen zum Gehirn"], ["Gehirn", "verarbeitet Signale und entscheidet"],
+       ["Bewegungsnerv", "leitet Befehle zu den Muskeln"]],
+      "Sinnesnerven melden dem Zentralnervensystem, was passiert. Das Gehirn verarbeitet es. Bewegungsnerven geben Befehle an die Muskeln.")
+tf("Beim Lidschlussreflex denkt man erst nach, bevor man das Auge schließt.", False,
+   "Falsch. Ein Reflex läuft blitzschnell und ohne Nachdenken ab. Er schützt den Körper.")
+mc("Welche Grundgeschmacksrichtung gehört NICHT zu den Geschmäckern der Zunge?", ["scharf", "süß", "sauer", "bitter"], 0,
+   "Die Grundgeschmäcker sind süß, sauer, salzig, bitter und umami. Scharf ist ein Schmerzreiz, kein Geschmack.")
+multi("Wie schützt du deine Augen und Ohren?", ["Sonnenbrille bei starker Sonne", "Gehörschutz bei sehr lautem Lärm",
+      "Musik über Kopfhörer nicht zu laut", "Lange in die Sonne schauen, um die Augen zu trainieren"], [0, 1, 2],
+      "Starkes Licht und Lärm schaden. Niemals direkt in die Sonne schauen.")
+
+# ------------------------------------------------------------------ Ernährung (+11)
+more("ernaehrung")
+mc("Welcher Nährstoff ist vor allem ein Baustoff für Muskeln?", ["Eiweiß", "Kohlenhydrate", "Ballaststoffe", "Wasser"], 0,
+   "Eiweiße (Proteine) braucht der Körper für den Aufbau von Muskeln, Haut und vielen anderen Geweben.")
+mc("Welches Lebensmittel enthält besonders viele Kohlenhydrate?", ["Nudeln", "Butter", "Quark", "Gurke"], 0,
+   "Nudeln enthalten viel Stärke, ein Kohlenhydrat. Butter ist vor allem Fett, Quark enthält viel Eiweiß.")
+mc("Welches Lebensmittel enthält viel Eiweiß?", ["Linsen", "Apfelsaft", "Zucker", "Salatgurke"], 0,
+   "Hülsenfrüchte wie Linsen, aber auch Fleisch, Fisch, Eier und Milchprodukte liefern viel Eiweiß.")
+tf("Fett ist der Nährstoff mit dem höchsten Energiegehalt pro Gramm.", True,
+   "Richtig. Ein Gramm Fett liefert etwa doppelt so viel Energie wie ein Gramm Kohlenhydrate oder Eiweiß.")
+mc("Wie viel sollte ein Jugendlicher ungefähr am Tag trinken?", ["etwa 1,5 Liter", "etwa 0,2 Liter", "etwa 5 Liter", "nur bei Durst einen Schluck"], 0,
+   "Empfohlen sind etwa 1,5 Liter am Tag, am besten Wasser oder ungesüßter Tee. Bei Sport und Hitze mehr.")
+mc("Welche Aufgabe hat die Speiseröhre?", ["Sie transportiert den Nahrungsbrei in den Magen.", "Sie verdaut Eiweiß.",
+   "Sie nimmt Nährstoffe ins Blut auf.", "Sie bildet Galle."], 0,
+   "Durch wellenförmige Muskelbewegungen wird der Bissen von der Speiseröhre in den Magen geschoben, sogar im Handstand.")
+tf("Im Mund beginnt die Verdauung schon durch Kauen und Speichel.", True,
+   "Richtig. Die Zähne zerkleinern die Nahrung, der Speichel macht sie gleitfähig und beginnt die Stärke zu zerlegen.")
+mc("Wozu braucht der Körper Ballaststoffe?", ["für eine gute Verdauung und lange Sättigung", "als wichtigste Energiequelle",
+   "zum Aufbau von Muskeln", "für starke Knochen"], 0,
+   "Ballaststoffe werden kaum verdaut. Sie regen die Darmtätigkeit an und machen lange satt.")
+match("Ordne jedem Abschnitt des Verdauungssystems eine Aufgabe zu.",
+      [["Mund", "Zerkleinern und Einspeicheln"], ["Magen", "Eiweißverdauung mit Magensaft"],
+       ["Dünndarm", "Aufnahme der Nährstoffe ins Blut"], ["Dickdarm", "Entzug von Wasser"]],
+      "Jeder Abschnitt hat seine Aufgabe: zerkleinern, verdauen, aufnehmen, Wasser entziehen.")
+mc("Welcher Vitaminmangel führte früher bei Seefahrern zur Krankheit Skorbut?", ["Vitamin C", "Vitamin D", "Vitamin A", "Vitamin K"], 0,
+   "Ohne frisches Obst und Gemüse fehlte Vitamin C. Zahnfleischbluten und Schwäche waren die Folge.")
+tf("Ein Glas Cola (250 ml) enthält ungefähr so viel Zucker wie acht Stück Würfelzucker.", True,
+   "Richtig. 250 ml Cola enthalten etwa 26 g Zucker. Ein Stück Würfelzucker wiegt rund 3 g, das sind etwa acht bis neun Stück.")
+
+# ------------------------------------------------------------------ Pubertät (+10)
+more("pubertaet")
+mc("Ungefähr in welchem Alter beginnt die Pubertät meistens?", ["zwischen 8 und 14 Jahren", "mit 3 Jahren", "mit 20 Jahren", "mit 30 Jahren"], 0,
+   "Bei Mädchen beginnt die Pubertät oft etwas früher als bei Jungen. Ein Beginn zwischen 8 und 14 Jahren ist normal.")
+mc("Wie heißen die Botenstoffe, die die Pubertät steuern?", ["Hormone", "Vitamine", "Enzyme", "Antikörper"], 0,
+   "Geschlechtshormone wie Östrogen und Testosteron lösen die körperlichen Veränderungen aus.")
+tf("Stimmungsschwankungen in der Pubertät sind ganz normal.", True,
+   "Richtig. Die Hormone verändern auch Gefühle. Darüber zu reden hilft oft.")
+multi("Welche Veränderungen gibt es bei Mädchen UND Jungen in der Pubertät?", ["Wachstumsschub", "Achsel- und Schambehaarung",
+      "stärkere Schweißbildung", "Bartwuchs bei allen"], [0, 1, 2],
+      "Wachstumsschub, Körperbehaarung und mehr Schweiß betreffen alle. Bartwuchs betrifft vor allem Jungen.")
+mc("Warum ist Körperpflege in der Pubertät besonders wichtig?", ["Die Schweiß- und Talgdrüsen arbeiten stärker.",
+   "Die Haut wird dünner.", "Man wächst nicht mehr.", "Die Haare fallen aus."], 0,
+   "Mehr Schweiß und Talg können zu Körpergeruch und Pickeln führen. Regelmäßiges Waschen hilft.")
+mc("Was ist der Stimmbruch?", ["Die Stimme wird tiefer, weil der Kehlkopf wächst.", "Man verliert die Stimme für immer.",
+   "Die Stimme wird höher.", "Eine Erkältung."], 0,
+   "Bei Jungen wächst der Kehlkopf stark, die Stimmbänder werden länger. Die Stimme wird tiefer und kann eine Zeit lang kippen.")
+tf("Die erste Regelblutung kann bei Mädchen schon mit 10 oder erst mit 15 Jahren kommen. Beides ist normal.", True,
+   "Richtig. Der Zeitpunkt ist bei jedem Mädchen verschieden.")
+mc("Wie lange dauert eine Schwangerschaft ungefähr?", ["etwa 9 Monate", "etwa 3 Monate", "etwa 1 Jahr", "etwa 6 Wochen"], 0,
+   "Eine Schwangerschaft dauert etwa 40 Wochen, also ungefähr neun Monate.")
+mc("Was ist die Nabelschnur?", ["die Verbindung zwischen Kind und Mutterkuchen, über die das Kind versorgt wird",
+   "ein Band im Knie", "ein Teil der Gebärmutter", "ein Verhütungsmittel"], 0,
+   "Über die Nabelschnur bekommt das ungeborene Kind Sauerstoff und Nährstoffe aus dem Blut der Mutter.")
+tf("Wenn dich jemand gegen deinen Willen anfasst, darfst du laut Nein sagen und dir Hilfe holen.", True,
+   "Richtig. Du darfst dich immer wehren und Hilfe holen, zum Beispiel bei Eltern, Lehrkräften oder der Nummer gegen Kummer (116 111).")
+
+
 def main(out):
     pack = {"subject": "biologie", "version": 1, "title": "Biologie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}

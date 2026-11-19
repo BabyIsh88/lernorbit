@@ -405,9 +405,10 @@ def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) ->
     fh = [(by_id[r["bank_id"]], r["id"]) for r in due[:min(limit, max(0, count - 1))]]
     taken = {b["id"] for b, _ in fh}
     since = (day - timedelta(days=RECENT_DAYS)).isoformat()
-    recent = {r["bank_id"] for r in m.db.q(
-        "SELECT DISTINCT t.bank_id FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
-        "WHERE s.subject_id=? AND s.day>=?", (subject, since))}
+    last_seen = {r["bank_id"]: r["last"] for r in m.db.q(
+        "SELECT t.bank_id, MAX(s.day) last FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
+        "WHERE s.subject_id=? GROUP BY t.bank_id", (subject,))}
+    recent = {b for b, d in last_seen.items() if d >= since}
     open_fh = {r["bank_id"] for r in m.db.q("SELECT bank_id FROM lw_review WHERE subject_id=? AND status='open'",
                                             (subject,))}
     rng = m._rng("lw-pick", subject, day.isoformat(), len(exclude or ()))
@@ -416,6 +417,9 @@ def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) ->
     later = [r for r in rows if r["id"] in open_fh and r["id"] not in taken]  # Fehlerheft, aber noch nicht fällig
     for group in (fresh, seen, later):
         rng.shuffle(group)
+    # Ist alles Neue verbraucht, zuerst das, was am längsten nicht dran war (gleich alte in zufälliger Reihenfolge)
+    seen.sort(key=lambda r: last_seen.get(r["id"], ""))
+    fresh.sort(key=lambda r: last_seen.get(r["id"], ""))
     out = fh + [(r, None) for r in (fresh + seen + later)[:count - len(fh)]]
     # Themen mischen, damit nicht fünf Fragen zum selben Thema hintereinander kommen
     rng.shuffle(out)

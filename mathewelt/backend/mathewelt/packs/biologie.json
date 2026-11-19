@@ -1840,6 +1840,1907 @@
    "q": "In der Pubertät entwickeln sich alle Jugendlichen gleich schnell.",
    "answer": false,
    "explain": "Falsch. Bei manchen beginnt die Pubertät früher, bei anderen später. Das ist ganz normal."
+  },
+  {
+   "id": "bio-wirbellose-11",
+   "topic": "wirbellose",
+   "format": "mc",
+   "q": "Welches dieser Tiere ist ein Wirbeltier?",
+   "options": [
+    "Forelle",
+    "Kreuzspinne",
+    "Weinbergschnecke",
+    "Maikäfer"
+   ],
+   "answer": 0,
+   "explain": "Die Forelle ist ein Fisch und hat eine Wirbelsäule. Spinne, Schnecke und Käfer sind Wirbellose."
+  },
+  {
+   "id": "bio-wirbellose-12",
+   "topic": "wirbellose",
+   "format": "tf",
+   "q": "Alle Wirbellosen sind kleiner als eine Maus.",
+   "answer": false,
+   "explain": "Falsch. Der Riesenkalmar, ein Tintenfisch, kann über zehn Meter lang werden. Er ist ein Wirbelloser."
+  },
+  {
+   "id": "bio-wirbellose-13",
+   "topic": "wirbellose",
+   "format": "mc",
+   "q": "Wie viele Beine hat ein Insekt, wie viele eine Spinne?",
+   "options": [
+    "6 und 8",
+    "8 und 6",
+    "6 und 10",
+    "4 und 8"
+   ],
+   "answer": 0,
+   "explain": "Insekten haben sechs Beine, Spinnentiere acht. Daran kannst du die beiden Gruppen gut unterscheiden."
+  },
+  {
+   "id": "bio-wirbellose-14",
+   "topic": "wirbellose",
+   "format": "short",
+   "q": "Wie heißt der Vorgang, bei dem ein Gliederfüßer sein zu klein gewordenes Außenskelett abstreift?",
+   "answers": [
+    "Häutung",
+    "Haeutung",
+    "häuten"
+   ],
+   "explain": "Bei der Häutung wird das alte Außenskelett abgestreift. Bis das neue ausgehärtet ist, ist das Tier weich und verletzlich."
+  },
+  {
+   "id": "bio-wirbellose-15",
+   "topic": "wirbellose",
+   "format": "tf",
+   "q": "Ein Tier ohne Wirbelsäule hat überhaupt kein Skelett.",
+   "answer": false,
+   "explain": "Falsch. Viele Wirbellose haben ein Stützskelett, zum Beispiel das Außenskelett der Gliederfüßer oder die Kalkschale der Schnecken."
+  },
+  {
+   "id": "bio-wirbellose-16",
+   "topic": "wirbellose",
+   "format": "multi",
+   "q": "Welche Tiere sind Gliederfüßer?",
+   "options": [
+    "Hummel",
+    "Hummer",
+    "Weberknecht",
+    "Tausendfüßer",
+    "Nacktschnecke",
+    "Blutegel"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Hummel (Insekt), Hummer (Krebstier), Weberknecht (Spinnentier) und Tausendfüßer haben gegliederte Beine. Nacktschnecke (Weichtier) und Blutegel (Ringelwurm) nicht."
+  },
+  {
+   "id": "bio-wirbellose-17",
+   "topic": "wirbellose",
+   "format": "mc",
+   "q": "Welche Gruppe der Wirbellosen hat die meisten Arten?",
+   "options": [
+    "Insekten",
+    "Weichtiere",
+    "Ringelwürmer",
+    "Krebstiere"
+   ],
+   "answer": 0,
+   "explain": "Die Insekten sind mit rund einer Million beschriebenen Arten die artenreichste Tiergruppe überhaupt."
+  },
+  {
+   "id": "bio-wirbellose-18",
+   "topic": "wirbellose",
+   "format": "match",
+   "q": "Ordne jedem Tier ein typisches Merkmal zu.",
+   "pairs": [
+    [
+     "Weinbergschnecke",
+     "Kalkgehäuse"
+    ],
+    [
+     "Regenwurm",
+     "Körper aus vielen Ringen"
+    ],
+    [
+     "Honigbiene",
+     "sechs Beine"
+    ],
+    [
+     "Kreuzspinne",
+     "Spinnwarzen"
+    ]
+   ],
+   "explain": "Schnecken tragen ein Kalkgehäuse, Ringelwürmer bestehen aus vielen Segmenten, Insekten haben sechs Beine, Spinnen Spinnwarzen."
+  },
+  {
+   "id": "bio-wirbellose-19",
+   "topic": "wirbellose",
+   "format": "tf",
+   "q": "Wirbellose kommen an Land, im Süßwasser und im Meer vor.",
+   "answer": true,
+   "explain": "Richtig. Wirbellose leben fast überall: Insekten an Land, Muscheln im Meer, Wasserflöhe im Teich."
+  },
+  {
+   "id": "bio-wirbellose-20",
+   "topic": "wirbellose",
+   "format": "mc",
+   "q": "Welchen Vorteil hat das Außenskelett der Gliederfüßer?",
+   "options": [
+    "Es schützt den Körper und verhindert Austrocknung.",
+    "Es wächst automatisch mit.",
+    "Es macht die Tiere besonders schwer.",
+    "Es ersetzt die Atmung."
+   ],
+   "answer": 0,
+   "explain": "Der Chitinpanzer schützt vor Verletzungen und vor dem Austrocknen. Nachteil: Er wächst nicht mit, deshalb die Häutung."
+  },
+  {
+   "id": "bio-wirbellose-21",
+   "topic": "wirbellose",
+   "format": "cloze",
+   "q": "Der Körper der Gliederfüßer ist in ___ gegliedert. Auch ihre ___ bestehen aus mehreren Gliedern.",
+   "gaps": [
+    [
+     "Abschnitte",
+     "Segmente",
+     "Körperabschnitte"
+    ],
+    [
+     "Beine",
+     "Gliedmaßen",
+     "Gliedmassen"
+    ]
+   ],
+   "explain": "Gliederfüßer haben einen gegliederten Körper (Segmente, Abschnitte) und gegliederte Beine."
+  },
+  {
+   "id": "bio-wirbellose-22",
+   "topic": "wirbellose",
+   "format": "mc",
+   "q": "Zu welcher Gruppe gehört die Assel, die oft unter Steinen lebt?",
+   "options": [
+    "Krebstiere",
+    "Insekten",
+    "Spinnentiere",
+    "Weichtiere"
+   ],
+   "answer": 0,
+   "explain": "Die Kellerassel ist ein Krebstier, das an Land lebt. Sie braucht trotzdem Feuchtigkeit und atmet mit kiemenähnlichen Organen."
+  },
+  {
+   "id": "bio-wirbellose-23",
+   "topic": "wirbellose",
+   "format": "tf",
+   "q": "Der Tausendfüßer hat genau tausend Beine.",
+   "answer": false,
+   "explain": "Falsch. Die meisten Tausendfüßer haben deutlich weniger Beine, oft zwischen 30 und 400. Der Name übertreibt."
+  },
+  {
+   "id": "bio-wirbellose-24",
+   "topic": "wirbellose",
+   "format": "order",
+   "q": "Ordne die Tiere nach der Anzahl ihrer Beine, von wenigen zu vielen.",
+   "items": [
+    "Regenwurm",
+    "Marienkäfer",
+    "Kreuzspinne",
+    "Flusskrebs"
+   ],
+   "explain": "Der Regenwurm hat keine Beine, Insekten haben 6, Spinnentiere 8 und Zehnfußkrebse wie der Flusskrebs 10."
+  },
+  {
+   "id": "bio-weichtiere-09",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Welche Aufgabe hat das Gehäuse der Weinbergschnecke?",
+   "options": [
+    "Schutz vor Feinden und Austrocknung",
+    "Es dient zum Atmen",
+    "Es speichert Wasser für die Verdauung",
+    "Es hilft beim Schwimmen"
+   ],
+   "answer": 0,
+   "explain": "In ihr Gehäuse aus Kalk kann sich die Schnecke zurückziehen. Es schützt sie vor Feinden und vor dem Austrocknen."
+  },
+  {
+   "id": "bio-weichtiere-10",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Welches Körperteil bildet das Schneckengehäuse?",
+   "options": [
+    "der Mantel",
+    "der Fuß",
+    "die Fühler",
+    "die Raspelzunge"
+   ],
+   "answer": 0,
+   "explain": "Der Mantel scheidet Kalk ab und baut damit das Gehäuse immer weiter aus."
+  },
+  {
+   "id": "bio-weichtiere-11",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Wie atmet die Weinbergschnecke?",
+   "options": [
+    "mit einer Lunge in der Mantelhöhle",
+    "mit Kiemen",
+    "nur über die Haut",
+    "mit Tracheen"
+   ],
+   "answer": 0,
+   "explain": "Landschnecken sind Lungenschnecken. Am Atemloch gelangt Luft in die Mantelhöhle, die als Lunge dient."
+  },
+  {
+   "id": "bio-weichtiere-12",
+   "topic": "weichtiere",
+   "format": "tf",
+   "q": "Nacktschnecken haben kein äußeres Gehäuse.",
+   "answer": true,
+   "explain": "Richtig. Nacktschnecken haben kein Gehäuse oder nur einen kleinen Rest davon unter der Haut. Sie sind deshalb auf Feuchtigkeit angewiesen."
+  },
+  {
+   "id": "bio-weichtiere-13",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Warum sind Schnecken vor allem nachts und bei Regen unterwegs?",
+   "options": [
+    "Sie würden sonst austrocknen.",
+    "Sie sehen im Dunkeln besser.",
+    "Tagsüber schlafen ihre Fühler.",
+    "Bei Regen ist ihr Gehäuse leichter."
+   ],
+   "answer": 0,
+   "explain": "Schnecken verlieren über ihre feuchte Haut und den Schleim viel Wasser. Bei Feuchtigkeit und Kühle ist das Risiko geringer."
+  },
+  {
+   "id": "bio-weichtiere-14",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Wie viele Arme hat ein Krake (Oktopus)?",
+   "options": [
+    "8",
+    "6",
+    "10",
+    "12"
+   ],
+   "answer": 0,
+   "explain": "Der Krake hat acht Arme mit Saugnäpfen, daher der Name Oktopus (okto = acht)."
+  },
+  {
+   "id": "bio-weichtiere-15",
+   "topic": "weichtiere",
+   "format": "tf",
+   "q": "Tintenfische gehören zu den Fischen.",
+   "answer": false,
+   "explain": "Falsch. Tintenfische sind Weichtiere (Kopffüßer). Sie haben keine Wirbelsäule und keine Flossen wie Fische."
+  },
+  {
+   "id": "bio-weichtiere-16",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Wie heißt die Gruppe der Weichtiere, zu der Kraken und Kalmare gehören?",
+   "options": [
+    "Kopffüßer",
+    "Schnecken",
+    "Muscheln",
+    "Ringelwürmer"
+   ],
+   "answer": 0,
+   "explain": "Kopffüßer heißen so, weil ihre Arme direkt am Kopf sitzen."
+  },
+  {
+   "id": "bio-weichtiere-17",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Wie atmen Muscheln?",
+   "options": [
+    "mit Kiemen",
+    "mit einer Lunge",
+    "mit Tracheen",
+    "über das Gehäuse"
+   ],
+   "answer": 0,
+   "explain": "Muscheln leben im Wasser und atmen mit Kiemen. Über die Kiemen filtern sie auch ihre Nahrung."
+  },
+  {
+   "id": "bio-weichtiere-18",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Wie viele Schalenhälften hat eine Muschel?",
+   "options": [
+    "zwei",
+    "eine",
+    "drei",
+    "vier"
+   ],
+   "answer": 0,
+   "explain": "Muscheln haben zwei Schalenhälften, die durch ein Schloss und ein Band zusammengehalten werden."
+  },
+  {
+   "id": "bio-weichtiere-19",
+   "topic": "weichtiere",
+   "format": "short",
+   "q": "Wie heißt das schimmernde Material, das Muscheln um einen Fremdkörper herum bilden?",
+   "answers": [
+    "Perlmutt",
+    "Perlmutter",
+    "Perle"
+   ],
+   "explain": "Gelangt ein Fremdkörper zwischen Mantel und Schale, umhüllt ihn die Muschel mit Perlmutt. So entsteht eine Perle."
+  },
+  {
+   "id": "bio-weichtiere-20",
+   "topic": "weichtiere",
+   "format": "tf",
+   "q": "Muscheln können Gewässer sauberer machen.",
+   "answer": true,
+   "explain": "Richtig. Muscheln filtern große Mengen Wasser und holen dabei Schwebteilchen und Algen heraus."
+  },
+  {
+   "id": "bio-weichtiere-21",
+   "topic": "weichtiere",
+   "format": "match",
+   "q": "Ordne jedem Weichtier seine Gruppe zu.",
+   "pairs": [
+    [
+     "Weinbergschnecke",
+     "Schnecken"
+    ],
+    [
+     "Miesmuschel",
+     "Muscheln"
+    ],
+    [
+     "Krake",
+     "Kopffüßer"
+    ]
+   ],
+   "explain": "Weinbergschnecke: Schnecke. Miesmuschel: Muschel. Krake: Kopffüßer."
+  },
+  {
+   "id": "bio-weichtiere-22",
+   "topic": "weichtiere",
+   "format": "mc",
+   "q": "Was machen viele Tintenfische bei Gefahr?",
+   "options": [
+    "Sie stoßen eine dunkle Tintenwolke aus.",
+    "Sie bauen ein Gehäuse.",
+    "Sie graben sich in die Erde ein.",
+    "Sie häuten sich."
+   ],
+   "answer": 0,
+   "explain": "Die Tintenwolke verwirrt den Angreifer. Der Tintenfisch schwimmt mit Rückstoß davon."
+  },
+  {
+   "id": "bio-weichtiere-23",
+   "topic": "weichtiere",
+   "format": "cloze",
+   "q": "Die Weinbergschnecke kriecht auf ihrem ___. Ihre Nahrung raspelt sie mit der ___ ab.",
+   "gaps": [
+    [
+     "Fuß",
+     "Kriechfuß",
+     "Fuss",
+     "Kriechfuss"
+    ],
+    [
+     "Raspelzunge",
+     "Radula"
+    ]
+   ],
+   "explain": "Der muskulöse Fuß dient zur Fortbewegung, die Raspelzunge mit vielen Zähnchen zum Fressen."
+  },
+  {
+   "id": "bio-weichtiere-24",
+   "topic": "weichtiere",
+   "format": "tf",
+   "q": "Schnecken legen Eier.",
+   "answer": true,
+   "explain": "Richtig. Die Weinbergschnecke legt ihre Eier in eine kleine Erdgrube. Daraus schlüpfen fertige kleine Schnecken mit dünnem Gehäuse."
+  },
+  {
+   "id": "bio-ringelwuermer-09",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Wozu dienen die kleinen Borsten am Körper des Regenwurms?",
+   "options": [
+    "Er hält sich damit in der Erde fest.",
+    "Er atmet damit.",
+    "Er riecht damit.",
+    "Er wehrt damit Feinde ab."
+   ],
+   "answer": 0,
+   "explain": "Mit den Borsten stemmt sich der Regenwurm gegen die Gangwände, damit er beim Kriechen nicht zurückrutscht."
+  },
+  {
+   "id": "bio-ringelwuermer-10",
+   "topic": "ringelwuermer",
+   "format": "multi",
+   "q": "Welche Muskeln braucht der Regenwurm zum Kriechen?",
+   "options": [
+    "Ringmuskeln",
+    "Längsmuskeln",
+    "Flugmuskeln",
+    "Kaumuskeln"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Ziehen sich die Ringmuskeln zusammen, wird der Wurm lang und dünn. Ziehen sich die Längsmuskeln zusammen, wird er kurz und dick."
+  },
+  {
+   "id": "bio-ringelwuermer-11",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Was frisst der Regenwurm?",
+   "options": [
+    "abgestorbene Pflanzenteile und Erde",
+    "Insekten",
+    "lebende Wurzeln",
+    "Pilze an Bäumen"
+   ],
+   "answer": 0,
+   "explain": "Der Regenwurm zieht Laub in seine Gänge und frisst Erde mit Pflanzenresten. Seine Ausscheidungen sind wertvoller Humus."
+  },
+  {
+   "id": "bio-ringelwuermer-12",
+   "topic": "ringelwuermer",
+   "format": "tf",
+   "q": "Im Regenwurm fließt Blut in Blutgefäßen.",
+   "answer": true,
+   "explain": "Richtig. Der Regenwurm hat ein geschlossenes Blutgefäßsystem mit mehreren pumpenden Gefäßabschnitten, den Herzen."
+  },
+  {
+   "id": "bio-ringelwuermer-13",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Warum braucht der Regenwurm eine feuchte Haut?",
+   "options": [
+    "Nur durch feuchte Haut gelangt Sauerstoff in den Körper.",
+    "Damit er besser gleiten kann, sonst nichts.",
+    "Damit Vögel ihn nicht sehen.",
+    "Damit er Licht sieht."
+   ],
+   "answer": 0,
+   "explain": "Sauerstoff kann nur durch eine feuchte Haut ins Blut gelangen. Trocknet die Haut aus, erstickt der Regenwurm."
+  },
+  {
+   "id": "bio-ringelwuermer-14",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Wie nimmt der Regenwurm Licht wahr?",
+   "options": [
+    "mit Lichtsinneszellen in der Haut",
+    "mit Facettenaugen",
+    "mit zwei Augen am Kopf",
+    "gar nicht"
+   ],
+   "answer": 0,
+   "explain": "Der Regenwurm hat keine Augen, aber Lichtsinneszellen in der Haut. Er meidet helles Licht."
+  },
+  {
+   "id": "bio-ringelwuermer-15",
+   "topic": "ringelwuermer",
+   "format": "tf",
+   "q": "Wenn man einen Regenwurm in zwei Teile schneidet, entstehen immer zwei neue Würmer.",
+   "answer": false,
+   "explain": "Falsch. Meist überlebt höchstens das Vorderende, wenn genug Segmente erhalten sind. Zwei vollständige Würmer entstehen in der Regel nicht."
+  },
+  {
+   "id": "bio-ringelwuermer-16",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Wie heißen die Häufchen, die Regenwürmer an der Oberfläche hinterlassen?",
+   "options": [
+    "Kothäufchen (Wurmlosung)",
+    "Maulwurfshügel",
+    "Ameisenhaufen",
+    "Schleimspuren"
+   ],
+   "answer": 0,
+   "explain": "Die kleinen Erdhäufchen sind die Ausscheidungen des Regenwurms. Sie sind reich an Nährstoffen für Pflanzen."
+  },
+  {
+   "id": "bio-ringelwuermer-17",
+   "topic": "ringelwuermer",
+   "format": "multi",
+   "q": "Welche Tiere sind Fressfeinde des Regenwurms?",
+   "options": [
+    "Amsel",
+    "Maulwurf",
+    "Igel",
+    "Marienkäfer",
+    "Kuh"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Amseln, Maulwürfe und Igel fressen Regenwürmer. Marienkäfer fressen Blattläuse, Kühe fressen Gras."
+  },
+  {
+   "id": "bio-ringelwuermer-18",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Welches Tier ist ebenfalls ein Ringelwurm?",
+   "options": [
+    "Blutegel",
+    "Schnecke",
+    "Raupe",
+    "Tausendfüßer"
+   ],
+   "answer": 0,
+   "explain": "Auch der Blutegel besteht aus vielen Ringen (Segmenten). Raupen sind Insektenlarven, Tausendfüßer Gliederfüßer."
+  },
+  {
+   "id": "bio-ringelwuermer-19",
+   "topic": "ringelwuermer",
+   "format": "short",
+   "q": "Wie heißen die vielen gleichartigen Abschnitte, aus denen der Körper des Regenwurms besteht?",
+   "answers": [
+    "Segmente",
+    "Ringe",
+    "Segment",
+    "Körpersegmente"
+   ],
+   "explain": "Der Regenwurm besteht aus über 100 gleichartigen Segmenten. Deshalb heißt die Gruppe Ringelwürmer."
+  },
+  {
+   "id": "bio-ringelwuermer-20",
+   "topic": "ringelwuermer",
+   "format": "tf",
+   "q": "Regenwurmgänge helfen, dass Regenwasser besser im Boden versickert.",
+   "answer": true,
+   "explain": "Richtig. Die Gänge lockern den Boden und lassen Luft und Wasser hinein. Das hilft den Pflanzenwurzeln."
+  },
+  {
+   "id": "bio-ringelwuermer-21",
+   "topic": "ringelwuermer",
+   "format": "order",
+   "q": "Bring die Kriechbewegung des Regenwurms in die richtige Reihenfolge.",
+   "items": [
+    "Borsten hinten halten fest",
+    "Ringmuskeln ziehen sich zusammen, der Vorderteil wird lang und schiebt sich vor",
+    "Borsten vorne halten fest",
+    "Längsmuskeln ziehen sich zusammen, der Hinterteil wird nachgezogen"
+   ],
+   "explain": "Abwechselnd strecken Ringmuskeln den Körper nach vorn und Längsmuskeln ziehen das Hinterende nach. Die Borsten verhindern das Zurückrutschen."
+  },
+  {
+   "id": "bio-ringelwuermer-22",
+   "topic": "ringelwuermer",
+   "format": "mc",
+   "q": "Wie viele Regenwürmer können ungefähr unter einem Quadratmeter Wiese leben?",
+   "options": [
+    "bis zu einige hundert",
+    "höchstens zwei",
+    "etwa zehn Millionen",
+    "keiner, sie leben nur im Wald"
+   ],
+   "answer": 0,
+   "explain": "In gutem Wiesenboden leben oft 100 bis 400 Regenwürmer pro Quadratmeter."
+  },
+  {
+   "id": "bio-ringelwuermer-23",
+   "topic": "ringelwuermer",
+   "format": "tf",
+   "q": "Der Regenwurm ist ein Insekt.",
+   "answer": false,
+   "explain": "Falsch. Er hat keine Beine, keine Fühler und kein Außenskelett. Er ist ein Ringelwurm."
+  },
+  {
+   "id": "bio-ringelwuermer-24",
+   "topic": "ringelwuermer",
+   "format": "cloze",
+   "q": "Regenwürmer ziehen ___ in ihre Gänge und machen daraus fruchtbaren ___.",
+   "gaps": [
+    [
+     "Laub",
+     "Blätter",
+     "Pflanzenreste"
+    ],
+    [
+     "Humus",
+     "Boden",
+     "Humusboden"
+    ]
+   ],
+   "explain": "Aus Laub und Pflanzenresten entsteht im Darm des Regenwurms nährstoffreicher Humus."
+  },
+  {
+   "id": "bio-insekten-16",
+   "topic": "insekten",
+   "format": "mc",
+   "q": "Wie heißen die Atemöffnungen an der Seite des Insektenkörpers?",
+   "options": [
+    "Stigmen (Atemlöcher)",
+    "Kiemen",
+    "Nasenlöcher",
+    "Poren der Lunge"
+   ],
+   "answer": 0,
+   "explain": "Über die Stigmen gelangt Luft in ein verzweigtes Röhrensystem, die Tracheen. Insekten haben keine Lunge."
+  },
+  {
+   "id": "bio-insekten-17",
+   "topic": "insekten",
+   "format": "match",
+   "q": "Ordne jedem Insekt die Art seiner Entwicklung zu.",
+   "pairs": [
+    [
+     "Schmetterling",
+     "vollständige Verwandlung (mit Puppe)"
+    ],
+    [
+     "Heuschrecke",
+     "unvollständige Verwandlung (ohne Puppe)"
+    ]
+   ],
+   "explain": "Schmetterlinge, Käfer, Bienen und Fliegen machen eine vollständige Verwandlung mit Puppe. Heuschrecken und Libellen nicht."
+  },
+  {
+   "id": "bio-insekten-18",
+   "topic": "insekten",
+   "format": "mc",
+   "q": "Welches Insekt macht eine vollständige Verwandlung?",
+   "options": [
+    "Marienkäfer",
+    "Heuschrecke",
+    "Libelle",
+    "Grille"
+   ],
+   "answer": 0,
+   "explain": "Käfer entwickeln sich über Ei, Larve und Puppe zum Käfer. Heuschrecken, Libellen und Grillen haben kein Puppenstadium."
+  },
+  {
+   "id": "bio-insekten-19",
+   "topic": "insekten",
+   "format": "tf",
+   "q": "Bei der unvollständigen Verwandlung sieht die Larve dem erwachsenen Tier schon ähnlich.",
+   "answer": true,
+   "explain": "Richtig. Die Larven der Heuschrecke sehen aus wie kleine Heuschrecken ohne Flügel. Sie häuten sich mehrmals und werden größer."
+  },
+  {
+   "id": "bio-insekten-20",
+   "topic": "insekten",
+   "format": "mc",
+   "q": "Wie heißt die Larve der Stubenfliege?",
+   "options": [
+    "Made",
+    "Raupe",
+    "Engerling",
+    "Nymphe"
+   ],
+   "answer": 0,
+   "explain": "Fliegenlarven heißen Maden. Raupen sind Schmetterlingslarven, Engerlinge die Larven mancher Käfer wie des Maikäfers."
+  },
+  {
+   "id": "bio-insekten-21",
+   "topic": "insekten",
+   "format": "multi",
+   "q": "Was tun Honigbienen?",
+   "options": [
+    "Sie sammeln Nektar und Pollen.",
+    "Sie bestäuben Blüten.",
+    "Sie stellen Honig und Wachs her.",
+    "Sie fressen Blattläuse."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Bienen sammeln Nektar und Pollen, bestäuben dabei Blüten und stellen Honig und Wachs her. Blattläuse fressen zum Beispiel Marienkäfer."
+  },
+  {
+   "id": "bio-insekten-22",
+   "topic": "insekten",
+   "format": "mc",
+   "q": "Wie teilen Honigbienen anderen Bienen mit, wo Futter zu finden ist?",
+   "options": [
+    "durch einen Tanz",
+    "durch Summen eines Liedes",
+    "durch Farbwechsel",
+    "durch Klopfen auf Holz"
+   ],
+   "answer": 0,
+   "explain": "Mit dem Rundtanz und dem Schwänzeltanz zeigen Sammlerinnen Richtung und Entfernung der Futterquelle."
+  },
+  {
+   "id": "bio-insekten-23",
+   "topic": "insekten",
+   "format": "mc",
+   "q": "Welche Bienen gibt es in einem Bienenvolk?",
+   "options": [
+    "Königin, Arbeiterinnen und Drohnen",
+    "nur Arbeiterinnen",
+    "König, Königin und Soldaten",
+    "nur Drohnen"
+   ],
+   "answer": 0,
+   "explain": "Die Königin legt die Eier, die Arbeiterinnen erledigen fast alle Arbeiten, die Drohnen sind die männlichen Bienen."
+  },
+  {
+   "id": "bio-insekten-24",
+   "topic": "insekten",
+   "format": "tf",
+   "q": "Insekten haben ein Innenskelett aus Knochen.",
+   "answer": false,
+   "explain": "Falsch. Insekten haben ein Außenskelett aus Chitin und keine Knochen."
+  },
+  {
+   "id": "bio-spinnen_krebse-09",
+   "topic": "spinnen_krebse",
+   "format": "multi",
+   "q": "Wie unterscheiden sich Spinnen von Insekten?",
+   "options": [
+    "Spinnen haben acht Beine.",
+    "Spinnen haben keine Fühler.",
+    "Der Spinnenkörper hat zwei Abschnitte.",
+    "Spinnen haben Flügel."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Spinnen haben 8 Beine, keine Fühler und nur zwei Körperabschnitte (Kopfbruststück und Hinterleib). Flügel haben sie nie."
+  },
+  {
+   "id": "bio-spinnen_krebse-10",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "In welche zwei Abschnitte ist der Körper einer Spinne gegliedert?",
+   "options": [
+    "Kopfbruststück und Hinterleib",
+    "Kopf und Brust",
+    "Brust und Schwanz",
+    "Kopf, Brust und Hinterleib"
+   ],
+   "answer": 0,
+   "explain": "Bei Spinnen sind Kopf und Brust zum Kopfbruststück verwachsen. Dahinter liegt der Hinterleib mit den Spinnwarzen."
+  },
+  {
+   "id": "bio-spinnen_krebse-11",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Womit tötet die Kreuzspinne ihre Beute?",
+   "options": [
+    "mit Giftklauen (Kieferklauen)",
+    "mit dem Stachel am Hinterleib",
+    "mit ihren Fühlern",
+    "durch Erdrücken mit dem Netz"
+   ],
+   "answer": 0,
+   "explain": "Die Kreuzspinne beißt mit ihren Kieferklauen zu und spritzt Gift ein. Für Menschen ist das Gift harmlos."
+  },
+  {
+   "id": "bio-spinnen_krebse-12",
+   "topic": "spinnen_krebse",
+   "format": "tf",
+   "q": "Alle Spinnen bauen Netze.",
+   "answer": false,
+   "explain": "Falsch. Viele Spinnen jagen ohne Netz, zum Beispiel Springspinnen und Wolfsspinnen."
+  },
+  {
+   "id": "bio-spinnen_krebse-13",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Wie heißt das Netz der Kreuzspinne?",
+   "options": [
+    "Radnetz",
+    "Trichternetz",
+    "Baldachinnetz",
+    "Fangschlauch"
+   ],
+   "answer": 0,
+   "explain": "Die Kreuzspinne baut ein Radnetz mit Speichen und einer klebrigen Fangspirale."
+  },
+  {
+   "id": "bio-spinnen_krebse-14",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Welche Krankheit kann eine Zecke übertragen?",
+   "options": [
+    "Borreliose",
+    "Grippe",
+    "Masern",
+    "Windpocken"
+   ],
+   "answer": 0,
+   "explain": "Zecken können Borreliose (durch Bakterien) und FSME (durch Viren) übertragen. Deshalb nach dem Aufenthalt im Grünen absuchen."
+  },
+  {
+   "id": "bio-spinnen_krebse-15",
+   "topic": "spinnen_krebse",
+   "format": "tf",
+   "q": "Nach einem Spaziergang durch hohes Gras sollte man sich nach Zecken absuchen.",
+   "answer": true,
+   "explain": "Richtig. Je früher eine Zecke entfernt wird, desto geringer ist das Risiko einer Infektion."
+  },
+  {
+   "id": "bio-spinnen_krebse-16",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Wie viele Laufbeine hat ein Flusskrebs?",
+   "options": [
+    "10",
+    "8",
+    "6",
+    "14"
+   ],
+   "answer": 0,
+   "explain": "Der Flusskrebs gehört zu den Zehnfußkrebsen: fünf Beinpaare, das vorderste mit großen Scheren."
+  },
+  {
+   "id": "bio-spinnen_krebse-17",
+   "topic": "spinnen_krebse",
+   "format": "multi",
+   "q": "Welche Tiere sind Krebstiere?",
+   "options": [
+    "Garnele",
+    "Hummer",
+    "Wasserfloh",
+    "Kellerassel",
+    "Wasserläufer",
+    "Skorpion"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Garnele, Hummer, Wasserfloh und Kellerassel sind Krebstiere. Der Wasserläufer ist ein Insekt, der Skorpion ein Spinnentier."
+  },
+  {
+   "id": "bio-spinnen_krebse-18",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Woran erkennt man Krebstiere gut?",
+   "options": [
+    "an zwei Paar Fühlern",
+    "an acht Beinen",
+    "an Flügeln",
+    "an einem Kalkgehäuse wie bei Schnecken"
+   ],
+   "answer": 0,
+   "explain": "Krebstiere haben zwei Fühlerpaare. Insekten haben eins, Spinnen gar keins."
+  },
+  {
+   "id": "bio-spinnen_krebse-19",
+   "topic": "spinnen_krebse",
+   "format": "tf",
+   "q": "Ein Skorpion ist ein Spinnentier.",
+   "answer": true,
+   "explain": "Richtig. Der Skorpion hat acht Laufbeine und gehört zu den Spinnentieren. Die Scheren sind umgewandelte Mundwerkzeuge."
+  },
+  {
+   "id": "bio-spinnen_krebse-20",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Warum ist der Panzer eines Krebses besonders hart?",
+   "options": [
+    "Im Chitin ist Kalk eingelagert.",
+    "Er besteht aus Knochen.",
+    "Er ist aus Holz.",
+    "Er ist mit Sand gefüllt."
+   ],
+   "answer": 0,
+   "explain": "Bei Krebsen ist in das Chitin des Außenskeletts Kalk eingelagert. Das macht den Panzer hart."
+  },
+  {
+   "id": "bio-spinnen_krebse-21",
+   "topic": "spinnen_krebse",
+   "format": "match",
+   "q": "Ordne jedem Tier seine Gruppe zu.",
+   "pairs": [
+    [
+     "Wolfsspinne",
+     "Spinnentiere"
+    ],
+    [
+     "Krabbe",
+     "Krebstiere"
+    ],
+    [
+     "Libelle",
+     "Insekten"
+    ],
+    [
+     "Nacktschnecke",
+     "Weichtiere"
+    ]
+   ],
+   "explain": "Die Wolfsspinne ist ein Spinnentier, die Krabbe ein Krebstier, die Libelle ein Insekt und die Nacktschnecke ein Weichtier."
+  },
+  {
+   "id": "bio-spinnen_krebse-22",
+   "topic": "spinnen_krebse",
+   "format": "short",
+   "q": "Wie heißt das Organ am Hinterleib der Spinne, aus dem die Spinnfäden kommen?",
+   "answers": [
+    "Spinnwarzen",
+    "Spinnwarze",
+    "Spinndrüsen"
+   ],
+   "explain": "Aus den Spinnwarzen tritt flüssige Spinnseide aus, die an der Luft zu Fäden erhärtet."
+  },
+  {
+   "id": "bio-spinnen_krebse-23",
+   "topic": "spinnen_krebse",
+   "format": "tf",
+   "q": "Krebstiere leben ausschließlich im Meer.",
+   "answer": false,
+   "explain": "Falsch. Es gibt Krebstiere im Süßwasser (Flusskrebs, Wasserfloh) und sogar an Land (Kellerassel)."
+  },
+  {
+   "id": "bio-spinnen_krebse-24",
+   "topic": "spinnen_krebse",
+   "format": "mc",
+   "q": "Wie atmen Spinnen?",
+   "options": [
+    "mit Fächerlungen und Tracheen",
+    "mit Kiemen",
+    "nur durch die Haut",
+    "mit einer Lunge wie Menschen"
+   ],
+   "answer": 0,
+   "explain": "Spinnen haben Fächerlungen (Buchlungen) und oft zusätzlich Tracheen."
+  },
+  {
+   "id": "bio-zellen-17",
+   "topic": "zellen",
+   "format": "mc",
+   "q": "Welcher Zellbestandteil ist das Kraftwerk der Zelle?",
+   "options": [
+    "Mitochondrium",
+    "Vakuole",
+    "Zellwand",
+    "Zellkern"
+   ],
+   "answer": 0,
+   "explain": "In den Mitochondrien wird aus Nährstoffen Energie für die Zelle freigesetzt (Zellatmung)."
+  },
+  {
+   "id": "bio-zellen-18",
+   "topic": "zellen",
+   "format": "tf",
+   "q": "Pflanzenzellen haben auch Mitochondrien.",
+   "answer": true,
+   "explain": "Richtig. Pflanzenzellen haben Chloroplasten für die Fotosynthese und zusätzlich Mitochondrien für die Zellatmung."
+  },
+  {
+   "id": "bio-zellen-19",
+   "topic": "zellen",
+   "format": "mc",
+   "q": "Wozu dient die große Vakuole in der Pflanzenzelle?",
+   "options": [
+    "Sie speichert Zellsaft und hält die Zelle prall.",
+    "Sie steuert die Zelle.",
+    "Sie betreibt Fotosynthese.",
+    "Sie ist die äußere Hülle."
+   ],
+   "answer": 0,
+   "explain": "Die Vakuole ist mit Zellsaft gefüllt. Sie drückt von innen gegen die Zellwand und gibt der Pflanze Festigkeit."
+  },
+  {
+   "id": "bio-zellen-20",
+   "topic": "zellen",
+   "format": "mc",
+   "q": "Welcher grüne Farbstoff steckt in den Chloroplasten?",
+   "options": [
+    "Chlorophyll",
+    "Hämoglobin",
+    "Melanin",
+    "Karotin"
+   ],
+   "answer": 0,
+   "explain": "Chlorophyll fängt das Sonnenlicht ein, das die Pflanze für die Fotosynthese braucht."
+  },
+  {
+   "id": "bio-zellen-21",
+   "topic": "zellen",
+   "format": "tf",
+   "q": "Die Zellmembran lässt alle Stoffe ungehindert hindurch.",
+   "answer": false,
+   "explain": "Falsch. Die Zellmembran kontrolliert, welche Stoffe in die Zelle hinein- und wieder hinausgelangen."
+  },
+  {
+   "id": "bio-zellen-22",
+   "topic": "zellen",
+   "format": "match",
+   "q": "Ordne die Beispiele richtig zu.",
+   "pairs": [
+    [
+     "Muskelzelle",
+     "Zelle"
+    ],
+    [
+     "Muskelgewebe",
+     "Gewebe"
+    ],
+    [
+     "Herz",
+     "Organ"
+    ],
+    [
+     "Blutkreislauf",
+     "Organsystem"
+    ]
+   ],
+   "explain": "Viele gleichartige Zellen bilden ein Gewebe, Gewebe bilden Organe, mehrere Organe arbeiten in einem Organsystem zusammen."
+  },
+  {
+   "id": "bio-zellen-23",
+   "topic": "zellen",
+   "format": "mc",
+   "q": "Warum fehlen Chloroplasten in den Zellen einer Zwiebel?",
+   "options": [
+    "Die Zwiebel wächst unter der Erde ohne Licht.",
+    "Zwiebeln sind Tiere.",
+    "Zwiebelzellen haben keine Zellwand.",
+    "Chloroplasten gibt es nur in Wurzeln."
+   ],
+   "answer": 0,
+   "explain": "Die Zwiebel ist ein Speicherorgan, das im Dunkeln liegt. Ohne Licht ist keine Fotosynthese möglich, Chloroplasten wären nutzlos."
+  },
+  {
+   "id": "bio-zellen-24",
+   "topic": "zellen",
+   "format": "cloze",
+   "q": "Pflanzenzellen werden von einer festen ___ umgeben. Grüne Pflanzenzellen enthalten ___.",
+   "gaps": [
+    [
+     "Zellwand"
+    ],
+    [
+     "Chloroplasten",
+     "Chloroplasten (Blattgrünkörner)",
+     "Blattgrünkörner"
+    ]
+   ],
+   "explain": "Zellwand und Chloroplasten (dazu die große Vakuole) unterscheiden Pflanzenzellen von Tierzellen."
+  },
+  {
+   "id": "bio-mikroskop-09",
+   "topic": "mikroskop",
+   "format": "short",
+   "q": "Das Okular vergrößert 10-fach, das Objektiv 10-fach. Wie groß ist die Gesamtvergrößerung? (Nur die Zahl)",
+   "answers": [
+    "100",
+    "100-fach",
+    "100fach"
+   ],
+   "explain": "Gesamtvergrößerung = Okular mal Objektiv: 10 · 10 = 100."
+  },
+  {
+   "id": "bio-mikroskop-10",
+   "topic": "mikroskop",
+   "format": "short",
+   "q": "Das Okular vergrößert 15-fach, das Objektiv 40-fach. Wie groß ist die Gesamtvergrößerung? (Nur die Zahl)",
+   "answers": [
+    "600",
+    "600-fach",
+    "600fach"
+   ],
+   "explain": "15 · 40 = 600. Das Präparat erscheint 600-mal größer."
+  },
+  {
+   "id": "bio-mikroskop-11",
+   "topic": "mikroskop",
+   "format": "short",
+   "q": "Die Gesamtvergrößerung beträgt 400, das Okular vergrößert 10-fach. Wie stark vergrößert das Objektiv? (Nur die Zahl)",
+   "answers": [
+    "40",
+    "40-fach",
+    "40fach"
+   ],
+   "explain": "400 : 10 = 40. Das Objektiv vergrößert 40-fach."
+  },
+  {
+   "id": "bio-mikroskop-12",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Wozu dient der Grobtrieb?",
+   "options": [
+    "zum groben Scharfstellen bei kleiner Vergrößerung",
+    "zum Wechseln des Objektivs",
+    "zum Einschalten der Lampe",
+    "zum Festklemmen des Objektträgers"
+   ],
+   "answer": 0,
+   "explain": "Mit dem Grobtrieb stellst du bei kleiner Vergrößerung grob scharf. Mit dem Feintrieb stellst du genau scharf."
+  },
+  {
+   "id": "bio-mikroskop-13",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Was regelt die Blende am Mikroskop?",
+   "options": [
+    "die Helligkeit und den Kontrast",
+    "die Vergrößerung",
+    "die Schärfe",
+    "die Größe des Präparats"
+   ],
+   "answer": 0,
+   "explain": "Mit der Blende stellst du ein, wie viel Licht durch das Präparat fällt. Weniger Licht kann den Kontrast verbessern."
+  },
+  {
+   "id": "bio-mikroskop-14",
+   "topic": "mikroskop",
+   "format": "tf",
+   "q": "Beim Scharfstellen mit dem Grobtrieb schaut man zuerst von der Seite, damit das Objektiv das Präparat nicht berührt.",
+   "answer": true,
+   "explain": "Richtig. So verhinderst du, dass Objektiv oder Deckglas beschädigt werden."
+  },
+  {
+   "id": "bio-mikroskop-15",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Warum gibt man einen Tropfen Wasser auf den Objektträger?",
+   "options": [
+    "Damit das Präparat nicht austrocknet und flach liegt.",
+    "Damit es glänzt.",
+    "Damit es größer wirkt.",
+    "Damit Bakterien sterben."
+   ],
+   "answer": 0,
+   "explain": "Das Wasser verhindert das Austrocknen und sorgt dafür, dass das dünne Präparat unter dem Deckglas glatt liegt."
+  },
+  {
+   "id": "bio-mikroskop-16",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Wozu färbt man Präparate, zum Beispiel mit Methylenblau oder Jodlösung?",
+   "options": [
+    "damit Zellbestandteile wie der Zellkern besser sichtbar werden",
+    "damit die Zellen wachsen",
+    "damit das Mikroskop heller leuchtet",
+    "damit das Präparat länger hält"
+   ],
+   "answer": 0,
+   "explain": "Viele Zellbestandteile sind fast durchsichtig. Durch Färben treten zum Beispiel Zellkerne deutlich hervor."
+  },
+  {
+   "id": "bio-mikroskop-17",
+   "topic": "mikroskop",
+   "format": "tf",
+   "q": "Unter dem Mikroskop erscheint das Bild meist seitenverkehrt und auf dem Kopf.",
+   "answer": true,
+   "explain": "Richtig. Schiebst du den Objektträger nach links, wandert das Bild nach rechts. Das ist anfangs ungewohnt."
+  },
+  {
+   "id": "bio-mikroskop-18",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Was ist ein Präparat?",
+   "options": [
+    "das Objekt, das unter dem Mikroskop betrachtet wird",
+    "eine Linse im Mikroskop",
+    "der Lichtschalter",
+    "ein Teil des Stativs"
+   ],
+   "answer": 0,
+   "explain": "Ein Präparat ist das vorbereitete Untersuchungsobjekt, zum Beispiel ein Stück Zwiebelhaut auf dem Objektträger."
+  },
+  {
+   "id": "bio-mikroskop-19",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Welche Linse befindet sich nahe am Auge?",
+   "options": [
+    "das Okular",
+    "das Objektiv",
+    "der Kondensor",
+    "die Blende"
+   ],
+   "answer": 0,
+   "explain": "Das Okular ist die Linse am oberen Ende des Tubus, durch die du schaust. Das Objektiv ist nahe am Objekt."
+  },
+  {
+   "id": "bio-mikroskop-20",
+   "topic": "mikroskop",
+   "format": "order",
+   "q": "Bring die Schritte zum Herstellen eines Zwiebelhaut-Präparats in die richtige Reihenfolge.",
+   "items": [
+    "Wassertropfen auf den Objektträger geben",
+    "dünnes Häutchen von der Zwiebel abziehen",
+    "Häutchen flach in den Tropfen legen",
+    "Deckgläschen schräg auflegen"
+   ],
+   "explain": "Erst der Wassertropfen, dann das Häutchen hinein, zum Schluss das Deckgläschen schräg auflegen, damit keine Luftblasen entstehen."
+  },
+  {
+   "id": "bio-mikroskop-21",
+   "topic": "mikroskop",
+   "format": "tf",
+   "q": "Nach dem Mikroskopieren stellt man wieder das kleinste Objektiv ein.",
+   "answer": true,
+   "explain": "Richtig. So ist das Mikroskop für den Nächsten bereit und das empfindliche große Objektiv geschützt."
+  },
+  {
+   "id": "bio-mikroskop-22",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Wie trägt man ein Mikroskop richtig?",
+   "options": [
+    "mit einer Hand am Stativ und der anderen unter dem Fuß",
+    "nur am Okular",
+    "am Objekttisch mit einer Hand",
+    "am Kabel"
+   ],
+   "answer": 0,
+   "explain": "Ein Mikroskop ist schwer und empfindlich. Mit einer Hand am Stativ (Arm) und einer unter dem Fuß ist es sicher."
+  },
+  {
+   "id": "bio-mikroskop-23",
+   "topic": "mikroskop",
+   "format": "mc",
+   "q": "Welches Gerät nutzt man, um Insekten oder Blüten 10- bis 40-fach räumlich zu betrachten?",
+   "options": [
+    "Stereolupe (Binokular)",
+    "Fernrohr",
+    "Lichtmikroskop mit 1000-facher Vergrößerung",
+    "Brille"
+   ],
+   "answer": 0,
+   "explain": "Die Stereolupe vergrößert schwächer, zeigt aber ein räumliches Bild. Dafür muss das Objekt nicht durchsichtig sein."
+  },
+  {
+   "id": "bio-mikroskop-24",
+   "topic": "mikroskop",
+   "format": "cloze",
+   "q": "Die Linse, durch die du hineinschaust, heißt ___. Die Linse dicht über dem Präparat heißt ___.",
+   "gaps": [
+    [
+     "Okular"
+    ],
+    [
+     "Objektiv"
+    ]
+   ],
+   "explain": "Okular = Augenlinse (oculus: Auge). Objektiv = Linse am Objekt. Gesamtvergrößerung = Okular mal Objektiv."
+  },
+  {
+   "id": "bio-bakterien_viren-10",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Wie groß sind Bakterien ungefähr?",
+   "options": [
+    "etwa ein bis wenige Tausendstel Millimeter",
+    "etwa einen Millimeter",
+    "etwa einen Zentimeter",
+    "so groß wie ein Sandkorn"
+   ],
+   "answer": 0,
+   "explain": "Bakterien sind etwa 1 bis 5 Mikrometer groß. Man sieht sie nur mit dem Mikroskop."
+  },
+  {
+   "id": "bio-bakterien_viren-11",
+   "topic": "bakterien_viren",
+   "format": "tf",
+   "q": "Viren sind viel kleiner als Bakterien.",
+   "answer": true,
+   "explain": "Richtig. Viren sind meist 10- bis 100-mal kleiner als Bakterien. Man sieht sie nur mit dem Elektronenmikroskop."
+  },
+  {
+   "id": "bio-bakterien_viren-12",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Wie lange braucht ein Bakterium unter guten Bedingungen ungefähr, um sich zu teilen?",
+   "options": [
+    "etwa 20 Minuten",
+    "etwa einen Tag",
+    "etwa eine Woche",
+    "etwa ein Jahr"
+   ],
+   "answer": 0,
+   "explain": "Manche Bakterien teilen sich alle 20 Minuten. Aus einem Bakterium können so in wenigen Stunden Millionen werden."
+  },
+  {
+   "id": "bio-bakterien_viren-13",
+   "topic": "bakterien_viren",
+   "format": "short",
+   "q": "Aus einem Bakterium entstehen bei jeder Teilung zwei. Wie viele Bakterien sind es nach drei Teilungen? (Nur die Zahl)",
+   "answers": [
+    "8",
+    "acht"
+   ],
+   "explain": "1 → 2 → 4 → 8. Nach drei Teilungen sind es 8 Bakterien."
+  },
+  {
+   "id": "bio-bakterien_viren-14",
+   "topic": "bakterien_viren",
+   "format": "multi",
+   "q": "Welche Lebensmittel werden mit Hilfe von Bakterien hergestellt?",
+   "options": [
+    "Joghurt",
+    "Sauerkraut",
+    "Käse",
+    "Zucker",
+    "Salz"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Milchsäurebakterien machen aus Milch Joghurt und Käse und aus Kohl Sauerkraut. Zucker und Salz entstehen ohne Bakterien."
+  },
+  {
+   "id": "bio-bakterien_viren-15",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Welche Krankheit wird durch Bakterien verursacht?",
+   "options": [
+    "Scharlach",
+    "Grippe",
+    "Masern",
+    "Windpocken"
+   ],
+   "answer": 0,
+   "explain": "Scharlach wird durch Bakterien (Streptokokken) ausgelöst und kann mit Antibiotika behandelt werden. Die anderen sind Viruskrankheiten."
+  },
+  {
+   "id": "bio-bakterien_viren-16",
+   "topic": "bakterien_viren",
+   "format": "multi",
+   "q": "Wie kannst du dich vor Ansteckung schützen?",
+   "options": [
+    "Hände gründlich mit Seife waschen",
+    "in die Armbeuge niesen",
+    "Abstand zu Kranken halten",
+    "Antibiotika vorbeugend schlucken"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Händewaschen, Niesen in die Armbeuge und Abstand helfen. Antibiotika nimmt man nur auf ärztliche Anweisung, nie vorbeugend."
+  },
+  {
+   "id": "bio-bakterien_viren-17",
+   "topic": "bakterien_viren",
+   "format": "tf",
+   "q": "Ein Antibiotikum nimmt man so lange, wie die Ärztin es sagt, auch wenn es einem schon besser geht.",
+   "answer": true,
+   "explain": "Richtig. Bricht man zu früh ab, können widerstandsfähige Bakterien überleben und sich vermehren."
+  },
+  {
+   "id": "bio-bakterien_viren-18",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Was sind Antikörper?",
+   "options": [
+    "Abwehrstoffe des Körpers gegen bestimmte Erreger",
+    "Bakterien im Darm",
+    "Medikamente aus der Apotheke",
+    "Viren, die Bakterien fressen"
+   ],
+   "answer": 0,
+   "explain": "Antikörper werden vom Immunsystem gebildet. Sie erkennen bestimmte Erreger und helfen, sie unschädlich zu machen."
+  },
+  {
+   "id": "bio-bakterien_viren-19",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen aktiver und passiver Impfung?",
+   "options": [
+    "Bei der aktiven bildet der Körper selbst Antikörper, bei der passiven bekommt er fertige.",
+    "Die aktive wirkt nur im Sommer.",
+    "Die passive Impfung bekommt man beim Sport.",
+    "Es gibt keinen Unterschied."
+   ],
+   "answer": 0,
+   "explain": "Aktive Impfung: abgeschwächte oder tote Erreger regen den Körper an, selbst Antikörper zu bilden (lange Schutz). Passive: fertige Antikörper, schneller, aber kurzer Schutz."
+  },
+  {
+   "id": "bio-bakterien_viren-20",
+   "topic": "bakterien_viren",
+   "format": "tf",
+   "q": "Fieber kann ein Zeichen dafür sein, dass der Körper Krankheitserreger bekämpft.",
+   "answer": true,
+   "explain": "Richtig. Die höhere Körpertemperatur hilft der Abwehr und bremst viele Erreger."
+  },
+  {
+   "id": "bio-bakterien_viren-21",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Woraus besteht ein Virus im Wesentlichen?",
+   "options": [
+    "aus Erbinformation in einer Eiweißhülle",
+    "aus einer Zelle mit Zellkern",
+    "aus Zellwand und Chloroplasten",
+    "aus Mitochondrien"
+   ],
+   "answer": 0,
+   "explain": "Ein Virus ist keine Zelle. Es besteht aus Erbinformation, umhüllt von einer Eiweißhülle."
+  },
+  {
+   "id": "bio-bakterien_viren-22",
+   "topic": "bakterien_viren",
+   "format": "multi",
+   "q": "Welche Krankheiten werden durch Viren ausgelöst?",
+   "options": [
+    "Grippe",
+    "Masern",
+    "Windpocken",
+    "Scharlach",
+    "Borreliose"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Grippe, Masern und Windpocken sind Viruskrankheiten. Scharlach und Borreliose werden durch Bakterien ausgelöst."
+  },
+  {
+   "id": "bio-bakterien_viren-23",
+   "topic": "bakterien_viren",
+   "format": "mc",
+   "q": "Wo leben die meisten Bakterien in deinem Körper?",
+   "options": [
+    "im Darm",
+    "im Gehirn",
+    "in den Knochen",
+    "im Blut"
+   ],
+   "answer": 0,
+   "explain": "Im Darm leben Billionen nützlicher Bakterien. Sie helfen bei der Verdauung und schützen vor Krankheitserregern."
+  },
+  {
+   "id": "bio-bakterien_viren-24",
+   "topic": "bakterien_viren",
+   "format": "cloze",
+   "q": "Bakterien vermehren sich durch ___. Gegen Bakterien helfen ___, gegen Viren nicht.",
+   "gaps": [
+    [
+     "Teilung",
+     "Zweiteilung",
+     "Zellteilung"
+    ],
+    [
+     "Antibiotika",
+     "Antibiotikum"
+    ]
+   ],
+   "explain": "Bakterien teilen sich. Antibiotika wirken gegen Bakterien, aber nicht gegen Viren."
+  },
+  {
+   "id": "bio-sinne_nerven-14",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die Linse im Auge?",
+   "options": [
+    "Sie bündelt das Licht, damit auf der Netzhaut ein scharfes Bild entsteht.",
+    "Sie färbt das Auge.",
+    "Sie regelt die Lichtmenge.",
+    "Sie leitet Signale zum Gehirn."
+   ],
+   "answer": 0,
+   "explain": "Die Linse bricht das Licht so, dass auf der Netzhaut ein scharfes Bild entsteht. Die Lichtmenge regelt die Pupille."
+  },
+  {
+   "id": "bio-sinne_nerven-15",
+   "topic": "sinne_nerven",
+   "format": "tf",
+   "q": "Das Bild auf der Netzhaut steht auf dem Kopf.",
+   "answer": true,
+   "explain": "Richtig. Die Linse erzeugt ein umgekehrtes Bild. Erst das Gehirn verarbeitet es so, dass wir die Welt richtig herum sehen."
+  },
+  {
+   "id": "bio-sinne_nerven-16",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Was ist der blinde Fleck?",
+   "options": [
+    "die Stelle, an der der Sehnerv das Auge verlässt",
+    "ein Fleck auf der Linse",
+    "eine Augenkrankheit",
+    "die Mitte der Pupille"
+   ],
+   "answer": 0,
+   "explain": "Am blinden Fleck gibt es keine Lichtsinneszellen, weil dort der Sehnerv das Auge verlässt."
+  },
+  {
+   "id": "bio-sinne_nerven-17",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Welche Sinneszellen in der Netzhaut sind für das Farbensehen zuständig?",
+   "options": [
+    "Zapfen",
+    "Stäbchen",
+    "Haarzellen",
+    "Riechzellen"
+   ],
+   "answer": 0,
+   "explain": "Zapfen ermöglichen das Farbensehen bei Helligkeit. Stäbchen sind sehr lichtempfindlich und für das Sehen in der Dämmerung zuständig."
+  },
+  {
+   "id": "bio-sinne_nerven-18",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Wie heißt die Fähigkeit, mit der Linse nah und fern scharf zu sehen?",
+   "options": [
+    "Akkommodation",
+    "Adaptation",
+    "Reflex",
+    "Kontrast"
+   ],
+   "answer": 0,
+   "explain": "Bei der Akkommodation verändert die Linse ihre Wölbung. Die Anpassung an Helligkeit heißt Adaptation."
+  },
+  {
+   "id": "bio-sinne_nerven-19",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Was ist eine Kurzsichtigkeit?",
+   "options": [
+    "Man sieht in der Nähe scharf, in der Ferne unscharf.",
+    "Man sieht in der Ferne scharf, in der Nähe unscharf.",
+    "Man kann keine Farben sehen.",
+    "Man sieht nur kurze Zeit."
+   ],
+   "answer": 0,
+   "explain": "Bei Kurzsichtigkeit entsteht das Bild ferner Gegenstände vor der Netzhaut. Eine Brille mit Zerstreuungslinsen hilft."
+  },
+  {
+   "id": "bio-sinne_nerven-20",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Wo liegen die Sinneszellen für das Hören?",
+   "options": [
+    "in der Schnecke im Innenohr",
+    "im Trommelfell",
+    "in der Ohrmuschel",
+    "im Gehörgang"
+   ],
+   "answer": 0,
+   "explain": "In der Hörschnecke des Innenohrs wandeln Haarsinneszellen die Schwingungen in elektrische Signale um."
+  },
+  {
+   "id": "bio-sinne_nerven-21",
+   "topic": "sinne_nerven",
+   "format": "match",
+   "q": "Ordne jedem Teil des Nervensystems seine Aufgabe zu.",
+   "pairs": [
+    [
+     "Sinnesnerv",
+     "leitet Signale von den Sinneszellen zum Gehirn"
+    ],
+    [
+     "Gehirn",
+     "verarbeitet Signale und entscheidet"
+    ],
+    [
+     "Bewegungsnerv",
+     "leitet Befehle zu den Muskeln"
+    ]
+   ],
+   "explain": "Sinnesnerven melden dem Zentralnervensystem, was passiert. Das Gehirn verarbeitet es. Bewegungsnerven geben Befehle an die Muskeln."
+  },
+  {
+   "id": "bio-sinne_nerven-22",
+   "topic": "sinne_nerven",
+   "format": "tf",
+   "q": "Beim Lidschlussreflex denkt man erst nach, bevor man das Auge schließt.",
+   "answer": false,
+   "explain": "Falsch. Ein Reflex läuft blitzschnell und ohne Nachdenken ab. Er schützt den Körper."
+  },
+  {
+   "id": "bio-sinne_nerven-23",
+   "topic": "sinne_nerven",
+   "format": "mc",
+   "q": "Welche Grundgeschmacksrichtung gehört NICHT zu den Geschmäckern der Zunge?",
+   "options": [
+    "scharf",
+    "süß",
+    "sauer",
+    "bitter"
+   ],
+   "answer": 0,
+   "explain": "Die Grundgeschmäcker sind süß, sauer, salzig, bitter und umami. Scharf ist ein Schmerzreiz, kein Geschmack."
+  },
+  {
+   "id": "bio-sinne_nerven-24",
+   "topic": "sinne_nerven",
+   "format": "multi",
+   "q": "Wie schützt du deine Augen und Ohren?",
+   "options": [
+    "Sonnenbrille bei starker Sonne",
+    "Gehörschutz bei sehr lautem Lärm",
+    "Musik über Kopfhörer nicht zu laut",
+    "Lange in die Sonne schauen, um die Augen zu trainieren"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Starkes Licht und Lärm schaden. Niemals direkt in die Sonne schauen."
+  },
+  {
+   "id": "bio-ernaehrung-14",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Welcher Nährstoff ist vor allem ein Baustoff für Muskeln?",
+   "options": [
+    "Eiweiß",
+    "Kohlenhydrate",
+    "Ballaststoffe",
+    "Wasser"
+   ],
+   "answer": 0,
+   "explain": "Eiweiße (Proteine) braucht der Körper für den Aufbau von Muskeln, Haut und vielen anderen Geweben."
+  },
+  {
+   "id": "bio-ernaehrung-15",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Welches Lebensmittel enthält besonders viele Kohlenhydrate?",
+   "options": [
+    "Nudeln",
+    "Butter",
+    "Quark",
+    "Gurke"
+   ],
+   "answer": 0,
+   "explain": "Nudeln enthalten viel Stärke, ein Kohlenhydrat. Butter ist vor allem Fett, Quark enthält viel Eiweiß."
+  },
+  {
+   "id": "bio-ernaehrung-16",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Welches Lebensmittel enthält viel Eiweiß?",
+   "options": [
+    "Linsen",
+    "Apfelsaft",
+    "Zucker",
+    "Salatgurke"
+   ],
+   "answer": 0,
+   "explain": "Hülsenfrüchte wie Linsen, aber auch Fleisch, Fisch, Eier und Milchprodukte liefern viel Eiweiß."
+  },
+  {
+   "id": "bio-ernaehrung-17",
+   "topic": "ernaehrung",
+   "format": "tf",
+   "q": "Fett ist der Nährstoff mit dem höchsten Energiegehalt pro Gramm.",
+   "answer": true,
+   "explain": "Richtig. Ein Gramm Fett liefert etwa doppelt so viel Energie wie ein Gramm Kohlenhydrate oder Eiweiß."
+  },
+  {
+   "id": "bio-ernaehrung-18",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Wie viel sollte ein Jugendlicher ungefähr am Tag trinken?",
+   "options": [
+    "etwa 1,5 Liter",
+    "etwa 0,2 Liter",
+    "etwa 5 Liter",
+    "nur bei Durst einen Schluck"
+   ],
+   "answer": 0,
+   "explain": "Empfohlen sind etwa 1,5 Liter am Tag, am besten Wasser oder ungesüßter Tee. Bei Sport und Hitze mehr."
+  },
+  {
+   "id": "bio-ernaehrung-19",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die Speiseröhre?",
+   "options": [
+    "Sie transportiert den Nahrungsbrei in den Magen.",
+    "Sie verdaut Eiweiß.",
+    "Sie nimmt Nährstoffe ins Blut auf.",
+    "Sie bildet Galle."
+   ],
+   "answer": 0,
+   "explain": "Durch wellenförmige Muskelbewegungen wird der Bissen von der Speiseröhre in den Magen geschoben, sogar im Handstand."
+  },
+  {
+   "id": "bio-ernaehrung-20",
+   "topic": "ernaehrung",
+   "format": "tf",
+   "q": "Im Mund beginnt die Verdauung schon durch Kauen und Speichel.",
+   "answer": true,
+   "explain": "Richtig. Die Zähne zerkleinern die Nahrung, der Speichel macht sie gleitfähig und beginnt die Stärke zu zerlegen."
+  },
+  {
+   "id": "bio-ernaehrung-21",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Wozu braucht der Körper Ballaststoffe?",
+   "options": [
+    "für eine gute Verdauung und lange Sättigung",
+    "als wichtigste Energiequelle",
+    "zum Aufbau von Muskeln",
+    "für starke Knochen"
+   ],
+   "answer": 0,
+   "explain": "Ballaststoffe werden kaum verdaut. Sie regen die Darmtätigkeit an und machen lange satt."
+  },
+  {
+   "id": "bio-ernaehrung-22",
+   "topic": "ernaehrung",
+   "format": "match",
+   "q": "Ordne jedem Abschnitt des Verdauungssystems eine Aufgabe zu.",
+   "pairs": [
+    [
+     "Mund",
+     "Zerkleinern und Einspeicheln"
+    ],
+    [
+     "Magen",
+     "Eiweißverdauung mit Magensaft"
+    ],
+    [
+     "Dünndarm",
+     "Aufnahme der Nährstoffe ins Blut"
+    ],
+    [
+     "Dickdarm",
+     "Entzug von Wasser"
+    ]
+   ],
+   "explain": "Jeder Abschnitt hat seine Aufgabe: zerkleinern, verdauen, aufnehmen, Wasser entziehen."
+  },
+  {
+   "id": "bio-ernaehrung-23",
+   "topic": "ernaehrung",
+   "format": "mc",
+   "q": "Welcher Vitaminmangel führte früher bei Seefahrern zur Krankheit Skorbut?",
+   "options": [
+    "Vitamin C",
+    "Vitamin D",
+    "Vitamin A",
+    "Vitamin K"
+   ],
+   "answer": 0,
+   "explain": "Ohne frisches Obst und Gemüse fehlte Vitamin C. Zahnfleischbluten und Schwäche waren die Folge."
+  },
+  {
+   "id": "bio-ernaehrung-24",
+   "topic": "ernaehrung",
+   "format": "tf",
+   "q": "Ein Glas Cola (250 ml) enthält ungefähr so viel Zucker wie acht Stück Würfelzucker.",
+   "answer": true,
+   "explain": "Richtig. 250 ml Cola enthalten etwa 26 g Zucker. Ein Stück Würfelzucker wiegt rund 3 g, das sind etwa acht bis neun Stück."
+  },
+  {
+   "id": "bio-pubertaet-15",
+   "topic": "pubertaet",
+   "format": "mc",
+   "q": "Ungefähr in welchem Alter beginnt die Pubertät meistens?",
+   "options": [
+    "zwischen 8 und 14 Jahren",
+    "mit 3 Jahren",
+    "mit 20 Jahren",
+    "mit 30 Jahren"
+   ],
+   "answer": 0,
+   "explain": "Bei Mädchen beginnt die Pubertät oft etwas früher als bei Jungen. Ein Beginn zwischen 8 und 14 Jahren ist normal."
+  },
+  {
+   "id": "bio-pubertaet-16",
+   "topic": "pubertaet",
+   "format": "mc",
+   "q": "Wie heißen die Botenstoffe, die die Pubertät steuern?",
+   "options": [
+    "Hormone",
+    "Vitamine",
+    "Enzyme",
+    "Antikörper"
+   ],
+   "answer": 0,
+   "explain": "Geschlechtshormone wie Östrogen und Testosteron lösen die körperlichen Veränderungen aus."
+  },
+  {
+   "id": "bio-pubertaet-17",
+   "topic": "pubertaet",
+   "format": "tf",
+   "q": "Stimmungsschwankungen in der Pubertät sind ganz normal.",
+   "answer": true,
+   "explain": "Richtig. Die Hormone verändern auch Gefühle. Darüber zu reden hilft oft."
+  },
+  {
+   "id": "bio-pubertaet-18",
+   "topic": "pubertaet",
+   "format": "multi",
+   "q": "Welche Veränderungen gibt es bei Mädchen UND Jungen in der Pubertät?",
+   "options": [
+    "Wachstumsschub",
+    "Achsel- und Schambehaarung",
+    "stärkere Schweißbildung",
+    "Bartwuchs bei allen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Wachstumsschub, Körperbehaarung und mehr Schweiß betreffen alle. Bartwuchs betrifft vor allem Jungen."
+  },
+  {
+   "id": "bio-pubertaet-19",
+   "topic": "pubertaet",
+   "format": "mc",
+   "q": "Warum ist Körperpflege in der Pubertät besonders wichtig?",
+   "options": [
+    "Die Schweiß- und Talgdrüsen arbeiten stärker.",
+    "Die Haut wird dünner.",
+    "Man wächst nicht mehr.",
+    "Die Haare fallen aus."
+   ],
+   "answer": 0,
+   "explain": "Mehr Schweiß und Talg können zu Körpergeruch und Pickeln führen. Regelmäßiges Waschen hilft."
+  },
+  {
+   "id": "bio-pubertaet-20",
+   "topic": "pubertaet",
+   "format": "mc",
+   "q": "Was ist der Stimmbruch?",
+   "options": [
+    "Die Stimme wird tiefer, weil der Kehlkopf wächst.",
+    "Man verliert die Stimme für immer.",
+    "Die Stimme wird höher.",
+    "Eine Erkältung."
+   ],
+   "answer": 0,
+   "explain": "Bei Jungen wächst der Kehlkopf stark, die Stimmbänder werden länger. Die Stimme wird tiefer und kann eine Zeit lang kippen."
+  },
+  {
+   "id": "bio-pubertaet-21",
+   "topic": "pubertaet",
+   "format": "tf",
+   "q": "Die erste Regelblutung kann bei Mädchen schon mit 10 oder erst mit 15 Jahren kommen. Beides ist normal.",
+   "answer": true,
+   "explain": "Richtig. Der Zeitpunkt ist bei jedem Mädchen verschieden."
+  },
+  {
+   "id": "bio-pubertaet-22",
+   "topic": "pubertaet",
+   "format": "mc",
+   "q": "Wie lange dauert eine Schwangerschaft ungefähr?",
+   "options": [
+    "etwa 9 Monate",
+    "etwa 3 Monate",
+    "etwa 1 Jahr",
+    "etwa 6 Wochen"
+   ],
+   "answer": 0,
+   "explain": "Eine Schwangerschaft dauert etwa 40 Wochen, also ungefähr neun Monate."
+  },
+  {
+   "id": "bio-pubertaet-23",
+   "topic": "pubertaet",
+   "format": "mc",
+   "q": "Was ist die Nabelschnur?",
+   "options": [
+    "die Verbindung zwischen Kind und Mutterkuchen, über die das Kind versorgt wird",
+    "ein Band im Knie",
+    "ein Teil der Gebärmutter",
+    "ein Verhütungsmittel"
+   ],
+   "answer": 0,
+   "explain": "Über die Nabelschnur bekommt das ungeborene Kind Sauerstoff und Nährstoffe aus dem Blut der Mutter."
+  },
+  {
+   "id": "bio-pubertaet-24",
+   "topic": "pubertaet",
+   "format": "tf",
+   "q": "Wenn dich jemand gegen deinen Willen anfasst, darfst du laut Nein sagen und dir Hilfe holen.",
+   "answer": true,
+   "explain": "Richtig. Du darfst dich immer wehren und Hilfe holen, zum Beispiel bei Eltern, Lehrkräften oder der Nummer gegen Kummer (116 111)."
   }
  ]
 }

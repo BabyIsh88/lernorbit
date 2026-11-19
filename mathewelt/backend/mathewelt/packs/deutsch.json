@@ -3285,6 +3285,3071 @@
    ],
    "answer": 0,
    "explain": "Warum-Fragen verlangen, dass du Zusammenhänge verstehst."
+  },
+  {
+   "id": "deu-wortarten-13",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "Welche Wortart ist „dort“ in „Dort steht mein Fahrrad.“?",
+   "options": [
+    "Adverb",
+    "Präposition",
+    "Pronomen",
+    "Adjektiv"
+   ],
+   "answer": 0,
+   "explain": "„dort“ gibt den Ort an und ist unveränderlich. Es ist ein Adverb (Umstandswort)."
+  },
+  {
+   "id": "deu-wortarten-14",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "Welche Wortart ist „diesen“ in „Ich nehme diesen hier.“?",
+   "options": [
+    "Pronomen (Demonstrativpronomen)",
+    "Artikel",
+    "Adjektiv",
+    "Adverb"
+   ],
+   "answer": 0,
+   "explain": "„diesen“ steht hier für ein Nomen und zeigt auf etwas Bestimmtes. Es ist ein Demonstrativpronomen (hinweisendes Fürwort)."
+  },
+  {
+   "id": "deu-wortarten-15",
+   "topic": "wortarten",
+   "format": "multi",
+   "q": "Welche Wörter sind Verben?",
+   "options": [
+    "rennen",
+    "dachte",
+    "gelacht",
+    "schnell",
+    "Freude"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "„rennen“ (Infinitiv), „dachte“ (Präteritum) und „gelacht“ (Partizip II) sind Verbformen. „schnell“ ist ein Adjektiv, „Freude“ ein Nomen."
+  },
+  {
+   "id": "deu-wortarten-16",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "In welchem Fall steht „des Hauses“ in „Das Dach des Hauses ist rot.“?",
+   "options": [
+    "Genitiv",
+    "Dativ",
+    "Akkusativ",
+    "Nominativ"
+   ],
+   "answer": 0,
+   "explain": "Frage: Wessen Dach? Des Hauses. Wessen-Fall = Genitiv."
+  },
+  {
+   "id": "deu-wortarten-17",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "In welchem Fall steht „den Ball“ in „Mia wirft den Ball.“?",
+   "options": [
+    "Akkusativ",
+    "Dativ",
+    "Genitiv",
+    "Nominativ"
+   ],
+   "answer": 0,
+   "explain": "Frage: Wen oder was wirft Mia? Den Ball. Wen-Fall = Akkusativ."
+  },
+  {
+   "id": "deu-wortarten-18",
+   "topic": "wortarten",
+   "format": "match",
+   "q": "Ordne jedes Adjektiv seiner Steigerungsstufe zu.",
+   "pairs": [
+    [
+     "groß",
+     "Positiv"
+    ],
+    [
+     "größer",
+     "Komparativ"
+    ],
+    [
+     "am größten",
+     "Superlativ"
+    ]
+   ],
+   "explain": "Positiv = Grundform, Komparativ = erste Steigerung (mit -er), Superlativ = höchste Stufe (am …sten)."
+  },
+  {
+   "id": "deu-wortarten-19",
+   "topic": "wortarten",
+   "format": "tf",
+   "q": "Nomen erkennt man daran, dass man einen Artikel davorsetzen kann.",
+   "answer": true,
+   "explain": "Richtig. Die Artikelprobe hilft: der Tisch, die Freude, das Laufen. Nomen schreibt man groß."
+  },
+  {
+   "id": "deu-wortarten-20",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "Welche Wortart ist „neben“ in „Ich sitze neben dir.“?",
+   "options": [
+    "Präposition",
+    "Adverb",
+    "Konjunktion",
+    "Adjektiv"
+   ],
+   "answer": 0,
+   "explain": "„neben“ zeigt eine Lage an und steht vor einem Nomen oder Pronomen. Präpositionen bestimmen den Fall: neben dir (Dativ)."
+  },
+  {
+   "id": "deu-wortarten-21",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "Wie heißt der Komparativ von „viel“?",
+   "options": [
+    "mehr",
+    "vieler",
+    "am meisten",
+    "mehrer"
+   ],
+   "answer": 0,
+   "explain": "viel – mehr – am meisten. „viel“ wird unregelmäßig gesteigert."
+  },
+  {
+   "id": "deu-wortarten-22",
+   "topic": "wortarten",
+   "format": "multi",
+   "q": "Welche Wörter sind Konjunktionen?",
+   "options": [
+    "und",
+    "aber",
+    "obwohl",
+    "unter",
+    "heute"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "„und“, „aber“ und „obwohl“ verbinden Wörter oder Sätze. „unter“ ist eine Präposition, „heute“ ein Adverb."
+  },
+  {
+   "id": "deu-wortarten-23",
+   "topic": "wortarten",
+   "format": "cloze",
+   "q": "Ergänze den richtigen Artikel: Wir gehen mit ___ Hund spazieren. Ohne ___ Hund gehen wir nicht.",
+   "gaps": [
+    [
+     "dem"
+    ],
+    [
+     "den"
+    ]
+   ],
+   "exact": true,
+   "explain": "„mit“ verlangt den Dativ (mit dem Hund), „ohne“ den Akkusativ (ohne den Hund)."
+  },
+  {
+   "id": "deu-wortarten-24",
+   "topic": "wortarten",
+   "format": "mc",
+   "q": "Welches Wort ist ein Numerale (Zahlwort)?",
+   "options": [
+    "drei",
+    "die",
+    "dreist",
+    "dreht"
+   ],
+   "answer": 0,
+   "explain": "Zahlwörter geben eine Menge oder Reihenfolge an: drei, der dritte, beide, viele."
+  },
+  {
+   "id": "deu-zeitformen-13",
+   "topic": "zeitformen",
+   "format": "short",
+   "q": "Bilde das Präteritum (3. Person Singular) von „schwimmen“: sie …",
+   "answers": [
+    "schwamm"
+   ],
+   "exact": true,
+   "explain": "schwimmen – schwamm – geschwommen. Im Präteritum mit doppeltem m."
+  },
+  {
+   "id": "deu-zeitformen-14",
+   "topic": "zeitformen",
+   "format": "short",
+   "q": "Bilde das Partizip II von „denken“.",
+   "answers": [
+    "gedacht"
+   ],
+   "exact": true,
+   "explain": "denken – dachte – gedacht. Ein unregelmäßiges Verb."
+  },
+  {
+   "id": "deu-zeitformen-15",
+   "topic": "zeitformen",
+   "format": "short",
+   "q": "Bilde das Präteritum (3. Person Singular) von „essen“: er …",
+   "answers": [
+    "aß"
+   ],
+   "exact": true,
+   "explain": "essen – aß – gegessen. Im Präteritum mit ß, weil das a lang ist."
+  },
+  {
+   "id": "deu-zeitformen-16",
+   "topic": "zeitformen",
+   "format": "mc",
+   "q": "Welcher Satz steht im Plusquamperfekt?",
+   "options": [
+    "Sie war schon gegangen.",
+    "Sie ist gegangen.",
+    "Sie ging.",
+    "Sie wird gehen."
+   ],
+   "answer": 0,
+   "explain": "Plusquamperfekt: Präteritum von haben oder sein + Partizip II (war gegangen, hatte gesehen)."
+  },
+  {
+   "id": "deu-zeitformen-17",
+   "topic": "zeitformen",
+   "format": "mc",
+   "q": "Welcher Satz steht im Präteritum?",
+   "options": [
+    "Wir spielten im Hof.",
+    "Wir haben im Hof gespielt.",
+    "Wir spielen im Hof.",
+    "Wir werden im Hof spielen."
+   ],
+   "answer": 0,
+   "explain": "Präteritum: eine Verbform ohne Hilfsverb (spielten). Das Perfekt braucht ein Hilfsverb (haben gespielt)."
+  },
+  {
+   "id": "deu-zeitformen-18",
+   "topic": "zeitformen",
+   "format": "match",
+   "q": "Ordne dem Satz das richtige Hilfsverb im Perfekt zu.",
+   "pairs": [
+    [
+     "Ich ___ nach Hause gelaufen.",
+     "bin"
+    ],
+    [
+     "Ich ___ einen Kuchen gebacken.",
+     "habe"
+    ]
+   ],
+   "explain": "Verben der Bewegung und Zustandsveränderung bilden das Perfekt meist mit „sein“ (bin gelaufen), die meisten anderen mit „haben“."
+  },
+  {
+   "id": "deu-zeitformen-19",
+   "topic": "zeitformen",
+   "format": "cloze",
+   "q": "Perfekt: Gestern ___ wir ins Kino gegangen.",
+   "gaps": [
+    [
+     "sind"
+    ]
+   ],
+   "exact": true,
+   "explain": "„gehen“ ist ein Verb der Bewegung. Es bildet das Perfekt mit „sein“: wir sind gegangen."
+  },
+  {
+   "id": "deu-zeitformen-20",
+   "topic": "zeitformen",
+   "format": "mc",
+   "q": "In welcher Zeitform steht „Morgen fahre ich zu Oma.“, obwohl es um die Zukunft geht?",
+   "options": [
+    "Präsens",
+    "Futur I",
+    "Präteritum",
+    "Perfekt"
+   ],
+   "answer": 0,
+   "explain": "Steht eine Zeitangabe wie „morgen“ dabei, kann das Präsens Zukünftiges ausdrücken."
+  },
+  {
+   "id": "deu-zeitformen-21",
+   "topic": "zeitformen",
+   "format": "tf",
+   "q": "Das Partizip II von „spielen“ heißt „gespielt“.",
+   "answer": true,
+   "explain": "Richtig. „spielen“ ist ein schwaches Verb: spielen – spielte – gespielt."
+  },
+  {
+   "id": "deu-zeitformen-22",
+   "topic": "zeitformen",
+   "format": "short",
+   "q": "Bilde den Imperativ von „helfen“ für eine Person: … mir bitte!",
+   "answers": [
+    "Hilf"
+   ],
+   "exact": true,
+   "explain": "helfen – hilf! Bei e/i-Wechsel steht auch im Imperativ das i."
+  },
+  {
+   "id": "deu-zeitformen-23",
+   "topic": "zeitformen",
+   "format": "mc",
+   "q": "Welche Leitformen hat „fliegen“?",
+   "options": [
+    "fliegen – flog – geflogen",
+    "fliegen – fliegte – gefliegt",
+    "fliegen – flug – geflugen",
+    "fliegen – flog – geflogt"
+   ],
+   "answer": 0,
+   "explain": "fliegen ist ein starkes Verb: Der Stammvokal wechselt (ie – o – o), das Partizip endet auf -en."
+  },
+  {
+   "id": "deu-zeitformen-24",
+   "topic": "zeitformen",
+   "format": "mc",
+   "q": "Welcher Satz steht im Futur I?",
+   "options": [
+    "Ich werde dich anrufen.",
+    "Ich habe dich angerufen.",
+    "Ich rief dich an.",
+    "Ich werde dich angerufen haben."
+   ],
+   "answer": 0,
+   "explain": "Futur I: werden + Infinitiv. „werde angerufen haben“ ist Futur II."
+  },
+  {
+   "id": "deu-aktiv_passiv-11",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Wie lautet „Der Hausmeister schließt die Tür ab.“ im Passiv?",
+   "options": [
+    "Die Tür wird vom Hausmeister abgeschlossen.",
+    "Die Tür ist vom Hausmeister abschließen.",
+    "Der Hausmeister wird die Tür abschließen.",
+    "Die Tür schließt ab."
+   ],
+   "answer": 0,
+   "explain": "Das Akkusativobjekt „die Tür“ wird Subjekt. Passiv Präsens: wird + Partizip II."
+  },
+  {
+   "id": "deu-aktiv_passiv-12",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Welcher Satz steht im Aktiv?",
+   "options": [
+    "Die Feuerwehr löscht den Brand.",
+    "Der Brand wird gelöscht.",
+    "Der Brand wurde von der Feuerwehr gelöscht.",
+    "Der Brand ist gelöscht worden."
+   ],
+   "answer": 0,
+   "explain": "Im Aktiv ist der Handelnde (die Feuerwehr) das Subjekt."
+  },
+  {
+   "id": "deu-aktiv_passiv-13",
+   "topic": "aktiv_passiv",
+   "format": "cloze",
+   "q": "Passiv Futur I: Das Ergebnis wird morgen bekannt gegeben ___.",
+   "gaps": [
+    [
+     "werden"
+    ]
+   ],
+   "exact": true,
+   "explain": "Passiv Futur I: wird + Partizip II + werden."
+  },
+  {
+   "id": "deu-aktiv_passiv-14",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "In welcher Zeitform steht „Das Haus war renoviert worden.“?",
+   "options": [
+    "Passiv Plusquamperfekt",
+    "Passiv Präteritum",
+    "Passiv Perfekt",
+    "Aktiv Präteritum"
+   ],
+   "answer": 0,
+   "explain": "war + Partizip II + worden = Passiv Plusquamperfekt."
+  },
+  {
+   "id": "deu-aktiv_passiv-15",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "In welcher Zeitform steht „Die Straße ist gesperrt worden.“?",
+   "options": [
+    "Passiv Perfekt",
+    "Passiv Präsens",
+    "Zustandspassiv",
+    "Aktiv Perfekt"
+   ],
+   "answer": 0,
+   "explain": "ist + Partizip II + worden = Vorgangspassiv im Perfekt."
+  },
+  {
+   "id": "deu-aktiv_passiv-16",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Wie lautet „Der Brief wurde von Anna geschrieben.“ im Aktiv?",
+   "options": [
+    "Anna schrieb den Brief.",
+    "Anna schreibt den Brief.",
+    "Anna hat den Brief geschrieben worden.",
+    "Der Brief schrieb Anna."
+   ],
+   "answer": 0,
+   "explain": "Passiv Präteritum (wurde geschrieben) wird zu Aktiv Präteritum (schrieb). Der Handelnde (Anna) wird wieder Subjekt."
+  },
+  {
+   "id": "deu-aktiv_passiv-17",
+   "topic": "aktiv_passiv",
+   "format": "tf",
+   "q": "Beim Umformen vom Aktiv ins Passiv ändert sich die Zeitform.",
+   "answer": false,
+   "explain": "Falsch. Die Zeitform bleibt gleich: Aktiv Perfekt wird Passiv Perfekt."
+  },
+  {
+   "id": "deu-aktiv_passiv-18",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Warum steht in Bastelanleitungen und Rezepten oft das Passiv?",
+   "options": [
+    "Wichtig ist, was getan wird, nicht wer es tut.",
+    "Weil das Passiv kürzer ist.",
+    "Weil man Rezepte in der Vergangenheit schreibt.",
+    "Weil das Aktiv unhöflich ist."
+   ],
+   "answer": 0,
+   "explain": "„Die Eier werden verrührt.“ Der Handelnde ist unwichtig, im Mittelpunkt steht der Vorgang."
+  },
+  {
+   "id": "deu-aktiv_passiv-19",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen „Die Tür wird geöffnet.“ und „Die Tür ist geöffnet.“?",
+   "options": [
+    "Das erste beschreibt einen Vorgang, das zweite einen Zustand.",
+    "Es gibt keinen Unterschied.",
+    "Das erste steht im Aktiv.",
+    "Das zweite steht in der Zukunft."
+   ],
+   "answer": 0,
+   "explain": "werden + Partizip II = Vorgangspassiv (es passiert gerade). sein + Partizip II = Zustandspassiv (Ergebnis)."
+  },
+  {
+   "id": "deu-aktiv_passiv-20",
+   "topic": "aktiv_passiv",
+   "format": "short",
+   "q": "Setze ins Passiv Präteritum: „Der Wind riss das Zelt um.“ → Das Zelt … vom Wind umgerissen.",
+   "answers": [
+    "wurde"
+   ],
+   "explain": "Passiv Präteritum: wurde + Partizip II. Das Zelt wurde vom Wind umgerissen."
+  },
+  {
+   "id": "deu-aktiv_passiv-21",
+   "topic": "aktiv_passiv",
+   "format": "match",
+   "q": "Ordne jedem Passivsatz seine Zeitform zu.",
+   "pairs": [
+    [
+     "Das Auto wird repariert.",
+     "Präsens"
+    ],
+    [
+     "Das Auto wurde repariert.",
+     "Präteritum"
+    ],
+    [
+     "Das Auto ist repariert worden.",
+     "Perfekt"
+    ],
+    [
+     "Das Auto wird repariert werden.",
+     "Futur I"
+    ]
+   ],
+   "explain": "Die Zeitform erkennt man an der Form von „werden“: wird, wurde, ist … worden, wird … werden."
+  },
+  {
+   "id": "deu-aktiv_passiv-22",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Welcher Satz kann nicht ins Passiv gesetzt werden?",
+   "options": [
+    "Ich bekomme einen Brief.",
+    "Ich schreibe einen Brief.",
+    "Ich lese einen Brief.",
+    "Ich öffne einen Brief."
+   ],
+   "answer": 0,
+   "explain": "„bekommen“ bildet kein Passiv, auch wenn ein Akkusativobjekt dabei ist. Die anderen Sätze gehen: Der Brief wird geschrieben, gelesen, geöffnet."
+  },
+  {
+   "id": "deu-aktiv_passiv-23",
+   "topic": "aktiv_passiv",
+   "format": "tf",
+   "q": "Im Passivsatz kann man den Handelnden mit „von“ oder „durch“ nennen.",
+   "answer": true,
+   "explain": "Richtig: Das Bild wurde von Mia gemalt. Die Stadt wurde durch ein Erdbeben zerstört."
+  },
+  {
+   "id": "deu-aktiv_passiv-24",
+   "topic": "aktiv_passiv",
+   "format": "mc",
+   "q": "Welcher Satz ist ein unpersönliches Passiv ohne Subjekt?",
+   "options": [
+    "Hier wird nicht geraucht.",
+    "Das Fenster wird geputzt.",
+    "Die Kinder werden abgeholt.",
+    "Der Kuchen wurde gegessen."
+   ],
+   "answer": 0,
+   "explain": "„Hier wird nicht geraucht.“ hat kein Subjekt. So etwas geht auch bei Verben ohne Akkusativobjekt."
+  },
+  {
+   "id": "deu-konjunktiv-12",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde den Konjunktiv I von „haben“ in der 3. Person Singular: Sie sagt, sie … keine Zeit.",
+   "answers": [
+    "habe"
+   ],
+   "explain": "Konjunktiv I: sie habe. In der indirekten Rede zeigt er, dass man wiedergibt, was jemand gesagt hat."
+  },
+  {
+   "id": "deu-konjunktiv-13",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde den Konjunktiv II von „sein“: Wenn ich doch reich …!",
+   "answers": [
+    "wäre"
+   ],
+   "explain": "sein – war – wäre. Den Konjunktiv II bildet man oft aus dem Präteritum mit Umlaut."
+  },
+  {
+   "id": "deu-konjunktiv-14",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde den Konjunktiv II von „haben“: Ich … gern einen Hund.",
+   "answers": [
+    "hätte"
+   ],
+   "explain": "haben – hatte – hätte."
+  },
+  {
+   "id": "deu-konjunktiv-15",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Wie lautet die indirekte Rede? Tim sagt: „Ich komme morgen.“",
+   "options": [
+    "Tim sagt, er komme morgen.",
+    "Tim sagt, ich komme morgen.",
+    "Tim sagt, er kommt gestern.",
+    "Tim sagt, er käme gestern."
+   ],
+   "answer": 0,
+   "explain": "In der indirekten Rede ändert sich das Pronomen (ich → er), das Verb steht im Konjunktiv I (komme)."
+  },
+  {
+   "id": "deu-konjunktiv-16",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Wie lautet die indirekte Rede? Die Kinder sagen: „Wir haben Hunger.“",
+   "options": [
+    "Die Kinder sagen, sie hätten Hunger.",
+    "Die Kinder sagen, sie haben Hunger.",
+    "Die Kinder sagen, wir hätten Hunger.",
+    "Die Kinder sagen, sie habe Hunger."
+   ],
+   "answer": 0,
+   "explain": "Konjunktiv I „sie haben“ sieht aus wie der Indikativ. Dann nimmt man den Konjunktiv II: sie hätten."
+  },
+  {
+   "id": "deu-konjunktiv-17",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Wie gibst du einen Befehl in indirekter Rede wieder? Mama sagt: „Räum dein Zimmer auf!“",
+   "options": [
+    "Mama sagt, ich solle mein Zimmer aufräumen.",
+    "Mama sagt, räum dein Zimmer auf.",
+    "Mama sagt, ich räume mein Zimmer auf.",
+    "Mama sagt, ich hätte mein Zimmer aufgeräumt."
+   ],
+   "answer": 0,
+   "explain": "Aufforderungen gibt man in der indirekten Rede mit „sollen“ (oder „mögen“) im Konjunktiv wieder."
+  },
+  {
+   "id": "deu-konjunktiv-18",
+   "topic": "konjunktiv",
+   "format": "tf",
+   "q": "Zeitungen nutzen den Konjunktiv I, um zu zeigen, dass sie eine Aussage nur wiedergeben.",
+   "answer": true,
+   "explain": "Richtig. „Der Minister sagte, die Lage sei ernst.“ So bleibt klar, wer etwas behauptet."
+  },
+  {
+   "id": "deu-konjunktiv-19",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welcher Satz ist ein irrealer Bedingungssatz?",
+   "options": [
+    "Wenn ich Zeit hätte, käme ich mit.",
+    "Wenn ich Zeit habe, komme ich mit.",
+    "Weil ich Zeit habe, komme ich mit.",
+    "Ich habe Zeit und komme mit."
+   ],
+   "answer": 0,
+   "explain": "Der Konjunktiv II in beiden Teilen zeigt: Die Bedingung ist nicht erfüllt, ich habe keine Zeit."
+  },
+  {
+   "id": "deu-konjunktiv-20",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welche Form ist Konjunktiv II von „gehen“?",
+   "options": [
+    "ginge",
+    "gehe",
+    "ging",
+    "gegangen"
+   ],
+   "answer": 0,
+   "explain": "gehen – ging – ginge. Heute sagt man oft „würde gehen“."
+  },
+  {
+   "id": "deu-konjunktiv-21",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Wie lautet die indirekte Rede in der Vergangenheit? Lisa sagt: „Ich war krank.“",
+   "options": [
+    "Lisa sagt, sie sei krank gewesen.",
+    "Lisa sagt, sie war krank.",
+    "Lisa sagt, sie wäre krank.",
+    "Lisa sagt, sie sei krank."
+   ],
+   "answer": 0,
+   "explain": "Vergangenes gibt man im Konjunktiv I mit „sei“ oder „habe“ + Partizip II wieder: sie sei krank gewesen."
+  },
+  {
+   "id": "deu-konjunktiv-22",
+   "topic": "konjunktiv",
+   "format": "match",
+   "q": "Ordne jeden Satz der Funktion des Konjunktivs zu.",
+   "pairs": [
+    [
+     "Er sagt, er sei krank.",
+     "indirekte Rede"
+    ],
+    [
+     "Hätte ich nur besser aufgepasst!",
+     "unerfüllbarer Wunsch"
+    ],
+    [
+     "Könnten Sie mir bitte helfen?",
+     "höfliche Bitte"
+    ]
+   ],
+   "explain": "Konjunktiv I dient vor allem der indirekten Rede. Konjunktiv II drückt Wünsche, Unwirkliches und Höflichkeit aus."
+  },
+  {
+   "id": "deu-konjunktiv-23",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde den Konjunktiv I von „können“ in der 3. Person Singular: Er sagt, er … nicht kommen.",
+   "answers": [
+    "könne"
+   ],
+   "explain": "können – er könne (Konjunktiv I). Im Indikativ heißt es „er kann“."
+  },
+  {
+   "id": "deu-konjunktiv-24",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welches Wort wird in der indirekten Frage ohne Fragewort verwendet? Sie fragt: „Hast du Zeit?“",
+   "options": [
+    "ob",
+    "dass",
+    "weil",
+    "wenn"
+   ],
+   "answer": 0,
+   "explain": "Ja/Nein-Fragen werden mit „ob“ eingeleitet: Sie fragt, ob ich Zeit habe."
+  },
+  {
+   "id": "deu-pronomen-11",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Welches Pronomen ist ein Possessivpronomen?",
+   "options": [
+    "unser",
+    "uns",
+    "wir",
+    "sich"
+   ],
+   "answer": 0,
+   "explain": "Possessivpronomen zeigen ein Besitzverhältnis: mein, dein, sein, ihr, unser, euer."
+  },
+  {
+   "id": "deu-pronomen-12",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Welches Pronomen ist ein Relativpronomen? „Der Junge, dem ich geholfen habe, bedankte sich.“",
+   "options": [
+    "dem",
+    "ich",
+    "sich",
+    "der"
+   ],
+   "answer": 0,
+   "explain": "„dem“ leitet den Relativsatz ein und bezieht sich auf „der Junge“. „der“ am Satzanfang ist hier ein Artikel."
+  },
+  {
+   "id": "deu-pronomen-13",
+   "topic": "pronomen",
+   "format": "cloze",
+   "q": "Ergänze das Relativpronomen: Das ist die Frau, ___ ich geholfen habe. Das ist der Mann, ___ Auto kaputt ist.",
+   "gaps": [
+    [
+     "der"
+    ],
+    [
+     "dessen"
+    ]
+   ],
+   "exact": true,
+   "explain": "„helfen“ verlangt den Dativ: der Frau → „der“. Besitz zeigt der Genitiv: dessen Auto."
+  },
+  {
+   "id": "deu-pronomen-14",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Welcher Satz enthält ein Interrogativpronomen?",
+   "options": [
+    "Wem gehört die Jacke?",
+    "Die Jacke gehört mir.",
+    "Das ist meine Jacke.",
+    "Jemand hat seine Jacke vergessen."
+   ],
+   "answer": 0,
+   "explain": "Interrogativpronomen sind Fragewörter, die für ein Nomen stehen: wer, wem, wen, was, welcher."
+  },
+  {
+   "id": "deu-pronomen-15",
+   "topic": "pronomen",
+   "format": "multi",
+   "q": "Welche Wörter sind Indefinitpronomen?",
+   "options": [
+    "jemand",
+    "niemand",
+    "etwas",
+    "dieser",
+    "mein"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Indefinitpronomen stehen für etwas Unbestimmtes: jemand, niemand, etwas, nichts, man, alle. „dieser“ ist demonstrativ, „mein“ possessiv."
+  },
+  {
+   "id": "deu-pronomen-16",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Welche Art Pronomen ist „euch“ in „Ich sehe euch.“?",
+   "options": [
+    "Personalpronomen",
+    "Possessivpronomen",
+    "Reflexivpronomen",
+    "Relativpronomen"
+   ],
+   "answer": 0,
+   "explain": "„euch“ ist das Personalpronomen „ihr“ im Akkusativ."
+  },
+  {
+   "id": "deu-pronomen-17",
+   "topic": "pronomen",
+   "format": "tf",
+   "q": "„sich“ ist ein Reflexivpronomen.",
+   "answer": true,
+   "explain": "Richtig. Reflexivpronomen beziehen sich auf das Subjekt zurück: Er freut sich."
+  },
+  {
+   "id": "deu-pronomen-18",
+   "topic": "pronomen",
+   "format": "cloze",
+   "q": "Ergänze das Possessivpronomen: Wir besuchen ___ Großeltern. Habt ihr ___ Hausaufgaben gemacht?",
+   "gaps": [
+    [
+     "unsere"
+    ],
+    [
+     "eure"
+    ]
+   ],
+   "exact": true,
+   "explain": "„wir“ → unser (Mehrzahl: unsere Großeltern). „ihr“ → euer (Mehrzahl: eure Hausaufgaben, ohne e in der Mitte)."
+  },
+  {
+   "id": "deu-pronomen-19",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Welches Wort ist kein Pronomen?",
+   "options": [
+    "schnell",
+    "welcher",
+    "jeder",
+    "ihr"
+   ],
+   "answer": 0,
+   "explain": "„schnell“ ist ein Adjektiv. „welcher“, „jeder“ und „ihr“ sind Pronomen."
+  },
+  {
+   "id": "deu-pronomen-20",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Wofür verwendet man Pronomen in Texten besonders?",
+   "options": [
+    "um Wiederholungen von Nomen zu vermeiden",
+    "um Sätze länger zu machen",
+    "nur in Gedichten",
+    "um Verben zu ersetzen"
+   ],
+   "answer": 0,
+   "explain": "Pronomen stehen für Nomen. So musst du nicht ständig „Lisa“ schreiben, sondern kannst „sie“ sagen."
+  },
+  {
+   "id": "deu-pronomen-21",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Welches Relativpronomen passt? „Die Kinder, ___ Ball über den Zaun flog, klingelten beim Nachbarn.“",
+   "options": [
+    "deren",
+    "die",
+    "denen",
+    "dessen"
+   ],
+   "answer": 0,
+   "explain": "Besitz im Plural: deren. Die Kinder, deren Ball über den Zaun flog."
+  },
+  {
+   "id": "deu-pronomen-22",
+   "topic": "pronomen",
+   "format": "match",
+   "q": "Ordne jedes Pronomen seiner Art zu.",
+   "pairs": [
+    [
+     "wir",
+     "Personalpronomen"
+    ],
+    [
+     "euer",
+     "Possessivpronomen"
+    ],
+    [
+     "jener",
+     "Demonstrativpronomen"
+    ],
+    [
+     "wer",
+     "Interrogativpronomen"
+    ]
+   ],
+   "explain": "Personal-, Possessiv-, Demonstrativ- und Interrogativpronomen haben verschiedene Aufgaben."
+  },
+  {
+   "id": "deu-pronomen-23",
+   "topic": "pronomen",
+   "format": "mc",
+   "q": "Worauf bezieht sich „ihn“? „Tom hat einen neuen Rucksack. Er trägt ihn jeden Tag.“",
+   "options": [
+    "auf den Rucksack",
+    "auf Tom",
+    "auf den Tag",
+    "auf niemanden"
+   ],
+   "answer": 0,
+   "explain": "Tom (er) trägt etwas: den Rucksack (ihn). Pronomen musst du beim Lesen richtig zuordnen."
+  },
+  {
+   "id": "deu-pronomen-24",
+   "topic": "pronomen",
+   "format": "tf",
+   "q": "„man“ ist ein Indefinitpronomen.",
+   "answer": true,
+   "explain": "Richtig. „man“ steht für eine unbestimmte Person: Man sagt, es wird regnen."
+  },
+  {
+   "id": "deu-satzglieder-13",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Was ist das Subjekt in „Den Kuchen hat meine Oma gebacken.“?",
+   "options": [
+    "meine Oma",
+    "den Kuchen",
+    "hat gebacken",
+    "gebacken"
+   ],
+   "answer": 0,
+   "explain": "Frage: Wer hat den Kuchen gebacken? Meine Oma. Das Subjekt steht im Nominativ, nicht unbedingt am Anfang."
+  },
+  {
+   "id": "deu-satzglieder-14",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Welches Satzglied ist „im Garten“ in „Wir spielen im Garten.“?",
+   "options": [
+    "adverbiale Bestimmung des Ortes",
+    "Akkusativobjekt",
+    "Subjekt",
+    "Prädikat"
+   ],
+   "answer": 0,
+   "explain": "Frage: Wo spielen wir? Im Garten. Das ist eine Ortsangabe."
+  },
+  {
+   "id": "deu-satzglieder-15",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Welches Satzglied ist „seit drei Jahren“ in „Sie spielt seit drei Jahren Geige.“?",
+   "options": [
+    "adverbiale Bestimmung der Zeit",
+    "adverbiale Bestimmung des Ortes",
+    "Dativobjekt",
+    "Subjekt"
+   ],
+   "answer": 0,
+   "explain": "Frage: Seit wann? Das ist eine Zeitangabe."
+  },
+  {
+   "id": "deu-satzglieder-16",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Welches Satzglied ist „sehr vorsichtig“ in „Er fuhr sehr vorsichtig.“?",
+   "options": [
+    "adverbiale Bestimmung der Art und Weise",
+    "adverbiale Bestimmung des Grundes",
+    "Akkusativobjekt",
+    "Prädikat"
+   ],
+   "answer": 0,
+   "explain": "Frage: Wie fuhr er? Das ist die Art und Weise."
+  },
+  {
+   "id": "deu-satzglieder-17",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Welches Satzglied ist „auf den Bus“ in „Wir warten auf den Bus.“?",
+   "options": [
+    "Präpositionalobjekt",
+    "adverbiale Bestimmung des Ortes",
+    "Akkusativobjekt",
+    "Subjekt"
+   ],
+   "answer": 0,
+   "explain": "„warten auf“ gehört fest zusammen. Frage: Worauf warten wir? Das ist ein Präpositionalobjekt."
+  },
+  {
+   "id": "deu-satzglieder-18",
+   "topic": "satzglieder",
+   "format": "multi",
+   "q": "Welche Satzglieder hat „Lea schenkt ihrer Freundin ein Buch.“?",
+   "options": [
+    "Subjekt",
+    "Prädikat",
+    "Dativobjekt",
+    "Akkusativobjekt",
+    "Genitivobjekt"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Lea (Subjekt) schenkt (Prädikat) ihrer Freundin (Dativobjekt, wem?) ein Buch (Akkusativobjekt, was?)."
+  },
+  {
+   "id": "deu-satzglieder-19",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Wie viele Satzglieder hat „Morgen fahren wir mit dem Zug nach Erfurt.“?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "Morgen | fahren | wir | mit dem Zug | nach Erfurt. Die Umstellprobe zeigt: fünf Satzglieder."
+  },
+  {
+   "id": "deu-satzglieder-20",
+   "topic": "satzglieder",
+   "format": "tf",
+   "q": "Ein Prädikat kann aus mehreren Teilen bestehen, zum Beispiel „hat … gelesen“.",
+   "answer": true,
+   "explain": "Richtig. Bei zusammengesetzten Zeiten und trennbaren Verben ist das Prädikat zweiteilig: Sie hat das Buch gelesen."
+  },
+  {
+   "id": "deu-satzglieder-21",
+   "topic": "satzglieder",
+   "format": "match",
+   "q": "Ordne jeder Frage das Satzglied zu.",
+   "pairs": [
+    [
+     "Wer oder was?",
+     "Subjekt"
+    ],
+    [
+     "Wem?",
+     "Dativobjekt"
+    ],
+    [
+     "Wen oder was?",
+     "Akkusativobjekt"
+    ],
+    [
+     "Warum?",
+     "adverbiale Bestimmung des Grundes"
+    ]
+   ],
+   "explain": "Mit Fragen bestimmst du Satzglieder. Das Prädikat findest du mit „Was tut …?“."
+  },
+  {
+   "id": "deu-satzglieder-22",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Was ist das Prädikat in „Der Zug fährt pünktlich ab.“?",
+   "options": [
+    "fährt … ab",
+    "der Zug",
+    "pünktlich",
+    "fährt"
+   ],
+   "answer": 0,
+   "explain": "„abfahren“ ist ein trennbares Verb. Beide Teile gehören zum Prädikat: fährt … ab."
+  },
+  {
+   "id": "deu-satzglieder-23",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Mit welcher Probe prüfst du, ob ein Satzglied weggelassen werden kann?",
+   "options": [
+    "Weglassprobe",
+    "Umstellprobe",
+    "Ersatzprobe",
+    "Artikelprobe"
+   ],
+   "answer": 0,
+   "explain": "Mit der Weglassprobe findest du heraus, was für den Satz notwendig ist und was nur eine Zusatzinformation ist."
+  },
+  {
+   "id": "deu-satzglieder-24",
+   "topic": "satzglieder",
+   "format": "mc",
+   "q": "Welches Satzglied ist „des Diebstahls“ in „Man beschuldigte ihn des Diebstahls.“?",
+   "options": [
+    "Genitivobjekt",
+    "Dativobjekt",
+    "Attribut",
+    "adverbiale Bestimmung"
+   ],
+   "answer": 0,
+   "explain": "„beschuldigen“ verlangt ein Genitivobjekt: Wessen beschuldigte man ihn? Des Diebstahls. Genitivobjekte sind selten."
+  },
+  {
+   "id": "deu-attribute-13",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welche Art Attribut ist „rote“ in „die rote Jacke“?",
+   "options": [
+    "Adjektivattribut",
+    "Genitivattribut",
+    "Präpositionalattribut",
+    "Apposition"
+   ],
+   "answer": 0,
+   "explain": "Ein Adjektiv vor dem Nomen ist ein Adjektivattribut. Es wird mit dem Nomen gebeugt: die rote Jacke, der roten Jacke."
+  },
+  {
+   "id": "deu-attribute-14",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welche Art Attribut ist „auf dem Tisch“ in „Das Buch auf dem Tisch gehört mir.“?",
+   "options": [
+    "Präpositionalattribut",
+    "Adjektivattribut",
+    "adverbiale Bestimmung",
+    "Genitivattribut"
+   ],
+   "answer": 0,
+   "explain": "„auf dem Tisch“ beschreibt, welches Buch gemeint ist. Es gehört zum Nomen, deshalb ist es ein Attribut und kein eigenes Satzglied."
+  },
+  {
+   "id": "deu-attribute-15",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welcher Satz enthält ein Genitivattribut?",
+   "options": [
+    "Das Fahrrad meines Bruders ist rot.",
+    "Mein Bruder fährt Fahrrad.",
+    "Das rote Fahrrad steht dort.",
+    "Das Fahrrad im Keller ist alt."
+   ],
+   "answer": 0,
+   "explain": "„meines Bruders“: Wessen Fahrrad? Ein Genitivattribut steht meist hinter dem Nomen."
+  },
+  {
+   "id": "deu-attribute-16",
+   "topic": "attribute",
+   "format": "tf",
+   "q": "Eine Apposition steht im selben Fall wie das Nomen, auf das sie sich bezieht.",
+   "answer": true,
+   "explain": "Richtig: Ich treffe Herrn Meier, unseren Nachbarn (beides Akkusativ)."
+  },
+  {
+   "id": "deu-attribute-17",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Wir besuchten Erfurt, die Hauptstadt Thüringens.",
+    "Wir besuchten Erfurt die Hauptstadt Thüringens.",
+    "Wir besuchten, Erfurt die Hauptstadt Thüringens.",
+    "Wir besuchten Erfurt die, Hauptstadt Thüringens."
+   ],
+   "answer": 0,
+   "explain": "Die Apposition „die Hauptstadt Thüringens“ wird durch Komma abgetrennt."
+  },
+  {
+   "id": "deu-attribute-18",
+   "topic": "attribute",
+   "format": "multi",
+   "q": "Welche Attribute bestimmen „Hund“ näher? „Der große braune Hund mit dem roten Halsband schläft.“",
+   "options": [
+    "große",
+    "braune",
+    "mit dem roten Halsband",
+    "schläft"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Zwei Adjektivattribute und ein Präpositionalattribut. „schläft“ ist das Prädikat."
+  },
+  {
+   "id": "deu-attribute-19",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welcher Satz enthält einen Relativsatz als Attribut?",
+   "options": [
+    "Die Katze, die auf der Mauer sitzt, gehört Lea.",
+    "Die Katze sitzt auf der Mauer.",
+    "Weil die Katze müde war, schlief sie.",
+    "Die Katze schläft, und der Hund bellt."
+   ],
+   "answer": 0,
+   "explain": "Der Relativsatz beschreibt näher, welche Katze gemeint ist. Er ist ein Attributsatz."
+  },
+  {
+   "id": "deu-attribute-20",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welches Attribut ist in „das Haus dort“ enthalten?",
+   "options": [
+    "ein Adverb als Attribut",
+    "ein Genitivattribut",
+    "eine Apposition",
+    "ein Adjektivattribut"
+   ],
+   "answer": 0,
+   "explain": "Auch Adverbien können ein Nomen näher bestimmen: das Haus dort, der Tag gestern."
+  },
+  {
+   "id": "deu-attribute-21",
+   "topic": "attribute",
+   "format": "tf",
+   "q": "Attribute kann man allein an eine andere Stelle im Satz verschieben.",
+   "answer": false,
+   "explain": "Falsch. Attribute bleiben bei ihrem Nomen. Bei der Umstellprobe wandern sie mit dem Nomen."
+  },
+  {
+   "id": "deu-attribute-22",
+   "topic": "attribute",
+   "format": "mc",
+   "q": "Welcher Satz macht mit Attributen am deutlichsten, welches Kind gemeint ist?",
+   "options": [
+    "Das kleine Mädchen mit der gelben Mütze weint.",
+    "Das Mädchen weint.",
+    "Ein Kind weint.",
+    "Jemand weint."
+   ],
+   "answer": 0,
+   "explain": "Attribute machen Beschreibungen genauer. Das hilft zum Beispiel bei einer Personenbeschreibung."
+  },
+  {
+   "id": "deu-attribute-23",
+   "topic": "attribute",
+   "format": "cloze",
+   "q": "Setze das Genitivattribut ein: die Farbe ___ (das Auto), der Name ___ (die Lehrerin)",
+   "gaps": [
+    [
+     "des Autos"
+    ],
+    [
+     "der Lehrerin"
+    ]
+   ],
+   "exact": true,
+   "explain": "Genitiv: das Auto → des Autos, die Lehrerin → der Lehrerin."
+  },
+  {
+   "id": "deu-attribute-24",
+   "topic": "attribute",
+   "format": "match",
+   "q": "Ordne jedem Ausdruck seine Attributart zu.",
+   "pairs": [
+    [
+     "der Hut des Zauberers",
+     "Genitivattribut"
+    ],
+    [
+     "der spitze Hut",
+     "Adjektivattribut"
+    ],
+    [
+     "der Hut mit den Sternen",
+     "Präpositionalattribut"
+    ],
+    [
+     "Merlin, der Zauberer",
+     "Apposition"
+    ]
+   ],
+   "explain": "Genitiv, Adjektiv, Präposition und Apposition sind die wichtigsten Attributarten."
+  },
+  {
+   "id": "deu-saetze-13",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Welcher Satz ist eine Satzreihe?",
+   "options": [
+    "Es regnet, und wir bleiben drinnen.",
+    "Weil es regnet, bleiben wir drinnen.",
+    "Wir bleiben drinnen, wenn es regnet.",
+    "Es regnet, sodass wir drinnen bleiben."
+   ],
+   "answer": 0,
+   "explain": "Eine Satzreihe besteht aus zwei Hauptsätzen. „und“ verbindet zwei Hauptsätze."
+  },
+  {
+   "id": "deu-saetze-14",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Welche Art Nebensatz ist „…, weil er krank war“?",
+   "options": [
+    "Kausalsatz (Grund)",
+    "Temporalsatz (Zeit)",
+    "Konditionalsatz (Bedingung)",
+    "Konzessivsatz (Einräumung)"
+   ],
+   "answer": 0,
+   "explain": "„weil“ und „da“ leiten Kausalsätze ein. Sie nennen einen Grund."
+  },
+  {
+   "id": "deu-saetze-15",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Welche Art Nebensatz ist „Als ich nach Hause kam, …“?",
+   "options": [
+    "Temporalsatz (Zeit)",
+    "Kausalsatz (Grund)",
+    "Finalsatz (Zweck)",
+    "Relativsatz"
+   ],
+   "answer": 0,
+   "explain": "„als“, „nachdem“, „während“, „bevor“ leiten Temporalsätze ein."
+  },
+  {
+   "id": "deu-saetze-16",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Welche Art Nebensatz ist „…, sodass alle lachten“?",
+   "options": [
+    "Konsekutivsatz (Folge)",
+    "Finalsatz (Zweck)",
+    "Kausalsatz (Grund)",
+    "Konditionalsatz (Bedingung)"
+   ],
+   "answer": 0,
+   "explain": "„sodass“ und „so …, dass“ leiten einen Folgesatz ein."
+  },
+  {
+   "id": "deu-saetze-17",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Wo steht im Hauptsatz das gebeugte Verb?",
+   "options": [
+    "an zweiter Stelle",
+    "immer am Ende",
+    "immer am Anfang",
+    "an beliebiger Stelle"
+   ],
+   "answer": 0,
+   "explain": "Im Aussagesatz steht das finite Verb an zweiter Satzgliedstelle. Im Nebensatz steht es meist am Ende."
+  },
+  {
+   "id": "deu-saetze-18",
+   "topic": "saetze",
+   "format": "tf",
+   "q": "Ein Nebensatz kann allein stehen.",
+   "answer": false,
+   "explain": "Falsch. Ein Nebensatz ist von einem Hauptsatz abhängig. „Weil ich müde bin.“ allein ist kein vollständiger Satz."
+  },
+  {
+   "id": "deu-saetze-19",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Welcher Satz enthält einen Konzessivsatz?",
+   "options": [
+    "Obwohl er müde war, lernte er weiter.",
+    "Weil er müde war, ging er schlafen.",
+    "Wenn er müde ist, geht er schlafen.",
+    "Er war müde, also ging er schlafen."
+   ],
+   "answer": 0,
+   "explain": "„obwohl“ leitet einen Konzessivsatz ein: Etwas geschieht trotz eines Gegengrundes."
+  },
+  {
+   "id": "deu-saetze-20",
+   "topic": "saetze",
+   "format": "match",
+   "q": "Ordne jeder Konjunktion die passende Nebensatzart zu.",
+   "pairs": [
+    [
+     "damit",
+     "Finalsatz"
+    ],
+    [
+     "falls",
+     "Konditionalsatz"
+    ],
+    [
+     "nachdem",
+     "Temporalsatz"
+    ],
+    [
+     "da",
+     "Kausalsatz"
+    ]
+   ],
+   "explain": "Die Konjunktion verrät, welche Beziehung der Nebensatz ausdrückt."
+  },
+  {
+   "id": "deu-saetze-21",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Wie heißt der Satz „Ich weiß, dass du kommst.“, wenn man auf den Nebensatz schaut?",
+   "options": [
+    "Objektsatz",
+    "Subjektsatz",
+    "Relativsatz",
+    "Temporalsatz"
+   ],
+   "answer": 0,
+   "explain": "Der dass-Satz ersetzt ein Akkusativobjekt: Was weiß ich? Dass du kommst. Er ist ein Objektsatz."
+  },
+  {
+   "id": "deu-saetze-22",
+   "topic": "saetze",
+   "format": "mc",
+   "q": "Wie kannst du „Ich war krank. Ich konnte nicht kommen.“ als Satzgefüge verbinden?",
+   "options": [
+    "Weil ich krank war, konnte ich nicht kommen.",
+    "Ich war krank, ich konnte nicht kommen.",
+    "Ich war krank und konnte nicht kommen.",
+    "Ich war krank. Deshalb konnte ich nicht kommen."
+   ],
+   "answer": 0,
+   "explain": "Ein Satzgefüge braucht einen Nebensatz. „Weil ich krank war“ ist ein Nebensatz mit dem Verb am Ende."
+  },
+  {
+   "id": "deu-saetze-23",
+   "topic": "saetze",
+   "format": "tf",
+   "q": "„denn“ leitet einen Nebensatz ein.",
+   "answer": false,
+   "explain": "Falsch. Nach „denn“ steht ein Hauptsatz: Ich bleibe zu Hause, denn ich bin krank. Nach „weil“ folgt ein Nebensatz."
+  },
+  {
+   "id": "deu-saetze-24",
+   "topic": "saetze",
+   "format": "order",
+   "q": "Bringe die Wörter in die Reihenfolge eines Nebensatzes: (dass) (er) (morgen) (kommt)",
+   "items": [
+    "dass",
+    "er",
+    "morgen",
+    "kommt"
+   ],
+   "explain": "Im Nebensatz steht das gebeugte Verb am Ende: …, dass er morgen kommt."
+  },
+  {
+   "id": "deu-komma-14",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Ich gehe ins Bett, weil ich müde bin.",
+    "Ich gehe ins Bett weil, ich müde bin.",
+    "Ich gehe, ins Bett weil ich müde bin.",
+    "Ich gehe ins Bett weil ich müde bin."
+   ],
+   "answer": 0,
+   "explain": "Vor der Konjunktion „weil“ beginnt ein Nebensatz, deshalb steht davor ein Komma."
+  },
+  {
+   "id": "deu-komma-15",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Das Wetter war schlecht, trotzdem gingen wir los.",
+    "Das Wetter war schlecht trotzdem, gingen wir los.",
+    "Das Wetter, war schlecht trotzdem gingen wir los.",
+    "Das Wetter war schlecht trotzdem gingen wir los."
+   ],
+   "answer": 0,
+   "explain": "Zwei Hauptsätze ohne „und“ oder „oder“ werden durch Komma getrennt."
+  },
+  {
+   "id": "deu-komma-16",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Er kam nach Hause, setzte sich und schlief ein.",
+    "Er kam, nach Hause setzte sich und schlief ein.",
+    "Er kam nach Hause setzte sich, und schlief ein.",
+    "Er kam nach Hause, setzte sich, und schlief ein."
+   ],
+   "answer": 0,
+   "explain": "Aufgezählte Satzteile werden durch Komma getrennt, vor „und“ steht kein Komma."
+  },
+  {
+   "id": "deu-komma-17",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Statt zu lernen, spielte er.",
+    "Statt, zu lernen spielte er.",
+    "Statt zu lernen spielte, er.",
+    "Statt zu, lernen spielte er."
+   ],
+   "answer": 0,
+   "explain": "Infinitivgruppen mit „statt … zu“ werden immer durch Komma abgetrennt."
+  },
+  {
+   "id": "deu-komma-18",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welche Zeichensetzung ist richtig?",
+   "options": [
+    "„Hast du Hunger?“, fragte Mama.",
+    "„Hast du Hunger“, fragte Mama.",
+    "„Hast du Hunger?“ fragte Mama.",
+    "„Hast du Hunger?,“ fragte Mama."
+   ],
+   "answer": 0,
+   "explain": "Frage- und Ausrufezeichen der wörtlichen Rede bleiben stehen. Nach dem schließenden Anführungszeichen kommt das Komma."
+  },
+  {
+   "id": "deu-komma-19",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welche Zeichensetzung ist richtig?",
+   "options": [
+    "„Morgen“, sagte Ben, „gehen wir schwimmen.“",
+    "„Morgen, sagte Ben, gehen wir schwimmen.“",
+    "„Morgen“ sagte Ben „gehen wir schwimmen.“",
+    "„Morgen“, sagte Ben „gehen wir schwimmen“."
+   ],
+   "answer": 0,
+   "explain": "Ist der Begleitsatz eingeschoben, steht vor und nach ihm ein Komma. Die wörtliche Rede wird zweimal unterbrochen."
+  },
+  {
+   "id": "deu-komma-20",
+   "topic": "komma",
+   "format": "tf",
+   "q": "Vor „und“ steht bei einer einfachen Aufzählung ein Komma.",
+   "answer": false,
+   "explain": "Falsch. In der Aufzählung ersetzt „und“ das Komma: Äpfel, Birnen und Kirschen."
+  },
+  {
+   "id": "deu-komma-21",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Nein, das stimmt nicht.",
+    "Nein das, stimmt nicht.",
+    "Nein das stimmt, nicht.",
+    "Nein das stimmt nicht,."
+   ],
+   "answer": 0,
+   "explain": "„Nein“ als Antwort wird durch ein Komma abgetrennt."
+  },
+  {
+   "id": "deu-komma-22",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Am Montag, dem 3. März, beginnt der Kurs.",
+    "Am Montag dem 3. März beginnt, der Kurs.",
+    "Am Montag dem 3. März, beginnt der Kurs.",
+    "Am, Montag dem 3. März beginnt der Kurs."
+   ],
+   "answer": 0,
+   "explain": "Eine nachgestellte Datumsangabe wird wie eine Apposition durch Komma abgetrennt. Das zweite Komma darf man auch weglassen, das erste nicht."
+  },
+  {
+   "id": "deu-komma-23",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Ohne sich zu verabschieden, ging er.",
+    "Ohne sich, zu verabschieden ging er.",
+    "Ohne, sich zu verabschieden ging er.",
+    "Ohne sich zu verabschieden ging, er."
+   ],
+   "answer": 0,
+   "explain": "Infinitivgruppen mit „ohne … zu“ werden immer durch Komma abgetrennt."
+  },
+  {
+   "id": "deu-komma-24",
+   "topic": "komma",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Der Film, den wir gestern sahen, war lustig.",
+    "Der Film den wir gestern sahen, war lustig.",
+    "Der Film, den wir gestern sahen war lustig.",
+    "Der Film den wir, gestern sahen war lustig."
+   ],
+   "answer": 0,
+   "explain": "Der eingeschobene Relativsatz wird vorn und hinten durch Komma abgetrennt."
+  },
+  {
+   "id": "deu-rechtschreibung-15",
+   "topic": "rechtschreibung",
+   "format": "cloze",
+   "q": "Setze „das“ oder „dass“ ein: Weißt du, ___ ich ___ Buch schon gelesen habe?",
+   "gaps": [
+    [
+     "dass"
+    ],
+    [
+     "das"
+    ]
+   ],
+   "exact": true,
+   "hint": "Lässt sich „dieses“ oder „welches“ einsetzen?",
+   "explain": "Konjunktion „dass“ leitet den Nebensatz ein. „das Buch“: Artikel."
+  },
+  {
+   "id": "deu-rechtschreibung-16",
+   "topic": "rechtschreibung",
+   "format": "cloze",
+   "q": "Ergänze s, ss oder ß: der Fu___, der Flu___, das Glä___chen",
+   "gaps": [
+    [
+     "ß"
+    ],
+    [
+     "ss"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "exact": true,
+   "explain": "Fuß: langes u → ß. Fluss: kurzes u → ss. Gläschen kommt von Glas, das schreibt man mit s."
+  },
+  {
+   "id": "deu-rechtschreibung-17",
+   "topic": "rechtschreibung",
+   "format": "cloze",
+   "q": "Ergänze s, ss oder ß: drau___en, die Ta___e, der Prei___",
+   "gaps": [
+    [
+     "ß"
+    ],
+    [
+     "ss"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "exact": true,
+   "explain": "draußen: Doppellaut au → ß. Tasse: kurzes a → ss. Preis: in „die Preise“ hört man ein weiches s."
+  },
+  {
+   "id": "deu-rechtschreibung-18",
+   "topic": "rechtschreibung",
+   "format": "cloze",
+   "q": "Schreibe richtig groß oder klein: Das ___ (SCHWIMMEN) macht Spaß. Wir wollen ___ (SCHWIMMEN).",
+   "gaps": [
+    [
+     "Schwimmen"
+    ],
+    [
+     "schwimmen"
+    ]
+   ],
+   "exact": true,
+   "explain": "Mit Artikel ist das Verb nominalisiert und wird großgeschrieben. Ohne Begleiter bleibt es ein Verb."
+  },
+  {
+   "id": "deu-rechtschreibung-19",
+   "topic": "rechtschreibung",
+   "format": "cloze",
+   "q": "Schreibe richtig groß oder klein: Ich habe etwas ___ (SCHÖNES) gesehen. Das Bild ist ___ (SCHÖN).",
+   "gaps": [
+    [
+     "Schönes"
+    ],
+    [
+     "schön"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach „etwas“, „nichts“, „viel“, „alles“ wird das Adjektiv zum Nomen und großgeschrieben."
+  },
+  {
+   "id": "deu-rechtschreibung-20",
+   "topic": "rechtschreibung",
+   "format": "short",
+   "q": "Schreibe richtig: Wir haben das Spiel [GEWONEN/GEWONNEN].",
+   "answers": [
+    "gewonnen"
+   ],
+   "exact": true,
+   "explain": "gewinnen – gewann – gewonnen. Nach kurzem o steht ein doppeltes n."
+  },
+  {
+   "id": "deu-rechtschreibung-21",
+   "topic": "rechtschreibung",
+   "format": "short",
+   "q": "Schreibe richtig: die [MASCHIENE/MASCHINE]",
+   "answers": [
+    "Maschine"
+   ],
+   "exact": true,
+   "explain": "Maschine schreibt man mit einfachem i, obwohl es lang gesprochen wird. Es ist ein Fremdwort aus dem Französischen."
+  },
+  {
+   "id": "deu-rechtschreibung-22",
+   "topic": "rechtschreibung",
+   "format": "mc",
+   "q": "Welches Wort ist richtig geschrieben?",
+   "options": [
+    "vielleicht",
+    "vieleicht",
+    "fielleicht",
+    "vielleich"
+   ],
+   "answer": 0,
+   "explain": "„vielleicht“ mit zwei l: viel + leicht."
+  },
+  {
+   "id": "deu-rechtschreibung-23",
+   "topic": "rechtschreibung",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig geschrieben?",
+   "options": [
+    "Sie hat recht.",
+    "Sie hat Recht und recht.",
+    "Sie hat rächt.",
+    "Sie hatt recht."
+   ],
+   "answer": 0,
+   "explain": "„recht haben“ darf man klein- oder großschreiben, beides ist erlaubt. Falsch sind „rächt“ und „hatt“."
+  },
+  {
+   "id": "deu-rechtschreibung-24",
+   "topic": "rechtschreibung",
+   "format": "cloze",
+   "q": "Schreibe richtig: Ich komme ___ (HEUTE ABEND). Wir treffen uns am ___ (ABEND).",
+   "gaps": [
+    [
+     "heute Abend"
+    ],
+    [
+     "Abend"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach „heute“, „morgen“, „gestern“ schreibt man die Tageszeit groß: heute Abend. Mit Artikel ist „Abend“ ein Nomen."
+  },
+  {
+   "id": "deu-wortbedeutung-13",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Was ist ein Synonym für „schnell“?",
+   "options": [
+    "rasch",
+    "langsam",
+    "laut",
+    "schwer"
+   ],
+   "answer": 0,
+   "explain": "Synonyme haben (fast) dieselbe Bedeutung: schnell, rasch, flink, zügig."
+  },
+  {
+   "id": "deu-wortbedeutung-14",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Was ist ein Antonym zu „hell“?",
+   "options": [
+    "dunkel",
+    "leuchtend",
+    "klar",
+    "sonnig"
+   ],
+   "answer": 0,
+   "explain": "Antonyme sind Gegenwörter: hell – dunkel."
+  },
+  {
+   "id": "deu-wortbedeutung-15",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Welches Wort ist ein Homonym (gleich geschrieben, verschiedene Bedeutungen)?",
+   "options": [
+    "Bank",
+    "Tisch",
+    "Sonne",
+    "Regen"
+   ],
+   "answer": 0,
+   "explain": "Bank kann eine Sitzbank oder ein Geldinstitut sein."
+  },
+  {
+   "id": "deu-wortbedeutung-16",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Wie ist das Wort „unglücklich“ gebildet?",
+   "options": [
+    "Präfix un- + Glück + Suffix -lich",
+    "zwei Nomen zusammengesetzt",
+    "nur aus einem Verb",
+    "aus zwei Adjektiven"
+   ],
+   "answer": 0,
+   "explain": "Mit dem Präfix „un-“ und dem Suffix „-lich“ wird aus dem Nomen „Glück“ das Adjektiv „unglücklich“."
+  },
+  {
+   "id": "deu-wortbedeutung-17",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Was ist das Bestimmungswort in „Fußball“?",
+   "options": [
+    "Fuß",
+    "Ball",
+    "Fußball",
+    "es gibt keins"
+   ],
+   "answer": 0,
+   "explain": "Bei Zusammensetzungen steht das Bestimmungswort vorn. Es bestimmt das Grundwort „Ball“ näher. Das Grundwort bestimmt die Wortart und den Artikel."
+  },
+  {
+   "id": "deu-wortbedeutung-18",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Welcher Artikel passt zu „Hausschuh“?",
+   "options": [
+    "der",
+    "das",
+    "die",
+    "den"
+   ],
+   "answer": 0,
+   "explain": "Das Grundwort entscheidet: der Schuh → der Hausschuh, nicht das Haus."
+  },
+  {
+   "id": "deu-wortbedeutung-19",
+   "topic": "wortbedeutung",
+   "format": "match",
+   "q": "Ordne jedes Suffix der Wortart zu, die es bildet.",
+   "pairs": [
+    [
+     "-ung",
+     "Nomen"
+    ],
+    [
+     "-lich",
+     "Adjektiv"
+    ],
+    [
+     "-ieren",
+     "Verb"
+    ]
+   ],
+   "explain": "Endungen verraten oft die Wortart: Zeitung, freundlich, telefonieren."
+  },
+  {
+   "id": "deu-wortbedeutung-20",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Welche Wörter gehören zum Wortfeld „sprechen“?",
+   "options": [
+    "flüstern, rufen, erzählen",
+    "gehen, laufen, rennen",
+    "Sprache, Sprecher, Spruch",
+    "lesen, schreiben, rechnen"
+   ],
+   "answer": 0,
+   "explain": "Ein Wortfeld sind Wörter mit ähnlicher Bedeutung. „Sprache, Sprecher, Spruch“ ist eine Wortfamilie."
+  },
+  {
+   "id": "deu-wortbedeutung-21",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Was bedeutet „etwas auf die lange Bank schieben“?",
+   "options": [
+    "etwas aufschieben",
+    "etwas reparieren",
+    "sich ausruhen",
+    "umziehen"
+   ],
+   "answer": 0,
+   "explain": "Wer etwas auf die lange Bank schiebt, erledigt es nicht gleich, sondern später."
+  },
+  {
+   "id": "deu-wortbedeutung-22",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Was bedeutet „ins Fettnäpfchen treten“?",
+   "options": [
+    "etwas Unpassendes sagen oder tun",
+    "kochen",
+    "ausrutschen",
+    "jemandem helfen"
+   ],
+   "answer": 0,
+   "explain": "Man sagt oder tut etwas, das peinlich oder unangenehm für andere ist."
+  },
+  {
+   "id": "deu-wortbedeutung-23",
+   "topic": "wortbedeutung",
+   "format": "mc",
+   "q": "Was bedeutet das Fremdwort „Information“?",
+   "options": [
+    "Auskunft, Nachricht",
+    "Wettbewerb",
+    "Erfindung",
+    "Gefühl"
+   ],
+   "answer": 0,
+   "explain": "Eine Information ist eine Auskunft oder Nachricht über etwas."
+  },
+  {
+   "id": "deu-wortbedeutung-24",
+   "topic": "wortbedeutung",
+   "format": "tf",
+   "q": "Wörter einer Wortfamilie haben denselben Wortstamm.",
+   "answer": true,
+   "explain": "Richtig: fahren, Fahrer, Fahrt, Gefährt, abfahren."
+  },
+  {
+   "id": "deu-sprachwandel-13",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Welcher Satz ist Standardsprache?",
+   "options": [
+    "Ich habe heute keine Zeit.",
+    "Hab heut kein Bock.",
+    "Keine Zeit, digga.",
+    "Ich hab heut nich."
+   ],
+   "answer": 0,
+   "explain": "Die Standardsprache (Hochdeutsch) gilt überall und ist richtig für Schule, Briefe und Ämter."
+  },
+  {
+   "id": "deu-sprachwandel-14",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Was ist Jugendsprache?",
+   "options": [
+    "besondere Wörter und Ausdrücke, die Jugendliche untereinander verwenden",
+    "die Sprache in Schulbüchern",
+    "eine alte Form des Deutschen",
+    "ein Dialekt aus Bayern"
+   ],
+   "answer": 0,
+   "explain": "Jugendsprache zeigt Zugehörigkeit zu einer Gruppe und verändert sich schnell."
+  },
+  {
+   "id": "deu-sprachwandel-15",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Welches Wort ist ein Anglizismus?",
+   "options": [
+    "Download",
+    "Herunterladen",
+    "Kühlschrank",
+    "Fenster"
+   ],
+   "answer": 0,
+   "explain": "„Download“ stammt aus dem Englischen. Das deutsche Wort dafür ist „Herunterladen“."
+  },
+  {
+   "id": "deu-sprachwandel-16",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Woher stammt das Wort „Fenster“ ursprünglich?",
+   "options": [
+    "aus dem Lateinischen (fenestra)",
+    "aus dem Englischen",
+    "aus dem Japanischen",
+    "aus dem Französischen der Neuzeit"
+   ],
+   "answer": 0,
+   "explain": "„Fenster“ ist ein Lehnwort aus dem Lateinischen. Man merkt es heute nicht mehr, so gut ist es angepasst."
+  },
+  {
+   "id": "deu-sprachwandel-17",
+   "topic": "sprachwandel",
+   "format": "tf",
+   "q": "Ein Dialekt ist falsches Deutsch.",
+   "answer": false,
+   "explain": "Falsch. Dialekte (Mundarten) sind regionale Sprachformen mit eigenen Regeln, zum Beispiel Thüringisch oder Sächsisch."
+  },
+  {
+   "id": "deu-sprachwandel-18",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Welche Sprachebene passt in einen Chat mit der besten Freundin?",
+   "options": [
+    "Umgangssprache",
+    "Amtssprache",
+    "Fachsprache der Medizin",
+    "gehobene Sprache wie in einer Rede"
+   ],
+   "answer": 0,
+   "explain": "Unter Freunden ist Umgangssprache normal. Die Sprachebene richtet sich nach der Situation."
+  },
+  {
+   "id": "deu-sprachwandel-19",
+   "topic": "sprachwandel",
+   "format": "match",
+   "q": "Ordne jedes Wort seiner Sprachebene zu.",
+   "pairs": [
+    [
+     "Kopf",
+     "Standardsprache"
+    ],
+    [
+     "Birne (für Kopf)",
+     "Umgangssprache"
+    ],
+    [
+     "Haupt",
+     "gehobene Sprache"
+    ]
+   ],
+   "explain": "Dasselbe kann auf verschiedenen Sprachebenen ausgedrückt werden."
+  },
+  {
+   "id": "deu-sprachwandel-20",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Was ist ein Neologismus?",
+   "options": [
+    "ein neu gebildetes Wort",
+    "ein ausgestorbenes Wort",
+    "ein Wort aus dem Dialekt",
+    "ein Fachbegriff aus der Chemie"
+   ],
+   "answer": 0,
+   "explain": "Neologismen sind neue Wörter wie „googeln“ oder „Selfie“."
+  },
+  {
+   "id": "deu-sprachwandel-21",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Was bedeutete „Hochzeit“ im Mittelalter?",
+   "options": [
+    "ein hohes Fest allgemein",
+    "nur die Ehe",
+    "ein Berggipfel",
+    "eine Mahlzeit"
+   ],
+   "answer": 0,
+   "explain": "„hôchgezît“ war jedes hohe Fest. Heute bedeutet das Wort nur noch die Feier der Eheschließung (Bedeutungsverengung)."
+  },
+  {
+   "id": "deu-sprachwandel-22",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Was ist Fachsprache?",
+   "options": [
+    "Sprache mit Fachbegriffen eines bestimmten Gebiets",
+    "Sprache nur für Erwachsene",
+    "eine besonders höfliche Sprache",
+    "die Sprache in Märchen"
+   ],
+   "answer": 0,
+   "explain": "Ärzte, Mechaniker oder Biologen nutzen Fachbegriffe wie „Diagnose“ oder „Mitochondrium“."
+  },
+  {
+   "id": "deu-sprachwandel-23",
+   "topic": "sprachwandel",
+   "format": "tf",
+   "q": "Die deutsche Sprache hat viele Wörter aus anderen Sprachen übernommen.",
+   "answer": true,
+   "explain": "Richtig, zum Beispiel aus dem Lateinischen (Schule), Französischen (Portemonnaie) und Englischen (Computer)."
+  },
+  {
+   "id": "deu-sprachwandel-24",
+   "topic": "sprachwandel",
+   "format": "mc",
+   "q": "Warum ändern sich Sprachen?",
+   "options": [
+    "Weil es neue Dinge gibt und Menschen sich beeinflussen.",
+    "Weil Wörterbücher es so wollen.",
+    "Weil Lehrer die Regeln jedes Jahr ändern.",
+    "Sprachen ändern sich nie."
+   ],
+   "answer": 0,
+   "explain": "Neue Erfindungen, Kontakt mit anderen Sprachen und neue Lebensweisen verändern den Wortschatz."
+  },
+  {
+   "id": "deu-stilmittel-13",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „Der Wind flüstert in den Bäumen.“?",
+   "options": [
+    "Personifikation",
+    "Vergleich",
+    "Alliteration",
+    "Anapher"
+   ],
+   "answer": 0,
+   "explain": "Der Wind kann eigentlich nicht flüstern. Wenn Dinge menschliche Eigenschaften bekommen, heißt das Personifikation."
+  },
+  {
+   "id": "deu-stilmittel-14",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „stark wie ein Bär“?",
+   "options": [
+    "Vergleich",
+    "Metapher",
+    "Ironie",
+    "Hyperbel"
+   ],
+   "answer": 0,
+   "explain": "Mit „wie“ wird verglichen. Ohne „wie“ wäre es eine Metapher: „Er ist ein Bär.“"
+  },
+  {
+   "id": "deu-stilmittel-15",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „Ich habe dir das schon tausendmal gesagt!“?",
+   "options": [
+    "Hyperbel (Übertreibung)",
+    "Euphemismus",
+    "Personifikation",
+    "Alliteration"
+   ],
+   "answer": 0,
+   "explain": "„tausendmal“ ist eine Übertreibung, um Ärger auszudrücken."
+  },
+  {
+   "id": "deu-stilmittel-16",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „Milch macht müde Männer munter“?",
+   "options": [
+    "Alliteration",
+    "Anapher",
+    "Metapher",
+    "Vergleich"
+   ],
+   "answer": 0,
+   "explain": "Mehrere Wörter beginnen mit demselben Laut (m). Das ist eine Alliteration."
+  },
+  {
+   "id": "deu-stilmittel-17",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „Ich will lachen. Ich will tanzen. Ich will leben.“?",
+   "options": [
+    "Anapher",
+    "Alliteration",
+    "Ironie",
+    "Personifikation"
+   ],
+   "answer": 0,
+   "explain": "Mehrere Sätze beginnen mit denselben Wörtern. Das ist eine Anapher. Sie verstärkt die Aussage."
+  },
+  {
+   "id": "deu-stilmittel-18",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Was ist eine Hyperbel?",
+   "options": [
+    "eine starke Übertreibung",
+    "eine Abschwächung",
+    "ein Vergleich mit wie",
+    "eine Frage ohne Antwort"
+   ],
+   "answer": 0,
+   "explain": "Beispiele: „Ich sterbe vor Hunger.“ „Es dauert eine Ewigkeit.“"
+  },
+  {
+   "id": "deu-stilmittel-19",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „Er ist von uns gegangen“ statt „Er ist gestorben“?",
+   "options": [
+    "Euphemismus",
+    "Hyperbel",
+    "Anapher",
+    "Alliteration"
+   ],
+   "answer": 0,
+   "explain": "Ein Euphemismus beschönigt etwas Unangenehmes."
+  },
+  {
+   "id": "deu-stilmittel-20",
+   "topic": "stilmittel",
+   "format": "match",
+   "q": "Ordne jedem Beispiel sein Stilmittel zu.",
+   "pairs": [
+    [
+     "die Sonne lacht",
+     "Personifikation"
+    ],
+    [
+     "schlau wie ein Fuchs",
+     "Vergleich"
+    ],
+    [
+     "ein Herz aus Stein",
+     "Metapher"
+    ],
+    [
+     "Wind und Wetter",
+     "Alliteration"
+    ]
+   ],
+   "explain": "Personifikation: Dinge handeln wie Menschen. Vergleich: mit wie. Metapher: bildlicher Ausdruck ohne wie."
+  },
+  {
+   "id": "deu-stilmittel-21",
+   "topic": "stilmittel",
+   "format": "tf",
+   "q": "Eine Metapher ist ein Vergleich ohne „wie“.",
+   "answer": true,
+   "explain": "Richtig. „Sie ist ein Sonnenschein“ ist eine Metapher. „Sie ist wie ein Sonnenschein“ ist ein Vergleich."
+  },
+  {
+   "id": "deu-stilmittel-22",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welche Wirkung hat eine Wiederholung am Versanfang (Anapher) meistens?",
+   "options": [
+    "Sie betont und verstärkt die Aussage.",
+    "Sie macht den Text langweilig und sinnlos.",
+    "Sie zeigt, dass der Autor sich vertippt hat.",
+    "Sie verwirrt absichtlich."
+   ],
+   "answer": 0,
+   "explain": "Durch die Wiederholung bleibt die Aussage im Gedächtnis und wirkt eindringlich."
+  },
+  {
+   "id": "deu-stilmittel-23",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „Was soll ich nur tun?“, wenn der Sprecher keine Antwort erwartet, sondern verzweifelt ist?",
+   "options": [
+    "rhetorische Frage",
+    "Anapher",
+    "Hyperbel",
+    "Personifikation"
+   ],
+   "answer": 0,
+   "explain": "Eine rhetorische Frage erwartet keine Antwort. Sie drückt hier Ratlosigkeit aus."
+  },
+  {
+   "id": "deu-stilmittel-24",
+   "topic": "stilmittel",
+   "format": "mc",
+   "q": "Welches Stilmittel ist „Löwenmut“?",
+   "options": [
+    "Metapher",
+    "Vergleich",
+    "Ironie",
+    "Anapher"
+   ],
+   "answer": 0,
+   "explain": "„Löwenmut“ überträgt den Mut eines Löwen bildlich auf einen Menschen, ohne „wie“. Das ist eine Metapher."
+  },
+  {
+   "id": "deu-epik-13",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Wer erzählt die Geschichte „Der Schlüssel“?",
+   "options": [
+    "eine Ich-Erzählerin oder ein Ich-Erzähler",
+    "Frau Kowalski",
+    "ein allwissender Er-Erzähler",
+    "die Mutter"
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Die Geschichte steht in der Ich-Form: „Ich drehte den Schlüssel …“. Wir erleben alles aus der Sicht des Kindes."
+  },
+  {
+   "id": "deu-epik-14",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Welches Problem steht am Anfang?",
+   "options": [
+    "Das Kind kommt nicht in die Wohnung.",
+    "Das Kind hat Hunger.",
+    "Frau Kowalski ist krank.",
+    "Die Mutter hat sich verlaufen."
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Der Schlüssel klemmt, niemand ist zu Hause und das Handy ist fast leer."
+  },
+  {
+   "id": "deu-epik-15",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Warum ist es wichtig, dass das Handy ausgeht?",
+   "options": [
+    "Das Kind kann niemanden mehr erreichen und ist auf Hilfe angewiesen.",
+    "Damit es Strom spart.",
+    "Weil die Mutter anruft.",
+    "Es ist unwichtig."
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Der leere Akku verschärft die Lage. Jetzt braucht das Kind Hilfe vor Ort, und Frau Kowalski kommt ins Spiel."
+  },
+  {
+   "id": "deu-epik-16",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Was zeigt der Satz „Ich wollte nein sagen. Ich sagte danke.“?",
+   "options": [
+    "Das Kind überwindet seine Scheu und nimmt die Hilfe an.",
+    "Das Kind ist unhöflich.",
+    "Das Kind mag keine Suppe.",
+    "Das Kind will nach Hause."
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Die zwei kurzen Sätze zeigen den Wechsel von Zurückhaltung zu Vertrauen."
+  },
+  {
+   "id": "deu-epik-17",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Wie verändert sich die Beziehung zwischen dem Kind und Frau Kowalski?",
+   "options": [
+    "Aus fremden Nachbarn werden Bekannte, die sich wiedersehen wollen.",
+    "Sie streiten sich.",
+    "Sie bleibt genauso fremd.",
+    "Frau Kowalski zieht weg."
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Am Anfang kennt das Kind sie nur vom Grüßen, am Ende verabreden sie sich für morgen."
+  },
+  {
+   "id": "deu-epik-18",
+   "topic": "epik",
+   "format": "tf",
+   "q": "Die Geschichte hat Merkmale einer Kurzgeschichte.",
+   "answer": true,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Richtig: unvermittelter Anfang, Alltagssituation, wenige Figuren, eine Wendung und ein offener Schluss."
+  },
+  {
+   "id": "deu-epik-19",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Was bedeutet der letzte Satz „Ich nickte, bevor ich wusste, warum.“?",
+   "options": [
+    "Das Kind spürt, dass es gern wiederkommt, ohne es erklären zu können.",
+    "Das Kind ist müde.",
+    "Das Kind versteht die Frage nicht.",
+    "Das Kind will nicht wiederkommen."
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Das Gefühl ist schneller als das Nachdenken. Der Schluss bleibt offen und deutet eine neue Freundschaft an."
+  },
+  {
+   "id": "deu-epik-20",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Welche Aufgabe haben Details wie „Hausschuhe mit Bommeln“?",
+   "options": [
+    "Sie machen die Figur anschaulich und sympathisch.",
+    "Sie sind überflüssig.",
+    "Sie zeigen, dass es Winter ist.",
+    "Sie verraten das Ende."
+   ],
+   "answer": 0,
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.",
+   "explain": "Kleine Details lassen Figuren lebendig wirken. Frau Kowalski wirkt gemütlich und freundlich."
+  },
+  {
+   "id": "deu-epik-21",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Was ist ein Wendepunkt in einer Erzählung?",
+   "options": [
+    "eine Stelle, an der sich die Handlung entscheidend ändert",
+    "das letzte Wort",
+    "die Überschrift",
+    "die Beschreibung des Ortes"
+   ],
+   "answer": 0,
+   "explain": "In „Der Schlüssel“ ist der Wendepunkt, als Frau Kowalski die Tür öffnet."
+  },
+  {
+   "id": "deu-epik-22",
+   "topic": "epik",
+   "format": "match",
+   "q": "Ordne jeder Erzählperspektive ihr Merkmal zu.",
+   "pairs": [
+    [
+     "Ich-Erzähler",
+     "erzählt aus eigener Sicht"
+    ],
+    [
+     "personaler Erzähler",
+     "erzählt in der Er-Form nah bei einer Figur"
+    ],
+    [
+     "auktorialer Erzähler",
+     "weiß alles und kommentiert"
+    ]
+   ],
+   "explain": "Die Erzählperspektive bestimmt, was der Leser erfährt."
+  },
+  {
+   "id": "deu-epik-23",
+   "topic": "epik",
+   "format": "tf",
+   "q": "In einer Anekdote wird eine kurze, oft witzige Begebenheit aus dem Leben einer bekannten Person erzählt.",
+   "answer": true,
+   "explain": "Richtig. Anekdoten enden meist mit einer Pointe und zeigen eine typische Eigenschaft der Person."
+  },
+  {
+   "id": "deu-epik-24",
+   "topic": "epik",
+   "format": "mc",
+   "q": "Was ist ein innerer Monolog?",
+   "options": [
+    "die Gedanken einer Figur in der Ich-Form und im Präsens, ohne Anführungszeichen",
+    "ein Gespräch zwischen zwei Figuren",
+    "die Beschreibung der Landschaft",
+    "eine Zusammenfassung am Ende"
+   ],
+   "answer": 0,
+   "explain": "Beim inneren Monolog hört der Leser die Gedanken direkt: Warum geht der Schlüssel nicht? Was mache ich jetzt?"
+  },
+  {
+   "id": "deu-lyrik-13",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Welches Reimschema hat die erste Strophe?",
+   "options": [
+    "Kreuzreim (abab)",
+    "Paarreim (aabb)",
+    "umarmender Reim (abba)",
+    "kein Reim"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Feld – Welt (a), Licht – nicht (b). Die Reime wechseln sich ab: abab."
+  },
+  {
+   "id": "deu-lyrik-14",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Welches Stilmittel steht in „die Straße schläft im Licht“?",
+   "options": [
+    "Personifikation",
+    "Vergleich",
+    "Alliteration",
+    "Anapher"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Eine Straße kann nicht schlafen. Sie bekommt eine menschliche Eigenschaft."
+  },
+  {
+   "id": "deu-lyrik-15",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Welches Stilmittel leitet „als hätte“ in der zweiten Strophe ein?",
+   "options": [
+    "einen Vergleich",
+    "eine Anapher",
+    "eine rhetorische Frage",
+    "eine Hyperbel"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "„als hätte“ leitet wie „wie“ einen Vergleich ein: Die Stadt wirkt, als ruhe sie im Winterschlaf."
+  },
+  {
+   "id": "deu-lyrik-16",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Welche Stimmung hat das Gedicht?",
+   "options": [
+    "still, ruhig und geborgen",
+    "laut und fröhlich",
+    "wütend",
+    "ängstlich und bedrohlich"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Stille, Schnee, Wärme am Fenster: Das Gedicht wirkt ruhig. Der rufende Rabe bringt etwas Einsamkeit hinein."
+  },
+  {
+   "id": "deu-lyrik-17",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Wie viele Verse hat jede Strophe?",
+   "options": [
+    "4",
+    "2",
+    "6",
+    "8"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Jede Strophe hat vier Verse (Zeilen)."
+  },
+  {
+   "id": "deu-lyrik-18",
+   "topic": "lyrik",
+   "format": "tf",
+   "q": "Im Gedicht gibt es ein lyrisches Ich.",
+   "answer": true,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Richtig: „Ich steh am Fenster“. Das lyrische Ich ist die Stimme, die im Gedicht spricht."
+  },
+  {
+   "id": "deu-lyrik-19",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Welcher Gegensatz prägt das Gedicht?",
+   "options": [
+    "draußen kalt und einsam, drinnen warm und geborgen",
+    "Tag und Nacht",
+    "Stadt und Meer",
+    "Sommer und Winter"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Draußen ruft der Rabe ohne Antwort, drinnen steht das lyrische Ich „warm und satt“."
+  },
+  {
+   "id": "deu-lyrik-20",
+   "topic": "lyrik",
+   "format": "short",
+   "q": "Welches Wort reimt sich in der zweiten Strophe auf „satt“?",
+   "answers": [
+    "Stadt"
+   ],
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "satt – Stadt und zu – Winterruh: Auch die zweite Strophe hat einen Kreuzreim."
+  },
+  {
+   "id": "deu-lyrik-21",
+   "topic": "lyrik",
+   "format": "match",
+   "q": "Ordne die Fachbegriffe zu.",
+   "pairs": [
+    [
+     "Vers",
+     "eine Zeile im Gedicht"
+    ],
+    [
+     "Strophe",
+     "ein Abschnitt aus mehreren Versen"
+    ],
+    [
+     "Reim",
+     "Gleichklang am Versende"
+    ],
+    [
+     "Metrum",
+     "Versmaß aus betonten und unbetonten Silben"
+    ]
+   ],
+   "explain": "Diese Begriffe brauchst du für jede Gedichtanalyse."
+  },
+  {
+   "id": "deu-lyrik-22",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Welches Versmaß hat „der SCHNEE liegt STILL auf DACH und FELD“? (Großbuchstaben = betont)",
+   "options": [
+    "Jambus (unbetont – betont)",
+    "Trochäus (betont – unbetont)",
+    "Daktylus",
+    "kein Versmaß"
+   ],
+   "answer": 0,
+   "text": "Der Schnee liegt still auf Dach und Feld,\ndie Straße schläft im Licht,\nein Rabe ruft in weiter Welt,\ndoch Antwort kommt ihm nicht.\n\nIch steh am Fenster, warm und satt,\nund schau den Flocken zu,\nals hätte sich die müde Stadt\ngelegt zur Winterruh.",
+   "explain": "Auf eine unbetonte folgt eine betonte Silbe: Jambus."
+  },
+  {
+   "id": "deu-lyrik-23",
+   "topic": "lyrik",
+   "format": "tf",
+   "q": "Eine Ballade erzählt eine spannende Geschichte in Versen und enthält oft wörtliche Rede.",
+   "answer": true,
+   "explain": "Richtig. Balladen verbinden Lyrik (Verse, Reime), Epik (Handlung) und Drama (Dialoge). Ein Beispiel ist „Der Erlkönig“ von Goethe."
+  },
+  {
+   "id": "deu-lyrik-24",
+   "topic": "lyrik",
+   "format": "mc",
+   "q": "Wer schrieb die Ballade „Der Erlkönig“?",
+   "options": [
+    "Johann Wolfgang von Goethe",
+    "Friedrich Schiller",
+    "Theodor Fontane",
+    "die Brüder Grimm"
+   ],
+   "answer": 0,
+   "explain": "Goethe schrieb den „Erlkönig“ 1782. Er lebte lange in Weimar."
+  },
+  {
+   "id": "deu-sachtexte-13",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Um welche Textsorte handelt es sich?",
+   "options": [
+    "Bericht (Zeitungsartikel)",
+    "Kommentar",
+    "Kurzgeschichte",
+    "Gedicht"
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Der Text berichtet sachlich über ein Ereignis und beantwortet die W-Fragen."
+  },
+  {
+   "id": "deu-sachtexte-14",
+   "topic": "sachtexte",
+   "format": "multi",
+   "q": "Welche W-Fragen beantwortet der erste Satz?",
+   "options": [
+    "Wer?",
+    "Was?",
+    "Wann?",
+    "Wo?",
+    "Warum?"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Wer: die Klasse 7b. Was: ein Insektenhotel aufgestellt. Wann: am Freitag. Wo: auf dem Schulhof. Das Warum folgt später."
+  },
+  {
+   "id": "deu-sachtexte-15",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Warum hat die Klasse das Insektenhotel gebaut?",
+   "options": [
+    "Wildbienen finden in Städten kaum Nistplätze.",
+    "Der Hausmeister wollte es.",
+    "Für eine Wette.",
+    "Um Wespen anzulocken."
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Die Biologielehrerin erklärt: Wildbienen fehlen Nistplätze, viele Arten sind gefährdet."
+  },
+  {
+   "id": "deu-sachtexte-16",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Wozu dient das Zitat der Lehrerin im Text?",
+   "options": [
+    "Es liefert eine fachkundige Begründung.",
+    "Es soll lustig sein.",
+    "Es zeigt die Meinung des Journalisten.",
+    "Es beschreibt das Wetter."
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Zitate von Fachleuten machen einen Bericht glaubwürdiger."
+  },
+  {
+   "id": "deu-sachtexte-17",
+   "topic": "sachtexte",
+   "format": "tf",
+   "q": "Im Text steht, dass das Insektenhotel teuer war.",
+   "answer": false,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Falsch. Das Holz wurde gespendet. Über Kosten steht nichts im Text."
+  },
+  {
+   "id": "deu-sachtexte-18",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Wie wird die Haltung des Hausmeisters beschrieben?",
+   "options": [
+    "skeptisch",
+    "begeistert",
+    "wütend",
+    "gleichgültig"
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "„Hausmeister Jörg Brandt ist skeptisch“. Er befürchtet, dass Wespen einziehen."
+  },
+  {
+   "id": "deu-sachtexte-19",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Was planen die Schüler als Nächstes?",
+   "options": [
+    "ein Jahr lang beobachten, welche Insekten einziehen",
+    "ein zweites Hotel bauen",
+    "Honig verkaufen",
+    "den Hausmeister überzeugen, Bienen zu halten"
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Sie beobachten ein Jahr und stellen die Ergebnisse beim Schulfest vor."
+  },
+  {
+   "id": "deu-sachtexte-20",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Welche Zahl nennt der Text für die Wildbienenarten in Deutschland?",
+   "options": [
+    "etwa 560",
+    "26",
+    "etwa 56",
+    "zwei"
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Im Text: etwa 560 Wildbienenarten, rund die Hälfte gefährdet."
+  },
+  {
+   "id": "deu-sachtexte-21",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Was ist ein Kommentar in der Zeitung?",
+   "options": [
+    "ein Text, in dem ein Journalist seine Meinung begründet",
+    "eine neutrale Nachricht",
+    "eine Wettervorhersage",
+    "eine Werbeanzeige"
+   ],
+   "answer": 0,
+   "explain": "Ein Kommentar ist meinungsbildend und namentlich gekennzeichnet."
+  },
+  {
+   "id": "deu-sachtexte-22",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Was ist ein diskontinuierlicher Text?",
+   "options": [
+    "ein Text mit Tabellen, Diagrammen oder Grafiken",
+    "ein Text ohne Satzzeichen",
+    "ein Gedicht",
+    "eine Erzählung mit vielen Absätzen"
+   ],
+   "answer": 0,
+   "explain": "Diskontinuierliche Texte liest man nicht Zeile für Zeile, zum Beispiel Fahrpläne, Diagramme oder Karten."
+  },
+  {
+   "id": "deu-sachtexte-23",
+   "topic": "sachtexte",
+   "format": "tf",
+   "q": "Ein Bericht soll sachlich sein und keine persönliche Meinung des Schreibers enthalten.",
+   "answer": true,
+   "explain": "Richtig. Meinungen anderer dürfen als Zitat vorkommen, aber der Schreiber bleibt neutral."
+  },
+  {
+   "id": "deu-sachtexte-24",
+   "topic": "sachtexte",
+   "format": "mc",
+   "q": "Welche Überschrift passt auch zum Text?",
+   "options": [
+    "Schüler bauen Insektenhotel auf dem Schulhof",
+    "Wespenplage in Lindenau",
+    "Tischlerei schließt",
+    "Schulfest abgesagt"
+   ],
+   "answer": 0,
+   "text": "Neues Zuhause für Wildbienen\n\nLindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\nDas Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: „Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.",
+   "explain": "Eine gute Überschrift fasst das Wichtigste zusammen."
+  },
+  {
+   "id": "deu-schreiben-13",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "Wie beginnt eine Inhaltsangabe?",
+   "options": [
+    "mit einem Einleitungssatz: Titel, Autor, Textsorte, Thema",
+    "mit der spannendsten Stelle",
+    "mit der eigenen Meinung",
+    "mit wörtlicher Rede"
+   ],
+   "answer": 0,
+   "explain": "Der Einleitungssatz informiert über Titel, Autor, Textsorte, Erscheinungsjahr (wenn bekannt) und das Thema."
+  },
+  {
+   "id": "deu-schreiben-14",
+   "topic": "schreiben",
+   "format": "tf",
+   "q": "In einer Inhaltsangabe schreibt man spannend und mit vielen Adjektiven.",
+   "answer": false,
+   "explain": "Falsch. Eine Inhaltsangabe ist sachlich und knapp. Spannung und Ausschmückungen gehören nicht hinein."
+  },
+  {
+   "id": "deu-schreiben-15",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "Welcher Satz passt in eine Inhaltsangabe?",
+   "options": [
+    "Das Kind bittet die Nachbarin um Hilfe, weil der Schlüssel klemmt.",
+    "Oh nein, der blöde Schlüssel klemmt schon wieder!",
+    "„Komm rein“, sagte sie.",
+    "Ich finde die Geschichte toll."
+   ],
+   "answer": 0,
+   "explain": "Inhaltsangabe: Präsens, sachlich, ohne wörtliche Rede und ohne eigene Wertung im Hauptteil."
+  },
+  {
+   "id": "deu-schreiben-16",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "Was gehört in den Schluss einer Erörterung?",
+   "options": [
+    "eine abwägende eigene Meinung",
+    "neue Argumente",
+    "eine Inhaltsangabe",
+    "ein Gedicht"
+   ],
+   "answer": 0,
+   "explain": "Im Schluss fasst du zusammen, wägst ab und nimmst begründet Stellung."
+  },
+  {
+   "id": "deu-schreiben-17",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "Was ist eine Behauptung (These) in einem Argument?",
+   "options": [
+    "die Meinung, die man vertritt",
+    "ein Beispiel aus dem Alltag",
+    "eine Begründung mit weil",
+    "eine Frage an den Leser"
+   ],
+   "answer": 0,
+   "explain": "Ein Argument besteht aus Behauptung, Begründung und Beispiel."
+  },
+  {
+   "id": "deu-schreiben-18",
+   "topic": "schreiben",
+   "format": "match",
+   "q": "Ordne jedem Satz seine Funktion im Argument zu.",
+   "pairs": [
+    [
+     "Schuluniformen sind sinnvoll.",
+     "Behauptung"
+    ],
+    [
+     "Denn sie verringern Neid auf teure Kleidung.",
+     "Begründung"
+    ],
+    [
+     "An unserer Partnerschule in England gibt es deshalb weniger Streit um Marken.",
+     "Beispiel"
+    ]
+   ],
+   "explain": "Behauptung – Begründung – Beispiel: So wird ein Argument überzeugend."
+  },
+  {
+   "id": "deu-schreiben-19",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "Welches Wort leitet ein Argument ein, das die Gegenseite stützt?",
+   "options": [
+    "Allerdings",
+    "Außerdem",
+    "Zudem",
+    "Ebenso"
+   ],
+   "answer": 0,
+   "explain": "„Allerdings“, „jedoch“, „dagegen spricht“ leiten Gegenargumente ein. „Außerdem“ fügt ein weiteres Argument hinzu."
+  },
+  {
+   "id": "deu-schreiben-20",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "In welcher Zeitform schreibt man einen Bericht über ein vergangenes Ereignis?",
+   "options": [
+    "Präteritum",
+    "Präsens",
+    "Futur I",
+    "Plusquamperfekt"
+   ],
+   "answer": 0,
+   "explain": "Berichte über Vergangenes stehen im Präteritum."
+  },
+  {
+   "id": "deu-schreiben-21",
+   "topic": "schreiben",
+   "format": "multi",
+   "q": "Was gehört in einen Unfallbericht?",
+   "options": [
+    "Ort und Zeit",
+    "beteiligte Personen",
+    "Ablauf in richtiger Reihenfolge",
+    "spannende Ausschmückungen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Ein Bericht ist sachlich, genau und in zeitlicher Reihenfolge. Ausschmückungen gehören in eine Erzählung."
+  },
+  {
+   "id": "deu-schreiben-22",
+   "topic": "schreiben",
+   "format": "mc",
+   "q": "Wie schreibst du in einem sachlichen Brief die Anrede?",
+   "options": [
+    "Sehr geehrte Frau Wendt,",
+    "Hey Frau Wendt!",
+    "Hallo Leute,",
+    "Liebe Sandra"
+   ],
+   "answer": 0,
+   "explain": "Im sachlichen Brief: „Sehr geehrte Frau …,“ oder „Sehr geehrter Herr …,“. Danach geht es klein weiter."
+  },
+  {
+   "id": "deu-schreiben-23",
+   "topic": "schreiben",
+   "format": "tf",
+   "q": "Bei einer Personenbeschreibung beginnt man mit dem Gesamteindruck und geht dann ins Detail.",
+   "answer": true,
+   "explain": "Richtig: zuerst Alter, Größe, Statur, dann von oben nach unten Gesicht, Haare, Kleidung und Besonderheiten."
+  },
+  {
+   "id": "deu-schreiben-24",
+   "topic": "schreiben",
+   "format": "free",
+   "q": "Schreibe eine Einleitung für eine Inhaltsangabe der Geschichte „Der Schlüssel“.",
+   "model": "In der Kurzgeschichte „Der Schlüssel“ geht es um ein Kind, das nicht in die Wohnung kommt und dabei die Nachbarin Frau Kowalski kennenlernt.",
+   "criteria": [
+    "nennt Titel und Textsorte",
+    "nennt das Thema in einem Satz",
+    "steht im Präsens",
+    "keine Einzelheiten aus dem Hauptteil"
+   ],
+   "text": "Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\nNeben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\nIhre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. Ich wollte nein sagen. Ich sagte danke.\nAls Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. „Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum."
+  },
+  {
+   "id": "deu-textverstehen-13",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Wie reagiert Lukas zuerst auf den Umzug?",
+   "options": [
+    "Er schweigt drei Tage lang.",
+    "Er freut sich sehr.",
+    "Er läuft weg.",
+    "Er packt sofort alles."
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "„sagte er drei Tage lang kein Wort“: Er ist enttäuscht und zieht sich zurück."
+  },
+  {
+   "id": "deu-textverstehen-14",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Was zeigt, dass Lukas nicht umziehen will?",
+   "options": [
+    "Er packt seine Kisten sehr langsam.",
+    "Er streicht sein Zimmer.",
+    "Er spielt Basketball.",
+    "Er fragt das Mädchen nach dem Weg."
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Das langsame Packen zeigt seinen Widerwillen, ohne dass es direkt gesagt wird."
+  },
+  {
+   "id": "deu-textverstehen-15",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Was sieht Lukas aus dem Fenster?",
+   "options": [
+    "ein Mädchen, das am Basketballkorb übt",
+    "seinen alten Freund",
+    "einen Umzugswagen",
+    "einen Park"
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Im Hinterhof übt ein Mädchen allein Würfe."
+  },
+  {
+   "id": "deu-textverstehen-16",
+   "topic": "textverstehen",
+   "format": "tf",
+   "q": "Das Mädchen trifft fast immer.",
+   "answer": false,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Falsch. Im Text steht: „Sie traf fast nie.“"
+  },
+  {
+   "id": "deu-textverstehen-17",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Warum geht Lukas wohl am zweiten Abend hinunter?",
+   "options": [
+    "Er möchte Kontakt aufnehmen, ohne viel sagen zu müssen.",
+    "Papa hat es ihm befohlen.",
+    "Er will das Mädchen ärgern.",
+    "Er sucht seinen Schlüssel."
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Der Text sagt es nicht direkt. Man kann zwischen den Zeilen lesen, dass er über den Sport Anschluss sucht."
+  },
+  {
+   "id": "deu-textverstehen-18",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Was bedeutet „Lukas zuckte mit den Schultern. Dann zeigte er es ihr.“?",
+   "options": [
+    "Er tut gleichgültig, hilft aber gern.",
+    "Er will nicht helfen.",
+    "Er versteht die Frage nicht.",
+    "Er ist verletzt."
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Das Schulterzucken wirkt lässig, die Handlung zeigt, dass er sich freut."
+  },
+  {
+   "id": "deu-textverstehen-19",
+   "topic": "textverstehen",
+   "format": "order",
+   "q": "Bringe die Ereignisse in die richtige Reihenfolge.",
+   "items": [
+    "Lukas erfährt vom Umzug.",
+    "Er packt langsam seine Kisten.",
+    "Er sieht das Mädchen im Hinterhof.",
+    "Er wirft einen Korb.",
+    "Das Mädchen bittet ihn um Hilfe."
+   ],
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "So läuft die Handlung ab."
+  },
+  {
+   "id": "deu-textverstehen-20",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Welche Überschrift passt am besten?",
+   "options": [
+    "Der erste Wurf",
+    "Der Umzugswagen",
+    "Streit im Hinterhof",
+    "Ein Tag in Erfurt"
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Der Wurf ist der Wendepunkt: Mit ihm beginnt die neue Bekanntschaft."
+  },
+  {
+   "id": "deu-textverstehen-21",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "In welche Stadt zieht die Familie?",
+   "options": [
+    "Gera",
+    "Erfurt",
+    "Jena",
+    "Weimar"
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Im ersten Satz: „nach Gera“."
+  },
+  {
+   "id": "deu-textverstehen-22",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Was ist das Thema des Textes?",
+   "options": [
+    "Neuanfang und Freundschaft nach einem Umzug",
+    "Basketballregeln",
+    "Wohnungsrenovierung",
+    "Streit in der Familie"
+   ],
+   "answer": 0,
+   "text": "Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\nAm zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. Lukas zuckte mit den Schultern. Dann zeigte er es ihr.",
+   "explain": "Der Text zeigt, wie Lukas nach dem ungewollten Umzug einen ersten Kontakt knüpft."
+  },
+  {
+   "id": "deu-textverstehen-23",
+   "topic": "textverstehen",
+   "format": "mc",
+   "q": "Was machst du beim Lesen eines schwierigen Textes zuerst am besten?",
+   "options": [
+    "den Text überfliegen und die Überschrift beachten",
+    "nur das letzte Wort lesen",
+    "jeden Satz auswendig lernen",
+    "sofort Fragen beantworten, ohne zu lesen"
+   ],
+   "answer": 0,
+   "explain": "Überfliegen gibt einen ersten Überblick. Danach liest du genau und markierst Wichtiges."
+  },
+  {
+   "id": "deu-textverstehen-24",
+   "topic": "textverstehen",
+   "format": "tf",
+   "q": "Unbekannte Wörter kann man oft aus dem Zusammenhang erschließen.",
+   "answer": true,
+   "explain": "Richtig. Der Satz drumherum verrät oft die Bedeutung. Sonst hilft ein Wörterbuch."
   }
  ]
 }
