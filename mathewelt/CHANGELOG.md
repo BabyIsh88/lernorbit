@@ -11,7 +11,7 @@
 - Standard sind Vorschläge („Freischalten“, „Passt nicht“, „Alle neuen freischalten“). Wahlweise schaltet die Lernwelt
   passende Themen nach jedem Abruf selbst frei und meldet das mit dem Ereignis `mathewelt_klassenbuch`.
   In Mathe wird der Stoff der letzten Woche „Lehrstoff der Woche“ und kommt öfter dran.
-- 10 neue Tests (insgesamt 772).
+- 11 neue Tests (insgesamt 773), einer davon prüft den Abrufweg mit einer nachgebauten EduPage-Bibliothek.
 
 ## 0.1.11
 - **18 neue Abzeichen** (jetzt 53 plus die Abzeichen je Fach): Universalgenie (5 Fächer an einem Tag),
