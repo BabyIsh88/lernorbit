@@ -19,7 +19,7 @@ Nach der Installation ist niemand eingetragen und niemand hat Zugriff.
 Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrage.
 
 ## Danach im Elternbereich
-- **Aufgabenkatalog** (unter Fächer & Lernplan): Themen eines Fachs freigeben, Aufgaben mit Lösung ansehen (bei Karten und Bildern mit markierter Lösung) und einzelne sperren. Fertig sind Biologie, Geografie, Physik, Chemie und Deutsch. Freie Antworten bewertest du unter Übersicht → „Jetzt prüfen“.
+- **Aufgabenkatalog** (unter Fächer & Lernplan): Themen eines Fachs freigeben, Aufgaben mit Lösung ansehen (bei Karten und Bildern mit markierter Lösung) und einzelne sperren. Fertig sind Biologie, Geografie, Physik, Chemie und Deutsch. Jedes Thema hat mindestens 24 Aufgaben; die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat. Je mehr Themen du freigibst, desto seltener wiederholt sich etwas. Freie Antworten bewertest du unter Übersicht → „Jetzt prüfen“.
 - **Fächer & Lernplan**: Fächer einschalten (sobald es Aufgaben gibt), Erfolgsregel und Farbe; Lernplan je Wochentag mit Aufgabenzahl und Pflicht. Mathe ist fest.
 - **Einstellungen → Klasse**: Klasse des Kindes (5–12). Danach sind genau die Themen dieser Klasse aktiv.
 - **Einstellungen → Namen**: So spricht die App jede Person an (Standard: Vorname aus Home Assistant).

@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.9
+- **Mehr Abwechslung in allen Katalogfächern**: 814 neue geprüfte Aufgaben, jetzt mindestens 24 je Thema.
+  Biologie 264, Geografie 360, Physik 336, Chemie 432 und Deutsch 432 Aufgaben. Deutsch hat vier neue eigene
+  Lesetexte (Kurzgeschichte, Gedicht, Zeitungsbericht, Erzählung).
+- **Bessere Auswahl**: Die App nimmt zuerst Aufgaben, die das Kind noch nie gesehen hat, dann die, die am längsten
+  zurückliegen. Bei zwei freigegebenen Themen und drei Serien pro Woche wiederholt sich drei Wochen lang keine Aufgabe,
+  bei drei Themen mindestens vier Wochen lang.
+- Alte Aufgabenkennungen bleiben gleich, Fehlerheft, Freigaben und Sperren bleiben erhalten.
+
 ## 0.1.8
 - **Fehlerheft für alle Fächer**: Was in Deutsch, Geografie, Chemie, Physik oder Biologie beim ersten Versuch falsch
   war, kommt nach 1, 3 und 7 Tagen wieder, mit neu gemischten Antworten und dem Hinweis „Aus deinem Fehlerheft“.
