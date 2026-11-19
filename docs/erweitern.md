@@ -33,8 +33,12 @@ einige npm-Pakete) und schreibt die deutschen Staatennamen nach `tools/karten_re
 erzeugt das Paket. `tests/test_geografie.py` prüft, dass jede Kartenaufgabe zu ihrer Karte passt.
 
 Physik: `tools/gen_physik_bilder.py` zeichnet Schaltzeichen, Schaltungen, Optik- und Astronomiebilder,
-`tools/gen_physik.py` erzeugt das Paket (Rechenaufgaben mit `calc(...)`, neue Aufgaben für ein bestehendes Thema mit
-`more(...)`, damit die alten Kennungen gleich bleiben).
+`tools/gen_physik.py` erzeugt das Paket (Rechenaufgaben mit `calc(...)`).
+
+Alle Generatoren haben `more(<thema>)`: Neue Aufgaben für ein bestehendes Thema kommen am Ende der Datei nach
+`more(...)`, dann laufen die Nummern weiter und die alten Kennungen bleiben gleich. Ziel sind mindestens 24 Aufgaben je
+Thema. Die App wählt zuerst nie gesehene, dann am längsten nicht gesehene Aufgaben (`katalog._pick`); mit 24 Aufgaben
+je Thema wiederholt sich bei zwei Themen und drei Serien zu fünf Aufgaben pro Woche drei Wochen lang nichts.
 
 Chemie: `tools/gen_chemie_bilder.py` zeichnet Laborgeräte, Gasbrenner, Trennverfahren, Schalenmodell, Periodensystem,
 pH-Skala und Energiediagramme. `tools/gen_chemie.py` erzeugt das Paket; `formula(...)` legt Formel-Antworten an, bei
