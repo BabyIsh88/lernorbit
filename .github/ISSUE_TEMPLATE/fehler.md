@@ -13,7 +13,7 @@ labels: fehler
 2.
 
 **Versionen**
-- Mathewelt:
+- Lernwelt:
 - Home Assistant:
 - Gerät und Browser bzw. Companion App:
 
