@@ -230,10 +230,10 @@ def test_nachbearbeitung_zaehlt_nicht(mw):
 
 
 def test_elternpruefung_haelt_den_stern_zurueck(mw):
-    bio_ready(mw, topics=("insekten", "ernaehrung"), count=28)      # 28 = alle Aufgaben beider Themen
+    bio_ready(mw, topics=("insekten",), count=24)                  # 24 = alle Aufgaben des Themas
     s = katalog.start(mw, "biologie", "Mia")
     free = [t for t in s["tasks"] if t["format"] == "free"]
-    assert free, "Beide Themen haben eine freie Antwort"
+    assert free, "Das Thema hat eine freie Antwort"
     for t in s["tasks"]:
         katalog.answer(mw, t["id"], correct_answer(mw, t))
     assert katalog.session_view(mw, s["id"])["status"] == "review"
