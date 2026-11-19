@@ -1477,6 +1477,76 @@ free("Charakterisiere Jonas in drei bis vier Sätzen. Nenne mindestens zwei Eige
      ["mindestens zwei passende Eigenschaften", "jede Eigenschaft mit einem Textbeleg", "Präsens und sachlicher Ton"], text=FIG)
 
 
+# ---- 0.1.13: je Thema 48 Aufgaben (Fabi)
+FIG2 = ("Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte "
+        "ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn "
+        "Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn "
+        "in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte "
+        "oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“")
+more("figuren")
+mc("Lies den Text. Welche Eigenschaft zeigt Paula, als Tim ausgelacht wird?", ["mutig", "feige", "schüchtern", "gleichgültig"], 0,
+   "Sie stellt sich vor Tim und spricht laut. Das erschließt man aus ihrem Verhalten.", text=FIG2)
+mc("Lies den Text. Welche Stelle ist eine direkte Charakterisierung?", ["„Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "Sie stellte sich vor Tim.", "Ihre Haare waren grün gefärbt.", "An ihrem Rucksack klimperten Schlüsselanhänger."], 0,
+   "Die Mutter sagt ausdrücklich, wie Paula ist: gutherzig, aber unpünktlich.", text=FIG2)
+multi("Lies den Text. Welche Eigenschaften passen zu Paula?", ["unpünktlich", "fantasievoll", "hilfsbereit", "ängstlich"], [0, 1, 2],
+      "Sie kommt zu spät, erfindet Ausreden und hilft Tim. Ängstlich ist sie nicht.", text=FIG2)
+mc("Lies den Text. Was verraten die grünen Haare und die vielen Anhänger vermutlich?", ["Paula ist gern auffällig und hat ihren eigenen Stil.",
+   "Paula ist sehr ordentlich.", "Paula mag keine Farben.", "Paula ist sehr alt."], 0,
+   "Äußere Merkmale geben Hinweise auf die Persönlichkeit. Man schreibt dann „vermutlich“.", text=FIG2)
+tf("Lies den Text. Paula sagt immer die Wahrheit, wenn sie zu spät kommt.", False,
+   "Falsch. Das Wort „angeblich“ zeigt, dass ihre Ausreden wohl ausgedacht sind.", text=FIG2)
+mc("Lies den Text. Warum tut Paula nach dem Streit so, als wäre nichts gewesen?", ["Sie will kein großes Aufheben um ihre Hilfe machen.",
+   "Sie hat den Streit vergessen.", "Sie ist wütend auf Tim.", "Sie hat nichts bemerkt."], 0,
+   "Sie hilft, ohne Dank zu erwarten. Das zeigt, dass sie das Herz am rechten Fleck hat.", text=FIG2)
+match("Ordne die Textstelle der Eigenschaft zu.", [["„sonst kriegt ihr es mit mir zu tun“", "mutig"],
+      ["„nie ohne eine Geschichte“", "fantasievoll"], ["„kam immer zu spät“", "unpünktlich"],
+      ["„Haare waren grün gefärbt“", "auffällig"]], "Jede Eigenschaft braucht einen Beleg aus dem Text.")
+free("Charakterisiere Paula in drei bis vier Sätzen. Nenne mindestens zwei Eigenschaften und belege sie mit dem Text.",
+     "Paula ist ein mutiges Mädchen: Als Tim ausgelacht wird, stellt sie sich vor ihn. Sie ist aber auch unpünktlich und "
+     "erfindet fantasievolle Ausreden, zum Beispiel dass ihr Hund das Heft zerkaut hat. Mit grünen Haaren und vielen "
+     "Anhängern fällt sie auf. Ihre Mutter sagt, dass sie das Herz am rechten Fleck hat.",
+     ["mindestens zwei passende Eigenschaften", "jede Eigenschaft mit einem Textbeleg", "Präsens und sachlicher Ton"], text=FIG2)
+mc("Welche Eigenschaft ist hier gemeint: Jemand gibt sein Geld nur ungern aus und teilt nie?", ["geizig", "großzügig", "faul", "mutig"], 0,
+   "Das Gegenteil von geizig ist großzügig.")
+match("Ordne die Gegenteile zu.", [["mutig", "feige"], ["fleißig", "faul"], ["ehrlich", "verlogen"], ["großzügig", "geizig"]],
+      "Wer viele Eigenschaftswörter kennt, kann Figuren genauer beschreiben.")
+mc("Welches Wort beschreibt eine Charaktereigenschaft und kein Aussehen?", ["zuverlässig", "blond", "groß", "sommersprossig"], 0,
+   "Blond, groß und sommersprossig sind äußere Merkmale. Zuverlässig beschreibt den Charakter.")
+multi("Welche Wörter beschreiben äußere Merkmale?", ["schlank", "lockig", "sommersprossig", "neugierig"], [0, 1, 2],
+      "„Neugierig“ ist eine innere Eigenschaft, die man am Verhalten erkennt.")
+mc("Welcher Satzanfang passt gut in die Einleitung einer Charakterisierung?",
+   ["In der Erzählung „Der Neue“ von … geht es um …; die Hauptfigur ist …", "Es war einmal …", "Ich finde, dass …", "Plötzlich …"], 0,
+   "Die Einleitung nennt Titel, Autor, Textsorte und stellt die Figur kurz vor.")
+mc("Welcher Satz ist eine Vermutung und deshalb vorsichtig formuliert?", ["Vermutlich fühlt sich Jonas in großen Gruppen unwohl.",
+   "Jonas ist der traurigste Junge der Welt.", "Jonas hasst alle Menschen.", "Jonas wird nie Freunde finden."], 0,
+   "Was nicht im Text steht, formuliert man mit „vermutlich“, „wahrscheinlich“ oder „vielleicht“.")
+tf("Die Meinung des Lesers gehört in den Hauptteil der Charakterisierung.", False,
+   "Falsch. Im Hauptteil beschreibt man sachlich mit Belegen. Die eigene Meinung gehört höchstens in den Schluss.")
+tf("Was eine Figur über sich selbst sagt, muss nicht immer stimmen.", True,
+   "Richtig. Figuren können sich irren, lügen oder untertreiben, wie Jonas mit „Ich hab eh keinen Hunger“.")
+mc("Was ist eine Hauptfigur?", ["die Figur, um die es in der Geschichte vor allem geht", "die älteste Figur", "die Figur auf dem Titelbild",
+   "die Figur, die zuerst stirbt"], 0, "Nebenfiguren treten seltener auf und helfen oder stören die Hauptfigur.")
+mc("Welche Verben helfen beim Beschreiben einer Figur?", ["wirkt, zeigt sich, erscheint", "lief, kam, sah", "wird, würde, hätte",
+   "ist gewesen, war gewesen"], 0, "„Er wirkt unsicher“ oder „Sie zeigt sich hilfsbereit“ klingen sachlich und abwechslungsreich.")
+cloze("Eine Charakterisierung schreibt man im ___. Behauptungen belegt man mit ___ aus dem Text.",
+      [["Präsens"], ["Zitaten", "Textstellen", "Belegen"]], "Präsens und Belege sind die beiden wichtigsten Regeln.")
+cloze("Wenn eine Figur durch ihr Verhalten zeigt, wie sie ist, nennt man das ___ Charakterisierung.",
+      [["indirekte", "indirekten"]], "Indirekt heißt: Der Leser muss die Eigenschaft selbst erschließen.")
+order("Ordne die Arbeitsschritte vor dem Schreiben einer Charakterisierung.", ["Text genau lesen", "Textstellen zur Figur markieren",
+      "Eigenschaften zu den Stellen notieren", "Gliederung erstellen", "Charakterisierung schreiben"],
+      "Wer erst sammelt und ordnet, schreibt danach leichter und mit guten Belegen.")
+short("Wie nennt man eine wörtlich übernommene Textstelle in Anführungszeichen?", ["Zitat", "ein Zitat", "das Zitat"],
+      "Hinter das Zitat schreibt man die Zeile, z. B. (Z. 3).")
+mc("Was ist der Unterschied zwischen Charakterisierung und Personenbeschreibung?",
+   ["Die Charakterisierung beschreibt auch Verhalten, Denken und Eigenschaften, nicht nur das Aussehen.",
+    "Es gibt keinen Unterschied.", "Die Personenbeschreibung ist immer länger.", "Die Charakterisierung beschreibt nur Kleidung."], 0,
+   "Eine Personenbeschreibung zeigt vor allem das Äußere. Die Charakterisierung zeigt den ganzen Menschen.")
+mc("Woran erkennt man oft die Beziehung zwischen zwei Figuren?", ["wie sie miteinander reden und umgehen", "an ihren Namen",
+   "an der Länge des Kapitels", "an der Schriftgröße"], 0,
+   "Freundlich, streitend, ängstlich: Der Umgang miteinander verrät die Beziehung.")
+
+
 def main(out):
     pack = {"subject": "deutsch", "version": 2, "title": "Deutsch Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Deutsch Gymnasium Thüringen, Erprobungsfassung 2026/27; Wiederholung aus Klasse 5/6",

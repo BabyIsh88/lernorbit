@@ -6702,6 +6702,359 @@
     "Präsens und sachlicher Ton"
    ],
    "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause."
+  },
+  {
+   "id": "deu-figuren-25",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Welche Eigenschaft zeigt Paula, als Tim ausgelacht wird?",
+   "options": [
+    "mutig",
+    "feige",
+    "schüchtern",
+    "gleichgültig"
+   ],
+   "answer": 0,
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "explain": "Sie stellt sich vor Tim und spricht laut. Das erschließt man aus ihrem Verhalten."
+  },
+  {
+   "id": "deu-figuren-26",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Welche Stelle ist eine direkte Charakterisierung?",
+   "options": [
+    "„Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+    "Sie stellte sich vor Tim.",
+    "Ihre Haare waren grün gefärbt.",
+    "An ihrem Rucksack klimperten Schlüsselanhänger."
+   ],
+   "answer": 0,
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "explain": "Die Mutter sagt ausdrücklich, wie Paula ist: gutherzig, aber unpünktlich."
+  },
+  {
+   "id": "deu-figuren-27",
+   "topic": "figuren",
+   "format": "multi",
+   "q": "Lies den Text. Welche Eigenschaften passen zu Paula?",
+   "options": [
+    "unpünktlich",
+    "fantasievoll",
+    "hilfsbereit",
+    "ängstlich"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "explain": "Sie kommt zu spät, erfindet Ausreden und hilft Tim. Ängstlich ist sie nicht."
+  },
+  {
+   "id": "deu-figuren-28",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Was verraten die grünen Haare und die vielen Anhänger vermutlich?",
+   "options": [
+    "Paula ist gern auffällig und hat ihren eigenen Stil.",
+    "Paula ist sehr ordentlich.",
+    "Paula mag keine Farben.",
+    "Paula ist sehr alt."
+   ],
+   "answer": 0,
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "explain": "Äußere Merkmale geben Hinweise auf die Persönlichkeit. Man schreibt dann „vermutlich“."
+  },
+  {
+   "id": "deu-figuren-29",
+   "topic": "figuren",
+   "format": "tf",
+   "q": "Lies den Text. Paula sagt immer die Wahrheit, wenn sie zu spät kommt.",
+   "answer": false,
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "explain": "Falsch. Das Wort „angeblich“ zeigt, dass ihre Ausreden wohl ausgedacht sind."
+  },
+  {
+   "id": "deu-figuren-30",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Warum tut Paula nach dem Streit so, als wäre nichts gewesen?",
+   "options": [
+    "Sie will kein großes Aufheben um ihre Hilfe machen.",
+    "Sie hat den Streit vergessen.",
+    "Sie ist wütend auf Tim.",
+    "Sie hat nichts bemerkt."
+   ],
+   "answer": 0,
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“",
+   "explain": "Sie hilft, ohne Dank zu erwarten. Das zeigt, dass sie das Herz am rechten Fleck hat."
+  },
+  {
+   "id": "deu-figuren-31",
+   "topic": "figuren",
+   "format": "match",
+   "q": "Ordne die Textstelle der Eigenschaft zu.",
+   "pairs": [
+    [
+     "„sonst kriegt ihr es mit mir zu tun“",
+     "mutig"
+    ],
+    [
+     "„nie ohne eine Geschichte“",
+     "fantasievoll"
+    ],
+    [
+     "„kam immer zu spät“",
+     "unpünktlich"
+    ],
+    [
+     "„Haare waren grün gefärbt“",
+     "auffällig"
+    ]
+   ],
+   "explain": "Jede Eigenschaft braucht einen Beleg aus dem Text."
+  },
+  {
+   "id": "deu-figuren-32",
+   "topic": "figuren",
+   "format": "free",
+   "q": "Charakterisiere Paula in drei bis vier Sätzen. Nenne mindestens zwei Eigenschaften und belege sie mit dem Text.",
+   "model": "Paula ist ein mutiges Mädchen: Als Tim ausgelacht wird, stellt sie sich vor ihn. Sie ist aber auch unpünktlich und erfindet fantasievolle Ausreden, zum Beispiel dass ihr Hund das Heft zerkaut hat. Mit grünen Haaren und vielen Anhängern fällt sie auf. Ihre Mutter sagt, dass sie das Herz am rechten Fleck hat.",
+   "criteria": [
+    "mindestens zwei passende Eigenschaften",
+    "jede Eigenschaft mit einem Textbeleg",
+    "Präsens und sachlicher Ton"
+   ],
+   "text": "Paula kam immer zu spät, aber nie ohne eine Geschichte. Mal war angeblich der Bus ausgefallen, mal hatte ihr Hund das Hausaufgabenheft zerkaut. Ihre Haare waren grün gefärbt, und an ihrem Rucksack klimperten zehn Schlüsselanhänger. Als Tim in der Pause ausgelacht wurde, stellte sie sich vor ihn und sagte laut: „Lasst ihn in Ruhe, sonst kriegt ihr es mit mir zu tun.“ Danach tat sie so, als wäre nichts gewesen. Ihre Mutter seufzte oft: „Paula hat das Herz am rechten Fleck, nur die Uhr nicht.“"
+  },
+  {
+   "id": "deu-figuren-33",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Welche Eigenschaft ist hier gemeint: Jemand gibt sein Geld nur ungern aus und teilt nie?",
+   "options": [
+    "geizig",
+    "großzügig",
+    "faul",
+    "mutig"
+   ],
+   "answer": 0,
+   "explain": "Das Gegenteil von geizig ist großzügig."
+  },
+  {
+   "id": "deu-figuren-34",
+   "topic": "figuren",
+   "format": "match",
+   "q": "Ordne die Gegenteile zu.",
+   "pairs": [
+    [
+     "mutig",
+     "feige"
+    ],
+    [
+     "fleißig",
+     "faul"
+    ],
+    [
+     "ehrlich",
+     "verlogen"
+    ],
+    [
+     "großzügig",
+     "geizig"
+    ]
+   ],
+   "explain": "Wer viele Eigenschaftswörter kennt, kann Figuren genauer beschreiben."
+  },
+  {
+   "id": "deu-figuren-35",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Welches Wort beschreibt eine Charaktereigenschaft und kein Aussehen?",
+   "options": [
+    "zuverlässig",
+    "blond",
+    "groß",
+    "sommersprossig"
+   ],
+   "answer": 0,
+   "explain": "Blond, groß und sommersprossig sind äußere Merkmale. Zuverlässig beschreibt den Charakter."
+  },
+  {
+   "id": "deu-figuren-36",
+   "topic": "figuren",
+   "format": "multi",
+   "q": "Welche Wörter beschreiben äußere Merkmale?",
+   "options": [
+    "schlank",
+    "lockig",
+    "sommersprossig",
+    "neugierig"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "„Neugierig“ ist eine innere Eigenschaft, die man am Verhalten erkennt."
+  },
+  {
+   "id": "deu-figuren-37",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Welcher Satzanfang passt gut in die Einleitung einer Charakterisierung?",
+   "options": [
+    "In der Erzählung „Der Neue“ von … geht es um …; die Hauptfigur ist …",
+    "Es war einmal …",
+    "Ich finde, dass …",
+    "Plötzlich …"
+   ],
+   "answer": 0,
+   "explain": "Die Einleitung nennt Titel, Autor, Textsorte und stellt die Figur kurz vor."
+  },
+  {
+   "id": "deu-figuren-38",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Welcher Satz ist eine Vermutung und deshalb vorsichtig formuliert?",
+   "options": [
+    "Vermutlich fühlt sich Jonas in großen Gruppen unwohl.",
+    "Jonas ist der traurigste Junge der Welt.",
+    "Jonas hasst alle Menschen.",
+    "Jonas wird nie Freunde finden."
+   ],
+   "answer": 0,
+   "explain": "Was nicht im Text steht, formuliert man mit „vermutlich“, „wahrscheinlich“ oder „vielleicht“."
+  },
+  {
+   "id": "deu-figuren-39",
+   "topic": "figuren",
+   "format": "tf",
+   "q": "Die Meinung des Lesers gehört in den Hauptteil der Charakterisierung.",
+   "answer": false,
+   "explain": "Falsch. Im Hauptteil beschreibt man sachlich mit Belegen. Die eigene Meinung gehört höchstens in den Schluss."
+  },
+  {
+   "id": "deu-figuren-40",
+   "topic": "figuren",
+   "format": "tf",
+   "q": "Was eine Figur über sich selbst sagt, muss nicht immer stimmen.",
+   "answer": true,
+   "explain": "Richtig. Figuren können sich irren, lügen oder untertreiben, wie Jonas mit „Ich hab eh keinen Hunger“."
+  },
+  {
+   "id": "deu-figuren-41",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was ist eine Hauptfigur?",
+   "options": [
+    "die Figur, um die es in der Geschichte vor allem geht",
+    "die älteste Figur",
+    "die Figur auf dem Titelbild",
+    "die Figur, die zuerst stirbt"
+   ],
+   "answer": 0,
+   "explain": "Nebenfiguren treten seltener auf und helfen oder stören die Hauptfigur."
+  },
+  {
+   "id": "deu-figuren-42",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Welche Verben helfen beim Beschreiben einer Figur?",
+   "options": [
+    "wirkt, zeigt sich, erscheint",
+    "lief, kam, sah",
+    "wird, würde, hätte",
+    "ist gewesen, war gewesen"
+   ],
+   "answer": 0,
+   "explain": "„Er wirkt unsicher“ oder „Sie zeigt sich hilfsbereit“ klingen sachlich und abwechslungsreich."
+  },
+  {
+   "id": "deu-figuren-43",
+   "topic": "figuren",
+   "format": "cloze",
+   "q": "Eine Charakterisierung schreibt man im ___. Behauptungen belegt man mit ___ aus dem Text.",
+   "gaps": [
+    [
+     "Präsens"
+    ],
+    [
+     "Zitaten",
+     "Textstellen",
+     "Belegen"
+    ]
+   ],
+   "explain": "Präsens und Belege sind die beiden wichtigsten Regeln."
+  },
+  {
+   "id": "deu-figuren-44",
+   "topic": "figuren",
+   "format": "cloze",
+   "q": "Wenn eine Figur durch ihr Verhalten zeigt, wie sie ist, nennt man das ___ Charakterisierung.",
+   "gaps": [
+    [
+     "indirekte",
+     "indirekten"
+    ]
+   ],
+   "explain": "Indirekt heißt: Der Leser muss die Eigenschaft selbst erschließen."
+  },
+  {
+   "id": "deu-figuren-45",
+   "topic": "figuren",
+   "format": "order",
+   "q": "Ordne die Arbeitsschritte vor dem Schreiben einer Charakterisierung.",
+   "items": [
+    "Text genau lesen",
+    "Textstellen zur Figur markieren",
+    "Eigenschaften zu den Stellen notieren",
+    "Gliederung erstellen",
+    "Charakterisierung schreiben"
+   ],
+   "explain": "Wer erst sammelt und ordnet, schreibt danach leichter und mit guten Belegen."
+  },
+  {
+   "id": "deu-figuren-46",
+   "topic": "figuren",
+   "format": "short",
+   "q": "Wie nennt man eine wörtlich übernommene Textstelle in Anführungszeichen?",
+   "answers": [
+    "Zitat",
+    "ein Zitat",
+    "das Zitat"
+   ],
+   "explain": "Hinter das Zitat schreibt man die Zeile, z. B. (Z. 3)."
+  },
+  {
+   "id": "deu-figuren-47",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen Charakterisierung und Personenbeschreibung?",
+   "options": [
+    "Die Charakterisierung beschreibt auch Verhalten, Denken und Eigenschaften, nicht nur das Aussehen.",
+    "Es gibt keinen Unterschied.",
+    "Die Personenbeschreibung ist immer länger.",
+    "Die Charakterisierung beschreibt nur Kleidung."
+   ],
+   "answer": 0,
+   "explain": "Eine Personenbeschreibung zeigt vor allem das Äußere. Die Charakterisierung zeigt den ganzen Menschen."
+  },
+  {
+   "id": "deu-figuren-48",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Woran erkennt man oft die Beziehung zwischen zwei Figuren?",
+   "options": [
+    "wie sie miteinander reden und umgehen",
+    "an ihren Namen",
+    "an der Länge des Kapitels",
+    "an der Schriftgröße"
+   ],
+   "answer": 0,
+   "explain": "Freundlich, streitend, ängstlich: Der Umgang miteinander verrät die Beziehung."
   }
  ]
 }

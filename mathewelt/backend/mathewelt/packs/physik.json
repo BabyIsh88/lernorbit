@@ -5731,6 +5731,961 @@
    "q": "Im luftleeren Weltraum kann Wärme nur durch Strahlung übertragen werden.",
    "answer": true,
    "explain": "Richtig. Für Leitung und Strömung braucht man einen Stoff."
+  },
+  {
+   "id": "phy-temperatur-25",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Welches Formelzeichen hat die Temperatur in Grad Celsius?",
+   "options": [
+    "ϑ (Theta)",
+    "T",
+    "v",
+    "m"
+   ],
+   "answer": 0,
+   "explain": "Die Celsius-Temperatur heißt ϑ (griechisch Theta), die Kelvin-Temperatur T."
+  },
+  {
+   "id": "phy-temperatur-26",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Welches Zeichen hat die Einheit Kelvin?",
+   "options": [
+    "K",
+    "°K",
+    "Kv",
+    "°C"
+   ],
+   "answer": 0,
+   "explain": "Man schreibt nur K, ohne Gradzeichen: 300 K."
+  },
+  {
+   "id": "phy-temperatur-27",
+   "topic": "temperatur",
+   "format": "short",
+   "q": "Wie viel Kelvin sind 0 °C? Rechne mit 273.",
+   "answers": [
+    "273 K"
+   ],
+   "strict": true,
+   "explain": "0 + 273 = 273 K."
+  },
+  {
+   "id": "phy-temperatur-28",
+   "topic": "temperatur",
+   "format": "short",
+   "q": "Wie viel Kelvin sind 100 °C? Rechne mit 273.",
+   "answers": [
+    "373 K"
+   ],
+   "strict": true,
+   "explain": "100 + 273 = 373 K."
+  },
+  {
+   "id": "phy-temperatur-29",
+   "topic": "temperatur",
+   "format": "short",
+   "q": "Wie viel Grad Celsius sind 323 K? Rechne mit 273.",
+   "answers": [
+    "50 °C"
+   ],
+   "strict": true,
+   "explain": "323 − 273 = 50 °C."
+  },
+  {
+   "id": "phy-temperatur-30",
+   "topic": "temperatur",
+   "format": "short",
+   "q": "Wasser im Topf wird von 18 °C bis zum Sieden bei 100 °C erhitzt. Um wie viel Kelvin steigt die Temperatur?",
+   "answers": [
+    "82 K"
+   ],
+   "strict": true,
+   "explain": "100 − 18 = 82 K."
+  },
+  {
+   "id": "phy-temperatur-31",
+   "topic": "temperatur",
+   "format": "short",
+   "q": "Nachts waren es −7 °C, am Tag 6 °C. Wie groß ist der Temperaturunterschied in Kelvin?",
+   "answers": [
+    "13 K"
+   ],
+   "strict": true,
+   "explain": "Von −7 °C bis 0 °C sind es 7 K, von 0 °C bis 6 °C noch 6 K. Zusammen 13 K."
+  },
+  {
+   "id": "phy-temperatur-32",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Welche Körpertemperatur hat ein gesunder Mensch ungefähr?",
+   "options": [
+    "37 °C",
+    "25 °C",
+    "42 °C",
+    "30 °C"
+   ],
+   "answer": 0,
+   "explain": "Ab etwa 38 °C spricht man von erhöhter Temperatur, ab etwa 38,5 °C von Fieber."
+  },
+  {
+   "id": "phy-temperatur-33",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Welche Temperatur hat ein Wohnzimmer ungefähr?",
+   "options": [
+    "etwa 20 °C",
+    "etwa 5 °C",
+    "etwa 37 °C",
+    "etwa 60 °C"
+   ],
+   "answer": 0,
+   "explain": "Zimmertemperatur liegt meist zwischen 19 °C und 22 °C."
+  },
+  {
+   "id": "phy-temperatur-34",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Welchen Messbereich hat ein Fieberthermometer ungefähr?",
+   "options": [
+    "etwa 35 °C bis 42 °C",
+    "−50 °C bis 50 °C",
+    "0 °C bis 300 °C",
+    "100 °C bis 200 °C"
+   ],
+   "answer": 0,
+   "explain": "Es misst nur den Bereich, der für die Körpertemperatur wichtig ist, dafür sehr genau."
+  },
+  {
+   "id": "phy-temperatur-35",
+   "topic": "temperatur",
+   "format": "tf",
+   "q": "Mit einem Fieberthermometer kann man die Temperatur von kochendem Wasser messen.",
+   "answer": false,
+   "explain": "Falsch. 100 °C liegen weit außerhalb seines Messbereichs. Das Thermometer kann kaputtgehen."
+  },
+  {
+   "id": "phy-temperatur-36",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Warum soll man ein Thermometer nur innerhalb seines Messbereichs benutzen?",
+   "options": [
+    "Sonst zeigt es falsch an oder geht kaputt.",
+    "Weil es sonst die Farbe wechselt.",
+    "Weil es sonst schwerer wird.",
+    "Das ist egal."
+   ],
+   "answer": 0,
+   "explain": "Jedes Thermometer ist nur für einen bestimmten Bereich gebaut."
+  },
+  {
+   "id": "phy-temperatur-37",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Nach wem ist die Einheit Kelvin benannt?",
+   "options": [
+    "nach William Thomson, Lord Kelvin",
+    "nach Anders Celsius",
+    "nach Isaac Newton",
+    "nach einem Fluss"
+   ],
+   "answer": 0,
+   "explain": "Lord Kelvin war ein britischer Physiker des 19. Jahrhunderts."
+  },
+  {
+   "id": "phy-temperatur-38",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "In welchem Land gibt man Temperaturen im Alltag meist in Grad Fahrenheit an?",
+   "options": [
+    "USA",
+    "Deutschland",
+    "Frankreich",
+    "Japan"
+   ],
+   "answer": 0,
+   "explain": "In den USA sind 32 °F der Gefrierpunkt und 212 °F der Siedepunkt von Wasser."
+  },
+  {
+   "id": "phy-temperatur-39",
+   "topic": "temperatur",
+   "format": "tf",
+   "q": "0 °C bedeutet, dass ein Körper gar keine Temperatur hat.",
+   "answer": false,
+   "explain": "Falsch. 0 °C ist nur der Gefrierpunkt von Wasser. Es gibt viel tiefere Temperaturen."
+  },
+  {
+   "id": "phy-temperatur-40",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Ein heißer Tee kühlt im Zimmer ab. Wie sieht die Temperaturkurve aus?",
+   "options": [
+    "Erst sinkt die Temperatur schnell, dann immer langsamer bis zur Zimmertemperatur.",
+    "Sie sinkt immer gleich schnell bis 0 °C.",
+    "Sie steigt erst und fällt dann.",
+    "Sie bleibt gleich."
+   ],
+   "answer": 0,
+   "explain": "Je größer der Unterschied zur Umgebung, desto schneller kühlt der Tee ab. Kälter als das Zimmer wird er nicht."
+  },
+  {
+   "id": "phy-temperatur-41",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Womit misst ein Digitalthermometer?",
+   "options": [
+    "mit einem elektrischen Bauteil, dessen Widerstand sich mit der Temperatur ändert",
+    "mit einer Flüssigkeitssäule",
+    "mit einem Magneten",
+    "mit einer Feder"
+   ],
+   "answer": 0,
+   "explain": "Der Temperatursensor ändert seine elektrischen Eigenschaften. Ein Chip rechnet das in eine Temperatur um."
+  },
+  {
+   "id": "phy-temperatur-42",
+   "topic": "temperatur",
+   "format": "match",
+   "q": "Ordne jeder Sache eine passende Temperatur zu.",
+   "pairs": [
+    [
+     "Oberfläche der Sonne",
+     "etwa 5500 °C"
+    ],
+    [
+     "kochendes Wasser",
+     "100 °C"
+    ],
+    [
+     "menschlicher Körper",
+     "etwa 37 °C"
+    ],
+    [
+     "Gefrierfach",
+     "etwa −18 °C"
+    ]
+   ],
+   "explain": "Temperaturen in Natur und Technik reichen über einen riesigen Bereich."
+  },
+  {
+   "id": "phy-temperatur-43",
+   "topic": "temperatur",
+   "format": "order",
+   "q": "Bringe die Schritte beim Messen mit einem Thermometer in die richtige Reihenfolge.",
+   "items": [
+    "Messbereich prüfen",
+    "Thermometer eintauchen",
+    "warten, bis die Anzeige stillsteht",
+    "auf Augenhöhe ablesen"
+   ],
+   "explain": "Wer zu früh oder schräg abliest, macht einen Messfehler."
+  },
+  {
+   "id": "phy-temperatur-44",
+   "topic": "temperatur",
+   "format": "cloze",
+   "q": "Celsius teilte den Abstand zwischen Gefrier- und Siedepunkt des Wassers in ___ gleiche Teile. Einen Teil nennt man ein ___.",
+   "gaps": [
+    [
+     "100",
+     "hundert"
+    ],
+    [
+     "Grad",
+     "Grad Celsius"
+    ]
+   ],
+   "explain": "Deshalb heißt die Einheit Grad Celsius."
+  },
+  {
+   "id": "phy-temperatur-45",
+   "topic": "temperatur",
+   "format": "tf",
+   "q": "Temperaturunterschiede gibt man in der Physik in Kelvin an.",
+   "answer": true,
+   "explain": "Richtig. Ein Unterschied von 5 °C ist ein Unterschied von 5 K."
+  },
+  {
+   "id": "phy-temperatur-46",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Welche Temperatur hat eine Mischung aus Eis und Wasser?",
+   "options": [
+    "0 °C",
+    "4 °C",
+    "−10 °C",
+    "20 °C"
+   ],
+   "answer": 0,
+   "explain": "Solange noch Eis da ist und noch Wasser, bleibt die Mischung bei 0 °C."
+  },
+  {
+   "id": "phy-temperatur-47",
+   "topic": "temperatur",
+   "format": "mc",
+   "q": "Warum hängt man ein Außenthermometer an die Nordseite des Hauses?",
+   "options": [
+    "Damit die Sonne es nicht bescheint und erwärmt.",
+    "Weil es dort windstill ist.",
+    "Weil es dort schöner aussieht.",
+    "Weil man es von dort besser sieht."
+   ],
+   "answer": 0,
+   "explain": "Die Lufttemperatur wird im Schatten gemessen."
+  },
+  {
+   "id": "phy-temperatur-48",
+   "topic": "temperatur",
+   "format": "short",
+   "q": "Die Flüssigkeit in einem Thermometer steigt je Kelvin um 2 mm. Um wie viel mm steigt sie, wenn es von 20 °C auf 25 °C wärmer wird?",
+   "answers": [
+    "10 mm"
+   ],
+   "strict": true,
+   "explain": "25 − 20 = 5 K. 5 · 2 mm = 10 mm."
+  },
+  {
+   "id": "phy-ausdehnung-25",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Warum knacken Heizungsrohre beim Aufheizen manchmal?",
+   "options": [
+    "Sie dehnen sich aus und reiben an ihren Halterungen.",
+    "Das Wasser darin friert.",
+    "Es sind Tiere in der Leitung.",
+    "Sie werden kürzer."
+   ],
+   "answer": 0,
+   "explain": "Die Rohre werden beim Erwärmen länger und rutschen ruckartig in den Halterungen."
+  },
+  {
+   "id": "phy-ausdehnung-26",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Warum sind Betonplatten auf Gehwegen durch Fugen getrennt?",
+   "options": [
+    "Damit sie sich bei Hitze ausdehnen können, ohne zu brechen.",
+    "Damit Gras wachsen kann.",
+    "Damit man die Platten zählen kann.",
+    "Um Beton zu sparen."
+   ],
+   "answer": 0,
+   "explain": "Ohne Fugen würden die Platten im Sommer gegeneinander drücken und reißen."
+  },
+  {
+   "id": "phy-ausdehnung-27",
+   "topic": "ausdehnung",
+   "format": "tf",
+   "q": "Ein Körper wird beim Erwärmen schwerer.",
+   "answer": false,
+   "explain": "Falsch. Seine Masse bleibt gleich. Nur das Volumen wird etwas größer."
+  },
+  {
+   "id": "phy-ausdehnung-28",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Eine Eisenkugel wird erwärmt. Was ändert sich NICHT?",
+   "options": [
+    "ihre Masse",
+    "ihr Volumen",
+    "ihr Durchmesser",
+    "ihre Temperatur"
+   ],
+   "answer": 0,
+   "explain": "Es kommen keine Teilchen hinzu, deshalb bleibt die Masse gleich."
+  },
+  {
+   "id": "phy-ausdehnung-29",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Was passiert mit der Dichte eines Körpers, wenn er sich beim Erwärmen ausdehnt?",
+   "options": [
+    "Sie wird kleiner.",
+    "Sie wird größer.",
+    "Sie bleibt gleich.",
+    "Sie wird null."
+   ],
+   "answer": 0,
+   "explain": "Dichte = Masse : Volumen. Gleiche Masse, größeres Volumen, also kleinere Dichte."
+  },
+  {
+   "id": "phy-ausdehnung-30",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Ein Kolbenprober enthält Luft und ist verschlossen. Man erwärmt ihn. Was passiert mit dem Kolben?",
+   "options": [
+    "Er wird ein Stück herausgeschoben.",
+    "Er wird hineingezogen.",
+    "Er bewegt sich nicht.",
+    "Er schmilzt."
+   ],
+   "answer": 0,
+   "explain": "Die Luft dehnt sich aus und drückt den Kolben nach außen."
+  },
+  {
+   "id": "phy-ausdehnung-31",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Ein Glaskolben mit Luft steckt mit einem Röhrchen im Wasser. Legt man die warme Hand auf den Kolben, steigen Blasen auf. Warum?",
+   "options": [
+    "Die Luft im Kolben wird erwärmt, dehnt sich aus und entweicht.",
+    "Die Hand macht das Wasser warm.",
+    "Das Glas wird weich.",
+    "Die Hand drückt den Kolben zusammen."
+   ],
+   "answer": 0,
+   "explain": "Schon die Handwärme reicht, damit sich Luft merklich ausdehnt."
+  },
+  {
+   "id": "phy-ausdehnung-32",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Wozu hat eine Heizungsanlage ein Ausdehnungsgefäß?",
+   "options": [
+    "Das Heizungswasser dehnt sich beim Erwärmen aus und braucht dort Platz.",
+    "Um Wasser zu sparen.",
+    "Um das Wasser zu färben.",
+    "Damit die Heizung leiser ist."
+   ],
+   "answer": 0,
+   "explain": "Ohne Ausdehnungsgefäß würde der Druck in den Rohren gefährlich steigen."
+  },
+  {
+   "id": "phy-ausdehnung-33",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Warum kann ein dickes Glas springen, wenn man plötzlich kochendes Wasser hineingießt?",
+   "options": [
+    "Innen dehnt es sich schneller aus als außen, dadurch entstehen Spannungen.",
+    "Weil kochendes Wasser schwer ist.",
+    "Weil Glas Wasser aufsaugt.",
+    "Weil das Wasser gefriert."
+   ],
+   "answer": 0,
+   "explain": "Glas leitet Wärme schlecht. Die Innenseite ist schon heiß und groß, die Außenseite noch kalt."
+  },
+  {
+   "id": "phy-ausdehnung-34",
+   "topic": "ausdehnung",
+   "format": "tf",
+   "q": "Laborglas dehnt sich bei Erwärmung nur wenig aus und springt deshalb seltener.",
+   "answer": true,
+   "explain": "Richtig. Darum nimmt man im Labor besonderes Glas für Bechergläser und Reagenzgläser."
+  },
+  {
+   "id": "phy-ausdehnung-35",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Wie nennt man die Längenänderung eines Körpers beim Erwärmen?",
+   "options": [
+    "Längenausdehnung",
+    "Verdunstung",
+    "Wärmestrahlung",
+    "Schmelzen"
+   ],
+   "answer": 0,
+   "explain": "Bei Stäben, Drähten und Schienen ist vor allem die Längenausdehnung wichtig."
+  },
+  {
+   "id": "phy-ausdehnung-36",
+   "topic": "ausdehnung",
+   "format": "short",
+   "q": "Ein Kupferdraht ist 10 m lang. Kupfer wird je Meter und je Kelvin um 0,017 mm länger. Um wie viel mm wird der Draht bei 20 K Erwärmung länger?",
+   "answers": [
+    "3,4 mm"
+   ],
+   "strict": true,
+   "explain": "10 · 20 · 0,017 mm = 3,4 mm."
+  },
+  {
+   "id": "phy-ausdehnung-37",
+   "topic": "ausdehnung",
+   "format": "short",
+   "q": "Eine Stahlschiene ist 30 m lang (0,012 mm je Meter und Kelvin). Sie erwärmt sich von −10 °C auf 30 °C. Um wie viel mm wird sie länger?",
+   "answers": [
+    "14,4 mm"
+   ],
+   "strict": true,
+   "hint": "Erst den Temperaturunterschied bestimmen.",
+   "explain": "Temperaturänderung: 40 K. 30 · 40 · 0,012 mm = 14,4 mm."
+  },
+  {
+   "id": "phy-ausdehnung-38",
+   "topic": "ausdehnung",
+   "format": "short",
+   "q": "Ein 1 m langer Stab wird bei 50 K Erwärmung um 0,6 mm länger. Um wie viel mm wird er je Kelvin länger?",
+   "answers": [
+    "0,012 mm"
+   ],
+   "strict": true,
+   "explain": "0,6 mm : 50 = 0,012 mm. Das ist der Wert für Stahl."
+  },
+  {
+   "id": "phy-ausdehnung-39",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Was macht ein Bimetallstreifen, wenn er wieder abkühlt?",
+   "options": [
+    "Er biegt sich in die andere Richtung zurück.",
+    "Er bleibt gebogen.",
+    "Er bricht.",
+    "Er wird magnetisch."
+   ],
+   "answer": 0,
+   "explain": "Beim Abkühlen zieht sich das stärker ausdehnende Metall auch stärker zusammen."
+  },
+  {
+   "id": "phy-ausdehnung-40",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Wie schaltet ein Bimetall-Thermostat ein Bügeleisen ab?",
+   "options": [
+    "Der Streifen biegt sich bei Hitze, öffnet einen Kontakt und unterbricht den Strom.",
+    "Er schmilzt durch.",
+    "Er misst die Uhrzeit.",
+    "Er bläst kalte Luft."
+   ],
+   "answer": 0,
+   "explain": "Kühlt das Bügeleisen ab, biegt sich der Streifen zurück und schließt den Kontakt wieder."
+  },
+  {
+   "id": "phy-ausdehnung-41",
+   "topic": "ausdehnung",
+   "format": "tf",
+   "q": "Ein Streifen aus zwei Lagen desselben Metalls würde sich beim Erwärmen biegen.",
+   "answer": false,
+   "explain": "Falsch. Beide Lagen dehnen sich gleich stark aus. Der Streifen wird nur länger."
+  },
+  {
+   "id": "phy-ausdehnung-42",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Warum schwimmt Eis auf Wasser?",
+   "options": [
+    "Eis hat eine geringere Dichte als Wasser.",
+    "Eis ist schwerer als Wasser.",
+    "Im Eis sind Luftblasen aus dem Kühlschrank.",
+    "Eis ist magnetisch."
+   ],
+   "answer": 0,
+   "explain": "Wasser dehnt sich beim Gefrieren aus. Eis hat daher eine kleinere Dichte und schwimmt."
+  },
+  {
+   "id": "phy-ausdehnung-43",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Wo ist das Wasser eines zugefrorenen Sees im Winter am wärmsten?",
+   "options": [
+    "am Grund, mit etwa 4 °C",
+    "direkt unter dem Eis",
+    "an der Oberfläche des Eises",
+    "überall gleich bei 0 °C"
+   ],
+   "answer": 0,
+   "explain": "Wasser mit 4 °C hat die größte Dichte und sinkt nach unten. Deshalb überleben Fische am Grund."
+  },
+  {
+   "id": "phy-ausdehnung-44",
+   "topic": "ausdehnung",
+   "format": "mc",
+   "q": "Wie können Felsen durch Frost gesprengt werden?",
+   "options": [
+    "Wasser in Spalten gefriert, dehnt sich aus und drückt den Spalt auseinander.",
+    "Der Fels zieht sich zusammen und zerbricht.",
+    "Schnee ist sehr schwer.",
+    "Der Wind bläst den Fels um."
+   ],
+   "answer": 0,
+   "explain": "Das nennt man Frostsprengung. Sie ist ein wichtiger Teil der Verwitterung."
+  },
+  {
+   "id": "phy-ausdehnung-45",
+   "topic": "ausdehnung",
+   "format": "multi",
+   "q": "Wo zeigt sich die Anomalie des Wassers?",
+   "options": [
+    "Frostsprengung von Gestein",
+    "Eis schwimmt auf dem Wasser",
+    "Seen frieren von oben nach unten zu",
+    "Nudeln werden beim Kochen weich"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Alle drei Beispiele beruhen darauf, dass Eis mehr Platz braucht als Wasser."
+  },
+  {
+   "id": "phy-ausdehnung-46",
+   "topic": "ausdehnung",
+   "format": "order",
+   "q": "Gleich lange Stäbe werden gleich stark erwärmt. Ordne nach der Ausdehnung, die kleinste zuerst.",
+   "items": [
+    "Laborglas",
+    "Stahl",
+    "Aluminium"
+   ],
+   "explain": "Laborglas dehnt sich kaum, Stahl mittel, Aluminium etwa doppelt so stark wie Stahl."
+  },
+  {
+   "id": "phy-ausdehnung-47",
+   "topic": "ausdehnung",
+   "format": "match",
+   "q": "Ordne jedem Stoff zu, um wie viel 1 m bei 1 K Erwärmung länger wird.",
+   "pairs": [
+    [
+     "Stahl",
+     "0,012 mm"
+    ],
+    [
+     "Kupfer",
+     "0,017 mm"
+    ],
+    [
+     "Aluminium",
+     "0,024 mm"
+    ]
+   ],
+   "explain": "Diese Werte heißen Längenausdehnungskoeffizienten."
+  },
+  {
+   "id": "phy-ausdehnung-48",
+   "topic": "ausdehnung",
+   "format": "tf",
+   "q": "Beton und Stahl dehnen sich bei Erwärmung fast gleich stark aus. Deshalb kann man Stahlbeton bauen.",
+   "answer": true,
+   "explain": "Richtig. Würden sie sich unterschiedlich ausdehnen, würde der Beton bei Hitze um den Stahl herum reißen."
+  },
+  {
+   "id": "phy-waermeuebertragung-25",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Wie nennt man einen Stoff, der Wärme schlecht leitet?",
+   "options": [
+    "Wärmedämmstoff (Isolator)",
+    "Wärmeleiter",
+    "Magnet",
+    "Brennstoff"
+   ],
+   "answer": 0,
+   "explain": "Dämmstoffe wie Styropor, Wolle oder Mineralwolle bremsen den Wärmefluss."
+  },
+  {
+   "id": "phy-waermeuebertragung-26",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Luft mit 22 °C fühlt sich angenehm an, Wasser mit 22 °C eher kühl. Warum?",
+   "options": [
+    "Wasser leitet Wärme besser und entzieht dem Körper mehr Wärme.",
+    "Wasser ist in Wirklichkeit kälter.",
+    "Luft erzeugt Wärme.",
+    "Wasser ist nass."
+   ],
+   "answer": 0,
+   "explain": "Gleiche Temperatur, aber Wasser nimmt die Körperwärme viel schneller auf."
+  },
+  {
+   "id": "phy-waermeuebertragung-27",
+   "topic": "waermeuebertragung",
+   "format": "tf",
+   "q": "Wasser leitet Wärme besser als Luft.",
+   "answer": true,
+   "explain": "Richtig. Etwa 25-mal so gut. Darum kühlt man im kalten Wasser schnell aus."
+  },
+  {
+   "id": "phy-waermeuebertragung-28",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Warum spürt man im Winter am offenen Fenster unten kalte Luft hereinkommen?",
+   "options": [
+    "Kalte Luft sinkt und strömt unten herein, warme Luft entweicht oben.",
+    "Weil der Boden kalt ist.",
+    "Weil das Fenster unten kaputt ist.",
+    "Weil es draußen windstill ist."
+   ],
+   "answer": 0,
+   "explain": "Das ist Wärmeströmung zwischen innen und außen."
+  },
+  {
+   "id": "phy-waermeuebertragung-29",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Am Tag weht an der Küste oft Wind vom Meer aufs Land. Warum?",
+   "options": [
+    "Das Land wird schneller warm, dort steigt Luft auf, kühlere Meeresluft strömt nach.",
+    "Das Meer ist wärmer als das Land.",
+    "Die Wellen erzeugen den Wind.",
+    "Das ist reiner Zufall."
+   ],
+   "answer": 0,
+   "explain": "Seewind ist eine große Wärmeströmung."
+  },
+  {
+   "id": "phy-waermeuebertragung-30",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Warum ist bei vielen Kühlschränken das Kühlelement oben?",
+   "options": [
+    "Kalte Luft sinkt nach unten und verteilt sich so im ganzen Kühlschrank.",
+    "Weil oben mehr Platz ist.",
+    "Damit es nicht nass wird.",
+    "Weil Strom von oben kommt."
+   ],
+   "answer": 0,
+   "explain": "Die abgekühlte Luft sinkt, wärmere steigt zum Kühlelement auf: eine Luftströmung."
+  },
+  {
+   "id": "phy-waermeuebertragung-31",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Was hemmt in einer Thermoskanne die Wärmeleitung und Wärmeströmung?",
+   "options": [
+    "der luftleere Raum (Vakuum) zwischen den Doppelwänden",
+    "die Farbe außen",
+    "der Henkel",
+    "der Deckel allein"
+   ],
+   "answer": 0,
+   "explain": "Ohne Stoff gibt es weder Leitung noch Strömung."
+  },
+  {
+   "id": "phy-waermeuebertragung-32",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Wogegen hilft die verspiegelte Innenwand einer Thermoskanne?",
+   "options": [
+    "gegen Wärmestrahlung",
+    "gegen Wärmeleitung",
+    "gegen Schmutz",
+    "gegen Schall"
+   ],
+   "answer": 0,
+   "explain": "Die Spiegelschicht wirft die Wärmestrahlung zurück in das Getränk."
+  },
+  {
+   "id": "phy-waermeuebertragung-33",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Warum tragen Menschen in heißen Ländern oft helle, weite Kleidung?",
+   "options": [
+    "Helle Stoffe werfen Sonnenstrahlung zurück, unter weiter Kleidung kann Luft strömen.",
+    "Weil helle Kleidung billiger ist.",
+    "Weil sie schneller trocknet.",
+    "Weil Schwarz verboten ist."
+   ],
+   "answer": 0,
+   "explain": "So nimmt der Körper weniger Strahlung auf und kann Wärme abgeben."
+  },
+  {
+   "id": "phy-waermeuebertragung-34",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Wie funktioniert ein Sonnenkollektor auf dem Dach?",
+   "options": [
+    "Eine dunkle Fläche nimmt Sonnenstrahlung auf und erwärmt Wasser in Rohren.",
+    "Er erzeugt Strom aus Wind.",
+    "Er spiegelt die Sonne weg.",
+    "Er kühlt das Haus."
+   ],
+   "answer": 0,
+   "explain": "Dunkle Flächen nehmen Wärmestrahlung gut auf."
+  },
+  {
+   "id": "phy-waermeuebertragung-35",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Warum ist es in einem Iglu wärmer als draußen?",
+   "options": [
+    "Schnee enthält viel eingeschlossene Luft und dämmt gut.",
+    "Schnee erzeugt Wärme.",
+    "Im Iglu scheint die Sonne.",
+    "Eis ist ein guter Wärmeleiter."
+   ],
+   "answer": 0,
+   "explain": "Die Körperwärme der Menschen bleibt im Iglu."
+  },
+  {
+   "id": "phy-waermeuebertragung-36",
+   "topic": "waermeuebertragung",
+   "format": "tf",
+   "q": "Ein Wollpullover erzeugt selbst Wärme.",
+   "answer": false,
+   "explain": "Falsch. Er hält nur die Körperwärme fest, weil er Luft einschließt."
+  },
+  {
+   "id": "phy-waermeuebertragung-37",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Warum fühlt sich ein Fliesenboden kälter an als ein Teppich im selben Raum?",
+   "options": [
+    "Fliesen leiten Wärme besser von den Füßen weg.",
+    "Fliesen sind immer kälter als Teppiche.",
+    "Teppiche erzeugen Wärme.",
+    "Fliesen sind glatt."
+   ],
+   "answer": 0,
+   "explain": "Beide haben Raumtemperatur. Der Unterschied liegt in der Wärmeleitung."
+  },
+  {
+   "id": "phy-waermeuebertragung-38",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Man pustet über heißen Kaffee. Welche Art der Wärmeübertragung hilft dabei vor allem?",
+   "options": [
+    "Wärmeströmung",
+    "Wärmestrahlung",
+    "Wärmeleitung im Löffel",
+    "keine"
+   ],
+   "answer": 0,
+   "explain": "Die bewegte Luft trägt die warme, feuchte Luft über dem Kaffee weg. Außerdem verdunstet mehr Kaffee, das kühlt zusätzlich."
+  },
+  {
+   "id": "phy-waermeuebertragung-39",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Was zeigt eine Wärmebildkamera?",
+   "options": [
+    "die Wärmestrahlung von Gegenständen, warme Stellen leuchten hell",
+    "nur sichtbares Licht",
+    "Geräusche",
+    "den Luftdruck"
+   ],
+   "answer": 0,
+   "explain": "Damit findet man zum Beispiel undichte Stellen an Häusern."
+  },
+  {
+   "id": "phy-waermeuebertragung-40",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Wo verliert ein schlecht gedämmtes Haus besonders viel Wärme?",
+   "options": [
+    "über Dach, Fenster und Außenwände",
+    "über die Klingel",
+    "nur über den Keller",
+    "gar nicht"
+   ],
+   "answer": 0,
+   "explain": "Warme Luft steigt nach oben, deshalb ist ein gedämmtes Dach besonders wichtig."
+  },
+  {
+   "id": "phy-waermeuebertragung-41",
+   "topic": "waermeuebertragung",
+   "format": "multi",
+   "q": "Welche Maßnahmen sparen im Winter Heizenergie?",
+   "options": [
+    "Dach dämmen",
+    "Fenster mit Mehrfachverglasung",
+    "nachts die Rollläden schließen",
+    "Fenster dauernd gekippt lassen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Kurz und kräftig stoßlüften ist besser als ein dauernd gekipptes Fenster."
+  },
+  {
+   "id": "phy-waermeuebertragung-42",
+   "topic": "waermeuebertragung",
+   "format": "tf",
+   "q": "Ein im Winter dauernd gekipptes Fenster spart Heizenergie.",
+   "answer": false,
+   "explain": "Falsch. Die Wand um das Fenster kühlt aus, und ständig strömt warme Luft hinaus."
+  },
+  {
+   "id": "phy-waermeuebertragung-43",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Bei einer Fußbodenheizung werden die Füße warm. Welche Wärmeübertragung wirkt zwischen Boden und Füßen?",
+   "options": [
+    "Wärmeleitung",
+    "Wärmeströmung",
+    "nur Wärmestrahlung",
+    "gar keine"
+   ],
+   "answer": 0,
+   "explain": "Die Füße berühren den warmen Boden, die Wärme wird direkt weitergegeben."
+  },
+  {
+   "id": "phy-waermeuebertragung-44",
+   "topic": "waermeuebertragung",
+   "format": "match",
+   "q": "Ordne jedem Gerät die Art der Wärmeübertragung zu, die es vor allem nutzt.",
+   "pairs": [
+    [
+     "Bügeleisen auf dem Stoff",
+     "Wärmeleitung"
+    ],
+    [
+     "Föhn",
+     "Wärmeströmung"
+    ],
+    [
+     "Infrarot-Wärmelampe",
+     "Wärmestrahlung"
+    ]
+   ],
+   "explain": "Leitung durch Berührung, Strömung mit bewegter Luft, Strahlung ohne Stoff."
+  },
+  {
+   "id": "phy-waermeuebertragung-45",
+   "topic": "waermeuebertragung",
+   "format": "mc",
+   "q": "Warum haben gute Kochtöpfe oft einen Boden mit Kupfer- oder Aluminiumkern?",
+   "options": [
+    "Diese Metalle leiten Wärme sehr gut und verteilen sie gleichmäßig.",
+    "Damit der Topf schwerer ist.",
+    "Damit er glänzt.",
+    "Damit er magnetisch wird."
+   ],
+   "answer": 0,
+   "explain": "So brennt nichts an einer heißen Stelle an."
+  },
+  {
+   "id": "phy-waermeuebertragung-46",
+   "topic": "waermeuebertragung",
+   "format": "order",
+   "q": "Ordne, wie die Luftwalze an einem Heizkörper entsteht.",
+   "items": [
+    "Die Luft am Heizkörper wird erwärmt.",
+    "Die warme Luft steigt nach oben.",
+    "An Decke und Fenster kühlt sie ab und sinkt.",
+    "Die kühle Luft strömt am Boden zurück zum Heizkörper."
+   ],
+   "explain": "Dieser Kreislauf verteilt die Wärme im ganzen Raum."
+  },
+  {
+   "id": "phy-waermeuebertragung-47",
+   "topic": "waermeuebertragung",
+   "format": "cloze",
+   "q": "Dunkle Flächen ___ Wärmestrahlung gut, helle glänzende Flächen ___ sie.",
+   "gaps": [
+    [
+     "absorbieren",
+     "nehmen auf",
+     "schlucken",
+     "nehmen sie auf"
+    ],
+    [
+     "reflektieren",
+     "werfen zurück",
+     "spiegeln",
+     "werfen sie zurück"
+    ]
+   ],
+   "explain": "Deshalb sind Sonnenkollektoren schwarz und Rettungsdecken glänzend."
+  },
+  {
+   "id": "phy-waermeuebertragung-48",
+   "topic": "waermeuebertragung",
+   "format": "tf",
+   "q": "Wärme fließt von selbst immer vom kälteren zum wärmeren Körper.",
+   "answer": false,
+   "explain": "Falsch. Von selbst fließt Wärme immer vom wärmeren zum kälteren Körper."
   }
  ]
 }
