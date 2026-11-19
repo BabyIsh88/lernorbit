@@ -914,6 +914,66 @@ free("Begründe, ob ein Smartphone ein Lebewesen ist. Prüfe dazu mindestens dre
      ["mindestens drei Kennzeichen geprüft", "richtige Schlussfolgerung: kein Lebewesen"])
 
 
+# ---- 0.1.13: je Thema 48 Aufgaben (Fabi)
+more("kennzeichen")
+mc("Wie viele Kennzeichen des Lebens unterscheidet man meist im Biologieunterricht?", ["etwa sieben", "zwei", "zwanzig", "nur eines"], 0,
+   "Meist zählt man auf: Zellen, Stoffwechsel, Wachstum, Entwicklung, Fortpflanzung, Reizbarkeit und Bewegung.")
+mc("Ein Hund zieht bei Gewitter den Schwanz ein und verkriecht sich. Welches Kennzeichen zeigt das?",
+   ["Reizbarkeit", "Wachstum", "Fortpflanzung", "Zellaufbau"], 0, "Er nimmt den Reiz Donner wahr und reagiert darauf.")
+mc("Ein Kind ist mit 12 Jahren größer als mit 6 Jahren. Welches Kennzeichen zeigt das?", ["Wachstum", "Reizbarkeit", "Fortpflanzung",
+   "Ausscheidung"], 0, "Beim Wachstum vermehren und vergrößern sich die Zellen.")
+mc("Eine Erdbeerpflanze bildet Ausläufer, an denen neue Pflänzchen wachsen. Welches Kennzeichen zeigt das?",
+   ["Fortpflanzung", "Reizbarkeit", "Stoffwechsel", "Bewegung"], 0,
+   "Das ist ungeschlechtliche Fortpflanzung: Aus der Mutterpflanze entstehen neue Pflanzen.")
+tf("Ein Lebewesen muss alle Kennzeichen des Lebens zeigen, nicht nur eines.", True,
+   "Richtig. Auch Feuer, Kristalle oder Roboter zeigen einzelne Merkmale, sind aber keine Lebewesen.")
+tf("Wolken sind Lebewesen, weil sie wachsen und sich bewegen.", False,
+   "Falsch. Wolken bestehen aus Wassertröpfchen, nicht aus Zellen. Sie haben keinen Stoffwechsel und pflanzen sich nicht fort.")
+tf("Auch ein Baum hat einen Stoffwechsel.", True,
+   "Richtig. Er nimmt Wasser, Mineralstoffe und Kohlenstoffdioxid auf und gibt Sauerstoff ab.")
+multi("Welche Vorgänge gehören zum Stoffwechsel?", ["Atmung", "Verdauung", "Ausscheidung", "Haare schneiden"], [0, 1, 2],
+      "Beim Stoffwechsel werden Stoffe aufgenommen, umgewandelt und abgegeben. Haare schneiden ist kein Lebensvorgang.")
+multi("Welche Beispiele zeigen Bewegung bei Lebewesen?", ["Ein Vogel fliegt.", "Eine Tulpe schließt abends ihre Blüte.",
+      "Ein Regenwurm kriecht.", "Ein Stein rollt den Berg hinunter."], [0, 1, 2],
+      "Der Stein bewegt sich nicht aus eigener Kraft, er wird von der Schwerkraft gezogen.")
+match("Ordne das Beispiel dem Kennzeichen zu.", [["Ein Huhn legt ein Ei.", "Fortpflanzung"],
+      ["Eine Kaulquappe wird zum Frosch.", "Entwicklung"], ["Eine Katze spitzt bei einem Geräusch die Ohren.", "Reizbarkeit"],
+      ["Ein Pferd atmet ein und aus.", "Stoffwechsel"]], "Jedes Beispiel zeigt ein anderes Kennzeichen des Lebens.")
+match("Ordne zu: Was ist es?", [["Sonnenblume", "Pflanze, belebt"], ["Wasser", "Flüssigkeit, unbelebt"],
+      ["Schimmelpilz", "Pilz, belebt"], ["Sand", "Gestein, unbelebt"]],
+      "Pflanzen und Pilze sind Lebewesen. Wasser und Sand gehören zur unbelebten Natur.")
+order("Ordne die Entwicklung eines Schmetterlings.", ["Ei", "Raupe", "Puppe", "Schmetterling"],
+      "Schmetterlinge machen eine vollständige Verwandlung durch.")
+order("Ordne die Entwicklung einer Bohnenpflanze.", ["trockener Same", "Same quillt im Wasser", "Keimwurzel wächst",
+      "Keimblätter erscheinen", "Pflanze blüht"], "Auch Pflanzen durchlaufen eine Entwicklung.")
+cloze("Wenn ein Lebewesen auf einen Reiz reagiert, nennt man das ___. Wenn es Nachkommen bekommt, nennt man das ___.",
+      [["Reizbarkeit"], ["Fortpflanzung"]], "Reizbarkeit und Fortpflanzung sind zwei der Kennzeichen des Lebens.")
+cloze("Bakterien bestehen nur aus einer ___. Man nennt sie deshalb ___.", [["Zelle"], ["Einzeller"]],
+      "Einzeller erledigen alle Lebensvorgänge in einer einzigen Zelle.")
+short("Wie nennt man Lebewesen, die nur aus einer einzigen Zelle bestehen?", ["Einzeller", "die Einzeller"],
+      "Beispiele sind Bakterien, das Pantoffeltierchen oder die Amöbe.")
+short("Welches Gerät braucht man, um Zellen zu sehen?", ["Mikroskop", "ein Mikroskop", "das Mikroskop"],
+      "Die meisten Zellen sind so klein, dass man sie nur unter dem Mikroskop sieht.")
+mc("Ein Mensch scheidet Schweiß und Urin aus. Wozu gehört das?", ["zum Stoffwechsel", "zur Fortpflanzung", "zum Wachstum",
+   "zur Entwicklung"], 0, "Ausscheidung ist der letzte Schritt im Stoffwechsel: Abfallstoffe verlassen den Körper.")
+mc("Warum ist ein Roboter kein Lebewesen, obwohl er auf Geräusche reagiert?", ["Er besteht nicht aus Zellen, wächst nicht und pflanzt sich nicht fort.",
+   "Weil er aus Plastik ist.", "Weil er Strom braucht.", "Doch, ein Roboter ist ein Lebewesen."], 0,
+   "Er zeigt nur ein Merkmal, und das auch nur, weil Menschen ihn so programmiert haben.")
+mc("Eine Venusfliegenfalle klappt zu, wenn eine Fliege die Fühlhaare berührt. Welche Kennzeichen zeigt das?",
+   ["Reizbarkeit und Bewegung", "Fortpflanzung und Wachstum", "nur Wachstum", "gar keines"], 0,
+   "Die Pflanze nimmt die Berührung als Reiz wahr und bewegt ihre Blätter.")
+mc("Was brauchen alle Lebewesen für ihren Stoffwechsel?", ["Energie aus Nahrung oder Sonnenlicht", "Strom aus der Steckdose",
+   "Benzin", "gar nichts"], 0, "Tiere bekommen Energie aus der Nahrung, Pflanzen nutzen das Sonnenlicht.")
+tf("Ein Virus zeigt nicht alle Kennzeichen des Lebens, weil es keinen eigenen Stoffwechsel hat.", True,
+   "Richtig. Viren können sich nur in fremden Zellen vermehren. Deshalb zählen viele Fachleute sie nicht zu den Lebewesen.")
+multi("Welche dieser Dinge waren einmal Teil eines Lebewesens?", ["Holz", "Wolle", "Kork", "Glas"], [0, 1, 2],
+      "Holz und Kork stammen von Bäumen, Wolle vom Schaf. Glas wird aus Sand hergestellt.")
+free("Erkläre am Beispiel einer Katze drei Kennzeichen des Lebens.",
+     "Die Katze hat einen Stoffwechsel: Sie frisst, atmet und scheidet aus. Sie ist reizbar: Wenn es raschelt, spitzt sie die Ohren. "
+     "Sie pflanzt sich fort: Sie bekommt Junge. Außerdem wächst sie und besteht aus Zellen.",
+     ["drei Kennzeichen genannt", "zu jedem ein passendes Beispiel an der Katze"])
+
+
 def main(out):
     pack = {"subject": "biologie", "version": 2, "title": "Biologie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}

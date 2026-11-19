@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.14
+- **Doppelt so viele Aufgaben in den neuen Themen**: „Temperatur und Thermometer“, „Ausdehnung bei Erwärmung“,
+  „Wärmeübertragung und Wärmedämmung“, „Kennzeichen des Lebens“ und „Figuren charakterisieren“ haben jetzt je 48
+  statt 24 Aufgaben (Deutsch mit einem zweiten Lesetext). 120 neue Aufgaben, alte Aufgaben unverändert.
+  Neue Themen bekommen ab jetzt immer 48 Aufgaben.
+
 ## 0.1.13
 - **Neue Themen nach echtem Klassenbuch**: Physik bekommt zur Wärmelehre drei weitere Themen mit je 24 Aufgaben:
   „Temperatur und Thermometer“, „Ausdehnung bei Erwärmung“ (Metallstab, Bimetall, Kugel-Ring-Versuch, Anomalie des
