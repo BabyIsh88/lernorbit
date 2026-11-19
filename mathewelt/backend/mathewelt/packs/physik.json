@@ -4045,6 +4045,712 @@
    ],
    "answer": 0,
    "explain": "Ändert sich die Stromrichtung in der Spule, tauschen Nord- und Südpol ihren Platz."
+  },
+  {
+   "id": "phy-kennenlernen-19",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Womit beobachtet man weit entfernte Sterne und Planeten?",
+   "options": [
+    "mit einem Fernrohr (Teleskop)",
+    "mit einem Mikroskop",
+    "mit einer Lupe",
+    "mit einem Thermometer"
+   ],
+   "answer": 0,
+   "explain": "Ein Fernrohr sammelt viel mehr Licht als das Auge. So sieht man auch lichtschwache Himmelskörper."
+  },
+  {
+   "id": "phy-kennenlernen-20",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Wie heißt das auffällige Sternbild aus sieben hellen Sternen, das man das ganze Jahr am Nordhimmel sieht?",
+   "options": [
+    "Großer Wagen (im Großen Bären)",
+    "Orion",
+    "Kreuz des Südens",
+    "Skorpion"
+   ],
+   "answer": 0,
+   "explain": "Verlängert man die hintere Wagenkante etwa fünfmal, findet man den Polarstern."
+  },
+  {
+   "id": "phy-kennenlernen-21",
+   "topic": "kennenlernen",
+   "format": "tf",
+   "q": "Beobachtung, Vermutung, Experiment und Auswertung gehören zur Arbeitsweise der Physik.",
+   "answer": true,
+   "explain": "Richtig. Eine Vermutung (Hypothese) wird mit einem Experiment überprüft."
+  },
+  {
+   "id": "phy-kennenlernen-22",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Was ist eine Hypothese?",
+   "options": [
+    "eine begründete Vermutung, die man mit einem Experiment prüft",
+    "ein bewiesenes Naturgesetz",
+    "ein Messgerät",
+    "das Ergebnis eines Experiments"
+   ],
+   "answer": 0,
+   "explain": "Bestätigt das Experiment die Vermutung nicht, muss man sie verwerfen oder ändern."
+  },
+  {
+   "id": "phy-kennenlernen-23",
+   "topic": "kennenlernen",
+   "format": "match",
+   "q": "Ordne jeder Größe ihre Grundeinheit zu.",
+   "pairs": [
+    [
+     "Länge",
+     "Meter"
+    ],
+    [
+     "Masse",
+     "Kilogramm"
+    ],
+    [
+     "Zeit",
+     "Sekunde"
+    ],
+    [
+     "Temperatur",
+     "Kelvin"
+    ]
+   ],
+   "explain": "Das sind Basiseinheiten des internationalen Einheitensystems (SI)."
+  },
+  {
+   "id": "phy-kennenlernen-24",
+   "topic": "kennenlernen",
+   "format": "mc",
+   "q": "Warum sieht man in der Stadt weniger Sterne als auf dem Land?",
+   "options": [
+    "Das künstliche Licht der Stadt überstrahlt schwache Sterne.",
+    "In der Stadt gibt es weniger Sterne.",
+    "Hochhäuser verdecken alle Sterne.",
+    "Die Luft ist in der Stadt wärmer."
+   ],
+   "answer": 0,
+   "explain": "Man spricht von Lichtverschmutzung. In der Rhön gibt es deshalb einen Sternenpark mit besonders dunklem Himmel."
+  },
+  {
+   "id": "phy-masse_dichte-21",
+   "topic": "masse_dichte",
+   "format": "short",
+   "q": "Ein Stein mit der Dichte 2,5 g/cm³ hat ein Volumen von 40 cm³. Welche Masse hat er in Gramm?",
+   "answers": [
+    "100 g"
+   ],
+   "strict": true,
+   "explain": "m = ρ · V = 2,5 g/cm³ · 40 cm³ = 100 g."
+  },
+  {
+   "id": "phy-masse_dichte-22",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Ein Messzylinder zeigt 50 ml. Nach dem Eintauchen eines Steins zeigt er 65 ml. Wie groß ist das Volumen des Steins?",
+   "options": [
+    "15 cm³",
+    "65 cm³",
+    "50 cm³",
+    "115 cm³"
+   ],
+   "answer": 0,
+   "explain": "Der Stein verdrängt 65 ml − 50 ml = 15 ml Wasser. 1 ml = 1 cm³."
+  },
+  {
+   "id": "phy-masse_dichte-23",
+   "topic": "masse_dichte",
+   "format": "tf",
+   "q": "Ein großer Holzklotz hat eine größere Dichte als ein kleiner Holzklotz aus demselben Holz.",
+   "answer": false,
+   "explain": "Falsch. Die Dichte hängt nur vom Stoff ab, nicht von der Größe. Der große Klotz hat mehr Masse, aber auch mehr Volumen."
+  },
+  {
+   "id": "phy-masse_dichte-24",
+   "topic": "masse_dichte",
+   "format": "mc",
+   "q": "Wie viele Gramm sind 2,5 kg?",
+   "options": [
+    "2500 g",
+    "250 g",
+    "25 g",
+    "25 000 g"
+   ],
+   "answer": 0,
+   "explain": "1 kg = 1000 g, also 2,5 kg = 2500 g."
+  },
+  {
+   "id": "phy-bewegung-20",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Ein ICE fährt 300 km in 1,5 Stunden. Wie groß ist seine Durchschnittsgeschwindigkeit in km/h?",
+   "answers": [
+    "200 km/h"
+   ],
+   "strict": true,
+   "explain": "v = s : t = 300 km : 1,5 h = 200 km/h."
+  },
+  {
+   "id": "phy-bewegung-21",
+   "topic": "bewegung",
+   "format": "short",
+   "q": "Wie viele km/h sind 25 m/s?",
+   "answers": [
+    "90 km/h"
+   ],
+   "strict": true,
+   "explain": "Man rechnet m/s mal 3,6: 25 · 3,6 = 90 km/h."
+  },
+  {
+   "id": "phy-bewegung-22",
+   "topic": "bewegung",
+   "format": "mc",
+   "q": "Zwei Wege-Zeit-Geraden starten im Ursprung. Gerade A ist steiler als Gerade B. Was bedeutet das?",
+   "options": [
+    "A ist schneller als B.",
+    "B ist schneller als A.",
+    "Beide sind gleich schnell.",
+    "A steht still."
+   ],
+   "answer": 0,
+   "explain": "Je steiler die Gerade, desto mehr Weg in derselben Zeit."
+  },
+  {
+   "id": "phy-bewegung-23",
+   "topic": "bewegung",
+   "format": "tf",
+   "q": "Bei einer gleichförmigen Bewegung legt ein Körper in gleichen Zeiten gleiche Wege zurück.",
+   "answer": true,
+   "explain": "Richtig. Die Geschwindigkeit bleibt dabei gleich."
+  },
+  {
+   "id": "phy-bewegung-24",
+   "topic": "bewegung",
+   "format": "mc",
+   "q": "Warum ist der Anhalteweg bei 50 km/h länger als bei 30 km/h?",
+   "options": [
+    "Reaktionsweg und Bremsweg werden mit der Geschwindigkeit länger.",
+    "Die Bremsen sind bei 50 km/h schwächer.",
+    "Das Auto wird schwerer.",
+    "Der Fahrer sieht schlechter."
+   ],
+   "answer": 0,
+   "explain": "Der Bremsweg wächst sogar mit dem Quadrat der Geschwindigkeit. Deshalb gilt vor Schulen oft Tempo 30."
+  },
+  {
+   "id": "phy-kraft-20",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "Was besagt das Trägheitsgesetz?",
+   "options": [
+    "Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig weiter, solange keine Kraft wirkt.",
+    "Jeder Körper wird von selbst langsamer.",
+    "Schwere Körper fallen schneller.",
+    "Kräfte wirken nur bei Berührung."
+   ],
+   "answer": 0,
+   "explain": "Deshalb wird man im Bus nach vorn geschoben, wenn er plötzlich bremst. Der Gurt hält einen fest."
+  },
+  {
+   "id": "phy-kraft-21",
+   "topic": "kraft",
+   "format": "mc",
+   "q": "Warum soll man im Auto immer angeschnallt sein?",
+   "options": [
+    "Bei einer Vollbremsung bewegt sich der Körper wegen der Trägheit weiter.",
+    "Damit das Auto schneller fährt.",
+    "Weil der Sitz sonst kippt.",
+    "Damit man besser sieht."
+   ],
+   "answer": 0,
+   "explain": "Der Gurt bringt den Körper zusammen mit dem Auto zum Stehen."
+  },
+  {
+   "id": "phy-kraft-22",
+   "topic": "kraft",
+   "format": "short",
+   "q": "Eine Feder wird mit 3 N um 6 cm gedehnt. Wie weit dehnt sie sich bei 5 N (in cm)?",
+   "answers": [
+    "10 cm"
+   ],
+   "strict": true,
+   "explain": "Bei einer elastischen Feder ist die Dehnung proportional zur Kraft: 1 N dehnt 2 cm, also 5 N dehnen 10 cm."
+  },
+  {
+   "id": "phy-kraft-23",
+   "topic": "kraft",
+   "format": "tf",
+   "q": "Die Gewichtskraft eines Körpers zeigt immer zum Erdmittelpunkt.",
+   "answer": true,
+   "explain": "Richtig. Deshalb fällt ein Apfel überall auf der Erde nach „unten“."
+  },
+  {
+   "id": "phy-kraft-24",
+   "topic": "kraft",
+   "format": "match",
+   "q": "Ordne jeder Kraft ihre Ursache zu.",
+   "pairs": [
+    [
+     "Gewichtskraft",
+     "Anziehung der Erde"
+    ],
+    [
+     "Reibungskraft",
+     "raue Oberflächen"
+    ],
+    [
+     "Magnetkraft",
+     "Magnet und Eisen"
+    ],
+    [
+     "Muskelkraft",
+     "Muskeln"
+    ]
+   ],
+   "explain": "Kräfte haben ganz verschiedene Ursachen."
+  },
+  {
+   "id": "phy-druck-21",
+   "topic": "druck",
+   "format": "short",
+   "q": "Taucher rechnen grob: Je 10 m Wassertiefe steigt der Druck um 1 bar. Wie groß ist der Wasserdruck in 30 m Tiefe (in bar, ohne Luftdruck)?",
+   "answers": [
+    "3 bar"
+   ],
+   "strict": true,
+   "explain": "30 m : 10 m = 3. Dazu kommt an der Oberfläche noch etwa 1 bar Luftdruck."
+  },
+  {
+   "id": "phy-druck-22",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Warum knacken einem die Ohren bei einer schnellen Fahrt in einem Aufzug oder auf einen Berg?",
+   "options": [
+    "Der Luftdruck außen ändert sich schneller als im Ohr.",
+    "Die Ohren werden kalt.",
+    "Der Schall wird lauter.",
+    "Die Schwerkraft wird größer."
+   ],
+   "answer": 0,
+   "explain": "Beim Schlucken gleicht sich der Druck im Mittelohr wieder aus."
+  },
+  {
+   "id": "phy-druck-23",
+   "topic": "druck",
+   "format": "tf",
+   "q": "Ein Körper, dessen Dichte größer ist als die von Wasser, geht unter.",
+   "answer": true,
+   "explain": "Richtig, wenn er massiv ist. Ein hohler Stahlrumpf hat insgesamt eine kleinere mittlere Dichte und schwimmt."
+  },
+  {
+   "id": "phy-druck-24",
+   "topic": "druck",
+   "format": "mc",
+   "q": "Wie hoch ist der normale Luftdruck auf Meereshöhe ungefähr?",
+   "options": [
+    "1013 hPa",
+    "100 hPa",
+    "10 hPa",
+    "5000 hPa"
+   ],
+   "answer": 0,
+   "explain": "Der Normaldruck beträgt 1013 Hektopascal, das ist etwa 1 bar."
+  },
+  {
+   "id": "phy-licht-21",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Warum ist der Himmel tagsüber blau?",
+   "options": [
+    "Die Luft streut blaues Licht stärker als rotes.",
+    "Das Meer spiegelt sich im Himmel.",
+    "Die Sonne leuchtet blau.",
+    "Der Weltraum ist blau."
+   ],
+   "answer": 0,
+   "explain": "Das blaue Licht wird in alle Richtungen gestreut und kommt von überall am Himmel zu uns."
+  },
+  {
+   "id": "phy-licht-22",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Aus welchen Farben besteht weißes Sonnenlicht?",
+   "options": [
+    "aus allen Spektralfarben von Rot bis Violett",
+    "nur aus Weiß",
+    "nur aus Gelb",
+    "aus Schwarz und Weiß"
+   ],
+   "answer": 0,
+   "explain": "Ein Prisma zerlegt weißes Licht in seine Spektralfarben."
+  },
+  {
+   "id": "phy-licht-23",
+   "topic": "licht",
+   "format": "tf",
+   "q": "Ein Schatten entsteht, weil ein lichtundurchlässiger Körper das Licht abhält.",
+   "answer": true,
+   "explain": "Richtig. Hinter dem Körper kommt kein Licht an."
+  },
+  {
+   "id": "phy-licht-24",
+   "topic": "licht",
+   "format": "mc",
+   "q": "Wie ändert sich der Schatten eines Stabes, wenn die Lampe näher an den Stab rückt?",
+   "options": [
+    "Der Schatten wird größer.",
+    "Der Schatten wird kleiner.",
+    "Der Schatten verschwindet.",
+    "Der Schatten bleibt gleich."
+   ],
+   "answer": 0,
+   "explain": "Die Lichtstrahlen laufen dann stärker auseinander, der Schatten wird breiter."
+  },
+  {
+   "id": "phy-linsen-19",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Wie heißt der Fehler, bei dem man nahe Dinge scharf, ferne aber unscharf sieht?",
+   "options": [
+    "Kurzsichtigkeit",
+    "Weitsichtigkeit",
+    "Farbenblindheit",
+    "Nachtblindheit"
+   ],
+   "answer": 0,
+   "explain": "Bei Kurzsichtigkeit entsteht das Bild ferner Gegenstände vor der Netzhaut."
+  },
+  {
+   "id": "phy-linsen-20",
+   "topic": "linsen",
+   "format": "short",
+   "q": "Eine Brillenlinse hat eine Brechkraft von 4 dpt. Wie groß ist ihre Brennweite in cm?",
+   "answers": [
+    "25 cm"
+   ],
+   "strict": true,
+   "explain": "f = 1 : D = 1 : 4 dpt = 0,25 m = 25 cm."
+  },
+  {
+   "id": "phy-linsen-21",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Was passiert mit dem Bild auf der Netzhaut, bevor wir es aufrecht sehen?",
+   "options": [
+    "Das Gehirn dreht das umgekehrte Bild richtig herum.",
+    "Die Linse dreht es zweimal.",
+    "Die Pupille dreht es.",
+    "Es wird gar nicht gedreht."
+   ],
+   "answer": 0,
+   "explain": "Die Augenlinse erzeugt ein umgekehrtes Bild. Das Gehirn verarbeitet es so, dass wir die Welt aufrecht sehen."
+  },
+  {
+   "id": "phy-linsen-22",
+   "topic": "linsen",
+   "format": "tf",
+   "q": "Ein Diaprojektor oder Beamer erzeugt mit einer Sammellinse ein vergrößertes Bild.",
+   "answer": true,
+   "explain": "Richtig. Das Bild auf der Leinwand ist größer als das Bild im Gerät."
+  },
+  {
+   "id": "phy-linsen-23",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Wie heißt der Teil des Auges, der die Pupille umgibt und ihre Größe regelt?",
+   "options": [
+    "Regenbogenhaut (Iris)",
+    "Netzhaut",
+    "Hornhaut",
+    "Sehnerv"
+   ],
+   "answer": 0,
+   "explain": "Die Iris gibt dem Auge seine Farbe und wirkt wie die Blende einer Kamera."
+  },
+  {
+   "id": "phy-linsen-24",
+   "topic": "linsen",
+   "format": "mc",
+   "q": "Welche Linse ist in der Mitte dünner als am Rand?",
+   "options": [
+    "Zerstreuungslinse",
+    "Sammellinse",
+    "Lupe",
+    "Augenlinse"
+   ],
+   "answer": 0,
+   "explain": "Zerstreuungslinsen (konkav) sind innen dünn, Sammellinsen (konvex) innen dick."
+  },
+  {
+   "id": "phy-erde_mond-24",
+   "topic": "erde_mond",
+   "format": "mc",
+   "q": "Wie lange braucht die Erde für einen Umlauf um die Sonne?",
+   "options": [
+    "etwa 365 Tage",
+    "24 Stunden",
+    "etwa 29 Tage",
+    "etwa 10 Jahre"
+   ],
+   "answer": 0,
+   "explain": "Ein Umlauf dauert etwa 365 Tage und 6 Stunden. Daraus ergibt sich alle vier Jahre ein Schalttag."
+  },
+  {
+   "id": "phy-energie-21",
+   "topic": "energie",
+   "format": "short",
+   "q": "Ein Föhn hat eine Leistung von 1500 W und läuft 20 Minuten. Wie viel Energie braucht er in kWh?",
+   "answers": [
+    "0,5 kWh"
+   ],
+   "strict": true,
+   "explain": "E = P · t = 1,5 kW · 1/3 h = 0,5 kWh."
+  },
+  {
+   "id": "phy-energie-22",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Welche Energieumwandlung findet in einer Solarzelle statt?",
+   "options": [
+    "Lichtenergie → elektrische Energie",
+    "elektrische Energie → Licht",
+    "Wärme → Bewegungsenergie",
+    "chemische Energie → Wärme"
+   ],
+   "answer": 0,
+   "explain": "Solarzellen auf dem Dach wandeln Sonnenlicht direkt in Strom um."
+  },
+  {
+   "id": "phy-energie-23",
+   "topic": "energie",
+   "format": "tf",
+   "q": "Ein Ball, der hochgeworfen wird, hat am höchsten Punkt die meiste Lageenergie.",
+   "answer": true,
+   "explain": "Richtig. Die Bewegungsenergie wurde dort vollständig in Lageenergie umgewandelt. Beim Fallen läuft es umgekehrt."
+  },
+  {
+   "id": "phy-energie-24",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was bedeutet ein Wirkungsgrad von 25 % bei einem Automotor?",
+   "options": [
+    "Nur ein Viertel der Energie des Treibstoffs wird zu Bewegungsenergie.",
+    "Der Motor läuft nur ein Viertel der Zeit.",
+    "Das Auto fährt nur 25 km/h.",
+    "Ein Viertel des Benzins verdunstet."
+   ],
+   "answer": 0,
+   "explain": "Der Rest wird vor allem als Wärme an die Umgebung abgegeben."
+  },
+  {
+   "id": "phy-sonnensystem-23",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Welcher Planet hat einen Tag, der länger ist als sein Jahr?",
+   "options": [
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Erde"
+   ],
+   "answer": 0,
+   "explain": "Die Venus dreht sich sehr langsam und rückwärts. Eine Drehung dauert 243 Erdtage, ein Umlauf um die Sonne nur 225."
+  },
+  {
+   "id": "phy-sonnensystem-24",
+   "topic": "sonnensystem",
+   "format": "mc",
+   "q": "Wie viele Planeten hat unser Sonnensystem?",
+   "options": [
+    "8",
+    "9",
+    "7",
+    "12"
+   ],
+   "answer": 0,
+   "explain": "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun."
+  },
+  {
+   "id": "phy-stromkreis-20",
+   "topic": "stromkreis",
+   "format": "mc",
+   "q": "Was passiert bei einem Gewitter, wenn ein Blitz entsteht?",
+   "options": [
+    "Zwischen Wolke und Erde gleichen sich große Ladungen aus.",
+    "Die Wolke verbrennt.",
+    "Die Sonne spiegelt sich in der Wolke.",
+    "Regentropfen werden heiß."
+   ],
+   "answer": 0,
+   "explain": "Ein Blitz ist eine riesige elektrische Entladung. Der Donner entsteht, weil sich die Luft dabei schlagartig ausdehnt."
+  },
+  {
+   "id": "phy-stromkreis-21",
+   "topic": "stromkreis",
+   "format": "tf",
+   "q": "Ungleichnamige Ladungen (+ und −) ziehen sich an.",
+   "answer": true,
+   "explain": "Richtig. Gleichnamige Ladungen stoßen sich ab."
+  },
+  {
+   "id": "phy-stromkreis-22",
+   "topic": "stromkreis",
+   "format": "mc",
+   "q": "Warum hat ein Kabel einen Kupferdraht innen und eine Kunststoffhülle außen?",
+   "options": [
+    "Kupfer leitet, Kunststoff isoliert.",
+    "Kunststoff leitet besser als Kupfer.",
+    "Die Hülle macht das Kabel schwerer.",
+    "Kupfer ist billiger als Kunststoff."
+   ],
+   "answer": 0,
+   "explain": "Die Isolierung schützt vor Stromschlag und Kurzschluss."
+  },
+  {
+   "id": "phy-stromkreis-23",
+   "topic": "stromkreis",
+   "format": "mc",
+   "q": "In welche Richtung fließt der Strom nach der technischen Stromrichtung?",
+   "options": [
+    "vom Pluspol zum Minuspol",
+    "vom Minuspol zum Pluspol",
+    "im Kreis ohne Richtung",
+    "nur bei Wechselstrom"
+   ],
+   "answer": 0,
+   "explain": "Die Elektronen bewegen sich tatsächlich vom Minuspol zum Pluspol. Die technische Stromrichtung wurde festgelegt, bevor man das wusste."
+  },
+  {
+   "id": "phy-stromkreis-24",
+   "topic": "stromkreis",
+   "format": "multi",
+   "q": "Welche Geräte nutzen vor allem die Wärmewirkung des Stroms?",
+   "options": [
+    "Wasserkocher",
+    "Toaster",
+    "Föhn",
+    "Taschenrechner"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Im Taschenrechner ist Wärme nur ein unerwünschter Nebeneffekt."
+  },
+  {
+   "id": "phy-strom_spannung-22",
+   "topic": "strom_spannung",
+   "format": "short",
+   "q": "Ein Föhn liegt an 230 V und nimmt 1150 W auf. Wie groß ist die Stromstärke in Ampere?",
+   "answers": [
+    "5 A"
+   ],
+   "strict": true,
+   "explain": "I = P : U = 1150 W : 230 V = 5 A."
+  },
+  {
+   "id": "phy-strom_spannung-23",
+   "topic": "strom_spannung",
+   "format": "short",
+   "q": "Zwei Widerstände mit je 10 Ω sind in Reihe geschaltet und liegen an 6 V. Wie groß ist die Stromstärke in Ampere?",
+   "answers": [
+    "0,3 A"
+   ],
+   "strict": true,
+   "explain": "R = 10 Ω + 10 Ω = 20 Ω. I = U : R = 6 V : 20 Ω = 0,3 A."
+  },
+  {
+   "id": "phy-strom_spannung-24",
+   "topic": "strom_spannung",
+   "format": "mc",
+   "q": "Eine Batterie hat 9 V. Was gibt die Zahl an?",
+   "options": [
+    "die Spannung, also den Antrieb für den Strom",
+    "die Stromstärke",
+    "den Widerstand",
+    "die Lebensdauer in Stunden"
+   ],
+   "answer": 0,
+   "explain": "Die Spannung wird in Volt gemessen. Sie treibt die Elektronen durch den Stromkreis."
+  },
+  {
+   "id": "phy-waerme-23",
+   "topic": "waerme",
+   "format": "mc",
+   "q": "Warum trägt man im Winter mehrere Schichten Kleidung?",
+   "options": [
+    "Die Luft zwischen den Schichten ist ein schlechter Wärmeleiter.",
+    "Kleidung erzeugt Wärme.",
+    "Mehr Stoff ist schwerer.",
+    "Die Kälte kann nicht durch Stoff."
+   ],
+   "answer": 0,
+   "explain": "Ruhende Luft isoliert gut. Deshalb wärmen auch Daunenjacken und Doppelfenster."
+  },
+  {
+   "id": "phy-waerme-24",
+   "topic": "waerme",
+   "format": "short",
+   "q": "Wie viel Grad Celsius sind 300 K? Rechne mit 273.",
+   "answers": [
+    "27 °C"
+   ],
+   "strict": true,
+   "explain": "300 − 273 = 27 °C."
+  },
+  {
+   "id": "phy-magnetismus-21",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Was ist elektromagnetische Induktion?",
+   "options": [
+    "Ein bewegter Magnet in einer Spule erzeugt eine Spannung.",
+    "Ein Magnet wird warm.",
+    "Strom macht Eisen schwerer.",
+    "Ein Kompass zeigt nach Süden."
+   ],
+   "answer": 0,
+   "explain": "Darauf beruhen Fahrraddynamo und Generator in Kraftwerken."
+  },
+  {
+   "id": "phy-magnetismus-22",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Welches Gerät wandelt Bewegungsenergie in elektrische Energie um?",
+   "options": [
+    "Generator",
+    "Elektromotor",
+    "Glühlampe",
+    "Kompass"
+   ],
+   "answer": 0,
+   "explain": "Der Generator ist das Gegenstück zum Elektromotor."
+  },
+  {
+   "id": "phy-magnetismus-23",
+   "topic": "magnetismus",
+   "format": "tf",
+   "q": "Ein Kompass zeigt in der Nähe eines Magneten nicht mehr zuverlässig nach Norden.",
+   "answer": true,
+   "explain": "Richtig. Das Magnetfeld des Magneten überlagert das schwache Erdmagnetfeld."
+  },
+  {
+   "id": "phy-magnetismus-24",
+   "topic": "magnetismus",
+   "format": "mc",
+   "q": "Wozu dient ein Transformator?",
+   "options": [
+    "um Wechselspannungen herauf- oder herabzusetzen",
+    "um Gleichstrom zu speichern",
+    "um Licht zu erzeugen",
+    "um Wasser zu erwärmen"
+   ],
+   "answer": 0,
+   "explain": "Ein Ladegerät setzt zum Beispiel die 230 V der Steckdose auf wenige Volt herab."
   }
  ]
 }
