@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.14-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.15-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -38,7 +38,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
 - **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. Mathe bis zum Unterthema, der Stoff der letzten Woche kommt öfter dran.
-- **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 53 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Entdecker“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
+- **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 74 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
@@ -53,7 +53,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
   </tr>
   <tr>
     <td><b>Bildhilfen:</b> Zum Hinweis gibt es Bruchstreifen und -kreise, ein Punktefeld beim Einmaleins und einen Zahlenstrahl bei negativen Zahlen.</td>
-    <td><b>Abzeichen:</b> 53 Medaillen mit eigener Grafik, eigene Abzeichen je Fach und ein Profi-Abzeichen je Thema. Sie zeigen Fortschritt, ohne an den Sternen etwas zu ändern.</td>
+    <td><b>Abzeichen:</b> 74 Medaillen mit eigener Grafik, eigene Abzeichen je Fach und ein Profi-Abzeichen je Thema. Sie zeigen Fortschritt, ohne an den Sternen etwas zu ändern.</td>
   </tr>
   <tr>
     <td><img src="docs/bilder/kind-start.png" alt="Startseite des Kindes mit neuen Abzeichen"></td>
@@ -132,7 +132,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und kommen dreimal so oft. Optional aus einem `input_text`-Helfer in Home Assistant |
 | Klassenbuch (EduPage) | Optional: Lehrstoff aus EduPage (Schüler- oder Elternkonto) für das ganze Schuljahr, danach werktags ab 15 Uhr. Zuordnung zu Thema bzw. Mathe-Unterthema, je Thema „wie oft, zuletzt“. Vorschlag mit Knopf oder automatisch freischalten (Ereignis `mathewelt_klassenbuch`); Mathe-Stoff der letzten Woche wird Lehrstoff der Woche |
 | Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
-| Abzeichen | 53 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Alleskönner, Alles erledigt, Sterne aller Fächer …). Je eingeschaltetem Fach sieben eigene: erster Stern, 10, 25 und 50 Sterne, eine Serie fehlerfrei, 3 Themen entdeckt, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
+| Abzeichen | 74 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Volltreffer mit allen 6 Fächern an einem Tag, Alleskönner, Alles erledigt, Sterne aller Fächer, Ein Jahr dabei, Themen-Sammler, Abzeichen-Sammler …). Je eingeschaltetem Fach zehn eigene: erster Stern, 10, 25, 50 und 100 Sterne, eine Serie fehlerfrei, 3 und 6 Themen entdeckt, 3 Profi-Themen, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
 | Wochenziele | Automatisch aus dem Lernstand: Mathe-Sterne der Woche, je eingeschaltetem Fach so viele Sterne wie Lerntage im Plan (ab 4 Tagen darf einer fehlen), Fehlerheft-Aufgaben aller Fächer richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
