@@ -149,6 +149,9 @@ export async function pSubjects(root) {
         h("a", { class: "btn sm", href: "#/eltern/pruefen" }, "Jetzt prüfen")));
     }
     root.append(todayCard(v.today));
+    const kb = h("div", { class: "card" });
+    root.append(kb);
+    klassenbuchCard(kb);
 
     // Fächer
     const sc = h("div", { class: "card" }, h("h2", {}, "Fächer"),
@@ -207,4 +210,89 @@ export async function pSubjects(root) {
     }
     root.append(pc);
   }
+}
+
+
+// Klassenbuch (EduPage): was im Schuljahr dran war, je Thema zusammengefasst
+const KB_STATUS = { neu: ["neu", "warn"], frei: ["frei", "ok"], abgelehnt: ["passt nicht", ""],
+  unbekannt: ["kein passendes Thema", ""] };
+
+async function klassenbuchCard(card, data = null) {
+  let d = data;
+  if (!d) {
+    try { d = await api("parent/klassenbuch"); } catch (e) { card.remove(); return; }
+  }
+  card.replaceChildren(h("h2", {}, "📒 Klassenbuch (EduPage)"));
+  if (!d.configured) {
+    card.append(h("p", { class: "small muted" }, "Die Lernwelt kann den Lehrstoff aus dem EduPage-Klassenbuch lesen und die passenden Themen freischalten. "
+      + "Dafür in Einstellungen → Apps → Lernwelt → Konfiguration „edupage_username“, „edupage_password“ und „edupage_subdomain“ eintragen "
+      + "(Schülerkonto des Kindes oder Elternkonto, dann zusätzlich „edupage_child“ mit dem Namen des Kindes) und die App neu starten."));
+    return;
+  }
+  const st = d.status || {};
+  if (d.running) {
+    card.append(h("p", { class: "small" }, st.last_ok ? "Rufe den Lehrstoff der letzten Tage ab …"
+      : `Rufe den Lehrstoff seit ${fmtDate(d.school_year_start, true)} ab. Das dauert beim ersten Mal ein bis zwei Minuten …`));
+    setTimeout(() => { if (card.isConnected) klassenbuchCard(card); }, 4000);
+    return;
+  }
+  const fetchBtn = h("button", { class: "btn sm soft" }, "Jetzt abrufen");
+  fetchBtn.onclick = async () => {
+    fetchBtn.disabled = true;
+    try { klassenbuchCard(card, await api("parent/klassenbuch/abrufen", { method: "POST" })); }
+    catch (e) { toast(e.message); klassenbuchCard(card); }
+  };
+  const auto = h("input", { type: "checkbox", checked: d.auto });
+  auto.onchange = async () => {
+    try { await api("parent/settings", { method: "PUT", body: { klassenbuch_auto: auto.checked } });
+      toast(auto.checked ? "Passende Themen werden ab jetzt nach jedem Abruf freigeschaltet" : "Ab jetzt nur Vorschläge"); }
+    catch (e) { toast(e.message); auto.checked = !auto.checked; }
+  };
+  let line = "Noch nicht abgerufen. Beim ersten Abruf holt die Lernwelt das ganze Schuljahr, danach werktags ab 15 Uhr die neuen Tage.";
+  if (st.last_ok) line = `Zuletzt abgerufen ${fmtDate(st.last_ok.slice(0, 10))}, ${st.last_ok.slice(11, 16)} Uhr: ${st.lessons} Stunden, davon ${st.with_curriculum} mit Lehrstoff.`;
+  card.append(h("p", { class: "small muted" }, line));
+  if (st.last_ok && st.lessons && !st.with_curriculum) {
+    card.append(h("div", { class: "banner bad small" }, "Es kam kein Lehrstoff an. Vielleicht zeigt EduPage diesem Konto keinen Lehrstoff. Probier das andere Konto (Kind oder Eltern)."));
+  }
+  if (st.error) card.append(h("div", { class: "banner bad small" }, st.error));
+  const groups = d.topics || [];
+  const fresh = groups.filter((g) => g.status === "neu");
+  const allBtn = fresh.length ? h("button", { class: "btn sm" }, `Alle ${fresh.length} neuen freischalten`) : null;
+  if (allBtn) allBtn.onclick = async () => {
+    try { const nd = await api("parent/klassenbuch/alle-freischalten", { method: "POST" }); toast("Freigeschaltet"); klassenbuchCard(card, nd); }
+    catch (e) { toast(e.message); }
+  };
+  card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
+    h("label", {}, auto, " passende Themen automatisch freischalten")));
+  if (!groups.length) {
+    if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer der Lernwelt im Klassenbuch."));
+    return;
+  }
+  card.append(h("p", { class: "small muted" }, `Seit ${fmtDate(d.school_year_start, true)} im Unterricht, je Thema zusammengefasst. In Mathe wird der Stoff der letzten Woche zusätzlich öfter geübt.`));
+  const act = async (path, g) => {
+    try {
+      const nd = await api(`parent/klassenbuch/${path}`, { method: "POST", body: { subject: g.subject_id, target: g.match.target } });
+      toast(path === "freischalten" ? `${g.match.label} ist freigeschaltet` : "Gemerkt");
+      klassenbuchCard(card, nd);
+    } catch (err) { toast(err.message); }
+  };
+  const list = h("div", { class: "kb-list" });
+  const doneGroups = groups.filter((g) => g.status === "frei" || g.status === "abgelehnt");
+  const more = h("details", {}, h("summary", { class: "small" }, `Schon frei oder abgelehnt (${doneGroups.length})`));
+  for (const g of groups) {
+    const target = g.status === "frei" || g.status === "abgelehnt" ? more : list;
+    const [txt, cls] = KB_STATUS[g.status] || [g.status, ""];
+    const btns = g.status === "neu" || g.status === "abgelehnt"
+      ? [h("button", { class: "btn sm", onclick: () => act("freischalten", g) }, "Freischalten"),
+         g.status === "neu" ? h("button", { class: "btn sm soft", onclick: () => act("passt-nicht", g) }, "Passt nicht") : null]
+      : [];
+    const when = g.count === 1 ? `am ${fmtDate(g.last)}` : `${g.count}× dran, zuletzt ${fmtDate(g.last)}`;
+    target.append(h("div", { class: "topic" },
+      h("div", { class: "row" }, h("strong", {}, `${emoji(g.subject_id)} ${g.match ? g.match.label : g.subject_name}`),
+        h("span", { class: "badge " + cls }, txt), h("span", { class: "small muted" }, when)),
+      h("p", { class: "small muted" }, (g.match ? g.subject_name + " · " : "") + "Klassenbuch: ", h("em", {}, g.examples.join(" · "))),
+      btns.length ? h("div", { class: "row small" }, ...btns) : null));
+  }
+  card.append(list);
+  if (doneGroups.length) card.append(more);
 }

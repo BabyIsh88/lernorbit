@@ -163,3 +163,15 @@
       data:
         title: "Lernwelt: heute alles erledigt"
         message: "{{ state_attr('sensor.lernwelt_heute', 'text') }}."
+
+- alias: "Lernwelt: Neue Themen aus dem Klassenbuch"
+  description: "Eltern erfahren, welche Themen die Lernwelt nach dem EduPage-Abruf freigeschaltet hat (nur bei „automatisch freischalten“)."
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_klassenbuch
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Lernwelt: neue Themen aus dem Klassenbuch"
+        message: "{{ trigger.event.data.freigeschaltet | join(', ') }}"

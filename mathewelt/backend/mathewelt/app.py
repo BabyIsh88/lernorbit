@@ -45,6 +45,7 @@ def _scheduler() -> None:
     last_publish = 0.0
     last_holiday = 0.0
     last_lehrstoff = 0.0
+    last_klassenbuch = 0.0
     while not state.stop.wait(60):
         try:
             mw = state.mw
@@ -61,6 +62,10 @@ def _scheduler() -> None:
             if time.monotonic() - last_lehrstoff > 300:
                 mw.sync_lehrstoff()
                 last_lehrstoff = time.monotonic()
+            if time.monotonic() - last_klassenbuch > 900:
+                from . import klassenbuch
+                klassenbuch.tick(mw)
+                last_klassenbuch = time.monotonic()
             if time.monotonic() - last_publish > 600:
                 mw.publish()
                 last_publish = time.monotonic()
@@ -87,6 +92,9 @@ async def lifespan(app: FastAPI):
     db = Database(DATA_DIR / "mathewelt.sqlite")
     state.mw = Mathewelt(db, Clock(), ha)
     state.roles = RoleResolver(str(DATA_DIR / "options.json"))
+    from . import klassenbuch
+    klassenbuch.OPTIONS_FILE = DATA_DIR / "options.json"
+    log.info("EduPage-Klassenbuch: %s", "eingerichtet" if klassenbuch.configured() else "nicht eingerichtet")
     for entry in state.roles.name_entries():
         log.warning("Konfiguration: „%s“ ist keine Benutzer-ID und wird ignoriert. "
                     "Bitte die 32-stellige ID aus Einstellungen → Personen → Benutzer eintragen.", entry)
@@ -674,6 +682,38 @@ def p_lehrstoff(u: User = Depends(parent_only)):
 async def p_lehrstoff_set(request: Request, u: User = Depends(parent_only)):
     body = await request.json()
     return mw().apply_lehrstoff(str(body.get("text", "")), u.label)
+
+
+@app.get("/api/parent/klassenbuch")
+def p_klassenbuch(u: User = Depends(parent_only)):
+    from . import klassenbuch
+    return klassenbuch.overview(mw())
+
+
+@app.post("/api/parent/klassenbuch/abrufen")
+def p_klassenbuch_fetch(u: User = Depends(parent_only)):
+    from . import klassenbuch
+    return klassenbuch.start_fetch(mw(), u.label)
+
+
+@app.post("/api/parent/klassenbuch/alle-freischalten")
+def p_klassenbuch_apply_all(u: User = Depends(parent_only)):
+    from . import klassenbuch
+    return klassenbuch.apply_all(mw(), u.label)
+
+
+@app.post("/api/parent/klassenbuch/freischalten")
+async def p_klassenbuch_apply(request: Request, u: User = Depends(parent_only)):
+    from . import klassenbuch
+    body = await request.json()
+    return klassenbuch.apply(mw(), str(body.get("subject", "")), str(body.get("target", "")), u.label)
+
+
+@app.post("/api/parent/klassenbuch/passt-nicht")
+async def p_klassenbuch_dismiss(request: Request, u: User = Depends(parent_only)):
+    from . import klassenbuch
+    body = await request.json()
+    return klassenbuch.dismiss(mw(), str(body.get("subject", "")), str(body.get("target", "")), u.label)
 
 
 @app.get("/api/parent/people")

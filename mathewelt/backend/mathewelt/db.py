@@ -353,6 +353,22 @@ CREATE TABLE IF NOT EXISTS lw_not_taught (
     resolved_at TEXT,
     resolved_by TEXT
 );
+-- Lernwelt 0.1.12: Lehrstoff aus dem EduPage-Klassenbuch
+CREATE TABLE IF NOT EXISTS kb_lessons (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    day        TEXT NOT NULL,
+    period     TEXT NOT NULL DEFAULT '',
+    subject    TEXT NOT NULL,
+    curriculum TEXT NOT NULL,
+    fetched_at TEXT NOT NULL,
+    UNIQUE (day, period, subject)
+);
+CREATE TABLE IF NOT EXISTS kb_dismissed (
+    subject_id TEXT NOT NULL,
+    target     TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (subject_id, target)
+);
 """
 STAR_LEDGER_V2 = """
 CREATE TABLE star_ledger_v2 (
