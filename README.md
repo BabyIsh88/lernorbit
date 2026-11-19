@@ -25,7 +25,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 > **Aus der Mathewelt wird die Lernwelt.** Ab 0.1.0 gibt es sechs Fächer (Mathematik, Deutsch, Geografie, Chemie,
 > Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher. Biologie (seit 0.1.2),
 > Geografie mit Karten (seit 0.1.3), Physik mit Astronomie (seit 0.1.4), Chemie (seit 0.1.5) und Deutsch
-> (seit 0.1.6) haben geprüfte Aufgaben. Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
+> (seit 0.1.6) haben geprüfte Aufgaben, zusammen über 1.800, mindestens 24 je Thema (seit 0.1.9). Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
 > installiert hat, steigt einmalig per Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
 
@@ -35,11 +35,12 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
 - **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der vollständige Rechenweg zum Durchklicken: schriftlich Ziffer für Ziffer wie im Heft, bei Brüchen jeder Zwischenschritt. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
-- **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen mit neuen Zahlen zurück.
+- **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
 - **Wochenziele und Abzeichen.** Kleine Ziele für jede Woche und 31 Abzeichen plus „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
-- **Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
+- **Sechs Fächer, viel Abwechslung.** Über 1.800 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
+- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das kommt öfter dran.
 - **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Konten bei Dritten, keine Werbung, keine KI.
@@ -181,6 +182,11 @@ geht das auch aus Home Assistant, z. B. per Sprachassistent oder Automation.
 Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das geht in jedem Fach. Das Unterthema pausiert, bis die Eltern es in der Übersicht oder im Aufgabenkatalog wieder freigeben.
 Im Tagestraining geht das bis zu dreimal pro Serie, im Einstufungstest ohne Grenze.
 
+**Wiederholen sich die Aufgaben nicht ständig?**
+In Mathe werden die Zahlen jedes Mal neu erzeugt. In den anderen Fächern hat jedes Thema mindestens 24 Aufgaben, und
+die App nimmt zuerst die, die das Kind noch nie oder am längsten nicht gesehen hat. Bei zwei freigegebenen Themen und
+drei Serien pro Woche wiederholt sich drei Wochen lang nichts. Je mehr Themen frei sind, desto länger.
+
 **Unser Kind wechselt die Klasse oder hatte lange Pause. Wie fangen wir neu an?**
 Elternbereich → Einstellungen → Klasse wählen, oder „Neu anfangen“. Danach kommt ein neuer Einstufungstest.
 
@@ -198,7 +204,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
-- **Mehr Aufgaben je Fach**: weitere geprüfte Pakete, zum Beispiel für Klasse 9/10. Alle sechs Fächer sind seit 0.1.6 dabei
+- **Weitere Klassenstufen**: geprüfte Pakete für Klasse 5/6 und 9/10. Alle sechs Fächer sind seit 0.1.6 dabei, seit 0.1.9 mit mindestens 24 Aufgaben je Thema
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
