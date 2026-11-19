@@ -2,7 +2,9 @@
 
 Die Ziele ergeben sich aus dem, was die App ohnehin weiß, und brauchen keine Einstellung:
     * Sterne: an fast jedem Lerntag der Woche einen Stern (bei 4 oder 5 Lerntagen darf einer fehlen)
-    * Fehlerheft: bis zu 3 fällige Aufgaben richtig wiederholen (nur wenn diese Woche etwas fällig ist)
+    * je eingeschaltetes Fach: so viele Sterne, wie das Fach diese Woche Lerntage im Plan hat (bei 4 oder 5 darf
+      einer fehlen). Ohne Plan in dieser Woche gibt es für das Fach kein Ziel.
+    * Fehlerheft (alle Fächer): bis zu 3 fällige Aufgaben richtig wiederholen (nur wenn diese Woche etwas fällig ist)
     * Lehrstoff der Woche: 10 Aufgaben aus dem Schwerpunkt beim ersten Versuch richtig (nur mit Schwerpunkt)
     * Blitzrunde: 3 Runden
 
@@ -36,9 +38,18 @@ def week_goals(mw, day: date | None = None) -> dict:
         goals.append({"code": "sterne", "icon": "star", "title": f"{target} Stern{'e' if target != 1 else ''} sammeln",
                       "value": stars, "target": target})
 
+    subject_goals = _subject_goals(mw, learning, a, b)
+    if subject_goals and goals:
+        goals[0]["title"] = "Mathe: " + goals[0]["title"]
+    goals += subject_goals
+
     fixed = mw.db.one("SELECT COUNT(*) c FROM tasks t JOIN sessions s ON s.id=t.session_id WHERE s.day BETWEEN ? AND ? "
                       "AND t.first_correct=1 AND t.data LIKE '%\"review_id\":%'", (a, b))["c"]
+    fixed += mw.db.one("SELECT COUNT(*) c FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id WHERE s.day BETWEEN ? AND ? "
+                       "AND t.fh_id IS NOT NULL AND t.done=1 AND t.first_correct=1", (a, b))["c"]
     due = mw.db.one("SELECT COUNT(*) c FROM review_items WHERE status='open' AND due_day<=?", (b,))["c"]
+    due += mw.db.one("SELECT COUNT(*) c FROM lw_review r JOIN subjects s ON s.id=r.subject_id "
+                     "WHERE r.status='open' AND r.due_day<=? AND s.enabled=1", (b,))["c"]
     if fixed or due:
         target = min(FEHLERHEFT_TARGET, fixed + due)
         goals.append({"code": "fehlerheft", "icon": "magnifier",
@@ -65,6 +76,25 @@ def week_goals(mw, day: date | None = None) -> dict:
     done = sum(g["done"] for g in goals)
     return {"week": iso_week(mon), "monday": a, "goals": goals, "done": done, "total": len(goals),
             "all_done": bool(goals) and done == len(goals)}
+
+
+def _subject_goals(mw, learning: list[date], a: str, b: str) -> list[dict]:
+    """Ein Sterne-Ziel je eingeschaltetem Katalogfach, das diese Woche im Lernplan steht."""
+    from .lernwelt import has_tasks, plan_for
+    out = []
+    for s in mw.db.q("SELECT id, name FROM subjects WHERE enabled=1 AND archived=0 AND id!='mathe' ORDER BY sort, id"):
+        if not has_tasks(mw, s["id"]):
+            continue
+        days = [d for d in learning if plan_for(mw, s["id"], d)[d.weekday()]["count"]]
+        if not days:
+            continue
+        target = len(days) - (1 if len(days) >= 4 else 0)
+        stars = mw.db.one("SELECT COUNT(*) c FROM star_ledger WHERE subject_id=? AND reason='daily' AND delta>0 "
+                          "AND day BETWEEN ? AND ?", (s["id"], a, b))["c"]
+        out.append({"code": f"fach:{s['id']}", "icon": "star", "subject": s["id"],
+                    "title": f"{s['name']}: {target} Stern{'e' if target != 1 else ''} sammeln",
+                    "value": stars, "target": target})
+    return out
 
 
 def weeks_all_done(mw) -> int:

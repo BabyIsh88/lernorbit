@@ -643,6 +643,11 @@ def _maybe_finish(m, sid: int) -> None:
                                      f"{sub['name']}: Lerntag geschafft", subject=s["subject_id"])
     m.db.x("UPDATE lw_sessions SET status='completed', completed_at=?, result=? WHERE id=?",
            (m.clock.iso(), json.dumps(result), sid))
+    from . import badges
+    new = badges.award_new(m)
+    if new:
+        result["badges_new"] = new
+        m.db.x("UPDATE lw_sessions SET result=? WHERE id=?", (json.dumps(result), sid))
     m._event("fach_serie_abgeschlossen", {"fach": s["subject_id"], "fach_name": sub["name"], "richtig": counted,
                                           "gesamt": total, "stern": result["star"]})
 
