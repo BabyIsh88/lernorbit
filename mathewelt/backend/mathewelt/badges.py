@@ -52,13 +52,37 @@ BADGES: dict[str, tuple[str, str, str, str]] = {
     "faecher_alle": ("Alleskönner", "In jedem eingeschalteten Fach mindestens einen Stern", "crown", "violet"),
     "alles_geschafft": ("Alles erledigt", "An einem Tag alle geplanten Fächer geschafft", "check", "green"),
     "alles_geschafft_5": ("Volles Programm", "An 5 Tagen alle geplanten Fächer geschafft", "trophy", "green"),
+    # Lernwelt 0.1.11
+    "faecher_5": ("Universalgenie", "An einem Tag in 5 Fächern einen Stern verdient", "brain", "violet"),
+    "alles_geschafft_20": ("Pflichtbewusst", "An 20 Tagen alle geplanten Fächer geschafft", "crown", "green"),
+    "gesamt_50": ("Sternschnuppen", "50 Sterne in allen Fächern zusammen", "stars", "pink"),
+    "gesamt_150": ("Milchstraße", "150 Sterne in allen Fächern zusammen", "planet", "pink"),
+    "gesamt_300": ("Universum", "300 Sterne in allen Fächern zusammen", "rocket", "violet"),
+    "lerntage_10": ("Treue Seele", "An 10 verschiedenen Tagen gelernt", "calendar", "teal"),
+    "lerntage_30": ("Gewohnheitstier", "An 30 verschiedenen Tagen gelernt", "calendar", "blue"),
+    "lerntage_100": ("Hundert Tage", "An 100 verschiedenen Tagen gelernt", "calendar", "gold"),
+    "wochenende": ("Wochenend-Held", "Am Wochenende freiwillig geübt", "sun", "orange"),
+    "serie_30": ("Monatsheld", "30 erfolgreiche Lerntage hintereinander", "infinity", "gold"),
+    "fehlerfrei_alle_10": ("Makellos", "10 Serien in allen Fächern komplett beim ersten Versuch richtig", "check", "violet"),
+    "fehlerheft_50": ("Fehler-Bezwinger", "50 Aufgaben aus dem Fehlerheft ausgebügelt", "magnifier", "violet"),
+    "katalog_100": ("Wissensdurst", "100 Aufgaben in den anderen Fächern (ohne Mathe) gelöst", "book", "teal"),
+    "katalog_500": ("Bücherwurm", "500 Aufgaben in den anderen Fächern (ohne Mathe) gelöst", "book", "gold"),
+    "aufgaben_2000": ("Wissensriese", "2000 Aufgaben in allen Fächern gelöst", "mountain", "violet"),
+    "blitz_runden_25": ("Blitz-Meister", "25 Blitzrunden gespielt", "bolt", "gold"),
+    "wochenziel_10": ("Zielprofi", "In 10 Wochen alle Wochenziele geschafft", "target", "violet"),
+    "probe_3": ("Prüfungsprofi", "3 Probe-Klassenarbeiten geschrieben", "clock", "violet"),
 }
 # Abzeichen je Katalogfach: Kennung fach:<fach>:<art>
 SUBJECT_BADGES = {
     "1": ("{name}-Start", "Den ersten Stern in {name} verdient", "{icon}"),
     "10": ("{name}-Fan", "10 Sterne in {name} gesammelt", "stars"),
     "fehlerfrei": ("{name} fehlerfrei", "Eine Serie in {name} komplett beim ersten Versuch richtig", "check"),
+    "25": ("{name}-Experte", "25 Sterne in {name} gesammelt", "medal"),
+    "50": ("{name}-Meister", "50 Sterne in {name} gesammelt", "crown"),
+    "entdecker": ("{name}-Entdecker", "In 3 Themen von {name} je 5 Aufgaben richtig gelöst", "compass"),
+    "fehlerheft": ("{name}-Fehlerjäger", "5 Aufgaben aus dem Fehlerheft in {name} ausgebügelt", "magnifier"),
 }
+ENTDECKER_THEMEN, ENTDECKER_AUFGABEN, FACH_FEHLERHEFT = 3, 5, 5
 SUBJECT_STYLE = {"deutsch": ("book", "red"), "geografie": ("globe", "green"), "chemie": ("flask", "violet"),
                  "physik": ("atom", "orange"), "biologie": ("leaf", "teal")}
 PROFI_RUN = 10  # so viele Aufgaben eines Themas hintereinander beim ersten Versuch richtig
@@ -96,7 +120,14 @@ def _stats(mw) -> dict:
                       "WHERE t.final_correct=1 AND s.kind!='placement' GROUP BY t.topic_id HAVING COUNT(*)>=20)")["c"]
     top = db.one("SELECT COUNT(*) c FROM skills WHERE level=3 AND source='adaptiv'")["c"]
     from .goals import weeks_all_done
-    return {"stars": stars, "solved": solved, "solved_math": solved_math, "fixed": fixed, "rewards": rewards, "blitz": blitz,
+    stars_all = db.one("SELECT COUNT(*) c FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0")["c"]
+    days = [r["day"] for r in db.q(
+        "SELECT day FROM sessions WHERE status='completed' AND kind!='placement' UNION "
+        "SELECT day FROM lw_sessions WHERE status='completed' UNION "
+        "SELECT day FROM blitz_rounds WHERE status='done'")]
+    weekend = any(date.fromisoformat(d).weekday() >= 5 for d in days if d)
+    return {"stars_all": stars_all, "learn_days": len(days), "weekend": weekend, "solved_cat": solved - solved_math,
+            "stars": stars, "solved": solved, "solved_math": solved_math, "fixed": fixed, "rewards": rewards, "blitz": blitz,
             "flawless": flawless, "very_good": very_good, "rounds": rounds,
             "probes": len(probes), "probe_grades": {p.get("grade") for p in probes},
             "comeback": comeback, "topics20": topics20, "top_level": top,
@@ -155,6 +186,12 @@ def earned_codes(mw) -> set[str]:
         "probe_sehr_gut": "sehr gut" in st["probe_grades"],
         "wochenziel_1": st["goal_weeks"] >= 1, "wochenziel_4": st["goal_weeks"] >= 4,
         "comeback": st["comeback"], "allrounder": st["topics20"] >= 5, "gipfel": st["top_level"] >= 1,
+        "gesamt_50": st["stars_all"] >= 50, "gesamt_150": st["stars_all"] >= 150, "gesamt_300": st["stars_all"] >= 300,
+        "lerntage_10": st["learn_days"] >= 10, "lerntage_30": st["learn_days"] >= 30, "lerntage_100": st["learn_days"] >= 100,
+        "wochenende": st["weekend"], "serie_30": st["best_streak"] >= 30,
+        "fehlerheft_50": st["fixed"] >= 50, "katalog_100": st["solved_cat"] >= 100, "katalog_500": st["solved_cat"] >= 500,
+        "aufgaben_2000": st["solved"] >= 2000, "blitz_runden_25": st["rounds"] >= 25,
+        "wochenziel_10": st["goal_weeks"] >= 10, "probe_3": st["probes"] >= 3,
     }
     codes = {c for c, ok in rules.items() if ok}
     codes |= {f"profi:{t}" for t in _profi_topics(mw)}
@@ -174,15 +211,23 @@ def _subject_codes(mw) -> set[str]:
                   "GROUP BY subject_id"):
         if r["c"] >= 1:
             out.add(f"fach:{r['subject_id']}:1")
-        if r["c"] >= 10:
-            out.add(f"fach:{r['subject_id']}:10")
-    rows = db.q("SELECT s.id sid, s.subject_id, s.status, b.topic_id, t.first_correct, t.review FROM lw_tasks t "
+        for n in ("10", "25", "50"):
+            if r["c"] >= int(n):
+                out.add(f"fach:{r['subject_id']}:{n}")
+    for r in db.q("SELECT subject_id FROM lw_review WHERE status='done' GROUP BY subject_id HAVING COUNT(*)>=?",
+                  (FACH_FEHLERHEFT,)):
+        out.add(f"fach:{r['subject_id']}:fehlerheft")
+    rows = db.q("SELECT s.id sid, s.subject_id, s.status, b.topic_id, t.first_correct, t.review, t.final_correct FROM lw_tasks t "
                 "JOIN lw_sessions s ON s.id=t.session_id JOIN task_bank b ON b.id=t.bank_id "
                 "WHERE t.done=1 ORDER BY s.day, s.id, t.idx")
     flawless: dict[int, bool] = {}
     run: dict[tuple, int] = {}
+    solved: dict[tuple, int] = {}
     for r in rows:
         ok = _ok_first(r)
+        if r["review"] == "ok" or (r["review"] is None and r["final_correct"]):
+            k = (r["subject_id"], r["topic_id"])
+            solved[k] = solved.get(k, 0) + 1
         if r["status"] == "completed":
             flawless[r["sid"]] = flawless.get(r["sid"], True) and ok
         key = (r["subject_id"], r["topic_id"])
@@ -191,12 +236,24 @@ def _subject_codes(mw) -> set[str]:
             out.add(f"profi:{key[0]}:{key[1]}")
     subj = {r["id"]: r["subject_id"] for r in db.q("SELECT id, subject_id FROM lw_sessions")}
     out |= {f"fach:{subj[sid]}:fehlerfrei" for sid, ok in flawless.items() if ok}
+    topics_per: dict[str, int] = {}
+    for (sid, _), n in solved.items():
+        if n >= ENTDECKER_AUFGABEN:
+            topics_per[sid] = topics_per.get(sid, 0) + 1
+    out |= {f"fach:{sid}:entdecker" for sid, n in topics_per.items() if n >= ENTDECKER_THEMEN}
+    math_flawless = db.one(
+        "SELECT COUNT(*) c FROM sessions s WHERE s.kind='daily' AND s.status='completed' AND NOT EXISTS ("
+        "SELECT 1 FROM tasks t WHERE t.session_id=s.id AND t.retry_of IS NULL AND COALESCE(t.first_correct,0)=0)")["c"]
+    if math_flawless + sum(1 for ok in flawless.values() if ok) >= 10:
+        out.add("fehlerfrei_alle_10")
     # fächerübergreifend: Sterne je Tag und Fach
     per_day: dict[str, set] = {}
     for r in db.q("SELECT DISTINCT day, subject_id FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0"):
         per_day.setdefault(r["day"], set()).add(r["subject_id"])
     if any(len(v) >= 3 for v in per_day.values()):
         out.add("faecher_3")
+    if any(len(v) >= 5 for v in per_day.values()):
+        out.add("faecher_5")
     enabled = {r["id"] for r in db.q("SELECT id FROM subjects WHERE enabled=1 AND archived=0")}
     with_star = set().union(*per_day.values()) if per_day else set()
     if len(enabled) >= 2 and enabled <= with_star:
@@ -206,6 +263,8 @@ def _subject_codes(mw) -> set[str]:
         out.add("alles_geschafft")
     if full >= 5:
         out.add("alles_geschafft_5")
+    if full >= 20:
+        out.add("alles_geschafft_20")
     return out
 
 

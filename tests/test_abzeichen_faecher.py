@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.10: Abzeichen und Wochenziele für alle Fächer."""
+"""Lernwelt 0.1.10/0.1.11: Abzeichen und Wochenziele für alle Fächer."""
 
 from datetime import datetime
 
@@ -113,3 +113,64 @@ def test_startseite_liefert_wochenziele(client):
     assert r.status_code == 200
     g = r.json()["goals"]                                                # echtes Datum: am Wochenende ohne Fachziel
     assert g["total"] == len(g["goals"]) and any(x["code"] == "blitz" for x in g["goals"])
+
+
+# Lernwelt 0.1.11: noch mehr Abzeichen
+
+def _stars(mw, subject, n, start=1):
+    for i in range(start, start + n):
+        mw.db.x("INSERT INTO star_ledger(subject_id,key,delta,reason,day,created_at,created_by) VALUES(?,?,1,'daily',?,?,?)",
+                (subject, f"test:{i}", f"2026-10-{(i % 28) + 1:02d}", "2026-10-01T10:00:00", "test"))
+
+
+def test_fach_experte_meister_und_gesamtsterne(mw):
+    _stars(mw, "biologie", 24)
+    codes = badges.earned_codes(mw)
+    assert "fach:biologie:10" in codes and "fach:biologie:25" not in codes and "gesamt_50" not in codes
+    _stars(mw, "biologie", 26, start=25)
+    codes = badges.earned_codes(mw)
+    assert {"fach:biologie:25", "fach:biologie:50", "gesamt_50"} <= codes and "gesamt_150" not in codes
+    assert badges.describe(mw, "fach:biologie:50")["name"] == "Biologie-Meister"
+
+
+def test_universalgenie_fuenf_faecher_an_einem_tag(mw):
+    for i, s in enumerate(["mathe", "biologie", "physik", "chemie"]):
+        mw.db.x("INSERT INTO star_ledger(subject_id,key,delta,reason,day,created_at,created_by) VALUES(?,?,1,'daily',?,?,?)",
+                (s, f"t{i}", "2026-11-05", "2026-11-05T10:00:00", "test"))
+    assert "faecher_3" in badges.earned_codes(mw) and "faecher_5" not in badges.earned_codes(mw)
+    mw.db.x("INSERT INTO star_ledger(subject_id,key,delta,reason,day,created_at,created_by) VALUES('deutsch','t9',1,'daily',"
+            "'2026-11-05','2026-11-05T10:00:00','test')")
+    assert "faecher_5" in badges.earned_codes(mw)
+
+
+def test_entdecker_lerntage_und_wissensdurst(mw, clock):
+    ready(mw, "biologie", ["mikroskop", "weichtiere", "spinnen_krebse"])
+    days = [9, 10, 11, 12, 13, 16, 17, 18, 19, 20]
+    for day in days:
+        clock.set(datetime(2026, 11, day, 15, 0, tzinfo=TZ))
+        play(mw, "biologie")
+    codes = badges.earned_codes(mw)
+    assert "fach:biologie:entdecker" in codes
+    assert "lerntage_10" in codes and "lerntage_30" not in codes
+    assert "wochenende" not in codes and "katalog_100" not in codes
+    st = badges._stats(mw)
+    assert st["learn_days"] == 10 and st["solved_cat"] == 50
+
+
+def test_wochenende_und_fach_fehlerjaeger(mw):
+    mw.db.x("INSERT INTO blitz_rounds(day,started_at,ends_at,seconds,status) VALUES('2026-11-08','x','y',60,'done')")
+    assert "wochenende" in badges.earned_codes(mw)                         # 08.11.2026 ist ein Sonntag
+    for i in range(5):
+        mw.db.x("INSERT INTO lw_review(subject_id,bank_id,status,due_day,created_at) VALUES('chemie',?,'done','2026-11-01','x')",
+                (f"b{i}",))
+    codes = badges.earned_codes(mw)
+    assert "fach:chemie:fehlerheft" in codes and "fehlerheft_1" in codes
+
+
+def test_neue_abzeichen_im_katalog(mw):
+    ready(mw, "biologie", ["mikroskop"])
+    codes = [b["code"] for b in badges.catalog(mw)]
+    for c in ("gesamt_300", "lerntage_100", "wochenende", "fach:biologie:entdecker",
+              "fach:biologie:fehlerheft", "fach:biologie:50"):
+        assert c in codes
+    assert all(b["name"] and b["how"] for b in badges.catalog(mw))

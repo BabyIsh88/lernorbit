@@ -37,7 +37,7 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 - Bei Sachaufgaben gibt es einen Textmarker (Gelb, Grün, Blau, Radierer). Die Markierungen bleiben auf dem Tablet gespeichert.
 - Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen aus dem Fehlerheft wieder, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - Jedes Fach hat ein eigenes Sternenkonto: höchstens ein Stern je Fach und Tag, 5 Sterne im selben Fach = Belohnung. Weitere Fächer schaltest du unter Fächer & Lernplan ein.
-- Abzeichen gibt es zusätzlich, sie ändern nichts an Sternen und Belohnungen. Jedes eingeschaltete Fach hat eigene Abzeichen (erster Stern, 10 Sterne, fehlerfrei, Profi je Thema), dazu fächerübergreifende wie „Vielseitig“ (3 Fächer an einem Tag) und „Alles erledigt“.
+- Abzeichen gibt es zusätzlich, sie ändern nichts an Sternen und Belohnungen. Jedes eingeschaltete Fach hat eigene Abzeichen (erster Stern, 10, 25 und 50 Sterne, fehlerfrei, Entdecker, Fehlerjäger, Profi je Thema), dazu fächerübergreifende wie „Vielseitig“ (3 Fächer an einem Tag), „Universalgenie“ (5 Fächer), „Alles erledigt“, „Treue Seele“ (10 Lerntage) und „Wochenend-Held“.
 - Wochenziele: Für jedes eingeschaltete Fach mit Plan in dieser Woche gibt es ein Sterne-Ziel. Das Fehlerheft-Ziel zählt alle Fächer.
 - Eine Serie, die vor Mitternacht begonnen wurde, kann bis 1 Uhr fertig gemacht werden.
 
