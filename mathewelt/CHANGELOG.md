@@ -11,6 +11,9 @@
 - **Neues Logo**: Planet mit aufgeschlagenem Buch und Schriftzug „Lernwelt“ statt der Rechenzeichen und „Mathewelt“ (App-Symbol, Startseite, GitHub).
 - Kleinigkeiten: Die Meldung beim Einschalten eines Fachs ohne freigegebene Themen ist verständlicher, nachts
   begrüßt die App nicht mehr mit „Guten Morgen“, zwei fast doppelte Aufgaben (Chemie, Geografie) sind ersetzt.
+- Neuer Test prüft jede Aufgabe aller Pakete: Jede erlaubte Lösung wird als richtig erkannt, jedes Thema hat
+  mindestens 24 Aufgaben. Ein Test, der mit dem größeren Biologie-Paket manchmal fehlschlug, ist jetzt stabil
+  (insgesamt 749 Tests).
 
 ## 0.1.8
 - **Fehlerheft für alle Fächer**: Was in Deutsch, Geografie, Chemie, Physik oder Biologie beim ersten Versuch falsch
