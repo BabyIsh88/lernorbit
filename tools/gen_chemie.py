@@ -749,6 +749,439 @@ mc("Welcher Stoff leitet im festen Zustand den Strom?", ["Kupfer", "Kochsalz", "
    "Nur Metalle (und Graphit) haben frei bewegliche Elektronen im festen Zustand.")
 
 
+def more(tid):
+    """Setzt ein Thema fort, die Nummern laufen weiter (alte Kennungen bleiben gleich)."""
+    cur["topic"], cur["n"] = tid, sum(t["topic"] == tid for t in T)
+
+
+# ================================================================== Erweiterung 0.1.9: mindestens 24 Aufgaben je Thema
+
+# ------------------------------------------------------------------ Stoffe (+13)
+more("stoffe")
+mc("Was ist ein Stoffgemisch?", ["eine Mischung aus mindestens zwei Reinstoffen", "ein Stoff aus nur einer Teilchenart",
+   "ein chemisches Element", "ein Stoff, der nicht schmilzt"], 0, "Stoffgemische wie Luft, Salzwasser oder Granit bestehen aus mehreren Reinstoffen.")
+multi("Welche davon sind Reinstoffe?", ["destilliertes Wasser", "Kupfer", "Kochsalz", "Luft", "Orangensaft"], [0, 1, 2],
+      "Destilliertes Wasser, Kupfer und Kochsalz bestehen aus einer Stoffart. Luft und Saft sind Gemische.")
+mc("Bei welcher Temperatur schmilzt Eis bei normalem Luftdruck?", ["0 °C", "4 °C", "-10 °C", "100 °C"], 0,
+   "Die Schmelztemperatur von Wasser liegt bei 0 °C. Sie ist eine Stoffeigenschaft.")
+mc("Was ist die Dichte?", ["Masse geteilt durch Volumen", "Volumen mal Masse", "die Härte eines Stoffes", "die Farbe eines Stoffes"], 0,
+   "ρ = m : V. Die Dichte ist eine typische Eigenschaft jedes Stoffes.")
+calc("Ein Stück Metall hat eine Masse von 54 g und ein Volumen von 20 cm³. Berechne seine Dichte in g/cm³.", "2,7 g/cm³",
+     "ρ = m : V = 54 g : 20 cm³ = 2,7 g/cm³. Das passt zu Aluminium.")
+tf("Ein Stoff, der auf Wasser schwimmt, hat eine kleinere Dichte als Wasser.", True,
+   "Richtig. Wasser hat eine Dichte von 1 g/cm³. Holz oder Öl haben eine kleinere Dichte und schwimmen.")
+mc("Welche Eigenschaft haben alle Metalle?", ["Sie leiten Wärme und Strom.", "Sie sind alle magnetisch.", "Sie sind alle silbern.",
+   "Sie schwimmen auf Wasser."], 0, "Nur Eisen, Nickel und Cobalt sind magnetisch. Kupfer und Gold sind nicht silbern.")
+mc("Was ist eine Lösung?", ["ein homogenes Gemisch, in dem ein Stoff in einem anderen gelöst ist", "ein heterogenes Gemisch aus Sand und Wasser",
+   "ein Reinstoff", "ein Gas"], 0, "Bei einer Lösung sieht man die gelösten Teilchen nicht mehr, zum Beispiel Zucker in Tee.")
+match("Ordne jedem Gemisch seine Art zu.", [["Nebel", "Flüssigkeit in Gas"], ["Rauch", "Feststoff in Gas"], ["Schaum", "Gas in Flüssigkeit"],
+      ["Milch", "Flüssigkeit in Flüssigkeit (Emulsion)"]], "Gemische werden nach den Aggregatzuständen ihrer Bestandteile benannt.")
+mc("Wie nennt man ein heterogenes Gemisch aus einem Feststoff in einer Flüssigkeit, zum Beispiel Sand in Wasser?", ["Suspension", "Emulsion",
+   "Legierung", "Lösung"], 0, "In einer Suspension schweben Feststoffteilchen in der Flüssigkeit und setzen sich mit der Zeit ab.")
+tf("Die Schmelztemperatur eines Reinstoffs hängt von der Größe der Probe ab.", False,
+   "Falsch. Schmelz- und Siedetemperatur sind Stoffeigenschaften. Sie sind bei einer großen und einer kleinen Probe gleich.")
+mc("Welcher Stoff ist brennbar?", ["Spiritus", "Wasser", "Kochsalz", "Sand"], 0, "Spiritus brennt leicht. Wasser, Salz und Sand brennen nicht.")
+mc("Wie heißt ein Gemisch aus Metallen?", ["Legierung", "Lösung", "Suspension", "Emulsion"], 0, "Messing (Kupfer und Zink) und Bronze (Kupfer und Zinn) sind Legierungen.")
+
+# ------------------------------------------------------------------ Teilchenmodell (+14)
+more("teilchenmodell")
+mc("Wie bewegen sich die Teilchen in einem Feststoff?", ["Sie schwingen an festen Plätzen.", "Sie fliegen frei durch den Raum.",
+   "Sie stehen völlig still.", "Sie gleiten aneinander vorbei."], 0, "Im Feststoff sind die Teilchen fest angeordnet und schwingen nur hin und her.")
+mc("Wie bewegen sich die Teilchen in einer Flüssigkeit?", ["Sie sind nah beieinander, aber gegeneinander verschiebbar.",
+   "Sie sind fest an einem Platz.", "Sie sind weit voneinander entfernt.", "Sie bewegen sich gar nicht."], 0,
+   "Deshalb haben Flüssigkeiten ein festes Volumen, aber keine feste Form.")
+mc("Warum lässt sich ein Gas zusammendrücken?", ["Zwischen den Teilchen ist viel leerer Raum.", "Die Teilchen werden kleiner.",
+   "Die Teilchen verschwinden.", "Gase sind leichter als Luft."], 0, "Gasteilchen sind weit voneinander entfernt. Beim Zusammendrücken rücken sie enger zusammen.")
+match("Ordne jedem Vorgang den Namen zu.", [["fest → flüssig", "Schmelzen"], ["flüssig → gasförmig", "Verdampfen"],
+      ["gasförmig → flüssig", "Kondensieren"], ["flüssig → fest", "Erstarren"]], "Das sind die Übergänge zwischen den Aggregatzuständen.")
+mc("Wie heißt der direkte Übergang von fest zu gasförmig?", ["Sublimieren", "Schmelzen", "Kondensieren", "Erstarren"], 0,
+   "Trockeneis (festes Kohlenstoffdioxid) sublimiert bei Zimmertemperatur.")
+tf("Beim Erwärmen werden die Teilchen selbst größer.", False,
+   "Falsch. Die Teilchen bewegen sich schneller und brauchen mehr Platz. Sie selbst bleiben gleich groß.")
+mc("Warum beschlägt eine kalte Brille, wenn man in einen warmen Raum kommt?", ["Wasserdampf aus der Luft kondensiert an der kalten Brille.",
+   "Die Brille schwitzt.", "Das Glas schmilzt.", "Die Luft wird zu Eis."], 0, "An der kalten Oberfläche kühlt der Wasserdampf ab und wird wieder flüssig.")
+mc("Warum trocknet Wäsche auch ohne Kochen?", ["Wasser verdunstet unterhalb der Siedetemperatur.", "Das Wasser versickert im Stoff.",
+   "Die Sonne zerlegt das Wasser.", "Der Wind bläst die Tropfen weg."], 0,
+   "Einzelne schnelle Teilchen verlassen die Flüssigkeit auch unter 100 °C. Das nennt man Verdunsten.")
+order("Ordne die Aggregatzustände nach dem Abstand der Teilchen, vom kleinsten zum größten.", ["fest", "flüssig", "gasförmig"],
+      "Im Feststoff liegen die Teilchen am dichtesten, im Gas am weitesten auseinander.")
+mc("Was passiert mit dem Volumen der meisten Stoffe beim Erwärmen?", ["Es wird größer.", "Es wird kleiner.", "Es bleibt immer gleich.", "Es verschwindet."], 0,
+   "Die Teilchen bewegen sich schneller und brauchen mehr Platz. Deshalb haben Brücken Dehnungsfugen.")
+tf("Diffusion geht in warmem Wasser schneller als in kaltem.", True,
+   "Richtig. In warmem Wasser bewegen sich die Teilchen schneller und vermischen sich schneller.")
+mc("Woraus bestehen nach dem Teilchenmodell alle Stoffe?", ["aus sehr kleinen Teilchen, die sich bewegen", "aus einem durchgehenden Stoff ohne Lücken",
+   "aus Zellen", "aus Licht"], 0, "Die Teilchen sind so klein, dass man sie auch mit dem Mikroskop nicht sieht.")
+mc("Bei welcher Temperatur siedet Wasser auf einem hohen Berg?", ["unter 100 °C", "genau bei 100 °C", "über 100 °C", "gar nicht"], 0,
+   "Auf Bergen ist der Luftdruck geringer. Deshalb siedet Wasser früher, auf der Zugspitze bei etwa 90 °C.")
+cloze("Beim ___ wird ein Gas wieder flüssig. Beim ___ wird ein Feststoff flüssig.", [["Kondensieren", "Kondensation"], ["Schmelzen"]],
+      "Kondensieren: gasförmig → flüssig. Schmelzen: fest → flüssig.")
+
+# ------------------------------------------------------------------ Trennverfahren (+12)
+more("trennverfahren")
+image("Tippe auf das Bild, das ein Trennverfahren mit Erhitzen und Abkühlen eines Dampfes zeigt.", "chem_trennen", "destillieren",
+      "Beim Destillieren verdampft die Flüssigkeit mit der niedrigeren Siedetemperatur und kondensiert im Kühler.")
+mc("Welche Eigenschaft nutzt man beim Filtrieren?", ["die Teilchengröße", "die Siedetemperatur", "die Farbe", "den Magnetismus"], 0,
+   "Große Feststoffteilchen bleiben im Filter hängen, kleine Wasserteilchen gehen hindurch.")
+mc("Wie trennt man Eisenspäne von Sand?", ["mit einem Magneten", "durch Filtrieren", "durch Destillieren", "durch Eindampfen"], 0,
+   "Eisen ist magnetisch, Sand nicht.")
+mc("Wie gewinnt man aus Salzwasser reines Wasser?", ["durch Destillieren", "durch Filtrieren", "mit einem Magneten", "durch Dekantieren"], 0,
+   "Beim Destillieren verdampft das Wasser, das Salz bleibt zurück. Der Dampf wird im Kühler wieder flüssig.")
+mc("Wie heißt die Flüssigkeit, die beim Filtrieren durch den Filter läuft?", ["Filtrat", "Rückstand", "Destillat", "Sediment"], 0,
+   "Das Filtrat läuft durch, der Rückstand bleibt im Filterpapier.")
+mc("Was ist Sedimentieren?", ["Absetzenlassen schwerer Teilchen am Boden", "Verdampfen einer Flüssigkeit", "Lösen von Salz", "Schmelzen von Eis"], 0,
+   "Lässt man schlammiges Wasser stehen, sinken die schweren Teilchen ab. Danach kann man dekantieren.")
+mc("Wie heißt das Trennverfahren in der Waschmaschine beim Schleudern?", ["Zentrifugieren", "Destillieren", "Filtrieren", "Chromatografie"], 0,
+   "Durch schnelles Drehen wird das Wasser nach außen geschleudert und aus der Wäsche getrennt.")
+match("Ordne jedem Trennverfahren eine Anwendung im Alltag zu.", [["Filtrieren", "Kaffeefilter"], ["Zentrifugieren", "Salatschleuder"],
+      ["Extrahieren", "Teebeutel"], ["Destillieren", "Herstellung von destilliertem Wasser"]],
+      "Viele Trennverfahren nutzen wir täglich, ohne darüber nachzudenken.")
+tf("Beim Eindampfen geht das Wasser verloren, der gelöste Stoff bleibt zurück.", True,
+   "Richtig. So gewinnt man zum Beispiel Salz aus einer Salzlösung.")
+mc("Wie trennt man ein Gemisch aus Alkohol und Wasser?", ["durch Destillieren", "durch Filtrieren", "mit einem Magneten", "durch Sieben"], 0,
+   "Alkohol siedet bei etwa 78 °C, Wasser bei 100 °C. Der Alkohol verdampft zuerst.")
+mc("Was ist Sieben?", ["Trennen von Feststoffen nach der Korngröße", "Trennen nach der Dichte", "Trennen nach der Siedetemperatur",
+   "Trennen mit einem Magneten"], 0, "Ein Sieb hält große Körner zurück, kleine fallen hindurch, zum Beispiel Kies und Sand.")
+order("Schlammiges Wasser soll klar werden. Bringe die Schritte in eine sinnvolle Reihenfolge.",
+      ["Wasser stehen lassen, bis sich der Schlamm absetzt", "das obere Wasser vorsichtig abgießen", "das Wasser filtrieren"],
+      "Erst sedimentieren, dann dekantieren, dann filtrieren. So verstopft der Filter nicht.")
+
+# ------------------------------------------------------------------ Labor (+8)
+more("labor")
+image("Tippe auf den Trichter.", "chem_geraete", "trichter", "Mit dem Trichter füllst du Flüssigkeiten um oder filtrierst mit Filterpapier.")
+image("Tippe auf den Gasbrenner.", "chem_geraete", "brenner", "Mit dem Gasbrenner erhitzt man Stoffe.")
+image("Tippe auf das Brennerrohr.", "chem_brenner", "rohr", "Im Brennerrohr mischen sich Gas und Luft.")
+mc("Womit misst man ein Flüssigkeitsvolumen am genauesten?", ["mit dem Messzylinder", "mit dem Becherglas", "mit dem Trichter", "mit der Abdampfschale"], 0,
+   "Der Messzylinder hat eine feine Skala. Die Striche am Becherglas sind nur ungefähre Angaben.")
+mc("Was bedeutet das Gefahrenpiktogramm mit dem Totenkopf?", ["akut giftig", "brennbar", "ätzend", "umweltgefährlich"], 0,
+   "Schon kleine Mengen solcher Stoffe können lebensgefährlich sein.")
+mc("Was bedeutet das Piktogramm mit dem toten Baum und Fisch?", ["umweltgefährlich", "giftig für Menschen", "explosiv", "brennbar"], 0,
+   "Solche Stoffe dürfen nicht in den Ausguss oder in die Natur gelangen.")
+multi("Was gehört zu den Verhaltensregeln im Chemieraum?", ["Schutzbrille tragen", "lange Haare zusammenbinden", "nicht essen und trinken",
+      "Reste in den Ausguss kippen"], [0, 1, 2], "Reste werden nach Anweisung entsorgt, nicht einfach in den Ausguss.")
+tf("Beim Erhitzen im Reagenzglas zeigt die Öffnung nie auf eine Person.", True,
+   "Richtig. Siedende Flüssigkeit kann herausspritzen. Die Öffnung zeigt immer von allen weg.")
+
+# ------------------------------------------------------------------ Reaktion (+12)
+more("reaktion")
+mc("Was entsteht bei einer chemischen Reaktion?", ["neue Stoffe mit neuen Eigenschaften", "nur ein anderer Aggregatzustand", "nichts Neues",
+   "nur Wärme"], 0, "Bei einer chemischen Reaktion werden Stoffe umgewandelt. Beim Schmelzen dagegen bleibt der Stoff derselbe.")
+tf("Das Schmelzen von Eis ist eine chemische Reaktion.", False,
+   "Falsch. Eis und Wasser sind derselbe Stoff. Schmelzen ist ein physikalischer Vorgang.")
+mc("Was ist eine endotherme Reaktion?", ["eine Reaktion, die dauernd Energie aufnimmt", "eine Reaktion, die Energie abgibt",
+   "eine Reaktion ohne Energie", "eine Explosion"], 0, "Endotherme Reaktionen laufen nur, solange Energie zugeführt wird.")
+mc("Was ist die Aktivierungsenergie?", ["die Energie, die man zum Starten einer Reaktion braucht", "die Energie, die am Ende frei wird",
+   "die Energie der Sonne", "die Energie eines Atoms"], 0, "Ein Streichholz muss erst angerieben werden. Diese Startenergie heißt Aktivierungsenergie.")
+multi("Welche Vorgänge sind physikalisch?", ["Zucker löst sich in Tee", "Wasser verdampft", "Glas zerbricht", "Holz verbrennt"], [0, 1, 2],
+      "Beim Lösen, Verdampfen und Zerbrechen entstehen keine neuen Stoffe. Beim Verbrennen schon.")
+cloze("Eisen + Schwefel → ___", [["Eisensulfid"]], "Eisen und Schwefel reagieren beim Erhitzen zu Eisensulfid, einem neuen Stoff.")
+mc("Was beschreibt das Gesetz von der Erhaltung der Masse?", ["Die Masse der Ausgangsstoffe ist gleich der Masse der Produkte.",
+   "Bei jeder Reaktion geht Masse verloren.", "Gase haben keine Masse.", "Die Masse verdoppelt sich."], 0,
+   "Atome gehen bei Reaktionen nicht verloren, sie werden nur neu angeordnet.")
+mc("Warum verbrennt ein Holzspan in reinem Sauerstoff heftiger als in Luft?", ["Es sind mehr Sauerstoffteilchen da.", "Sauerstoff ist heißer.",
+   "Luft enthält keinen Sauerstoff.", "Holz mag Sauerstoff."], 0, "Luft enthält nur etwa 21 % Sauerstoff. In reinem Sauerstoff treffen mehr Teilchen auf das Holz.")
+match("Ordne jede Reaktion ihrer Energieform zu.", [["Kerze brennt", "Wärme und Licht werden frei"], ["Batterie liefert Strom", "elektrische Energie wird frei"],
+      ["Fotosynthese", "Lichtenergie wird aufgenommen"]], "Chemische Energie kann in andere Energieformen umgewandelt werden.")
+tf("Ein Katalysator wird bei der Reaktion verbraucht.", False, "Falsch. Ein Katalysator beschleunigt die Reaktion und liegt danach unverändert vor.")
+mc("Wo befindet sich ein Katalysator im Alltag?", ["im Auspuff eines Autos", "im Kühlschrank", "in der Glühbirne", "im Wasserhahn"], 0,
+   "Der Autokatalysator wandelt giftige Abgase in weniger schädliche Stoffe um.")
+mc("Was sind Edukte?", ["die Ausgangsstoffe einer Reaktion", "die Endprodukte", "die Laborgeräte", "die Energie"], 0,
+   "Edukte stehen links vom Reaktionspfeil, Produkte rechts.")
+
+# ------------------------------------------------------------------ Atombau (+11)
+more("atombau")
+short("Ein Atom hat die Ordnungszahl 8. Wie viele Protonen hat es?", ["8", "acht"], "Die Ordnungszahl gibt die Zahl der Protonen an. Element 8 ist Sauerstoff.")
+short("Ein Kohlenstoff-Atom hat 6 Protonen und die Massenzahl 12. Wie viele Neutronen hat es?", ["6", "sechs"],
+      "Neutronen = Massenzahl − Protonen = 12 − 6 = 6.")
+mc("Welche Ladung hat ein Elektron?", ["negativ", "positiv", "neutral", "doppelt positiv"], 0, "Elektronen sind negativ, Protonen positiv, Neutronen ungeladen.")
+mc("Warum ist ein Atom nach außen neutral?", ["Es hat gleich viele Protonen wie Elektronen.", "Es hat keine Ladungen.",
+   "Neutronen heben alle Ladungen auf.", "Es hat mehr Neutronen als Protonen."], 0, "Die positiven und negativen Ladungen gleichen sich aus.")
+mc("Wie viele Elektronen passen höchstens auf die zweite Schale (L-Schale)?", ["8", "2", "18", "32"], 0,
+   "Auf die zweite Schale passen höchstens 8 Elektronen.")
+short("Wie viele Valenzelektronen hat ein Chlor-Atom (2, 8, 7)?", ["7", "sieben"], "Die Elektronen auf der äußersten Schale heißen Valenzelektronen.")
+mc("Wer entwickelte das Schalenmodell des Atoms?", ["Niels Bohr", "Isaac Newton", "Albert Einstein", "Marie Curie"], 0,
+   "Niels Bohr stellte 1913 ein Atommodell vor, in dem die Elektronen auf bestimmten Bahnen (Schalen) um den Kern kreisen.")
+mc("Was zeigte Rutherfords Streuversuch?", ["Atome haben einen winzigen, schweren Kern und sind sonst fast leer.", "Atome sind massive Kugeln.",
+   "Elektronen sind schwerer als Protonen.", "Atome sind unteilbar."], 0,
+   "Fast alle Alphateilchen flogen durch die Goldfolie hindurch. Nur wenige prallten am kleinen Kern ab.")
+image("Tippe auf das Atom mit drei Schalen und einem Valenzelektron.", "chem_schalen", "natrium",
+      "Natrium (2, 8, 1) hat drei Schalen. Auf der äußersten sitzt ein Elektron.")
+tf("Isotope sind Atome desselben Elements mit unterschiedlich vielen Neutronen.", True,
+   "Richtig. Kohlenstoff-12 und Kohlenstoff-14 haben beide 6 Protonen, aber 6 bzw. 8 Neutronen.")
+mc("Wie viele Elektronen hat ein Magnesium-Atom (Ordnungszahl 12) auf jeder Schale?", ["2, 8, 2", "2, 10", "8, 4", "2, 2, 8"], 0,
+   "Erst die erste Schale mit 2, dann die zweite mit 8, die restlichen 2 auf der dritten.")
+
+# ------------------------------------------------------------------ PSE (+6)
+more("pse")
+image("Tippe auf Magnesium.", "chem_pse", "mg", "Magnesium steht in der 3. Periode und der II. Hauptgruppe (Erdalkalimetalle).")
+image("Tippe auf das Element mit nur einem Proton.", "chem_pse", "h", "Wasserstoff hat die Ordnungszahl 1 und steht oben links.")
+image("Tippe auf Chlor.", "chem_pse", "cl", "Chlor steht in der VII. Hauptgruppe bei den Halogenen.")
+formula("Wie lautet das Elementsymbol von Natrium?", "Na", "Natrium kommt vom lateinischen „natrium“. Sein Symbol ist Na.")
+mc("Wie heißen die Elemente der I. Hauptgruppe (außer Wasserstoff)?", ["Alkalimetalle", "Halogene", "Edelgase", "Erdalkalimetalle"], 0,
+   "Lithium, Natrium und Kalium sind Alkalimetalle. Sie reagieren heftig mit Wasser.")
+mc("Welches Element ist ein Halogen?", ["Fluor", "Neon", "Natrium", "Kohlenstoff"], 0, "Halogene stehen in der VII. Hauptgruppe: Fluor, Chlor, Brom, Iod.")
+
+# ------------------------------------------------------------------ Stoffmenge (+11)
+more("stoffmenge")
+calc("Wie groß ist die molare Masse von Methan (CH₄)? C = 12 g/mol, H = 1 g/mol.", "16 g/mol", "M(CH₄) = 12 + 4 · 1 = 16 g/mol.")
+calc("Wie groß ist die molare Masse von Calciumoxid (CaO)? Ca = 40 g/mol, O = 16 g/mol.", "56 g/mol", "M(CaO) = 40 + 16 = 56 g/mol.")
+calc("Wie groß ist die molare Masse von Ammoniak (NH₃)? N = 14 g/mol, H = 1 g/mol.", "17 g/mol", "M(NH₃) = 14 + 3 · 1 = 17 g/mol.")
+calc("Wie viel Mol sind 88 g Kohlenstoffdioxid? M(CO₂) = 44 g/mol.", "2 mol", "n = m : M = 88 g : 44 g/mol = 2 mol.")
+calc("Wie viel Mol sind 4 g Wasserstoff-Moleküle (H₂)? M(H₂) = 2 g/mol.", "2 mol", "n = 4 g : 2 g/mol = 2 mol.")
+calc("Welche Masse haben 2 mol Magnesium? M(Mg) = 24 g/mol.", "48 g", "m = n · M = 2 mol · 24 g/mol = 48 g.")
+calc("Welche Masse haben 0,25 mol Wasser? M(H₂O) = 18 g/mol.", "4,5 g", "m = 0,25 mol · 18 g/mol = 4,5 g.")
+calc("Wie groß ist die molare Masse von Schwefelsäure (H₂SO₄)? H = 1, S = 32, O = 16 g/mol.", "98 g/mol",
+     "M(H₂SO₄) = 2 · 1 + 32 + 4 · 16 = 98 g/mol.")
+mc("Wie viele Teilchen sind in 1 mol enthalten?", ["etwa 6 · 10²³", "genau 100", "etwa 1000", "etwa 6 Millionen"], 0,
+   "1 mol enthält etwa 6,02 · 10²³ Teilchen (Avogadro-Konstante).")
+tf("2 mol Wasser haben die doppelte Masse von 1 mol Wasser.", True, "Richtig. 1 mol Wasser wiegt 18 g, 2 mol wiegen 36 g.")
+mc("Welche Formel verbindet Masse, Stoffmenge und molare Masse?", ["m = n · M", "n = m · M", "M = n · m", "m = n : M"], 0,
+   "Masse = Stoffmenge mal molare Masse. Umgestellt: n = m : M.")
+
+# ------------------------------------------------------------------ Sauerstoff (+12)
+more("sauerstoff")
+mc("Wie viel Prozent der Luft sind ungefähr Sauerstoff?", ["21 %", "78 %", "1 %", "50 %"], 0, "Luft besteht zu etwa 78 % aus Stickstoff und 21 % aus Sauerstoff.")
+mc("Welches Gas macht den größten Teil der Luft aus?", ["Stickstoff", "Sauerstoff", "Kohlenstoffdioxid", "Argon"], 0, "Etwa 78 % der Luft sind Stickstoff.")
+formula("Wie lautet die Formel von Kohlenstoffdioxid?", "CO₂", "Ein Kohlenstoff-Atom ist mit zwei Sauerstoff-Atomen verbunden.")
+mc("Wie weist man Kohlenstoffdioxid nach?", ["Kalkwasser wird trüb.", "Ein glimmender Span flammt auf.", "Es knallt.", "Watesmo-Papier wird blau."], 0,
+   "Leitet man CO₂ in Kalkwasser, bildet sich weißer, unlöslicher Kalk. Das Wasser wird trüb.")
+multi("Was gehört zum Branddreieck?", ["brennbarer Stoff", "Sauerstoff", "Zündtemperatur", "Wasser"], [0, 1, 2],
+      "Fehlt eines der drei, erlischt das Feuer. Darauf beruht jedes Löschen.")
+mc("Wie wirkt Löschen mit Wasser hauptsächlich?", ["Es kühlt unter die Zündtemperatur.", "Es liefert Sauerstoff.", "Es macht den Stoff brennbar.",
+   "Es erhöht die Temperatur."], 0, "Wasser entzieht dem Feuer Wärme, bis die Zündtemperatur unterschritten ist.")
+mc("Warum darf man brennendes Fett nicht mit Wasser löschen?", ["Das Wasser verdampft schlagartig und reißt brennendes Fett mit (Fettexplosion).",
+   "Wasser macht Fett brennbarer.", "Wasser ist zu kalt.", "Fett schwimmt auf dem Boden."], 0,
+   "Man erstickt einen Fettbrand mit einem Deckel und schaltet die Herdplatte aus.")
+mc("Was entsteht, wenn Schwefel verbrennt?", ["Schwefeldioxid", "Wasser", "Kohlenstoffdioxid", "Eisenoxid"], 0,
+   "Schwefel + Sauerstoff → Schwefeldioxid. Es riecht stechend.")
+formula("Wie lautet die Formel von Schwefeldioxid?", "SO₂", "Ein Schwefel-Atom und zwei Sauerstoff-Atome.")
+tf("Bei jeder Verbrennung entsteht ein Oxid.", True, "Richtig. Eine Verbrennung ist eine Reaktion mit Sauerstoff. Dabei entstehen Oxide.")
+mc("Was ist der Treibhauseffekt?", ["Gase in der Luft halten Wärme zurück wie das Glas eines Gewächshauses.", "Pflanzen wachsen schneller im Haus.",
+   "Die Sonne wird heißer.", "Wolken kühlen die Erde."], 0,
+   "Kohlenstoffdioxid und andere Gase halten Wärmestrahlung zurück. Mehr CO₂ verstärkt den Effekt und erwärmt die Erde.")
+cloze("Magnesium + Sauerstoff → ___", [["Magnesiumoxid"]], "Magnesium verbrennt mit grellem Licht zu weißem Magnesiumoxid.")
+
+# ------------------------------------------------------------------ Wasserstoff (+13)
+more("wasserstoff")
+mc("Wie heißt das Gemisch aus Wasserstoff und Sauerstoff, das heftig reagiert?", ["Knallgas", "Lachgas", "Erdgas", "Biogas"], 0,
+   "Knallgas reagiert schon mit einem Funken explosionsartig zu Wasser.")
+mc("Was beobachtet man bei der Knallgasprobe mit reinem Wasserstoff?", ["ein leises Ploppen", "einen lauten Knall", "nichts", "eine grüne Flamme"], 0,
+   "Reiner Wasserstoff verbrennt mit leisem Ploppen. Ein pfeifender Knall zeigt Knallgas an.")
+tf("Wasserstoff ist das leichteste Gas.", True, "Richtig. Wasserstoff hat die kleinste Dichte aller Stoffe.")
+mc("Welches Element ist das häufigste im ganzen Weltall?", ["Wasserstoff", "Sauerstoff", "Eisen", "Kohlenstoff"], 0,
+   "Sterne wie die Sonne bestehen zum größten Teil aus Wasserstoff.")
+mc("Wie gewinnt man im Labor Wasserstoff?", ["Zink oder Magnesium reagiert mit Salzsäure.", "Man verbrennt Holz.", "Man erhitzt Kalk.", "Man filtert Luft."], 0,
+   "Unedle Metalle bilden mit Säuren Wasserstoff und ein Salz.")
+mc("Was ist eine Brennstoffzelle?", ["ein Gerät, das aus Wasserstoff und Sauerstoff Strom erzeugt", "eine Batterie aus Holz",
+   "ein Ofen", "eine Glühbirne"], 0, "In der Brennstoffzelle reagieren Wasserstoff und Sauerstoff zu Wasser. Dabei entsteht elektrische Energie.")
+mc("Was bedeutet „grüner Wasserstoff“?", ["Wasserstoff, der mit Strom aus erneuerbaren Energien hergestellt wird", "Wasserstoff mit grüner Farbe",
+   "Wasserstoff aus Pflanzen", "Wasserstoff, der grün brennt"], 0, "Mit Wind- oder Solarstrom wird Wasser zerlegt. Dabei entsteht kein CO₂.")
+cloze("Wasserstoff + Sauerstoff → ___", [["Wasser"]], "Bei der Verbrennung von Wasserstoff entsteht nur Wasser.")
+mc("Welche Bindung liegt im Wasserstoff-Molekül vor?", ["Elektronenpaarbindung (Atombindung)", "Ionenbindung", "Metallbindung", "keine Bindung"], 0,
+   "Die beiden Wasserstoff-Atome teilen sich ein Elektronenpaar.")
+tf("Wasserstoff ist brennbar.", True, "Richtig. Deshalb ist er ein möglicher Energieträger der Zukunft.")
+mc("Warum ist Wasserstoff als Treibstoff umweltfreundlich?", ["Beim Verbrennen entsteht nur Wasser.", "Er ist billig.", "Er riecht gut.", "Er ist schwer."], 0,
+   "Es entsteht kein Kohlenstoffdioxid. Umweltfreundlich ist er aber nur, wenn er mit Ökostrom hergestellt wird.")
+mc("Wie heißt die Zerlegung von Wasser mit elektrischem Strom?", ["Elektrolyse", "Destillation", "Filtration", "Oxidation"], 0,
+   "Bei der Elektrolyse entsteht an einem Pol Wasserstoff, am anderen Sauerstoff, im Volumenverhältnis 2 : 1.")
+mc("In welchem Volumenverhältnis entstehen Wasserstoff und Sauerstoff bei der Elektrolyse von Wasser?", ["2 : 1", "1 : 1", "1 : 2", "3 : 1"], 0,
+   "Ein Wasser-Molekül (H₂O) enthält zwei Wasserstoff- und ein Sauerstoff-Atom. Deshalb entsteht doppelt so viel Wasserstoff.")
+
+# ------------------------------------------------------------------ Wasser (+13)
+more("wasser")
+mc("Wie viele Atome hat ein Wasser-Molekül?", ["3", "2", "4", "1"], 0, "Zwei Wasserstoff-Atome und ein Sauerstoff-Atom.")
+mc("Warum schwimmt Eis auf Wasser?", ["Eis hat eine kleinere Dichte als flüssiges Wasser.", "Eis ist leichter, weil es kalt ist.",
+   "Im Eis ist Luft.", "Eis ist ein anderer Stoff."], 0, "Beim Gefrieren ordnen sich die Moleküle mit Lücken an. Eis braucht mehr Platz.")
+tf("Seen frieren von oben nach unten zu.", True, "Richtig. Wasser mit 4 °C sinkt nach unten. Oben bildet sich Eis, darunter überleben die Fische.")
+mc("Was ist Grundwasser?", ["Wasser, das im Boden versickert ist und sich in Gesteinsschichten sammelt", "Wasser am Grund eines Sees",
+   "Regenwasser auf der Straße", "Wasser im Meer"], 0, "In Deutschland kommt der größte Teil des Trinkwassers aus dem Grundwasser.")
+mc("Welche Stufe in einer Kläranlage entfernt grobe Stoffe wie Papier und Plastik?", ["die mechanische Stufe (Rechen)", "die biologische Stufe",
+   "die chemische Stufe", "die Trinkwasserstufe"], 0, "Rechen und Sandfang halten grobe Teile zurück. Danach bauen Bakterien Schmutz ab.")
+order("Bringe die Stufen einer Kläranlage in die richtige Reihenfolge.", ["mechanische Reinigung", "biologische Reinigung", "chemische Reinigung"],
+      "Erst grobe Teile entfernen, dann bauen Bakterien Stoffe ab, zuletzt werden zum Beispiel Phosphate gefällt.")
+mc("Wie viel Wasser verbraucht ein Mensch in Deutschland ungefähr pro Tag im Haushalt?", ["etwa 125 Liter", "etwa 2 Liter", "etwa 10 Liter", "etwa 1000 Liter"], 0,
+   "Das meiste Wasser fließt durch Toilette, Dusche und Waschmaschine.")
+tf("Reines Wasser leitet den elektrischen Strom sehr gut.", False,
+   "Falsch. Reines Wasser leitet kaum. Erst gelöste Ionen, zum Beispiel aus Salz, machen es leitfähig.")
+mc("Was ist eine gesättigte Lösung?", ["eine Lösung, in der sich nichts mehr von dem Stoff löst", "eine besonders saubere Lösung",
+   "eine Lösung ohne Wasser", "eine Lösung, die gefroren ist"], 0, "Gibt man mehr Salz hinzu, bleibt es als Bodensatz liegen.")
+mc("Wie ändert sich die Löslichkeit von Zucker, wenn man das Wasser erwärmt?", ["Es löst sich mehr.", "Es löst sich weniger.", "Es ändert sich nichts.",
+   "Zucker löst sich nur in kaltem Wasser."], 0, "Bei den meisten Feststoffen steigt die Löslichkeit mit der Temperatur.")
+match("Ordne jedem Begriff seine Bedeutung zu.", [["Lösungsmittel", "der Stoff, in dem gelöst wird"], ["gelöster Stoff", "der Stoff, der sich auflöst"],
+      ["Lösung", "das homogene Gemisch aus beiden"]], "In Salzwasser ist Wasser das Lösungsmittel und Salz der gelöste Stoff.")
+mc("Wie nennt man Wasser, aus dem alle gelösten Salze entfernt wurden?", ["destilliertes Wasser", "Mineralwasser", "Leitungswasser", "Salzwasser"], 0,
+   "Destilliertes Wasser nutzt man zum Beispiel für Bügeleisen und im Labor.")
+cloze("Das Wasser-Molekül hat die Formel ___. Es ist ein ___, weil die Ladungen ungleich verteilt sind.", [["H2O", "H₂O"], ["Dipol", "Dipolmolekül"]],
+      "Sauerstoff zieht die Elektronen stärker an. Dadurch ist das Molekül an einem Ende negativ, am anderen positiv.")
+
+# ------------------------------------------------------------------ Metalle (+10)
+more("metalle")
+mc("Welches Metall ist bei Zimmertemperatur flüssig?", ["Quecksilber", "Eisen", "Kupfer", "Aluminium"], 0, "Quecksilber schmilzt schon bei -39 °C. Es ist giftig.")
+mc("Welches Metall leitet den Strom besonders gut und wird für Kabel genutzt?", ["Kupfer", "Blei", "Zink", "Eisen"], 0,
+   "Kupfer ist nach Silber der beste elektrische Leiter und viel billiger.")
+mc("Was sind edle Metalle?", ["Metalle, die kaum mit Sauerstoff reagieren, zum Beispiel Gold", "Metalle, die schnell rosten",
+   "Metalle, die im Wasser brennen", "alle schweren Metalle"], 0, "Gold, Silber und Platin reagieren kaum. Unedle Metalle wie Magnesium reagieren heftig.")
+mc("Was ist ein Kation?", ["ein positiv geladenes Ion", "ein negativ geladenes Ion", "ein neutrales Atom", "ein Molekül"], 0,
+   "Metall-Atome geben Elektronen ab und werden zu Kationen, zum Beispiel Na⁺.")
+mc("Was ist ein Anion?", ["ein negativ geladenes Ion", "ein positiv geladenes Ion", "ein Neutron", "ein Metall"], 0,
+   "Nichtmetall-Atome nehmen Elektronen auf und werden zu Anionen, zum Beispiel Cl⁻.")
+formula("Wie lautet die Formel von Aluminiumoxid (Al³⁺ und O²⁻)?", "Al₂O₃", "2 · (+3) = +6 und 3 · (−2) = −6. Die Ladungen gleichen sich aus.")
+formula("Wie lautet die Formel von Magnesiumoxid (Mg²⁺ und O²⁻)?", "MgO", "+2 und −2 gleichen sich aus: ein Mg²⁺ und ein O²⁻.")
+tf("Bei der Reaktion eines Metalls mit Sauerstoff gibt das Metall Elektronen ab.", True,
+   "Richtig. Das Metall wird zum positiven Ion, der Sauerstoff nimmt die Elektronen auf und wird zum Oxid-Ion O²⁻.")
+mc("Was ist ein Metallgitter?", ["Atomrümpfe in einem See frei beweglicher Elektronen", "Moleküle in Reihen", "Ionen in Wasser",
+   "Atome ohne Elektronen"], 0, "Die frei beweglichen Elektronen erklären, warum Metalle Strom leiten und verformbar sind.")
+multi("Welche Metalle sind unedel?", ["Magnesium", "Zink", "Eisen", "Gold", "Platin"], [0, 1, 2],
+      "Unedle Metalle reagieren leicht mit Sauerstoff und Säuren. Gold und Platin sind edel.")
+
+# ------------------------------------------------------------------ Metallgewinnung (+13)
+more("metallgewinnung")
+mc("Was ist eine Reduktion?", ["Abgabe von Sauerstoff (Elektronenaufnahme)", "Aufnahme von Sauerstoff", "Verdampfen", "Schmelzen"], 0,
+   "Bei der Reduktion gibt ein Oxid Sauerstoff ab. Gleichzeitig wird ein anderer Stoff oxidiert.")
+mc("Was ist eine Redoxreaktion?", ["Reduktion und Oxidation laufen gleichzeitig ab.", "Nur eine Reduktion.", "Eine Reaktion ohne Sauerstoff.",
+   "Eine Neutralisation."], 0, "Ein Stoff gibt Sauerstoff (oder Elektronen) ab, ein anderer nimmt ihn auf.")
+mc("Was ist ein Erz?", ["ein Gestein, aus dem man lohnend Metall gewinnen kann", "ein reines Metall", "ein Edelgas", "eine Säure"], 0,
+   "Eisenerz enthält zum Beispiel Eisenoxid. Daraus gewinnt man im Hochofen Eisen.")
+mc("Welches Metall wird im Hochofen gewonnen?", ["Eisen", "Aluminium", "Gold", "Natrium"], 0, "Im Hochofen wird Eisenoxid mit Koks zu Roheisen reduziert.")
+mc("Was ist Stahl?", ["Eisen mit wenig Kohlenstoff, schmied- und walzbar", "reines Kupfer", "Roheisen mit viel Kohlenstoff", "ein Gestein"], 0,
+   "Im Stahlwerk wird der Kohlenstoffgehalt des Roheisens gesenkt. So wird es zäh und verformbar.")
+mc("Wie heißt die Reaktion, bei der Aluminium Eisenoxid reduziert und flüssiges Eisen entsteht?", ["Thermitreaktion", "Neutralisation",
+   "Elektrolyse", "Fotosynthese"], 0, "Die Thermitreaktion ist so heiß, dass man damit Eisenbahnschienen verschweißt.")
+tf("Rost ist ein Eisenoxid.", True, "Richtig. Eisen reagiert mit Sauerstoff und Wasser zu Rost (Eisenoxid-Hydroxid).")
+mc("Warum rostet Eisen am Meer schneller?", ["Salz beschleunigt das Rosten.", "Am Meer ist es kälter.", "Die Sonne fehlt.", "Am Meer gibt es keinen Sauerstoff."], 0,
+   "Salzwasser leitet besser und beschleunigt die Korrosion.")
+mc("Was ist Feuerverzinken?", ["Eisen wird mit einer Schicht Zink überzogen.", "Eisen wird verbrannt.", "Eisen wird gefärbt.", "Eisen wird geschmolzen."], 0,
+   "Das unedlere Zink schützt das Eisen, sogar wenn die Schicht beschädigt ist.")
+cloze("Kupferoxid + Wasserstoff → Kupfer + ___", [["Wasser"]], "Wasserstoff nimmt den Sauerstoff auf und wird zu Wasser. Kupferoxid wird reduziert.")
+match("Ordne die Begriffe zu.", [["Oxidation", "Sauerstoffaufnahme"], ["Reduktion", "Sauerstoffabgabe"],
+      ["Oxidationsmittel", "gibt Sauerstoff ab"], ["Reduktionsmittel", "nimmt Sauerstoff auf"]],
+      "Das Reduktionsmittel wird selbst oxidiert, das Oxidationsmittel selbst reduziert.")
+mc("Warum ist Recycling von Aluminium sinnvoll?", ["Es spart sehr viel Energie im Vergleich zur Neugewinnung.", "Aluminium ist giftig.",
+   "Aluminium gibt es in der Natur nicht.", "Recycling macht Aluminium schwerer."], 0,
+   "Für recyceltes Aluminium braucht man nur etwa ein Zwanzigstel der Energie.")
+mc("Welcher Stoff wird bei 2 CuO + C → 2 Cu + CO₂ oxidiert?", ["Kohlenstoff", "Kupferoxid", "Kupfer", "Kohlenstoffdioxid"], 0,
+   "Kohlenstoff nimmt Sauerstoff auf und wird zu CO₂ oxidiert.")
+
+# ------------------------------------------------------------------ Säuren (+11)
+more("saeuren")
+image("Tippe auf den Bereich von Zitronensaft auf der pH-Skala.", "chem_ph", "stark_sauer",
+      "Zitronensaft hat etwa pH 2 bis 3. Er ist stark sauer.")
+formula("Wie lautet die Formel von Salzsäure (Chlorwasserstoff)?", "HCl", "Ein Wasserstoff-Atom und ein Chlor-Atom.")
+formula("Wie lautet die Formel von Schwefelsäure?", "H₂SO₄", "Schwefelsäure enthält zwei Wasserstoff-Atome und den Sulfatrest SO₄.")
+mc("Welche Farbe zeigt Universalindikator in einer sauren Lösung?", ["rot bis orange", "grün", "blau bis violett", "farblos"], 0,
+   "Rot zeigt sauer, grün neutral, blau basisch.")
+mc("Was ist ein Indikator?", ["ein Farbstoff, der durch Farbe anzeigt, ob eine Lösung sauer oder basisch ist", "ein Messbecher",
+   "eine Säure", "ein Gas"], 0, "Auch Rotkohlsaft ist ein natürlicher Indikator.")
+tf("Je kleiner der pH-Wert, desto saurer ist die Lösung.", True, "Richtig. pH 1 ist stark sauer, pH 6 nur schwach sauer.")
+mc("Welche Säure ist im Magensaft?", ["Salzsäure", "Zitronensäure", "Essigsäure", "Kohlensäure"], 0, "Die Magensäure (verdünnte Salzsäure) tötet Keime ab und hilft beim Verdauen von Eiweiß.")
+mc("Was ist saurer Regen?", ["Regen, in dem Schwefel- und Stickoxide aus Abgasen gelöst sind", "Regen mit Zitronensaft",
+   "Regen in der Wüste", "Regen mit Salz"], 0, "Saurer Regen schädigt Wälder, Gewässer und Gebäude.")
+match("Ordne jeder Säure ihr Vorkommen zu.", [["Essigsäure", "Speiseessig"], ["Zitronensäure", "Zitronen"], ["Kohlensäure", "Sprudelwasser"],
+      ["Salzsäure", "Magensaft"]], "Säuren begegnen uns überall im Alltag.")
+mc("Welche Ionen entstehen, wenn Schwefelsäure in Wasser gelöst wird?", ["Wasserstoff-Ionen und Sulfat-Ionen", "Natrium- und Chlorid-Ionen",
+   "nur Hydroxid-Ionen", "keine Ionen"], 0, "H₂SO₄ gibt H⁺-Ionen ab. Zurück bleibt das Sulfat-Ion SO₄²⁻.")
+tf("Säuren können unedle Metalle wie Zink angreifen.", True, "Richtig. Dabei entsteht Wasserstoff und ein Salz.")
+
+# ------------------------------------------------------------------ Basen (+11)
+more("basen")
+image("Tippe auf den Bereich von Kernseife auf der pH-Skala.", "chem_ph", "schwach_basisch", "Seifenlösungen sind schwach basisch, etwa pH 9 bis 10.")
+mc("Welche Farbe zeigt Universalindikator in einer basischen Lösung?", ["blau bis violett", "rot", "grün", "gelb"], 0, "Blau zeigt basisch, grün neutral, rot sauer.")
+mc("Welchen pH-Wert haben basische Lösungen?", ["über 7", "unter 7", "genau 7", "0"], 0, "pH 8 bis 14 ist basisch. Je größer der Wert, desto stärker basisch.")
+formula("Wie lautet die Formel des Hydroxid-Ions?", "OH⁻", "Das Hydroxid-Ion besteht aus einem Sauerstoff- und einem Wasserstoff-Atom und ist einfach negativ geladen.",
+        extra=("OH-", "OH"))
+mc("Wie heißt die Lösung von Calciumhydroxid in Wasser?", ["Kalkwasser", "Natronlauge", "Salzsäure", "Essig"], 0, "Kalkwasser nutzt man zum Nachweis von CO₂.")
+mc("Wie heißt die Lösung von Natriumhydroxid in Wasser?", ["Natronlauge", "Kalkwasser", "Kalilauge", "Salzwasser"], 0,
+   "Natronlauge ist stark ätzend und wird zum Beispiel in Rohrreinigern verwendet.")
+tf("Basische Lösungen fühlen sich seifig an, weil sie die Haut angreifen.", True,
+   "Richtig. Deshalb sollte man nie mit bloßen Fingern prüfen. Schutzbrille und Handschuhe tragen.")
+mc("Was entsteht, wenn Kalium mit Wasser reagiert?", ["Kalilauge und Wasserstoff", "Kaliumchlorid", "Kohlenstoffdioxid", "nur Wasser"], 0,
+   "Alkalimetalle bilden mit Wasser eine Lauge und Wasserstoff. Kalium reagiert sehr heftig.")
+mc("Wo kommen basische Lösungen im Haushalt vor?", ["in Rohrreinigern und Seifen", "in Zitronensaft", "in Essig", "in Cola"], 0,
+   "Zitronensaft, Essig und Cola sind sauer.")
+cloze("Natrium + Wasser → ___ + Wasserstoff", [["Natronlauge", "Natriumhydroxid", "Natriumhydroxidlösung"]],
+      "Natrium reagiert mit Wasser zu Natronlauge (Natriumhydroxid-Lösung) und Wasserstoff.")
+formula("Wie lautet die Formel von Kaliumhydroxid?", "KOH", "K⁺ und OH⁻ im Verhältnis 1 : 1.")
+
+# ------------------------------------------------------------------ Neutralisation (+14)
+more("neutralisation")
+mc("Welche Teilchen reagieren bei jeder Neutralisation miteinander?", ["H⁺-Ionen und OH⁻-Ionen", "Na⁺ und Cl⁻", "Protonen und Neutronen", "Elektronen und Atome"], 0,
+   "H⁺ + OH⁻ → H₂O. Dabei entsteht Wasser.")
+cloze("Säure + Lauge → Salz + ___", [["Wasser"]], "Bei jeder Neutralisation entstehen ein Salz und Wasser.")
+mc("Welches Salz entsteht aus Schwefelsäure und Natronlauge?", ["Natriumsulfat", "Natriumchlorid", "Calciumcarbonat", "Kaliumnitrat"], 0,
+   "Natrium aus der Lauge und Sulfat aus der Schwefelsäure bilden Natriumsulfat.")
+mc("Welches Salz entsteht aus Salzsäure und Kalilauge?", ["Kaliumchlorid", "Natriumchlorid", "Kaliumsulfat", "Calciumchlorid"], 0,
+   "Kalium aus der Lauge und Chlorid aus der Salzsäure bilden Kaliumchlorid.")
+mc("Welche Farbe zeigt Universalindikator, wenn die Lösung genau neutral ist?", ["grün", "rot", "blau", "gelb"], 0, "Grün bedeutet pH 7.")
+mc("Wie heißt das Verfahren, bei dem man eine Lauge tropfenweise zu einer Säure gibt, bis sie neutral ist?", ["Titration", "Destillation", "Filtration",
+   "Elektrolyse"], 0, "Bei der Titration misst man, wie viel Lauge man braucht. So bestimmt man die Konzentration der Säure.")
+tf("Bei der Neutralisation steigt die Temperatur der Lösung.", True, "Richtig. Die Neutralisation ist exotherm.")
+mc("Warum streut man Kalk auf saure Böden?", ["um den Boden zu neutralisieren", "um ihn saurer zu machen", "als Dünger für Stickstoff", "damit Schnee schmilzt"], 0,
+   "Kalk reagiert mit den Säuren im Boden. So wird der pH-Wert für Pflanzen günstiger.")
+mc("Was hilft gegen Sodbrennen (zu viel Magensäure)?", ["ein basisches Mittel, das die Säure neutralisiert", "noch mehr Säure", "Essig", "Zitronensaft"], 0,
+   "Medikamente gegen Sodbrennen enthalten basische Stoffe, die einen Teil der Magensäure neutralisieren.")
+mc("Was erhält man, wenn man die neutralisierte Lösung aus Salzsäure und Natronlauge eindampft?", ["Kochsalz", "Zucker", "Säure", "nichts"], 0,
+   "Das Wasser verdampft, zurück bleibt Natriumchlorid (Kochsalz).")
+match("Ordne die pH-Werte zu.", [["pH 2", "stark sauer"], ["pH 7", "neutral"], ["pH 13", "stark basisch"]], "pH 7 ist neutral, darunter sauer, darüber basisch.")
+mc("Wie heißt die Wortgleichung der Neutralisation von Salzsäure mit Natronlauge?", ["Salzsäure + Natronlauge → Natriumchlorid + Wasser",
+   "Salzsäure + Natronlauge → Natrium + Chlor", "Salzsäure + Wasser → Natronlauge", "Natriumchlorid → Salzsäure + Natronlauge"], 0,
+   "Säure und Lauge reagieren zu Salz und Wasser.")
+tf("Bei jeder Neutralisation einer Säure mit einer Lauge entsteht Wasser.", True,
+   "Richtig. Die H⁺-Ionen der Säure und die OH⁻-Ionen der Lauge bilden zusammen Wasser.")
+mc("Welche Ionen bleiben bei der Neutralisation von Schwefelsäure mit Natronlauge in der Lösung zurück?", ["Natrium- und Sulfat-Ionen",
+   "Wasserstoff- und Hydroxid-Ionen", "Chlorid-Ionen", "keine Ionen"], 0, "H⁺ und OH⁻ bilden Wasser. Na⁺ und SO₄²⁻ bleiben gelöst.")
+
+# ------------------------------------------------------------------ Salze (+12)
+more("salze")
+formula("Wie lautet die Formel von Natriumchlorid?", "NaCl", "Na⁺ und Cl⁻ im Verhältnis 1 : 1.")
+formula("Wie lautet die Formel von Calciumchlorid (Ca²⁺ und Cl⁻)?", "CaCl₂", "Ein Ca²⁺ braucht zwei Cl⁻, damit die Ladungen ausgeglichen sind.")
+formula("Wie lautet die Formel von Kaliumnitrat (K⁺ und NO₃⁻)?", "KNO₃", "K⁺ und NO₃⁻ im Verhältnis 1 : 1.")
+mc("Wie heißt das Salz der Salpetersäure?", ["Nitrat", "Sulfat", "Chlorid", "Carbonat"], 0, "Salze der Salpetersäure heißen Nitrate. Sie sind wichtige Dünger.")
+mc("Wie heißt das Salz der Kohlensäure?", ["Carbonat", "Nitrat", "Chlorid", "Sulfat"], 0, "Kalk ist Calciumcarbonat.")
+mc("Leitet eine Kochsalzlösung den elektrischen Strom?", ["Ja, weil frei bewegliche Ionen da sind.", "Nein, Salz leitet nie.",
+   "Nur wenn sie gefroren ist.", "Nur wenn sie heiß ist."], 0, "Im Salzkristall sitzen die Ionen fest. In der Lösung können sie sich bewegen und Strom leiten.")
+tf("Festes Kochsalz leitet den elektrischen Strom.", False, "Falsch. Im festen Kristall sind die Ionen nicht beweglich.")
+mc("Wofür nutzt man Streusalz im Winter?", ["Salzwasser gefriert erst bei tieferen Temperaturen.", "Salz macht die Straße wärmer.",
+   "Salz färbt den Schnee.", "Salz verdunstet das Eis."], 0, "Salz senkt die Gefriertemperatur. Es schadet aber Pflanzen und Autos.")
+mc("Woher stammt das Kalisalz, das bei Bad Salzungen und im Werratal abgebaut wird?", ["aus einem ausgetrockneten Meer vor etwa 250 Millionen Jahren",
+   "aus Vulkanen", "aus Meteoriten", "aus Pflanzen"], 0,
+   "Im Zechstein-Meer verdunstete Wasser, Salze lagerten sich ab. Im Werra-Kalirevier in Thüringen und Hessen wird es bis heute abgebaut.")
+match("Ordne jedes Salz seinem Säurerest zu.", [["Kupfersulfat", "Sulfat"], ["Kaliumnitrat", "Nitrat"], ["Natriumchlorid", "Chlorid"],
+      ["Calciumcarbonat", "Carbonat"]], "Der Name des Salzes verrät den Säurerest.")
+mc("Welche Farbe hat wasserfreies Kupfersulfat, und welche nach Wasserzugabe?", ["weiß, dann blau", "blau, dann weiß", "rot, dann grün", "farblos, dann gelb"], 0,
+   "Wasserfreies Kupfersulfat ist weiß. Mit Wasser wird es blau. So weist man Wasser nach.")
+mc("Wie entsteht ein Salz aus einem Metall und einem Nichtmetall?", ["Das Metall gibt Elektronen an das Nichtmetall ab.",
+   "Beide teilen sich Elektronen.", "Beide geben Elektronen ab.", "Es werden Neutronen getauscht."], 0,
+   "Natrium gibt ein Elektron an Chlor ab. Es entstehen Na⁺ und Cl⁻, die sich anziehen.")
+
+# ------------------------------------------------------------------ Systematik (+14)
+more("systematik")
+mc("Was ist ein Element?", ["ein Reinstoff, der nur aus einer Atomart besteht", "ein Gemisch", "eine Verbindung aus zwei Atomarten", "ein Molekül aus Ionen"], 0,
+   "Elemente wie Eisen, Sauerstoff oder Gold lassen sich chemisch nicht weiter zerlegen.")
+mc("Was ist eine chemische Verbindung?", ["ein Reinstoff aus mindestens zwei Elementen", "ein Gemisch aus zwei Stoffen", "ein einzelnes Atom",
+   "eine Legierung"], 0, "Wasser (H₂O) ist eine Verbindung aus Wasserstoff und Sauerstoff.")
+match("Ordne jeden Stoff seiner Teilchenart zu.", [["Eisen", "Atome im Metallgitter"], ["Wasser", "Moleküle"], ["Kochsalz", "Ionen"]],
+      "Metalle bestehen aus Atomen, Molekülsubstanzen aus Molekülen, Salze aus Ionen.")
+mc("Welche Bindung liegt zwischen einem Metall und einem Nichtmetall vor?", ["Ionenbindung", "Elektronenpaarbindung", "Metallbindung", "keine"], 0,
+   "Zum Beispiel in Natriumchlorid: Das Metall gibt Elektronen ab, das Nichtmetall nimmt sie auf.")
+mc("Welche Bindung liegt zwischen zwei Nichtmetall-Atomen vor?", ["Elektronenpaarbindung", "Ionenbindung", "Metallbindung", "Wasserstoffbrücke"], 0,
+   "Nichtmetall-Atome teilen sich Elektronenpaare, zum Beispiel in Wasser oder Kohlenstoffdioxid.")
+mc("Welche Stoffgruppe hat hohe Schmelztemperaturen und ist spröde?", ["Salze (Ionensubstanzen)", "Molekülsubstanzen", "Metalle", "Gase"], 0,
+   "Die starken Anziehungskräfte im Ionengitter machen Salze hart und spröde mit hohen Schmelztemperaturen.")
+tf("Ein Molekül besteht aus mindestens zwei Atomen, die durch Elektronenpaare verbunden sind.", True, "Richtig, zum Beispiel H₂, O₂ oder H₂O.")
+mc("Was bedeutet die Zahl 2 in O₂?", ["Das Molekül besteht aus zwei Sauerstoff-Atomen.", "Es sind zwei Moleküle.", "Sauerstoff hat zwei Protonen.",
+   "Es ist zweimal geladen."], 0, "Eine tiefgestellte Zahl gibt an, wie viele Atome in einem Molekül sind.")
+mc("Was bedeutet 3 H₂O?", ["drei Wasser-Moleküle", "ein Molekül mit drei Wasserstoff-Atomen", "drei Sauerstoff-Atome", "Wasser mit 3 °C"], 0,
+   "Die große Zahl davor (Koeffizient) gibt die Anzahl der Moleküle an.")
+short("Wie viele Wasserstoff-Atome stecken in 3 H₂O?", ["6", "sechs"], "3 Moleküle mit je 2 Wasserstoff-Atomen: 3 · 2 = 6.")
+match("Ordne jede Stoffgruppe einer Eigenschaft zu.", [["Metalle", "leiten Strom im festen Zustand"], ["Salze", "leiten Strom nur gelöst oder geschmolzen"],
+      ["Molekülsubstanzen", "leiten meist gar nicht"]], "Die elektrische Leitfähigkeit hängt von beweglichen Ladungsträgern ab.")
+mc("Welcher Stoff ist eine Molekülsubstanz?", ["Zucker", "Kochsalz", "Kupfer", "Magnesiumoxid"], 0,
+   "Zucker besteht aus Molekülen. Kochsalz und Magnesiumoxid sind Ionensubstanzen, Kupfer ist ein Metall.")
+tf("Bei einer chemischen Reaktion werden Atome umgruppiert, aber nicht zerstört.", True,
+   "Richtig. Deshalb bleibt die Masse erhalten, und auf beiden Seiten einer Reaktionsgleichung stehen gleich viele Atome.")
+mc("Wie viele Sauerstoff-Atome stehen auf der rechten Seite von 2 H₂ + O₂ → 2 H₂O?", ["2", "1", "4", "3"], 0,
+   "2 H₂O enthält 2 · 1 = 2 Sauerstoff-Atome, genauso viele wie links in O₂.")
+
+
 def main(out):
     pack = {"subject": "chemie", "version": 1, "title": "Chemie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Chemie Gymnasium Thüringen, Erprobungsfassung 2026/27; Vorwissen aus Mensch-Natur-Technik",
