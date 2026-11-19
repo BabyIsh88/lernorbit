@@ -273,10 +273,10 @@ def child_stars_all(u: User = Depends(child_or_parent)):
 @app.get("/api/child/lernwelt")
 def child_lernwelt(u: User = Depends(child_or_parent)):
     """Startseite der Lernwelt: Tagesplan über alle Fächer und die Sternenkonten."""
-    from . import badges, lernwelt
+    from . import badges, goals, lernwelt
     m = mw()
     return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
-            "badges_unseen": badges.unseen(m)}
+            "badges_unseen": badges.unseen(m), "goals": goals.week_goals(m)}
 
 
 def blitz() -> Blitz:

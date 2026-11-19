@@ -47,7 +47,20 @@ BADGES: dict[str, tuple[str, str, str, str]] = {
     "comeback": ("Nicht aufgegeben", "Mit der Nachbearbeitung doch noch einen Stern geholt", "heart", "pink"),
     "allrounder": ("Allrounder", "In 5 verschiedenen Themen je 20 Aufgaben gelöst", "compass", "teal"),
     "gipfel": ("Gipfelstürmer", "In einem Unterthema die Stufe „schwer“ erreicht", "mountain", "blue"),
+    # Lernwelt 0.1.10: fächerübergreifend
+    "faecher_3": ("Vielseitig", "An einem Tag in 3 Fächern einen Stern verdient", "compass", "violet"),
+    "faecher_alle": ("Alleskönner", "In jedem eingeschalteten Fach mindestens einen Stern", "crown", "violet"),
+    "alles_geschafft": ("Alles erledigt", "An einem Tag alle geplanten Fächer geschafft", "check", "green"),
+    "alles_geschafft_5": ("Volles Programm", "An 5 Tagen alle geplanten Fächer geschafft", "trophy", "green"),
 }
+# Abzeichen je Katalogfach: Kennung fach:<fach>:<art>
+SUBJECT_BADGES = {
+    "1": ("{name}-Start", "Den ersten Stern in {name} verdient", "{icon}"),
+    "10": ("{name}-Fan", "10 Sterne in {name} gesammelt", "stars"),
+    "fehlerfrei": ("{name} fehlerfrei", "Eine Serie in {name} komplett beim ersten Versuch richtig", "check"),
+}
+SUBJECT_STYLE = {"deutsch": ("book", "red"), "geografie": ("globe", "green"), "chemie": ("flask", "violet"),
+                 "physik": ("atom", "orange"), "biologie": ("leaf", "teal")}
 PROFI_RUN = 10  # so viele Aufgaben eines Themas hintereinander beim ersten Versuch richtig
 TOPIC_ICONS = {"brueche": "pie", "multiplikation": "times", "division": "divide", "rationale": "plusminus",
                "zuordnungen": "scale", "terme": "letter", "gleichungen": "scale", "koordinaten": "grid",
@@ -59,7 +72,11 @@ def _stats(mw) -> dict:
     stars = db.one("SELECT COUNT(*) c FROM star_ledger WHERE subject_id='mathe' AND reason IN ('daily','friday') AND delta>0")["c"]
     solved = db.one("SELECT COUNT(*) c FROM tasks t JOIN sessions s ON s.id=t.session_id "
                     "WHERE t.status='done' AND t.final_correct=1 AND s.kind!='placement'")["c"]
-    fixed = db.one("SELECT COUNT(*) c FROM review_items WHERE status='done'")["c"]
+    fixed = db.one("SELECT COUNT(*) c FROM review_items WHERE status='done'")["c"] + \
+        db.one("SELECT COUNT(*) c FROM lw_review WHERE status='done'")["c"]
+    solved_math = solved
+    solved += db.one("SELECT COUNT(*) c FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
+                     "WHERE t.done=1 AND (t.review='ok' OR (t.review IS NULL AND t.final_correct=1))")["c"]
     rewards = db.one("SELECT COUNT(*) c FROM rewards WHERE subject_id='mathe' AND status!='cancelled'")["c"]
     blitz = db.one("SELECT MAX(correct) m FROM blitz_rounds WHERE status='done'")["m"] or 0
     flawless = db.one(
@@ -79,7 +96,7 @@ def _stats(mw) -> dict:
                       "WHERE t.final_correct=1 AND s.kind!='placement' GROUP BY t.topic_id HAVING COUNT(*)>=20)")["c"]
     top = db.one("SELECT COUNT(*) c FROM skills WHERE level=3 AND source='adaptiv'")["c"]
     from .goals import weeks_all_done
-    return {"stars": stars, "solved": solved, "fixed": fixed, "rewards": rewards, "blitz": blitz,
+    return {"stars": stars, "solved": solved, "solved_math": solved_math, "fixed": fixed, "rewards": rewards, "blitz": blitz,
             "flawless": flawless, "very_good": very_good, "rounds": rounds,
             "probes": len(probes), "probe_grades": {p.get("grade") for p in probes},
             "comeback": comeback, "topics20": topics20, "top_level": top,
@@ -132,7 +149,7 @@ def earned_codes(mw) -> set[str]:
         "aufgaben_100": st["solved"] >= 100, "aufgaben_500": st["solved"] >= 500,
         "blitz_15": st["blitz"] >= 15, "belohnung": st["rewards"] >= 1,
         "sterne_50": st["stars"] >= 50, "sterne_100": st["stars"] >= 100, "serie_20": st["best_streak"] >= 20,
-        "fehlerfrei_5": st["flawless"] >= 5, "fehlerheft_25": st["fixed"] >= 25, "aufgaben_1000": st["solved"] >= 1000,
+        "fehlerfrei_5": st["flawless"] >= 5, "fehlerheft_25": st["fixed"] >= 25, "aufgaben_1000": st["solved_math"] >= 1000,
         "blitz_25": st["blitz"] >= 25, "blitz_runden_10": st["rounds"] >= 10,
         "probe_1": st["probes"] >= 1, "probe_gut": bool(st["probe_grades"] & {"gut", "sehr gut"}),
         "probe_sehr_gut": "sehr gut" in st["probe_grades"],
@@ -141,7 +158,77 @@ def earned_codes(mw) -> set[str]:
     }
     codes = {c for c, ok in rules.items() if ok}
     codes |= {f"profi:{t}" for t in _profi_topics(mw)}
+    codes |= _subject_codes(mw)
     return codes
+
+
+def _ok_first(r) -> bool:
+    return r["review"] == "ok" if r["review"] in ("ok", "wrong") else bool(r["first_correct"])
+
+
+def _subject_codes(mw) -> set[str]:
+    """Abzeichen der Katalogfächer und die fächerübergreifenden Abzeichen."""
+    db = mw.db
+    out: set[str] = set()
+    for r in db.q("SELECT subject_id, COUNT(*) c FROM star_ledger WHERE subject_id!='mathe' AND reason='daily' AND delta>0 "
+                  "GROUP BY subject_id"):
+        if r["c"] >= 1:
+            out.add(f"fach:{r['subject_id']}:1")
+        if r["c"] >= 10:
+            out.add(f"fach:{r['subject_id']}:10")
+    rows = db.q("SELECT s.id sid, s.subject_id, s.status, b.topic_id, t.first_correct, t.review FROM lw_tasks t "
+                "JOIN lw_sessions s ON s.id=t.session_id JOIN task_bank b ON b.id=t.bank_id "
+                "WHERE t.done=1 ORDER BY s.day, s.id, t.idx")
+    flawless: dict[int, bool] = {}
+    run: dict[tuple, int] = {}
+    for r in rows:
+        ok = _ok_first(r)
+        if r["status"] == "completed":
+            flawless[r["sid"]] = flawless.get(r["sid"], True) and ok
+        key = (r["subject_id"], r["topic_id"])
+        run[key] = run.get(key, 0) + 1 if ok else 0
+        if run[key] >= PROFI_RUN:
+            out.add(f"profi:{key[0]}:{key[1]}")
+    subj = {r["id"]: r["subject_id"] for r in db.q("SELECT id, subject_id FROM lw_sessions")}
+    out |= {f"fach:{subj[sid]}:fehlerfrei" for sid, ok in flawless.items() if ok}
+    # fächerübergreifend: Sterne je Tag und Fach
+    per_day: dict[str, set] = {}
+    for r in db.q("SELECT DISTINCT day, subject_id FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0"):
+        per_day.setdefault(r["day"], set()).add(r["subject_id"])
+    if any(len(v) >= 3 for v in per_day.values()):
+        out.add("faecher_3")
+    enabled = {r["id"] for r in db.q("SELECT id FROM subjects WHERE enabled=1 AND archived=0")}
+    with_star = set().union(*per_day.values()) if per_day else set()
+    if len(enabled) >= 2 and enabled <= with_star:
+        out.add("faecher_alle")
+    full = _all_done_days(mw)
+    if full >= 1:
+        out.add("alles_geschafft")
+    if full >= 5:
+        out.add("alles_geschafft_5")
+    return out
+
+
+def _all_done_days(mw) -> int:
+    """An wie vielen Tagen waren alle geplanten Fächer (mindestens zwei) erledigt? Zählt Tage mit einer
+    abgeschlossenen Katalogserie, an denen jedes Fach mit Plan eine abgeschlossene Serie hat."""
+    from .lernwelt import plan_for
+    days = [r["day"] for r in mw.db.q("SELECT DISTINCT day FROM lw_sessions WHERE status='completed'")]
+    subjects = [r["id"] for r in mw.db.q("SELECT id FROM subjects WHERE enabled=1 AND archived=0")]
+    n = 0
+    for d in days:
+        day = date.fromisoformat(d)
+        if day.weekday() > 4:
+            continue
+        planned = [s for s in subjects if plan_for(mw, s, day)[day.weekday()]["count"]]
+        if len(planned) < 2:
+            continue
+        done = {r["subject_id"] for r in mw.db.q("SELECT subject_id FROM lw_sessions WHERE day=? AND status='completed'", (d,))}
+        if mw.db.one("SELECT 1 FROM sessions WHERE day=? AND kind IN ('daily','friday') AND status='completed'", (d,)):
+            done.add("mathe")
+        if all(s in done for s in planned):
+            n += 1
+    return n
 
 
 def award_new(mw, notify: bool = True) -> list[dict]:
@@ -164,7 +251,20 @@ def award_new(mw, notify: bool = True) -> list[dict]:
 
 
 def describe(mw, code: str, row=None) -> dict:
-    if code.startswith("profi:"):
+    if code.startswith("fach:"):
+        _, sid, kind = code.split(":", 2)
+        sub = mw.db.one("SELECT name FROM subjects WHERE id=?", (sid,))
+        name = sub["name"] if sub else sid
+        icon, color = SUBJECT_STYLE.get(sid, ("medal", "violet"))
+        t = SUBJECT_BADGES.get(kind, (code, "", "medal"))
+        info = (t[0].format(name=name), t[1].format(name=name), t[2].format(icon=icon), color)
+    elif code.startswith("profi:") and code.count(":") == 2:
+        _, sid, tid = code.split(":")
+        t = mw.db.one("SELECT name FROM subject_topics WHERE subject_id=? AND id=?", (sid, tid))
+        name = t["name"] if t else tid
+        icon, color = SUBJECT_STYLE.get(sid, ("medal", "violet"))
+        info = (f"Profi: {name}", f"{PROFI_RUN} Aufgaben aus {name} hintereinander beim ersten Versuch richtig", icon, color)
+    elif code.startswith("profi:"):
         tid = code[6:]
         t = mw.db.one("SELECT name FROM topics WHERE id=?", (tid,))
         name = t["name"] if t else tid
@@ -183,6 +283,9 @@ def catalog(mw) -> list[dict]:
     codes = list(BADGES)
     active = mw._usable(mw.config_for(mw.clock.today()))
     codes += [f"profi:{t}" for t in sorted(active)]
+    for sub in mw.db.q("SELECT id FROM subjects WHERE enabled=1 AND archived=0 AND id!='mathe' ORDER BY sort, id"):
+        codes += [f"fach:{sub['id']}:{k}" for k in SUBJECT_BADGES]
+    # Profi-Abzeichen der Katalogthemen erscheinen erst, wenn sie verdient sind (sonst wären es über 80 graue)
     codes += [c for c in rows if c not in codes]
     items = [describe(mw, c, rows.get(c)) for c in codes]
     return sorted(items, key=lambda b: (not b["earned"], b["earned_at"] or ""))
