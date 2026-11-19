@@ -1,9 +1,14 @@
 {
  "subject": "biologie",
- "version": 1,
+ "version": 2,
  "title": "Biologie Klasse 7/8 (Gymnasium Thüringen)",
  "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27",
  "topics": [
+  {
+   "id": "kennzeichen",
+   "name": "Kennzeichen des Lebens",
+   "grade": "7/8"
+  },
   {
    "id": "wirbellose",
    "name": "Wirbellose Tiere im Überblick",
@@ -3741,6 +3746,339 @@
    "q": "Wenn dich jemand gegen deinen Willen anfasst, darfst du laut Nein sagen und dir Hilfe holen.",
    "answer": true,
    "explain": "Richtig. Du darfst dich immer wehren und Hilfe holen, zum Beispiel bei Eltern, Lehrkräften oder der Nummer gegen Kummer (116 111)."
+  },
+  {
+   "id": "bio-kennzeichen-01",
+   "topic": "kennzeichen",
+   "format": "multi",
+   "q": "Welche Merkmale haben alle Lebewesen?",
+   "options": [
+    "Stoffwechsel",
+    "Wachstum",
+    "Fortpflanzung",
+    "Fell"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Fell haben nur manche Säugetiere. Stoffwechsel, Wachstum und Fortpflanzung gehören zu allen Lebewesen."
+  },
+  {
+   "id": "bio-kennzeichen-02",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was versteht man unter Stoffwechsel?",
+   "options": [
+    "Ein Lebewesen nimmt Stoffe auf, verwandelt sie und gibt andere Stoffe ab.",
+    "Ein Lebewesen wechselt seine Kleidung.",
+    "Ein Tier wechselt seinen Wohnort.",
+    "Ein Stein verwittert."
+   ],
+   "answer": 0,
+   "explain": "Zum Stoffwechsel gehören Nahrung aufnehmen, verdauen, atmen und Abfallstoffe ausscheiden."
+  },
+  {
+   "id": "bio-kennzeichen-03",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was bedeutet Reizbarkeit?",
+   "options": [
+    "Ein Lebewesen nimmt Reize aus der Umwelt wahr und reagiert darauf.",
+    "Ein Lebewesen ist oft schlecht gelaunt.",
+    "Ein Lebewesen kann nicht schlafen.",
+    "Ein Lebewesen juckt es."
+   ],
+   "answer": 0,
+   "explain": "Beispiel: Die Pupille wird bei hellem Licht kleiner, eine Pflanze wächst zum Licht hin."
+  },
+  {
+   "id": "bio-kennzeichen-04",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Auch Pflanzen bewegen sich, wenn auch meist langsam.",
+   "answer": true,
+   "explain": "Richtig. Sonnenblumen drehen ihre Blüten zur Sonne, Mimosen klappen bei Berührung die Blätter zusammen."
+  },
+  {
+   "id": "bio-kennzeichen-05",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Ein Auto ist ein Lebewesen, weil es sich bewegt, Benzin verbraucht und Abgase ausstößt.",
+   "answer": false,
+   "explain": "Falsch. Ein Auto wächst nicht, pflanzt sich nicht fort, besteht nicht aus Zellen und reagiert nicht selbst auf Reize."
+  },
+  {
+   "id": "bio-kennzeichen-06",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Woraus bestehen alle Lebewesen?",
+   "options": [
+    "aus Zellen",
+    "aus Kristallen",
+    "aus Metall",
+    "nur aus Wasser"
+   ],
+   "answer": 0,
+   "explain": "Die Zelle ist die kleinste Einheit des Lebens. Manche Lebewesen bestehen aus nur einer Zelle."
+  },
+  {
+   "id": "bio-kennzeichen-07",
+   "topic": "kennzeichen",
+   "format": "match",
+   "q": "Ordne jedem Kennzeichen ein Beispiel zu.",
+   "pairs": [
+    [
+     "Wachstum",
+     "Aus einem Samen wird ein Baum."
+    ],
+    [
+     "Fortpflanzung",
+     "Eine Katze bekommt Junge."
+    ],
+    [
+     "Reizbarkeit",
+     "Die Hand zuckt von der heißen Herdplatte zurück."
+    ],
+    [
+     "Stoffwechsel",
+     "Ein Hase frisst Gras und scheidet Kot aus."
+    ]
+   ],
+   "explain": "Erst wenn alle Kennzeichen zutreffen, spricht man von einem Lebewesen."
+  },
+  {
+   "id": "bio-kennzeichen-08",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Warum ist eine Kerzenflamme kein Lebewesen, obwohl sie „wächst“ und sich bewegt?",
+   "options": [
+    "Sie besteht nicht aus Zellen und pflanzt sich nicht selbst fort.",
+    "Weil sie heiß ist.",
+    "Weil sie gelb ist.",
+    "Doch, eine Flamme ist ein Lebewesen."
+   ],
+   "answer": 0,
+   "explain": "Einzelne Merkmale reichen nicht. Ein Lebewesen muss alle Kennzeichen des Lebens zeigen."
+  },
+  {
+   "id": "bio-kennzeichen-09",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was gehört zur Entwicklung eines Lebewesens?",
+   "options": [
+    "Es verändert sich im Laufe seines Lebens, z. B. Raupe, Puppe, Schmetterling.",
+    "Es bleibt immer genau gleich.",
+    "Es wird von Menschen gebaut.",
+    "Es zerfällt sofort."
+   ],
+   "answer": 0,
+   "explain": "Entwicklung heißt: Ein Lebewesen durchläuft verschiedene Lebensabschnitte."
+  },
+  {
+   "id": "bio-kennzeichen-10",
+   "topic": "kennzeichen",
+   "format": "short",
+   "q": "Wie heißt die kleinste lebende Einheit, aus der alle Lebewesen aufgebaut sind?",
+   "answers": [
+    "Zelle",
+    "die Zelle"
+   ],
+   "explain": "Robert Hooke sah 1665 als Erster Zellen im Mikroskop, in Kork."
+  },
+  {
+   "id": "bio-kennzeichen-11",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was ist die Biologie?",
+   "options": [
+    "die Lehre vom Leben und von den Lebewesen",
+    "die Lehre von den Gesteinen",
+    "die Lehre von den Sternen",
+    "die Lehre von den Zahlen"
+   ],
+   "answer": 0,
+   "explain": "„Bios“ heißt Leben, „logos“ heißt Lehre."
+  },
+  {
+   "id": "bio-kennzeichen-12",
+   "topic": "kennzeichen",
+   "format": "multi",
+   "q": "Welche dieser Dinge sind Lebewesen?",
+   "options": [
+    "Pilz",
+    "Bakterium",
+    "Moos",
+    "Kristall"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Pilze, Bakterien und Moose zeigen alle Kennzeichen des Lebens. Ein Kristall wächst zwar, lebt aber nicht."
+  },
+  {
+   "id": "bio-kennzeichen-13",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Ein Kristall, der in einer Salzlösung größer wird, ist ein Lebewesen.",
+   "answer": false,
+   "explain": "Falsch. Er lagert nur außen Salz an. Er hat keinen Stoffwechsel, keine Zellen und pflanzt sich nicht fort."
+  },
+  {
+   "id": "bio-kennzeichen-14",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Welches Kennzeichen des Lebens zeigt sich, wenn wir beim Laufen schneller atmen?",
+   "options": [
+    "Stoffwechsel",
+    "Fortpflanzung",
+    "Wachstum",
+    "Entwicklung"
+   ],
+   "answer": 0,
+   "explain": "Die Muskeln brauchen mehr Sauerstoff und Energie. Atmung gehört zum Stoffwechsel."
+  },
+  {
+   "id": "bio-kennzeichen-15",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Eine Pflanze am Fenster wächst schief zum Licht. Welches Kennzeichen zeigt das?",
+   "options": [
+    "Reizbarkeit und Bewegung",
+    "Fortpflanzung",
+    "Ausscheidung",
+    "Gar keines"
+   ],
+   "answer": 0,
+   "explain": "Die Pflanze reagiert auf den Reiz Licht, indem sie in seine Richtung wächst."
+  },
+  {
+   "id": "bio-kennzeichen-16",
+   "topic": "kennzeichen",
+   "format": "cloze",
+   "q": "Alle Lebewesen bestehen aus ___. Sie nehmen Stoffe auf und geben andere ab, das nennt man ___.",
+   "gaps": [
+    [
+     "Zellen"
+    ],
+    [
+     "Stoffwechsel"
+    ]
+   ],
+   "explain": "Zellen und Stoffwechsel sind zwei der wichtigsten Kennzeichen des Lebens."
+  },
+  {
+   "id": "bio-kennzeichen-17",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was ist bei der Fortpflanzung wichtig?",
+   "options": [
+    "Lebewesen bringen Nachkommen hervor, die ihnen ähnlich sind.",
+    "Lebewesen ziehen an einen anderen Ort.",
+    "Lebewesen werden größer.",
+    "Lebewesen fressen mehr."
+   ],
+   "answer": 0,
+   "explain": "Ohne Fortpflanzung würde eine Art aussterben."
+  },
+  {
+   "id": "bio-kennzeichen-18",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Ein Same, der jahrelang trocken in der Tüte liegt, ist tot.",
+   "answer": false,
+   "explain": "Falsch. Er lebt in einer Ruhephase mit ganz wenig Stoffwechsel. Mit Wasser und Wärme keimt er."
+  },
+  {
+   "id": "bio-kennzeichen-19",
+   "topic": "kennzeichen",
+   "format": "match",
+   "q": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "belebt",
+     "Regenwurm"
+    ],
+    [
+     "unbelebt",
+     "Stein"
+    ],
+    [
+     "abgestorben, einst belebt",
+     "trockenes Herbstlaub"
+    ]
+   ],
+   "explain": "Laub stammt von einem Lebewesen, lebt aber selbst nicht mehr."
+  },
+  {
+   "id": "bio-kennzeichen-20",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Woran erkennt man im Biologieunterricht, dass ein Gegenstand einmal gelebt hat?",
+   "options": [
+    "Man findet unter dem Mikroskop Zellen.",
+    "Er ist grün.",
+    "Er ist schwer.",
+    "Er riecht."
+   ],
+   "answer": 0,
+   "explain": "Holz, Kork oder Laub zeigen unter dem Mikroskop noch Zellwände."
+  },
+  {
+   "id": "bio-kennzeichen-21",
+   "topic": "kennzeichen",
+   "format": "order",
+   "q": "Ordne die Entwicklung eines Frosches.",
+   "items": [
+    "Laich (Ei)",
+    "Kaulquappe",
+    "Kaulquappe mit Beinen",
+    "junger Frosch"
+   ],
+   "explain": "Auch Entwicklung ist ein Kennzeichen des Lebens."
+  },
+  {
+   "id": "bio-kennzeichen-22",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was gehört NICHT zum Stoffwechsel?",
+   "options": [
+    "sich fortpflanzen",
+    "atmen",
+    "Nahrung verdauen",
+    "Abfallstoffe ausscheiden"
+   ],
+   "answer": 0,
+   "explain": "Fortpflanzung ist ein eigenes Kennzeichen des Lebens."
+  },
+  {
+   "id": "bio-kennzeichen-23",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Wie viele Zellen hat ein Bakterium?",
+   "options": [
+    "eine",
+    "zwei",
+    "tausende",
+    "keine"
+   ],
+   "answer": 0,
+   "explain": "Bakterien sind Einzeller. Diese eine Zelle erledigt alle Lebensvorgänge."
+  },
+  {
+   "id": "bio-kennzeichen-24",
+   "topic": "kennzeichen",
+   "format": "free",
+   "q": "Begründe, ob ein Smartphone ein Lebewesen ist. Prüfe dazu mindestens drei Kennzeichen des Lebens.",
+   "model": "Ein Smartphone ist kein Lebewesen. Es besteht nicht aus Zellen, es wächst nicht und es kann sich nicht fortpflanzen. Es reagiert zwar auf Berührung, aber nur weil Menschen es so gebaut haben.",
+   "criteria": [
+    "mindestens drei Kennzeichen geprüft",
+    "richtige Schlussfolgerung: kein Lebewesen"
+   ],
+   "explain": ""
   }
  ]
 }

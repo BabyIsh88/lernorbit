@@ -1,6 +1,6 @@
 {
  "subject": "deutsch",
- "version": 1,
+ "version": 2,
  "title": "Deutsch Klasse 7/8 (Gymnasium Thüringen)",
  "source": "Lehrplan Deutsch Gymnasium Thüringen, Erprobungsfassung 2026/27; Wiederholung aus Klasse 5/6",
  "topics": [
@@ -70,6 +70,11 @@
   {
    "id": "epik",
    "name": "Erzähltexte: Kurzgeschichte, Anekdote, Novelle",
+   "grade": "7/8"
+  },
+  {
+   "id": "figuren",
+   "name": "Figuren charakterisieren",
    "grade": "7/8"
   },
   {
@@ -6350,6 +6355,353 @@
    "q": "Unbekannte Wörter kann man oft aus dem Zusammenhang erschließen.",
    "answer": true,
    "explain": "Richtig. Der Satz drumherum verrät oft die Bedeutung. Sonst hilft ein Wörterbuch."
+  },
+  {
+   "id": "deu-figuren-01",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was macht man bei einer Figurencharakterisierung?",
+   "options": [
+    "Man beschreibt, wie eine Figur ist: Aussehen, Verhalten, Denken, Eigenschaften.",
+    "Man erzählt die ganze Geschichte nach.",
+    "Man schreibt eine eigene Fortsetzung.",
+    "Man bewertet den Autor."
+   ],
+   "answer": 0,
+   "explain": "Eine Charakterisierung zeigt, was für ein Mensch die Figur ist, und belegt das am Text."
+  },
+  {
+   "id": "deu-figuren-02",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was ist eine direkte Charakterisierung?",
+   "options": [
+    "Eigenschaften werden ausdrücklich genannt, z. B. „Er war geizig.“",
+    "Man erschließt Eigenschaften aus dem Verhalten.",
+    "Die Figur spricht direkt mit dem Leser.",
+    "Ein Bild der Figur."
+   ],
+   "answer": 0,
+   "explain": "Direkt: Der Erzähler oder eine andere Figur sagt, wie jemand ist."
+  },
+  {
+   "id": "deu-figuren-03",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was ist eine indirekte Charakterisierung?",
+   "options": [
+    "Der Leser erschließt Eigenschaften aus dem, was die Figur tut, sagt oder denkt.",
+    "Der Erzähler nennt die Eigenschaft ausdrücklich.",
+    "Eine Figur wird gar nicht beschrieben.",
+    "Die Figur stellt sich selbst vor."
+   ],
+   "answer": 0,
+   "explain": "Indirekt: Man muss vom Verhalten auf die Eigenschaft schließen."
+  },
+  {
+   "id": "deu-figuren-04",
+   "topic": "figuren",
+   "format": "match",
+   "q": "Ordne zu: direkt oder indirekt charakterisiert?",
+   "pairs": [
+    [
+     "„Mia war sehr mutig.“",
+     "direkte Charakterisierung"
+    ],
+    [
+     "Mia sprang als Erste vom Fünfmeterbrett.",
+     "indirekte Charakterisierung"
+    ]
+   ],
+   "explain": "Im ersten Satz steht die Eigenschaft da. Im zweiten zeigt sie sich nur im Verhalten."
+  },
+  {
+   "id": "deu-figuren-05",
+   "topic": "figuren",
+   "format": "multi",
+   "q": "Was gehört in eine Figurencharakterisierung?",
+   "options": [
+    "äußere Merkmale (Alter, Aussehen)",
+    "Verhalten und Handlungen",
+    "Gedanken, Gefühle und Eigenschaften",
+    "die Lieblingsfarbe des Autors"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Dazu kommen die Beziehungen zu anderen Figuren und wie sich die Figur entwickelt."
+  },
+  {
+   "id": "deu-figuren-06",
+   "topic": "figuren",
+   "format": "order",
+   "q": "Bringe den Aufbau einer Charakterisierung in die richtige Reihenfolge.",
+   "items": [
+    "Einleitung: Titel, Autor, Textsorte, wer die Figur ist",
+    "Hauptteil: äußere Merkmale",
+    "Hauptteil: Verhalten, Eigenschaften, Beziehungen mit Belegen",
+    "Schluss: Gesamteindruck oder eigene Meinung"
+   ],
+   "explain": "Vom Allgemeinen (Einleitung) zu den Einzelheiten (Hauptteil) und zum Fazit (Schluss)."
+  },
+  {
+   "id": "deu-figuren-07",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "In welcher Zeitform schreibt man eine Charakterisierung?",
+   "options": [
+    "im Präsens",
+    "im Präteritum",
+    "im Futur",
+    "im Plusquamperfekt"
+   ],
+   "answer": 0,
+   "explain": "Wie die Inhaltsangabe steht die Charakterisierung im Präsens: „Jonas ist hilfsbereit.“"
+  },
+  {
+   "id": "deu-figuren-08",
+   "topic": "figuren",
+   "format": "tf",
+   "q": "In einer Charakterisierung belegt man seine Aussagen mit Textstellen.",
+   "answer": true,
+   "explain": "Richtig. Ein Zitat mit Zeilenangabe oder ein Verweis zeigt, woher man die Eigenschaft hat."
+  },
+  {
+   "id": "deu-figuren-09",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Wie zitiert man richtig?",
+   "options": [
+    "Wörtlich in Anführungszeichen mit Zeilenangabe, z. B. (Z. 4)",
+    "irgendwie sinngemäß ohne Angabe",
+    "nur mit der Seitenzahl des Buches",
+    "in Großbuchstaben"
+   ],
+   "answer": 0,
+   "explain": "Wörtliche Zitate stehen in Anführungszeichen, dahinter die Fundstelle."
+  },
+  {
+   "id": "deu-figuren-10",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Welche Eigenschaft zeigt Jonas, als Lea ihr Brot fallen lässt?",
+   "options": [
+    "hilfsbereit",
+    "geizig",
+    "frech",
+    "ängstlich"
+   ],
+   "answer": 0,
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.",
+   "explain": "Er teilt sein Brot, ohne dass sie fragt. Das ist eine indirekte Charakterisierung."
+  },
+  {
+   "id": "deu-figuren-11",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Warum sagt Jonas „Ich hab eh keinen Hunger“?",
+   "options": [
+    "Er will nicht, dass Lea sich bedankt oder schlecht fühlt.",
+    "Er mag kein Brot.",
+    "Er ist krank.",
+    "Er will Lea ärgern."
+   ],
+   "answer": 0,
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.",
+   "explain": "Er spielt seine Hilfe herunter und schaut dabei auf die Schuhe: Er ist bescheiden und eher schüchtern."
+  },
+  {
+   "id": "deu-figuren-12",
+   "topic": "figuren",
+   "format": "multi",
+   "q": "Lies den Text. Welche Eigenschaften passen zu Jonas?",
+   "options": [
+    "hilfsbereit",
+    "zurückhaltend",
+    "nachdenklich",
+    "angeberisch"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.",
+   "explain": "Er hilft Lea, meldet sich selten und denkt lange nach. Angeberisch ist er nicht."
+  },
+  {
+   "id": "deu-figuren-13",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Welche Stelle ist eine direkte Charakterisierung?",
+   "options": [
+    "„Jonas denkt länger nach als andere, aber dann stimmt es.“",
+    "Er brach sein Brot in zwei Hälften.",
+    "Er stand als Erster am Bus.",
+    "Die Ärmel hatte er umgekrempelt."
+   ],
+   "answer": 0,
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.",
+   "explain": "Hier sagt eine andere Figur (Frau Berger) ausdrücklich, wie Jonas ist."
+  },
+  {
+   "id": "deu-figuren-14",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Lies den Text. Was verrät die zu große Jacke vielleicht?",
+   "options": [
+    "Vielleicht trägt er Sachen von älteren Geschwistern oder die Familie hat wenig Geld.",
+    "Er ist sehr groß.",
+    "Es ist Sommer.",
+    "Er hat die Jacke gestohlen."
+   ],
+   "answer": 0,
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.",
+   "explain": "Äußere Merkmale können Hinweise geben. In der Charakterisierung schreibt man dann „vermutlich“ oder „vielleicht“."
+  },
+  {
+   "id": "deu-figuren-15",
+   "topic": "figuren",
+   "format": "tf",
+   "q": "Lies den Text. Jonas ist in jeder Lage still und schüchtern.",
+   "answer": false,
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.",
+   "explain": "Falsch. Beim Thema Fußball redet er ohne Pause. Figuren haben oft mehrere Seiten."
+  },
+  {
+   "id": "deu-figuren-16",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Welcher Satz passt in eine Charakterisierung?",
+   "options": [
+    "Jonas wirkt schüchtern, denn er „sah dabei auf seine Schuhe“ (Z. 4).",
+    "Ich finde Jonas total süß!!!",
+    "Jonas stand am Bus. Dann kam Lea. Dann fiel das Brot.",
+    "Jonas wird später Fußballprofi."
+   ],
+   "answer": 0,
+   "explain": "Eine Eigenschaft nennen und mit einem Beleg begründen. Nacherzählen oder Ausschmücken gehört nicht hinein."
+  },
+  {
+   "id": "deu-figuren-17",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Woran erkennt man die Gefühle einer Figur oft?",
+   "options": [
+    "an Gestik, Mimik und Körperhaltung",
+    "nur an ihrem Namen",
+    "an der Seitenzahl",
+    "an der Überschrift"
+   ],
+   "answer": 0,
+   "explain": "Zum Beispiel: Wer auf den Boden schaut, ist vielleicht verlegen."
+  },
+  {
+   "id": "deu-figuren-18",
+   "topic": "figuren",
+   "format": "match",
+   "q": "Ordne zu: Was zeigt das Verhalten?",
+   "pairs": [
+    [
+     "Sie schlägt die Tür hinter sich zu.",
+     "wütend"
+    ],
+    [
+     "Er wird rot und stottert.",
+     "verlegen"
+    ],
+    [
+     "Sie hilft dem Neuen beim Zurechtfinden.",
+     "hilfsbereit"
+    ],
+    [
+     "Er gibt bei jeder Kleinigkeit an.",
+     "eingebildet"
+    ]
+   ],
+   "explain": "Aus dem Verhalten auf die Eigenschaft zu schließen heißt, indirekt zu charakterisieren."
+  },
+  {
+   "id": "deu-figuren-19",
+   "topic": "figuren",
+   "format": "cloze",
+   "q": "Bei der ___ Charakterisierung wird eine Eigenschaft ausdrücklich genannt. Bei der ___ Charakterisierung muss man sie aus dem Verhalten erschließen.",
+   "gaps": [
+    [
+     "direkten",
+     "direkte"
+    ],
+    [
+     "indirekten",
+     "indirekte"
+    ]
+   ],
+   "explain": "Direkt = genannt, indirekt = gezeigt."
+  },
+  {
+   "id": "deu-figuren-20",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was gehört in den Schluss einer Charakterisierung?",
+   "options": [
+    "ein Gesamteindruck der Figur, eventuell die eigene Meinung",
+    "eine neue Eigenschaft ohne Beleg",
+    "die Nacherzählung des Endes",
+    "eine Liste aller Figuren"
+   ],
+   "answer": 0,
+   "explain": "Der Schluss fasst zusammen, wie die Figur insgesamt wirkt, und kann eine begründete Bewertung enthalten."
+  },
+  {
+   "id": "deu-figuren-21",
+   "topic": "figuren",
+   "format": "tf",
+   "q": "In einer Charakterisierung schreibt man in der Ich-Form wie in einer Erzählung.",
+   "answer": false,
+   "explain": "Falsch. Man schreibt sachlich in der 3. Person: „Jonas ist …“. Nur im Schluss darf die eigene Meinung stehen."
+  },
+  {
+   "id": "deu-figuren-22",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Was beschreibt man unter „Beziehungen“ einer Figur?",
+   "options": [
+    "wie sie zu anderen Figuren steht, z. B. Freund, Gegner, Familie",
+    "ihre Lieblingsspeisen",
+    "wo das Buch spielt",
+    "wie viele Seiten das Buch hat"
+   ],
+   "answer": 0,
+   "explain": "Beziehungen zeigen oft viel über eine Figur: Wem hilft sie, mit wem streitet sie?"
+  },
+  {
+   "id": "deu-figuren-23",
+   "topic": "figuren",
+   "format": "mc",
+   "q": "Eine Figur verändert sich im Laufe der Geschichte. Was schreibt man dazu?",
+   "options": [
+    "wie sie am Anfang ist, was passiert und wie sie am Ende ist",
+    "nichts, Veränderungen sind unwichtig",
+    "nur das Ende",
+    "nur den Anfang"
+   ],
+   "answer": 0,
+   "explain": "Die Entwicklung einer Figur gehört in eine gute Charakterisierung."
+  },
+  {
+   "id": "deu-figuren-24",
+   "topic": "figuren",
+   "format": "free",
+   "q": "Charakterisiere Jonas in drei bis vier Sätzen. Nenne mindestens zwei Eigenschaften und belege sie mit dem Text.",
+   "model": "Jonas ist ein hilfsbereiter Junge: Er teilt sein Brot mit Lea, als ihres in den Matsch fällt. Gleichzeitig ist er zurückhaltend, denn er sieht dabei auf seine Schuhe und meldet sich im Unterricht selten. Er denkt gründlich nach, wie Frau Berger sagt. Beim Thema Fußball wird er aber gesprächig.",
+   "criteria": [
+    "mindestens zwei passende Eigenschaften",
+    "jede Eigenschaft mit einem Textbeleg",
+    "Präsens und sachlicher Ton"
+   ],
+   "text": "Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause."
   }
  ]
 }

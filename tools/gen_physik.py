@@ -108,6 +108,9 @@ TOPICS = [
     {"id": "stromkreis", "name": "Ladung und Stromkreis", "grade": "7/8"},
     {"id": "strom_spannung", "name": "Stromstärke, Spannung und Widerstand", "grade": "7/8"},
     {"id": "waerme", "name": "Wärmelehre", "grade": "7/8"},
+    {"id": "temperatur", "name": "Temperatur und Thermometer", "grade": "7/8"},
+    {"id": "ausdehnung", "name": "Ausdehnung bei Erwärmung", "grade": "7/8"},
+    {"id": "waermeuebertragung", "name": "Wärmeübertragung und Wärmedämmung", "grade": "7/8"},
     {"id": "magnetismus", "name": "Magnetismus und Elektromotor", "grade": "7/8"},
 ]
 
@@ -1064,8 +1067,221 @@ mc("Wozu dient ein Transformator?", ["um Wechselspannungen herauf- oder herabzus
    "um Wasser zu erwärmen"], 0, "Ein Ladegerät setzt zum Beispiel die 230 V der Steckdose auf wenige Volt herab.")
 
 
+# ================================================================== Lernwelt 0.1.13: Wärmelehre in drei weiteren Themen
+topic("temperatur")
+mc("Mit welchem Gerät misst man die Temperatur?", ["Thermometer", "Barometer", "Tachometer", "Kompass"], 0,
+   "Das Thermometer misst die Temperatur. Ein Barometer misst den Luftdruck, ein Tachometer die Geschwindigkeit.")
+mc("Welche beiden Fixpunkte legte Anders Celsius für seine Skala fest?",
+   ["Gefrierpunkt (0 °C) und Siedepunkt (100 °C) von Wasser", "Körpertemperatur und Zimmertemperatur",
+    "den absoluten Nullpunkt und 100 °C", "die Temperatur im Sommer und im Winter"], 0,
+   "Celsius teilte den Abstand zwischen gefrierendem und siedendem Wasser (bei normalem Luftdruck) in 100 gleiche Teile.")
+mc("Wie funktioniert ein Flüssigkeitsthermometer?",
+   ["Die Flüssigkeit dehnt sich beim Erwärmen aus und steigt im dünnen Röhrchen nach oben.",
+    "Die Flüssigkeit wird beim Erwärmen dunkler.", "Die Flüssigkeit verdampft und drückt einen Zeiger.",
+    "Ein Magnet zieht die Flüssigkeit nach oben."], 0,
+   "Wird es wärmer, braucht die Flüssigkeit mehr Platz. Sie kann nur im Röhrchen nach oben ausweichen.")
+tf("Ein Thermometer zeigt die richtige Temperatur sofort an, auch wenn man es nur ganz kurz eintaucht.", False,
+   "Falsch. Das Thermometer muss erst die Temperatur des Stoffes annehmen (Temperaturausgleich). Deshalb wartet man, bis die Anzeige stillsteht.")
+calc("Wie viel Kelvin sind 37 °C? Rechne mit 273.", "310 K", "37 + 273 = 310 K.", "Zur Celsius-Temperatur 273 addieren.")
+calc("Wie viel Grad Celsius sind 290 K? Rechne mit 273.", "17 °C", "290 − 273 = 17 °C.", "Von der Kelvin-Temperatur 273 abziehen.")
+calc("Morgens sind es 4 °C, mittags 17 °C. Um wie viel Kelvin ist die Temperatur gestiegen?", "13 K",
+     "17 − 4 = 13. Ein Unterschied von 13 °C ist genau ein Unterschied von 13 K.")
+calc("Die Temperatur sinkt von 5 °C auf −3 °C. Um wie viel Kelvin ist sie gesunken?", "8 K",
+     "Von 5 °C bis 0 °C sind es 5 K, von 0 °C bis −3 °C noch einmal 3 K. Zusammen 8 K.")
+mc("Warum ist das Röhrchen eines Thermometers sehr dünn?",
+   ["Damit schon eine kleine Ausdehnung der Flüssigkeit gut sichtbar wird.", "Damit das Thermometer leichter ist.",
+    "Damit die Flüssigkeit nicht verdunstet.", "Damit es nicht zerbricht."], 0,
+   "Je dünner das Röhrchen, desto weiter steigt die Flüssigkeit bei derselben Ausdehnung. So kann man genauer ablesen.")
+mc("Welche Flüssigkeit steckt heute meist in Thermometern für den Haushalt?",
+   ["gefärbter Alkohol", "Wasser", "Milch", "Speiseöl"], 0,
+   "Gefärbter Alkohol ist gut zu sehen und gefriert erst weit unter 0 °C. Das giftige Quecksilber wird kaum noch verwendet.")
+tf("Wasser eignet sich schlecht als Thermometerflüssigkeit, weil es schon bei 0 °C gefriert und sich nicht gleichmäßig ausdehnt.", True,
+   "Richtig. Unter 4 °C dehnt sich Wasser beim Abkühlen sogar wieder aus (Anomalie). Die Anzeige wäre falsch.")
+mc("Wie liest man ein Flüssigkeitsthermometer richtig ab?",
+   ["Die Augen sind auf Höhe der Flüssigkeitssäule, man schaut gerade darauf.", "von schräg oben",
+    "von schräg unten", "mit geschlossenen Augen"], 0,
+   "Schaut man schräg auf die Skala, liest man einen zu hohen oder zu niedrigen Wert ab (Ablesefehler).")
+match("Ordne jedem Thermometer zu, wofür man es benutzt.",
+      [["Fieberthermometer", "Körpertemperatur messen"], ["Außenthermometer", "Lufttemperatur draußen messen"],
+       ["Bratenthermometer", "Temperatur im Inneren von Fleisch messen"],
+       ["Infrarot-Thermometer", "berührungslos über die Wärmestrahlung messen"]],
+      "Jedes Thermometer hat einen passenden Messbereich und eine passende Bauform.")
+cloze("Wasser gefriert bei ___ °C und siedet bei ___ °C (bei normalem Luftdruck).", [["0"], ["100"]],
+      "Diese beiden Temperaturen sind die Fixpunkte der Celsius-Skala.")
+order("Ordne nach der Temperatur, das Kälteste zuerst.",
+      ["absoluter Nullpunkt", "gefrierendes Wasser", "Körpertemperatur des Menschen", "siedendes Wasser"],
+      "−273 °C, 0 °C, etwa 37 °C, 100 °C.")
+mc("Was passiert, wenn ein warmer und ein kalter Körper sich berühren?",
+   ["Der warme kühlt ab, der kalte erwärmt sich, bis beide gleich warm sind.", "Beide werden wärmer.",
+    "Beide werden kälter.", "Nichts, jeder behält seine Temperatur."], 0,
+   "Das nennt man Temperaturausgleich. Wärme fließt immer vom wärmeren zum kälteren Körper.")
+tf("Hält man eine Hand aus kaltem und eine aus warmem Wasser in lauwarmes Wasser, fühlt es sich für beide Hände gleich warm an.", False,
+   "Falsch. Für die kalte Hand fühlt es sich warm an, für die warme Hand kühl. Unser Temperatursinn täuscht.")
+mc("Warum misst man die Temperatur mit einem Thermometer und nicht mit der Hand?",
+   ["Unser Temperaturempfinden ist ungenau und lässt sich täuschen.", "Weil die Hand zu klein ist.",
+    "Weil man sich sonst immer verbrennt.", "Weil die Hand keine Temperatur spürt."], 0,
+   "Die Haut spürt nur, ob etwas wärmer oder kälter ist als sie selbst. Einen genauen Wert liefert nur ein Messgerät.")
+short("Wie heißt die Temperatureinheit, deren Skala beim absoluten Nullpunkt mit 0 beginnt?", ["Kelvin", "K"],
+      "Die Kelvin-Skala beginnt bei −273 °C. Ein Schritt von 1 K ist genauso groß wie 1 °C.")
+mc("Wie misst ein Infrarot-Thermometer die Temperatur?",
+   ["Es empfängt die Wärmestrahlung des Körpers, ohne ihn zu berühren.", "Es wird in den Körper gesteckt.",
+    "Es wiegt den Körper.", "Es misst den Luftdruck."], 0,
+   "Jeder Körper sendet Wärmestrahlung aus, und zwar umso mehr, je wärmer er ist.")
+multi("Welche Aussagen über die Kelvin-Skala stimmen?",
+      ["Sie beginnt beim absoluten Nullpunkt.", "Ein Unterschied von 1 °C ist ein Unterschied von 1 K.",
+       "Es gibt keine negativen Kelvin-Werte.", "0 K ist der Gefrierpunkt von Wasser."], [0, 1, 2],
+      "Wasser gefriert bei 273 K. Kälter als 0 K geht es nicht, deshalb gibt es keine negativen Kelvin-Werte.")
+mc("Das Fieberthermometer zeigt 39 °C. Normal sind etwa 37 °C. Wie viel höher ist die Temperatur?", ["2 K", "39 K", "37 K", "76 K"], 0,
+   "39 − 37 = 2. Der Unterschied beträgt 2 °C, also 2 K.")
+tf("Die Temperatur gibt an, wie schnell sich die Teilchen eines Körpers im Mittel bewegen.", True,
+   "Richtig. Je höher die Temperatur, desto schneller bewegen sich die Teilchen.")
+mc("Was zeigt ein Thermometer an, das man in die Sonne legt?",
+   ["einen zu hohen Wert, weil es selbst von der Sonne erwärmt wird", "genau die Lufttemperatur",
+    "einen zu niedrigen Wert", "gar nichts"], 0,
+   "Die Lufttemperatur misst man im Schatten. In der Sonne nimmt das Thermometer Wärmestrahlung auf.")
+
+topic("ausdehnung")
+mc("Was passiert mit einem Metallstab, wenn man ihn erwärmt?", ["Er wird ein wenig länger.", "Er wird kürzer.",
+   "Er bleibt genau gleich lang.", "Er wird leichter."], 0,
+   "Fast alle Körper dehnen sich beim Erwärmen aus. Bei Metallen ist das gut messbar.")
+tf("Beim Abkühlen zieht sich ein Metallstab wieder zusammen.", True,
+   "Richtig. Kühlt er auf die alte Temperatur ab, hat er wieder seine alte Länge.")
+mc("Warum dehnen sich Körper beim Erwärmen aus?", ["Die Teilchen bewegen sich stärker und brauchen mehr Platz.",
+   "Es kommen neue Teilchen hinzu.", "Die Teilchen werden selbst größer.", "Die Luft drückt sie auseinander."], 0,
+   "Die Teilchen werden nicht größer und es werden nicht mehr. Sie schwingen nur heftiger und halten mehr Abstand.")
+mc("Was ist ein Bimetallstreifen?", ["zwei fest verbundene Streifen aus verschiedenen Metallen",
+   "ein Streifen aus zwei Lagen Papier", "ein Magnet mit zwei Polen", "ein Thermometer mit zwei Skalen"], 0,
+   "Die beiden Metalle dehnen sich bei Erwärmung unterschiedlich stark aus. Deshalb biegt sich der Streifen.")
+mc("Ein Bimetallstreifen wird erwärmt. Wohin biegt er sich?", ["zur Seite des Metalls, das sich weniger ausdehnt",
+   "zur Seite des Metalls, das sich stärker ausdehnt", "gar nicht", "immer nach unten"], 0,
+   "Das Metall, das sich stärker ausdehnt, wird länger und liegt außen in der Kurve.")
+multi("Wo werden Bimetallstreifen genutzt?", ["Thermostat im Bügeleisen", "Abschaltung im Wasserkocher",
+      "Zeigerthermometer", "Lineal"], [0, 1, 2],
+      "Der Streifen biegt sich bei einer bestimmten Temperatur so weit, dass er einen Kontakt öffnet oder einen Zeiger bewegt.")
+mc("Warum hängen Stromleitungen im Sommer stärker durch als im Winter?", ["Die Drähte dehnen sich in der Wärme aus.",
+   "Im Sommer fließt mehr Strom.", "Die Vögel sitzen im Sommer öfter darauf.", "Der Wind ist im Sommer stärker."], 0,
+   "Die Leitungen werden in der Wärme länger. Im Winter ziehen sie sich zusammen und hängen straffer.")
+mc("Warum hatten Eisenbahnschienen früher kleine Lücken zwischen den Stücken?",
+   ["Damit sich die Schienen im Sommer ausdehnen können, ohne sich zu verbiegen.", "Damit es beim Fahren klackert.",
+    "Um Material zu sparen.", "Damit Regenwasser abläuft."], 0,
+   "Ohne Lücken könnten sich die Schienen bei Hitze verbiegen. Heute werden sie unter Spannung verlegt und verschweißt.")
+order("Alle Stoffe werden gleich stark erwärmt. Ordne nach der Ausdehnung, die schwächste zuerst.",
+      ["Eisenstab (fest)", "Alkohol (flüssig)", "Luft (gasförmig)"],
+      "Feste Körper dehnen sich am wenigsten aus, Flüssigkeiten mehr, Gase am meisten.")
+tf("Gase dehnen sich beim Erwärmen stärker aus als feste Körper.", True,
+   "Richtig. Die Teilchen eines Gases sind kaum aneinander gebunden und brauchen bei Erwärmung viel mehr Platz.")
+mc("Ein Luftballon kommt aus der Kälte in ein warmes Zimmer. Was passiert?", ["Er wird etwas größer.", "Er wird kleiner.",
+   "Er platzt sofort.", "Nichts."], 0, "Die Luft im Ballon erwärmt sich und dehnt sich aus.")
+mc("Warum füllt man Getränkeflaschen nicht ganz bis zum Rand?", ["Die Flüssigkeit dehnt sich bei Wärme aus und braucht Platz.",
+   "Damit man sie besser schütteln kann.", "Um Getränk zu sparen.", "Weil die Maschine es nicht schafft."], 0,
+   "Ohne Luftraum könnte der Druck bei Wärme so groß werden, dass die Flasche undicht wird oder platzt.")
+mc("Warum platzt eine volle, verschlossene Glasflasche mit Wasser im Gefrierfach?", ["Wasser dehnt sich beim Gefrieren aus.",
+   "Glas zieht sich in der Kälte stark zusammen.", "Das Wasser fängt an zu kochen.", "Die Kälte macht Glas weich."], 0,
+   "Das ist die Anomalie des Wassers: Eis braucht mehr Platz als flüssiges Wasser.")
+tf("Wasser zieht sich beim Gefrieren zusammen, so wie fast alle anderen Stoffe.", False,
+   "Falsch. Wasser dehnt sich beim Gefrieren aus. Deshalb schwimmt Eis auf dem Wasser.")
+mc("Bei welcher Temperatur hat Wasser die größte Dichte?", ["4 °C", "0 °C", "100 °C", "−4 °C"], 0,
+   "Bei 4 °C nimmt Wasser den kleinsten Raum ein. Deshalb ist es am Grund eines zugefrorenen Sees 4 °C warm.")
+mc("Ein Metalldeckel sitzt fest auf einem Glas. Warum hilft es, den Deckel unter heißes Wasser zu halten?",
+   ["Das Metall dehnt sich stärker aus als das Glas, der Deckel sitzt lockerer.", "Das heiße Wasser macht den Deckel glatt.",
+    "Das Glas schrumpft im heißen Wasser.", "Es hilft gar nicht."], 0,
+   "Metall dehnt sich bei Erwärmung deutlich stärker aus als Glas.")
+calc("Ein Stahlstab ist 1 m lang. Je Kelvin Erwärmung wird er um 0,012 mm länger. Um wie viel mm wird er bei einer Erwärmung um 50 K länger?",
+     "0,6 mm", "50 · 0,012 mm = 0,6 mm.", "Multipliziere die Verlängerung je Kelvin mit der Temperaturänderung.")
+calc("Eine Stahlbrücke ist 100 m lang. Stahl wird je Meter und je Kelvin um 0,012 mm länger. Um wie viel mm dehnt sie sich aus, wenn sie sich um 40 K erwärmt?",
+     "48 mm", "100 · 40 · 0,012 mm = 48 mm. Fast 5 cm, dafür braucht die Brücke Dehnungsfugen.",
+     "Rechne Länge in m mal Temperaturänderung mal 0,012 mm.")
+calc("Eine Aluminiumstange ist 2 m lang. Aluminium wird je Meter und je Kelvin um 0,024 mm länger. Um wie viel mm wird die Stange bei 10 K Erwärmung länger?",
+     "0,48 mm", "2 · 10 · 0,024 mm = 0,48 mm.")
+mc("Versuch: Ein Metallrohr liegt an einem Ende fest, das andere Ende liegt auf einer Nadel mit Zeiger. Was passiert beim Erhitzen des Rohres?",
+   ["Das Rohr wird länger, rollt die Nadel ein Stück und der Zeiger dreht sich.", "Der Zeiger bleibt stehen.",
+    "Das Rohr wird kürzer.", "Das Rohr schmilzt sofort."], 0,
+   "So macht man die winzige Verlängerung des Metalls sichtbar. Beim Abkühlen dreht sich der Zeiger zurück.")
+mc("Kugel-Ring-Versuch: Die kalte Metallkugel passt genau durch den Ring. Was passiert, wenn man nur die Kugel stark erhitzt?",
+   ["Sie passt nicht mehr durch den Ring.", "Sie fällt noch leichter hindurch.", "Sie wird leichter.", "Der Ring wird größer."], 0,
+   "Die erhitzte Kugel dehnt sich aus und ist nun zu groß. Kühlt sie ab, passt sie wieder hindurch.")
+cloze("Beim Erwärmen ___ sich die meisten Körper aus, beim Abkühlen ziehen sie sich wieder ___.", [["dehnen"], ["zusammen"]],
+      "Diese Längen- und Volumenänderung ist bei Gasen am größten, bei festen Körpern am kleinsten.")
+match("Ordne jedem Beispiel zu, wie man mit der Ausdehnung umgeht.",
+      [["Brücke", "Dehnungsfuge"], ["Bügeleisen", "Bimetall-Schalter"], ["Heizungsanlage", "Ausdehnungsgefäß"],
+       ["Stromleitung", "lässt man durchhängen"]],
+      "Wo sich Bauteile ausdehnen, muss man ihnen Platz geben oder die Ausdehnung gezielt nutzen.")
+tf("Verschiedene Metalle dehnen sich bei gleicher Erwärmung gleich stark aus.", False,
+   "Falsch. Aluminium dehnt sich zum Beispiel etwa doppelt so stark aus wie Stahl. Darauf beruht der Bimetallstreifen.")
+
+topic("waermeuebertragung")
+mc("Welche drei Arten der Wärmeübertragung gibt es?", ["Wärmeleitung, Wärmeströmung, Wärmestrahlung",
+   "Wärmeleitung, Wärmedruck, Wärmefarbe", "Schmelzen, Sieden, Verdampfen", "Reibung, Kraft, Druck"], 0,
+   "Leitung, Strömung und Strahlung. Oft wirken mehrere gleichzeitig.")
+mc("Welche Art der Wärmeübertragung braucht keinen Stoff?", ["Wärmestrahlung", "Wärmeleitung", "Wärmeströmung", "keine"], 0,
+   "Strahlung gelangt auch durch den leeren Weltraum. So wärmt uns die Sonne.")
+mc("Was passiert bei der Wärmeleitung?", ["Die Wärme wird von Teilchen zu Teilchen weitergegeben, der Stoff bleibt an seinem Platz.",
+   "Der warme Stoff fließt davon.", "Die Wärme springt durch die Luft.", "Der Stoff wird schwerer."], 0,
+   "Die schnellen Teilchen stoßen ihre Nachbarn an. So wandert die Wärme durch den Körper.")
+mc("Was passiert bei der Wärmeströmung?", ["Ein erwärmtes Gas oder eine Flüssigkeit bewegt sich und nimmt die Wärme mit.",
+   "Die Wärme wird ohne Stoff übertragen.", "Ein fester Körper fließt.", "Die Teilchen bleiben still stehen."], 0,
+   "Strömung gibt es nur in Flüssigkeiten und Gasen, weil sich nur deren Teilchen frei bewegen können.")
+multi("Welche Stoffe sind gute Wärmeleiter?", ["Kupfer", "Aluminium", "Silber", "Styropor"], [0, 1, 2],
+      "Metalle leiten Wärme gut. Styropor ist ein Dämmstoff.")
+multi("Welche Stoffe leiten Wärme schlecht?", ["Luft", "Styropor", "Holz", "Kupfer"], [0, 1, 2],
+      "Schlechte Wärmeleiter nutzt man zur Wärmedämmung. Kupfer ist einer der besten Wärmeleiter.")
+tf("Metalle sind gute Wärmeleiter.", True, "Richtig. Darum sind Kochtöpfe aus Metall.")
+mc("Ein Metallgeländer und ein Holzgeländer sind beide 10 °C warm. Warum fühlt sich das Metall kälter an?",
+   ["Metall leitet die Wärme schneller von der Hand weg.", "Das Metall ist in Wirklichkeit kälter.",
+    "Holz erzeugt Wärme.", "Metall ist schwerer."], 0,
+   "Beide haben dieselbe Temperatur. Die Hand verliert am Metall aber viel schneller Wärme, das fühlt sich kalt an.")
+mc("Warum sind Topfgriffe oft aus Kunststoff oder Holz?", ["Diese Stoffe leiten Wärme schlecht, man verbrennt sich nicht.",
+   "Weil sie billiger als Metall sind.", "Weil sie schöner aussehen.", "Damit der Topf leichter wird."], 0,
+   "Ein schlechter Wärmeleiter lässt die Hitze vom Topf kaum bis zur Hand durch.")
+mc("Wie wird mit einem Heizkörper die Luft im ganzen Zimmer warm?",
+   ["Warme Luft steigt auf, kühlere Luft strömt nach, es entsteht eine Luftwalze.", "Die Wärme springt von Wand zu Wand.",
+    "Nur durch Wärmeleitung im Fußboden.", "Der Heizkörper bläst die Luft mit einem Motor."], 0,
+   "Das ist Wärmeströmung. Darum hängen Heizkörper meist unten an der Wand.")
+mc("Warum steigt warme Luft nach oben?", ["Sie hat eine geringere Dichte als kalte Luft.", "Sie ist schwerer.",
+   "Der Wind treibt sie nach oben.", "Sie wird von der Decke angezogen."], 0,
+   "Warme Luft dehnt sich aus. Bei gleicher Menge braucht sie mehr Platz und ist deshalb leichter als die kalte Luft daneben.")
+mc("Warum ist es im Sommer in einem schwarzen Auto heißer als in einem weißen?",
+   ["Dunkle Flächen nehmen mehr Wärmestrahlung auf.", "Schwarze Autos fahren schneller.",
+    "Weiße Autos haben eine Klimaanlage.", "Schwarzer Lack ist dicker."], 0,
+   "Helle Flächen werfen einen großen Teil der Strahlung zurück, dunkle nehmen sie auf.")
+tf("Helle, glänzende Flächen werfen Wärmestrahlung gut zurück.", True,
+   "Richtig. Deshalb haben Rettungsdecken eine glänzende Seite.")
+match("Ordne jedem Beispiel die Art der Wärmeübertragung zu.",
+      [["Die Herdplatte erwärmt den Topfboden.", "Wärmeleitung"], ["Warmes Wasser steigt im Topf nach oben.", "Wärmeströmung"],
+       ["Am Lagerfeuer wird das Gesicht warm.", "Wärmestrahlung"]],
+      "Leitung durch den Stoff, Strömung mit dem Stoff, Strahlung ohne Stoff.")
+mc("Was bedeutet Wärmedämmung?", ["Man verringert die Wärmeübertragung, zum Beispiel mit Dämmstoffen an Hauswänden.",
+   "Man macht ein Haus heller.", "Man heizt stärker.", "Man öffnet die Fenster."], 0,
+   "Gute Dämmung hält im Winter die Wärme im Haus und im Sommer draußen. Das spart Energie.")
+mc("Warum haben moderne Fenster zwei oder drei Glasscheiben?", ["Die Luft- oder Gasschicht dazwischen dämmt.",
+   "Damit sie nicht zerbrechen.", "Damit mehr Licht hineinkommt.", "Damit man nicht hindurchsehen kann."], 0,
+   "Ruhende Gase leiten Wärme sehr schlecht.")
+mc("Warum plustern sich Vögel im Winter auf?", ["Die Luft zwischen den Federn dämmt und hält warm.",
+   "Damit sie größer aussehen.", "Damit sie besser fliegen.", "Weil ihnen die Federn ausfallen."], 0,
+   "Zwischen den Federn ist ruhende Luft eingeschlossen, ein schlechter Wärmeleiter.")
+mc("Leidenfrost-Effekt: Ein Wassertropfen tanzt auf einer sehr heißen Herdplatte lange herum. Warum verdampft er nicht sofort?",
+   ["Unter dem Tropfen bildet sich eine Dampfschicht, die Wärme schlecht leitet.", "Die Herdplatte ist in Wirklichkeit kalt.",
+    "Wasser kann nicht verdampfen.", "Der Tropfen ist magnetisch."], 0,
+   "Die Unterseite des Tropfens verdampft sofort. Das Dampfpolster trägt den Tropfen und schützt ihn vor der Hitze.")
+tf("Beim Leidenfrost-Effekt hält ein Tropfen auf einer sehr heißen Platte länger durch als auf einer nur mäßig heißen.", True,
+   "Richtig. Auf der mäßig heißen Platte berührt der Tropfen das Metall und verdampft schnell. Auf der sehr heißen schützt ihn das Dampfpolster.")
+mc("Warum ist Styropor ein guter Dämmstoff?", ["Es enthält sehr viele kleine eingeschlossene Luftbläschen.",
+   "Es ist weiß.", "Es ist besonders schwer.", "Es erzeugt selbst Wärme."], 0,
+   "Die Luft in den Bläschen kann nicht strömen und leitet Wärme schlecht.")
+order("Ordne nach der Wärmeleitung, den besten Wärmeleiter zuerst.", ["Kupfer", "Eisen", "Glas", "Luft"],
+      "Metalle leiten am besten, Kupfer besser als Eisen. Glas leitet schlecht, ruhende Luft noch schlechter.")
+mc("Wie gelangt die Wärme der Sonne zur Erde?", ["durch Wärmestrahlung durch den leeren Weltraum", "durch Wärmeleitung",
+   "durch Wärmeströmung der Luft im Weltall", "gar nicht, die Erde wärmt sich selbst"], 0,
+   "Zwischen Sonne und Erde ist fast kein Stoff. Nur Strahlung kann diesen Weg nehmen.")
+cloze("Bei der ___ wird die Wärme von Teilchen zu Teilchen weitergegeben. Bei der ___ bewegt sich der erwärmte Stoff mit.",
+      [["Wärmeleitung", "Waermeleitung", "Leitung"], ["Wärmeströmung", "Waermestroemung", "Strömung", "Konvektion"]],
+      "Leitung geht auch in festen Körpern, Strömung nur in Flüssigkeiten und Gasen.")
+tf("Im luftleeren Weltraum kann Wärme nur durch Strahlung übertragen werden.", True,
+   "Richtig. Für Leitung und Strömung braucht man einen Stoff.")
+
+
 def main(out):
-    pack = {"subject": "physik", "version": 2, "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "physik", "version": 3, "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

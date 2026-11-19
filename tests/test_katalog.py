@@ -330,7 +330,7 @@ def test_api_katalog_und_rechte(client):
     assert client.put("/api/parent/katalog/biologie/topics/zellen", headers=HK, json={"enabled": True}).status_code == 403
     assert client.get("/api/parent/reviews", headers=HK).status_code == 403
     kat = client.get("/api/parent/katalog/biologie", headers=HP).json()
-    assert kat["available"] == 0 and len(kat["topics"]) == 11 and kat["topics"][0]["tasks"][0]["solution"]
+    assert kat["available"] == 0 and len(kat["topics"]) == 12 and kat["topics"][0]["tasks"][0]["solution"]
     r = client.put("/api/parent/katalog/biologie/topics/zellen", headers=HP, json={"enabled": True})
     assert r.status_code == 200 and r.json()["available"] == next(len(t["tasks"]) for t in kat["topics"] if t["id"] == "zellen")
     assert client.put("/api/parent/subjects/biologie", headers=HP, json={"enabled": True}).status_code == 200

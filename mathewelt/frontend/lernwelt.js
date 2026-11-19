@@ -215,7 +215,7 @@ export async function pSubjects(root) {
 
 // Klassenbuch (EduPage): was im Schuljahr dran war, je Thema zusammengefasst
 const KB_STATUS = { neu: ["neu", "warn"], frei: ["frei", "ok"], abgelehnt: ["passt nicht", ""],
-  unbekannt: ["kein passendes Thema", ""] };
+  unbekannt: ["kein passendes Thema", ""], lektuere: ["Lektüre, keine Aufgaben", ""], orga: ["Organisatorisches", ""] };
 
 async function klassenbuchCard(card, data = null) {
   let d = data;
@@ -277,10 +277,11 @@ async function klassenbuchCard(card, data = null) {
     } catch (err) { toast(err.message); }
   };
   const list = h("div", { class: "kb-list" });
-  const doneGroups = groups.filter((g) => g.status === "frei" || g.status === "abgelehnt");
-  const more = h("details", {}, h("summary", { class: "small" }, `Schon frei oder abgelehnt (${doneGroups.length})`));
+  const quiet = (g) => ["frei", "abgelehnt", "lektuere", "orga"].includes(g.status);
+  const doneGroups = groups.filter(quiet);
+  const more = h("details", {}, h("summary", { class: "small" }, `Schon frei, abgelehnt, Lektüre oder Organisatorisches (${doneGroups.length})`));
   for (const g of groups) {
-    const target = g.status === "frei" || g.status === "abgelehnt" ? more : list;
+    const target = quiet(g) ? more : list;
     const [txt, cls] = KB_STATUS[g.status] || [g.status, ""];
     const btns = g.status === "neu" || g.status === "abgelehnt"
       ? [h("button", { class: "btn sm", onclick: () => act("freischalten", g) }, "Freischalten"),
@@ -288,7 +289,7 @@ async function klassenbuchCard(card, data = null) {
       : [];
     const when = g.count === 1 ? `am ${fmtDate(g.last)}` : `${g.count}× dran, zuletzt ${fmtDate(g.last)}`;
     target.append(h("div", { class: "topic" },
-      h("div", { class: "row" }, h("strong", {}, `${emoji(g.subject_id)} ${g.match ? g.match.label : g.subject_name}`),
+      h("div", { class: "row" }, h("strong", {}, `${emoji(g.subject_id)} ${g.match ? g.match.label : g.book ? `${g.subject_name}: Lektüre „${g.book}“` : g.subject_name}`),
         h("span", { class: "badge " + cls }, txt), h("span", { class: "small muted" }, when)),
       h("p", { class: "small muted" }, (g.match ? g.subject_name + " · " : "") + "Klassenbuch: ", h("em", {}, g.examples.join(" · "))),
       btns.length ? h("div", { class: "row small" }, ...btns) : null));
