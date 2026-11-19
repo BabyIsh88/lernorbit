@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.9-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.10-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -37,7 +37,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
-- **Wochenziele und Abzeichen.** Kleine Ziele für jede Woche und 31 Abzeichen plus „Profi“ je Thema.
+- **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 35 Abzeichen, dazu je Fach „Start“, „Fan“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Sechs Fächer, viel Abwechslung.** Über 1.800 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
@@ -130,9 +130,9 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Fehlerheft | Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen wieder: in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten. Erst nach drei richtigen Runden ausgebügelt, bei einem Fehler wieder von vorn, nach 3 Fehlversuchen gibt die App auf (bis 3 pro Tag und Fach, einstellbar) |
 | Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und kommen dreimal so oft. Optional aus einem `input_text`-Helfer in Home Assistant |
 | Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
-| Abzeichen | 31 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer …); ohne Einfluss auf Sterne |
+| Abzeichen | 35 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Alleskönner, Alles erledigt …). Je eingeschaltetem Fach drei eigene: erster Stern, 10 Sterne, eine Serie fehlerfrei. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
-| Wochenziele | Automatisch aus dem Lernstand: Sterne der Woche, Fehlerheft-Aufgaben richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
+| Wochenziele | Automatisch aus dem Lernstand: Mathe-Sterne der Woche, je eingeschaltetem Fach so viele Sterne wie Lerntage im Plan (ab 4 Tagen darf einer fehlen), Fehlerheft-Aufgaben aller Fächer richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
 | Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Themen (Gewicht, Anzahl, Schwierigkeit), Wochenplan, Sterne & Belohnungen, Wochenberichte (Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 

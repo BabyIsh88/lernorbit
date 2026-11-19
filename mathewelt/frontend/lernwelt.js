@@ -1,8 +1,8 @@
 // Lernwelt-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 
-import { api, comma, fmtDate, h, names, starRow, toast } from "./core.js";
-import { badgeGrid } from "./visual.js";
+import { api, comma, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
+import { badgeGrid, newBadgesCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
@@ -42,6 +42,8 @@ export async function viewLernwelt(root) {
   const p = d.plan;
   const stars = Object.fromEntries(d.subjects.map((s) => [s.subject, s]));
   for (const b of rewardBanners(d.subjects)) root.append(b);
+  const nb = newBadgesCard(d.badges_unseen, true);
+  if (nb) root.append(nb);
 
   let line;
   if (p.free) line = p.free_reason === "weekend" ? "Schönes Wochenende! Heute ist lernfrei." : `Heute ist lernfrei: ${p.free_label}.`;
@@ -79,6 +81,7 @@ export async function viewLernwelt(root) {
     tiles.append(href ? h("a", { ...attrs, href }, inner) : h("div", attrs, inner));
   }
   root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
+  if (d.goals && d.goals.total) root.append(goalsCard(d.goals, "Meine Wochenziele"));
 }
 
 // ---------------------------------------------------------------- Kind: Meine Sterne

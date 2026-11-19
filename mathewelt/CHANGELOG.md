@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.10
+- **Abzeichen für alle Fächer**: Je eingeschaltetes Fach „<Fach>-Start“ (erster Stern), „<Fach>-Fan“ (10 Sterne) und
+  „<Fach> fehlerfrei“ (eine Serie komplett beim ersten Versuch richtig), jeweils mit eigenem Symbol und eigener Farbe.
+  „Profi“ gibt es jetzt auch für jedes Thema der anderen Fächer (10 richtige hintereinander); diese erscheinen erst,
+  wenn sie verdient sind. Neu fächerübergreifend: Vielseitig, Alleskönner, Alles erledigt, Volles Programm.
+  Fehler-Detektiv/-Profi/-Meister und Fleißig/Super fleißig zählen jetzt alle Fächer, der Mathe-Marathon bleibt Mathe.
+- **Wochenziele für alle Fächer**: Für jedes eingeschaltete Fach mit Plan gibt es ein Ziel „<Fach>: X Sterne sammeln“
+  (so viele wie Lerntage im Plan, ab 4 darf einer fehlen). Das Fehlerheft-Ziel zählt alle Fächer.
+- Die Lernwelt-Startseite zeigt neue Abzeichen und die Wochenziele, das Ergebnis einer Fach-Serie neue Abzeichen.
+- 8 neue Tests (insgesamt 757).
+
 ## 0.1.9
 - **Mehr Abwechslung in allen Katalogfächern**: 814 neue geprüfte Aufgaben, jetzt mindestens 24 je Thema.
   Biologie 264, Geografie 360, Physik 336, Chemie 432 und Deutsch 432 Aufgaben. Deutsch hat vier neue eigene

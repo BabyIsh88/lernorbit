@@ -4,6 +4,7 @@
 
 import { api, comma, fmtDate, h, names, starRow, toast } from "./core.js";
 import { SUBJECT_EMOJI } from "./lernwelt.js";
+import { newBadgesCard } from "./visual.js";
 
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
 const svgCache = {};
@@ -189,7 +190,8 @@ function resultCard(s) {
       t.review_note ? h("p", { class: "small" }, h("strong", {}, "Hinweis deiner Eltern: "), t.review_note) : null));
   }
   card.append(list, h("a", { class: "btn", href: "#/start" }, "Zur Startseite"));
-  return card;
+  const nb = newBadgesCard(r.badges_new, true);
+  return nb ? h("div", {}, nb, card) : card;
 }
 
 // Eingabe je Format. value() liefert undefined, solange nichts gewählt ist.
