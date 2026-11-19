@@ -69,6 +69,7 @@ REGIONS = {
 }
 
 TOPICS = [
+    {"id": "kennzeichen", "name": "Kennzeichen des Lebens", "grade": "7/8"},
     {"id": "wirbellose", "name": "Wirbellose Tiere im Überblick", "grade": "7/8"},
     {"id": "weichtiere", "name": "Weichtiere (Schnecken, Muscheln)", "grade": "7/8"},
     {"id": "ringelwuermer", "name": "Ringelwürmer (Regenwurm)", "grade": "7/8"},
@@ -850,8 +851,71 @@ tf("Wenn dich jemand gegen deinen Willen anfasst, darfst du laut Nein sagen und 
    "Richtig. Du darfst dich immer wehren und Hilfe holen, zum Beispiel bei Eltern, Lehrkräften oder der Nummer gegen Kummer (116 111).")
 
 
+# ================================================================== Lernwelt 0.1.13: Kennzeichen des Lebens
+topic("kennzeichen")
+multi("Welche Merkmale haben alle Lebewesen?", ["Stoffwechsel", "Wachstum", "Fortpflanzung", "Fell"], [0, 1, 2],
+      "Fell haben nur manche Säugetiere. Stoffwechsel, Wachstum und Fortpflanzung gehören zu allen Lebewesen.")
+mc("Was versteht man unter Stoffwechsel?", ["Ein Lebewesen nimmt Stoffe auf, verwandelt sie und gibt andere Stoffe ab.",
+   "Ein Lebewesen wechselt seine Kleidung.", "Ein Tier wechselt seinen Wohnort.", "Ein Stein verwittert."], 0,
+   "Zum Stoffwechsel gehören Nahrung aufnehmen, verdauen, atmen und Abfallstoffe ausscheiden.")
+mc("Was bedeutet Reizbarkeit?", ["Ein Lebewesen nimmt Reize aus der Umwelt wahr und reagiert darauf.", "Ein Lebewesen ist oft schlecht gelaunt.",
+   "Ein Lebewesen kann nicht schlafen.", "Ein Lebewesen juckt es."], 0,
+   "Beispiel: Die Pupille wird bei hellem Licht kleiner, eine Pflanze wächst zum Licht hin.")
+tf("Auch Pflanzen bewegen sich, wenn auch meist langsam.", True,
+   "Richtig. Sonnenblumen drehen ihre Blüten zur Sonne, Mimosen klappen bei Berührung die Blätter zusammen.")
+tf("Ein Auto ist ein Lebewesen, weil es sich bewegt, Benzin verbraucht und Abgase ausstößt.", False,
+   "Falsch. Ein Auto wächst nicht, pflanzt sich nicht fort, besteht nicht aus Zellen und reagiert nicht selbst auf Reize.")
+mc("Woraus bestehen alle Lebewesen?", ["aus Zellen", "aus Kristallen", "aus Metall", "nur aus Wasser"], 0,
+   "Die Zelle ist die kleinste Einheit des Lebens. Manche Lebewesen bestehen aus nur einer Zelle.")
+match("Ordne jedem Kennzeichen ein Beispiel zu.",
+      [["Wachstum", "Aus einem Samen wird ein Baum."], ["Fortpflanzung", "Eine Katze bekommt Junge."],
+       ["Reizbarkeit", "Die Hand zuckt von der heißen Herdplatte zurück."], ["Stoffwechsel", "Ein Hase frisst Gras und scheidet Kot aus."]],
+      "Erst wenn alle Kennzeichen zutreffen, spricht man von einem Lebewesen.")
+mc("Warum ist eine Kerzenflamme kein Lebewesen, obwohl sie „wächst“ und sich bewegt?",
+   ["Sie besteht nicht aus Zellen und pflanzt sich nicht selbst fort.", "Weil sie heiß ist.", "Weil sie gelb ist.",
+    "Doch, eine Flamme ist ein Lebewesen."], 0,
+   "Einzelne Merkmale reichen nicht. Ein Lebewesen muss alle Kennzeichen des Lebens zeigen.")
+mc("Was gehört zur Entwicklung eines Lebewesens?", ["Es verändert sich im Laufe seines Lebens, z. B. Raupe, Puppe, Schmetterling.",
+   "Es bleibt immer genau gleich.", "Es wird von Menschen gebaut.", "Es zerfällt sofort."], 0,
+   "Entwicklung heißt: Ein Lebewesen durchläuft verschiedene Lebensabschnitte.")
+short("Wie heißt die kleinste lebende Einheit, aus der alle Lebewesen aufgebaut sind?", ["Zelle", "die Zelle"],
+      "Robert Hooke sah 1665 als Erster Zellen im Mikroskop, in Kork.")
+mc("Was ist die Biologie?", ["die Lehre vom Leben und von den Lebewesen", "die Lehre von den Gesteinen", "die Lehre von den Sternen",
+   "die Lehre von den Zahlen"], 0, "„Bios“ heißt Leben, „logos“ heißt Lehre.")
+multi("Welche dieser Dinge sind Lebewesen?", ["Pilz", "Bakterium", "Moos", "Kristall"], [0, 1, 2],
+      "Pilze, Bakterien und Moose zeigen alle Kennzeichen des Lebens. Ein Kristall wächst zwar, lebt aber nicht.")
+tf("Ein Kristall, der in einer Salzlösung größer wird, ist ein Lebewesen.", False,
+   "Falsch. Er lagert nur außen Salz an. Er hat keinen Stoffwechsel, keine Zellen und pflanzt sich nicht fort.")
+mc("Welches Kennzeichen des Lebens zeigt sich, wenn wir beim Laufen schneller atmen?", ["Stoffwechsel", "Fortpflanzung",
+   "Wachstum", "Entwicklung"], 0, "Die Muskeln brauchen mehr Sauerstoff und Energie. Atmung gehört zum Stoffwechsel.")
+mc("Eine Pflanze am Fenster wächst schief zum Licht. Welches Kennzeichen zeigt das?", ["Reizbarkeit und Bewegung",
+   "Fortpflanzung", "Ausscheidung", "Gar keines"], 0, "Die Pflanze reagiert auf den Reiz Licht, indem sie in seine Richtung wächst.")
+cloze("Alle Lebewesen bestehen aus ___. Sie nehmen Stoffe auf und geben andere ab, das nennt man ___.",
+      [["Zellen"], ["Stoffwechsel"]], "Zellen und Stoffwechsel sind zwei der wichtigsten Kennzeichen des Lebens.")
+mc("Was ist bei der Fortpflanzung wichtig?", ["Lebewesen bringen Nachkommen hervor, die ihnen ähnlich sind.",
+   "Lebewesen ziehen an einen anderen Ort.", "Lebewesen werden größer.", "Lebewesen fressen mehr."], 0,
+   "Ohne Fortpflanzung würde eine Art aussterben.")
+tf("Ein Same, der jahrelang trocken in der Tüte liegt, ist tot.", False,
+   "Falsch. Er lebt in einer Ruhephase mit ganz wenig Stoffwechsel. Mit Wasser und Wärme keimt er.")
+match("Ordne die Begriffe zu.", [["belebt", "Regenwurm"], ["unbelebt", "Stein"], ["abgestorben, einst belebt", "trockenes Herbstlaub"]],
+      "Laub stammt von einem Lebewesen, lebt aber selbst nicht mehr.")
+mc("Woran erkennt man im Biologieunterricht, dass ein Gegenstand einmal gelebt hat?",
+   ["Man findet unter dem Mikroskop Zellen.", "Er ist grün.", "Er ist schwer.", "Er riecht."], 0,
+   "Holz, Kork oder Laub zeigen unter dem Mikroskop noch Zellwände.")
+order("Ordne die Entwicklung eines Frosches.", ["Laich (Ei)", "Kaulquappe", "Kaulquappe mit Beinen", "junger Frosch"],
+      "Auch Entwicklung ist ein Kennzeichen des Lebens.")
+mc("Was gehört NICHT zum Stoffwechsel?", ["sich fortpflanzen", "atmen", "Nahrung verdauen", "Abfallstoffe ausscheiden"], 0,
+   "Fortpflanzung ist ein eigenes Kennzeichen des Lebens.")
+mc("Wie viele Zellen hat ein Bakterium?", ["eine", "zwei", "tausende", "keine"], 0,
+   "Bakterien sind Einzeller. Diese eine Zelle erledigt alle Lebensvorgänge.")
+free("Begründe, ob ein Smartphone ein Lebewesen ist. Prüfe dazu mindestens drei Kennzeichen des Lebens.",
+     "Ein Smartphone ist kein Lebewesen. Es besteht nicht aus Zellen, es wächst nicht und es kann sich nicht fortpflanzen. "
+     "Es reagiert zwar auf Berührung, aber nur weil Menschen es so gebaut haben.",
+     ["mindestens drei Kennzeichen geprüft", "richtige Schlussfolgerung: kein Lebewesen"])
+
+
 def main(out):
-    pack = {"subject": "biologie", "version": 1, "title": "Biologie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "biologie", "version": 2, "title": "Biologie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

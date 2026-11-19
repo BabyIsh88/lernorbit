@@ -163,7 +163,7 @@ def test_ganzes_schuljahr_je_thema(mw, edupage, monkeypatch):
         {"day": "2026-09-14", "period": "5", "subject": "Mathematik", "curriculum": "Terme zusammenfassen"},
         {"day": "2026-09-15", "period": "5", "subject": "Mathematik", "curriculum": "Terme ausklammern - Übungen"},
         {"day": "2026-09-16", "period": "2", "subject": "Biologie", "curriculum": "Regenwurm: Körperbau"},
-        {"day": "2026-09-17", "period": "2", "subject": "Biologie", "curriculum": "Exkursion"},
+        {"day": "2026-09-17", "period": "2", "subject": "Biologie", "curriculum": "Wiederholung"},
     ]
     monkeypatch.setattr(klassenbuch, "FETCHER", lambda o, d: more)
     ov = klassenbuch.fetch(mw)
@@ -238,3 +238,38 @@ def test_edupage_anbindung_mit_attrappe(monkeypatch):
     monkeypatch.setitem(sys.modules, "edupage_api", types.SimpleNamespace(Edupage=TwoFactor))
     with pytest.raises(MathError, match="Zwei-Faktor"):
         klassenbuch.edupage_fetch({"username": "mia", "password": "x", "subdomain": "schule", "child": ""}, days)
+
+
+def test_echte_eintraege_lektuere_und_vertretung(mw, edupage, monkeypatch):
+    """Einträge, wie sie in einem echten Klassenbuch stehen (0.1.13)."""
+    real = [
+        ("2026-10-07", "Deutsch", "Krabat Einführung"), ("2026-10-26", "Deutsch", "Krabat - eine Name mit Bedeutung"),
+        ("2026-10-27", "Deutsch", "Krabat Kapitel 1-2"), ("2026-10-28", "Deutsch", "Krabat Kapitel 3-4"),
+        ("2026-11-04", "Deutsch", "Kapitel 4 „Wege im Traum“ / Kapitel 5"),
+        ("2026-11-13", "Deutsch", "(Vertretung) Diegel: Figurencharakterisierung Merkstoff"),
+        ("2026-11-12", "Deutsch", "Test Kommasetzung"),
+        ("2026-09-28", "Physik", "(Vertretung) Sabri: Verlängerung des Metalls"), ("2026-09-18", "Physik", "Ausdehnung"),
+        ("2026-09-11", "Physik", "Thermometer"), ("2026-09-04", "Physik", "Wärmeübertragung"),
+        ("2026-10-09", "Physik", "Leidenfrost Effekt Experiment"), ("2026-11-06", "Physik", "LK Thermo"),
+        ("2026-08-28", "Chemie", "Einführung AP, Belehrung"), ("2026-10-09", "Chemie", "LZK Laborführerschein"),
+        ("2026-08-21", "Chemie", "Einführung Arbeitsplan"),
+        ("2026-08-24", "Biologie", "Einführung Biologie/ Merkmale des Lebens"),
+        ("2026-09-29", "Geografie", "Plattenbewegungen"),
+    ]
+    monkeypatch.setattr(klassenbuch, "FETCHER", lambda o, d: [
+        {"day": a, "period": str(i), "subject": b, "curriculum": c} for i, (a, b, c) in enumerate(real)])
+    ov = klassenbuch.fetch(mw)
+    got = {(g["subject_id"], g["match"]["target"] if g["match"] else g["status"]): g for g in ov["topics"]}
+    assert got[("deutsch", "lektuere")]["count"] == 5                     # Krabat: Lektüre, keine Aufgaben
+    assert got[("deutsch", "figuren")]["status"] == "neu"
+    assert got[("deutsch", "komma")]["status"] == "neu"
+    assert got[("physik", "ausdehnung")]["count"] == 2
+    assert got[("physik", "temperatur")]["count"] == 2                    # Thermometer, LK Thermo
+    assert got[("physik", "waermeuebertragung")]["count"] == 2            # Wärmeübertragung, Leidenfrost
+    assert got[("chemie", "labor")]["count"] == 2
+    assert got[("chemie", "orga")]["count"] == 1                          # Arbeitsplan
+    assert got[("biologie", "kennzeichen")]["status"] == "neu"
+    assert got[("geografie", "erdaufbau")]["status"] == "neu"
+    assert not [g for g in ov["topics"] if g["status"] == "unbekannt"]
+    applied = klassenbuch.apply_all(mw, "Papa")["applied"]
+    assert len(applied) == 8 and not any("Lektüre" in a for a in applied)

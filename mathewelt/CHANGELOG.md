@@ -1,5 +1,19 @@
 # Änderungen
 
+## 0.1.13
+- **Neue Themen nach echtem Klassenbuch**: Physik bekommt zur Wärmelehre drei weitere Themen mit je 24 Aufgaben:
+  „Temperatur und Thermometer“, „Ausdehnung bei Erwärmung“ (Metallstab, Bimetall, Kugel-Ring-Versuch, Anomalie des
+  Wassers) und „Wärmeübertragung und Wärmedämmung“ (Leitung, Strömung, Strahlung, Leidenfrost-Effekt).
+  Neu sind außerdem „Kennzeichen des Lebens“ in Biologie und „Figuren charakterisieren“ in Deutsch (mit eigenem Lesetext).
+  120 neue Aufgaben, alte Aufgaben unverändert.
+- **Klassenbuch erkennt mehr**: Stichwörter für Physik, Chemie, Biologie, Deutsch und Geografie (z. B.
+  „Plattenbewegungen“ → Plattentektonik, „Laborführerschein“ → Laborgeräte und Sicherheit, „LK Thermo“ → Temperatur).
+  „(Vertretung) Name:“ am Anfang wird überlesen.
+- **Lektüre und Organisatorisches**: Eine Lektüre (z. B. „Buchtitel Kapitel 1-2“) erkennt die Lernwelt am Wort
+  „Kapitel“ und am wiederkehrenden Titel und zeigt sie als „Lektüre, keine Aufgaben“. Arbeitsplan, Exkursion,
+  Wandertag usw. stehen als „Organisatorisches“ im eingeklappten Bereich.
+- 1 neuer Test mit typischen Klassenbuch-Einträgen (insgesamt 774).
+
 ## 0.1.12
 - **Lehrstoff aus dem EduPage-Klassenbuch**: Optional meldet sich die Lernwelt mit dem Schülerkonto des Kindes (oder
   einem Elternkonto) bei EduPage an und liest den eingetragenen Lehrstoff. Der erste Abruf holt das ganze Schuljahr ab

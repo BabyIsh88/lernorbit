@@ -57,10 +57,43 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
         "pythagoras": ["pythagoras", "hypotenuse", "kathete"],
         "stochastik": ["wahrscheinlichkeit", "zufall", "baumdiagramm", "haeufigkeit"],
     },
+    "physik": {
+        "waerme": ["aggregatzustand", "schmelzen", "sieden", "verdampfen", "kondensieren", "teilchenmodell",
+                   "erstarren", "waermekapazitaet"],
+        "temperatur": ["thermometer", "temperatur", "celsius", "kelvin", "thermo", "temperaturmessung"],
+        "ausdehnung": ["ausdehnung", "dehnung", "verlaengerung", "laengenausdehnung", "bimetall", "volumenausdehnung"],
+        "waermeuebertragung": ["waermeuebertragung", "waermeleitung", "waermestroemung", "waermestrahlung", "daemmung",
+                               "waermedaemmung", "leidenfrost", "konvektion", "isolation"],
+    },
+    "geografie": {
+        "erdaufbau": ["platten", "plattenbewegung", "plattentektonik", "kontinentaldrift", "erdkruste", "erdmantel",
+                      "erdkern", "schalenbau", "wegener", "subduktion"],
+        "vulkane_erdbeben": ["vulkan", "erdbeben", "tsunami", "magma", "lava", "seismograph", "richterskala"],
+        "gradnetz": ["gradnetz", "breitengrad", "laengengrad", "breitenkreis", "laengenkreis", "aequator", "nullmeridian",
+                     "lagebestimmung", "koordinaten"],
+        "klima": ["beleuchtungszone", "jahreszeit", "klimafaktor", "sonnenstand", "polartag", "polarnacht"],
+        "klimadiagramme": ["klimadiagramm"],
+        "vegetation": ["vegetationszone", "klimazone", "regenwald", "savanne", "wueste", "tundra", "taiga"],
+        "gesteine": ["gestein", "gesteinskreislauf", "erdgeschichte", "fossil", "magmatit", "sediment", "metamorph"],
+        "formung": ["gletscher", "erosion", "verwitterung", "eiszeit", "flusslauf", "duene", "kueste"],
+        "bevoelkerung": ["bevoelkerung", "migration", "verstaedterung", "flucht"],
+        "landwirtschaft": ["landwirtschaft", "ernaehrung", "anbau", "plantage"],
+        "energie": ["energierohstoff", "erdoel", "kohle", "erdgas", "erneuerbar"],
+        "tourismus": ["tourismus", "freizeit", "urlaub"],
+    },
+    "chemie": {
+        "labor": ["labor", "laborfuehrerschein", "belehrung", "sicherheit", "brenner", "laborgeraete", "gasbrenner"],
+    },
+    "biologie": {
+        "kennzeichen": ["merkmale des lebens", "kennzeichen", "lebewesen", "lebendig"],
+    },
     "deutsch": {
-        "zeichensetzung": ["komma", "kommasetzung", "satzzeichen"],
+        "komma": ["komma", "kommasetzung", "satzzeichen", "zeichensetzung"],
         "rechtschreibung": ["diktat", "grossschreibung", "kleinschreibung", "schreibung"],
         "satzglieder": ["subjekt", "praedikat", "objekt", "adverbial"],
+        "figuren": ["figurencharakterisierung", "charakterisierung", "charakterisieren", "figur", "figuren",
+                    "charaktereigenschaft"],
+        "epik": ["erzaehler", "erzaehlperspektive", "kurzgeschichte", "anekdote", "novelle", "erzaehltext"],
         "schreiben": ["inhaltsangabe", "bericht", "eroerterung", "beschreibung", "argumentieren"],
     },
 }
@@ -69,7 +102,11 @@ STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", 
         "einfuehrung", "wiederholung", "uebung", "uebungen", "ueben", "test", "kontrolle", "lernkontrolle",
         "klassenarbeit", "arbeit", "vergleich", "aufgaben", "aufgabe", "teil", "fortsetzung", "thema", "themen",
         "zahlen", "rechnen", "berechnen", "sachaufgaben", "stunde", "lk", "hausaufgaben", "besprechen", "auswertung",
-        "ueberblick", "grundlagen", "allgemein", "einstieg", "abschluss", "schriftlich", "muendlich", "mdl"}
+        "ueberblick", "grundlagen", "allgemein", "einstieg", "abschluss", "schriftlich", "muendlich", "mdl", "lzk",
+        "vertretung", "merkstoff", "experiment", "versuch", "kapitel", "zusammenfassung"}
+# Lehrstoff ohne Übungsaufgaben: Lektüre (Buch lesen) und Organisatorisches
+LEKTUERE_WORDS = ("kapitel", "lektuere", "lesetagebuch", "buchvorstellung")
+ORGA_WORDS = ("arbeitsplan", "organisatorisches", "klassenleiter", "wandertag", "exkursion", "projekttag", "zeugnis")
 
 
 # ------------------------------------------------------------------ Hilfen
@@ -107,6 +144,11 @@ def _hits(text_words: list[str], keys: list[str]) -> int:
     return n
 
 
+def clean(text: str) -> str:
+    """„(Vertretung) Sabri: Ausdehnung“ -> „Ausdehnung“."""
+    return re.sub(r"^\s*\((?:vertretung|vtr\.?)\)\s*(?:[^:]{1,30}:)?\s*", "", text or "", flags=re.I).strip()
+
+
 def map_subject(name: str) -> str | None:
     f = _fold(name)
     if any(x in f for x in SKIP_SUBJECT_WORDS):
@@ -141,7 +183,7 @@ def _targets(m, subject: str) -> list[dict]:
 
 def match(m, subject: str, curriculum: str) -> dict | None:
     """Bestes Thema (und bei Mathe Unterthema) zu einem Lehrstoff-Eintrag oder None."""
-    words = _words(curriculum)
+    words = _words(clean(curriculum))
     if not words:
         return None
     best, score = None, 0
@@ -361,19 +403,24 @@ def topics(m) -> list[dict]:
     names = {r["id"]: r["name"] for r in m.db.q("SELECT id, name FROM subjects")}
     groups: dict[tuple, dict] = {}
     cache: dict[tuple, dict | None] = {}
-    for r in m.db.q("SELECT * FROM kb_lessons WHERE day>=? ORDER BY day", (since,)):
+    rows = [r for r in m.db.q("SELECT * FROM kb_lessons WHERE day>=? ORDER BY day", (since,)) if map_subject(r["subject"])]
+    books = _book_words(rows)
+    for r in rows:
         sid = map_subject(r["subject"])
-        if not sid:
-            continue
+        kind = _no_tasks(sid, r["curriculum"], books)
         key = (sid, r["curriculum"])
         if key not in cache:
-            cache[key] = match(m, sid, r["curriculum"])
+            cache[key] = None if kind else match(m, sid, r["curriculum"])
         mt = cache[key]
-        gk = (sid, _target_id(sid, mt)) if mt else (sid, "?" + r["curriculum"])
+        if kind:
+            gk = (sid, f"#{kind}:{books.get(sid, {}).get('title', '') if kind == 'lektuere' else ''}")
+        else:
+            gk = (sid, _target_id(sid, mt)) if mt else (sid, "?" + clean(r["curriculum"]))
         g = groups.get(gk)
         if not g:
             g = groups[gk] = {"subject_id": sid, "subject_name": names.get(sid, sid), "count": 0, "first": r["day"],
-                              "last": r["day"], "examples": [], "match": None, "status": "unbekannt"}
+                              "last": r["day"], "examples": [], "match": None, "status": kind or "unbekannt",
+                              "book": books.get(sid, {}).get("title", "").capitalize() if kind == "lektuere" else None}
             if mt:
                 g["match"] = {**mt, "target": gk[1],
                               "label": f"{mt['topic_name']} → {mt['sub_name']}" if mt["sub"] else mt["topic_name"]}
@@ -383,11 +430,41 @@ def topics(m) -> list[dict]:
         g["last"] = r["day"]
         if r["curriculum"] not in g["examples"]:
             g["examples"].append(r["curriculum"])
-    order = {"neu": 0, "unbekannt": 1, "frei": 2, "abgelehnt": 3}
+    order = {"neu": 0, "unbekannt": 1, "frei": 2, "abgelehnt": 3, "lektuere": 4, "orga": 5}
     out = sorted(groups.values(), key=lambda g: g["last"], reverse=True)
     for g in out:
         g["examples"] = g["examples"][-4:]
     return sorted(out, key=lambda g: order[g["status"]])
+
+
+def _book_words(rows) -> dict:
+    """Buchtitel einer Lektüre erkennen: Wörter, die zusammen mit „Kapitel“ vorkommen (z. B. „Krabat Kapitel 1-2“)."""
+    out: dict[str, dict] = {}
+    for sid in {map_subject(r["subject"]) for r in rows}:
+        texts = [_fold(clean(r["curriculum"])) for r in rows if map_subject(r["subject"]) == sid]
+        cand: dict[str, int] = {}
+        for t in texts:
+            if any(w in t for w in LEKTUERE_WORDS):
+                for w in re.findall(r"[a-z]{4,}", t):
+                    if w not in STOP and w not in LEKTUERE_WORDS:
+                        cand[w] = cand.get(w, 0) + 1
+        # ein Wort, das in mehreren Stunden vorkommt, ist der Titel
+        words = {w for w in cand if sum(w in re.findall(r"[a-z]{4,}", t) for t in texts) >= 3}
+        if words:
+            title = max(words, key=lambda w: sum(w in t for t in texts))
+            out[sid] = {"words": words, "title": title}
+    return out
+
+
+def _no_tasks(sid: str, curriculum: str, books: dict) -> str | None:
+    """„lektuere“ (Buch lesen), „orga“ (Organisatorisches) oder None."""
+    t = _fold(clean(curriculum))
+    ws = set(re.findall(r"[a-z]{4,}", t))
+    if any(w in t for w in LEKTUERE_WORDS) or ws & books.get(sid, {}).get("words", set()):
+        return "lektuere"
+    if any(w in t for w in ORGA_WORDS):
+        return "orga"
+    return None
 
 
 def overview(m) -> dict:
