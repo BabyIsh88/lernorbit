@@ -1052,9 +1052,9 @@ mc("Warum rostet Eisen am Meer schneller?", ["Salz beschleunigt das Rosten.", "A
 mc("Was ist Feuerverzinken?", ["Eisen wird mit einer Schicht Zink überzogen.", "Eisen wird verbrannt.", "Eisen wird gefärbt.", "Eisen wird geschmolzen."], 0,
    "Das unedlere Zink schützt das Eisen, sogar wenn die Schicht beschädigt ist.")
 cloze("Kupferoxid + Wasserstoff → Kupfer + ___", [["Wasser"]], "Wasserstoff nimmt den Sauerstoff auf und wird zu Wasser. Kupferoxid wird reduziert.")
-match("Ordne die Begriffe zu.", [["Oxidation", "Sauerstoffaufnahme"], ["Reduktion", "Sauerstoffabgabe"],
-      ["Oxidationsmittel", "gibt Sauerstoff ab"], ["Reduktionsmittel", "nimmt Sauerstoff auf"]],
-      "Das Reduktionsmittel wird selbst oxidiert, das Oxidationsmittel selbst reduziert.")
+match("Ordne die Begriffe zur Metallgewinnung zu.", [["Oxidationsmittel", "gibt Sauerstoff ab"], ["Reduktionsmittel", "nimmt Sauerstoff auf"],
+      ["Erz", "Gestein mit Metallverbindungen"], ["Schlacke", "Abfallprodukt im Hochofen"]],
+      "Das Reduktionsmittel wird selbst oxidiert, das Oxidationsmittel selbst reduziert. Die Schlacke schwimmt auf dem flüssigen Roheisen.")
 mc("Warum ist Recycling von Aluminium sinnvoll?", ["Es spart sehr viel Energie im Vergleich zur Neugewinnung.", "Aluminium ist giftig.",
    "Aluminium gibt es in der Natur nicht.", "Recycling macht Aluminium schwerer."], 0,
    "Für recyceltes Aluminium braucht man nur etwa ein Zwanzigstel der Energie.")

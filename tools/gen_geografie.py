@@ -655,7 +655,7 @@ image("Tippe auf Portugal.", "karte_europa", "pt", "Portugal liegt im Westen der
 image("Tippe auf Ungarn.", "karte_europa", "hu", "Ungarn liegt in Mitteleuropa an der Donau. Hauptstadt: Budapest.")
 image("Tippe auf das Land, das wie ein Stiefel aussieht.", "karte_europa", "it", "Italien hat die Form eines Stiefels. Hauptstadt: Rom.")
 match("Ordne jedem Land seine Hauptstadt zu.",
-      [["Polen", "Warschau"], ["Tschechien", "Prag"], ["Belgien", "Brüssel"], ["Schweden", "Stockholm"], ["Spanien", "Madrid"]],
+      [["Österreich", "Wien"], ["Tschechien", "Prag"], ["Belgien", "Brüssel"], ["Schweden", "Stockholm"], ["Portugal", "Lissabon"]],
       "Hauptstädte gehören zum Grundwissen über Europa.")
 mc("Welcher Fluss fließt durch Wien, Budapest und Belgrad?", ["Donau", "Rhein", "Elbe", "Oder"], 0,
    "Die Donau ist der zweitlängste Fluss Europas und fließt durch zehn Länder.")

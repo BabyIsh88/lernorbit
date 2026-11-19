@@ -9,6 +9,8 @@
   bei drei Themen mindestens vier Wochen lang.
 - Alte Aufgabenkennungen bleiben gleich, Fehlerheft, Freigaben und Sperren bleiben erhalten.
 - **Neues Logo**: Planet mit aufgeschlagenem Buch und Schriftzug „Lernwelt“ statt der Rechenzeichen und „Mathewelt“ (App-Symbol, Startseite, GitHub).
+- Kleinigkeiten: Die Meldung beim Einschalten eines Fachs ohne freigegebene Themen ist verständlicher, nachts
+  begrüßt die App nicht mehr mit „Guten Morgen“, zwei fast doppelte Aufgaben (Chemie, Geografie) sind ersetzt.
 
 ## 0.1.8
 - **Fehlerheft für alle Fächer**: Was in Deutsch, Geografie, Chemie, Physik oder Biologie beim ersten Versuch falsch

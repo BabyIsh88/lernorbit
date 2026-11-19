@@ -115,7 +115,7 @@ def update_subject(m, subject: str, data: dict, user: str) -> dict:
         if subject == MATH and not want:
             raise _err("Mathematik bleibt immer eingeschaltet.")
         if want and not enabled and not has_tasks(m, subject):
-            raise _err(f"Für {row['name']} ist noch kein Thema freigegeben. Schalte zuerst im Aufgabenkatalog die Themen ein, die {row['name']} schon hatte.")
+            raise _err(f"Für {row['name']} ist noch kein Thema freigegeben. Schalte zuerst im Aufgabenkatalog die Themen ein, die schon im Unterricht dran waren.")
         if want != enabled:
             changes["enabled"] = want
             enabled = want
