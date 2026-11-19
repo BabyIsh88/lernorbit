@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.13-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.14-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -25,7 +25,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 > **Aus der Mathewelt wird die Lernwelt.** Ab 0.1.0 gibt es sechs Fächer (Mathematik, Deutsch, Geografie, Chemie,
 > Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher. Biologie (seit 0.1.2),
 > Geografie mit Karten (seit 0.1.3), Physik mit Astronomie (seit 0.1.4), Chemie (seit 0.1.5) und Deutsch
-> (seit 0.1.6) haben geprüfte Aufgaben, zusammen über 1.800, mindestens 24 je Thema (seit 0.1.9). Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
+> (seit 0.1.6) haben geprüfte Aufgaben, zusammen über 2.000, mindestens 24 je Thema (seit 0.1.9), neue Themen 48 (seit 0.1.14). Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
 > installiert hat, steigt einmalig per Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
 
@@ -40,7 +40,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. Mathe bis zum Unterthema, der Stoff der letzten Woche kommt öfter dran.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 53 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Entdecker“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
-- **Sechs Fächer, viel Abwechslung.** Über 1.800 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
+- **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das kommt öfter dran.
@@ -112,11 +112,11 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
 | Fächer und Lernplan | Startseite mit Tagesplan und sechs Fachkacheln. Eltern legen je Fach und Wochentag Aufgabenzahl und Pflicht fest (sofort, ab morgen oder ab nächster Woche) und die Erfolgsregel (Standard: Stern ab 80 % richtig). Mathe bleibt fest bei 15/15/15/15/20. Ein Fach lässt sich erst einschalten, wenn es geprüfte Aufgaben dafür gibt |
-| Biologie und Aufgabenkatalog | 288 geprüfte Aufgaben Klasse 7/8 in 12 Themen, alle zuerst aus. Eltern sehen jede Aufgabe mit Lösung, geben Themen frei und sperren einzelne Aufgaben. Neun Formate: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort, Lückentext, Zuordnung, Reihenfolge, Bild antippen, freie Antwort (Elternprüfung). Zwei Versuche, Tipp, Erklärung. Mindestens 24 Aufgaben je Thema; die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat |
+| Biologie und Aufgabenkatalog | 312 geprüfte Aufgaben Klasse 7/8 in 12 Themen, alle zuerst aus. Eltern sehen jede Aufgabe mit Lösung, geben Themen frei und sperren einzelne Aufgaben. Neun Formate: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort, Lückentext, Zuordnung, Reihenfolge, Bild antippen, freie Antwort (Elternprüfung). Zwei Versuche, Tipp, Erklärung. Mindestens 24 Aufgaben je Thema, neue Themen 48; die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat |
 | Geografie mit Karten | 360 geprüfte Aufgaben Klasse 7/8 in 15 Themen (Gradnetz, Plattentektonik, Klima und Klimadiagramme, Vegetationszonen, Tourismus, Landwirtschaft, Energie, Bevölkerung, Gesteine, Kontinente und Staaten). Echte Karten (Welt, Europa, Afrika, Lateinamerika, Asien) zum Antippen, vergrößerbar; Klimadiagramme, Bevölkerungsdiagramme und Schemazeichnungen. Nach der Auflösung zeigt die Karte die richtige Stelle grün |
-| Physik und Astronomie | 408 geprüfte Aufgaben Klasse 7/8 in 17 Themen (Dichte, Geschwindigkeit, Kraft, Druck, Licht, Linsen, Erde und Mond, Energie, Sonnensystem, Stromkreis, ohmsches Gesetz, Wärme, Temperatur und Thermometer, Ausdehnung bei Erwärmung, Wärmeübertragung und Dämmung, Magnetismus). Bilder zum Antippen: Schaltzeichen, Schaltungen, Schatten, Linsen, Mondphasen, Finsternisse, Planeten, Teilchenmodell, Erwärmungskurve. Rechenaufgaben werden genau geprüft: 2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein |
+| Physik und Astronomie | 480 geprüfte Aufgaben Klasse 7/8 in 17 Themen (Dichte, Geschwindigkeit, Kraft, Druck, Licht, Linsen, Erde und Mond, Energie, Sonnensystem, Stromkreis, ohmsches Gesetz, Wärme, Temperatur und Thermometer, Ausdehnung bei Erwärmung, Wärmeübertragung und Dämmung, Magnetismus). Bilder zum Antippen: Schaltzeichen, Schaltungen, Schatten, Linsen, Mondphasen, Finsternisse, Planeten, Teilchenmodell, Erwärmungskurve. Rechenaufgaben werden genau geprüft: 2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein |
 | Chemie | 432 geprüfte Aufgaben Klasse 7/8 in 18 Themen (Laborgeräte und Sicherheit, chemische Reaktion und Energie, Atombau, Periodensystem, Stoffmenge, Sauerstoff, Wasserstoff, Wasser, Metalle, Redoxreaktion und Hochofen, Säuren, Basen, Neutralisation, Salze), dazu drei Wiederholungsthemen aus Mensch-Natur-Technik. Bilder zum Antippen: Laborgeräte, Gasbrenner, Trennverfahren, Schalenmodell, Periodensystem, pH-Skala, Energiediagramme. Formeln dürfen mit normalen Ziffern getippt werden (H2O) |
-| Deutsch | 456 geprüfte Aufgaben Klasse 7/8 in 19 Themen (Figuren charakterisieren, Aktiv und Passiv, Konjunktiv und indirekte Rede, Pronomen, Attribute, Satzgefüge, Zeichensetzung, Rechtschreibung, Wortbildung, Sprachwandel, Kurzgeschichte und Novelle, Gedichte und Balladen, Stilmittel, Sachtexte, Inhaltsangabe und Erörterung, Textverstehen), dazu drei Wiederholungsthemen aus Klasse 5/6. Eigene Lesetexte stehen in einem Kasten über der Frage. Rechtschreibaufgaben prüfen genau: das/dass, s/ss/ß sowie Groß- und Kleinschreibung zählen |
+| Deutsch | 480 geprüfte Aufgaben Klasse 7/8 in 19 Themen (Figuren charakterisieren, Aktiv und Passiv, Konjunktiv und indirekte Rede, Pronomen, Attribute, Satzgefüge, Zeichensetzung, Rechtschreibung, Wortbildung, Sprachwandel, Kurzgeschichte und Novelle, Gedichte und Balladen, Stilmittel, Sachtexte, Inhaltsangabe und Erörterung, Textverstehen), dazu drei Wiederholungsthemen aus Klasse 5/6. Eigene Lesetexte stehen in einem Kasten über der Frage. Rechtschreibaufgaben prüfen genau: das/dass, s/ss/ß sowie Groß- und Kleinschreibung zählen |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
@@ -171,7 +171,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 11–12 | Wahrscheinlichkeitsrechnung | Laplace, Baumdiagramm, Binomialkoeffizient, Binomialverteilung |
 | 12 | Integralrechnung | Stammfunktionen, bestimmte Integrale, Flächen |
 
-### Deutsch (456 Aufgaben)
+### Deutsch (480 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -188,7 +188,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Wortbedeutung und Wortbildung | 24 |
 | 7–8 | Sprachebenen und Sprachwandel | 24 |
 | 7–8 | Erzähltexte: Kurzgeschichte, Anekdote, Novelle | 24 |
-| 7–8 | Figuren charakterisieren | 24 |
+| 7–8 | Figuren charakterisieren | 48 |
 | 7–8 | Gedichte und Balladen | 24 |
 | 7–8 | Sprachliche Bilder und Stilmittel | 24 |
 | 7–8 | Sachtexte, Zeitung und Medien | 24 |
@@ -238,7 +238,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Salze | 24 |
 | 7–8 | Teilchen, Bindungen und Stoffgruppen | 24 |
 
-### Physik und Astronomie (408 Aufgaben)
+### Physik und Astronomie (480 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -255,16 +255,16 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Ladung und Stromkreis | 24 |
 | 7–8 | Stromstärke, Spannung und Widerstand | 24 |
 | 7–8 | Wärmelehre | 24 |
-| 7–8 | Temperatur und Thermometer | 24 |
-| 7–8 | Ausdehnung bei Erwärmung | 24 |
-| 7–8 | Wärmeübertragung und Wärmedämmung | 24 |
+| 7–8 | Temperatur und Thermometer | 48 |
+| 7–8 | Ausdehnung bei Erwärmung | 48 |
+| 7–8 | Wärmeübertragung und Wärmedämmung | 48 |
 | 7–8 | Magnetismus und Elektromotor | 24 |
 
-### Biologie (288 Aufgaben)
+### Biologie (312 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
-| 7–8 | Kennzeichen des Lebens | 24 |
+| 7–8 | Kennzeichen des Lebens | 48 |
 | 7–8 | Wirbellose Tiere im Überblick | 24 |
 | 7–8 | Weichtiere (Schnecken, Muscheln) | 24 |
 | 7–8 | Ringelwürmer (Regenwurm) | 24 |

@@ -4079,6 +4079,346 @@
     "richtige Schlussfolgerung: kein Lebewesen"
    ],
    "explain": ""
+  },
+  {
+   "id": "bio-kennzeichen-25",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Wie viele Kennzeichen des Lebens unterscheidet man meist im Biologieunterricht?",
+   "options": [
+    "etwa sieben",
+    "zwei",
+    "zwanzig",
+    "nur eines"
+   ],
+   "answer": 0,
+   "explain": "Meist zählt man auf: Zellen, Stoffwechsel, Wachstum, Entwicklung, Fortpflanzung, Reizbarkeit und Bewegung."
+  },
+  {
+   "id": "bio-kennzeichen-26",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Ein Hund zieht bei Gewitter den Schwanz ein und verkriecht sich. Welches Kennzeichen zeigt das?",
+   "options": [
+    "Reizbarkeit",
+    "Wachstum",
+    "Fortpflanzung",
+    "Zellaufbau"
+   ],
+   "answer": 0,
+   "explain": "Er nimmt den Reiz Donner wahr und reagiert darauf."
+  },
+  {
+   "id": "bio-kennzeichen-27",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Ein Kind ist mit 12 Jahren größer als mit 6 Jahren. Welches Kennzeichen zeigt das?",
+   "options": [
+    "Wachstum",
+    "Reizbarkeit",
+    "Fortpflanzung",
+    "Ausscheidung"
+   ],
+   "answer": 0,
+   "explain": "Beim Wachstum vermehren und vergrößern sich die Zellen."
+  },
+  {
+   "id": "bio-kennzeichen-28",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Eine Erdbeerpflanze bildet Ausläufer, an denen neue Pflänzchen wachsen. Welches Kennzeichen zeigt das?",
+   "options": [
+    "Fortpflanzung",
+    "Reizbarkeit",
+    "Stoffwechsel",
+    "Bewegung"
+   ],
+   "answer": 0,
+   "explain": "Das ist ungeschlechtliche Fortpflanzung: Aus der Mutterpflanze entstehen neue Pflanzen."
+  },
+  {
+   "id": "bio-kennzeichen-29",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Ein Lebewesen muss alle Kennzeichen des Lebens zeigen, nicht nur eines.",
+   "answer": true,
+   "explain": "Richtig. Auch Feuer, Kristalle oder Roboter zeigen einzelne Merkmale, sind aber keine Lebewesen."
+  },
+  {
+   "id": "bio-kennzeichen-30",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Wolken sind Lebewesen, weil sie wachsen und sich bewegen.",
+   "answer": false,
+   "explain": "Falsch. Wolken bestehen aus Wassertröpfchen, nicht aus Zellen. Sie haben keinen Stoffwechsel und pflanzen sich nicht fort."
+  },
+  {
+   "id": "bio-kennzeichen-31",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Auch ein Baum hat einen Stoffwechsel.",
+   "answer": true,
+   "explain": "Richtig. Er nimmt Wasser, Mineralstoffe und Kohlenstoffdioxid auf und gibt Sauerstoff ab."
+  },
+  {
+   "id": "bio-kennzeichen-32",
+   "topic": "kennzeichen",
+   "format": "multi",
+   "q": "Welche Vorgänge gehören zum Stoffwechsel?",
+   "options": [
+    "Atmung",
+    "Verdauung",
+    "Ausscheidung",
+    "Haare schneiden"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Beim Stoffwechsel werden Stoffe aufgenommen, umgewandelt und abgegeben. Haare schneiden ist kein Lebensvorgang."
+  },
+  {
+   "id": "bio-kennzeichen-33",
+   "topic": "kennzeichen",
+   "format": "multi",
+   "q": "Welche Beispiele zeigen Bewegung bei Lebewesen?",
+   "options": [
+    "Ein Vogel fliegt.",
+    "Eine Tulpe schließt abends ihre Blüte.",
+    "Ein Regenwurm kriecht.",
+    "Ein Stein rollt den Berg hinunter."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Der Stein bewegt sich nicht aus eigener Kraft, er wird von der Schwerkraft gezogen."
+  },
+  {
+   "id": "bio-kennzeichen-34",
+   "topic": "kennzeichen",
+   "format": "match",
+   "q": "Ordne das Beispiel dem Kennzeichen zu.",
+   "pairs": [
+    [
+     "Ein Huhn legt ein Ei.",
+     "Fortpflanzung"
+    ],
+    [
+     "Eine Kaulquappe wird zum Frosch.",
+     "Entwicklung"
+    ],
+    [
+     "Eine Katze spitzt bei einem Geräusch die Ohren.",
+     "Reizbarkeit"
+    ],
+    [
+     "Ein Pferd atmet ein und aus.",
+     "Stoffwechsel"
+    ]
+   ],
+   "explain": "Jedes Beispiel zeigt ein anderes Kennzeichen des Lebens."
+  },
+  {
+   "id": "bio-kennzeichen-35",
+   "topic": "kennzeichen",
+   "format": "match",
+   "q": "Ordne zu: Was ist es?",
+   "pairs": [
+    [
+     "Sonnenblume",
+     "Pflanze, belebt"
+    ],
+    [
+     "Wasser",
+     "Flüssigkeit, unbelebt"
+    ],
+    [
+     "Schimmelpilz",
+     "Pilz, belebt"
+    ],
+    [
+     "Sand",
+     "Gestein, unbelebt"
+    ]
+   ],
+   "explain": "Pflanzen und Pilze sind Lebewesen. Wasser und Sand gehören zur unbelebten Natur."
+  },
+  {
+   "id": "bio-kennzeichen-36",
+   "topic": "kennzeichen",
+   "format": "order",
+   "q": "Ordne die Entwicklung eines Schmetterlings.",
+   "items": [
+    "Ei",
+    "Raupe",
+    "Puppe",
+    "Schmetterling"
+   ],
+   "explain": "Schmetterlinge machen eine vollständige Verwandlung durch."
+  },
+  {
+   "id": "bio-kennzeichen-37",
+   "topic": "kennzeichen",
+   "format": "order",
+   "q": "Ordne die Entwicklung einer Bohnenpflanze.",
+   "items": [
+    "trockener Same",
+    "Same quillt im Wasser",
+    "Keimwurzel wächst",
+    "Keimblätter erscheinen",
+    "Pflanze blüht"
+   ],
+   "explain": "Auch Pflanzen durchlaufen eine Entwicklung."
+  },
+  {
+   "id": "bio-kennzeichen-38",
+   "topic": "kennzeichen",
+   "format": "cloze",
+   "q": "Wenn ein Lebewesen auf einen Reiz reagiert, nennt man das ___. Wenn es Nachkommen bekommt, nennt man das ___.",
+   "gaps": [
+    [
+     "Reizbarkeit"
+    ],
+    [
+     "Fortpflanzung"
+    ]
+   ],
+   "explain": "Reizbarkeit und Fortpflanzung sind zwei der Kennzeichen des Lebens."
+  },
+  {
+   "id": "bio-kennzeichen-39",
+   "topic": "kennzeichen",
+   "format": "cloze",
+   "q": "Bakterien bestehen nur aus einer ___. Man nennt sie deshalb ___.",
+   "gaps": [
+    [
+     "Zelle"
+    ],
+    [
+     "Einzeller"
+    ]
+   ],
+   "explain": "Einzeller erledigen alle Lebensvorgänge in einer einzigen Zelle."
+  },
+  {
+   "id": "bio-kennzeichen-40",
+   "topic": "kennzeichen",
+   "format": "short",
+   "q": "Wie nennt man Lebewesen, die nur aus einer einzigen Zelle bestehen?",
+   "answers": [
+    "Einzeller",
+    "die Einzeller"
+   ],
+   "explain": "Beispiele sind Bakterien, das Pantoffeltierchen oder die Amöbe."
+  },
+  {
+   "id": "bio-kennzeichen-41",
+   "topic": "kennzeichen",
+   "format": "short",
+   "q": "Welches Gerät braucht man, um Zellen zu sehen?",
+   "answers": [
+    "Mikroskop",
+    "ein Mikroskop",
+    "das Mikroskop"
+   ],
+   "explain": "Die meisten Zellen sind so klein, dass man sie nur unter dem Mikroskop sieht."
+  },
+  {
+   "id": "bio-kennzeichen-42",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Ein Mensch scheidet Schweiß und Urin aus. Wozu gehört das?",
+   "options": [
+    "zum Stoffwechsel",
+    "zur Fortpflanzung",
+    "zum Wachstum",
+    "zur Entwicklung"
+   ],
+   "answer": 0,
+   "explain": "Ausscheidung ist der letzte Schritt im Stoffwechsel: Abfallstoffe verlassen den Körper."
+  },
+  {
+   "id": "bio-kennzeichen-43",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Warum ist ein Roboter kein Lebewesen, obwohl er auf Geräusche reagiert?",
+   "options": [
+    "Er besteht nicht aus Zellen, wächst nicht und pflanzt sich nicht fort.",
+    "Weil er aus Plastik ist.",
+    "Weil er Strom braucht.",
+    "Doch, ein Roboter ist ein Lebewesen."
+   ],
+   "answer": 0,
+   "explain": "Er zeigt nur ein Merkmal, und das auch nur, weil Menschen ihn so programmiert haben."
+  },
+  {
+   "id": "bio-kennzeichen-44",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Eine Venusfliegenfalle klappt zu, wenn eine Fliege die Fühlhaare berührt. Welche Kennzeichen zeigt das?",
+   "options": [
+    "Reizbarkeit und Bewegung",
+    "Fortpflanzung und Wachstum",
+    "nur Wachstum",
+    "gar keines"
+   ],
+   "answer": 0,
+   "explain": "Die Pflanze nimmt die Berührung als Reiz wahr und bewegt ihre Blätter."
+  },
+  {
+   "id": "bio-kennzeichen-45",
+   "topic": "kennzeichen",
+   "format": "mc",
+   "q": "Was brauchen alle Lebewesen für ihren Stoffwechsel?",
+   "options": [
+    "Energie aus Nahrung oder Sonnenlicht",
+    "Strom aus der Steckdose",
+    "Benzin",
+    "gar nichts"
+   ],
+   "answer": 0,
+   "explain": "Tiere bekommen Energie aus der Nahrung, Pflanzen nutzen das Sonnenlicht."
+  },
+  {
+   "id": "bio-kennzeichen-46",
+   "topic": "kennzeichen",
+   "format": "tf",
+   "q": "Ein Virus zeigt nicht alle Kennzeichen des Lebens, weil es keinen eigenen Stoffwechsel hat.",
+   "answer": true,
+   "explain": "Richtig. Viren können sich nur in fremden Zellen vermehren. Deshalb zählen viele Fachleute sie nicht zu den Lebewesen."
+  },
+  {
+   "id": "bio-kennzeichen-47",
+   "topic": "kennzeichen",
+   "format": "multi",
+   "q": "Welche dieser Dinge waren einmal Teil eines Lebewesens?",
+   "options": [
+    "Holz",
+    "Wolle",
+    "Kork",
+    "Glas"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Holz und Kork stammen von Bäumen, Wolle vom Schaf. Glas wird aus Sand hergestellt."
+  },
+  {
+   "id": "bio-kennzeichen-48",
+   "topic": "kennzeichen",
+   "format": "free",
+   "q": "Erkläre am Beispiel einer Katze drei Kennzeichen des Lebens.",
+   "model": "Die Katze hat einen Stoffwechsel: Sie frisst, atmet und scheidet aus. Sie ist reizbar: Wenn es raschelt, spitzt sie die Ohren. Sie pflanzt sich fort: Sie bekommt Junge. Außerdem wächst sie und besteht aus Zellen.",
+   "criteria": [
+    "drei Kennzeichen genannt",
+    "zu jedem ein passendes Beispiel an der Katze"
+   ],
+   "explain": ""
   }
  ]
 }
