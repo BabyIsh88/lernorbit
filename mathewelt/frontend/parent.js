@@ -7,7 +7,7 @@ import { todayCard } from "./lernwelt.js";
 const kidGen = () => gen(names.child) || "den";
 
 const TABS = [
-  ["uebersicht", "Übersicht"], ["faecher", "Fächer & Lernplan"], ["ergebnisse", "Ergebnisse"], ["themen", "Mathe-Themen"], ["wochenplan", "Mathe-Wochenplan"],
+  ["uebersicht", "Übersicht"], ["faecher", "Fächer & Lernplan"], ["ergebnisse", "Ergebnisse"],
   ["sterne", "Sterne & Belohnungen"], ["berichte", "Wochenberichte"], ["noten", "Schulnoten"], ["einstellungen", "Einstellungen"],
 ];
 const LEVEL = { auto: "automatisch", 1: "leicht", 2: "mittel", 3: "schwer" };
@@ -261,7 +261,7 @@ export async function pSession(root, id) {
         h("tbody", {}, rows.map((x) => h("tr", {}, h("td", {}, x.topic),
           h("td", {}, x.total ? `${x.correct} von ${x.total}` : "–"),
           h("td", {}, h("span", { class: "badge" }, x.level_name || LEVEL[x.level] || "–")))))),
-      h("p", { class: "small muted" }, "Die aktuelle Stufe jedes Unterthemas siehst du unter „Themen“.")));
+      h("p", { class: "small muted" }, "Die aktuelle Stufe jedes Unterthemas siehst du unter Fächer & Lernplan → Mathe-Themen.")));
   }
   const tbl = h("table", {},
     h("thead", {}, h("tr", {}, ["#", "Thema", "Aufgabe", "Lösung", "Antworten", "Zeit", "Erst", "End"].map((x) => h("th", {}, x)))),
@@ -468,7 +468,7 @@ export async function pPlan(root, weekStart) {
     box.append(h("div", { class: "card" }, h("h2", {}, auto.auto ? "Automatischer Wochenplan" : "Wochenplan"),
       h("p", { class: "small muted" }, auto.auto
         ? `Die App stellt jeden Tag nach ${kidGen()} Ergebnissen zusammen: Unsicheres öfter, Sicheres seltener, lange nicht Geübtes kommt wieder. Ein eigener Tagesplan unten geht vor. Die Vorschau zeigt den heutigen Stand und ändert sich mit jedem Ergebnis.`
-        : "Die Automatik ist aus (Themen → Automatischer Plan). Es gilt die feste Gewichtung."),
+        : "Die Automatik ist aus (Mathe-Themen → Automatischer Plan). Es gilt die feste Gewichtung."),
       needsTable(auto.needs)));
     for (const d of p.days.slice(0, 5)) {
       const plan = p.plans[d.day];
@@ -540,7 +540,7 @@ export async function pPlan(root, weekStart) {
             } }, "Tagesplan speichern"),
             plan ? h("button", { class: "btn ghost sm", onclick: async () => { await api(`parent/plans/${d.day}`, { method: "PUT", body: { plan: null } }); toast("Tagesplan entfernt"); load(); } }, "Zurück zur Automatik") : null)));
       } else {
-        card.append(h("p", { class: "small muted" }, "Inhalte der Freitagskontrolle stellst du unter „Themen“ ein."));
+        card.append(h("p", { class: "small muted" }, "Inhalte der Freitagskontrolle stellst du unter „Mathe-Themen“ ein."));
       }
       box.append(card);
     }
@@ -662,7 +662,7 @@ export async function pReports(root, week) {
     h("div", { class: "card" }, h("h2", {}, "Häufigste Fehler"), r.errors.length ? h("ul", {}, r.errors.map((e) => h("li", {}, `${e.label} bei ${e.subtopic}: ${e.n}×`))) : h("p", { class: "muted" }, "Keine."))));
   root.append(h("div", { class: "card" }, h("h2", {}, "Vorschlag für die nächste Woche"),
     h("p", {}, Object.entries(r.suggestion).map(([k, v]) => `${r.suggestion_names[k]} ${v} %`).join(" · ")),
-    h("p", { class: "small muted" }, "Übernehmen kannst du den Vorschlag unter „Themen“ mit „ab der kommenden Woche“.")));
+    h("p", { class: "small muted" }, "Übernehmen kannst du den Vorschlag unter „Mathe-Themen“ mit „ab der kommenden Woche“.")));
   root.append(h("div", { class: "card" }, h("h2", {}, "Tage"), sessionTable(r.days)));
 }
 
@@ -730,7 +730,7 @@ export async function pSettings(root) {
     ...[5, 6, 7, 8, 9, 10, 11, 12].map((g) => h("option", { value: g, selected: s.child_grade === g }, `Klasse ${g}`))]);
   const review = h("input", { type: "checkbox", checked: !!s.review_previous });
   root.append(h("div", { class: "card" }, h("h2", {}, "Klasse"),
-    h("p", { class: "small muted" }, `Wählst du eine Klasse, sind ab sofort genau die Themen dieser Klasse aktiv. Eigene Themen bleiben, wie sie sind. ${kid()} bekommt danach zuerst einen kurzen Einstufungstest ohne Stern. Unter „Themen“ kannst du alles weiter anpassen.`),
+    h("p", { class: "small muted" }, `Wählst du eine Klasse, sind ab sofort genau die Themen dieser Klasse aktiv. Eigene Themen bleiben, wie sie sind. ${kid()} bekommt danach zuerst einen kurzen Einstufungstest ohne Stern. Unter Fächer & Lernplan → „Mathe-Themen“ kannst du alles weiter anpassen.`),
     h("div", { class: "row" }, h("label", { class: "inline" }, "Klasse ", grade),
       h("label", { class: "inline" }, review, "Stoff der Vorklasse wiederholen"),
       h("button", { class: "btn sm", onclick: async () => {

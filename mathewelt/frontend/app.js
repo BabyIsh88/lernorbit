@@ -55,10 +55,15 @@ async function renderChild(parts, root) {
 async function renderParent(parts, root) {
   const [, page = "uebersicht", arg] = parts;
   root.append(header("Lernwelt Elternbereich"));
-  const tab = page === "serie" ? "ergebnisse" : page === "katalog" || page === "pruefen" ? "faecher" : page;
+  const tab = page === "serie" ? "ergebnisse" : ["katalog", "pruefen", "themen", "wochenplan"].includes(page) ? "faecher" : page;
   root.append(parentNav(tab));
   const main = h("main");
   root.append(main);
+  if (page === "themen" || page === "wochenplan") {
+    main.append(h("div", { class: "row", style: { marginBottom: "12px" } }, h("a", { class: "btn ghost sm", href: "#/eltern/faecher" }, "← Fächer & Lernplan"),
+      h("a", { class: "btn sm " + (page === "themen" ? "" : "soft"), href: "#/eltern/themen" }, "Mathe-Themen"),
+      h("a", { class: "btn sm " + (page === "wochenplan" ? "" : "soft"), href: "#/eltern/wochenplan" }, "Mathe-Wochenplan")));
+  }
   switch (page) {
     case "ergebnisse": return pResults(main);
     case "serie": return pSession(main, Number(arg));

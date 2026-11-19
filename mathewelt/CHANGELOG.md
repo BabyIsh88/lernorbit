@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.16
+- **Elternbereich aufgeräumt**: Die Reiter „Mathe-Themen“ und „Mathe-Wochenplan“ sind weg. Beide Seiten erreicht man
+  jetzt unter „Fächer & Lernplan“ über zwei Knöpfe bei Mathematik, oben auf den Seiten geht es mit
+  „← Fächer & Lernplan“ zurück. Die Seiten selbst sind unverändert.
+
 ## 0.1.15
 - **21 neue Abzeichen (jetzt 74)**: Sternenkrone (500 Sterne in allen Fächern), Unbesiegbar (50 Tage in Folge),
   Vier volle Wochen, Lern-Legende (200 Lerntage), Ein Jahr dabei, Wochenend-Profi, Wissensgigant (5000 Aufgaben),

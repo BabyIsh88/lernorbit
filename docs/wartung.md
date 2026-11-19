@@ -48,7 +48,7 @@ Die Rolle wird bei jeder Anfrage auf dem Server geprüft. Kopfzeilen werden nur 
 Es gibt keinen offenen Port, keine PIN und kein gespeichertes Token. Für HA nutzt die App das vom Supervisor gesetzte `SUPERVISOR_TOKEN`.
 
 ## Protokolle
-Einstellungen → Apps → Lernwelt → Protokoll. Änderungen durch Eltern stehen zusätzlich im Elternbereich unter Themen → Änderungsverlauf und unter Einstellungen → „Protokoll“ (Übungsstarts des Kindes zuschaltbar).
+Einstellungen → Apps → Lernwelt → Protokoll. Änderungen durch Eltern stehen zusätzlich im Elternbereich unter Fächer & Lernplan → Mathe-Themen → Änderungsverlauf und unter Einstellungen → „Protokoll“ (Übungsstarts des Kindes zuschaltbar).
 
 ## Update
 Neue Version auf GitHub hochladen und dabei `version` in `mathewelt/config.yaml`, `APP_VERSION` in `service.py`, das Versions-Abzeichen in der README und `CHANGELOG.md` anpassen. In HA unter Apps → App-Store → ⋮ → „Nach Updates suchen“, dann bei der Lernwelt „Aktualisieren“. Die Datenbank wird beim Start automatisch ergänzt; vorhandene Daten bleiben. Vorher lohnt sich eine Sicherung nur dieser App (Einstellungen → System → Sicherungen → Sicherung erstellen → Teilsicherung, nur die Lernwelt). Ändern sich Name oder Symbol in der Seitenleiste (`panel_title`, `panel_icon`), zeigt Home Assistant das erst nach einem Neustart von Home Assistant an; die Update-Karte kann bis dahin auch noch den alten Namen tragen.
