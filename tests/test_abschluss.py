@@ -132,21 +132,20 @@ def test_hatten_wir_noch_nicht_tauscht_aus_und_pausiert(mw, ha):
 
 
 def test_hatten_wir_noch_nicht_hoechstens_dreimal(mw):
-    bio_ready(mw, topics=("bakterien_viren", "weichtiere", "wirbellose", "spinnen_krebse"))
+    bio_ready(mw, topics=("bakterien_viren", "weichtiere", "wirbellose", "spinnen_krebse", "insekten", "zellen"))
     s = katalog.start(mw, "biologie", "Mia")
-    used = 0
-    for t in s["tasks"]:
-        topic = katalog._task_row(mw, t["id"])["topic_id"]
-        paused = mw.db.one("SELECT paused FROM subject_topics WHERE subject_id='biologie' AND id=?", (topic,))["paused"]
-        if paused:
-            continue
-        if used == 3:
-            with pytest.raises(MathError, match="höchstens 3-mal"):
-                katalog.not_taught(mw, t["id"], "Mia")
-            break
-        katalog.not_taught(mw, t["id"], "Mia")
-        used += 1
-    assert used == 3
+
+    def unpaused_task():
+        for t in katalog.session_view(mw, s["id"])["tasks"]:
+            topic = katalog._task_row(mw, t["id"])["topic_id"]
+            if not mw.db.one("SELECT paused FROM subject_topics WHERE subject_id='biologie' AND id=?", (topic,))["paused"]:
+                return t
+        raise AssertionError("keine Aufgabe aus einem freien Thema")
+
+    for _ in range(3):
+        katalog.not_taught(mw, unpaused_task()["id"], "Mia")
+    with pytest.raises(MathError, match="höchstens 3-mal"):
+        katalog.not_taught(mw, unpaused_task()["id"], "Mia")
 
 
 def test_ohne_anderes_thema_bleibt_alles_wie_es_war(mw):
