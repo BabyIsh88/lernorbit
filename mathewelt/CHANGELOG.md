@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.12
+- **Lehrstoff aus dem EduPage-Klassenbuch**: Optional meldet sich die Lernwelt mit dem Schülerkonto des Kindes (oder
+  einem Elternkonto) bei EduPage an und liest den eingetragenen Lehrstoff. Der erste Abruf holt das ganze Schuljahr ab
+  1. August, danach werktags ab 15 Uhr die neuen Tage. Neue Optionen `edupage_username`, `edupage_password`,
+  `edupage_subdomain`, `edupage_child`.
+- Die Lernwelt ordnet den Lehrstoff den Themen zu (Mathe bis zum Unterthema, z. B. „Terme ausklammern“ → Terme →
+  Ausklammern; die anderen Fächer zum Katalogthema) und zeigt im Elternbereich unter „Fächer & Lernplan“ je Thema,
+  wie oft und wann zuletzt es dran war.
+- Standard sind Vorschläge („Freischalten“, „Passt nicht“, „Alle neuen freischalten“). Wahlweise schaltet die Lernwelt
+  passende Themen nach jedem Abruf selbst frei und meldet das mit dem Ereignis `mathewelt_klassenbuch`.
+  In Mathe wird der Stoff der letzten Woche „Lehrstoff der Woche“ und kommt öfter dran.
+- 10 neue Tests (insgesamt 772).
+
 ## 0.1.11
 - **18 neue Abzeichen** (jetzt 53 plus die Abzeichen je Fach): Universalgenie (5 Fächer an einem Tag),
   Pflichtbewusst (20 Tage alles erledigt), Sternschnuppen, Milchstraße und Universum (50, 150, 300 Sterne in allen

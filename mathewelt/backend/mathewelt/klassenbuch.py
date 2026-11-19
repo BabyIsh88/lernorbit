@@ -1,0 +1,497 @@
+"""Klassenbuch: Lehrstoff aus EduPage übernehmen.
+
+Die App meldet sich mit dem Konto aus der App-Konfiguration bei EduPage an (Schülerkonto
+oder Elternkonto mit ausgewähltem Kind), liest für die letzten Schultage den eingetragenen
+Lehrstoff je Stunde und ordnet ihn den Themen der Lernwelt zu.
+
+Standard ist ein Vorschlag im Elternbereich („Freischalten“ oder „Passt nicht“). In den
+Einstellungen lässt sich auf automatisches Freischalten umstellen.
+
+Zugangsdaten stehen nur in ``/data/options.json`` und werden nie gespeichert, ausgegeben
+oder protokolliert.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import threading
+from datetime import date, timedelta
+from pathlib import Path
+
+from .service import MathError
+
+log = logging.getLogger("mathewelt.klassenbuch")
+
+OPTIONS_FILE = Path("/data/options.json")
+DAYS = 10           # je Abruf so viele Tage zurück (der erste Abruf holt das ganze Schuljahr)
+MATH_FOCUS_DAYS = 7  # Mathe: Lehrstoff dieser Tage wird „Lehrstoff der Woche“
+FETCH_HOUR = 15     # ab dieser Uhrzeit einmal täglich abrufen
+RETRY_HOURS = 3
+
+
+# EduPage-Fachname -> Fach der Lernwelt (Teilwort, klein, ohne Umlaute)
+SUBJECT_WORDS = [("mathe", "mathe"), ("deutsch", "deutsch"), ("biolog", "biologie"), ("chemie", "chemie"),
+                 ("physik", "physik"), ("geograf", "geografie"), ("geograph", "geografie"), ("erdkunde", "geografie")]
+SKIP_SUBJECT_WORDS = ("forder", "foerder", "daz")  # Matheförderung, DaZ usw. nicht zuordnen
+
+# Zusätzliche Stichwörter je Thema (neben den Namen von Thema und Unterthemen)
+KEYWORDS: dict[str, dict[str, list[str]]] = {
+    "mathe": {
+        "teilbarkeit": ["teiler", "vielfache", "primzahl", "teilbar", "ggt", "kgv", "primfaktor"],
+        "flaechen": ["flaeche", "flaecheninhalt", "volumen", "rechteck", "dreieck", "quader", "wuerfel",
+                     "parallelogramm", "oberflaeche", "trapez"],
+        "multiplikation": ["multiplikation", "multiplizieren", "einmaleins", "malnehmen"],
+        "division": ["division", "dividieren", "teilen"],
+        "brueche": ["bruch", "brueche", "bruchrechnung", "kuerzen", "erweitern", "nenner", "zaehler"],
+        "rationale": ["rational", "negative", "ganze", "vorzeichen", "zahlengerade", "betrag"],
+        "zuordnungen": ["zuordnung", "proportional", "antiproportional", "dreisatz", "wertetabelle"],
+        "prozent": ["prozent", "prozentwert", "grundwert", "prozentsatz", "rabatt", "zinsen", "zins"],
+        "terme": ["term", "terme", "ausklammern", "ausmultiplizieren", "binomisch", "variable", "termumformung",
+                  "zusammenfassen", "klammer"],
+        "gleichungen": ["gleichung", "gleichungen", "aequivalenzumformung", "umformung", "loesungsmenge"],
+        "lin_funktionen": ["lineare funktion", "steigung", "geradengleichung", "anstieg"],
+        "kreis": ["kreis", "zylinder", "kreiszahl"],
+        "potenzen": ["potenz", "wurzel", "quadratwurzel", "zehnerpotenz"],
+        "pythagoras": ["pythagoras", "hypotenuse", "kathete"],
+        "stochastik": ["wahrscheinlichkeit", "zufall", "baumdiagramm", "haeufigkeit"],
+    },
+    "deutsch": {
+        "zeichensetzung": ["komma", "kommasetzung", "satzzeichen"],
+        "rechtschreibung": ["diktat", "grossschreibung", "kleinschreibung", "schreibung"],
+        "satzglieder": ["subjekt", "praedikat", "objekt", "adverbial"],
+        "schreiben": ["inhaltsangabe", "bericht", "eroerterung", "beschreibung", "argumentieren"],
+    },
+}
+STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "mit", "von", "vom", "zum",
+        "zur", "fuer", "auf", "aus", "bei", "nach", "ueber", "unter", "im", "in", "am", "an", "zu", "als",
+        "einfuehrung", "wiederholung", "uebung", "uebungen", "ueben", "test", "kontrolle", "lernkontrolle",
+        "klassenarbeit", "arbeit", "vergleich", "aufgaben", "aufgabe", "teil", "fortsetzung", "thema", "themen",
+        "zahlen", "rechnen", "berechnen", "sachaufgaben", "stunde", "lk", "hausaufgaben", "besprechen", "auswertung",
+        "ueberblick", "grundlagen", "allgemein", "einstieg", "abschluss", "schriftlich", "muendlich", "mdl"}
+
+
+# ------------------------------------------------------------------ Hilfen
+
+def _fold(s: str) -> str:
+    s = (s or "").lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        s = s.replace(a, b)
+    return s
+
+
+def _stem(w: str) -> str:
+    for suf in ("ungen", "ung", "ern", "en", "er", "es", "e", "n", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            return w[: -len(suf)]
+    return w
+
+
+def _words(text: str) -> list[str]:
+    out = []
+    for w in re.findall(r"[a-z0-9]+", _fold(text)):
+        if w in STOP or (len(w) < 4 and w not in ("ggt", "kgv")):
+            continue
+        out.append(_stem(w))
+    return out
+
+
+def _hits(text_words: list[str], keys: list[str]) -> int:
+    """Wie viele der Stichwörter kommen im Text vor (auch als Wortteil, z. B. „Termumformung“)?"""
+    n = 0
+    for k in dict.fromkeys(keys):
+        if any(w == k or (len(k) >= 4 and (w.startswith(k) or k.startswith(w) and len(w) >= 5))
+               or (len(k) >= 5 and k in w) for w in text_words):
+            n += 1
+    return n
+
+
+def map_subject(name: str) -> str | None:
+    f = _fold(name)
+    if any(x in f for x in SKIP_SUBJECT_WORDS):
+        return None
+    for word, sid in SUBJECT_WORDS:
+        if word in f:
+            return sid
+    return None
+
+
+# ------------------------------------------------------------------ Zuordnung
+
+def _targets(m, subject: str) -> list[dict]:
+    """Mögliche Ziele eines Fachs: Mathe-Themen mit Unterthemen, sonst Katalogthemen."""
+    kw = KEYWORDS.get(subject, {})
+    if subject == "mathe":
+        out = []
+        for t in m.db.q("SELECT id, name FROM topics WHERE archived=0"):
+            subs = [{"id": s["id"], "name": s["name"], "keys": _words(s["name"])}
+                    for s in m.db.q("SELECT id, name FROM subtopics WHERE topic_id=? AND archived=0", (t["id"],))]
+            keys = _words(t["name"]) + [_stem(w) for k in kw.get(t["id"], []) for w in _words(k)]
+            out.append({"id": t["id"], "name": t["name"], "keys": keys, "subs": subs,
+                        "name_keys": _words(t["name"])})
+        return out
+    from . import katalog
+    katalog.sync(m)
+    return [{"id": t["id"], "name": t["name"],
+             "keys": _words(re.sub(r"\(.*?\)", " ", t["name"])) + _words(t["name"])
+             + [_stem(w) for k in kw.get(t["id"], []) for w in _words(k)], "subs": [], "name_keys": _words(t["name"])}
+            for t in m.db.q("SELECT id, name FROM subject_topics WHERE subject_id=?", (subject,))]
+
+
+def match(m, subject: str, curriculum: str) -> dict | None:
+    """Bestes Thema (und bei Mathe Unterthema) zu einem Lehrstoff-Eintrag oder None."""
+    words = _words(curriculum)
+    if not words:
+        return None
+    best, score = None, 0
+    for t in _targets(m, subject):
+        s = _hits(words, t["keys"])
+        s = s + 0.5 * _hits(words, t["name_keys"]) if s else 0
+        if s > score:
+            best, score = t, s
+    if not best:
+        return None
+    out = {"topic": best["id"], "topic_name": best["name"], "sub": None, "sub_name": None}
+    sub_best, sub_score, tie = None, (0, 0.0), False
+    for sb in best["subs"]:
+        h = _hits(words, sb["keys"])
+        sc = (h, h / max(1, len(set(sb["keys"]))))
+        if h and sc > sub_score:
+            sub_best, sub_score, tie = sb, sc, False
+        elif h and sc == sub_score:
+            tie = True  # mehrere Unterthemen passen gleich gut: dann das ganze Thema
+    if sub_best and not tie:
+        out.update(sub=sub_best["id"], sub_name=sub_best["name"])
+    return out
+
+
+def _target_id(subject: str, mt: dict) -> str:
+    return mt["sub"] or mt["topic"] if subject == "mathe" else mt["topic"]
+
+
+def _is_active(m, subject: str, mt: dict, cfg=None) -> bool:
+    if subject == "mathe":
+        cfg = cfg or m.latest_config()
+        t = cfg["topics"].get(mt["topic"], {})
+        if t.get("status") != "active":
+            return False
+        if mt["sub"]:
+            return t.get("subtopics", {}).get(mt["sub"], {}).get("status") == "active"
+        return True
+    r = m.db.one("SELECT enabled, paused FROM subject_topics WHERE subject_id=? AND id=?", (subject, mt["topic"]))
+    return bool(r and r["enabled"] and not r["paused"])
+
+
+# ------------------------------------------------------------------ Optionen und Abruf
+
+def options() -> dict:
+    try:
+        o = json.loads(OPTIONS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: str(o.get(f"edupage_{k}") or "").strip() for k in ("username", "password", "subdomain", "child")}
+
+
+def configured() -> bool:
+    o = options()
+    return bool(o.get("username") and o.get("password") and o.get("subdomain"))
+
+
+def edupage_fetch(opts: dict, days: list[date]) -> list[dict]:
+    """Lehrstoff der Tage aus EduPage (echte Verbindung). Liefert {day, period, subject, curriculum}."""
+    try:
+        from edupage_api import Edupage
+    except ImportError as exc:  # pragma: no cover - nur im Container installiert
+        raise MathError("Das Paket edupage-api fehlt.") from exc
+    e = Edupage(request_timeout=20)
+    sub = opts["subdomain"].replace("https://", "").split(".edupage.org")[0].strip("/")
+    try:
+        second = e.login(opts["username"], opts["password"], sub)
+    except Exception as exc:  # noqa: BLE001 - Meldung ohne Zugangsdaten weitergeben
+        raise MathError(f"Anmeldung bei EduPage fehlgeschlagen ({type(exc).__name__}). "
+                        "Benutzername, Passwort und Schul-Adresse prüfen.") from None
+    if second is not None:
+        raise MathError("Dieses EduPage-Konto verlangt eine Zwei-Faktor-Anmeldung. Das unterstützt die Lernwelt nicht.")
+    if "rodic" in str(e.get_user_id() or "").lower():  # Elternkonto: Kind auswählen
+        kids = e.get_students() or []
+        want = _fold(opts.get("child", ""))
+        pick = [k for k in kids if want and want in _fold(getattr(k, "name", ""))] or (kids if len(kids) == 1 else [])
+        if len(pick) != 1:
+            raise MathError("Elternkonto: Bitte unter „edupage_child“ den Namen des Kindes eintragen.")
+        e.switch_to_child(pick[0])
+    out = []
+    for d in days:
+        try:
+            tt = e.get_my_timetable(d)
+        except Exception as exc:  # noqa: BLE001 - ein Tag ohne Plan (Ferien) ist kein Fehler
+            log.info("EduPage %s: kein Stundenplan (%s)", d, type(exc).__name__)
+            continue
+        for les in (tt.lessons if tt else []):
+            if getattr(les, "is_cancelled", False) or not les.subject:
+                continue
+            out.append({"day": d.isoformat(), "period": str(les.period or les.start_time or ""),
+                        "subject": les.subject.name, "curriculum": (les.curriculum or "").strip()})
+    return out
+
+
+FETCHER = edupage_fetch  # Tests setzen hier eine Attrappe ein
+
+
+def school_year_start(today: date) -> date:
+    """Schuljahresbeginn: 1. August (in Thüringen beginnt das Schuljahr im August)."""
+    return date(today.year if today.month >= 8 else today.year - 1, 8, 1)
+
+
+def _school_days(start: date, end: date) -> list[date]:
+    out, d = [], start
+    while d <= end:
+        if d.weekday() < 5:
+            out.append(d)
+        d += timedelta(days=1)
+    return out
+
+
+def status(m) -> dict:
+    return m.db.get_meta("klassenbuch", {}) or {}
+
+
+_lock = threading.Lock()
+_thread: threading.Thread | None = None
+
+
+def fetch(m, user: str = "Automatik") -> dict:
+    """Lehrstoff abrufen, speichern, bei „automatisch“ freischalten. Gibt den Stand zurück.
+
+    Der erste Abruf holt das ganze Schuljahr, danach nur die letzten Tage.
+    """
+    st = status(m)
+    now = m.clock.iso()
+    if not configured():
+        raise MathError("EduPage ist nicht eingerichtet. In der App-Konfiguration edupage_username, "
+                        "edupage_password und edupage_subdomain eintragen und die App neu starten.")
+    today = m.clock.today()
+    start = today - timedelta(days=DAYS) if st.get("last_ok") else school_year_start(today)
+    days = _school_days(start, today)
+    try:
+        rows = FETCHER(options(), days)
+    except MathError as exc:
+        m.db.set_meta("klassenbuch", {**st, "last_try": now, "error": exc.message})
+        raise
+    except Exception as exc:  # noqa: BLE001
+        msg = f"EduPage nicht erreichbar ({type(exc).__name__})."
+        m.db.set_meta("klassenbuch", {**st, "last_try": now, "error": msg})
+        raise MathError(msg) from None
+    new = 0
+    with m.db.tx():
+        for r in rows:
+            if not r.get("curriculum"):
+                continue
+            cur = m.db.x("INSERT INTO kb_lessons(day, period, subject, curriculum, fetched_at) VALUES(?,?,?,?,?) "
+                         "ON CONFLICT(day, period, subject) DO UPDATE SET curriculum=excluded.curriculum "
+                         "WHERE kb_lessons.curriculum!=excluded.curriculum",
+                         (r["day"], r.get("period", ""), r["subject"], r["curriculum"], now))
+            new += cur.rowcount
+    info = {"last_ok": now, "last_try": now, "error": None, "lessons": len(rows), "days": len(days),
+            "from": days[0].isoformat() if days else None,
+            "with_curriculum": sum(1 for r in rows if r.get("curriculum")), "new": new,
+            "first_ok": st.get("first_ok") or now}
+    m.db.set_meta("klassenbuch", info)
+    m.audit(user, "klassenbuch_abruf", {"tage": len(days), "stunden": len(rows), "neu": new})
+    applied = auto_apply(m) if m.settings.get("klassenbuch_auto") else []
+    return {**overview(m), "applied": applied}
+
+
+def _run(m, user: str) -> None:
+    with _lock:
+        try:
+            fetch(m, user)
+        except MathError as exc:
+            log.warning("Klassenbuch: %s", exc.message)
+        except Exception:  # noqa: BLE001 - Hintergrund darf nicht sterben
+            log.exception("Klassenbuch: Fehler beim Abruf")
+
+
+def start_fetch(m, user: str) -> dict:
+    """Abruf im Hintergrund starten (der erste Abruf über das ganze Schuljahr dauert etwas)."""
+    global _thread
+    if not configured():
+        raise MathError("EduPage ist nicht eingerichtet.")
+    if not _lock.locked():
+        _thread = threading.Thread(target=_run, args=(m, user), name="klassenbuch", daemon=True)
+        _thread.start()
+    return {**overview(m), "running": True}
+
+
+def tick(m) -> bool:
+    """Aus der Hintergrundaufgabe: einmal täglich ab FETCH_HOUR, nach Fehlern erneut nach RETRY_HOURS."""
+    if not configured():
+        return False
+    now = m.clock.now()
+    if now.hour < FETCH_HOUR or now.weekday() > 4:
+        return False
+    st = status(m)
+    today = now.date().isoformat()
+    if (st.get("last_ok") or "")[:10] == today:
+        return False
+    last_try = st.get("last_try")
+    if last_try and last_try[:10] == today and st.get("error"):
+        from datetime import datetime
+        if (now - datetime.fromisoformat(last_try)).total_seconds() < RETRY_HOURS * 3600:
+            return False
+    if not _lock.acquire(blocking=False):
+        return False
+    try:
+        fetch(m)
+    except MathError as exc:
+        log.warning("Klassenbuch: %s", exc.message)
+        return False
+    finally:
+        _lock.release()
+    return True
+
+
+# ------------------------------------------------------------------ Übersicht je Thema
+
+def topics(m) -> list[dict]:
+    """Was war im Schuljahr dran? Je Fach und Thema: wie oft, zuerst, zuletzt, Beispiele, Status."""
+    since = school_year_start(m.clock.today()).isoformat()
+    dismissed = {(r["subject_id"], r["target"]) for r in m.db.q("SELECT * FROM kb_dismissed")}
+    cfg = m.latest_config()
+    names = {r["id"]: r["name"] for r in m.db.q("SELECT id, name FROM subjects")}
+    groups: dict[tuple, dict] = {}
+    cache: dict[tuple, dict | None] = {}
+    for r in m.db.q("SELECT * FROM kb_lessons WHERE day>=? ORDER BY day", (since,)):
+        sid = map_subject(r["subject"])
+        if not sid:
+            continue
+        key = (sid, r["curriculum"])
+        if key not in cache:
+            cache[key] = match(m, sid, r["curriculum"])
+        mt = cache[key]
+        gk = (sid, _target_id(sid, mt)) if mt else (sid, "?" + r["curriculum"])
+        g = groups.get(gk)
+        if not g:
+            g = groups[gk] = {"subject_id": sid, "subject_name": names.get(sid, sid), "count": 0, "first": r["day"],
+                              "last": r["day"], "examples": [], "match": None, "status": "unbekannt"}
+            if mt:
+                g["match"] = {**mt, "target": gk[1],
+                              "label": f"{mt['topic_name']} → {mt['sub_name']}" if mt["sub"] else mt["topic_name"]}
+                g["status"] = ("frei" if _is_active(m, sid, mt, cfg)
+                               else "abgelehnt" if gk in dismissed else "neu")
+        g["count"] += 1
+        g["last"] = r["day"]
+        if r["curriculum"] not in g["examples"]:
+            g["examples"].append(r["curriculum"])
+    order = {"neu": 0, "unbekannt": 1, "frei": 2, "abgelehnt": 3}
+    out = sorted(groups.values(), key=lambda g: g["last"], reverse=True)
+    for g in out:
+        g["examples"] = g["examples"][-4:]
+    return sorted(out, key=lambda g: order[g["status"]])
+
+
+def overview(m) -> dict:
+    return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "status": status(m),
+            "running": _lock.locked(), "school_year_start": school_year_start(m.clock.today()).isoformat(),
+            "topics": topics(m)}
+
+
+# ------------------------------------------------------------------ Freischalten
+
+def _recent_math(m) -> list[str]:
+    """Mathe-Ziele der letzten Tage (für „Lehrstoff der Woche“)."""
+    since = (m.clock.today() - timedelta(days=MATH_FOCUS_DAYS)).isoformat()
+    dismissed = {r["target"] for r in m.db.q("SELECT target FROM kb_dismissed WHERE subject_id='mathe'")}
+    ids = []
+    for r in m.db.q("SELECT subject, curriculum FROM kb_lessons WHERE day>=? ORDER BY day", (since,)):
+        if map_subject(r["subject"]) != "mathe":
+            continue
+        mt = match(m, "mathe", r["curriculum"])
+        if mt and _target_id("mathe", mt) not in dismissed:
+            ids.append(_target_id("mathe", mt))
+    return list(dict.fromkeys(ids))
+
+
+def _activate_math(m, targets: list[str], user: str) -> None:
+    """Mathe-Unterthemen (oder ganze Themen) einschalten, ohne Gewichte zu ändern."""
+    if not targets:
+        return
+    cfg = m.latest_config()
+    subs = {r["id"]: r["topic_id"] for r in m.db.q("SELECT id, topic_id FROM subtopics WHERE archived=0")}
+    changed = []
+    for tg in targets:
+        tid = subs.get(tg, tg)
+        t = cfg["topics"].setdefault(tid, {"status": "inactive", "weight": 1, "count": None,
+                                           "difficulty": "auto", "subtopics": {}})
+        sc = t.setdefault("subtopics", {})
+        wanted = [tg] if tg in subs else (
+            [s for s, v in sc.items() if v.get("status") == "active"] or [s for s, x in subs.items() if x == tid])
+        if t.get("status") != "active":
+            t["status"] = "active"
+            changed.append(tid)
+        if not t.get("weight"):
+            t["weight"] = 1
+        for sid in wanted:
+            cur = sc.setdefault(sid, {"status": "inactive", "difficulty": "auto", "weight": 1})
+            if cur.get("status") != "active":
+                cur["status"] = "active"
+                changed.append(sid)
+    if changed:
+        m.save_config(cfg, "immediate", user, "Klassenbuch: im Unterricht dran")
+
+
+def _math_focus(m, user: str) -> None:
+    recent = _recent_math(m)
+    if recent and m.db.get_meta("klassenbuch_focus") != recent:
+        m.apply_lehrstoff(", ".join(recent), user)
+        m.db.set_meta("klassenbuch_focus", recent)
+
+
+def _enable_topic(m, subject: str, topic: str, user: str) -> None:
+    from . import katalog
+    katalog.set_topic(m, subject, topic, True, user)
+    m.db.x("UPDATE subject_topics SET paused=0 WHERE subject_id=? AND id=?", (subject, topic))
+
+
+def apply(m, subject: str, target: str, user: str) -> dict:
+    """Ein Thema aus dem Klassenbuch freischalten."""
+    m.db.x("DELETE FROM kb_dismissed WHERE subject_id=? AND target=?", (subject, target))
+    who = f"{user} (Klassenbuch)"
+    if subject == "mathe":
+        _activate_math(m, [target], who)
+        _math_focus(m, who)
+    else:
+        _enable_topic(m, subject, target, who)
+    return overview(m)
+
+
+def apply_all(m, user: str) -> dict:
+    """Alle neuen Vorschläge auf einmal freischalten."""
+    applied = auto_apply(m, f"{user} (Klassenbuch)", notify=False)
+    return {**overview(m), "applied": applied}
+
+
+def dismiss(m, subject: str, target: str, user: str) -> dict:
+    m.db.x("INSERT OR IGNORE INTO kb_dismissed(subject_id, target, created_at) VALUES(?,?,?)",
+           (subject, target, m.clock.iso()))
+    m.audit(user, "klassenbuch_passt_nicht", {"subject": subject, "target": target})
+    return overview(m)
+
+
+def auto_apply(m, user: str = "Klassenbuch", notify: bool = True) -> list[str]:
+    """Alle neuen Vorschläge freischalten und Home Assistant Bescheid geben."""
+    done: list[str] = []
+    math_targets = []
+    for g in topics(m):
+        if g["status"] != "neu":
+            continue
+        if g["subject_id"] == "mathe":
+            math_targets.append(g["match"]["target"])
+        else:
+            _enable_topic(m, g["subject_id"], g["match"]["target"], user)
+        done.append(f"{g['subject_name']}: {g['match']['label']}")
+    _activate_math(m, math_targets, user)
+    _math_focus(m, user)
+    if done and notify:
+        m._event("klassenbuch", {"freigeschaltet": done})
+    return done

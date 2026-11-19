@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.11-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.12-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -37,6 +37,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
+- **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. Mathe bis zum Unterthema, der Stoff der letzten Woche kommt öfter dran.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 53 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Entdecker“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Sechs Fächer, viel Abwechslung.** Über 1.800 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
@@ -129,6 +130,7 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | Bildhilfen | Zum Hinweis Bruchkreise und -streifen, Punktefeld beim Einmaleins, Zahlenstrahl bei negativen Zahlen |
 | Fehlerheft | Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen wieder: in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten. Erst nach drei richtigen Runden ausgebügelt, bei einem Fehler wieder von vorn, nach 3 Fehlversuchen gibt die App auf (bis 3 pro Tag und Fach, einstellbar) |
 | Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und kommen dreimal so oft. Optional aus einem `input_text`-Helfer in Home Assistant |
+| Klassenbuch (EduPage) | Optional: Lehrstoff aus EduPage (Schüler- oder Elternkonto) für das ganze Schuljahr, danach werktags ab 15 Uhr. Zuordnung zu Thema bzw. Mathe-Unterthema, je Thema „wie oft, zuletzt“. Vorschlag mit Knopf oder automatisch freischalten (Ereignis `mathewelt_klassenbuch`); Mathe-Stoff der letzten Woche wird Lehrstoff der Woche |
 | Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
 | Abzeichen | 53 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Alleskönner, Alles erledigt, Sterne aller Fächer …). Je eingeschaltetem Fach sieben eigene: erster Stern, 10, 25 und 50 Sterne, eine Serie fehlerfrei, 3 Themen entdeckt, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
@@ -316,7 +318,6 @@ Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
 - **Klassenarbeit-Training**: Datum eintragen, die Woche davor übt genau diese Themen (die Probearbeit gibt es schon)
-- **Themen-Fahrplan**: Themen schalten sich zum geplanten Datum selbst ein
 - **Druckansicht**: Lernzielkontrolle oder Übungsblatt als PDF
 - **Abend-Hinweis an die Eltern**, wenn um 19 Uhr noch nicht angefangen wurde
 - **Mehrere Kinder** in einer Installation
