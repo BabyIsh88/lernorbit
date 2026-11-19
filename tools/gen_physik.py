@@ -905,6 +905,165 @@ mc("Wie kann man die Pole eines Elektromagneten vertauschen?", ["indem man die S
    "Ändert sich die Stromrichtung in der Spule, tauschen Nord- und Südpol ihren Platz.")
 
 
+# ================================================================== Erweiterung 0.1.9: mindestens 24 Aufgaben je Thema
+
+# ------------------------------------------------------------------ Kennenlernen (+6)
+more("kennenlernen")
+mc("Womit beobachtet man weit entfernte Sterne und Planeten?", ["mit einem Fernrohr (Teleskop)", "mit einem Mikroskop", "mit einer Lupe",
+   "mit einem Thermometer"], 0, "Ein Fernrohr sammelt viel mehr Licht als das Auge. So sieht man auch lichtschwache Himmelskörper.")
+mc("Wie heißt das auffällige Sternbild aus sieben hellen Sternen, das man das ganze Jahr am Nordhimmel sieht?", ["Großer Wagen (im Großen Bären)",
+   "Orion", "Kreuz des Südens", "Skorpion"], 0, "Verlängert man die hintere Wagenkante etwa fünfmal, findet man den Polarstern.")
+tf("Beobachtung, Vermutung, Experiment und Auswertung gehören zur Arbeitsweise der Physik.", True,
+   "Richtig. Eine Vermutung (Hypothese) wird mit einem Experiment überprüft.")
+mc("Was ist eine Hypothese?", ["eine begründete Vermutung, die man mit einem Experiment prüft", "ein bewiesenes Naturgesetz", "ein Messgerät",
+   "das Ergebnis eines Experiments"], 0, "Bestätigt das Experiment die Vermutung nicht, muss man sie verwerfen oder ändern.")
+match("Ordne jeder Größe ihre Grundeinheit zu.", [["Länge", "Meter"], ["Masse", "Kilogramm"], ["Zeit", "Sekunde"], ["Temperatur", "Kelvin"]],
+      "Das sind Basiseinheiten des internationalen Einheitensystems (SI).")
+mc("Warum sieht man in der Stadt weniger Sterne als auf dem Land?", ["Das künstliche Licht der Stadt überstrahlt schwache Sterne.",
+   "In der Stadt gibt es weniger Sterne.", "Hochhäuser verdecken alle Sterne.", "Die Luft ist in der Stadt wärmer."], 0,
+   "Man spricht von Lichtverschmutzung. In der Rhön gibt es deshalb einen Sternenpark mit besonders dunklem Himmel.")
+
+# ------------------------------------------------------------------ Masse und Dichte (+4)
+more("masse_dichte")
+calc("Ein Stein mit der Dichte 2,5 g/cm³ hat ein Volumen von 40 cm³. Welche Masse hat er in Gramm?", "100 g",
+     "m = ρ · V = 2,5 g/cm³ · 40 cm³ = 100 g.")
+mc("Ein Messzylinder zeigt 50 ml. Nach dem Eintauchen eines Steins zeigt er 65 ml. Wie groß ist das Volumen des Steins?", ["15 cm³", "65 cm³",
+   "50 cm³", "115 cm³"], 0, "Der Stein verdrängt 65 ml − 50 ml = 15 ml Wasser. 1 ml = 1 cm³.")
+tf("Ein großer Holzklotz hat eine größere Dichte als ein kleiner Holzklotz aus demselben Holz.", False,
+   "Falsch. Die Dichte hängt nur vom Stoff ab, nicht von der Größe. Der große Klotz hat mehr Masse, aber auch mehr Volumen.")
+mc("Wie viele Gramm sind 2,5 kg?", ["2500 g", "250 g", "25 g", "25 000 g"], 0, "1 kg = 1000 g, also 2,5 kg = 2500 g.")
+
+# ------------------------------------------------------------------ Bewegung (+5)
+more("bewegung")
+calc("Ein ICE fährt 300 km in 1,5 Stunden. Wie groß ist seine Durchschnittsgeschwindigkeit in km/h?", "200 km/h",
+     "v = s : t = 300 km : 1,5 h = 200 km/h.")
+calc("Wie viele km/h sind 25 m/s?", "90 km/h", "Man rechnet m/s mal 3,6: 25 · 3,6 = 90 km/h.")
+mc("Zwei Wege-Zeit-Geraden starten im Ursprung. Gerade A ist steiler als Gerade B. Was bedeutet das?", ["A ist schneller als B.",
+   "B ist schneller als A.", "Beide sind gleich schnell.", "A steht still."], 0, "Je steiler die Gerade, desto mehr Weg in derselben Zeit.")
+tf("Bei einer gleichförmigen Bewegung legt ein Körper in gleichen Zeiten gleiche Wege zurück.", True,
+   "Richtig. Die Geschwindigkeit bleibt dabei gleich.")
+mc("Warum ist der Anhalteweg bei 50 km/h länger als bei 30 km/h?", ["Reaktionsweg und Bremsweg werden mit der Geschwindigkeit länger.",
+   "Die Bremsen sind bei 50 km/h schwächer.", "Das Auto wird schwerer.", "Der Fahrer sieht schlechter."], 0,
+   "Der Bremsweg wächst sogar mit dem Quadrat der Geschwindigkeit. Deshalb gilt vor Schulen oft Tempo 30.")
+
+# ------------------------------------------------------------------ Kraft (+5)
+more("kraft")
+mc("Was besagt das Trägheitsgesetz?", ["Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig weiter, solange keine Kraft wirkt.",
+   "Jeder Körper wird von selbst langsamer.", "Schwere Körper fallen schneller.", "Kräfte wirken nur bei Berührung."], 0,
+   "Deshalb wird man im Bus nach vorn geschoben, wenn er plötzlich bremst. Der Gurt hält einen fest.")
+mc("Warum soll man im Auto immer angeschnallt sein?", ["Bei einer Vollbremsung bewegt sich der Körper wegen der Trägheit weiter.",
+   "Damit das Auto schneller fährt.", "Weil der Sitz sonst kippt.", "Damit man besser sieht."], 0,
+   "Der Gurt bringt den Körper zusammen mit dem Auto zum Stehen.")
+calc("Eine Feder wird mit 3 N um 6 cm gedehnt. Wie weit dehnt sie sich bei 5 N (in cm)?", "10 cm",
+     "Bei einer elastischen Feder ist die Dehnung proportional zur Kraft: 1 N dehnt 2 cm, also 5 N dehnen 10 cm.")
+tf("Die Gewichtskraft eines Körpers zeigt immer zum Erdmittelpunkt.", True, "Richtig. Deshalb fällt ein Apfel überall auf der Erde nach „unten“.")
+match("Ordne jeder Kraft ihre Ursache zu.", [["Gewichtskraft", "Anziehung der Erde"], ["Reibungskraft", "raue Oberflächen"],
+      ["Magnetkraft", "Magnet und Eisen"], ["Muskelkraft", "Muskeln"]], "Kräfte haben ganz verschiedene Ursachen.")
+
+# ------------------------------------------------------------------ Druck (+4)
+more("druck")
+calc("Taucher rechnen grob: Je 10 m Wassertiefe steigt der Druck um 1 bar. Wie groß ist der Wasserdruck in 30 m Tiefe (in bar, ohne Luftdruck)?", "3 bar",
+     "30 m : 10 m = 3. Dazu kommt an der Oberfläche noch etwa 1 bar Luftdruck.")
+mc("Warum knacken einem die Ohren bei einer schnellen Fahrt in einem Aufzug oder auf einen Berg?", ["Der Luftdruck außen ändert sich schneller als im Ohr.",
+   "Die Ohren werden kalt.", "Der Schall wird lauter.", "Die Schwerkraft wird größer."], 0,
+   "Beim Schlucken gleicht sich der Druck im Mittelohr wieder aus.")
+tf("Ein Körper, dessen Dichte größer ist als die von Wasser, geht unter.", True,
+   "Richtig, wenn er massiv ist. Ein hohler Stahlrumpf hat insgesamt eine kleinere mittlere Dichte und schwimmt.")
+mc("Wie hoch ist der normale Luftdruck auf Meereshöhe ungefähr?", ["1013 hPa", "100 hPa", "10 hPa", "5000 hPa"], 0,
+   "Der Normaldruck beträgt 1013 Hektopascal, das ist etwa 1 bar.")
+
+# ------------------------------------------------------------------ Licht (+4)
+more("licht")
+mc("Warum ist der Himmel tagsüber blau?", ["Die Luft streut blaues Licht stärker als rotes.", "Das Meer spiegelt sich im Himmel.",
+   "Die Sonne leuchtet blau.", "Der Weltraum ist blau."], 0, "Das blaue Licht wird in alle Richtungen gestreut und kommt von überall am Himmel zu uns.")
+mc("Aus welchen Farben besteht weißes Sonnenlicht?", ["aus allen Spektralfarben von Rot bis Violett", "nur aus Weiß", "nur aus Gelb",
+   "aus Schwarz und Weiß"], 0, "Ein Prisma zerlegt weißes Licht in seine Spektralfarben.")
+tf("Ein Schatten entsteht, weil ein lichtundurchlässiger Körper das Licht abhält.", True, "Richtig. Hinter dem Körper kommt kein Licht an.")
+mc("Wie ändert sich der Schatten eines Stabes, wenn die Lampe näher an den Stab rückt?", ["Der Schatten wird größer.", "Der Schatten wird kleiner.",
+   "Der Schatten verschwindet.", "Der Schatten bleibt gleich."], 0, "Die Lichtstrahlen laufen dann stärker auseinander, der Schatten wird breiter.")
+
+# ------------------------------------------------------------------ Linsen (+6)
+more("linsen")
+mc("Wie heißt der Fehler, bei dem man nahe Dinge scharf, ferne aber unscharf sieht?", ["Kurzsichtigkeit", "Weitsichtigkeit", "Farbenblindheit",
+   "Nachtblindheit"], 0, "Bei Kurzsichtigkeit entsteht das Bild ferner Gegenstände vor der Netzhaut.")
+calc("Eine Brillenlinse hat eine Brechkraft von 4 dpt. Wie groß ist ihre Brennweite in cm?", "25 cm",
+     "f = 1 : D = 1 : 4 dpt = 0,25 m = 25 cm.")
+mc("Was passiert mit dem Bild auf der Netzhaut, bevor wir es aufrecht sehen?", ["Das Gehirn dreht das umgekehrte Bild richtig herum.",
+   "Die Linse dreht es zweimal.", "Die Pupille dreht es.", "Es wird gar nicht gedreht."], 0,
+   "Die Augenlinse erzeugt ein umgekehrtes Bild. Das Gehirn verarbeitet es so, dass wir die Welt aufrecht sehen.")
+tf("Ein Diaprojektor oder Beamer erzeugt mit einer Sammellinse ein vergrößertes Bild.", True,
+   "Richtig. Das Bild auf der Leinwand ist größer als das Bild im Gerät.")
+mc("Wie heißt der Teil des Auges, der die Pupille umgibt und ihre Größe regelt?", ["Regenbogenhaut (Iris)", "Netzhaut", "Hornhaut", "Sehnerv"], 0,
+   "Die Iris gibt dem Auge seine Farbe und wirkt wie die Blende einer Kamera.")
+mc("Welche Linse ist in der Mitte dünner als am Rand?", ["Zerstreuungslinse", "Sammellinse", "Lupe", "Augenlinse"], 0,
+   "Zerstreuungslinsen (konkav) sind innen dünn, Sammellinsen (konvex) innen dick.")
+
+# ------------------------------------------------------------------ Erde und Mond (+1)
+more("erde_mond")
+mc("Wie lange braucht die Erde für einen Umlauf um die Sonne?", ["etwa 365 Tage", "24 Stunden", "etwa 29 Tage", "etwa 10 Jahre"], 0,
+   "Ein Umlauf dauert etwa 365 Tage und 6 Stunden. Daraus ergibt sich alle vier Jahre ein Schalttag.")
+
+# ------------------------------------------------------------------ Energie (+4)
+more("energie")
+calc("Ein Föhn hat eine Leistung von 1500 W und läuft 20 Minuten. Wie viel Energie braucht er in kWh?", "0,5 kWh",
+     "E = P · t = 1,5 kW · 1/3 h = 0,5 kWh.")
+mc("Welche Energieumwandlung findet in einer Solarzelle statt?", ["Lichtenergie → elektrische Energie", "elektrische Energie → Licht",
+   "Wärme → Bewegungsenergie", "chemische Energie → Wärme"], 0, "Solarzellen auf dem Dach wandeln Sonnenlicht direkt in Strom um.")
+tf("Ein Ball, der hochgeworfen wird, hat am höchsten Punkt die meiste Lageenergie.", True,
+   "Richtig. Die Bewegungsenergie wurde dort vollständig in Lageenergie umgewandelt. Beim Fallen läuft es umgekehrt.")
+mc("Was bedeutet ein Wirkungsgrad von 25 % bei einem Automotor?", ["Nur ein Viertel der Energie des Treibstoffs wird zu Bewegungsenergie.",
+   "Der Motor läuft nur ein Viertel der Zeit.", "Das Auto fährt nur 25 km/h.", "Ein Viertel des Benzins verdunstet."], 0,
+   "Der Rest wird vor allem als Wärme an die Umgebung abgegeben.")
+
+# ------------------------------------------------------------------ Sonnensystem (+2)
+more("sonnensystem")
+mc("Welcher Planet hat einen Tag, der länger ist als sein Jahr?", ["Venus", "Mars", "Jupiter", "Erde"], 0,
+   "Die Venus dreht sich sehr langsam und rückwärts. Eine Drehung dauert 243 Erdtage, ein Umlauf um die Sonne nur 225.")
+mc("Wie viele Planeten hat unser Sonnensystem?", ["8", "9", "7", "12"], 0, "Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun.")
+
+# ------------------------------------------------------------------ Stromkreis (+5)
+more("stromkreis")
+mc("Was passiert bei einem Gewitter, wenn ein Blitz entsteht?", ["Zwischen Wolke und Erde gleichen sich große Ladungen aus.",
+   "Die Wolke verbrennt.", "Die Sonne spiegelt sich in der Wolke.", "Regentropfen werden heiß."], 0,
+   "Ein Blitz ist eine riesige elektrische Entladung. Der Donner entsteht, weil sich die Luft dabei schlagartig ausdehnt.")
+tf("Ungleichnamige Ladungen (+ und −) ziehen sich an.", True, "Richtig. Gleichnamige Ladungen stoßen sich ab.")
+mc("Warum hat ein Kabel einen Kupferdraht innen und eine Kunststoffhülle außen?", ["Kupfer leitet, Kunststoff isoliert.",
+   "Kunststoff leitet besser als Kupfer.", "Die Hülle macht das Kabel schwerer.", "Kupfer ist billiger als Kunststoff."], 0,
+   "Die Isolierung schützt vor Stromschlag und Kurzschluss.")
+mc("In welche Richtung fließt der Strom nach der technischen Stromrichtung?", ["vom Pluspol zum Minuspol", "vom Minuspol zum Pluspol",
+   "im Kreis ohne Richtung", "nur bei Wechselstrom"], 0,
+   "Die Elektronen bewegen sich tatsächlich vom Minuspol zum Pluspol. Die technische Stromrichtung wurde festgelegt, bevor man das wusste.")
+multi("Welche Geräte nutzen vor allem die Wärmewirkung des Stroms?", ["Wasserkocher", "Toaster", "Föhn", "Taschenrechner"], [0, 1, 2],
+      "Im Taschenrechner ist Wärme nur ein unerwünschter Nebeneffekt.")
+
+# ------------------------------------------------------------------ Strom und Spannung (+3)
+more("strom_spannung")
+calc("Ein Föhn liegt an 230 V und nimmt 1150 W auf. Wie groß ist die Stromstärke in Ampere?", "5 A", "I = P : U = 1150 W : 230 V = 5 A.")
+calc("Zwei Widerstände mit je 10 Ω sind in Reihe geschaltet und liegen an 6 V. Wie groß ist die Stromstärke in Ampere?", "0,3 A",
+     "R = 10 Ω + 10 Ω = 20 Ω. I = U : R = 6 V : 20 Ω = 0,3 A.")
+mc("Eine Batterie hat 9 V. Was gibt die Zahl an?", ["die Spannung, also den Antrieb für den Strom", "die Stromstärke", "den Widerstand",
+   "die Lebensdauer in Stunden"], 0, "Die Spannung wird in Volt gemessen. Sie treibt die Elektronen durch den Stromkreis.")
+
+# ------------------------------------------------------------------ Wärme (+2)
+more("waerme")
+mc("Warum trägt man im Winter mehrere Schichten Kleidung?", ["Die Luft zwischen den Schichten ist ein schlechter Wärmeleiter.",
+   "Kleidung erzeugt Wärme.", "Mehr Stoff ist schwerer.", "Die Kälte kann nicht durch Stoff."], 0,
+   "Ruhende Luft isoliert gut. Deshalb wärmen auch Daunenjacken und Doppelfenster.")
+calc("Wie viel Grad Celsius sind 300 K? Rechne mit 273.", "27 °C", "300 − 273 = 27 °C.")
+
+# ------------------------------------------------------------------ Magnetismus (+4)
+more("magnetismus")
+mc("Was ist elektromagnetische Induktion?", ["Ein bewegter Magnet in einer Spule erzeugt eine Spannung.", "Ein Magnet wird warm.",
+   "Strom macht Eisen schwerer.", "Ein Kompass zeigt nach Süden."], 0,
+   "Darauf beruhen Fahrraddynamo und Generator in Kraftwerken.")
+mc("Welches Gerät wandelt Bewegungsenergie in elektrische Energie um?", ["Generator", "Elektromotor", "Glühlampe", "Kompass"], 0,
+   "Der Generator ist das Gegenstück zum Elektromotor.")
+tf("Ein Kompass zeigt in der Nähe eines Magneten nicht mehr zuverlässig nach Norden.", True,
+   "Richtig. Das Magnetfeld des Magneten überlagert das schwache Erdmagnetfeld.")
+mc("Wozu dient ein Transformator?", ["um Wechselspannungen herauf- oder herabzusetzen", "um Gleichstrom zu speichern", "um Licht zu erzeugen",
+   "um Wasser zu erwärmen"], 0, "Ein Ladegerät setzt zum Beispiel die 230 V der Steckdose auf wenige Volt herab.")
+
+
 def main(out):
     pack = {"subject": "physik", "version": 2, "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
