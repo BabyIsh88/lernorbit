@@ -5539,16 +5539,8 @@
    "id": "chem-metallgewinnung-22",
    "topic": "metallgewinnung",
    "format": "match",
-   "q": "Ordne die Begriffe zu.",
+   "q": "Ordne die Begriffe zur Metallgewinnung zu.",
    "pairs": [
-    [
-     "Oxidation",
-     "Sauerstoffaufnahme"
-    ],
-    [
-     "Reduktion",
-     "Sauerstoffabgabe"
-    ],
     [
      "Oxidationsmittel",
      "gibt Sauerstoff ab"
@@ -5556,9 +5548,17 @@
     [
      "Reduktionsmittel",
      "nimmt Sauerstoff auf"
+    ],
+    [
+     "Erz",
+     "Gestein mit Metallverbindungen"
+    ],
+    [
+     "Schlacke",
+     "Abfallprodukt im Hochofen"
     ]
    ],
-   "explain": "Das Reduktionsmittel wird selbst oxidiert, das Oxidationsmittel selbst reduziert."
+   "explain": "Das Reduktionsmittel wird selbst oxidiert, das Oxidationsmittel selbst reduziert. Die Schlacke schwimmt auf dem flüssigen Roheisen."
   },
   {
    "id": "chem-metallgewinnung-23",

@@ -8,7 +8,7 @@ const learn = { session: null, sending: false };
 
 function greeting() {
   const hr = new Date().getHours();
-  return hr < 11 ? "Guten Morgen" : hr < 17 ? "Hallo" : "Guten Abend";
+  return hr < 5 ? "Hallo" : hr < 11 ? "Guten Morgen" : hr < 17 ? "Hallo" : hr < 22 ? "Guten Abend" : "Hallo";
 }
 
 function rewardBanner(stars) {
