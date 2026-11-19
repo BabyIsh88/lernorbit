@@ -90,6 +90,7 @@ TOPICS = [
     {"id": "wortbedeutung", "name": "Wortbedeutung und Wortbildung", "grade": "7/8"},
     {"id": "sprachwandel", "name": "Sprachebenen und Sprachwandel", "grade": "7/8"},
     {"id": "epik", "name": "Erzähltexte: Kurzgeschichte, Anekdote, Novelle", "grade": "7/8"},
+    {"id": "figuren", "name": "Figuren charakterisieren", "grade": "7/8"},
     {"id": "lyrik", "name": "Gedichte und Balladen", "grade": "7/8"},
     {"id": "stilmittel", "name": "Sprachliche Bilder und Stilmittel", "grade": "7/8"},
     {"id": "sachtexte", "name": "Sachtexte, Zeitung und Medien", "grade": "7/8"},
@@ -1398,8 +1399,86 @@ tf("Unbekannte Wörter kann man oft aus dem Zusammenhang erschließen.", True,
    "Richtig. Der Satz drumherum verrät oft die Bedeutung. Sonst hilft ein Wörterbuch.")
 
 
+# ================================================================== Lernwelt 0.1.13: Figuren charakterisieren
+FIG = ("Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal "
+       "umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und "
+       "hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse "
+       "meldete er sich selten, obwohl er die Antworten fast immer wusste. Frau Berger sagte einmal: „Jonas denkt "
+       "länger nach als andere, aber dann stimmt es.“ Nur wenn es um Fußball ging, redete er ohne Pause.")
+topic("figuren")
+mc("Was macht man bei einer Figurencharakterisierung?", ["Man beschreibt, wie eine Figur ist: Aussehen, Verhalten, Denken, Eigenschaften.",
+   "Man erzählt die ganze Geschichte nach.", "Man schreibt eine eigene Fortsetzung.", "Man bewertet den Autor."], 0,
+   "Eine Charakterisierung zeigt, was für ein Mensch die Figur ist, und belegt das am Text.")
+mc("Was ist eine direkte Charakterisierung?", ["Eigenschaften werden ausdrücklich genannt, z. B. „Er war geizig.“",
+   "Man erschließt Eigenschaften aus dem Verhalten.", "Die Figur spricht direkt mit dem Leser.", "Ein Bild der Figur."], 0,
+   "Direkt: Der Erzähler oder eine andere Figur sagt, wie jemand ist.")
+mc("Was ist eine indirekte Charakterisierung?", ["Der Leser erschließt Eigenschaften aus dem, was die Figur tut, sagt oder denkt.",
+   "Der Erzähler nennt die Eigenschaft ausdrücklich.", "Eine Figur wird gar nicht beschrieben.", "Die Figur stellt sich selbst vor."], 0,
+   "Indirekt: Man muss vom Verhalten auf die Eigenschaft schließen.")
+match("Ordne zu: direkt oder indirekt charakterisiert?",
+      [["„Mia war sehr mutig.“", "direkte Charakterisierung"],
+       ["Mia sprang als Erste vom Fünfmeterbrett.", "indirekte Charakterisierung"]],
+      "Im ersten Satz steht die Eigenschaft da. Im zweiten zeigt sie sich nur im Verhalten.")
+multi("Was gehört in eine Figurencharakterisierung?", ["äußere Merkmale (Alter, Aussehen)", "Verhalten und Handlungen",
+      "Gedanken, Gefühle und Eigenschaften", "die Lieblingsfarbe des Autors"], [0, 1, 2],
+      "Dazu kommen die Beziehungen zu anderen Figuren und wie sich die Figur entwickelt.")
+order("Bringe den Aufbau einer Charakterisierung in die richtige Reihenfolge.",
+      ["Einleitung: Titel, Autor, Textsorte, wer die Figur ist", "Hauptteil: äußere Merkmale",
+       "Hauptteil: Verhalten, Eigenschaften, Beziehungen mit Belegen", "Schluss: Gesamteindruck oder eigene Meinung"],
+      "Vom Allgemeinen (Einleitung) zu den Einzelheiten (Hauptteil) und zum Fazit (Schluss).")
+mc("In welcher Zeitform schreibt man eine Charakterisierung?", ["im Präsens", "im Präteritum", "im Futur", "im Plusquamperfekt"], 0,
+   "Wie die Inhaltsangabe steht die Charakterisierung im Präsens: „Jonas ist hilfsbereit.“")
+tf("In einer Charakterisierung belegt man seine Aussagen mit Textstellen.", True,
+   "Richtig. Ein Zitat mit Zeilenangabe oder ein Verweis zeigt, woher man die Eigenschaft hat.")
+mc("Wie zitiert man richtig?", ["Wörtlich in Anführungszeichen mit Zeilenangabe, z. B. (Z. 4)", "irgendwie sinngemäß ohne Angabe",
+   "nur mit der Seitenzahl des Buches", "in Großbuchstaben"], 0,
+   "Wörtliche Zitate stehen in Anführungszeichen, dahinter die Fundstelle.")
+mc("Lies den Text. Welche Eigenschaft zeigt Jonas, als Lea ihr Brot fallen lässt?", ["hilfsbereit", "geizig", "frech", "ängstlich"], 0,
+   "Er teilt sein Brot, ohne dass sie fragt. Das ist eine indirekte Charakterisierung.", text=FIG)
+mc("Lies den Text. Warum sagt Jonas „Ich hab eh keinen Hunger“?", ["Er will nicht, dass Lea sich bedankt oder schlecht fühlt.",
+   "Er mag kein Brot.", "Er ist krank.", "Er will Lea ärgern."], 0,
+   "Er spielt seine Hilfe herunter und schaut dabei auf die Schuhe: Er ist bescheiden und eher schüchtern.", text=FIG)
+multi("Lies den Text. Welche Eigenschaften passen zu Jonas?", ["hilfsbereit", "zurückhaltend", "nachdenklich", "angeberisch"],
+      [0, 1, 2], "Er hilft Lea, meldet sich selten und denkt lange nach. Angeberisch ist er nicht.", text=FIG)
+mc("Lies den Text. Welche Stelle ist eine direkte Charakterisierung?", ["„Jonas denkt länger nach als andere, aber dann stimmt es.“",
+   "Er brach sein Brot in zwei Hälften.", "Er stand als Erster am Bus.", "Die Ärmel hatte er umgekrempelt."], 0,
+   "Hier sagt eine andere Figur (Frau Berger) ausdrücklich, wie Jonas ist.", text=FIG)
+mc("Lies den Text. Was verrät die zu große Jacke vielleicht?", ["Vielleicht trägt er Sachen von älteren Geschwistern oder die Familie hat wenig Geld.",
+   "Er ist sehr groß.", "Es ist Sommer.", "Er hat die Jacke gestohlen."], 0,
+   "Äußere Merkmale können Hinweise geben. In der Charakterisierung schreibt man dann „vermutlich“ oder „vielleicht“.", text=FIG)
+tf("Lies den Text. Jonas ist in jeder Lage still und schüchtern.", False,
+   "Falsch. Beim Thema Fußball redet er ohne Pause. Figuren haben oft mehrere Seiten.", text=FIG)
+mc("Welcher Satz passt in eine Charakterisierung?", ["Jonas wirkt schüchtern, denn er „sah dabei auf seine Schuhe“ (Z. 4).",
+   "Ich finde Jonas total süß!!!", "Jonas stand am Bus. Dann kam Lea. Dann fiel das Brot.", "Jonas wird später Fußballprofi."], 0,
+   "Eine Eigenschaft nennen und mit einem Beleg begründen. Nacherzählen oder Ausschmücken gehört nicht hinein.")
+mc("Woran erkennt man die Gefühle einer Figur oft?", ["an Gestik, Mimik und Körperhaltung", "nur an ihrem Namen",
+   "an der Seitenzahl", "an der Überschrift"], 0, "Zum Beispiel: Wer auf den Boden schaut, ist vielleicht verlegen.")
+match("Ordne zu: Was zeigt das Verhalten?", [["Sie schlägt die Tür hinter sich zu.", "wütend"],
+      ["Er wird rot und stottert.", "verlegen"], ["Sie hilft dem Neuen beim Zurechtfinden.", "hilfsbereit"],
+      ["Er gibt bei jeder Kleinigkeit an.", "eingebildet"]],
+      "Aus dem Verhalten auf die Eigenschaft zu schließen heißt, indirekt zu charakterisieren.")
+cloze("Bei der ___ Charakterisierung wird eine Eigenschaft ausdrücklich genannt. Bei der ___ Charakterisierung muss man sie aus dem Verhalten erschließen.",
+      [["direkten", "direkte"], ["indirekten", "indirekte"]], "Direkt = genannt, indirekt = gezeigt.")
+mc("Was gehört in den Schluss einer Charakterisierung?", ["ein Gesamteindruck der Figur, eventuell die eigene Meinung",
+   "eine neue Eigenschaft ohne Beleg", "die Nacherzählung des Endes", "eine Liste aller Figuren"], 0,
+   "Der Schluss fasst zusammen, wie die Figur insgesamt wirkt, und kann eine begründete Bewertung enthalten.")
+tf("In einer Charakterisierung schreibt man in der Ich-Form wie in einer Erzählung.", False,
+   "Falsch. Man schreibt sachlich in der 3. Person: „Jonas ist …“. Nur im Schluss darf die eigene Meinung stehen.")
+mc("Was beschreibt man unter „Beziehungen“ einer Figur?", ["wie sie zu anderen Figuren steht, z. B. Freund, Gegner, Familie",
+   "ihre Lieblingsspeisen", "wo das Buch spielt", "wie viele Seiten das Buch hat"], 0,
+   "Beziehungen zeigen oft viel über eine Figur: Wem hilft sie, mit wem streitet sie?")
+mc("Eine Figur verändert sich im Laufe der Geschichte. Was schreibt man dazu?", ["wie sie am Anfang ist, was passiert und wie sie am Ende ist",
+   "nichts, Veränderungen sind unwichtig", "nur das Ende", "nur den Anfang"], 0,
+   "Die Entwicklung einer Figur gehört in eine gute Charakterisierung.")
+free("Charakterisiere Jonas in drei bis vier Sätzen. Nenne mindestens zwei Eigenschaften und belege sie mit dem Text.",
+     "Jonas ist ein hilfsbereiter Junge: Er teilt sein Brot mit Lea, als ihres in den Matsch fällt. Gleichzeitig ist er "
+     "zurückhaltend, denn er sieht dabei auf seine Schuhe und meldet sich im Unterricht selten. Er denkt gründlich nach, "
+     "wie Frau Berger sagt. Beim Thema Fußball wird er aber gesprächig.",
+     ["mindestens zwei passende Eigenschaften", "jede Eigenschaft mit einem Textbeleg", "Präsens und sachlicher Ton"], text=FIG)
+
+
 def main(out):
-    pack = {"subject": "deutsch", "version": 1, "title": "Deutsch Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "deutsch", "version": 2, "title": "Deutsch Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Deutsch Gymnasium Thüringen, Erprobungsfassung 2026/27; Wiederholung aus Klasse 5/6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
