@@ -84,7 +84,8 @@ export async function pOverview(root) {
   root.append(lehrstoffCard(o.lehrstoff || {}));
   if (o.goals) root.append(goalsCard(o.goals, "Wochenziele"));
   if (o.not_taught && o.not_taught.length) root.append(notTaughtCard(o.not_taught));
-  if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft));
+  if (o.fach_not_taught && o.fach_not_taught.length) root.append(fachNotTaughtCard(o.fach_not_taught));
+  if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft, o.fach_fehlerheft));
   if (o.badges) {
     root.append(h("div", { class: "card" }, h("h2", {}, "Abzeichen"),
       o.badges.length ? h("div", { class: "badge-strip" }, o.badges.map((b) => h("div", { class: "badge-item", title: b.how, style: { width: "96px" } },
@@ -142,13 +143,19 @@ function lehrstoffCard(l) {
 
 const REVIEW_STATUS = { open: ["kommt noch", "warn"], done: ["ausgebügelt", "ok"], dropped: ["aufgegeben", "bad"] };
 
-function fehlerheftCard(f) {
+function fehlerheftCard(f, fach) {
   const card = h("div", { class: "card" }, h("h2", {}, "Fehlerheft"),
     h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt mit neuen Zahlen wieder: nach ${(f.stages || [1, 3, 7]).join(", ").replace(/, (\d+)$/, " und $1")} Tagen. Erst wenn es ${f.rounds || 3}-mal hintereinander klappt, ist die Aufgabe ausgebügelt. Geht es wieder schief, beginnt es von vorn. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen.`),
     h("div", { class: "row" },
       h("span", {}, h("strong", {}, f.open), " offen", f.due ? ` (${f.due} fällig)` : ""),
       h("span", {}, h("strong", {}, f.done), " ausgebügelt"),
       f.dropped ? h("span", {}, h("strong", {}, f.dropped), " aufgegeben") : null));
+  const other = Object.values(fach || {});
+  if (other.length) {
+    card.append(h("p", { class: "small muted", style: { marginTop: "10px" } }, "Andere Fächer: Falsch beantwortete Fragen kommen nach 1, 3 und 7 Tagen wieder, die Antworten neu gemischt."),
+      h("table", { class: "report-subjects" }, h("thead", {}, h("tr", {}, ["Fach", "offen", "fällig", "ausgebügelt", "aufgegeben"].map((x) => h("th", {}, x)))),
+        h("tbody", {}, other.map((x) => h("tr", {}, h("td", {}, x.name), h("td", {}, x.open), h("td", {}, x.due), h("td", {}, x.done), h("td", {}, x.dropped))))));
+  }
   if (f.recent && f.recent.length) {
     card.append(h("details", {}, h("summary", {}, "Letzte Einträge"),
       h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, f.recent.map((r) => h("tr", {},
@@ -158,6 +165,25 @@ function fehlerheftCard(f) {
         h("td", {}, h("span", { class: "badge " + REVIEW_STATUS[r.status][1] }, REVIEW_STATUS[r.status][0]),
           r.status === "open" ? h("span", { class: "small muted" }, ` Runde ${(r.stage || 0) + 1} von ${f.rounds || 3}, ab ${fmtDate(r.due_day)}`) : null))))))));
   }
+  return card;
+}
+
+function fachNotTaughtCard(items) {
+  const card = h("div", { class: "card" }, h("h2", {}, "Andere Fächer: noch nicht im Unterricht"),
+    h("p", { class: "small muted" }, `${kid()} hat diese Themen als „Hatten wir noch nicht“ gemeldet. Sie sind pausiert und kommen erst wieder, wenn du sie freigibst.`));
+  const list = h("div", {});
+  const draw = (rows) => {
+    list.innerHTML = "";
+    if (!rows.length) { list.append(h("p", { class: "muted" }, "Nichts mehr pausiert.")); return; }
+    rows.forEach((x) => list.append(h("div", { class: "nt-row" },
+      h("div", {}, h("strong", {}, `${x.subject_name}: ${x.topic_name}`), h("span", { class: "muted" }, ` · ${x.count}× gemeldet, zuletzt ${fmtDate(x.last.slice(0, 10))}`),
+        h("ul", { class: "small" }, x.examples.map((e) => h("li", {}, e)))),
+      h("button", { class: "btn sm", onclick: async () => {
+        try { const r = await api(`parent/katalog/${x.subject}/topics/${encodeURIComponent(x.topic)}/reactivate`, { method: "POST" }); toast(`${x.topic_name} ist wieder aktiv`); draw(r.open); } catch (err) { toast(err.message); }
+      } }, "Jetzt im Unterricht, wieder freigeben"))));
+  };
+  draw(items);
+  card.append(list);
   return card;
 }
 

@@ -1,5 +1,21 @@
 # Änderungen
 
+## 0.1.8
+- **Fehlerheft für alle Fächer**: Was in Deutsch, Geografie, Chemie, Physik oder Biologie beim ersten Versuch falsch
+  war, kommt nach 1, 3 und 7 Tagen wieder, mit neu gemischten Antworten und dem Hinweis „Aus deinem Fehlerheft“.
+  Nach drei richtigen Runden ist die Aufgabe ausgebügelt, ein Fehler fängt von vorn an, nach 3 Fehlversuchen gibt die
+  App auf. Höchstens 3 Fehlerheft-Aufgaben pro Serie (Einstellung wie bei Mathe), mindestens eine Aufgabe bleibt neu.
+  Eltern und Kind sehen den Stand je Fach in der Fehlerheft-Karte, Home Assistant in `fehlerheft_offen` und
+  `fehlerheft_faellig` der Fach-Sensoren.
+- **„Hatten wir noch nicht“ in allen Fächern**: Das Kind kann eine Aufgabe melden, sie wird sofort durch eine andere
+  ersetzt und zählt nicht. Das Unterthema pausiert. Bis zu 3-mal pro Serie. Eltern geben es unter Übersicht →
+  „Andere Fächer: noch nicht im Unterricht“ oder im Aufgabenkatalog wieder frei. Das Ereignis
+  `mathewelt_nicht_im_unterricht` enthält jetzt auch fach und fach_name.
+- **Abschlusstests**: Rechte (Kind kommt nicht an Elternfunktionen), Neustart mit offener Serie, Wochenwechsel mit
+  neuem Lernplan, App-Update mit geändertem Aufgabenpaket, Übernahme einer Datenbank aus 0.1.7 und Wiederherstellen
+  einer Sicherung.
+- 14 neue Tests (insgesamt 739).
+
 ## 0.1.7
 - **Wochenbericht für alle Fächer**: Eine Übersicht zeigt je Fach Serien, Aufgaben, Quote im ersten Versuch und
   Sterne. Für Deutsch, Geografie, Chemie, Physik und Biologie gibt es zusätzlich die Themen, Stärken, Förderbedarf

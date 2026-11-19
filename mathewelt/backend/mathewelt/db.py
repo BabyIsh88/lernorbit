@@ -237,6 +237,8 @@ CREATE TABLE IF NOT EXISTS audit (
 # Spalten, die nach der ersten Version dazugekommen sind (ältere Datenbanken bekommen sie beim Start)
 ADDED_COLUMNS = [
     ("review_items", "stage", "INTEGER NOT NULL DEFAULT 0"),  # 0.6.7: Wiederholen nach 1, 3, 7 Tagen
+    ("lw_tasks", "fh_id", "INTEGER"),                          # Lernwelt 0.1.8: Aufgabe kam aus dem Fehlerheft
+    ("subject_topics", "paused", "INTEGER NOT NULL DEFAULT 0"),  # 0.1.8: „Hatten wir noch nicht“
 ] + [
     # Lernwelt 0.1.0: alles Bisherige gehört zum Fach Mathematik
     (t, "subject_id", "TEXT NOT NULL DEFAULT 'mathe'")
@@ -326,6 +328,31 @@ CREATE TABLE IF NOT EXISTS lw_tasks (
     UNIQUE (session_id, idx)
 );
 CREATE INDEX IF NOT EXISTS idx_lw_tasks_review ON lw_tasks(review);
+-- 0.1.8: Fehlerheft und „Hatten wir noch nicht“ für die Katalogfächer
+CREATE TABLE IF NOT EXISTS lw_review (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id TEXT NOT NULL REFERENCES subjects(id),
+    bank_id    TEXT NOT NULL,
+    stage      INTEGER NOT NULL DEFAULT 0,
+    tries      INTEGER NOT NULL DEFAULT 0,
+    status     TEXT NOT NULL DEFAULT 'open',   -- open | done | dropped
+    due_day    TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    done_at    TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_lw_review_open ON lw_review(subject_id, bank_id) WHERE status='open';
+CREATE TABLE IF NOT EXISTS lw_not_taught (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id  TEXT NOT NULL REFERENCES subjects(id),
+    topic_id    TEXT NOT NULL,
+    bank_id     TEXT NOT NULL,
+    session_id  INTEGER NOT NULL,
+    task_idx    INTEGER NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'open',  -- open | reactivated
+    created_at  TEXT NOT NULL,
+    resolved_at TEXT,
+    resolved_by TEXT
+);
 """
 STAR_LEDGER_V2 = """
 CREATE TABLE star_ledger_v2 (

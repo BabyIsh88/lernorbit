@@ -44,6 +44,12 @@ Deutsch: `tools/gen_deutsch.py` erzeugt das Paket. Jede Aufgabe kann ein Feld `t
 einem Kasten über der Frage steht. `spell(...)` und `cloze(..., exact=True)` legen Rechtschreibaufgaben an, bei denen
 Groß- und Kleinschreibung zählen und es keine Tippfehler-Toleranz gibt. Alle Lesetexte sind selbst geschrieben.
 
+Fehlerheft und „Hatten wir noch nicht“ gelten für jedes Paket ohne zusätzliche Felder. Das Fehlerheft (`lw_review`)
+und die Meldungen (`lw_not_taught`) merken sich die Aufgaben-`id`. Ändere eine Aufgabe deshalb unter derselben
+Kennung und lege neue Aufgaben mit neuen Kennungen an. Fällt eine Aufgabe aus dem Paket, wird sie auch aus dem
+Fehlerheft nicht mehr gestellt. Ein pausiertes Thema (`subject_topics.paused`) bleibt eingeschaltet, liefert aber
+keine Aufgaben, bis die Eltern es wieder freigeben.
+
 ## Thema ohne Programmierung
 Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
 wenn ihm ein geprüfter Aufgabentyp zugeordnet ist. Sonst steht dort „noch nicht unterstützt“.

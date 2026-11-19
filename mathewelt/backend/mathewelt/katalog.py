@@ -19,6 +19,13 @@ Formate
   free    freie Antwort, prüfen die Eltern         model: Musterlösung für die Eltern
 
 Jede Aufgabe kann zusätzlich ein Bild (image) oder einen Lesetext (text) über der Frage zeigen.
+
+Fehlerheft (0.1.8): Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen wieder (dieselbe Frage,
+Antworten neu gemischt). Wieder falsch: zurück auf Runde 1; nach drei Fehlversuchen bleibt es beim normalen Üben.
+Höchstens ``review_per_day`` Fehlerheft-Aufgaben je Serie, sie ersetzen normale Aufgaben.
+
+„Hatten wir noch nicht“ (0.1.8): Das Kind bekommt eine andere Aufgabe, das Thema pausiert, bis Mama oder Papa
+es wieder freigeben. Höchstens ``NOT_TAUGHT_MAX``-mal je Serie.
 """
 
 from __future__ import annotations
@@ -35,6 +42,9 @@ PACK_DIR = Path(__file__).parent / "packs"
 FORMATS = {"mc", "multi", "tf", "short", "cloze", "match", "order", "image", "free"}
 MAX_ATTEMPTS = 2
 RECENT_DAYS = 21  # so lange kommt eine Aufgabe möglichst nicht wieder
+FH_STAGES = (1, 3, 7)  # Fehlerheft: Abstand in Tagen vor der 1., 2. und 3. Wiederholung
+FH_MAX_TRIES = 3
+NOT_TAUGHT_MAX = 3
 
 
 def _err(msg: str, status: int = 400):
@@ -368,38 +378,152 @@ def start(m, subject: str, user: str) -> dict:
         cur = m.db.x("INSERT INTO lw_sessions(subject_id,day,kind,status,total,created_at) VALUES(?,?,'daily','open',?,?)",
                      (subject, today.isoformat(), len(picks), m.clock.iso()))
         sid = cur.lastrowid
-        for i, b in enumerate(picks):
+        for i, (b, fh_id) in enumerate(picks):
             payload = make_payload(b["format"], json.loads(b["data"]), rng)
-            m.db.x("INSERT INTO lw_tasks(session_id,idx,bank_id,payload) VALUES(?,?,?,?)",
-                   (sid, i, b["id"], json.dumps(payload, ensure_ascii=False)))
+            m.db.x("INSERT INTO lw_tasks(session_id,idx,bank_id,payload,fh_id) VALUES(?,?,?,?,?)",
+                   (sid, i, b["id"], json.dumps(payload, ensure_ascii=False), fh_id))
         m.audit(user, "fach_serie_start", {"subject": subject, "id": sid, "total": len(picks)})
     return session_view(m, sid)
 
 
-def _pick(m, subject: str, count: int, day: date) -> list:
-    rows = m.db.q("SELECT b.* FROM task_bank b JOIN subject_topics t ON t.subject_id=b.subject_id AND t.id=b.topic_id "
-                  "WHERE b.subject_id=? AND t.enabled=1 AND b.locked=0 AND b.retired=0 ORDER BY b.id", (subject,))
+def _available(m, subject: str) -> list:
+    """Aufgaben aus eingeschalteten, nicht pausierten Themen, die nicht gesperrt sind."""
+    return m.db.q("SELECT b.* FROM task_bank b JOIN subject_topics t ON t.subject_id=b.subject_id AND t.id=b.topic_id "
+                  "WHERE b.subject_id=? AND t.enabled=1 AND t.paused=0 AND b.locked=0 AND b.retired=0 ORDER BY b.id",
+                  (subject,))
+
+
+def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) -> list[tuple]:
+    """-> [(Aufgabe, Fehlerheft-Eintrag oder None)]: fällige Fehlerheft-Aufgaben, dann Neues, dann Bekanntes."""
+    rows = [r for r in _available(m, subject) if not exclude or r["id"] not in exclude]
     if not rows:
         return []
+    by_id = {r["id"]: r for r in rows}
+    limit = max(0, int(m.settings.get("review_per_day", 3))) if not exclude else 0
+    due = [r for r in m.db.q("SELECT * FROM lw_review WHERE subject_id=? AND status='open' AND due_day<=? "
+                             "ORDER BY due_day, id", (subject, day.isoformat())) if r["bank_id"] in by_id]
+    fh = [(by_id[r["bank_id"]], r["id"]) for r in due[:min(limit, max(0, count - 1))]]
+    taken = {b["id"] for b, _ in fh}
     since = (day - timedelta(days=RECENT_DAYS)).isoformat()
-    recent = {r["bank_id"]: r["wrong"] for r in m.db.q(
-        "SELECT t.bank_id, MAX(COALESCE(t.first_correct,1)=0) wrong FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
-        "WHERE s.subject_id=? AND s.day>=? GROUP BY t.bank_id", (subject, since))}
-    rng = m._rng("lw-pick", subject, day.isoformat())
-    fresh = [r for r in rows if r["id"] not in recent]
-    retry = [r for r in rows if recent.get(r["id"])]          # zuletzt falsch: gern wieder
-    seen = [r for r in rows if r["id"] in recent and not recent[r["id"]]]
-    for group in (fresh, retry, seen):
+    recent = {r["bank_id"] for r in m.db.q(
+        "SELECT DISTINCT t.bank_id FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
+        "WHERE s.subject_id=? AND s.day>=?", (subject, since))}
+    open_fh = {r["bank_id"] for r in m.db.q("SELECT bank_id FROM lw_review WHERE subject_id=? AND status='open'",
+                                            (subject,))}
+    rng = m._rng("lw-pick", subject, day.isoformat(), len(exclude or ()))
+    fresh = [r for r in rows if r["id"] not in recent and r["id"] not in taken]
+    seen = [r for r in rows if r["id"] in recent and r["id"] not in taken and r["id"] not in open_fh]
+    later = [r for r in rows if r["id"] in open_fh and r["id"] not in taken]  # Fehlerheft, aber noch nicht fällig
+    for group in (fresh, seen, later):
         rng.shuffle(group)
-    # Etwa ein Fünftel Wiederholung falsch gelöster Aufgaben, Rest neu, dann Bekanntes
-    n_retry = min(len(retry), max(1, count // 5)) if retry else 0
-    out = retry[:n_retry] + fresh[:count - n_retry]
-    if len(out) < count:
-        rest = [r for r in retry[n_retry:] + seen if r not in out]
-        out += rest[:count - len(out)]
+    out = fh + [(r, None) for r in (fresh + seen + later)[:count - len(fh)]]
     # Themen mischen, damit nicht fünf Fragen zum selben Thema hintereinander kommen
     rng.shuffle(out)
     return out[:count]
+
+
+def _fh_after(m, row) -> None:
+    """Nach einer fertigen Aufgabe (nicht freie Antwort): Fehlerheft fortschreiben."""
+    day = date.fromisoformat(row["day"])
+
+    def due(stage: int) -> str:
+        return (day + timedelta(days=FH_STAGES[stage])).isoformat()
+
+    if row["fh_id"]:
+        item = m.db.one("SELECT * FROM lw_review WHERE id=?", (row["fh_id"],))
+        if not item or item["status"] != "open":
+            return
+        if row["first_correct"]:
+            stage = item["stage"] + 1
+            if stage >= len(FH_STAGES):
+                m.db.x("UPDATE lw_review SET status='done', stage=?, done_at=? WHERE id=?", (stage, m.clock.iso(), item["id"]))
+            else:
+                m.db.x("UPDATE lw_review SET stage=?, due_day=? WHERE id=?", (stage, due(stage), item["id"]))
+            return
+        tries = item["tries"] + 1
+        if tries >= FH_MAX_TRIES:
+            m.db.x("UPDATE lw_review SET status='dropped', tries=?, done_at=? WHERE id=?", (tries, m.clock.iso(), item["id"]))
+        else:
+            m.db.x("UPDATE lw_review SET tries=?, stage=0, due_day=? WHERE id=?", (tries, due(0), item["id"]))
+        return
+    if row["first_correct"]:
+        return
+    m.db.x("INSERT OR IGNORE INTO lw_review(subject_id,bank_id,due_day,created_at) VALUES(?,?,?,?)",
+           (row["subject_id"], row["bank_id"], due(0), m.clock.iso()))
+
+
+def fh_summary(m, subject: str | None = None) -> dict:
+    """Fehlerheft je Fach: {fach: {open, due, done, dropped}}."""
+    today = m.clock.today().isoformat()
+    w, p = ("WHERE subject_id=?", (today, subject)) if subject else ("", (today,))
+    out = {}
+    for r in m.db.q("SELECT subject_id, SUM(status='open') open, SUM(status='open' AND due_day<=?) due, "
+                    f"SUM(status='done') done, SUM(status='dropped') dropped FROM lw_review {w} GROUP BY subject_id", p):
+        out[r["subject_id"]] = {"open": r["open"] or 0, "due": r["due"] or 0, "done": r["done"] or 0,
+                                "dropped": r["dropped"] or 0, "name": m._subject(r["subject_id"])["name"]}
+    return out
+
+
+def not_taught(m, tid: int, user: str) -> dict:
+    """Kind meldet „Hatten wir noch nicht“: andere Aufgabe, Thema pausiert bis zur Freigabe."""
+    row = _task_row(m, tid)
+    if row["session_status"] != "open":
+        raise _err("Diese Serie ist schon abgeschlossen.", 409)
+    if row["day"] != m.clock.today().isoformat() and not _carry_ok(m, row["day"]):
+        raise _err("Diese Serie ist von einem anderen Tag.", 409)
+    if row["done"]:
+        raise _err("Diese Aufgabe ist schon fertig.", 409)
+    sid = row["session_id"]
+    used = m.db.one("SELECT COUNT(*) c FROM lw_not_taught WHERE session_id=?", (sid,))["c"]
+    if used >= NOT_TAUGHT_MAX:
+        raise _err(f"Das geht höchstens {NOT_TAUGHT_MAX}-mal pro Serie. Versuch es einfach, der Tipp hilft dir.", 409)
+    topic = row["topic_id"]
+    in_session = {r["bank_id"] for r in m.db.q("SELECT bank_id FROM lw_tasks WHERE session_id=?", (sid,))}
+    with m.db.tx():
+        m.db.x("UPDATE subject_topics SET paused=1 WHERE subject_id=? AND id=?", (row["subject_id"], topic))
+        cand = _pick(m, row["subject_id"], 1, date.fromisoformat(row["day"]), exclude=in_session)
+        if not cand:
+            m.db.x("UPDATE subject_topics SET paused=0 WHERE subject_id=? AND id=?", (row["subject_id"], topic))
+            raise _err("Es gibt gerade keine andere Aufgabe. Sag Mama oder Papa Bescheid.", 409)
+        new = cand[0][0]
+        rng = m._rng("lw-nt", sid, row["idx"], used)
+        payload = make_payload(new["format"], json.loads(new["data"]), rng)
+        m.db.x("INSERT INTO lw_not_taught(subject_id,topic_id,bank_id,session_id,task_idx,created_at) VALUES(?,?,?,?,?,?)",
+               (row["subject_id"], topic, row["bank_id"], sid, row["idx"], m.clock.iso()))
+        m.db.x("UPDATE lw_tasks SET bank_id=?, payload=?, answer=NULL, attempts=0, first_correct=NULL, final_correct=NULL, "
+               "fh_id=NULL WHERE id=?", (new["id"], json.dumps(payload, ensure_ascii=False), tid))
+        m.audit(user, "fach_nicht_im_unterricht", {"subject": row["subject_id"], "topic": topic, "task": row["bank_id"]})
+    tname = m.db.one("SELECT name FROM subject_topics WHERE subject_id=? AND id=?", (row["subject_id"], topic))["name"]
+    m._event("nicht_im_unterricht", {"fach": row["subject_id"], "fach_name": m._subject(row["subject_id"])["name"],
+                                     "unterthema": tname, "aufgabe": json.loads(row["data"]).get("q", "")})
+    m.publish()
+    return session_view(m, sid)
+
+
+def not_taught_list(m) -> list[dict]:
+    """Pausierte Themen der Katalogfächer mit Beispielen (für die Eltern)."""
+    out: dict[tuple, dict] = {}
+    for r in m.db.q("SELECT n.*, t.name topic_name, b.data FROM lw_not_taught n "
+                    "JOIN subject_topics t ON t.subject_id=n.subject_id AND t.id=n.topic_id "
+                    "JOIN task_bank b ON b.id=n.bank_id WHERE n.status='open' ORDER BY n.id"):
+        e = out.setdefault((r["subject_id"], r["topic_id"]), {
+            "subject": r["subject_id"], "subject_name": m._subject(r["subject_id"])["name"], "topic": r["topic_id"],
+            "topic_name": r["topic_name"], "count": 0, "first": r["created_at"], "examples": []})
+        e["count"] += 1
+        e["last"] = r["created_at"]
+        if len(e["examples"]) < 3:
+            e["examples"].append(json.loads(r["data"]).get("q", ""))
+    return list(out.values())
+
+
+def reactivate_topic(m, subject: str, topic: str, user: str) -> dict:
+    with m.db.tx():
+        cur = m.db.x("UPDATE subject_topics SET paused=0 WHERE subject_id=? AND id=? AND paused=1", (subject, topic))
+        m.db.x("UPDATE lw_not_taught SET status='reactivated', resolved_at=?, resolved_by=? "
+               "WHERE subject_id=? AND topic_id=? AND status='open'", (m.clock.iso(), user, subject, topic))
+        if cur.rowcount:
+            m.audit(user, "fach_thema_freigegeben", {"subject": subject, "topic": topic})
+    return {"ok": True, "open": not_taught_list(m)}
 
 
 def _task_row(m, tid: int):
@@ -417,7 +541,8 @@ def _task_view(row, with_solution: bool = False) -> dict:
     v = {"id": row["id"], "idx": row["idx"], "format": row["format"], "payload": public_payload(payload),
          "attempts": row["attempts"], "done": bool(row["done"]), "answer": json.loads(row["answer"]) if row["answer"] else None,
          "first_correct": row["first_correct"], "final_correct": row["final_correct"], "review": row["review"],
-         "review_note": row["review_note"], "max_attempts": 1 if row["format"] == "free" else MAX_ATTEMPTS}
+         "review_note": row["review_note"], "max_attempts": 1 if row["format"] == "free" else MAX_ATTEMPTS,
+         "fehlerheft": bool(row["fh_id"])}
     if row["attempts"] and not row["done"]:
         v["hint"] = data.get("hint") or "Lies die Frage noch einmal genau."
     if row["done"] or with_solution:
@@ -468,6 +593,8 @@ def answer(m, tid: int, given) -> dict:
             done = res["correct"] or attempts >= MAX_ATTEMPTS
             m.db.x("UPDATE lw_tasks SET answer=?, attempts=?, first_correct=?, final_correct=?, done=?, answered_at=? WHERE id=?",
                    (json.dumps(given, ensure_ascii=False), attempts, first, int(res["correct"]), int(done), now, tid))
+            if done:
+                _fh_after(m, _task_row(m, tid))
         _maybe_finish(m, row["session_id"])
     m.publish()
     task = _task_view(_task_row(m, tid))
@@ -548,7 +675,7 @@ def catalog(m, subject: str) -> dict:
         stats = m.db.one("SELECT COUNT(*) n, SUM(COALESCE(t.first_correct,0)) ok FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
                          "WHERE b.subject_id=? AND b.topic_id=? AND t.done=1 AND t.review IS NULL", (subject, t["id"]))
         topics.append({"id": t["id"], "name": t["name"], "grade": t["grade"], "sensitive": bool(t["sensitive"]),
-                       "note": t["note"], "enabled": bool(t["enabled"]), "tasks": tasks,
+                       "note": t["note"], "enabled": bool(t["enabled"]), "paused": bool(t["paused"]), "tasks": tasks,
                        "answered": stats["n"] or 0, "first_correct": stats["ok"] or 0})
     return {"subject": subject, "name": row["name"], "color": row["color"], "enabled": bool(row["enabled"]),
             "topics": topics, "available": available_count(m, subject)}
