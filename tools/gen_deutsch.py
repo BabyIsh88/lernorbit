@@ -774,6 +774,630 @@ mc("Welche Frage prüft das Textverständnis am besten?", ["Warum handelt die Fi
    "Warum-Fragen verlangen, dass du Zusammenhänge verstehst.")
 
 
+def more(tid):
+    """Setzt ein Thema fort, die Nummern laufen weiter (alte Kennungen bleiben gleich)."""
+    cur["topic"], cur["n"] = tid, sum(t["topic"] == tid for t in T)
+
+
+# ================================================================== Erweiterung 0.1.9: mindestens 24 Aufgaben je Thema
+
+# ------------------------------------------------------------------ Wortarten (+12)
+more("wortarten")
+mc("Welche Wortart ist „dort“ in „Dort steht mein Fahrrad.“?", ["Adverb", "Präposition", "Pronomen", "Adjektiv"], 0,
+   "„dort“ gibt den Ort an und ist unveränderlich. Es ist ein Adverb (Umstandswort).")
+mc("Welche Wortart ist „diesen“ in „Ich nehme diesen hier.“?", ["Pronomen (Demonstrativpronomen)", "Artikel", "Adjektiv", "Adverb"], 0,
+   "„diesen“ steht hier für ein Nomen und zeigt auf etwas Bestimmtes. Es ist ein Demonstrativpronomen (hinweisendes Fürwort).")
+multi("Welche Wörter sind Verben?", ["rennen", "dachte", "gelacht", "schnell", "Freude"], [0, 1, 2],
+      "„rennen“ (Infinitiv), „dachte“ (Präteritum) und „gelacht“ (Partizip II) sind Verbformen. „schnell“ ist ein Adjektiv, „Freude“ ein Nomen.")
+mc("In welchem Fall steht „des Hauses“ in „Das Dach des Hauses ist rot.“?", ["Genitiv", "Dativ", "Akkusativ", "Nominativ"], 0,
+   "Frage: Wessen Dach? Des Hauses. Wessen-Fall = Genitiv.")
+mc("In welchem Fall steht „den Ball“ in „Mia wirft den Ball.“?", ["Akkusativ", "Dativ", "Genitiv", "Nominativ"], 0,
+   "Frage: Wen oder was wirft Mia? Den Ball. Wen-Fall = Akkusativ.")
+match("Ordne jedes Adjektiv seiner Steigerungsstufe zu.",
+      [["groß", "Positiv"], ["größer", "Komparativ"], ["am größten", "Superlativ"]],
+      "Positiv = Grundform, Komparativ = erste Steigerung (mit -er), Superlativ = höchste Stufe (am …sten).")
+tf("Nomen erkennt man daran, dass man einen Artikel davorsetzen kann.", True,
+   "Richtig. Die Artikelprobe hilft: der Tisch, die Freude, das Laufen. Nomen schreibt man groß.")
+mc("Welche Wortart ist „neben“ in „Ich sitze neben dir.“?", ["Präposition", "Adverb", "Konjunktion", "Adjektiv"], 0,
+   "„neben“ zeigt eine Lage an und steht vor einem Nomen oder Pronomen. Präpositionen bestimmen den Fall: neben dir (Dativ).")
+mc("Wie heißt der Komparativ von „viel“?", ["mehr", "vieler", "am meisten", "mehrer"], 0,
+   "viel – mehr – am meisten. „viel“ wird unregelmäßig gesteigert.")
+multi("Welche Wörter sind Konjunktionen?", ["und", "aber", "obwohl", "unter", "heute"], [0, 1, 2],
+      "„und“, „aber“ und „obwohl“ verbinden Wörter oder Sätze. „unter“ ist eine Präposition, „heute“ ein Adverb.")
+cloze("Ergänze den richtigen Artikel: Wir gehen mit ___ Hund spazieren. Ohne ___ Hund gehen wir nicht.", [["dem"], ["den"]],
+      "„mit“ verlangt den Dativ (mit dem Hund), „ohne“ den Akkusativ (ohne den Hund).", exact=True)
+mc("Welches Wort ist ein Numerale (Zahlwort)?", ["drei", "die", "dreist", "dreht"], 0,
+   "Zahlwörter geben eine Menge oder Reihenfolge an: drei, der dritte, beide, viele.")
+
+# ------------------------------------------------------------------ Zeitformen (+12)
+more("zeitformen")
+spell("Bilde das Präteritum (3. Person Singular) von „schwimmen“: sie …", ["schwamm"],
+      "schwimmen – schwamm – geschwommen. Im Präteritum mit doppeltem m.")
+spell("Bilde das Partizip II von „denken“.", ["gedacht"], "denken – dachte – gedacht. Ein unregelmäßiges Verb.")
+spell("Bilde das Präteritum (3. Person Singular) von „essen“: er …", ["aß"], "essen – aß – gegessen. Im Präteritum mit ß, weil das a lang ist.")
+mc("Welcher Satz steht im Plusquamperfekt?", ["Sie war schon gegangen.", "Sie ist gegangen.", "Sie ging.", "Sie wird gehen."], 0,
+   "Plusquamperfekt: Präteritum von haben oder sein + Partizip II (war gegangen, hatte gesehen).")
+mc("Welcher Satz steht im Präteritum?", ["Wir spielten im Hof.", "Wir haben im Hof gespielt.", "Wir spielen im Hof.", "Wir werden im Hof spielen."], 0,
+   "Präteritum: eine Verbform ohne Hilfsverb (spielten). Das Perfekt braucht ein Hilfsverb (haben gespielt).")
+match("Ordne dem Satz das richtige Hilfsverb im Perfekt zu.",
+      [["Ich ___ nach Hause gelaufen.", "bin"], ["Ich ___ einen Kuchen gebacken.", "habe"]],
+      "Verben der Bewegung und Zustandsveränderung bilden das Perfekt meist mit „sein“ (bin gelaufen), die meisten anderen mit „haben“.")
+cloze("Perfekt: Gestern ___ wir ins Kino gegangen.", [["sind"]],
+      "„gehen“ ist ein Verb der Bewegung. Es bildet das Perfekt mit „sein“: wir sind gegangen.", exact=True)
+mc("In welcher Zeitform steht „Morgen fahre ich zu Oma.“, obwohl es um die Zukunft geht?", ["Präsens", "Futur I", "Präteritum", "Perfekt"], 0,
+   "Steht eine Zeitangabe wie „morgen“ dabei, kann das Präsens Zukünftiges ausdrücken.")
+tf("Das Partizip II von „spielen“ heißt „gespielt“.", True,
+   "Richtig. „spielen“ ist ein schwaches Verb: spielen – spielte – gespielt.")
+spell("Bilde den Imperativ von „helfen“ für eine Person: … mir bitte!", ["Hilf"],
+      "helfen – hilf! Bei e/i-Wechsel steht auch im Imperativ das i.")
+mc("Welche Leitformen hat „fliegen“?", ["fliegen – flog – geflogen", "fliegen – fliegte – gefliegt", "fliegen – flug – geflugen",
+                                       "fliegen – flog – geflogt"], 0,
+   "fliegen ist ein starkes Verb: Der Stammvokal wechselt (ie – o – o), das Partizip endet auf -en.")
+mc("Welcher Satz steht im Futur I?", ["Ich werde dich anrufen.", "Ich habe dich angerufen.", "Ich rief dich an.", "Ich werde dich angerufen haben."], 0,
+   "Futur I: werden + Infinitiv. „werde angerufen haben“ ist Futur II.")
+
+# ------------------------------------------------------------------ Aktiv und Passiv (+14)
+more("aktiv_passiv")
+mc("Wie lautet „Der Hausmeister schließt die Tür ab.“ im Passiv?", ["Die Tür wird vom Hausmeister abgeschlossen.",
+   "Die Tür ist vom Hausmeister abschließen.", "Der Hausmeister wird die Tür abschließen.", "Die Tür schließt ab."], 0,
+   "Das Akkusativobjekt „die Tür“ wird Subjekt. Passiv Präsens: wird + Partizip II.")
+mc("Welcher Satz steht im Aktiv?", ["Die Feuerwehr löscht den Brand.", "Der Brand wird gelöscht.", "Der Brand wurde von der Feuerwehr gelöscht.",
+                                      "Der Brand ist gelöscht worden."], 0,
+   "Im Aktiv ist der Handelnde (die Feuerwehr) das Subjekt.")
+cloze("Passiv Futur I: Das Ergebnis wird morgen bekannt gegeben ___.", [["werden"]],
+      "Passiv Futur I: wird + Partizip II + werden.", exact=True)
+mc("In welcher Zeitform steht „Das Haus war renoviert worden.“?", ["Passiv Plusquamperfekt", "Passiv Präteritum", "Passiv Perfekt", "Aktiv Präteritum"], 0,
+   "war + Partizip II + worden = Passiv Plusquamperfekt.")
+mc("In welcher Zeitform steht „Die Straße ist gesperrt worden.“?", ["Passiv Perfekt", "Passiv Präsens", "Zustandspassiv", "Aktiv Perfekt"], 0,
+   "ist + Partizip II + worden = Vorgangspassiv im Perfekt.")
+mc("Wie lautet „Der Brief wurde von Anna geschrieben.“ im Aktiv?", ["Anna schrieb den Brief.", "Anna schreibt den Brief.",
+   "Anna hat den Brief geschrieben worden.", "Der Brief schrieb Anna."], 0,
+   "Passiv Präteritum (wurde geschrieben) wird zu Aktiv Präteritum (schrieb). Der Handelnde (Anna) wird wieder Subjekt.")
+tf("Beim Umformen vom Aktiv ins Passiv ändert sich die Zeitform.", False,
+   "Falsch. Die Zeitform bleibt gleich: Aktiv Perfekt wird Passiv Perfekt.")
+mc("Warum steht in Bastelanleitungen und Rezepten oft das Passiv?", ["Wichtig ist, was getan wird, nicht wer es tut.",
+   "Weil das Passiv kürzer ist.", "Weil man Rezepte in der Vergangenheit schreibt.", "Weil das Aktiv unhöflich ist."], 0,
+   "„Die Eier werden verrührt.“ Der Handelnde ist unwichtig, im Mittelpunkt steht der Vorgang.")
+mc("Was ist der Unterschied zwischen „Die Tür wird geöffnet.“ und „Die Tür ist geöffnet.“?",
+   ["Das erste beschreibt einen Vorgang, das zweite einen Zustand.", "Es gibt keinen Unterschied.",
+    "Das erste steht im Aktiv.", "Das zweite steht in der Zukunft."], 0,
+   "werden + Partizip II = Vorgangspassiv (es passiert gerade). sein + Partizip II = Zustandspassiv (Ergebnis).")
+short("Setze ins Passiv Präteritum: „Der Wind riss das Zelt um.“ → Das Zelt … vom Wind umgerissen.",
+      ["wurde"], "Passiv Präteritum: wurde + Partizip II. Das Zelt wurde vom Wind umgerissen.")
+match("Ordne jedem Passivsatz seine Zeitform zu.",
+      [["Das Auto wird repariert.", "Präsens"], ["Das Auto wurde repariert.", "Präteritum"],
+       ["Das Auto ist repariert worden.", "Perfekt"], ["Das Auto wird repariert werden.", "Futur I"]],
+      "Die Zeitform erkennt man an der Form von „werden“: wird, wurde, ist … worden, wird … werden.")
+mc("Welcher Satz kann nicht ins Passiv gesetzt werden?", ["Ich bekomme einen Brief.", "Ich schreibe einen Brief.",
+   "Ich lese einen Brief.", "Ich öffne einen Brief."], 0,
+   "„bekommen“ bildet kein Passiv, auch wenn ein Akkusativobjekt dabei ist. Die anderen Sätze gehen: Der Brief wird geschrieben, gelesen, geöffnet.")
+tf("Im Passivsatz kann man den Handelnden mit „von“ oder „durch“ nennen.", True,
+   "Richtig: Das Bild wurde von Mia gemalt. Die Stadt wurde durch ein Erdbeben zerstört.")
+mc("Welcher Satz ist ein unpersönliches Passiv ohne Subjekt?", ["Hier wird nicht geraucht.", "Das Fenster wird geputzt.",
+   "Die Kinder werden abgeholt.", "Der Kuchen wurde gegessen."], 0,
+   "„Hier wird nicht geraucht.“ hat kein Subjekt. So etwas geht auch bei Verben ohne Akkusativobjekt.")
+
+# ------------------------------------------------------------------ Konjunktiv (+13)
+more("konjunktiv")
+short("Bilde den Konjunktiv I von „haben“ in der 3. Person Singular: Sie sagt, sie … keine Zeit.", ["habe"],
+      "Konjunktiv I: sie habe. In der indirekten Rede zeigt er, dass man wiedergibt, was jemand gesagt hat.")
+short("Bilde den Konjunktiv II von „sein“: Wenn ich doch reich …!", ["wäre"],
+      "sein – war – wäre. Den Konjunktiv II bildet man oft aus dem Präteritum mit Umlaut.")
+short("Bilde den Konjunktiv II von „haben“: Ich … gern einen Hund.", ["hätte"], "haben – hatte – hätte.")
+mc("Wie lautet die indirekte Rede? Tim sagt: „Ich komme morgen.“", ["Tim sagt, er komme morgen.", "Tim sagt, ich komme morgen.",
+   "Tim sagt, er kommt gestern.", "Tim sagt, er käme gestern."], 0,
+   "In der indirekten Rede ändert sich das Pronomen (ich → er), das Verb steht im Konjunktiv I (komme).")
+mc("Wie lautet die indirekte Rede? Die Kinder sagen: „Wir haben Hunger.“", ["Die Kinder sagen, sie hätten Hunger.",
+   "Die Kinder sagen, sie haben Hunger.", "Die Kinder sagen, wir hätten Hunger.", "Die Kinder sagen, sie habe Hunger."], 0,
+   "Konjunktiv I „sie haben“ sieht aus wie der Indikativ. Dann nimmt man den Konjunktiv II: sie hätten.")
+mc("Wie gibst du einen Befehl in indirekter Rede wieder? Mama sagt: „Räum dein Zimmer auf!“",
+   ["Mama sagt, ich solle mein Zimmer aufräumen.", "Mama sagt, räum dein Zimmer auf.",
+    "Mama sagt, ich räume mein Zimmer auf.", "Mama sagt, ich hätte mein Zimmer aufgeräumt."], 0,
+   "Aufforderungen gibt man in der indirekten Rede mit „sollen“ (oder „mögen“) im Konjunktiv wieder.")
+tf("Zeitungen nutzen den Konjunktiv I, um zu zeigen, dass sie eine Aussage nur wiedergeben.", True,
+   "Richtig. „Der Minister sagte, die Lage sei ernst.“ So bleibt klar, wer etwas behauptet.")
+mc("Welcher Satz ist ein irrealer Bedingungssatz?", ["Wenn ich Zeit hätte, käme ich mit.", "Wenn ich Zeit habe, komme ich mit.",
+   "Weil ich Zeit habe, komme ich mit.", "Ich habe Zeit und komme mit."], 0,
+   "Der Konjunktiv II in beiden Teilen zeigt: Die Bedingung ist nicht erfüllt, ich habe keine Zeit.")
+mc("Welche Form ist Konjunktiv II von „gehen“?", ["ginge", "gehe", "ging", "gegangen"], 0,
+   "gehen – ging – ginge. Heute sagt man oft „würde gehen“.")
+mc("Wie lautet die indirekte Rede in der Vergangenheit? Lisa sagt: „Ich war krank.“", ["Lisa sagt, sie sei krank gewesen.",
+   "Lisa sagt, sie war krank.", "Lisa sagt, sie wäre krank.", "Lisa sagt, sie sei krank."], 0,
+   "Vergangenes gibt man im Konjunktiv I mit „sei“ oder „habe“ + Partizip II wieder: sie sei krank gewesen.")
+match("Ordne jeden Satz der Funktion des Konjunktivs zu.",
+      [["Er sagt, er sei krank.", "indirekte Rede"], ["Hätte ich nur besser aufgepasst!", "unerfüllbarer Wunsch"],
+       ["Könnten Sie mir bitte helfen?", "höfliche Bitte"]],
+      "Konjunktiv I dient vor allem der indirekten Rede. Konjunktiv II drückt Wünsche, Unwirkliches und Höflichkeit aus.")
+short("Bilde den Konjunktiv I von „können“ in der 3. Person Singular: Er sagt, er … nicht kommen.", ["könne"],
+      "können – er könne (Konjunktiv I). Im Indikativ heißt es „er kann“.")
+mc("Welches Wort wird in der indirekten Frage ohne Fragewort verwendet? Sie fragt: „Hast du Zeit?“",
+   ["ob", "dass", "weil", "wenn"], 0,
+   "Ja/Nein-Fragen werden mit „ob“ eingeleitet: Sie fragt, ob ich Zeit habe.")
+
+# ------------------------------------------------------------------ Pronomen (+14)
+more("pronomen")
+mc("Welches Pronomen ist ein Possessivpronomen?", ["unser", "uns", "wir", "sich"], 0,
+   "Possessivpronomen zeigen ein Besitzverhältnis: mein, dein, sein, ihr, unser, euer.")
+mc("Welches Pronomen ist ein Relativpronomen? „Der Junge, dem ich geholfen habe, bedankte sich.“", ["dem", "ich", "sich", "der"], 0,
+   "„dem“ leitet den Relativsatz ein und bezieht sich auf „der Junge“. „der“ am Satzanfang ist hier ein Artikel.")
+cloze("Ergänze das Relativpronomen: Das ist die Frau, ___ ich geholfen habe. Das ist der Mann, ___ Auto kaputt ist.",
+      [["der"], ["dessen"]],
+      "„helfen“ verlangt den Dativ: der Frau → „der“. Besitz zeigt der Genitiv: dessen Auto.", exact=True)
+mc("Welcher Satz enthält ein Interrogativpronomen?", ["Wem gehört die Jacke?", "Die Jacke gehört mir.", "Das ist meine Jacke.",
+   "Jemand hat seine Jacke vergessen."], 0,
+   "Interrogativpronomen sind Fragewörter, die für ein Nomen stehen: wer, wem, wen, was, welcher.")
+multi("Welche Wörter sind Indefinitpronomen?", ["jemand", "niemand", "etwas", "dieser", "mein"], [0, 1, 2],
+      "Indefinitpronomen stehen für etwas Unbestimmtes: jemand, niemand, etwas, nichts, man, alle. „dieser“ ist demonstrativ, „mein“ possessiv.")
+mc("Welche Art Pronomen ist „euch“ in „Ich sehe euch.“?", ["Personalpronomen", "Possessivpronomen", "Reflexivpronomen", "Relativpronomen"], 0,
+   "„euch“ ist das Personalpronomen „ihr“ im Akkusativ.")
+tf("„sich“ ist ein Reflexivpronomen.", True,
+   "Richtig. Reflexivpronomen beziehen sich auf das Subjekt zurück: Er freut sich.")
+cloze("Ergänze das Possessivpronomen: Wir besuchen ___ Großeltern. Habt ihr ___ Hausaufgaben gemacht?",
+      [["unsere"], ["eure"]],
+      "„wir“ → unser (Mehrzahl: unsere Großeltern). „ihr“ → euer (Mehrzahl: eure Hausaufgaben, ohne e in der Mitte).", exact=True)
+mc("Welches Wort ist kein Pronomen?", ["schnell", "welcher", "jeder", "ihr"], 0,
+   "„schnell“ ist ein Adjektiv. „welcher“, „jeder“ und „ihr“ sind Pronomen.")
+mc("Wofür verwendet man Pronomen in Texten besonders?", ["um Wiederholungen von Nomen zu vermeiden", "um Sätze länger zu machen",
+   "nur in Gedichten", "um Verben zu ersetzen"], 0,
+   "Pronomen stehen für Nomen. So musst du nicht ständig „Lisa“ schreiben, sondern kannst „sie“ sagen.")
+mc("Welches Relativpronomen passt? „Die Kinder, ___ Ball über den Zaun flog, klingelten beim Nachbarn.“",
+   ["deren", "die", "denen", "dessen"], 0,
+   "Besitz im Plural: deren. Die Kinder, deren Ball über den Zaun flog.")
+match("Ordne jedes Pronomen seiner Art zu.",
+      [["wir", "Personalpronomen"], ["euer", "Possessivpronomen"], ["jener", "Demonstrativpronomen"], ["wer", "Interrogativpronomen"]],
+      "Personal-, Possessiv-, Demonstrativ- und Interrogativpronomen haben verschiedene Aufgaben.")
+mc("Worauf bezieht sich „ihn“? „Tom hat einen neuen Rucksack. Er trägt ihn jeden Tag.“", ["auf den Rucksack", "auf Tom",
+   "auf den Tag", "auf niemanden"], 0,
+   "Tom (er) trägt etwas: den Rucksack (ihn). Pronomen musst du beim Lesen richtig zuordnen.")
+tf("„man“ ist ein Indefinitpronomen.", True, "Richtig. „man“ steht für eine unbestimmte Person: Man sagt, es wird regnen.")
+
+# ------------------------------------------------------------------ Satzglieder (+12)
+more("satzglieder")
+mc("Was ist das Subjekt in „Den Kuchen hat meine Oma gebacken.“?", ["meine Oma", "den Kuchen", "hat gebacken", "gebacken"], 0,
+   "Frage: Wer hat den Kuchen gebacken? Meine Oma. Das Subjekt steht im Nominativ, nicht unbedingt am Anfang.")
+mc("Welches Satzglied ist „im Garten“ in „Wir spielen im Garten.“?", ["adverbiale Bestimmung des Ortes", "Akkusativobjekt",
+   "Subjekt", "Prädikat"], 0, "Frage: Wo spielen wir? Im Garten. Das ist eine Ortsangabe.")
+mc("Welches Satzglied ist „seit drei Jahren“ in „Sie spielt seit drei Jahren Geige.“?", ["adverbiale Bestimmung der Zeit",
+   "adverbiale Bestimmung des Ortes", "Dativobjekt", "Subjekt"], 0, "Frage: Seit wann? Das ist eine Zeitangabe.")
+mc("Welches Satzglied ist „sehr vorsichtig“ in „Er fuhr sehr vorsichtig.“?", ["adverbiale Bestimmung der Art und Weise",
+   "adverbiale Bestimmung des Grundes", "Akkusativobjekt", "Prädikat"], 0, "Frage: Wie fuhr er? Das ist die Art und Weise.")
+mc("Welches Satzglied ist „auf den Bus“ in „Wir warten auf den Bus.“?", ["Präpositionalobjekt", "adverbiale Bestimmung des Ortes",
+   "Akkusativobjekt", "Subjekt"], 0,
+   "„warten auf“ gehört fest zusammen. Frage: Worauf warten wir? Das ist ein Präpositionalobjekt.")
+multi("Welche Satzglieder hat „Lea schenkt ihrer Freundin ein Buch.“?", ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt",
+      "Genitivobjekt"], [0, 1, 2, 3],
+      "Lea (Subjekt) schenkt (Prädikat) ihrer Freundin (Dativobjekt, wem?) ein Buch (Akkusativobjekt, was?).")
+mc("Wie viele Satzglieder hat „Morgen fahren wir mit dem Zug nach Erfurt.“?", ["5", "4", "6", "7"], 0,
+   "Morgen | fahren | wir | mit dem Zug | nach Erfurt. Die Umstellprobe zeigt: fünf Satzglieder.")
+tf("Ein Prädikat kann aus mehreren Teilen bestehen, zum Beispiel „hat … gelesen“.", True,
+   "Richtig. Bei zusammengesetzten Zeiten und trennbaren Verben ist das Prädikat zweiteilig: Sie hat das Buch gelesen.")
+match("Ordne jeder Frage das Satzglied zu.", [["Wer oder was?", "Subjekt"], ["Wem?", "Dativobjekt"], ["Wen oder was?", "Akkusativobjekt"],
+      ["Warum?", "adverbiale Bestimmung des Grundes"]],
+      "Mit Fragen bestimmst du Satzglieder. Das Prädikat findest du mit „Was tut …?“.")
+mc("Was ist das Prädikat in „Der Zug fährt pünktlich ab.“?", ["fährt … ab", "der Zug", "pünktlich", "fährt"], 0,
+   "„abfahren“ ist ein trennbares Verb. Beide Teile gehören zum Prädikat: fährt … ab.")
+mc("Mit welcher Probe prüfst du, ob ein Satzglied weggelassen werden kann?", ["Weglassprobe", "Umstellprobe", "Ersatzprobe", "Artikelprobe"], 0,
+   "Mit der Weglassprobe findest du heraus, was für den Satz notwendig ist und was nur eine Zusatzinformation ist.")
+mc("Welches Satzglied ist „des Diebstahls“ in „Man beschuldigte ihn des Diebstahls.“?", ["Genitivobjekt", "Dativobjekt",
+   "Attribut", "adverbiale Bestimmung"], 0,
+   "„beschuldigen“ verlangt ein Genitivobjekt: Wessen beschuldigte man ihn? Des Diebstahls. Genitivobjekte sind selten.")
+
+# ------------------------------------------------------------------ Attribute (+12)
+more("attribute")
+mc("Welche Art Attribut ist „rote“ in „die rote Jacke“?", ["Adjektivattribut", "Genitivattribut", "Präpositionalattribut", "Apposition"], 0,
+   "Ein Adjektiv vor dem Nomen ist ein Adjektivattribut. Es wird mit dem Nomen gebeugt: die rote Jacke, der roten Jacke.")
+mc("Welche Art Attribut ist „auf dem Tisch“ in „Das Buch auf dem Tisch gehört mir.“?", ["Präpositionalattribut", "Adjektivattribut",
+   "adverbiale Bestimmung", "Genitivattribut"], 0,
+   "„auf dem Tisch“ beschreibt, welches Buch gemeint ist. Es gehört zum Nomen, deshalb ist es ein Attribut und kein eigenes Satzglied.")
+mc("Welcher Satz enthält ein Genitivattribut?", ["Das Fahrrad meines Bruders ist rot.", "Mein Bruder fährt Fahrrad.",
+   "Das rote Fahrrad steht dort.", "Das Fahrrad im Keller ist alt."], 0,
+   "„meines Bruders“: Wessen Fahrrad? Ein Genitivattribut steht meist hinter dem Nomen.")
+tf("Eine Apposition steht im selben Fall wie das Nomen, auf das sie sich bezieht.", True,
+   "Richtig: Ich treffe Herrn Meier, unseren Nachbarn (beides Akkusativ).")
+mc("Welcher Satz ist richtig?", ["Wir besuchten Erfurt, die Hauptstadt Thüringens.", "Wir besuchten Erfurt die Hauptstadt Thüringens.",
+   "Wir besuchten, Erfurt die Hauptstadt Thüringens.", "Wir besuchten Erfurt die, Hauptstadt Thüringens."], 0,
+   "Die Apposition „die Hauptstadt Thüringens“ wird durch Komma abgetrennt.")
+multi("Welche Attribute bestimmen „Hund“ näher? „Der große braune Hund mit dem roten Halsband schläft.“",
+      ["große", "braune", "mit dem roten Halsband", "schläft"], [0, 1, 2],
+      "Zwei Adjektivattribute und ein Präpositionalattribut. „schläft“ ist das Prädikat.")
+mc("Welcher Satz enthält einen Relativsatz als Attribut?", ["Die Katze, die auf der Mauer sitzt, gehört Lea.",
+   "Die Katze sitzt auf der Mauer.", "Weil die Katze müde war, schlief sie.", "Die Katze schläft, und der Hund bellt."], 0,
+   "Der Relativsatz beschreibt näher, welche Katze gemeint ist. Er ist ein Attributsatz.")
+mc("Welches Attribut ist in „das Haus dort“ enthalten?", ["ein Adverb als Attribut", "ein Genitivattribut", "eine Apposition",
+   "ein Adjektivattribut"], 0,
+   "Auch Adverbien können ein Nomen näher bestimmen: das Haus dort, der Tag gestern.")
+tf("Attribute kann man allein an eine andere Stelle im Satz verschieben.", False,
+   "Falsch. Attribute bleiben bei ihrem Nomen. Bei der Umstellprobe wandern sie mit dem Nomen.")
+mc("Welcher Satz macht mit Attributen am deutlichsten, welches Kind gemeint ist?",
+   ["Das kleine Mädchen mit der gelben Mütze weint.", "Das Mädchen weint.", "Ein Kind weint.", "Jemand weint."], 0,
+   "Attribute machen Beschreibungen genauer. Das hilft zum Beispiel bei einer Personenbeschreibung.")
+cloze("Setze das Genitivattribut ein: die Farbe ___ (das Auto), der Name ___ (die Lehrerin)",
+      [["des Autos"], ["der Lehrerin"]],
+      "Genitiv: das Auto → des Autos, die Lehrerin → der Lehrerin.", exact=True)
+match("Ordne jedem Ausdruck seine Attributart zu.",
+      [["der Hut des Zauberers", "Genitivattribut"], ["der spitze Hut", "Adjektivattribut"],
+       ["der Hut mit den Sternen", "Präpositionalattribut"], ["Merlin, der Zauberer", "Apposition"]],
+      "Genitiv, Adjektiv, Präposition und Apposition sind die wichtigsten Attributarten.")
+
+# ------------------------------------------------------------------ Sätze (+12)
+more("saetze")
+mc("Welcher Satz ist eine Satzreihe?", ["Es regnet, und wir bleiben drinnen.", "Weil es regnet, bleiben wir drinnen.",
+   "Wir bleiben drinnen, wenn es regnet.", "Es regnet, sodass wir drinnen bleiben."], 0,
+   "Eine Satzreihe besteht aus zwei Hauptsätzen. „und“ verbindet zwei Hauptsätze.")
+mc("Welche Art Nebensatz ist „…, weil er krank war“?", ["Kausalsatz (Grund)", "Temporalsatz (Zeit)", "Konditionalsatz (Bedingung)",
+   "Konzessivsatz (Einräumung)"], 0, "„weil“ und „da“ leiten Kausalsätze ein. Sie nennen einen Grund.")
+mc("Welche Art Nebensatz ist „Als ich nach Hause kam, …“?", ["Temporalsatz (Zeit)", "Kausalsatz (Grund)", "Finalsatz (Zweck)",
+   "Relativsatz"], 0, "„als“, „nachdem“, „während“, „bevor“ leiten Temporalsätze ein.")
+mc("Welche Art Nebensatz ist „…, sodass alle lachten“?", ["Konsekutivsatz (Folge)", "Finalsatz (Zweck)", "Kausalsatz (Grund)",
+   "Konditionalsatz (Bedingung)"], 0, "„sodass“ und „so …, dass“ leiten einen Folgesatz ein.")
+mc("Wo steht im Hauptsatz das gebeugte Verb?", ["an zweiter Stelle", "immer am Ende", "immer am Anfang", "an beliebiger Stelle"], 0,
+   "Im Aussagesatz steht das finite Verb an zweiter Satzgliedstelle. Im Nebensatz steht es meist am Ende.")
+tf("Ein Nebensatz kann allein stehen.", False,
+   "Falsch. Ein Nebensatz ist von einem Hauptsatz abhängig. „Weil ich müde bin.“ allein ist kein vollständiger Satz.")
+mc("Welcher Satz enthält einen Konzessivsatz?", ["Obwohl er müde war, lernte er weiter.", "Weil er müde war, ging er schlafen.",
+   "Wenn er müde ist, geht er schlafen.", "Er war müde, also ging er schlafen."], 0,
+   "„obwohl“ leitet einen Konzessivsatz ein: Etwas geschieht trotz eines Gegengrundes.")
+match("Ordne jeder Konjunktion die passende Nebensatzart zu.",
+      [["damit", "Finalsatz"], ["falls", "Konditionalsatz"], ["nachdem", "Temporalsatz"], ["da", "Kausalsatz"]],
+      "Die Konjunktion verrät, welche Beziehung der Nebensatz ausdrückt.")
+mc("Wie heißt der Satz „Ich weiß, dass du kommst.“, wenn man auf den Nebensatz schaut?", ["Objektsatz", "Subjektsatz", "Relativsatz",
+   "Temporalsatz"], 0,
+   "Der dass-Satz ersetzt ein Akkusativobjekt: Was weiß ich? Dass du kommst. Er ist ein Objektsatz.")
+mc("Wie kannst du „Ich war krank. Ich konnte nicht kommen.“ als Satzgefüge verbinden?",
+   ["Weil ich krank war, konnte ich nicht kommen.", "Ich war krank, ich konnte nicht kommen.",
+    "Ich war krank und konnte nicht kommen.", "Ich war krank. Deshalb konnte ich nicht kommen."], 0,
+   "Ein Satzgefüge braucht einen Nebensatz. „Weil ich krank war“ ist ein Nebensatz mit dem Verb am Ende.")
+tf("„denn“ leitet einen Nebensatz ein.", False,
+   "Falsch. Nach „denn“ steht ein Hauptsatz: Ich bleibe zu Hause, denn ich bin krank. Nach „weil“ folgt ein Nebensatz.")
+order("Bringe die Wörter in die Reihenfolge eines Nebensatzes: (dass) (er) (morgen) (kommt)",
+      ["dass", "er", "morgen", "kommt"], "Im Nebensatz steht das gebeugte Verb am Ende: …, dass er morgen kommt.")
+
+# ------------------------------------------------------------------ Zeichensetzung (+11)
+more("komma")
+mc("Welcher Satz ist richtig?", ["Ich gehe ins Bett, weil ich müde bin.", "Ich gehe ins Bett weil, ich müde bin.",
+   "Ich gehe, ins Bett weil ich müde bin.", "Ich gehe ins Bett weil ich müde bin."], 0,
+   "Vor der Konjunktion „weil“ beginnt ein Nebensatz, deshalb steht davor ein Komma.")
+mc("Welcher Satz ist richtig?", ["Das Wetter war schlecht, trotzdem gingen wir los.", "Das Wetter war schlecht trotzdem, gingen wir los.",
+   "Das Wetter, war schlecht trotzdem gingen wir los.", "Das Wetter war schlecht trotzdem gingen wir los."], 0,
+   "Zwei Hauptsätze ohne „und“ oder „oder“ werden durch Komma getrennt.")
+mc("Welcher Satz ist richtig?", ["Er kam nach Hause, setzte sich und schlief ein.", "Er kam, nach Hause setzte sich und schlief ein.",
+   "Er kam nach Hause setzte sich, und schlief ein.", "Er kam nach Hause, setzte sich, und schlief ein."], 0,
+   "Aufgezählte Satzteile werden durch Komma getrennt, vor „und“ steht kein Komma.")
+mc("Welcher Satz ist richtig?", ["Statt zu lernen, spielte er.", "Statt, zu lernen spielte er.", "Statt zu lernen spielte, er.",
+   "Statt zu, lernen spielte er."], 0, "Infinitivgruppen mit „statt … zu“ werden immer durch Komma abgetrennt.")
+mc("Welche Zeichensetzung ist richtig?", ["„Hast du Hunger?“, fragte Mama.", "„Hast du Hunger“, fragte Mama.",
+   "„Hast du Hunger?“ fragte Mama.", "„Hast du Hunger?,“ fragte Mama."], 0,
+   "Frage- und Ausrufezeichen der wörtlichen Rede bleiben stehen. Nach dem schließenden Anführungszeichen kommt das Komma.")
+mc("Welche Zeichensetzung ist richtig?", ["„Morgen“, sagte Ben, „gehen wir schwimmen.“", "„Morgen, sagte Ben, gehen wir schwimmen.“",
+   "„Morgen“ sagte Ben „gehen wir schwimmen.“", "„Morgen“, sagte Ben „gehen wir schwimmen“."], 0,
+   "Ist der Begleitsatz eingeschoben, steht vor und nach ihm ein Komma. Die wörtliche Rede wird zweimal unterbrochen.")
+tf("Vor „und“ steht bei einer einfachen Aufzählung ein Komma.", False,
+   "Falsch. In der Aufzählung ersetzt „und“ das Komma: Äpfel, Birnen und Kirschen.")
+mc("Welcher Satz ist richtig?", ["Nein, das stimmt nicht.", "Nein das, stimmt nicht.", "Nein das stimmt, nicht.", "Nein das stimmt nicht,."], 0,
+   "„Nein“ als Antwort wird durch ein Komma abgetrennt.")
+mc("Welcher Satz ist richtig?", ["Am Montag, dem 3. März, beginnt der Kurs.", "Am Montag dem 3. März beginnt, der Kurs.",
+   "Am Montag dem 3. März, beginnt der Kurs.", "Am, Montag dem 3. März beginnt der Kurs."], 0,
+   "Eine nachgestellte Datumsangabe wird wie eine Apposition durch Komma abgetrennt. Das zweite Komma darf man auch weglassen, das erste nicht.")
+mc("Welcher Satz ist richtig?", ["Ohne sich zu verabschieden, ging er.", "Ohne sich, zu verabschieden ging er.",
+   "Ohne, sich zu verabschieden ging er.", "Ohne sich zu verabschieden ging, er."], 0,
+   "Infinitivgruppen mit „ohne … zu“ werden immer durch Komma abgetrennt.")
+mc("Welcher Satz ist richtig?", ["Der Film, den wir gestern sahen, war lustig.", "Der Film den wir gestern sahen, war lustig.",
+   "Der Film, den wir gestern sahen war lustig.", "Der Film den wir, gestern sahen war lustig."], 0,
+   "Der eingeschobene Relativsatz wird vorn und hinten durch Komma abgetrennt.")
+
+# ------------------------------------------------------------------ Rechtschreibung (+10)
+more("rechtschreibung")
+cloze("Setze „das“ oder „dass“ ein: Weißt du, ___ ich ___ Buch schon gelesen habe?", [["dass"], ["das"]],
+      "Konjunktion „dass“ leitet den Nebensatz ein. „das Buch“: Artikel.", "Lässt sich „dieses“ oder „welches“ einsetzen?", exact=True)
+cloze("Ergänze s, ss oder ß: der Fu___, der Flu___, das Glä___chen", [["ß"], ["ss"], ["s"]],
+      "Fuß: langes u → ß. Fluss: kurzes u → ss. Gläschen kommt von Glas, das schreibt man mit s.", exact=True)
+cloze("Ergänze s, ss oder ß: drau___en, die Ta___e, der Prei___", [["ß"], ["ss"], ["s"]],
+      "draußen: Doppellaut au → ß. Tasse: kurzes a → ss. Preis: in „die Preise“ hört man ein weiches s.", exact=True)
+cloze("Schreibe richtig groß oder klein: Das ___ (SCHWIMMEN) macht Spaß. Wir wollen ___ (SCHWIMMEN).",
+      [["Schwimmen"], ["schwimmen"]],
+      "Mit Artikel ist das Verb nominalisiert und wird großgeschrieben. Ohne Begleiter bleibt es ein Verb.", exact=True)
+cloze("Schreibe richtig groß oder klein: Ich habe etwas ___ (SCHÖNES) gesehen. Das Bild ist ___ (SCHÖN).",
+      [["Schönes"], ["schön"]],
+      "Nach „etwas“, „nichts“, „viel“, „alles“ wird das Adjektiv zum Nomen und großgeschrieben.", exact=True)
+spell("Schreibe richtig: Wir haben das Spiel [GEWONEN/GEWONNEN].", ["gewonnen"],
+      "gewinnen – gewann – gewonnen. Nach kurzem o steht ein doppeltes n.")
+spell("Schreibe richtig: die [MASCHIENE/MASCHINE]", ["Maschine"],
+      "Maschine schreibt man mit einfachem i, obwohl es lang gesprochen wird. Es ist ein Fremdwort aus dem Französischen.")
+mc("Welches Wort ist richtig geschrieben?", ["vielleicht", "vieleicht", "fielleicht", "vielleich"], 0,
+   "„vielleicht“ mit zwei l: viel + leicht.")
+mc("Welcher Satz ist richtig geschrieben?", ["Sie hat recht.", "Sie hat Recht und recht.", "Sie hat rächt.", "Sie hatt recht."], 0,
+   "„recht haben“ darf man klein- oder großschreiben, beides ist erlaubt. Falsch sind „rächt“ und „hatt“.")
+cloze("Schreibe richtig: Ich komme ___ (HEUTE ABEND). Wir treffen uns am ___ (ABEND).", [["heute Abend"], ["Abend"]],
+      "Nach „heute“, „morgen“, „gestern“ schreibt man die Tageszeit groß: heute Abend. Mit Artikel ist „Abend“ ein Nomen.", exact=True)
+
+# ------------------------------------------------------------------ Wortbedeutung (+12)
+more("wortbedeutung")
+mc("Was ist ein Synonym für „schnell“?", ["rasch", "langsam", "laut", "schwer"], 0,
+   "Synonyme haben (fast) dieselbe Bedeutung: schnell, rasch, flink, zügig.")
+mc("Was ist ein Antonym zu „hell“?", ["dunkel", "leuchtend", "klar", "sonnig"], 0, "Antonyme sind Gegenwörter: hell – dunkel.")
+mc("Welches Wort ist ein Homonym (gleich geschrieben, verschiedene Bedeutungen)?", ["Bank", "Tisch", "Sonne", "Regen"], 0,
+   "Bank kann eine Sitzbank oder ein Geldinstitut sein.")
+mc("Wie ist das Wort „unglücklich“ gebildet?", ["Präfix un- + Glück + Suffix -lich", "zwei Nomen zusammengesetzt",
+   "nur aus einem Verb", "aus zwei Adjektiven"], 0,
+   "Mit dem Präfix „un-“ und dem Suffix „-lich“ wird aus dem Nomen „Glück“ das Adjektiv „unglücklich“.")
+mc("Was ist das Bestimmungswort in „Fußball“?", ["Fuß", "Ball", "Fußball", "es gibt keins"], 0,
+   "Bei Zusammensetzungen steht das Bestimmungswort vorn. Es bestimmt das Grundwort „Ball“ näher. Das Grundwort bestimmt die Wortart und den Artikel.")
+mc("Welcher Artikel passt zu „Hausschuh“?", ["der", "das", "die", "den"], 0,
+   "Das Grundwort entscheidet: der Schuh → der Hausschuh, nicht das Haus.")
+match("Ordne jedes Suffix der Wortart zu, die es bildet.", [["-ung", "Nomen"], ["-lich", "Adjektiv"], ["-ieren", "Verb"]],
+      "Endungen verraten oft die Wortart: Zeitung, freundlich, telefonieren.")
+mc("Welche Wörter gehören zum Wortfeld „sprechen“?", ["flüstern, rufen, erzählen", "gehen, laufen, rennen",
+   "Sprache, Sprecher, Spruch", "lesen, schreiben, rechnen"], 0,
+   "Ein Wortfeld sind Wörter mit ähnlicher Bedeutung. „Sprache, Sprecher, Spruch“ ist eine Wortfamilie.")
+mc("Was bedeutet „etwas auf die lange Bank schieben“?", ["etwas aufschieben", "etwas reparieren", "sich ausruhen", "umziehen"], 0,
+   "Wer etwas auf die lange Bank schiebt, erledigt es nicht gleich, sondern später.")
+mc("Was bedeutet „ins Fettnäpfchen treten“?", ["etwas Unpassendes sagen oder tun", "kochen", "ausrutschen", "jemandem helfen"], 0,
+   "Man sagt oder tut etwas, das peinlich oder unangenehm für andere ist.")
+mc("Was bedeutet das Fremdwort „Information“?", ["Auskunft, Nachricht", "Wettbewerb", "Erfindung", "Gefühl"], 0,
+   "Eine Information ist eine Auskunft oder Nachricht über etwas.")
+tf("Wörter einer Wortfamilie haben denselben Wortstamm.", True, "Richtig: fahren, Fahrer, Fahrt, Gefährt, abfahren.")
+
+# ------------------------------------------------------------------ Sprachwandel (+12)
+more("sprachwandel")
+mc("Welcher Satz ist Standardsprache?", ["Ich habe heute keine Zeit.", "Hab heut kein Bock.", "Keine Zeit, digga.", "Ich hab heut nich."], 0,
+   "Die Standardsprache (Hochdeutsch) gilt überall und ist richtig für Schule, Briefe und Ämter.")
+mc("Was ist Jugendsprache?", ["besondere Wörter und Ausdrücke, die Jugendliche untereinander verwenden", "die Sprache in Schulbüchern",
+   "eine alte Form des Deutschen", "ein Dialekt aus Bayern"], 0,
+   "Jugendsprache zeigt Zugehörigkeit zu einer Gruppe und verändert sich schnell.")
+mc("Welches Wort ist ein Anglizismus?", ["Download", "Herunterladen", "Kühlschrank", "Fenster"], 0,
+   "„Download“ stammt aus dem Englischen. Das deutsche Wort dafür ist „Herunterladen“.")
+mc("Woher stammt das Wort „Fenster“ ursprünglich?", ["aus dem Lateinischen (fenestra)", "aus dem Englischen", "aus dem Japanischen",
+   "aus dem Französischen der Neuzeit"], 0,
+   "„Fenster“ ist ein Lehnwort aus dem Lateinischen. Man merkt es heute nicht mehr, so gut ist es angepasst.")
+tf("Ein Dialekt ist falsches Deutsch.", False,
+   "Falsch. Dialekte (Mundarten) sind regionale Sprachformen mit eigenen Regeln, zum Beispiel Thüringisch oder Sächsisch.")
+mc("Welche Sprachebene passt in einen Chat mit der besten Freundin?", ["Umgangssprache", "Amtssprache", "Fachsprache der Medizin",
+   "gehobene Sprache wie in einer Rede"], 0, "Unter Freunden ist Umgangssprache normal. Die Sprachebene richtet sich nach der Situation.")
+match("Ordne jedes Wort seiner Sprachebene zu.", [["Kopf", "Standardsprache"], ["Birne (für Kopf)", "Umgangssprache"],
+      ["Haupt", "gehobene Sprache"]],
+      "Dasselbe kann auf verschiedenen Sprachebenen ausgedrückt werden.")
+mc("Was ist ein Neologismus?", ["ein neu gebildetes Wort", "ein ausgestorbenes Wort", "ein Wort aus dem Dialekt", "ein Fachbegriff aus der Chemie"], 0,
+   "Neologismen sind neue Wörter wie „googeln“ oder „Selfie“.")
+mc("Was bedeutete „Hochzeit“ im Mittelalter?", ["ein hohes Fest allgemein", "nur die Ehe", "ein Berggipfel", "eine Mahlzeit"], 0,
+   "„hôchgezît“ war jedes hohe Fest. Heute bedeutet das Wort nur noch die Feier der Eheschließung (Bedeutungsverengung).")
+mc("Was ist Fachsprache?", ["Sprache mit Fachbegriffen eines bestimmten Gebiets", "Sprache nur für Erwachsene",
+   "eine besonders höfliche Sprache", "die Sprache in Märchen"], 0,
+   "Ärzte, Mechaniker oder Biologen nutzen Fachbegriffe wie „Diagnose“ oder „Mitochondrium“.")
+tf("Die deutsche Sprache hat viele Wörter aus anderen Sprachen übernommen.", True,
+   "Richtig, zum Beispiel aus dem Lateinischen (Schule), Französischen (Portemonnaie) und Englischen (Computer).")
+mc("Warum ändern sich Sprachen?", ["Weil es neue Dinge gibt und Menschen sich beeinflussen.", "Weil Wörterbücher es so wollen.",
+   "Weil Lehrer die Regeln jedes Jahr ändern.", "Sprachen ändern sich nie."], 0,
+   "Neue Erfindungen, Kontakt mit anderen Sprachen und neue Lebensweisen verändern den Wortschatz.")
+
+# ------------------------------------------------------------------ Stilmittel (+12)
+more("stilmittel")
+mc("Welches Stilmittel steht in „Der Wind flüstert in den Bäumen.“?", ["Personifikation", "Vergleich", "Alliteration", "Anapher"], 0,
+   "Der Wind kann eigentlich nicht flüstern. Wenn Dinge menschliche Eigenschaften bekommen, heißt das Personifikation.")
+mc("Welches Stilmittel steht in „stark wie ein Bär“?", ["Vergleich", "Metapher", "Ironie", "Hyperbel"], 0,
+   "Mit „wie“ wird verglichen. Ohne „wie“ wäre es eine Metapher: „Er ist ein Bär.“")
+mc("Welches Stilmittel steht in „Ich habe dir das schon tausendmal gesagt!“?", ["Hyperbel (Übertreibung)", "Euphemismus",
+   "Personifikation", "Alliteration"], 0, "„tausendmal“ ist eine Übertreibung, um Ärger auszudrücken.")
+mc("Welches Stilmittel steht in „Milch macht müde Männer munter“?", ["Alliteration", "Anapher", "Metapher", "Vergleich"], 0,
+   "Mehrere Wörter beginnen mit demselben Laut (m). Das ist eine Alliteration.")
+mc("Welches Stilmittel steht in „Ich will lachen. Ich will tanzen. Ich will leben.“?", ["Anapher", "Alliteration", "Ironie", "Personifikation"], 0,
+   "Mehrere Sätze beginnen mit denselben Wörtern. Das ist eine Anapher. Sie verstärkt die Aussage.")
+mc("Was ist eine Hyperbel?", ["eine starke Übertreibung", "eine Abschwächung", "ein Vergleich mit wie", "eine Frage ohne Antwort"], 0,
+   "Beispiele: „Ich sterbe vor Hunger.“ „Es dauert eine Ewigkeit.“")
+mc("Welches Stilmittel steht in „Er ist von uns gegangen“ statt „Er ist gestorben“?", ["Euphemismus", "Hyperbel", "Anapher", "Alliteration"], 0,
+   "Ein Euphemismus beschönigt etwas Unangenehmes.")
+match("Ordne jedem Beispiel sein Stilmittel zu.",
+      [["die Sonne lacht", "Personifikation"], ["schlau wie ein Fuchs", "Vergleich"], ["ein Herz aus Stein", "Metapher"],
+       ["Wind und Wetter", "Alliteration"]],
+      "Personifikation: Dinge handeln wie Menschen. Vergleich: mit wie. Metapher: bildlicher Ausdruck ohne wie.")
+tf("Eine Metapher ist ein Vergleich ohne „wie“.", True,
+   "Richtig. „Sie ist ein Sonnenschein“ ist eine Metapher. „Sie ist wie ein Sonnenschein“ ist ein Vergleich.")
+mc("Welche Wirkung hat eine Wiederholung am Versanfang (Anapher) meistens?", ["Sie betont und verstärkt die Aussage.",
+   "Sie macht den Text langweilig und sinnlos.", "Sie zeigt, dass der Autor sich vertippt hat.", "Sie verwirrt absichtlich."], 0,
+   "Durch die Wiederholung bleibt die Aussage im Gedächtnis und wirkt eindringlich.")
+mc("Welches Stilmittel steht in „Was soll ich nur tun?“, wenn der Sprecher keine Antwort erwartet, sondern verzweifelt ist?",
+   ["rhetorische Frage", "Anapher", "Hyperbel", "Personifikation"], 0,
+   "Eine rhetorische Frage erwartet keine Antwort. Sie drückt hier Ratlosigkeit aus.")
+mc("Welches Stilmittel ist „Löwenmut“?", ["Metapher", "Vergleich", "Ironie", "Anapher"], 0,
+   "„Löwenmut“ überträgt den Mut eines Löwen bildlich auf einen Menschen, ohne „wie“. Das ist eine Metapher.")
+
+# ------------------------------------------------------------------ Erzähltexte (+12), eigener Text
+SCHLUESSEL = ("Ich drehte den Schlüssel im Schloss, aber er bewegte sich nicht. Hinter mir rauschte der Regen. "
+              "Drinnen brannte kein Licht, Mama hatte Spätschicht. Ich versuchte es noch einmal, fester. Nichts. "
+              "Mein Handy zeigte drei Prozent. Ich tippte: „Schlüssel geht nicht.“ Dann wurde der Bildschirm schwarz.\n"
+              "Neben mir ging die Tür von Frau Kowalski auf. Ich kannte sie nur vom Grüßen. Sie roch nach Zwiebeln und trug "
+              "Hausschuhe mit Bommeln. „Komm erst mal rein“, sagte sie, „du tropfst ja den ganzen Flur voll.“\n"
+              "Ihre Küche war winzig. Auf dem Tisch stand ein Teller Suppe, als hätte sie auf mich gewartet. "
+              "Ich wollte nein sagen. Ich sagte danke.\n"
+              "Als Mama um neun klingelte, saß ich immer noch dort. Frau Kowalski hatte mir gezeigt, wie man Piroggen faltet. "
+              "„Morgen um vier?“, fragte sie an der Tür. Ich nickte, bevor ich wusste, warum.")
+more("epik")
+mc("Wer erzählt die Geschichte „Der Schlüssel“?", ["eine Ich-Erzählerin oder ein Ich-Erzähler", "Frau Kowalski",
+   "ein allwissender Er-Erzähler", "die Mutter"], 0,
+   "Die Geschichte steht in der Ich-Form: „Ich drehte den Schlüssel …“. Wir erleben alles aus der Sicht des Kindes.", text=SCHLUESSEL)
+mc("Welches Problem steht am Anfang?", ["Das Kind kommt nicht in die Wohnung.", "Das Kind hat Hunger.", "Frau Kowalski ist krank.",
+   "Die Mutter hat sich verlaufen."], 0,
+   "Der Schlüssel klemmt, niemand ist zu Hause und das Handy ist fast leer.", text=SCHLUESSEL)
+mc("Warum ist es wichtig, dass das Handy ausgeht?", ["Das Kind kann niemanden mehr erreichen und ist auf Hilfe angewiesen.",
+   "Damit es Strom spart.", "Weil die Mutter anruft.", "Es ist unwichtig."], 0,
+   "Der leere Akku verschärft die Lage. Jetzt braucht das Kind Hilfe vor Ort, und Frau Kowalski kommt ins Spiel.", text=SCHLUESSEL)
+mc("Was zeigt der Satz „Ich wollte nein sagen. Ich sagte danke.“?", ["Das Kind überwindet seine Scheu und nimmt die Hilfe an.",
+   "Das Kind ist unhöflich.", "Das Kind mag keine Suppe.", "Das Kind will nach Hause."], 0,
+   "Die zwei kurzen Sätze zeigen den Wechsel von Zurückhaltung zu Vertrauen.", text=SCHLUESSEL)
+mc("Wie verändert sich die Beziehung zwischen dem Kind und Frau Kowalski?", ["Aus fremden Nachbarn werden Bekannte, die sich wiedersehen wollen.",
+   "Sie streiten sich.", "Sie bleibt genauso fremd.", "Frau Kowalski zieht weg."], 0,
+   "Am Anfang kennt das Kind sie nur vom Grüßen, am Ende verabreden sie sich für morgen.", text=SCHLUESSEL)
+tf("Die Geschichte hat Merkmale einer Kurzgeschichte.", True,
+   "Richtig: unvermittelter Anfang, Alltagssituation, wenige Figuren, eine Wendung und ein offener Schluss.", text=SCHLUESSEL)
+mc("Was bedeutet der letzte Satz „Ich nickte, bevor ich wusste, warum.“?", ["Das Kind spürt, dass es gern wiederkommt, ohne es erklären zu können.",
+   "Das Kind ist müde.", "Das Kind versteht die Frage nicht.", "Das Kind will nicht wiederkommen."], 0,
+   "Das Gefühl ist schneller als das Nachdenken. Der Schluss bleibt offen und deutet eine neue Freundschaft an.", text=SCHLUESSEL)
+mc("Welche Aufgabe haben Details wie „Hausschuhe mit Bommeln“?", ["Sie machen die Figur anschaulich und sympathisch.",
+   "Sie sind überflüssig.", "Sie zeigen, dass es Winter ist.", "Sie verraten das Ende."], 0,
+   "Kleine Details lassen Figuren lebendig wirken. Frau Kowalski wirkt gemütlich und freundlich.", text=SCHLUESSEL)
+mc("Was ist ein Wendepunkt in einer Erzählung?", ["eine Stelle, an der sich die Handlung entscheidend ändert", "das letzte Wort",
+   "die Überschrift", "die Beschreibung des Ortes"], 0,
+   "In „Der Schlüssel“ ist der Wendepunkt, als Frau Kowalski die Tür öffnet.")
+match("Ordne jeder Erzählperspektive ihr Merkmal zu.",
+      [["Ich-Erzähler", "erzählt aus eigener Sicht"], ["personaler Erzähler", "erzählt in der Er-Form nah bei einer Figur"],
+       ["auktorialer Erzähler", "weiß alles und kommentiert"]],
+      "Die Erzählperspektive bestimmt, was der Leser erfährt.")
+tf("In einer Anekdote wird eine kurze, oft witzige Begebenheit aus dem Leben einer bekannten Person erzählt.", True,
+   "Richtig. Anekdoten enden meist mit einer Pointe und zeigen eine typische Eigenschaft der Person.")
+mc("Was ist ein innerer Monolog?", ["die Gedanken einer Figur in der Ich-Form und im Präsens, ohne Anführungszeichen",
+   "ein Gespräch zwischen zwei Figuren", "die Beschreibung der Landschaft", "eine Zusammenfassung am Ende"], 0,
+   "Beim inneren Monolog hört der Leser die Gedanken direkt: Warum geht der Schlüssel nicht? Was mache ich jetzt?")
+
+# ------------------------------------------------------------------ Lyrik (+12), eigenes Gedicht
+WINTER = ("Der Schnee liegt still auf Dach und Feld,\n"
+          "die Straße schläft im Licht,\n"
+          "ein Rabe ruft in weiter Welt,\n"
+          "doch Antwort kommt ihm nicht.\n\n"
+          "Ich steh am Fenster, warm und satt,\n"
+          "und schau den Flocken zu,\n"
+          "als hätte sich die müde Stadt\n"
+          "gelegt zur Winterruh.")
+more("lyrik")
+mc("Welches Reimschema hat die erste Strophe?", ["Kreuzreim (abab)", "Paarreim (aabb)", "umarmender Reim (abba)", "kein Reim"], 0,
+   "Feld – Welt (a), Licht – nicht (b). Die Reime wechseln sich ab: abab.", text=WINTER)
+mc("Welches Stilmittel steht in „die Straße schläft im Licht“?", ["Personifikation", "Vergleich", "Alliteration", "Anapher"], 0,
+   "Eine Straße kann nicht schlafen. Sie bekommt eine menschliche Eigenschaft.", text=WINTER)
+mc("Welches Stilmittel leitet „als hätte“ in der zweiten Strophe ein?", ["einen Vergleich", "eine Anapher", "eine rhetorische Frage",
+   "eine Hyperbel"], 0, "„als hätte“ leitet wie „wie“ einen Vergleich ein: Die Stadt wirkt, als ruhe sie im Winterschlaf.", text=WINTER)
+mc("Welche Stimmung hat das Gedicht?", ["still, ruhig und geborgen", "laut und fröhlich", "wütend", "ängstlich und bedrohlich"], 0,
+   "Stille, Schnee, Wärme am Fenster: Das Gedicht wirkt ruhig. Der rufende Rabe bringt etwas Einsamkeit hinein.", text=WINTER)
+mc("Wie viele Verse hat jede Strophe?", ["4", "2", "6", "8"], 0, "Jede Strophe hat vier Verse (Zeilen).", text=WINTER)
+tf("Im Gedicht gibt es ein lyrisches Ich.", True,
+   "Richtig: „Ich steh am Fenster“. Das lyrische Ich ist die Stimme, die im Gedicht spricht.", text=WINTER)
+mc("Welcher Gegensatz prägt das Gedicht?", ["draußen kalt und einsam, drinnen warm und geborgen", "Tag und Nacht", "Stadt und Meer",
+   "Sommer und Winter"], 0,
+   "Draußen ruft der Rabe ohne Antwort, drinnen steht das lyrische Ich „warm und satt“.", text=WINTER)
+short("Welches Wort reimt sich in der zweiten Strophe auf „satt“?", ["Stadt"],
+      "satt – Stadt und zu – Winterruh: Auch die zweite Strophe hat einen Kreuzreim.", text=WINTER)
+match("Ordne die Fachbegriffe zu.", [["Vers", "eine Zeile im Gedicht"], ["Strophe", "ein Abschnitt aus mehreren Versen"],
+      ["Reim", "Gleichklang am Versende"], ["Metrum", "Versmaß aus betonten und unbetonten Silben"]],
+      "Diese Begriffe brauchst du für jede Gedichtanalyse.")
+mc("Welches Versmaß hat „der SCHNEE liegt STILL auf DACH und FELD“? (Großbuchstaben = betont)", ["Jambus (unbetont – betont)",
+   "Trochäus (betont – unbetont)", "Daktylus", "kein Versmaß"], 0,
+   "Auf eine unbetonte folgt eine betonte Silbe: Jambus.", text=WINTER)
+tf("Eine Ballade erzählt eine spannende Geschichte in Versen und enthält oft wörtliche Rede.", True,
+   "Richtig. Balladen verbinden Lyrik (Verse, Reime), Epik (Handlung) und Drama (Dialoge). Ein Beispiel ist „Der Erlkönig“ von Goethe.")
+mc("Wer schrieb die Ballade „Der Erlkönig“?", ["Johann Wolfgang von Goethe", "Friedrich Schiller", "Theodor Fontane", "die Brüder Grimm"], 0,
+   "Goethe schrieb den „Erlkönig“ 1782. Er lebte lange in Weimar.")
+
+# ------------------------------------------------------------------ Sachtexte (+12), eigener Text
+INSEKTEN = ("Neues Zuhause für Wildbienen\n\n"
+            "Lindenau. Die Klasse 7b des Lindenauer Gymnasiums hat am Freitag auf dem Schulhof ein zwei Meter hohes Insektenhotel "
+            "aufgestellt. Gebaut haben es die 26 Schülerinnen und Schüler im Biologieunterricht aus Holzresten, Bambusrohren "
+            "und Lehm. „Wildbienen finden in Städten kaum noch Nistplätze“, erklärt Biologielehrerin Sandra Wendt. "
+            "Rund die Hälfte der etwa 560 Wildbienenarten in Deutschland gilt als gefährdet.\n"
+            "Das Holz spendete eine Tischlerei aus dem Ort. Die Schüler wollen nun ein Jahr lang beobachten, welche Insekten "
+            "einziehen. Ihre Ergebnisse stellen sie im Sommer beim Schulfest vor. Hausmeister Jörg Brandt ist skeptisch: "
+            "„Hoffentlich kommen nicht nur Wespen.“ Die Klasse ist zuversichtlich.")
+more("sachtexte")
+mc("Um welche Textsorte handelt es sich?", ["Bericht (Zeitungsartikel)", "Kommentar", "Kurzgeschichte", "Gedicht"], 0,
+   "Der Text berichtet sachlich über ein Ereignis und beantwortet die W-Fragen.", text=INSEKTEN)
+multi("Welche W-Fragen beantwortet der erste Satz?", ["Wer?", "Was?", "Wann?", "Wo?", "Warum?"], [0, 1, 2, 3],
+      "Wer: die Klasse 7b. Was: ein Insektenhotel aufgestellt. Wann: am Freitag. Wo: auf dem Schulhof. Das Warum folgt später.",
+      text=INSEKTEN)
+mc("Warum hat die Klasse das Insektenhotel gebaut?", ["Wildbienen finden in Städten kaum Nistplätze.", "Der Hausmeister wollte es.",
+   "Für eine Wette.", "Um Wespen anzulocken."], 0,
+   "Die Biologielehrerin erklärt: Wildbienen fehlen Nistplätze, viele Arten sind gefährdet.", text=INSEKTEN)
+mc("Wozu dient das Zitat der Lehrerin im Text?", ["Es liefert eine fachkundige Begründung.", "Es soll lustig sein.",
+   "Es zeigt die Meinung des Journalisten.", "Es beschreibt das Wetter."], 0,
+   "Zitate von Fachleuten machen einen Bericht glaubwürdiger.", text=INSEKTEN)
+tf("Im Text steht, dass das Insektenhotel teuer war.", False,
+   "Falsch. Das Holz wurde gespendet. Über Kosten steht nichts im Text.", text=INSEKTEN)
+mc("Wie wird die Haltung des Hausmeisters beschrieben?", ["skeptisch", "begeistert", "wütend", "gleichgültig"], 0,
+   "„Hausmeister Jörg Brandt ist skeptisch“. Er befürchtet, dass Wespen einziehen.", text=INSEKTEN)
+mc("Was planen die Schüler als Nächstes?", ["ein Jahr lang beobachten, welche Insekten einziehen", "ein zweites Hotel bauen",
+   "Honig verkaufen", "den Hausmeister überzeugen, Bienen zu halten"], 0, "Sie beobachten ein Jahr und stellen die Ergebnisse beim Schulfest vor.",
+   text=INSEKTEN)
+mc("Welche Zahl nennt der Text für die Wildbienenarten in Deutschland?", ["etwa 560", "26", "etwa 56", "zwei"], 0,
+   "Im Text: etwa 560 Wildbienenarten, rund die Hälfte gefährdet.", text=INSEKTEN)
+mc("Was ist ein Kommentar in der Zeitung?", ["ein Text, in dem ein Journalist seine Meinung begründet", "eine neutrale Nachricht",
+   "eine Wettervorhersage", "eine Werbeanzeige"], 0, "Ein Kommentar ist meinungsbildend und namentlich gekennzeichnet.")
+mc("Was ist ein diskontinuierlicher Text?", ["ein Text mit Tabellen, Diagrammen oder Grafiken", "ein Text ohne Satzzeichen",
+   "ein Gedicht", "eine Erzählung mit vielen Absätzen"], 0,
+   "Diskontinuierliche Texte liest man nicht Zeile für Zeile, zum Beispiel Fahrpläne, Diagramme oder Karten.")
+tf("Ein Bericht soll sachlich sein und keine persönliche Meinung des Schreibers enthalten.", True,
+   "Richtig. Meinungen anderer dürfen als Zitat vorkommen, aber der Schreiber bleibt neutral.")
+mc("Welche Überschrift passt auch zum Text?", ["Schüler bauen Insektenhotel auf dem Schulhof", "Wespenplage in Lindenau",
+   "Tischlerei schließt", "Schulfest abgesagt"], 0,
+   "Eine gute Überschrift fasst das Wichtigste zusammen.", text=INSEKTEN)
+
+# ------------------------------------------------------------------ Schreiben (+12)
+more("schreiben")
+mc("Wie beginnt eine Inhaltsangabe?", ["mit einem Einleitungssatz: Titel, Autor, Textsorte, Thema", "mit der spannendsten Stelle",
+   "mit der eigenen Meinung", "mit wörtlicher Rede"], 0,
+   "Der Einleitungssatz informiert über Titel, Autor, Textsorte, Erscheinungsjahr (wenn bekannt) und das Thema.")
+tf("In einer Inhaltsangabe schreibt man spannend und mit vielen Adjektiven.", False,
+   "Falsch. Eine Inhaltsangabe ist sachlich und knapp. Spannung und Ausschmückungen gehören nicht hinein.")
+mc("Welcher Satz passt in eine Inhaltsangabe?", ["Das Kind bittet die Nachbarin um Hilfe, weil der Schlüssel klemmt.",
+   "Oh nein, der blöde Schlüssel klemmt schon wieder!", "„Komm rein“, sagte sie.", "Ich finde die Geschichte toll."], 0,
+   "Inhaltsangabe: Präsens, sachlich, ohne wörtliche Rede und ohne eigene Wertung im Hauptteil.")
+mc("Was gehört in den Schluss einer Erörterung?", ["eine abwägende eigene Meinung", "neue Argumente", "eine Inhaltsangabe", "ein Gedicht"], 0,
+   "Im Schluss fasst du zusammen, wägst ab und nimmst begründet Stellung.")
+mc("Was ist eine Behauptung (These) in einem Argument?", ["die Meinung, die man vertritt", "ein Beispiel aus dem Alltag",
+   "eine Begründung mit weil", "eine Frage an den Leser"], 0,
+   "Ein Argument besteht aus Behauptung, Begründung und Beispiel.")
+match("Ordne jedem Satz seine Funktion im Argument zu.",
+      [["Schuluniformen sind sinnvoll.", "Behauptung"], ["Denn sie verringern Neid auf teure Kleidung.", "Begründung"],
+       ["An unserer Partnerschule in England gibt es deshalb weniger Streit um Marken.", "Beispiel"]],
+      "Behauptung – Begründung – Beispiel: So wird ein Argument überzeugend.")
+mc("Welches Wort leitet ein Argument ein, das die Gegenseite stützt?", ["Allerdings", "Außerdem", "Zudem", "Ebenso"], 0,
+   "„Allerdings“, „jedoch“, „dagegen spricht“ leiten Gegenargumente ein. „Außerdem“ fügt ein weiteres Argument hinzu.")
+mc("In welcher Zeitform schreibt man einen Bericht über ein vergangenes Ereignis?", ["Präteritum", "Präsens", "Futur I", "Plusquamperfekt"], 0,
+   "Berichte über Vergangenes stehen im Präteritum.")
+multi("Was gehört in einen Unfallbericht?", ["Ort und Zeit", "beteiligte Personen", "Ablauf in richtiger Reihenfolge", "spannende Ausschmückungen"],
+      [0, 1, 2], "Ein Bericht ist sachlich, genau und in zeitlicher Reihenfolge. Ausschmückungen gehören in eine Erzählung.")
+mc("Wie schreibst du in einem sachlichen Brief die Anrede?", ["Sehr geehrte Frau Wendt,", "Hey Frau Wendt!", "Hallo Leute,", "Liebe Sandra"], 0,
+   "Im sachlichen Brief: „Sehr geehrte Frau …,“ oder „Sehr geehrter Herr …,“. Danach geht es klein weiter.")
+tf("Bei einer Personenbeschreibung beginnt man mit dem Gesamteindruck und geht dann ins Detail.", True,
+   "Richtig: zuerst Alter, Größe, Statur, dann von oben nach unten Gesicht, Haare, Kleidung und Besonderheiten.")
+free("Schreibe eine Einleitung für eine Inhaltsangabe der Geschichte „Der Schlüssel“.",
+     "In der Kurzgeschichte „Der Schlüssel“ geht es um ein Kind, das nicht in die Wohnung kommt und dabei die Nachbarin Frau Kowalski kennenlernt.",
+     ["nennt Titel und Textsorte", "nennt das Thema in einem Satz", "steht im Präsens", "keine Einzelheiten aus dem Hauptteil"],
+     text=SCHLUESSEL)
+
+# ------------------------------------------------------------------ Textverstehen (+12), eigener Text
+UMZUG = ("Als Lukas erfuhr, dass sie nach Gera ziehen würden, sagte er drei Tage lang kein Wort. Er packte seine Kisten "
+         "so langsam, dass Papa schließlich half. Im neuen Zimmer roch es nach frischer Farbe. Durch das Fenster sah Lukas "
+         "einen Basketballkorb im Hinterhof, an dem ein Mädchen allein Würfe übte. Sie traf fast nie.\n"
+         "Am zweiten Abend nahm er seinen Ball und ging hinunter. Er sagte nichts, stellte sich nur an die Linie und warf. "
+         "Der Ball fiel durch den Ring, ohne ihn zu berühren. Das Mädchen sah ihn an. „Zeigst du mir das?“, fragte sie. "
+         "Lukas zuckte mit den Schultern. Dann zeigte er es ihr.")
+more("textverstehen")
+mc("Wie reagiert Lukas zuerst auf den Umzug?", ["Er schweigt drei Tage lang.", "Er freut sich sehr.", "Er läuft weg.", "Er packt sofort alles."], 0,
+   "„sagte er drei Tage lang kein Wort“: Er ist enttäuscht und zieht sich zurück.", text=UMZUG)
+mc("Was zeigt, dass Lukas nicht umziehen will?", ["Er packt seine Kisten sehr langsam.", "Er streicht sein Zimmer.",
+   "Er spielt Basketball.", "Er fragt das Mädchen nach dem Weg."], 0,
+   "Das langsame Packen zeigt seinen Widerwillen, ohne dass es direkt gesagt wird.", text=UMZUG)
+mc("Was sieht Lukas aus dem Fenster?", ["ein Mädchen, das am Basketballkorb übt", "seinen alten Freund", "einen Umzugswagen", "einen Park"], 0,
+   "Im Hinterhof übt ein Mädchen allein Würfe.", text=UMZUG)
+tf("Das Mädchen trifft fast immer.", False, "Falsch. Im Text steht: „Sie traf fast nie.“", text=UMZUG)
+mc("Warum geht Lukas wohl am zweiten Abend hinunter?", ["Er möchte Kontakt aufnehmen, ohne viel sagen zu müssen.",
+   "Papa hat es ihm befohlen.", "Er will das Mädchen ärgern.", "Er sucht seinen Schlüssel."], 0,
+   "Der Text sagt es nicht direkt. Man kann zwischen den Zeilen lesen, dass er über den Sport Anschluss sucht.", text=UMZUG)
+mc("Was bedeutet „Lukas zuckte mit den Schultern. Dann zeigte er es ihr.“?", ["Er tut gleichgültig, hilft aber gern.",
+   "Er will nicht helfen.", "Er versteht die Frage nicht.", "Er ist verletzt."], 0,
+   "Das Schulterzucken wirkt lässig, die Handlung zeigt, dass er sich freut.", text=UMZUG)
+order("Bringe die Ereignisse in die richtige Reihenfolge.",
+      ["Lukas erfährt vom Umzug.", "Er packt langsam seine Kisten.", "Er sieht das Mädchen im Hinterhof.",
+       "Er wirft einen Korb.", "Das Mädchen bittet ihn um Hilfe."],
+      "So läuft die Handlung ab.", text=UMZUG)
+mc("Welche Überschrift passt am besten?", ["Der erste Wurf", "Der Umzugswagen", "Streit im Hinterhof", "Ein Tag in Erfurt"], 0,
+   "Der Wurf ist der Wendepunkt: Mit ihm beginnt die neue Bekanntschaft.", text=UMZUG)
+mc("In welche Stadt zieht die Familie?", ["Gera", "Erfurt", "Jena", "Weimar"], 0, "Im ersten Satz: „nach Gera“.", text=UMZUG)
+mc("Was ist das Thema des Textes?", ["Neuanfang und Freundschaft nach einem Umzug", "Basketballregeln", "Wohnungsrenovierung",
+   "Streit in der Familie"], 0,
+   "Der Text zeigt, wie Lukas nach dem ungewollten Umzug einen ersten Kontakt knüpft.", text=UMZUG)
+mc("Was machst du beim Lesen eines schwierigen Textes zuerst am besten?", ["den Text überfliegen und die Überschrift beachten",
+   "nur das letzte Wort lesen", "jeden Satz auswendig lernen", "sofort Fragen beantworten, ohne zu lesen"], 0,
+   "Überfliegen gibt einen ersten Überblick. Danach liest du genau und markierst Wichtiges.")
+tf("Unbekannte Wörter kann man oft aus dem Zusammenhang erschließen.", True,
+   "Richtig. Der Satz drumherum verrät oft die Bedeutung. Sonst hilft ein Wörterbuch.")
+
+
 def main(out):
     pack = {"subject": "deutsch", "version": 1, "title": "Deutsch Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Deutsch Gymnasium Thüringen, Erprobungsfassung 2026/27; Wiederholung aus Klasse 5/6",
