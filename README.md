@@ -138,6 +138,12 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 
 ## Themen
 
+Mathe erzeugt die Aufgaben jedes Mal neu, mit drei Schwierigkeitsstufen. Die anderen Fächer haben geprüfte
+Aufgabenpakete für Klasse 7/8 (Gymnasium Thüringen) mit ein paar Wiederholungsthemen aus Klasse 5/6. Dort sind alle
+Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Unterricht dran ist.
+
+### Mathematik (91 Aufgabentypen)
+
 | Klasse | Thema | Beispiele |
 |---|---|---|
 | 5–6 | Teilbarkeit | Teiler, ggT, kgV |
@@ -162,6 +168,107 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 | 11–12 | Vektoren | Verbindungsvektor, Länge, Skalarprodukt, Orthogonalität, Mittelpunkt |
 | 11–12 | Wahrscheinlichkeitsrechnung | Laplace, Baumdiagramm, Binomialkoeffizient, Binomialverteilung |
 | 12 | Integralrechnung | Stammfunktionen, bestimmte Integrale, Flächen |
+
+### Deutsch (432 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Wortarten (Wiederholung) | 24 |
+| 5–6 | Verben: Zeitformen und Leitformen (Wiederholung) | 24 |
+| 5–6 | Satzglieder (Wiederholung) | 24 |
+| 7–8 | Aktiv und Passiv | 24 |
+| 7–8 | Konjunktiv I und II | 24 |
+| 7–8 | Pronomen | 24 |
+| 7–8 | Attribute und Appositionen | 24 |
+| 7–8 | Satzreihe, Satzgefüge und Nebensätze | 24 |
+| 7–8 | Zeichensetzung | 24 |
+| 7–8 | Rechtschreibung | 24 |
+| 7–8 | Wortbedeutung und Wortbildung | 24 |
+| 7–8 | Sprachebenen und Sprachwandel | 24 |
+| 7–8 | Erzähltexte: Kurzgeschichte, Anekdote, Novelle | 24 |
+| 7–8 | Gedichte und Balladen | 24 |
+| 7–8 | Sprachliche Bilder und Stilmittel | 24 |
+| 7–8 | Sachtexte, Zeitung und Medien | 24 |
+| 7–8 | Schreiben: Inhaltsangabe, Bericht, Erörterung | 24 |
+| 7–8 | Texte lesen und verstehen | 24 |
+
+### Geografie (360 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Kontinente und Ozeane (Wiederholung) | 24 |
+| 5–6 | Staaten Europas (Wiederholung) | 24 |
+| 7–8 | Gradnetz der Erde und Lagebestimmung | 24 |
+| 7–8 | Schalenbau der Erde und Plattentektonik | 24 |
+| 7–8 | Vulkane, Erdbeben und Tsunamis | 24 |
+| 7–8 | Beleuchtungszonen und Klimafaktoren | 24 |
+| 7–8 | Klimadiagramme lesen | 24 |
+| 7–8 | Klima- und Vegetationszonen | 24 |
+| 7–8 | Tourismus und Freizeit | 24 |
+| 7–8 | Landwirtschaft und Ernährung | 24 |
+| 7–8 | Energierohstoffe | 24 |
+| 7–8 | Weltbevölkerung und Migration | 24 |
+| 7–8 | Gesteine, Gesteinskreislauf und Erdgeschichte | 24 |
+| 7–8 | Eis, Wasser und Wind formen die Erde | 24 |
+| 7–8 | Afrika, Lateinamerika und Asien auf der Karte | 24 |
+
+### Chemie (432 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Stoffe und ihre Eigenschaften (Wiederholung) | 24 |
+| 5–6 | Teilchenmodell und Aggregatzustände (Wiederholung) | 24 |
+| 5–6 | Stoffgemische trennen (Wiederholung) | 24 |
+| 7–8 | Laborgeräte, Brenner und Sicherheit | 24 |
+| 7–8 | Chemische Reaktion und Energie | 24 |
+| 7–8 | Atombau und Schalenmodell | 24 |
+| 7–8 | Periodensystem der Elemente | 24 |
+| 7–8 | Stoffmenge und molare Masse | 24 |
+| 7–8 | Luft, Sauerstoff und Verbrennung | 24 |
+| 7–8 | Wasserstoff | 24 |
+| 7–8 | Wasser und Stoffgemische | 24 |
+| 7–8 | Metalle, Metalloxide und Ionenbindung | 24 |
+| 7–8 | Redoxreaktion, Hochofen und Korrosion | 24 |
+| 7–8 | Säuren und saure Lösungen | 24 |
+| 7–8 | Basen und basische Lösungen | 24 |
+| 7–8 | Neutralisation | 24 |
+| 7–8 | Salze | 24 |
+| 7–8 | Teilchen, Bindungen und Stoffgruppen | 24 |
+
+### Physik und Astronomie (336 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 7–8 | Physik und Astronomie kennenlernen | 24 |
+| 7–8 | Masse, Volumen und Dichte | 24 |
+| 7–8 | Weg, Zeit und Geschwindigkeit | 24 |
+| 7–8 | Kraft, Gewichtskraft und Reibung | 24 |
+| 7–8 | Druck und Auftrieb | 24 |
+| 7–8 | Licht: Schatten, Reflexion und Brechung | 24 |
+| 7–8 | Linsen, Auge und Kamera | 24 |
+| 7–8 | Erde, Mond und Raumfahrt | 24 |
+| 7–8 | Energie, Arbeit und Wirkungsgrad | 24 |
+| 7–8 | Sonnensystem und Weltbilder | 24 |
+| 7–8 | Ladung und Stromkreis | 24 |
+| 7–8 | Stromstärke, Spannung und Widerstand | 24 |
+| 7–8 | Wärmelehre | 24 |
+| 7–8 | Magnetismus und Elektromotor | 24 |
+
+### Biologie (264 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 7–8 | Wirbellose Tiere im Überblick | 24 |
+| 7–8 | Weichtiere (Schnecken, Muscheln) | 24 |
+| 7–8 | Ringelwürmer (Regenwurm) | 24 |
+| 7–8 | Insekten | 24 |
+| 7–8 | Spinnentiere und Krebstiere | 24 |
+| 7–8 | Zellen: Pflanzen- und Tierzelle | 24 |
+| 7–8 | Mikroskopieren | 24 |
+| 7–8 | Bakterien und Viren | 24 |
+| 7–8 | Sinnesorgane und Nervensystem | 24 |
+| 7–8 | Ernährung und Verdauung | 24 |
+| 7–8 | Pubertät, Sexualität und Verhütung | 24 |
 
 ## Häufige Fragen
 
