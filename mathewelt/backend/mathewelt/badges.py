@@ -71,6 +71,28 @@ BADGES: dict[str, tuple[str, str, str, str]] = {
     "blitz_runden_25": ("Blitz-Meister", "25 Blitzrunden gespielt", "bolt", "gold"),
     "wochenziel_10": ("Zielprofi", "In 10 Wochen alle Wochenziele geschafft", "target", "violet"),
     "probe_3": ("Prüfungsprofi", "3 Probe-Klassenarbeiten geschrieben", "clock", "violet"),
+    # 0.1.15
+    "gesamt_500": ("Sternenkrone", "500 Sterne in allen Fächern zusammen", "crown", "gold"),
+    "serie_50": ("Unbesiegbar", "50 erfolgreiche Lerntage hintereinander", "flame", "red"),
+    "woche_voll_4": ("Vier volle Wochen", "In 4 Wochen (Mo–Fr) jeden Tag einen Stern", "calendar", "orange"),
+    "lerntage_200": ("Lern-Legende", "An 200 verschiedenen Tagen gelernt", "calendar", "teal"),
+    "ein_jahr": ("Ein Jahr dabei", "Vor über einem Jahr zum ersten Mal gelernt und noch immer dabei", "heart", "pink"),
+    "wochenende_5": ("Wochenend-Profi", "An 5 Wochenendtagen freiwillig geübt", "sun", "orange"),
+    "aufgaben_5000": ("Wissensgigant", "5000 Aufgaben in allen Fächern gelöst", "mountain", "blue"),
+    "katalog_1000": ("Lexikon", "1000 Aufgaben in den anderen Fächern (ohne Mathe) gelöst", "book", "teal"),
+    "fehlerheft_100": ("Fehler-Champion", "100 Aufgaben aus dem Fehlerheft ausgebügelt", "trophy", "green"),
+    "fehlerfrei_alle_25": ("Glasklar", "25 Serien in allen Fächern komplett beim ersten Versuch richtig", "check", "green"),
+    "kontrolle_sehr_gut_5": ("Kontroll-Profi", "5 Lernzielkontrollen mit „sehr gut“", "trophy", "gold"),
+    "blitz_runden_50": ("Blitz-Legende", "50 Blitzrunden gespielt", "bolt", "orange"),
+    "wochenziel_20": ("Ziel-Legende", "In 20 Wochen alle Wochenziele geschafft", "target", "red"),
+    "probe_5": ("Prüfungs-Routine", "5 Probe-Klassenarbeiten geschrieben", "clock", "blue"),
+    "probe_sehr_gut_3": ("Dreifach-Ass", "3 Probe-Klassenarbeiten mit „sehr gut“", "medal", "gold"),
+    "faecher_6": ("Volltreffer", "An einem Tag in allen 6 Fächern einen Stern verdient", "planet", "violet"),
+    "alles_geschafft_50": ("Vorbild", "An 50 Tagen alle geplanten Fächer geschafft", "heart", "red"),
+    "themen_profi_5": ("Themen-Sammler", "5 Profi-Abzeichen für einzelne Themen", "medal", "teal"),
+    "themen_profi_15": ("Themen-Champion", "15 Profi-Abzeichen für einzelne Themen", "crown", "teal"),
+    "abzeichen_25": ("Abzeichen-Sammler", "25 andere Abzeichen verdient", "stars", "pink"),
+    "abzeichen_50": ("Abzeichen-Schatz", "50 andere Abzeichen verdient", "gift", "pink"),
 }
 # Abzeichen je Katalogfach: Kennung fach:<fach>:<art>
 SUBJECT_BADGES = {
@@ -81,8 +103,12 @@ SUBJECT_BADGES = {
     "50": ("{name}-Meister", "50 Sterne in {name} gesammelt", "crown"),
     "entdecker": ("{name}-Entdecker", "In 3 Themen von {name} je 5 Aufgaben richtig gelöst", "compass"),
     "fehlerheft": ("{name}-Fehlerjäger", "5 Aufgaben aus dem Fehlerheft in {name} ausgebügelt", "magnifier"),
+    "100": ("{name}-Legende", "100 Sterne in {name} gesammelt", "trophy"),
+    "forscher": ("{name}-Forscher", "In 6 Themen von {name} je 5 Aufgaben richtig gelöst", "brain"),
+    "ass": ("{name}-Ass", "In 3 Themen von {name} das Profi-Abzeichen verdient", "rocket"),
 }
 ENTDECKER_THEMEN, ENTDECKER_AUFGABEN, FACH_FEHLERHEFT = 3, 5, 5
+FORSCHER_THEMEN, ASS_THEMEN = 6, 3
 SUBJECT_STYLE = {"deutsch": ("book", "red"), "geografie": ("globe", "green"), "chemie": ("flask", "violet"),
                  "physik": ("atom", "orange"), "biologie": ("leaf", "teal")}
 PROFI_RUN = 10  # so viele Aufgaben eines Themas hintereinander beim ersten Versuch richtig
@@ -125,8 +151,15 @@ def _stats(mw) -> dict:
         "SELECT day FROM sessions WHERE status='completed' AND kind!='placement' UNION "
         "SELECT day FROM lw_sessions WHERE status='completed' UNION "
         "SELECT day FROM blitz_rounds WHERE status='done'")]
-    weekend = any(date.fromisoformat(d).weekday() >= 5 for d in days if d)
-    return {"stars_all": stars_all, "learn_days": len(days), "weekend": weekend, "solved_cat": solved - solved_math,
+    weekend_days = sum(1 for d in days if d and date.fromisoformat(d).weekday() >= 5)
+    weekend = weekend_days >= 1
+    very_good_n = sum(1 for r in db.q("SELECT result FROM sessions WHERE kind='friday' AND status='completed'")
+                      if (json.loads(r["result"]) if r["result"] else {}).get("grade") == "sehr gut")
+    first_day = min((d for d in days if d), default=None)
+    one_year = bool(first_day) and date.fromisoformat(first_day) <= mw.clock.today() - timedelta(days=365)
+    return {"weekend_days": weekend_days, "very_good_n": very_good_n, "one_year": one_year,
+            "probe_very_good": sum(1 for p in probes if p.get("grade") == "sehr gut"),
+            "stars_all": stars_all, "learn_days": len(days), "weekend": weekend, "solved_cat": solved - solved_math,
             "stars": stars, "solved": solved, "solved_math": solved_math, "fixed": fixed, "rewards": rewards, "blitz": blitz,
             "flawless": flawless, "very_good": very_good, "rounds": rounds,
             "probes": len(probes), "probe_grades": {p.get("grade") for p in probes},
@@ -154,7 +187,10 @@ def _streaks(mw) -> dict:
                 cur = 0  # Lerntag ohne Stern (heute zählt erst, wenn er vorbei ist)
             d += timedelta(days=1)
         full_week = any(n >= 5 for n in week_stars.values())
-    return {"best_streak": best, "streak": cur, "full_week": full_week}
+        full_weeks = sum(1 for n in week_stars.values() if n >= 5)
+    else:
+        full_weeks = 0
+    return {"best_streak": best, "streak": cur, "full_week": full_week, "full_weeks": full_weeks}
 
 
 def _profi_topics(mw) -> set[str]:
@@ -192,10 +228,26 @@ def earned_codes(mw) -> set[str]:
         "fehlerheft_50": st["fixed"] >= 50, "katalog_100": st["solved_cat"] >= 100, "katalog_500": st["solved_cat"] >= 500,
         "aufgaben_2000": st["solved"] >= 2000, "blitz_runden_25": st["rounds"] >= 25,
         "wochenziel_10": st["goal_weeks"] >= 10, "probe_3": st["probes"] >= 3,
+        "gesamt_500": st["stars_all"] >= 500, "serie_50": st["best_streak"] >= 50, "woche_voll_4": st["full_weeks"] >= 4,
+        "lerntage_200": st["learn_days"] >= 200, "ein_jahr": st["one_year"], "wochenende_5": st["weekend_days"] >= 5,
+        "aufgaben_5000": st["solved"] >= 5000, "katalog_1000": st["solved_cat"] >= 1000,
+        "fehlerheft_100": st["fixed"] >= 100, "kontrolle_sehr_gut_5": st["very_good_n"] >= 5,
+        "blitz_runden_50": st["rounds"] >= 50, "wochenziel_20": st["goal_weeks"] >= 20,
+        "probe_5": st["probes"] >= 5, "probe_sehr_gut_3": st["probe_very_good"] >= 3,
     }
     codes = {c for c, ok in rules.items() if ok}
     codes |= {f"profi:{t}" for t in _profi_topics(mw)}
     codes |= _subject_codes(mw)
+    profis = [c for c in codes if c.startswith("profi:")]
+    if len(profis) >= 5:
+        codes.add("themen_profi_5")
+    if len(profis) >= 15:
+        codes.add("themen_profi_15")
+    others = len([c for c in codes if not c.startswith("abzeichen_")])
+    if others >= 25:
+        codes.add("abzeichen_25")
+    if others >= 50:
+        codes.add("abzeichen_50")
     return codes
 
 
@@ -211,7 +263,7 @@ def _subject_codes(mw) -> set[str]:
                   "GROUP BY subject_id"):
         if r["c"] >= 1:
             out.add(f"fach:{r['subject_id']}:1")
-        for n in ("10", "25", "50"):
+        for n in ("10", "25", "50", "100"):
             if r["c"] >= int(n):
                 out.add(f"fach:{r['subject_id']}:{n}")
     for r in db.q("SELECT subject_id FROM lw_review WHERE status='done' GROUP BY subject_id HAVING COUNT(*)>=?",
@@ -241,11 +293,20 @@ def _subject_codes(mw) -> set[str]:
         if n >= ENTDECKER_AUFGABEN:
             topics_per[sid] = topics_per.get(sid, 0) + 1
     out |= {f"fach:{sid}:entdecker" for sid, n in topics_per.items() if n >= ENTDECKER_THEMEN}
+    out |= {f"fach:{sid}:forscher" for sid, n in topics_per.items() if n >= FORSCHER_THEMEN}
+    profi_per: dict[str, int] = {}
+    for c in out:
+        if c.startswith("profi:") and c.count(":") == 2:
+            profi_per[c.split(":")[1]] = profi_per.get(c.split(":")[1], 0) + 1
+    out |= {f"fach:{sid}:ass" for sid, n in profi_per.items() if n >= ASS_THEMEN}
     math_flawless = db.one(
         "SELECT COUNT(*) c FROM sessions s WHERE s.kind='daily' AND s.status='completed' AND NOT EXISTS ("
         "SELECT 1 FROM tasks t WHERE t.session_id=s.id AND t.retry_of IS NULL AND COALESCE(t.first_correct,0)=0)")["c"]
-    if math_flawless + sum(1 for ok in flawless.values() if ok) >= 10:
+    flawless_all = math_flawless + sum(1 for ok in flawless.values() if ok)
+    if flawless_all >= 10:
         out.add("fehlerfrei_alle_10")
+    if flawless_all >= 25:
+        out.add("fehlerfrei_alle_25")
     # fächerübergreifend: Sterne je Tag und Fach
     per_day: dict[str, set] = {}
     for r in db.q("SELECT DISTINCT day, subject_id FROM star_ledger WHERE reason IN ('daily','friday') AND delta>0"):
@@ -254,6 +315,8 @@ def _subject_codes(mw) -> set[str]:
         out.add("faecher_3")
     if any(len(v) >= 5 for v in per_day.values()):
         out.add("faecher_5")
+    if any(len(v) >= 6 for v in per_day.values()):
+        out.add("faecher_6")
     enabled = {r["id"] for r in db.q("SELECT id FROM subjects WHERE enabled=1 AND archived=0")}
     with_star = set().union(*per_day.values()) if per_day else set()
     if len(enabled) >= 2 and enabled <= with_star:
@@ -265,6 +328,8 @@ def _subject_codes(mw) -> set[str]:
         out.add("alles_geschafft_5")
     if full >= 20:
         out.add("alles_geschafft_20")
+    if full >= 50:
+        out.add("alles_geschafft_50")
     return out
 
 
