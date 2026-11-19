@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.15
+- **21 neue Abzeichen (jetzt 74)**: Sternenkrone (500 Sterne in allen Fächern), Unbesiegbar (50 Tage in Folge),
+  Vier volle Wochen, Lern-Legende (200 Lerntage), Ein Jahr dabei, Wochenend-Profi, Wissensgigant (5000 Aufgaben),
+  Lexikon (1000 Aufgaben ohne Mathe), Fehler-Champion (100), Glasklar (25 fehlerfreie Serien), Kontroll-Profi,
+  Blitz-Legende (50 Runden), Ziel-Legende (20 Wochen), Prüfungs-Routine, Dreifach-Ass, Volltreffer (alle 6 Fächer
+  an einem Tag), Vorbild (50 Tage alles geschafft), Themen-Sammler und Themen-Champion (5/15 Profi-Abzeichen),
+  Abzeichen-Sammler und Abzeichen-Schatz (25/50 andere Abzeichen).
+- **Je Fach drei neue**: „Legende“ (100 Sterne), „Forscher“ (6 Themen mit je 5 richtigen Aufgaben), „Ass“
+  (3 Profi-Themen). Damit hat jedes Fach zehn eigene Abzeichen.
+- Alle Abzeichen werden rückwirkend aus den gespeicherten Ergebnissen vergeben. 9 neue Tests (insgesamt 783).
+
 ## 0.1.14
 - **Doppelt so viele Aufgaben in den neuen Themen**: „Temperatur und Thermometer“, „Ausdehnung bei Erwärmung“,
   „Wärmeübertragung und Wärmedämmung“, „Kennzeichen des Lebens“ und „Figuren charakterisieren“ haben jetzt je 48
