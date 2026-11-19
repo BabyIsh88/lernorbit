@@ -623,13 +623,16 @@ export async function viewProgress(root) {
       legend("star", "Stern"), legend("done", "bearbeitet"), legend("miss", "verpasst"), legend("free", "lernfrei"))));
   root.append(h("div", { class: "card" }, h("h2", {}, "Richtig beim ersten Versuch"), weekBars(p.weekly)));
   try {
-    const f = (await api("child/badges")).fehlerheft;
+    const fb = await api("child/badges");
+    const f = fb.fehlerheft;
+    const other = Object.values(fb.fach_fehlerheft || {}).filter((x) => x.open || x.done);
     root.append(h("div", { class: "card" }, h("h2", {}, "Mein Fehlerheft"),
       h("p", { class: "muted" }, "Aufgaben, die beim ersten Versuch nicht geklappt haben, kommen mit anderen Zahlen wieder: am nächsten Tag, dann nach 3 und nach 7 Tagen. Klappt es dreimal, ist die Aufgabe ausgebügelt."),
       f.total ? h("div", { class: "row" },
         h("span", {}, h("strong", {}, f.done), " ausgebügelt"),
         h("span", {}, h("strong", {}, f.open), " kommen noch"))
-        : h("p", {}, "Noch leer. Gut so!")));
+        : h("p", {}, "Noch leer. Gut so!"),
+      other.length ? h("ul", { class: "small" }, other.map((x) => h("li", {}, `${x.name}: ${x.done} ausgebügelt, ${x.open} ${x.open === 1 ? "kommt" : "kommen"} noch`))) : null));
   } catch { /* optional */ }
   const tc = h("div", { class: "card" }, h("h2", {}, "Meine Themen"));
   if (!p.topics.length) tc.append(h("p", { class: "muted" }, "Sobald du übst, siehst du hier, wie gut es läuft."));

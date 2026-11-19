@@ -188,7 +188,8 @@ def child_home(u: User = Depends(child_or_parent)):
 def child_badges(u: User = Depends(child_or_parent)):
     from . import badges, review
     m = mw()
-    return {"badges": badges.catalog(m), "fehlerheft": review.summary(m)}
+    from . import katalog
+    return {"badges": badges.catalog(m), "fehlerheft": review.summary(m), "fach_fehlerheft": katalog.fh_summary(m)}
 
 
 @app.post("/api/child/badges/seen")
@@ -335,6 +336,8 @@ def p_overview(u: User = Depends(parent_only)):
             "errors_4w": m.error_stats(mon - timedelta(days=21), today)[:8],
             "error_types_4w": m.error_overview(mon - timedelta(days=21), today),
             "not_taught": m.not_taught_list(),
+            "fach_not_taught": katalog.not_taught_list(m),
+            "fach_fehlerheft": katalog.fh_summary(m),
             "badges": [b for b in _badges().catalog(m) if b["earned"]],
             "fehlerheft": {**_review().summary(m), "recent": _review().recent(m, 12)},
             "lehrstoff": m.lehrstoff(),
@@ -559,6 +562,12 @@ async def child_fach_answer(tid: int, request: Request, u: User = Depends(child_
     return katalog.answer(mw(), tid, body.get("answer"))
 
 
+@app.post("/api/child/fach/task/{tid}/not_taught")
+def child_fach_not_taught(tid: int, u: User = Depends(child_or_parent)):
+    from . import katalog
+    return katalog.not_taught(mw(), tid, u.label)
+
+
 @app.get("/api/parent/katalog/{subject}")
 def p_katalog(subject: str, u: User = Depends(parent_only)):
     from . import katalog
@@ -569,6 +578,12 @@ def p_katalog(subject: str, u: User = Depends(parent_only)):
 async def p_katalog_topic(subject: str, topic: str, request: Request, u: User = Depends(parent_only)):
     from . import katalog
     return katalog.set_topic(mw(), subject, topic, bool((await request.json()).get("enabled")), u.label)
+
+
+@app.post("/api/parent/katalog/{subject}/topics/{topic}/reactivate")
+def p_katalog_reactivate(subject: str, topic: str, u: User = Depends(parent_only)):
+    from . import katalog
+    return katalog.reactivate_topic(mw(), subject, topic, u.label)
 
 
 @app.put("/api/parent/katalog/task/{task_id}")

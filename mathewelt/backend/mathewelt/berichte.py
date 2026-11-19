@@ -121,7 +121,11 @@ def week_subjects(m, start: date, end: date) -> dict:
 
 def ha_states(m) -> dict[str, tuple]:
     """entity_id -> (Zustand, Attribute) für alle Fächer und den Tagesüberblick."""
+    from . import katalog
     plan = lernwelt.today_plan(m)
+    from . import review
+    fh = katalog.fh_summary(m)
+    fh[MATH] = review.summary(m)
     out = {}
     for item in plan["items"]:
         sid = item["subject"]
@@ -135,6 +139,7 @@ def ha_states(m) -> dict[str, tuple]:
             "pflicht": bool(item["required"]) and status not in ("frei", "nicht_dran"),
             "fortschritt": st["progress"], "ziel": st["goal"], "text": st["text"],
             "offene_belohnungen": len(st["open_rewards"]),
+            "fehlerheft_offen": fh.get(sid, {}).get("open", 0), "fehlerheft_faellig": fh.get(sid, {}).get("due", 0),
             "genehmigt": [r["reward_day"] for r in st["open_rewards"] if r["status"] == "approved"],
         }
         out[f"sensor.{HA_PREFIX}_{sid}"] = (st["balance"], attrs)

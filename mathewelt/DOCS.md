@@ -29,14 +29,14 @@ Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrag
 - **Themen**: Themen, Gewichtung, Schwierigkeit und Wochenplan.
 - **Schulnoten**: Noten aus Klassenarbeiten eintragen und mit dem App-Lernstand vergleichen.
 - **Einstellungen → Neu anfangen**: Lernverlauf löschen und mit dem Einstufungstest neu beginnen. Themen und Einstellungen bleiben, Sterne wahlweise. Vorher wird automatisch gesichert.
-- **Übersicht → Noch nicht im Unterricht**: Unterthemen, die das Kind mit „Hatten wir noch nicht“ gemeldet hat, wieder freigeben.
+- **Übersicht → Noch nicht im Unterricht**: Unterthemen, die das Kind mit „Hatten wir noch nicht“ gemeldet hat, wieder freigeben. Für die anderen Fächer gibt es eine eigene Karte, freigeben geht dort oder im Aufgabenkatalog („Wieder freigeben“ beim pausierten Thema).
 
 ## So läuft ein Tag
 - Mo–Do 15 Aufgaben, Stern ab 12 richtigen. Freitag Lernzielkontrolle mit 20 Aufgaben, Stern ab 16.
 - Bis zu 3 Versuche je Aufgabe: Hinweis (auf Wunsch mit Bild), dann der vollständige Rechenweg Schritt für Schritt (schriftlich Ziffer für Ziffer, Brüche mit jedem Zwischenschritt), das Ergebnis erst am Ende.
 - Bei Sachaufgaben gibt es einen Textmarker (Gelb, Grün, Blau, Radierer). Die Markierungen bleiben auf dem Tablet gespeichert.
-- Was beim ersten Versuch falsch war, kommt nach 3 Tagen mit neuen Zahlen aus dem Fehlerheft wieder.
-- Jedes Fach hat ein eigenes Sternenkonto: höchstens ein Stern je Fach und Tag, 5 Sterne im selben Fach = Belohnung. Bisher ist nur Mathematik eingeschaltet.
+- Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen aus dem Fehlerheft wieder, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
+- Jedes Fach hat ein eigenes Sternenkonto: höchstens ein Stern je Fach und Tag, 5 Sterne im selben Fach = Belohnung. Weitere Fächer schaltest du unter Fächer & Lernplan ein.
 - Abzeichen gibt es zusätzlich, sie ändern nichts an Sternen und Belohnungen.
 - Eine Serie, die vor Mitternacht begonnen wurde, kann bis 1 Uhr fertig gemacht werden.
 
@@ -54,7 +54,7 @@ Vorher „Sicherung herunterladen“, App deinstallieren, Lernwelt installieren,
 - `sensor.mathewelt_sterne`: Mathesterne, Attribute fortschritt, ziel, genehmigt
 - `sensor.lernwelt_<fach>` (mathe, deutsch, geografie, chemie, physik, biologie): Sternenstand des Fachs; Attribute heute, heute_text, aufgaben_heute, pflicht, eingeschaltet, fortschritt, ziel, offene_belohnungen
 - `sensor.lernwelt_heute`: Zahl der heute geschafften Fächer; Attribute geplant, offen, pflicht_offen, alles_geschafft, lernfrei, faecher, sterne, text
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht`, `mathewelt_abzeichen`
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht` (mit fach, fach_name, unterthema, aufgabe), `mathewelt_abzeichen`
 - Vorlagen für Benachrichtigungen und eine Kachel mit allen Fächern: `examples/` im Repository
 
 Die Lernwelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.
