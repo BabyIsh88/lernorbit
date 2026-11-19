@@ -39,7 +39,7 @@ Zwei-Faktor-Anmeldung wird nicht unterstützt. Der Abruf nutzt das Paket [edupag
 - **Einstellungen → Belohnung**: Name der Belohnung für 5 Sterne (Standard „Belohnungstag“).
 - **Einstellungen → Lernfreie Tage**: optional Ferien-Sensor und Arbeitstag-Sensor (z. B. aus der Workday-Integration).
 - **Einstellungen → Fehlerheft**: wie viele Wiederholungsaufgaben pro Tagestraining (0 bis 5, Standard 3).
-- **Themen**: Themen, Gewichtung, Schwierigkeit und Wochenplan.
+- **Fächer & Lernplan → Mathe-Themen / Mathe-Wochenplan** (Knöpfe bei Mathematik): Mathe-Themen, Gewichtung, Schwierigkeit, Lehrstoff der Woche; Vorschau je Tag, lernfreie Tage, eigener Tagesplan.
 - **Schulnoten**: Noten aus Klassenarbeiten eintragen und mit dem App-Lernstand vergleichen.
 - **Einstellungen → Neu anfangen**: Lernverlauf löschen und mit dem Einstufungstest neu beginnen. Themen und Einstellungen bleiben, Sterne wahlweise. Vorher wird automatisch gesichert.
 - **Übersicht → Noch nicht im Unterricht**: Unterthemen, die das Kind mit „Hatten wir noch nicht“ gemeldet hat, wieder freigeben. Für die anderen Fächer gibt es eine eigene Karte, freigeben geht dort oder im Aufgabenkatalog („Wieder freigeben“ beim pausierten Thema).

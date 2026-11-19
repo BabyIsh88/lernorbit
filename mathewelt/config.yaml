@@ -1,6 +1,6 @@
 # Home-Assistant-App (Add-on) "Lernwelt" (früher "Mathewelt")
 name: Lernwelt
-version: "0.1.15"
+version: "0.1.16"
 # Der Slug bleibt "mathewelt": daran hängen /data, Sensoren und Ereignisse.
 slug: mathewelt
 description: Lernen in sechs Fächern (Start mit Mathe, Klasse 5–12) mit Sternen je Fach, Belohnungen und Elternbereich

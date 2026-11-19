@@ -170,7 +170,9 @@ export async function pSubjects(root) {
       sc.append(h("div", { class: "topic" },
         h("div", { class: "row" }, h("span", { class: "subject-dot", style: { background: s.color } }), h("strong", {}, `${emoji(s.id)} ${s.name}`),
           h("span", { class: "badge " + (s.enabled ? "ok" : "") }, s.enabled ? "an" : s.available ? "aus" : s.has_catalog ? "noch kein Thema freigegeben" : "noch keine Aufgaben"),
-          s.has_catalog ? h("a", { class: "btn sm soft", href: `#/eltern/katalog/${s.id}` }, `Aufgabenkatalog (${s.available} freigegeben)`) : null),
+          s.has_catalog ? h("a", { class: "btn sm soft", href: `#/eltern/katalog/${s.id}` }, `Aufgabenkatalog (${s.available} freigegeben)`) : null,
+          s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
+          s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
         s.fixed
           ? h("p", { class: "small muted" }, "Immer an. 15 Aufgaben Montag bis Donnerstag (Stern ab 12), freitags Lernzielkontrolle mit 20 (Stern ab 16). Lässt sich nicht kürzen.")
           : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),

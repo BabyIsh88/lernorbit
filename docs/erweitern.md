@@ -55,7 +55,7 @@ Fehlerheft nicht mehr gestellt. Ein pausiertes Thema (`subject_topics.paused`) b
 keine Aufgaben, bis die Eltern es wieder freigeben.
 
 ## Thema ohne Programmierung
-Elternbereich → Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
+Elternbereich → Fächer & Lernplan → Mathe-Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
 wenn ihm ein geprüfter Aufgabentyp zugeordnet ist. Sonst steht dort „noch nicht unterstützt“.
 
 ## Neuer Aufgabentyp (Code)
