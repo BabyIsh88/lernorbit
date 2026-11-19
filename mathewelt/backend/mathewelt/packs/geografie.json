@@ -3843,6 +3843,3629 @@
    },
    "answer": "cn",
    "explain": "China ist das größte Land Ostasiens und hat über 1,4 Milliarden Einwohner."
+  },
+  {
+   "id": "geo-kontinente_ozeane-13",
+   "topic": "kontinente_ozeane",
+   "format": "image",
+   "q": "Tippe auf Nordamerika.",
+   "image": "karte_kontinente",
+   "regions": {
+    "europa": "Europa",
+    "asien": "Asien",
+    "afrika": "Afrika",
+    "nordamerika": "Nordamerika",
+    "suedamerika": "Südamerika",
+    "australien": "Australien und Ozeanien",
+    "antarktis": "Antarktis"
+   },
+   "answer": "nordamerika",
+   "explain": "Nordamerika liegt zwischen Atlantik und Pazifik. Dazu gehören Kanada, die USA und Mexiko."
+  },
+  {
+   "id": "geo-kontinente_ozeane-14",
+   "topic": "kontinente_ozeane",
+   "format": "image",
+   "q": "Tippe auf Asien.",
+   "image": "karte_kontinente",
+   "regions": {
+    "europa": "Europa",
+    "asien": "Asien",
+    "afrika": "Afrika",
+    "nordamerika": "Nordamerika",
+    "suedamerika": "Südamerika",
+    "australien": "Australien und Ozeanien",
+    "antarktis": "Antarktis"
+   },
+   "answer": "asien",
+   "explain": "Asien ist der größte Kontinent und liegt östlich von Europa."
+  },
+  {
+   "id": "geo-kontinente_ozeane-15",
+   "topic": "kontinente_ozeane",
+   "format": "image",
+   "q": "Tippe auf den Kontinent, auf dem die Sahara liegt.",
+   "image": "karte_kontinente",
+   "regions": {
+    "europa": "Europa",
+    "asien": "Asien",
+    "afrika": "Afrika",
+    "nordamerika": "Nordamerika",
+    "suedamerika": "Südamerika",
+    "australien": "Australien und Ozeanien",
+    "antarktis": "Antarktis"
+   },
+   "answer": "afrika",
+   "explain": "Die Sahara ist die größte Trockenwüste der Erde. Sie liegt im Norden Afrikas."
+  },
+  {
+   "id": "geo-kontinente_ozeane-16",
+   "topic": "kontinente_ozeane",
+   "format": "image",
+   "q": "Tippe auf den Kontinent, auf dem der Amazonas fließt.",
+   "image": "karte_kontinente",
+   "regions": {
+    "europa": "Europa",
+    "asien": "Asien",
+    "afrika": "Afrika",
+    "nordamerika": "Nordamerika",
+    "suedamerika": "Südamerika",
+    "australien": "Australien und Ozeanien",
+    "antarktis": "Antarktis"
+   },
+   "answer": "suedamerika",
+   "explain": "Der Amazonas ist der wasserreichste Fluss der Erde und fließt durch Südamerika."
+  },
+  {
+   "id": "geo-kontinente_ozeane-17",
+   "topic": "kontinente_ozeane",
+   "format": "image",
+   "q": "Tippe auf das Südpolarmeer.",
+   "image": "karte_ozeane",
+   "regions": {
+    "pazifik": "Pazifischer Ozean (Pazifik)",
+    "atlantik": "Atlantischer Ozean (Atlantik)",
+    "indischer_ozean": "Indischer Ozean",
+    "nordpolarmeer": "Nordpolarmeer",
+    "suedpolarmeer": "Südpolarmeer"
+   },
+   "answer": "suedpolarmeer",
+   "explain": "Das Südpolarmeer umgibt die Antarktis."
+  },
+  {
+   "id": "geo-kontinente_ozeane-18",
+   "topic": "kontinente_ozeane",
+   "format": "image",
+   "q": "Tippe auf den Ozean zwischen Afrika und Australien.",
+   "image": "karte_ozeane",
+   "regions": {
+    "pazifik": "Pazifischer Ozean (Pazifik)",
+    "atlantik": "Atlantischer Ozean (Atlantik)",
+    "indischer_ozean": "Indischer Ozean",
+    "nordpolarmeer": "Nordpolarmeer",
+    "suedpolarmeer": "Südpolarmeer"
+   },
+   "answer": "indischer_ozean",
+   "explain": "Der Indische Ozean liegt zwischen Afrika im Westen, Asien im Norden und Australien im Osten."
+  },
+  {
+   "id": "geo-kontinente_ozeane-19",
+   "topic": "kontinente_ozeane",
+   "format": "mc",
+   "q": "Welcher Kontinent ist der kleinste?",
+   "options": [
+    "Australien",
+    "Europa",
+    "Antarktis",
+    "Südamerika"
+   ],
+   "answer": 0,
+   "explain": "Australien ist mit rund 8,6 Millionen km² (mit Ozeanien) der kleinste Kontinent. Europa ist der zweitkleinste."
+  },
+  {
+   "id": "geo-kontinente_ozeane-20",
+   "topic": "kontinente_ozeane",
+   "format": "mc",
+   "q": "Welcher Ozean liegt zwischen Europa und Nordamerika?",
+   "options": [
+    "Atlantischer Ozean",
+    "Pazifischer Ozean",
+    "Indischer Ozean",
+    "Nordpolarmeer"
+   ],
+   "answer": 0,
+   "explain": "Der Atlantik trennt Europa und Afrika von Amerika."
+  },
+  {
+   "id": "geo-kontinente_ozeane-21",
+   "topic": "kontinente_ozeane",
+   "format": "tf",
+   "q": "Die Erde ist zu etwa zwei Dritteln von Wasser bedeckt.",
+   "answer": true,
+   "explain": "Richtig. Rund 71 % der Erdoberfläche sind von Wasser bedeckt. Deshalb heißt die Erde auch „Blauer Planet“."
+  },
+  {
+   "id": "geo-kontinente_ozeane-22",
+   "topic": "kontinente_ozeane",
+   "format": "match",
+   "q": "Ordne jedem Kontinent ein bekanntes Gebirge zu.",
+   "pairs": [
+    [
+     "Europa",
+     "Alpen"
+    ],
+    [
+     "Asien",
+     "Himalaya"
+    ],
+    [
+     "Südamerika",
+     "Anden"
+    ],
+    [
+     "Nordamerika",
+     "Rocky Mountains"
+    ]
+   ],
+   "explain": "Der Himalaya hat die höchsten Berge der Erde, die Anden sind das längste Gebirge über Wasser."
+  },
+  {
+   "id": "geo-kontinente_ozeane-23",
+   "topic": "kontinente_ozeane",
+   "format": "mc",
+   "q": "Welches Gebirge bildet einen Teil der Grenze zwischen Europa und Asien?",
+   "options": [
+    "Ural",
+    "Alpen",
+    "Pyrenäen",
+    "Karpaten"
+   ],
+   "answer": 0,
+   "explain": "Der Ural in Russland gilt als Grenze zwischen Europa und Asien."
+  },
+  {
+   "id": "geo-kontinente_ozeane-24",
+   "topic": "kontinente_ozeane",
+   "format": "mc",
+   "q": "Auf welchem Kontinent liegt der höchste Berg der Erde, der Mount Everest?",
+   "options": [
+    "Asien",
+    "Europa",
+    "Afrika",
+    "Südamerika"
+   ],
+   "answer": 0,
+   "explain": "Der Mount Everest im Himalaya ist 8849 m hoch. Er liegt an der Grenze zwischen Nepal und China."
+  },
+  {
+   "id": "geo-europa-13",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf Österreich.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "at",
+   "explain": "Österreich liegt südöstlich von Deutschland. Hauptstadt: Wien."
+  },
+  {
+   "id": "geo-europa-14",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf die Schweiz.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "ch",
+   "explain": "Die Schweiz liegt südlich von Deutschland in den Alpen. Hauptstadt: Bern."
+  },
+  {
+   "id": "geo-europa-15",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf die Niederlande.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "nl",
+   "explain": "Die Niederlande liegen nordwestlich von Deutschland an der Nordsee. Hauptstadt: Amsterdam."
+  },
+  {
+   "id": "geo-europa-16",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf Dänemark.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "dk",
+   "explain": "Dänemark ist der einzige nördliche Nachbar Deutschlands. Hauptstadt: Kopenhagen."
+  },
+  {
+   "id": "geo-europa-17",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf das Vereinigte Königreich.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "gb",
+   "explain": "Das Vereinigte Königreich liegt auf den Britischen Inseln. Hauptstadt: London."
+  },
+  {
+   "id": "geo-europa-18",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf Norwegen.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "no",
+   "explain": "Norwegen liegt im Westen Skandinaviens und hat viele Fjorde. Hauptstadt: Oslo."
+  },
+  {
+   "id": "geo-europa-19",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf Portugal.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "pt",
+   "explain": "Portugal liegt im Westen der Iberischen Halbinsel. Hauptstadt: Lissabon."
+  },
+  {
+   "id": "geo-europa-20",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf Ungarn.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "hu",
+   "explain": "Ungarn liegt in Mitteleuropa an der Donau. Hauptstadt: Budapest."
+  },
+  {
+   "id": "geo-europa-21",
+   "topic": "europa",
+   "format": "image",
+   "q": "Tippe auf das Land, das wie ein Stiefel aussieht.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "it",
+   "explain": "Italien hat die Form eines Stiefels. Hauptstadt: Rom."
+  },
+  {
+   "id": "geo-europa-22",
+   "topic": "europa",
+   "format": "match",
+   "q": "Ordne jedem Land seine Hauptstadt zu.",
+   "pairs": [
+    [
+     "Polen",
+     "Warschau"
+    ],
+    [
+     "Tschechien",
+     "Prag"
+    ],
+    [
+     "Belgien",
+     "Brüssel"
+    ],
+    [
+     "Schweden",
+     "Stockholm"
+    ],
+    [
+     "Spanien",
+     "Madrid"
+    ]
+   ],
+   "explain": "Hauptstädte gehören zum Grundwissen über Europa."
+  },
+  {
+   "id": "geo-europa-23",
+   "topic": "europa",
+   "format": "mc",
+   "q": "Welcher Fluss fließt durch Wien, Budapest und Belgrad?",
+   "options": [
+    "Donau",
+    "Rhein",
+    "Elbe",
+    "Oder"
+   ],
+   "answer": 0,
+   "explain": "Die Donau ist der zweitlängste Fluss Europas und fließt durch zehn Länder."
+  },
+  {
+   "id": "geo-europa-24",
+   "topic": "europa",
+   "format": "multi",
+   "q": "Welche Länder sind Nachbarländer Deutschlands?",
+   "options": [
+    "Polen",
+    "Frankreich",
+    "Luxemburg",
+    "Italien",
+    "Ungarn"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Deutschland hat neun Nachbarn: Dänemark, Polen, Tschechien, Österreich, die Schweiz, Frankreich, Luxemburg, Belgien und die Niederlande."
+  },
+  {
+   "id": "geo-gradnetz-15",
+   "topic": "gradnetz",
+   "format": "image",
+   "q": "Tippe auf den nördlichen Polarkreis.",
+   "image": "karte_linien",
+   "regions": {
+    "aequator": "Äquator",
+    "nullmeridian": "Nullmeridian",
+    "wendekreis_nord": "nördlicher Wendekreis",
+    "wendekreis_sued": "südlicher Wendekreis",
+    "polarkreis_nord": "nördlicher Polarkreis",
+    "polarkreis_sued": "südlicher Polarkreis"
+   },
+   "answer": "polarkreis_nord",
+   "explain": "Der nördliche Polarkreis liegt bei etwa 66,5° N. Nördlich davon gibt es Polartag und Polarnacht."
+  },
+  {
+   "id": "geo-gradnetz-16",
+   "topic": "gradnetz",
+   "format": "image",
+   "q": "Tippe auf den südlichen Wendekreis.",
+   "image": "karte_linien",
+   "regions": {
+    "aequator": "Äquator",
+    "nullmeridian": "Nullmeridian",
+    "wendekreis_nord": "nördlicher Wendekreis",
+    "wendekreis_sued": "südlicher Wendekreis",
+    "polarkreis_nord": "nördlicher Polarkreis",
+    "polarkreis_sued": "südlicher Polarkreis"
+   },
+   "answer": "wendekreis_sued",
+   "explain": "Der südliche Wendekreis liegt bei etwa 23,5° S."
+  },
+  {
+   "id": "geo-gradnetz-17",
+   "topic": "gradnetz",
+   "format": "mc",
+   "q": "Welcher Breitenkreis ist der längste?",
+   "options": [
+    "der Äquator",
+    "der nördliche Polarkreis",
+    "der nördliche Wendekreis",
+    "alle sind gleich lang"
+   ],
+   "answer": 0,
+   "explain": "Der Äquator ist mit rund 40 000 km der längste Breitenkreis. Zu den Polen hin werden die Breitenkreise immer kürzer."
+  },
+  {
+   "id": "geo-gradnetz-18",
+   "topic": "gradnetz",
+   "format": "mc",
+   "q": "Wie viele Längengrade gibt es insgesamt?",
+   "options": [
+    "360",
+    "180",
+    "90",
+    "24"
+   ],
+   "answer": 0,
+   "explain": "Es gibt 180 westliche und 180 östliche Längengrade, zusammen 360 (0° und 180° zählen nur einmal)."
+  },
+  {
+   "id": "geo-gradnetz-19",
+   "topic": "gradnetz",
+   "format": "mc",
+   "q": "Durch welche Stadt verläuft der Nullmeridian?",
+   "options": [
+    "Greenwich bei London",
+    "Paris",
+    "Berlin",
+    "Rom"
+   ],
+   "answer": 0,
+   "explain": "Der Nullmeridian verläuft durch die Sternwarte in Greenwich bei London."
+  },
+  {
+   "id": "geo-gradnetz-20",
+   "topic": "gradnetz",
+   "format": "mc",
+   "q": "Wie heißt die Breite des Äquators?",
+   "options": [
+    "0°",
+    "90°",
+    "180°",
+    "23,5°"
+   ],
+   "answer": 0,
+   "explain": "Der Äquator ist der Breitenkreis 0°. Die Pole liegen bei 90° N und 90° S."
+  },
+  {
+   "id": "geo-gradnetz-21",
+   "topic": "gradnetz",
+   "format": "tf",
+   "q": "Alle Längenhalbkreise sind gleich lang.",
+   "answer": true,
+   "explain": "Richtig. Alle Meridiane verbinden Nord- und Südpol und sind gleich lang. Die Breitenkreise werden zu den Polen hin kürzer."
+  },
+  {
+   "id": "geo-gradnetz-22",
+   "topic": "gradnetz",
+   "format": "mc",
+   "q": "Auf welcher Halbkugel liegt ein Ort bei 30° S?",
+   "options": [
+    "Südhalbkugel",
+    "Nordhalbkugel",
+    "Westhalbkugel",
+    "auf dem Äquator"
+   ],
+   "answer": 0,
+   "explain": "S steht für südliche Breite. Der Ort liegt südlich des Äquators."
+  },
+  {
+   "id": "geo-gradnetz-23",
+   "topic": "gradnetz",
+   "format": "mc",
+   "q": "In welche Richtung zählt man östliche Länge?",
+   "options": [
+    "vom Nullmeridian nach Osten",
+    "vom Äquator nach Norden",
+    "vom Nordpol nach Süden",
+    "vom Nullmeridian nach Westen"
+   ],
+   "answer": 0,
+   "explain": "Länge zählt man vom Nullmeridian nach Osten oder Westen bis 180°."
+  },
+  {
+   "id": "geo-gradnetz-24",
+   "topic": "gradnetz",
+   "format": "cloze",
+   "q": "Die Lage eines Ortes gibt man mit der geographischen ___ und der geographischen ___ an.",
+   "gaps": [
+    [
+     "Breite",
+     "Länge"
+    ],
+    [
+     "Länge",
+     "Breite"
+    ]
+   ],
+   "explain": "Breite (Nord/Süd vom Äquator) und Länge (Ost/West vom Nullmeridian) bilden zusammen die Koordinaten."
+  },
+  {
+   "id": "geo-erdaufbau-14",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Wie heißt die Theorie, dass sich die Kontinente bewegen?",
+   "options": [
+    "Plattentektonik",
+    "Gesteinskreislauf",
+    "Treibhauseffekt",
+    "Erosion"
+   ],
+   "answer": 0,
+   "explain": "Die Plattentektonik erklärt, dass die Erdkruste aus Platten besteht, die sich bewegen. Alfred Wegener hatte 1912 die Idee der Kontinentaldrift."
+  },
+  {
+   "id": "geo-erdaufbau-15",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Wer entwickelte 1912 die Idee der Kontinentalverschiebung?",
+   "options": [
+    "Alfred Wegener",
+    "Alexander von Humboldt",
+    "Isaac Newton",
+    "Charles Darwin"
+   ],
+   "answer": 0,
+   "explain": "Alfred Wegener fiel auf, dass die Küsten von Südamerika und Afrika zusammenpassen wie Puzzleteile."
+  },
+  {
+   "id": "geo-erdaufbau-16",
+   "topic": "erdaufbau",
+   "format": "multi",
+   "q": "Welche Hinweise sprechen dafür, dass Afrika und Südamerika einmal verbunden waren?",
+   "options": [
+    "Die Küstenlinien passen zusammen.",
+    "Es gibt gleiche Fossilien auf beiden Kontinenten.",
+    "Gleiche Gesteine liegen sich gegenüber.",
+    "Beide Kontinente haben gleich viele Einwohner."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Küstenform, Fossilien und Gesteine passen zusammen. Die Einwohnerzahl hat damit nichts zu tun."
+  },
+  {
+   "id": "geo-erdaufbau-17",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Wie heißt das Gebirge, das mitten im Atlantik am Meeresboden verläuft?",
+   "options": [
+    "Mittelatlantischer Rücken",
+    "Ural",
+    "Anden",
+    "Alpen"
+   ],
+   "answer": 0,
+   "explain": "Am Mittelatlantischen Rücken driften die Platten auseinander. Dort steigt Magma auf und bildet neuen Meeresboden."
+  },
+  {
+   "id": "geo-erdaufbau-18",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Was entsteht, wenn zwei Kontinentalplatten zusammenstoßen?",
+   "options": [
+    "ein Faltengebirge",
+    "ein Ozean",
+    "eine Wüste",
+    "ein Fluss"
+   ],
+   "answer": 0,
+   "explain": "Die Gesteinsschichten werden gestaucht und gefaltet. So entstanden zum Beispiel der Himalaya und die Alpen."
+  },
+  {
+   "id": "geo-erdaufbau-19",
+   "topic": "erdaufbau",
+   "format": "tf",
+   "q": "Island liegt auf dem Mittelatlantischen Rücken und wird jedes Jahr ein kleines Stück breiter.",
+   "answer": true,
+   "explain": "Richtig. Auf Island driften die Nordamerikanische und die Eurasische Platte um etwa 2 cm pro Jahr auseinander."
+  },
+  {
+   "id": "geo-erdaufbau-20",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Wie heiß ist es ungefähr im Erdkern?",
+   "options": [
+    "etwa 5000 bis 6000 °C",
+    "etwa 100 °C",
+    "etwa 500 °C",
+    "etwa 50 000 °C"
+   ],
+   "answer": 0,
+   "explain": "Im Erdkern herrschen Temperaturen von etwa 5000 bis 6000 °C, ähnlich wie an der Sonnenoberfläche."
+  },
+  {
+   "id": "geo-erdaufbau-21",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Wie heißt die feste äußere Schicht aus Erdkruste und oberstem Mantel?",
+   "options": [
+    "Lithosphäre",
+    "Atmosphäre",
+    "Hydrosphäre",
+    "Biosphäre"
+   ],
+   "answer": 0,
+   "explain": "Die Lithosphäre (Gesteinshülle) ist in Platten zerbrochen, die auf dem zähflüssigen Mantel gleiten."
+  },
+  {
+   "id": "geo-erdaufbau-22",
+   "topic": "erdaufbau",
+   "format": "order",
+   "q": "Ordne die Schalen der Erde von innen nach außen.",
+   "items": [
+    "innerer Kern",
+    "äußerer Kern",
+    "Erdmantel",
+    "Erdkruste"
+   ],
+   "explain": "Innen ist der feste innere Kern, dann der flüssige äußere Kern, der Mantel und außen die dünne Kruste."
+  },
+  {
+   "id": "geo-erdaufbau-23",
+   "topic": "erdaufbau",
+   "format": "tf",
+   "q": "Die ozeanische Kruste ist dünner als die kontinentale Kruste.",
+   "answer": true,
+   "explain": "Richtig. Unter den Ozeanen ist die Kruste nur etwa 5 bis 10 km dick, unter den Kontinenten 30 bis 60 km."
+  },
+  {
+   "id": "geo-erdaufbau-24",
+   "topic": "erdaufbau",
+   "format": "mc",
+   "q": "Was passiert, wenn eine ozeanische Platte unter eine kontinentale Platte abtaucht?",
+   "options": [
+    "Es entstehen Tiefseegräben, Vulkane und Erdbeben.",
+    "Es entsteht ein neuer Ozean.",
+    "Nichts.",
+    "Der Meeresspiegel sinkt."
+   ],
+   "answer": 0,
+   "explain": "An dieser Subduktionszone schmilzt Gestein. Es bilden sich Tiefseegräben, Vulkane und Erdbeben, wie an der Westküste Südamerikas."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-10",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Wie heißt die Stelle im Erdinneren, an der ein Erdbeben entsteht?",
+   "options": [
+    "Hypozentrum (Erdbebenherd)",
+    "Epizentrum",
+    "Krater",
+    "Magmakammer"
+   ],
+   "answer": 0,
+   "explain": "Das Hypozentrum liegt in der Tiefe. Das Epizentrum liegt genau darüber an der Oberfläche."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-11",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Womit misst man Erdbeben?",
+   "options": [
+    "mit einem Seismographen",
+    "mit einem Thermometer",
+    "mit einem Barometer",
+    "mit einem Kompass"
+   ],
+   "answer": 0,
+   "explain": "Ein Seismograph zeichnet die Erschütterungen auf. Daraus berechnet man die Stärke (Magnitude)."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-12",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Wie heißt der Ring aus Vulkanen und Erdbebengebieten rund um den Pazifik?",
+   "options": [
+    "Pazifischer Feuerring",
+    "Äquatorgürtel",
+    "Mittelatlantischer Rücken",
+    "Alpengürtel"
+   ],
+   "answer": 0,
+   "explain": "Rund um den Pazifik tauchen Platten ab. Dort liegen etwa drei Viertel aller aktiven Vulkane."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-13",
+   "topic": "vulkane_erdbeben",
+   "format": "multi",
+   "q": "Was gehört zum Aufbau eines Vulkans?",
+   "options": [
+    "Magmakammer",
+    "Schlot",
+    "Krater",
+    "Gletscherzunge"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Aus der Magmakammer steigt Magma durch den Schlot zum Krater auf."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-14",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Was ist ein Schichtvulkan?",
+   "options": [
+    "ein Vulkan aus abwechselnden Schichten von Lava und Asche",
+    "ein flacher Vulkan nur aus dünnflüssiger Lava",
+    "ein Vulkan unter Wasser",
+    "ein erloschener Krater mit See"
+   ],
+   "answer": 0,
+   "explain": "Schichtvulkane wie der Vesuv oder der Ätna sind steil und brechen oft explosiv aus."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-15",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Was ist ein Schildvulkan?",
+   "options": [
+    "ein flacher, breiter Vulkan aus dünnflüssiger Lava",
+    "ein steiler Vulkan mit Ascheschichten",
+    "ein Vulkan in der Antarktis",
+    "ein Geysir"
+   ],
+   "answer": 0,
+   "explain": "Schildvulkane wie auf Hawaii haben flache Hänge, weil die dünnflüssige Lava weit fließt."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-16",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Welcher Vulkan zerstörte im Jahr 79 n. Chr. die Stadt Pompeji?",
+   "options": [
+    "Vesuv",
+    "Ätna",
+    "Stromboli",
+    "Hekla"
+   ],
+   "answer": 0,
+   "explain": "Der Vesuv bei Neapel begrub Pompeji unter Asche. Die Stadt wurde erst Jahrhunderte später ausgegraben."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-17",
+   "topic": "vulkane_erdbeben",
+   "format": "tf",
+   "q": "Vulkanische Böden sind oft besonders fruchtbar.",
+   "answer": true,
+   "explain": "Richtig. Verwitterte Lava und Asche enthalten viele Mineralstoffe. Deshalb wird an Vulkanen viel Landwirtschaft betrieben."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-18",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Was ist ein Geysir?",
+   "options": [
+    "eine heiße Quelle, die regelmäßig Wasser in die Höhe schleudert",
+    "ein erloschener Vulkan",
+    "eine Erdbebenwelle",
+    "ein Gletscher"
+   ],
+   "answer": 0,
+   "explain": "Geysire gibt es zum Beispiel auf Island. Unterirdisch erhitztes Wasser schießt als Fontäne heraus."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-19",
+   "topic": "vulkane_erdbeben",
+   "format": "multi",
+   "q": "Wie kann man sich in erdbebengefährdeten Gebieten schützen?",
+   "options": [
+    "erdbebensicher bauen",
+    "Frühwarnsysteme nutzen",
+    "Notfallübungen machen",
+    "nur Hochhäuser aus Glas bauen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Bewegliche Fundamente, Warnsysteme und Übungen retten Leben."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-20",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Was sollte man bei einem Erdbeben in einem Gebäude tun?",
+   "options": [
+    "unter einem stabilen Tisch Schutz suchen",
+    "sofort mit dem Aufzug fahren",
+    "sich ans Fenster stellen",
+    "auf das Dach klettern"
+   ],
+   "answer": 0,
+   "explain": "Unter einem stabilen Tisch ist man vor herabfallenden Teilen geschützt. Aufzüge können stecken bleiben."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-21",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Wo kommt es in Deutschland gelegentlich zu leichten Erdbeben?",
+   "options": [
+    "im Oberrheingraben und im Vogtland",
+    "auf Rügen",
+    "auf Helgoland",
+    "in Berlin besonders oft"
+   ],
+   "answer": 0,
+   "explain": "Im Oberrheingraben, in der Niederrheinischen Bucht und im Vogtland an der Grenze zu Sachsen gibt es immer wieder leichte Beben."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-22",
+   "topic": "vulkane_erdbeben",
+   "format": "tf",
+   "q": "Lava, die an der Luft schnell abkühlt, wird zu magmatischem Gestein.",
+   "answer": true,
+   "explain": "Richtig. Ein Beispiel ist Basalt. Er entsteht aus schnell erkalteter Lava."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-23",
+   "topic": "vulkane_erdbeben",
+   "format": "mc",
+   "q": "Was ist ein Tsunami-Frühwarnsystem?",
+   "options": [
+    "Messgeräte im Meer, die Wellen erkennen und Alarm geben",
+    "eine Mauer am Strand",
+    "eine Wettervorhersage",
+    "ein Erdbebenmuseum"
+   ],
+   "answer": 0,
+   "explain": "Bojen und Drucksensoren am Meeresboden melden ungewöhnliche Wellen. So bleibt Zeit, Küsten zu räumen."
+  },
+  {
+   "id": "geo-vulkane_erdbeben-24",
+   "topic": "vulkane_erdbeben",
+   "format": "order",
+   "q": "Bring den Ausbruch eines Vulkans in die richtige Reihenfolge.",
+   "items": [
+    "Magma sammelt sich in der Magmakammer",
+    "der Druck steigt",
+    "Magma steigt durch den Schlot auf",
+    "Lava und Asche treten aus dem Krater aus"
+   ],
+   "explain": "Steigt der Druck in der Magmakammer zu stark, bricht der Vulkan aus."
+  },
+  {
+   "id": "geo-klima-12",
+   "topic": "klima",
+   "format": "image",
+   "q": "Tippe auf die südliche gemäßigte Zone.",
+   "image": "karte_zonen",
+   "regions": {
+    "tropen": "Tropen (zwischen den Wendekreisen)",
+    "gemaessigt_nord": "nördliche gemäßigte Zone",
+    "gemaessigt_sued": "südliche gemäßigte Zone",
+    "polar_nord": "nördliche Polarzone",
+    "polar_sued": "südliche Polarzone"
+   },
+   "answer": "gemaessigt_sued",
+   "explain": "Sie liegt zwischen dem südlichen Wendekreis und dem südlichen Polarkreis."
+  },
+  {
+   "id": "geo-klima-13",
+   "topic": "klima",
+   "format": "image",
+   "q": "Tippe auf die nördliche Polarzone.",
+   "image": "karte_zonen",
+   "regions": {
+    "tropen": "Tropen (zwischen den Wendekreisen)",
+    "gemaessigt_nord": "nördliche gemäßigte Zone",
+    "gemaessigt_sued": "südliche gemäßigte Zone",
+    "polar_nord": "nördliche Polarzone",
+    "polar_sued": "südliche Polarzone"
+   },
+   "answer": "polar_nord",
+   "explain": "Die Polarzone liegt nördlich des Polarkreises. Dort ist es das ganze Jahr kalt."
+  },
+  {
+   "id": "geo-klima-14",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Warum ist es am Äquator wärmer als an den Polen?",
+   "options": [
+    "Die Sonnenstrahlen treffen steiler auf.",
+    "Der Äquator ist näher an der Sonne.",
+    "Am Äquator gibt es mehr Vulkane.",
+    "Am Äquator ist die Luft dünner."
+   ],
+   "answer": 0,
+   "explain": "Steil einfallende Strahlen verteilen ihre Energie auf eine kleinere Fläche. An den Polen treffen sie flach auf."
+  },
+  {
+   "id": "geo-klima-15",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen Wetter und Klima?",
+   "options": [
+    "Wetter ist der aktuelle Zustand, Klima der Durchschnitt über viele Jahre.",
+    "Es gibt keinen Unterschied.",
+    "Klima ändert sich jede Stunde.",
+    "Wetter gibt es nur im Sommer."
+   ],
+   "answer": 0,
+   "explain": "Das Klima beschreibt das typische Wetter eines Ortes über mindestens 30 Jahre."
+  },
+  {
+   "id": "geo-klima-16",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Was ist Seeklima (ozeanisches Klima)?",
+   "options": [
+    "milde Winter, kühle Sommer, Niederschlag das ganze Jahr",
+    "heiße Sommer und sehr kalte Winter",
+    "das ganze Jahr trocken",
+    "nur Regen im Sommer"
+   ],
+   "answer": 0,
+   "explain": "Das Meer gleicht die Temperaturen aus. Brest in Frankreich ist ein Beispiel."
+  },
+  {
+   "id": "geo-klima-17",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Was ist Landklima (kontinentales Klima)?",
+   "options": [
+    "heiße Sommer, kalte Winter, eher wenig Niederschlag",
+    "milde Winter und kühle Sommer",
+    "das ganze Jahr gleich warm",
+    "das ganze Jahr Regen"
+   ],
+   "answer": 0,
+   "explain": "Weit weg vom Meer schwanken die Temperaturen stark. Jakutsk in Sibirien ist ein Extrembeispiel."
+  },
+  {
+   "id": "geo-klima-18",
+   "topic": "klima",
+   "format": "tf",
+   "q": "Je weiter ein Ort vom Meer entfernt ist, desto größer sind meist die Temperaturunterschiede im Jahr.",
+   "answer": true,
+   "explain": "Richtig. Das Wasser speichert Wärme und gleicht aus. Im Landesinneren fehlt dieser Ausgleich."
+  },
+  {
+   "id": "geo-klima-19",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Wie heißt der warme Meeresstrom, der Westeuropa mildes Klima bringt?",
+   "options": [
+    "Golfstrom",
+    "Humboldtstrom",
+    "Kanarenstrom",
+    "Labradorstrom"
+   ],
+   "answer": 0,
+   "explain": "Der Golfstrom und seine Fortsetzung, der Nordatlantikstrom, bringen warmes Wasser aus der Karibik nach Europa."
+  },
+  {
+   "id": "geo-klima-20",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Wann steht die Sonne am nördlichen Wendekreis im Zenit?",
+   "options": [
+    "am 21. Juni",
+    "am 21. Dezember",
+    "am 21. März",
+    "nie"
+   ],
+   "answer": 0,
+   "explain": "Am 21. Juni (Sommeranfang auf der Nordhalbkugel) steht die Sonne mittags senkrecht über dem nördlichen Wendekreis."
+  },
+  {
+   "id": "geo-klima-21",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Was ist der Polartag?",
+   "options": [
+    "die Zeit, in der die Sonne 24 Stunden nicht untergeht",
+    "der kälteste Tag des Jahres",
+    "ein Feiertag in Norwegen",
+    "die Zeit ohne Schnee"
+   ],
+   "answer": 0,
+   "explain": "Nördlich des Polarkreises geht die Sonne im Sommer zeitweise gar nicht unter."
+  },
+  {
+   "id": "geo-klima-22",
+   "topic": "klima",
+   "format": "mc",
+   "q": "Warum gibt es Jahreszeiten?",
+   "options": [
+    "Die Erdachse ist geneigt.",
+    "Die Erde ist im Sommer näher an der Sonne.",
+    "Die Sonne wird im Sommer heißer.",
+    "Der Mond verdeckt im Winter die Sonne."
+   ],
+   "answer": 0,
+   "explain": "Weil die Erdachse um 23,5° geneigt ist, bekommt im Lauf des Jahres mal die Nord-, mal die Südhalbkugel mehr Sonne."
+  },
+  {
+   "id": "geo-klima-23",
+   "topic": "klima",
+   "format": "match",
+   "q": "Ordne jede Beleuchtungszone ihrem Merkmal zu.",
+   "pairs": [
+    [
+     "Tropen",
+     "Sonne steht zweimal im Jahr im Zenit"
+    ],
+    [
+     "gemäßigte Zone",
+     "deutliche Jahreszeiten"
+    ],
+    [
+     "Polarzone",
+     "Polartag und Polarnacht"
+    ]
+   ],
+   "explain": "Die Beleuchtungszonen ergeben sich aus dem Einfallswinkel der Sonnenstrahlen."
+  },
+  {
+   "id": "geo-klima-24",
+   "topic": "klima",
+   "format": "tf",
+   "q": "In Deutschland herrscht gemäßigtes Klima im Übergang vom See- zum Landklima.",
+   "answer": true,
+   "explain": "Richtig. Im Westen ist es eher ozeanisch, nach Osten wird es kontinentaler."
+  },
+  {
+   "id": "geo-klimadiagramme-12",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie viel Niederschlag fällt in Erfurt im Jahr?",
+   "options": [
+    "544 mm",
+    "8,6 mm",
+    "72 mm",
+    "2282 mm"
+   ],
+   "answer": 0,
+   "image": "klima_erfurt",
+   "explain": "Die Jahressumme steht oben im Diagramm: 544 mm."
+  },
+  {
+   "id": "geo-klimadiagramme-13",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie hoch ist die Jahresmitteltemperatur in Manaus?",
+   "options": [
+    "26,8 °C",
+    "8,6 °C",
+    "21,6 °C",
+    "-8,8 °C"
+   ],
+   "answer": 0,
+   "image": "klima_manaus",
+   "explain": "Oben im Diagramm steht: Jahresmittel 26,8 °C. In Manaus ist es das ganze Jahr fast gleich warm."
+  },
+  {
+   "id": "geo-klimadiagramme-14",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie viel Niederschlag fällt in Kairo im ganzen Jahr?",
+   "options": [
+    "24 mm",
+    "544 mm",
+    "240 mm",
+    "2400 mm"
+   ],
+   "answer": 0,
+   "image": "klima_kairo",
+   "explain": "Nur 24 mm im Jahr. Kairo liegt in der Wüste."
+  },
+  {
+   "id": "geo-klimadiagramme-15",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "In welchem Monat ist es in Kairo am wärmsten?",
+   "options": [
+    "Juli und August",
+    "Januar",
+    "März",
+    "Dezember"
+   ],
+   "answer": 0,
+   "image": "klima_kairo",
+   "explain": "Juli und August erreichen 27,6 °C. Kairo liegt auf der Nordhalbkugel."
+  },
+  {
+   "id": "geo-klimadiagramme-16",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie viele Monate sind in Mumbai arid?",
+   "options": [
+    "7",
+    "0",
+    "12",
+    "3"
+   ],
+   "answer": 0,
+   "image": "klima_mumbai",
+   "explain": "Von November bis Mai liegt die Niederschlagskurve unter der Temperaturkurve, das sind 7 aride Monate. Im Sommer bringt der Monsun sehr viel Regen."
+  },
+  {
+   "id": "geo-klimadiagramme-17",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie heiß ist es in Kano im wärmsten Monat?",
+   "options": [
+    "31,0 °C",
+    "21,6 °C",
+    "26,5 °C",
+    "40 °C"
+   ],
+   "answer": 0,
+   "image": "klima_kano",
+   "explain": "Der April ist mit 31,0 °C am wärmsten, noch vor der Regenzeit."
+  },
+  {
+   "id": "geo-klimadiagramme-18",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie kalt ist es in Jakutsk im Januar?",
+   "options": [
+    "-38,6 °C",
+    "-6,5 °C",
+    "0 °C",
+    "-8,8 °C"
+   ],
+   "answer": 0,
+   "image": "klima_jakutsk",
+   "explain": "Jakutsk ist eine der kältesten Städte der Erde. -8,8 °C ist das Jahresmittel."
+  },
+  {
+   "id": "geo-klimadiagramme-19",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wann fällt in Brest am meisten Niederschlag?",
+   "options": [
+    "im Winter",
+    "im Sommer",
+    "im Frühling",
+    "das ganze Jahr gleich viel"
+   ],
+   "answer": 0,
+   "image": "klima_brest",
+   "explain": "Im Dezember und Januar fallen 128 und 125 mm. Typisch für Seeklima: Niederschlagsmaximum im Winter."
+  },
+  {
+   "id": "geo-klimadiagramme-20",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Wie viele Monate liegen in Moskau unter 0 °C?",
+   "options": [
+    "5",
+    "2",
+    "0",
+    "8"
+   ],
+   "answer": 0,
+   "image": "klima_moskau",
+   "explain": "Januar, Februar, März, November und Dezember: fünf Monate mit Frost im Mittel."
+  },
+  {
+   "id": "geo-klimadiagramme-21",
+   "topic": "klimadiagramme",
+   "format": "tf",
+   "q": "In Manaus gibt es einen kalten Winter.",
+   "answer": false,
+   "image": "klima_manaus",
+   "explain": "Falsch. Alle Monate liegen zwischen 26 und 28 °C. Es gibt keine thermischen Jahreszeiten."
+  },
+  {
+   "id": "geo-klimadiagramme-22",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Was bedeutet humid?",
+   "options": [
+    "feucht: mehr Niederschlag als Verdunstung",
+    "trocken",
+    "kalt",
+    "windig"
+   ],
+   "answer": 0,
+   "explain": "Humid heißt feucht. Im Diagramm liegt die Niederschlagskurve über der Temperaturkurve."
+  },
+  {
+   "id": "geo-klimadiagramme-23",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Was zeigt die rote Linie in einem Klimadiagramm?",
+   "options": [
+    "die Temperatur im Monatsmittel",
+    "den Niederschlag",
+    "die Sonnenstunden",
+    "den Wind"
+   ],
+   "answer": 0,
+   "explain": "Die rote Kurve zeigt die Temperatur, die blauen Säulen oder die blaue Kurve den Niederschlag."
+  },
+  {
+   "id": "geo-klimadiagramme-24",
+   "topic": "klimadiagramme",
+   "format": "mc",
+   "q": "Welche Station hat den größten Jahresniederschlag?",
+   "options": [
+    "Mumbai",
+    "Erfurt",
+    "Kairo",
+    "Jakutsk"
+   ],
+   "answer": 0,
+   "explain": "Mumbai erhält durch den Monsun 2375 mm im Jahr, Erfurt nur 544 mm, Kairo 24 mm, Jakutsk 241 mm."
+  },
+  {
+   "id": "geo-vegetation-11",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "In welcher Vegetationszone liegt Deutschland?",
+   "options": [
+    "sommergrüner Laub- und Mischwald",
+    "tropischer Regenwald",
+    "Savanne",
+    "Tundra"
+   ],
+   "answer": 0,
+   "explain": "In der gemäßigten Zone wächst von Natur aus Laub- und Mischwald, der im Herbst die Blätter abwirft."
+  },
+  {
+   "id": "geo-vegetation-12",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Was wächst in der Tundra?",
+   "options": [
+    "Moose, Flechten und Zwergsträucher",
+    "hohe Laubbäume",
+    "Palmen",
+    "Kakteen"
+   ],
+   "answer": 0,
+   "explain": "In der Tundra ist der Sommer zu kurz und kalt für Bäume. Es wachsen nur niedrige Pflanzen."
+  },
+  {
+   "id": "geo-vegetation-13",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Was ist die Taiga?",
+   "options": [
+    "der Nadelwaldgürtel im Norden",
+    "eine Wüste in Afrika",
+    "ein Regenwald",
+    "eine Graslandschaft in den Tropen"
+   ],
+   "answer": 0,
+   "explain": "Die Taiga (borealer Nadelwald) erstreckt sich über Skandinavien, Sibirien und Kanada."
+  },
+  {
+   "id": "geo-vegetation-14",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Was ist typisch für die Savanne?",
+   "options": [
+    "Grasland mit einzelnen Bäumen, Regen- und Trockenzeit",
+    "dichter Wald das ganze Jahr",
+    "Eis und Schnee",
+    "Nadelwald"
+   ],
+   "answer": 0,
+   "explain": "Savannen liegen zwischen Regenwald und Wüste, zum Beispiel in Ostafrika."
+  },
+  {
+   "id": "geo-vegetation-15",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Wie haben sich Kakteen an die Wüste angepasst?",
+   "options": [
+    "Sie speichern Wasser und haben Dornen statt Blätter.",
+    "Sie haben besonders große Blätter.",
+    "Sie wachsen nur im Wasser.",
+    "Sie werfen im Herbst die Blätter ab."
+   ],
+   "answer": 0,
+   "explain": "Dornen verringern die Verdunstung, der dicke Stamm speichert Wasser."
+  },
+  {
+   "id": "geo-vegetation-16",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Wie viele Stockwerke hat der tropische Regenwald ungefähr?",
+   "options": [
+    "etwa fünf",
+    "eins",
+    "zwei",
+    "zwanzig"
+   ],
+   "answer": 0,
+   "explain": "Bodenschicht, Krautschicht, Strauchschicht, Baumschicht und die Urwaldriesen bilden die Stockwerke."
+  },
+  {
+   "id": "geo-vegetation-17",
+   "topic": "vegetation",
+   "format": "tf",
+   "q": "Der tropische Regenwald ist der artenreichste Lebensraum an Land.",
+   "answer": true,
+   "explain": "Richtig. Auf kleiner Fläche leben dort mehr Tier- und Pflanzenarten als irgendwo sonst an Land."
+  },
+  {
+   "id": "geo-vegetation-18",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Warum werfen Laubbäume im Herbst die Blätter ab?",
+   "options": [
+    "Damit sie im Winter nicht zu viel Wasser verlieren.",
+    "Weil sie krank sind.",
+    "Weil Tiere die Blätter fressen.",
+    "Damit sie schneller wachsen."
+   ],
+   "answer": 0,
+   "explain": "Im Winter ist der Boden oft gefroren. Ohne Blätter verdunstet der Baum kaum Wasser."
+  },
+  {
+   "id": "geo-vegetation-19",
+   "topic": "vegetation",
+   "format": "match",
+   "q": "Ordne jeder Vegetationszone ein typisches Tier zu.",
+   "pairs": [
+    [
+     "Tundra",
+     "Rentier"
+    ],
+    [
+     "Taiga",
+     "Elch"
+    ],
+    [
+     "Savanne",
+     "Zebra"
+    ],
+    [
+     "tropischer Regenwald",
+     "Faultier"
+    ]
+   ],
+   "explain": "Tiere sind an ihre Vegetationszone angepasst."
+  },
+  {
+   "id": "geo-vegetation-20",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Welche Vegetationszone liegt zwischen Savanne und Wüste?",
+   "options": [
+    "Dornsavanne",
+    "Taiga",
+    "Tundra",
+    "Laubwald"
+   ],
+   "answer": 0,
+   "explain": "Je weniger Regen fällt, desto spärlicher wird die Savanne: Feucht-, Trocken-, Dornsavanne, dann Halbwüste und Wüste."
+  },
+  {
+   "id": "geo-vegetation-21",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Wie heißt die Vegetationszone rund um das Mittelmeer?",
+   "options": [
+    "Hartlaubvegetation (Mittelmeervegetation)",
+    "Taiga",
+    "Tundra",
+    "Regenwald"
+   ],
+   "answer": 0,
+   "explain": "Ölbaum und Korkeiche haben harte, ledrige Blätter, die im trockenen Sommer wenig Wasser verlieren."
+  },
+  {
+   "id": "geo-vegetation-22",
+   "topic": "vegetation",
+   "format": "tf",
+   "q": "Vegetationszonen hängen vor allem von Temperatur und Niederschlag ab.",
+   "answer": true,
+   "explain": "Richtig. Das Klima entscheidet, welche Pflanzen wachsen können."
+  },
+  {
+   "id": "geo-vegetation-23",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Was bedeutet Höhenstufen der Vegetation?",
+   "options": [
+    "Im Gebirge ändert sich die Vegetation mit der Höhe.",
+    "Bäume wachsen immer höher.",
+    "Pflanzen wachsen nur auf Bergen.",
+    "In Tälern gibt es keine Pflanzen."
+   ],
+   "answer": 0,
+   "explain": "In den Alpen folgen von unten nach oben Laubwald, Nadelwald, Matten und Fels mit Eis, ähnlich wie vom Äquator zu den Polen."
+  },
+  {
+   "id": "geo-vegetation-24",
+   "topic": "vegetation",
+   "format": "mc",
+   "q": "Welche Vegetationszone passt zu einem Ort mit 9 Monaten Frost und kurzem, kühlem Sommer?",
+   "options": [
+    "Tundra",
+    "Savanne",
+    "Regenwald",
+    "Hartlaubwald"
+   ],
+   "answer": 0,
+   "explain": "Bei so kurzen, kühlen Sommern wachsen keine Bäume mehr. Das ist typisch für die Tundra."
+  },
+  {
+   "id": "geo-tourismus-11",
+   "topic": "tourismus",
+   "format": "image",
+   "q": "Tippe auf Spanien, eines der beliebtesten Urlaubsländer der Deutschen.",
+   "image": "karte_europa",
+   "regions": {
+    "al": "Albanien",
+    "at": "Österreich",
+    "ba": "Bosnien und Herzegowina",
+    "be": "Belgien",
+    "bg": "Bulgarien",
+    "by": "Belarus",
+    "ch": "Schweiz",
+    "cy": "Zypern",
+    "cz": "Tschechien",
+    "de": "Deutschland",
+    "dk": "Dänemark",
+    "ee": "Estland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "hr": "Kroatien",
+    "hu": "Ungarn",
+    "ie": "Irland",
+    "is": "Island",
+    "it": "Italien",
+    "lt": "Litauen",
+    "lu": "Luxemburg",
+    "lv": "Lettland",
+    "md": "Moldau",
+    "me": "Montenegro",
+    "mk": "Nordmazedonien",
+    "nl": "Niederlande",
+    "no": "Norwegen",
+    "pl": "Polen",
+    "pt": "Portugal",
+    "ro": "Rumänien",
+    "rs": "Serbien",
+    "ru": "Russland",
+    "se": "Schweden",
+    "si": "Slowenien",
+    "sk": "Slowakei",
+    "ua": "Ukraine",
+    "xk": "Kosovo"
+   },
+   "answer": "es",
+   "explain": "Spanien mit den Balearen (Mallorca) und den Kanaren ist seit Jahrzehnten ein Ziel für Badeurlaub."
+  },
+  {
+   "id": "geo-tourismus-12",
+   "topic": "tourismus",
+   "format": "image",
+   "q": "Tippe auf Ägypten, das für Pyramiden und Badeurlaub am Roten Meer bekannt ist.",
+   "image": "karte_afrika",
+   "regions": {
+    "ao": "Angola",
+    "bf": "Burkina Faso",
+    "bi": "Burundi",
+    "bj": "Benin",
+    "bw": "Botswana",
+    "cd": "Demokratische Republik Kongo",
+    "cf": "Zentralafrikanische Republik",
+    "cg": "Republik Kongo",
+    "ci": "Elfenbeinküste",
+    "cm": "Kamerun",
+    "cv": "Kap Verde",
+    "dj": "Dschibuti",
+    "dz": "Algerien",
+    "eg": "Ägypten",
+    "eh": "Westsahara",
+    "er": "Eritrea",
+    "et": "Äthiopien",
+    "ga": "Gabun",
+    "gh": "Ghana",
+    "gm": "Gambia",
+    "gn": "Guinea",
+    "gq": "Äquatorialguinea",
+    "gw": "Guinea-Bissau",
+    "ke": "Kenia",
+    "km": "Komoren",
+    "lr": "Liberia",
+    "ls": "Lesotho",
+    "ly": "Libyen",
+    "ma": "Marokko",
+    "mg": "Madagaskar",
+    "ml": "Mali",
+    "mr": "Mauretanien",
+    "mu": "Mauritius",
+    "mw": "Malawi",
+    "mz": "Mosambik",
+    "na": "Namibia",
+    "ne": "Niger",
+    "ng": "Nigeria",
+    "rw": "Ruanda",
+    "sc": "Seychellen",
+    "sd": "Sudan",
+    "sh": "St. Helena",
+    "sl": "Sierra Leone",
+    "sn": "Senegal",
+    "so": "Somalia",
+    "ss": "Südsudan",
+    "st": "São Tomé und Príncipe",
+    "sz": "Eswatini",
+    "td": "Tschad",
+    "tg": "Togo",
+    "tn": "Tunesien",
+    "tz": "Tansania",
+    "ug": "Uganda",
+    "za": "Südafrika",
+    "zm": "Sambia",
+    "zw": "Simbabwe"
+   },
+   "answer": "eg",
+   "explain": "Ägypten liegt im Nordosten Afrikas. Kulturreisen zu den Pyramiden verbinden viele mit Badeurlaub."
+  },
+  {
+   "id": "geo-tourismus-13",
+   "topic": "tourismus",
+   "format": "image",
+   "q": "Tippe auf die Malediven, eine Inselgruppe im Indischen Ozean.",
+   "image": "karte_suedostasien",
+   "regions": {
+    "af": "Afghanistan",
+    "bd": "Bangladesch",
+    "bn": "Brunei",
+    "bt": "Bhutan",
+    "cn": "China",
+    "hk": "Hongkong",
+    "id": "Indonesien",
+    "in": "Indien",
+    "ir": "Iran",
+    "jp": "Japan",
+    "kh": "Kambodscha",
+    "kp": "Nordkorea",
+    "kr": "Südkorea",
+    "la": "Laos",
+    "lk": "Sri Lanka",
+    "mm": "Myanmar",
+    "mo": "Macao",
+    "mv": "Malediven",
+    "my": "Malaysia",
+    "np": "Nepal",
+    "ph": "Philippinen",
+    "pk": "Pakistan",
+    "sg": "Singapur",
+    "th": "Thailand",
+    "tl": "Osttimor",
+    "tw": "Taiwan",
+    "vn": "Vietnam"
+   },
+   "answer": "mv",
+   "explain": "Die Malediven leben stark vom Tourismus. Durch den steigenden Meeresspiegel sind sie bedroht."
+  },
+  {
+   "id": "geo-tourismus-14",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Was ist Massentourismus?",
+   "options": [
+    "sehr viele Touristen am selben Ort zur selben Zeit",
+    "eine Reise allein",
+    "Urlaub auf dem Bauernhof",
+    "eine Klassenfahrt"
+   ],
+   "answer": 0,
+   "explain": "Massentourismus bringt Geld, belastet aber Natur, Wasser und Einwohner."
+  },
+  {
+   "id": "geo-tourismus-15",
+   "topic": "tourismus",
+   "format": "multi",
+   "q": "Welche Vorteile kann Tourismus für ein Land haben?",
+   "options": [
+    "Arbeitsplätze",
+    "Einnahmen",
+    "bessere Straßen und Flughäfen",
+    "mehr Müll"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Tourismus schafft Arbeit und Einnahmen und verbessert die Infrastruktur. Mehr Müll ist ein Nachteil."
+  },
+  {
+   "id": "geo-tourismus-16",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Warum ist eine Flugreise schlecht fürs Klima?",
+   "options": [
+    "Flugzeuge stoßen viel Kohlenstoffdioxid aus.",
+    "Flugzeuge sind zu laut.",
+    "Flugzeuge machen Wolken.",
+    "Flugzeuge sind teuer."
+   ],
+   "answer": 0,
+   "explain": "Pro Person und Kilometer verursacht ein Flug viel mehr CO₂ als eine Bahnreise."
+  },
+  {
+   "id": "geo-tourismus-17",
+   "topic": "tourismus",
+   "format": "tf",
+   "q": "Der Thüringer Wald ist ein Ziel für Wander- und Wintersporturlaub.",
+   "answer": true,
+   "explain": "Richtig. Der Rennsteig ist ein bekannter Wanderweg, Oberhof ein Wintersportort."
+  },
+  {
+   "id": "geo-tourismus-18",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Welcher bekannte Wanderweg führt über den Kamm des Thüringer Waldes?",
+   "options": [
+    "Rennsteig",
+    "Jakobsweg",
+    "Malerweg",
+    "Harzer Hexenstieg"
+   ],
+   "answer": 0,
+   "explain": "Der Rennsteig ist etwa 170 km lang und einer der ältesten Fernwanderwege Deutschlands."
+  },
+  {
+   "id": "geo-tourismus-19",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Was ist Städtetourismus?",
+   "options": [
+    "Reisen, um Städte mit ihren Sehenswürdigkeiten zu erleben",
+    "Urlaub nur am Strand",
+    "Arbeit in einer Stadt",
+    "Umzug in eine Stadt"
+   ],
+   "answer": 0,
+   "explain": "Beliebte Ziele sind Berlin, Paris, Rom oder in Thüringen Weimar und Erfurt."
+  },
+  {
+   "id": "geo-tourismus-20",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Warum wird es in manchen Alpenorten schwieriger, Skitourismus anzubieten?",
+   "options": [
+    "Durch den Klimawandel fällt weniger Schnee.",
+    "Weil die Berge kleiner werden.",
+    "Weil Skifahren verboten ist.",
+    "Weil es zu viele Hotels gibt."
+   ],
+   "answer": 0,
+   "explain": "In tieferen Lagen fehlt zunehmend Schnee. Viele Orte nutzen Schneekanonen, die viel Wasser und Strom brauchen."
+  },
+  {
+   "id": "geo-tourismus-21",
+   "topic": "tourismus",
+   "format": "match",
+   "q": "Ordne jedem Urlaubsziel die passende Tourismusart zu.",
+   "pairs": [
+    [
+     "Mallorca",
+     "Badeurlaub"
+    ],
+    [
+     "Rom",
+     "Städtereise"
+    ],
+    [
+     "Kenia-Safari",
+     "Naturtourismus"
+    ],
+    [
+     "Alpen im Winter",
+     "Wintersport"
+    ]
+   ],
+   "explain": "Verschiedene Ziele ziehen verschiedene Touristen an."
+  },
+  {
+   "id": "geo-tourismus-22",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Was kannst du selbst für nachhaltiges Reisen tun?",
+   "options": [
+    "mit der Bahn statt mit dem Flugzeug reisen",
+    "möglichst oft fliegen",
+    "Müll am Strand lassen",
+    "nur in großen Hotelketten wohnen"
+   ],
+   "answer": 0,
+   "explain": "Bahnfahren, regionale Angebote nutzen und Natur schonen macht Reisen nachhaltiger."
+  },
+  {
+   "id": "geo-tourismus-23",
+   "topic": "tourismus",
+   "format": "tf",
+   "q": "Tourismus kann auch zur Überlastung von Wasserreserven führen, zum Beispiel durch Pools und Golfplätze in trockenen Gebieten.",
+   "answer": true,
+   "explain": "Richtig. In Südspanien oder auf Inseln wird das Wasser im Sommer knapp."
+  },
+  {
+   "id": "geo-tourismus-24",
+   "topic": "tourismus",
+   "format": "mc",
+   "q": "Was bedeutet Saisonabhängigkeit im Tourismus?",
+   "options": [
+    "Viele Gäste kommen nur zu bestimmten Jahreszeiten.",
+    "Hotels sind immer voll.",
+    "Touristen bleiben das ganze Jahr.",
+    "Es gibt keine Ferien."
+   ],
+   "answer": 0,
+   "explain": "In der Nebensaison stehen Hotels oft leer, und viele Beschäftigte haben dann keine Arbeit."
+  },
+  {
+   "id": "geo-landwirtschaft-13",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Was ist Subsistenzwirtschaft?",
+   "options": [
+    "Landwirtschaft vor allem für die eigene Familie",
+    "Landwirtschaft nur für den Export",
+    "Fischfang im Meer",
+    "Anbau in Gewächshäusern"
+   ],
+   "answer": 0,
+   "explain": "Kleinbauern erzeugen, was sie selbst brauchen. Überschüsse verkaufen sie auf dem Markt."
+  },
+  {
+   "id": "geo-landwirtschaft-14",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Was ist Massentierhaltung?",
+   "options": [
+    "sehr viele Tiere auf engem Raum",
+    "Tiere, die frei auf der Weide leben",
+    "ein Zoo",
+    "ein Bio-Bauernhof"
+   ],
+   "answer": 0,
+   "explain": "Massentierhaltung erzeugt billiges Fleisch, steht aber wegen Tierwohl und Umweltbelastung in der Kritik."
+  },
+  {
+   "id": "geo-landwirtschaft-15",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Was ist ökologischer Landbau?",
+   "options": [
+    "Anbau ohne chemische Pflanzenschutzmittel und Kunstdünger",
+    "Anbau nur von Getreide",
+    "Anbau mit besonders viel Dünger",
+    "Landwirtschaft nur im Gebirge"
+   ],
+   "answer": 0,
+   "explain": "Bio-Landwirte setzen auf natürliche Dünger, Fruchtwechsel und artgerechte Tierhaltung."
+  },
+  {
+   "id": "geo-landwirtschaft-16",
+   "topic": "landwirtschaft",
+   "format": "multi",
+   "q": "Welche Produkte stammen oft von Plantagen in den Tropen?",
+   "options": [
+    "Kaffee",
+    "Kakao",
+    "Bananen",
+    "Kartoffeln"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Kaffee, Kakao, Bananen, Tee und Palmöl kommen oft von Plantagen. Kartoffeln wachsen auch bei uns."
+  },
+  {
+   "id": "geo-landwirtschaft-17",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Was ist Bewässerungsfeldbau?",
+   "options": [
+    "Anbau in trockenen Gebieten mit künstlicher Wasserzufuhr",
+    "Anbau im Regenwald ohne Wasser",
+    "Fischzucht",
+    "Anbau auf dem Wasser"
+   ],
+   "answer": 0,
+   "explain": "Am Nil in Ägypten wird schon seit Jahrtausenden bewässert."
+  },
+  {
+   "id": "geo-landwirtschaft-18",
+   "topic": "landwirtschaft",
+   "format": "tf",
+   "q": "Für ein Kilogramm Rindfleisch braucht man viel mehr Fläche und Wasser als für ein Kilogramm Getreide.",
+   "answer": true,
+   "explain": "Richtig. Rinder fressen Futter, das auch auf Feldern wächst. Deshalb belastet Fleisch die Umwelt stärker."
+  },
+  {
+   "id": "geo-landwirtschaft-19",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Welche Getreideart wird in Thüringen am häufigsten angebaut?",
+   "options": [
+    "Weizen",
+    "Reis",
+    "Mais für Popcorn",
+    "Hirse"
+   ],
+   "answer": 0,
+   "explain": "Auf den fruchtbaren Böden des Thüringer Beckens wird vor allem Weizen angebaut, außerdem Gerste und Raps."
+  },
+  {
+   "id": "geo-landwirtschaft-20",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Was ist das Thüringer Becken?",
+   "options": [
+    "ein fruchtbares Ackerbaugebiet in der Mitte Thüringens",
+    "ein See",
+    "ein Gebirge",
+    "ein Stausee"
+   ],
+   "answer": 0,
+   "explain": "Das Thüringer Becken ist trocken und warm, hat fruchtbare Böden und ist eine Kornkammer Thüringens."
+  },
+  {
+   "id": "geo-landwirtschaft-21",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Warum ist Palmöl umstritten?",
+   "options": [
+    "Für Plantagen wird Regenwald gerodet.",
+    "Es schmeckt nicht.",
+    "Es ist zu teuer.",
+    "Es ist giftig."
+   ],
+   "answer": 0,
+   "explain": "In Indonesien und Malaysia wurden große Regenwaldflächen für Ölpalmen gerodet. Dabei verschwinden Lebensräume, zum Beispiel des Orang-Utans."
+  },
+  {
+   "id": "geo-landwirtschaft-22",
+   "topic": "landwirtschaft",
+   "format": "match",
+   "q": "Ordne jedes Produkt seinem Herkunftsgebiet zu.",
+   "pairs": [
+    [
+     "Kakao",
+     "Westafrika"
+    ],
+    [
+     "Reis",
+     "Süd- und Ostasien"
+    ],
+    [
+     "Soja",
+     "Brasilien"
+    ]
+   ],
+   "explain": "Viele unserer Lebensmittel kommen aus fernen Ländern."
+  },
+  {
+   "id": "geo-landwirtschaft-23",
+   "topic": "landwirtschaft",
+   "format": "mc",
+   "q": "Was ist Hunger im Sinne der Geographie?",
+   "options": [
+    "Menschen haben dauerhaft nicht genug zu essen.",
+    "ein kurzes Hungergefühl vor dem Mittag",
+    "eine Diät",
+    "ein Fasttag"
+   ],
+   "answer": 0,
+   "explain": "Weltweit hungern Hunderte Millionen Menschen, vor allem in Afrika und Südasien."
+  },
+  {
+   "id": "geo-landwirtschaft-24",
+   "topic": "landwirtschaft",
+   "format": "multi",
+   "q": "Was sind Ursachen für Hunger?",
+   "options": [
+    "Dürren und Missernten",
+    "Kriege",
+    "Armut",
+    "zu viele Supermärkte"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Hunger hat oft mehrere Ursachen gleichzeitig: Natur, Konflikte und Armut."
+  },
+  {
+   "id": "geo-energie-11",
+   "topic": "energie",
+   "format": "multi",
+   "q": "Welche Energieträger sind fossil?",
+   "options": [
+    "Braunkohle",
+    "Erdöl",
+    "Erdgas",
+    "Wind",
+    "Sonne"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Fossile Energieträger sind vor Millionen Jahren aus Pflanzen und Kleinstlebewesen entstanden. Sie sind endlich."
+  },
+  {
+   "id": "geo-energie-12",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Welches Gas entsteht beim Verbrennen von Kohle, Öl und Gas und verstärkt den Treibhauseffekt?",
+   "options": [
+    "Kohlenstoffdioxid",
+    "Sauerstoff",
+    "Stickstoff",
+    "Helium"
+   ],
+   "answer": 0,
+   "explain": "CO₂ ist das wichtigste Treibhausgas, das der Mensch freisetzt."
+  },
+  {
+   "id": "geo-energie-13",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was ist ein Tagebau?",
+   "options": [
+    "Abbau von Rohstoffen direkt von der Oberfläche in einer großen Grube",
+    "Abbau in Stollen unter der Erde",
+    "ein Kraftwerk",
+    "ein Windpark"
+   ],
+   "answer": 0,
+   "explain": "Braunkohle liegt nah an der Oberfläche und wird im Tagebau mit großen Baggern abgebaut."
+  },
+  {
+   "id": "geo-energie-14",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Woraus gewinnt eine Photovoltaikanlage Strom?",
+   "options": [
+    "aus Sonnenlicht",
+    "aus Wind",
+    "aus Wasser",
+    "aus Kohle"
+   ],
+   "answer": 0,
+   "explain": "Solarzellen wandeln Sonnenlicht direkt in elektrischen Strom um."
+  },
+  {
+   "id": "geo-energie-15",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was ist ein Nachteil von Windkraft?",
+   "options": [
+    "Sie liefert nur Strom, wenn der Wind weht.",
+    "Sie stößt viel CO₂ aus.",
+    "Sie verbraucht Kohle.",
+    "Sie macht das Grundwasser giftig."
+   ],
+   "answer": 0,
+   "explain": "Wind und Sonne schwanken. Deshalb braucht man Speicher und gut ausgebaute Stromnetze."
+  },
+  {
+   "id": "geo-energie-16",
+   "topic": "energie",
+   "format": "tf",
+   "q": "Erdöl wird nicht nur als Treibstoff, sondern auch für Kunststoffe verwendet.",
+   "answer": true,
+   "explain": "Richtig. Aus Erdöl werden Plastik, Farben, Medikamente und vieles mehr hergestellt."
+  },
+  {
+   "id": "geo-energie-17",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was bedeutet Energiewende?",
+   "options": [
+    "Umstieg von fossilen und atomaren Energieträgern auf erneuerbare Energien",
+    "mehr Kohlekraftwerke bauen",
+    "Strom nur nachts nutzen",
+    "Benzin billiger machen"
+   ],
+   "answer": 0,
+   "explain": "Deutschland will die Stromversorgung auf Wind, Sonne, Wasser und Biomasse umstellen."
+  },
+  {
+   "id": "geo-energie-18",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was ist ein Pumpspeicherkraftwerk?",
+   "options": [
+    "ein Kraftwerk, das Wasser nach oben pumpt und bei Bedarf wieder Strom erzeugt",
+    "ein Kohlekraftwerk",
+    "ein Solarpark",
+    "eine Tankstelle"
+   ],
+   "answer": 0,
+   "explain": "Bei Stromüberschuss wird Wasser bergauf gepumpt. Wird Strom gebraucht, fließt es durch Turbinen zurück. In Goldisthal in Thüringen steht eines der größten Deutschlands."
+  },
+  {
+   "id": "geo-energie-19",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Wo steht eines der größten Pumpspeicherkraftwerke Deutschlands?",
+   "options": [
+    "in Goldisthal in Thüringen",
+    "in Hamburg",
+    "auf Sylt",
+    "in Köln"
+   ],
+   "answer": 0,
+   "explain": "Das Pumpspeicherwerk Goldisthal im Thüringer Schiefergebirge ging 2003 in Betrieb."
+  },
+  {
+   "id": "geo-energie-20",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was ist Biomasse als Energieträger?",
+   "options": [
+    "Pflanzen und Abfälle, aus denen Energie gewonnen wird",
+    "ein Gestein",
+    "ein Gas aus dem All",
+    "Uran"
+   ],
+   "answer": 0,
+   "explain": "Holz, Mais, Gülle und Bioabfälle können verbrannt oder zu Biogas vergoren werden."
+  },
+  {
+   "id": "geo-energie-21",
+   "topic": "energie",
+   "format": "tf",
+   "q": "Die Vorräte an Erdöl und Kohle sind unbegrenzt.",
+   "answer": false,
+   "explain": "Falsch. Fossile Energieträger sind in Millionen Jahren entstanden und werden viel schneller verbraucht, als sie sich neu bilden."
+  },
+  {
+   "id": "geo-energie-22",
+   "topic": "energie",
+   "format": "match",
+   "q": "Ordne jedem Kraftwerk seinen Energieträger zu.",
+   "pairs": [
+    [
+     "Windrad",
+     "Wind"
+    ],
+    [
+     "Solarpark",
+     "Sonne"
+    ],
+    [
+     "Talsperre mit Turbine",
+     "Wasser"
+    ],
+    [
+     "Biogasanlage",
+     "Biomasse"
+    ]
+   ],
+   "explain": "Das sind alles erneuerbare Energieträger."
+  },
+  {
+   "id": "geo-energie-23",
+   "topic": "energie",
+   "format": "multi",
+   "q": "Wie kannst du Energie sparen?",
+   "options": [
+    "Licht ausschalten, wenn du den Raum verlässt",
+    "Geräte nicht im Stand-by lassen",
+    "Stoßlüften statt Kipplüften",
+    "die Heizung bei offenem Fenster laufen lassen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Kleine Gewohnheiten sparen Energie und Geld."
+  },
+  {
+   "id": "geo-energie-24",
+   "topic": "energie",
+   "format": "mc",
+   "q": "Was passiert mit einem Tagebau, wenn die Kohle abgebaut ist?",
+   "options": [
+    "Er wird rekultiviert, oft entstehen Seen.",
+    "Er bleibt für immer ein Loch.",
+    "Er wird zu einem Vulkan.",
+    "Er wird mit Kohle wieder aufgefüllt."
+   ],
+   "answer": 0,
+   "explain": "Viele ehemalige Tagebaue in Mitteldeutschland wurden geflutet, zum Beispiel im Leipziger Neuseenland."
+  },
+  {
+   "id": "geo-bevoelkerung-13",
+   "topic": "bevoelkerung",
+   "format": "image",
+   "q": "Tippe auf Indien, das Land mit den meisten Einwohnern.",
+   "image": "karte_suedostasien",
+   "regions": {
+    "af": "Afghanistan",
+    "bd": "Bangladesch",
+    "bn": "Brunei",
+    "bt": "Bhutan",
+    "cn": "China",
+    "hk": "Hongkong",
+    "id": "Indonesien",
+    "in": "Indien",
+    "ir": "Iran",
+    "jp": "Japan",
+    "kh": "Kambodscha",
+    "kp": "Nordkorea",
+    "kr": "Südkorea",
+    "la": "Laos",
+    "lk": "Sri Lanka",
+    "mm": "Myanmar",
+    "mo": "Macao",
+    "mv": "Malediven",
+    "my": "Malaysia",
+    "np": "Nepal",
+    "ph": "Philippinen",
+    "pk": "Pakistan",
+    "sg": "Singapur",
+    "th": "Thailand",
+    "tl": "Osttimor",
+    "tw": "Taiwan",
+    "vn": "Vietnam"
+   },
+   "answer": "in",
+   "explain": "Indien hat China 2023 als bevölkerungsreichstes Land abgelöst. Beide haben über 1,4 Milliarden Einwohner."
+  },
+  {
+   "id": "geo-bevoelkerung-14",
+   "topic": "bevoelkerung",
+   "format": "image",
+   "q": "Tippe auf Nigeria, das Land mit den meisten Einwohnern Afrikas.",
+   "image": "karte_afrika",
+   "regions": {
+    "ao": "Angola",
+    "bf": "Burkina Faso",
+    "bi": "Burundi",
+    "bj": "Benin",
+    "bw": "Botswana",
+    "cd": "Demokratische Republik Kongo",
+    "cf": "Zentralafrikanische Republik",
+    "cg": "Republik Kongo",
+    "ci": "Elfenbeinküste",
+    "cm": "Kamerun",
+    "cv": "Kap Verde",
+    "dj": "Dschibuti",
+    "dz": "Algerien",
+    "eg": "Ägypten",
+    "eh": "Westsahara",
+    "er": "Eritrea",
+    "et": "Äthiopien",
+    "ga": "Gabun",
+    "gh": "Ghana",
+    "gm": "Gambia",
+    "gn": "Guinea",
+    "gq": "Äquatorialguinea",
+    "gw": "Guinea-Bissau",
+    "ke": "Kenia",
+    "km": "Komoren",
+    "lr": "Liberia",
+    "ls": "Lesotho",
+    "ly": "Libyen",
+    "ma": "Marokko",
+    "mg": "Madagaskar",
+    "ml": "Mali",
+    "mr": "Mauretanien",
+    "mu": "Mauritius",
+    "mw": "Malawi",
+    "mz": "Mosambik",
+    "na": "Namibia",
+    "ne": "Niger",
+    "ng": "Nigeria",
+    "rw": "Ruanda",
+    "sc": "Seychellen",
+    "sd": "Sudan",
+    "sh": "St. Helena",
+    "sl": "Sierra Leone",
+    "sn": "Senegal",
+    "so": "Somalia",
+    "ss": "Südsudan",
+    "st": "São Tomé und Príncipe",
+    "sz": "Eswatini",
+    "td": "Tschad",
+    "tg": "Togo",
+    "tn": "Tunesien",
+    "tz": "Tansania",
+    "ug": "Uganda",
+    "za": "Südafrika",
+    "zm": "Sambia",
+    "zw": "Simbabwe"
+   },
+   "answer": "ng",
+   "explain": "Nigeria hat über 200 Millionen Einwohner und wächst schnell."
+  },
+  {
+   "id": "geo-bevoelkerung-15",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was ist eine Bevölkerungspyramide?",
+   "options": [
+    "ein Diagramm, das den Altersaufbau einer Bevölkerung zeigt",
+    "ein Bauwerk in Ägypten",
+    "eine Karte der Städte",
+    "eine Tabelle der Geburten"
+   ],
+   "answer": 0,
+   "explain": "Links stehen die Männer, rechts die Frauen, unten die jungen und oben die alten Jahrgänge."
+  },
+  {
+   "id": "geo-bevoelkerung-16",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was bedeutet Verstädterung?",
+   "options": [
+    "Immer mehr Menschen ziehen in Städte.",
+    "Städte werden kleiner.",
+    "Dörfer werden zu Wäldern.",
+    "Menschen ziehen aufs Land."
+   ],
+   "answer": 0,
+   "explain": "Heute lebt mehr als die Hälfte der Menschheit in Städten."
+  },
+  {
+   "id": "geo-bevoelkerung-17",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was ist eine Megastadt?",
+   "options": [
+    "eine Stadt mit mehr als 10 Millionen Einwohnern",
+    "eine Hauptstadt",
+    "eine sehr alte Stadt",
+    "eine Stadt am Meer"
+   ],
+   "answer": 0,
+   "explain": "Beispiele sind Tokio, Delhi, Shanghai, São Paulo oder Lagos."
+  },
+  {
+   "id": "geo-bevoelkerung-18",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was sind Push-Faktoren der Migration?",
+   "options": [
+    "Gründe, die Menschen aus ihrer Heimat wegdrängen",
+    "Gründe, die ein Zielland anziehend machen",
+    "Reisekosten",
+    "Sprachkurse"
+   ],
+   "answer": 0,
+   "explain": "Krieg, Armut oder Dürre sind Push-Faktoren. Arbeit und Sicherheit im Zielland sind Pull-Faktoren."
+  },
+  {
+   "id": "geo-bevoelkerung-19",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was sind Pull-Faktoren der Migration?",
+   "options": [
+    "Gründe, die ein Zielland anziehend machen",
+    "Gründe, die Menschen vertreiben",
+    "Naturkatastrophen",
+    "Kriege"
+   ],
+   "answer": 0,
+   "explain": "Arbeitsplätze, Sicherheit, Bildung oder Familie im Zielland ziehen Menschen an."
+  },
+  {
+   "id": "geo-bevoelkerung-20",
+   "topic": "bevoelkerung",
+   "format": "tf",
+   "q": "In Deutschland werden mehr Menschen alt als früher, und es gibt weniger Kinder.",
+   "answer": true,
+   "explain": "Richtig. Das nennt man demographischen Wandel. Die Bevölkerungspyramide sieht eher aus wie eine Urne."
+  },
+  {
+   "id": "geo-bevoelkerung-21",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was sind Slums?",
+   "options": [
+    "arme, oft ungeplante Wohnviertel am Rand großer Städte",
+    "Villenviertel",
+    "Industriegebiete",
+    "Parks"
+   ],
+   "answer": 0,
+   "explain": "In vielen Megastädten leben Menschen in einfachen Hütten ohne sauberes Wasser und Strom."
+  },
+  {
+   "id": "geo-bevoelkerung-22",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was bedeutet Bevölkerungsdichte?",
+   "options": [
+    "Zahl der Einwohner pro Quadratkilometer",
+    "Zahl aller Einwohner eines Landes",
+    "Zahl der Geburten im Jahr",
+    "Größe eines Landes"
+   ],
+   "answer": 0,
+   "explain": "Deutschland hat etwa 235 Einwohner pro km², Russland nur etwa 9."
+  },
+  {
+   "id": "geo-bevoelkerung-23",
+   "topic": "bevoelkerung",
+   "format": "multi",
+   "q": "Welche Folgen hat ein schnelles Bevölkerungswachstum für ein armes Land?",
+   "options": [
+    "Es braucht mehr Schulen.",
+    "Es braucht mehr Nahrung.",
+    "Es braucht mehr Arbeitsplätze.",
+    "Es wird automatisch reicher."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Viele junge Menschen brauchen Bildung, Nahrung und Arbeit. Das ist eine große Herausforderung."
+  },
+  {
+   "id": "geo-bevoelkerung-24",
+   "topic": "bevoelkerung",
+   "format": "mc",
+   "q": "Was ist Binnenmigration?",
+   "options": [
+    "Wanderung innerhalb eines Landes",
+    "Auswanderung über das Meer",
+    "Urlaub im Ausland",
+    "Wanderung von Tieren"
+   ],
+   "answer": 0,
+   "explain": "Zum Beispiel ziehen junge Menschen aus ländlichen Gebieten Thüringens nach Leipzig oder Berlin."
+  },
+  {
+   "id": "geo-gesteine-12",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Wie entsteht Sedimentgestein?",
+   "options": [
+    "durch Ablagerung und Verfestigung von Schichten",
+    "durch Abkühlung von Magma",
+    "durch Druck und Hitze tief in der Erde",
+    "durch Blitzschlag"
+   ],
+   "answer": 0,
+   "explain": "Sand, Ton und Kalkreste lagern sich in Schichten ab und werden über lange Zeit zu Gestein, zum Beispiel Sandstein."
+  },
+  {
+   "id": "geo-gesteine-13",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Wie entsteht metamorphes Gestein?",
+   "options": [
+    "Bestehendes Gestein wird durch Druck und Hitze umgewandelt.",
+    "Lava kühlt ab.",
+    "Sand wird vom Wind verweht.",
+    "Pflanzen wachsen auf Fels."
+   ],
+   "answer": 0,
+   "explain": "So wird aus Kalkstein Marmor, aus Tonstein Schiefer."
+  },
+  {
+   "id": "geo-gesteine-14",
+   "topic": "gesteine",
+   "format": "match",
+   "q": "Ordne jedem Gestein seine Entstehung zu.",
+   "pairs": [
+    [
+     "Granit",
+     "magmatisch"
+    ],
+    [
+     "Sandstein",
+     "Sediment"
+    ],
+    [
+     "Marmor",
+     "metamorph"
+    ]
+   ],
+   "explain": "Granit entsteht aus langsam abgekühltem Magma in der Tiefe."
+  },
+  {
+   "id": "geo-gesteine-15",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Welches Gestein findet man häufig im Thüringer Becken und bei Jena an den Hängen der Saale?",
+   "options": [
+    "Muschelkalk",
+    "Granit",
+    "Basalt",
+    "Marmor"
+   ],
+   "answer": 0,
+   "explain": "Der Muschelkalk ist ein Sedimentgestein aus einem flachen Meer vor etwa 240 Millionen Jahren. Darin findet man viele Fossilien."
+  },
+  {
+   "id": "geo-gesteine-16",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Was sind Fossilien?",
+   "options": [
+    "Überreste oder Abdrücke von Lebewesen im Gestein",
+    "besonders harte Steine",
+    "Kristalle",
+    "Vulkangestein"
+   ],
+   "answer": 0,
+   "explain": "Fossilien zeigen, welche Lebewesen früher gelebt haben, zum Beispiel Muscheln, Ammoniten oder Dinosaurier."
+  },
+  {
+   "id": "geo-gesteine-17",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Was ist Verwitterung?",
+   "options": [
+    "die Zerkleinerung und Zersetzung von Gestein an Ort und Stelle",
+    "der Transport von Sand durch Flüsse",
+    "die Entstehung von Vulkanen",
+    "das Schmelzen von Gletschern"
+   ],
+   "answer": 0,
+   "explain": "Verwitterung zerkleinert Gestein. Erosion transportiert es dann ab."
+  },
+  {
+   "id": "geo-gesteine-18",
+   "topic": "gesteine",
+   "format": "tf",
+   "q": "Granit ist ein Gestein, das tief in der Erde langsam aus Magma erstarrt ist.",
+   "answer": true,
+   "explain": "Richtig. Weil es langsam abkühlte, konnten sich große Kristalle bilden: Quarz, Feldspat und Glimmer."
+  },
+  {
+   "id": "geo-gesteine-19",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Wie alt ist die Erde ungefähr?",
+   "options": [
+    "4,6 Milliarden Jahre",
+    "6000 Jahre",
+    "460 Millionen Jahre",
+    "46 Milliarden Jahre"
+   ],
+   "answer": 0,
+   "explain": "Die Erde ist etwa 4,6 Milliarden Jahre alt."
+  },
+  {
+   "id": "geo-gesteine-20",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Woraus besteht Kalkstein hauptsächlich?",
+   "options": [
+    "aus Schalen und Skeletten von Meerestieren",
+    "aus Lava",
+    "aus Holz",
+    "aus Salz"
+   ],
+   "answer": 0,
+   "explain": "Kalkstein entsteht oft in Meeren aus den Kalkschalen abgestorbener Tiere."
+  },
+  {
+   "id": "geo-gesteine-21",
+   "topic": "gesteine",
+   "format": "order",
+   "q": "Ordne die Schritte des Gesteinskreislaufs, beginnend mit Magma.",
+   "items": [
+    "Magma kühlt ab zu magmatischem Gestein",
+    "Gestein verwittert",
+    "Teilchen werden abgelagert und zu Sedimentgestein",
+    "Druck und Hitze machen daraus metamorphes Gestein"
+   ],
+   "explain": "Der Gesteinskreislauf dauert Millionen Jahre und beginnt immer wieder von vorn."
+  },
+  {
+   "id": "geo-gesteine-22",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Was passiert bei der Wurzelsprengung?",
+   "options": [
+    "Pflanzenwurzeln wachsen in Spalten und sprengen das Gestein.",
+    "Wasser gefriert in Spalten.",
+    "Säure löst Kalk auf.",
+    "Wind schleift Steine."
+   ],
+   "answer": 0,
+   "explain": "Wurzelsprengung ist eine Form der biologischen Verwitterung."
+  },
+  {
+   "id": "geo-gesteine-23",
+   "topic": "gesteine",
+   "format": "tf",
+   "q": "Tropfsteinhöhlen entstehen, weil Wasser Kalk löst und an anderer Stelle wieder ablagert.",
+   "answer": true,
+   "explain": "Richtig. Kohlensäurehaltiges Wasser löst Kalk. Tropft es in der Höhle von der Decke, lagert sich der Kalk langsam wieder ab."
+  },
+  {
+   "id": "geo-gesteine-24",
+   "topic": "gesteine",
+   "format": "mc",
+   "q": "Welches Erdzeitalter nennt man auch Zeitalter der Dinosaurier?",
+   "options": [
+    "Erdmittelalter (Mesozoikum)",
+    "Erdneuzeit",
+    "Erdaltertum",
+    "Erdurzeit"
+   ],
+   "answer": 0,
+   "explain": "Im Erdmittelalter (Trias, Jura, Kreide) lebten die Dinosaurier."
+  },
+  {
+   "id": "geo-formung-11",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist ein Mäander?",
+   "options": [
+    "eine Flussschlinge",
+    "ein Berg",
+    "ein Wasserfall",
+    "ein Gletscher"
+   ],
+   "answer": 0,
+   "explain": "In flachen Gebieten windet sich ein Fluss in Schlingen. Am Prallhang trägt er ab, am Gleithang lagert er ab."
+  },
+  {
+   "id": "geo-formung-12",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Wo lagert ein Fluss Sand und Kies ab?",
+   "options": [
+    "am Gleithang (Innenseite der Kurve)",
+    "am Prallhang (Außenseite)",
+    "am Wasserfall",
+    "an der Quelle"
+   ],
+   "answer": 0,
+   "explain": "Am Gleithang fließt das Wasser langsam, deshalb sinkt Material ab."
+  },
+  {
+   "id": "geo-formung-13",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist ein Delta?",
+   "options": [
+    "eine Flussmündung, die sich in viele Arme aufteilt",
+    "ein Gebirge",
+    "eine Wüste",
+    "eine Quelle"
+   ],
+   "answer": 0,
+   "explain": "Der Fluss lagert an der Mündung so viel ab, dass sich Inseln und Arme bilden. Ein Beispiel ist das Nildelta."
+  },
+  {
+   "id": "geo-formung-14",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Welches Tal hat ein Gletscher geformt?",
+   "options": [
+    "Trogtal (U-Tal)",
+    "Kerbtal (V-Tal)",
+    "Canyon",
+    "Klamm"
+   ],
+   "answer": 0,
+   "explain": "Gletscher schürfen breite Täler mit steilen Wänden aus. Flüsse schneiden dagegen V-förmige Kerbtäler."
+  },
+  {
+   "id": "geo-formung-15",
+   "topic": "formung",
+   "format": "tf",
+   "q": "Ein Fluss gräbt im Gebirge eher in die Tiefe, im Flachland eher in die Breite.",
+   "answer": true,
+   "explain": "Richtig. Im Gebirge fließt er schnell und erodiert in die Tiefe. Im Flachland pendelt er hin und her."
+  },
+  {
+   "id": "geo-formung-16",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Wie entstehen Kliffs an Steilküsten?",
+   "options": [
+    "Die Brandung untergräbt die Küste, bis sie abbricht.",
+    "Durch Vulkane.",
+    "Durch Gletscher.",
+    "Durch Wind allein."
+   ],
+   "answer": 0,
+   "explain": "Die Wellen schlagen gegen den Fuß der Küste. Oben bricht das Gestein nach. Ein Beispiel sind die Kreidefelsen auf Rügen."
+  },
+  {
+   "id": "geo-formung-17",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist eine Wanderdüne?",
+   "options": [
+    "eine Düne, die der Wind langsam weiterschiebt",
+    "ein Gebirge aus Fels",
+    "ein Fluss in der Wüste",
+    "eine Oase"
+   ],
+   "answer": 0,
+   "explain": "Der Wind trägt Sand auf der flachen Seite hinauf und lässt ihn auf der steilen Seite hinunterrieseln."
+  },
+  {
+   "id": "geo-formung-18",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist ein Wadi?",
+   "options": [
+    "ein meist trockenes Flusstal in der Wüste",
+    "ein Gletscher",
+    "ein Vulkan",
+    "eine Insel"
+   ],
+   "answer": 0,
+   "explain": "Wadis führen nur nach seltenen Regenfällen Wasser, dann aber oft gefährliche Fluten."
+  },
+  {
+   "id": "geo-formung-19",
+   "topic": "formung",
+   "format": "match",
+   "q": "Ordne jede Kraft ihrer Wirkung zu.",
+   "pairs": [
+    [
+     "Fluss",
+     "Kerbtal und Delta"
+    ],
+    [
+     "Gletscher",
+     "Trogtal und Moränen"
+    ],
+    [
+     "Wind",
+     "Dünen"
+    ],
+    [
+     "Meer",
+     "Kliff und Strand"
+    ]
+   ],
+   "explain": "Wasser, Eis, Wind und Meer formen die Erdoberfläche."
+  },
+  {
+   "id": "geo-formung-20",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist ein Urstromtal?",
+   "options": [
+    "ein breites Tal, durch das in der Eiszeit Schmelzwasser floss",
+    "ein Tal mit Urwald",
+    "ein Gletscher",
+    "ein Vulkantal"
+   ],
+   "answer": 0,
+   "explain": "In Norddeutschland flossen Schmelzwasser vor dem Eisrand nach Westen. Heute nutzen Flüsse wie Elbe oder Spree Teile dieser Täler."
+  },
+  {
+   "id": "geo-formung-21",
+   "topic": "formung",
+   "format": "tf",
+   "q": "Die Ostsee ist durch die Gletscher der Eiszeit geformt worden.",
+   "answer": true,
+   "explain": "Richtig. Die Gletscher schürften das Becken aus. Nach der Eiszeit füllte es sich mit Wasser."
+  },
+  {
+   "id": "geo-formung-22",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist Abtragung?",
+   "options": [
+    "das Wegtragen von Gestein durch Wasser, Eis oder Wind",
+    "das Anpflanzen von Bäumen",
+    "das Bauen von Häusern",
+    "das Ausbrechen eines Vulkans"
+   ],
+   "answer": 0,
+   "explain": "Abtragung (Erosion) und Ablagerung (Akkumulation) formen die Landschaft."
+  },
+  {
+   "id": "geo-formung-23",
+   "topic": "formung",
+   "format": "mc",
+   "q": "Was ist ein Wasserfall?",
+   "options": [
+    "eine Stelle, an der ein Fluss über eine Steilstufe fällt",
+    "ein Regenschauer",
+    "ein See",
+    "eine Quelle"
+   ],
+   "answer": 0,
+   "explain": "Wasserfälle entstehen, wenn hartes Gestein auf weiches folgt und der Fluss das weiche schneller abträgt."
+  },
+  {
+   "id": "geo-formung-24",
+   "topic": "formung",
+   "format": "order",
+   "q": "Ordne die Abschnitte eines Flusses von der Quelle bis zur Mündung.",
+   "items": [
+    "Oberlauf",
+    "Mittellauf",
+    "Unterlauf",
+    "Mündung"
+   ],
+   "explain": "Im Oberlauf ist der Fluss schnell und schmal, im Unterlauf langsam und breit."
+  },
+  {
+   "id": "geo-regionen-15",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Kenia.",
+   "image": "karte_afrika",
+   "regions": {
+    "ao": "Angola",
+    "bf": "Burkina Faso",
+    "bi": "Burundi",
+    "bj": "Benin",
+    "bw": "Botswana",
+    "cd": "Demokratische Republik Kongo",
+    "cf": "Zentralafrikanische Republik",
+    "cg": "Republik Kongo",
+    "ci": "Elfenbeinküste",
+    "cm": "Kamerun",
+    "cv": "Kap Verde",
+    "dj": "Dschibuti",
+    "dz": "Algerien",
+    "eg": "Ägypten",
+    "eh": "Westsahara",
+    "er": "Eritrea",
+    "et": "Äthiopien",
+    "ga": "Gabun",
+    "gh": "Ghana",
+    "gm": "Gambia",
+    "gn": "Guinea",
+    "gq": "Äquatorialguinea",
+    "gw": "Guinea-Bissau",
+    "ke": "Kenia",
+    "km": "Komoren",
+    "lr": "Liberia",
+    "ls": "Lesotho",
+    "ly": "Libyen",
+    "ma": "Marokko",
+    "mg": "Madagaskar",
+    "ml": "Mali",
+    "mr": "Mauretanien",
+    "mu": "Mauritius",
+    "mw": "Malawi",
+    "mz": "Mosambik",
+    "na": "Namibia",
+    "ne": "Niger",
+    "ng": "Nigeria",
+    "rw": "Ruanda",
+    "sc": "Seychellen",
+    "sd": "Sudan",
+    "sh": "St. Helena",
+    "sl": "Sierra Leone",
+    "sn": "Senegal",
+    "so": "Somalia",
+    "ss": "Südsudan",
+    "st": "São Tomé und Príncipe",
+    "sz": "Eswatini",
+    "td": "Tschad",
+    "tg": "Togo",
+    "tn": "Tunesien",
+    "tz": "Tansania",
+    "ug": "Uganda",
+    "za": "Südafrika",
+    "zm": "Sambia",
+    "zw": "Simbabwe"
+   },
+   "answer": "ke",
+   "explain": "Kenia liegt in Ostafrika am Äquator und am Indischen Ozean."
+  },
+  {
+   "id": "geo-regionen-16",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Marokko.",
+   "image": "karte_afrika",
+   "regions": {
+    "ao": "Angola",
+    "bf": "Burkina Faso",
+    "bi": "Burundi",
+    "bj": "Benin",
+    "bw": "Botswana",
+    "cd": "Demokratische Republik Kongo",
+    "cf": "Zentralafrikanische Republik",
+    "cg": "Republik Kongo",
+    "ci": "Elfenbeinküste",
+    "cm": "Kamerun",
+    "cv": "Kap Verde",
+    "dj": "Dschibuti",
+    "dz": "Algerien",
+    "eg": "Ägypten",
+    "eh": "Westsahara",
+    "er": "Eritrea",
+    "et": "Äthiopien",
+    "ga": "Gabun",
+    "gh": "Ghana",
+    "gm": "Gambia",
+    "gn": "Guinea",
+    "gq": "Äquatorialguinea",
+    "gw": "Guinea-Bissau",
+    "ke": "Kenia",
+    "km": "Komoren",
+    "lr": "Liberia",
+    "ls": "Lesotho",
+    "ly": "Libyen",
+    "ma": "Marokko",
+    "mg": "Madagaskar",
+    "ml": "Mali",
+    "mr": "Mauretanien",
+    "mu": "Mauritius",
+    "mw": "Malawi",
+    "mz": "Mosambik",
+    "na": "Namibia",
+    "ne": "Niger",
+    "ng": "Nigeria",
+    "rw": "Ruanda",
+    "sc": "Seychellen",
+    "sd": "Sudan",
+    "sh": "St. Helena",
+    "sl": "Sierra Leone",
+    "sn": "Senegal",
+    "so": "Somalia",
+    "ss": "Südsudan",
+    "st": "São Tomé und Príncipe",
+    "sz": "Eswatini",
+    "td": "Tschad",
+    "tg": "Togo",
+    "tn": "Tunesien",
+    "tz": "Tansania",
+    "ug": "Uganda",
+    "za": "Südafrika",
+    "zm": "Sambia",
+    "zw": "Simbabwe"
+   },
+   "answer": "ma",
+   "explain": "Marokko liegt im Nordwesten Afrikas, gegenüber von Spanien."
+  },
+  {
+   "id": "geo-regionen-17",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Äthiopien.",
+   "image": "karte_afrika",
+   "regions": {
+    "ao": "Angola",
+    "bf": "Burkina Faso",
+    "bi": "Burundi",
+    "bj": "Benin",
+    "bw": "Botswana",
+    "cd": "Demokratische Republik Kongo",
+    "cf": "Zentralafrikanische Republik",
+    "cg": "Republik Kongo",
+    "ci": "Elfenbeinküste",
+    "cm": "Kamerun",
+    "cv": "Kap Verde",
+    "dj": "Dschibuti",
+    "dz": "Algerien",
+    "eg": "Ägypten",
+    "eh": "Westsahara",
+    "er": "Eritrea",
+    "et": "Äthiopien",
+    "ga": "Gabun",
+    "gh": "Ghana",
+    "gm": "Gambia",
+    "gn": "Guinea",
+    "gq": "Äquatorialguinea",
+    "gw": "Guinea-Bissau",
+    "ke": "Kenia",
+    "km": "Komoren",
+    "lr": "Liberia",
+    "ls": "Lesotho",
+    "ly": "Libyen",
+    "ma": "Marokko",
+    "mg": "Madagaskar",
+    "ml": "Mali",
+    "mr": "Mauretanien",
+    "mu": "Mauritius",
+    "mw": "Malawi",
+    "mz": "Mosambik",
+    "na": "Namibia",
+    "ne": "Niger",
+    "ng": "Nigeria",
+    "rw": "Ruanda",
+    "sc": "Seychellen",
+    "sd": "Sudan",
+    "sh": "St. Helena",
+    "sl": "Sierra Leone",
+    "sn": "Senegal",
+    "so": "Somalia",
+    "ss": "Südsudan",
+    "st": "São Tomé und Príncipe",
+    "sz": "Eswatini",
+    "td": "Tschad",
+    "tg": "Togo",
+    "tn": "Tunesien",
+    "tz": "Tansania",
+    "ug": "Uganda",
+    "za": "Südafrika",
+    "zm": "Sambia",
+    "zw": "Simbabwe"
+   },
+   "answer": "et",
+   "explain": "Äthiopien liegt im Hochland Ostafrikas und hat über 120 Millionen Einwohner."
+  },
+  {
+   "id": "geo-regionen-18",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Brasilien.",
+   "image": "karte_suedamerika",
+   "regions": {
+    "ag": "Antigua und Barbuda",
+    "ai": "Anguilla",
+    "ar": "Argentinien",
+    "aw": "Aruba",
+    "bb": "Barbados",
+    "bl": "Saint-Barthélemy",
+    "bm": "Bermuda",
+    "bo": "Bolivien",
+    "br": "Brasilien",
+    "bs": "Bahamas",
+    "bz": "Belize",
+    "cl": "Chile",
+    "co": "Kolumbien",
+    "cr": "Costa Rica",
+    "cu": "Kuba",
+    "cw": "Curaçao",
+    "dm": "Dominica",
+    "do": "Dominikanische Republik",
+    "ec": "Ecuador",
+    "fk": "Falklandinseln",
+    "gd": "Grenada",
+    "gt": "Guatemala",
+    "gy": "Guyana",
+    "hn": "Honduras",
+    "ht": "Haiti",
+    "jm": "Jamaika",
+    "kn": "St. Kitts und Nevis",
+    "ky": "Kaimaninseln",
+    "lc": "St. Lucia",
+    "mf": "Saint-Martin",
+    "ms": "Montserrat",
+    "mx": "Mexiko",
+    "ni": "Nicaragua",
+    "pa": "Panama",
+    "pe": "Peru",
+    "pr": "Puerto Rico",
+    "py": "Paraguay",
+    "sr": "Suriname",
+    "sv": "El Salvador",
+    "sx": "Sint Maarten",
+    "tc": "Turks-und Caicosinseln",
+    "tt": "Trinidad und Tobago",
+    "uy": "Uruguay",
+    "vc": "St. Vincent und die Grenadinen",
+    "ve": "Venezuela",
+    "vg": "Britische Jungferninseln",
+    "vi": "Amerikanische Jungferninseln"
+   },
+   "answer": "br",
+   "explain": "Brasilien ist das größte Land Südamerikas. Dort liegt der größte Teil des Amazonas-Regenwaldes."
+  },
+  {
+   "id": "geo-regionen-19",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Kolumbien.",
+   "image": "karte_suedamerika",
+   "regions": {
+    "ag": "Antigua und Barbuda",
+    "ai": "Anguilla",
+    "ar": "Argentinien",
+    "aw": "Aruba",
+    "bb": "Barbados",
+    "bl": "Saint-Barthélemy",
+    "bm": "Bermuda",
+    "bo": "Bolivien",
+    "br": "Brasilien",
+    "bs": "Bahamas",
+    "bz": "Belize",
+    "cl": "Chile",
+    "co": "Kolumbien",
+    "cr": "Costa Rica",
+    "cu": "Kuba",
+    "cw": "Curaçao",
+    "dm": "Dominica",
+    "do": "Dominikanische Republik",
+    "ec": "Ecuador",
+    "fk": "Falklandinseln",
+    "gd": "Grenada",
+    "gt": "Guatemala",
+    "gy": "Guyana",
+    "hn": "Honduras",
+    "ht": "Haiti",
+    "jm": "Jamaika",
+    "kn": "St. Kitts und Nevis",
+    "ky": "Kaimaninseln",
+    "lc": "St. Lucia",
+    "mf": "Saint-Martin",
+    "ms": "Montserrat",
+    "mx": "Mexiko",
+    "ni": "Nicaragua",
+    "pa": "Panama",
+    "pe": "Peru",
+    "pr": "Puerto Rico",
+    "py": "Paraguay",
+    "sr": "Suriname",
+    "sv": "El Salvador",
+    "sx": "Sint Maarten",
+    "tc": "Turks-und Caicosinseln",
+    "tt": "Trinidad und Tobago",
+    "uy": "Uruguay",
+    "vc": "St. Vincent und die Grenadinen",
+    "ve": "Venezuela",
+    "vg": "Britische Jungferninseln",
+    "vi": "Amerikanische Jungferninseln"
+   },
+   "answer": "co",
+   "explain": "Kolumbien liegt im Nordwesten Südamerikas am Pazifik und an der Karibik."
+  },
+  {
+   "id": "geo-regionen-20",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Kuba.",
+   "image": "karte_suedamerika",
+   "regions": {
+    "ag": "Antigua und Barbuda",
+    "ai": "Anguilla",
+    "ar": "Argentinien",
+    "aw": "Aruba",
+    "bb": "Barbados",
+    "bl": "Saint-Barthélemy",
+    "bm": "Bermuda",
+    "bo": "Bolivien",
+    "br": "Brasilien",
+    "bs": "Bahamas",
+    "bz": "Belize",
+    "cl": "Chile",
+    "co": "Kolumbien",
+    "cr": "Costa Rica",
+    "cu": "Kuba",
+    "cw": "Curaçao",
+    "dm": "Dominica",
+    "do": "Dominikanische Republik",
+    "ec": "Ecuador",
+    "fk": "Falklandinseln",
+    "gd": "Grenada",
+    "gt": "Guatemala",
+    "gy": "Guyana",
+    "hn": "Honduras",
+    "ht": "Haiti",
+    "jm": "Jamaika",
+    "kn": "St. Kitts und Nevis",
+    "ky": "Kaimaninseln",
+    "lc": "St. Lucia",
+    "mf": "Saint-Martin",
+    "ms": "Montserrat",
+    "mx": "Mexiko",
+    "ni": "Nicaragua",
+    "pa": "Panama",
+    "pe": "Peru",
+    "pr": "Puerto Rico",
+    "py": "Paraguay",
+    "sr": "Suriname",
+    "sv": "El Salvador",
+    "sx": "Sint Maarten",
+    "tc": "Turks-und Caicosinseln",
+    "tt": "Trinidad und Tobago",
+    "uy": "Uruguay",
+    "vc": "St. Vincent und die Grenadinen",
+    "ve": "Venezuela",
+    "vg": "Britische Jungferninseln",
+    "vi": "Amerikanische Jungferninseln"
+   },
+   "answer": "cu",
+   "explain": "Kuba ist die größte Insel der Karibik."
+  },
+  {
+   "id": "geo-regionen-21",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Japan.",
+   "image": "karte_suedostasien",
+   "regions": {
+    "af": "Afghanistan",
+    "bd": "Bangladesch",
+    "bn": "Brunei",
+    "bt": "Bhutan",
+    "cn": "China",
+    "hk": "Hongkong",
+    "id": "Indonesien",
+    "in": "Indien",
+    "ir": "Iran",
+    "jp": "Japan",
+    "kh": "Kambodscha",
+    "kp": "Nordkorea",
+    "kr": "Südkorea",
+    "la": "Laos",
+    "lk": "Sri Lanka",
+    "mm": "Myanmar",
+    "mo": "Macao",
+    "mv": "Malediven",
+    "my": "Malaysia",
+    "np": "Nepal",
+    "ph": "Philippinen",
+    "pk": "Pakistan",
+    "sg": "Singapur",
+    "th": "Thailand",
+    "tl": "Osttimor",
+    "tw": "Taiwan",
+    "vn": "Vietnam"
+   },
+   "answer": "jp",
+   "explain": "Japan besteht aus vier Hauptinseln und vielen kleinen Inseln."
+  },
+  {
+   "id": "geo-regionen-22",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Indien.",
+   "image": "karte_suedostasien",
+   "regions": {
+    "af": "Afghanistan",
+    "bd": "Bangladesch",
+    "bn": "Brunei",
+    "bt": "Bhutan",
+    "cn": "China",
+    "hk": "Hongkong",
+    "id": "Indonesien",
+    "in": "Indien",
+    "ir": "Iran",
+    "jp": "Japan",
+    "kh": "Kambodscha",
+    "kp": "Nordkorea",
+    "kr": "Südkorea",
+    "la": "Laos",
+    "lk": "Sri Lanka",
+    "mm": "Myanmar",
+    "mo": "Macao",
+    "mv": "Malediven",
+    "my": "Malaysia",
+    "np": "Nepal",
+    "ph": "Philippinen",
+    "pk": "Pakistan",
+    "sg": "Singapur",
+    "th": "Thailand",
+    "tl": "Osttimor",
+    "tw": "Taiwan",
+    "vn": "Vietnam"
+   },
+   "answer": "in",
+   "explain": "Indien liegt in Südasien zwischen Himalaya und Indischem Ozean."
+  },
+  {
+   "id": "geo-regionen-23",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Thailand.",
+   "image": "karte_suedostasien",
+   "regions": {
+    "af": "Afghanistan",
+    "bd": "Bangladesch",
+    "bn": "Brunei",
+    "bt": "Bhutan",
+    "cn": "China",
+    "hk": "Hongkong",
+    "id": "Indonesien",
+    "in": "Indien",
+    "ir": "Iran",
+    "jp": "Japan",
+    "kh": "Kambodscha",
+    "kp": "Nordkorea",
+    "kr": "Südkorea",
+    "la": "Laos",
+    "lk": "Sri Lanka",
+    "mm": "Myanmar",
+    "mo": "Macao",
+    "mv": "Malediven",
+    "my": "Malaysia",
+    "np": "Nepal",
+    "ph": "Philippinen",
+    "pk": "Pakistan",
+    "sg": "Singapur",
+    "th": "Thailand",
+    "tl": "Osttimor",
+    "tw": "Taiwan",
+    "vn": "Vietnam"
+   },
+   "answer": "th",
+   "explain": "Thailand liegt in Südostasien. Hauptstadt ist Bangkok."
+  },
+  {
+   "id": "geo-regionen-24",
+   "topic": "regionen",
+   "format": "image",
+   "q": "Tippe auf Bolivien, ein Land ohne Zugang zum Meer.",
+   "image": "karte_suedamerika",
+   "regions": {
+    "ag": "Antigua und Barbuda",
+    "ai": "Anguilla",
+    "ar": "Argentinien",
+    "aw": "Aruba",
+    "bb": "Barbados",
+    "bl": "Saint-Barthélemy",
+    "bm": "Bermuda",
+    "bo": "Bolivien",
+    "br": "Brasilien",
+    "bs": "Bahamas",
+    "bz": "Belize",
+    "cl": "Chile",
+    "co": "Kolumbien",
+    "cr": "Costa Rica",
+    "cu": "Kuba",
+    "cw": "Curaçao",
+    "dm": "Dominica",
+    "do": "Dominikanische Republik",
+    "ec": "Ecuador",
+    "fk": "Falklandinseln",
+    "gd": "Grenada",
+    "gt": "Guatemala",
+    "gy": "Guyana",
+    "hn": "Honduras",
+    "ht": "Haiti",
+    "jm": "Jamaika",
+    "kn": "St. Kitts und Nevis",
+    "ky": "Kaimaninseln",
+    "lc": "St. Lucia",
+    "mf": "Saint-Martin",
+    "ms": "Montserrat",
+    "mx": "Mexiko",
+    "ni": "Nicaragua",
+    "pa": "Panama",
+    "pe": "Peru",
+    "pr": "Puerto Rico",
+    "py": "Paraguay",
+    "sr": "Suriname",
+    "sv": "El Salvador",
+    "sx": "Sint Maarten",
+    "tc": "Turks-und Caicosinseln",
+    "tt": "Trinidad und Tobago",
+    "uy": "Uruguay",
+    "vc": "St. Vincent und die Grenadinen",
+    "ve": "Venezuela",
+    "vg": "Britische Jungferninseln",
+    "vi": "Amerikanische Jungferninseln"
+   },
+   "answer": "bo",
+   "explain": "Bolivien liegt in den Anden und hat seit 1884 keinen Zugang zum Meer mehr."
   }
  ]
 }
