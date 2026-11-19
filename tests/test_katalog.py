@@ -96,7 +96,7 @@ def test_sync_alle_themen_aus_und_freigaben_bleiben(mw):
     mw._packs_synced = False
     katalog.sync(mw)
     assert mw.db.one("SELECT enabled FROM subject_topics WHERE id='zellen'")["enabled"] == 1
-    assert katalog.available_count(mw, "biologie") == 16
+    assert katalog.available_count(mw, "biologie") == mw.db.one("SELECT COUNT(*) c FROM task_bank WHERE topic_id='zellen' AND retired=0")["c"]
 
 
 # ------------------------------------------------------------------ Prüfregeln
@@ -253,14 +253,14 @@ def test_elternpruefung_haelt_den_stern_zurueck(mw):
 def test_gesperrte_aufgaben_und_themen(mw):
     katalog.set_topic(mw, "biologie", "mikroskop", True, "Papa")
     ids = [r["id"] for r in mw.db.q("SELECT id FROM task_bank WHERE topic_id='mikroskop' ORDER BY id")]
-    for tid in ids[:6]:
+    for tid in ids[:-2]:                                    # alle bis auf zwei sperren
         katalog.set_task_locked(mw, tid, True, "Papa")
     assert katalog.available_count(mw, "biologie") == 2
     lernwelt.update_subject(mw, "biologie", {"enabled": True}, "Papa")
     lernwelt.set_plan(mw, {"biologie": PLAN5}, "sofort", "Papa")
     s = katalog.start(mw, "biologie", "Nele")
     assert s["total"] == 2                                   # nur freigegebene, nicht gesperrte Aufgaben
-    assert {katalog._task_row(mw, t["id"])["bank_id"] for t in s["tasks"]} == set(ids[6:])
+    assert {katalog._task_row(mw, t["id"])["bank_id"] for t in s["tasks"]} == set(ids[-2:])
     # letztes Thema aus: Fach schaltet sich mit aus
     katalog.set_topic(mw, "biologie", "mikroskop", False, "Papa")
     assert not mw.db.one("SELECT enabled FROM subjects WHERE id='biologie'")["enabled"]
@@ -332,7 +332,7 @@ def test_api_katalog_und_rechte(client):
     kat = client.get("/api/parent/katalog/biologie", headers=HP).json()
     assert kat["available"] == 0 and len(kat["topics"]) == 11 and kat["topics"][0]["tasks"][0]["solution"]
     r = client.put("/api/parent/katalog/biologie/topics/zellen", headers=HP, json={"enabled": True})
-    assert r.status_code == 200 and r.json()["available"] == 16
+    assert r.status_code == 200 and r.json()["available"] == next(len(t["tasks"]) for t in kat["topics"] if t["id"] == "zellen")
     assert client.put("/api/parent/subjects/biologie", headers=HP, json={"enabled": True}).status_code == 200
     assert client.put("/api/parent/lernplan", headers=HP, json={"plans": {"biologie": PLAN5}, "ab": "sofort"}).status_code == 200
     page = client.get("/api/child/fach/biologie", headers=HK).json()

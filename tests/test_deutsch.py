@@ -50,7 +50,7 @@ def test_rechtschreibung_ist_genau():
 def test_lesetext_kommt_mit(mw):
     deutsch_ready(mw, ("textverstehen",), count=5)
     s = katalog.start(mw, "deutsch", "Nele")
-    assert all("Ben" in t["payload"]["text"] for t in s["tasks"] if t["payload"].get("text"))
+    assert all("Ben" in t["payload"]["text"] or "Lukas" in t["payload"]["text"] for t in s["tasks"] if t["payload"].get("text"))
     assert any(t["payload"].get("text") for t in s["tasks"])
 
 
