@@ -8,6 +8,7 @@
   zurückliegen. Bei zwei freigegebenen Themen und drei Serien pro Woche wiederholt sich drei Wochen lang keine Aufgabe,
   bei drei Themen mindestens vier Wochen lang.
 - Alte Aufgabenkennungen bleiben gleich, Fehlerheft, Freigaben und Sperren bleiben erhalten.
+- **Neues Logo**: Planet mit aufgeschlagenem Buch und Schriftzug „Lernwelt“ statt der Rechenzeichen und „Mathewelt“ (App-Symbol, Startseite, GitHub).
 
 ## 0.1.8
 - **Fehlerheft für alle Fächer**: Was in Deutsch, Geografie, Chemie, Physik oder Biologie beim ersten Versuch falsch
