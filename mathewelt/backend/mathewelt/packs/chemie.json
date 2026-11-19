@@ -3534,6 +3534,2898 @@
    ],
    "answer": 0,
    "explain": "Nur Metalle (und Graphit) haben frei bewegliche Elektronen im festen Zustand."
+  },
+  {
+   "id": "chem-stoffe-12",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Was ist ein Stoffgemisch?",
+   "options": [
+    "eine Mischung aus mindestens zwei Reinstoffen",
+    "ein Stoff aus nur einer Teilchenart",
+    "ein chemisches Element",
+    "ein Stoff, der nicht schmilzt"
+   ],
+   "answer": 0,
+   "explain": "Stoffgemische wie Luft, Salzwasser oder Granit bestehen aus mehreren Reinstoffen."
+  },
+  {
+   "id": "chem-stoffe-13",
+   "topic": "stoffe",
+   "format": "multi",
+   "q": "Welche davon sind Reinstoffe?",
+   "options": [
+    "destilliertes Wasser",
+    "Kupfer",
+    "Kochsalz",
+    "Luft",
+    "Orangensaft"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Destilliertes Wasser, Kupfer und Kochsalz bestehen aus einer Stoffart. Luft und Saft sind Gemische."
+  },
+  {
+   "id": "chem-stoffe-14",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Bei welcher Temperatur schmilzt Eis bei normalem Luftdruck?",
+   "options": [
+    "0 °C",
+    "4 °C",
+    "-10 °C",
+    "100 °C"
+   ],
+   "answer": 0,
+   "explain": "Die Schmelztemperatur von Wasser liegt bei 0 °C. Sie ist eine Stoffeigenschaft."
+  },
+  {
+   "id": "chem-stoffe-15",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Was ist die Dichte?",
+   "options": [
+    "Masse geteilt durch Volumen",
+    "Volumen mal Masse",
+    "die Härte eines Stoffes",
+    "die Farbe eines Stoffes"
+   ],
+   "answer": 0,
+   "explain": "ρ = m : V. Die Dichte ist eine typische Eigenschaft jedes Stoffes."
+  },
+  {
+   "id": "chem-stoffe-16",
+   "topic": "stoffe",
+   "format": "short",
+   "q": "Ein Stück Metall hat eine Masse von 54 g und ein Volumen von 20 cm³. Berechne seine Dichte in g/cm³.",
+   "answers": [
+    "2,7 g/cm³"
+   ],
+   "strict": true,
+   "explain": "ρ = m : V = 54 g : 20 cm³ = 2,7 g/cm³. Das passt zu Aluminium."
+  },
+  {
+   "id": "chem-stoffe-17",
+   "topic": "stoffe",
+   "format": "tf",
+   "q": "Ein Stoff, der auf Wasser schwimmt, hat eine kleinere Dichte als Wasser.",
+   "answer": true,
+   "explain": "Richtig. Wasser hat eine Dichte von 1 g/cm³. Holz oder Öl haben eine kleinere Dichte und schwimmen."
+  },
+  {
+   "id": "chem-stoffe-18",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Welche Eigenschaft haben alle Metalle?",
+   "options": [
+    "Sie leiten Wärme und Strom.",
+    "Sie sind alle magnetisch.",
+    "Sie sind alle silbern.",
+    "Sie schwimmen auf Wasser."
+   ],
+   "answer": 0,
+   "explain": "Nur Eisen, Nickel und Cobalt sind magnetisch. Kupfer und Gold sind nicht silbern."
+  },
+  {
+   "id": "chem-stoffe-19",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Was ist eine Lösung?",
+   "options": [
+    "ein homogenes Gemisch, in dem ein Stoff in einem anderen gelöst ist",
+    "ein heterogenes Gemisch aus Sand und Wasser",
+    "ein Reinstoff",
+    "ein Gas"
+   ],
+   "answer": 0,
+   "explain": "Bei einer Lösung sieht man die gelösten Teilchen nicht mehr, zum Beispiel Zucker in Tee."
+  },
+  {
+   "id": "chem-stoffe-20",
+   "topic": "stoffe",
+   "format": "match",
+   "q": "Ordne jedem Gemisch seine Art zu.",
+   "pairs": [
+    [
+     "Nebel",
+     "Flüssigkeit in Gas"
+    ],
+    [
+     "Rauch",
+     "Feststoff in Gas"
+    ],
+    [
+     "Schaum",
+     "Gas in Flüssigkeit"
+    ],
+    [
+     "Milch",
+     "Flüssigkeit in Flüssigkeit (Emulsion)"
+    ]
+   ],
+   "explain": "Gemische werden nach den Aggregatzuständen ihrer Bestandteile benannt."
+  },
+  {
+   "id": "chem-stoffe-21",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Wie nennt man ein heterogenes Gemisch aus einem Feststoff in einer Flüssigkeit, zum Beispiel Sand in Wasser?",
+   "options": [
+    "Suspension",
+    "Emulsion",
+    "Legierung",
+    "Lösung"
+   ],
+   "answer": 0,
+   "explain": "In einer Suspension schweben Feststoffteilchen in der Flüssigkeit und setzen sich mit der Zeit ab."
+  },
+  {
+   "id": "chem-stoffe-22",
+   "topic": "stoffe",
+   "format": "tf",
+   "q": "Die Schmelztemperatur eines Reinstoffs hängt von der Größe der Probe ab.",
+   "answer": false,
+   "explain": "Falsch. Schmelz- und Siedetemperatur sind Stoffeigenschaften. Sie sind bei einer großen und einer kleinen Probe gleich."
+  },
+  {
+   "id": "chem-stoffe-23",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Welcher Stoff ist brennbar?",
+   "options": [
+    "Spiritus",
+    "Wasser",
+    "Kochsalz",
+    "Sand"
+   ],
+   "answer": 0,
+   "explain": "Spiritus brennt leicht. Wasser, Salz und Sand brennen nicht."
+  },
+  {
+   "id": "chem-stoffe-24",
+   "topic": "stoffe",
+   "format": "mc",
+   "q": "Wie heißt ein Gemisch aus Metallen?",
+   "options": [
+    "Legierung",
+    "Lösung",
+    "Suspension",
+    "Emulsion"
+   ],
+   "answer": 0,
+   "explain": "Messing (Kupfer und Zink) und Bronze (Kupfer und Zinn) sind Legierungen."
+  },
+  {
+   "id": "chem-teilchenmodell-11",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Wie bewegen sich die Teilchen in einem Feststoff?",
+   "options": [
+    "Sie schwingen an festen Plätzen.",
+    "Sie fliegen frei durch den Raum.",
+    "Sie stehen völlig still.",
+    "Sie gleiten aneinander vorbei."
+   ],
+   "answer": 0,
+   "explain": "Im Feststoff sind die Teilchen fest angeordnet und schwingen nur hin und her."
+  },
+  {
+   "id": "chem-teilchenmodell-12",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Wie bewegen sich die Teilchen in einer Flüssigkeit?",
+   "options": [
+    "Sie sind nah beieinander, aber gegeneinander verschiebbar.",
+    "Sie sind fest an einem Platz.",
+    "Sie sind weit voneinander entfernt.",
+    "Sie bewegen sich gar nicht."
+   ],
+   "answer": 0,
+   "explain": "Deshalb haben Flüssigkeiten ein festes Volumen, aber keine feste Form."
+  },
+  {
+   "id": "chem-teilchenmodell-13",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Warum lässt sich ein Gas zusammendrücken?",
+   "options": [
+    "Zwischen den Teilchen ist viel leerer Raum.",
+    "Die Teilchen werden kleiner.",
+    "Die Teilchen verschwinden.",
+    "Gase sind leichter als Luft."
+   ],
+   "answer": 0,
+   "explain": "Gasteilchen sind weit voneinander entfernt. Beim Zusammendrücken rücken sie enger zusammen."
+  },
+  {
+   "id": "chem-teilchenmodell-14",
+   "topic": "teilchenmodell",
+   "format": "match",
+   "q": "Ordne jedem Vorgang den Namen zu.",
+   "pairs": [
+    [
+     "fest → flüssig",
+     "Schmelzen"
+    ],
+    [
+     "flüssig → gasförmig",
+     "Verdampfen"
+    ],
+    [
+     "gasförmig → flüssig",
+     "Kondensieren"
+    ],
+    [
+     "flüssig → fest",
+     "Erstarren"
+    ]
+   ],
+   "explain": "Das sind die Übergänge zwischen den Aggregatzuständen."
+  },
+  {
+   "id": "chem-teilchenmodell-15",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Wie heißt der direkte Übergang von fest zu gasförmig?",
+   "options": [
+    "Sublimieren",
+    "Schmelzen",
+    "Kondensieren",
+    "Erstarren"
+   ],
+   "answer": 0,
+   "explain": "Trockeneis (festes Kohlenstoffdioxid) sublimiert bei Zimmertemperatur."
+  },
+  {
+   "id": "chem-teilchenmodell-16",
+   "topic": "teilchenmodell",
+   "format": "tf",
+   "q": "Beim Erwärmen werden die Teilchen selbst größer.",
+   "answer": false,
+   "explain": "Falsch. Die Teilchen bewegen sich schneller und brauchen mehr Platz. Sie selbst bleiben gleich groß."
+  },
+  {
+   "id": "chem-teilchenmodell-17",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Warum beschlägt eine kalte Brille, wenn man in einen warmen Raum kommt?",
+   "options": [
+    "Wasserdampf aus der Luft kondensiert an der kalten Brille.",
+    "Die Brille schwitzt.",
+    "Das Glas schmilzt.",
+    "Die Luft wird zu Eis."
+   ],
+   "answer": 0,
+   "explain": "An der kalten Oberfläche kühlt der Wasserdampf ab und wird wieder flüssig."
+  },
+  {
+   "id": "chem-teilchenmodell-18",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Warum trocknet Wäsche auch ohne Kochen?",
+   "options": [
+    "Wasser verdunstet unterhalb der Siedetemperatur.",
+    "Das Wasser versickert im Stoff.",
+    "Die Sonne zerlegt das Wasser.",
+    "Der Wind bläst die Tropfen weg."
+   ],
+   "answer": 0,
+   "explain": "Einzelne schnelle Teilchen verlassen die Flüssigkeit auch unter 100 °C. Das nennt man Verdunsten."
+  },
+  {
+   "id": "chem-teilchenmodell-19",
+   "topic": "teilchenmodell",
+   "format": "order",
+   "q": "Ordne die Aggregatzustände nach dem Abstand der Teilchen, vom kleinsten zum größten.",
+   "items": [
+    "fest",
+    "flüssig",
+    "gasförmig"
+   ],
+   "explain": "Im Feststoff liegen die Teilchen am dichtesten, im Gas am weitesten auseinander."
+  },
+  {
+   "id": "chem-teilchenmodell-20",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Was passiert mit dem Volumen der meisten Stoffe beim Erwärmen?",
+   "options": [
+    "Es wird größer.",
+    "Es wird kleiner.",
+    "Es bleibt immer gleich.",
+    "Es verschwindet."
+   ],
+   "answer": 0,
+   "explain": "Die Teilchen bewegen sich schneller und brauchen mehr Platz. Deshalb haben Brücken Dehnungsfugen."
+  },
+  {
+   "id": "chem-teilchenmodell-21",
+   "topic": "teilchenmodell",
+   "format": "tf",
+   "q": "Diffusion geht in warmem Wasser schneller als in kaltem.",
+   "answer": true,
+   "explain": "Richtig. In warmem Wasser bewegen sich die Teilchen schneller und vermischen sich schneller."
+  },
+  {
+   "id": "chem-teilchenmodell-22",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Woraus bestehen nach dem Teilchenmodell alle Stoffe?",
+   "options": [
+    "aus sehr kleinen Teilchen, die sich bewegen",
+    "aus einem durchgehenden Stoff ohne Lücken",
+    "aus Zellen",
+    "aus Licht"
+   ],
+   "answer": 0,
+   "explain": "Die Teilchen sind so klein, dass man sie auch mit dem Mikroskop nicht sieht."
+  },
+  {
+   "id": "chem-teilchenmodell-23",
+   "topic": "teilchenmodell",
+   "format": "mc",
+   "q": "Bei welcher Temperatur siedet Wasser auf einem hohen Berg?",
+   "options": [
+    "unter 100 °C",
+    "genau bei 100 °C",
+    "über 100 °C",
+    "gar nicht"
+   ],
+   "answer": 0,
+   "explain": "Auf Bergen ist der Luftdruck geringer. Deshalb siedet Wasser früher, auf der Zugspitze bei etwa 90 °C."
+  },
+  {
+   "id": "chem-teilchenmodell-24",
+   "topic": "teilchenmodell",
+   "format": "cloze",
+   "q": "Beim ___ wird ein Gas wieder flüssig. Beim ___ wird ein Feststoff flüssig.",
+   "gaps": [
+    [
+     "Kondensieren",
+     "Kondensation"
+    ],
+    [
+     "Schmelzen"
+    ]
+   ],
+   "explain": "Kondensieren: gasförmig → flüssig. Schmelzen: fest → flüssig."
+  },
+  {
+   "id": "chem-trennverfahren-13",
+   "topic": "trennverfahren",
+   "format": "image",
+   "q": "Tippe auf das Bild, das ein Trennverfahren mit Erhitzen und Abkühlen eines Dampfes zeigt.",
+   "image": "chem_trennen",
+   "regions": {
+    "filtrieren": "A: Filtrieren",
+    "eindampfen": "B: Eindampfen",
+    "destillieren": "C: Destillieren",
+    "dekantieren": "D: Dekantieren"
+   },
+   "answer": "destillieren",
+   "explain": "Beim Destillieren verdampft die Flüssigkeit mit der niedrigeren Siedetemperatur und kondensiert im Kühler."
+  },
+  {
+   "id": "chem-trennverfahren-14",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Welche Eigenschaft nutzt man beim Filtrieren?",
+   "options": [
+    "die Teilchengröße",
+    "die Siedetemperatur",
+    "die Farbe",
+    "den Magnetismus"
+   ],
+   "answer": 0,
+   "explain": "Große Feststoffteilchen bleiben im Filter hängen, kleine Wasserteilchen gehen hindurch."
+  },
+  {
+   "id": "chem-trennverfahren-15",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Wie trennt man Eisenspäne von Sand?",
+   "options": [
+    "mit einem Magneten",
+    "durch Filtrieren",
+    "durch Destillieren",
+    "durch Eindampfen"
+   ],
+   "answer": 0,
+   "explain": "Eisen ist magnetisch, Sand nicht."
+  },
+  {
+   "id": "chem-trennverfahren-16",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Wie gewinnt man aus Salzwasser reines Wasser?",
+   "options": [
+    "durch Destillieren",
+    "durch Filtrieren",
+    "mit einem Magneten",
+    "durch Dekantieren"
+   ],
+   "answer": 0,
+   "explain": "Beim Destillieren verdampft das Wasser, das Salz bleibt zurück. Der Dampf wird im Kühler wieder flüssig."
+  },
+  {
+   "id": "chem-trennverfahren-17",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Wie heißt die Flüssigkeit, die beim Filtrieren durch den Filter läuft?",
+   "options": [
+    "Filtrat",
+    "Rückstand",
+    "Destillat",
+    "Sediment"
+   ],
+   "answer": 0,
+   "explain": "Das Filtrat läuft durch, der Rückstand bleibt im Filterpapier."
+  },
+  {
+   "id": "chem-trennverfahren-18",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Was ist Sedimentieren?",
+   "options": [
+    "Absetzenlassen schwerer Teilchen am Boden",
+    "Verdampfen einer Flüssigkeit",
+    "Lösen von Salz",
+    "Schmelzen von Eis"
+   ],
+   "answer": 0,
+   "explain": "Lässt man schlammiges Wasser stehen, sinken die schweren Teilchen ab. Danach kann man dekantieren."
+  },
+  {
+   "id": "chem-trennverfahren-19",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Wie heißt das Trennverfahren in der Waschmaschine beim Schleudern?",
+   "options": [
+    "Zentrifugieren",
+    "Destillieren",
+    "Filtrieren",
+    "Chromatografie"
+   ],
+   "answer": 0,
+   "explain": "Durch schnelles Drehen wird das Wasser nach außen geschleudert und aus der Wäsche getrennt."
+  },
+  {
+   "id": "chem-trennverfahren-20",
+   "topic": "trennverfahren",
+   "format": "match",
+   "q": "Ordne jedem Trennverfahren eine Anwendung im Alltag zu.",
+   "pairs": [
+    [
+     "Filtrieren",
+     "Kaffeefilter"
+    ],
+    [
+     "Zentrifugieren",
+     "Salatschleuder"
+    ],
+    [
+     "Extrahieren",
+     "Teebeutel"
+    ],
+    [
+     "Destillieren",
+     "Herstellung von destilliertem Wasser"
+    ]
+   ],
+   "explain": "Viele Trennverfahren nutzen wir täglich, ohne darüber nachzudenken."
+  },
+  {
+   "id": "chem-trennverfahren-21",
+   "topic": "trennverfahren",
+   "format": "tf",
+   "q": "Beim Eindampfen geht das Wasser verloren, der gelöste Stoff bleibt zurück.",
+   "answer": true,
+   "explain": "Richtig. So gewinnt man zum Beispiel Salz aus einer Salzlösung."
+  },
+  {
+   "id": "chem-trennverfahren-22",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Wie trennt man ein Gemisch aus Alkohol und Wasser?",
+   "options": [
+    "durch Destillieren",
+    "durch Filtrieren",
+    "mit einem Magneten",
+    "durch Sieben"
+   ],
+   "answer": 0,
+   "explain": "Alkohol siedet bei etwa 78 °C, Wasser bei 100 °C. Der Alkohol verdampft zuerst."
+  },
+  {
+   "id": "chem-trennverfahren-23",
+   "topic": "trennverfahren",
+   "format": "mc",
+   "q": "Was ist Sieben?",
+   "options": [
+    "Trennen von Feststoffen nach der Korngröße",
+    "Trennen nach der Dichte",
+    "Trennen nach der Siedetemperatur",
+    "Trennen mit einem Magneten"
+   ],
+   "answer": 0,
+   "explain": "Ein Sieb hält große Körner zurück, kleine fallen hindurch, zum Beispiel Kies und Sand."
+  },
+  {
+   "id": "chem-trennverfahren-24",
+   "topic": "trennverfahren",
+   "format": "order",
+   "q": "Schlammiges Wasser soll klar werden. Bringe die Schritte in eine sinnvolle Reihenfolge.",
+   "items": [
+    "Wasser stehen lassen, bis sich der Schlamm absetzt",
+    "das obere Wasser vorsichtig abgießen",
+    "das Wasser filtrieren"
+   ],
+   "explain": "Erst sedimentieren, dann dekantieren, dann filtrieren. So verstopft der Filter nicht."
+  },
+  {
+   "id": "chem-labor-17",
+   "topic": "labor",
+   "format": "image",
+   "q": "Tippe auf den Trichter.",
+   "image": "chem_geraete",
+   "regions": {
+    "messzylinder": "Messzylinder",
+    "trichter": "Trichter",
+    "erlenmeyer": "Erlenmeyerkolben",
+    "reagenzglas": "Reagenzglas",
+    "brenner": "Gasbrenner",
+    "becherglas": "Becherglas",
+    "rundkolben": "Rundkolben",
+    "schale": "Abdampfschale"
+   },
+   "answer": "trichter",
+   "explain": "Mit dem Trichter füllst du Flüssigkeiten um oder filtrierst mit Filterpapier."
+  },
+  {
+   "id": "chem-labor-18",
+   "topic": "labor",
+   "format": "image",
+   "q": "Tippe auf den Gasbrenner.",
+   "image": "chem_geraete",
+   "regions": {
+    "messzylinder": "Messzylinder",
+    "trichter": "Trichter",
+    "erlenmeyer": "Erlenmeyerkolben",
+    "reagenzglas": "Reagenzglas",
+    "brenner": "Gasbrenner",
+    "becherglas": "Becherglas",
+    "rundkolben": "Rundkolben",
+    "schale": "Abdampfschale"
+   },
+   "answer": "brenner",
+   "explain": "Mit dem Gasbrenner erhitzt man Stoffe."
+  },
+  {
+   "id": "chem-labor-19",
+   "topic": "labor",
+   "format": "image",
+   "q": "Tippe auf das Brennerrohr.",
+   "image": "chem_brenner",
+   "regions": {
+    "spitze": "1: über der Spitze des inneren Kegels (heißeste Stelle)",
+    "kern": "2: innerer Flammenkegel",
+    "rohr": "3: Brennerrohr",
+    "luft": "4: Luftregulierung",
+    "gas": "5: Gaszufuhr"
+   },
+   "answer": "rohr",
+   "explain": "Im Brennerrohr mischen sich Gas und Luft."
+  },
+  {
+   "id": "chem-labor-20",
+   "topic": "labor",
+   "format": "mc",
+   "q": "Womit misst man ein Flüssigkeitsvolumen am genauesten?",
+   "options": [
+    "mit dem Messzylinder",
+    "mit dem Becherglas",
+    "mit dem Trichter",
+    "mit der Abdampfschale"
+   ],
+   "answer": 0,
+   "explain": "Der Messzylinder hat eine feine Skala. Die Striche am Becherglas sind nur ungefähre Angaben."
+  },
+  {
+   "id": "chem-labor-21",
+   "topic": "labor",
+   "format": "mc",
+   "q": "Was bedeutet das Gefahrenpiktogramm mit dem Totenkopf?",
+   "options": [
+    "akut giftig",
+    "brennbar",
+    "ätzend",
+    "umweltgefährlich"
+   ],
+   "answer": 0,
+   "explain": "Schon kleine Mengen solcher Stoffe können lebensgefährlich sein."
+  },
+  {
+   "id": "chem-labor-22",
+   "topic": "labor",
+   "format": "mc",
+   "q": "Was bedeutet das Piktogramm mit dem toten Baum und Fisch?",
+   "options": [
+    "umweltgefährlich",
+    "giftig für Menschen",
+    "explosiv",
+    "brennbar"
+   ],
+   "answer": 0,
+   "explain": "Solche Stoffe dürfen nicht in den Ausguss oder in die Natur gelangen."
+  },
+  {
+   "id": "chem-labor-23",
+   "topic": "labor",
+   "format": "multi",
+   "q": "Was gehört zu den Verhaltensregeln im Chemieraum?",
+   "options": [
+    "Schutzbrille tragen",
+    "lange Haare zusammenbinden",
+    "nicht essen und trinken",
+    "Reste in den Ausguss kippen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Reste werden nach Anweisung entsorgt, nicht einfach in den Ausguss."
+  },
+  {
+   "id": "chem-labor-24",
+   "topic": "labor",
+   "format": "tf",
+   "q": "Beim Erhitzen im Reagenzglas zeigt die Öffnung nie auf eine Person.",
+   "answer": true,
+   "explain": "Richtig. Siedende Flüssigkeit kann herausspritzen. Die Öffnung zeigt immer von allen weg."
+  },
+  {
+   "id": "chem-reaktion-13",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Was entsteht bei einer chemischen Reaktion?",
+   "options": [
+    "neue Stoffe mit neuen Eigenschaften",
+    "nur ein anderer Aggregatzustand",
+    "nichts Neues",
+    "nur Wärme"
+   ],
+   "answer": 0,
+   "explain": "Bei einer chemischen Reaktion werden Stoffe umgewandelt. Beim Schmelzen dagegen bleibt der Stoff derselbe."
+  },
+  {
+   "id": "chem-reaktion-14",
+   "topic": "reaktion",
+   "format": "tf",
+   "q": "Das Schmelzen von Eis ist eine chemische Reaktion.",
+   "answer": false,
+   "explain": "Falsch. Eis und Wasser sind derselbe Stoff. Schmelzen ist ein physikalischer Vorgang."
+  },
+  {
+   "id": "chem-reaktion-15",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Was ist eine endotherme Reaktion?",
+   "options": [
+    "eine Reaktion, die dauernd Energie aufnimmt",
+    "eine Reaktion, die Energie abgibt",
+    "eine Reaktion ohne Energie",
+    "eine Explosion"
+   ],
+   "answer": 0,
+   "explain": "Endotherme Reaktionen laufen nur, solange Energie zugeführt wird."
+  },
+  {
+   "id": "chem-reaktion-16",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Was ist die Aktivierungsenergie?",
+   "options": [
+    "die Energie, die man zum Starten einer Reaktion braucht",
+    "die Energie, die am Ende frei wird",
+    "die Energie der Sonne",
+    "die Energie eines Atoms"
+   ],
+   "answer": 0,
+   "explain": "Ein Streichholz muss erst angerieben werden. Diese Startenergie heißt Aktivierungsenergie."
+  },
+  {
+   "id": "chem-reaktion-17",
+   "topic": "reaktion",
+   "format": "multi",
+   "q": "Welche Vorgänge sind physikalisch?",
+   "options": [
+    "Zucker löst sich in Tee",
+    "Wasser verdampft",
+    "Glas zerbricht",
+    "Holz verbrennt"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Beim Lösen, Verdampfen und Zerbrechen entstehen keine neuen Stoffe. Beim Verbrennen schon."
+  },
+  {
+   "id": "chem-reaktion-18",
+   "topic": "reaktion",
+   "format": "cloze",
+   "q": "Eisen + Schwefel → ___",
+   "gaps": [
+    [
+     "Eisensulfid"
+    ]
+   ],
+   "explain": "Eisen und Schwefel reagieren beim Erhitzen zu Eisensulfid, einem neuen Stoff."
+  },
+  {
+   "id": "chem-reaktion-19",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Was beschreibt das Gesetz von der Erhaltung der Masse?",
+   "options": [
+    "Die Masse der Ausgangsstoffe ist gleich der Masse der Produkte.",
+    "Bei jeder Reaktion geht Masse verloren.",
+    "Gase haben keine Masse.",
+    "Die Masse verdoppelt sich."
+   ],
+   "answer": 0,
+   "explain": "Atome gehen bei Reaktionen nicht verloren, sie werden nur neu angeordnet."
+  },
+  {
+   "id": "chem-reaktion-20",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Warum verbrennt ein Holzspan in reinem Sauerstoff heftiger als in Luft?",
+   "options": [
+    "Es sind mehr Sauerstoffteilchen da.",
+    "Sauerstoff ist heißer.",
+    "Luft enthält keinen Sauerstoff.",
+    "Holz mag Sauerstoff."
+   ],
+   "answer": 0,
+   "explain": "Luft enthält nur etwa 21 % Sauerstoff. In reinem Sauerstoff treffen mehr Teilchen auf das Holz."
+  },
+  {
+   "id": "chem-reaktion-21",
+   "topic": "reaktion",
+   "format": "match",
+   "q": "Ordne jede Reaktion ihrer Energieform zu.",
+   "pairs": [
+    [
+     "Kerze brennt",
+     "Wärme und Licht werden frei"
+    ],
+    [
+     "Batterie liefert Strom",
+     "elektrische Energie wird frei"
+    ],
+    [
+     "Fotosynthese",
+     "Lichtenergie wird aufgenommen"
+    ]
+   ],
+   "explain": "Chemische Energie kann in andere Energieformen umgewandelt werden."
+  },
+  {
+   "id": "chem-reaktion-22",
+   "topic": "reaktion",
+   "format": "tf",
+   "q": "Ein Katalysator wird bei der Reaktion verbraucht.",
+   "answer": false,
+   "explain": "Falsch. Ein Katalysator beschleunigt die Reaktion und liegt danach unverändert vor."
+  },
+  {
+   "id": "chem-reaktion-23",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Wo befindet sich ein Katalysator im Alltag?",
+   "options": [
+    "im Auspuff eines Autos",
+    "im Kühlschrank",
+    "in der Glühbirne",
+    "im Wasserhahn"
+   ],
+   "answer": 0,
+   "explain": "Der Autokatalysator wandelt giftige Abgase in weniger schädliche Stoffe um."
+  },
+  {
+   "id": "chem-reaktion-24",
+   "topic": "reaktion",
+   "format": "mc",
+   "q": "Was sind Edukte?",
+   "options": [
+    "die Ausgangsstoffe einer Reaktion",
+    "die Endprodukte",
+    "die Laborgeräte",
+    "die Energie"
+   ],
+   "answer": 0,
+   "explain": "Edukte stehen links vom Reaktionspfeil, Produkte rechts."
+  },
+  {
+   "id": "chem-atombau-14",
+   "topic": "atombau",
+   "format": "short",
+   "q": "Ein Atom hat die Ordnungszahl 8. Wie viele Protonen hat es?",
+   "answers": [
+    "8",
+    "acht"
+   ],
+   "explain": "Die Ordnungszahl gibt die Zahl der Protonen an. Element 8 ist Sauerstoff."
+  },
+  {
+   "id": "chem-atombau-15",
+   "topic": "atombau",
+   "format": "short",
+   "q": "Ein Kohlenstoff-Atom hat 6 Protonen und die Massenzahl 12. Wie viele Neutronen hat es?",
+   "answers": [
+    "6",
+    "sechs"
+   ],
+   "explain": "Neutronen = Massenzahl − Protonen = 12 − 6 = 6."
+  },
+  {
+   "id": "chem-atombau-16",
+   "topic": "atombau",
+   "format": "mc",
+   "q": "Welche Ladung hat ein Elektron?",
+   "options": [
+    "negativ",
+    "positiv",
+    "neutral",
+    "doppelt positiv"
+   ],
+   "answer": 0,
+   "explain": "Elektronen sind negativ, Protonen positiv, Neutronen ungeladen."
+  },
+  {
+   "id": "chem-atombau-17",
+   "topic": "atombau",
+   "format": "mc",
+   "q": "Warum ist ein Atom nach außen neutral?",
+   "options": [
+    "Es hat gleich viele Protonen wie Elektronen.",
+    "Es hat keine Ladungen.",
+    "Neutronen heben alle Ladungen auf.",
+    "Es hat mehr Neutronen als Protonen."
+   ],
+   "answer": 0,
+   "explain": "Die positiven und negativen Ladungen gleichen sich aus."
+  },
+  {
+   "id": "chem-atombau-18",
+   "topic": "atombau",
+   "format": "mc",
+   "q": "Wie viele Elektronen passen höchstens auf die zweite Schale (L-Schale)?",
+   "options": [
+    "8",
+    "2",
+    "18",
+    "32"
+   ],
+   "answer": 0,
+   "explain": "Auf die zweite Schale passen höchstens 8 Elektronen."
+  },
+  {
+   "id": "chem-atombau-19",
+   "topic": "atombau",
+   "format": "short",
+   "q": "Wie viele Valenzelektronen hat ein Chlor-Atom (2, 8, 7)?",
+   "answers": [
+    "7",
+    "sieben"
+   ],
+   "explain": "Die Elektronen auf der äußersten Schale heißen Valenzelektronen."
+  },
+  {
+   "id": "chem-atombau-20",
+   "topic": "atombau",
+   "format": "mc",
+   "q": "Wer entwickelte das Schalenmodell des Atoms?",
+   "options": [
+    "Niels Bohr",
+    "Isaac Newton",
+    "Albert Einstein",
+    "Marie Curie"
+   ],
+   "answer": 0,
+   "explain": "Niels Bohr stellte 1913 ein Atommodell vor, in dem die Elektronen auf bestimmten Bahnen (Schalen) um den Kern kreisen."
+  },
+  {
+   "id": "chem-atombau-21",
+   "topic": "atombau",
+   "format": "mc",
+   "q": "Was zeigte Rutherfords Streuversuch?",
+   "options": [
+    "Atome haben einen winzigen, schweren Kern und sind sonst fast leer.",
+    "Atome sind massive Kugeln.",
+    "Elektronen sind schwerer als Protonen.",
+    "Atome sind unteilbar."
+   ],
+   "answer": 0,
+   "explain": "Fast alle Alphateilchen flogen durch die Goldfolie hindurch. Nur wenige prallten am kleinen Kern ab."
+  },
+  {
+   "id": "chem-atombau-22",
+   "topic": "atombau",
+   "format": "image",
+   "q": "Tippe auf das Atom mit drei Schalen und einem Valenzelektron.",
+   "image": "chem_schalen",
+   "regions": {
+    "natrium": "A: Natrium (2, 8, 1)",
+    "sauerstoff": "B: Sauerstoff (2, 6)",
+    "neon": "C: Neon (2, 8)",
+    "chlor": "D: Chlor (2, 8, 7)"
+   },
+   "answer": "natrium",
+   "explain": "Natrium (2, 8, 1) hat drei Schalen. Auf der äußersten sitzt ein Elektron."
+  },
+  {
+   "id": "chem-atombau-23",
+   "topic": "atombau",
+   "format": "tf",
+   "q": "Isotope sind Atome desselben Elements mit unterschiedlich vielen Neutronen.",
+   "answer": true,
+   "explain": "Richtig. Kohlenstoff-12 und Kohlenstoff-14 haben beide 6 Protonen, aber 6 bzw. 8 Neutronen."
+  },
+  {
+   "id": "chem-atombau-24",
+   "topic": "atombau",
+   "format": "mc",
+   "q": "Wie viele Elektronen hat ein Magnesium-Atom (Ordnungszahl 12) auf jeder Schale?",
+   "options": [
+    "2, 8, 2",
+    "2, 10",
+    "8, 4",
+    "2, 2, 8"
+   ],
+   "answer": 0,
+   "explain": "Erst die erste Schale mit 2, dann die zweite mit 8, die restlichen 2 auf der dritten."
+  },
+  {
+   "id": "chem-pse-19",
+   "topic": "pse",
+   "format": "image",
+   "q": "Tippe auf Magnesium.",
+   "image": "chem_pse",
+   "regions": {
+    "h": "Wasserstoff (H)",
+    "he": "Helium (He)",
+    "li": "Lithium (Li)",
+    "be": "Beryllium (Be)",
+    "b": "Bor (B)",
+    "c": "Kohlenstoff (C)",
+    "n": "Stickstoff (N)",
+    "o": "Sauerstoff (O)",
+    "f": "Fluor (F)",
+    "ne": "Neon (Ne)",
+    "na": "Natrium (Na)",
+    "mg": "Magnesium (Mg)",
+    "al": "Aluminium (Al)",
+    "si": "Silicium (Si)",
+    "p": "Phosphor (P)",
+    "s": "Schwefel (S)",
+    "cl": "Chlor (Cl)",
+    "ar": "Argon (Ar)",
+    "k": "Kalium (K)",
+    "ca": "Calcium (Ca)"
+   },
+   "answer": "mg",
+   "explain": "Magnesium steht in der 3. Periode und der II. Hauptgruppe (Erdalkalimetalle)."
+  },
+  {
+   "id": "chem-pse-20",
+   "topic": "pse",
+   "format": "image",
+   "q": "Tippe auf das Element mit nur einem Proton.",
+   "image": "chem_pse",
+   "regions": {
+    "h": "Wasserstoff (H)",
+    "he": "Helium (He)",
+    "li": "Lithium (Li)",
+    "be": "Beryllium (Be)",
+    "b": "Bor (B)",
+    "c": "Kohlenstoff (C)",
+    "n": "Stickstoff (N)",
+    "o": "Sauerstoff (O)",
+    "f": "Fluor (F)",
+    "ne": "Neon (Ne)",
+    "na": "Natrium (Na)",
+    "mg": "Magnesium (Mg)",
+    "al": "Aluminium (Al)",
+    "si": "Silicium (Si)",
+    "p": "Phosphor (P)",
+    "s": "Schwefel (S)",
+    "cl": "Chlor (Cl)",
+    "ar": "Argon (Ar)",
+    "k": "Kalium (K)",
+    "ca": "Calcium (Ca)"
+   },
+   "answer": "h",
+   "explain": "Wasserstoff hat die Ordnungszahl 1 und steht oben links."
+  },
+  {
+   "id": "chem-pse-21",
+   "topic": "pse",
+   "format": "image",
+   "q": "Tippe auf Chlor.",
+   "image": "chem_pse",
+   "regions": {
+    "h": "Wasserstoff (H)",
+    "he": "Helium (He)",
+    "li": "Lithium (Li)",
+    "be": "Beryllium (Be)",
+    "b": "Bor (B)",
+    "c": "Kohlenstoff (C)",
+    "n": "Stickstoff (N)",
+    "o": "Sauerstoff (O)",
+    "f": "Fluor (F)",
+    "ne": "Neon (Ne)",
+    "na": "Natrium (Na)",
+    "mg": "Magnesium (Mg)",
+    "al": "Aluminium (Al)",
+    "si": "Silicium (Si)",
+    "p": "Phosphor (P)",
+    "s": "Schwefel (S)",
+    "cl": "Chlor (Cl)",
+    "ar": "Argon (Ar)",
+    "k": "Kalium (K)",
+    "ca": "Calcium (Ca)"
+   },
+   "answer": "cl",
+   "explain": "Chlor steht in der VII. Hauptgruppe bei den Halogenen."
+  },
+  {
+   "id": "chem-pse-22",
+   "topic": "pse",
+   "format": "short",
+   "q": "Wie lautet das Elementsymbol von Natrium?",
+   "answers": [
+    "Na"
+   ],
+   "explain": "Natrium kommt vom lateinischen „natrium“. Sein Symbol ist Na."
+  },
+  {
+   "id": "chem-pse-23",
+   "topic": "pse",
+   "format": "mc",
+   "q": "Wie heißen die Elemente der I. Hauptgruppe (außer Wasserstoff)?",
+   "options": [
+    "Alkalimetalle",
+    "Halogene",
+    "Edelgase",
+    "Erdalkalimetalle"
+   ],
+   "answer": 0,
+   "explain": "Lithium, Natrium und Kalium sind Alkalimetalle. Sie reagieren heftig mit Wasser."
+  },
+  {
+   "id": "chem-pse-24",
+   "topic": "pse",
+   "format": "mc",
+   "q": "Welches Element ist ein Halogen?",
+   "options": [
+    "Fluor",
+    "Neon",
+    "Natrium",
+    "Kohlenstoff"
+   ],
+   "answer": 0,
+   "explain": "Halogene stehen in der VII. Hauptgruppe: Fluor, Chlor, Brom, Iod."
+  },
+  {
+   "id": "chem-stoffmenge-14",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Wie groß ist die molare Masse von Methan (CH₄)? C = 12 g/mol, H = 1 g/mol.",
+   "answers": [
+    "16 g/mol"
+   ],
+   "strict": true,
+   "explain": "M(CH₄) = 12 + 4 · 1 = 16 g/mol."
+  },
+  {
+   "id": "chem-stoffmenge-15",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Wie groß ist die molare Masse von Calciumoxid (CaO)? Ca = 40 g/mol, O = 16 g/mol.",
+   "answers": [
+    "56 g/mol"
+   ],
+   "strict": true,
+   "explain": "M(CaO) = 40 + 16 = 56 g/mol."
+  },
+  {
+   "id": "chem-stoffmenge-16",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Wie groß ist die molare Masse von Ammoniak (NH₃)? N = 14 g/mol, H = 1 g/mol.",
+   "answers": [
+    "17 g/mol"
+   ],
+   "strict": true,
+   "explain": "M(NH₃) = 14 + 3 · 1 = 17 g/mol."
+  },
+  {
+   "id": "chem-stoffmenge-17",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Wie viel Mol sind 88 g Kohlenstoffdioxid? M(CO₂) = 44 g/mol.",
+   "answers": [
+    "2 mol"
+   ],
+   "strict": true,
+   "explain": "n = m : M = 88 g : 44 g/mol = 2 mol."
+  },
+  {
+   "id": "chem-stoffmenge-18",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Wie viel Mol sind 4 g Wasserstoff-Moleküle (H₂)? M(H₂) = 2 g/mol.",
+   "answers": [
+    "2 mol"
+   ],
+   "strict": true,
+   "explain": "n = 4 g : 2 g/mol = 2 mol."
+  },
+  {
+   "id": "chem-stoffmenge-19",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Welche Masse haben 2 mol Magnesium? M(Mg) = 24 g/mol.",
+   "answers": [
+    "48 g"
+   ],
+   "strict": true,
+   "explain": "m = n · M = 2 mol · 24 g/mol = 48 g."
+  },
+  {
+   "id": "chem-stoffmenge-20",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Welche Masse haben 0,25 mol Wasser? M(H₂O) = 18 g/mol.",
+   "answers": [
+    "4,5 g"
+   ],
+   "strict": true,
+   "explain": "m = 0,25 mol · 18 g/mol = 4,5 g."
+  },
+  {
+   "id": "chem-stoffmenge-21",
+   "topic": "stoffmenge",
+   "format": "short",
+   "q": "Wie groß ist die molare Masse von Schwefelsäure (H₂SO₄)? H = 1, S = 32, O = 16 g/mol.",
+   "answers": [
+    "98 g/mol"
+   ],
+   "strict": true,
+   "explain": "M(H₂SO₄) = 2 · 1 + 32 + 4 · 16 = 98 g/mol."
+  },
+  {
+   "id": "chem-stoffmenge-22",
+   "topic": "stoffmenge",
+   "format": "mc",
+   "q": "Wie viele Teilchen sind in 1 mol enthalten?",
+   "options": [
+    "etwa 6 · 10²³",
+    "genau 100",
+    "etwa 1000",
+    "etwa 6 Millionen"
+   ],
+   "answer": 0,
+   "explain": "1 mol enthält etwa 6,02 · 10²³ Teilchen (Avogadro-Konstante)."
+  },
+  {
+   "id": "chem-stoffmenge-23",
+   "topic": "stoffmenge",
+   "format": "tf",
+   "q": "2 mol Wasser haben die doppelte Masse von 1 mol Wasser.",
+   "answer": true,
+   "explain": "Richtig. 1 mol Wasser wiegt 18 g, 2 mol wiegen 36 g."
+  },
+  {
+   "id": "chem-stoffmenge-24",
+   "topic": "stoffmenge",
+   "format": "mc",
+   "q": "Welche Formel verbindet Masse, Stoffmenge und molare Masse?",
+   "options": [
+    "m = n · M",
+    "n = m · M",
+    "M = n · m",
+    "m = n : M"
+   ],
+   "answer": 0,
+   "explain": "Masse = Stoffmenge mal molare Masse. Umgestellt: n = m : M."
+  },
+  {
+   "id": "chem-sauerstoff-13",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Wie viel Prozent der Luft sind ungefähr Sauerstoff?",
+   "options": [
+    "21 %",
+    "78 %",
+    "1 %",
+    "50 %"
+   ],
+   "answer": 0,
+   "explain": "Luft besteht zu etwa 78 % aus Stickstoff und 21 % aus Sauerstoff."
+  },
+  {
+   "id": "chem-sauerstoff-14",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Welches Gas macht den größten Teil der Luft aus?",
+   "options": [
+    "Stickstoff",
+    "Sauerstoff",
+    "Kohlenstoffdioxid",
+    "Argon"
+   ],
+   "answer": 0,
+   "explain": "Etwa 78 % der Luft sind Stickstoff."
+  },
+  {
+   "id": "chem-sauerstoff-15",
+   "topic": "sauerstoff",
+   "format": "short",
+   "q": "Wie lautet die Formel von Kohlenstoffdioxid?",
+   "answers": [
+    "CO₂",
+    "CO2"
+   ],
+   "explain": "Ein Kohlenstoff-Atom ist mit zwei Sauerstoff-Atomen verbunden."
+  },
+  {
+   "id": "chem-sauerstoff-16",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Wie weist man Kohlenstoffdioxid nach?",
+   "options": [
+    "Kalkwasser wird trüb.",
+    "Ein glimmender Span flammt auf.",
+    "Es knallt.",
+    "Watesmo-Papier wird blau."
+   ],
+   "answer": 0,
+   "explain": "Leitet man CO₂ in Kalkwasser, bildet sich weißer, unlöslicher Kalk. Das Wasser wird trüb."
+  },
+  {
+   "id": "chem-sauerstoff-17",
+   "topic": "sauerstoff",
+   "format": "multi",
+   "q": "Was gehört zum Branddreieck?",
+   "options": [
+    "brennbarer Stoff",
+    "Sauerstoff",
+    "Zündtemperatur",
+    "Wasser"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Fehlt eines der drei, erlischt das Feuer. Darauf beruht jedes Löschen."
+  },
+  {
+   "id": "chem-sauerstoff-18",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Wie wirkt Löschen mit Wasser hauptsächlich?",
+   "options": [
+    "Es kühlt unter die Zündtemperatur.",
+    "Es liefert Sauerstoff.",
+    "Es macht den Stoff brennbar.",
+    "Es erhöht die Temperatur."
+   ],
+   "answer": 0,
+   "explain": "Wasser entzieht dem Feuer Wärme, bis die Zündtemperatur unterschritten ist."
+  },
+  {
+   "id": "chem-sauerstoff-19",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Warum darf man brennendes Fett nicht mit Wasser löschen?",
+   "options": [
+    "Das Wasser verdampft schlagartig und reißt brennendes Fett mit (Fettexplosion).",
+    "Wasser macht Fett brennbarer.",
+    "Wasser ist zu kalt.",
+    "Fett schwimmt auf dem Boden."
+   ],
+   "answer": 0,
+   "explain": "Man erstickt einen Fettbrand mit einem Deckel und schaltet die Herdplatte aus."
+  },
+  {
+   "id": "chem-sauerstoff-20",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Was entsteht, wenn Schwefel verbrennt?",
+   "options": [
+    "Schwefeldioxid",
+    "Wasser",
+    "Kohlenstoffdioxid",
+    "Eisenoxid"
+   ],
+   "answer": 0,
+   "explain": "Schwefel + Sauerstoff → Schwefeldioxid. Es riecht stechend."
+  },
+  {
+   "id": "chem-sauerstoff-21",
+   "topic": "sauerstoff",
+   "format": "short",
+   "q": "Wie lautet die Formel von Schwefeldioxid?",
+   "answers": [
+    "SO₂",
+    "SO2"
+   ],
+   "explain": "Ein Schwefel-Atom und zwei Sauerstoff-Atome."
+  },
+  {
+   "id": "chem-sauerstoff-22",
+   "topic": "sauerstoff",
+   "format": "tf",
+   "q": "Bei jeder Verbrennung entsteht ein Oxid.",
+   "answer": true,
+   "explain": "Richtig. Eine Verbrennung ist eine Reaktion mit Sauerstoff. Dabei entstehen Oxide."
+  },
+  {
+   "id": "chem-sauerstoff-23",
+   "topic": "sauerstoff",
+   "format": "mc",
+   "q": "Was ist der Treibhauseffekt?",
+   "options": [
+    "Gase in der Luft halten Wärme zurück wie das Glas eines Gewächshauses.",
+    "Pflanzen wachsen schneller im Haus.",
+    "Die Sonne wird heißer.",
+    "Wolken kühlen die Erde."
+   ],
+   "answer": 0,
+   "explain": "Kohlenstoffdioxid und andere Gase halten Wärmestrahlung zurück. Mehr CO₂ verstärkt den Effekt und erwärmt die Erde."
+  },
+  {
+   "id": "chem-sauerstoff-24",
+   "topic": "sauerstoff",
+   "format": "cloze",
+   "q": "Magnesium + Sauerstoff → ___",
+   "gaps": [
+    [
+     "Magnesiumoxid"
+    ]
+   ],
+   "explain": "Magnesium verbrennt mit grellem Licht zu weißem Magnesiumoxid."
+  },
+  {
+   "id": "chem-wasserstoff-12",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Wie heißt das Gemisch aus Wasserstoff und Sauerstoff, das heftig reagiert?",
+   "options": [
+    "Knallgas",
+    "Lachgas",
+    "Erdgas",
+    "Biogas"
+   ],
+   "answer": 0,
+   "explain": "Knallgas reagiert schon mit einem Funken explosionsartig zu Wasser."
+  },
+  {
+   "id": "chem-wasserstoff-13",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Was beobachtet man bei der Knallgasprobe mit reinem Wasserstoff?",
+   "options": [
+    "ein leises Ploppen",
+    "einen lauten Knall",
+    "nichts",
+    "eine grüne Flamme"
+   ],
+   "answer": 0,
+   "explain": "Reiner Wasserstoff verbrennt mit leisem Ploppen. Ein pfeifender Knall zeigt Knallgas an."
+  },
+  {
+   "id": "chem-wasserstoff-14",
+   "topic": "wasserstoff",
+   "format": "tf",
+   "q": "Wasserstoff ist das leichteste Gas.",
+   "answer": true,
+   "explain": "Richtig. Wasserstoff hat die kleinste Dichte aller Stoffe."
+  },
+  {
+   "id": "chem-wasserstoff-15",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Welches Element ist das häufigste im ganzen Weltall?",
+   "options": [
+    "Wasserstoff",
+    "Sauerstoff",
+    "Eisen",
+    "Kohlenstoff"
+   ],
+   "answer": 0,
+   "explain": "Sterne wie die Sonne bestehen zum größten Teil aus Wasserstoff."
+  },
+  {
+   "id": "chem-wasserstoff-16",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Wie gewinnt man im Labor Wasserstoff?",
+   "options": [
+    "Zink oder Magnesium reagiert mit Salzsäure.",
+    "Man verbrennt Holz.",
+    "Man erhitzt Kalk.",
+    "Man filtert Luft."
+   ],
+   "answer": 0,
+   "explain": "Unedle Metalle bilden mit Säuren Wasserstoff und ein Salz."
+  },
+  {
+   "id": "chem-wasserstoff-17",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Was ist eine Brennstoffzelle?",
+   "options": [
+    "ein Gerät, das aus Wasserstoff und Sauerstoff Strom erzeugt",
+    "eine Batterie aus Holz",
+    "ein Ofen",
+    "eine Glühbirne"
+   ],
+   "answer": 0,
+   "explain": "In der Brennstoffzelle reagieren Wasserstoff und Sauerstoff zu Wasser. Dabei entsteht elektrische Energie."
+  },
+  {
+   "id": "chem-wasserstoff-18",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Was bedeutet „grüner Wasserstoff“?",
+   "options": [
+    "Wasserstoff, der mit Strom aus erneuerbaren Energien hergestellt wird",
+    "Wasserstoff mit grüner Farbe",
+    "Wasserstoff aus Pflanzen",
+    "Wasserstoff, der grün brennt"
+   ],
+   "answer": 0,
+   "explain": "Mit Wind- oder Solarstrom wird Wasser zerlegt. Dabei entsteht kein CO₂."
+  },
+  {
+   "id": "chem-wasserstoff-19",
+   "topic": "wasserstoff",
+   "format": "cloze",
+   "q": "Wasserstoff + Sauerstoff → ___",
+   "gaps": [
+    [
+     "Wasser"
+    ]
+   ],
+   "explain": "Bei der Verbrennung von Wasserstoff entsteht nur Wasser."
+  },
+  {
+   "id": "chem-wasserstoff-20",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Welche Bindung liegt im Wasserstoff-Molekül vor?",
+   "options": [
+    "Elektronenpaarbindung (Atombindung)",
+    "Ionenbindung",
+    "Metallbindung",
+    "keine Bindung"
+   ],
+   "answer": 0,
+   "explain": "Die beiden Wasserstoff-Atome teilen sich ein Elektronenpaar."
+  },
+  {
+   "id": "chem-wasserstoff-21",
+   "topic": "wasserstoff",
+   "format": "tf",
+   "q": "Wasserstoff ist brennbar.",
+   "answer": true,
+   "explain": "Richtig. Deshalb ist er ein möglicher Energieträger der Zukunft."
+  },
+  {
+   "id": "chem-wasserstoff-22",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Warum ist Wasserstoff als Treibstoff umweltfreundlich?",
+   "options": [
+    "Beim Verbrennen entsteht nur Wasser.",
+    "Er ist billig.",
+    "Er riecht gut.",
+    "Er ist schwer."
+   ],
+   "answer": 0,
+   "explain": "Es entsteht kein Kohlenstoffdioxid. Umweltfreundlich ist er aber nur, wenn er mit Ökostrom hergestellt wird."
+  },
+  {
+   "id": "chem-wasserstoff-23",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "Wie heißt die Zerlegung von Wasser mit elektrischem Strom?",
+   "options": [
+    "Elektrolyse",
+    "Destillation",
+    "Filtration",
+    "Oxidation"
+   ],
+   "answer": 0,
+   "explain": "Bei der Elektrolyse entsteht an einem Pol Wasserstoff, am anderen Sauerstoff, im Volumenverhältnis 2 : 1."
+  },
+  {
+   "id": "chem-wasserstoff-24",
+   "topic": "wasserstoff",
+   "format": "mc",
+   "q": "In welchem Volumenverhältnis entstehen Wasserstoff und Sauerstoff bei der Elektrolyse von Wasser?",
+   "options": [
+    "2 : 1",
+    "1 : 1",
+    "1 : 2",
+    "3 : 1"
+   ],
+   "answer": 0,
+   "explain": "Ein Wasser-Molekül (H₂O) enthält zwei Wasserstoff- und ein Sauerstoff-Atom. Deshalb entsteht doppelt so viel Wasserstoff."
+  },
+  {
+   "id": "chem-wasser-12",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Wie viele Atome hat ein Wasser-Molekül?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "Zwei Wasserstoff-Atome und ein Sauerstoff-Atom."
+  },
+  {
+   "id": "chem-wasser-13",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Warum schwimmt Eis auf Wasser?",
+   "options": [
+    "Eis hat eine kleinere Dichte als flüssiges Wasser.",
+    "Eis ist leichter, weil es kalt ist.",
+    "Im Eis ist Luft.",
+    "Eis ist ein anderer Stoff."
+   ],
+   "answer": 0,
+   "explain": "Beim Gefrieren ordnen sich die Moleküle mit Lücken an. Eis braucht mehr Platz."
+  },
+  {
+   "id": "chem-wasser-14",
+   "topic": "wasser",
+   "format": "tf",
+   "q": "Seen frieren von oben nach unten zu.",
+   "answer": true,
+   "explain": "Richtig. Wasser mit 4 °C sinkt nach unten. Oben bildet sich Eis, darunter überleben die Fische."
+  },
+  {
+   "id": "chem-wasser-15",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Was ist Grundwasser?",
+   "options": [
+    "Wasser, das im Boden versickert ist und sich in Gesteinsschichten sammelt",
+    "Wasser am Grund eines Sees",
+    "Regenwasser auf der Straße",
+    "Wasser im Meer"
+   ],
+   "answer": 0,
+   "explain": "In Deutschland kommt der größte Teil des Trinkwassers aus dem Grundwasser."
+  },
+  {
+   "id": "chem-wasser-16",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Welche Stufe in einer Kläranlage entfernt grobe Stoffe wie Papier und Plastik?",
+   "options": [
+    "die mechanische Stufe (Rechen)",
+    "die biologische Stufe",
+    "die chemische Stufe",
+    "die Trinkwasserstufe"
+   ],
+   "answer": 0,
+   "explain": "Rechen und Sandfang halten grobe Teile zurück. Danach bauen Bakterien Schmutz ab."
+  },
+  {
+   "id": "chem-wasser-17",
+   "topic": "wasser",
+   "format": "order",
+   "q": "Bringe die Stufen einer Kläranlage in die richtige Reihenfolge.",
+   "items": [
+    "mechanische Reinigung",
+    "biologische Reinigung",
+    "chemische Reinigung"
+   ],
+   "explain": "Erst grobe Teile entfernen, dann bauen Bakterien Stoffe ab, zuletzt werden zum Beispiel Phosphate gefällt."
+  },
+  {
+   "id": "chem-wasser-18",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Wie viel Wasser verbraucht ein Mensch in Deutschland ungefähr pro Tag im Haushalt?",
+   "options": [
+    "etwa 125 Liter",
+    "etwa 2 Liter",
+    "etwa 10 Liter",
+    "etwa 1000 Liter"
+   ],
+   "answer": 0,
+   "explain": "Das meiste Wasser fließt durch Toilette, Dusche und Waschmaschine."
+  },
+  {
+   "id": "chem-wasser-19",
+   "topic": "wasser",
+   "format": "tf",
+   "q": "Reines Wasser leitet den elektrischen Strom sehr gut.",
+   "answer": false,
+   "explain": "Falsch. Reines Wasser leitet kaum. Erst gelöste Ionen, zum Beispiel aus Salz, machen es leitfähig."
+  },
+  {
+   "id": "chem-wasser-20",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Was ist eine gesättigte Lösung?",
+   "options": [
+    "eine Lösung, in der sich nichts mehr von dem Stoff löst",
+    "eine besonders saubere Lösung",
+    "eine Lösung ohne Wasser",
+    "eine Lösung, die gefroren ist"
+   ],
+   "answer": 0,
+   "explain": "Gibt man mehr Salz hinzu, bleibt es als Bodensatz liegen."
+  },
+  {
+   "id": "chem-wasser-21",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Wie ändert sich die Löslichkeit von Zucker, wenn man das Wasser erwärmt?",
+   "options": [
+    "Es löst sich mehr.",
+    "Es löst sich weniger.",
+    "Es ändert sich nichts.",
+    "Zucker löst sich nur in kaltem Wasser."
+   ],
+   "answer": 0,
+   "explain": "Bei den meisten Feststoffen steigt die Löslichkeit mit der Temperatur."
+  },
+  {
+   "id": "chem-wasser-22",
+   "topic": "wasser",
+   "format": "match",
+   "q": "Ordne jedem Begriff seine Bedeutung zu.",
+   "pairs": [
+    [
+     "Lösungsmittel",
+     "der Stoff, in dem gelöst wird"
+    ],
+    [
+     "gelöster Stoff",
+     "der Stoff, der sich auflöst"
+    ],
+    [
+     "Lösung",
+     "das homogene Gemisch aus beiden"
+    ]
+   ],
+   "explain": "In Salzwasser ist Wasser das Lösungsmittel und Salz der gelöste Stoff."
+  },
+  {
+   "id": "chem-wasser-23",
+   "topic": "wasser",
+   "format": "mc",
+   "q": "Wie nennt man Wasser, aus dem alle gelösten Salze entfernt wurden?",
+   "options": [
+    "destilliertes Wasser",
+    "Mineralwasser",
+    "Leitungswasser",
+    "Salzwasser"
+   ],
+   "answer": 0,
+   "explain": "Destilliertes Wasser nutzt man zum Beispiel für Bügeleisen und im Labor."
+  },
+  {
+   "id": "chem-wasser-24",
+   "topic": "wasser",
+   "format": "cloze",
+   "q": "Das Wasser-Molekül hat die Formel ___. Es ist ein ___, weil die Ladungen ungleich verteilt sind.",
+   "gaps": [
+    [
+     "H2O",
+     "H₂O"
+    ],
+    [
+     "Dipol",
+     "Dipolmolekül"
+    ]
+   ],
+   "explain": "Sauerstoff zieht die Elektronen stärker an. Dadurch ist das Molekül an einem Ende negativ, am anderen positiv."
+  },
+  {
+   "id": "chem-metalle-15",
+   "topic": "metalle",
+   "format": "mc",
+   "q": "Welches Metall ist bei Zimmertemperatur flüssig?",
+   "options": [
+    "Quecksilber",
+    "Eisen",
+    "Kupfer",
+    "Aluminium"
+   ],
+   "answer": 0,
+   "explain": "Quecksilber schmilzt schon bei -39 °C. Es ist giftig."
+  },
+  {
+   "id": "chem-metalle-16",
+   "topic": "metalle",
+   "format": "mc",
+   "q": "Welches Metall leitet den Strom besonders gut und wird für Kabel genutzt?",
+   "options": [
+    "Kupfer",
+    "Blei",
+    "Zink",
+    "Eisen"
+   ],
+   "answer": 0,
+   "explain": "Kupfer ist nach Silber der beste elektrische Leiter und viel billiger."
+  },
+  {
+   "id": "chem-metalle-17",
+   "topic": "metalle",
+   "format": "mc",
+   "q": "Was sind edle Metalle?",
+   "options": [
+    "Metalle, die kaum mit Sauerstoff reagieren, zum Beispiel Gold",
+    "Metalle, die schnell rosten",
+    "Metalle, die im Wasser brennen",
+    "alle schweren Metalle"
+   ],
+   "answer": 0,
+   "explain": "Gold, Silber und Platin reagieren kaum. Unedle Metalle wie Magnesium reagieren heftig."
+  },
+  {
+   "id": "chem-metalle-18",
+   "topic": "metalle",
+   "format": "mc",
+   "q": "Was ist ein Kation?",
+   "options": [
+    "ein positiv geladenes Ion",
+    "ein negativ geladenes Ion",
+    "ein neutrales Atom",
+    "ein Molekül"
+   ],
+   "answer": 0,
+   "explain": "Metall-Atome geben Elektronen ab und werden zu Kationen, zum Beispiel Na⁺."
+  },
+  {
+   "id": "chem-metalle-19",
+   "topic": "metalle",
+   "format": "mc",
+   "q": "Was ist ein Anion?",
+   "options": [
+    "ein negativ geladenes Ion",
+    "ein positiv geladenes Ion",
+    "ein Neutron",
+    "ein Metall"
+   ],
+   "answer": 0,
+   "explain": "Nichtmetall-Atome nehmen Elektronen auf und werden zu Anionen, zum Beispiel Cl⁻."
+  },
+  {
+   "id": "chem-metalle-20",
+   "topic": "metalle",
+   "format": "short",
+   "q": "Wie lautet die Formel von Aluminiumoxid (Al³⁺ und O²⁻)?",
+   "answers": [
+    "Al₂O₃",
+    "Al2O3"
+   ],
+   "explain": "2 · (+3) = +6 und 3 · (−2) = −6. Die Ladungen gleichen sich aus."
+  },
+  {
+   "id": "chem-metalle-21",
+   "topic": "metalle",
+   "format": "short",
+   "q": "Wie lautet die Formel von Magnesiumoxid (Mg²⁺ und O²⁻)?",
+   "answers": [
+    "MgO"
+   ],
+   "explain": "+2 und −2 gleichen sich aus: ein Mg²⁺ und ein O²⁻."
+  },
+  {
+   "id": "chem-metalle-22",
+   "topic": "metalle",
+   "format": "tf",
+   "q": "Bei der Reaktion eines Metalls mit Sauerstoff gibt das Metall Elektronen ab.",
+   "answer": true,
+   "explain": "Richtig. Das Metall wird zum positiven Ion, der Sauerstoff nimmt die Elektronen auf und wird zum Oxid-Ion O²⁻."
+  },
+  {
+   "id": "chem-metalle-23",
+   "topic": "metalle",
+   "format": "mc",
+   "q": "Was ist ein Metallgitter?",
+   "options": [
+    "Atomrümpfe in einem See frei beweglicher Elektronen",
+    "Moleküle in Reihen",
+    "Ionen in Wasser",
+    "Atome ohne Elektronen"
+   ],
+   "answer": 0,
+   "explain": "Die frei beweglichen Elektronen erklären, warum Metalle Strom leiten und verformbar sind."
+  },
+  {
+   "id": "chem-metalle-24",
+   "topic": "metalle",
+   "format": "multi",
+   "q": "Welche Metalle sind unedel?",
+   "options": [
+    "Magnesium",
+    "Zink",
+    "Eisen",
+    "Gold",
+    "Platin"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Unedle Metalle reagieren leicht mit Sauerstoff und Säuren. Gold und Platin sind edel."
+  },
+  {
+   "id": "chem-metallgewinnung-12",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Was ist eine Reduktion?",
+   "options": [
+    "Abgabe von Sauerstoff (Elektronenaufnahme)",
+    "Aufnahme von Sauerstoff",
+    "Verdampfen",
+    "Schmelzen"
+   ],
+   "answer": 0,
+   "explain": "Bei der Reduktion gibt ein Oxid Sauerstoff ab. Gleichzeitig wird ein anderer Stoff oxidiert."
+  },
+  {
+   "id": "chem-metallgewinnung-13",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Was ist eine Redoxreaktion?",
+   "options": [
+    "Reduktion und Oxidation laufen gleichzeitig ab.",
+    "Nur eine Reduktion.",
+    "Eine Reaktion ohne Sauerstoff.",
+    "Eine Neutralisation."
+   ],
+   "answer": 0,
+   "explain": "Ein Stoff gibt Sauerstoff (oder Elektronen) ab, ein anderer nimmt ihn auf."
+  },
+  {
+   "id": "chem-metallgewinnung-14",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Was ist ein Erz?",
+   "options": [
+    "ein Gestein, aus dem man lohnend Metall gewinnen kann",
+    "ein reines Metall",
+    "ein Edelgas",
+    "eine Säure"
+   ],
+   "answer": 0,
+   "explain": "Eisenerz enthält zum Beispiel Eisenoxid. Daraus gewinnt man im Hochofen Eisen."
+  },
+  {
+   "id": "chem-metallgewinnung-15",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Welches Metall wird im Hochofen gewonnen?",
+   "options": [
+    "Eisen",
+    "Aluminium",
+    "Gold",
+    "Natrium"
+   ],
+   "answer": 0,
+   "explain": "Im Hochofen wird Eisenoxid mit Koks zu Roheisen reduziert."
+  },
+  {
+   "id": "chem-metallgewinnung-16",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Was ist Stahl?",
+   "options": [
+    "Eisen mit wenig Kohlenstoff, schmied- und walzbar",
+    "reines Kupfer",
+    "Roheisen mit viel Kohlenstoff",
+    "ein Gestein"
+   ],
+   "answer": 0,
+   "explain": "Im Stahlwerk wird der Kohlenstoffgehalt des Roheisens gesenkt. So wird es zäh und verformbar."
+  },
+  {
+   "id": "chem-metallgewinnung-17",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Wie heißt die Reaktion, bei der Aluminium Eisenoxid reduziert und flüssiges Eisen entsteht?",
+   "options": [
+    "Thermitreaktion",
+    "Neutralisation",
+    "Elektrolyse",
+    "Fotosynthese"
+   ],
+   "answer": 0,
+   "explain": "Die Thermitreaktion ist so heiß, dass man damit Eisenbahnschienen verschweißt."
+  },
+  {
+   "id": "chem-metallgewinnung-18",
+   "topic": "metallgewinnung",
+   "format": "tf",
+   "q": "Rost ist ein Eisenoxid.",
+   "answer": true,
+   "explain": "Richtig. Eisen reagiert mit Sauerstoff und Wasser zu Rost (Eisenoxid-Hydroxid)."
+  },
+  {
+   "id": "chem-metallgewinnung-19",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Warum rostet Eisen am Meer schneller?",
+   "options": [
+    "Salz beschleunigt das Rosten.",
+    "Am Meer ist es kälter.",
+    "Die Sonne fehlt.",
+    "Am Meer gibt es keinen Sauerstoff."
+   ],
+   "answer": 0,
+   "explain": "Salzwasser leitet besser und beschleunigt die Korrosion."
+  },
+  {
+   "id": "chem-metallgewinnung-20",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Was ist Feuerverzinken?",
+   "options": [
+    "Eisen wird mit einer Schicht Zink überzogen.",
+    "Eisen wird verbrannt.",
+    "Eisen wird gefärbt.",
+    "Eisen wird geschmolzen."
+   ],
+   "answer": 0,
+   "explain": "Das unedlere Zink schützt das Eisen, sogar wenn die Schicht beschädigt ist."
+  },
+  {
+   "id": "chem-metallgewinnung-21",
+   "topic": "metallgewinnung",
+   "format": "cloze",
+   "q": "Kupferoxid + Wasserstoff → Kupfer + ___",
+   "gaps": [
+    [
+     "Wasser"
+    ]
+   ],
+   "explain": "Wasserstoff nimmt den Sauerstoff auf und wird zu Wasser. Kupferoxid wird reduziert."
+  },
+  {
+   "id": "chem-metallgewinnung-22",
+   "topic": "metallgewinnung",
+   "format": "match",
+   "q": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "Oxidation",
+     "Sauerstoffaufnahme"
+    ],
+    [
+     "Reduktion",
+     "Sauerstoffabgabe"
+    ],
+    [
+     "Oxidationsmittel",
+     "gibt Sauerstoff ab"
+    ],
+    [
+     "Reduktionsmittel",
+     "nimmt Sauerstoff auf"
+    ]
+   ],
+   "explain": "Das Reduktionsmittel wird selbst oxidiert, das Oxidationsmittel selbst reduziert."
+  },
+  {
+   "id": "chem-metallgewinnung-23",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Warum ist Recycling von Aluminium sinnvoll?",
+   "options": [
+    "Es spart sehr viel Energie im Vergleich zur Neugewinnung.",
+    "Aluminium ist giftig.",
+    "Aluminium gibt es in der Natur nicht.",
+    "Recycling macht Aluminium schwerer."
+   ],
+   "answer": 0,
+   "explain": "Für recyceltes Aluminium braucht man nur etwa ein Zwanzigstel der Energie."
+  },
+  {
+   "id": "chem-metallgewinnung-24",
+   "topic": "metallgewinnung",
+   "format": "mc",
+   "q": "Welcher Stoff wird bei 2 CuO + C → 2 Cu + CO₂ oxidiert?",
+   "options": [
+    "Kohlenstoff",
+    "Kupferoxid",
+    "Kupfer",
+    "Kohlenstoffdioxid"
+   ],
+   "answer": 0,
+   "explain": "Kohlenstoff nimmt Sauerstoff auf und wird zu CO₂ oxidiert."
+  },
+  {
+   "id": "chem-saeuren-14",
+   "topic": "saeuren",
+   "format": "image",
+   "q": "Tippe auf den Bereich von Zitronensaft auf der pH-Skala.",
+   "image": "chem_ph",
+   "regions": {
+    "stark_sauer": "pH 0 bis 3: stark sauer",
+    "schwach_sauer": "pH 4 bis 6: schwach sauer",
+    "neutral": "pH 7: neutral",
+    "schwach_basisch": "pH 8 bis 10: schwach basisch",
+    "stark_basisch": "pH 11 bis 14: stark basisch"
+   },
+   "answer": "stark_sauer",
+   "explain": "Zitronensaft hat etwa pH 2 bis 3. Er ist stark sauer."
+  },
+  {
+   "id": "chem-saeuren-15",
+   "topic": "saeuren",
+   "format": "short",
+   "q": "Wie lautet die Formel von Salzsäure (Chlorwasserstoff)?",
+   "answers": [
+    "HCl"
+   ],
+   "explain": "Ein Wasserstoff-Atom und ein Chlor-Atom."
+  },
+  {
+   "id": "chem-saeuren-16",
+   "topic": "saeuren",
+   "format": "short",
+   "q": "Wie lautet die Formel von Schwefelsäure?",
+   "answers": [
+    "H₂SO₄",
+    "H2SO4"
+   ],
+   "explain": "Schwefelsäure enthält zwei Wasserstoff-Atome und den Sulfatrest SO₄."
+  },
+  {
+   "id": "chem-saeuren-17",
+   "topic": "saeuren",
+   "format": "mc",
+   "q": "Welche Farbe zeigt Universalindikator in einer sauren Lösung?",
+   "options": [
+    "rot bis orange",
+    "grün",
+    "blau bis violett",
+    "farblos"
+   ],
+   "answer": 0,
+   "explain": "Rot zeigt sauer, grün neutral, blau basisch."
+  },
+  {
+   "id": "chem-saeuren-18",
+   "topic": "saeuren",
+   "format": "mc",
+   "q": "Was ist ein Indikator?",
+   "options": [
+    "ein Farbstoff, der durch Farbe anzeigt, ob eine Lösung sauer oder basisch ist",
+    "ein Messbecher",
+    "eine Säure",
+    "ein Gas"
+   ],
+   "answer": 0,
+   "explain": "Auch Rotkohlsaft ist ein natürlicher Indikator."
+  },
+  {
+   "id": "chem-saeuren-19",
+   "topic": "saeuren",
+   "format": "tf",
+   "q": "Je kleiner der pH-Wert, desto saurer ist die Lösung.",
+   "answer": true,
+   "explain": "Richtig. pH 1 ist stark sauer, pH 6 nur schwach sauer."
+  },
+  {
+   "id": "chem-saeuren-20",
+   "topic": "saeuren",
+   "format": "mc",
+   "q": "Welche Säure ist im Magensaft?",
+   "options": [
+    "Salzsäure",
+    "Zitronensäure",
+    "Essigsäure",
+    "Kohlensäure"
+   ],
+   "answer": 0,
+   "explain": "Die Magensäure (verdünnte Salzsäure) tötet Keime ab und hilft beim Verdauen von Eiweiß."
+  },
+  {
+   "id": "chem-saeuren-21",
+   "topic": "saeuren",
+   "format": "mc",
+   "q": "Was ist saurer Regen?",
+   "options": [
+    "Regen, in dem Schwefel- und Stickoxide aus Abgasen gelöst sind",
+    "Regen mit Zitronensaft",
+    "Regen in der Wüste",
+    "Regen mit Salz"
+   ],
+   "answer": 0,
+   "explain": "Saurer Regen schädigt Wälder, Gewässer und Gebäude."
+  },
+  {
+   "id": "chem-saeuren-22",
+   "topic": "saeuren",
+   "format": "match",
+   "q": "Ordne jeder Säure ihr Vorkommen zu.",
+   "pairs": [
+    [
+     "Essigsäure",
+     "Speiseessig"
+    ],
+    [
+     "Zitronensäure",
+     "Zitronen"
+    ],
+    [
+     "Kohlensäure",
+     "Sprudelwasser"
+    ],
+    [
+     "Salzsäure",
+     "Magensaft"
+    ]
+   ],
+   "explain": "Säuren begegnen uns überall im Alltag."
+  },
+  {
+   "id": "chem-saeuren-23",
+   "topic": "saeuren",
+   "format": "mc",
+   "q": "Welche Ionen entstehen, wenn Schwefelsäure in Wasser gelöst wird?",
+   "options": [
+    "Wasserstoff-Ionen und Sulfat-Ionen",
+    "Natrium- und Chlorid-Ionen",
+    "nur Hydroxid-Ionen",
+    "keine Ionen"
+   ],
+   "answer": 0,
+   "explain": "H₂SO₄ gibt H⁺-Ionen ab. Zurück bleibt das Sulfat-Ion SO₄²⁻."
+  },
+  {
+   "id": "chem-saeuren-24",
+   "topic": "saeuren",
+   "format": "tf",
+   "q": "Säuren können unedle Metalle wie Zink angreifen.",
+   "answer": true,
+   "explain": "Richtig. Dabei entsteht Wasserstoff und ein Salz."
+  },
+  {
+   "id": "chem-basen-14",
+   "topic": "basen",
+   "format": "image",
+   "q": "Tippe auf den Bereich von Kernseife auf der pH-Skala.",
+   "image": "chem_ph",
+   "regions": {
+    "stark_sauer": "pH 0 bis 3: stark sauer",
+    "schwach_sauer": "pH 4 bis 6: schwach sauer",
+    "neutral": "pH 7: neutral",
+    "schwach_basisch": "pH 8 bis 10: schwach basisch",
+    "stark_basisch": "pH 11 bis 14: stark basisch"
+   },
+   "answer": "schwach_basisch",
+   "explain": "Seifenlösungen sind schwach basisch, etwa pH 9 bis 10."
+  },
+  {
+   "id": "chem-basen-15",
+   "topic": "basen",
+   "format": "mc",
+   "q": "Welche Farbe zeigt Universalindikator in einer basischen Lösung?",
+   "options": [
+    "blau bis violett",
+    "rot",
+    "grün",
+    "gelb"
+   ],
+   "answer": 0,
+   "explain": "Blau zeigt basisch, grün neutral, rot sauer."
+  },
+  {
+   "id": "chem-basen-16",
+   "topic": "basen",
+   "format": "mc",
+   "q": "Welchen pH-Wert haben basische Lösungen?",
+   "options": [
+    "über 7",
+    "unter 7",
+    "genau 7",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "pH 8 bis 14 ist basisch. Je größer der Wert, desto stärker basisch."
+  },
+  {
+   "id": "chem-basen-17",
+   "topic": "basen",
+   "format": "short",
+   "q": "Wie lautet die Formel des Hydroxid-Ions?",
+   "answers": [
+    "OH⁻",
+    "OH-",
+    "OH"
+   ],
+   "explain": "Das Hydroxid-Ion besteht aus einem Sauerstoff- und einem Wasserstoff-Atom und ist einfach negativ geladen."
+  },
+  {
+   "id": "chem-basen-18",
+   "topic": "basen",
+   "format": "mc",
+   "q": "Wie heißt die Lösung von Calciumhydroxid in Wasser?",
+   "options": [
+    "Kalkwasser",
+    "Natronlauge",
+    "Salzsäure",
+    "Essig"
+   ],
+   "answer": 0,
+   "explain": "Kalkwasser nutzt man zum Nachweis von CO₂."
+  },
+  {
+   "id": "chem-basen-19",
+   "topic": "basen",
+   "format": "mc",
+   "q": "Wie heißt die Lösung von Natriumhydroxid in Wasser?",
+   "options": [
+    "Natronlauge",
+    "Kalkwasser",
+    "Kalilauge",
+    "Salzwasser"
+   ],
+   "answer": 0,
+   "explain": "Natronlauge ist stark ätzend und wird zum Beispiel in Rohrreinigern verwendet."
+  },
+  {
+   "id": "chem-basen-20",
+   "topic": "basen",
+   "format": "tf",
+   "q": "Basische Lösungen fühlen sich seifig an, weil sie die Haut angreifen.",
+   "answer": true,
+   "explain": "Richtig. Deshalb sollte man nie mit bloßen Fingern prüfen. Schutzbrille und Handschuhe tragen."
+  },
+  {
+   "id": "chem-basen-21",
+   "topic": "basen",
+   "format": "mc",
+   "q": "Was entsteht, wenn Kalium mit Wasser reagiert?",
+   "options": [
+    "Kalilauge und Wasserstoff",
+    "Kaliumchlorid",
+    "Kohlenstoffdioxid",
+    "nur Wasser"
+   ],
+   "answer": 0,
+   "explain": "Alkalimetalle bilden mit Wasser eine Lauge und Wasserstoff. Kalium reagiert sehr heftig."
+  },
+  {
+   "id": "chem-basen-22",
+   "topic": "basen",
+   "format": "mc",
+   "q": "Wo kommen basische Lösungen im Haushalt vor?",
+   "options": [
+    "in Rohrreinigern und Seifen",
+    "in Zitronensaft",
+    "in Essig",
+    "in Cola"
+   ],
+   "answer": 0,
+   "explain": "Zitronensaft, Essig und Cola sind sauer."
+  },
+  {
+   "id": "chem-basen-23",
+   "topic": "basen",
+   "format": "cloze",
+   "q": "Natrium + Wasser → ___ + Wasserstoff",
+   "gaps": [
+    [
+     "Natronlauge",
+     "Natriumhydroxid",
+     "Natriumhydroxidlösung"
+    ]
+   ],
+   "explain": "Natrium reagiert mit Wasser zu Natronlauge (Natriumhydroxid-Lösung) und Wasserstoff."
+  },
+  {
+   "id": "chem-basen-24",
+   "topic": "basen",
+   "format": "short",
+   "q": "Wie lautet die Formel von Kaliumhydroxid?",
+   "answers": [
+    "KOH"
+   ],
+   "explain": "K⁺ und OH⁻ im Verhältnis 1 : 1."
+  },
+  {
+   "id": "chem-neutralisation-11",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Welche Teilchen reagieren bei jeder Neutralisation miteinander?",
+   "options": [
+    "H⁺-Ionen und OH⁻-Ionen",
+    "Na⁺ und Cl⁻",
+    "Protonen und Neutronen",
+    "Elektronen und Atome"
+   ],
+   "answer": 0,
+   "explain": "H⁺ + OH⁻ → H₂O. Dabei entsteht Wasser."
+  },
+  {
+   "id": "chem-neutralisation-12",
+   "topic": "neutralisation",
+   "format": "cloze",
+   "q": "Säure + Lauge → Salz + ___",
+   "gaps": [
+    [
+     "Wasser"
+    ]
+   ],
+   "explain": "Bei jeder Neutralisation entstehen ein Salz und Wasser."
+  },
+  {
+   "id": "chem-neutralisation-13",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Welches Salz entsteht aus Schwefelsäure und Natronlauge?",
+   "options": [
+    "Natriumsulfat",
+    "Natriumchlorid",
+    "Calciumcarbonat",
+    "Kaliumnitrat"
+   ],
+   "answer": 0,
+   "explain": "Natrium aus der Lauge und Sulfat aus der Schwefelsäure bilden Natriumsulfat."
+  },
+  {
+   "id": "chem-neutralisation-14",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Welches Salz entsteht aus Salzsäure und Kalilauge?",
+   "options": [
+    "Kaliumchlorid",
+    "Natriumchlorid",
+    "Kaliumsulfat",
+    "Calciumchlorid"
+   ],
+   "answer": 0,
+   "explain": "Kalium aus der Lauge und Chlorid aus der Salzsäure bilden Kaliumchlorid."
+  },
+  {
+   "id": "chem-neutralisation-15",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Welche Farbe zeigt Universalindikator, wenn die Lösung genau neutral ist?",
+   "options": [
+    "grün",
+    "rot",
+    "blau",
+    "gelb"
+   ],
+   "answer": 0,
+   "explain": "Grün bedeutet pH 7."
+  },
+  {
+   "id": "chem-neutralisation-16",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Wie heißt das Verfahren, bei dem man eine Lauge tropfenweise zu einer Säure gibt, bis sie neutral ist?",
+   "options": [
+    "Titration",
+    "Destillation",
+    "Filtration",
+    "Elektrolyse"
+   ],
+   "answer": 0,
+   "explain": "Bei der Titration misst man, wie viel Lauge man braucht. So bestimmt man die Konzentration der Säure."
+  },
+  {
+   "id": "chem-neutralisation-17",
+   "topic": "neutralisation",
+   "format": "tf",
+   "q": "Bei der Neutralisation steigt die Temperatur der Lösung.",
+   "answer": true,
+   "explain": "Richtig. Die Neutralisation ist exotherm."
+  },
+  {
+   "id": "chem-neutralisation-18",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Warum streut man Kalk auf saure Böden?",
+   "options": [
+    "um den Boden zu neutralisieren",
+    "um ihn saurer zu machen",
+    "als Dünger für Stickstoff",
+    "damit Schnee schmilzt"
+   ],
+   "answer": 0,
+   "explain": "Kalk reagiert mit den Säuren im Boden. So wird der pH-Wert für Pflanzen günstiger."
+  },
+  {
+   "id": "chem-neutralisation-19",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Was hilft gegen Sodbrennen (zu viel Magensäure)?",
+   "options": [
+    "ein basisches Mittel, das die Säure neutralisiert",
+    "noch mehr Säure",
+    "Essig",
+    "Zitronensaft"
+   ],
+   "answer": 0,
+   "explain": "Medikamente gegen Sodbrennen enthalten basische Stoffe, die einen Teil der Magensäure neutralisieren."
+  },
+  {
+   "id": "chem-neutralisation-20",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Was erhält man, wenn man die neutralisierte Lösung aus Salzsäure und Natronlauge eindampft?",
+   "options": [
+    "Kochsalz",
+    "Zucker",
+    "Säure",
+    "nichts"
+   ],
+   "answer": 0,
+   "explain": "Das Wasser verdampft, zurück bleibt Natriumchlorid (Kochsalz)."
+  },
+  {
+   "id": "chem-neutralisation-21",
+   "topic": "neutralisation",
+   "format": "match",
+   "q": "Ordne die pH-Werte zu.",
+   "pairs": [
+    [
+     "pH 2",
+     "stark sauer"
+    ],
+    [
+     "pH 7",
+     "neutral"
+    ],
+    [
+     "pH 13",
+     "stark basisch"
+    ]
+   ],
+   "explain": "pH 7 ist neutral, darunter sauer, darüber basisch."
+  },
+  {
+   "id": "chem-neutralisation-22",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Wie heißt die Wortgleichung der Neutralisation von Salzsäure mit Natronlauge?",
+   "options": [
+    "Salzsäure + Natronlauge → Natriumchlorid + Wasser",
+    "Salzsäure + Natronlauge → Natrium + Chlor",
+    "Salzsäure + Wasser → Natronlauge",
+    "Natriumchlorid → Salzsäure + Natronlauge"
+   ],
+   "answer": 0,
+   "explain": "Säure und Lauge reagieren zu Salz und Wasser."
+  },
+  {
+   "id": "chem-neutralisation-23",
+   "topic": "neutralisation",
+   "format": "tf",
+   "q": "Bei jeder Neutralisation einer Säure mit einer Lauge entsteht Wasser.",
+   "answer": true,
+   "explain": "Richtig. Die H⁺-Ionen der Säure und die OH⁻-Ionen der Lauge bilden zusammen Wasser."
+  },
+  {
+   "id": "chem-neutralisation-24",
+   "topic": "neutralisation",
+   "format": "mc",
+   "q": "Welche Ionen bleiben bei der Neutralisation von Schwefelsäure mit Natronlauge in der Lösung zurück?",
+   "options": [
+    "Natrium- und Sulfat-Ionen",
+    "Wasserstoff- und Hydroxid-Ionen",
+    "Chlorid-Ionen",
+    "keine Ionen"
+   ],
+   "answer": 0,
+   "explain": "H⁺ und OH⁻ bilden Wasser. Na⁺ und SO₄²⁻ bleiben gelöst."
+  },
+  {
+   "id": "chem-salze-13",
+   "topic": "salze",
+   "format": "short",
+   "q": "Wie lautet die Formel von Natriumchlorid?",
+   "answers": [
+    "NaCl"
+   ],
+   "explain": "Na⁺ und Cl⁻ im Verhältnis 1 : 1."
+  },
+  {
+   "id": "chem-salze-14",
+   "topic": "salze",
+   "format": "short",
+   "q": "Wie lautet die Formel von Calciumchlorid (Ca²⁺ und Cl⁻)?",
+   "answers": [
+    "CaCl₂",
+    "CaCl2"
+   ],
+   "explain": "Ein Ca²⁺ braucht zwei Cl⁻, damit die Ladungen ausgeglichen sind."
+  },
+  {
+   "id": "chem-salze-15",
+   "topic": "salze",
+   "format": "short",
+   "q": "Wie lautet die Formel von Kaliumnitrat (K⁺ und NO₃⁻)?",
+   "answers": [
+    "KNO₃",
+    "KNO3"
+   ],
+   "explain": "K⁺ und NO₃⁻ im Verhältnis 1 : 1."
+  },
+  {
+   "id": "chem-salze-16",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Wie heißt das Salz der Salpetersäure?",
+   "options": [
+    "Nitrat",
+    "Sulfat",
+    "Chlorid",
+    "Carbonat"
+   ],
+   "answer": 0,
+   "explain": "Salze der Salpetersäure heißen Nitrate. Sie sind wichtige Dünger."
+  },
+  {
+   "id": "chem-salze-17",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Wie heißt das Salz der Kohlensäure?",
+   "options": [
+    "Carbonat",
+    "Nitrat",
+    "Chlorid",
+    "Sulfat"
+   ],
+   "answer": 0,
+   "explain": "Kalk ist Calciumcarbonat."
+  },
+  {
+   "id": "chem-salze-18",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Leitet eine Kochsalzlösung den elektrischen Strom?",
+   "options": [
+    "Ja, weil frei bewegliche Ionen da sind.",
+    "Nein, Salz leitet nie.",
+    "Nur wenn sie gefroren ist.",
+    "Nur wenn sie heiß ist."
+   ],
+   "answer": 0,
+   "explain": "Im Salzkristall sitzen die Ionen fest. In der Lösung können sie sich bewegen und Strom leiten."
+  },
+  {
+   "id": "chem-salze-19",
+   "topic": "salze",
+   "format": "tf",
+   "q": "Festes Kochsalz leitet den elektrischen Strom.",
+   "answer": false,
+   "explain": "Falsch. Im festen Kristall sind die Ionen nicht beweglich."
+  },
+  {
+   "id": "chem-salze-20",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Wofür nutzt man Streusalz im Winter?",
+   "options": [
+    "Salzwasser gefriert erst bei tieferen Temperaturen.",
+    "Salz macht die Straße wärmer.",
+    "Salz färbt den Schnee.",
+    "Salz verdunstet das Eis."
+   ],
+   "answer": 0,
+   "explain": "Salz senkt die Gefriertemperatur. Es schadet aber Pflanzen und Autos."
+  },
+  {
+   "id": "chem-salze-21",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Woher stammt das Kalisalz, das bei Bad Salzungen und im Werratal abgebaut wird?",
+   "options": [
+    "aus einem ausgetrockneten Meer vor etwa 250 Millionen Jahren",
+    "aus Vulkanen",
+    "aus Meteoriten",
+    "aus Pflanzen"
+   ],
+   "answer": 0,
+   "explain": "Im Zechstein-Meer verdunstete Wasser, Salze lagerten sich ab. Im Werra-Kalirevier in Thüringen und Hessen wird es bis heute abgebaut."
+  },
+  {
+   "id": "chem-salze-22",
+   "topic": "salze",
+   "format": "match",
+   "q": "Ordne jedes Salz seinem Säurerest zu.",
+   "pairs": [
+    [
+     "Kupfersulfat",
+     "Sulfat"
+    ],
+    [
+     "Kaliumnitrat",
+     "Nitrat"
+    ],
+    [
+     "Natriumchlorid",
+     "Chlorid"
+    ],
+    [
+     "Calciumcarbonat",
+     "Carbonat"
+    ]
+   ],
+   "explain": "Der Name des Salzes verrät den Säurerest."
+  },
+  {
+   "id": "chem-salze-23",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Welche Farbe hat wasserfreies Kupfersulfat, und welche nach Wasserzugabe?",
+   "options": [
+    "weiß, dann blau",
+    "blau, dann weiß",
+    "rot, dann grün",
+    "farblos, dann gelb"
+   ],
+   "answer": 0,
+   "explain": "Wasserfreies Kupfersulfat ist weiß. Mit Wasser wird es blau. So weist man Wasser nach."
+  },
+  {
+   "id": "chem-salze-24",
+   "topic": "salze",
+   "format": "mc",
+   "q": "Wie entsteht ein Salz aus einem Metall und einem Nichtmetall?",
+   "options": [
+    "Das Metall gibt Elektronen an das Nichtmetall ab.",
+    "Beide teilen sich Elektronen.",
+    "Beide geben Elektronen ab.",
+    "Es werden Neutronen getauscht."
+   ],
+   "answer": 0,
+   "explain": "Natrium gibt ein Elektron an Chlor ab. Es entstehen Na⁺ und Cl⁻, die sich anziehen."
+  },
+  {
+   "id": "chem-systematik-11",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Was ist ein Element?",
+   "options": [
+    "ein Reinstoff, der nur aus einer Atomart besteht",
+    "ein Gemisch",
+    "eine Verbindung aus zwei Atomarten",
+    "ein Molekül aus Ionen"
+   ],
+   "answer": 0,
+   "explain": "Elemente wie Eisen, Sauerstoff oder Gold lassen sich chemisch nicht weiter zerlegen."
+  },
+  {
+   "id": "chem-systematik-12",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Was ist eine chemische Verbindung?",
+   "options": [
+    "ein Reinstoff aus mindestens zwei Elementen",
+    "ein Gemisch aus zwei Stoffen",
+    "ein einzelnes Atom",
+    "eine Legierung"
+   ],
+   "answer": 0,
+   "explain": "Wasser (H₂O) ist eine Verbindung aus Wasserstoff und Sauerstoff."
+  },
+  {
+   "id": "chem-systematik-13",
+   "topic": "systematik",
+   "format": "match",
+   "q": "Ordne jeden Stoff seiner Teilchenart zu.",
+   "pairs": [
+    [
+     "Eisen",
+     "Atome im Metallgitter"
+    ],
+    [
+     "Wasser",
+     "Moleküle"
+    ],
+    [
+     "Kochsalz",
+     "Ionen"
+    ]
+   ],
+   "explain": "Metalle bestehen aus Atomen, Molekülsubstanzen aus Molekülen, Salze aus Ionen."
+  },
+  {
+   "id": "chem-systematik-14",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Welche Bindung liegt zwischen einem Metall und einem Nichtmetall vor?",
+   "options": [
+    "Ionenbindung",
+    "Elektronenpaarbindung",
+    "Metallbindung",
+    "keine"
+   ],
+   "answer": 0,
+   "explain": "Zum Beispiel in Natriumchlorid: Das Metall gibt Elektronen ab, das Nichtmetall nimmt sie auf."
+  },
+  {
+   "id": "chem-systematik-15",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Welche Bindung liegt zwischen zwei Nichtmetall-Atomen vor?",
+   "options": [
+    "Elektronenpaarbindung",
+    "Ionenbindung",
+    "Metallbindung",
+    "Wasserstoffbrücke"
+   ],
+   "answer": 0,
+   "explain": "Nichtmetall-Atome teilen sich Elektronenpaare, zum Beispiel in Wasser oder Kohlenstoffdioxid."
+  },
+  {
+   "id": "chem-systematik-16",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Welche Stoffgruppe hat hohe Schmelztemperaturen und ist spröde?",
+   "options": [
+    "Salze (Ionensubstanzen)",
+    "Molekülsubstanzen",
+    "Metalle",
+    "Gase"
+   ],
+   "answer": 0,
+   "explain": "Die starken Anziehungskräfte im Ionengitter machen Salze hart und spröde mit hohen Schmelztemperaturen."
+  },
+  {
+   "id": "chem-systematik-17",
+   "topic": "systematik",
+   "format": "tf",
+   "q": "Ein Molekül besteht aus mindestens zwei Atomen, die durch Elektronenpaare verbunden sind.",
+   "answer": true,
+   "explain": "Richtig, zum Beispiel H₂, O₂ oder H₂O."
+  },
+  {
+   "id": "chem-systematik-18",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Was bedeutet die Zahl 2 in O₂?",
+   "options": [
+    "Das Molekül besteht aus zwei Sauerstoff-Atomen.",
+    "Es sind zwei Moleküle.",
+    "Sauerstoff hat zwei Protonen.",
+    "Es ist zweimal geladen."
+   ],
+   "answer": 0,
+   "explain": "Eine tiefgestellte Zahl gibt an, wie viele Atome in einem Molekül sind."
+  },
+  {
+   "id": "chem-systematik-19",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Was bedeutet 3 H₂O?",
+   "options": [
+    "drei Wasser-Moleküle",
+    "ein Molekül mit drei Wasserstoff-Atomen",
+    "drei Sauerstoff-Atome",
+    "Wasser mit 3 °C"
+   ],
+   "answer": 0,
+   "explain": "Die große Zahl davor (Koeffizient) gibt die Anzahl der Moleküle an."
+  },
+  {
+   "id": "chem-systematik-20",
+   "topic": "systematik",
+   "format": "short",
+   "q": "Wie viele Wasserstoff-Atome stecken in 3 H₂O?",
+   "answers": [
+    "6",
+    "sechs"
+   ],
+   "explain": "3 Moleküle mit je 2 Wasserstoff-Atomen: 3 · 2 = 6."
+  },
+  {
+   "id": "chem-systematik-21",
+   "topic": "systematik",
+   "format": "match",
+   "q": "Ordne jede Stoffgruppe einer Eigenschaft zu.",
+   "pairs": [
+    [
+     "Metalle",
+     "leiten Strom im festen Zustand"
+    ],
+    [
+     "Salze",
+     "leiten Strom nur gelöst oder geschmolzen"
+    ],
+    [
+     "Molekülsubstanzen",
+     "leiten meist gar nicht"
+    ]
+   ],
+   "explain": "Die elektrische Leitfähigkeit hängt von beweglichen Ladungsträgern ab."
+  },
+  {
+   "id": "chem-systematik-22",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Welcher Stoff ist eine Molekülsubstanz?",
+   "options": [
+    "Zucker",
+    "Kochsalz",
+    "Kupfer",
+    "Magnesiumoxid"
+   ],
+   "answer": 0,
+   "explain": "Zucker besteht aus Molekülen. Kochsalz und Magnesiumoxid sind Ionensubstanzen, Kupfer ist ein Metall."
+  },
+  {
+   "id": "chem-systematik-23",
+   "topic": "systematik",
+   "format": "tf",
+   "q": "Bei einer chemischen Reaktion werden Atome umgruppiert, aber nicht zerstört.",
+   "answer": true,
+   "explain": "Richtig. Deshalb bleibt die Masse erhalten, und auf beiden Seiten einer Reaktionsgleichung stehen gleich viele Atome."
+  },
+  {
+   "id": "chem-systematik-24",
+   "topic": "systematik",
+   "format": "mc",
+   "q": "Wie viele Sauerstoff-Atome stehen auf der rechten Seite von 2 H₂ + O₂ → 2 H₂O?",
+   "options": [
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "2 H₂O enthält 2 · 1 = 2 Sauerstoff-Atome, genauso viele wie links in O₂."
   }
  ]
 }
