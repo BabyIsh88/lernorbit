@@ -610,6 +610,448 @@ image("Tippe auf die Philippinen.", "karte_suedostasien", "ph", "Die Philippinen
 image("Tippe auf China.", "karte_suedostasien", "cn", "China ist das größte Land Ostasiens und hat über 1,4 Milliarden Einwohner.")
 
 
+def more(tid):
+    """Setzt ein Thema fort, die Nummern laufen weiter (alte Kennungen bleiben gleich)."""
+    cur["topic"], cur["n"] = tid, sum(t["topic"] == tid for t in T)
+
+
+# ================================================================== Erweiterung 0.1.9: mindestens 24 Aufgaben je Thema
+
+# ------------------------------------------------------------------ Kontinente und Ozeane (+12)
+more("kontinente_ozeane")
+image("Tippe auf Nordamerika.", "karte_kontinente", "nordamerika",
+      "Nordamerika liegt zwischen Atlantik und Pazifik. Dazu gehören Kanada, die USA und Mexiko.")
+image("Tippe auf Asien.", "karte_kontinente", "asien", "Asien ist der größte Kontinent und liegt östlich von Europa.")
+image("Tippe auf den Kontinent, auf dem die Sahara liegt.", "karte_kontinente", "afrika",
+      "Die Sahara ist die größte Trockenwüste der Erde. Sie liegt im Norden Afrikas.")
+image("Tippe auf den Kontinent, auf dem der Amazonas fließt.", "karte_kontinente", "suedamerika",
+      "Der Amazonas ist der wasserreichste Fluss der Erde und fließt durch Südamerika.")
+image("Tippe auf das Südpolarmeer.", "karte_ozeane", "suedpolarmeer", "Das Südpolarmeer umgibt die Antarktis.")
+image("Tippe auf den Ozean zwischen Afrika und Australien.", "karte_ozeane", "indischer_ozean",
+      "Der Indische Ozean liegt zwischen Afrika im Westen, Asien im Norden und Australien im Osten.")
+mc("Welcher Kontinent ist der kleinste?", ["Australien", "Europa", "Antarktis", "Südamerika"], 0,
+   "Australien ist mit rund 8,6 Millionen km² (mit Ozeanien) der kleinste Kontinent. Europa ist der zweitkleinste.")
+mc("Welcher Ozean liegt zwischen Europa und Nordamerika?", ["Atlantischer Ozean", "Pazifischer Ozean", "Indischer Ozean", "Nordpolarmeer"], 0,
+   "Der Atlantik trennt Europa und Afrika von Amerika.")
+tf("Die Erde ist zu etwa zwei Dritteln von Wasser bedeckt.", True,
+   "Richtig. Rund 71 % der Erdoberfläche sind von Wasser bedeckt. Deshalb heißt die Erde auch „Blauer Planet“.")
+match("Ordne jedem Kontinent ein bekanntes Gebirge zu.",
+      [["Europa", "Alpen"], ["Asien", "Himalaya"], ["Südamerika", "Anden"], ["Nordamerika", "Rocky Mountains"]],
+      "Der Himalaya hat die höchsten Berge der Erde, die Anden sind das längste Gebirge über Wasser.")
+mc("Welches Gebirge bildet einen Teil der Grenze zwischen Europa und Asien?", ["Ural", "Alpen", "Pyrenäen", "Karpaten"], 0,
+   "Der Ural in Russland gilt als Grenze zwischen Europa und Asien.")
+mc("Auf welchem Kontinent liegt der höchste Berg der Erde, der Mount Everest?", ["Asien", "Europa", "Afrika", "Südamerika"], 0,
+   "Der Mount Everest im Himalaya ist 8849 m hoch. Er liegt an der Grenze zwischen Nepal und China.")
+
+# ------------------------------------------------------------------ Europa (+12)
+more("europa")
+image("Tippe auf Österreich.", "karte_europa", "at", "Österreich liegt südöstlich von Deutschland. Hauptstadt: Wien.")
+image("Tippe auf die Schweiz.", "karte_europa", "ch", "Die Schweiz liegt südlich von Deutschland in den Alpen. Hauptstadt: Bern.")
+image("Tippe auf die Niederlande.", "karte_europa", "nl", "Die Niederlande liegen nordwestlich von Deutschland an der Nordsee. Hauptstadt: Amsterdam.")
+image("Tippe auf Dänemark.", "karte_europa", "dk", "Dänemark ist der einzige nördliche Nachbar Deutschlands. Hauptstadt: Kopenhagen.")
+image("Tippe auf das Vereinigte Königreich.", "karte_europa", "gb", "Das Vereinigte Königreich liegt auf den Britischen Inseln. Hauptstadt: London.")
+image("Tippe auf Norwegen.", "karte_europa", "no", "Norwegen liegt im Westen Skandinaviens und hat viele Fjorde. Hauptstadt: Oslo.")
+image("Tippe auf Portugal.", "karte_europa", "pt", "Portugal liegt im Westen der Iberischen Halbinsel. Hauptstadt: Lissabon.")
+image("Tippe auf Ungarn.", "karte_europa", "hu", "Ungarn liegt in Mitteleuropa an der Donau. Hauptstadt: Budapest.")
+image("Tippe auf das Land, das wie ein Stiefel aussieht.", "karte_europa", "it", "Italien hat die Form eines Stiefels. Hauptstadt: Rom.")
+match("Ordne jedem Land seine Hauptstadt zu.",
+      [["Polen", "Warschau"], ["Tschechien", "Prag"], ["Belgien", "Brüssel"], ["Schweden", "Stockholm"], ["Spanien", "Madrid"]],
+      "Hauptstädte gehören zum Grundwissen über Europa.")
+mc("Welcher Fluss fließt durch Wien, Budapest und Belgrad?", ["Donau", "Rhein", "Elbe", "Oder"], 0,
+   "Die Donau ist der zweitlängste Fluss Europas und fließt durch zehn Länder.")
+multi("Welche Länder sind Nachbarländer Deutschlands?", ["Polen", "Frankreich", "Luxemburg", "Italien", "Ungarn"], [0, 1, 2],
+      "Deutschland hat neun Nachbarn: Dänemark, Polen, Tschechien, Österreich, die Schweiz, Frankreich, Luxemburg, Belgien und die Niederlande.")
+
+# ------------------------------------------------------------------ Gradnetz (+10)
+more("gradnetz")
+image("Tippe auf den nördlichen Polarkreis.", "karte_linien", "polarkreis_nord",
+      "Der nördliche Polarkreis liegt bei etwa 66,5° N. Nördlich davon gibt es Polartag und Polarnacht.")
+image("Tippe auf den südlichen Wendekreis.", "karte_linien", "wendekreis_sued", "Der südliche Wendekreis liegt bei etwa 23,5° S.")
+mc("Welcher Breitenkreis ist der längste?", ["der Äquator", "der nördliche Polarkreis", "der nördliche Wendekreis", "alle sind gleich lang"], 0,
+   "Der Äquator ist mit rund 40 000 km der längste Breitenkreis. Zu den Polen hin werden die Breitenkreise immer kürzer.")
+mc("Wie viele Längengrade gibt es insgesamt?", ["360", "180", "90", "24"], 0,
+   "Es gibt 180 westliche und 180 östliche Längengrade, zusammen 360 (0° und 180° zählen nur einmal).")
+mc("Durch welche Stadt verläuft der Nullmeridian?", ["Greenwich bei London", "Paris", "Berlin", "Rom"], 0,
+   "Der Nullmeridian verläuft durch die Sternwarte in Greenwich bei London.")
+mc("Wie heißt die Breite des Äquators?", ["0°", "90°", "180°", "23,5°"], 0, "Der Äquator ist der Breitenkreis 0°. Die Pole liegen bei 90° N und 90° S.")
+tf("Alle Längenhalbkreise sind gleich lang.", True,
+   "Richtig. Alle Meridiane verbinden Nord- und Südpol und sind gleich lang. Die Breitenkreise werden zu den Polen hin kürzer.")
+mc("Auf welcher Halbkugel liegt ein Ort bei 30° S?", ["Südhalbkugel", "Nordhalbkugel", "Westhalbkugel", "auf dem Äquator"], 0,
+   "S steht für südliche Breite. Der Ort liegt südlich des Äquators.")
+mc("In welche Richtung zählt man östliche Länge?", ["vom Nullmeridian nach Osten", "vom Äquator nach Norden", "vom Nordpol nach Süden",
+   "vom Nullmeridian nach Westen"], 0, "Länge zählt man vom Nullmeridian nach Osten oder Westen bis 180°.")
+cloze("Die Lage eines Ortes gibt man mit der geographischen ___ und der geographischen ___ an.",
+      [["Breite", "Länge"], ["Länge", "Breite"]],
+      "Breite (Nord/Süd vom Äquator) und Länge (Ost/West vom Nullmeridian) bilden zusammen die Koordinaten.")
+
+# ------------------------------------------------------------------ Erdaufbau (+11)
+more("erdaufbau")
+mc("Wie heißt die Theorie, dass sich die Kontinente bewegen?", ["Plattentektonik", "Gesteinskreislauf", "Treibhauseffekt", "Erosion"], 0,
+   "Die Plattentektonik erklärt, dass die Erdkruste aus Platten besteht, die sich bewegen. Alfred Wegener hatte 1912 die Idee der Kontinentaldrift.")
+mc("Wer entwickelte 1912 die Idee der Kontinentalverschiebung?", ["Alfred Wegener", "Alexander von Humboldt", "Isaac Newton", "Charles Darwin"], 0,
+   "Alfred Wegener fiel auf, dass die Küsten von Südamerika und Afrika zusammenpassen wie Puzzleteile.")
+multi("Welche Hinweise sprechen dafür, dass Afrika und Südamerika einmal verbunden waren?",
+      ["Die Küstenlinien passen zusammen.", "Es gibt gleiche Fossilien auf beiden Kontinenten.", "Gleiche Gesteine liegen sich gegenüber.",
+       "Beide Kontinente haben gleich viele Einwohner."], [0, 1, 2],
+      "Küstenform, Fossilien und Gesteine passen zusammen. Die Einwohnerzahl hat damit nichts zu tun.")
+mc("Wie heißt das Gebirge, das mitten im Atlantik am Meeresboden verläuft?", ["Mittelatlantischer Rücken", "Ural", "Anden", "Alpen"], 0,
+   "Am Mittelatlantischen Rücken driften die Platten auseinander. Dort steigt Magma auf und bildet neuen Meeresboden.")
+mc("Was entsteht, wenn zwei Kontinentalplatten zusammenstoßen?", ["ein Faltengebirge", "ein Ozean", "eine Wüste", "ein Fluss"], 0,
+   "Die Gesteinsschichten werden gestaucht und gefaltet. So entstanden zum Beispiel der Himalaya und die Alpen.")
+tf("Island liegt auf dem Mittelatlantischen Rücken und wird jedes Jahr ein kleines Stück breiter.", True,
+   "Richtig. Auf Island driften die Nordamerikanische und die Eurasische Platte um etwa 2 cm pro Jahr auseinander.")
+mc("Wie heiß ist es ungefähr im Erdkern?", ["etwa 5000 bis 6000 °C", "etwa 100 °C", "etwa 500 °C", "etwa 50 000 °C"], 0,
+   "Im Erdkern herrschen Temperaturen von etwa 5000 bis 6000 °C, ähnlich wie an der Sonnenoberfläche.")
+mc("Wie heißt die feste äußere Schicht aus Erdkruste und oberstem Mantel?", ["Lithosphäre", "Atmosphäre", "Hydrosphäre", "Biosphäre"], 0,
+   "Die Lithosphäre (Gesteinshülle) ist in Platten zerbrochen, die auf dem zähflüssigen Mantel gleiten.")
+order("Ordne die Schalen der Erde von innen nach außen.", ["innerer Kern", "äußerer Kern", "Erdmantel", "Erdkruste"],
+      "Innen ist der feste innere Kern, dann der flüssige äußere Kern, der Mantel und außen die dünne Kruste.")
+tf("Die ozeanische Kruste ist dünner als die kontinentale Kruste.", True,
+   "Richtig. Unter den Ozeanen ist die Kruste nur etwa 5 bis 10 km dick, unter den Kontinenten 30 bis 60 km.")
+mc("Was passiert, wenn eine ozeanische Platte unter eine kontinentale Platte abtaucht?", ["Es entstehen Tiefseegräben, Vulkane und Erdbeben.",
+   "Es entsteht ein neuer Ozean.", "Nichts.", "Der Meeresspiegel sinkt."], 0,
+   "An dieser Subduktionszone schmilzt Gestein. Es bilden sich Tiefseegräben, Vulkane und Erdbeben, wie an der Westküste Südamerikas.")
+
+# ------------------------------------------------------------------ Vulkane und Erdbeben (+15)
+more("vulkane_erdbeben")
+mc("Wie heißt die Stelle im Erdinneren, an der ein Erdbeben entsteht?", ["Hypozentrum (Erdbebenherd)", "Epizentrum", "Krater", "Magmakammer"], 0,
+   "Das Hypozentrum liegt in der Tiefe. Das Epizentrum liegt genau darüber an der Oberfläche.")
+mc("Womit misst man Erdbeben?", ["mit einem Seismographen", "mit einem Thermometer", "mit einem Barometer", "mit einem Kompass"], 0,
+   "Ein Seismograph zeichnet die Erschütterungen auf. Daraus berechnet man die Stärke (Magnitude).")
+mc("Wie heißt der Ring aus Vulkanen und Erdbebengebieten rund um den Pazifik?", ["Pazifischer Feuerring", "Äquatorgürtel",
+   "Mittelatlantischer Rücken", "Alpengürtel"], 0, "Rund um den Pazifik tauchen Platten ab. Dort liegen etwa drei Viertel aller aktiven Vulkane.")
+multi("Was gehört zum Aufbau eines Vulkans?", ["Magmakammer", "Schlot", "Krater", "Gletscherzunge"], [0, 1, 2],
+      "Aus der Magmakammer steigt Magma durch den Schlot zum Krater auf.")
+mc("Was ist ein Schichtvulkan?", ["ein Vulkan aus abwechselnden Schichten von Lava und Asche", "ein flacher Vulkan nur aus dünnflüssiger Lava",
+   "ein Vulkan unter Wasser", "ein erloschener Krater mit See"], 0,
+   "Schichtvulkane wie der Vesuv oder der Ätna sind steil und brechen oft explosiv aus.")
+mc("Was ist ein Schildvulkan?", ["ein flacher, breiter Vulkan aus dünnflüssiger Lava", "ein steiler Vulkan mit Ascheschichten",
+   "ein Vulkan in der Antarktis", "ein Geysir"], 0,
+   "Schildvulkane wie auf Hawaii haben flache Hänge, weil die dünnflüssige Lava weit fließt.")
+mc("Welcher Vulkan zerstörte im Jahr 79 n. Chr. die Stadt Pompeji?", ["Vesuv", "Ätna", "Stromboli", "Hekla"], 0,
+   "Der Vesuv bei Neapel begrub Pompeji unter Asche. Die Stadt wurde erst Jahrhunderte später ausgegraben.")
+tf("Vulkanische Böden sind oft besonders fruchtbar.", True,
+   "Richtig. Verwitterte Lava und Asche enthalten viele Mineralstoffe. Deshalb wird an Vulkanen viel Landwirtschaft betrieben.")
+mc("Was ist ein Geysir?", ["eine heiße Quelle, die regelmäßig Wasser in die Höhe schleudert", "ein erloschener Vulkan",
+   "eine Erdbebenwelle", "ein Gletscher"], 0, "Geysire gibt es zum Beispiel auf Island. Unterirdisch erhitztes Wasser schießt als Fontäne heraus.")
+multi("Wie kann man sich in erdbebengefährdeten Gebieten schützen?", ["erdbebensicher bauen", "Frühwarnsysteme nutzen",
+      "Notfallübungen machen", "nur Hochhäuser aus Glas bauen"], [0, 1, 2],
+      "Bewegliche Fundamente, Warnsysteme und Übungen retten Leben.")
+mc("Was sollte man bei einem Erdbeben in einem Gebäude tun?", ["unter einem stabilen Tisch Schutz suchen", "sofort mit dem Aufzug fahren",
+   "sich ans Fenster stellen", "auf das Dach klettern"], 0, "Unter einem stabilen Tisch ist man vor herabfallenden Teilen geschützt. Aufzüge können stecken bleiben.")
+mc("Wo kommt es in Deutschland gelegentlich zu leichten Erdbeben?", ["im Oberrheingraben und im Vogtland", "auf Rügen", "auf Helgoland",
+   "in Berlin besonders oft"], 0,
+   "Im Oberrheingraben, in der Niederrheinischen Bucht und im Vogtland an der Grenze zu Sachsen gibt es immer wieder leichte Beben.")
+tf("Lava, die an der Luft schnell abkühlt, wird zu magmatischem Gestein.", True,
+   "Richtig. Ein Beispiel ist Basalt. Er entsteht aus schnell erkalteter Lava.")
+mc("Was ist ein Tsunami-Frühwarnsystem?", ["Messgeräte im Meer, die Wellen erkennen und Alarm geben", "eine Mauer am Strand",
+   "eine Wettervorhersage", "ein Erdbebenmuseum"], 0,
+   "Bojen und Drucksensoren am Meeresboden melden ungewöhnliche Wellen. So bleibt Zeit, Küsten zu räumen.")
+order("Bring den Ausbruch eines Vulkans in die richtige Reihenfolge.",
+      ["Magma sammelt sich in der Magmakammer", "der Druck steigt", "Magma steigt durch den Schlot auf", "Lava und Asche treten aus dem Krater aus"],
+      "Steigt der Druck in der Magmakammer zu stark, bricht der Vulkan aus.")
+
+# ------------------------------------------------------------------ Klima (+13)
+more("klima")
+image("Tippe auf die südliche gemäßigte Zone.", "karte_zonen", "gemaessigt_sued", "Sie liegt zwischen dem südlichen Wendekreis und dem südlichen Polarkreis.")
+image("Tippe auf die nördliche Polarzone.", "karte_zonen", "polar_nord", "Die Polarzone liegt nördlich des Polarkreises. Dort ist es das ganze Jahr kalt.")
+mc("Warum ist es am Äquator wärmer als an den Polen?", ["Die Sonnenstrahlen treffen steiler auf.", "Der Äquator ist näher an der Sonne.",
+   "Am Äquator gibt es mehr Vulkane.", "Am Äquator ist die Luft dünner."], 0,
+   "Steil einfallende Strahlen verteilen ihre Energie auf eine kleinere Fläche. An den Polen treffen sie flach auf.")
+mc("Was ist der Unterschied zwischen Wetter und Klima?", ["Wetter ist der aktuelle Zustand, Klima der Durchschnitt über viele Jahre.",
+   "Es gibt keinen Unterschied.", "Klima ändert sich jede Stunde.", "Wetter gibt es nur im Sommer."], 0,
+   "Das Klima beschreibt das typische Wetter eines Ortes über mindestens 30 Jahre.")
+mc("Was ist Seeklima (ozeanisches Klima)?", ["milde Winter, kühle Sommer, Niederschlag das ganze Jahr", "heiße Sommer und sehr kalte Winter",
+   "das ganze Jahr trocken", "nur Regen im Sommer"], 0, "Das Meer gleicht die Temperaturen aus. Brest in Frankreich ist ein Beispiel.")
+mc("Was ist Landklima (kontinentales Klima)?", ["heiße Sommer, kalte Winter, eher wenig Niederschlag", "milde Winter und kühle Sommer",
+   "das ganze Jahr gleich warm", "das ganze Jahr Regen"], 0,
+   "Weit weg vom Meer schwanken die Temperaturen stark. Jakutsk in Sibirien ist ein Extrembeispiel.")
+tf("Je weiter ein Ort vom Meer entfernt ist, desto größer sind meist die Temperaturunterschiede im Jahr.", True,
+   "Richtig. Das Wasser speichert Wärme und gleicht aus. Im Landesinneren fehlt dieser Ausgleich.")
+mc("Wie heißt der warme Meeresstrom, der Westeuropa mildes Klima bringt?", ["Golfstrom", "Humboldtstrom", "Kanarenstrom", "Labradorstrom"], 0,
+   "Der Golfstrom und seine Fortsetzung, der Nordatlantikstrom, bringen warmes Wasser aus der Karibik nach Europa.")
+mc("Wann steht die Sonne am nördlichen Wendekreis im Zenit?", ["am 21. Juni", "am 21. Dezember", "am 21. März", "nie"], 0,
+   "Am 21. Juni (Sommeranfang auf der Nordhalbkugel) steht die Sonne mittags senkrecht über dem nördlichen Wendekreis.")
+mc("Was ist der Polartag?", ["die Zeit, in der die Sonne 24 Stunden nicht untergeht", "der kälteste Tag des Jahres",
+   "ein Feiertag in Norwegen", "die Zeit ohne Schnee"], 0, "Nördlich des Polarkreises geht die Sonne im Sommer zeitweise gar nicht unter.")
+mc("Warum gibt es Jahreszeiten?", ["Die Erdachse ist geneigt.", "Die Erde ist im Sommer näher an der Sonne.", "Die Sonne wird im Sommer heißer.",
+   "Der Mond verdeckt im Winter die Sonne."], 0,
+   "Weil die Erdachse um 23,5° geneigt ist, bekommt im Lauf des Jahres mal die Nord-, mal die Südhalbkugel mehr Sonne.")
+match("Ordne jede Beleuchtungszone ihrem Merkmal zu.", [["Tropen", "Sonne steht zweimal im Jahr im Zenit"],
+      ["gemäßigte Zone", "deutliche Jahreszeiten"], ["Polarzone", "Polartag und Polarnacht"]],
+      "Die Beleuchtungszonen ergeben sich aus dem Einfallswinkel der Sonnenstrahlen.")
+tf("In Deutschland herrscht gemäßigtes Klima im Übergang vom See- zum Landklima.", True,
+   "Richtig. Im Westen ist es eher ozeanisch, nach Osten wird es kontinentaler.")
+
+# ------------------------------------------------------------------ Klimadiagramme (+13)
+more("klimadiagramme")
+mc("Wie viel Niederschlag fällt in Erfurt im Jahr?", ["544 mm", "8,6 mm", "72 mm", "2282 mm"], 0,
+   "Die Jahressumme steht oben im Diagramm: 544 mm.", img="klima_erfurt")
+mc("Wie hoch ist die Jahresmitteltemperatur in Manaus?", ["26,8 °C", "8,6 °C", "21,6 °C", "-8,8 °C"], 0,
+   "Oben im Diagramm steht: Jahresmittel 26,8 °C. In Manaus ist es das ganze Jahr fast gleich warm.", img="klima_manaus")
+mc("Wie viel Niederschlag fällt in Kairo im ganzen Jahr?", ["24 mm", "544 mm", "240 mm", "2400 mm"], 0,
+   "Nur 24 mm im Jahr. Kairo liegt in der Wüste.", img="klima_kairo")
+mc("In welchem Monat ist es in Kairo am wärmsten?", ["Juli und August", "Januar", "März", "Dezember"], 0,
+   "Juli und August erreichen 27,6 °C. Kairo liegt auf der Nordhalbkugel.", img="klima_kairo")
+mc("Wie viele Monate sind in Mumbai arid?", ["7", "0", "12", "3"], 0,
+   "Von November bis Mai liegt die Niederschlagskurve unter der Temperaturkurve, das sind 7 aride Monate. Im Sommer bringt der Monsun sehr viel Regen.",
+   img="klima_mumbai")
+mc("Wie heiß ist es in Kano im wärmsten Monat?", ["31,0 °C", "21,6 °C", "26,5 °C", "40 °C"], 0,
+   "Der April ist mit 31,0 °C am wärmsten, noch vor der Regenzeit.", img="klima_kano")
+mc("Wie kalt ist es in Jakutsk im Januar?", ["-38,6 °C", "-6,5 °C", "0 °C", "-8,8 °C"], 0,
+   "Jakutsk ist eine der kältesten Städte der Erde. -8,8 °C ist das Jahresmittel.", img="klima_jakutsk")
+mc("Wann fällt in Brest am meisten Niederschlag?", ["im Winter", "im Sommer", "im Frühling", "das ganze Jahr gleich viel"], 0,
+   "Im Dezember und Januar fallen 128 und 125 mm. Typisch für Seeklima: Niederschlagsmaximum im Winter.", img="klima_brest")
+mc("Wie viele Monate liegen in Moskau unter 0 °C?", ["5", "2", "0", "8"], 0,
+   "Januar, Februar, März, November und Dezember: fünf Monate mit Frost im Mittel.", img="klima_moskau")
+tf("In Manaus gibt es einen kalten Winter.", False,
+   "Falsch. Alle Monate liegen zwischen 26 und 28 °C. Es gibt keine thermischen Jahreszeiten.", img="klima_manaus")
+mc("Was bedeutet humid?", ["feucht: mehr Niederschlag als Verdunstung", "trocken", "kalt", "windig"], 0,
+   "Humid heißt feucht. Im Diagramm liegt die Niederschlagskurve über der Temperaturkurve.")
+mc("Was zeigt die rote Linie in einem Klimadiagramm?", ["die Temperatur im Monatsmittel", "den Niederschlag", "die Sonnenstunden", "den Wind"], 0,
+   "Die rote Kurve zeigt die Temperatur, die blauen Säulen oder die blaue Kurve den Niederschlag.")
+mc("Welche Station hat den größten Jahresniederschlag?", ["Mumbai", "Erfurt", "Kairo", "Jakutsk"], 0,
+   "Mumbai erhält durch den Monsun 2375 mm im Jahr, Erfurt nur 544 mm, Kairo 24 mm, Jakutsk 241 mm.")
+
+# ------------------------------------------------------------------ Vegetationszonen (+14)
+more("vegetation")
+mc("In welcher Vegetationszone liegt Deutschland?", ["sommergrüner Laub- und Mischwald", "tropischer Regenwald", "Savanne", "Tundra"], 0,
+   "In der gemäßigten Zone wächst von Natur aus Laub- und Mischwald, der im Herbst die Blätter abwirft.")
+mc("Was wächst in der Tundra?", ["Moose, Flechten und Zwergsträucher", "hohe Laubbäume", "Palmen", "Kakteen"], 0,
+   "In der Tundra ist der Sommer zu kurz und kalt für Bäume. Es wachsen nur niedrige Pflanzen.")
+mc("Was ist die Taiga?", ["der Nadelwaldgürtel im Norden", "eine Wüste in Afrika", "ein Regenwald", "eine Graslandschaft in den Tropen"], 0,
+   "Die Taiga (borealer Nadelwald) erstreckt sich über Skandinavien, Sibirien und Kanada.")
+mc("Was ist typisch für die Savanne?", ["Grasland mit einzelnen Bäumen, Regen- und Trockenzeit", "dichter Wald das ganze Jahr",
+   "Eis und Schnee", "Nadelwald"], 0, "Savannen liegen zwischen Regenwald und Wüste, zum Beispiel in Ostafrika.")
+mc("Wie haben sich Kakteen an die Wüste angepasst?", ["Sie speichern Wasser und haben Dornen statt Blätter.", "Sie haben besonders große Blätter.",
+   "Sie wachsen nur im Wasser.", "Sie werfen im Herbst die Blätter ab."], 0,
+   "Dornen verringern die Verdunstung, der dicke Stamm speichert Wasser.")
+mc("Wie viele Stockwerke hat der tropische Regenwald ungefähr?", ["etwa fünf", "eins", "zwei", "zwanzig"], 0,
+   "Bodenschicht, Krautschicht, Strauchschicht, Baumschicht und die Urwaldriesen bilden die Stockwerke.")
+tf("Der tropische Regenwald ist der artenreichste Lebensraum an Land.", True,
+   "Richtig. Auf kleiner Fläche leben dort mehr Tier- und Pflanzenarten als irgendwo sonst an Land.")
+mc("Warum werfen Laubbäume im Herbst die Blätter ab?", ["Damit sie im Winter nicht zu viel Wasser verlieren.", "Weil sie krank sind.",
+   "Weil Tiere die Blätter fressen.", "Damit sie schneller wachsen."], 0,
+   "Im Winter ist der Boden oft gefroren. Ohne Blätter verdunstet der Baum kaum Wasser.")
+match("Ordne jeder Vegetationszone ein typisches Tier zu.", [["Tundra", "Rentier"], ["Taiga", "Elch"], ["Savanne", "Zebra"],
+      ["tropischer Regenwald", "Faultier"]], "Tiere sind an ihre Vegetationszone angepasst.")
+mc("Welche Vegetationszone liegt zwischen Savanne und Wüste?", ["Dornsavanne", "Taiga", "Tundra", "Laubwald"], 0,
+   "Je weniger Regen fällt, desto spärlicher wird die Savanne: Feucht-, Trocken-, Dornsavanne, dann Halbwüste und Wüste.")
+mc("Wie heißt die Vegetationszone rund um das Mittelmeer?", ["Hartlaubvegetation (Mittelmeervegetation)", "Taiga", "Tundra", "Regenwald"], 0,
+   "Ölbaum und Korkeiche haben harte, ledrige Blätter, die im trockenen Sommer wenig Wasser verlieren.")
+tf("Vegetationszonen hängen vor allem von Temperatur und Niederschlag ab.", True,
+   "Richtig. Das Klima entscheidet, welche Pflanzen wachsen können.")
+mc("Was bedeutet Höhenstufen der Vegetation?", ["Im Gebirge ändert sich die Vegetation mit der Höhe.", "Bäume wachsen immer höher.",
+   "Pflanzen wachsen nur auf Bergen.", "In Tälern gibt es keine Pflanzen."], 0,
+   "In den Alpen folgen von unten nach oben Laubwald, Nadelwald, Matten und Fels mit Eis, ähnlich wie vom Äquator zu den Polen.")
+mc("Welche Vegetationszone passt zu einem Ort mit 9 Monaten Frost und kurzem, kühlem Sommer?", ["Tundra", "Savanne", "Regenwald", "Hartlaubwald"], 0,
+   "Bei so kurzen, kühlen Sommern wachsen keine Bäume mehr. Das ist typisch für die Tundra.")
+
+# ------------------------------------------------------------------ Tourismus (+14)
+more("tourismus")
+image("Tippe auf Spanien, eines der beliebtesten Urlaubsländer der Deutschen.", "karte_europa", "es",
+      "Spanien mit den Balearen (Mallorca) und den Kanaren ist seit Jahrzehnten ein Ziel für Badeurlaub.")
+image("Tippe auf Ägypten, das für Pyramiden und Badeurlaub am Roten Meer bekannt ist.", "karte_afrika", "eg",
+      "Ägypten liegt im Nordosten Afrikas. Kulturreisen zu den Pyramiden verbinden viele mit Badeurlaub.")
+image("Tippe auf die Malediven, eine Inselgruppe im Indischen Ozean.", "karte_suedostasien", "mv",
+      "Die Malediven leben stark vom Tourismus. Durch den steigenden Meeresspiegel sind sie bedroht.")
+mc("Was ist Massentourismus?", ["sehr viele Touristen am selben Ort zur selben Zeit", "eine Reise allein", "Urlaub auf dem Bauernhof",
+   "eine Klassenfahrt"], 0, "Massentourismus bringt Geld, belastet aber Natur, Wasser und Einwohner.")
+multi("Welche Vorteile kann Tourismus für ein Land haben?", ["Arbeitsplätze", "Einnahmen", "bessere Straßen und Flughäfen", "mehr Müll"], [0, 1, 2],
+      "Tourismus schafft Arbeit und Einnahmen und verbessert die Infrastruktur. Mehr Müll ist ein Nachteil.")
+mc("Warum ist eine Flugreise schlecht fürs Klima?", ["Flugzeuge stoßen viel Kohlenstoffdioxid aus.", "Flugzeuge sind zu laut.",
+   "Flugzeuge machen Wolken.", "Flugzeuge sind teuer."], 0,
+   "Pro Person und Kilometer verursacht ein Flug viel mehr CO₂ als eine Bahnreise.")
+tf("Der Thüringer Wald ist ein Ziel für Wander- und Wintersporturlaub.", True,
+   "Richtig. Der Rennsteig ist ein bekannter Wanderweg, Oberhof ein Wintersportort.")
+mc("Welcher bekannte Wanderweg führt über den Kamm des Thüringer Waldes?", ["Rennsteig", "Jakobsweg", "Malerweg", "Harzer Hexenstieg"], 0,
+   "Der Rennsteig ist etwa 170 km lang und einer der ältesten Fernwanderwege Deutschlands.")
+mc("Was ist Städtetourismus?", ["Reisen, um Städte mit ihren Sehenswürdigkeiten zu erleben", "Urlaub nur am Strand",
+   "Arbeit in einer Stadt", "Umzug in eine Stadt"], 0, "Beliebte Ziele sind Berlin, Paris, Rom oder in Thüringen Weimar und Erfurt.")
+mc("Warum wird es in manchen Alpenorten schwieriger, Skitourismus anzubieten?", ["Durch den Klimawandel fällt weniger Schnee.",
+   "Weil die Berge kleiner werden.", "Weil Skifahren verboten ist.", "Weil es zu viele Hotels gibt."], 0,
+   "In tieferen Lagen fehlt zunehmend Schnee. Viele Orte nutzen Schneekanonen, die viel Wasser und Strom brauchen.")
+match("Ordne jedem Urlaubsziel die passende Tourismusart zu.", [["Mallorca", "Badeurlaub"], ["Rom", "Städtereise"],
+      ["Kenia-Safari", "Naturtourismus"], ["Alpen im Winter", "Wintersport"]], "Verschiedene Ziele ziehen verschiedene Touristen an.")
+mc("Was kannst du selbst für nachhaltiges Reisen tun?", ["mit der Bahn statt mit dem Flugzeug reisen", "möglichst oft fliegen",
+   "Müll am Strand lassen", "nur in großen Hotelketten wohnen"], 0,
+   "Bahnfahren, regionale Angebote nutzen und Natur schonen macht Reisen nachhaltiger.")
+tf("Tourismus kann auch zur Überlastung von Wasserreserven führen, zum Beispiel durch Pools und Golfplätze in trockenen Gebieten.", True,
+   "Richtig. In Südspanien oder auf Inseln wird das Wasser im Sommer knapp.")
+mc("Was bedeutet Saisonabhängigkeit im Tourismus?", ["Viele Gäste kommen nur zu bestimmten Jahreszeiten.", "Hotels sind immer voll.",
+   "Touristen bleiben das ganze Jahr.", "Es gibt keine Ferien."], 0,
+   "In der Nebensaison stehen Hotels oft leer, und viele Beschäftigte haben dann keine Arbeit.")
+
+# ------------------------------------------------------------------ Landwirtschaft (+12)
+more("landwirtschaft")
+mc("Was ist Subsistenzwirtschaft?", ["Landwirtschaft vor allem für die eigene Familie", "Landwirtschaft nur für den Export",
+   "Fischfang im Meer", "Anbau in Gewächshäusern"], 0,
+   "Kleinbauern erzeugen, was sie selbst brauchen. Überschüsse verkaufen sie auf dem Markt.")
+mc("Was ist Massentierhaltung?", ["sehr viele Tiere auf engem Raum", "Tiere, die frei auf der Weide leben", "ein Zoo", "ein Bio-Bauernhof"], 0,
+   "Massentierhaltung erzeugt billiges Fleisch, steht aber wegen Tierwohl und Umweltbelastung in der Kritik.")
+mc("Was ist ökologischer Landbau?", ["Anbau ohne chemische Pflanzenschutzmittel und Kunstdünger", "Anbau nur von Getreide",
+   "Anbau mit besonders viel Dünger", "Landwirtschaft nur im Gebirge"], 0,
+   "Bio-Landwirte setzen auf natürliche Dünger, Fruchtwechsel und artgerechte Tierhaltung.")
+multi("Welche Produkte stammen oft von Plantagen in den Tropen?", ["Kaffee", "Kakao", "Bananen", "Kartoffeln"], [0, 1, 2],
+      "Kaffee, Kakao, Bananen, Tee und Palmöl kommen oft von Plantagen. Kartoffeln wachsen auch bei uns.")
+mc("Was ist Bewässerungsfeldbau?", ["Anbau in trockenen Gebieten mit künstlicher Wasserzufuhr", "Anbau im Regenwald ohne Wasser",
+   "Fischzucht", "Anbau auf dem Wasser"], 0, "Am Nil in Ägypten wird schon seit Jahrtausenden bewässert.")
+tf("Für ein Kilogramm Rindfleisch braucht man viel mehr Fläche und Wasser als für ein Kilogramm Getreide.", True,
+   "Richtig. Rinder fressen Futter, das auch auf Feldern wächst. Deshalb belastet Fleisch die Umwelt stärker.")
+mc("Welche Getreideart wird in Thüringen am häufigsten angebaut?", ["Weizen", "Reis", "Mais für Popcorn", "Hirse"], 0,
+   "Auf den fruchtbaren Böden des Thüringer Beckens wird vor allem Weizen angebaut, außerdem Gerste und Raps.")
+mc("Was ist das Thüringer Becken?", ["ein fruchtbares Ackerbaugebiet in der Mitte Thüringens", "ein See", "ein Gebirge", "ein Stausee"], 0,
+   "Das Thüringer Becken ist trocken und warm, hat fruchtbare Böden und ist eine Kornkammer Thüringens.")
+mc("Warum ist Palmöl umstritten?", ["Für Plantagen wird Regenwald gerodet.", "Es schmeckt nicht.", "Es ist zu teuer.", "Es ist giftig."], 0,
+   "In Indonesien und Malaysia wurden große Regenwaldflächen für Ölpalmen gerodet. Dabei verschwinden Lebensräume, zum Beispiel des Orang-Utans.")
+match("Ordne jedes Produkt seinem Herkunftsgebiet zu.", [["Kakao", "Westafrika"], ["Reis", "Süd- und Ostasien"], ["Soja", "Brasilien"]],
+      "Viele unserer Lebensmittel kommen aus fernen Ländern.")
+mc("Was ist Hunger im Sinne der Geographie?", ["Menschen haben dauerhaft nicht genug zu essen.", "ein kurzes Hungergefühl vor dem Mittag",
+   "eine Diät", "ein Fasttag"], 0, "Weltweit hungern Hunderte Millionen Menschen, vor allem in Afrika und Südasien.")
+multi("Was sind Ursachen für Hunger?", ["Dürren und Missernten", "Kriege", "Armut", "zu viele Supermärkte"], [0, 1, 2],
+      "Hunger hat oft mehrere Ursachen gleichzeitig: Natur, Konflikte und Armut.")
+
+# ------------------------------------------------------------------ Energie (+14)
+more("energie")
+multi("Welche Energieträger sind fossil?", ["Braunkohle", "Erdöl", "Erdgas", "Wind", "Sonne"], [0, 1, 2],
+      "Fossile Energieträger sind vor Millionen Jahren aus Pflanzen und Kleinstlebewesen entstanden. Sie sind endlich.")
+mc("Welches Gas entsteht beim Verbrennen von Kohle, Öl und Gas und verstärkt den Treibhauseffekt?", ["Kohlenstoffdioxid", "Sauerstoff",
+   "Stickstoff", "Helium"], 0, "CO₂ ist das wichtigste Treibhausgas, das der Mensch freisetzt.")
+mc("Was ist ein Tagebau?", ["Abbau von Rohstoffen direkt von der Oberfläche in einer großen Grube", "Abbau in Stollen unter der Erde",
+   "ein Kraftwerk", "ein Windpark"], 0, "Braunkohle liegt nah an der Oberfläche und wird im Tagebau mit großen Baggern abgebaut.")
+mc("Woraus gewinnt eine Photovoltaikanlage Strom?", ["aus Sonnenlicht", "aus Wind", "aus Wasser", "aus Kohle"], 0,
+   "Solarzellen wandeln Sonnenlicht direkt in elektrischen Strom um.")
+mc("Was ist ein Nachteil von Windkraft?", ["Sie liefert nur Strom, wenn der Wind weht.", "Sie stößt viel CO₂ aus.", "Sie verbraucht Kohle.",
+   "Sie macht das Grundwasser giftig."], 0, "Wind und Sonne schwanken. Deshalb braucht man Speicher und gut ausgebaute Stromnetze.")
+tf("Erdöl wird nicht nur als Treibstoff, sondern auch für Kunststoffe verwendet.", True,
+   "Richtig. Aus Erdöl werden Plastik, Farben, Medikamente und vieles mehr hergestellt.")
+mc("Was bedeutet Energiewende?", ["Umstieg von fossilen und atomaren Energieträgern auf erneuerbare Energien", "mehr Kohlekraftwerke bauen",
+   "Strom nur nachts nutzen", "Benzin billiger machen"], 0, "Deutschland will die Stromversorgung auf Wind, Sonne, Wasser und Biomasse umstellen.")
+mc("Was ist ein Pumpspeicherkraftwerk?", ["ein Kraftwerk, das Wasser nach oben pumpt und bei Bedarf wieder Strom erzeugt", "ein Kohlekraftwerk",
+   "ein Solarpark", "eine Tankstelle"], 0,
+   "Bei Stromüberschuss wird Wasser bergauf gepumpt. Wird Strom gebraucht, fließt es durch Turbinen zurück. In Goldisthal in Thüringen steht eines der größten Deutschlands.")
+mc("Wo steht eines der größten Pumpspeicherkraftwerke Deutschlands?", ["in Goldisthal in Thüringen", "in Hamburg", "auf Sylt", "in Köln"], 0,
+   "Das Pumpspeicherwerk Goldisthal im Thüringer Schiefergebirge ging 2003 in Betrieb.")
+mc("Was ist Biomasse als Energieträger?", ["Pflanzen und Abfälle, aus denen Energie gewonnen wird", "ein Gestein", "ein Gas aus dem All", "Uran"], 0,
+   "Holz, Mais, Gülle und Bioabfälle können verbrannt oder zu Biogas vergoren werden.")
+tf("Die Vorräte an Erdöl und Kohle sind unbegrenzt.", False,
+   "Falsch. Fossile Energieträger sind in Millionen Jahren entstanden und werden viel schneller verbraucht, als sie sich neu bilden.")
+match("Ordne jedem Kraftwerk seinen Energieträger zu.", [["Windrad", "Wind"], ["Solarpark", "Sonne"], ["Talsperre mit Turbine", "Wasser"],
+      ["Biogasanlage", "Biomasse"]], "Das sind alles erneuerbare Energieträger.")
+multi("Wie kannst du Energie sparen?", ["Licht ausschalten, wenn du den Raum verlässt", "Geräte nicht im Stand-by lassen",
+      "Stoßlüften statt Kipplüften", "die Heizung bei offenem Fenster laufen lassen"], [0, 1, 2],
+      "Kleine Gewohnheiten sparen Energie und Geld.")
+mc("Was passiert mit einem Tagebau, wenn die Kohle abgebaut ist?", ["Er wird rekultiviert, oft entstehen Seen.", "Er bleibt für immer ein Loch.",
+   "Er wird zu einem Vulkan.", "Er wird mit Kohle wieder aufgefüllt."], 0,
+   "Viele ehemalige Tagebaue in Mitteldeutschland wurden geflutet, zum Beispiel im Leipziger Neuseenland.")
+
+# ------------------------------------------------------------------ Bevölkerung (+12)
+more("bevoelkerung")
+image("Tippe auf Indien, das Land mit den meisten Einwohnern.", "karte_suedostasien", "in",
+      "Indien hat China 2023 als bevölkerungsreichstes Land abgelöst. Beide haben über 1,4 Milliarden Einwohner.")
+image("Tippe auf Nigeria, das Land mit den meisten Einwohnern Afrikas.", "karte_afrika", "ng",
+      "Nigeria hat über 200 Millionen Einwohner und wächst schnell.")
+mc("Was ist eine Bevölkerungspyramide?", ["ein Diagramm, das den Altersaufbau einer Bevölkerung zeigt", "ein Bauwerk in Ägypten",
+   "eine Karte der Städte", "eine Tabelle der Geburten"], 0,
+   "Links stehen die Männer, rechts die Frauen, unten die jungen und oben die alten Jahrgänge.")
+mc("Was bedeutet Verstädterung?", ["Immer mehr Menschen ziehen in Städte.", "Städte werden kleiner.", "Dörfer werden zu Wäldern.",
+   "Menschen ziehen aufs Land."], 0, "Heute lebt mehr als die Hälfte der Menschheit in Städten.")
+mc("Was ist eine Megastadt?", ["eine Stadt mit mehr als 10 Millionen Einwohnern", "eine Hauptstadt", "eine sehr alte Stadt", "eine Stadt am Meer"], 0,
+   "Beispiele sind Tokio, Delhi, Shanghai, São Paulo oder Lagos.")
+mc("Was sind Push-Faktoren der Migration?", ["Gründe, die Menschen aus ihrer Heimat wegdrängen", "Gründe, die ein Zielland anziehend machen",
+   "Reisekosten", "Sprachkurse"], 0, "Krieg, Armut oder Dürre sind Push-Faktoren. Arbeit und Sicherheit im Zielland sind Pull-Faktoren.")
+mc("Was sind Pull-Faktoren der Migration?", ["Gründe, die ein Zielland anziehend machen", "Gründe, die Menschen vertreiben",
+   "Naturkatastrophen", "Kriege"], 0, "Arbeitsplätze, Sicherheit, Bildung oder Familie im Zielland ziehen Menschen an.")
+tf("In Deutschland werden mehr Menschen alt als früher, und es gibt weniger Kinder.", True,
+   "Richtig. Das nennt man demographischen Wandel. Die Bevölkerungspyramide sieht eher aus wie eine Urne.")
+mc("Was sind Slums?", ["arme, oft ungeplante Wohnviertel am Rand großer Städte", "Villenviertel", "Industriegebiete", "Parks"], 0,
+   "In vielen Megastädten leben Menschen in einfachen Hütten ohne sauberes Wasser und Strom.")
+mc("Was bedeutet Bevölkerungsdichte?", ["Zahl der Einwohner pro Quadratkilometer", "Zahl aller Einwohner eines Landes",
+   "Zahl der Geburten im Jahr", "Größe eines Landes"], 0, "Deutschland hat etwa 235 Einwohner pro km², Russland nur etwa 9.")
+multi("Welche Folgen hat ein schnelles Bevölkerungswachstum für ein armes Land?", ["Es braucht mehr Schulen.", "Es braucht mehr Nahrung.",
+      "Es braucht mehr Arbeitsplätze.", "Es wird automatisch reicher."], [0, 1, 2],
+      "Viele junge Menschen brauchen Bildung, Nahrung und Arbeit. Das ist eine große Herausforderung.")
+mc("Was ist Binnenmigration?", ["Wanderung innerhalb eines Landes", "Auswanderung über das Meer", "Urlaub im Ausland", "Wanderung von Tieren"], 0,
+   "Zum Beispiel ziehen junge Menschen aus ländlichen Gebieten Thüringens nach Leipzig oder Berlin.")
+
+# ------------------------------------------------------------------ Gesteine (+13)
+more("gesteine")
+mc("Wie entsteht Sedimentgestein?", ["durch Ablagerung und Verfestigung von Schichten", "durch Abkühlung von Magma",
+   "durch Druck und Hitze tief in der Erde", "durch Blitzschlag"], 0,
+   "Sand, Ton und Kalkreste lagern sich in Schichten ab und werden über lange Zeit zu Gestein, zum Beispiel Sandstein.")
+mc("Wie entsteht metamorphes Gestein?", ["Bestehendes Gestein wird durch Druck und Hitze umgewandelt.", "Lava kühlt ab.",
+   "Sand wird vom Wind verweht.", "Pflanzen wachsen auf Fels."], 0, "So wird aus Kalkstein Marmor, aus Tonstein Schiefer.")
+match("Ordne jedem Gestein seine Entstehung zu.", [["Granit", "magmatisch"], ["Sandstein", "Sediment"], ["Marmor", "metamorph"]],
+      "Granit entsteht aus langsam abgekühltem Magma in der Tiefe.")
+mc("Welches Gestein findet man häufig im Thüringer Becken und bei Jena an den Hängen der Saale?", ["Muschelkalk", "Granit", "Basalt", "Marmor"], 0,
+   "Der Muschelkalk ist ein Sedimentgestein aus einem flachen Meer vor etwa 240 Millionen Jahren. Darin findet man viele Fossilien.")
+mc("Was sind Fossilien?", ["Überreste oder Abdrücke von Lebewesen im Gestein", "besonders harte Steine", "Kristalle", "Vulkangestein"], 0,
+   "Fossilien zeigen, welche Lebewesen früher gelebt haben, zum Beispiel Muscheln, Ammoniten oder Dinosaurier.")
+mc("Was ist Verwitterung?", ["die Zerkleinerung und Zersetzung von Gestein an Ort und Stelle", "der Transport von Sand durch Flüsse",
+   "die Entstehung von Vulkanen", "das Schmelzen von Gletschern"], 0, "Verwitterung zerkleinert Gestein. Erosion transportiert es dann ab.")
+tf("Granit ist ein Gestein, das tief in der Erde langsam aus Magma erstarrt ist.", True,
+   "Richtig. Weil es langsam abkühlte, konnten sich große Kristalle bilden: Quarz, Feldspat und Glimmer.")
+mc("Wie alt ist die Erde ungefähr?", ["4,6 Milliarden Jahre", "6000 Jahre", "460 Millionen Jahre", "46 Milliarden Jahre"], 0,
+   "Die Erde ist etwa 4,6 Milliarden Jahre alt.")
+mc("Woraus besteht Kalkstein hauptsächlich?", ["aus Schalen und Skeletten von Meerestieren", "aus Lava", "aus Holz", "aus Salz"], 0,
+   "Kalkstein entsteht oft in Meeren aus den Kalkschalen abgestorbener Tiere.")
+order("Ordne die Schritte des Gesteinskreislaufs, beginnend mit Magma.",
+      ["Magma kühlt ab zu magmatischem Gestein", "Gestein verwittert", "Teilchen werden abgelagert und zu Sedimentgestein",
+       "Druck und Hitze machen daraus metamorphes Gestein"],
+      "Der Gesteinskreislauf dauert Millionen Jahre und beginnt immer wieder von vorn.")
+mc("Was passiert bei der Wurzelsprengung?", ["Pflanzenwurzeln wachsen in Spalten und sprengen das Gestein.", "Wasser gefriert in Spalten.",
+   "Säure löst Kalk auf.", "Wind schleift Steine."], 0, "Wurzelsprengung ist eine Form der biologischen Verwitterung.")
+tf("Tropfsteinhöhlen entstehen, weil Wasser Kalk löst und an anderer Stelle wieder ablagert.", True,
+   "Richtig. Kohlensäurehaltiges Wasser löst Kalk. Tropft es in der Höhle von der Decke, lagert sich der Kalk langsam wieder ab.")
+mc("Welches Erdzeitalter nennt man auch Zeitalter der Dinosaurier?", ["Erdmittelalter (Mesozoikum)", "Erdneuzeit", "Erdaltertum", "Erdurzeit"], 0,
+   "Im Erdmittelalter (Trias, Jura, Kreide) lebten die Dinosaurier.")
+
+# ------------------------------------------------------------------ Formung der Erde (+14)
+more("formung")
+mc("Was ist ein Mäander?", ["eine Flussschlinge", "ein Berg", "ein Wasserfall", "ein Gletscher"], 0,
+   "In flachen Gebieten windet sich ein Fluss in Schlingen. Am Prallhang trägt er ab, am Gleithang lagert er ab.")
+mc("Wo lagert ein Fluss Sand und Kies ab?", ["am Gleithang (Innenseite der Kurve)", "am Prallhang (Außenseite)", "am Wasserfall", "an der Quelle"], 0,
+   "Am Gleithang fließt das Wasser langsam, deshalb sinkt Material ab.")
+mc("Was ist ein Delta?", ["eine Flussmündung, die sich in viele Arme aufteilt", "ein Gebirge", "eine Wüste", "eine Quelle"], 0,
+   "Der Fluss lagert an der Mündung so viel ab, dass sich Inseln und Arme bilden. Ein Beispiel ist das Nildelta.")
+mc("Welches Tal hat ein Gletscher geformt?", ["Trogtal (U-Tal)", "Kerbtal (V-Tal)", "Canyon", "Klamm"], 0,
+   "Gletscher schürfen breite Täler mit steilen Wänden aus. Flüsse schneiden dagegen V-förmige Kerbtäler.")
+tf("Ein Fluss gräbt im Gebirge eher in die Tiefe, im Flachland eher in die Breite.", True,
+   "Richtig. Im Gebirge fließt er schnell und erodiert in die Tiefe. Im Flachland pendelt er hin und her.")
+mc("Wie entstehen Kliffs an Steilküsten?", ["Die Brandung untergräbt die Küste, bis sie abbricht.", "Durch Vulkane.", "Durch Gletscher.", "Durch Wind allein."], 0,
+   "Die Wellen schlagen gegen den Fuß der Küste. Oben bricht das Gestein nach. Ein Beispiel sind die Kreidefelsen auf Rügen.")
+mc("Was ist eine Wanderdüne?", ["eine Düne, die der Wind langsam weiterschiebt", "ein Gebirge aus Fels", "ein Fluss in der Wüste", "eine Oase"], 0,
+   "Der Wind trägt Sand auf der flachen Seite hinauf und lässt ihn auf der steilen Seite hinunterrieseln.")
+mc("Was ist ein Wadi?", ["ein meist trockenes Flusstal in der Wüste", "ein Gletscher", "ein Vulkan", "eine Insel"], 0,
+   "Wadis führen nur nach seltenen Regenfällen Wasser, dann aber oft gefährliche Fluten.")
+match("Ordne jede Kraft ihrer Wirkung zu.", [["Fluss", "Kerbtal und Delta"], ["Gletscher", "Trogtal und Moränen"], ["Wind", "Dünen"],
+      ["Meer", "Kliff und Strand"]], "Wasser, Eis, Wind und Meer formen die Erdoberfläche.")
+mc("Was ist ein Urstromtal?", ["ein breites Tal, durch das in der Eiszeit Schmelzwasser floss", "ein Tal mit Urwald", "ein Gletscher", "ein Vulkantal"], 0,
+   "In Norddeutschland flossen Schmelzwasser vor dem Eisrand nach Westen. Heute nutzen Flüsse wie Elbe oder Spree Teile dieser Täler.")
+tf("Die Ostsee ist durch die Gletscher der Eiszeit geformt worden.", True,
+   "Richtig. Die Gletscher schürften das Becken aus. Nach der Eiszeit füllte es sich mit Wasser.")
+mc("Was ist Abtragung?", ["das Wegtragen von Gestein durch Wasser, Eis oder Wind", "das Anpflanzen von Bäumen", "das Bauen von Häusern",
+   "das Ausbrechen eines Vulkans"], 0, "Abtragung (Erosion) und Ablagerung (Akkumulation) formen die Landschaft.")
+mc("Was ist ein Wasserfall?", ["eine Stelle, an der ein Fluss über eine Steilstufe fällt", "ein Regenschauer", "ein See", "eine Quelle"], 0,
+   "Wasserfälle entstehen, wenn hartes Gestein auf weiches folgt und der Fluss das weiche schneller abträgt.")
+order("Ordne die Abschnitte eines Flusses von der Quelle bis zur Mündung.", ["Oberlauf", "Mittellauf", "Unterlauf", "Mündung"],
+      "Im Oberlauf ist der Fluss schnell und schmal, im Unterlauf langsam und breit.")
+
+# ------------------------------------------------------------------ Regionen (+10)
+more("regionen")
+image("Tippe auf Kenia.", "karte_afrika", "ke", "Kenia liegt in Ostafrika am Äquator und am Indischen Ozean.")
+image("Tippe auf Marokko.", "karte_afrika", "ma", "Marokko liegt im Nordwesten Afrikas, gegenüber von Spanien.")
+image("Tippe auf Äthiopien.", "karte_afrika", "et", "Äthiopien liegt im Hochland Ostafrikas und hat über 120 Millionen Einwohner.")
+image("Tippe auf Brasilien.", "karte_suedamerika", "br", "Brasilien ist das größte Land Südamerikas. Dort liegt der größte Teil des Amazonas-Regenwaldes.")
+image("Tippe auf Kolumbien.", "karte_suedamerika", "co", "Kolumbien liegt im Nordwesten Südamerikas am Pazifik und an der Karibik.")
+image("Tippe auf Kuba.", "karte_suedamerika", "cu", "Kuba ist die größte Insel der Karibik.")
+image("Tippe auf Japan.", "karte_suedostasien", "jp", "Japan besteht aus vier Hauptinseln und vielen kleinen Inseln.")
+image("Tippe auf Indien.", "karte_suedostasien", "in", "Indien liegt in Südasien zwischen Himalaya und Indischem Ozean.")
+image("Tippe auf Thailand.", "karte_suedostasien", "th", "Thailand liegt in Südostasien. Hauptstadt ist Bangkok.")
+image("Tippe auf Bolivien, ein Land ohne Zugang zum Meer.", "karte_suedamerika", "bo",
+      "Bolivien liegt in den Anden und hat seit 1884 keinen Zugang zum Meer mehr.")
+
+
 def main(out):
     pack = {"subject": "geografie", "version": 1, "title": "Geografie Klasse 7/8 (Gymnasium Thüringen)",
             "source": "Lehrplan Geografie Gymnasium Thüringen 2012; Karten: Natural Earth (gemeinfrei)",
