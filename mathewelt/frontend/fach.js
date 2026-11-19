@@ -111,7 +111,8 @@ function runSession(root, s) {
   function taskCard(t) {
     const pl = t.payload;
     const card = h("div", { class: "card task-card" },
-      h("div", { class: "small muted" }, `Aufgabe ${t.idx + 1} von ${s.total}`),
+      h("div", { class: "row small muted" }, `Aufgabe ${t.idx + 1} von ${s.total}`,
+        t.fehlerheft ? h("span", { class: "badge review", title: "Diese Aufgabe war vor Kurzem knifflig. Sie kommt noch ein paarmal wieder, bis sie sitzt." }, "Aus deinem Fehlerheft") : null),
       pl.text ? h("div", { class: "lesetext" }, pl.text) : null,
       h("h2", { class: "task-q" }, pl.format === "cloze" ? "Fülle die Lücken." : pl.q),
       pl.image && pl.format !== "image" ? svgFigure(pl.image) : null);
@@ -139,6 +140,15 @@ function runSession(root, s) {
     } else {
       actions.append(h("button", { class: "btn big", onclick: () => { feedback = null; render(); window.scrollTo(0, 0); } },
         s.tasks.every((x) => x.done) ? "Zum Ergebnis" : "Weiter"));
+    }
+    if (!t.done && !fb) {
+      actions.append(h("button", { class: "btn soft sm", onclick: async () => {
+        if (!confirm("Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. Mama oder Papa sehen, welches Thema das war.")) return;
+        try {
+          s = await api(`child/fach/task/${t.id}/not_taught`, { method: "POST" });
+          feedback = null; toast("Alles klar, hier kommt eine andere Aufgabe."); render();
+        } catch (err) { toast(err.message); }
+      } }, "Hatten wir noch nicht"));
     }
     if (fb && !t.done) {
       // falsch, zweiter Versuch: Eingabe wieder freigeben
@@ -292,7 +302,12 @@ export async function pKatalog(root, subject) {
         t.tasks.map((x) => taskRow(x)));
       root.append(h("div", { class: "card topic" + (t.enabled ? "" : " off") },
         h("div", { class: "row" }, h("label", { class: "row", style: { gap: "8px" } }, on, h("strong", {}, t.name)),
-          t.sensitive ? h("span", { class: "badge warn" }, "sensibel") : null, h("span", { class: "spacer" }),
+          t.sensitive ? h("span", { class: "badge warn" }, "sensibel") : null,
+          t.paused ? h("span", { class: "badge warn", title: "Als „Hatten wir noch nicht“ gemeldet. Kommt erst wieder, wenn du es freigibst." }, "pausiert") : null,
+          t.paused ? h("button", { class: "btn sm soft", onclick: async () => {
+            try { await api(`parent/katalog/${subject}/topics/${t.id}/reactivate`, { method: "POST" }); d = await api(`parent/katalog/${subject}`); toast(`${t.name} ist wieder aktiv`); draw(); } catch (err) { toast(err.message); }
+          } }, "Wieder freigeben") : null,
+          h("span", { class: "spacer" }),
           h("span", { class: "small muted" }, t.answered ? `${t.answered} beantwortet, ${Math.round(100 * t.first_correct / t.answered)} % gleich richtig` : `Klasse ${t.grade}`)),
         t.note ? h("p", { class: "small muted" }, t.note) : null, det));
     }
