@@ -18,8 +18,21 @@ Nach der Installation ist niemand eingetragen und niemand hat Zugriff.
 
 Andere Konten haben keinen Zugriff. Die Rolle prüft der Server bei jeder Anfrage.
 
+### Optional: Lehrstoff aus dem EduPage-Klassenbuch
+
+Nutzt die Schule EduPage, kann die Lernwelt den Lehrstoff aus dem Klassenbuch lesen und die passenden Themen freischalten.
+Dafür in der **Konfiguration** eintragen und die App neu starten:
+
+- `edupage_username` und `edupage_password`: das Schülerkonto des Kindes (empfohlen) oder ein Elternkonto
+- `edupage_subdomain`: der erste Teil der Schuladresse, bei `https://meineschule.edupage.org` also `meineschule`
+- `edupage_child`: nur beim Elternkonto, der Name des Kindes wie in EduPage
+
+Die Zugangsdaten bleiben in Home Assistant und erscheinen nie in der App, in Protokollen oder Sicherungen der Lernwelt.
+Zwei-Faktor-Anmeldung wird nicht unterstützt. Der Abruf nutzt das Paket [edupage-api](https://pypi.org/project/edupage-api/) (GPL-3.0).
+
 ## Danach im Elternbereich
 - **Aufgabenkatalog** (unter Fächer & Lernplan): Themen eines Fachs freigeben, Aufgaben mit Lösung ansehen (bei Karten und Bildern mit markierter Lösung) und einzelne sperren. Fertig sind Biologie, Geografie, Physik, Chemie und Deutsch. Jedes Thema hat mindestens 24 Aufgaben; die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat. Je mehr Themen du freigibst, desto seltener wiederholt sich etwas. Freie Antworten bewertest du unter Übersicht → „Jetzt prüfen“.
+- **Fächer & Lernplan → Klassenbuch (EduPage)**: Was im Schuljahr im Unterricht dran war, je Thema zusammengefasst (wie oft, zuletzt). Der erste Abruf holt das ganze Schuljahr ab 1. August, danach ruft die Lernwelt werktags ab 15 Uhr die neuen Tage ab. Standard: Vorschläge mit „Freischalten“ oder „Passt nicht“. Mit „passende Themen automatisch freischalten“ schaltet die Lernwelt nach jedem Abruf selbst frei und meldet es mit dem Ereignis `mathewelt_klassenbuch`. In Mathe werden die Unterthemen eingeschaltet, der Stoff der letzten Woche wird außerdem „Lehrstoff der Woche“ und kommt öfter dran.
 - **Fächer & Lernplan**: Fächer einschalten (sobald es Aufgaben gibt), Erfolgsregel und Farbe; Lernplan je Wochentag mit Aufgabenzahl und Pflicht. Mathe ist fest.
 - **Einstellungen → Klasse**: Klasse des Kindes (5–12). Danach sind genau die Themen dieser Klasse aktiv.
 - **Einstellungen → Namen**: So spricht die App jede Person an (Standard: Vorname aus Home Assistant).
@@ -55,7 +68,7 @@ Vorher „Sicherung herunterladen“, App deinstallieren, Lernwelt installieren,
 - `sensor.mathewelt_sterne`: Mathesterne, Attribute fortschritt, ziel, genehmigt
 - `sensor.lernwelt_<fach>` (mathe, deutsch, geografie, chemie, physik, biologie): Sternenstand des Fachs; Attribute heute, heute_text, aufgaben_heute, pflicht, eingeschaltet, fortschritt, ziel, offene_belohnungen
 - `sensor.lernwelt_heute`: Zahl der heute geschafften Fächer; Attribute geplant, offen, pflicht_offen, alles_geschafft, lernfrei, faecher, sterne, text
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht` (mit fach, fach_name, unterthema, aufgabe), `mathewelt_abzeichen`
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht` (mit fach, fach_name, unterthema, aufgabe), `mathewelt_abzeichen`, `mathewelt_klassenbuch` (freigeschaltet: Liste „Fach: Thema“)
 - Vorlagen für Benachrichtigungen und eine Kachel mit allen Fächern: `examples/` im Repository
 
 Die Lernwelt schaltet nichts automatisch frei (keine Spielzeit, keine Geräte). Das machen die Eltern selbst.

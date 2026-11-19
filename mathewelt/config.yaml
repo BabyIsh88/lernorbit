@@ -1,6 +1,6 @@
 # Home-Assistant-App (Add-on) "Lernwelt" (früher "Mathewelt")
 name: Lernwelt
-version: "0.1.11"
+version: "0.1.12"
 # Der Slug bleibt "mathewelt": daran hängen /data, Sensoren und Ereignisse.
 slug: mathewelt
 description: Lernen in sechs Fächern (Start mit Mathe, Klasse 5–12) mit Sternen je Fach, Belohnungen und Elternbereich
@@ -32,3 +32,8 @@ schema:
   parent_users:
     - str
   child_user: str?
+  # Optional: Lehrstoff aus dem EduPage-Klassenbuch (Schülerkonto des Kindes oder Elternkonto)
+  edupage_username: str?
+  edupage_password: password?
+  edupage_subdomain: str?
+  edupage_child: str?
