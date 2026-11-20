@@ -8,6 +8,9 @@
 - Die Klassenbuch-Karte zeigt je freigeschaltetem Thema den ungefähren Anteil der Aufgaben und hat einen Schalter
   „neuer Stoff öfter, älterer seltener“ (Einstellung `klassenbuch_gewichtung`, Standard an).
 - 6 neue Tests (insgesamt 789).
+- **Dokumentation**: neue Seite [NACHWEISE.md](../NACHWEISE.md) mit allen fremden Bestandteilen und Lizenzen
+  (u. a. edupage-api unter GPL-3.0, Kartendaten Natural Earth und world-countries/ODbL), README überarbeitet
+  (Überblick, Navigation, Klassenbuch in den Fragen, Datenschutz-Hinweis zu EduPage).
 
 ## 0.1.16
 - **Elternbereich aufgeräumt**: Die Reiter „Mathe-Themen“ und „Mathe-Wochenplan“ sind weg. Beide Seiten erreicht man

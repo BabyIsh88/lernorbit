@@ -16,17 +16,35 @@
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
   <a href="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="NACHWEISE.md"><img alt="Nachweise und Lizenzen" src="https://img.shields.io/badge/Nachweise-Lizenzen-64748b"></a>
+</p>
+
+<p align="center">
+  <a href="#warum-die-lernwelt">Funktionen</a> ·
+  <a href="#installation-in-home-assistant">Installation</a> ·
+  <a href="#alle-regeln-im-überblick">Regeln</a> ·
+  <a href="#themen">Themen</a> ·
+  <a href="#häufige-fragen">Fragen</a> ·
+  <a href="mathewelt/CHANGELOG.md">Änderungen</a> ·
+  <a href="NACHWEISE.md">Nachweise &amp; Lizenzen</a>
 </p>
 
 Das Kind lernt auf dem Tablet in der Home-Assistant-App, die Eltern steuern alles im Elternbereich derselben App.
-Alles läuft lokal, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Port.
-Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvollziehbar, nie eine KI.
+Alles läuft lokal in Home Assistant, ohne Cloud-Dienst, ohne eigenes Passwort und ohne offenen Port.
+Ob eine Antwort richtig ist, entscheidet immer der Code exakt und nachvollziehbar: in Mathe der Rechenkern, in den
+anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
-> **Aus der Mathewelt wird die Lernwelt.** Ab 0.1.0 gibt es sechs Fächer (Mathematik, Deutsch, Geografie, Chemie,
-> Physik, Biologie) mit je einem eigenen Sternenkonto. Mathematik läuft wie bisher. Biologie (seit 0.1.2),
-> Geografie mit Karten (seit 0.1.3), Physik mit Astronomie (seit 0.1.4), Chemie (seit 0.1.5) und Deutsch
-> (seit 0.1.6) haben geprüfte Aufgaben, zusammen über 2.000, mindestens 24 je Thema (seit 0.1.9), neue Themen 48 (seit 0.1.14). Die Versionszählung beginnt neu; wer die Mathewelt 0.6.x
-> installiert hat, steigt einmalig per Neuinstallation und „Wiederherstellen“ um, siehe
+| Auf einen Blick | |
+|---|---|
+| Fächer | Mathematik (Klasse 5–12), Deutsch, Geografie, Chemie, Physik mit Astronomie, Biologie (Klasse 7/8) |
+| Aufgaben | Mathe: 91 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48 |
+| Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 74 Abzeichen plus je Fach zehn eigene |
+| Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff kommt öfter dran |
+| Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
+
+> **Von der Mathewelt zur Lernwelt.** Die Lernwelt ist die Weiterentwicklung der Mathewelt; Mathe läuft wie bisher.
+> Die Versionszählung begann mit 0.1.0 neu. Wer die Mathewelt 0.6.x installiert hat, steigt einmalig per
+> Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
 
 ## Warum die Lernwelt?
@@ -37,14 +55,14 @@ Ob eine Antwort richtig ist, entscheidet immer der Rechenkern exakt und nachvoll
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
-- **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. Mathe bis zum Unterthema, der Stoff der letzten Woche kommt öfter dran. In den anderen Fächern verteilt die Lernwelt die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 74 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das kommt öfter dran.
-- **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Konten bei Dritten, keine Werbung, keine KI.
+- **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. Mathe bis zum Unterthema, der Stoff der letzten Woche kommt öfter dran. In den anderen Fächern verteilt die Lernwelt die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener. Lektüren und Organisatorisches erkennt sie und macht daraus keine Aufgaben.
+- **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Werbung, keine KI, keine Daten an Dritte. Einzige Ausnahme ist das freiwillige Klassenbuch: dann fragt die App die eigene Schule bei EduPage ab.
 
 <table>
   <tr>
@@ -281,6 +299,8 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 
 **Braucht die App Internet oder ein Konto bei einem Anbieter?**
 Nein. Sie läuft vollständig in deinem Home Assistant. Zum Installieren lädt Home Assistant den Code einmal von GitHub.
+Nur wenn du das Klassenbuch einrichtest, ruft die App werktags die eigene Schule bei EduPage ab, mit dem Konto des
+Kindes oder einem Elternkonto. Ohne diese Angaben geht nichts nach draußen.
 
 **Kann das Kind schummeln?**
 Die Lösung erscheint erst, wenn eine Aufgabe fertig ist. Vor dem letzten Versuch endet der Rechenweg genau vor dem Schritt, der das Ergebnis verrät.
@@ -291,13 +311,15 @@ Im Elternbereich unter „Lehrstoff der Woche“ eintragen, was dran war, z. B. 
 Die Unterthemen werden eingeschaltet, bekommen das dreifache Gewicht und auf Wunsch eine feste Stufe. Ein Minus davor
 (`-Binomische Formeln`) schaltet ein Unterthema aus. Mit einem `input_text`-Helfer (Einstellungen → Lehrstoff-Textfeld)
 geht das auch aus Home Assistant, z. B. per Sprachassistent oder Automation.
+Nutzt die Schule EduPage, geht es auch automatisch: Mit den Zugangsdaten in der App-Konfiguration liest die Lernwelt
+das Klassenbuch des ganzen Schuljahrs und schlägt die passenden Themen vor (Fächer & Lernplan → Klassenbuch).
 
 **Was ist, wenn ein Thema in der Schule noch gar nicht dran war?**
 Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das geht in jedem Fach. Das Unterthema pausiert, bis die Eltern es in der Übersicht oder im Aufgabenkatalog wieder freigeben.
 Im Tagestraining geht das bis zu dreimal pro Serie, im Einstufungstest ohne Grenze.
 
 **Wiederholen sich die Aufgaben nicht ständig?**
-In Mathe werden die Zahlen jedes Mal neu erzeugt. In den anderen Fächern hat jedes Thema mindestens 24 Aufgaben, und
+In Mathe werden die Zahlen jedes Mal neu erzeugt. In den anderen Fächern hat jedes Thema mindestens 24 Aufgaben (neue Themen 48), und
 die App nimmt zuerst die, die das Kind noch nie oder am längsten nicht gesehen hat. Bei zwei freigegebenen Themen und
 drei Serien pro Woche wiederholt sich drei Wochen lang nichts. Je mehr Themen frei sind, desto länger.
 
@@ -310,6 +332,10 @@ Die App legt den Anteil „beim ersten Versuch richtig“ der 14 Tage vor der Ar
 **Kann ich eigene Aufgaben hinzufügen?**
 Themen und Unterthemen legst du im Elternbereich an. Neue Aufgabentypen brauchen etwas Python, siehe [docs/erweitern.md](docs/erweitern.md).
 Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/mathewelt/issues/new/choose).
+
+**Darf ich die Lernwelt weitergeben oder verändern?**
+Ja, der Code steht unter der MIT-Lizenz. Für fremde Bestandteile gelten deren Lizenzen, z. B. GPL-3.0 für die
+optionale EduPage-Bibliothek und ODbL für die Ländernamen der Karten. Alles steht in [NACHWEISE.md](NACHWEISE.md).
 
 **Funktioniert das auch für mehrere Kinder?**
 Noch nicht. Eine App-Installation ist für ein Kind gedacht.
@@ -359,6 +385,7 @@ Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in 
 - Benutzerangaben werden nur vom Ingress-Proxy des Supervisors angenommen. Kein offener Port, keine PIN, kein gespeichertes Token.
 - Für Home Assistant nutzt die App nur das vom Supervisor gesetzte `SUPERVISOR_TOKEN`.
 - Das Konto des Kindes darf kein Administrator sein, sonst könnte es die App-Konfiguration ändern.
+- EduPage-Zugangsdaten stehen nur in der App-Konfiguration von Home Assistant (Passwortfeld). Die Lernwelt legt sie nicht in ihrer Datenbank oder in ihren Sicherungen ab und schreibt sie nicht ins Protokoll.
 
 ## Daten und Sicherung
 
@@ -382,10 +409,12 @@ Vorlagen für Benachrichtigungen (Erinnerung an offene Pflichtfächer, Fach gesc
 ```
 repository.yaml              macht dieses Repo zu einem HA-App-Repository
 mathewelt/                   die App: config.yaml, Dockerfile, run.sh, DOCS.md
-mathewelt/backend/mathewelt/ Server (FastAPI) und Rechenkern (mathcore/)
-mathewelt/frontend/          Oberfläche (ohne Build-Schritt, ES-Module)
+mathewelt/backend/mathewelt/ Server (FastAPI), Rechenkern (mathcore/), Klassenbuch (klassenbuch.py)
+mathewelt/backend/mathewelt/packs/  geprüfte Aufgaben der anderen Fächer (JSON)
+mathewelt/frontend/          Oberfläche (ohne Build-Schritt, ES-Module), Bilder und Karten in bilder/
 tests/                       pytest
 examples/                    Beispiel-Automationen und Dashboard-Kachel
+tools/gen_*.py, gen_karten.mjs  erzeugen Aufgabenpakete, Bilder und Karten
 tools/demo_data.py           Beispielwoche für die lokale Vorschau
 docs/                        Wartung, neue Aufgabentypen, Logo, Bilder für diese Seite
 .github/                     Tests (GitHub Actions) und Vorlagen für Issues
@@ -412,9 +441,17 @@ Neue Aufgabentypen: [docs/erweitern.md](docs/erweitern.md).
 Fehler, Ideen und neue Aufgabentypen sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md) und den [Verhaltenskodex](CODE_OF_CONDUCT.md).
 Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md).
 
-## Lizenz
+## Lizenz und Nachweise
 
-[MIT](LICENSE)
+Der Code und die eigenen Inhalte (Aufgaben, Lesetexte, Bilder, Logo) stehen unter der [MIT-Lizenz](LICENSE).
 
-Kartengrundlage: [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei), aufbereitet über das npm-Paket
-world-atlas. Deutsche Staatennamen aus [world-countries](https://github.com/mledoze/countries) (ODbL).
+Fremde Bestandteile behalten ihre Lizenz. Die wichtigsten:
+
+- **edupage-api** für das optionale Klassenbuch: GPL-3.0-or-later. Nicht im Repository, Home Assistant lädt die
+  Bibliothek beim Bauen der App.
+- **Karten:** [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei) über world-atlas (ISC); Ländernamen aus
+  [world-countries](https://github.com/mledoze/countries) (ODbL 1.0)
+- **Server:** FastAPI (MIT), Starlette und Uvicorn (BSD-3-Clause), python-multipart und tzdata (Apache-2.0)
+- **Themenauswahl** nach den Thüringer Lehrplänen für das Gymnasium. Lehrplantexte sind nicht enthalten.
+
+Die vollständige Liste mit Links steht in **[NACHWEISE.md](NACHWEISE.md)**.
