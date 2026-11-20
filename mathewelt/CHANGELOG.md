@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.17
+- **Aufgaben nach dem Klassenbuch verteilen (außer Mathe)**: In Deutsch, Geografie, Chemie, Physik und Biologie
+  kommt ein Thema umso öfter, je kürzer es im Unterricht her ist. Gerade dran: etwa viermal so oft wie ein Thema,
+  das lange zurückliegt oder nie im Klassenbuch stand; der Vorsprung halbiert sich alle drei Wochen. Fehlerheft und
+  „Neues zuerst“ bleiben wie bisher. Ohne Klassenbuch-Einträge ändert sich nichts.
+- Die Klassenbuch-Karte zeigt je freigeschaltetem Thema den ungefähren Anteil der Aufgaben und hat einen Schalter
+  „neuer Stoff öfter, älterer seltener“ (Einstellung `klassenbuch_gewichtung`, Standard an).
+- 6 neue Tests (insgesamt 789).
+
 ## 0.1.16
 - **Elternbereich aufgeräumt**: Die Reiter „Mathe-Themen“ und „Mathe-Wochenplan“ sind weg. Beide Seiten erreicht man
   jetzt unter „Fächer & Lernplan“ über zwei Knöpfe bei Mathematik, oben auf den Seiten geht es mit
