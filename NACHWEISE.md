@@ -110,5 +110,5 @@ s.r.o. Die Lernwelt ist ein privates Projekt und mit keinem dieser Anbieter verb
 
 ## Fehlt etwas?
 
-Wenn hier ein Nachweis fehlt oder falsch ist, bitte ein [Issue](https://github.com/BabyIsh88/mathewelt/issues/new/choose)
+Wenn hier ein Nachweis fehlt oder falsch ist, bitte ein [Issue](https://github.com/BabyIsh88/lernwelt/issues/new/choose)
 anlegen. Wir korrigieren das schnell.

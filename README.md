@@ -15,7 +15,7 @@
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
-  <a href="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/mathewelt/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/BabyIsh88/lernwelt/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/lernwelt/actions/workflows/tests.yml/badge.svg"></a>
   <a href="NACHWEISE.md"><img alt="Nachweise und Lizenzen" src="https://img.shields.io/badge/Nachweise-Lizenzen-64748b"></a>
 </p>
 
@@ -331,7 +331,7 @@ Die App legt den Anteil „beim ersten Versuch richtig“ der 14 Tage vor der Ar
 
 **Kann ich eigene Aufgaben hinzufügen?**
 Themen und Unterthemen legst du im Elternbereich an. Neue Aufgabentypen brauchen etwas Python, siehe [docs/erweitern.md](docs/erweitern.md).
-Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/mathewelt/issues/new/choose).
+Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/lernwelt/issues/new/choose).
 
 **Darf ich die Lernwelt weitergeben oder verändern?**
 Ja, die Lernwelt steht unter der GNU General Public License 3.0 (GPL-3.0). Du darfst sie nutzen, verändern und
@@ -361,7 +361,7 @@ Voraussetzung: Home Assistant OS oder Supervised (dort gibt es den Bereich **App
 
 1. **Einstellungen → Apps → App-Store** öffnen.
 2. Oben rechts **⋮ → Repositories**, die Adresse dieses Repositorys einfügen
-   (`https://github.com/BabyIsh88/mathewelt`) und **Hinzufügen**.
+   (`https://github.com/BabyIsh88/lernwelt`) und **Hinzufügen**.
 3. Liste neu laden (⋮ → Nach Updates suchen). Die **Lernwelt** erscheint unten in einem eigenen Abschnitt.
 4. **Installieren**. Home Assistant baut die App dabei selbst; auf kleinen Geräten dauert das einige Minuten.
 5. **In Seitenleiste anzeigen** einschalten und **Starten**.
