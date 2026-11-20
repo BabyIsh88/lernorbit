@@ -467,10 +467,58 @@ def _no_tasks(sid: str, curriculum: str, books: dict) -> str | None:
     return None
 
 
+# ------------------------------------------------------------------ Gewichtung (außer Mathe)
+
+WEIGHT_MAX, WEIGHT_HALF_DAYS = 4.0, 21  # gerade dran: 4-mal so oft; der Vorsprung halbiert sich alle 3 Wochen
+
+
+def class_weight(last: str | None, today: date) -> float:
+    """Gewicht eines Themas nach dem letzten Klassenbuch-Eintrag. Nie im Klassenbuch: 1."""
+    if not last:
+        return 1.0
+    age = max(0, (today - date.fromisoformat(last)).days)
+    return 1.0 + (WEIGHT_MAX - 1.0) * 0.5 ** (age / WEIGHT_HALF_DAYS)
+
+
+def _last_in_class(m, groups=None) -> dict[tuple, str]:
+    out: dict[tuple, str] = {}
+    for g in groups if groups is not None else topics(m):
+        if g["subject_id"] != "mathe" and g["match"] and g["status"] not in ("lektuere", "orga"):
+            k = (g["subject_id"], g["match"]["target"])
+            out[k] = max(out.get(k, ""), g["last"])
+    return out
+
+
+def weighting_on(m) -> bool:
+    return bool(m.settings.get("klassenbuch_gewichtung", True))
+
+
+def class_weights(m, subject: str, groups=None) -> dict[str, float]:
+    """Thema -> Gewicht für ein Katalogfach. Leer, wenn ausgeschaltet oder nichts im Klassenbuch steht."""
+    if subject == "mathe" or not weighting_on(m):
+        return {}
+    last = {t: d for (s, t), d in _last_in_class(m, groups).items() if s == subject}
+    if not last:
+        return {}
+    today = m.clock.today()
+    ids = [r["id"] for r in m.db.q("SELECT id FROM subject_topics WHERE subject_id=? AND enabled=1 AND paused=0", (subject,))]
+    return {t: class_weight(last.get(t), today) for t in ids}
+
+
 def overview(m) -> dict:
+    groups = topics(m)
+    shares: dict[tuple, int] = {}
+    for sid in {g["subject_id"] for g in groups if g["subject_id"] != "mathe"}:
+        w = class_weights(m, sid, groups)
+        total = sum(w.values())
+        for t, x in w.items():
+            shares[(sid, t)] = round(100 * x / total) if total else 0
+    for g in groups:
+        g["share"] = shares.get((g["subject_id"], g["match"]["target"])) if g["match"] and g["status"] == "frei" else None
     return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "status": status(m),
+            "weighting": weighting_on(m),
             "running": _lock.locked(), "school_year_start": school_year_start(m.clock.today()).isoformat(),
-            "topics": topics(m)}
+            "topics": groups}
 
 
 # ------------------------------------------------------------------ Freischalten
