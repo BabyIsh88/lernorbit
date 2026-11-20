@@ -19,7 +19,13 @@ export function h(tag, attrs = {}, ...children) {
 }
 
 // Namen kommen von Home Assistant (angemeldetes Konto). Nichts ist fest eingetragen.
-export const names = { me: "", child: "", reward: "Belohnungstag" };
+export const names = { me: "", child: "", reward: "Belohnungstag", eltern: "" };
+// „deine Eltern“ in der passenden Form oder das eingestellte Wort (z. B. „Mama oder Papa“).
+// fall: "nom" | "akk" | "dat" | "gen"; cap = großer Anfangsbuchstabe am Satzanfang.
+export function eltern(fall = "nom", cap = false) {
+  const w = names.eltern || { nom: "deine Eltern", akk: "deine Eltern", dat: "deinen Eltern", gen: "deiner Eltern" }[fall];
+  return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+}
 // Anrede mit Komma, z. B. ", Mia" oder leer, wenn kein Name bekannt ist.
 export const comma = (n) => (n ? `, ${n}` : "");
 // Genitiv: Mia -> Mias, Max -> Max’

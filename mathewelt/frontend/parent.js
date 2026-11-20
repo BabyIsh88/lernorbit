@@ -769,6 +769,23 @@ export async function pSettings(root) {
       try { await api("parent/settings", { method: "PUT", body: { reward_name: rname.value } }); toast("Gespeichert. Gilt beim nächsten Öffnen."); } catch (err) { toast(err.message); }
     } }, "Speichern"))));
 
+  const ewort = h("input", { type: "text", maxlength: 40, value: s.eltern_wort || "", placeholder: "deine Eltern" });
+  root.append(h("div", { class: "card" }, h("h2", {}, "Anrede der Eltern"),
+    h("p", { class: "small muted" }, "So nennt die Lernwelt euch gegenüber dem Kind, z. B. „Mama oder Papa“. Leer lassen für „deine Eltern“."),
+    h("div", { class: "row" }, ewort, h("button", { class: "btn sm", onclick: async () => {
+      try { await api("parent/settings", { method: "PUT", body: { eltern_wort: ewort.value } }); toast("Gespeichert. Gilt beim nächsten Öffnen."); } catch (err) { toast(err.message); }
+    } }, "Speichern"))));
+
+  const hpre = h("input", { type: "text", maxlength: 20, value: s.ha_praefix || "", placeholder: "z. B. mia", style: { width: "10em" } });
+  const hpreHint = () => { const p = hpre.value.trim().toLowerCase().replace(/^_+|_+$/g, ""); return `Sensoren: sensor.${p ? p + "_" : ""}lernwelt_heute, sensor.${p ? p + "_" : ""}mathewelt_heute … Ereignisse: ${p ? p + "_" : ""}mathewelt_…`; };
+  const hpreInfo = h("p", { class: "small muted" }, hpreHint());
+  hpre.addEventListener("input", () => { hpreInfo.textContent = hpreHint(); });
+  root.append(h("div", { class: "card" }, h("h2", {}, "Namen in Home Assistant"),
+    h("p", { class: "small muted" }, "Optional: eine Vorsilbe für Sensoren und Ereignisse, z. B. für mehrere Kinder oder damit bestehende Automationen weiterlaufen. Nach dem Ändern Automationen und Dashboards anpassen."),
+    h("div", { class: "row" }, hpre, h("button", { class: "btn sm", onclick: async () => {
+      try { const r = await api("parent/settings", { method: "PUT", body: { ha_praefix: hpre.value } }); hpre.value = r.ha_praefix || ""; hpreInfo.textContent = hpreHint(); toast("Gespeichert"); } catch (err) { toast(err.message); }
+    } }, "Speichern")), hpreInfo));
+
   const bsec = h("select", {}, [30, 60, 90, 120].map((x) => h("option", { value: x, selected: s.blitz_seconds === x }, `${x} Sekunden`)));
   const blev = h("select", {}, [["klein", "Kleines 1×1 (auch mit Lücke)"], ["gross", "Mit großem 1×1 (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
   root.append(h("div", { class: "card" }, h("h2", {}, "⚡ Blitzrunde Einmaleins"),
@@ -865,7 +882,7 @@ const AUDIT_KEYS = {
   effective_from: "gilt ab", note: "", day: "Tag", reason: "Grund", delta: "Sterne", count: "Anzahl", name: "Name",
   topic: "Thema", subtopic: "Unterthema", generator: "Aufgabentyp", file: "Datei", topics: "Themen", status: "Status",
   weight: "Gewicht", difficulty: "Schwierigkeit", archived: "archiviert", description: "Beschreibung", grade: "Klasse",
-  child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", weights: "Gewichte",
+  child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", eltern_wort: "Anrede der Eltern", ha_praefix: "Präfix in Home Assistant", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor", lehrstoff_entity: "Lehrstoff-Textfeld", text: "Text", unknown: "nicht erkannt",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
   title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",

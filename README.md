@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.19-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.20-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -170,10 +170,11 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 5–6 | Flächen und Volumen | Rechteck, Dreieck, Parallelogramm, Quader |
 | 5–7 | Multiplikation, Division | Einmaleins, schriftlich, Dezimalzahlen, negative Zahlen, Sachaufgaben |
 | 6–7 | Bruchrechnung | Kürzen, Erweitern, Vergleichen, alle Grundrechenarten, gemischte Zahlen |
-| 7 | Rationale Zahlen | Plus und Minus mit Vorzeichen, Klammern, Punkt vor Strich |
+| 7 | Rationale Zahlen | Plus und Minus mit Vorzeichen, Klammern, Punkt vor Strich, vergleichen, ordnen, mal und geteilt |
+| 6–7 | Koordinatensystem | Alle vier Quadranten, Punkte spiegeln, Abstände |
 | 7 | Zuordnungen | Proportional, antiproportional, Dreisatz, Wertetabellen |
 | 7–8 | Prozentrechnung | Prozentwert, Grundwert, Prozentsatz, Rabatt, Zinsen |
-| 7–8 | Terme | Zusammenfassen, Ausmultiplizieren, Ausklammern, binomische Formeln (ab 8) |
+| 7–8 | Terme | Aufstellen aus Text, Zusammenfassen, Ausmultiplizieren, Ausklammern, binomische Formeln (ab 8) |
 | 7–9 | Lineare Gleichungen | ax + b = c, x auf beiden Seiten, Klammern, Zahlenrätsel |
 | 8–9 | Lineare Funktionen | Steigung, Funktionswert, Nullstelle, Funktionsgleichung aufstellen |
 | 8–9 | Kreis und Zylinder | Umfang, Fläche, Volumen, Oberfläche |
@@ -377,7 +378,7 @@ Frisch installiert ist niemand eingetragen, deshalb hat zunächst niemand Zugrif
    - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
 3. Speichern, App **neu starten**, Lernwelt neu öffnen.
 4. Im Elternbereich unter **Einstellungen → Klasse** die Klasse des Kindes wählen.
-5. Optional: Namen für die Anrede, Name der Belohnung, Ferien- und Feiertagssensoren, ein Textfeld für den Lehrstoff der Woche.
+5. Optional: Namen für die Anrede, Anrede der Eltern (z. B. „Mama oder Papa“), Name der Belohnung, eine Vorsilbe für die Namen in Home Assistant, Ferien- und Feiertagssensoren, ein Textfeld für den Lehrstoff der Woche.
 
 Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in [`examples/`](examples/).
 
@@ -396,6 +397,8 @@ Im Elternbereich gibt es zusätzlich „Sicherung herunterladen“ und „Wieder
 Der Dateiname bleibt `mathewelt.sqlite`; beim ersten Start der Lernwelt wird eine Mathewelt-Datenbank automatisch auf die Fächer umgestellt (vorher Sicherung `vor-lernwelt-<Zeit>.sqlite`).
 
 ## Sensoren und Ereignisse
+
+Optional mit Vorsilbe (Einstellungen → Namen in Home Assistant): aus „mia“ wird `sensor.mia_lernwelt_heute`, `sensor.mia_mathewelt_heute` und `mia_mathewelt_…`.
 
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Mathesterne; Attribute fortschritt, ziel, genehmigt
