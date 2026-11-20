@@ -37,7 +37,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Auf einen Blick | |
 |---|---|
 | Fächer | Mathematik (Klasse 5–12), Deutsch, Geografie, Chemie, Physik mit Astronomie, Biologie (Klasse 7/8) |
-| Aufgaben | Mathe: 91 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48 |
+| Aufgaben | Mathe: 98 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48 |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 74 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff kommt öfter dran |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -58,7 +58,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je Fach so viele Sterne, wie der Lernplan Tage hat) und 74 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
-- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 91 Aufgabentypen in 23 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
+- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 98 Aufgabentypen in 24 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das kommt öfter dran.
 - **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. In Mathe macht die Lernwelt freitags einen Wochenvorschlag (Schwerpunkt und Wiederholung), den die Eltern genehmigen; den Lernplan der anderen Fächer schlägt sie nach dem Stundenplan vor. In den anderen Fächern verteilt die Lernwelt die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener. Lektüren und Organisatorisches erkennt sie und macht daraus keine Aufgaben.
@@ -139,7 +139,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
 | Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden, in Mathe und in allen anderen Fächern. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
-| Aufgaben | 91 Aufgabentypen in 23 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
+| Aufgaben | 98 Aufgabentypen in 24 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
 | Rechenkästchen | Schriftliche Aufgaben selbst im Kästchenraster rechnen. „Kästchen prüfen“ zählt nicht als Versuch und markiert nur das erste falsche Kästchen |
@@ -162,7 +162,7 @@ Mathe erzeugt die Aufgaben jedes Mal neu, mit drei Schwierigkeitsstufen. Die and
 Aufgabenpakete für Klasse 7/8 (Gymnasium Thüringen) mit ein paar Wiederholungsthemen aus Klasse 5/6. Dort sind alle
 Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Unterricht dran ist.
 
-### Mathematik (91 Aufgabentypen)
+### Mathematik (98 Aufgabentypen)
 
 | Klasse | Thema | Beispiele |
 |---|---|---|
