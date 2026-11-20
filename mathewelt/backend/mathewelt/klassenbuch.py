@@ -341,6 +341,7 @@ def fetch(m, user: str = "Automatik") -> dict:
     m.db.set_meta("klassenbuch", info)
     m.audit(user, "klassenbuch_abruf", {"tage": len(days), "stunden": len(rows), "neu": new})
     applied = auto_apply(m) if m.settings.get("klassenbuch_auto") else []
+    maybe_propose(m)
     return {**overview(m), "applied": applied}
 
 
@@ -516,7 +517,7 @@ def overview(m) -> dict:
     for g in groups:
         g["share"] = shares.get((g["subject_id"], g["match"]["target"])) if g["match"] and g["status"] == "frei" else None
     return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "status": status(m),
-            "weighting": weighting_on(m),
+            "weighting": weighting_on(m), "math_proposal": math_proposal(m), "plan_proposal": plan_proposal(m),
             "running": _lock.locked(), "school_year_start": school_year_start(m.clock.today()).isoformat(),
             "topics": groups}
 
@@ -592,7 +593,7 @@ def apply(m, subject: str, target: str, user: str) -> dict:
 
 def apply_all(m, user: str) -> dict:
     """Alle neuen Vorschläge auf einmal freischalten."""
-    applied = auto_apply(m, f"{user} (Klassenbuch)", notify=False)
+    applied = auto_apply(m, f"{user} (Klassenbuch)", notify=False, include_math=True)
     return {**overview(m), "applied": applied}
 
 
@@ -603,7 +604,7 @@ def dismiss(m, subject: str, target: str, user: str) -> dict:
     return overview(m)
 
 
-def auto_apply(m, user: str = "Klassenbuch", notify: bool = True) -> list[str]:
+def auto_apply(m, user: str = "Klassenbuch", notify: bool = True, include_math: bool = False) -> list[str]:
     """Alle neuen Vorschläge freischalten und Home Assistant Bescheid geben."""
     done: list[str] = []
     math_targets = []
@@ -611,12 +612,217 @@ def auto_apply(m, user: str = "Klassenbuch", notify: bool = True) -> list[str]:
         if g["status"] != "neu":
             continue
         if g["subject_id"] == "mathe":
+            if not include_math:
+                continue  # Mathe nur über den Wochenvorschlag, den die Eltern genehmigen
             math_targets.append(g["match"]["target"])
         else:
             _enable_topic(m, g["subject_id"], g["match"]["target"], user)
         done.append(f"{g['subject_name']}: {g['match']['label']}")
-    _activate_math(m, math_targets, user)
-    _math_focus(m, user)
+    if math_targets:
+        _activate_math(m, math_targets, user)
+        _math_focus(m, user)
     if done and notify:
         m._event("klassenbuch", {"freigeschaltet": done})
     return done
+
+
+# ------------------------------------------------------------------ Wochenvorschlag
+
+FOCUS_DAYS, REPEAT_DAYS = 7, 28  # Schwerpunkt: letzte Woche; Wiederholung: 8 bis 28 Tage her
+PLAN_DAYS, PLAN_COUNT = 28, 5    # Stundenplan aus den letzten 4 Wochen; Vorschlag 5 Aufgaben
+WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"]
+LEVEL_CODE = {"auto": "auto", "leicht": "1", "mittel": "2", "schwer": "3"}
+LEVEL_WORD = {v: k for k, v in LEVEL_CODE.items()}
+
+
+def proposal_week(today: date) -> date:
+    """Für welche Woche gilt ein Vorschlag? Ab Freitag die nächste, sonst die laufende."""
+    monday = today - timedelta(days=today.weekday())
+    return monday + timedelta(days=7) if today.weekday() >= 4 else monday
+
+
+def _math_targets(m, since: date, until: date) -> dict[str, str]:
+    """Mathe-Ziele mit letztem Tag im Zeitraum (ohne „Passt nicht“)."""
+    dismissed = {r["target"] for r in m.db.q("SELECT target FROM kb_dismissed WHERE subject_id='mathe'")}
+    out: dict[str, str] = {}
+    cache: dict[str, dict | None] = {}
+    for r in m.db.q("SELECT day, subject, curriculum FROM kb_lessons WHERE day>=? AND day<=? ORDER BY day",
+                    (since.isoformat(), until.isoformat())):
+        if map_subject(r["subject"]) != "mathe" or not r["curriculum"]:
+            continue
+        if r["curriculum"] not in cache:
+            cache[r["curriculum"]] = match(m, "mathe", r["curriculum"])
+        mt = cache[r["curriculum"]]
+        if mt:
+            tg = _target_id("mathe", mt)
+            if tg not in dismissed:
+                out[tg] = r["day"]
+    return out
+
+
+def _math_item(m, cfg, target: str, kind: str, last: str) -> dict | None:
+    sub = m.db.one("SELECT id, topic_id, name FROM subtopics WHERE id=? AND archived=0", (target,))
+    if sub:
+        tid = sub["topic_id"]
+        sc = cfg["topics"].get(tid, {}).get("subtopics", {}).get(target, {})
+        active = cfg["topics"].get(tid, {}).get("status") == "active" and sc.get("status") == "active"
+        level = sc.get("difficulty", "auto")
+        label = f"{m._topic_name(tid)} → {sub['name']}"
+    else:
+        t = m.db.one("SELECT id, name FROM topics WHERE id=? AND archived=0", (target,))
+        if not t:
+            return None
+        tc = cfg["topics"].get(target, {})
+        active, level, label = tc.get("status") == "active", tc.get("difficulty", "auto"), t["name"]
+    return {"target": target, "kind": kind, "label": label, "last": last, "active": active,
+            "current_level": LEVEL_WORD.get(str(level or "auto"), "auto"), "level": None if active else "leicht", "on": True}
+
+
+def build_math_proposal(m) -> dict:
+    today = m.clock.today()
+    cfg = m.latest_config()
+    focus = _math_targets(m, today - timedelta(days=FOCUS_DAYS - 1), today)
+    older = _math_targets(m, today - timedelta(days=REPEAT_DAYS), today - timedelta(days=FOCUS_DAYS))
+    items = []
+    for tg, last in sorted(focus.items(), key=lambda x: x[1], reverse=True):
+        it = _math_item(m, cfg, tg, "schwerpunkt", last)
+        if it:
+            items.append(it)
+    for tg, last in sorted(older.items(), key=lambda x: x[1], reverse=True):
+        if tg not in focus:
+            it = _math_item(m, cfg, tg, "wiederholung", last)
+            if it:
+                items.append(it)
+    return {"week": proposal_week(today).isoformat(), "created": m.clock.iso(), "items": items, "status": "offen"}
+
+
+def math_proposal(m) -> dict | None:
+    return m.db.get_meta("kb_math_proposal")
+
+
+def maybe_propose(m, notify: bool = True) -> dict | None:
+    """Nach dem Abruf ab Freitag: Mathe-Vorschlag für die nächste Woche anlegen (einmal je Woche)."""
+    today = m.clock.today()
+    if today.weekday() < 4:
+        return None
+    cur = math_proposal(m)
+    week = proposal_week(today).isoformat()
+    if cur and cur.get("week") == week:
+        return None
+    prop = build_math_proposal(m)
+    if not prop["items"]:
+        return None
+    m.db.set_meta("kb_math_proposal", prop)
+    if notify:
+        m._event("klassenbuch_vorschlag", {"woche": week, "schwerpunkt": [i["label"] for i in prop["items"]
+                                                                        if i["kind"] == "schwerpunkt"],
+                                           "wiederholung": [i["label"] for i in prop["items"] if i["kind"] == "wiederholung"]})
+    return prop
+
+
+def new_math_proposal(m) -> dict:
+    """Vorschlag jetzt neu erstellen (Knopf im Elternbereich)."""
+    prop = build_math_proposal(m)
+    if not prop["items"]:
+        from .service import MathError
+        raise MathError("Im Klassenbuch der letzten vier Wochen steht kein Mathe-Stoff, den die Lernwelt zuordnen kann.", 409)
+    m.db.set_meta("kb_math_proposal", prop)
+    return overview(m)
+
+
+def _set_level(cfg, m, target: str, level: str) -> None:
+    level = LEVEL_CODE[level]
+    sub = m.db.one("SELECT topic_id FROM subtopics WHERE id=?", (target,))
+    if sub:
+        cfg["topics"][sub["topic_id"]]["subtopics"][target]["difficulty"] = level
+    elif target in cfg["topics"]:
+        for sc in cfg["topics"][target].get("subtopics", {}).values():
+            if sc.get("status") == "active":
+                sc["difficulty"] = level
+
+
+def accept_math(m, choices: list | None, user: str) -> dict:
+    """Mathe-Vorschlag übernehmen. choices: [{"target", "on", "level"}] (fehlt: wie vorgeschlagen)."""
+    from .service import MathError
+    prop = math_proposal(m)
+    if not prop or prop.get("status") != "offen":
+        raise MathError("Es gibt keinen offenen Mathe-Vorschlag.", 409)
+    want = {c.get("target"): c for c in (choices or []) if isinstance(c, dict)}
+    levels = set(LEVEL_CODE)
+    focus, repeat = [], []
+    for it in prop["items"]:
+        c = want.get(it["target"], {})
+        on = c.get("on", it["on"]) if want else it["on"]
+        if not on:
+            continue
+        lv = c.get("level", it["level"]) if want else it["level"]
+        lv = lv if lv in levels else None
+        (focus if it["kind"] == "schwerpunkt" else repeat).append((it["target"], lv))
+    if not focus and not repeat:
+        raise MathError("Kein Thema ausgewählt.")
+    who = f"{user} (Wochenvorschlag)"
+    _activate_math(m, [t for t, _ in focus + repeat], who)
+    with_level = [(t, lv) for t, lv in focus + repeat if lv]
+    if with_level:
+        cfg = m.latest_config()
+        for t, lv in with_level:
+            _set_level(cfg, m, t, lv)
+        m.save_config(cfg, "immediate", who, "Wochenvorschlag: Stufen")
+    if focus:
+        m.apply_lehrstoff(", ".join(t for t, _ in focus), who)
+        m.db.set_meta("klassenbuch_focus", [t for t, _ in focus])
+    m.db.set_meta("kb_math_proposal", {**prop, "status": "uebernommen", "decided_at": m.clock.iso(), "by": user,
+                                       "taken": [t for t, _ in focus + repeat]})
+    m.audit(user, "klassenbuch_vorschlag", {"week": prop["week"], "focus": [t for t, _ in focus],
+                                            "repeat": [t for t, _ in repeat]})
+    return overview(m)
+
+
+def reject_math(m, user: str) -> dict:
+    prop = math_proposal(m)
+    if prop and prop.get("status") == "offen":
+        m.db.set_meta("kb_math_proposal", {**prop, "status": "abgelehnt", "decided_at": m.clock.iso(), "by": user})
+    return overview(m)
+
+
+def plan_proposal(m) -> list[dict]:
+    """Lernplan-Vorschlag für die anderen Fächer: üben am Schultag nach der Stunde (Freitag -> Montag)."""
+    from . import lernwelt
+    today = m.clock.today()
+    since = (today - timedelta(days=PLAN_DAYS)).isoformat()
+    days: dict[str, set[int]] = {}
+    for r in m.db.q("SELECT DISTINCT day, subject FROM kb_lessons WHERE day>=?", (since,)):
+        sid = map_subject(r["subject"])
+        wd = date.fromisoformat(r["day"]).weekday()
+        if sid and sid != "mathe" and wd < 5:
+            days.setdefault(sid, set()).add(wd)
+    week = proposal_week(today)
+    out = []
+    for row in m.db.q("SELECT id, name, enabled FROM subjects WHERE archived=0 AND id!='mathe' ORDER BY sort, id"):
+        sid = row["id"]
+        if sid not in days:
+            continue
+        practice = {(wd + 1) % 5 if wd < 4 else 0 for wd in days[sid]}
+        current = lernwelt.plan_for(m, sid, week)
+        counts = [d["count"] for d in current if d["count"]]
+        n = max(counts) if counts else PLAN_COUNT
+        proposed = [{"count": n if i in practice else 0, "required": i in practice} for i in range(5)]
+        out.append({"subject_id": sid, "name": row["name"], "enabled": bool(row["enabled"]),
+                    "available": lernwelt.has_tasks(m, sid),
+                    "lesson_days": [WEEKDAYS[i] for i in sorted(days[sid])],
+                    "practice_days": [WEEKDAYS[i] for i in sorted(practice)],
+                    "current": current, "proposed": proposed, "changed": proposed != current})
+    return out
+
+
+def accept_plan(m, subjects: list | None, user: str) -> dict:
+    """Lernplan-Vorschlag ab nächster Woche übernehmen (nur eingeschaltete Fächer)."""
+    from . import lernwelt
+    from .service import MathError
+    props = {p["subject_id"]: p for p in plan_proposal(m) if p["enabled"] and p["changed"]}
+    pick = [s for s in (subjects or list(props)) if s in props]
+    if not pick:
+        raise MathError("Kein geänderter Plan für ein eingeschaltetes Fach.", 409)
+    mode = "naechste_woche" if m.clock.today().weekday() >= 4 else "morgen"
+    lernwelt.set_plan(m, {s: props[s]["proposed"] for s in pick}, mode, f"{user} (Wochenvorschlag)")
+    return overview(m)

@@ -716,6 +716,32 @@ async def p_klassenbuch_dismiss(request: Request, u: User = Depends(parent_only)
     return klassenbuch.dismiss(mw(), str(body.get("subject", "")), str(body.get("target", "")), u.label)
 
 
+@app.post("/api/parent/klassenbuch/vorschlag/neu")
+def p_klassenbuch_proposal_new(u: User = Depends(parent_only)):
+    from . import klassenbuch
+    return klassenbuch.new_math_proposal(mw())
+
+
+@app.post("/api/parent/klassenbuch/vorschlag/uebernehmen")
+async def p_klassenbuch_proposal_accept(request: Request, u: User = Depends(parent_only)):
+    from . import klassenbuch
+    body = await request.json()
+    return klassenbuch.accept_math(mw(), body.get("items"), u.label)
+
+
+@app.post("/api/parent/klassenbuch/vorschlag/ablehnen")
+def p_klassenbuch_proposal_reject(u: User = Depends(parent_only)):
+    from . import klassenbuch
+    return klassenbuch.reject_math(mw(), u.label)
+
+
+@app.post("/api/parent/klassenbuch/lernplan/uebernehmen")
+async def p_klassenbuch_plan_accept(request: Request, u: User = Depends(parent_only)):
+    from . import klassenbuch
+    body = await request.json()
+    return klassenbuch.accept_plan(mw(), body.get("subjects"), u.label)
+
+
 @app.get("/api/parent/people")
 def p_people(u: User = Depends(parent_only)):
     return mw().people()
