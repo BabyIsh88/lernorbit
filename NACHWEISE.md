@@ -1,6 +1,7 @@
 # Nachweise und Lizenzen
 
-Die Lernwelt selbst steht unter der [MIT-Lizenz](LICENSE). Sie nutzt fremde Bibliotheken, Kartendaten und
+Die Lernwelt selbst steht unter der [GNU General Public License, Version 3](LICENSE) (GPL-3.0), Copyright © 2026
+BabyIsh88. Versionen bis 0.1.16 wurden unter der MIT-Lizenz veröffentlicht. Die Lernwelt nutzt fremde Bibliotheken, Kartendaten und
 Lehrpläne. Hier steht, was woher kommt und unter welcher Lizenz es steht.
 
 **Inhalt:** [Eigene Inhalte](#eigene-inhalte) · [Bibliotheken in der App](#bibliotheken-in-der-app) ·
@@ -9,7 +10,7 @@ Lehrpläne. Hier steht, was woher kommt und unter welcher Lizenz es steht.
 
 ## Eigene Inhalte
 
-Diese Inhalte sind für die Lernwelt geschrieben bzw. gezeichnet und stehen wie der Code unter der MIT-Lizenz:
+Diese Inhalte sind für die Lernwelt geschrieben bzw. gezeichnet und stehen wie der Code unter der GPL-3.0:
 
 - **Programmcode** von Server und Oberfläche (`mathewelt/backend`, `mathewelt/frontend`), Tests und Werkzeuge
 - **Aufgaben aller Fächer** (`mathewelt/backend/mathewelt/packs/*.json`, erzeugt aus `tools/gen_*.py`) mit Lösungen,
@@ -57,9 +58,9 @@ Für das Klassenbuch nutzt die Lernwelt die Bibliothek **edupage-api** (© Edupa
 
 - Die Bibliothek ist nicht in diesem Repository enthalten. Home Assistant lädt sie beim Bauen der App von PyPI.
 - Die Lernwelt nutzt sie unverändert und spricht sie nur in `mathewelt/backend/mathewelt/klassenbuch.py` an.
-- Wer eine fertig gebaute App mit dieser Bibliothek weitergibt, muss für diesen Teil die Bedingungen der GPL einhalten,
-  z. B. den Quellcode von edupage-api zugänglich machen. Der Quellcode steht unter
-  <https://github.com/EdupageAPI/edupage-api>.
+- Lernwelt und edupage-api stehen beide unter der GPL-3.0 und passen damit zusammen. Wer eine fertig gebaute App
+  weitergibt, gibt den Quellcode beider Teile mit bzw. verweist darauf: die Lernwelt in diesem Repository,
+  edupage-api unter <https://github.com/EdupageAPI/edupage-api>.
 - Die Anbindung ist inoffiziell und nicht von EduPage unterstützt. Zugangsdaten stehen nur in der App-Konfiguration
   von Home Assistant und gehen nur an die eigene Schule bei EduPage.
 

@@ -8,6 +8,8 @@
 - Die Klassenbuch-Karte zeigt je freigeschaltetem Thema den ungefähren Anteil der Aufgaben und hat einen Schalter
   „neuer Stoff öfter, älterer seltener“ (Einstellung `klassenbuch_gewichtung`, Standard an).
 - 6 neue Tests (insgesamt 789).
+- **Neue Lizenz: GPL-3.0** statt MIT. Die Lernwelt darf weiter frei genutzt, verändert und weitergegeben werden;
+  veränderte Fassungen müssen wieder offen unter der GPL-3.0 stehen. Versionen bis 0.1.16 bleiben MIT.
 - **Dokumentation**: neue Seite [NACHWEISE.md](../NACHWEISE.md) mit allen fremden Bestandteilen und Lizenzen
   (u. a. edupage-api unter GPL-3.0, Kartendaten Natural Earth und world-countries/ODbL), README überarbeitet
   (Überblick, Navigation, Klassenbuch in den Fragen, Datenschutz-Hinweis zu EduPage).
