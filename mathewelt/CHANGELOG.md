@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.19
+- **Festigen, bis es sitzt**: Was in den letzten 6 Wochen im Unterricht dran war und in den letzten 4 Wochen noch
+  nicht sicher klappt (unter 80 % beim ersten Versuch richtig, mindestens 5 Aufgaben), kommt öfter dran: unter 50 %
+  2,5-fach, unter 65 % doppelt, unter 80 % 1,5-fach. Wird es besser, sinkt das Gewicht von selbst.
+- In Mathe steht das als eigener Abschnitt „Festigen“ im Wochenvorschlag (mit Quote); übernommen gilt das Gewicht,
+  beim nächsten Vorschlag ohne das Thema bekommt es sein altes Gewicht zurück. In den anderen Fächern wirkt es
+  automatisch zusammen mit der Klassenbuch-Gewichtung.
+- 3 neue Tests (insgesamt 800).
+
 ## 0.1.18
 - **Mathe-Wochenvorschlag aus dem Klassenbuch**: Freitags nach dem Abruf schlägt die Lernwelt die Mathe-Themen der
   nächsten Woche vor. Schwerpunkt ist der Stoff der letzten Woche (dreifaches Gewicht), Wiederholung der Stoff von
