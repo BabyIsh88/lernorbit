@@ -96,16 +96,17 @@ def test_passt_nicht_merkt_sich(mw, edupage):
     ov = klassenbuch.dismiss(mw, "biologie", "ringelwuermer", "Papa")
     assert by_text(ov)["Der Regenwurm"]["status"] == "abgelehnt"
     mw.update_settings({"klassenbuch_auto": True}, "Papa")
-    assert klassenbuch.auto_apply(mw) == ["Mathematik: Terme → Ausklammern"]
+    assert klassenbuch.auto_apply(mw) == []                               # Mathe nie automatisch, Biologie abgelehnt
+    assert klassenbuch.auto_apply(mw, include_math=True) == ["Mathematik: Terme → Ausklammern"]
     assert mw.db.one("SELECT enabled FROM subject_topics WHERE subject_id='biologie' AND id='ringelwuermer'")["enabled"] == 0
 
 
 def test_automatisch_freischalten_mit_meldung(mw, edupage, ha):
     mw.update_settings({"klassenbuch_auto": True}, "Papa")
     ov = klassenbuch.fetch(mw)
-    assert set(ov["applied"]) == {"Mathematik: Terme → Ausklammern", "Biologie: Ringelwürmer (Regenwurm)"}
+    assert ov["applied"] == ["Biologie: Ringelwürmer (Regenwurm)"]          # Mathe nie automatisch (0.1.18)
     assert ("mathewelt_klassenbuch", {"freigeschaltet": ov["applied"]}) in ha.events
-    assert all(g["status"] == "frei" for g in ov["topics"])
+    assert {g["subject_id"]: g["status"] for g in ov["topics"]} == {"mathe": "neu", "biologie": "frei"}
     katalog.set_topic(mw, "biologie", "ringelwuermer", False, "Papa")     # später wieder aus: kein erneutes Einschalten ohne neuen Abruf
     assert klassenbuch.fetch(mw)["applied"] == ["Biologie: Ringelwürmer (Regenwurm)"]
 
