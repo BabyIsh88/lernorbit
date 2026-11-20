@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.17-6d4aff"></a>
-  <a href="LICENSE"><img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-0a7bbb"></a>
+  <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
@@ -334,8 +334,10 @@ Themen und Unterthemen legst du im Elternbereich an. Neue Aufgabentypen brauchen
 Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/mathewelt/issues/new/choose).
 
 **Darf ich die Lernwelt weitergeben oder verändern?**
-Ja, der Code steht unter der MIT-Lizenz. Für fremde Bestandteile gelten deren Lizenzen, z. B. GPL-3.0 für die
-optionale EduPage-Bibliothek und ODbL für die Ländernamen der Karten. Alles steht in [NACHWEISE.md](NACHWEISE.md).
+Ja, die Lernwelt steht unter der GNU General Public License 3.0 (GPL-3.0). Du darfst sie nutzen, verändern und
+weitergeben. Gibst du eine veränderte Fassung weiter, muss sie ebenfalls unter der GPL-3.0 stehen und ihr Quellcode
+mitgeliefert werden. Für fremde Bestandteile gelten deren Lizenzen, z. B. ODbL für die Ländernamen der Karten.
+Alles steht in [NACHWEISE.md](NACHWEISE.md).
 
 **Funktioniert das auch für mehrere Kinder?**
 Noch nicht. Eine App-Installation ist für ein Kind gedacht.
@@ -443,12 +445,17 @@ Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md).
 
 ## Lizenz und Nachweise
 
-Der Code und die eigenen Inhalte (Aufgaben, Lesetexte, Bilder, Logo) stehen unter der [MIT-Lizenz](LICENSE).
+Copyright © 2026 BabyIsh88
+
+Der Code und die eigenen Inhalte (Aufgaben, Lesetexte, Bilder, Logo) stehen seit Version 0.1.17 unter der
+[GNU General Public License, Version 3](LICENSE) (GPL-3.0). Die Lernwelt darf genutzt, verändert und weitergegeben
+werden; veränderte Fassungen müssen wieder unter der GPL-3.0 und mit Quellcode weitergegeben werden. Es gibt keine
+Gewährleistung. Ältere Versionen bis 0.1.16 wurden unter der MIT-Lizenz veröffentlicht.
 
 Fremde Bestandteile behalten ihre Lizenz. Die wichtigsten:
 
-- **edupage-api** für das optionale Klassenbuch: GPL-3.0-or-later. Nicht im Repository, Home Assistant lädt die
-  Bibliothek beim Bauen der App.
+- **edupage-api** für das optionale Klassenbuch: GPL-3.0-or-later, passt zur Lizenz der Lernwelt. Nicht im
+  Repository, Home Assistant lädt die Bibliothek beim Bauen der App.
 - **Karten:** [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei) über world-atlas (ISC); Ländernamen aus
   [world-countries](https://github.com/mledoze/countries) (ODbL 1.0)
 - **Server:** FastAPI (MIT), Starlette und Uvicorn (BSD-3-Clause), python-multipart und tzdata (Apache-2.0)

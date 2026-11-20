@@ -37,4 +37,4 @@ Die Vorschau ohne Home Assistant steht in der [README](README.md#entwickeln-und-
 - Neue Funktionen bekommen Tests. Für einen neuen Aufgabentyp reicht meist, dass der Selbsttest und die Generator-Tests durchlaufen.
 - Erhöhe `version` in `mathewelt/config.yaml` und ergänze `mathewelt/CHANGELOG.md`.
 
-Mit deinem Beitrag bist du einverstanden, dass er unter der [MIT-Lizenz](LICENSE) veröffentlicht wird.
+Mit deinem Beitrag bist du einverstanden, dass er unter der [GNU General Public License, Version 3](LICENSE) (GPL-3.0) veröffentlicht wird.
