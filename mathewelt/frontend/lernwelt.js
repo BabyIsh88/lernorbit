@@ -250,6 +250,12 @@ async function klassenbuchCard(card, data = null) {
       toast(auto.checked ? "Passende Themen werden ab jetzt nach jedem Abruf freigeschaltet" : "Ab jetzt nur Vorschläge"); }
     catch (e) { toast(e.message); auto.checked = !auto.checked; }
   };
+  const weigh = h("input", { type: "checkbox", checked: d.weighting !== false });
+  weigh.onchange = async () => {
+    try { await api("parent/settings", { method: "PUT", body: { klassenbuch_gewichtung: weigh.checked } });
+      toast(weigh.checked ? "Neuer Stoff kommt ab jetzt öfter dran" : "Alle freigegebenen Themen kommen gleich oft"); klassenbuchCard(card); }
+    catch (e) { toast(e.message); weigh.checked = !weigh.checked; }
+  };
   let line = "Noch nicht abgerufen. Beim ersten Abruf holt die Lernwelt das ganze Schuljahr, danach werktags ab 15 Uhr die neuen Tage.";
   if (st.last_ok) line = `Zuletzt abgerufen ${fmtDate(st.last_ok.slice(0, 10))}, ${st.last_ok.slice(11, 16)} Uhr: ${st.lessons} Stunden, davon ${st.with_curriculum} mit Lehrstoff.`;
   card.append(h("p", { class: "small muted" }, line));
@@ -265,12 +271,13 @@ async function klassenbuchCard(card, data = null) {
     catch (e) { toast(e.message); }
   };
   card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
-    h("label", {}, auto, " passende Themen automatisch freischalten")));
+    h("label", {}, auto, " passende Themen automatisch freischalten"),
+    h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)")));
   if (!groups.length) {
     if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer der Lernwelt im Klassenbuch."));
     return;
   }
-  card.append(h("p", { class: "small muted" }, `Seit ${fmtDate(d.school_year_start, true)} im Unterricht, je Thema zusammengefasst. In Mathe wird der Stoff der letzten Woche zusätzlich öfter geübt.`));
+  card.append(h("p", { class: "small muted" }, `Seit ${fmtDate(d.school_year_start, true)} im Unterricht, je Thema zusammengefasst. In Mathe wird der Stoff der letzten Woche zusätzlich öfter geübt.${d.weighting !== false ? " In den anderen Fächern kommt ein Thema öfter, je kürzer es her ist: gerade dran etwa viermal so oft wie ein Thema, das lange zurückliegt oder nie im Klassenbuch stand; der Vorsprung halbiert sich alle drei Wochen." : ""}`));
   const act = async (path, g) => {
     try {
       const nd = await api(`parent/klassenbuch/${path}`, { method: "POST", body: { subject: g.subject_id, target: g.match.target } });
@@ -289,7 +296,8 @@ async function klassenbuchCard(card, data = null) {
       ? [h("button", { class: "btn sm", onclick: () => act("freischalten", g) }, "Freischalten"),
          g.status === "neu" ? h("button", { class: "btn sm soft", onclick: () => act("passt-nicht", g) }, "Passt nicht") : null]
       : [];
-    const when = g.count === 1 ? `am ${fmtDate(g.last)}` : `${g.count}× dran, zuletzt ${fmtDate(g.last)}`;
+    const when = (g.count === 1 ? `am ${fmtDate(g.last)}` : `${g.count}× dran, zuletzt ${fmtDate(g.last)}`)
+      + (g.share != null ? ` · etwa ${g.share} % der ${g.subject_name}-Aufgaben` : "");
     target.append(h("div", { class: "topic" },
       h("div", { class: "row" }, h("strong", {}, `${emoji(g.subject_id)} ${g.match ? g.match.label : g.book ? `${g.subject_name}: Lektüre „${g.book}“` : g.subject_name}`),
         h("span", { class: "badge " + cls }, txt), h("span", { class: "small muted" }, when)),

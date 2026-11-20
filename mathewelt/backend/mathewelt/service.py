@@ -59,6 +59,7 @@ DEFAULT_SETTINGS = {
     "holiday_entities": [],
     "workday_entity": "",
     "klassenbuch_auto": False,  # 0.1.12: Themen aus dem EduPage-Klassenbuch selbst freischalten
+    "klassenbuch_gewichtung": True,  # 0.1.17: was zuletzt im Unterricht war, kommt öfter (außer Mathe)
     "lehrstoff_entity": "",  # z. B. input_text.mathewelt_lehrstoff: Lehrstoff der Woche aus Home Assistant
     "reward_name": "Belohnungstag",
     "dedupe_days": 60,
@@ -123,7 +124,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.16"
+APP_VERSION = "0.1.17"
 
 
 class MathError(Exception):
@@ -286,7 +287,7 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto"}
+                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")

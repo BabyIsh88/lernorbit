@@ -420,10 +420,31 @@ def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) ->
     # Ist alles Neue verbraucht, zuerst das, was am längsten nicht dran war (gleich alte in zufälliger Reihenfolge)
     seen.sort(key=lambda r: last_seen.get(r["id"], ""))
     fresh.sort(key=lambda r: last_seen.get(r["id"], ""))
-    out = fh + [(r, None) for r in (fresh + seen + later)[:count - len(fh)]]
+    order = fresh + seen + later
+    from . import klassenbuch
+    weights = klassenbuch.class_weights(m, subject)
+    if weights:
+        order = _by_class_weight(order, weights, count - len(fh), rng)
+    out = fh + [(r, None) for r in order[:count - len(fh)]]
     # Themen mischen, damit nicht fünf Fragen zum selben Thema hintereinander kommen
     rng.shuffle(out)
     return out[:count]
+
+
+def _by_class_weight(order: list, weights: dict, n: int, rng) -> list:
+    """Plätze nach Klassenbuch-Gewicht auf die Themen verteilen (Sainte-Laguë); je Thema bleibt die
+    Reihenfolge (Neues, dann am längsten nicht Gesehenes) erhalten. Reicht ein Thema nicht, rücken andere nach."""
+    queues: dict[str, list] = {}
+    for r in order:
+        queues.setdefault(r["topic_id"], []).append(r)
+    tie = {t: rng.random() for t in queues}
+    got = {t: 0 for t in queues}
+    out = []
+    while len(out) < n and any(queues.values()):
+        t = max((t for t in queues if queues[t]), key=lambda t: (weights.get(t, 1.0) / (2 * got[t] + 1), tie[t]))
+        out.append(queues[t].pop(0))
+        got[t] += 1
+    return out
 
 
 def _fh_after(m, row) -> None:
