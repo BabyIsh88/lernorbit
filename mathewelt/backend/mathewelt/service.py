@@ -124,7 +124,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.18"
+APP_VERSION = "0.1.19"
 
 
 class MathError(Exception):

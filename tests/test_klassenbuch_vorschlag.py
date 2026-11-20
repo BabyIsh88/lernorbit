@@ -109,3 +109,64 @@ def test_api(mw, friday):
     lesson(mw, "2026-11-18", "Mathematik", "Terme ausklammern")
     ov = klassenbuch.overview(mw)
     assert "math_proposal" in ov and "plan_proposal" in ov
+
+
+# ---- 0.1.19: Festigen – Unterrichtsstoff mit vielen Fehlern öfter, bis er sitzt
+
+def math_results(mw, sid, day, right, wrong, seq=1):
+    tid = mw.db.one("SELECT topic_id FROM subtopics WHERE id=?", (sid,))["topic_id"]
+    cur = mw.db.x("INSERT INTO sessions(day,kind,seq,status,config,created_at) VALUES(?,'extra',?,'completed','{}','x')",
+                  (day, seq))
+    for i in range(right + wrong):
+        mw.db.x("INSERT INTO tasks(session_id,pos,topic_id,subtopic_id,generator,level,data,signature,status,first_correct) "
+                "VALUES(?,?,?,?,'g',1,'{}',?,'done',?)", (cur.lastrowid, i, tid, sid, f"s{seq}-{i}", int(i < right)))
+
+
+def test_festigen_gewicht():
+    assert klassenbuch.festigen_weight(4, 0) is None          # zu wenig Aufgaben
+    assert klassenbuch.festigen_weight(10, 4) == 2.5
+    assert klassenbuch.festigen_weight(10, 6) == 2.0
+    assert klassenbuch.festigen_weight(10, 7) == 1.5
+    assert klassenbuch.festigen_weight(10, 8) is None         # sitzt
+
+
+def test_festigen_im_vorschlag_und_wieder_weniger(mw, friday, clock):
+    lesson(mw, "2026-11-18", "Mathematik", "Terme ausklammern")
+    lesson(mw, "2026-10-20", "Mathematik", "Brüche addieren")             # vor 4 Wochen dran
+    b = target_of(mw, "Brüche addieren")
+    math_results(mw, b, "2026-11-10", right=3, wrong=7)                  # 30 % richtig
+    prop = klassenbuch.maybe_propose(mw)
+    it = next(i for i in prop["items"] if i["target"] == b)
+    assert it["kind"] == "festigen" and it["weight"] == 2.5 and it["rate"] == 30
+    old = sub_cfg(mw, b).get("weight", 1)
+    klassenbuch.accept_math(mw, None, "Papa")
+    assert sub_cfg(mw, b)["weight"] == 2.5
+    # eine Woche später sitzt es: Gewicht wieder wie vorher
+    clock.set(datetime(2026, 11, 27, 16, 0, tzinfo=TZ))
+    lesson(mw, "2026-11-25", "Mathematik", "Terme ausklammern")
+    math_results(mw, b, "2026-11-24", right=30, wrong=0, seq=2)
+    prop = klassenbuch.maybe_propose(mw)
+    assert all(i["kind"] != "festigen" for i in prop["items"])
+    klassenbuch.accept_math(mw, None, "Papa")
+    assert sub_cfg(mw, b)["weight"] == old
+
+
+def test_katalog_schwaches_thema_oefter(mw, clock):
+    from mathewelt import katalog
+    from test_katalog import correct_answer, wrong_answer
+    clock.set(datetime(2026, 11, 20, 15, 0, tzinfo=TZ))
+    ready(mw, "biologie", ["kennzeichen", "mikroskop"], days=[{"count": 10, "required": True}] * 5)
+    lesson(mw, "2026-11-19", "Biologie", "Kennzeichen des Lebens")
+    lesson(mw, "2026-11-19", "Biologie", "Das Mikroskop", "2")
+    w0 = klassenbuch.class_weights(mw, "biologie")
+    assert abs(w0["kennzeichen"] - w0["mikroskop"]) < 1e-9
+    s = katalog.start(mw, "biologie", "Mia")
+    for t in s["tasks"]:
+        topic = mw.db.one("SELECT b.topic_id FROM lw_tasks x JOIN task_bank b ON b.id=x.bank_id WHERE x.id=?", (t["id"],))["topic_id"]
+        if topic == "mikroskop":
+            katalog.answer(mw, t["id"], wrong_answer(mw, t))
+            katalog.answer(mw, t["id"], wrong_answer(mw, t))
+        else:
+            katalog.answer(mw, t["id"], correct_answer(mw, t))
+    w = klassenbuch.class_weights(mw, "biologie")
+    assert w["mikroskop"] > w["kennzeichen"] * 2

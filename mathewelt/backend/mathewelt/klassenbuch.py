@@ -503,7 +503,52 @@ def class_weights(m, subject: str, groups=None) -> dict[str, float]:
         return {}
     today = m.clock.today()
     ids = [r["id"] for r in m.db.q("SELECT id FROM subject_topics WHERE subject_id=? AND enabled=1 AND paused=0", (subject,))]
-    return {t: class_weight(last.get(t), today) for t in ids}
+    rates = _catalog_rates(m, subject, today - timedelta(days=RATE_DAYS))
+    recent = (today - timedelta(days=FESTIGEN_DAYS)).isoformat()
+    out = {}
+    for t in ids:
+        w = class_weight(last.get(t), today)
+        if last.get(t, "") >= recent:  # im Unterricht dran und noch nicht sicher: zusätzlich öfter
+            w *= festigen_weight(*rates.get(t, (0, 0))) or 1.0
+        out[t] = w
+    return out
+
+
+# Festigen: Unterrichtsstoff mit vielen Fehlern kommt öfter, bis er sitzt
+FESTIGEN_DAYS, RATE_DAYS, FESTIGEN_MIN = 42, 28, 5
+
+
+def festigen_weight(n: int, ok: int) -> float | None:
+    """Zusatzgewicht nach der Quote „beim ersten Versuch richtig“; None = sitzt (oder zu wenig Aufgaben)."""
+    if n < FESTIGEN_MIN:
+        return None
+    rate = ok / n
+    return 2.5 if rate < 0.5 else 2.0 if rate < 0.65 else 1.5 if rate < 0.8 else None
+
+
+def _catalog_rates(m, subject: str, since: date) -> dict[str, tuple[int, int]]:
+    out: dict[str, list[int]] = {}
+    for r in m.db.q("SELECT b.topic_id, t.first_correct, t.review FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
+                    "JOIN task_bank b ON b.id=t.bank_id WHERE s.subject_id=? AND s.day>=? AND t.done=1",
+                    (subject, since.isoformat())):
+        ok = r["review"] == "ok" if r["review"] in ("ok", "wrong") else bool(r["first_correct"])
+        x = out.setdefault(r["topic_id"], [0, 0])
+        x[0] += 1
+        x[1] += int(ok)
+    return {k: (v[0], v[1]) for k, v in out.items()}
+
+
+def _math_rates(m, since: date) -> dict[str, tuple[int, int]]:
+    """Quote je Unterthema und je Thema (beim ersten Versuch richtig, ohne Einstufung)."""
+    out: dict[str, list[int]] = {}
+    for r in m.db.q("SELECT t.topic_id, t.subtopic_id, t.first_correct FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                    "WHERE s.day>=? AND s.kind!='placement' AND t.retry_of IS NULL AND t.status='done'",
+                    (since.isoformat(),)):
+        for k in (r["subtopic_id"], r["topic_id"]):
+            x = out.setdefault(k, [0, 0])
+            x[0] += 1
+            x[1] += int(bool(r["first_correct"]))
+    return {k: (v[0], v[1]) for k, v in out.items()}
 
 
 def overview(m) -> dict:
@@ -688,11 +733,25 @@ def build_math_proposal(m) -> dict:
         it = _math_item(m, cfg, tg, "schwerpunkt", last)
         if it:
             items.append(it)
-    for tg, last in sorted(older.items(), key=lambda x: x[1], reverse=True):
-        if tg not in focus:
-            it = _math_item(m, cfg, tg, "wiederholung", last)
+    rates = _math_rates(m, today - timedelta(days=RATE_DAYS))
+    taught = _math_targets(m, today - timedelta(days=FESTIGEN_DAYS), today)
+    for it in items:
+        n, ok = rates.get(it["target"], (0, 0))
+        it["rate"] = round(100 * ok / n) if n else None
+    for tg, last in sorted(taught.items(), key=lambda x: x[1], reverse=True):
+        if tg in focus:
+            continue
+        n, ok = rates.get(tg, (0, 0))
+        w = festigen_weight(n, ok)
+        kind = "festigen" if w else "wiederholung" if tg in older else None
+        if kind:
+            it = _math_item(m, cfg, tg, kind, last)
             if it:
+                it["rate"] = round(100 * ok / n) if n else None
+                it["weight"] = w
                 items.append(it)
+    order = {"schwerpunkt": 0, "festigen": 1, "wiederholung": 2}
+    items.sort(key=lambda i: order[i["kind"]])
     return {"week": proposal_week(today).isoformat(), "created": m.clock.iso(), "items": items, "status": "offen"}
 
 
@@ -750,6 +809,7 @@ def accept_math(m, choices: list | None, user: str) -> dict:
     want = {c.get("target"): c for c in (choices or []) if isinstance(c, dict)}
     levels = set(LEVEL_CODE)
     focus, repeat = [], []
+    strong: dict[str, float] = {}
     for it in prop["items"]:
         c = want.get(it["target"], {})
         on = c.get("on", it["on"]) if want else it["on"]
@@ -758,6 +818,8 @@ def accept_math(m, choices: list | None, user: str) -> dict:
         lv = c.get("level", it["level"]) if want else it["level"]
         lv = lv if lv in levels else None
         (focus if it["kind"] == "schwerpunkt" else repeat).append((it["target"], lv))
+        if it["kind"] == "festigen":
+            strong[it["target"]] = it["weight"]
     if not focus and not repeat:
         raise MathError("Kein Thema ausgewählt.")
     who = f"{user} (Wochenvorschlag)"
@@ -771,11 +833,43 @@ def accept_math(m, choices: list | None, user: str) -> dict:
     if focus:
         m.apply_lehrstoff(", ".join(t for t, _ in focus), who)
         m.db.set_meta("klassenbuch_focus", [t for t, _ in focus])
+    _apply_festigen(m, strong, {t for t, _ in focus}, who)
     m.db.set_meta("kb_math_proposal", {**prop, "status": "uebernommen", "decided_at": m.clock.iso(), "by": user,
                                        "taken": [t for t, _ in focus + repeat]})
     m.audit(user, "klassenbuch_vorschlag", {"week": prop["week"], "focus": [t for t, _ in focus],
                                             "repeat": [t for t, _ in repeat]})
     return overview(m)
+
+
+def _weight_ref(cfg, m, target: str) -> dict | None:
+    sub = m.db.one("SELECT topic_id FROM subtopics WHERE id=?", (target,))
+    if sub:
+        return cfg["topics"].get(sub["topic_id"], {}).get("subtopics", {}).get(target)
+    return cfg["topics"].get(target)
+
+
+def _apply_festigen(m, strong: dict[str, float], focus: set, user: str) -> None:
+    """Festigen-Gewichte setzen; was letzte Woche gefestigt wurde und jetzt sitzt, bekommt sein altes Gewicht zurück."""
+    before: dict[str, float] = m.db.get_meta("kb_festigen") or {}
+    cfg = m.latest_config()
+    keep: dict[str, float] = {}
+    changed = False
+    for tg, old in before.items():
+        if tg not in strong and tg not in focus:
+            ref = _weight_ref(cfg, m, tg)
+            if ref is not None:
+                ref["weight"] = old
+                changed = True
+    for tg, w in strong.items():
+        ref = _weight_ref(cfg, m, tg)
+        if ref is None:
+            continue
+        keep[tg] = before.get(tg, ref.get("weight", 1) or 1)
+        ref["weight"] = w
+        changed = True
+    if changed:
+        m.save_config(cfg, "immediate", user, "Wochenvorschlag: festigen")
+    m.db.set_meta("kb_festigen", keep)
 
 
 def reject_math(m, user: str) -> dict:

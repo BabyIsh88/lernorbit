@@ -331,19 +331,23 @@ function mathProposalBox(card, d) {
       : `${week}: abgelehnt, in Mathe bleibt alles, wie es war.`), again);
     return box;
   }
-  box.append(h("p", { class: "small muted" }, `${week}. Schwerpunkt kommt dreimal so oft, Wiederholung normal. Neue Unterthemen starten auf „leicht“. Nichts gilt, bevor du übernimmst.`));
+  box.append(h("p", { class: "small muted" }, `${week}. Schwerpunkt kommt dreimal so oft, Festigen 1,5- bis 2,5-mal (je mehr Fehler, desto öfter; sitzt es, fällt es nächste Woche weg), Wiederholung normal. Neue Unterthemen starten auf „leicht“. Nichts gilt, bevor du übernimmst.`));
   const rows = [];
-  for (const kind of ["schwerpunkt", "wiederholung"]) {
+  const TITLE = { schwerpunkt: "Schwerpunkt (letzte Woche im Unterricht)",
+    festigen: "Festigen (im Unterricht dran, klappt noch nicht sicher)", wiederholung: "Wiederholung (vor 2 bis 4 Wochen)" };
+  for (const kind of ["schwerpunkt", "festigen", "wiederholung"]) {
     const items = p.items.filter((i) => i.kind === kind);
     if (!items.length) continue;
     box.append(h("div", { class: "small", style: { fontWeight: 600, marginTop: "6px" } },
-      kind === "schwerpunkt" ? "Schwerpunkt (letzte Woche im Unterricht)" : "Wiederholung (vor 2 bis 4 Wochen)"));
+      TITLE[kind]));
     for (const it of items) {
       const on = h("input", { type: "checkbox", checked: it.on });
       const sel = h("select", {}, Object.entries(LV).map(([k, v]) => h("option", { value: k, selected: (it.level || it.current_level) === k }, v)));
       rows.push({ it, on, sel });
       box.append(h("div", { class: "row small" }, h("label", {}, on, ` ${it.label}`),
         h("span", { class: "muted" }, `zuletzt ${fmtDate(it.last)}`),
+        it.rate != null ? h("span", { class: "badge " + (it.rate >= 80 ? "ok" : "warn") }, `${it.rate} % richtig`) : null,
+        it.kind === "festigen" ? h("span", { class: "small muted" }, `${String(it.weight).replace(".", ",")}-fach`) : null,
         it.active ? null : h("span", { class: "badge warn" }, "noch aus"), h("span", { class: "spacer" }), sel));
     }
   }
