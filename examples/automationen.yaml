@@ -4,6 +4,8 @@
 #   notify.mobile_app_KIND     → Benachrichtigungsdienst vom Gerät des Kindes
 #   notify.mobile_app_ELTERN   → Benachrichtigungsdienst vom Gerät eines Elternteils
 #   /XXXXXXXX_mathewelt        → Pfad der Mathewelt in der Seitenleiste (App öffnen, Adresszeile ansehen)
+# Mit einer Vorsilbe (Einstellungen → Namen in Home Assistant, z. B. „mia“) heißen Sensoren und Ereignisse
+#   sensor.mia_lernwelt_heute, sensor.mia_mathewelt_heute, mia_mathewelt_serie_abgeschlossen usw.
 
 - alias: "Mathewelt: Erinnerung ans Kind"
   description: "Mo–Fr nachmittags erinnern, wenn das Training noch offen ist."

@@ -1,7 +1,7 @@
 // Lernwelt-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 
-import { api, comma, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
+import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
 import { badgeGrid, newBadgesCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
@@ -31,7 +31,7 @@ export function rewardBanners(subjects) {
       `${emoji(s.subject)} Super gemacht${comma(names.me)}! 5 Sterne in ${s.subject_name}: Du hast dir einen ${names.reward} verdient!`,
       approved.length
         ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
-        : h("div", { class: "small" }, "Deine Eltern suchen dafür einen Samstag oder Sonntag aus."));
+        : h("div", { class: "small" }, `${eltern("nom", true)} suchen dafür einen Samstag oder Sonntag aus.`));
   });
 }
 
@@ -102,7 +102,7 @@ export async function viewStarsAll(root) {
     const open = s.open_rewards || [];
     for (const r of open) {
       card.append(h("div", { class: "row small" }, "🎮 ",
-        r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : "Verdient! Wartet auf deine Eltern.",
+        r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : `Verdient! Wartet auf ${eltern("akk")}.`,
         h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? "geplant" : "verdient")));
     }
     if (s.redeemed.length) card.append(h("div", { class: "small muted" }, `Schon eingelöst: ${s.redeemed.length}`));

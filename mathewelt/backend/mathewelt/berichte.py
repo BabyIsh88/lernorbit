@@ -3,8 +3,8 @@
 * ``week_subjects``: Wochenbericht je Fach (Serien, Quote im ersten Versuch, Themen, Fehler, Sterne) und eine
   Zeile je Fach für den Gesamtbericht. Mathe kommt aus dem bisherigen Wochenbericht, die anderen Fächer aus
   ``lw_sessions``/``lw_tasks``.
-* ``ha_states``: je Fach ein Sensor ``sensor.<HA_PREFIX>_<fach>`` (Zustand = Sternenstand) und ein Gesamtsensor
-  ``sensor.<HA_PREFIX>_heute`` (Zustand = Zahl der heute geschafften Fächer).
+* ``ha_states``: je Fach ein Sensor ``sensor.<Präfix_><HA_PREFIX>_<fach>`` (Zustand = Sternenstand) und ein Gesamtsensor
+  ``sensor.<Präfix_><HA_PREFIX>_heute`` (Zustand = Zahl der heute geschafften Fächer).
 
 Die bisherigen Mathe-Sensoren bleiben unverändert, damit bestehende Automationen weiterlaufen.
 """
@@ -21,10 +21,16 @@ HA_PREFIX = "lernwelt"
 
 STATUS_TEXT = {
     "offen": "wartet", "in_arbeit": "angefangen", "geschafft": "geschafft", "bearbeitet": "erledigt, ohne Stern",
-    "pruefung": "wartet auf Mama oder Papa", "nicht_dran": "heute nicht dran", "frei": "lernfrei", "aus": "aus",
+    "pruefung": "wartet auf deine Eltern", "nicht_dran": "heute nicht dran", "frei": "lernfrei", "aus": "aus",
     "bald": "noch keine Aufgaben", "einstufung": "Einstufung",
 }
 DONE = ("geschafft", "bearbeitet")
+
+
+def status_text(m, status: str) -> str:
+    if status == "pruefung":
+        return f"wartet auf {m.eltern('akk')}"
+    return STATUS_TEXT.get(status, status)
 
 
 def _pct(a: int, n: int) -> int | None:
@@ -134,7 +140,7 @@ def ha_states(m) -> dict[str, tuple]:
         attrs = {
             "friendly_name": f"Lernwelt {item['name']}", "icon": item["icon"], "unit_of_measurement": "Sterne",
             "fach": sid, "fach_name": item["name"], "eingeschaltet": item["enabled"],
-            "heute": status, "heute_text": STATUS_TEXT.get(status, status),
+            "heute": status, "heute_text": status_text(m, status),
             "aufgaben_heute": item["count"] if item["enabled"] and status != "frei" else 0,
             "pflicht": bool(item["required"]) and status not in ("frei", "nicht_dran"),
             "fortschritt": st["progress"], "ziel": st["goal"], "text": st["text"],
@@ -142,7 +148,7 @@ def ha_states(m) -> dict[str, tuple]:
             "fehlerheft_offen": fh.get(sid, {}).get("open", 0), "fehlerheft_faellig": fh.get(sid, {}).get("due", 0),
             "genehmigt": [r["reward_day"] for r in st["open_rewards"] if r["status"] == "approved"],
         }
-        out[f"sensor.{HA_PREFIX}_{sid}"] = (st["balance"], attrs)
+        out[f"sensor.{m.ha_prefix}{HA_PREFIX}_{sid}"] = (st["balance"], attrs)
     planned = plan["planned"]
     done = [i for i in planned if i["status"] in DONE]
     missing = [i["name"] for i in planned if i["status"] not in DONE and i["required"]]
@@ -154,7 +160,7 @@ def ha_states(m) -> dict[str, tuple]:
         text = "Alles geschafft"
     else:
         text = f"{len(done)} von {len(planned)} Fächern geschafft"
-    out[f"sensor.{HA_PREFIX}_heute"] = (len(done), {
+    out[f"sensor.{m.ha_prefix}{HA_PREFIX}_heute"] = (len(done), {
         "friendly_name": "Lernwelt heute", "icon": "mdi:school", "unit_of_measurement": "Fächer",
         "geplant": len(planned), "alles_geschafft": plan["done"], "lernfrei": plan["free"],
         "offen": [i["name"] for i in planned if i["status"] not in DONE], "pflicht_offen": missing,
@@ -171,7 +177,7 @@ def publish(m) -> None:
     states = ha_states(m)
     for ent, (state, attrs) in states.items():
         m.ha.set_state(ent, state, attrs)
-    heute = states[f"sensor.{HA_PREFIX}_heute"][1]
+    heute = states[f"sensor.{m.ha_prefix}{HA_PREFIX}_heute"][1]
     today = m.clock.today().isoformat()
     if heute["alles_geschafft"] and m.db.get_meta("alles_geschafft_tag") != today:
         m.db.set_meta("alles_geschafft_tag", today)  # einmal am Tag melden

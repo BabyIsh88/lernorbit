@@ -24,7 +24,7 @@ Fehlerheft (0.1.8): Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Ta
 Antworten neu gemischt). Wieder falsch: zurück auf Runde 1; nach drei Fehlversuchen bleibt es beim normalen Üben.
 Höchstens ``review_per_day`` Fehlerheft-Aufgaben je Serie, sie ersetzen normale Aufgaben.
 
-„Hatten wir noch nicht“ (0.1.8): Das Kind bekommt eine andere Aufgabe, das Thema pausiert, bis Mama oder Papa
+„Hatten wir noch nicht“ (0.1.8): Das Kind bekommt eine andere Aufgabe, das Thema pausiert, bis die Eltern
 es wieder freigeben. Höchstens ``NOT_TAUGHT_MAX``-mal je Serie.
 """
 
@@ -509,7 +509,7 @@ def not_taught(m, tid: int, user: str) -> dict:
         cand = _pick(m, row["subject_id"], 1, date.fromisoformat(row["day"]), exclude=in_session)
         if not cand:
             m.db.x("UPDATE subject_topics SET paused=0 WHERE subject_id=? AND id=?", (row["subject_id"], topic))
-            raise _err("Es gibt gerade keine andere Aufgabe. Sag Mama oder Papa Bescheid.", 409)
+            raise _err(f"Es gibt gerade keine andere Aufgabe. Sag {m.eltern('dat')} Bescheid.", 409)
         new = cand[0][0]
         rng = m._rng("lw-nt", sid, row["idx"], used)
         payload = make_payload(new["format"], json.loads(new["data"]), rng)
