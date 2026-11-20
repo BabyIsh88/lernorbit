@@ -9,6 +9,7 @@
 - **Lernplan nach Stundenplan**: Aus den Stunden der letzten vier Wochen schlägt die Lernwelt vor, jedes Fach am
   Schultag nach der Stunde zu üben (Freitag → Montag). Mit „Lernplan übernehmen“ gilt er ab morgen bzw. ab Montag.
 - 8 neue Tests (insgesamt 797).
+- Das Repository heißt jetzt `BabyIsh88/lernwelt`; alle Links sind angepasst. Die alte Adresse leitet weiter.
 
 ## 0.1.17
 - **Aufgaben nach dem Klassenbuch verteilen (außer Mathe)**: In Deutsch, Geografie, Chemie, Physik und Biologie

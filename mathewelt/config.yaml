@@ -4,7 +4,7 @@ version: "0.1.18"
 # Der Slug bleibt "mathewelt": daran hängen /data, Sensoren und Ereignisse.
 slug: mathewelt
 description: Lernen in sechs Fächern (Start mit Mathe, Klasse 5–12) mit Sternen je Fach, Belohnungen und Elternbereich
-url: https://github.com/BabyIsh88/mathewelt
+url: https://github.com/BabyIsh88/lernwelt
 arch:
   - amd64
   - aarch64
