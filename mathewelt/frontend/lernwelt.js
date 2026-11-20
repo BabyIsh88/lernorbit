@@ -271,8 +271,9 @@ async function klassenbuchCard(card, data = null) {
     catch (e) { toast(e.message); }
   };
   card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
-    h("label", {}, auto, " passende Themen automatisch freischalten"),
+    h("label", {}, auto, " passende Themen automatisch freischalten (außer Mathe)"),
     h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)")));
+  card.append(mathProposalBox(card, d), planProposalBox(card, d));
   if (!groups.length) {
     if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer der Lernwelt im Klassenbuch."));
     return;
@@ -306,4 +307,89 @@ async function klassenbuchCard(card, data = null) {
   }
   card.append(list);
   if (doneGroups.length) card.append(more);
+}
+
+const WD = ["Mo", "Di", "Mi", "Do", "Fr"];
+const LV = { auto: "automatisch", leicht: "leicht", mittel: "mittel", schwer: "schwer" };
+
+function mathProposalBox(card, d) {
+  const p = d.math_proposal;
+  const box = h("div", { class: "topic" }, h("h3", { style: { margin: "0 0 6px" } }, "🧮 Mathe-Wochenvorschlag"));
+  const again = h("button", { class: "btn sm soft" }, p ? "Neu erstellen" : "Vorschlag erstellen");
+  again.onclick = async () => {
+    try { klassenbuchCard(card, await api("parent/klassenbuch/vorschlag/neu", { method: "POST" })); toast("Vorschlag erstellt"); }
+    catch (e) { toast(e.message); }
+  };
+  if (!p) {
+    box.append(h("p", { class: "small muted" }, "Freitags nach dem Abruf schlägt die Lernwelt aus dem Klassenbuch vor, welche Mathe-Themen nächste Woche drankommen. Du genehmigst den Vorschlag, vorher ändert sich in Mathe nichts."), again);
+    return box;
+  }
+  const week = `Woche ab ${fmtDate(p.week, true)}`;
+  if (p.status !== "offen") {
+    box.append(h("p", { class: "small muted" }, p.status === "uebernommen"
+      ? `${week}: übernommen am ${fmtDate(p.decided_at.slice(0, 10), true)} (${p.taken.length} Themen).`
+      : `${week}: abgelehnt, in Mathe bleibt alles, wie es war.`), again);
+    return box;
+  }
+  box.append(h("p", { class: "small muted" }, `${week}. Schwerpunkt kommt dreimal so oft, Wiederholung normal. Neue Unterthemen starten auf „leicht“. Nichts gilt, bevor du übernimmst.`));
+  const rows = [];
+  for (const kind of ["schwerpunkt", "wiederholung"]) {
+    const items = p.items.filter((i) => i.kind === kind);
+    if (!items.length) continue;
+    box.append(h("div", { class: "small", style: { fontWeight: 600, marginTop: "6px" } },
+      kind === "schwerpunkt" ? "Schwerpunkt (letzte Woche im Unterricht)" : "Wiederholung (vor 2 bis 4 Wochen)"));
+    for (const it of items) {
+      const on = h("input", { type: "checkbox", checked: it.on });
+      const sel = h("select", {}, Object.entries(LV).map(([k, v]) => h("option", { value: k, selected: (it.level || it.current_level) === k }, v)));
+      rows.push({ it, on, sel });
+      box.append(h("div", { class: "row small" }, h("label", {}, on, ` ${it.label}`),
+        h("span", { class: "muted" }, `zuletzt ${fmtDate(it.last)}`),
+        it.active ? null : h("span", { class: "badge warn" }, "noch aus"), h("span", { class: "spacer" }), sel));
+    }
+  }
+  const take = h("button", { class: "btn sm" }, "Übernehmen");
+  take.onclick = async () => {
+    const items = rows.map(({ it, on, sel }) => ({ target: it.target, on: on.checked,
+      level: sel.value === (it.current_level || "auto") && it.active ? null : sel.value }));
+    try { klassenbuchCard(card, await api("parent/klassenbuch/vorschlag/uebernehmen", { method: "POST", body: { items } })); toast("Mathe-Plan übernommen"); }
+    catch (e) { toast(e.message); }
+  };
+  const no = h("button", { class: "btn sm soft" }, "Ablehnen");
+  no.onclick = async () => {
+    try { klassenbuchCard(card, await api("parent/klassenbuch/vorschlag/ablehnen", { method: "POST" })); toast("Abgelehnt"); }
+    catch (e) { toast(e.message); }
+  };
+  box.append(h("div", { class: "row small", style: { marginTop: "8px" } }, take, no, again));
+  return box;
+}
+
+function planProposalBox(card, d) {
+  const props = (d.plan_proposal || []);
+  const box = h("div", { class: "topic" }, h("h3", { style: { margin: "0 0 6px" } }, "📅 Lernplan nach Stundenplan"));
+  if (!props.length) {
+    box.append(h("p", { class: "small muted" }, "Sobald Stunden im Klassenbuch stehen, schlägt die Lernwelt vor, an welchen Tagen die anderen Fächer drankommen."));
+    return box;
+  }
+  box.append(h("p", { class: "small muted" }, "Jedes Fach kommt am Schultag nach der Stunde dran (Freitag → Montag), solange der Stoff frisch ist. Übernommen gilt ab morgen, freitags und am Wochenende ab Montag. Die Themen im Fach verteilt die Lernwelt selbst."));
+  const fmt = (plan) => plan.map((x, i) => x.count ? `${WD[i]} ${x.count}` : null).filter(Boolean).join(", ") || "kein Tag";
+  const picks = [];
+  for (const p of props) {
+    const on = h("input", { type: "checkbox", checked: p.enabled && p.changed, disabled: !p.enabled || !p.changed });
+    if (p.enabled && p.changed) picks.push({ p, on });
+    box.append(h("div", { class: "small", style: { margin: "4px 0" } },
+      h("label", {}, on, ` ${emoji(p.subject_id)} ${p.name}`),
+      h("span", { class: "muted" }, ` · Unterricht ${p.lesson_days.join(", ")} · Vorschlag: ${fmt(p.proposed)}`),
+      !p.enabled ? h("span", { class: "muted" }, p.available ? " (Fach ist aus)" : " (erst Themen freigeben)")
+        : !p.changed ? h("span", { class: "badge ok" }, "passt schon") : h("span", { class: "muted" }, ` (jetzt: ${fmt(p.current)})`)));
+  }
+  if (picks.length) {
+    const take = h("button", { class: "btn sm" }, "Lernplan übernehmen");
+    take.onclick = async () => {
+      const subjects = picks.filter((x) => x.on.checked).map((x) => x.p.subject_id);
+      try { klassenbuchCard(card, await api("parent/klassenbuch/lernplan/uebernehmen", { method: "POST", body: { subjects } })); toast("Lernplan vorgemerkt"); }
+      catch (e) { toast(e.message); }
+    };
+    box.append(h("div", { class: "row small" }, take));
+  }
+  return box;
 }

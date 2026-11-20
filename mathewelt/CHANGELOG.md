@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.1.18
+- **Mathe-Wochenvorschlag aus dem Klassenbuch**: Freitags nach dem Abruf schlägt die Lernwelt die Mathe-Themen der
+  nächsten Woche vor. Schwerpunkt ist der Stoff der letzten Woche (dreifaches Gewicht), Wiederholung der Stoff von
+  vor 2 bis 4 Wochen. Neue Unterthemen starten auf „leicht“. Jedes Thema lässt sich abwählen, die Stufe ändern;
+  es gilt erst nach „Übernehmen“. Ereignis `mathewelt_klassenbuch_vorschlag` für eine Benachrichtigung.
+- **Mathe nie mehr automatisch**: „passende Themen automatisch freischalten“ gilt nur noch für die anderen Fächer.
+- **Lernplan nach Stundenplan**: Aus den Stunden der letzten vier Wochen schlägt die Lernwelt vor, jedes Fach am
+  Schultag nach der Stunde zu üben (Freitag → Montag). Mit „Lernplan übernehmen“ gilt er ab morgen bzw. ab Montag.
+- 8 neue Tests (insgesamt 797).
+
 ## 0.1.17
 - **Aufgaben nach dem Klassenbuch verteilen (außer Mathe)**: In Deutsch, Geografie, Chemie, Physik und Biologie
   kommt ein Thema umso öfter, je kürzer es im Unterricht her ist. Gerade dran: etwa viermal so oft wie ein Thema,

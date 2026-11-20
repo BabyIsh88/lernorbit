@@ -175,3 +175,18 @@
       data:
         title: "Lernwelt: neue Themen aus dem Klassenbuch"
         message: "{{ trigger.event.data.freigeschaltet | join(', ') }}"
+
+- alias: "Lernwelt: Mathe-Wochenvorschlag wartet"
+  description: "Freitags nach dem EduPage-Abruf: Mathe-Vorschlag für die nächste Woche zum Genehmigen (Fächer & Lernplan → Klassenbuch)."
+  mode: single
+  triggers:
+    - trigger: event
+      event_type: mathewelt_klassenbuch_vorschlag
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Lernwelt: Mathe-Vorschlag für nächste Woche"
+        message: >-
+          Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
+          Wiederholung: {{ trigger.event.data.wiederholung | join(', ') or '–' }}.
+          Bitte im Elternbereich übernehmen oder ablehnen.
