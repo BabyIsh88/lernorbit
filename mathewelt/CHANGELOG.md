@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.21
+- **Lernplan der nächsten Woche ansehen**: Ist ein Lernplan vorgemerkt (z. B. nach „Lernplan übernehmen“), zeigt die Lernplan-Tabelle zwei Knöpfe: „Gilt jetzt“ und „Ab Mo …“. So sieht man den kommenden Plan schon vorher und kann ihn mit „ab nächster Woche“ noch ändern.
+
 ## 0.1.20
 - **Vorsilbe für Home Assistant**: Unter Einstellungen → Namen in Home Assistant lässt sich eine Vorsilbe setzen.
   Mit „mia“ heißen Sensoren `sensor.mia_lernwelt_heute`, `sensor.mia_mathewelt_heute` usw. und Ereignisse

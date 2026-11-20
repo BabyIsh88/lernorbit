@@ -6,6 +6,7 @@ import { badgeGrid, newBadgesCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
+let planView = "jetzt"; // Lernplan-Tabelle: "jetzt" oder "naechste" (vorgemerkter Plan)
 
 const STATUS = {
   offen: ["noch offen", "warn"], in_arbeit: ["angefangen", "warn"], einstufung: ["Einstufung", "warn"],
@@ -181,12 +182,20 @@ export async function pSubjects(root) {
     }
     root.append(sc);
 
-    // Lernplan
+    // Lernplan: jetzt gültig oder (wenn vorgemerkt) der Plan ab dem nächsten Stichtag
+    const nextDay = v.pending.length ? v.pending.map((x) => x.valid_from).sort().slice(-1)[0] : null;
+    if (!nextDay) planView = "jetzt";
+    const planOf = (s) => {
+      if (planView !== "naechste" || s.fixed) return s.plan;
+      const p = v.pending.filter((x) => x.subject === s.id && x.valid_from <= nextDay).sort((x, y) => (x.valid_from < y.valid_from ? -1 : 1));
+      return p.length ? p[p.length - 1].plan : s.plan;
+    };
     const grid = {};
     const head = h("tr", {}, h("th", {}, "Fach"), v.weekdays.map((w) => h("th", {}, w.slice(0, 2))));
     const rows = v.subjects.map((s) => {
-      grid[s.id] = s.plan.map((d) => ({ ...d }));
-      return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`), s.plan.map((d, i) => {
+      const plan = planOf(s);
+      grid[s.id] = plan.map((d) => ({ ...d }));
+      return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`), plan.map((d, i) => {
         if (s.fixed) return h("td", { class: "center" }, h("strong", {}, d.count), h("div", { class: "small muted" }, "fest"));
         const n = h("input", { type: "number", min: 0, max: v.max_count, value: d.count, class: "plan-num",
           oninput: (e) => { grid[s.id][i].count = Number(e.target.value); } });
@@ -197,13 +206,17 @@ export async function pSubjects(root) {
     });
     const ab = h("select", {},
       h("option", { value: "morgen" }, "ab morgen"), h("option", { value: "sofort" }, "sofort (heute)"),
-      h("option", { value: "naechste_woche" }, "ab nächster Woche"));
+      h("option", { value: "naechste_woche", selected: planView === "naechste" }, "ab nächster Woche"));
     const savePlan = async () => {
       const plans = Object.fromEntries(v.subjects.filter((s) => !s.fixed).map((s) => [s.id, grid[s.id]]));
       try { const nv = await api("parent/lernplan", { method: "PUT", body: { plans, ab: ab.value } }); toast("Lernplan gespeichert"); render(nv); } catch (err) { toast(err.message); }
     };
     const pc = h("div", { class: "card scroll" }, h("h2", {}, "Lernplan"),
       h("p", { class: "small muted" }, "Wie viele Aufgaben an welchem Wochentag kommen und ob sie Pflicht sind. Mathe ist fest und wird durch andere Fächer nie gekürzt. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+      nextDay ? h("div", { class: "row" },
+        h("button", { class: "btn sm " + (planView === "jetzt" ? "" : "soft"), onclick: () => { planView = "jetzt"; render(v); } }, "Gilt jetzt"),
+        h("button", { class: "btn sm " + (planView === "naechste" ? "" : "soft"), onclick: () => { planView = "naechste"; render(v); } }, `Ab ${fmtDate(nextDay, true)}`)) : null,
+      planView === "naechste" ? h("p", { class: "small" }, `Das ist der Plan ab ${fmtDate(nextDay, true)}. Änderungen hier mit „ab nächster Woche“ speichern.`) : null,
       h("table", { class: "plan-grid" }, h("thead", {}, head), h("tbody", {}, rows)),
       h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")));
     if (v.pending.length) {
