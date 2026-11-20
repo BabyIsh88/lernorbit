@@ -37,6 +37,8 @@ Zwei-Faktor-Anmeldung wird nicht unterstützt. Der Abruf nutzt das Paket [edupag
 - **Einstellungen → Klasse**: Klasse des Kindes (5–12). Danach sind genau die Themen dieser Klasse aktiv.
 - **Einstellungen → Namen**: So spricht die App jede Person an (Standard: Vorname aus Home Assistant).
 - **Einstellungen → Belohnung**: Name der Belohnung für 5 Sterne (Standard „Belohnungstag“).
+- **Einstellungen → Anrede der Eltern**: So nennt die Lernwelt euch gegenüber dem Kind, z. B. „Mama oder Papa“ (Standard „deine Eltern“).
+- **Einstellungen → Namen in Home Assistant**: optionale Vorsilbe für Sensoren und Ereignisse. Mit „mia“ heißen sie `sensor.mia_lernwelt_heute`, `sensor.mia_mathewelt_heute`, `mia_mathewelt_serie_abgeschlossen` usw. Praktisch für mehrere Kinder oder damit Automationen nach einem Umzug weiterlaufen. Danach Automationen und Dashboard anpassen.
 - **Einstellungen → Lernfreie Tage**: optional Ferien-Sensor und Arbeitstag-Sensor (z. B. aus der Workday-Integration).
 - **Einstellungen → Fehlerheft**: wie viele Wiederholungsaufgaben pro Tagestraining (0 bis 5, Standard 3).
 - **Fächer & Lernplan → Mathe-Themen / Mathe-Wochenplan** (Knöpfe bei Mathematik): Mathe-Themen, Gewichtung, Schwierigkeit, Lehrstoff der Woche; Vorschau je Tag, lernfreie Tage, eigener Tagesplan.
@@ -64,6 +66,8 @@ Vorher „Sicherung herunterladen“, App deinstallieren, Lernwelt installieren,
 `docs/wartung.md` im Repository.
 
 ## In Home Assistant
+Mit einer Vorsilbe (Einstellungen → Namen in Home Assistant) steht sie vor allen Namen, z. B. `sensor.mia_lernwelt_heute` und `mia_mathewelt_abzeichen`.
+
 - `sensor.mathewelt_heute`: lernfrei, offen, einstufung, in_arbeit, geschafft, nicht_geschafft
 - `sensor.mathewelt_sterne`: Mathesterne, Attribute fortschritt, ziel, genehmigt
 - `sensor.lernwelt_<fach>` (mathe, deutsch, geografie, chemie, physik, biologie): Sternenstand des Fachs; Attribute heute, heute_text, aufgaben_heute, pflicht, eingeschaltet, fortschritt, ziel, offene_belohnungen

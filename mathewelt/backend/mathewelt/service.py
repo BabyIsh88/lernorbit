@@ -62,6 +62,8 @@ DEFAULT_SETTINGS = {
     "klassenbuch_gewichtung": True,  # 0.1.17: was zuletzt im Unterricht war, kommt öfter (außer Mathe)
     "lehrstoff_entity": "",  # z. B. input_text.mathewelt_lehrstoff: Lehrstoff der Woche aus Home Assistant
     "reward_name": "Belohnungstag",
+    "eltern_wort": "",  # 0.1.20: z. B. „Mama oder Papa“ statt „deine Eltern“ (leer = deine Eltern)
+    "ha_praefix": "",  # 0.1.20: z. B. „mia“ → sensor.mia_lernwelt_heute, Ereignisse mia_mathewelt_* (leer = ohne)
     "dedupe_days": 60,
     "blitz_seconds": 60,
     "blitz_levels": "klein",
@@ -124,7 +126,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.19"
+APP_VERSION = "0.1.20"
 
 
 class MathError(Exception):
@@ -287,7 +289,8 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung"}
+                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung",
+                   "eltern_wort", "ha_praefix"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -323,6 +326,13 @@ class Mathewelt:
             changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
         if "names" in changes:
             changes = {**changes, "names": self._clean_names(changes["names"])}
+        if "eltern_wort" in changes:
+            changes = {**changes, "eltern_wort": " ".join(str(changes["eltern_wort"] or "").split())[:40]}
+        if "ha_praefix" in changes:
+            hp = str(changes["ha_praefix"] or "").strip().lower().strip("_")
+            if hp and not re.fullmatch(r"[a-z][a-z0-9_]{0,19}", hp):
+                raise MathError("Präfix: nur Kleinbuchstaben, Ziffern und _, am Anfang ein Buchstabe, höchstens 20 Zeichen.")
+            changes = {**changes, "ha_praefix": hp}
         s = self.settings
         s.update(changes)
         self.db.set_meta("settings", s)
@@ -1491,7 +1501,7 @@ class Mathewelt:
                 sub = self.db.one("SELECT name FROM subtopics WHERE id=?", (t["subtopic_id"],))
                 usable = None
             elif not usable:
-                raise MathError("Es gibt gerade kein anderes Thema. Sag deinen Eltern Bescheid.", 409)
+                raise MathError(f"Es gibt gerade kein anderes Thema. Sag {self.eltern('dat')} Bescheid.", 409)
             if usable is not None:
                 rng = self._rng("not_taught", s["id"], t["pos"], used_n)
                 plan_topics = (cfg.get("plan") or {}).get("topics") or {}
@@ -2003,9 +2013,22 @@ class Mathewelt:
 
     # ================================================================ Home Assistant
 
+    @property
+    def ha_prefix(self) -> str:
+        """Vorsilbe für Sensoren und Ereignisse in Home Assistant, z. B. "mia_" (leer = keine)."""
+        p = self.settings.get("ha_praefix") or ""
+        return f"{p}_" if p else ""
+
+    def eltern(self, fall: str = "nom") -> str:
+        """„deine Eltern“ in der passenden Form oder das eingestellte Wort (z. B. „Mama oder Papa“)."""
+        w = self.settings.get("eltern_wort") or ""
+        if w:
+            return w
+        return {"nom": "deine Eltern", "akk": "deine Eltern", "dat": "deinen Eltern", "gen": "deiner Eltern"}[fall]
+
     def _event(self, name: str, data: dict) -> None:
         if self.ha:
-            self.ha.fire_event(f"mathewelt_{name}", data)
+            self.ha.fire_event(f"{self.ha_prefix}mathewelt_{name}", data)
 
     def _notify_finished(self, session_id: int, result: dict) -> None:
         s = self.db.one("SELECT kind, day FROM sessions WHERE id=?", (session_id,))
@@ -2079,9 +2102,10 @@ class Mathewelt:
             st = self.ha_state()
         except MathError:
             return
-        self.ha.set_state("sensor.mathewelt_heute", st["heute"]["state"], st["heute"]["attributes"])
-        self.ha.set_state("sensor.mathewelt_sterne", st["sterne"]["state"], st["sterne"]["attributes"])
-        self.ha.set_state("sensor.mathewelt_woche", st["woche"]["state"], st["woche"]["attributes"])
+        p = self.ha_prefix
+        self.ha.set_state(f"sensor.{p}mathewelt_heute", st["heute"]["state"], st["heute"]["attributes"])
+        self.ha.set_state(f"sensor.{p}mathewelt_sterne", st["sterne"]["state"], st["sterne"]["attributes"])
+        self.ha.set_state(f"sensor.{p}mathewelt_woche", st["woche"]["state"], st["woche"]["attributes"])
         from . import berichte
         berichte.publish(self)
 

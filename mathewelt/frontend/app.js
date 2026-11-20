@@ -139,6 +139,7 @@ async function boot() {
   names.me = me.name || "";
   names.child = me.role === "child" ? names.me : (me.child_name || "");
   if (me.reward) names.reward = me.reward;
+  names.eltern = me.eltern || "";
   if (me.role === "none") {
     app.replaceChildren(setupCard(me));
     return;

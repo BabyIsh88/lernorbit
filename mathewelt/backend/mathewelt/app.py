@@ -173,7 +173,8 @@ def me(request: Request):
     m = mw()
     m.remember_user(u.id, u.label, u.role)
     return {"role": u.role, "name": m.name_for(u.id, u.label), "child_name": m.child_name, "dev": state.roles.dev,
-            "reward": m.settings["reward_name"], "version": APP_VERSION}
+            "reward": m.settings["reward_name"], "eltern": m.settings.get("eltern_wort") or "",
+            "version": APP_VERSION}
 
 
 @app.get("/api/health")

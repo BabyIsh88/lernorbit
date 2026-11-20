@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.1.20
+- **Vorsilbe für Home Assistant**: Unter Einstellungen → Namen in Home Assistant lässt sich eine Vorsilbe setzen.
+  Mit „mia“ heißen Sensoren `sensor.mia_lernwelt_heute`, `sensor.mia_mathewelt_heute` usw. und Ereignisse
+  `mia_mathewelt_…`. Ohne Vorsilbe bleibt alles wie bisher.
+- **Anrede der Eltern**: Statt „deine Eltern“ kann die Lernwelt z. B. „Mama oder Papa“ sagen (Einstellungen →
+  Anrede der Eltern). Gilt auf allen Kinderseiten, in Meldungen und im Sensor-Text „wartet auf …“.
+- **Neue Mathe-Aufgaben für Klasse 7**: rationale Zahlen vergleichen, ordnen, multiplizieren und dividieren; neues
+  Thema Koordinatensystem (alle vier Quadranten, spiegeln, Abstände); Terme aus Text aufstellen.
+- 34 neue Tests (insgesamt 834).
+
 ## 0.1.19
 - **Festigen, bis es sitzt**: Was in den letzten 6 Wochen im Unterricht dran war und in den letzten 4 Wochen noch
   nicht sicher klappt (unter 80 % beim ersten Versuch richtig, mindestens 5 Aufgaben), kommt öfter dran: unter 50 %

@@ -1,6 +1,6 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
-import { KIND, WD, api, goalsCard, kindLabel, comma, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
+import { KIND, WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
 import { badgeGrid, newBadgesCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 
@@ -19,7 +19,7 @@ function rewardBanner(stars) {
     `Super gemacht${comma(names.me)}! Du hast dir einen ${names.reward} verdient!`,
     approved.length
       ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
-      : h("div", { class: "small" }, "Deine Eltern suchen gleich einen Samstag oder Sonntag dafür aus."));
+      : h("div", { class: "small" }, `${eltern("nom", true)} suchen gleich einen Samstag oder Sonntag dafür aus.`));
 }
 
 function starCard(stars) {
@@ -412,7 +412,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   }
 
   async function notTaught() {
-    if (!confirm("Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. Deine Eltern sehen, welches Thema das war.")) return;
+    if (!confirm(`Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. ${eltern("nom", true)} sehen, welches Thema das war.`)) return;
     try {
       learn.session = await api(`child/task/${task.id}/not_taught`, { method: "POST" });
       toast("Alles klar, hier kommt eine andere Aufgabe.");
@@ -574,7 +574,7 @@ function renderSummary(root, s) {
   const wrong = s.tasks.filter((t) => t.retry_of === null && !t.first_correct);
   if (wrong.length) {
     root.append(h("div", { class: "card" }, h("h2", {}, "Fehler besprechen"),
-      h("p", { class: "muted" }, "Diese Aufgaben waren nicht gleich beim ersten Mal richtig. Schau sie dir mit deinen Eltern an."),
+      h("p", { class: "muted" }, `Diese Aufgaben waren nicht gleich beim ersten Mal richtig. Schau sie dir mit ${eltern("dat")} an.`),
       wrong.map((t) => h("details", { class: "topic" },
         h("summary", { html: mathHTML(t.prompt) }),
         h("ol", { class: "steps" }, t.steps.map((x) => h("li", { html: mathHTML(x) }))),
@@ -590,18 +590,18 @@ export async function viewStars(root) {
   root.append(starCard(s));
   const card = h("div", { class: "card" }, h("h2", {}, "Meine Belohnungen"));
   if (!s.open_rewards.length && !s.redeemed.length) {
-    card.append(h("p", { class: "muted" }, `Bei 5 Sternen bekommst du einen ${names.reward}. Deine Eltern suchen dafür einen Samstag oder Sonntag aus.`));
+    card.append(h("p", { class: "muted" }, `Bei 5 Sternen bekommst du einen ${names.reward}. ${eltern("nom", true)} suchen dafür einen Samstag oder Sonntag aus.`));
   }
   for (const r of s.open_rewards) {
     card.append(h("div", { class: "row" }, h("span", { style: { fontSize: "1.6rem" } }, "🎮"),
-      h("span", {}, r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : "Verdient! Wartet auf deine Eltern."),
+      h("span", {}, r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : `Verdient! Wartet auf ${eltern("akk")}.`),
       h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? "geplant" : "verdient")));
   }
   if (s.redeemed.length) {
     card.append(h("h3", {}, "Schon eingelöst"));
     for (const r of s.redeemed) card.append(h("div", { class: "row small" }, "✓ ", `${names.reward} am ${fmtDate(r.reward_day, true)}`));
   }
-  card.append(h("p", { class: "small muted" }, "Den Belohnungstag geben deine Eltern frei. Die gewohnten Regeln für Sicherheit und Schlafenszeit gelten weiter."));
+  card.append(h("p", { class: "small muted" }, `Den Belohnungstag geben ${eltern("nom")} frei. Die gewohnten Regeln für Sicherheit und Schlafenszeit gelten weiter.`));
   root.append(card);
   try {
     const b = await api("child/badges");

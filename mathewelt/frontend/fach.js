@@ -2,7 +2,7 @@
 // Aufgabenformaten, Aufgabenkatalog und Elternprüfung im Elternbereich.
 // Ob eine Antwort stimmt, entscheidet der Server; das Tablet kennt die Lösung nicht.
 
-import { api, comma, fmtDate, h, names, starRow, toast } from "./core.js";
+import { api, comma, eltern, fmtDate, h, names, starRow, toast } from "./core.js";
 import { SUBJECT_EMOJI } from "./lernwelt.js";
 import { newBadgesCard } from "./visual.js";
 
@@ -99,7 +99,7 @@ function runSession(root, s) {
     if (s.status === "completed") return area.append(resultCard(s));
     if (s.status === "review") {
       return area.append(h("div", { class: "card center" }, h("h2", {}, "Alles bearbeitet!"),
-        h("p", {}, "Deine Eltern schauen sich eine Antwort noch an. Danach siehst du dein Ergebnis."),
+        h("p", {}, `${eltern("nom", true)} schauen sich eine Antwort noch an. Danach siehst du dein Ergebnis.`),
         h("a", { class: "btn", href: "#/start" }, "Zur Startseite")));
     }
     const shown = feedback ? s.tasks.find((t) => t.id === feedback.taskId) : s.tasks.find((t) => !t.done);
@@ -144,7 +144,7 @@ function runSession(root, s) {
     }
     if (!t.done && !fb) {
       actions.append(h("button", { class: "btn soft sm", onclick: async () => {
-        if (!confirm("Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. Mama oder Papa sehen, welches Thema das war.")) return;
+        if (!confirm(`Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. ${eltern("nom", true)} sehen, welches Thema das war.`)) return;
         try {
           s = await api(`child/fach/task/${t.id}/not_taught`, { method: "POST" });
           feedback = null; toast("Alles klar, hier kommt eine andere Aufgabe."); render();
@@ -161,7 +161,7 @@ function runSession(root, s) {
   }
 
   function feedbackBox(t, fb) {
-    if (fb.review) return h("div", { class: "banner info" }, "Danke! Deine Eltern lesen deine Antwort und bewerten sie.");
+    if (fb.review) return h("div", { class: "banner info" }, `Danke! ${eltern("nom", true)} lesen deine Antwort und bewerten sie.`);
     if (fb.correct) {
       return h("div", { class: "banner ok" }, fb.typo ? "Richtig! Achte noch auf die Schreibweise." : "Richtig!",
         t.explain ? h("div", { class: "small", style: { fontWeight: 400, marginTop: "6px" } }, t.explain) : null);
@@ -187,7 +187,7 @@ function resultCard(s) {
       h("summary", {}, ok ? "✓ " : "✗ ", t.payload.q.length > 80 ? t.payload.q.slice(0, 80) + " …" : t.payload.q),
       t.solution ? h("p", { class: "small" }, h("strong", {}, "Lösung: "), t.solution) : null,
       t.explain ? h("p", { class: "small muted" }, t.explain) : null,
-      t.review_note ? h("p", { class: "small" }, h("strong", {}, "Hinweis deiner Eltern: "), t.review_note) : null));
+      t.review_note ? h("p", { class: "small" }, h("strong", {}, names.eltern ? `Hinweis von ${names.eltern}: ` : "Hinweis deiner Eltern: "), t.review_note) : null));
   }
   card.append(list, h("a", { class: "btn", href: "#/start" }, "Zur Startseite"));
   const nb = newBadgesCard(r.badges_new, true);
