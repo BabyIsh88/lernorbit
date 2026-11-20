@@ -8,6 +8,7 @@
   Anrede der Eltern). Gilt auf allen Kinderseiten, in Meldungen und im Sensor-Text „wartet auf …“.
 - **Neue Mathe-Aufgaben für Klasse 7**: rationale Zahlen vergleichen, ordnen, multiplizieren und dividieren; neues
   Thema Koordinatensystem (alle vier Quadranten, spiegeln, Abstände); Terme aus Text aufstellen.
+- Store-Text aktualisiert (98 Aufgabentypen, alle Fächer) und eigenes Logo für das dunkle Design (`dark_logo.png`).
 - 34 neue Tests (insgesamt 834).
 
 ## 0.1.19
