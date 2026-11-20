@@ -19,6 +19,7 @@ Die wichtigsten Regeln:
 2. Jeder Generator liefert Hinweise, einen Lösungsweg und eine Beispielantwort. Der Selbsttest beim Start prüft das.
 3. Aufgaben mit Text sind freundlich, altersgerecht und auf Deutsch.
 4. Neue Aufgabentypen erscheinen nach einem Update ausgeschaltet. Die Eltern entscheiden, was aktiv ist.
+5. Fremde Inhalte (Bibliotheken, Daten, Bilder, Texte) nur mit passender Lizenz und mit Eintrag in [NACHWEISE.md](NACHWEISE.md). Lesetexte bitte selbst schreiben, keine Auszüge aus Büchern.
 
 ## Entwickeln
 
