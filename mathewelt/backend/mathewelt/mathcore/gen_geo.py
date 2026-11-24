@@ -42,7 +42,7 @@ def hypotenuse(rng, level):
         c = math.sqrt(a * a + b * b)
     hints = ["Die Hypotenuse liegt dem rechten Winkel gegenüber und ist die längste Seite.", "c² = a² + b², danach die Wurzel ziehen."]
     steps = [f"c² = {num(a)}² + {num(b)}² = {num(a * a)} + {num(b * b)} = {num(a * a + b * b)}",
-             f"c = √{num(a * a + b * b)}" + (f" = {num(c)}" if level == 1 else f" ≈ {d(c, 3)}")]
+             f"c = √{num(a * a + b * b)}" + (f" = {num(c)}" if level == 1 else f" = {d(c, 3)}" if float(c).is_integer() else f" ≈ {d(c, 3)}")]
     prompt = f"In einem rechtwinkligen Dreieck sind die Katheten a = {num(a)} cm und b = {num(b)} cm lang. Wie lang ist die Hypotenuse c?"
     if level == 1:
         return number_task(prompt, c, hints, steps, f"ph:{a}:{b}", expr=str(c), unit="cm")
@@ -63,7 +63,7 @@ def kathete(rng, level):
         a = math.sqrt(c * c - b * b)
     hints = ["Die Hypotenuse c ist die längste Seite.", "Stelle um: a² = c² − b², danach die Wurzel ziehen."]
     steps = [f"a² = {c}² − {b}² = {c * c} − {b * b} = {c * c - b * b}",
-             f"a = √{c * c - b * b}" + (f" = {a}" if level == 1 else f" ≈ {d(a, 3)}")]
+             f"a = √{c * c - b * b}" + (f" = {int(a)}" if level == 1 or float(a).is_integer() else f" ≈ {d(a, 3)}")]
     prompt = f"Ein rechtwinkliges Dreieck hat die Hypotenuse c = {c} cm und die Kathete b = {b} cm. Wie lang ist die Kathete a?"
     if level == 1:
         return number_task(prompt, a, hints, steps, f"pk:{b}:{c}", expr=str(a), unit="cm")
@@ -84,6 +84,8 @@ def pyth_sach(rng, level):
                             steps, f"psl:{l}:{w}", unit="m")
     if kind == "diagonale":
         a, b = rng.randint(30, 80), rng.randint(20, 60)
+        if b > a:  # Bildschirme sind breiter als hoch
+            a, b = b, a
         diag = math.sqrt(a * a + b * b)
         prompt = f"Ein Bildschirm ist {a} cm breit und {b} cm hoch. Wie lang ist die Diagonale? Runde auf eine Nachkommastelle."
         steps = [f"d² = {a}² + {b}² = {a * a + b * b}", f"d = √{a * a + b * b} ≈ {d(diag, 3)} cm"]
@@ -208,7 +210,8 @@ def trig_sach(rng, level):
                             steps, f"tsr:{l}:{alpha}", unit="m")
     s, alpha = rng.randint(5, 30), rng.randint(20, 70)
     h = s * math.tan(math.radians(alpha))
-    prompt = (f"Ein Baum wirft einen {s} m langen Schatten. Die Sonne steht {alpha}° hoch. Wie hoch ist der Baum? "
+    prompt = (f"Ein Baum wirft einen {s} m langen Schatten. Die Sonnenstrahlen treffen unter einem Winkel von {alpha}° "
+              "auf den Boden. Wie hoch ist der Baum? "
               "Runde auf eine Nachkommastelle.")
     steps = ["Der Schatten ist die Ankathete, die Baumhöhe die Gegenkathete.", f"h = {s} · tan({alpha}°) ≈ {d(h, 3)} m"]
     return rounded_task(prompt, h, 1, ["Zeichne ein Dreieck aus Baum, Schatten und Sonnenstrahl."],

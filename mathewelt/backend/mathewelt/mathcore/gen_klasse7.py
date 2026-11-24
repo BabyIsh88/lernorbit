@@ -95,6 +95,8 @@ def muldiv(rng, level):
         b = F(rng.choice([-1, 1]) * rng.randint(2, 9))
     elif level == 2:
         a = F(rng.choice([-1, 1]) * rng.randint(2, 60), 10)
+        while abs(a) == 1:  # „1 · …“ wäre zu leicht (früher wurde hier ein Bruch eingesetzt)
+            a = F(rng.choice([-1, 1]) * rng.randint(2, 60), 10)
         b = F(rng.choice([-1, 1]) * rng.randint(2, 9))
     else:
         a = F(rng.choice([-1, 1]) * rng.randint(1, 9), rng.choice([2, 3, 4, 5]))
@@ -115,15 +117,18 @@ def muldiv(rng, level):
     word = "mal" if op == "·" else "geteilt durch"
     hints = ["Gleiche Vorzeichen ergeben plus, verschiedene Vorzeichen ergeben minus.",
              "Rechne erst ohne Vorzeichen und setze das Vorzeichen am Ende."]
-    if level == 3:
-        hints.append("Brüche teilen: mit dem Kehrwert malnehmen.")
+    if level == 3 and op == ":":
+        hints.append("Durch einen Bruch teilst du, indem du mit seinem Kehrwert malnimmst.")
     steps = [f"Vorzeichen: {'gleich' if same else 'verschieden'}, also ist das Ergebnis {sign}.",
              f"Ohne Vorzeichen: {_show(abs(a))} {op} {_show(abs(b))} = {_show(abs(res))}",
              f"Ergebnis: {_show(res)}"]
     def show(x):
         t = _show(x)
         return f"({t})" if x < 0 else t
-    return number_task(f"Berechne {show(a)} {op} {show(b)}",
+    prompt = f"Berechne {show(a)} {op} {show(b)}"
+    if res.denominator not in (1, 2, 4, 5, 10, 20, 25, 50, 100):  # z. B. −35/6: als Dezimalzahl nicht genau
+        prompt += ". Gib das Ergebnis als Bruch an."
+    return number_task(prompt,
                        res, hints, steps, f"rm:{a}{op}{b}:{word}", expr=None if res.denominator not in (1, 2, 4, 5, 10, 20, 25, 50, 100) else dec_expr(res))
 
 
@@ -190,13 +195,14 @@ def abstand(rng, level):
     d = abs(a - b)
     axis = "x" if horiz else "y"
     hints = [f"Die beiden Punkte haben dieselbe {'y' if horiz else 'x'}-Koordinate. Vergleiche nur die {axis}-Werte.",
-             "Liegen die Werte auf verschiedenen Seiten der 0, addierst du die Beträge."]
+             "Liegen die Werte auf verschiedenen Seiten der 0, addierst du die Beträge."
+             if (a < 0) != (b < 0) else "Beide Werte liegen auf derselben Seite der 0: Ziehe den kleineren Betrag vom größeren ab."]
     steps = [f"{axis}-Werte: {num(a)} und {num(b)}",
              f"Abstand: {num(max(a, b))} − {paren(min(a, b))} = {num(d)} Einheiten"]
     r = max(abs(v) for v in (*pa, *pb))
     vis = {"kind": "coord", "min": -r - 1, "max": r + 1,
            "points": [{"x": pa[0], "y": pa[1], "label": "A"}, {"x": pb[0], "y": pb[1], "label": "B"}]} if r <= 11 else None
-    return number_task(f"Wie weit liegen A{_p(*pa)} und B{_p(*pb)} auseinander? (in Einheiten)", d, hints, steps,
+    return number_task(f"Wie viele Einheiten liegen A{_p(*pa)} und B{_p(*pb)} auseinander?", d, hints, steps,
                        f"ka:{pa}:{pb}", expr=str(d), unit="Einheiten", visual=vis)
 
 

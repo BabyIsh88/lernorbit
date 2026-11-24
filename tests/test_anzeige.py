@@ -31,7 +31,8 @@ def test_no_pointless_steps_and_no_raw_carets(gid):
                 rest = re.sub(r"\{\{\^:[^}]*\}\}", "", txt)
                 if "Schreibe die Hochzahl mit ^" not in rest:
                     assert "^" not in rest, f"{gid}: Hochzahl als ^ statt hochgestellt: {txt}"
-                assert not re.search(r"\d,\d+\s°|\d\s°", txt), f"{gid}: Leerzeichen vor °: {txt}"
+                # Winkel ohne Leerzeichen (60°), Temperaturen mit (−3 °C)
+                assert not re.search(r"\d,\d+\s°(?!C)|\d\s°(?!C)", txt), f"{gid}: Leerzeichen vor °: {txt}"
 
 
 def test_trivial_tasks_avoided():

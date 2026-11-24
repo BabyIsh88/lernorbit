@@ -221,7 +221,13 @@ def approx_text(x, places: int) -> str:
     kommt eine Stelle dazu, damit Kinder beim Runden nicht falsch aufrunden
     (18,8496 statt 18,850, wenn 18,8 die richtige Lösung ist)."""
     import re as _re
-    s = f"{float(x):.{places}f}"
+    x = float(x)
+    for k in range(places + 1):
+        # Gleitkomma-Rauschen wie sin(30°) = 0,49999999999999994 oder √225 = 15,000:
+        # Liegt der Wert praktisch auf einer kurzen Dezimalzahl, wird genau diese gezeigt.
+        if abs(x - round(x, k)) < 1e-9:
+            return f"{round(x, k):.{k}f}".replace(".", ",")
+    s = f"{x:.{places}f}"
     while _re.search(r"\.\d*50*$", s) and places < 8:
         places += 1
         s = f"{float(x):.{places}f}"

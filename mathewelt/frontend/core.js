@@ -145,7 +145,11 @@ export function starSVG(on) {
 
 export function starRow(progress, goal = 5, small = false) {
   const row = h("div", { class: "stars" + (small ? " small" : ""), role: "img", "aria-label": `${progress} von ${goal} Sternen` });
-  for (let i = 0; i < goal; i++) row.append(starSVG(i < progress));
+  for (let i = 0; i < goal; i++) {
+    const st = starSVG(i < progress);
+    if (i < progress) { st.classList.add("on"); st.style.setProperty("--i", i); } // erscheinen nacheinander
+    row.append(st);
+  }
   return row;
 }
 

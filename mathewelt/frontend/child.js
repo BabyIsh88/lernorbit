@@ -1,6 +1,6 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
-import { KIND, WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
+import { WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
 import { badgeGrid, newBadgesCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 
@@ -86,7 +86,7 @@ export async function viewStart(root) {
   root.append(h("div", { class: "hero" },
     h("h2", {}, `${greeting()}${comma(names.me)}!`),
     h("p", {}, `${t.weekday}: ${title}`)));
-  const card = h("div", { class: "card" }, h("p", {}, text));
+  const card = h("div", { class: "card today-card" }, h("p", {}, text));
   if (main && main.status === "completed") {
     card.append(h("div", { class: "actions" },
       h("a", { class: "btn soft", href: `#/lernen/${main.id}` }, "Ergebnis ansehen")));
@@ -210,11 +210,11 @@ function renderLearn(root) {
   const s = learn.session;
   const title = kindLabel(s);
   const probe = s.mode === "probe" && s.status === "open";
-  root.append(h("div", { class: "row" },
+  root.append(h("div", { class: "row learn-head" },
     h("h2", { style: { margin: 0 } }, title),
     h("span", { class: "spacer" }),
     probe ? probeTimer(s, root) : null,
-    h("span", { class: "muted" }, `${s.done} von ${s.total}`)));
+    h("span", { class: "count-pill" }, `${s.done} von ${s.total}`)));
   root.append(progressBar(s));
   if (!s.current) { renderSummary(root, s); return; }
   renderTask(root, s.current, null, s.mode === "probe");
@@ -222,13 +222,13 @@ function renderLearn(root) {
 
 function renderTask(root, task, lastResult = null, probe = false) {
   const wrap = h("div", { class: "layout-learn" });
-  const left = h("div", { class: "card" });
+  const left = h("div", { class: "card task-card" });
   const right = h("div", {});
   wrap.append(left, right);
   root.append(wrap);
 
   const isRetry = task.retry_of !== null;
-  left.append(h("div", { class: "row small muted" },
+  left.append(h("div", { class: "row small muted task-meta" },
     h("span", {}, `Aufgabe ${task.pos + 1}`),
     h("span", { class: "lvl" }, task.level_name),
     isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null,
@@ -329,12 +329,12 @@ function renderTask(root, task, lastResult = null, probe = false) {
     left.append(pad);
   }
 
-  const fb = h("div", {});
+  const fb = h("div", { "aria-live": "polite" });
   const checkBtn = h("button", { class: "btn big", disabled: true, onclick: () => submit() }, "Antwort prüfen");
-  const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, "Hilfe");
-  const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe");
-  const ntBtn = h("button", { class: "btn soft sm", onclick: () => notTaught() }, "Hatten wir noch nicht");
-  const actions = h("div", { class: "actions" });
+  const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, h("span", { class: "ico", "aria-hidden": "true" }, "💡"), "Hilfe");
+  const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe", h("span", { class: "ico", "aria-hidden": "true" }, "→"));
+  const ntBtn = h("button", { class: "btn ghost sm nt-btn", onclick: () => notTaught() }, "Hatten wir noch nicht");
+  const actions = h("div", { class: "actions learn-actions" });
   if (probe) checkBtn.textContent = "Antwort abgeben";
   if (done) actions.append(nextBtn); else { actions.append(checkBtn); if (!probe) actions.append(helpBtn); }
   if (!done && !task.retry_of && !probe) actions.append(ntBtn);
@@ -358,19 +358,21 @@ function renderTask(root, task, lastResult = null, probe = false) {
 
   function showResult(res, t) {
     fb.innerHTML = "";
-    if (res && res.status === "invalid") { fb.append(h("div", { class: "feedback warn" }, res.message)); return; }
+    const box = (cls, ico, ...body) => h("div", { class: "feedback " + cls }, h("span", { class: "fb-ico", "aria-hidden": "true" }, ico), h("div", { class: "fb-body" }, ...body));
+    if (res && res.status === "invalid") { fb.append(box("warn", "!", res.message)); return; }
     if (t.status === "done") {
       if (t.final_correct) {
-        const msg = t.attempts === 1 ? ["Super, richtig!", "Klasse!", "Genau richtig!", "Stark gerechnet!"][t.id % 4]
+        const msg = t.attempts === 1 ? ["Super, richtig!", "Klasse!", "Genau richtig!", "Stark gerechnet!", "Sauber gelöst!", "Stimmt genau!"][t.id % 6]
           : "Richtig! Toll, dass du drangeblieben bist.";
-        fb.append(h("div", { class: "feedback ok" }, msg, res && res.note ? h("div", { class: "small" }, res.note) : null));
+        // Nur direkt nach dem Prüfen kurz aufleuchten, nicht beim erneuten Öffnen
+        fb.append(box("ok" + (res ? " celebrate" : ""), "✓", msg, res && res.note ? h("div", { class: "small" }, res.note) : null));
       } else {
-        fb.append(h("div", { class: "feedback info" }, "Diese Aufgabe war knifflig. Schau dir den Lösungsweg in Ruhe an. Beim nächsten Mal klappt es!"));
+        fb.append(box("info", "💡", "Diese Aufgabe war knifflig. Schau dir den Lösungsweg in Ruhe an. Beim nächsten Mal klappt es!"));
       }
     } else if (res) {
       const left = t.max_attempts - t.attempts;
       const base = res.status === "form" ? res.message : (res.message || "Noch nicht ganz.");
-      fb.append(h("div", { class: "feedback bad" }, base,
+      fb.append(box("bad", "↻", base,
         h("div", { class: "small" }, t.steps.length ? "Schau dir den Lösungsweg an und versuche es noch einmal." : "Lies den Hinweis und versuche es noch einmal.",
           ` (noch ${left} Versuch${left === 1 ? "" : "e"})`)));
     }
@@ -389,7 +391,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
       if (probe) { renderLearn(root); window.scrollTo({ top: 0, behavior: "smooth" }); return; } // ohne Rückmeldung weiter
       root.innerHTML = "";
       const s = learn.session;
-      root.append(h("div", { class: "row" }, h("h2", { style: { margin: 0 } }, KIND[s.kind]), h("span", { class: "spacer" }), h("span", { class: "muted" }, `${s.done} von ${s.total}`)));
+      root.append(h("div", { class: "row learn-head" }, h("h2", { style: { margin: 0 } }, kindLabel(s)), h("span", { class: "spacer" }), h("span", { class: "count-pill" }, `${s.done} von ${s.total}`)));
       root.append(progressBar(s));
       const t = s.tasks.find((x) => x.id === task.id);
       renderTask(root, t, r.result);
@@ -533,7 +535,7 @@ function stepCard(t) {
 
 function renderSummary(root, s) {
   const r = s.result || {};
-  const card = h("div", { class: "card center" });
+  const card = h("div", { class: "card center summary-card" + (r.success ? " win" : "") });
   if (s.kind === "placement") {
     card.append(h("h2", {}, `Danke${comma(names.me)}!`), h("p", {}, "Die Einstufung ist fertig. Ab jetzt passen deine Aufgaben besser zu dir."),
       h("a", { class: "btn big", href: "#/start" }, "Zur Startseite"));

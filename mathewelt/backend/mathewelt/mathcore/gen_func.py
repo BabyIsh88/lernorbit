@@ -39,7 +39,10 @@ def lf_steigung(rng, level):
     hints = ["Steigung = Höhenunterschied : Seitenunterschied", "m = (y₂ − y₁) : (x₂ − x₁)"]
     steps = [f"y₂ − y₁ = {fm(y2)} − {pfm(y1)} = {fm(y2 - y1)}", f"x₂ − x₁ = {num(x2)} − {paren(x1)} = {num(dx)}",
              f"m = {fm(y2 - y1)} : {paren(dx)} = {fm(m)}"]
-    return number_task(f"Eine Gerade geht durch P{pt(x1, y1)} und Q{pt(x2, y2)}. Berechne die Steigung m.",
+    prompt = f"Eine Gerade geht durch P{pt(x1, y1)} und Q{pt(x2, y2)}. Berechne die Steigung m."
+    if F(m).denominator != 1:
+        prompt += " Gib m als Bruch an, wenn es keine ganze Zahl ist."
+    return number_task(prompt,
                        m, hints, steps, f"ls:{x1}:{y1}:{x2}:{y2}", expr=dec_expr(m))
 
 
@@ -63,7 +66,10 @@ def lf_wert(rng, level):
         steps.append(f"x = {fm(x0)}")
     elif m != 1:
         steps.append(f"x = {num(-b)} : {paren(m)} = {fm(x0)}")
-    return number_task(f"Berechne die Nullstelle von f(x) = {f}.", x0, hints, steps, f"ln:{m}:{b}",
+    prompt = f"Berechne die Nullstelle von f(x) = {f}."
+    if x0.denominator != 1:
+        prompt += " Gib sie als Bruch an, wenn sie keine ganze Zahl ist."
+    return number_task(prompt, x0, hints, steps, f"ln:{m}:{b}",
                        expr=dec_expr(x0))
 
 
@@ -87,7 +93,7 @@ def lf_gleichung(rng, level):
         steps = [f"m = ({num(y2)} − {paren(y1)}) : ({num(x2)} − {paren(x1)}) = {num(m)}",
                  f"P einsetzen: b = {num(y1)} − {paren(m)} · {paren(x1)} = {num(b)}", f"y = {lin(m, b)}"]
     hints = ["Die Form ist y = m·x + b. m ist die Steigung, b der y-Achsenabschnitt.",
-             "Schreibe nur den Term, z. B. 2x - 3 (oder y = 2x - 3)."]
+             "Schreibe nur den Term, z. B. 2x − 3 (oder y = 2x − 3)."]
     return expr_task(prompt, lin_ascii(m, b), hints, steps, f"lg:{level}:{m}:{b}:{x1}")
 
 
@@ -100,7 +106,8 @@ def qg_rein(rng, level):
     c = rng.randint(0, 20) if level == 3 else 0
     rhs = a * r * r - c
     left = f"{'' if a == 1 else a}x²" + (f" − {c}" if c else "")
-    hints = ["Bringe alles außer x² auf die andere Seite, dann die Wurzel ziehen.",
+    hints = ["Ziehe die Wurzel. Steht noch etwas neben x², bringe es vorher auf die andere Seite."
+             if a == 1 and not c else "Bringe alles außer x² auf die andere Seite, dann ziehe die Wurzel.",
              "Denk an beide Lösungen: plus und minus! Trenne sie mit ; (Strichpunkt)."]
     steps = ([f"+ {c}: {'' if a == 1 else a}x² = {a * r * r}"] if c else []) + \
             ([f": {a}: x² = {r * r}"] if a != 1 else []) + [f"x = {r} oder x = −{r}"]
@@ -124,8 +131,9 @@ def qg_nullprodukt(rng, level):
         shown = quad(k, -k * q, 0)
         p = 0
     hints = ["Ein Produkt ist 0, wenn einer der Faktoren 0 ist.",
-             "Bei x² + bx = 0 zuerst x ausklammern. Trenne die Lösungen mit ;"]
-    steps = ([f"x ausklammern: {lin(k, 0)} · (x {sgn(-q)}) = 0"] if level == 3 else []) + \
+             ("Klammere zuerst x aus (mit der Zahl davor). " if level == 3 else "Setze jeden Faktor einzeln gleich 0. ")
+             + "Trenne die Lösungen mit einem Strichpunkt (;)."]
+    steps = ([f"{lin(k, 0)} ausklammern: {lin(k, 0)} · (x {sgn(-q)}) = 0"] if level == 3 else []) + \
             [f"Erster Faktor 0: x = {num(p)}", f"Zweiter Faktor 0: x = {num(q)}"]
     return set_task(f"Löse: {shown} = 0", [p, q], hints, steps, f"qn:{level}:{p}:{q}")
 
@@ -187,7 +195,17 @@ def qf_nullstellen(rng, level):
     if level == 1:
         shown = f"(x {sgn(-r1)})(x {sgn(-r2)})"
     hints = ["Nullstellen: Setze f(x) = 0 und löse die Gleichung.", "Trenne die Lösungen mit ; (Strichpunkt)."]
-    steps = [f"{shown} = 0", f"x₁ = {num(r1)}, x₂ = {num(r2)}"]
+    if level == 1:
+        steps = [f"{shown} = 0", "Ein Produkt ist 0, wenn ein Faktor 0 ist.",
+                 f"x {sgn(-r1)} = 0 oder x {sgn(-r2)} = 0", f"x₁ = {num(r1)}, x₂ = {num(r2)}"]
+    else:
+        p, q = F(-(r1 + r2)), F(r1 * r2)
+        disc = (p / 2) ** 2 - q
+        steps = [f"{shown} = 0"]
+        if a != 1:
+            steps.append(f": {paren(a)} auf beiden Seiten: {quad(1, int(p), int(q))} = 0")
+        steps += [f"p-q-Formel mit p = {fm(p)}, q = {fm(q)}: (p/2)² − q = {fm(disc)}",
+                  f"x = {fm(-p / 2)} ± {fm(F(abs(r1 - r2), 2))}", f"x₁ = {num(min(r1, r2))}, x₂ = {num(max(r1, r2))}"]
     return set_task(f"Berechne die Nullstellen von f(x) = {shown}.", [r1, r2], hints, steps,
                     f"qnu:{level}:{a}:{r1}:{r2}")
 

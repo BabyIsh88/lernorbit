@@ -33,8 +33,8 @@ def prozentwert(rng, level):
     w = g * p / 100
     hints = [f"{num(p)} % bedeutet {num(p)} von 100, also {num(p / 100)}.",
              "Prozentwert = Grundwert · Prozentsatz : 100"]
-    steps = [f"1 % von {num(g)} ist {num(g / 100)}.",
-             f"{num(p)} % sind {num(p)} · {num(g / 100)} = {num(w)}."]
+    steps = [f"1 % von {eur(g)} € ist {eur(g / 100)} €.",
+             f"{num(p)} % sind {num(p)} · {eur(g / 100)} € = {eur(w)} €."]
     return number_task(f"Berechne {num(p)} % von {eur(g)} €.", w, hints, steps, f"pw:{p}:{g}",
                        expr=dec_expr(w), unit="€")
 
@@ -43,10 +43,10 @@ def prozentwert(rng, level):
 def grundwert(rng, level):
     p, g = _pg(rng, level)
     w = g * p / 100
-    hints = [f"Wenn {num(p)} % genau {num(w)} sind, wie viel ist dann 1 %?",
+    hints = [f"Wenn {num(p)} % genau {num(w)} km sind, wie viel ist dann 1 %?",
              "Grundwert = Prozentwert : Prozentsatz · 100"]
-    steps = [f"1 % sind {num(w)} : {num(p)} = {num(w / p)}.",
-             f"100 % sind 100 · {num(w / p)} = {num(g)}."]
+    steps = [f"1 % sind {num(w)} km : {num(p)} = {num(w / p)} km.",
+             f"100 % sind 100 · {num(w / p)} km = {num(g)} km."]
     return number_task(f"{num(p)} % einer Strecke sind {num(w)} km. Wie lang ist die ganze Strecke?",
                        g, hints, steps, f"gw:{p}:{g}", expr=dec_expr(g), unit="km")
 
@@ -56,8 +56,9 @@ def prozentsatz(rng, level):
     p, g = _pg(rng, level)
     w = g * p / 100
     name, pron = person(rng)
-    hints = ["Teile den Teil durch das Ganze.", "Prozentsatz = Prozentwert : Grundwert · 100"]
-    steps = [f"{num(w)} : {num(g)} = {num(w / g)}", f"{num(w / g)} · 100 = {num(p)}, also {num(p)} %."]
+    hints = [f"Teile den ausgegebenen Betrag durch das Ersparte: {eur(w)} : {eur(g)}.",
+             "Prozentsatz = Prozentwert : Grundwert · 100"]
+    steps = [f"{eur(w)} € : {eur(g)} € = {num(w / g)}", f"{num(w / g)} · 100 = {num(p)}, also {num(p)} %."]
     return number_task(f"{name} hat {eur(g)} € gespart und gibt davon {eur(w)} € aus. "
                        f"Wie viel Prozent des Ersparten sind das?", p, hints, steps, f"ps:{p}:{g}",
                        expr=dec_expr(p), unit="%")
@@ -70,12 +71,15 @@ def rabatt(rng, level):
     up = level == 3 and rng.random() < 0.5
     neu = g * (100 + p) / 100 if up else g * (100 - p) / 100
     if up:
-        prompt = f"Ein Fahrrad kostet {eur(g)} €. Der Preis steigt um {num(p)} %. Wie viel kostet es jetzt?"
+        prompt = f"Ein Fahrrad kostet {eur(g)} €. Der Preis steigt um {num(p)} %. Wie viel kostet es danach?"
         hints = [f"Der neue Preis ist {num(100 + p)} % vom alten Preis."]
         steps = [f"{num(p)} % von {eur(g)} € sind {eur(g * p / 100)} €.",
                  f"{eur(g)} € + {eur(g * p / 100)} € = {eur(neu)} €"]
     else:
-        prompt = f"Eine Jacke kostet {eur(g)} €. Im Sale gibt es {num(p)} % Rabatt. Wie viel kostet sie jetzt?"
+        # Ware passend zum Preis: eine Jacke für 1180 € wäre unrealistisch
+        thing, it = ("Eine Jacke", "sie") if g <= 250 else ("Ein Fahrrad", "es") if g <= 800 else ("Ein Laptop", "er")
+        prompt = (f"{thing} kostet {eur(g)} €. Im Angebot gibt es {num(p)} % Rabatt. "
+                  f"Wie viel kostet {it} mit Rabatt?")
         hints = [f"Du zahlst noch {num(100 - p)} % des Preises."]
         steps = [f"{num(p)} % von {eur(g)} € sind {eur(g * p / 100)} €.",
                  f"{eur(g)} € − {eur(g * p / 100)} € = {eur(neu)} €"]
@@ -93,13 +97,15 @@ def zinsen(rng, level):
         if (z * 100).denominator == 1:  # glatte Cent-Beträge
             break
     zeit = "ein Jahr" if months == 12 else f"{months} Monate"
+    # „zu 4 % Zinsen“ für 9 Monate wäre mehrdeutig: Der Zinssatz gilt immer pro Jahr.
     hints = ["Jahreszinsen = Kapital · Zinssatz : 100"]
     if months != 12:
         hints.append(f"Für {months} Monate gibt es nur {frac_markup(months, 12)} der Jahreszinsen.")
-    steps = [f"Jahreszinsen: {num(k)} · {num(p)} : 100 = {eur(k * p / 100)} €"]
+    steps = [f"Jahreszinsen: {eur(k)} € · {num(p)} : 100 = {eur(k * p / 100)} €"]
     if months != 12:
-        steps.append(f"Für {months} Monate: {num(k * p / 100)} · {months} : 12 = {eur(z)} €")
-    return number_task(f"Du legst {eur(k)} € für {zeit} zu {num(p)} % Zinsen an. Wie viele Zinsen bekommst du?",
+        steps.append(f"Für {months} Monate: {eur(k * p / 100)} € · {months} : 12 = {eur(z)} €")
+    return number_task(f"Du legst {eur(k)} € für {zeit} an. Die Bank zahlt {num(p)} % Zinsen pro Jahr. "
+                       "Wie viel Euro Zinsen bekommst du?",
                        z, hints, steps, f"zi:{k}:{p}:{months}", expr=dec_expr(z), unit="€")
 
 
@@ -118,7 +124,7 @@ def zinseszins(rng, level):
              f"{num(k)} · {pw(num(q), n)} {approx(exact, 4)}",
              "Auf zwei Nachkommastellen (Cent) runden."]
     return rounded_task(f"{eur(k)} € werden {n} Jahre lang mit {num(p)} % Zinseszins angelegt. "
-                        "Wie viel Geld ist es dann? Runde auf Cent.", exact, 2, hints, steps,
+                        "Wie viel Geld ist es dann insgesamt? Runde auf Cent.", exact, 2, hints, steps,
                         f"zz:{k}:{p}:{n}", unit="€")
 
 

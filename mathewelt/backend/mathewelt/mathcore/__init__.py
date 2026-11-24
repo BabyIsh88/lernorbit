@@ -5,6 +5,7 @@ from . import gen_algebra, gen_func, gen_geo, gen_percent, gen_powers  # noqa: F
 from . import gen_oberstufe  # noqa: F401  (Klasse 11–12)
 from . import gen_klasse67  # noqa: F401  (Klasse 5–7 Ergänzung)
 from . import gen_klasse7  # noqa: F401  (Klasse 7: rationale Zahlen, Koordinatensystem, Terme aufstellen)
+from . import gen_klasse7_mehr  # noqa: F401  (Klasse 7: viele weitere Aufgabentypen, Winkel, Daten)
 from .checker import CheckResult, check
 from .registry import DEFAULT_ACTIVE, generator_fits_grade, SCHOOL_GRADES, topics_for_grade, LEVEL_NAMES, LEVELS, REGISTRY, TOPICS, Task, by_topic, generate, run_selftests, selftest
 

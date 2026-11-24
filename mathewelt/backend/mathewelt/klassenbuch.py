@@ -56,6 +56,9 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
         "potenzen": ["potenz", "wurzel", "quadratwurzel", "zehnerpotenz"],
         "pythagoras": ["pythagoras", "hypotenuse", "kathete"],
         "stochastik": ["wahrscheinlichkeit", "zufall", "baumdiagramm", "haeufigkeit"],
+        "winkel": ["winkel", "nebenwinkel", "scheitelwinkel", "stufenwinkel", "wechselwinkel", "winkelsumme",
+                   "innenwinkel", "geradenkreuzung"],
+        "daten": ["mittelwert", "durchschnitt", "median", "zentralwert", "spannweite", "statistik"],
     },
     "physik": {
         "waerme": ["aggregatzustand", "schmelzen", "sieden", "verdampfen", "kondensieren", "teilchenmodell",

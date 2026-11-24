@@ -1,5 +1,30 @@
 # Änderungen
 
+## 0.1.22
+- **Schönere Kinderseiten**: einheitliche Farben, besser lesbar im dunklen Design, größere Touchflächen, Tagesfortschritt in der
+  Begrüßung („1 von 3 erledigt“), Fachkacheln mit Symbolfläche, größere Aufgabe und größeres Antwortfeld, klare Knopfreihe
+  („Antwort prüfen“, „💡 Hilfe“), Rückmeldung mit Symbol und kurzer Animation (entfällt bei „weniger Bewegung“), gut sichtbarer
+  Fokusrahmen. Andere Fächer bedienen sich wie Mathe („Antwort prüfen“, „Nächste Aufgabe →“).
+- **Übersichtlicherer Elternbereich**: Kacheln für heute, diese Woche, Sterne und offene Belohnungen; neue Karte „Wartet auf dich“
+  (Belohnungen, freie Antworten prüfen, pausierte Themen, Lehrstoff-Fehler, Klassenbuch-Vorschläge). Reiter mit Symbolen, Tabellen
+  werden auf dem Handy zu Karten, Knöpfe bestätigen kurz „✓ Gespeichert“ und lösen nichts doppelt aus. Mathe-Themen klappbar mit
+  Hinweis auf ungespeicherte Änderungen, Einstellungen in Bereiche gegliedert, Sterne & Belohnungen mit erklärtem Ablauf.
+- **43 neue Mathe-Aufgabentypen für Klasse 7**: Zuordnungen (erkennen, Dreisatz mit Zwischenschritt und zusammengesetzt, Alltag,
+  Faktor, Lücken, Graph, Preisvergleich), rationale Zahlen (Betrag und Gegenzahl, Klammern, Rechenketten, Temperatur, Kontostand,
+  Zahlengerade, fehlende Zahl, Höhen), Terme (zwei Variablen, gleichartige Glieder, Minusklammer, Term und Text, Figuren,
+  Wertetabelle, Produkte), Koordinaten (Mittelpunkt, Verschieben, fehlender Eckpunkt, Flächen), Brüche und Dezimalzahlen gemischt,
+  Rückwärtsrechnen, Einsetzen, Prozent-Grundlagen. Neue Themen **Winkel** und **Daten auswerten**.
+- Neue Aufgabentypen kommen bei bestehenden Installationen **ausgeschaltet** dazu. Einschalten über den Elternbereich,
+  „Lehrstoff der Woche“ oder den Klassenbuch-Vorschlag. Das Klassenbuch erkennt jetzt auch Winkel- und Statistik-Stoff.
+- **Verständlichere Mathe-Aufgaben**: Texte, Hinweise und Rechenwege von rund 45 Aufgabentypen überarbeitet (klarere Fragen,
+  realistische Preise und Sachaufgaben, Einheiten, ausführlichere Rechenwege). Zinssatz ausdrücklich „pro Jahr“; Ergebnisse wie 1/3
+  werden ausdrücklich als Bruch verlangt.
+- Fehler behoben: Bruch-Ergebnisse, die sich als Dezimalzahl nicht eintippen ließen, „Jonass Mutter“, kgV-Hinweis passte nicht zum
+  Rechenweg, Brüche in „Rationale Zahlen“ Stufe 2, Dezimal-Teilen Stufe 1 ohne Komma, Gleitkomma-Reste im Rechenweg, ein Hinweis
+  verriet das Ergebnis. Ein Update zieht eine für später geplante Lernplan-Änderung nicht mehr auf heute vor. Temperaturen dürfen
+  mit „°C“ eingegeben werden.
+- Neuer automatischer Verständlichkeits-Test für alle Mathe-Aufgaben; 391 neue Tests (insgesamt 1225). Neue Bilder in der Doku.
+
 ## 0.1.21
 - **Lernplan der nächsten Woche ansehen**: Ist ein Lernplan vorgemerkt (z. B. nach „Lernplan übernehmen“), zeigt die Lernplan-Tabelle zwei Knöpfe: „Gilt jetzt“ und „Ab Mo …“. So sieht man den kommenden Plan schon vorher und kann ihn mit „ab nächster Woche“ noch ändern.
 

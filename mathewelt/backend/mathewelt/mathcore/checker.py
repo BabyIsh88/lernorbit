@@ -230,7 +230,7 @@ _VAR_PREFIX = re.compile(r"^\s*[a-z](?:_?\d)?\s*=\s*", re.I)
 
 
 _RE_DOT_GROUPS = re.compile(r"^[+\-−–]?\d{1,3}(\.\d{3})+$")
-_RE_UNIT = re.compile(r"(?<=[\d/,])\s*(€|%|°|[A-Za-zÄÖÜäöüß]{1,10}[²³]?)\.?$")
+_RE_UNIT = re.compile(r"(?<=[\d/,])\s*(€|%|°C?|[A-Za-zÄÖÜäöüß]{1,10}[²³]?)\.?$")
 
 
 def _strip_parens(text: str) -> str:
