@@ -101,8 +101,11 @@ def written_mult(a: int, b: int) -> tuple[dict, list[str]]:
         partials.append((end, a * d))
         name = ORDINAL[i] if i < len(ORDINAL) else f"{i + 1}."
         shift = "" if i == 0 else " Diese Zeile beginnt eine Stelle weiter rechts als die Zeile darüber."
-        W.step(f"Jetzt kommt die {name} Ziffer von {b}: die {d}. Du rechnest {a} · {d}, "
-               f"immer von rechts nach links. Die erste Ziffer, die du ausrechnest, schreibst du genau unter die {d}.{shift}",
+        if multi:
+            intro = f"Jetzt kommt die {name} Ziffer von {b}: die {d}. Du rechnest {a} · {d}, immer von rechts nach links."
+        else:
+            intro = f"Du rechnest {a} · {d}, immer von rechts nach links."
+        W.step(f"{intro} Die erste Ziffer, die du ausrechnest, schreibst du genau unter die {d}.{shift}",
                focus=[(r_top, end)])
         if i == 0 or not multi:
             first_digit_step = W.k + 1
@@ -201,7 +204,8 @@ def written_div(n: int, d: int) -> tuple[dict, list[str]]:
     r_top = W.row()
     qcols = list(range(cols - len(sq), cols))
     dcells = [(r_top, off + len(sn) + 1 + i) for i in range(len(sd))]
-    W.step(f"Schreibe die Aufgabe hin: {n} : {d} =. Beim Teilen rechnest du von links nach rechts.")
+    W.step(f"Schreibe die Aufgabe hin: {n} : {d} = … Das Ergebnis schreibst du hinter das Gleichheitszeichen. "
+           "Beim Teilen rechnest du von links nach rechts.")
     W.put(r_top, off + len(top) - 1, top)
     # Startzahl: so viele Ziffern, bis der Teiler hineinpasst
     j = 0
@@ -237,7 +241,7 @@ def written_div(n: int, d: int) -> tuple[dict, list[str]]:
         if last_round:
             reveal = W.k + 1
         W.step(f"Teilen: Wie oft passt {d} in {cur}? {qd}-mal ({', '.join(tries)}). "
-               f"Schreibe {qd} oben ins Ergebnis.", focus=cur_cells + dcells)
+               + (f"Schreibe {qd} ins Ergebnis hinter das Gleichheitszeichen." if qi == 0 else f"Schreibe {qd} ins Ergebnis, rechts neben die Ziffern davor."), focus=cur_cells + dcells)
         W.put(r_top, qcols[qi], str(qd))
         q_cell = (r_top, qcols[qi])
         qi += 1

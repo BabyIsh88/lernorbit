@@ -126,7 +126,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.21"
+APP_VERSION = "0.1.22"
 
 
 class MathError(Exception):
@@ -232,17 +232,28 @@ class Mathewelt:
                 self.db.x("INSERT INTO config_versions(effective_from,created_at,created_by,note,data) VALUES(?,?,?,?,?)",
                           ("2000-01-01", now, "system", "Startkonfiguration: je ein Drittel", _j(data)))
             # Neue eingebaute Generatoren nach einem Update: als inaktiv ergänzen, nie automatisch aktivieren
-            latest = self.latest_config()
-            changed = False
-            for s in self.db.q("SELECT id, topic_id FROM subtopics"):
-                t = latest["topics"].setdefault(s["topic_id"], {"status": "inactive", "weight": 1, "count": None,
-                                                                "difficulty": "auto", "subtopics": {}})
-                if s["id"] not in t["subtopics"]:
-                    t["subtopics"][s["id"]] = {"status": "inactive", "difficulty": "auto"}
-                    changed = True
-            if changed:
-                self._insert_config(latest, self.clock.today().isoformat(), "system",
-                                    "Neue Aufgabentypen als inaktiv ergänzt")
+            # (in die heute gültige Konfiguration; von den Eltern geplante spätere Versionen werden nur ergänzt,
+            # nicht vorgezogen)
+            subs = self.db.q("SELECT id, topic_id FROM subtopics")
+
+            def add_missing(cfg: dict) -> bool:
+                changed = False
+                for s in subs:
+                    t = cfg["topics"].setdefault(s["topic_id"], {"status": "inactive", "weight": 1, "count": None,
+                                                                 "difficulty": "auto", "subtopics": {}})
+                    if s["id"] not in t.setdefault("subtopics", {}):
+                        t["subtopics"][s["id"]] = {"status": "inactive", "difficulty": "auto"}
+                        changed = True
+                return changed
+
+            today = self.clock.today().isoformat()
+            for row in self.db.q("SELECT id, data FROM config_versions WHERE effective_from>?", (today,)):
+                planned = json.loads(row["data"])
+                if add_missing(planned):
+                    self.db.x("UPDATE config_versions SET data=? WHERE id=?", (_j(planned), row["id"]))
+            current = self.config_for(self.clock.today())
+            if add_missing(current):
+                self._insert_config(current, today, "system", "Neue Aufgabentypen als inaktiv ergänzt")
 
     # ------------------------------------------------------------ Namen
 

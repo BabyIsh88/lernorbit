@@ -96,7 +96,7 @@ def gross(rng, level):
     z = za + zb
     nullen = "einer Null" if z == 1 else f"{z} Nullen"
     hints = [f"Rechne zuerst ohne die Nullen: {ca} · {cb}.",
-             "Hänge danach die Null an." if z == 1 else f"Hänge danach alle {z} Nullen an."]
+             "Hänge danach die Null an." if z == 1 else f"Hänge danach die {z} Nullen an."]
     steps = [f"Ohne Nullen: {ca} · {cb} = {ca * cb}",
              f"Nullen zählen: {za} + {zb} = {z}",
              f"{ca * cb} mit {nullen}: {num(p)}"]
@@ -119,9 +119,13 @@ def schriftlich(rng, level):
     if b % 10 == 0:
         b += 1
     p = a * b
-    hints = [f"Beginne mit der ersten Ziffer von {num(b)} und multipliziere {num(a)} damit. "
-             "Die letzte Ziffer des Ergebnisses steht unter dieser Ziffer.",
-             "Für jede weitere Ziffer rückst du eine Stelle nach rechts. Am Ende addierst du alle Zeilen."]
+    if b < 10:
+        hints = [f"Rechne {num(a)} · {b} von rechts nach links: erst die Einer, dann die Zehner, dann die Hunderter.",
+                 "Was über 9 hinausgeht, merkst du dir als Übertrag und zählst es bei der nächsten Stelle dazu."]
+    else:
+        hints = [f"Beginne mit der ersten Ziffer von {num(b)} und multipliziere {num(a)} damit. "
+                 "Die letzte Ziffer dieser Zeile steht genau unter dieser Ziffer.",
+                 "Für jede weitere Ziffer rückst du eine Stelle nach rechts. Am Ende addierst du alle Zeilen."]
     grid, steps = written_mult(a, b)
     t = number_task(f"Rechne schriftlich: {num(a)} · {num(b)}", p, hints, steps, f"msc:{a}*{b}",
                     expr=f"F({a})*F({b})")
@@ -211,13 +215,15 @@ def _sach_hefte(rng, level):
             price += F(1, 100)
     total = price * n
     who, pr = person(rng)
+    # Ein Heft für 8,65 € gibt es nicht: teurere Preise gehören zu einem Taschenbuch
+    one, many = ("Ein Heft", "Hefte") if price < 4 else ("Ein Taschenbuch", "Taschenbücher")  # Dativ: + „n“
     return number_task(
-        f"Ein Heft kostet {eur(price)} €. "
-        f"{who} kauft {n} Hefte. Wie viel muss {pr} bezahlen?",
+        f"{one} kostet {eur(price)} €. "
+        f"{who} kauft {n} {many}. Wie viel muss {pr} bezahlen?",
         total,
         ["Gleich viele gleiche Dinge: Das ist eine Malaufgabe.",
          f"Rechne Preis · Anzahl: {num(price, 2 if price.denominator != 1 else None)} · {n}."],
-        [f"Gesucht: Preis von {n} Heften", f"{eur(price)} € · {n} = {eur(total)} €"],
+        [f"Gesucht: Preis von {n} {many}n", f"{eur(price)} € · {n} = {eur(total)} €"],
         f"msa:hefte:{price}*{n}", unit="€", expr=f"{dec_expr(price)}*F({n})")
 
 
@@ -260,7 +266,7 @@ def _sach_flaeche(rng, level):
     elif level == 2:
         a, b = rng.randint(12, 35), rng.randint(6, 19)
         unit = "m²"
-        prompt = f"Ein Klassenzimmer ist {a} m lang und {b} m breit. Wie groß ist die Fläche?"
+        prompt = f"Ein Garten ist {a} m lang und {b} m breit. Wie groß ist seine Fläche?"
     else:
         a, b = _dec(rng, 21, 89, 1), _dec(rng, 11, 49, 1)
         unit = "m²"
@@ -314,8 +320,13 @@ def _sach_wasser(rng, level):
     liter = rng.randint(3, 9) * 10 if level == 1 else rng.randint(95, 180) if level == 2 else rng.randint(110, 260)
     days = rng.randint(2, 7) if level == 1 else rng.choice([7, 14, 30, 31])
     total = liter * days
+    if level == 1:
+        who, _ = person(rng)
+        prompt = f"{who} verbraucht beim Duschen jeden Tag {liter} Liter Wasser. Wie viele Liter sind das in {days} Tagen?"
+    else:
+        prompt = f"Eine Familie verbraucht jeden Tag {liter} Liter Wasser. Wie viele Liter sind das in {days} Tagen?"
     return number_task(
-        f"Eine Familie verbraucht am Tag etwa {liter} Liter Wasser. Wie viele Liter sind das in {days} Tagen?",
+        prompt,
         total, ["Jeden Tag wird gleich viel verbraucht.", f"Rechne {liter} · {days}."],
         [f"{liter} Liter · {days} = {num(total)} Liter"], f"msa:wa:{liter}*{days}", unit="Liter",
         expr=f"F({liter})*F({days})")

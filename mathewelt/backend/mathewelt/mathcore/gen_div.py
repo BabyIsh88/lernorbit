@@ -43,13 +43,13 @@ def mit_rest(rng, level):
         n = d * rng.randint(21, 199) + rng.randint(1, d - 1)
     q, r = divmod(n, d)
     hints = [f"Suche die größte Zahl, die mal {d} noch höchstens {num(n)} ergibt.",
-             "Was dann bis zur Ausgangszahl fehlt, ist der Rest. Er ist immer kleiner als der Teiler."]
+             f"Was dann noch bis {num(n)} fehlt, ist der Rest. Er ist immer kleiner als {d}."]
     grid, steps = written_div(n, d) if n >= 100 else (None, [
         f"{q} · {d} = {q * d}, das passt noch in {n}.",
         f"{(q + 1)} · {d} = {(q + 1) * d}, das ist schon zu groß.",
         f"Rest: {n} − {q * d} = {r}"])
     steps.append(f"Probe: {q} · {d} + {r} = {num(n)}")
-    t = remainder_task(f"Berechne {num(n)} : {d} mit Rest", n, d, hints, steps, f"dmr:{n}:{d}")
+    t = remainder_task(f"Teile mit Rest: {num(n)} : {d}", n, d, hints, steps, f"dmr:{n}:{d}")
     t.written = grid
     return t
 
@@ -64,8 +64,8 @@ def schriftlich(rng, level):
     else:
         d, q = rng.randint(12, 48), rng.randint(102, 899)
     n = d * q
-    hints = ["Beginne links: Wie oft passt der Teiler in die ersten Ziffern?",
-             "Schreibe den Rest auf und hole die nächste Ziffer herunter."]
+    hints = [f"Beginne links: Wie oft passt {d} in die ersten Ziffern von {num(n)}?",
+             "Ziehe ab, schreibe den Rest darunter und hole die nächste Ziffer herunter."]
     grid, steps = written_div(n, d)
     steps.append(f"Probe: {num(q)} · {d} = {num(n)}")
     t = number_task(f"Rechne schriftlich: {num(n)} : {d}", q, hints, steps, f"dsc:{n}:{d}",
@@ -88,13 +88,21 @@ def dezimal(rng, level):
         q = F(rng.randint(11, 99), rng.choice([1, 10]))
     if q == 1:  # „0,7 : 0,7“ wäre zu leicht
         q = F(rng.randint(11, 99), 10)
+    while level == 1 and q.denominator == 1:  # „40 : 5 = 8“ hätte gar kein Komma
+        q = F(rng.randint(11, 99), 10)
     n = q * d
     shift = decimal_places(d)
     if shift == 0:
-        hints = ["Teile wie gewohnt und setze das Komma im Ergebnis, sobald du das Komma der ersten Zahl überschreitest.",
-                 f"Du kannst auch mit {num(n * 10)} : {num(d)} rechnen und das Ergebnis durch 10 teilen."]
-        steps = [f"{num(n)} : {num(d)}: Komma im Ergebnis an der gleichen Stelle setzen.",
-                 f"{num(n)} : {num(d)} = {num(q)}", f"Probe: {num(q)} · {num(d)} = {num(n)}"]
+        if n.denominator == 1:  # z. B. 19 : 2 = 9,5: Es bleibt ein Rest, dann geht es mit Komma weiter
+            hints = [f"{num(n)} : {num(d)} geht nicht glatt auf. Schreibe {num(n)} als {num(n)},0 und rechne hinter dem Komma weiter.",
+                     f"Du kannst auch {num(n * 10)} : {num(d)} rechnen und das Ergebnis durch 10 teilen."]
+            steps = [f"{num(n)} = {num(n)},0. Wenn du beim Teilen das Komma erreichst, setzt du auch im Ergebnis ein Komma.",
+                     f"{num(n)} : {num(d)} = {num(q)}", f"Probe: {num(q)} · {num(d)} = {num(n)}"]
+        else:
+            hints = ["Teile wie gewohnt. Sobald du beim Teilen über das Komma kommst, setzt du auch im Ergebnis ein Komma.",
+                     f"Du kannst auch {num(n * 10)} : {num(d)} rechnen und das Ergebnis durch 10 teilen."]
+            steps = [f"Teile {num(n)} : {num(d)} wie gewohnt. Kommst du über das Komma, setzt du auch im Ergebnis ein Komma.",
+                     f"{num(n)} : {num(d)} = {num(q)}", f"Probe: {num(q)} · {num(d)} = {num(n)}"]
     else:
         nn, dd = n * 10**shift, d * 10**shift
         hints = ["Verschiebe das Komma bei beiden Zahlen gleich weit nach rechts, bis der Teiler eine ganze Zahl ist.",
@@ -134,7 +142,7 @@ def _sach_teilen(rng, level):
         k, each = rng.randint(2, 6), rng.randint(3, 9)
         money = F(k * each)
         return number_task(
-            f"{k} Kinder teilen sich {eur(money)} € gerecht. Wie viel bekommt jedes Kind?",
+            f"{k} Kinder teilen sich {eur(money)} € gerecht. Wie viel Euro bekommt jedes Kind?",
             each, ["Gerecht teilen heißt: durch die Anzahl der Kinder teilen.", f"Rechne {num(money)} : {k}."],
             [f"{eur(money)} € : {k} = {each} €"], f"dsa:teil:{money}:{k}", unit="€", expr=f"F({money.numerator},{k})")
     k = rng.randint(3, 8)
@@ -145,7 +153,7 @@ def _sach_teilen(rng, level):
     return number_task(
         f"{k} Freundinnen bezahlen zusammen {eur(total)} € für eine Pizza-Party und teilen gerecht. "
         "Wie viel bezahlt jede?",
-        each, ["Teile den Gesamtbetrag durch die Anzahl der Personen.", f"Rechne {num(total, 2)} : {k}."],
+        each, ["Teile den Gesamtbetrag durch die Anzahl der Personen.", f"Rechne {eur(total)} : {k}."],
         [f"{eur(total)} € : {k} = {eur(each)} €", f"Probe: {eur(each)} € · {k} = {eur(total)} €"],
         f"dsa:party:{total}:{k}", unit="€", expr=f"{dec_expr(total)}/F({k})")
 
@@ -234,7 +242,7 @@ def _sach_packung(rng, level):
     total = each * k
     return number_task(
         f"Eine Packung mit {k} {many} kostet {eur(total)} €. Wie viel kostet {one}?",
-        each, ["Teile den Preis der Packung durch die Anzahl in der Packung.", f"Rechne {num(total, 2)} : {k}."],
+        each, ["Teile den Preis der Packung durch die Anzahl in der Packung.", f"Rechne {eur(total)} : {k}."],
         [f"{eur(total)} € : {k} = {eur(each)} €", f"Probe: {eur(each)} € · {k} = {eur(total)} €"],
         f"dsa:pack:{total}:{k}", unit="€", expr=f"{dec_expr(total)}/F({k})")
 

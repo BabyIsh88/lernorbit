@@ -4,7 +4,7 @@ Lernen für Klasse 5 bis 12, das lokal in Home Assistant läuft (früher „Math
 
 - Sechs Fächer mit eigenem Sternenkonto: Mathematik, Deutsch, Geografie, Chemie, Physik und Biologie
 - Tagestraining an Schultagen, freitags Lernzielkontrolle, Wochenende und Ferien frei
-- Mathe: 98 Aufgabentypen in 24 Themen, jedes Mal neue Zahlen, Schwierigkeit passt sich an
+- Mathe: 141 Aufgabentypen in 26 Themen, jedes Mal neue Zahlen, Schwierigkeit passt sich an
 - Andere Fächer: über 2.000 geprüfte Aufgaben mit Bildern, Karten und Lesetexten
 - Hinweise mit Bildhilfen, Rechenweg Schritt für Schritt, schriftliches Rechnen im Kästchenraster
 - Fehlerheft: knifflige Aufgaben kommen nach ein paar Tagen mit neuen Zahlen wieder

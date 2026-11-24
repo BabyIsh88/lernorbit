@@ -42,6 +42,8 @@ Zwei-Faktor-Anmeldung wird nicht unterstützt. Der Abruf nutzt das Paket [edupag
 - **Einstellungen → Lernfreie Tage**: optional Ferien-Sensor und Arbeitstag-Sensor (z. B. aus der Workday-Integration).
 - **Einstellungen → Fehlerheft**: wie viele Wiederholungsaufgaben pro Tagestraining (0 bis 5, Standard 3).
 - **Fächer & Lernplan → Mathe-Themen / Mathe-Wochenplan** (Knöpfe bei Mathematik): Mathe-Themen, Gewichtung, Schwierigkeit, Lehrstoff der Woche; Vorschau je Tag, lernfreie Tage, eigener Tagesplan.
+- **Neue Mathe-Aufgabentypen nach einem Update** kommen immer **ausgeschaltet** dazu, damit sich die Tagesaufgaben nicht ungefragt ändern. Einschalten unter Mathe-Themen, über „Lehrstoff der Woche“ (z. B. „Kontostand, Winkelsumme im Dreieck“) oder mit dem Mathe-Wochenvorschlag. Achtung: Wer die Klasse neu wählt, schaltet alle Themen dieser Klasse ein, auch vorher ausgeschaltete.
+- **Übersicht → Wartet auf dich**: alles, was eine Entscheidung braucht (Belohnungen, freie Antworten, pausierte Themen, Lehrstoff-Fehler, Klassenbuch-Vorschläge) an einer Stelle.
 - **Schulnoten**: Noten aus Klassenarbeiten eintragen und mit dem App-Lernstand vergleichen.
 - **Einstellungen → Neu anfangen**: Lernverlauf löschen und mit dem Einstufungstest neu beginnen. Themen und Einstellungen bleiben, Sterne wahlweise. Vorher wird automatisch gesichert.
 - **Übersicht → Noch nicht im Unterricht**: Unterthemen, die das Kind mit „Hatten wir noch nicht“ gemeldet hat, wieder freigeben. Für die anderen Fächer gibt es eine eigene Karte, freigeben geht dort oder im Aufgabenkatalog („Wieder freigeben“ beim pausierten Thema).
