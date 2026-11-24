@@ -67,7 +67,7 @@ export function svgFigure(name, { pick = false, selected = null, correct = null,
 export async function viewFach(root, subject) {
   const d = await api(`child/fach/${subject}`);
   const p = d.plan;
-  const head = h("div", { class: "card center fach-head", style: { borderTopColor: p.color } },
+  const head = h("div", { class: "card center fach-head", style: `border-top-color:${p.color};--c:${p.color}` },
     h("h2", {}, `${emoji(subject)} ${p.name}`), starRow(d.stars.progress, d.stars.goal, true), h("div", { class: "small muted" }, d.stars.text));
   root.append(head);
   if (d.session) return runSession(root, d.session);
@@ -125,7 +125,7 @@ function runSession(root, s) {
     if (fb) card.append(feedbackBox(t, fb));
     else if (t.hint) card.append(h("div", { class: "banner info small" }, "Tipp: ", t.hint));
 
-    const actions = h("div", { class: "actions" });
+    const actions = h("div", { class: "actions learn-actions" });
     if (!t.done) {
       actions.append(h("button", { class: "btn big", onclick: async (e) => {
         const ans = input.value();
@@ -137,13 +137,13 @@ function runSession(root, s) {
           feedback = { taskId: t.id, ...r.result, wait: true };
           render();
         } catch (err) { toast(err.message); e.target.disabled = false; }
-      } }, t.format === "free" ? "Abgeben" : "Prüfen"));
+      } }, t.format === "free" ? "Abgeben" : "Antwort prüfen"));
     } else {
-      actions.append(h("button", { class: "btn big", onclick: () => { feedback = null; render(); window.scrollTo(0, 0); } },
-        s.tasks.every((x) => x.done) ? "Zum Ergebnis" : "Weiter"));
+      actions.append(h("button", { class: "btn ok big", onclick: () => { feedback = null; render(); window.scrollTo(0, 0); } },
+        s.tasks.every((x) => x.done) ? "Zum Ergebnis" : "Nächste Aufgabe", h("span", { class: "ico", "aria-hidden": "true" }, "→")));
     }
     if (!t.done && !fb) {
-      actions.append(h("button", { class: "btn soft sm", onclick: async () => {
+      actions.append(h("button", { class: "btn ghost sm nt-btn", onclick: async () => {
         if (!confirm(`Hattet ihr das wirklich noch nicht im Unterricht? Dann bekommst du eine andere Aufgabe. ${eltern("nom", true)} sehen, welches Thema das war.`)) return;
         try {
           s = await api(`child/fach/task/${t.id}/not_taught`, { method: "POST" });
@@ -167,7 +167,7 @@ function runSession(root, s) {
         t.explain ? h("div", { class: "small", style: { fontWeight: 400, marginTop: "6px" } }, t.explain) : null);
     }
     if (!t.done) return h("div", { class: "banner reward" }, "Noch nicht ganz.", h("div", { class: "small", style: { fontWeight: 400 } }, "Tipp: ", t.hint || "Lies die Frage noch einmal genau."));
-    return h("div", { class: "banner bad" }, "Leider falsch.",
+    return h("div", { class: "banner bad" }, "Diesmal leider nicht richtig.",
       h("div", { class: "small", style: { fontWeight: 400, marginTop: "6px" } }, h("strong", {}, "Lösung: "), t.solution || ""),
       t.explain ? h("div", { class: "small", style: { fontWeight: 400, marginTop: "6px" } }, t.explain) : null);
   }
@@ -175,7 +175,7 @@ function runSession(root, s) {
 
 function resultCard(s) {
   const r = s.result || {};
-  const card = h("div", { class: "card" },
+  const card = h("div", { class: "card summary-card" + (r.success ? " win" : "") },
     h("h2", {}, r.success ? `Geschafft${comma(names.me)}!` : "Fertig für heute"),
     h("p", { class: "kpi" }, `${r.final_correct} von ${r.total} richtig (${r.pct} %)`),
     h("p", {}, r.success ? (r.star ? `Dein ${s.subject_name}-Stern für heute ist da!` : "Super gemacht!")

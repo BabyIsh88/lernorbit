@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .build import dec_expr, expr_task, number_task
-from .numbers import F, fm, num
+from .numbers import F, fm, is_finite_decimal, num
 from .registry import generator
 
 T = "potenzen"
@@ -40,7 +40,10 @@ def pot_berechnen(rng, level):
         steps = [f"{base}⁰ = 1"]
     else:
         steps = [f"{base}{sup(e)} = 1 / {base}{sup(-e)}", f"{base}{sup(-e)} = {num(F(b) ** -e)}", f"Ergebnis: {fm(val)}"]
-    return number_task(f"Berechne: {base}{sup(e)}", val, hints, steps, f"pb:{b}:{e}", expr=dec_expr(val))
+    prompt = f"Berechne: {base}{sup(e)}"
+    if not is_finite_decimal(F(val)):  # 3⁻² = 1/9: als Dezimalzahl nicht genau eingebbar
+        prompt = f"Berechne {base}{sup(e)}. Gib das Ergebnis als Bruch an."
+    return number_task(prompt, val, hints, steps, f"pb:{b}:{e}", expr=dec_expr(val))
 
 
 @generator("pot.gesetze", T, "Potenzgesetze", "Potenzgesetze anwenden",

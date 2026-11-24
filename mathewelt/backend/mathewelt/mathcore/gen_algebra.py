@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from .algebra import Poly, p_add, p_const, p_mul, p_var, poly_text, term_value
 from .build import dec_expr, expr_task, number_task
-from .numbers import F, fm, eur, num, paren, person
+from .numbers import F, fm, eur, genitive, num, paren, person
 from .registry import generator
 
 TT = "terme"
@@ -57,8 +57,20 @@ def zusammenfassen(rng, level):
     hints = ["Fasse nur gleichartige Glieder zusammen: x mit x, x² mit x², Zahlen mit Zahlen.",
              "Achte auf das Rechenzeichen vor jedem Glied."]
     poly = term_value(res)
-    steps = ["Sortiere: erst die Glieder mit der höchsten Potenz, dann x, dann die Zahlen.",
-             f"Zusammengefasst: {poly_text(poly)}"]
+    if level == 1:
+        groups = [("x-Glieder", [(a, 1), (b, 1)]), ("Zahlen", [(c, 0)])]
+    elif level == 2:
+        groups = [("x-Glieder", [(a, 1), (b, 1)]), ("Zahlen", [(c, 0), (d, 0)])]
+    else:
+        groups = [("x²-Glieder", [(a, 2), (b, 2)]), ("x-Glieder", [(c, 1), (d, 1)])]
+    steps = ["Ordne die Glieder: gleichartige Glieder gehören zusammen."]
+    for label, terms in groups:
+        total = sum(k for k, _ in terms)
+        if len(terms) == 1:
+            steps.append(f"   {label}: Hier gibt es nur {_mono(*terms[0])}.")
+        else:
+            steps.append(f"   {label}: {_raw_sum(terms)} = {_mono(total, terms[0][1]) if total else '0'}")
+    steps.append(f"Zusammengefasst: {poly_text(poly)}")
     return expr_task(f"Fasse zusammen: {prompt_t}", res, hints, steps, f"tz:{prompt_t}", form="simplified")
 
 
@@ -216,7 +228,11 @@ def binomisch(rng, level):
         shown, res, formel = f"({ax} + {b})({ax} − {b})", f"({a}x+{b})*({a}x-{b})", "(a + b)(a − b) = a² − b²"
     poly = term_value(res)
     hints = [f"Nutze die Formel {formel}.", f"Hier ist a = {ax} und b = {b}."]
-    steps = [formel, f"a = {ax}, b = {b}", f"Ergebnis: {poly_text(poly)}"]
+    a2 = f"a² = ({ax})² = {a * a if a != 1 else ''}x²" if a != 1 else "a² = x²"
+    steps = [formel, f"a = {ax}, b = {b}", f"   {a2}"]
+    if kind != 3:
+        steps.append(f"   2ab = 2 · {ax} · {b} = {2 * a * b}x")
+    steps += [f"   b² = {b}² = {b * b}", f"Ergebnis: {poly_text(poly)}"]
     return expr_task(f"Löse mit einer binomischen Formel auf: {shown}", poly_text(poly, ascii_=True),
                      hints, steps, f"tb:{res}", form="simplified")
 
@@ -306,9 +322,12 @@ def gl_einfach(rng, level):
     c = a * x + b
     hints = [f"Bringe zuerst die {num(abs(b))} auf die andere Seite.", f"Teile dann durch {num(a)}."]
     steps = [f"{lin(a, b)} = {fm(c)}",
-             f"{'−' if b > 0 else '+'} {num(abs(b))}: {lin(a, 0)} = {fm(c - b)}",
-             f": {paren(a)}: x = {fm(F(x))}"]
-    return number_task(f"Löse die Gleichung: {lin(a, b)} = {fm(c)}", x, hints, steps,
+             f"{'−' if b > 0 else '+'} {num(abs(b))} auf beiden Seiten: {lin(a, 0)} = {fm(c - b)}",
+             f": {paren(a)} auf beiden Seiten: x = {fm(F(x))}"]
+    prompt = f"Löse die Gleichung: {lin(a, b)} = {fm(c)}"
+    if level == 3:  # x ist hier ein Bruch wie 9/4 oder −8/3: als Dezimalzahl nicht genau eingebbar
+        prompt = f"Löse die Gleichung {lin(a, b)} = {fm(c)}. Gib x als Bruch an (Zähler/Nenner)."
+    return number_task(prompt, x, hints, steps,
                        f"ge:{a}:{b}:{c}", expr=dec_expr(F(x)))
 
 
@@ -351,22 +370,39 @@ def gl_klammern(rng, level):
 def gl_sach(rng, level):
     name, pron = person(rng)
     kind = rng.choice(["raetsel", "alter", "kosten"]) if level > 1 else "raetsel"
+    unit = ""
     if kind == "raetsel":
         x, a, b = rng.randint(2, 20), rng.randint(2, 6), rng.randint(1, 30)
         prompt = f"{name} denkt sich eine Zahl, nimmt sie mal {a} und addiert {b}. Das Ergebnis ist {a * x + b}. Welche Zahl ist es?"
+        sig = prompt
         eq = f"{a}x + {b} = {a * x + b}"
+        what = "Nenne die gedachte Zahl x und schreibe den Text als Gleichung."
+        solve = [f"− {b} auf beiden Seiten: {a}x = {a * x}", f": {a} auf beiden Seiten: x = {x}"]
     elif kind == "alter":
         x, diff = rng.randint(5, 14), rng.randint(20, 35)
-        prompt = (f"{name}s Mutter ist {diff} Jahre älter als {name}. Zusammen sind sie {2 * x + diff} Jahre alt. "
+        prompt = (f"{genitive(name)} Mutter ist {diff} Jahre älter als {name}. Zusammen sind sie {2 * x + diff} Jahre alt. "
                   f"Wie alt ist {name}?")
+        sig = prompt.replace(genitive(name), name + "s", 1)  # Signatur wie bisher
         eq = f"x + (x + {diff}) = {2 * x + diff}"
+        what = f"Nenne {genitive(name)} Alter x. Dann ist die Mutter x + {diff} Jahre alt."
+        solve = [f"Zusammenfassen: 2x + {diff} = {2 * x + diff}", f"− {diff} auf beiden Seiten: 2x = {2 * x}",
+                 f": 2 auf beiden Seiten: x = {x}"]
+        unit = "Jahre"
     else:
         x, grund = rng.randint(2, 9), rng.choice([3, 4, 5, 6])
         preis = F(rng.choice([150, 175, 200, 250]), 100)
         total = grund + preis * x
-        prompt = (f"Ein Fahrradverleih kostet {grund} € Grundgebühr und {eur(preis)} € pro Stunde. "
-                  f"{name} bezahlt {eur(total)} €. Wie viele Stunden fährt {pron}?")
+        prompt = (f"Ein Fahrrad auszuleihen kostet {grund} € Grundgebühr und {eur(preis)} € pro Stunde. "
+                  f"{name} bezahlt insgesamt {eur(total)} €. Wie viele Stunden fährt {pron}?")
+        sig = (f"Ein Fahrradverleih kostet {grund} € Grundgebühr und {eur(preis)} € pro Stunde. "
+               f"{name} bezahlt {eur(total)} €. Wie viele Stunden fährt {pron}?")  # Signatur wie bisher
         eq = f"{grund} + {num(preis)}x = {num(total)}"
-    hints = ["Nenne die gesuchte Zahl x und schreibe den Text als Gleichung.", f"Die Gleichung lautet: {eq}"]
-    steps = [f"Gleichung: {eq}", "Löse nach x auf.", f"x = {num(x)}"]
-    return number_task(prompt, x, hints, steps, f"gs:{kind}:{prompt}", expr=str(x))
+        what = "Nenne die Anzahl der Stunden x und schreibe den Text als Gleichung."
+        solve = [f"− {grund} auf beiden Seiten: {num(preis)}x = {num(total - grund)}",
+                 f": {num(preis)} auf beiden Seiten: x = {x}"]
+        unit = "Stunden"
+    hints = [what, f"Die Gleichung lautet: {eq}"]
+    steps = [f"Gleichung: {eq}", *solve]
+    if unit:
+        steps.append(f"{name} ist {x} Jahre alt." if kind == "alter" else f"{name} fährt {x} Stunden.")
+    return number_task(prompt, x, hints, steps, f"gs:{kind}:{sig}", expr=str(x), unit=unit)

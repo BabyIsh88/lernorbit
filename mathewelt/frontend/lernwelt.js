@@ -50,14 +50,20 @@ export async function viewLernwelt(root) {
   if (p.free) line = p.free_reason === "weekend" ? "Schönes Wochenende! Heute ist lernfrei." : `Heute ist lernfrei: ${p.free_label}.`;
   else if (p.done) line = `${p.weekday}: Alles für heute geschafft. Super!`;
   else line = `${p.weekday}: Heute auf dem Plan: ` + p.planned.map((i) => `${i.name} ${i.count}`).join(", ");
-  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line)));
+  const isDone = (i) => ["geschafft", "bearbeitet", "pruefung"].includes(i.status);
+  const nDone = p.planned.filter(isDone).length;
+  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line),
+    p.planned.length && !p.free ? h("div", { class: "hero-meter" },
+      h("span", { class: "bar", role: "progressbar", "aria-label": "Heute erledigt", "aria-valuemin": 0, "aria-valuemax": p.planned.length, "aria-valuenow": nDone },
+        h("i", { style: { width: `${Math.round(nDone / p.planned.length * 100)}%` } })),
+      h("span", {}, `${nDone} von ${p.planned.length} erledigt`)) : null));
 
   if (p.planned.length) {
     const card = h("div", { class: "card" }, h("h2", {}, "Mein Plan für heute"));
     for (const i of p.planned) {
       const go = h("a", { class: "btn sm", href: i.subject === "mathe" ? "#/mathe" : `#/fach/${i.subject}` },
-        ["geschafft", "bearbeitet", "pruefung"].includes(i.status) ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Los geht's");
-      card.append(h("div", { class: "row plan-row" },
+        isDone(i) ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Los geht's");
+      card.append(h("div", { class: "row plan-row" + (isDone(i) ? " is-done" : "") },
         h("span", { class: "subject-dot", style: { background: i.color } }),
         h("strong", {}, `${emoji(i.subject)} ${i.name}`),
         h("span", { class: "muted" }, `${i.count} Aufgaben${i.required ? "" : ", freiwillig"}`),
@@ -77,7 +83,7 @@ export async function viewLernwelt(root) {
         ? [statusBadge(i.status), i.required ? h("span", { class: "badge review" }, "Pflicht") : null]
         : statusBadge(i.status)),
     ];
-    const attrs = { class: "subject-tile" + (i.enabled ? "" : " off"), style: { borderTopColor: i.color } };
+    const attrs = { class: "subject-tile" + (i.enabled ? "" : " off"), style: `border-top-color:${i.color};--c:${i.color}` };
     const href = i.subject === "mathe" ? "#/mathe" : i.enabled ? `#/fach/${i.subject}` : null;
     tiles.append(href ? h("a", { ...attrs, href }, inner) : h("div", attrs, inner));
   }
@@ -95,7 +101,7 @@ export async function viewStarsAll(root) {
   root.append(h("div", { class: "card" }, h("h2", {}, "Meine Sterne"),
     h("p", { class: "muted" }, `Jedes Fach hat sein eigenes Sternenkonto. Pro Fach gibt es höchstens einen Stern am Tag. Bei 5 Sternen im selben Fach bekommst du einen ${names.reward}.`)));
   for (const s of d.subjects) {
-    const card = h("div", { class: "card subject-stars" + (s.enabled ? "" : " off"), style: { borderLeftColor: s.color } },
+    const card = h("div", { class: "card subject-stars" + (s.enabled ? "" : " off"), style: `border-left-color:${s.color};--c:${s.color}` },
       h("div", { class: "row" }, h("span", { class: "tile-ico", "aria-hidden": "true" }, emoji(s.subject)), h("h3", { style: { margin: 0 } }, s.subject_name),
         h("span", { class: "spacer" }), h("span", { class: "muted small" }, s.enabled ? `${s.balance} Stern${s.balance === 1 ? "" : "e"}` : "kommt bald")),
       starRow(s.progress, s.goal, true),

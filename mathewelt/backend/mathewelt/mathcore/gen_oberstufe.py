@@ -13,7 +13,7 @@ from fractions import Fraction
 from .algebra import p_diff, p_eval, p_integrate, poly_text, term_value
 from .build import approx, dec_expr, expr_task, number_task, rounded_task, set_task
 from .gen_algebra import lin, lin_ascii, nz, sgn
-from .numbers import F, approx_text, fm, pfm, frac_markup, num, paren, person, pw
+from .numbers import F, approx_text, fm, pfm, frac_markup, is_finite_decimal, num, paren, person, pw
 from .registry import generator
 
 TA, TI, TE, TV, TS = "ableitungen", "integrale", "exp_log", "vektoren", "stochastik"
@@ -78,7 +78,7 @@ def abl_tangente(rng, level):
     m, fa = p_eval(p_diff(f), a), p_eval(f, a)
     b = fa - m * a
     hints = ["Die Tangente hat die Steigung m = f'(a) und geht durch den Punkt (a | f(a)).",
-             "Tangente: y = f'(a) · (x − a) + f(a). Gib nur den Term an, z. B. 3x - 2."]
+             "Tangente: y = f'(a) · (x − a) + f(a). Gib nur den Term an, z. B. 3x − 2."]
     steps = [f"f({num(a)}) = {fm(fa)}", f"f'(x) = {show(p_diff(f))}, also m = f'({num(a)}) = {fm(m)}",
              f"b = f(a) − m · a = {fm(fa)} − {pfm(m)} · {paren(a)} = {fm(b)}", f"t(x) = {lin(m, b)}"]
     return expr_task(f"Bestimme die Gleichung der Tangente an f(x) = {show(f)} im Punkt mit x = {num(a)}.",
@@ -153,7 +153,8 @@ def int_bestimmt(rng, level):
     hints = ["Bilde eine Stammfunktion F.", f"Rechne F({num(b)}) − F({num(a)})."]
     steps = [f"F(x) = {show(big)}", f"F({num(b)}) = {fm(p_eval(big, b))}", f"F({num(a)}) = {fm(p_eval(big, a))}",
              f"Integral = {fm(p_eval(big, b))} − {pfm(p_eval(big, a))} = {fm(val)}"]
-    return number_task(f"Berechne das Integral von {num(a)} bis {num(b)} über f(x) = {show(f)}.", val, hints, steps,
+    bruch = "" if is_finite_decimal(F(val)) else " Gib das Ergebnis als Bruch an."
+    return number_task(f"Berechne das Integral von {num(a)} bis {num(b)} über f(x) = {show(f)}.{bruch}", val, hints, steps,
                        f"ib:{ascii_(f)}:{a}:{b}", expr=dec_expr(val))
 
 
@@ -169,7 +170,8 @@ def int_flaeche(rng, level):
     hints = ["Die Nullstellen sind die Grenzen der Fläche.", "Liegt die Fläche unter der x-Achse, wird das Integral negativ: Nimm den Betrag."]
     steps = [f"Nullstellen: x = {num(r1)} und x = {num(r2)}", f"F(x) = {show(big)}",
              f"|F({num(r2)}) − F({num(r1)})| = {fm(val)}"]
-    return number_task(f"Wie groß ist die Fläche, die der Graph von f(x) = {show(f)} mit der x-Achse einschließt?",
+    bruch = "" if is_finite_decimal(F(val)) else " Gib sie als Bruch an (FE = Flächeneinheiten)."
+    return number_task(f"Wie groß ist die Fläche, die der Graph von f(x) = {show(f)} mit der x-Achse einschließt?{bruch}",
                        val, hints, steps, f"if:{ascii_(f)}", expr=dec_expr(val), unit="FE")
 
 
@@ -323,7 +325,7 @@ def sto_laplace(rng, level):
         r, b, g = rng.randint(1, 8), rng.randint(1, 8), rng.choice([0, 2, 3, 4, 5, 6])
         n = r + b + g
         p = F(r, n)
-        prompt = (f"In einer Urne liegen {r} rote, {b} blaue" + (f" und {g} grüne" if g else "") +
+        prompt = ((f"In einer Urne liegen {r} rote, {b} blaue und {g} grüne" if g else f"In einer Urne liegen {r} rote und {b} blaue") +
                   " Kugeln. Du ziehst eine Kugel. Wie groß ist die Wahrscheinlichkeit für Rot?")
         steps = [f"Günstig: {r}, möglich: {n}", f"P = {frac_markup(r, n)} = {fm(p)}"]
     else:

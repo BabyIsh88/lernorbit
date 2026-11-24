@@ -6,7 +6,7 @@ from math import gcd
 
 from .build import compare_task, dec_expr, number_task
 from .fracsteps import Way, teile
-from .numbers import F, fm, fmt_decimal, frac_markup, genitive, mixed_markup, num, person
+from .numbers import F, eur, fm, fmt_decimal, frac_markup, genitive, mixed_markup, num, person
 from .registry import generator
 
 T = "brueche"
@@ -45,7 +45,7 @@ def verstehen(rng, level):
         who, _ = person(rng)
         return number_task(
             f"{thing[0]} ist in {n} gleich große {thing[1]} geteilt. {who} isst {k} davon. "
-            "Welcher Bruchteil ist das? (als Bruch, z. B. 5/7)",
+            f"Welchen Bruchteil hat {who} gegessen? Schreibe ihn als Bruch, z. B. 5/7.",
             F(k, n),
             ["Der Nenner sagt, in wie viele gleiche Teile das Ganze geteilt ist.",
              "Der Zähler sagt, wie viele Teile genommen werden."],
@@ -125,7 +125,7 @@ def erweitern(rng, level):
         k = rng.randint(6, 15)
     D = d * k
     return number_task(
-        f"Erweitere {fx(n, d)} auf den Nenner {D}. (Schreibe den ganzen Bruch mit Zähler und Nenner.)",
+        f"Erweitere {fx(n, d)} auf den Nenner {D}. Gib den ganzen Bruch ein, also Zähler und Nenner.",
         F(n, d),
         [f"Mit welcher Zahl musst du {d} malnehmen, um {D} zu erhalten?",
          f"Nimm den Zähler mit derselben Zahl ({k}) mal."],
@@ -173,8 +173,12 @@ def vergleichen(rng, level):
             w = rng.randint(1, 3)
             left = (left[0] + w * left[1], left[1])
             right = (right[0] + w * right[1], right[1])
-        hints = ["Die Brüche liegen nah beieinander. Bringe sie auf einen gemeinsamen Nenner.",
-                 f"Ein gemeinsamer Nenner ist {lcm(left[1], right[1])}."]
+        if left[0] == right[0]:
+            hints = ["Beide Brüche haben denselben Zähler.",
+                     "Bei gleichem Zähler ist der Bruch mit dem kleineren Nenner größer, weil die Teile größer sind."]
+        else:
+            hints = ["Die Brüche liegen nah beieinander. Bringe sie auf einen gemeinsamen Nenner.",
+                     f"Ein gemeinsamer Nenner ist {lcm(left[1], right[1])}."]
     L, R = F(*left), F(*right)
     m = lcm(left[1], right[1])
     ln, rn = left[0] * (m // left[1]), right[0] * (m // right[1])
@@ -278,7 +282,7 @@ def _addsub(rng, level, op):
                          "hint": "Nenner werden nicht subtrahiert! Bringe die Brüche auf einen gemeinsamen Nenner."})
     prompt = f"Berechne {left} {sign} {right}"
     if mixed:
-        prompt += " (als Bruch oder gemischte Zahl)"
+        prompt += ". Antworte als Bruch oder als gemischte Zahl."
     return number_task(prompt, res, hints, steps, f"f{op}:{x}{sign}{y}",
                        expr=f"{fe(X)}{'+' if op == 'add' else '-'}{fe(Y)}", misconceptions=misc, reveal=way.reveal)
 
@@ -493,7 +497,8 @@ def _s_klasse(rng, level):
     who, _ = person(rng)
     return number_task(
         f"In {genitive(who)} Klasse sind {kids} Kinder. {fx(n, d)} davon kommen mit dem Fahrrad. Wie viele Kinder sind das?",
-        res, [f"Berechne {fx(n, d)} von {kids}.", f"{fx(1, d)} von {kids} ist {kids} : {d} = {kids // d}."],
+        res, [f"Berechne {fx(n, d)} von {kids}.",
+              f"{fx(1, d)} von {kids} ist {kids} : {d} = {kids // d}." if n != 1 else f"Teile {kids} durch {d}."],
         [f"{fx(1, d)} von {kids} = {kids} : {d} = {kids // d}"]
         + ([f"{fx(n, d)} von {kids} = {kids // d} · {n} = {res}"] if n != 1 else []),
         f"fsa:kl:{n}/{d}*{kids}", unit="Kinder", expr=f"F({n},{d})*{kids}")
@@ -510,9 +515,9 @@ def _s_geld(rng, level):
         f"Wie viel Euro hat {pr} noch?",
         rest, [f"Berechne zuerst, wie viel {fx(n, d)} von {money} € sind.", "Ziehe das dann vom Taschengeld ab."],
         [f"Wie viel sind {fx(n, d)} von {money} €?",
-         f"   {fx(1, d)} von {money} €: {money} : {d} = {num(F(money, d))} €",
-         *([f"   {fx(n, d)} von {money} €: {num(F(money, d))} · {n} = {num(spent)} €"] if n != 1 else []),
-         f"Dann: Ziehe das vom Taschengeld ab: {money} € − {num(spent)} € = {num(rest)} €"],
+         f"   {fx(1, d)} von {money} €: {money} € : {d} = {eur(F(money, d))} €",
+         *([f"   {fx(n, d)} von {money} €: {eur(F(money, d))} € · {n} = {eur(spent)} €"] if n != 1 else []),
+         f"Ziehe das vom Taschengeld ab: {money} € − {eur(spent)} € = {eur(rest)} €"],
         f"fsa:geld:{n}/{d}*{money}", unit="€", expr=f"{money}-F({n},{d})*{money}")
 
 
@@ -540,7 +545,7 @@ def _kuchen_steps(a, b, m):
     way.expand(*b, m)
     an, bn = a[0] * (m // a[1]), b[0] * (m // b[1])
     way.add(f"   Zusammen: {fx(an, m)} + {fx(bn, m)} = {fx(an + bn, m)}",
-            f"Dann: Der ganze Kuchen ist 1 = {fx(m, m)}.",
+            f"Der ganze Kuchen ist 1 = {fx(m, m)}.",
             f"   Übrig: {fx(m, m)} − {fx(an + bn, m)} = {fx(m - an - bn, m)}")
     way.finish(m - an - bn, m)
     return way.steps
@@ -582,7 +587,8 @@ def _s_tank(rng, level):
     res = F(n, d) * liter
     return number_task(
         f"Ein Wassertank fasst {liter} Liter. Er ist zu {fx(n, d)} gefüllt. Wie viele Liter Wasser sind darin?",
-        res, [f"Berechne {fx(n, d)} von {liter} Litern.", f"{fx(1, d)} von {liter} ist {liter} : {d} = {liter // d}."],
+        res, [f"Berechne {fx(n, d)} von {liter} Litern.",
+              f"{fx(1, d)} von {liter} ist {liter} : {d} = {liter // d}." if n != 1 else f"Teile {liter} durch {d}."],
         [f"{fx(1, d)} von {liter} Litern = {liter} : {d} = {liter // d} Liter"]
         + ([f"{fx(n, d)} von {liter} Litern = {liter // d} · {n} = {res} Liter"] if n != 1 else []),
         f"fsa:tank:{n}/{d}*{liter}", unit="Liter", expr=f"F({n},{d})*{liter}")

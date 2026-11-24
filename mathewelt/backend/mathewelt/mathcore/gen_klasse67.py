@@ -34,7 +34,7 @@ def teiler(rng, level):
     hints = ["Suche Paare von Zahlen, deren Produkt die Zahl ergibt.",
              f"Fang bei 1 · {n} an und probiere dann 2, 3, 4, …"]
     steps = [f"Teilerpaare: {', '.join(pairs)}", f"Teiler von {n}: {', '.join(str(d) for d in ds)}"]
-    return set_task(f"Gib alle Teiler von {n} an. Trenne sie mit ;", ds, hints, steps, f"t:{n}")
+    return set_task(f"Gib alle Teiler von {n} an. Trenne sie mit einem Strichpunkt (;).", ds, hints, steps, f"t:{n}")
 
 
 @generator("teil.ggt", TB, "ggT", "Größter gemeinsamer Teiler", "ggT von zwei Zahlen")
@@ -63,11 +63,12 @@ def kgv(rng, level):
         if a != b and (level == 1 or (a % b and b % a)):
             break
     k = _lcm(a, b)
-    mult = [str(a * i) for i in range(1, k // a + 1)]
-    hints = [f"Schreibe die Vielfachen von {max(a, b)} auf und prüfe, welches auch durch {min(a, b)} teilbar ist.",
-             f"Vielfache von {a}: {', '.join(mult[:6])}, …"]
-    steps = [f"Vielfache von {a}: {', '.join(mult)}",
-             f"{k} ist das erste Vielfache von {a}, das auch durch {b} teilbar ist."]
+    big, small = max(a, b), min(a, b)  # Vielfache der größeren Zahl: kürzere Liste
+    mult = [str(big * i) for i in range(1, k // big + 1)]
+    hints = [f"Schreibe die Vielfachen von {big} auf und prüfe, welches auch durch {small} teilbar ist.",
+             f"Vielfache von {big}: {', '.join(mult[:6])}, …"]
+    steps = [f"Vielfache von {big}: {', '.join(mult)}",
+             f"{k} ist das erste Vielfache von {big}, das auch durch {small} teilbar ist."]
     return number_task(f"Bestimme das kgV von {a} und {b}.", k, hints, steps, f"k:{a}:{b}", form="integer")
 
 
@@ -84,6 +85,8 @@ def rechteck(rng, level):
     else:
         a, b = F(rng.randint(12, 95), 10), F(rng.randint(5, 60), 10)
     a, b = F(a), F(b)
+    if b > a:  # „11 cm lang und 15 cm breit“ wirkt verdreht: die Länge ist die längere Seite
+        a, b = b, a
     kind = rng.choice(["fläche", "umfang"] if level == 1 else ["fläche", "umfang", "seite"])
     if kind == "fläche":
         return number_task(f"Ein Rechteck ist {num(a)} cm lang und {num(b)} cm breit. Berechne den Flächeninhalt.",
@@ -136,8 +139,11 @@ def quader(rng, level):
     if kind == "oberfläche":
         o = 2 * (a * b + a * c + b * c)
         return number_task(f"Ein Quader ist {dims}. Berechne die Oberfläche.", o,
-                           ["Ein Quader hat 6 Flächen, je zwei sind gleich groß.", "O = 2 · (a·b + a·c + b·c)"],
-                           [f"a·b = {num(a * b)}, a·c = {num(a * c)}, b·c = {num(b * c)}",
+                           ["Ein Quader hat 6 Flächen, je zwei gegenüberliegende sind gleich groß.",
+                            "O = 2 · (Länge · Breite + Länge · Höhe + Breite · Höhe)"],
+                           [f"Boden und Deckel: {num(a)} · {num(b)} = {num(a * b)} cm²",
+                            f"Vorne und hinten: {num(a)} · {num(c)} = {num(a * c)} cm²",
+                            f"Links und rechts: {num(b)} · {num(c)} = {num(b * c)} cm²",
                             f"O = 2 · ({num(a * b)} + {num(a * c)} + {num(b * c)}) cm² = {num(o)} cm²"],
                            f"qo:{a}:{b}:{c}", expr=dec_expr(o), unit="cm²")
     v = a * b * c
@@ -155,6 +161,10 @@ GOODS = [("Äpfel", "kg", "kg"), ("Hefte", None, "Heft"), ("Benzin", "Liter", "L
          ("Brötchen", None, "Brötchen"), ("Stifte", None, "Stift"), ("Kabel", "m", "m"),
          ("Farbe", "Eimer", "Eimer"), ("Joghurt", "Becher", "Becher"), ("Eintrittskarten", None, "Eintrittskarte"),
          ("Briefmarken", None, "Briefmarke")]
+# Realistische Preise je Einheit in € (von, bis): kein Becher Joghurt für 4 €, kein Eimer Farbe für 1 €
+PRICE_RANGE = {"Äpfel": (1, 5), "Hefte": (1, 4), "Benzin": (1, 2.5), "Stoff": (2, 20), "Kekse": (1, 4),
+               "Saft": (1, 5), "Tomaten": (1, 6), "Brötchen": (0.25, 1), "Stifte": (0.5, 4), "Kabel": (1, 10),
+               "Farbe": (5, 60), "Joghurt": (0.3, 2), "Eintrittskarten": (3, 20), "Briefmarken": (0.5, 2)}
 
 
 def _menge(n, good) -> str:
@@ -168,7 +178,6 @@ def _menge(n, good) -> str:
 @generator("zuord.prop", ZU, "Proportional (Dreisatz)", "Proportionale Zuordnung",
            "Je mehr, desto mehr: Dreisatz")
 def proportional(rng, level):
-    good = rng.choice(GOODS)
     cur = "€"
     if level == 1:
         price = F(rng.randint(1, 9))
@@ -180,10 +189,12 @@ def proportional(rng, level):
     else:
         price = F(rng.randint(11, 99), 20)
         a, b = rng.sample(range(3, 25), 2)
+    fits = [g for g in GOODS if PRICE_RANGE[g[0]][0] <= price <= PRICE_RANGE[g[0]][1]]
+    good = rng.choice(fits or GOODS)
     pa, pb = price * a, price * b
     hints = [f"Rechne zuerst aus, was {_menge(1, good)} kostet.", "Proportional heißt: doppelt so viel kostet doppelt so viel."]
-    steps = [f"{_menge(a, good)} kosten {eur(pa)} {cur}.", f"{_menge(1, good)} kostet {num(pa)} : {a} = {eur(price)} {cur}.",
-             f"{_menge(b, good)} kosten {b} · {num(price)} = {eur(pb)} {cur}."]
+    steps = [f"{_menge(a, good)} kosten {eur(pa)} {cur}.", f"{_menge(1, good)} kostet {eur(pa)} {cur} : {a} = {eur(price)} {cur}.",
+             f"{_menge(b, good)} kosten {b} · {eur(price)} {cur} = {eur(pb)} {cur}."]
     return number_task(f"{_menge(a, good)} kosten {eur(pa)} {cur}. Wie viel kosten {_menge(b, good)}?", pb,
                        hints, steps, f"zp:{good[0]}:{price}:{a}:{b}", expr=dec_expr(pb), unit=cur)
 
@@ -200,43 +211,58 @@ def antiproportional(rng, level):
     ds = [d for d in _divisors(total) if 2 <= d <= 20 and total // d >= 2]
     a, b = rng.sample(ds, 2)
     kind = rng.choice(["maler", "vorrat", "fahrt", "pumpen", "bagger", "busmiete", "kisten", "lesen"])
+    if kind == "fahrt" and (max(a, b) > 13 or total > 90):  # sonst 1800 km mit 200 km/h
+        kind = "pumpen"
     x = total // a
     ans = F(total, b)
     if kind == "maler":
-        t = f"{a} Personen brauchen für eine Arbeit {x} Stunden. Wie lange brauchen {b} Personen gleich schnell?"
-        unit, first = "h", f"{a} Personen · {x} = {total}"
+        t = (f"{a} Personen streichen einen Zaun in {x} Stunden. Wie lange brauchen {b} Personen, "
+             "wenn alle gleich schnell arbeiten?")
+        unit = "Stunden"
+        first = f"1 Person bräuchte {a} · {x} Stunden = {total} Stunden."
+        second = f"{b} Personen brauchen {total} Stunden : {b} = {num(ans)} Stunden."
     elif kind == "vorrat":
         t = f"Ein Futtervorrat reicht für {a} Tiere {x} Tage. Wie viele Tage reicht er für {b} Tiere?"
-        unit, first = "Tage", f"{a} Tiere · {x} = {total}"
+        unit = "Tage"
+        first = f"Für 1 Tier würde er {a} · {x} Tage = {total} Tage reichen."
+        second = f"Für {b} Tiere reicht er {total} Tage : {b} = {num(ans)} Tage."
     elif kind == "fahrt":
         t = f"Bei {a * 10} km/h dauert eine Fahrt {x} Stunden. Wie lange dauert sie bei {b * 10} km/h?"
-        unit, first = "h", f"{a * 10} km/h · {x} h = {total * 10} km"
+        unit = "Stunden"
+        first = f"Die Strecke ist {a * 10} km/h · {x} h = {total * 10} km lang."
+        second = f"{total * 10} km : {b * 10} km/h = {num(ans)} Stunden"
     elif kind == "pumpen":
         t = f"{a} gleich starke Pumpen füllen ein Schwimmbecken in {x} Stunden. Wie lange brauchen {b} Pumpen?"
-        unit, first = "h", f"{a} Pumpen · {x} = {total}"
+        unit = "Stunden"
+        first = f"1 Pumpe bräuchte {a} · {x} Stunden = {total} Stunden."
+        second = f"{b} Pumpen brauchen {total} Stunden : {b} = {num(ans)} Stunden."
     elif kind == "bagger":
         t = f"{a} Bagger heben eine Baugrube in {x} Tagen aus. Wie viele Tage brauchen {b} gleiche Bagger?"
-        unit, first = "Tage", f"{a} Bagger · {x} = {total}"
+        unit = "Tage"
+        first = f"1 Bagger bräuchte {a} · {x} Tage = {total} Tage."
+        second = f"{b} Bagger brauchen {total} Tage : {b} = {num(ans)} Tage."
     elif kind == "busmiete":
-        t = (f"Ein Bus für einen Ausflug kostet immer gleich viel. Fahren {a} Personen mit, zahlt jede {x * 10} €. "
-             f"Wie viel zahlt jede Person, wenn {b} Personen mitfahren?")
-        unit, first = "€", f"{a} · {x * 10} € = {total * 10} €"
+        t = (f"Die Miete für einen Ausflugsbus wird gerecht auf alle Mitfahrenden aufgeteilt. "
+             f"Fahren {a} Personen mit, zahlt jede {x * 10} €. Wie viel zahlt jede Person, wenn {b} Personen mitfahren?")
+        unit = "€"
+        first = f"Der Bus kostet {a} · {x * 10} € = {total * 10} €."
+        ans = ans * 10
+        second = f"{total * 10} € : {b} = {num(ans)} €"
     elif kind == "kisten":
         t = (f"Äpfel werden verpackt. Mit {a} kg pro Kiste braucht man {x} Kisten. "
              f"Wie viele Kisten braucht man mit {b} kg pro Kiste?")
-        unit, first = "Kisten", f"{a} kg · {x} = {total} kg Äpfel"
+        unit = "Kisten"
+        first = f"Es sind {a} kg · {x} = {total} kg Äpfel."
+        second = f"{total} kg : {b} kg = {num(ans)} Kisten"
     else:
         who, pr = person(rng)
         t = (f"Liest {who} jeden Tag {a} Seiten, ist {pr} mit einem Buch nach {x} Tagen fertig. "
              f"Wie viele Tage braucht {pr} bei {b} Seiten am Tag?")
-        unit, first = "Tage", f"{a} Seiten · {x} = {total} Seiten"
-    if kind == "busmiete":
-        ans = ans * 10
-    hints = ["Antiproportional heißt: doppelt so viele brauchen halb so lange.",
-             "Rechne zuerst das Produkt aus, das immer gleich bleibt."]
-    second = {"fahrt": f"{total * 10} km : {b * 10} km/h = {num(ans)} h",
-              "busmiete": f"{total * 10} € : {b} = {num(ans)} €",
-              "kisten": f"{total} kg : {b} kg = {num(ans)} Kisten"}.get(kind, f"{total} : {b} = {num(ans)}")
+        unit = "Tage"
+        first = f"Das Buch hat {a} Seiten · {x} = {total} Seiten."
+        second = f"{total} Seiten : {b} Seiten = {num(ans)} Tage"
+    hints = ["Antiproportional heißt: Verdoppelt sich das eine, halbiert sich das andere.",
+             "Rechne zuerst das Gesamte aus, das immer gleich bleibt (zum Beispiel die ganze Arbeit oder die ganze Strecke)."]
     return number_task(t, ans, hints, [first, second], f"za:{kind}:{total}:{a}:{b}", expr=dec_expr(ans), unit=unit)
 
 
