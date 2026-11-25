@@ -170,3 +170,61 @@ def test_katalog_schwaches_thema_oefter(mw, clock):
             katalog.answer(mw, t["id"], correct_answer(mw, t))
     w = klassenbuch.class_weights(mw, "biologie")
     assert w["mikroskop"] > w["kennzeichen"] * 2
+
+
+# ---- 0.1.23: Mathe-Vorschlag auch unter der Woche bei neuem Stoff
+
+@pytest.fixture
+def tuesday(clock):
+    clock.set(datetime(2026, 11, 24, 16, 0, tzinfo=TZ))   # Dienstag
+
+
+def test_unter_der_woche_aus_kein_automatischer_vorschlag(mw, tuesday):
+    lesson(mw, "2026-11-24", "Mathematik", "Terme ausklammern")
+    assert klassenbuch.maybe_propose(mw) is None
+
+
+def test_unter_der_woche_neuer_stoff_gibt_vorschlag_fuer_laufende_woche(mw, tuesday, ha):
+    mw.update_settings({"klassenbuch_mathe_taeglich": True}, "Papa")
+    lesson(mw, "2026-11-24", "Mathematik", "Terme ausklammern")
+    tg = target_of(mw, "Terme ausklammern")
+    before = sub_cfg(mw, tg).get("status")
+    prop = klassenbuch.maybe_propose(mw, midweek=klassenbuch.daily_on(mw))
+    assert prop["week"] == "2026-11-23" and prop["midweek"] and prop["status"] == "offen"
+    assert next(i for i in prop["items"] if i["target"] == tg)["neu"] is True
+    ev = [e for e in ha.events if e[0] == "mathewelt_klassenbuch_vorschlag"]
+    assert ev and ev[-1][1]["unter_der_woche"] is True
+    assert sub_cfg(mw, tg).get("status") == before                       # nichts ohne Genehmigung
+    assert klassenbuch.maybe_propose(mw, midweek=True) is None            # derselbe Stoff nicht noch einmal
+    klassenbuch.accept_math(mw, None, "Papa")
+    assert sub_cfg(mw, tg)["status"] == "active" and sub_cfg(mw, tg)["weight"] == mw.LEHRSTOFF_FOCUS_WEIGHT
+    assert klassenbuch.maybe_propose(mw, midweek=True) is None            # übernommen: nichts Neues
+
+
+def test_unter_der_woche_nur_neuer_stoff_nach_ablehnen(mw, tuesday):
+    lesson(mw, "2026-11-23", "Mathematik", "Terme ausklammern")
+    assert klassenbuch.maybe_propose(mw, midweek=True)
+    klassenbuch.reject_math(mw, "Papa")
+    assert klassenbuch.maybe_propose(mw, midweek=True) is None            # abgelehnt bleibt abgelehnt
+    lesson(mw, "2026-11-24", "Mathematik", "Brüche addieren")
+    prop = klassenbuch.maybe_propose(mw, midweek=True)                    # neuer Stoff: neuer Vorschlag
+    neu = [i["target"] for i in prop["items"] if i.get("neu")]
+    assert neu == [target_of(mw, "Brüche addieren")]
+
+
+def test_abruf_von_hand_schlaegt_auch_ohne_einstellung_vor(mw, tuesday, monkeypatch):
+    monkeypatch.setattr(klassenbuch, "configured", lambda: True)
+    monkeypatch.setattr(klassenbuch, "FETCHER", lambda opts, days: [
+        {"day": "2026-11-24", "period": "2", "subject": "Mathematik", "curriculum": "Terme ausklammern"}])
+    mw.db.set_meta("klassenbuch", {"last_ok": "2026-11-23T16:00:00"})
+    klassenbuch.fetch(mw)                                                 # Automatik, Einstellung aus
+    assert klassenbuch.math_proposal(mw) is None
+    ov = klassenbuch.fetch(mw, "Papa")                                    # von Hand
+    assert ov["math_proposal"]["midweek"] and ov["math_daily"] is False
+
+
+def test_freitag_unveraendert_naechste_woche(mw, friday):
+    mw.update_settings({"klassenbuch_mathe_taeglich": True}, "Papa")
+    lesson(mw, "2026-11-18", "Mathematik", "Terme ausklammern")
+    prop = klassenbuch.maybe_propose(mw, midweek=True)
+    assert prop["week"] == "2026-11-23" and not prop.get("midweek")
