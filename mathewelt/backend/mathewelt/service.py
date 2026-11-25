@@ -129,7 +129,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.27"
+APP_VERSION = "0.1.28"
 
 
 class MathError(Exception):
@@ -716,6 +716,7 @@ class Mathewelt:
     MATH_MINUTES = 30            # Mindestzeit für das Tagestraining
     MATH_TOLERANCE = 15          # 0.1.27: bis zu 15 Minuten mehr, also höchstens 45 Minuten
     MATH_DAILY_MIN, MATH_DAILY_MAX = 8, 40   # Grenzen der Aufgabenzahl; die Zeit (30–45 Min.) entscheidet
+    MATH_ENOUGH_STABLE, MATH_ENOUGH_GOOD = 15, 20   # 0.1.28: so viele reichen, wenn es sitzt (dann auch unter 30 Min.)
     MATH_DEFAULT_SECONDS = 100   # geschätzte Zeit je Aufgabe, solange es zu wenig Messwerte gibt
     MATH_GAP_CAP = 300           # längere Pausen zählen höchstens 5 Minuten
 
@@ -790,12 +791,13 @@ class Mathewelt:
         r2 = sum(r["first_correct"] for r in old) / len(old) if len(old) >= 10 else None
         rate = ok / n if n else None
         lo, hi = self.MATH_MINUTES, self.MATH_MINUTES + self.MATH_TOLERANCE
+        enough = None   # 0.1.28: wer richtig gut ist, braucht nicht mehr Aufgaben, nur weil er schnell ist
         if n < 20:
             target, why = 35, "noch wenig Ergebnisse"
         elif r1 is not None and r2 is not None and r1 >= .85 and r2 >= .85:
-            target, why = 30, "sitzt sicher und stabil"
+            target, why, enough = 30, "sitzt sicher und stabil", self.MATH_ENOUGH_STABLE
         elif rate >= .85:
-            target, why = 33, "klappt gut"
+            target, why, enough = 33, "klappt gut", self.MATH_ENOUGH_GOOD
         elif rate >= .7:
             target, why = 36, "klappt meistens"
         elif rate >= .55:
@@ -810,6 +812,9 @@ class Mathewelt:
         need_max = int(hi * 60 // sec)         # abrunden: höchstens 45 Minuten
         count = round(target * 60 / sec)
         count = max(need_min, min(need_max, count))
+        if enough and count > enough:
+            count = enough
+            why += ", löst schnell: kürzer als 30 Minuten"
         count = int(max(self.MATH_DAILY_MIN, min(self.MATH_DAILY_MAX, count)))
         return {"count": count, "auto": True, "reason": why, "rate": round(100 * rate) if rate is not None else None,
                 "seconds": round(sec), "measured": measured, "minutes": max(1, round(count * sec / 60)),

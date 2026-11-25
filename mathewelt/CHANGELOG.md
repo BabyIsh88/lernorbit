@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.28
+- **Richtig gut darf kürzer sein**: Sitzt Mathe sicher und stabil, reichen 15 Aufgaben, bei „klappt gut“ 20, auch wenn das
+  Tagestraining dann unter 30 Minuten bleibt. Wer langsamer ist, bleibt bei mindestens 30 Minuten; höchstens 45 gilt weiter.
+- 2 neue Tests (insgesamt 1256).
+
 ## 0.1.27
 - **Mathe-Tagestraining 30 bis 45 Minuten**: Mindestens 30, höchstens 45 Minuten. Der Lernstand legt die Übungszeit fest
   (sicher und stabil 30, gut 33, meistens richtig 36, unsicher 40, viele Fehler 45 Minuten, zuletzt deutlich schwächer +5,
