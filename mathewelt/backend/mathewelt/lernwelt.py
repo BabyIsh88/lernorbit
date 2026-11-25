@@ -49,7 +49,9 @@ def plan_for(m, subject: str, day: date | None = None) -> list[dict]:
     day = day or m.clock.today()
     row = m.db.one("SELECT plan FROM subject_plans WHERE subject_id=? AND valid_from<=? ORDER BY valid_from DESC, id DESC",
                    (subject, day.isoformat()))
-    return json.loads(row["plan"]) if row else empty_plan()
+    plan = json.loads(row["plan"]) if row else empty_plan()
+    # 0.1.24: Nur Mathe ist Pflicht, alle anderen Fächer sind freiwillig (Extra-Sterne); gilt auch für ältere Pläne
+    return [{**d, "required": False} for d in plan]
 
 
 def pending_plans(m) -> list[dict]:
@@ -89,7 +91,7 @@ def set_plan(m, plans: dict, mode: str, user: str) -> dict:
                 raise _err("Aufgabenzahl muss eine ganze Zahl sein.")
             if not 0 <= n <= MAX_COUNT:
                 raise _err(f"Aufgabenzahl zwischen 0 und {MAX_COUNT}.")
-            out.append({"count": n, "required": bool(d.get("required")) and n > 0})
+            out.append({"count": n, "required": False})  # nur Mathe ist Pflicht
         clean[sid] = out
     vf = _valid_from(m, mode).isoformat()
     with m.db.tx():
@@ -180,7 +182,10 @@ def today_plan(m) -> dict:
     return {"date": today.isoformat(), "weekday": t["weekday"], "free": info["kind"] is None,
             "free_reason": info["reason"], "free_label": info["label"], "kind": info["kind"],
             "items": items, "planned": planned,
-            "done": all(i["status"] in ("geschafft", "bearbeitet") for i in planned) if planned else False}
+            "done": all(i["status"] in ("geschafft", "bearbeitet") for i in planned) if planned else False,
+            # Pflicht (nur Mathe) erledigt; die freiwilligen Fächer bringen Extra-Sterne
+            "required_done": all(i["status"] in ("geschafft", "bearbeitet") for i in planned if i["required"]) if planned else False,
+            "extra_open": [i["name"] for i in planned if not i["required"] and i["status"] not in ("geschafft", "bearbeitet")]}
 
 
 def _math_status(t: dict) -> str:
