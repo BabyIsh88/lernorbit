@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.29-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.30-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -154,7 +154,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
 | Wochenziele | Automatisch aus dem Lernstand: Mathe-Sterne der Woche, je eingeschaltetem Fach so viele Sterne wie Lerntage im Plan (ab 4 Tagen darf einer fehlen), Fehlerheft-Aufgaben aller Fächer richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
-| Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Mathe-Themen (Gewicht, Anzahl, Schwierigkeit) und Mathe-Wochenplan als Knöpfe unter Fächer & Lernplan, Sterne & Belohnungen, Wochenberichte (Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
+| Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Mathe-Themen (Gewicht, Anzahl, Schwierigkeit) und Mathe-Wochenplan als Knöpfe unter Fächer & Lernplan, Sterne & Belohnungen, Wochenberichte (nur die jeweilige Woche, die laufende Woche immer aktuell; Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 
 ## Themen
 
