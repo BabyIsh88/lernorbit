@@ -129,7 +129,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.26"
+APP_VERSION = "0.1.27"
 
 
 class MathError(Exception):
@@ -713,15 +713,37 @@ class Mathewelt:
         return len(rows), sum(r["first_correct"] for r in rows) / len(rows)
 
     # ---------------------------------------------------------------- 0.1.26: Mathe-Tageslänge nach Lernstand
-    MATH_MINUTES = 30            # höchstens so lange soll das Tagestraining dauern
-    MATH_DAILY_MIN, MATH_DAILY_MAX = 8, 20
+    MATH_MINUTES = 30            # Mindestzeit für das Tagestraining
+    MATH_TOLERANCE = 15          # 0.1.27: bis zu 15 Minuten mehr, also höchstens 45 Minuten
+    MATH_DAILY_MIN, MATH_DAILY_MAX = 8, 40   # Grenzen der Aufgabenzahl; die Zeit (30–45 Min.) entscheidet
     MATH_DEFAULT_SECONDS = 100   # geschätzte Zeit je Aufgabe, solange es zu wenig Messwerte gibt
     MATH_GAP_CAP = 300           # längere Pausen zählen höchstens 5 Minuten
 
-    def math_seconds_per_task(self, day: date) -> tuple[float, int]:
-        """Mittlere Bearbeitungszeit je Aufgabe aus den Tagestrainings der letzten 4 Wochen (vor dem Tag).
+    def math_sessions_minutes(self, day: date, limit: int = 5) -> list[dict]:
+        """Echte Bearbeitungszeit der letzten Tagestrainings vor dem Tag (Pausen höchstens 5 Minuten)."""
+        out = []
+        for s in self.db.q("SELECT id, day, created_at FROM sessions WHERE kind='daily' AND day<? AND status!='open' "
+                           "ORDER BY day DESC, id DESC LIMIT ?", (day.isoformat(), limit)):
+            prev, total, n = s["created_at"], 0.0, 0
+            for r in self.db.q("SELECT MAX(a.created_at) last FROM attempts a JOIN tasks t ON t.id=a.task_id "
+                               "WHERE t.session_id=? AND t.retry_of IS NULL GROUP BY t.id ORDER BY last", (s["id"],)):
+                try:
+                    g = (datetime.fromisoformat(r["last"]) - datetime.fromisoformat(prev)).total_seconds()
+                except (TypeError, ValueError):
+                    g = 0
+                if g > 0:
+                    total += min(g, self.MATH_GAP_CAP)
+                    n += 1
+                prev = r["last"]
+            if n:
+                out.append({"day": s["day"], "tasks": n, "minutes": round(total / 60)})
+        return out
 
-        Gemessen wird der Abstand zwischen den Antworten einer Serie; Pausen werden gekappt.
+    def math_seconds_per_task(self, day: date) -> tuple[float, int]:
+        """Durchschnittliche Bearbeitungszeit je Aufgabe aus den Tagestrainings der letzten 4 Wochen (vor dem Tag).
+
+        Gemessen wird der Abstand zwischen den Antworten einer Serie; Pausen werden gekappt. Der Durchschnitt
+        (nicht der Median) passt zur echten Gesamtdauer, weil auch lange Aufgaben mitzählen.
         Ergebnis: (Sekunden, Zahl der Messwerte).
         """
         since = (day - timedelta(days=28)).isoformat()
@@ -742,13 +764,15 @@ class Mathewelt:
             prev_sid, prev = r["sid"], r["last"]
         if len(gaps) < 10:
             return float(self.MATH_DEFAULT_SECONDS), len(gaps)
-        gaps.sort()
-        mid = len(gaps) // 2
-        median = gaps[mid] if len(gaps) % 2 else (gaps[mid - 1] + gaps[mid]) / 2
-        return max(30.0, median), len(gaps)
+        return max(30.0, sum(gaps) / len(gaps)), len(gaps)
 
     def math_daily_count(self, day: date | None = None) -> dict:
-        """Wie viele Mathe-Aufgaben Mo–Do? Nach Lernstand, aber so, dass es höchstens etwa 30 Minuten dauert."""
+        """Wie viele Mathe-Aufgaben Mo–Do? Mindestens 30, höchstens 45 Minuten (Fabi, 25.11.).
+
+        Der Lernstand der letzten 4 Wochen legt die Übungszeit fest (sicher und stabil 30 Minuten … viele Fehler
+        45 Minuten), die gemessene Zeit je Aufgabe macht daraus die Aufgabenzahl. Schnelle Tage werden so auf
+        30 Minuten aufgefüllt, langsame auf 45 Minuten begrenzt.
+        """
         day = day or self.clock.today()
         if not self.settings.get("mathe_anzahl_auto", True):
             n = int(self.settings["daily_count"])
@@ -765,27 +789,31 @@ class Mathewelt:
         r1 = sum(r["first_correct"] for r in new) / len(new) if len(new) >= 10 else None
         r2 = sum(r["first_correct"] for r in old) / len(old) if len(old) >= 10 else None
         rate = ok / n if n else None
+        lo, hi = self.MATH_MINUTES, self.MATH_MINUTES + self.MATH_TOLERANCE
         if n < 20:
-            want, why = 15, "noch wenig Ergebnisse"
+            target, why = 35, "noch wenig Ergebnisse"
         elif r1 is not None and r2 is not None and r1 >= .85 and r2 >= .85:
-            want, why = 12, "sitzt sicher und stabil"
+            target, why = 30, "sitzt sicher und stabil"
         elif rate >= .85:
-            want, why = 14, "klappt gut"
+            target, why = 33, "klappt gut"
         elif rate >= .7:
-            want, why = 16, "klappt meistens"
+            target, why = 36, "klappt meistens"
         elif rate >= .55:
-            want, why = 18, "noch unsicher"
+            target, why = 40, "noch unsicher"
         else:
-            want, why = 20, "viele Fehler, mehr Übung"
+            target, why = 45, "viele Fehler, mehr Übung"
         if r1 is not None and r2 is not None and r1 < r2 - .15:
-            want, why = want + 2, why + ", zuletzt schwächer"
+            target, why = target + 5, why + ", zuletzt schwächer"
+        target = max(lo, min(hi, target))
         sec, measured = self.math_seconds_per_task(day)
-        by_time = int(self.MATH_MINUTES * 60 // sec)
-        count = max(self.MATH_DAILY_MIN, min(self.MATH_DAILY_MAX, want, by_time))
-        if by_time < want:
-            why += f", gekürzt auf etwa {self.MATH_MINUTES} Minuten"
+        need_min = -(-lo * 60 // sec)          # aufrunden: mindestens 30 Minuten
+        need_max = int(hi * 60 // sec)         # abrunden: höchstens 45 Minuten
+        count = round(target * 60 / sec)
+        count = max(need_min, min(need_max, count))
+        count = int(max(self.MATH_DAILY_MIN, min(self.MATH_DAILY_MAX, count)))
         return {"count": count, "auto": True, "reason": why, "rate": round(100 * rate) if rate is not None else None,
-                "seconds": round(sec), "measured": measured, "minutes": max(1, round(count * sec / 60))}
+                "seconds": round(sec), "measured": measured, "minutes": max(1, round(count * sec / 60)),
+                "target": target, "min_minutes": lo, "limit": hi, "recent": self.math_sessions_minutes(day)}
 
     def need(self, sid: str, day: date | None = None) -> tuple[float, str]:
         """Wie dringend sollte ein Unterthema geübt werden? (Faktor, Begründung)

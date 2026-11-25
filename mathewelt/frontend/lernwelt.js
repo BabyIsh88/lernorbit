@@ -203,7 +203,8 @@ export async function pSubjects(root) {
       const plan = planOf(s);
       grid[s.id] = plan.map((d) => ({ ...d }));
       const autoLine = s.fixed && s.auto && s.auto.auto
-        ? h("div", { class: "small muted" }, `Mo–Do zurzeit ${s.auto.count} Aufgaben (etwa ${s.auto.minutes} Min.): ${s.auto.reason}${s.auto.rate != null ? ` (${s.auto.rate} % richtig)` : ""}`)
+        ? h("div", { class: "small muted" }, `Mo–Do zurzeit ${s.auto.count} Aufgaben (etwa ${s.auto.minutes} Min.): ${s.auto.reason}${s.auto.rate != null ? ` (${s.auto.rate} % richtig)` : ""}`
+          + ((s.auto.recent || []).length ? `. Zuletzt gebraucht: ${s.auto.recent.slice(0, 5).reverse().map((r) => `${r.minutes} Min.`).join(", ")}` : ""))
         : !s.fixed && v.auto_count && s.auto
         ? h("div", { class: "small muted" }, `zurzeit ${s.auto.count} Aufgaben je Lerntag: ${s.auto.reason}${s.auto.rate != null ? ` (${s.auto.rate} % richtig)` : ""}`) : null;
       return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`, autoLine), plan.map((d, i) => {
@@ -232,7 +233,7 @@ export async function pSubjects(root) {
       h("p", { class: "small muted" }, (v.auto_count
         ? "An welchen Wochentagen ein Fach drankommt. Wie viele Aufgaben es sind, entscheidet die Lernwelt selbst nach dem Lernstand der letzten 4 Wochen: sicher und stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10 (zuletzt schwächer +2, viel im Fehlerheft +1, höchstens 12). "
         : "Wie viele Aufgaben an welchem Wochentag kommen. ")
-        + "Nur Mathe ist Pflicht: Montag bis Donnerstag nach Lernstand (8 bis 20 Aufgaben, höchstens etwa 30 Minuten, schwache Themen zuerst, sichere zum Warmwerden und zum Schluss), freitags 20 Aufgaben. Alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+        + "Nur Mathe ist Pflicht: Montag bis Donnerstag nach Lernstand (mindestens 30, höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest, sicher und stabil 30 Minuten bis viele Fehler 45 Minuten, die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl; schwache Themen zuerst, sichere zum Warmwerden und zum Schluss), freitags 20 Aufgaben. Alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
       nextDay ? h("div", { class: "row" },
         h("button", { class: "btn sm " + (planView === "jetzt" ? "" : "soft"), onclick: () => { planView = "jetzt"; render(v); } }, "Gilt jetzt"),
         h("button", { class: "btn sm " + (planView === "naechste" ? "" : "soft"), onclick: () => { planView = "naechste"; render(v); } }, `Ab ${fmtDate(nextDay, true)}`)) : null,
@@ -246,7 +247,7 @@ export async function pSubjects(root) {
         try { await api("parent/settings", { method: "PUT", body: { mathe_anzahl_auto: e.target.checked } });
           toast(e.target.checked ? "Mathe Mo–Do ab jetzt nach Lernstand" : "Mathe Mo–Do ab jetzt fest 15 Aufgaben");
           render(await api("parent/lernwelt")); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
-        " Mathe Montag bis Donnerstag nach Lernstand (höchstens etwa 30 Minuten)"),
+        " Mathe Montag bis Donnerstag nach Lernstand (30 bis 45 Minuten)"),
       h("table", { class: "plan-grid" }, h("thead", {}, head), h("tbody", {}, rows)),
       h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")));
     if (v.pending.length) {

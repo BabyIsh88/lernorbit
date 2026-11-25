@@ -23,10 +23,10 @@ def history(mw, day, right, wrong, seconds=60, kind="daily", sub="mult.einmalein
         mw.db.x("INSERT INTO attempts(task_id,n,answer,status,created_at) VALUES(?,1,'x','ok',?)", (t.lastrowid, at.isoformat()))
 
 
-def test_ohne_daten_15_aufgaben(mw):
+def test_ohne_daten_35_minuten(mw):
     auto(mw)
     d = mw.math_daily_count()
-    assert d["count"] == 15 and d["auto"] and d["seconds"] == 100 and d["minutes"] == 25
+    assert d["auto"] and d["seconds"] == 100 and d["count"] == 21 and d["minutes"] == 35
 
 
 def test_aus_feste_15(mw):
@@ -34,40 +34,47 @@ def test_aus_feste_15(mw):
     assert mw.math_daily_count()["count"] == 15
 
 
-def test_sicher_und_stabil_weniger(mw):
+def test_sicher_und_stabil_mindestens_30_minuten(mw):
     auto(mw)
     today = mw.clock.today()
     history(mw, today - timedelta(days=3), 20, 0)
     history(mw, today - timedelta(days=20), 19, 1)
     d = mw.math_daily_count()
-    assert d["count"] == 12 and d["seconds"] == 60
+    assert d["seconds"] == 60 and d["count"] == 30 and d["minutes"] == 30   # schnell: auf 30 Min. aufgefüllt
 
 
-def test_viele_fehler_mehr_aber_hoechstens_30_minuten(mw):
+def test_viele_fehler_bis_45_minuten(mw):
     auto(mw)
-    today = mw.clock.today()
-    history(mw, today - timedelta(days=2), 8, 16, seconds=60)
-    assert mw.math_daily_count()["count"] == 20                     # 60 s je Aufgabe: 20 passen in 30 Min.
-
-
-def test_langsam_wird_gekuerzt(mw):
-    auto(mw)
-    today = mw.clock.today()
-    history(mw, today - timedelta(days=2), 8, 16, seconds=150)
+    history(mw, mw.clock.today() - timedelta(days=2), 8, 16, seconds=120)
     d = mw.math_daily_count()
-    assert d["count"] == 12 and "30 Minuten" in d["reason"] and d["minutes"] <= 30
+    assert d["target"] == 45 and d["count"] == 22 and 30 <= d["minutes"] <= 45
 
 
-def test_mindestens_acht(mw):
+def test_langsam_nie_ueber_45_minuten(mw):
     auto(mw)
-    history(mw, mw.clock.today() - timedelta(days=2), 20, 5, seconds=290)
+    history(mw, mw.clock.today() - timedelta(days=2), 8, 16, seconds=180)
+    d = mw.math_daily_count()
+    assert d["count"] == 15 and d["minutes"] == 45
+
+
+def test_zeitfenster_immer_30_bis_45(mw):
+    auto(mw)
+    for sec in (40, 70, 100, 150, 200):
+        mw.db.x("DELETE FROM attempts"); mw.db.x("DELETE FROM tasks"); mw.db.x("DELETE FROM sessions")
+        history(mw, mw.clock.today() - timedelta(days=2), 15, 10, seconds=sec)
+        d = mw.math_daily_count()
+        assert 30 <= d["count"] * sec / 60 <= 45 or d["count"] in (8, 40), (sec, d)
+
+
+def test_mindestens_acht_hoechstens_vierzig(mw):
+    auto(mw)
+    history(mw, mw.clock.today() - timedelta(days=2), 20, 5, seconds=299)
     assert mw.math_daily_count()["count"] == 8
-
-
-def test_pausen_zaehlen_hoechstens_fuenf_minuten(mw):
-    auto(mw)
-    history(mw, mw.clock.today() - timedelta(days=2), 20, 5, seconds=3600)
-    assert mw.math_daily_count()["seconds"] == 300
+    mw.db.x("DELETE FROM attempts"); mw.db.x("DELETE FROM tasks"); mw.db.x("DELETE FROM sessions")
+    history(mw, mw.clock.today() - timedelta(days=2), 5, 20, seconds=30)
+    assert mw.math_daily_count()["count"] == 40
+    history(mw, mw.clock.today() - timedelta(days=3), 20, 5, seconds=3600)
+    assert mw.math_daily_count()["seconds"] <= 300                  # Pausen zählen höchstens 5 Min.
 
 
 def test_heute_zaehlt_nicht(mw):
@@ -82,10 +89,10 @@ def test_tagestraining_nutzt_zahl_und_stern_ab_80_prozent(mw):
     history(mw, mw.clock.today() - timedelta(days=2), 20, 0, seconds=60)
     history(mw, mw.clock.today() - timedelta(days=20), 20, 0, seconds=60)
     v = mw.start_today("Mia")
-    assert v["total"] == 12
-    assert mw.today_state()["daily_plan"]["count"] == 12
+    assert v["total"] == 30
+    assert mw.today_state()["daily_plan"]["count"] == 30
     res = solve(mw, v["id"])
-    assert res["result"]["needed"] == 10 and res["result"]["success"]
+    assert res["result"]["needed"] == 24 and res["result"]["success"]
 
 
 def test_freitag_bleibt_20(mw, clock):
@@ -112,3 +119,10 @@ def test_freitag_nach_themen(mw):
     mw.need = lambda sid, day=None: ({"x": 1.0, "y": 1.0, "z": 0.5}[sid], "")
     out = mw._order_items(items, "friday", mw.clock.today())
     assert [t for t, _ in out] == ["a", "a", "a", "b", "b"] and out[0][1] == "z"
+
+
+def test_echte_dauer_der_letzten_serien(mw):
+    auto(mw)
+    history(mw, mw.clock.today() - timedelta(days=1), 10, 0, seconds=120)
+    rec = mw.math_daily_count()["recent"]
+    assert rec[0]["minutes"] == 20 and rec[0]["tasks"] == 10
