@@ -92,7 +92,10 @@ def day_count(m, subject: str, day: date | None = None) -> int:
     if day.weekday() > 4:
         return 0
     planned = plan_for(m, subject, day)[day.weekday()]["count"]
-    if subject == MATH or not planned or not auto_on(m):
+    if subject == MATH:
+        # 0.1.26: Mo–Do nach Lernstand (höchstens etwa 30 Minuten), Freitag fest 20
+        return m.math_daily_count(day)["count"] if day.weekday() < 4 else planned
+    if not planned or not auto_on(m):
         return planned
     return auto_count(m, subject, day)["count"]
 
@@ -146,7 +149,7 @@ def set_plan(m, plans: dict, mode: str, user: str) -> dict:
     clean: dict[str, list[dict]] = {}
     for sid, days in plans.items():
         if sid == MATH:
-            raise _err("Der Mathe-Plan ist fest (15 Aufgaben Montag bis Donnerstag, 20 am Freitag).")
+            raise _err("Mathe plant die Lernwelt selbst (Montag bis Donnerstag nach Lernstand, höchstens etwa 30 Minuten; freitags 20 Aufgaben).")
         m._subject(sid)
         if not isinstance(days, list) or len(days) != 5:
             raise _err("Der Plan braucht genau fünf Wochentage (Montag bis Freitag).")
@@ -288,6 +291,6 @@ def parent_view(m) -> dict:
                      "enabled": bool(s["enabled"]), "fixed": s["id"] == MATH, "rules": s["rules"],
                      "available": 1 if s["id"] == MATH else katalog.available_count(m, s["id"]),
                      "has_catalog": s["id"] != MATH and katalog.has_catalog(m, s["id"]), "plan": plan_for(m, s["id"]),
-                     "auto": None if s["id"] == MATH else auto_count(m, s["id"])})
+                     "auto": m.math_daily_count() if s["id"] == MATH else auto_count(m, s["id"])})
     return {"subjects": subs, "pending": pending_plans(m), "weekdays": WEEKDAY_NAMES,
             "max_count": MAX_COUNT, "auto_count": auto_on(m), "today": today_plan(m), "reviews": len(katalog.pending_reviews(m))}

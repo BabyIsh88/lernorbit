@@ -69,7 +69,9 @@ export async function viewStart(root) {
     title = t.kind === "friday" ? "Heute ist Lernzielkontrolle" : "Deine Übungen für heute";
     text = t.kind === "friday"
       ? "20 Aufgaben zu dem, was du diese Woche geübt hast. Ab 16 richtigen gibt es einen Stern."
-      : "15 Aufgaben, etwa 20 bis 30 Minuten. Ab 12 richtigen gibt es einen Stern.";
+      : (() => { const dp = t.daily_plan || { count: 15, minutes: 25 };
+          const need = Math.ceil(dp.count * 0.8);
+          return `${dp.count} Aufgaben${dp.minutes ? `, etwa ${dp.minutes} Minuten` : ""}. Ab ${need} richtigen gibt es einen Stern.`; })();
     btn = "Los geht's";
   } else if (main.status === "open") {
     title = "Weiter geht's!";
