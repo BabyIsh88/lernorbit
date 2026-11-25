@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.27-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.28-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -125,7 +125,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
 | Bereich | Regel |
 |---|---|
-| Mo–Do | Mathe-Tagestraining nach Lernstand, mindestens 30 und höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest (sicher und stabil 30, gut 33, meistens 36, unsicher 40, viele Fehler 45 Minuten, zuletzt schwächer +5), die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl (8 bis 40); zwei sichere Aufgaben zum Warmwerden, dann der größte Übungsbedarf, zum Schluss eine sichere. Stern ab 80 % richtig. Abschaltbar (dann fest 15, Stern ab 12) |
+| Mo–Do | Mathe-Tagestraining nach Lernstand, mindestens 30 und höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest (sicher und stabil 30, gut 33, meistens 36, unsicher 40, viele Fehler 45 Minuten, zuletzt schwächer +5), die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl (8 bis 40); wer sicher ist und schnell löst, darf unter 30 Minuten bleiben (sicher und stabil höchstens 15, klappt gut höchstens 20 Aufgaben); zwei sichere Aufgaben zum Warmwerden, dann der größte Übungsbedarf, zum Schluss eine sichere. Stern ab 80 % richtig. Abschaltbar (dann fest 15, Stern ab 12) |
 | Freitag | Lernzielkontrolle mit 20 Aufgaben zu den Wochenthemen, Stern ab 16, Lernstandsstufe |
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
