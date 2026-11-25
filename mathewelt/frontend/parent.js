@@ -867,24 +867,18 @@ export async function pStars(root) {
 
 export async function pReports(root, week) {
   const list = await api("parent/reports");
-  const today = localToday();
+  const cur = isoWeek(localToday());
   const sel = h("select", { onchange: (e) => { location.hash = `#/eltern/berichte/${e.target.value}`; } },
-    list.map((r) => h("option", { value: r.week, selected: r.week === week }, r.week)));
+    list.map((r) => h("option", { value: r.week, selected: r.week === week }, r.week === cur ? `${r.week} (diese Woche)` : r.week)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Wochenbericht"),
-    h("p", { class: "small muted" }, "Jeden Freitag nach der Lernzielkontrolle entsteht automatisch ein Bericht. Du kannst den Bericht der laufenden Woche auch jetzt schon erstellen."),
-    h("div", { class: "row" }, list.length ? field("Woche", sel) : null, h("span", { class: "spacer" }),
-      h("button", { class: "btn soft sm", type: "button", onclick: (e) => run(e.currentTarget, async () => {
-        const wk = isoWeek(today);
-        await api(`parent/reports/${wk}/build`, { method: "POST" });
-        if (location.hash === `#/eltern/berichte/${wk}`) setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 700);
-        else setTimeout(() => { location.hash = `#/eltern/berichte/${wk}`; }, 700);
-        return "Bericht erstellt";
-      }, "Erstellt") }, "Bericht dieser Woche erstellen"))));
+    h("p", { class: "small muted" }, "Jeder Bericht zählt nur seine eigene Woche (Montag bis Sonntag). Die laufende Woche wird bei jedem Öffnen neu berechnet und jeden Lerntag abends gespeichert. Ältere Wochen bleiben, wie sie am Wochenende waren."),
+    h("div", { class: "row" }, list.length ? field("Woche", sel) : null)));
   week = week || (list[0] && list[0].week);
   if (!week) { root.append(h("div", { class: "card" }, empty("📝", "Noch keine Berichte.", "Der erste entsteht nach der Freitagskontrolle."))); return; }
   const r = await api(`parent/reports/${week}`);
   const fr = r.friday;
   root.append(h("div", { class: "card" }, h("h2", {}, `Woche ${r.week} (${fmtDate(r.from, true)} bis ${fmtDate(r.to, true)})`),
+    r.running ? h("p", { class: "small muted" }, `Woche läuft noch. Stand: ${fmtDate(r.updated_at.slice(0, 10), true)}, ${r.updated_at.slice(11, 16)} Uhr.`) : null,
     h("ul", {}, r.summary.map((x) => h("li", {}, x))),
     h("p", {}, `Sterne diese Woche: ${r.stars_week}`),
     fr && fr.result ? h("p", {}, h("strong", {}, "Lernzielkontrolle: "),
@@ -895,6 +889,13 @@ export async function pReports(root, week) {
     h("div", { class: "card eb-good" }, h("h2", {}, "💪 Stärken"), r.strengths.length ? h("ul", {}, r.strengths.map((x) => h("li", {}, x))) : empty("📊", "Noch zu wenig Daten.")),
     h("div", { class: "card eb-need" }, h("h2", {}, "🎯 Förderbedarf"), r.needs.length ? h("ul", {}, r.needs.map((x) => h("li", {}, x))) : empty("👍", "Nichts Auffälliges.")),
     h("div", { class: "card" }, h("h2", {}, "🔍 Häufigste Fehler"), r.errors.length ? h("ul", {}, r.errors.map((e) => h("li", {}, `${e.label} bei ${e.subtopic}: ${e.n}×`))) : empty("✅", "Keine Fehler in dieser Woche."))));
+  root.append(h("details", { class: "card small" }, h("summary", {}, "So wird gerechnet"),
+    h("ul", {},
+      h("li", {}, "Nur Aufgaben aus dieser Woche (Montag bis Sonntag): Tagestraining, Lernzielkontrolle und Zusatzübungen, ohne Einstufung und ohne Nachbearbeitung."),
+      h("li", {}, "Prozent = Anteil der Aufgaben eines Unterthemas, die beim ersten Versuch richtig waren."),
+      h("li", {}, "Stärken: mindestens 3 Aufgaben und mindestens 85 % beim ersten Versuch richtig."),
+      h("li", {}, "Förderbedarf: mindestens 2 Aufgaben und unter 60 % beim ersten Versuch richtig."),
+      h("li", {}, "Häufigste Fehler: Fehlerart, die die App in der falschen Antwort erkennt. Jede Aufgabe zählt je Fehlerart einmal, auch wenn mehrere Versuche falsch waren. Die 6 häufigsten werden gezeigt."))));
   root.append(h("div", { class: "card" }, h("h2", {}, "Vorschlag für die nächste Woche"),
     h("p", {}, Object.entries(r.suggestion).map(([k, v]) => `${r.suggestion_names[k]} ${v} %`).join(" · ")),
     h("p", { class: "small muted" }, "Übernehmen kannst du den Vorschlag unter „Mathe-Themen“ mit „ab der kommenden Woche“.")));

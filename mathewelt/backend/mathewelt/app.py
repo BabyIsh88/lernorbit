@@ -72,10 +72,15 @@ def _scheduler() -> None:
             if now.hour == 2 and now.minute < 2 and mw.db.get_meta("last_backup") != today.isoformat():
                 mw.db.nightly_backup(DATA_DIR / "backups", today)
                 mw.db.set_meta("last_backup", today.isoformat())
-            if today.weekday() == 4 and now.hour >= 20:
+            if today.weekday() < 5 and now.hour >= 20 and mw.db.get_meta("report_day") != today.isoformat():
+                # 0.1.29: Wochenbericht der laufenden Woche jeden Lerntag abends neu speichern,
+                # die Meldung an Home Assistant kommt weiter einmal freitags
                 week = iso_week(today)
-                if mw.weekly_report(week) is None:
-                    mw.build_weekly_report(week)
+                friday_event = today.weekday() == 4 and mw.db.get_meta("report_event_week") != week
+                mw.build_weekly_report(week, notify=friday_event)
+                if friday_event:
+                    mw.db.set_meta("report_event_week", week)
+                mw.db.set_meta("report_day", today.isoformat())
         except Exception:  # noqa: BLE001 - Hintergrundaufgabe darf nicht sterben
             log.exception("Fehler in der Hintergrundaufgabe")
 

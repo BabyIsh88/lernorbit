@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.30
+- **Wochenbericht immer aktuell und nur für seine Woche**: Die laufende Woche steht oben in der Auswahl und wird bei jedem Öffnen
+  neu berechnet (ohne Knopf) und jeden Lerntag ab 20 Uhr gespeichert. Die Meldung an Home Assistant kommt weiter einmal freitags.
+  Stärken, Förderbedarf und Fehler zählen nur Montag bis Sonntag dieser Woche.
+- **Häufigste Fehler gerechter gezählt**: Jede Aufgabe zählt je Fehlerart nur einmal (drei falsche Versuche sind ein Fehler),
+  ohne Einstufung und ohne Nachbearbeitung.
+- Im Bericht erklärt „So wird gerechnet“ die Regeln (Erstversuch, Stärken ab 3 Aufgaben und 85 %, Förderbedarf ab 2 Aufgaben unter 60 %).
+- 3 neue Tests (insgesamt 1278).
+
 ## 0.1.29
 - **Startseite mit einem großen Mathe-Knopf**: Oben steht nur noch Mathe mit Aufgabenzahl, etwa Minuten und ab wie vielen
   richtigen es den Stern gibt, dazu ein großer Knopf direkt in die Aufgaben („Los geht's“, „Weitermachen“ mit Fortschritt,
