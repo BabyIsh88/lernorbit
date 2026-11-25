@@ -1,7 +1,7 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
 import { WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
-import { badgeGrid, newBadgesCard, visualSVG } from "./visual.js";
+import { badgeGrid, newBadgesPopup, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 
 const learn = { session: null, sending: false };
@@ -37,8 +37,7 @@ export async function viewStart(root) {
   const t = data.today;
   const s = data.stars;
   root.append(rewardBanner(s) || "");
-  const nb = newBadgesCard(data.badges_unseen, true);
-  if (nb) root.append(nb);
+  newBadgesPopup(data.badges_unseen, true);
   if (t.carry) {
     root.append(h("div", { class: "card" },
       h("h3", {}, "Von gestern ist noch etwas offen"),
@@ -207,19 +206,52 @@ function progressBar(s) {
     retries.length ? h("div", { class: "progress" }, retries.map((t) => h("span", { class: cls(t) }))) : null);
 }
 
+// 0.1.29: Übungszeit im Tagestraining. Zeigt, wie lange es noch etwa dauert; ab 45 Minuten „genug für heute“.
+function clockPill(s) {
+  const c = s.clock;
+  if (!c) return null;
+  const txt = c.over ? `⏱ ${c.limit_minutes} Min. geübt` : c.left_minutes ? `⏱ noch ca. ${c.left_minutes} Min.` : null;
+  return txt ? h("span", { class: "clock-pill" + (c.over ? " over" : ""), title: "Geschätzte Restzeit" }, txt) : null;
+}
+
+const keepGoing = new Set(); // Serien, in denen das Kind nach 45 Minuten trotzdem weitermachen wollte
+
+function learnHead(s, root) {
+  const probe = s.mode === "probe" && s.status === "open";
+  return h("div", { class: "row learn-head" },
+    h("h2", { style: { margin: 0 } }, kindLabel(s)),
+    h("span", { class: "spacer" }),
+    probe ? probeTimer(s, root) : clockPill(s),
+    h("span", { class: "count-pill" }, `${s.done} von ${s.total}`));
+}
+
 function renderLearn(root) {
   root.innerHTML = "";
   const s = learn.session;
-  const title = kindLabel(s);
-  const probe = s.mode === "probe" && s.status === "open";
-  root.append(h("div", { class: "row learn-head" },
-    h("h2", { style: { margin: 0 } }, title),
-    h("span", { class: "spacer" }),
-    probe ? probeTimer(s, root) : null,
-    h("span", { class: "count-pill" }, `${s.done} von ${s.total}`)));
+  root.append(learnHead(s, root));
   root.append(progressBar(s));
   if (!s.current) { renderSummary(root, s); return; }
+  if (s.clock && s.clock.can_end && !keepGoing.has(s.id)) { renderEnough(root, s); return; }
   renderTask(root, s.current, null, s.mode === "probe");
+}
+
+// Ab 45 Minuten: freundlicher Abschluss statt immer weiterer Aufgaben
+function renderEnough(root, s) {
+  const left = s.total - s.done;
+  const need = Math.ceil(s.done * 0.8);
+  const card = h("div", { class: "card center summary-card enough-card" },
+    h("div", { class: "enough-ico", "aria-hidden": "true" }, "🎉"),
+    h("h2", {}, `Super gearbeitet${comma(names.me)}!`),
+    h("p", {}, `Du hast schon ${s.clock.limit_minutes} Minuten geübt und ${s.done} Aufgaben geschafft. Für heute reicht's!`),
+    h("p", { class: "small muted" }, `Die übrigen ${left} Aufgaben fallen heute weg. Für den Stern zählen deine ${s.done} Aufgaben, ab ${need} richtigen.`),
+    h("button", { class: "btn big ok", onclick: async (e) => {
+      e.currentTarget.disabled = true;
+      try { learn.session = await api(`child/session/${s.id}/finish_early`, { method: "POST" }); renderLearn(root); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      catch (err) { toast(err.message); e.currentTarget.disabled = false; }
+    } }, "Für heute fertig"),
+    h("div", { class: "actions", style: { justifyContent: "center" } },
+      h("button", { class: "btn ghost sm", onclick: () => { keepGoing.add(s.id); renderLearn(root); } }, "Ich mache noch weiter")));
+  root.append(card);
 }
 
 function renderTask(root, task, lastResult = null, probe = false) {
@@ -234,10 +266,19 @@ function renderTask(root, task, lastResult = null, probe = false) {
     h("span", {}, `Aufgabe ${task.pos + 1}`),
     h("span", { class: "lvl" }, task.level_name),
     isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null,
-    task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor Kurzem knifflig. Sie kommt noch ein paarmal wieder, bis sie sitzt." }, "Aus deinem Fehlerheft") : null));
+    task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor Kurzem knifflig. Sie kommt noch ein paarmal wieder, bis sie sitzt." }, "Aus deinem Fehlerheft") : null,
+    // 0.1.29: „Hatten wir noch nicht“ steckt im Menü, damit man es nicht aus Versehen statt „Hilfe“ antippt
+    task.status !== "done" && !task.retry_of && !probe ? h("span", { class: "spacer" }) : null,
+    task.status !== "done" && !task.retry_of && !probe ? h("details", { class: "task-more" },
+      h("summary", { "aria-label": "Mehr" }, "⋯"),
+      h("div", { class: "task-more-menu" },
+        h("button", { class: "btn ghost sm", onclick: () => notTaught() }, "🙋 Hatten wir noch nicht"))) : null));
   const long = task.prompt.length > 70;
   const taskCls = "task" + (long ? " long" : "");
   left.append(wantsMarker(task) ? markablePrompt(task, taskCls) : h("div", { class: taskCls, html: mathHTML(task.prompt) }));
+  // 0.1.29: Im Hochformat (eine Spalte) steht der Hinweis direkt unter der Aufgabe statt unter dem Zahlenfeld
+  const twoCols = window.matchMedia("(min-width: 900px) and (orientation: landscape)").matches;
+  if (!twoCols) { right.classList.add("inline-help"); left.append(right); }
 
   const done = task.status === "done";
   const st = { text: "", q: "", r: "", choice: "", field: "text" };
@@ -250,8 +291,15 @@ function renderTask(root, task, lastResult = null, probe = false) {
   const upd = () => {
     if (task.input === "number") preview.innerHTML = st.text ? "= " + inputPreviewHTML(st.text) : "";
     if (task.input === "expr") preview.innerHTML = st.text ? termPreviewHTML(st.text) : "";
-    checkBtn.disabled = done || !(textual ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
+    const empty = !(textual ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
+    const same = last && (textual ? st.text === last.text : task.input === "remainder" ? st.q === last.q && st.r === last.r : st.choice === last.choice);
+    checkBtn.disabled = done || empty || same;
+    // Der Knopf sagt, was noch fehlt, statt nur grau zu sein
+    if (!done && !probe) checkBtn.textContent = empty ? "Erst Antwort eingeben" : same ? "Antwort ändern, dann prüfen" : "Antwort prüfen";
   };
+  // Nach einem Fehler steht die letzte Antwort wieder im Feld, damit man sie nur verbessern muss
+  const lastTry = !done && task.attempts > 0 && (task.history || []).length ? task.history[task.history.length - 1].answer : null;
+  const last = lastTry && typeof lastTry === "object" ? lastTry : null;
   if (textual) {
     const ph = { number: "Antwort", expr: "z. B. 3x^2 − 2x + 1", set: "z. B. 3; −2" }[task.input];
     mainInput = h("input", {
@@ -260,6 +308,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
       oninput: (e) => { st.text = e.target.value; upd(); },
       onkeydown: (e) => { if (e.key === "Enter") checkBtn.click(); },
     });
+    if (last && typeof last.text === "string") { st.text = last.text; mainInput.value = last.text.replace(/-/g, "−"); mainInput.classList.add("was-wrong"); }
     inputs.append(h("div", { class: "answer-row" }, mainInput, task.unit ? h("span", { class: "unit" }, task.unit) : null), preview);
     if (task.input === "set") inputs.append(h("p", { class: "small muted" }, "Mehrere Zahlen trennst du mit ; (Strichpunkt)."));
   } else if (task.input === "remainder") {
@@ -279,6 +328,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
       h("label", { class: "field" }, h("span", { class: "field-label" }, "Ergebnis"), q),
       h("label", { class: "field" }, h("span", { class: "field-label" }, "Rest"), r)));
     inputs._fields = { q, r };
+    if (last && last.q !== undefined) { st.q = String(last.q ?? ""); st.r = String(last.r ?? ""); q.value = st.q; r.value = st.r; }
     setField("q");
   } else {
     const box = h("div", { class: "compare" });
@@ -291,6 +341,9 @@ function renderTask(root, task, lastResult = null, probe = false) {
     inputs.append(box);
   }
   left.append(inputs);
+  // 0.1.29: Rückmeldung direkt unter dem Antwortfeld, nicht erst unter dem Zahlenfeld
+  const fb = h("div", { "aria-live": "polite", class: "fb-slot" });
+  left.append(fb);
   if (task.grid_blank && !done) left.append(selfGrid(task, probe));
 
   // Tastenfeld
@@ -331,16 +384,14 @@ function renderTask(root, task, lastResult = null, probe = false) {
     left.append(pad);
   }
 
-  const fb = h("div", { "aria-live": "polite" });
   const checkBtn = h("button", { class: "btn big", disabled: true, onclick: () => submit() }, "Antwort prüfen");
   const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, h("span", { class: "ico", "aria-hidden": "true" }, "💡"), "Hilfe");
   const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe", h("span", { class: "ico", "aria-hidden": "true" }, "→"));
-  const ntBtn = h("button", { class: "btn ghost sm nt-btn", onclick: () => notTaught() }, "Hatten wir noch nicht");
   const actions = h("div", { class: "actions learn-actions" });
   if (probe) checkBtn.textContent = "Antwort abgeben";
   if (done) actions.append(nextBtn); else { actions.append(checkBtn); if (!probe) actions.append(helpBtn); }
-  if (!done && !task.retry_of && !probe) actions.append(ntBtn);
-  left.append(fb, actions);
+  left.append(actions);
+  upd();
 
   // Hinweise / Lösungsweg rechts
   const renderHelp = (t) => {
@@ -393,7 +444,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
       if (probe) { renderLearn(root); window.scrollTo({ top: 0, behavior: "smooth" }); return; } // ohne Rückmeldung weiter
       root.innerHTML = "";
       const s = learn.session;
-      root.append(h("div", { class: "row learn-head" }, h("h2", { style: { margin: 0 } }, kindLabel(s)), h("span", { class: "spacer" }), h("span", { class: "count-pill" }, `${s.done} von ${s.total}`)));
+      root.append(learnHead(s, root));
       root.append(progressBar(s));
       const t = s.tasks.find((x) => x.id === task.id);
       renderTask(root, t, r.result);
@@ -563,6 +614,7 @@ function renderSummary(root, s) {
     card.append(h("h2", {}, "Gut gekämpft!"), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`),
       h("p", {}, `Für den Stern brauchst du ${r.needed}. Mit der Nachbearbeitung übst du die kniffligen Aufgaben noch einmal.`));
   }
+  if (r.ended_early) card.append(h("p", { class: "small muted" }, `Nach ${r.ended_early.minutes} Minuten beendet. Genug geübt für heute!`));
   if (s.kind === "friday" && r.grade) card.append(h("p", { class: "muted" }, `Erster Versuch: ${r.first_correct} von ${r.total} (${r.grade})`));
   if (s.can_retry) {
     card.append(h("button", { class: "btn big", onclick: async (e) => {
@@ -572,8 +624,7 @@ function renderSummary(root, s) {
   }
   card.append(h("div", { class: "actions", style: { justifyContent: "center" } }, h("a", { class: "btn soft", href: "#/start" }, "Zur Startseite")));
   root.append(card);
-  const nb = newBadgesCard(r.badges_new, true);
-  if (nb) root.append(nb);
+  newBadgesPopup(r.badges_new, true);
 
   const wrong = s.tasks.filter((t) => t.retry_of === null && !t.first_correct);
   if (wrong.length) {

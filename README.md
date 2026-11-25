@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.28-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.29-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -125,7 +125,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
 | Bereich | Regel |
 |---|---|
-| Mo–Do | Mathe-Tagestraining nach Lernstand, mindestens 30 und höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest (sicher und stabil 30, gut 33, meistens 36, unsicher 40, viele Fehler 45 Minuten, zuletzt schwächer +5), die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl (8 bis 40); wer sicher ist und schnell löst, darf unter 30 Minuten bleiben (sicher und stabil höchstens 15, klappt gut höchstens 20 Aufgaben); zwei sichere Aufgaben zum Warmwerden, dann der größte Übungsbedarf, zum Schluss eine sichere. Stern ab 80 % richtig. Abschaltbar (dann fest 15, Stern ab 12) |
+| Mo–Do | Mathe-Tagestraining nach Lernstand, mindestens 30 und höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest (sicher und stabil 30, gut 33, meistens 36, unsicher 40, viele Fehler 45 Minuten, zuletzt schwächer +5), die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl (8 bis 40); wer sicher ist und schnell löst, darf unter 30 Minuten bleiben (sicher und stabil höchstens 15, klappt gut höchstens 20 Aufgaben); zwei sichere Aufgaben zum Warmwerden, dann der größte Übungsbedarf, zum Schluss eine sichere. Stern ab 80 % richtig. Ab 45 Minuten Übungszeit (und mindestens 8 Aufgaben) darf das Kind aufhören, dann zählen die bearbeiteten Aufgaben. Abschaltbar (dann fest 15, Stern ab 12) |
 | Freitag | Lernzielkontrolle mit 20 Aufgaben zu den Wochenthemen, Stern ab 16, Lernstandsstufe |
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
@@ -138,7 +138,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
-| Noch nicht im Unterricht | Das Kind kann eine Aufgabe als „Hatten wir noch nicht“ melden, in Mathe und in allen anderen Fächern. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
+| Noch nicht im Unterricht | Das Kind kann eine Aufgabe über das Menü „⋯“ als „Hatten wir noch nicht“ melden, in Mathe und in allen anderen Fächern. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
 | Aufgaben | 141 Aufgabentypen in 26 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
