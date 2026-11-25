@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.27
+- **Mathe-Tagestraining 30 bis 45 Minuten**: Mindestens 30, höchstens 45 Minuten. Der Lernstand legt die Übungszeit fest
+  (sicher und stabil 30, gut 33, meistens richtig 36, unsicher 40, viele Fehler 45 Minuten, zuletzt deutlich schwächer +5,
+  mit wenig Ergebnissen 35), die gemessene Zeit je Aufgabe macht daraus die Aufgabenzahl (8 bis 40). Schnelle Tage werden auf
+  30 Minuten aufgefüllt, langsame nie länger als 45 Minuten. Die Zeit je Aufgabe ist jetzt der Durchschnitt der letzten 4 Wochen
+  (Pausen zählen weiter höchstens 5 Minuten), damit auch lange Aufgaben richtig zählen. Stern weiter ab 80 % richtig.
+- Im Lernplan steht bei Mathe, wie lange die letzten Tagestrainings wirklich gedauert haben.
+- Tests angepasst und ergänzt (insgesamt 1254).
+
 ## 0.1.26
 - **Mathe Mo–Do nach Lernstand**: Die Lernwelt wählt die Zahl der Mathe-Aufgaben selbst, 8 bis 20: sicher und stabil 12, gut 14,
   meistens richtig 16, unsicher 18, viele Fehler 20, zuletzt deutlich schwächer +2, mit wenig Ergebnissen 15. Höchstens etwa
