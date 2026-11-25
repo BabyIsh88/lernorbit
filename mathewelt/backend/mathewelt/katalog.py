@@ -364,7 +364,7 @@ def start(m, subject: str, user: str) -> dict:
         raise _err(f"{row['name']} ist noch nicht eingeschaltet.", 409)
     if m.day_info(today)["kind"] is None:
         raise _err("Heute ist lernfrei.", 409)
-    count = lernwelt.plan_for(m, subject, today)[today.weekday()]["count"]
+    count = lernwelt.day_count(m, subject, today)
     if not count:
         raise _err(f"{row['name']} steht heute nicht auf dem Plan.", 409)
     picks = _pick(m, subject, count, today)

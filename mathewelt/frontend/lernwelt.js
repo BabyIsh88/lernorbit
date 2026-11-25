@@ -202,8 +202,15 @@ export async function pSubjects(root) {
     const rows = v.subjects.map((s) => {
       const plan = planOf(s);
       grid[s.id] = plan.map((d) => ({ ...d }));
-      return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`), plan.map((d, i) => {
+      const autoLine = !s.fixed && v.auto_count && s.auto
+        ? h("div", { class: "small muted" }, `zurzeit ${s.auto.count} Aufgaben je Lerntag: ${s.auto.reason}${s.auto.rate != null ? ` (${s.auto.rate} % richtig)` : ""}`) : null;
+      return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`, autoLine), plan.map((d, i) => {
         if (s.fixed) return h("td", { class: "center" }, h("strong", {}, d.count), h("div", { class: "small muted" }, "fest"));
+        if (v.auto_count) {
+          const on = h("input", { type: "checkbox", checked: d.count > 0, "aria-label": `${s.name} ${v.weekdays[i]}`,
+            onchange: (e) => { grid[s.id][i].count = e.target.checked ? (d.count || 5) : 0; } });
+          return h("td", { class: "center" }, h("label", { class: "small muted plan-req" }, on, " dran"));
+        }
         const n = h("input", { type: "number", min: 0, max: v.max_count, value: d.count, class: "plan-num",
           oninput: (e) => { grid[s.id][i].count = Number(e.target.value); } });
         return h("td", { class: "center" }, n, h("div", { class: "small muted" }, d.count ? "freiwillig" : ""));
@@ -217,11 +224,19 @@ export async function pSubjects(root) {
       try { const nv = await api("parent/lernplan", { method: "PUT", body: { plans, ab: ab.value } }); toast("Lernplan gespeichert"); render(nv); } catch (err) { toast(err.message); }
     };
     const pc = h("div", { class: "card scroll" }, h("h2", {}, "Lernplan"),
-      h("p", { class: "small muted" }, "Wie viele Aufgaben an welchem Wochentag kommen. Nur Mathe ist Pflicht und fest; alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+      h("p", { class: "small muted" }, (v.auto_count
+        ? "An welchen Wochentagen ein Fach drankommt. Wie viele Aufgaben es sind, entscheidet die Lernwelt selbst nach dem Lernstand der letzten 4 Wochen: sicher und stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10 (zuletzt schwächer +2, viel im Fehlerheft +1, höchstens 12). "
+        : "Wie viele Aufgaben an welchem Wochentag kommen. ")
+        + "Nur Mathe ist Pflicht und fest; alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
       nextDay ? h("div", { class: "row" },
         h("button", { class: "btn sm " + (planView === "jetzt" ? "" : "soft"), onclick: () => { planView = "jetzt"; render(v); } }, "Gilt jetzt"),
         h("button", { class: "btn sm " + (planView === "naechste" ? "" : "soft"), onclick: () => { planView = "naechste"; render(v); } }, `Ab ${fmtDate(nextDay, true)}`)) : null,
       planView === "naechste" ? h("p", { class: "small" }, `Das ist der Plan ab ${fmtDate(nextDay, true)}. Änderungen hier mit „ab nächster Woche“ speichern.`) : null,
+      h("label", { class: "small" }, h("input", { type: "checkbox", checked: !!v.auto_count, onchange: async (e) => {
+        try { await api("parent/settings", { method: "PUT", body: { fach_anzahl_auto: e.target.checked } });
+          toast(e.target.checked ? "Die Lernwelt wählt die Aufgabenzahl ab jetzt selbst" : "Aufgabenzahl ab jetzt von Hand");
+          render(await api("parent/lernwelt")); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
+        " Aufgabenzahl automatisch nach Lernstand (außer Mathe)"),
       h("table", { class: "plan-grid" }, h("thead", {}, head), h("tbody", {}, rows)),
       h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")));
     if (v.pending.length) {

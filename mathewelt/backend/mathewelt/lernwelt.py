@@ -2,7 +2,8 @@
 
 Mathematik hat einen festen Plan (15 Aufgaben Montag bis Donnerstag, 20 am Freitag)
 und lässt sich hier weder kürzen noch ausschalten. Für die übrigen Fächer legen die
-Eltern fest, an welchen Wochentagen wie viele Aufgaben kommen und ob sie Pflicht sind.
+Eltern fest, an welchen Wochentagen sie drankommen; seit 0.1.24 sind sie freiwillig, seit 0.1.25
+bestimmt die App die Aufgabenzahl selbst nach dem Lernstand (``auto_count``), solange die Eltern das nicht abschalten.
 Ein Fach lässt sich erst einschalten, wenn es dafür geprüfte Aufgaben gibt.
 """
 
@@ -28,6 +29,72 @@ def math_plan() -> list[dict]:
     """Fester Mathe-Plan; nicht änderbar."""
     return [{"count": MATH_RULES["daily_count"], "required": True} for _ in range(4)] + \
         [{"count": MATH_RULES["friday_count"], "required": True, "check": True}]
+
+
+# ---- 0.1.25: Aufgabenzahl nach Lernstand (nur freiwillige Fächer; Mathe bleibt fest)
+AUTO_MIN, AUTO_MAX = 4, 12
+AUTO_WINDOW = 28          # Tage Rückblick
+AUTO_SPLIT = 14           # „zuletzt“ = letzte 14 Tage, „davor“ = Tag 15 bis 28
+
+
+def auto_on(m) -> bool:
+    return bool(m.settings.get("fach_anzahl_auto", True))
+
+
+def _rate(rows) -> tuple[int, int]:
+    n = len(rows)
+    ok = 0
+    for r in rows:
+        ok += int(r["review"] == "ok") if r["review"] in ("ok", "wrong") else int(bool(r["first_correct"]))
+    return n, ok
+
+
+def auto_count(m, subject: str, day: date | None = None) -> dict:
+    """Aufgabenzahl für einen Lerntag aus dem Lernstand der letzten 4 Wochen (ohne den Tag selbst).
+
+    Wer sicher und stabil ist, bekommt wenige Aufgaben zum Wachhalten, wer noch viele Fehler macht, mehr Übung.
+    Nur Daten vor dem Tag zählen, damit die Zahl über den Tag gleich bleibt.
+    """
+    day = day or m.clock.today()
+    since = (day - timedelta(days=AUTO_WINDOW)).isoformat()
+    split = (day - timedelta(days=AUTO_SPLIT)).isoformat()
+    rows = m.db.q("SELECT s.day, t.first_correct, t.review FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
+                  "WHERE s.subject_id=? AND s.day>=? AND s.day<? AND t.done=1", (subject, since, day.isoformat()))
+    n, ok = _rate(rows)
+    n1, ok1 = _rate([r for r in rows if r["day"] >= split])
+    n2, ok2 = _rate([r for r in rows if r["day"] < split])
+    from . import katalog
+    due = katalog.fh_summary(m, subject).get(subject, {}).get("due", 0)
+    rate = ok / n if n else None
+    if n < 10:
+        count, why = 6, "noch wenig Ergebnisse"
+    elif n1 >= 5 and n2 >= 5 and ok1 / n1 >= .85 and ok2 / n2 >= .85:
+        count, why = 4, "sitzt sicher und stabil"
+    elif rate >= .85:
+        count, why = 5, "klappt gut"
+    elif rate >= .7:
+        count, why = 6, "klappt meistens"
+    elif rate >= .55:
+        count, why = 8, "noch unsicher"
+    else:
+        count, why = 10, "viele Fehler, mehr Übung"
+    if n1 >= 5 and n2 >= 5 and ok1 / n1 < ok2 / n2 - .15:
+        count, why = count + 2, why + ", zuletzt schwächer"
+    if due >= 3:
+        count, why = count + 1, why + f", {due} Fehlerheft-Aufgaben fällig"
+    count = max(AUTO_MIN, min(AUTO_MAX, count))
+    return {"count": count, "reason": why, "rate": round(100 * rate) if rate is not None else None, "tasks": n}
+
+
+def day_count(m, subject: str, day: date | None = None) -> int:
+    """Aufgabenzahl, die an dem Tag wirklich kommt (0 = nicht dran)."""
+    day = day or m.clock.today()
+    if day.weekday() > 4:
+        return 0
+    planned = plan_for(m, subject, day)[day.weekday()]["count"]
+    if subject == MATH or not planned or not auto_on(m):
+        return planned
+    return auto_count(m, subject, day)["count"]
 
 
 def empty_plan() -> list[dict]:
@@ -165,7 +232,8 @@ def today_plan(m) -> dict:
         ready = has_tasks(m, sid)
         item = {"subject": sid, "name": s["name"], "color": s["color"], "icon": s["icon"],
                 "enabled": bool(s["enabled"]), "available": ready,
-                "count": entry["count"], "required": entry["required"]}
+                "count": day_count(m, sid, today) if s["enabled"] and wd < 5 else entry["count"],
+                "required": entry["required"]}
         if not s["enabled"]:
             item["status"] = "aus" if ready else "bald"
         elif info["kind"] is None:
@@ -219,6 +287,7 @@ def parent_view(m) -> dict:
         subs.append({"id": s["id"], "name": s["name"], "color": s["color"], "icon": s["icon"],
                      "enabled": bool(s["enabled"]), "fixed": s["id"] == MATH, "rules": s["rules"],
                      "available": 1 if s["id"] == MATH else katalog.available_count(m, s["id"]),
-                     "has_catalog": s["id"] != MATH and katalog.has_catalog(m, s["id"]), "plan": plan_for(m, s["id"])})
+                     "has_catalog": s["id"] != MATH and katalog.has_catalog(m, s["id"]), "plan": plan_for(m, s["id"]),
+                     "auto": None if s["id"] == MATH else auto_count(m, s["id"])})
     return {"subjects": subs, "pending": pending_plans(m), "weekdays": WEEKDAY_NAMES,
-            "max_count": MAX_COUNT, "today": today_plan(m), "reviews": len(katalog.pending_reviews(m))}
+            "max_count": MAX_COUNT, "auto_count": auto_on(m), "today": today_plan(m), "reviews": len(katalog.pending_reviews(m))}
