@@ -40,7 +40,24 @@ def test_sicher_und_stabil_mindestens_30_minuten(mw):
     history(mw, today - timedelta(days=3), 20, 0)
     history(mw, today - timedelta(days=20), 19, 1)
     d = mw.math_daily_count()
-    assert d["seconds"] == 60 and d["count"] == 30 and d["minutes"] == 30   # schnell: auf 30 Min. aufgefüllt
+    assert d["seconds"] == 60 and d["count"] == 15 and d["minutes"] == 15   # sicher und schnell: unter 30 Min. erlaubt
+    assert "kürzer als 30 Minuten" in d["reason"]
+
+
+def test_gut_und_schnell_hoechstens_20(mw):
+    auto(mw)
+    history(mw, mw.clock.today() - timedelta(days=2), 22, 3, seconds=45)
+    d = mw.math_daily_count()
+    assert d["count"] == 20 and d["minutes"] == 15
+
+
+def test_sicher_aber_langsam_bleibt_im_zeitrahmen(mw):
+    auto(mw)
+    today = mw.clock.today()
+    history(mw, today - timedelta(days=3), 20, 0, seconds=150)
+    history(mw, today - timedelta(days=20), 20, 0, seconds=150)
+    d = mw.math_daily_count()
+    assert d["count"] == 12 and d["minutes"] == 30                   # nicht schnell: 30 Min. bleiben
 
 
 def test_viele_fehler_bis_45_minuten(mw):
@@ -89,10 +106,10 @@ def test_tagestraining_nutzt_zahl_und_stern_ab_80_prozent(mw):
     history(mw, mw.clock.today() - timedelta(days=2), 20, 0, seconds=60)
     history(mw, mw.clock.today() - timedelta(days=20), 20, 0, seconds=60)
     v = mw.start_today("Mia")
-    assert v["total"] == 30
-    assert mw.today_state()["daily_plan"]["count"] == 30
+    assert v["total"] == 15
+    assert mw.today_state()["daily_plan"]["count"] == 15
     res = solve(mw, v["id"])
-    assert res["result"]["needed"] == 24 and res["result"]["success"]
+    assert res["result"]["needed"] == 12 and res["result"]["success"]
 
 
 def test_freitag_bleibt_20(mw, clock):
