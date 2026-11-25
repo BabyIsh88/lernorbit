@@ -46,6 +46,8 @@ def mw(tmp_path, clock, ha):
     db = Database(tmp_path / "test.sqlite")
     m = Mathewelt(db, clock, ha)
     m.db.set_meta("placement_required", False)
+    # Ältere Tests prüfen feste Aufgabenzahlen aus dem Lernplan; die automatische Zahl (0.1.25) testet test_auto_anzahl.py
+    m.db.set_meta("settings", {"fach_anzahl_auto": False})
     return m
 
 
