@@ -182,7 +182,7 @@ export async function pSubjects(root) {
           s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
           s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
         s.fixed
-          ? h("p", { class: "small muted" }, "Immer an. 15 Aufgaben Montag bis Donnerstag (Stern ab 12), freitags Lernzielkontrolle mit 20 (Stern ab 16). Lässt sich nicht kürzen.")
+          ? h("p", { class: "small muted" }, "Immer an und Pflicht. Montag bis Donnerstag wählt die Lernwelt die Zahl nach Lernstand (8 bis 20 Aufgaben, höchstens etwa 30 Minuten, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).")
           : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),
             h("label", {}, retry, " Nachbearbeitung zählt")),
         h("div", { class: "row small" }, h("label", {}, "Farbe ", color), h("button", { class: "btn sm soft", onclick: save }, "Speichern"))));
@@ -202,10 +202,15 @@ export async function pSubjects(root) {
     const rows = v.subjects.map((s) => {
       const plan = planOf(s);
       grid[s.id] = plan.map((d) => ({ ...d }));
-      const autoLine = !s.fixed && v.auto_count && s.auto
+      const autoLine = s.fixed && s.auto && s.auto.auto
+        ? h("div", { class: "small muted" }, `Mo–Do zurzeit ${s.auto.count} Aufgaben (etwa ${s.auto.minutes} Min.): ${s.auto.reason}${s.auto.rate != null ? ` (${s.auto.rate} % richtig)` : ""}`)
+        : !s.fixed && v.auto_count && s.auto
         ? h("div", { class: "small muted" }, `zurzeit ${s.auto.count} Aufgaben je Lerntag: ${s.auto.reason}${s.auto.rate != null ? ` (${s.auto.rate} % richtig)` : ""}`) : null;
       return h("tr", {}, h("td", {}, `${emoji(s.id)} ${s.name}`, autoLine), plan.map((d, i) => {
-        if (s.fixed) return h("td", { class: "center" }, h("strong", {}, d.count), h("div", { class: "small muted" }, "fest"));
+        if (s.fixed) {
+          const auto = s.auto && s.auto.auto && i < 4;
+          return h("td", { class: "center" }, h("strong", {}, auto ? s.auto.count : d.count), h("div", { class: "small muted" }, auto ? "auto" : "fest"));
+        }
         if (v.auto_count) {
           const on = h("input", { type: "checkbox", checked: d.count > 0, "aria-label": `${s.name} ${v.weekdays[i]}`,
             onchange: (e) => { grid[s.id][i].count = e.target.checked ? (d.count || 5) : 0; } });
@@ -227,7 +232,7 @@ export async function pSubjects(root) {
       h("p", { class: "small muted" }, (v.auto_count
         ? "An welchen Wochentagen ein Fach drankommt. Wie viele Aufgaben es sind, entscheidet die Lernwelt selbst nach dem Lernstand der letzten 4 Wochen: sicher und stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10 (zuletzt schwächer +2, viel im Fehlerheft +1, höchstens 12). "
         : "Wie viele Aufgaben an welchem Wochentag kommen. ")
-        + "Nur Mathe ist Pflicht und fest; alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+        + "Nur Mathe ist Pflicht: Montag bis Donnerstag nach Lernstand (8 bis 20 Aufgaben, höchstens etwa 30 Minuten, schwache Themen zuerst, sichere zum Warmwerden und zum Schluss), freitags 20 Aufgaben. Alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
       nextDay ? h("div", { class: "row" },
         h("button", { class: "btn sm " + (planView === "jetzt" ? "" : "soft"), onclick: () => { planView = "jetzt"; render(v); } }, "Gilt jetzt"),
         h("button", { class: "btn sm " + (planView === "naechste" ? "" : "soft"), onclick: () => { planView = "naechste"; render(v); } }, `Ab ${fmtDate(nextDay, true)}`)) : null,
@@ -236,7 +241,12 @@ export async function pSubjects(root) {
         try { await api("parent/settings", { method: "PUT", body: { fach_anzahl_auto: e.target.checked } });
           toast(e.target.checked ? "Die Lernwelt wählt die Aufgabenzahl ab jetzt selbst" : "Aufgabenzahl ab jetzt von Hand");
           render(await api("parent/lernwelt")); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
-        " Aufgabenzahl automatisch nach Lernstand (außer Mathe)"),
+        " Aufgabenzahl automatisch nach Lernstand (freiwillige Fächer)"),
+      h("label", { class: "small" }, h("input", { type: "checkbox", checked: !!(v.subjects.find((s) => s.fixed)?.auto?.auto), onchange: async (e) => {
+        try { await api("parent/settings", { method: "PUT", body: { mathe_anzahl_auto: e.target.checked } });
+          toast(e.target.checked ? "Mathe Mo–Do ab jetzt nach Lernstand" : "Mathe Mo–Do ab jetzt fest 15 Aufgaben");
+          render(await api("parent/lernwelt")); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
+        " Mathe Montag bis Donnerstag nach Lernstand (höchstens etwa 30 Minuten)"),
       h("table", { class: "plan-grid" }, h("thead", {}, head), h("tbody", {}, rows)),
       h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")));
     if (v.pending.length) {

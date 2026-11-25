@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.26
+- **Mathe Mo–Do nach Lernstand**: Die Lernwelt wählt die Zahl der Mathe-Aufgaben selbst, 8 bis 20: sicher und stabil 12, gut 14,
+  meistens richtig 16, unsicher 18, viele Fehler 20, zuletzt deutlich schwächer +2, mit wenig Ergebnissen 15. Höchstens etwa
+  30 Minuten: Die App misst die Zeit je Aufgabe (Pausen zählen höchstens 5 Minuten) und kürzt, wenn es länger würde. Stern ab 80 %
+  richtig (wie bisher 12 von 15). Unter Fächer & Lernplan abschaltbar (dann fest 15).
+- **Reihenfolge nach Thema und Stärke**: Tagestraining mit zwei sicheren Aufgaben zum Warmwerden, dann die Unterthemen mit dem
+  meisten Übungsbedarf am Stück, zum Schluss eine sichere Aufgabe. Die Lernzielkontrolle am Freitag bleibt bei 20 Aufgaben, ist
+  jetzt nach Themen geordnet wie eine Klassenarbeit (je Thema das Sicherste zuerst) und nutzt wie bisher die Stufe des Kindes.
+- Kinderseite nennt die Zahl, die Minuten und ab wie vielen richtigen es den Stern gibt; der Lernplan zeigt die Mathe-Zahl mit Grund.
+- 12 neue Tests (insgesamt 1253).
+
 ## 0.1.25
 - **Aufgabenzahl nach Lernstand**: In den freiwilligen Fächern wählt die Lernwelt selbst, wie viele Aufgaben an einem Lerntag
   kommen. Grundlage sind die Ergebnisse der letzten 4 Wochen (ohne heute, damit die Zahl über den Tag gleich bleibt): sicher und
