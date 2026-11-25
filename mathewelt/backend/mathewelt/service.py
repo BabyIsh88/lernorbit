@@ -129,7 +129,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.29"
+APP_VERSION = "0.1.30"
 
 
 class MathError(Exception):
@@ -1850,6 +1850,7 @@ class Mathewelt:
             self.db.x("UPDATE sessions SET result=? WHERE id=?", (_j(result), session_id))
         if s["kind"] == "friday":
             self.build_weekly_report(iso_week(day))
+            self.db.set_meta("report_event_week", iso_week(day))   # 0.1.29: abends keine zweite Meldung
         return result
 
     def retry_session(self, session_id: int) -> dict:
@@ -2077,9 +2078,10 @@ class Mathewelt:
 
     def error_stats(self, start: date, end: date) -> list[dict]:
         rows = self.db.q(
-            "SELECT a.code, t.subtopic_id, COUNT(*) n FROM attempts a JOIN tasks t ON t.id=a.task_id "
+            # 0.1.29: jede Aufgabe zählt je Fehlerart nur einmal (drei falsche Versuche sind ein Fehler), ohne Einstufung
+            "SELECT a.code, t.subtopic_id, COUNT(DISTINCT a.task_id) n FROM attempts a JOIN tasks t ON t.id=a.task_id "
             "JOIN sessions s ON s.id=t.session_id WHERE s.day BETWEEN ? AND ? AND a.status IN ('wrong','form') "
-            "GROUP BY a.code, t.subtopic_id ORDER BY n DESC", (start.isoformat(), end.isoformat()))
+            "AND s.kind!='placement' AND t.retry_of IS NULL GROUP BY a.code, t.subtopic_id ORDER BY n DESC", (start.isoformat(), end.isoformat()))
         snames = {r["id"]: f'{r["name"]} ({r["tname"]})' for r in self.db.q(
             "SELECT s.id, s.name, t.name tname FROM subtopics s JOIN topics t ON t.id=s.topic_id")}
         return [{"code": r["code"], "label": ERROR_LABELS.get(r["code"], r["code"]),
@@ -2147,7 +2149,12 @@ class Mathewelt:
                 "topics": self.topic_stats(start, today),
                 "completed_days": sum(1 for x in days if x["star"])}
 
-    def build_weekly_report(self, week: str) -> dict:
+    def build_weekly_report(self, week: str, notify: bool = True) -> dict:
+        """Wochenbericht berechnen und speichern.
+
+        0.1.29: Alle Zahlen kommen nur aus dieser einen Woche (Montag bis Sonntag). Der Bericht der laufenden Woche
+        wird bei jedem Öffnen und jeden Abend neu berechnet; die Meldung an Home Assistant gibt es nur mit notify.
+        """
         from . import berichte
         mon = parse_week(week)
         fri, sun = mon + timedelta(days=4), mon + timedelta(days=6)
@@ -2200,9 +2207,12 @@ class Mathewelt:
             "strengths": strengths, "needs": needs, "suggestion": suggestion,
             "suggestion_names": {k: names.get(k, k) for k in suggestion}, "summary": text,
             "faecher": berichte.week_subjects(self, mon, sun),
+            "running": self.clock.today() <= sun, "updated_at": self.clock.iso(),
         }
         self.db.x("INSERT INTO weekly_reports(week,created_at,data) VALUES(?,?,?) ON CONFLICT(week) DO UPDATE SET "
                   "created_at=excluded.created_at, data=excluded.data", (week, self.clock.iso(), _j(data)))
+        if not notify:
+            return data
         self._event("wochenbericht", {"week": week, "summary": " ".join(text),
                                       "grade": (friday or {}).get("result", {}) and friday["result"].get("grade"),
                                       "faecher": " ".join(w["text"] for w in data["faecher"]["subjects"]),
@@ -2210,11 +2220,18 @@ class Mathewelt:
         return data
 
     def weekly_reports(self) -> list[dict]:
-        return [{"week": r["week"], "created_at": r["created_at"]}
+        rows = [{"week": r["week"], "created_at": r["created_at"]}
                 for r in self.db.q("SELECT week, created_at FROM weekly_reports ORDER BY week DESC")]
+        cur = iso_week(self.clock.today())
+        if not any(r["week"] == cur for r in rows):   # 0.1.29: die laufende Woche steht immer oben
+            rows.insert(0, {"week": cur, "created_at": None})
+        return rows
 
     def weekly_report(self, week: str) -> dict | None:
         from . import berichte
+        if week == iso_week(self.clock.today()):
+            # 0.1.29: laufende Woche immer frisch berechnen (Stand jetzt), ohne Meldung an Home Assistant
+            return self.build_weekly_report(week, notify=False)
         r = self.db.one("SELECT data FROM weekly_reports WHERE week=?", (week,))
         if not r:
             return None
