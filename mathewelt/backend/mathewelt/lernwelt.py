@@ -243,6 +243,7 @@ def today_plan(m) -> dict:
             item["status"] = "frei"
         elif sid == MATH:
             item["status"] = _math_status(t)
+            item.update(_math_extra(t))
         elif not entry["count"]:
             item["status"] = "nicht_dran"
         else:
@@ -257,6 +258,19 @@ def today_plan(m) -> dict:
             # Pflicht (nur Mathe) erledigt; die freiwilligen Fächer bringen Extra-Sterne
             "required_done": all(i["status"] in ("geschafft", "bearbeitet") for i in planned if i["required"]) if planned else False,
             "extra_open": [i["name"] for i in planned if not i["required"] and i["status"] not in ("geschafft", "bearbeitet")]}
+
+
+def _math_extra(t: dict) -> dict:
+    """0.1.29: Angaben für die große Mathe-Karte der Startseite (Dauer, Stand, direkter Sprung in die Serie)."""
+    if t.get("placement_open") or t.get("placement_required"):
+        return {"label": "Einstufung", "minutes": None, "session_id": (t.get("placement_open") or {}).get("id"),
+                "done": (t.get("placement_open") or {}).get("done", 0), "total": (t.get("placement_open") or {}).get("total")}
+    main = next((x for x in t["sessions"] if x["kind"] == t["kind"]), None)
+    dp = t.get("daily_plan") or {}
+    return {"label": "Lernzielkontrolle" if t["kind"] == "friday" else "Tagestraining",
+            "minutes": dp.get("minutes") if t["kind"] == "daily" else None,
+            "session_id": main["id"] if main else None,
+            "done": main["done"] if main else 0, "total": main["total"] if main else None}
 
 
 def _math_status(t: dict) -> str:

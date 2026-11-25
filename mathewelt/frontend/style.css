@@ -854,3 +854,45 @@ a.subject-tile::after { content: "›"; position: absolute; right: 16px; top: 16
   .ptabs ~ main .eb-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -8px -12px 0; padding: 8px 12px; }
   .ptabs ~ main .eb-jump .eb-chip { flex: none; white-space: nowrap; }
 }
+
+/* ---------------------------------------------------------------- 0.1.29: Startseite, Aufgabenseite, Übungszeit */
+.math-cta { border: 2px solid color-mix(in srgb, var(--brand) 30%, var(--line)); padding: 22px; }
+.math-cta-head { display: flex; align-items: center; gap: 14px; }
+.math-cta-head h2 { margin: 2px 0 0; font-size: 1.6rem; }
+.math-cta-ico { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--brand-soft); font-size: 2rem; flex: none; }
+.math-cta-sub { font-size: 1.15rem; margin: 14px 0; }
+.math-cta .progress { margin: 0 0 16px; }
+.math-cta-btn { width: 100%; min-height: 76px; font-size: 1.45rem; }
+.math-cta.is-done { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.math-cta.is-done .math-cta-ico { background: var(--ok-soft); }
+.extra-card h3 { margin: 0 0 2px; }
+.extra-card .plan-row .btn.sm { min-height: 44px; min-width: 112px; }
+
+.popup-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px;
+  background: rgba(20, 12, 45, .45); animation: fb-in .25s var(--ease) both; }
+.popup { width: min(440px, 100%); max-height: calc(100vh - 32px); overflow: auto; text-align: center; margin: 0; box-shadow: var(--shadow-lg); }
+.popup h2 { margin: 4px 0 12px; }
+.popup-burst { font-size: 2.6rem; line-height: 1; }
+.popup-list { text-align: left; margin-bottom: 16px; }
+.popup-list .badge-new { margin: 8px 0; }
+.popup .btn.big { width: 100%; margin-bottom: 10px; }
+
+.task-meta { align-items: center; }
+.task-more { position: relative; }
+.task-more > summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 36px;
+  border-radius: 12px; font-size: 1.4rem; line-height: 1; color: var(--muted); background: var(--brand-soft); }
+.task-more > summary::-webkit-details-marker { display: none; }
+.task-more-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; background: var(--card); border-radius: 14px;
+  box-shadow: var(--shadow-lg); padding: 6px; white-space: nowrap; }
+.task-more-menu .btn { width: 100%; justify-content: flex-start; color: var(--ink); }
+.inline-help > .card { background: var(--brand-soft); box-shadow: none; margin: 4px 0 14px; padding: 14px 16px; }
+.inline-help > .card h3 { font-size: 1rem; }
+.inline-help:empty { display: none; }
+.answer.was-wrong { border-color: var(--bad); }
+
+.clock-pill { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .95rem; padding: 4px 12px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand); }
+.clock-pill.over { background: var(--ok-soft); color: var(--ok); }
+.enough-card .enough-ico { font-size: 3rem; line-height: 1; margin-bottom: 4px; }
+.enough-card .btn.big { min-width: 260px; margin-top: 6px; }
+.fb-slot:not(:empty) { margin: 4px 0 12px; }

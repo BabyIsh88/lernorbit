@@ -129,7 +129,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.28"
+APP_VERSION = "0.1.29"
 
 
 class MathError(Exception):
@@ -1521,6 +1521,9 @@ class Mathewelt:
                           and row["day"] == self.clock.today().isoformat()
                           and summary["final_correct"] < summary["total"]),
         }
+        clock = self._daily_clock(row, tasks, timing)
+        if clock:
+            out["clock"] = clock
         if self._is_probe(row) and row["status"] == "open" and not reveal:
             # Wie in einer echten Arbeit: während der Arbeit keine Rückmeldung, ob etwas richtig war
             for t in out["tasks"]:
@@ -1531,6 +1534,65 @@ class Mathewelt:
                 out["current"]["max_attempts"] = 1
                 out["current"]["hints_total"] = 0
         return out
+
+    # ---------------------------------------------------------------- 0.1.29: Zeit im Tagestraining
+
+    def _daily_clock(self, row, tasks, timing: dict) -> dict | None:
+        """Übungszeit des laufenden Tagestrainings: wie lange schon, wie lange noch, darf Schluss sein?
+
+        Gezählt wird die aktive Zeit (lange Pausen zählen nicht) plus die Zeit seit der letzten Antwort,
+        solange sie keine Pause ist. Ab der Höchstzeit (45 Minuten) darf das Kind die Serie beenden,
+        sobald die aktuelle Aufgabe noch nicht angefangen ist und mindestens MATH_DAILY_MIN Aufgaben fertig sind.
+        """
+        if row["kind"] != "daily" or row["status"] != "open" or row["retry_used"] or self._is_probe(row):
+            return None
+        last = self.db.one("SELECT MAX(a.created_at) m FROM attempts a JOIN tasks t ON t.id=a.task_id "
+                           "WHERE t.session_id=?", (row["id"],))["m"] or row["created_at"]
+        try:
+            gap = (self.clock.now() - datetime.fromisoformat(last)).total_seconds()
+        except (TypeError, ValueError):
+            gap = 0
+        active = (timing.get("active_seconds") or 0) + (gap if 0 < gap <= PAUSE_SECONDS else 0)
+        originals = [t for t in tasks if t["retry_of"] is None]
+        done = [t for t in originals if t["status"] == "done"]
+        left = len(originals) - len(done)
+        per_task, _ = self._durations(row)
+        own = [d["seconds"] for tid, d in per_task.items() if not d["pause"] and d["seconds"] > 0]
+        sec = sum(own) / len(own) if len(own) >= 3 else self.math_seconds_per_task(date.fromisoformat(row["day"]))[0]
+        limit = self.MATH_MINUTES + self.MATH_TOLERANCE
+        current = next((t for t in tasks if t["status"] == "open"), None)
+        return {"active_seconds": int(active), "limit_minutes": limit,
+                "left_minutes": max(1, round(left * sec / 60)) if left else 0,
+                "over": active >= limit * 60,
+                "can_end": bool(active >= limit * 60 and len(done) >= self.MATH_DAILY_MIN and current is not None
+                                and current["attempts"] == 0 and current["retry_of"] is None)}
+
+    def finish_early(self, session_id: int) -> dict:
+        """Tagestraining nach der Höchstzeit beenden: Unangefangene Aufgaben fallen weg.
+
+        Der Stern richtet sich dann nach den bearbeiteten Aufgaben (gleicher Anteil wie sonst, 80 %).
+        """
+        with self.db.tx():
+            row = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
+            if not row:
+                raise MathError("Serie nicht gefunden", 404)
+            if row["day"] not in (self.clock.today().isoformat(), self._carry_day()):
+                raise MathError("Diese Serie gehört zu einem anderen Tag.", 409)
+            tasks = self.db.q("SELECT * FROM tasks WHERE session_id=? ORDER BY pos", (session_id,))
+            _, timing = self._durations(row)
+            clock = self._daily_clock(row, tasks, timing)
+            if not clock or not clock["can_end"]:
+                raise MathError("Die Übungszeit ist noch nicht um. Mach noch ein bisschen weiter!", 409)
+            dropped = [t["id"] for t in tasks if t["status"] == "open" and t["attempts"] == 0 and t["retry_of"] is None]
+            for tid in dropped:
+                self.db.x("DELETE FROM attempts WHERE task_id=?", (tid,))
+                self.db.x("DELETE FROM tasks WHERE id=?", (tid,))
+            finished = self._finish_session(session_id)
+            finished["ended_early"] = {"dropped": len(dropped), "minutes": round(clock["active_seconds"] / 60)}
+            self.db.x("UPDATE sessions SET result=? WHERE id=?", (_j(finished), session_id))
+        self.publish()
+        self._notify_finished(session_id, finished)
+        return self.session_view(session_id)
 
     # ---------------------------------------------------------------- Antworten
 
@@ -1753,6 +1815,8 @@ class Mathewelt:
         prev = json.loads(s["result"]) if s["result"] else {}
         result = {"total": total, "first_correct": prev.get("first_correct", fc), "final_correct": fin,
                   "completed_at": self.clock.iso()}
+        if prev.get("ended_early"):
+            result["ended_early"] = prev["ended_early"]   # 0.1.29: bleibt auch nach der Nachbearbeitung sichtbar
         star = False
         day = date.fromisoformat(s["day"])
         if s["kind"] == "daily":
