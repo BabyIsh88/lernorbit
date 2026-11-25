@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.25
+- **Aufgabenzahl nach Lernstand**: In den freiwilligen Fächern wählt die Lernwelt selbst, wie viele Aufgaben an einem Lerntag
+  kommen. Grundlage sind die Ergebnisse der letzten 4 Wochen (ohne heute, damit die Zahl über den Tag gleich bleibt): sicher und
+  stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10; zuletzt deutlich schwächer +2, viel im Fehlerheft +1,
+  höchstens 12; mit weniger als 10 Ergebnissen 6. Im Lernplan setzt du nur noch, an welchen Tagen ein Fach drankommt, und siehst
+  je Fach die aktuelle Zahl mit Begründung. Abschaltbar mit „Aufgabenzahl automatisch nach Lernstand“ (Standard an). Mathe bleibt fest.
+- 9 neue Tests (insgesamt 1241).
+
 ## 0.1.24
 - **Nur Mathe ist Pflicht**: Alle anderen Fächer sind freiwillig. Wer sie macht, sammelt dort wie bisher Sterne, jetzt als
   Extra-Sterne. Das gilt auch für schon gespeicherte Lernpläne; der Haken „Pflicht“ im Lernplan entfällt, die Aufgabenzahl je

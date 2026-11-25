@@ -334,6 +334,7 @@ def test_api_katalog_und_rechte(client):
     r = client.put("/api/parent/katalog/biologie/topics/zellen", headers=HP, json={"enabled": True})
     assert r.status_code == 200 and r.json()["available"] == next(len(t["tasks"]) for t in kat["topics"] if t["id"] == "zellen")
     assert client.put("/api/parent/subjects/biologie", headers=HP, json={"enabled": True}).status_code == 200
+    assert client.put("/api/parent/settings", headers=HP, json={"fach_anzahl_auto": False}).status_code == 200
     assert client.put("/api/parent/lernplan", headers=HP, json={"plans": {"biologie": PLAN5}, "ab": "sofort"}).status_code == 200
     page = client.get("/api/child/fach/biologie", headers=HK).json()
     if page["plan"]["status"] == "frei":
