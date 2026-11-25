@@ -946,7 +946,7 @@ def plan_proposal(m) -> list[dict]:
         current = lernwelt.plan_for(m, sid, week)
         counts = [d["count"] for d in current if d["count"]]
         n = max(counts) if counts else PLAN_COUNT
-        proposed = [{"count": n if i in practice else 0, "required": i in practice} for i in range(5)]
+        proposed = [{"count": n if i in practice else 0, "required": False} for i in range(5)]  # nur Mathe ist Pflicht
         out.append({"subject_id": sid, "name": row["name"], "enabled": bool(row["enabled"]),
                     "available": lernwelt.has_tasks(m, sid),
                     "lesson_days": [WEEKDAYS[i] for i in sorted(days[sid])],

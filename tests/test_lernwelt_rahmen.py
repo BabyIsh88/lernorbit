@@ -34,7 +34,7 @@ def test_plan_sofort_gilt_heute(mw):
     lernwelt.set_plan(mw, {"biologie": PLAN_BIO}, "sofort", "Papa")
     plan = lernwelt.plan_for(mw, "biologie")
     assert [d["count"] for d in plan] == [5, 0, 3, 0, 4]
-    assert [d["required"] for d in plan] == [True, False, False, False, True]
+    assert not any(d["required"] for d in plan)                              # 0.1.24: nur Mathe ist Pflicht
     assert mw.db.one("SELECT COUNT(*) c FROM audit WHERE action='lernplan'")["c"] == 1
 
 
@@ -170,3 +170,26 @@ def test_api_lernwelt(client):
     assert client.put("/api/parent/subjects/deutsch", headers=HP, json={"success_pct": 75}).status_code == 200
     ov = client.get("/api/parent/overview", headers=HP).json()
     assert len(ov["lernwelt"]["items"]) == 6
+
+
+# ---- 0.1.24: nur Mathe ist Pflicht, andere Fächer freiwillig (Extra-Sterne)
+
+def test_nur_mathe_pflicht_auch_bei_alten_plaenen(mw):
+    import json
+    mw.db.x("INSERT INTO subject_plans(subject_id, valid_from, plan, created_at, created_by) VALUES(?,?,?,?,?)",
+            ("deutsch", "2000-01-01", json.dumps([{"count": 4, "required": True}] * 5), "x", "alt"))
+    assert [d["count"] for d in lernwelt.plan_for(mw, "deutsch")] == [4] * 5
+    assert not any(d["required"] for d in lernwelt.plan_for(mw, "deutsch"))
+    assert all(d["required"] for d in lernwelt.plan_for(mw, "mathe"))
+
+
+def test_pflicht_geschafft_wenn_mathe_fertig(mw, monkeypatch):
+    lernwelt.set_plan(mw, {"biologie": [{"count": 5, "required": True}] * 5}, "sofort", "Papa")
+    mw.db.x("UPDATE subjects SET enabled=1 WHERE id='biologie'")
+    monkeypatch.setattr(lernwelt, "has_tasks", lambda m, s: True)
+    p = lernwelt.today_plan(mw)
+    bio = next(i for i in p["planned"] if i["subject"] == "biologie")
+    assert bio["required"] is False and not p["required_done"]
+    monkeypatch.setattr(lernwelt, "_math_status", lambda t: "geschafft")
+    p = lernwelt.today_plan(mw)
+    assert p["required_done"] and not p["done"] and p["extra_open"] == [bio["name"]]

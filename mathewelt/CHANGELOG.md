@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.1.24
+- **Nur Mathe ist Pflicht**: Alle anderen Fächer sind freiwillig. Wer sie macht, sammelt dort wie bisher Sterne, jetzt als
+  Extra-Sterne. Das gilt auch für schon gespeicherte Lernpläne; der Haken „Pflicht“ im Lernplan entfällt, die Aufgabenzahl je
+  Wochentag bleibt einstellbar. Auch der Lernplan nach Stundenplan schlägt nur noch freiwillige Tage vor.
+- Kinderseite: Ist Mathe geschafft, steht dort „Mathe ist geschafft! Wenn du magst, sammelst du in … noch Extra-Sterne.“
+  Im Tagesplan steht bei den anderen Fächern „freiwillig ⭐ Extra-Stern“.
+- Home Assistant: `pflicht_offen` enthält nur noch Mathe; „alles geschafft“ meldet weiterhin, wenn wirklich alle geplanten Fächer
+  erledigt sind (jetzt ein Extra-Erfolg).
+- 2 neue Tests (insgesamt 1232).
+
 ## 0.1.23
 - **Mathe-Plan unter der Woche anpassen**: Kommt neuer Mathe-Stoff ins Klassenbuch, schlägt die Lernwelt vor, die laufende Woche
   anzupassen. Neue Themen sind mit „neu“ markiert, übernommen gilt es sofort für Aufgaben, die noch nicht begonnen sind. Das passiert

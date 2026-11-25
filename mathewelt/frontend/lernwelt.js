@@ -49,6 +49,7 @@ export async function viewLernwelt(root) {
   let line;
   if (p.free) line = p.free_reason === "weekend" ? "Schönes Wochenende! Heute ist lernfrei." : `Heute ist lernfrei: ${p.free_label}.`;
   else if (p.done) line = `${p.weekday}: Alles für heute geschafft. Super!`;
+  else if (p.required_done && (p.extra_open || []).length) line = `${p.weekday}: Mathe ist geschafft! Wenn du magst, sammelst du in ${p.extra_open.join(", ")} noch Extra-Sterne.`;
   else line = `${p.weekday}: Heute auf dem Plan: ` + p.planned.map((i) => `${i.name} ${i.count}`).join(", ");
   const isDone = (i) => ["geschafft", "bearbeitet", "pruefung"].includes(i.status);
   const nDone = p.planned.filter(isDone).length;
@@ -66,7 +67,7 @@ export async function viewLernwelt(root) {
       card.append(h("div", { class: "row plan-row" + (isDone(i) ? " is-done" : "") },
         h("span", { class: "subject-dot", style: { background: i.color } }),
         h("strong", {}, `${emoji(i.subject)} ${i.name}`),
-        h("span", { class: "muted" }, `${i.count} Aufgaben${i.required ? "" : ", freiwillig"}`),
+        h("span", { class: "muted" }, `${i.count} Aufgaben${i.required ? ", Pflicht" : ", freiwillig ⭐ Extra-Stern"}`),
         h("span", { class: "spacer" }), statusBadge(i.status), go));
     }
     root.append(card);
@@ -205,9 +206,7 @@ export async function pSubjects(root) {
         if (s.fixed) return h("td", { class: "center" }, h("strong", {}, d.count), h("div", { class: "small muted" }, "fest"));
         const n = h("input", { type: "number", min: 0, max: v.max_count, value: d.count, class: "plan-num",
           oninput: (e) => { grid[s.id][i].count = Number(e.target.value); } });
-        const req = h("input", { type: "checkbox", checked: !!d.required, title: "Pflicht",
-          onchange: (e) => { grid[s.id][i].required = e.target.checked; } });
-        return h("td", { class: "center" }, n, h("label", { class: "small muted plan-req" }, req, " Pflicht"));
+        return h("td", { class: "center" }, n, h("div", { class: "small muted" }, d.count ? "freiwillig" : ""));
       }));
     });
     const ab = h("select", {},
@@ -218,7 +217,7 @@ export async function pSubjects(root) {
       try { const nv = await api("parent/lernplan", { method: "PUT", body: { plans, ab: ab.value } }); toast("Lernplan gespeichert"); render(nv); } catch (err) { toast(err.message); }
     };
     const pc = h("div", { class: "card scroll" }, h("h2", {}, "Lernplan"),
-      h("p", { class: "small muted" }, "Wie viele Aufgaben an welchem Wochentag kommen und ob sie Pflicht sind. Mathe ist fest und wird durch andere Fächer nie gekürzt. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+      h("p", { class: "small muted" }, "Wie viele Aufgaben an welchem Wochentag kommen. Nur Mathe ist Pflicht und fest; alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
       nextDay ? h("div", { class: "row" },
         h("button", { class: "btn sm " + (planView === "jetzt" ? "" : "soft"), onclick: () => { planView = "jetzt"; render(v); } }, "Gilt jetzt"),
         h("button", { class: "btn sm " + (planView === "naechste" ? "" : "soft"), onclick: () => { planView = "naechste"; render(v); } }, `Ab ${fmtDate(nextDay, true)}`)) : null,
