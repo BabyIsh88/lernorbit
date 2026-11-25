@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.29
+- **Startseite mit einem großen Mathe-Knopf**: Oben steht nur noch Mathe mit Aufgabenzahl, etwa Minuten und ab wie vielen
+  richtigen es den Stern gibt, dazu ein großer Knopf direkt in die Aufgaben („Los geht's“, „Weitermachen“ mit Fortschritt,
+  „Ergebnis ansehen“). Die freiwilligen Fächer stehen darunter klein unter „Extra-Sterne sammeln“.
+- **Neue Abzeichen als kurzes Fenster** statt als Karte oben auf der Startseite (auch nach einer Serie).
+- **Klarere Aufgabenseite**: Im Hochformat steht der Hinweis direkt unter der Aufgabe, die Rückmeldung direkt unter dem Antwortfeld.
+  Nach einem Fehler bleibt die letzte Antwort im Feld, damit sie nur verbessert werden muss. Der Prüfen-Knopf sagt, was fehlt
+  („Erst Antwort eingeben“, „Antwort ändern, dann prüfen“). „Hatten wir noch nicht“ steckt im Menü „⋯“ oben rechts.
+- **Übungszeit im Tagestraining**: Oben steht „noch ca. X Min.“. Ab 45 Minuten aktiver Übungszeit (lange Pausen zählen nicht) und
+  mindestens 8 fertigen Aufgaben kommt „Super gearbeitet! Für heute reicht's“: Mit „Für heute fertig“ fallen die unangefangenen
+  Aufgaben weg, der Stern zählt anteilig (80 % der bearbeiteten). „Ich mache noch weiter“ ist auch möglich.
+- 19 neue Tests (insgesamt 1275).
+
 ## 0.1.28
 - **Richtig gut darf kürzer sein**: Sitzt Mathe sicher und stabil, reichen 15 Aufgaben, bei „klappt gut“ 20, auch wenn das
   Tagestraining dann unter 30 Minuten bleibt. Wer langsamer ist, bleibt bei mindestens 30 Minuten; höchstens 45 gilt weiter.

@@ -230,6 +230,28 @@ export function newBadgesCard(list, markSeen = true) {
     h("a", { class: "small", href: "#/sterne" }, "Alle Abzeichen ansehen"));
 }
 
+// 0.1.29: Neue Abzeichen als kurzes Fenster über der Seite, damit die Startseite oben frei bleibt.
+export function newBadgesPopup(list, markSeen = true) {
+  if (!list || !list.length || document.querySelector(".popup-backdrop")) return;
+  if (markSeen) api("child/badges/seen", { method: "POST" }).catch(() => {});
+  const one = list.length === 1;
+  const close = () => { back.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  const ok = h("button", { class: "btn big", onclick: close }, "Super, weiter!");
+  const back = h("div", { class: "popup-backdrop", onclick: (e) => { if (e.target === back) close(); } },
+    h("div", { class: "popup card", role: "dialog", "aria-modal": "true", "aria-label": one ? "Neues Abzeichen" : "Neue Abzeichen" },
+      h("div", { class: "popup-burst", "aria-hidden": "true" }, "🎉"),
+      h("h2", {}, one ? "Neues Abzeichen!" : `${list.length} neue Abzeichen!`),
+      h("div", { class: "popup-list" }, list.slice(0, 4).map((b) => h("div", { class: "badge-new" }, badgeSVG({ ...b, earned: true }, 56),
+        h("div", {}, h("strong", {}, b.name), h("div", { class: "small muted" }, b.how))))),
+      list.length > 4 ? h("p", { class: "small muted" }, `… und ${list.length - 4} weitere`) : null,
+      ok,
+      h("a", { class: "small", href: "#/sterne", onclick: close }, "Alle Abzeichen ansehen")));
+  document.addEventListener("keydown", onKey);
+  document.body.append(back);
+  setTimeout(() => ok.focus(), 50);
+}
+
 export function badgeGrid(list) {
   return h("div", { class: "badge-grid" }, list.map((b) => h("div", { class: "badge-item" + (b.earned ? "" : " locked") },
     badgeSVG(b, 60), h("div", { class: "bname" }, b.name), h("div", { class: "bhow" }, b.how))));

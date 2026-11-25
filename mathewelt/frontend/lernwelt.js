@@ -2,7 +2,7 @@
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
-import { badgeGrid, newBadgesCard } from "./visual.js";
+import { badgeGrid, newBadgesPopup } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
@@ -43,32 +43,33 @@ export async function viewLernwelt(root) {
   const p = d.plan;
   const stars = Object.fromEntries(d.subjects.map((s) => [s.subject, s]));
   for (const b of rewardBanners(d.subjects)) root.append(b);
-  const nb = newBadgesCard(d.badges_unseen, true);
-  if (nb) root.append(nb);
+  newBadgesPopup(d.badges_unseen, true);
 
+  // 0.1.29: Oben steht nur Mathe (Pflicht) mit einem großen Knopf, die freiwilligen Fächer darunter klein.
+  const isDone = (i) => ["geschafft", "bearbeitet", "pruefung"].includes(i.status);
+  const math = p.planned.find((i) => i.subject === "mathe");
+  const extras = p.planned.filter((i) => i.subject !== "mathe");
   let line;
   if (p.free) line = p.free_reason === "weekend" ? "Schönes Wochenende! Heute ist lernfrei." : `Heute ist lernfrei: ${p.free_label}.`;
   else if (p.done) line = `${p.weekday}: Alles für heute geschafft. Super!`;
-  else if (p.required_done && (p.extra_open || []).length) line = `${p.weekday}: Mathe ist geschafft! Wenn du magst, sammelst du in ${p.extra_open.join(", ")} noch Extra-Sterne.`;
-  else line = `${p.weekday}: Heute auf dem Plan: ` + p.planned.map((i) => `${i.name} ${i.count}`).join(", ");
-  const isDone = (i) => ["geschafft", "bearbeitet", "pruefung"].includes(i.status);
-  const nDone = p.planned.filter(isDone).length;
-  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line),
-    p.planned.length && !p.free ? h("div", { class: "hero-meter" },
-      h("span", { class: "bar", role: "progressbar", "aria-label": "Heute erledigt", "aria-valuemin": 0, "aria-valuemax": p.planned.length, "aria-valuenow": nDone },
-        h("i", { style: { width: `${Math.round(nDone / p.planned.length * 100)}%` } })),
-      h("span", {}, `${nDone} von ${p.planned.length} erledigt`)) : null));
+  else if (math && isDone(math)) line = extras.some((i) => !isDone(i))
+    ? `${p.weekday}: Mathe ist geschafft! Wenn du magst, sammelst du unten noch Extra-Sterne.`
+    : `${p.weekday}: Mathe ist geschafft. Super!`;
+  else line = `${p.weekday}: Heute ist Mathe dran.`;
+  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line)));
 
-  if (p.planned.length) {
-    const card = h("div", { class: "card" }, h("h2", {}, "Mein Plan für heute"));
-    for (const i of p.planned) {
-      const go = h("a", { class: "btn sm", href: i.subject === "mathe" ? "#/mathe" : `#/fach/${i.subject}` },
-        isDone(i) ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Los geht's");
+  if (math) root.append(mathCard(math));
+  if (extras.length) {
+    const card = h("div", { class: "card extra-card" }, h("h3", {}, "⭐ Extra-Sterne sammeln"),
+      h("p", { class: "small muted" }, "Freiwillig. Für jedes Fach, das du schaffst, gibt es einen Extra-Stern."));
+    for (const i of extras) {
       card.append(h("div", { class: "row plan-row" + (isDone(i) ? " is-done" : "") },
         h("span", { class: "subject-dot", style: { background: i.color } }),
         h("strong", {}, `${emoji(i.subject)} ${i.name}`),
-        h("span", { class: "muted" }, `${i.count} Aufgaben${i.required ? ", Pflicht" : ", freiwillig ⭐ Extra-Stern"}`),
-        h("span", { class: "spacer" }), statusBadge(i.status), go));
+        h("span", { class: "muted small" }, `${i.count} Aufgaben`),
+        h("span", { class: "spacer" }), statusBadge(i.status),
+        h("a", { class: "btn sm soft", href: `#/fach/${i.subject}` },
+          isDone(i) ? "Ansehen" : i.status === "in_arbeit" ? "Weitermachen" : "Starten")));
     }
     root.append(card);
   }
@@ -90,6 +91,35 @@ export async function viewLernwelt(root) {
   }
   root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
   if (d.goals && d.goals.total) root.append(goalsCard(d.goals, "Meine Wochenziele"));
+}
+
+// Große Mathe-Karte: was heute dran ist, wie lange es etwa dauert, ein Knopf direkt in die Aufgaben.
+function mathCard(i) {
+  const done = ["geschafft", "bearbeitet", "pruefung"].includes(i.status);
+  const started = i.status === "in_arbeit" && i.total;
+  const total = i.total || i.count;
+  let sub;
+  if (i.status === "einstufung") sub = "Kurzer Einstufungstest mit 12 Aufgaben, ohne Note.";
+  else if (done) sub = i.status === "geschafft" ? "Geschafft! Dein Stern für heute ist da. ⭐" : "Fertig gerechnet. Schau dir dein Ergebnis an.";
+  else if (started) sub = `${i.done} von ${i.total} Aufgaben geschafft. Weiter so!`;
+  else sub = [`${total} Aufgaben`, i.minutes ? `etwa ${i.minutes} Minuten` : null,
+    `Stern ab ${Math.ceil(total * 0.8)} richtigen`].filter(Boolean).join(" · ");
+  const go = async (e) => {
+    if (i.status === "einstufung" && !i.session_id) { location.hash = "#/mathe"; return; }
+    if (i.session_id) { location.hash = `#/lernen/${i.session_id}`; return; }
+    e.currentTarget.disabled = true;
+    try { const v = await api("child/start", { method: "POST" }); location.hash = `#/lernen/${v.id}`; }
+    catch (err) { toast(err.message); e.currentTarget.disabled = false; }
+  };
+  const label = done ? "Ergebnis ansehen" : started ? "Weitermachen" : i.status === "einstufung" ? "Einstufung starten" : "Los geht's";
+  return h("div", { class: "card math-cta" + (done ? " is-done" : ""), style: `--c:${i.color}` },
+    h("div", { class: "math-cta-head" },
+      h("span", { class: "math-cta-ico", "aria-hidden": "true" }, done ? "✅" : "🧮"),
+      h("div", {}, h("div", { class: "small muted" }, `Mathe · ${i.label || "heute"}`), h("h2", {}, done ? "Mathe ist geschafft" : "Mathe für heute"))),
+    h("p", { class: "math-cta-sub" }, sub),
+    started ? h("div", { class: "progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": i.total, "aria-valuenow": i.done },
+      Array.from({ length: i.total }, (_, k) => h("span", { class: k < i.done ? "ok" : "" }))) : null,
+    h("button", { class: "btn big math-cta-btn" + (done ? " soft" : ""), onclick: go }, label, done ? null : h("span", { class: "ico", "aria-hidden": "true" }, "→")));
 }
 
 // ---------------------------------------------------------------- Kind: Meine Sterne
@@ -182,7 +212,7 @@ export async function pSubjects(root) {
           s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
           s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
         s.fixed
-          ? h("p", { class: "small muted" }, "Immer an und Pflicht. Montag bis Donnerstag wählt die Lernwelt die Zahl nach Lernstand (8 bis 20 Aufgaben, höchstens etwa 30 Minuten, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).")
+          ? h("p", { class: "small muted" }, "Immer an und Pflicht. Montag bis Donnerstag wählt die Lernwelt die Zahl nach Lernstand (meist 30 bis 45 Minuten, ab 45 Minuten darf das Kind aufhören, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).")
           : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),
             h("label", {}, retry, " Nachbearbeitung zählt")),
         h("div", { class: "row small" }, h("label", {}, "Farbe ", color), h("button", { class: "btn sm soft", onclick: save }, "Speichern"))));

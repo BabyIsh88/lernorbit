@@ -262,6 +262,12 @@ async def child_probe(request: Request, u: User = Depends(child_or_parent)):
     return mw().start_probe(str(body.get("topic", "")), u.label)
 
 
+@app.post("/api/child/session/{sid}/finish_early")
+def child_finish_early(sid: int, u: User = Depends(child_or_parent)):
+    """0.1.29: Tagestraining nach 45 Minuten beenden (nur Kind-Ansicht, Server prüft Zeit und Mindestzahl)."""
+    return mw().finish_early(sid)
+
+
 @app.post("/api/child/session/{sid}/retry")
 def child_retry(sid: int, u: User = Depends(child_or_parent)):
     return mw().retry_session(sid)
