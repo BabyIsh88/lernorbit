@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.25-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.26-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -49,7 +49,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
 ## Warum die Lernwelt?
 
-- **Jeden Tag ein bisschen statt Stress vor der Arbeit.** 15 Aufgaben an Schultagen, freitags eine kleine Lernzielkontrolle, am Wochenende frei. Ferien und Feiertage erkennt die App über Home Assistant.
+- **Jeden Tag ein bisschen statt Stress vor der Arbeit.** Mathe an Schultagen passend zum Lernstand, höchstens etwa 30 Minuten, freitags eine kleine Lernzielkontrolle, am Wochenende frei. Ferien und Feiertage erkennt die App über Home Assistant.
 - **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
 - **Hilfe wie von einer geduldigen Nachhilfe.** Erst ein Hinweis, auf Wunsch mit Bild, dann der vollständige Rechenweg zum Durchklicken: schriftlich Ziffer für Ziffer wie im Heft, bei Brüchen jeder Zwischenschritt. Das Ergebnis kommt erst ganz am Ende, abtippen gilt nicht.
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
@@ -125,11 +125,11 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
 | Bereich | Regel |
 |---|---|
-| Mo–Do | Tagestraining mit 15 Aufgaben, Stern ab 12 richtigen |
+| Mo–Do | Mathe-Tagestraining nach Lernstand: 8 bis 20 Aufgaben (sicher und stabil 12, gut 14, meistens 16, unsicher 18, viele Fehler 20, zuletzt schwächer +2), höchstens etwa 30 Minuten nach der gemessenen Zeit je Aufgabe; zwei sichere Aufgaben zum Warmwerden, dann der größte Übungsbedarf, zum Schluss eine sichere. Stern ab 80 % richtig. Abschaltbar (dann fest 15, Stern ab 12) |
 | Freitag | Lernzielkontrolle mit 20 Aufgaben zu den Wochenthemen, Stern ab 16, Lernstandsstufe |
 | Sa/So | lernfrei; Ferien und Feiertage optional über HA-Sensoren |
 | Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
-| Fächer und Lernplan | Startseite mit Tagesplan und sechs Fachkacheln. Nur Mathe ist Pflicht; alle anderen Fächer sind freiwillig und bringen Extra-Sterne. Eltern legen je Fach fest, an welchen Wochentagen es drankommt; die Aufgabenzahl wählt die App nach dem Lernstand der letzten 4 Wochen (4 bei sicher und stabil bis 12 bei vielen Fehlern, abschaltbar) (sofort, ab morgen oder ab nächster Woche) und die Erfolgsregel (Standard: Stern ab 80 % richtig). Mathe bleibt fest bei 15/15/15/15/20. Ein Fach lässt sich erst einschalten, wenn es geprüfte Aufgaben dafür gibt |
+| Fächer und Lernplan | Startseite mit Tagesplan und sechs Fachkacheln. Nur Mathe ist Pflicht; alle anderen Fächer sind freiwillig und bringen Extra-Sterne. Eltern legen je Fach fest, an welchen Wochentagen es drankommt; die Aufgabenzahl wählt die App nach dem Lernstand der letzten 4 Wochen (4 bei sicher und stabil bis 12 bei vielen Fehlern, abschaltbar) (sofort, ab morgen oder ab nächster Woche) und die Erfolgsregel (Standard: Stern ab 80 % richtig). Mathe ist Pflicht (Mo–Do nach Lernstand, freitags 20). Ein Fach lässt sich erst einschalten, wenn es geprüfte Aufgaben dafür gibt |
 | Biologie und Aufgabenkatalog | 312 geprüfte Aufgaben Klasse 7/8 in 12 Themen, alle zuerst aus. Eltern sehen jede Aufgabe mit Lösung, geben Themen frei und sperren einzelne Aufgaben. Neun Formate: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort, Lückentext, Zuordnung, Reihenfolge, Bild antippen, freie Antwort (Elternprüfung). Zwei Versuche, Tipp, Erklärung. Mindestens 24 Aufgaben je Thema, neue Themen 48; die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat |
 | Geografie mit Karten | 360 geprüfte Aufgaben Klasse 7/8 in 15 Themen (Gradnetz, Plattentektonik, Klima und Klimadiagramme, Vegetationszonen, Tourismus, Landwirtschaft, Energie, Bevölkerung, Gesteine, Kontinente und Staaten). Echte Karten (Welt, Europa, Afrika, Lateinamerika, Asien) zum Antippen, vergrößerbar; Klimadiagramme, Bevölkerungsdiagramme und Schemazeichnungen. Nach der Auflösung zeigt die Karte die richtige Stelle grün |
 | Physik und Astronomie | 480 geprüfte Aufgaben Klasse 7/8 in 17 Themen (Dichte, Geschwindigkeit, Kraft, Druck, Licht, Linsen, Erde und Mond, Energie, Sonnensystem, Stromkreis, ohmsches Gesetz, Wärme, Temperatur und Thermometer, Ausdehnung bei Erwärmung, Wärmeübertragung und Dämmung, Magnetismus). Bilder zum Antippen: Schaltzeichen, Schaltungen, Schatten, Linsen, Mondphasen, Finsternisse, Planeten, Teilchenmodell, Erwärmungskurve. Rechenaufgaben werden genau geprüft: 2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein |

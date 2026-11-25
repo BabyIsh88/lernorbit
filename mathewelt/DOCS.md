@@ -49,7 +49,7 @@ Zwei-Faktor-Anmeldung wird nicht unterstützt. Der Abruf nutzt das Paket [edupag
 - **Übersicht → Noch nicht im Unterricht**: Unterthemen, die das Kind mit „Hatten wir noch nicht“ gemeldet hat, wieder freigeben. Für die anderen Fächer gibt es eine eigene Karte, freigeben geht dort oder im Aufgabenkatalog („Wieder freigeben“ beim pausierten Thema).
 
 ## So läuft ein Tag
-- Mo–Do 15 Aufgaben, Stern ab 12 richtigen. Freitag Lernzielkontrolle mit 20 Aufgaben, Stern ab 16.
+- Mo–Do Mathe nach Lernstand: 8 bis 20 Aufgaben aus den Ergebnissen der letzten 4 Wochen (ohne heute), höchstens etwa 30 Minuten (gemessene Zeit je Aufgabe, Pausen zählen höchstens 5 Minuten; ohne Messwerte 100 Sekunden). Reihenfolge: zwei sichere Aufgaben zum Warmwerden, dann die Unterthemen mit dem meisten Übungsbedarf am Stück, zum Schluss eine sichere. Stern ab 80 % richtig. Unter Fächer & Lernplan abschaltbar (dann fest 15, Stern ab 12). Freitag Lernzielkontrolle mit 20 Aufgaben, nach Themen geordnet und auf der Stufe des Kindes, Stern ab 16.
 - Bis zu 3 Versuche je Aufgabe: Hinweis (auf Wunsch mit Bild), dann der vollständige Rechenweg Schritt für Schritt (schriftlich Ziffer für Ziffer, Brüche mit jedem Zwischenschritt), das Ergebnis erst am Ende.
 - Bei Sachaufgaben gibt es einen Textmarker (Gelb, Grün, Blau, Radierer). Die Markierungen bleiben auf dem Tablet gespeichert.
 - Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen aus dem Fehlerheft wieder, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.

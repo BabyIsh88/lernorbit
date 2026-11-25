@@ -60,8 +60,9 @@ DEFAULT_SETTINGS = {
     "workday_entity": "",
     "klassenbuch_auto": False,  # 0.1.12: Themen aus dem EduPage-Klassenbuch selbst freischalten
     "klassenbuch_gewichtung": True,  # 0.1.17: was zuletzt im Unterricht war, kommt öfter (außer Mathe)
-    "klassenbuch_mathe_taeglich": False,
-    "fach_anzahl_auto": True,  # 0.1.25: Aufgabenzahl der freiwilligen Fächer nach Lernstand  # 0.1.23: Mathe-Vorschlag auch unter der Woche, sobald neuer Stoff dazukommt
+    "klassenbuch_mathe_taeglich": False,  # 0.1.23: Mathe-Vorschlag auch unter der Woche, sobald neuer Stoff dazukommt
+    "fach_anzahl_auto": True,  # 0.1.25: Aufgabenzahl der freiwilligen Fächer nach Lernstand
+    "mathe_anzahl_auto": True,  # 0.1.26: Mathe Mo–Do: Aufgabenzahl nach Lernstand, höchstens etwa 30 Minuten
     "lehrstoff_entity": "",  # z. B. input_text.mathewelt_lehrstoff: Lehrstoff der Woche aus Home Assistant
     "reward_name": "Belohnungstag",
     "eltern_wort": "",  # 0.1.20: z. B. „Mama oder Papa“ statt „deine Eltern“ (leer = deine Eltern)
@@ -128,7 +129,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.25"
+APP_VERSION = "0.1.26"
 
 
 class MathError(Exception):
@@ -302,7 +303,7 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "fach_anzahl_auto",
+                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "fach_anzahl_auto", "mathe_anzahl_auto",
                    "eltern_wort", "ha_praefix"}
         bad = set(changes) - allowed
         if bad:
@@ -711,6 +712,81 @@ class Mathewelt:
             return 0, 1.0
         return len(rows), sum(r["first_correct"] for r in rows) / len(rows)
 
+    # ---------------------------------------------------------------- 0.1.26: Mathe-Tageslänge nach Lernstand
+    MATH_MINUTES = 30            # höchstens so lange soll das Tagestraining dauern
+    MATH_DAILY_MIN, MATH_DAILY_MAX = 8, 20
+    MATH_DEFAULT_SECONDS = 100   # geschätzte Zeit je Aufgabe, solange es zu wenig Messwerte gibt
+    MATH_GAP_CAP = 300           # längere Pausen zählen höchstens 5 Minuten
+
+    def math_seconds_per_task(self, day: date) -> tuple[float, int]:
+        """Mittlere Bearbeitungszeit je Aufgabe aus den Tagestrainings der letzten 4 Wochen (vor dem Tag).
+
+        Gemessen wird der Abstand zwischen den Antworten einer Serie; Pausen werden gekappt.
+        Ergebnis: (Sekunden, Zahl der Messwerte).
+        """
+        since = (day - timedelta(days=28)).isoformat()
+        rows = self.db.q("SELECT s.id sid, s.created_at started, t.id tid, MAX(a.created_at) last FROM attempts a "
+                         "JOIN tasks t ON t.id=a.task_id JOIN sessions s ON s.id=t.session_id "
+                         "WHERE s.kind='daily' AND s.day>=? AND s.day<? AND t.retry_of IS NULL "
+                         "GROUP BY t.id ORDER BY s.id, last", (since, day.isoformat()))
+        gaps: list[float] = []
+        prev_sid, prev = None, None
+        for r in rows:
+            start = r["started"] if r["sid"] != prev_sid else prev
+            try:
+                g = (datetime.fromisoformat(r["last"]) - datetime.fromisoformat(start)).total_seconds()
+            except (TypeError, ValueError):
+                g = None
+            if g is not None and g > 0:
+                gaps.append(min(g, self.MATH_GAP_CAP))
+            prev_sid, prev = r["sid"], r["last"]
+        if len(gaps) < 10:
+            return float(self.MATH_DEFAULT_SECONDS), len(gaps)
+        gaps.sort()
+        mid = len(gaps) // 2
+        median = gaps[mid] if len(gaps) % 2 else (gaps[mid - 1] + gaps[mid]) / 2
+        return max(30.0, median), len(gaps)
+
+    def math_daily_count(self, day: date | None = None) -> dict:
+        """Wie viele Mathe-Aufgaben Mo–Do? Nach Lernstand, aber so, dass es höchstens etwa 30 Minuten dauert."""
+        day = day or self.clock.today()
+        if not self.settings.get("mathe_anzahl_auto", True):
+            n = int(self.settings["daily_count"])
+            return {"count": n, "auto": False, "reason": "feste Zahl", "rate": None, "seconds": None, "minutes": None}
+        since = (day - timedelta(days=28)).isoformat()
+        split = (day - timedelta(days=14)).isoformat()
+        rows = self.db.q("SELECT s.day, t.first_correct FROM tasks t JOIN sessions s ON s.id=t.session_id "
+                         "WHERE s.kind IN ('daily','friday','extra') AND s.day>=? AND s.day<? "
+                         "AND t.first_correct IS NOT NULL AND t.retry_of IS NULL", (since, day.isoformat()))
+        n = len(rows)
+        ok = sum(r["first_correct"] for r in rows)
+        new = [r for r in rows if r["day"] >= split]
+        old = [r for r in rows if r["day"] < split]
+        r1 = sum(r["first_correct"] for r in new) / len(new) if len(new) >= 10 else None
+        r2 = sum(r["first_correct"] for r in old) / len(old) if len(old) >= 10 else None
+        rate = ok / n if n else None
+        if n < 20:
+            want, why = 15, "noch wenig Ergebnisse"
+        elif r1 is not None and r2 is not None and r1 >= .85 and r2 >= .85:
+            want, why = 12, "sitzt sicher und stabil"
+        elif rate >= .85:
+            want, why = 14, "klappt gut"
+        elif rate >= .7:
+            want, why = 16, "klappt meistens"
+        elif rate >= .55:
+            want, why = 18, "noch unsicher"
+        else:
+            want, why = 20, "viele Fehler, mehr Übung"
+        if r1 is not None and r2 is not None and r1 < r2 - .15:
+            want, why = want + 2, why + ", zuletzt schwächer"
+        sec, measured = self.math_seconds_per_task(day)
+        by_time = int(self.MATH_MINUTES * 60 // sec)
+        count = max(self.MATH_DAILY_MIN, min(self.MATH_DAILY_MAX, want, by_time))
+        if by_time < want:
+            why += f", gekürzt auf etwa {self.MATH_MINUTES} Minuten"
+        return {"count": count, "auto": True, "reason": why, "rate": round(100 * rate) if rate is not None else None,
+                "seconds": round(sec), "measured": measured, "minutes": max(1, round(count * sec / 60))}
+
     def need(self, sid: str, day: date | None = None) -> tuple[float, str]:
         """Wie dringend sollte ein Unterthema geübt werden? (Faktor, Begründung)
 
@@ -793,7 +869,8 @@ class Mathewelt:
         if not usable:
             raise MathError("Es ist kein Thema mit unterstütztem Aufgabentyp aktiv.", 409)
         explain = []
-        total = {"daily": s["daily_count"], "friday": s["friday_count"], "placement": s["placement_count"]}.get(kind, 0)
+        total = {"daily": self.math_daily_count(day)["count"] if kind == "daily" else s["daily_count"],
+                 "friday": s["friday_count"], "placement": s["placement_count"]}.get(kind, 0)
         auto = kind in ("daily", "extra") and cfg.get("auto", True)
         needs: dict[str, dict[str, tuple[float, str]]] = {}
         sub_weights: dict[str, dict[str, float]] = {
@@ -956,6 +1033,8 @@ class Mathewelt:
                 for _ in range(n):
                     items.append((tid, sid))
         rng.shuffle(items)
+        if kind in ("daily", "friday"):
+            items = self._order_items(items, kind, day)
         reviews = {}
         if kind == "daily":
             reviews = fehlerheft.pick(self, day, items, self._usable(cfg), int(self.settings.get("review_per_day", 3)))
@@ -981,6 +1060,29 @@ class Mathewelt:
             self.db.x("INSERT INTO tasks(session_id,pos,topic_id,subtopic_id,generator,level,data,signature) "
                       "VALUES(?,?,?,?,?,?,?,?)",
                       (session_id, pos, tid, sid, gens[sid], level, _j(task.as_dict()), task.signature))
+
+    def _order_items(self, items: list[tuple[str, str]], kind: str, day: date) -> list[tuple[str, str]]:
+        """Reihenfolge nach Thema und Stärke (0.1.26).
+
+        Tagestraining: zwei sichere Aufgaben zum Warmwerden, dann die Unterthemen mit dem meisten Übungsbedarf
+        (gleiche Unterthemen hintereinander), zum Schluss eine sichere Aufgabe für ein gutes Gefühl.
+        Lernzielkontrolle: nach Themen geordnet wie eine Klassenarbeit, je Thema das Sicherste zuerst.
+        """
+        if len(items) < 4:
+            return items
+        need = {sid: self.need(sid, day)[0] for _, sid in items}
+        first = {}
+        for i, (tid, sid) in enumerate(items):  # Zufallsreihenfolge als Gleichstand-Brecher
+            first.setdefault(sid, i)
+            first.setdefault(tid, i)
+        if kind == "friday":
+            return sorted(items, key=lambda x: (first[x[0]], need[x[1]], first[x[1]]))
+        asc = sorted(items, key=lambda x: (need[x[1]], first[x[1]]))
+        warm = asc[:2]
+        finish = asc[2:3] if len(items) >= 8 else []
+        rest = asc[2 + len(finish):]
+        rest.sort(key=lambda x: (-need[x[1]], first[x[1]]))
+        return warm + rest + finish
 
     @staticmethod
     def _fresh_task(gid: str, rng: random.Random, level: int, used: set[str]):
@@ -1078,6 +1180,7 @@ class Mathewelt:
             "placement_required": bool(placement) and info["kind"] is not None,
             "placement_open": self._session_summary(open_placement) if open_placement else None,
             "sessions": sessions, "extras": extras,
+            "daily_plan": self.math_daily_count(today) if info["kind"] == "daily" else None,
             "carry": self._session_summary(carry) if (carry := self._carry_session()) else None,
         }
 
@@ -2071,7 +2174,8 @@ class Mathewelt:
                 "art": {"daily": "Tagestraining", "friday": "Lernzielkontrolle"}.get(today["kind"], "lernfrei"),
                 "erledigt": main["done"] if main else 0,
                 "aufgaben": main["total"] if main else (self.settings["friday_count"] if today["kind"] == "friday"
-                                                        else self.settings["daily_count"] if today["kind"] else 0),
+                                                        else (today.get("daily_plan") or {}).get("count", self.settings["daily_count"])
+                                                        if today["kind"] else 0),
                 "richtig": main["final_correct"] if main else 0, "grund": today["free_label"],
                 "app_version": APP_VERSION}},
             "sterne": {"state": stars["balance"], "attributes": {
