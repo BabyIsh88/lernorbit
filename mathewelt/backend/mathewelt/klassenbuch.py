@@ -344,7 +344,8 @@ def fetch(m, user: str = "Automatik") -> dict:
     m.db.set_meta("klassenbuch", info)
     m.audit(user, "klassenbuch_abruf", {"tage": len(days), "stunden": len(rows), "neu": new})
     applied = auto_apply(m) if m.settings.get("klassenbuch_auto") else []
-    maybe_propose(m)
+    # Von Hand abgerufen oder „täglich vorschlagen“ an: neuer Mathe-Stoff gibt auch unter der Woche einen Vorschlag
+    maybe_propose(m, midweek=user != "Automatik" or bool(m.settings.get("klassenbuch_mathe_taeglich")))
     return {**overview(m), "applied": applied}
 
 
@@ -565,7 +566,7 @@ def overview(m) -> dict:
     for g in groups:
         g["share"] = shares.get((g["subject_id"], g["match"]["target"])) if g["match"] and g["status"] == "frei" else None
     return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "status": status(m),
-            "weighting": weighting_on(m), "math_proposal": math_proposal(m), "plan_proposal": plan_proposal(m),
+            "weighting": weighting_on(m), "math_daily": daily_on(m), "math_proposal": math_proposal(m), "plan_proposal": plan_proposal(m),
             "running": _lock.locked(), "school_year_start": school_year_start(m.clock.today()).isoformat(),
             "topics": groups}
 
@@ -762,11 +763,53 @@ def math_proposal(m) -> dict | None:
     return m.db.get_meta("kb_math_proposal")
 
 
-def maybe_propose(m, notify: bool = True) -> dict | None:
-    """Nach dem Abruf ab Freitag: Mathe-Vorschlag für die nächste Woche anlegen (einmal je Woche)."""
+def daily_on(m) -> bool:
+    return bool(m.settings.get("klassenbuch_mathe_taeglich"))
+
+
+def _focus_targets(prop: dict | None) -> set[str]:
+    return {i["target"] for i in (prop or {}).get("items", []) if i["kind"] == "schwerpunkt"}
+
+
+def maybe_propose_midweek(m, notify: bool = True) -> dict | None:
+    """Montag bis Donnerstag: kam neuer Mathe-Stoff dazu, den laufenden Wochenplan zum Anpassen vorschlagen.
+
+    Neu heißt: im Unterricht der letzten 7 Tage, aber weder im aktuellen Schwerpunkt noch im letzten Vorschlag
+    dieser Woche (egal ob übernommen, abgelehnt oder offen). So kommt derselbe Stoff nicht immer wieder.
+    """
+    today = m.clock.today()
+    if today.weekday() > 3:
+        return None
+    week = proposal_week(today).isoformat()
+    cur = math_proposal(m)
+    known = set(m.db.get_meta("klassenbuch_focus") or [])
+    if cur and cur.get("week") == week:
+        known |= _focus_targets(cur)
+    prop = build_math_proposal(m)
+    new = sorted(_focus_targets(prop) - known)
+    if not new:
+        return None
+    for it in prop["items"]:
+        it["neu"] = it["target"] in new
+    prop["midweek"] = True
+    m.db.set_meta("kb_math_proposal", prop)
+    if notify:
+        m._event("klassenbuch_vorschlag", {"woche": week, "unter_der_woche": True,
+                                         "neu": [i["label"] for i in prop["items"] if i.get("neu")],
+                                         "schwerpunkt": [i["label"] for i in prop["items"] if i["kind"] == "schwerpunkt"],
+                                         "wiederholung": [i["label"] for i in prop["items"] if i["kind"] == "wiederholung"]})
+    return prop
+
+
+def maybe_propose(m, notify: bool = True, midweek: bool = False) -> dict | None:
+    """Nach dem Abruf ab Freitag: Mathe-Vorschlag für die nächste Woche anlegen (einmal je Woche).
+
+    Mit ``midweek`` (von Hand abgerufen oder „täglich vorschlagen“ an) auch Montag bis Donnerstag, sobald neuer
+    Mathe-Stoff im Klassenbuch steht; der Vorschlag gilt dann für die laufende Woche.
+    """
     today = m.clock.today()
     if today.weekday() < 4:
-        return None
+        return maybe_propose_midweek(m, notify) if midweek else None
     cur = math_proposal(m)
     week = proposal_week(today).isoformat()
     if cur and cur.get("week") == week:

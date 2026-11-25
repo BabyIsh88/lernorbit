@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.23
+- **Mathe-Plan unter der Woche anpassen**: Kommt neuer Mathe-Stoff ins Klassenbuch, schlägt die Lernwelt vor, die laufende Woche
+  anzupassen. Neue Themen sind mit „neu“ markiert, übernommen gilt es sofort für Aufgaben, die noch nicht begonnen sind. Das passiert
+  nach „Jetzt abrufen“ immer und nach dem automatischen Abruf (werktags ab 15 Uhr), wenn „Mathe-Vorschlag auch unter der Woche bei
+  neuem Stoff“ eingeschaltet ist (Standard aus). Derselbe Stoff wird nicht zweimal vorgeschlagen, auch nicht nach „Ablehnen“.
+- Ereignis `mathewelt_klassenbuch_vorschlag` hat unter der Woche zusätzlich `unter_der_woche: true` und `neu`; Beispiel-Automation angepasst.
+- 5 neue Tests (insgesamt 1230).
+
 ## 0.1.22
 - **Schönere Kinderseiten**: einheitliche Farben, besser lesbar im dunklen Design, größere Touchflächen, Tagesfortschritt in der
   Begrüßung („1 von 3 erledigt“), Fachkacheln mit Symbolfläche, größere Aufgabe und größeres Antwortfeld, klare Knopfreihe

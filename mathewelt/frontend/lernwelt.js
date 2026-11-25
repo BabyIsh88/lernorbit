@@ -275,6 +275,12 @@ async function klassenbuchCard(card, data = null) {
       toast(weigh.checked ? "Neuer Stoff kommt ab jetzt öfter dran" : "Alle freigegebenen Themen kommen gleich oft"); klassenbuchCard(card); }
     catch (e) { toast(e.message); weigh.checked = !weigh.checked; }
   };
+  const daily = h("input", { type: "checkbox", checked: !!d.math_daily });
+  daily.onchange = async () => {
+    try { await api("parent/settings", { method: "PUT", body: { klassenbuch_mathe_taeglich: daily.checked } });
+      toast(daily.checked ? "Neuer Mathe-Stoff bringt ab jetzt auch unter der Woche einen Vorschlag" : "Mathe-Vorschlag ab jetzt nur freitags"); klassenbuchCard(card); }
+    catch (e) { toast(e.message); daily.checked = !daily.checked; }
+  };
   let line = "Noch nicht abgerufen. Beim ersten Abruf holt die Lernwelt das ganze Schuljahr, danach werktags ab 15 Uhr die neuen Tage.";
   if (st.last_ok) line = `Zuletzt abgerufen ${fmtDate(st.last_ok.slice(0, 10))}, ${st.last_ok.slice(11, 16)} Uhr: ${st.lessons} Stunden, davon ${st.with_curriculum} mit Lehrstoff.`;
   card.append(h("p", { class: "small muted" }, line));
@@ -291,7 +297,8 @@ async function klassenbuchCard(card, data = null) {
   };
   card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
     h("label", {}, auto, " passende Themen automatisch freischalten (außer Mathe)"),
-    h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)")));
+    h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)"),
+    h("label", { title: "Nach dem täglichen Abruf (werktags ab 15 Uhr): Steht neuer Mathe-Stoff im Klassenbuch, schlägt die Lernwelt vor, die laufende Woche anzupassen. Übernommen wird erst, wenn du zustimmst." }, daily, " Mathe-Vorschlag auch unter der Woche bei neuem Stoff")));
   card.append(mathProposalBox(card, d), planProposalBox(card, d));
   if (!groups.length) {
     if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer der Lernwelt im Klassenbuch."));
@@ -340,17 +347,19 @@ function mathProposalBox(card, d) {
     catch (e) { toast(e.message); }
   };
   if (!p) {
-    box.append(h("p", { class: "small muted" }, "Freitags nach dem Abruf schlägt die Lernwelt aus dem Klassenbuch vor, welche Mathe-Themen nächste Woche drankommen. Du genehmigst den Vorschlag, vorher ändert sich in Mathe nichts."), again);
+    box.append(h("p", { class: "small muted" }, "Freitags nach dem Abruf schlägt die Lernwelt aus dem Klassenbuch vor, welche Mathe-Themen nächste Woche drankommen. "
+      + (d.math_daily ? "Unter der Woche kommt ein Vorschlag, sobald neuer Mathe-Stoff im Klassenbuch steht. " : "Rufst du unter der Woche von Hand ab, kommt bei neuem Mathe-Stoff ein Vorschlag für die laufende Woche. ")
+      + "Du genehmigst den Vorschlag, vorher ändert sich in Mathe nichts."), again);
     return box;
   }
-  const week = `Woche ab ${fmtDate(p.week, true)}`;
+  const week = p.midweek ? `Laufende Woche ab ${fmtDate(p.week, true)} (neuer Stoff seit dem letzten Vorschlag)` : `Woche ab ${fmtDate(p.week, true)}`;
   if (p.status !== "offen") {
     box.append(h("p", { class: "small muted" }, p.status === "uebernommen"
       ? `${week}: übernommen am ${fmtDate(p.decided_at.slice(0, 10), true)} (${p.taken.length} Themen).`
       : `${week}: abgelehnt, in Mathe bleibt alles, wie es war.`), again);
     return box;
   }
-  box.append(h("p", { class: "small muted" }, `${week}. Schwerpunkt kommt dreimal so oft, Festigen 1,5- bis 2,5-mal (je mehr Fehler, desto öfter; sitzt es, fällt es nächste Woche weg), Wiederholung normal. Neue Unterthemen starten auf „leicht“. Nichts gilt, bevor du übernimmst.`));
+  box.append(h("p", { class: "small muted" }, `${week}. Schwerpunkt kommt dreimal so oft, Festigen 1,5- bis 2,5-mal (je mehr Fehler, desto öfter; sitzt es, fällt es nächste Woche weg), Wiederholung normal. Neue Unterthemen starten auf „leicht“. Nichts gilt, bevor du übernimmst.${p.midweek ? " Übernommen gilt es sofort für Aufgaben, die heute noch nicht begonnen sind." : ""}`));
   const rows = [];
   const TITLE = { schwerpunkt: "Schwerpunkt (letzte Woche im Unterricht)",
     festigen: "Festigen (im Unterricht dran, klappt noch nicht sicher)", wiederholung: "Wiederholung (vor 2 bis 4 Wochen)" };
@@ -367,6 +376,7 @@ function mathProposalBox(card, d) {
         h("span", { class: "muted" }, `zuletzt ${fmtDate(it.last)}`),
         it.rate != null ? h("span", { class: "badge " + (it.rate >= 80 ? "ok" : "warn") }, `${it.rate} % richtig`) : null,
         it.kind === "festigen" ? h("span", { class: "small muted" }, `${String(it.weight).replace(".", ",")}-fach`) : null,
+        it.neu ? h("span", { class: "badge ok" }, "neu") : null,
         it.active ? null : h("span", { class: "badge warn" }, "noch aus"), h("span", { class: "spacer" }), sel));
     }
   }

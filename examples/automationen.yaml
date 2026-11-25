@@ -179,7 +179,7 @@
         message: "{{ trigger.event.data.freigeschaltet | join(', ') }}"
 
 - alias: "Lernwelt: Mathe-Wochenvorschlag wartet"
-  description: "Freitags nach dem EduPage-Abruf: Mathe-Vorschlag für die nächste Woche zum Genehmigen (Fächer & Lernplan → Klassenbuch)."
+  description: "Freitags nach dem EduPage-Abruf: Mathe-Vorschlag für die nächste Woche; unter der Woche bei neuem Stoff für die laufende Woche (Fächer & Lernplan → Klassenbuch)."
   mode: single
   triggers:
     - trigger: event
@@ -187,8 +187,10 @@
   actions:
     - action: notify.mobile_app_ELTERN
       data:
-        title: "Lernwelt: Mathe-Vorschlag für nächste Woche"
+        title: >-
+          {{ 'Lernwelt: neuer Mathe-Stoff, Plan für diese Woche anpassen?' if trigger.event.data.unter_der_woche | default(false)
+             else 'Lernwelt: Mathe-Vorschlag für nächste Woche' }}
         message: >-
-          Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
+          {% if trigger.event.data.neu is defined %}Neu: {{ trigger.event.data.neu | join(', ') }}. {% endif %}Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
           Wiederholung: {{ trigger.event.data.wiederholung | join(', ') or '–' }}.
           Bitte im Elternbereich übernehmen oder ablehnen.
