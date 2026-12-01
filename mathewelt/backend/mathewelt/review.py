@@ -13,6 +13,10 @@ Ablauf (verteiltes Wiederholen, 0.6.7)
       Fehlversuchen bleibt es beim normalen Üben („aufgegeben“).
     * Ausgeschaltete, archivierte oder pausierte Unterthemen kommen nicht über das Fehlerheft
       zurück.
+    * 0.1.31: Fällige Einträge kommen auch dann dran, wenn ihr Thema heute nicht im Plan steht (sie
+      ersetzen dann eine Aufgabe des am stärksten vertretenen Unterthemas). Einträge, die nach
+      ``REVIEW_MAX_AGE_DAYS`` Tagen noch offen sind, gehen ins normale Üben zurück („aufgegeben“),
+      damit das Fehlerheft nicht immer weiter wächst.
 """
 
 from __future__ import annotations
@@ -23,6 +27,15 @@ from datetime import date, timedelta
 REVIEW_STAGES = (1, 3, 7)  # Abstand in Tagen vor der 1., 2. und 3. Wiederholung
 REVIEW_DELAY_DAYS = REVIEW_STAGES[0]
 REVIEW_MAX_TRIES = 3  # so viele Fehlversuche, dann aufgegeben
+REVIEW_MAX_AGE_DAYS = 28  # 0.1.31: so lange bleibt ein Eintrag höchstens offen
+
+
+def retire_old(mw, day: date) -> int:
+    """Einträge, die seit ``REVIEW_MAX_AGE_DAYS`` Tagen offen sind, gehen ins normale Üben zurück."""
+    limit = (day - timedelta(days=REVIEW_MAX_AGE_DAYS)).isoformat()
+    cur = mw.db.x("UPDATE review_items SET status='dropped', done_at=? WHERE status='open' AND substr(created_at,1,10)<?",
+                  (mw.clock.iso(), limit))
+    return cur.rowcount
 
 
 def enqueue(mw, task_row, session_row) -> None:
@@ -79,7 +92,15 @@ def pick(mw, day: date, items: list[tuple[str, str]], usable: dict[str, list[str
         if pos is None:
             pos = next((i for i, (tid, sid) in enumerate(items) if i not in out and tid == item["topic_id"]), None)
         if pos is None:
-            continue
+            # 0.1.31: Thema heute nicht im Plan -> Platz des am stärksten vertretenen Unterthemas nehmen
+            left: dict[str, list[int]] = {}
+            for i, (_tid, sid) in enumerate(items):
+                if i not in out:
+                    left.setdefault(sid, []).append(i)
+            if not left:
+                break
+            biggest = max(left.values(), key=len)
+            pos = biggest[-1]
         out[pos] = dict(item)
         taken_subs.add(item["subtopic_id"])
     return out

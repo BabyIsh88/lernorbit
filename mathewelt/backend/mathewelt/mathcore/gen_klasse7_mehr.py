@@ -1024,9 +1024,9 @@ def term_text(rng, level):
     group = rng.choice(_GRUPPEN[:2] if level == 1 else _GRUPPEN)
     idx = rng.sample(group, 3)
     a = rng.randint(2, 6)
-    b = rng.randint(1, 9) if a != 0 else 1
+    b = rng.randint(2, 9)   # 0.1.31: nicht 1, sonst entstehen Terme wie „x + 2 · 1“
     while b == a:
-        b = rng.randint(1, 9)
+        b = rng.randint(2, 9)
     target = idx[0]
     rng.shuffle(idx)
     opts = [_TEXTE[i][1].format(a=a, b=b, W=_VIELFACH[a]) for i in idx]

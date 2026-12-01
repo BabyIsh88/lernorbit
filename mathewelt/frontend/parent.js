@@ -285,7 +285,7 @@ function fehlerheftCard(f, fach) {
       h("div", { class: "eb-stat ok" }, h("strong", {}, f.done), h("span", {}, "ausgebügelt")),
       h("div", { class: "eb-stat" + (f.dropped ? " bad" : "") }, h("strong", {}, f.dropped || 0), h("span", {}, "aufgegeben"))),
     h("details", { class: "eb-help" }, h("summary", {}, "Wie funktioniert das Fehlerheft?"),
-      h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt mit neuen Zahlen wieder: nach ${(f.stages || [1, 3, 7]).join(", ").replace(/, (\d+)$/, " und $1")} Tagen. Erst wenn es ${f.rounds || 3}-mal hintereinander klappt, ist die Aufgabe ausgebügelt. Geht es wieder schief, beginnt es von vorn. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen.`)));
+      h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt mit neuen Zahlen wieder: nach ${(f.stages || [1, 3, 7]).join(", ").replace(/, (\d+)$/, " und $1")} Tagen. Erst wenn es ${f.rounds || 3}-mal hintereinander klappt, ist die Aufgabe ausgebügelt. Geht es wieder schief, beginnt es von vorn. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen. Was nach 4 Wochen noch offen ist, geht ebenfalls ins normale Üben zurück, damit das Heft nicht immer voller wird.`)));
   const other = Object.values(fach || {});
   if (other.length) {
     card.append(h("p", { class: "small muted", style: { marginTop: "10px" } }, "Andere Fächer: Falsch beantwortete Fragen kommen nach 1, 3 und 7 Tagen wieder, die Antworten neu gemischt."),
@@ -1002,7 +1002,7 @@ export async function pSettings(root) {
       return `Klasse ${g}${rv ? ` mit Wiederholung Klasse ${g - 1}` : ""} eingestellt`;
     }, { done: "Übernommen" })));
 
-  const rpd = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.review_per_day ?? 3) === x }, x === 0 ? "aus" : `bis zu ${x}`)));
+  const rpd = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.review_per_day ?? 4) === x }, x === 0 ? "aus" : `bis zu ${x}`)));
   const bsec = h("select", {}, [30, 60, 90, 120].map((x) => h("option", { value: x, selected: s.blitz_seconds === x }, `${x} Sekunden`)));
   const blev = h("select", {}, [["klein", "Kleines 1×1 (auch mit Lücke)"], ["gross", "Mit großem 1×1 (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
   root.append(h("div", { class: "eb-cards2" },

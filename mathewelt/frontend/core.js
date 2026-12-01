@@ -194,12 +194,22 @@ export function longDate(iso) {
 }
 
 /** Wochenziele mit Fortschrittsbalken (gleiche Karte wie beim Kind). */
+function goalRow(x) {
+  return h("div", { class: "goal" + (x.done ? " done" : "") },
+    h("div", { class: "goal-head" }, h("span", {}, x.done ? "✓ " : "", x.title), h("span", { class: "small muted" }, `${x.value}/${x.target}`)),
+    h("div", { class: "goal-bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": x.target, "aria-valuenow": x.value },
+      h("span", { style: { width: `${Math.round(x.value / x.target * 100)}%` } })));
+}
+
 export function goalsCard(g, title) {
+  // 0.1.31: Ziele der freiwilligen Fächer sind Bonusziele und zählen nicht für „alle geschafft“
+  const main = g.goals.filter((x) => !x.bonus);
+  const bonus = g.goals.filter((x) => x.bonus);
   return h("div", { class: "card" }, h("h2", {}, title),
     h("p", { class: "small muted" }, g.all_done ? "Alle Ziele dieser Woche geschafft!" : `${g.done} von ${g.total} geschafft. Die Ziele gelten bis Sonntag.`),
-    h("div", { class: "goals" }, g.goals.map((x) => h("div", { class: "goal" + (x.done ? " done" : "") },
-      h("div", { class: "goal-head" }, h("span", {}, x.done ? "✓ " : "", x.title), h("span", { class: "small muted" }, `${x.value}/${x.target}`)),
-      h("div", { class: "goal-bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": x.target, "aria-valuenow": x.value },
-        h("span", { style: { width: `${Math.round(x.value / x.target * 100)}%` } }))))));
+    h("div", { class: "goals" }, main.map(goalRow)),
+    bonus.length ? h("h3", { class: "goals-bonus" }, "Bonus: freiwillige Fächer") : null,
+    bonus.length ? h("p", { class: "small muted" }, "Freiwillig. Jedes geschaffte Bonusziel ist ein Extra, für „alle geschafft“ brauchst du sie nicht.") : null,
+    bonus.length ? h("div", { class: "goals" }, bonus.map(goalRow)) : null);
 }
 

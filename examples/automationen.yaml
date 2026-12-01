@@ -52,6 +52,23 @@
           ({{ trigger.event.data.final_correct }} nach Hilfen).
           {% if trigger.event.data.grade %}Stufe: {{ trigger.event.data.grade }}.{% endif %}
 
+- alias: "Mathewelt: Lernzielkontrolle noch offen"
+  # 0.1.31: Freitag bis Sonntag ab 19 Uhr, einmal pro Abend
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_kontrolle_offen
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Lernzielkontrolle noch offen"
+        message: >-
+          {% if trigger.event.data.angefangen %}{{ trigger.event.data.done }} von {{ trigger.event.data.total }} Aufgaben
+          geschafft. Fertig machen geht bis {{ trigger.event.data.bis }}.
+          {% else %}Die Lernzielkontrolle ist heute noch nicht angefangen.{% endif %}
+        data:
+          url: /XXXXXXXX_mathewelt
+
 - alias: "Mathewelt: Belohnung verdient"
   mode: queued
   triggers:

@@ -73,7 +73,7 @@ DEFAULT_SETTINGS = {
     "names": {},
     "child_grade": None,
     "review_previous": False,
-    "review_per_day": 3,  # Fehlerheft: höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
+    "review_per_day": 4,  # Fehlerheft (0.1.31: 4 statt 3): höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
 }
 
 ERROR_LABELS = {
@@ -129,7 +129,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.30"
+APP_VERSION = "0.1.31"
 
 
 class MathError(Exception):
@@ -215,6 +215,12 @@ class Mathewelt:
                 self.db.set_meta("settings", DEFAULT_SETTINGS)
             if self.db.get_meta("placement_required") is None:
                 self.db.set_meta("placement_required", True)
+            if self.db.get_meta("mig_0131_fehlerheft") is None:
+                # 0.1.31 (Fabi, 01.12.2026): Fehlerheft 4 statt 3 Aufgaben pro Tag, wo noch der alte Standard steht
+                st = self.db.get_meta("settings", {})
+                if st.get("review_per_day", 3) == 3:
+                    self.db.set_meta("settings", {**st, "review_per_day": 4})
+                self.db.set_meta("mig_0131_fehlerheft", True)
             now = self.clock.iso()
             for sort, (tid, (name, desc, lo, _hi)) in enumerate(TOPICS.items()):
                 self.db.x("INSERT OR IGNORE INTO topics(id,name,description,grade,builtin,sort,created_at) "
@@ -767,6 +773,38 @@ class Mathewelt:
             return float(self.MATH_DEFAULT_SECONDS), len(gaps)
         return max(30.0, sum(gaps) / len(gaps)), len(gaps)
 
+    MATH_NEW_TOPIC_FACTOR = 1.2   # 0.1.31: neuer Schwerpunkt -> 20 % mehr Zeit je Aufgabe
+    MATH_RECENT_SESSIONS = 3      # 0.1.31: so viele letzte Tagestrainings zählen für das aktuelle Tempo
+
+    def _recent_seconds_per_task(self, day: date) -> float | None:
+        """Tempo der letzten Tagestrainings (aktive Zeit je bearbeiteter Aufgabe), None ohne genug Daten."""
+        rows = self.db.q("SELECT * FROM sessions WHERE kind='daily' AND day<? AND day>=? ORDER BY day DESC, id DESC",
+                         (day.isoformat(), (day - timedelta(days=14)).isoformat()))
+        secs, n = 0.0, 0
+        used = 0
+        for row in rows:
+            per_task, _ = self._durations(row)
+            own = [d["seconds"] for d in per_task.values() if not d["pause"] and d["seconds"] > 0]
+            if len(own) < 5:
+                continue
+            secs += sum(own)
+            n += len(own)
+            used += 1
+            if used >= self.MATH_RECENT_SESSIONS:
+                break
+        return max(30.0, secs / n) if n >= 10 else None
+
+    def _focus_is_new(self, day: date) -> bool:
+        """Ist der Lehrstoff-Schwerpunkt neu (in den letzten 4 Wochen weniger als 10 Aufgaben)?"""
+        focus = list((self.lehrstoff().get("focus") or {}).keys())
+        if not focus:
+            return False
+        marks = ",".join("?" * len(focus))
+        n = self.db.one(f"SELECT COUNT(*) c FROM tasks t JOIN sessions s ON s.id=t.session_id WHERE s.day>=? AND s.day<? "
+                        f"AND t.status='done' AND t.retry_of IS NULL AND t.subtopic_id IN ({marks})",
+                        ((day - timedelta(days=28)).isoformat(), day.isoformat(), *focus))["c"]
+        return n < 10
+
     def math_daily_count(self, day: date | None = None) -> dict:
         """Wie viele Mathe-Aufgaben Mo–Do? Mindestens 30, höchstens 45 Minuten (Fabi, 25.11.).
 
@@ -808,6 +846,15 @@ class Mathewelt:
             target, why = target + 5, why + ", zuletzt schwächer"
         target = max(lo, min(hi, target))
         sec, measured = self.math_seconds_per_task(day)
+        # 0.1.31: vorsichtiger planen. Waren die letzten Tage langsamer als der 4-Wochen-Schnitt, gilt ihr Tempo;
+        # bei einem neuen Schwerpunkt (noch kaum geübt) etwas mehr Zeit je Aufgabe einplanen.
+        recent_sec = self._recent_seconds_per_task(day)
+        if recent_sec and recent_sec > sec * 1.05:
+            sec = recent_sec
+            why += ", zuletzt langsamer"
+        if self._focus_is_new(day):
+            sec *= self.MATH_NEW_TOPIC_FACTOR
+            why += ", neues Thema"
         need_min = -(-lo * 60 // sec)          # aufrunden: mindestens 30 Minuten
         need_max = int(hi * 60 // sec)         # abrunden: höchstens 45 Minuten
         count = round(target * 60 / sec)
@@ -1070,7 +1117,7 @@ class Mathewelt:
             items = self._order_items(items, kind, day)
         reviews = {}
         if kind == "daily":
-            reviews = fehlerheft.pick(self, day, items, self._usable(cfg), int(self.settings.get("review_per_day", 3)))
+            reviews = fehlerheft.pick(self, day, items, self._usable(cfg), int(self.settings.get("review_per_day", 4)))
         for pos, (tid, sid) in enumerate(items):
             rv = reviews.get(pos)
             if rv:  # Fehlerheft: neue Aufgabe vom selben Typ, mit anderen Zahlen
@@ -1180,20 +1227,42 @@ class Mathewelt:
             return (now.date() - timedelta(days=1)).isoformat()
         return ""
 
+    def _friday_carry_day(self) -> str:
+        """0.1.31: Am Wochenende darf die angefangene Lernzielkontrolle vom Freitag noch fertig werden."""
+        today = self.clock.today()
+        if today.weekday() in (5, 6):
+            return (today - timedelta(days=today.weekday() - 4)).isoformat()
+        return ""
+
+    def _carry_ok(self, s) -> bool:
+        """Darf eine offene Serie eines früheren Tages heute noch bearbeitet werden?"""
+        if s["status"] != "open":
+            return False
+        if s["day"] == self._carry_day():
+            return True
+        return s["kind"] == "friday" and s["day"] == self._friday_carry_day()
+
     def _carry_session(self):
+        started = "AND EXISTS (SELECT 1 FROM tasks t JOIN attempts a ON a.task_id=t.id WHERE t.session_id=s.id) "
         cd = self._carry_day()
-        if not cd:
-            return None
-        return self.db.one(
-            "SELECT * FROM sessions s WHERE day=? AND status='open' AND kind IN ('daily','friday','extra') "
-            "AND EXISTS (SELECT 1 FROM tasks t JOIN attempts a ON a.task_id=t.id WHERE t.session_id=s.id) "
-            "ORDER BY id LIMIT 1", (cd,))
+        if cd:
+            row = self.db.one(
+                "SELECT * FROM sessions s WHERE day=? AND status='open' AND kind IN ('daily','friday','extra') "
+                + started + "ORDER BY id LIMIT 1", (cd,))
+            if row:
+                return row
+        fd = self._friday_carry_day()
+        if fd:
+            return self.db.one("SELECT * FROM sessions s WHERE day=? AND status='open' AND kind='friday' "
+                               + started + "ORDER BY id LIMIT 1", (fd,))
+        return None
 
     def expire_old_sessions(self) -> int:
         today = self.clock.today().isoformat()
         keep = self._carry_session()
         cur = self.db.x("UPDATE sessions SET status='expired' WHERE status='open' AND day<? AND kind!='placement' "
                         "AND id!=?", (today, keep["id"] if keep else -1))
+        fehlerheft.retire_old(self, self.clock.today())
         return cur.rowcount
 
     def today_state(self) -> dict:
@@ -1214,7 +1283,8 @@ class Mathewelt:
             "placement_open": self._session_summary(open_placement) if open_placement else None,
             "sessions": sessions, "extras": extras,
             "daily_plan": self.math_daily_count(today) if info["kind"] == "daily" else None,
-            "carry": self._session_summary(carry) if (carry := self._carry_session()) else None,
+            "carry": ({**self._session_summary(carry), "until": "sunday" if carry["day"] == self._friday_carry_day()
+                       and carry["day"] != self._carry_day() else "1am"} if (carry := self._carry_session()) else None),
         }
 
     def start_today(self, user: str) -> dict:
@@ -1518,7 +1588,8 @@ class Mathewelt:
             "topic_names": names,
             "not_taught": self.not_taught_for_session(session_id),
             "can_retry": (row["status"] == "completed" and not row["retry_used"] and row["kind"] in ("daily", "friday")
-                          and row["day"] == self.clock.today().isoformat()
+                          and (row["day"] == self.clock.today().isoformat()
+                               or (row["kind"] == "friday" and row["day"] == self._friday_carry_day()))
                           and summary["final_correct"] < summary["total"]),
         }
         clock = self._daily_clock(row, tasks, timing)
@@ -1605,8 +1676,10 @@ class Mathewelt:
             raise MathError("Diese Serie ist abgelaufen.", 409)
         if s["status"] == "completed" and t["retry_of"] is None:
             raise MathError("Diese Serie ist schon abgeschlossen.", 409)
+        weekend_friday = s["kind"] == "friday" and s["day"] == self._friday_carry_day() and (
+            s["status"] == "open" or t["retry_of"] is not None)
         if s["kind"] != "placement" and s["day"] != self.clock.today().isoformat() and not (
-                s["status"] == "open" and s["day"] == self._carry_day()):
+                self._carry_ok(s) or weekend_friday):
             raise MathError("Diese Serie gehört zu einem anderen Tag.", 409)
         first_open = self.db.one("SELECT id FROM tasks WHERE session_id=? AND status='open' ORDER BY pos LIMIT 1",
                                  (s["id"],))
@@ -1861,7 +1934,8 @@ class Mathewelt:
                 raise MathError("Nachbearbeitung ist hier nicht möglich.", 409)
             if s["status"] != "completed" or s["retry_used"]:
                 raise MathError("Die Nachbearbeitung wurde schon genutzt.", 409)
-            if s["day"] != self.clock.today().isoformat():
+            if s["day"] != self.clock.today().isoformat() and not (
+                    s["kind"] == "friday" and s["day"] == self._friday_carry_day()):
                 raise MathError("Die Nachbearbeitung geht nur am selben Tag.", 409)
             wrong = self.db.q("SELECT * FROM tasks WHERE session_id=? AND retry_of IS NULL AND final_correct=0 "
                               "ORDER BY pos", (session_id,))
@@ -2260,6 +2334,34 @@ class Mathewelt:
         if self.ha:
             self.ha.fire_event(f"{self.ha_prefix}mathewelt_{name}", data)
 
+    def friday_open_notice(self) -> dict | None:
+        """0.1.31: Abends (Freitag bis Sonntag) melden, wenn die Lernzielkontrolle der Woche noch offen ist.
+
+        Einmal pro Abend. Freitag auch, wenn sie noch gar nicht angefangen ist; Samstag und Sonntag nur, wenn sie
+        angefangen ist (nur dann kann sie noch fertig werden).
+        """
+        today = self.clock.today()
+        if today.weekday() not in (4, 5, 6) or self.db.get_meta("friday_open_notice") == today.isoformat():
+            return None
+        fri = (today - timedelta(days=today.weekday() - 4)).isoformat()
+        row = self.db.one("SELECT * FROM sessions WHERE day=? AND kind='friday' AND status='open' ORDER BY id LIMIT 1",
+                          (fri,))
+        if today.weekday() == 4 and not row and self.day_info(today)["kind"] == "friday" and not self.db.one(
+                "SELECT 1 FROM sessions WHERE day=? AND kind='friday'", (fri,)):
+            info = {"day": fri, "done": 0, "total": int(self.settings["friday_count"]), "angefangen": False}
+        elif row:
+            sm = self._session_summary(row)
+            if today.weekday() != 4 and not sm["done"] and not self.db.one(
+                    "SELECT 1 FROM tasks t JOIN attempts a ON a.task_id=t.id WHERE t.session_id=?", (row["id"],)):
+                return None
+            info = {"day": fri, "done": sm["done"], "total": sm["total"], "angefangen": True}
+        else:
+            return None
+        info["bis"] = "Sonntagabend" if info["angefangen"] else "heute Abend"
+        self.db.set_meta("friday_open_notice", today.isoformat())
+        self._event("kontrolle_offen", info)
+        return info
+
     def _notify_finished(self, session_id: int, result: dict) -> None:
         s = self.db.one("SELECT kind, day FROM sessions WHERE id=?", (session_id,))
         self._event("serie_abgeschlossen", {"kind": s["kind"], "day": s["day"], **{
@@ -2316,7 +2418,9 @@ class Mathewelt:
         return {"state": g["done"], "attributes": {
             "friendly_name": "Mathewelt Woche", "icon": "mdi:flag-checkered", "unit_of_measurement": "Ziele",
             "ziele_gesamt": g["total"], "alle_geschafft": g["all_done"],
-            "ziele": [f"{'✓' if x['done'] else '○'} {x['title']} ({x['value']}/{x['target']})" for x in g["goals"]],
+            "ziele": [f"{'✓' if x['done'] else '○'} {'Bonus: ' if x.get('bonus') else ''}{x['title']} ({x['value']}/{x['target']})"
+                      for x in g["goals"]],
+            "bonus_ziele": g.get("bonus_total", 0), "bonus_geschafft": g.get("bonus_done", 0),
             "text": f"{g['done']} von {g['total']} Wochenzielen",
             "abzeichen": len(got),
             "neuestes_abzeichen": abzeichen.describe(self, got[0]["code"])["name"] if got else None,
