@@ -112,7 +112,7 @@ def test_startseite_liefert_wochenziele(client):
     r = client.get("/api/child/lernwelt", headers=HK)
     assert r.status_code == 200
     g = r.json()["goals"]                                                # echtes Datum: am Wochenende ohne Fachziel
-    assert g["total"] == len(g["goals"]) and any(x["code"] == "blitz" for x in g["goals"])
+    assert g["total"] + g["bonus_total"] == len(g["goals"]) and any(x["code"] == "blitz" for x in g["goals"])
 
 
 # Lernwelt 0.1.11: noch mehr Abzeichen

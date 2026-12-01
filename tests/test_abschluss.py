@@ -89,7 +89,7 @@ def test_wieder_falsch_beginnt_von_vorn_und_wird_aufgegeben(mw, clock):
     assert item["status"] == "dropped"
 
 
-def test_fehlerheft_hoechstens_drei_je_serie_und_nicht_aus_gesperrten(mw, clock):
+def test_fehlerheft_hoechstens_vier_je_serie_und_nicht_aus_gesperrten(mw, clock):
     bio_ready(mw, count=8)
     s = play(mw, wrong_first=5)
     banks = [bank_of(mw, t) for t in s["tasks"][:5]]
@@ -97,7 +97,7 @@ def test_fehlerheft_hoechstens_drei_je_serie_und_nicht_aus_gesperrten(mw, clock)
     next_day(clock)
     s = katalog.start(mw, "biologie", "Mia")
     fh = [bank_of(mw, t) for t in s["tasks"] if t["fehlerheft"]]
-    assert len(fh) == 3 and banks[0] not in fh
+    assert len(fh) == 4 and banks[0] not in fh   # 0.1.31: 4 statt 3
     mw.update_settings({"review_per_day": 0}, "Papa")
     assert mw.db.one("SELECT COUNT(*) c FROM lw_review WHERE status='open'")["c"] == 5
 
