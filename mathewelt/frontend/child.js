@@ -39,9 +39,12 @@ export async function viewStart(root) {
   root.append(rewardBanner(s) || "");
   newBadgesPopup(data.badges_unseen, true);
   if (t.carry) {
+    const wkCarry = t.carry.until === "sunday";
     root.append(h("div", { class: "card" },
-      h("h3", {}, "Von gestern ist noch etwas offen"),
-      h("p", {}, `Du hast schon ${t.carry.done} von ${t.carry.total} Aufgaben geschafft. Bis 1 Uhr kannst du sie noch fertig machen.`),
+      h("h3", {}, wkCarry ? "Deine Lernzielkontrolle vom Freitag ist noch offen" : "Von gestern ist noch etwas offen"),
+      h("p", {}, `Du hast schon ${t.carry.done} von ${t.carry.total} Aufgaben geschafft. ` +
+        (wkCarry ? "Bis Sonntagabend kannst du sie noch fertig machen. Ab 16 richtigen gibt es einen Stern."
+                 : "Bis 1 Uhr kannst du sie noch fertig machen.")),
       h("a", { class: "btn big", href: `#/lernen/${t.carry.id}` }, "Fertig machen")));
   }
 

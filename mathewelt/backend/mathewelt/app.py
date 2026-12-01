@@ -72,6 +72,8 @@ def _scheduler() -> None:
             if now.hour == 2 and now.minute < 2 and mw.db.get_meta("last_backup") != today.isoformat():
                 mw.db.nightly_backup(DATA_DIR / "backups", today)
                 mw.db.set_meta("last_backup", today.isoformat())
+            if now.hour >= 19 and today.weekday() >= 4:
+                mw.friday_open_notice()   # 0.1.31: Lernzielkontrolle noch offen -> Meldung an die Eltern
             if today.weekday() < 5 and now.hour >= 20 and mw.db.get_meta("report_day") != today.isoformat():
                 # 0.1.29: Wochenbericht der laufenden Woche jeden Lerntag abends neu speichern,
                 # die Meldung an Home Assistant kommt weiter einmal freitags

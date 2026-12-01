@@ -3,7 +3,8 @@
 Die Ziele ergeben sich aus dem, was die App ohnehin weiß, und brauchen keine Einstellung:
     * Sterne: an fast jedem Lerntag der Woche einen Stern (bei 4 oder 5 Lerntagen darf einer fehlen)
     * je eingeschaltetes Fach: so viele Sterne, wie das Fach diese Woche Lerntage im Plan hat (bei 4 oder 5 darf
-      einer fehlen). Ohne Plan in dieser Woche gibt es für das Fach kein Ziel.
+      einer fehlen). Ohne Plan in dieser Woche gibt es für das Fach kein Ziel. 0.1.31: Diese Fächer sind freiwillig,
+      ihre Ziele sind deshalb Bonusziele und zählen nicht für „alle Wochenziele geschafft“.
     * Fehlerheft (alle Fächer): bis zu 3 fällige Aufgaben richtig wiederholen (nur wenn diese Woche etwas fällig ist)
     * Lehrstoff der Woche: 10 Aufgaben aus dem Schwerpunkt beim ersten Versuch richtig (nur mit Schwerpunkt)
     * Blitzrunde: 3 Runden
@@ -73,9 +74,13 @@ def week_goals(mw, day: date | None = None) -> dict:
     for g in goals:
         g["done"] = g["value"] >= g["target"]
         g["value"] = min(g["value"], g["target"])
-    done = sum(g["done"] for g in goals)
-    return {"week": iso_week(mon), "monday": a, "goals": goals, "done": done, "total": len(goals),
-            "all_done": bool(goals) and done == len(goals)}
+        g.setdefault("bonus", False)
+    main = [g for g in goals if not g["bonus"]]
+    bonus = [g for g in goals if g["bonus"]]
+    done = sum(g["done"] for g in main)
+    return {"week": iso_week(mon), "monday": a, "goals": goals, "done": done, "total": len(main),
+            "all_done": bool(main) and done == len(main),
+            "bonus_done": sum(g["done"] for g in bonus), "bonus_total": len(bonus)}
 
 
 def _subject_goals(mw, learning: list[date], a: str, b: str) -> list[dict]:
@@ -91,7 +96,7 @@ def _subject_goals(mw, learning: list[date], a: str, b: str) -> list[dict]:
         target = len(days) - (1 if len(days) >= 4 else 0)
         stars = mw.db.one("SELECT COUNT(*) c FROM star_ledger WHERE subject_id=? AND reason='daily' AND delta>0 "
                           "AND day BETWEEN ? AND ?", (s["id"], a, b))["c"]
-        out.append({"code": f"fach:{s['id']}", "icon": "star", "subject": s["id"],
+        out.append({"code": f"fach:{s['id']}", "icon": "star", "subject": s["id"], "bonus": True,
                     "title": f"{s['name']}: {target} Stern{'e' if target != 1 else ''} sammeln",
                     "value": stars, "target": target})
     return out

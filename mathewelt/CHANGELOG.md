@@ -1,5 +1,25 @@
 # Änderungen
 
+## 0.1.31
+- **Lernzielkontrolle am Wochenende fertig machen**: Eine am Freitag angefangene Lernzielkontrolle kann bis Sonntagabend
+  weiterbearbeitet werden (auch die Nachbearbeitung). Der Stern zählt für den Freitag. Auf der Startseite steht dann
+  „Deine Lernzielkontrolle vom Freitag ist noch offen“ mit „Fertig machen“. Am Montag verfällt sie wie bisher.
+- **Meldung, wenn die Lernzielkontrolle offen ist**: Freitag, Samstag und Sonntag ab 19 Uhr einmal am Abend das neue
+  Ereignis `mathewelt_kontrolle_offen` (day, done, total, angefangen, bis), z. B. für eine Push-Nachricht an die Eltern.
+  Freitags auch, wenn sie noch gar nicht angefangen ist.
+- **Fehlerheft läuft nicht mehr voll**: Fällige Einträge kommen auch dann dran, wenn ihr Thema heute nicht im Plan steht
+  (sie ersetzen eine Aufgabe des am stärksten vertretenen Unterthemas). Standard jetzt **4 statt 3** pro Tag; wo noch der
+  alte Standard 3 eingestellt war, wird einmalig auf 4 umgestellt. Einträge, die nach 4 Wochen noch offen sind, gehen ins
+  normale Üben zurück (zählen als „aufgegeben“).
+- **Wochenziele: freiwillige Fächer sind Bonusziele**: Die Sterne-Ziele der freiwilligen Fächer stehen unter „Bonus“ und
+  zählen nicht mehr für „alle Wochenziele geschafft“ (und die Wochenziel-Abzeichen). Der Sensor `sensor.mathewelt_woche`
+  zählt nur noch die Pflichtziele; neue Attribute `bonus_ziele` und `bonus_geschafft`.
+- **Mathe-Aufgabenzahl vorsichtiger**: Waren die letzten 3 Tagestrainings langsamer als der 4-Wochen-Schnitt, plant die
+  Lernwelt mit diesem Tempo („zuletzt langsamer“). Bei einem neuen Lehrstoff-Schwerpunkt (in 4 Wochen weniger als 10 Aufgaben)
+  rechnet sie 20 % mehr Zeit je Aufgabe ein („neues Thema“). So endet das Training seltener erst nach 45 Minuten.
+- „Welcher Text passt zum Term?“ erzeugt keine Terme mit „· 1“ mehr.
+- 12 neue Tests (insgesamt 1290).
+
 ## 0.1.30
 - **Wochenbericht immer aktuell und nur für seine Woche**: Die laufende Woche steht oben in der Auswahl und wird bei jedem Öffnen
   neu berechnet (ohne Knopf) und jeden Lerntag ab 20 Uhr gespeichert. Die Meldung an Home Assistant kommt weiter einmal freitags.

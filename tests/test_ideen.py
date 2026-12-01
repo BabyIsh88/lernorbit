@@ -56,8 +56,8 @@ def test_review_tasks_come_back_and_get_done(mw, clock):
     at(clock, 2026, 11, 10)
     v3 = mw.start_today("mia")
     rt = _review_tasks(mw, v3["id"])
-    assert len(rt) == 3                                # Standard: bis zu 3 pro Tag
-    assert len({t["review_from"] for t in rt}) == 3
+    assert len(rt) == 4                                # Standard: bis zu 4 pro Tag (0.1.31)
+    assert len({t["review_from"] for t in rt}) == 4
     assert any(t["review"] for t in v3["tasks"])
     assert v3["total"] == 15                            # ersetzt, nicht zusätzlich
     solve(mw, v3["id"])
