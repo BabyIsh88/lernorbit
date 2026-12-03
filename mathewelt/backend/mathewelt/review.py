@@ -17,6 +17,10 @@ Ablauf (verteiltes Wiederholen, 0.6.7)
       ersetzen dann eine Aufgabe des am stärksten vertretenen Unterthemas). Einträge, die nach
       ``REVIEW_MAX_AGE_DAYS`` Tagen noch offen sind, gehen ins normale Üben zurück („aufgegeben“),
       damit das Fehlerheft nicht immer weiter wächst.
+    * 0.1.32: Einträge, die schon ein- oder zweimal geklappt haben, kommen zuerst dran (sie sind fast
+      ausgebügelt). Vorher warteten sie hinter vielen neuen Einträgen und wurden nach 4 Wochen
+      aufgegeben, obwohl sie schon fast geschafft waren. Nach 4 Wochen geht nur noch ein Eintrag
+      zurück, der noch nie geklappt hat; spätestens nach ``REVIEW_HARD_MAX_AGE_DAYS`` jeder.
 """
 
 from __future__ import annotations
@@ -27,14 +31,21 @@ from datetime import date, timedelta
 REVIEW_STAGES = (1, 3, 7)  # Abstand in Tagen vor der 1., 2. und 3. Wiederholung
 REVIEW_DELAY_DAYS = REVIEW_STAGES[0]
 REVIEW_MAX_TRIES = 3  # so viele Fehlversuche, dann aufgegeben
-REVIEW_MAX_AGE_DAYS = 28  # 0.1.31: so lange bleibt ein Eintrag höchstens offen
+REVIEW_MAX_AGE_DAYS = 28  # 0.1.31: so lange bleibt ein Eintrag höchstens offen (0.1.32: wenn er noch nie geklappt hat)
+REVIEW_HARD_MAX_AGE_DAYS = 56  # 0.1.32: so lange bleibt jeder Eintrag höchstens offen
 
 
 def retire_old(mw, day: date) -> int:
-    """Einträge, die seit ``REVIEW_MAX_AGE_DAYS`` Tagen offen sind, gehen ins normale Üben zurück."""
+    """Alte offene Einträge gehen ins normale Üben zurück.
+
+    Nach ``REVIEW_MAX_AGE_DAYS`` Tagen nur Einträge, die noch nie geklappt haben (Stufe 0); was schon auf dem Weg
+    zum Ausbügeln ist, darf bis ``REVIEW_HARD_MAX_AGE_DAYS`` Tage weiterlaufen.
+    """
     limit = (day - timedelta(days=REVIEW_MAX_AGE_DAYS)).isoformat()
-    cur = mw.db.x("UPDATE review_items SET status='dropped', done_at=? WHERE status='open' AND substr(created_at,1,10)<?",
-                  (mw.clock.iso(), limit))
+    hard = (day - timedelta(days=REVIEW_HARD_MAX_AGE_DAYS)).isoformat()
+    cur = mw.db.x("UPDATE review_items SET status='dropped', done_at=? WHERE status='open' AND "
+                  "((stage=0 AND substr(created_at,1,10)<?) OR substr(created_at,1,10)<?)",
+                  (mw.clock.iso(), limit, hard))
     return cur.rowcount
 
 
@@ -79,7 +90,8 @@ def pick(mw, day: date, items: list[tuple[str, str]], usable: dict[str, list[str
     if limit <= 0 or not items:
         return {}
     ok_subs = {sid for subs in usable.values() for sid in subs}
-    due = mw.db.q("SELECT * FROM review_items WHERE status='open' AND due_day<=? ORDER BY due_day, id",
+    # 0.1.32: fast ausgebügelte Einträge (höhere Stufe) zuerst, dann die ältesten
+    due = mw.db.q("SELECT * FROM review_items WHERE status='open' AND due_day<=? ORDER BY stage DESC, due_day, id",
                   (day.isoformat(),))
     out: dict[int, dict] = {}
     taken_subs: set[str] = set()

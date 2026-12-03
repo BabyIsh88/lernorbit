@@ -401,7 +401,7 @@ def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) ->
     by_id = {r["id"]: r for r in rows}
     limit = max(0, int(m.settings.get("review_per_day", 4))) if not exclude else 0
     due = [r for r in m.db.q("SELECT * FROM lw_review WHERE subject_id=? AND status='open' AND due_day<=? "
-                             "ORDER BY due_day, id", (subject, day.isoformat())) if r["bank_id"] in by_id]
+                             "ORDER BY stage DESC, due_day, id", (subject, day.isoformat())) if r["bank_id"] in by_id]
     fh = [(by_id[r["bank_id"]], r["id"]) for r in due[:min(limit, max(0, count - 1))]]
     taken = {b["id"] for b, _ in fh}
     since = (day - timedelta(days=RECENT_DAYS)).isoformat()

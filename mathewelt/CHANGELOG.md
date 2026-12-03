@@ -1,5 +1,21 @@
 # Änderungen
 
+## 0.1.32
+- **Lehrstoff der Woche kommt wirklich öfter**: Bisher bekam der Schwerpunkt nur innerhalb seines Themas ein höheres
+  Gewicht. Mit vielen aktiven Themen (z. B. alle Themen der Klasse 7) kam er dadurch kaum dran, etwa eine Aufgabe pro
+  Woche, und das Wochenziel „10 Aufgaben … gleich richtig“ war kaum zu schaffen. Jetzt bekommt der Lehrstoff einen
+  **festen Anteil** des Mathe-Tagestrainings: Standard 25 % (bei 16 Aufgaben 4), mindestens 2, höchstens die Hälfte,
+  bei mehreren Schwerpunkten gleichmäßig verteilt. Einstellbar unter Einstellungen → „Anteil Lehrstoff der Woche“
+  (aus, 15, 25, 35, 50 %). Ein eigener Tagesplan hat Vorrang; die Freitagskontrolle bleibt unverändert.
+- **Fehlerheft: fast Ausgebügeltes verfällt nicht mehr**: Einträge, die schon ein- oder zweimal geklappt hatten, warteten
+  hinter vielen neuen Einträgen und wurden nach 4 Wochen aufgegeben, obwohl sie fast geschafft waren. Jetzt kommen sie
+  zuerst dran. Nach 4 Wochen geht nur noch zurück, was noch nie geklappt hat, alles andere spätestens nach 8 Wochen.
+  Gilt auch für die anderen Fächer (Reihenfolge).
+- **Meldung zur offenen Lernzielkontrolle genauer**: Wurde die Kontrolle am Freitag nur geöffnet, aber noch keine Aufgabe
+  beantwortet, meldet `mathewelt_kontrolle_offen` jetzt `angefangen: false` und „heute Abend“ statt „Sonntagabend“
+  (nur eine angefangene Kontrolle läuft übers Wochenende weiter).
+- 10 neue Tests (insgesamt 1300).
+
 ## 0.1.31
 - **Lernzielkontrolle am Wochenende fertig machen**: Eine am Freitag angefangene Lernzielkontrolle kann bis Sonntagabend
   weiterbearbeitet werden (auch die Nachbearbeitung). Der Stern zählt für den Freitag. Auf der Startseite steht dann
