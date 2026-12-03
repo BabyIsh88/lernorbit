@@ -411,7 +411,7 @@ function mathProposalBox(card, d) {
   if (d.math_auto) {
     const taken = p && p.status === "uebernommen" ? ` Zuletzt gesetzt am ${fmtDate(p.decided_at.slice(0, 10), true)}: ${(p.items || []).filter((i) => i.kind === "schwerpunkt").map((i) => i.label).join(", ") || "–"}.` : "";
     box.querySelector("h3").textContent = "🧮 Mathe aus dem Klassenbuch (automatisch)";
-    box.append(h("p", { class: "small muted" }, "Nach jedem Abruf wird der Mathe-Stoff der letzten 7 Tage Schwerpunkt, Unsicheres aus dem Unterricht kommt zum Festigen öfter, Stoff von vor 2 bis 4 Wochen zur Wiederholung. Neue Unterthemen starten auf „leicht“. Ohne Mathe-Stoff (Ferien) bleibt alles, wie es ist." + taken));
+    box.append(h("p", { class: "small muted" }, "Nach jedem Abruf wird der Mathe-Stoff der letzten 7 Tage Schwerpunkt, Unsicheres aus dem ganzen Schuljahr kommt zum Festigen öfter, Stoff von vor 2 bis 4 Wochen zur Wiederholung. Neue Unterthemen starten auf „leicht“. Ohne Mathe-Stoff (Ferien) bleibt alles, wie es ist." + taken));
     return box;
   }
   if (!p) {
@@ -430,7 +430,7 @@ function mathProposalBox(card, d) {
   box.append(h("p", { class: "small muted" }, `${week}. Schwerpunkt kommt dreimal so oft, Festigen 1,5- bis 2,5-mal (je mehr Fehler, desto öfter; sitzt es, fällt es nächste Woche weg), Wiederholung normal. Neue Unterthemen starten auf „leicht“. Nichts gilt, bevor du übernimmst.${p.midweek ? " Übernommen gilt es sofort für Aufgaben, die heute noch nicht begonnen sind." : ""}`));
   const rows = [];
   const TITLE = { schwerpunkt: "Schwerpunkt (letzte Woche im Unterricht)",
-    festigen: "Festigen (im Unterricht dran, klappt noch nicht sicher)", wiederholung: "Wiederholung (vor 2 bis 4 Wochen)" };
+    festigen: "Festigen (im Schuljahr dran, klappt noch nicht sicher)", wiederholung: "Wiederholung (vor 2 bis 4 Wochen)" };
   for (const kind of ["schwerpunkt", "festigen", "wiederholung"]) {
     const items = p.items.filter((i) => i.kind === kind);
     if (!items.length) continue;
