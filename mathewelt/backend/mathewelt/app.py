@@ -210,10 +210,11 @@ def health():
 @app.get("/api/child/home")
 def child_home(u: User = Depends(child_or_parent)):
     m = mw()
-    from . import badges, goals, review
+    from . import badges, goals, review, rueckblick
     return {"today": m.today_state(), "stars": m.stars_summary(), "name": m.name_for(u.id, u.label),
             "badges_unseen": badges.unseen(m), "fehlerheft": review.summary(m),
-            "probe_topics": m.probe_topics(), "goals": goals.week_goals(m)}
+            "probe_topics": m.probe_topics(), "goals": goals.week_goals(m),
+            "rueckblick": rueckblick.week_review(m)}   # 0.1.35: Wochenrückblick ab Freitag nach der Kontrolle
 
 
 @app.get("/api/child/badges")
@@ -311,10 +312,11 @@ def child_stars_all(u: User = Depends(child_or_parent)):
 @app.get("/api/child/lernwelt")
 def child_lernwelt(u: User = Depends(child_or_parent)):
     """Startseite der Lernwelt: Tagesplan über alle Fächer und die Sternenkonten."""
-    from . import badges, goals, lernwelt
+    from . import badges, goals, lernwelt, rueckblick
     m = mw()
     return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
-            "badges_unseen": badges.unseen(m), "goals": goals.week_goals(m)}
+            "badges_unseen": badges.unseen(m), "goals": goals.week_goals(m),
+            "rueckblick": rueckblick.week_review(m)}   # 0.1.35: Wochenrückblick
 
 
 def blitz() -> Blitz:

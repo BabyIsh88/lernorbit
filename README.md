@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.34-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.35-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -153,6 +153,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Abzeichen | 74 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Volltreffer mit allen 6 Fächern an einem Tag, Alleskönner, Alles erledigt, Sterne aller Fächer, Ein Jahr dabei, Themen-Sammler, Abzeichen-Sammler …). Je eingeschaltetem Fach zehn eigene: erster Stern, 10, 25, 50 und 100 Sterne, eine Serie fehlerfrei, 3 und 6 Themen entdeckt, 3 Profi-Themen, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
 | Wochenziele | Automatisch aus dem Lernstand: Mathe-Sterne der Woche, je eingeschaltetem Fach so viele Sterne wie Lerntage im Plan als Bonusziel (freiwillig, zählt nicht für „alle geschafft“; ab 4 Tagen darf einer fehlen), Fehlerheft-Aufgaben aller Fächer richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
+| Wochenrückblick für das Kind | Ab Freitag nach der Lernzielkontrolle und am Wochenende auf der Startseite: Lerntage Mo–Fr (Stern, geschafft, ausgefallen, frei), Aufgaben und Sterne der Woche, Ergebnis der Kontrolle, was besser geworden ist (mind. 15 Prozentpunkte zur Vorwoche), was schon richtig gut klappt, was nächste Woche weiter geübt wird, neue Abzeichen. Keine Noten, nur Ermutigung; in Ferienwochen ohne Übung nicht sichtbar ([Bild](docs/bilder/wochenrueckblick-vorschau.png)) |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
 | Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Mathe-Themen (Gewicht, Anzahl, Schwierigkeit) und Mathe-Wochenplan als Knöpfe unter Fächer & Lernplan, Sterne & Belohnungen, Wochenberichte (nur die jeweilige Woche, die laufende Woche immer aktuell; Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
 

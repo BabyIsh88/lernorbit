@@ -2,7 +2,7 @@
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
-import { badgeGrid, newBadgesPopup } from "./visual.js";
+import { badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
@@ -89,6 +89,7 @@ export async function viewLernwelt(root) {
     const href = i.subject === "mathe" ? "#/mathe" : i.enabled ? `#/fach/${i.subject}` : null;
     tiles.append(href ? h("a", { ...attrs, href }, inner) : h("div", attrs, inner));
   }
+  if (d.rueckblick) root.append(reviewCard(d.rueckblick));   // 0.1.35: ab Freitag nach der Kontrolle
   root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
   if (d.goals && d.goals.total) root.append(goalsCard(d.goals, "Meine Wochenziele"));
 }
