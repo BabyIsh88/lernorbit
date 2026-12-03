@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.1.35
+- **Wochenrückblick für das Kind**: Ab Freitag nach der Lernzielkontrolle und am Wochenende zeigt die Startseite
+  die Karte „Meine Woche“: Lerntage Montag bis Freitag mit Stern oder Haken, Aufgaben und Sterne der Woche, das
+  Ergebnis der Kontrolle, was besser geworden ist (Vergleich mit der Vorwoche), was schon richtig gut klappt, was
+  nächste Woche weiter geübt wird und neue Abzeichen. Ohne Noten oder Stufen. Ferienwochen ohne Übung zeigen nichts.
+- 4 neue Tests (insgesamt 1318).
+
 ## 0.1.34
 - **Festigen über das ganze Schuljahr**: Zum Festigen zählt jetzt der Unterrichtsstoff seit 1. August, nicht nur der
   letzten 6 Wochen. Bewertet werden die letzten 15 Aufgaben je Thema beim ersten Versuch (vorher: alles der letzten

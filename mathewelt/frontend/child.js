@@ -1,7 +1,7 @@
 // Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
 
 import { WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
-import { badgeGrid, newBadgesPopup, visualSVG } from "./visual.js";
+import { badgeGrid, newBadgesPopup, reviewCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 
 const learn = { session: null, sending: false };
@@ -53,6 +53,7 @@ export async function viewStart(root) {
     root.append(h("div", { class: "hero" },
       h("h2", {}, wk ? `Schönes Wochenende${comma(names.me)}! Du hast heute lernfrei!` : `Heute ist lernfrei${comma(names.me)}!`),
       h("p", {}, wk ? "Erhol dich gut. Deine Sterne und Belohnungen bleiben dir erhalten." : `Grund: ${t.free_label}. Genieß den Tag!`)));
+    if (data.rueckblick) root.append(reviewCard(data.rueckblick));
     root.append(starCard(s));
     if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
     extrasCard(root, t);
@@ -111,6 +112,7 @@ export async function viewStart(root) {
     }, btn));
   }
   root.append(card);
+  if (data.rueckblick) root.append(reviewCard(data.rueckblick));
   root.append(starCard(s));
   if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
   extrasCard(root, t);
