@@ -53,6 +53,8 @@ def _scheduler() -> None:
             today = now.date()
             if today != last_day:
                 mw.expire_old_sessions()
+                from . import klassenbuch
+                klassenbuch.auto_math(mw)   # 0.1.33: auch nach dem Start aus den gespeicherten Klassenbuch-Daten
                 mw.sync_holidays()
                 last_holiday = time.monotonic()
                 last_day = today
@@ -119,6 +121,20 @@ async def lifespan(app: FastAPI):
     yield
     state.stop.set()
     db.close()
+
+
+def _kb():
+    from . import klassenbuch
+    return klassenbuch
+
+
+class _FreshStatic(StaticFiles):
+    """0.1.33: Seitendateien immer beim Server nachfragen (ETag), damit nach einem Update nicht die alte Seite bleibt."""
+
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
 
 
 app = FastAPI(title="Mathewelt", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -362,7 +378,7 @@ def p_overview(u: User = Depends(parent_only)):
             "fach_fehlerheft": katalog.fh_summary(m),
             "badges": [b for b in _badges().catalog(m) if b["earned"]],
             "fehlerheft": {**_review().summary(m), "recent": _review().recent(m, 12)},
-            "lehrstoff": m.lehrstoff(),
+            "lehrstoff": {**m.lehrstoff(), "auto": _kb().math_auto_on(m)},
             "goals": _goals().week_goals(m),
             "ha_connected": bool(m.ha)}
 
@@ -429,7 +445,7 @@ def p_progress(weeks: int = 8, u: User = Depends(parent_only)):
 def p_config(u: User = Depends(parent_only)):
     m = mw()
     return {"catalog": m.topic_catalog(), "config": m.latest_config(), "versions": m.config_versions(),
-            "generators": m.generators(), "settings": m.settings,
+            "generators": m.generators(), "settings": m.settings, "lehrstoff_auto": _kb().math_auto_on(m),
             "effective": {mode: m.effective_date(mode).isoformat() for mode in ("immediate", "next_day", "next_week")}}
 
 
@@ -695,6 +711,9 @@ def p_lehrstoff(u: User = Depends(parent_only)):
 @app.post("/api/parent/lehrstoff")
 async def p_lehrstoff_set(request: Request, u: User = Depends(parent_only)):
     body = await request.json()
+    if _kb().math_auto_on(mw()):
+        raise HTTPException(409, "Der Lehrstoff kommt automatisch aus dem Klassenbuch. Von Hand geht es nur, wenn "
+                                 "„Mathe-Lehrstoff automatisch aus dem Klassenbuch“ ausgeschaltet ist.")
     return mw().apply_lehrstoff(str(body.get("text", "")), u.label)
 
 
@@ -816,4 +835,4 @@ def index():
 
 
 if FRONTEND_DIR.exists():
-    app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+    app.mount("/static", _FreshStatic(directory=FRONTEND_DIR), name="static")

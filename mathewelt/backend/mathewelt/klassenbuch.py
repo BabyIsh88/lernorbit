@@ -344,8 +344,11 @@ def fetch(m, user: str = "Automatik") -> dict:
     m.db.set_meta("klassenbuch", info)
     m.audit(user, "klassenbuch_abruf", {"tage": len(days), "stunden": len(rows), "neu": new})
     applied = auto_apply(m) if m.settings.get("klassenbuch_auto") else []
-    # Von Hand abgerufen oder „täglich vorschlagen“ an: neuer Mathe-Stoff gibt auch unter der Woche einen Vorschlag
-    maybe_propose(m, midweek=user != "Automatik" or bool(m.settings.get("klassenbuch_mathe_taeglich")))
+    if math_auto_on(m):
+        auto_math(m)   # 0.1.33: Mathe-Lehrstoff ohne Freigabe aus dem Klassenbuch
+    else:
+        # Von Hand abgerufen oder „täglich vorschlagen“ an: neuer Mathe-Stoff gibt auch unter der Woche einen Vorschlag
+        maybe_propose(m, midweek=user != "Automatik" or bool(m.settings.get("klassenbuch_mathe_taeglich")))
     return {**overview(m), "applied": applied}
 
 
@@ -566,7 +569,7 @@ def overview(m) -> dict:
     for g in groups:
         g["share"] = shares.get((g["subject_id"], g["match"]["target"])) if g["match"] and g["status"] == "frei" else None
     return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "status": status(m),
-            "weighting": weighting_on(m), "math_daily": daily_on(m), "math_proposal": math_proposal(m), "plan_proposal": plan_proposal(m),
+            "weighting": weighting_on(m), "math_daily": daily_on(m), "math_auto": math_auto_on(m), "math_proposal": math_proposal(m), "plan_proposal": plan_proposal(m),
             "running": _lock.locked(), "school_year_start": school_year_start(m.clock.today()).isoformat(),
             "topics": groups}
 
@@ -761,6 +764,41 @@ def build_math_proposal(m) -> dict:
 
 def math_proposal(m) -> dict | None:
     return m.db.get_meta("kb_math_proposal")
+
+
+def math_auto_on(m) -> bool:
+    """0.1.33 (Fabi, 03.12.2026): Mathe-Lehrstoff automatisch aus dem Klassenbuch, ohne Freigabe."""
+    return bool(m.settings.get("klassenbuch_mathe_auto", True)) and configured()
+
+
+def auto_math(m, notify: bool = True) -> dict | None:
+    """Mathe-Stoff der letzten 7 Tage im Klassenbuch automatisch als Lehrstoff der Woche setzen.
+
+    Es gilt derselbe Vorschlag wie beim Wochenvorschlag (Schwerpunkt, Festigen, Wiederholung, neue Unterthemen auf
+    „leicht“), nur ohne Tippen. Ohne Mathe-Stoff in den letzten 7 Tagen (Ferien) bleibt der bisherige Lehrstoff.
+    Geändert wird nur, wenn sich der Schwerpunkt geändert hat oder jemand den Lehrstoff anders gesetzt hat.
+    Home Assistant bekommt dann das Ereignis ``mathewelt_klassenbuch_mathe``.
+    """
+    if not math_auto_on(m):
+        return None
+    prop = build_math_proposal(m)
+    focus = sorted(_focus_targets(prop))
+    if not focus:
+        return None
+    same = (focus == sorted(m.db.get_meta("klassenbuch_focus") or [])
+            and m.lehrstoff().get("text") == m.db.get_meta("kb_auto_text"))
+    if same:
+        return None
+    prop["auto"] = True
+    m.db.set_meta("kb_math_proposal", prop)
+    accept_math(m, None, "Klassenbuch")
+    m.db.set_meta("kb_auto_text", m.lehrstoff().get("text"))
+    if notify:
+        m._event("klassenbuch_mathe", {
+            "schwerpunkt": [i["label"] for i in prop["items"] if i["kind"] == "schwerpunkt"],
+            "festigen": [i["label"] for i in prop["items"] if i["kind"] == "festigen"],
+            "wiederholung": [i["label"] for i in prop["items"] if i["kind"] == "wiederholung"]})
+    return math_proposal(m)
 
 
 def daily_on(m) -> bool:
