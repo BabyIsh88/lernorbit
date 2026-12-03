@@ -330,6 +330,12 @@ async function klassenbuchCard(card, data = null) {
       toast(weigh.checked ? "Neuer Stoff kommt ab jetzt öfter dran" : "Alle freigegebenen Themen kommen gleich oft"); klassenbuchCard(card); }
     catch (e) { toast(e.message); weigh.checked = !weigh.checked; }
   };
+  const mauto = h("input", { type: "checkbox", checked: !!d.math_auto });
+  mauto.onchange = async () => {
+    try { await api("parent/settings", { method: "PUT", body: { klassenbuch_mathe_auto: mauto.checked } });
+      toast(mauto.checked ? "Mathe-Lehrstoff kommt ab jetzt automatisch aus dem Klassenbuch" : "Mathe ab jetzt wieder nur mit Wochenvorschlag"); klassenbuchCard(card); }
+    catch (e) { toast(e.message); mauto.checked = !mauto.checked; }
+  };
   const daily = h("input", { type: "checkbox", checked: !!d.math_daily });
   daily.onchange = async () => {
     try { await api("parent/settings", { method: "PUT", body: { klassenbuch_mathe_taeglich: daily.checked } });
@@ -353,7 +359,8 @@ async function klassenbuchCard(card, data = null) {
   card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
     h("label", {}, auto, " passende Themen automatisch freischalten (außer Mathe)"),
     h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)"),
-    h("label", { title: "Nach dem täglichen Abruf (werktags ab 15 Uhr): Steht neuer Mathe-Stoff im Klassenbuch, schlägt die Lernwelt vor, die laufende Woche anzupassen. Übernommen wird erst, wenn du zustimmst." }, daily, " Mathe-Vorschlag auch unter der Woche bei neuem Stoff")));
+    h("label", { title: "Nach jedem Abruf (werktags ab 15 Uhr) wird der Mathe-Stoff der letzten 7 Tage Lehrstoff der Woche, ohne Freigabe. Dazu Festigen und Wiederholung wie im Wochenvorschlag." }, mauto, " Mathe-Lehrstoff automatisch aus dem Klassenbuch"),
+    d.math_auto ? null : h("label", { title: "Nach dem täglichen Abruf (werktags ab 15 Uhr): Steht neuer Mathe-Stoff im Klassenbuch, schlägt die Lernwelt vor, die laufende Woche anzupassen. Übernommen wird erst, wenn du zustimmst." }, daily, " Mathe-Vorschlag auch unter der Woche bei neuem Stoff")));
   card.append(mathProposalBox(card, d), planProposalBox(card, d));
   if (!groups.length) {
     if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer der Lernwelt im Klassenbuch."));
@@ -401,6 +408,12 @@ function mathProposalBox(card, d) {
     try { klassenbuchCard(card, await api("parent/klassenbuch/vorschlag/neu", { method: "POST" })); toast("Vorschlag erstellt"); }
     catch (e) { toast(e.message); }
   };
+  if (d.math_auto) {
+    const taken = p && p.status === "uebernommen" ? ` Zuletzt gesetzt am ${fmtDate(p.decided_at.slice(0, 10), true)}: ${(p.items || []).filter((i) => i.kind === "schwerpunkt").map((i) => i.label).join(", ") || "–"}.` : "";
+    box.querySelector("h3").textContent = "🧮 Mathe aus dem Klassenbuch (automatisch)";
+    box.append(h("p", { class: "small muted" }, "Nach jedem Abruf wird der Mathe-Stoff der letzten 7 Tage Schwerpunkt, Unsicheres aus dem Unterricht kommt zum Festigen öfter, Stoff von vor 2 bis 4 Wochen zur Wiederholung. Neue Unterthemen starten auf „leicht“. Ohne Mathe-Stoff (Ferien) bleibt alles, wie es ist." + taken));
+    return box;
+  }
   if (!p) {
     box.append(h("p", { class: "small muted" }, "Freitags nach dem Abruf schlägt die Lernwelt aus dem Klassenbuch vor, welche Mathe-Themen nächste Woche drankommen. "
       + (d.math_daily ? "Unter der Woche kommt ein Vorschlag, sobald neuer Mathe-Stoff im Klassenbuch steht. " : "Rufst du unter der Woche von Hand ab, kommt bei neuem Mathe-Stoff ein Vorschlag für die laufende Woche. ")

@@ -60,7 +60,8 @@ DEFAULT_SETTINGS = {
     "workday_entity": "",
     "klassenbuch_auto": False,  # 0.1.12: Themen aus dem EduPage-Klassenbuch selbst freischalten
     "klassenbuch_gewichtung": True,  # 0.1.17: was zuletzt im Unterricht war, kommt öfter (außer Mathe)
-    "klassenbuch_mathe_taeglich": False,  # 0.1.23: Mathe-Vorschlag auch unter der Woche, sobald neuer Stoff dazukommt
+    "klassenbuch_mathe_taeglich": False,
+    "klassenbuch_mathe_auto": True,  # 0.1.33 (Fabi): Mathe-Lehrstoff täglich automatisch aus dem Klassenbuch  # 0.1.23: Mathe-Vorschlag auch unter der Woche, sobald neuer Stoff dazukommt
     "fach_anzahl_auto": True,  # 0.1.25: Aufgabenzahl der freiwilligen Fächer nach Lernstand
     "mathe_anzahl_auto": True,  # 0.1.26: Mathe Mo–Do: Aufgabenzahl nach Lernstand, höchstens etwa 30 Minuten
     "lehrstoff_entity": "",  # z. B. input_text.mathewelt_lehrstoff: Lehrstoff der Woche aus Home Assistant
@@ -130,7 +131,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.32"
+APP_VERSION = "0.1.33"
 
 
 class MathError(Exception):
@@ -310,7 +311,7 @@ class Mathewelt:
 
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
-                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "fach_anzahl_auto", "mathe_anzahl_auto",
+                   "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "klassenbuch_mathe_auto", "fach_anzahl_auto", "mathe_anzahl_auto",
                    "eltern_wort", "ha_praefix", "lehrstoff_anteil"}
         bad = set(changes) - allowed
         if bad:
@@ -2606,11 +2607,20 @@ class Mathewelt:
         ent = (self.settings.get("lehrstoff_entity") or "").strip()
         if not self.ha or not ent:
             return False
+        from . import klassenbuch
+        if klassenbuch.math_auto_on(self):
+            return False   # 0.1.33: Lehrstoff kommt aus dem Klassenbuch, das Textfeld zählt dann nicht
         st = self.ha.get_state(ent)
         text = (st or {}).get("state", "")
         last = self.lehrstoff()
-        if not text or text in ("unknown", "unavailable") or text.strip() in (last.get("text"), last.get("error_text")):
+        # 0.1.33: nur übernehmen, wenn sich der TEXT IM FELD geändert hat. Vorher wurde jeder andere Lehrstoff (von Hand
+        # oder aus dem Wochenvorschlag) nach 5 Minuten wieder mit dem alten Feldtext überschrieben.
+        seen = self.db.get_meta("lehrstoff_ha_text")
+        if seen is None:
+            seen = last.get("text")
+        if not text or text in ("unknown", "unavailable") or text.strip() in (seen, last.get("error_text")):
             return False
+        self.db.set_meta("lehrstoff_ha_text", text.strip())
         try:
             self.apply_lehrstoff(text, "Home Assistant")
         except MathError as exc:

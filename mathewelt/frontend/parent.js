@@ -247,6 +247,7 @@ const LEVEL_WORD = { 1: "leicht", 2: "mittel", 3: "schwer", auto: "automatisch" 
 
 /** Lehrstoff der Woche: was gerade in der Schule dran ist, kommt öfter (und auf Wunsch auf einer festen Stufe). */
 function lehrstoffCard(l) {
+  if (l.auto) return lehrstoffAutoCard(l);   // 0.1.33: kommt aus dem EduPage-Klassenbuch, nichts von Hand
   const input = h("input", { type: "text", value: l.text || "", placeholder: "z. B. Ausmultiplizieren:leicht, Zusammenfassen", style: { width: "100%" } });
   const info = h("div", {});
   const draw = (x) => {
@@ -274,6 +275,18 @@ function lehrstoffCard(l) {
     h("div", { class: "actions" }, btn("Übernehmen", async () => {
       const r = await api("parent/lehrstoff", { method: "POST", body: { text: input.value } }); draw(r); return "Lehrstoff übernommen, gilt ab sofort";
     }, { done: "Übernommen" })));
+}
+
+/** 0.1.33: Lehrstoff automatisch aus dem Klassenbuch – nur anzeigen. */
+function lehrstoffAutoCard(l) {
+  const on = l.on || [];
+  return h("div", { class: "card", id: "eb-lehrstoff" }, h("h2", {}, "Lehrstoff der Woche"),
+    h("p", { class: "small muted" }, "Kommt automatisch aus dem EduPage-Klassenbuch: Was in den letzten 7 Tagen in Mathe dran war, ist Schwerpunkt und bekommt einen festen Teil des Tagestrainings. Aktualisiert werktags nach dem Abruf ab 15 Uhr."),
+    on.length
+      ? h("p", { class: "small" }, h("strong", {}, "Schwerpunkt: "), on.map((e) => `${e.name} (${e.topic}${e.level ? ", " + LEVEL_WORD[e.level] : ""})`).join(" · "))
+      : h("p", { class: "small muted" }, "Noch kein Mathe-Stoff aus dem Klassenbuch."),
+    l.at ? h("p", { class: "small muted" }, `Zuletzt geändert am ${fmtDate(l.at.slice(0, 10))} von ${l.by}.`) : null,
+    h("p", { class: "small muted" }, "Abschalten unter Fächer & Lernplan → Klassenbuch."));
 }
 
 const REVIEW_STATUS = { open: ["kommt noch", "warn"], done: ["ausgebügelt", "ok"], dropped: ["aufgegeben", "bad"] };
@@ -1043,7 +1056,7 @@ export async function pSettings(root) {
   const hpreInfo = h("p", { class: "small muted eb-code" }, hpreHint());
   hpre.addEventListener("input", () => { hpreInfo.textContent = hpreHint(); });
   root.append(h("div", { class: "eb-cards2" },
-    settingCard("Lehrstoff der Woche aus Home Assistant", "Ein Textfeld-Helfer in Home Assistant. Ändert sich sein Text, übernimmt die App ihn innerhalb von 5 Minuten als Lehrstoff der Woche (gleiches Format wie auf der Übersicht).",
+    c.lehrstoff_auto ? null : settingCard("Lehrstoff der Woche aus Home Assistant", "Ein Textfeld-Helfer in Home Assistant. Ändert sich sein Text, übernimmt die App ihn innerhalb von 5 Minuten als Lehrstoff der Woche (gleiches Format wie auf der Übersicht).",
       field("Textfeld-Helfer", lse), btn("Speichern", put(() => ({ lehrstoff_entity: lse.value.trim() })))),
     settingCard("Namen in Home Assistant", "Eine Vorsilbe für Sensoren und Ereignisse, z. B. für mehrere Kinder oder damit bestehende Automationen weiterlaufen. Nach dem Ändern Automationen und Dashboards anpassen.",
       h("div", {}, field("Vorsilbe", hpre), hpreInfo),
