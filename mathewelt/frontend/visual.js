@@ -256,3 +256,34 @@ export function badgeGrid(list) {
   return h("div", { class: "badge-grid" }, list.map((b) => h("div", { class: "badge-item" + (b.earned ? "" : " locked") },
     badgeSVG(b, 60), h("div", { class: "bname" }, b.name), h("div", { class: "bhow" }, b.how))));
 }
+
+// 0.1.35: Wochenrückblick ab Freitag nach der Kontrolle und am Wochenende – nur Ermutigung, keine Noten.
+const DAY_MARK = { stern: ["★", "Stern"], geschafft: ["✓", "geschafft"], ausgefallen: ["–", "ausgefallen"],
+  offen: ["·", "offen"], frei: ["☀", "frei"] };
+
+export function reviewCard(r) {
+  const card = h("div", { class: "card review-week" }, h("h2", {}, "Meine Woche"), h("p", { class: "review-head" }, r.headline));
+  card.append(h("div", { class: "review-days" }, r.days.map((d) => {
+    const [mark, word] = DAY_MARK[d.status] || ["·", d.status];
+    return h("div", { class: `rday ${d.status}`, title: word }, h("span", { class: "rmark", "aria-hidden": "true" }, mark),
+      h("span", { class: "rlabel" }, d.label), h("span", { class: "sr-only" }, word));
+  })));
+  const facts = [`${r.tasks} Aufgaben gelöst`];
+  if (r.rate !== null && r.rate !== undefined) facts.push(`${r.rate} % gleich beim ersten Mal richtig`);
+  if (r.stars_total) facts.push(`${r.stars_total} Stern${r.stars_total === 1 ? "" : "e"} gesammelt`);
+  card.append(h("p", { class: "small" }, facts.join(" · ")));
+  if (r.friday) {
+    const f = r.friday;
+    card.append(h("p", {}, `Lernzielkontrolle: ${f.first} von ${f.total} gleich richtig` +
+      (f.final > f.first ? `, nach dem Verbessern ${f.final}` : "") + (f.star ? ". Stern verdient!" : ".")));
+  }
+  const list = (title, items, cls) => items.length ? [h("h3", {}, title), h("ul", { class: `review-list ${cls}` }, items.map((x) => h("li", {}, x)))] : [];
+  card.append(...list("Besser geworden", r.better.map((b) => `${b.name}: von ${b.from} % auf ${b.to} %`), "better"));
+  card.append(...list("Klappt schon richtig gut", r.strong, "strong"));
+  card.append(...list("Das üben wir nächste Woche weiter", r.next, "next"));
+  if (r.badges.length) {
+    card.append(h("h3", {}, "Neue Abzeichen"), h("div", { class: "review-badges" },
+      r.badges.map((b) => h("div", { class: "rbadge" }, badgeSVG(b, 44), h("span", { class: "small" }, b.name)))));
+  }
+  return card;
+}

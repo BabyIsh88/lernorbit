@@ -442,6 +442,22 @@ table.written.self tr.carry td { height: 1.2em; font-size: .85rem; }
 .goal.done .goal-bar span { background: var(--ok, #22a06b); }
 .goal.done .goal-head > span:first-child { font-weight: 700; }
 
+/* 0.1.35: Wochenrückblick */
+.review-head { font-weight: 700; font-size: 1.1rem; }
+.review-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 8px 0 12px; }
+.rday { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border-radius: 12px; background: var(--brand-soft); }
+.rday .rmark { font-size: 1.5rem; line-height: 1.2; }
+.rday .rlabel { font-size: .85rem; color: var(--muted); }
+.rday.stern .rmark { color: #e0a100; }
+.rday.geschafft { background: var(--ok-soft); }
+.rday.geschafft .rmark { color: var(--ok); }
+.rday.ausgefallen .rmark, .rday.offen .rmark { color: var(--muted); }
+.review-list { margin: 4px 0 0; padding-left: 1.2em; }
+.review-list li { margin: 2px 0; }
+.review-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rbadge { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 84px; text-align: center; }
+
 /* Probe-Klassenarbeit */
 .probe-timer { font-variant-numeric: tabular-nums; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); }
 .probe-timer.low { background: var(--bad-soft); color: var(--bad); }
