@@ -262,7 +262,7 @@ function lehrstoffCard(l) {
   };
   draw(l);
   return h("div", { class: "card", id: "eb-lehrstoff" }, h("h2", {}, "Lehrstoff der Woche"),
-    h("p", { class: "small muted" }, "Was gerade in der Schule dran ist, wird eingeschaltet und kommt im Tagestraining deutlich öfter."),
+    h("p", { class: "small muted" }, "Was gerade in der Schule dran ist, wird eingeschaltet und bekommt einen festen Teil des Tagestrainings (Standard: ein Viertel, einstellbar unter Einstellungen)."),
     field("Unterthemen oder Themen, mit Komma getrennt", input),
     h("details", { class: "eb-help" }, h("summary", {}, "So schreibst du es"),
       h("ul", { class: "small" },
@@ -285,7 +285,7 @@ function fehlerheftCard(f, fach) {
       h("div", { class: "eb-stat ok" }, h("strong", {}, f.done), h("span", {}, "ausgebügelt")),
       h("div", { class: "eb-stat" + (f.dropped ? " bad" : "") }, h("strong", {}, f.dropped || 0), h("span", {}, "aufgegeben"))),
     h("details", { class: "eb-help" }, h("summary", {}, "Wie funktioniert das Fehlerheft?"),
-      h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt mit neuen Zahlen wieder: nach ${(f.stages || [1, 3, 7]).join(", ").replace(/, (\d+)$/, " und $1")} Tagen. Erst wenn es ${f.rounds || 3}-mal hintereinander klappt, ist die Aufgabe ausgebügelt. Geht es wieder schief, beginnt es von vorn. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen. Was nach 4 Wochen noch offen ist, geht ebenfalls ins normale Üben zurück, damit das Heft nicht immer voller wird.`)));
+      h("p", { class: "small muted" }, `Was beim ersten Versuch nicht geklappt hat, kommt mit neuen Zahlen wieder: nach ${(f.stages || [1, 3, 7]).join(", ").replace(/, (\d+)$/, " und $1")} Tagen. Erst wenn es ${f.rounds || 3}-mal hintereinander klappt, ist die Aufgabe ausgebügelt. Geht es wieder schief, beginnt es von vorn. Nach 3 Fehlversuchen gibt die App sie auf und das Thema solltet ihr zusammen anschauen. Was schon ein- oder zweimal geklappt hat, kommt zuerst dran. Was nach 4 Wochen noch nie geklappt hat (spätestens nach 8 Wochen alles), geht ins normale Üben zurück, damit das Heft nicht immer voller wird.`)));
   const other = Object.values(fach || {});
   if (other.length) {
     card.append(h("p", { class: "small muted", style: { marginTop: "10px" } }, "Andere Fächer: Falsch beantwortete Fragen kommen nach 1, 3 und 7 Tagen wieder, die Antworten neu gemischt."),
@@ -1003,11 +1003,14 @@ export async function pSettings(root) {
     }, { done: "Übernommen" })));
 
   const rpd = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.review_per_day ?? 4) === x }, x === 0 ? "aus" : `bis zu ${x}`)));
+  const lsa = h("select", {}, [0, 15, 25, 35, 50].map((x) => h("option", { value: x, selected: (s.lehrstoff_anteil ?? 25) === x }, x === 0 ? "aus (nur höheres Gewicht im Thema)" : `${x} %`)));
   const bsec = h("select", {}, [30, 60, 90, 120].map((x) => h("option", { value: x, selected: s.blitz_seconds === x }, `${x} Sekunden`)));
   const blev = h("select", {}, [["klein", "Kleines 1×1 (auch mit Lücke)"], ["gross", "Mit großem 1×1 (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
   root.append(h("div", { class: "eb-cards2" },
     settingCard("Fehlerheft", "So viele Aufgaben aus dem Fehlerheft kommen höchstens pro Tagestraining dazu. Sie ersetzen normale Aufgaben, das Training wird also nicht länger.",
       field("Aufgaben pro Tag", rpd), btn("Speichern", put(() => ({ review_per_day: Number(rpd.value) })))),
+    settingCard("Anteil Lehrstoff der Woche", "So viel vom Mathe-Tagestraining kommt fest aus dem Lehrstoff der Woche (mindestens 2 Aufgaben, höchstens die Hälfte). Bei mehreren Schwerpunkten wird gleichmäßig verteilt. Ein Tagesplan für einen bestimmten Tag hat Vorrang.",
+      field("Anteil", lsa), btn("Speichern", put(() => ({ lehrstoff_anteil: Number(lsa.value) })))),
     settingCard("⚡ Blitzrunde Einmaleins", "Freiwillige Kopfrechen-Runde auf Zeit, ohne Sterne. Ein Rekord zählt jeweils für dieselbe Dauer.",
       h("div", { class: "eb-grid2" }, field("Dauer", bsec), field("Aufgaben", blev)),
       btn("Speichern", put(() => ({ blitz_seconds: Number(bsec.value), blitz_levels: blev.value }))))));
@@ -1129,7 +1132,7 @@ const AUDIT_KEYS = {
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", eltern_wort: "Anrede der Eltern", ha_praefix: "Präfix in Home Assistant", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor", lehrstoff_entity: "Lehrstoff-Textfeld", text: "Text", unknown: "nicht erkannt",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
-  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
+  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
 };
 const AUDIT_VALUES = {
   immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",
