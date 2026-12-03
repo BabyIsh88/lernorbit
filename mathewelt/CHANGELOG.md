@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.34
+- **Festigen über das ganze Schuljahr**: Zum Festigen zählt jetzt der Unterrichtsstoff seit 1. August, nicht nur der
+  letzten 6 Wochen. Bewertet werden die letzten 15 Aufgaben je Thema beim ersten Versuch (vorher: alles der letzten
+  4 Wochen). So kommt alter Stoff, der noch nicht sitzt, wieder öfter dran, und wer sich verbessert hat, fällt raus.
+  Mathe: höchstens 6 Themen zum Festigen, die unsichersten zuerst; Stoff von vor mehr als 6 Wochen nur, wenn das
+  Thema eingeschaltet ist (Abgeschaltetes bleibt aus). Die anderen Fächer festigen genauso über das ganze Schuljahr.
+- 5 neue Tests (insgesamt 1314).
+
 ## 0.1.33
 - **Mathe-Lehrstoff automatisch aus dem EduPage-Klassenbuch** (Standard an, abschaltbar unter Fächer & Lernplan →
   Klassenbuch): Nach jedem Abruf (werktags ab 15 Uhr) und nach einem Neustart wird der Mathe-Stoff der letzten 7 Tage

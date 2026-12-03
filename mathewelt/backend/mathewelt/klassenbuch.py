@@ -510,8 +510,8 @@ def class_weights(m, subject: str, groups=None) -> dict[str, float]:
         return {}
     today = m.clock.today()
     ids = [r["id"] for r in m.db.q("SELECT id FROM subject_topics WHERE subject_id=? AND enabled=1 AND paused=0", (subject,))]
-    rates = _catalog_rates(m, subject, today - timedelta(days=RATE_DAYS))
-    recent = (today - timedelta(days=FESTIGEN_DAYS)).isoformat()
+    rates = _catalog_rates(m, subject, school_year_start(today))
+    recent = school_year_start(today).isoformat()  # 0.1.34: ganzes Schuljahr
     out = {}
     for t in ids:
         w = class_weight(last.get(t), today)
@@ -521,8 +521,11 @@ def class_weights(m, subject: str, groups=None) -> dict[str, float]:
     return out
 
 
-# Festigen: Unterrichtsstoff mit vielen Fehlern kommt öfter, bis er sitzt
-FESTIGEN_DAYS, RATE_DAYS, FESTIGEN_MIN = 42, 28, 5
+# Festigen: Unterrichtsstoff des ganzen Schuljahrs mit vielen Fehlern kommt öfter, bis er sitzt (0.1.34).
+# Bewertet werden die letzten RATE_LAST Erstversuche je Thema, damit Besserung zählt und alter Stoff genug Daten hat.
+# Stoff, der länger als FESTIGEN_DAYS zurückliegt, kommt nur dazu, wenn er eingeschaltet ist (nichts Abgeschaltetes
+# wieder einschalten); höchstens FESTIGEN_MAX Mathe-Ziele, die unsichersten zuerst.
+FESTIGEN_DAYS, RATE_LAST, FESTIGEN_MIN, FESTIGEN_MAX = 42, 15, 5, 6
 
 
 def festigen_weight(n: int, ok: int) -> float | None:
@@ -534,25 +537,32 @@ def festigen_weight(n: int, ok: int) -> float | None:
 
 
 def _catalog_rates(m, subject: str, since: date) -> dict[str, tuple[int, int]]:
+    """Quote je Thema aus den letzten RATE_LAST erledigten Aufgaben seit ``since``."""
     out: dict[str, list[int]] = {}
     for r in m.db.q("SELECT b.topic_id, t.first_correct, t.review FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
-                    "JOIN task_bank b ON b.id=t.bank_id WHERE s.subject_id=? AND s.day>=? AND t.done=1",
+                    "JOIN task_bank b ON b.id=t.bank_id WHERE s.subject_id=? AND s.day>=? AND t.done=1 "
+                    "ORDER BY s.day DESC, t.id DESC",
                     (subject, since.isoformat())):
         ok = r["review"] == "ok" if r["review"] in ("ok", "wrong") else bool(r["first_correct"])
         x = out.setdefault(r["topic_id"], [0, 0])
+        if x[0] >= RATE_LAST:
+            continue
         x[0] += 1
         x[1] += int(ok)
     return {k: (v[0], v[1]) for k, v in out.items()}
 
 
 def _math_rates(m, since: date) -> dict[str, tuple[int, int]]:
-    """Quote je Unterthema und je Thema (beim ersten Versuch richtig, ohne Einstufung)."""
+    """Quote je Unterthema und je Thema (beim ersten Versuch richtig, ohne Einstufung), letzte RATE_LAST Aufgaben."""
     out: dict[str, list[int]] = {}
     for r in m.db.q("SELECT t.topic_id, t.subtopic_id, t.first_correct FROM tasks t JOIN sessions s ON s.id=t.session_id "
-                    "WHERE s.day>=? AND s.kind!='placement' AND t.retry_of IS NULL AND t.status='done'",
+                    "WHERE s.day>=? AND s.kind!='placement' AND t.retry_of IS NULL AND t.status='done' "
+                    "ORDER BY s.day DESC, t.id DESC",
                     (since.isoformat(),)):
         for k in (r["subtopic_id"], r["topic_id"]):
             x = out.setdefault(k, [0, 0])
+            if x[0] >= RATE_LAST:
+                continue
             x[0] += 1
             x[1] += int(bool(r["first_correct"]))
     return {k: (v[0], v[1]) for k, v in out.items()}
@@ -740,11 +750,14 @@ def build_math_proposal(m) -> dict:
         it = _math_item(m, cfg, tg, "schwerpunkt", last)
         if it:
             items.append(it)
-    rates = _math_rates(m, today - timedelta(days=RATE_DAYS))
-    taught = _math_targets(m, today - timedelta(days=FESTIGEN_DAYS), today)
+    year = school_year_start(today)
+    rates = _math_rates(m, year)
+    taught = _math_targets(m, year, today)  # 0.1.34: Festigen aus dem ganzen Schuljahr
+    recent = (today - timedelta(days=FESTIGEN_DAYS)).isoformat()
     for it in items:
         n, ok = rates.get(it["target"], (0, 0))
         it["rate"] = round(100 * ok / n) if n else None
+    strong = []
     for tg, last in sorted(taught.items(), key=lambda x: x[1], reverse=True):
         if tg in focus:
             continue
@@ -753,10 +766,13 @@ def build_math_proposal(m) -> dict:
         kind = "festigen" if w else "wiederholung" if tg in older else None
         if kind:
             it = _math_item(m, cfg, tg, kind, last)
-            if it:
-                it["rate"] = round(100 * ok / n) if n else None
-                it["weight"] = w
-                items.append(it)
+            if not it or (kind == "festigen" and last < recent and not it["active"]):
+                continue  # älterer Stoff, der abgeschaltet ist, bleibt aus
+            it["rate"] = round(100 * ok / n) if n else None
+            it["weight"] = w
+            (strong if kind == "festigen" else items).append(it)
+    strong.sort(key=lambda i: (i["rate"], i["last"]))  # unsicherstes zuerst, bei Gleichstand das ältere
+    items += strong[:FESTIGEN_MAX]
     order = {"schwerpunkt": 0, "festigen": 1, "wiederholung": 2}
     items.sort(key=lambda i: order[i["kind"]])
     return {"week": proposal_week(today).isoformat(), "created": m.clock.iso(), "items": items, "status": "offen"}
