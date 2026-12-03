@@ -1,5 +1,19 @@
 # Änderungen
 
+## 0.1.33
+- **Mathe-Lehrstoff automatisch aus dem EduPage-Klassenbuch** (Standard an, abschaltbar unter Fächer & Lernplan →
+  Klassenbuch): Nach jedem Abruf (werktags ab 15 Uhr) und nach einem Neustart wird der Mathe-Stoff der letzten 7 Tage
+  ohne Freigabe Lehrstoff der Woche, mit Festigen und Wiederholung wie im Wochenvorschlag. Ohne Mathe-Stoff (Ferien)
+  bleibt alles, wie es ist. Neues Ereignis `mathewelt_klassenbuch_mathe` (schwerpunkt, festigen, wiederholung).
+  Die Karte „Lehrstoff der Woche“ zeigt dann nur noch an, was gilt; von Hand eintragen und das Textfeld aus
+  Home Assistant sind in dieser Zeit aus.
+- **Textfeld überschreibt nichts mehr**: Der Lehrstoff aus dem Home-Assistant-Textfeld wird nur noch übernommen, wenn sich
+  der Text im Feld ändert. Vorher wurde jeder andere Lehrstoff (von Hand oder aus dem Wochenvorschlag) nach 5 Minuten
+  wieder mit dem alten Feldtext überschrieben.
+- **Nach einem Update gleich die neue Seite**: Die Seitendateien werden mit „no-cache“ ausgeliefert. Browser und Tablet
+  fragen dadurch jedes Mal kurz nach, ob es eine neue Version gibt, statt die alte Seite weiter zu zeigen.
+- 9 neue Tests (insgesamt 1309).
+
 ## 0.1.32
 - **Lehrstoff der Woche kommt wirklich öfter**: Bisher bekam der Schwerpunkt nur innerhalb seines Themas ein höheres
   Gewicht. Mit vielen aktiven Themen (z. B. alle Themen der Klasse 7) kam er dadurch kaum dran, etwa eine Aufgabe pro

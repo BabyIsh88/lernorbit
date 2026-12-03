@@ -195,6 +195,20 @@
         title: "Lernwelt: neue Themen aus dem Klassenbuch"
         message: "{{ trigger.event.data.freigeschaltet | join(', ') }}"
 
+- alias: "Lernwelt: Mathe-Lehrstoff aus dem Klassenbuch"
+  description: "Mathe-Lehrstoff wurde automatisch aus dem EduPage-Klassenbuch gesetzt (nur zur Info)."
+  mode: single
+  triggers:
+    - trigger: event
+      event_type: mathewelt_klassenbuch_mathe
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Lernwelt: Mathe-Lehrstoff aus dem Klassenbuch"
+        message: >-
+          Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
+          Festigen: {{ trigger.event.data.festigen | join(', ') or '–' }}.
+
 - alias: "Lernwelt: Mathe-Wochenvorschlag wartet"
   description: "Freitags nach dem EduPage-Abruf: Mathe-Vorschlag für die nächste Woche; unter der Woche bei neuem Stoff für die laufende Woche (Fächer & Lernplan → Klassenbuch)."
   mode: single
