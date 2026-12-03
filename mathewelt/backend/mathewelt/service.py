@@ -73,6 +73,7 @@ DEFAULT_SETTINGS = {
     "names": {},
     "child_grade": None,
     "review_previous": False,
+    "lehrstoff_anteil": 25,  # 0.1.32: so viel Prozent des Tagestrainings kommen fest aus dem Lehrstoff der Woche (0 = aus)
     "review_per_day": 4,  # Fehlerheft (0.1.31: 4 statt 3): höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
 }
 
@@ -129,7 +130,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.31"
+APP_VERSION = "0.1.32"
 
 
 class MathError(Exception):
@@ -310,7 +311,7 @@ class Mathewelt:
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
                    "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "fach_anzahl_auto", "mathe_anzahl_auto",
-                   "eltern_wort", "ha_praefix"}
+                   "eltern_wort", "ha_praefix", "lehrstoff_anteil"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -341,6 +342,14 @@ class Mathewelt:
             if not 0 <= rpd <= 5:
                 raise MathError("Fehlerheft: 0 bis 5 Aufgaben pro Tag.")
             changes = {**changes, "review_per_day": rpd}
+        if "lehrstoff_anteil" in changes:
+            try:
+                la = int(changes["lehrstoff_anteil"])
+            except (TypeError, ValueError):
+                raise MathError("Lehrstoff-Anteil: bitte eine Zahl von 0 bis 50.") from None
+            if not 0 <= la <= 50:
+                raise MathError("Lehrstoff-Anteil: 0 bis 50 Prozent.")
+            changes = {**changes, "lehrstoff_anteil": la}
         if "reward_name" in changes:
             rn = str(changes["reward_name"] or "").strip()[:40]
             changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
@@ -953,6 +962,7 @@ class Mathewelt:
                  "friday": s["friday_count"], "placement": s["placement_count"]}.get(kind, 0)
         auto = kind in ("daily", "extra") and cfg.get("auto", True)
         needs: dict[str, dict[str, tuple[float, str]]] = {}
+        reserve: dict[str, dict[str, int]] = {}
         sub_weights: dict[str, dict[str, float]] = {
             tid: {sid: float(cfg["topics"][tid]["subtopics"][sid].get("weight", 1) or 1) for sid in sids}
             for tid, sids in usable.items()}
@@ -1011,7 +1021,14 @@ class Mathewelt:
                         weights[tid] = float(weights[tid]) * mean
                     explain.append(f"Automatischer Plan nach {genitive(self.child_name) or 'den'} Ergebnissen: unsichere Unterthemen öfter, "
                                    "sichere seltener, lange nicht geübte kommen wieder.")
-            counts, ex = allocate(total, weights, fixed)
+                # 0.1.32: Lehrstoff der Woche bekommt einen festen Anteil des Tagestrainings
+                reserve = self._lehrstoff_reserve(total, usable) if kind == "daily" else {}
+                if reserve:
+                    n_res = sum(n for subs in reserve.values() for n in subs.values())
+                    sn = self._sub_names()
+                    explain.append(f"Lehrstoff der Woche: {n_res} von {total} Aufgaben aus "
+                                   + ", ".join(sn.get(sid, sid) for subs in reserve.values() for sid in subs) + ".")
+            counts, ex = allocate(total - sum(n for subs in reserve.values() for n in subs.values()), weights, fixed)
             explain += ex
 
         # Innerhalb eines Themas: schwache Unterthemen doppelt gewichten
@@ -1049,6 +1066,11 @@ class Mathewelt:
                 detail[tid] = {k: (1 if k in ranked[:n] else 0) for k in sw}
             else:
                 detail[tid] = {k: v for k, v in allocate(n, sw)[0].items()}
+        for tid, subs in reserve.items():   # 0.1.32: feste Lehrstoff-Aufgaben dazurechnen
+            counts[tid] = counts.get(tid, 0) + sum(subs.values())
+            d = detail.setdefault(tid, {sid: 0 for sid in usable[tid]})
+            for sid, n in subs.items():
+                d[sid] = d.get(sid, 0) + n
         tnames = {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM topics")}
         pretty = []
         for line in explain:
@@ -1057,6 +1079,31 @@ class Mathewelt:
             pretty.append(line)
         return {"total": total, "topics": {k: v for k, v in counts.items() if v}, "subtopics": detail,
                 "explain": pretty}
+
+    LEHRSTOFF_SHARE = 25   # 0.1.32: Standard-Anteil des Lehrstoffs am Tagestraining in Prozent
+
+    def _lehrstoff_reserve(self, total: int, usable: dict[str, list[str]]) -> dict[str, dict[str, int]]:
+        """0.1.32: Wie viele Aufgaben des Tagestrainings kommen fest aus dem Lehrstoff der Woche? -> {Thema: {Unterthema: n}}
+
+        Vorher bekam der Schwerpunkt nur innerhalb seines Themas ein höheres Gewicht. Bei vielen aktiven Themen kam er
+        dadurch kaum dran (etwa eine Aufgabe pro Woche). Jetzt geht ein fester Anteil (Einstellung ``lehrstoff_anteil``,
+        Standard 25 %, mindestens 2, höchstens die Hälfte) gleichmäßig an die Schwerpunkt-Unterthemen.
+        """
+        share = self.settings.get("lehrstoff_anteil", self.LEHRSTOFF_SHARE)
+        try:
+            share = int(share or 0)
+        except (TypeError, ValueError):
+            share = self.LEHRSTOFF_SHARE
+        where = {sid: tid for tid, sids in usable.items() for sid in sids}
+        focus = [sid for sid in (self.lehrstoff().get("focus") or {}) if sid in where]
+        if share <= 0 or not focus or total < 4:
+            return {}
+        n = min(max(2, round(total * share / 100)), total // 2)
+        out: dict[str, dict[str, int]] = {}
+        for sid, k in allocate(n, {sid: 1 for sid in focus})[0].items():
+            if k:
+                out.setdefault(where[sid], {})[sid] = k
+        return out
 
     def _sub_names(self) -> dict[str, str]:
         return {r["id"]: r["name"] for r in self.db.q("SELECT id, name FROM subtopics")}
@@ -2351,10 +2398,12 @@ class Mathewelt:
             info = {"day": fri, "done": 0, "total": int(self.settings["friday_count"]), "angefangen": False}
         elif row:
             sm = self._session_summary(row)
-            if today.weekday() != 4 and not sm["done"] and not self.db.one(
-                    "SELECT 1 FROM tasks t JOIN attempts a ON a.task_id=t.id WHERE t.session_id=?", (row["id"],)):
+            # 0.1.32: „angefangen“ heißt: mindestens eine Antwort. Nur dann darf die Kontrolle bis Sonntag weiterlaufen.
+            begun = bool(sm["done"]) or bool(self.db.one(
+                "SELECT 1 FROM tasks t JOIN attempts a ON a.task_id=t.id WHERE t.session_id=?", (row["id"],)))
+            if today.weekday() != 4 and not begun:
                 return None
-            info = {"day": fri, "done": sm["done"], "total": sm["total"], "angefangen": True}
+            info = {"day": fri, "done": sm["done"], "total": sm["total"], "angefangen": begun}
         else:
             return None
         info["bis"] = "Sonntagabend" if info["angefangen"] else "heute Abend"
