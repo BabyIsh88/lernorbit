@@ -1,5 +1,23 @@
 # Änderungen
 
+## 0.1.36
+- **Wochenstreifen auf der Startseite**: In der Begrüßung stehen Montag bis Freitag als kleine Felder mit Stern, Haken,
+  „heute“, ausgefallen oder frei, dazu die Mathesterne und „Noch 2 Sterne bis zum Belohnungstag“ (oder „Belohnungstag
+  verdient!“). Freitags nach der Lernzielkontrolle und am Wochenende übernimmt der Wochenrückblick „Meine Woche“, in
+  Ferienwochen ohne Lerntag erscheint nichts.
+- **Etappen im Mathe-Tagestraining**: Das Tagestraining ist in 3 Etappen geteilt (im Fortschrittsbalken als Lücke zu sehen,
+  oben „Etappe 2 von 3“). Nach jeder Etappe kommt „Etappe 1 von 3 geschafft!“ mit „Weiter“ oder „☕ 2 Minuten Pause“.
+  Die Pause läuft als Countdown, auch nach dem Neuladen weiter, und zählt nicht als Übungszeit (weder für die
+  45 Minuten noch für die Zeit je Aufgabe). Erst ab 8 Aufgaben, nicht bei der Lernzielkontrolle, der Einstufung, der
+  Probearbeit oder der Nachbearbeitung. Einstellbar unter Einstellungen → Lernen → „Etappen im Mathe-Tagestraining“
+  (aus, 2, 3 oder 4; Standard 3).
+- **Wunschtag für die Belohnung**: Liegt eine Belohnung bereit, tippt das Kind auf einen der nächsten vier Samstage oder
+  Sonntage („Welcher Tag wäre dir am liebsten?“) und kann den Wunsch ändern, bis die Eltern entschieden haben. Im
+  Elternbereich steht der Wunsch unter „Wartet auf dich“ und bei der Belohnung, der Wunschtag ist schon ausgewählt, ein
+  Tipp auf „Genehmigen“ genügt. Festlegen und einlösen können weiter nur die Eltern. Neues Ereignis
+  `mathewelt_belohnung_wunsch` (id, day, fach, fach_name); Beispiel-Automation in `examples/automationen.yaml`.
+- 13 neue Tests (insgesamt 1331).
+
 ## 0.1.35
 - **Wochenrückblick für das Kind**: Ab Freitag nach der Lernzielkontrolle und am Wochenende zeigt die Startseite
   die Karte „Meine Woche“: Lerntage Montag bis Freitag mit Stern oder Haken, Aufgaben und Sterne der Woche, das

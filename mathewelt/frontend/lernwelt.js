@@ -2,7 +2,7 @@
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
-import { badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
+import { DAY_MARK, badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
@@ -28,12 +28,53 @@ function greeting() {
 export function rewardBanners(subjects) {
   return subjects.filter((s) => (s.open_rewards || []).length).map((s) => {
     const approved = s.open_rewards.filter((r) => r.status === "approved");
+    const waiting = s.open_rewards.filter((r) => r.status === "earned");
     return h("div", { class: "banner reward" },
       `${emoji(s.subject)} Super gemacht${comma(names.me)}! 5 Sterne in ${s.subject_name}: Du hast dir einen ${names.reward} verdient!`,
       approved.length
         ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
-        : h("div", { class: "small" }, `${eltern("nom", true)} suchen dafür einen Samstag oder Sonntag aus.`));
+        : null,
+      waiting.map((r) => wishBox(r)));
   });
+}
+
+// 0.1.36: Das Kind wünscht sich einen Samstag oder Sonntag; festlegen und einlösen bleibt bei den Eltern
+export function wishBox(r) {
+  const box = h("div", { class: "wish" });
+  const draw = (wish, open) => {
+    box.replaceChildren();
+    if (wish && !open) {
+      box.append(h("div", { class: "small" }, `Dein Wunsch: ${fmtDate(wish)} · ${eltern("nom", true)} entscheiden.`),
+        h("button", { class: "btn ghost sm wish-change", type: "button", onclick: () => draw(wish, true) }, "Anderen Tag wünschen"));
+      return;
+    }
+    box.append(h("div", { class: "small" }, `Welcher Tag wäre dir am liebsten? ${eltern("nom", true)} entscheiden dann.`),
+      h("div", { class: "wish-days" }, (r.wish_options || []).map((day) => h("button", {
+        class: "btn sm wish-day" + (day === wish ? " on" : ""), type: "button",
+        onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          try {
+            await api(`child/rewards/${r.id}/wish`, { method: "POST", body: { day } });
+            r.wish_day = day; toast(`Gewünscht: ${fmtDate(day)}`); draw(day, false);
+          } catch (err) { toast(err.message); e.currentTarget.disabled = false; }
+        } }, fmtDate(day)))));
+  };
+  draw(r.wish_day, false);
+  return box;
+}
+
+// 0.1.36: Wochenstreifen Mo–Fr in der Begrüßung, dazu wie weit es noch bis zur Belohnung ist
+function weekStrip(w) {
+  const left = w.reward_ready ? `${names.reward} verdient! 🎉`
+    : `Noch ${w.missing} ${w.missing === 1 ? "Stern" : "Sterne"} bis zum ${names.reward}`;
+  return h("div", { class: "week-strip" },
+    h("div", { class: "ws-days" }, w.days.map((d) => {
+      const [mark, word] = d.today && d.status === "offen" ? ["●", "heute"] : DAY_MARK[d.status] || ["·", d.status];
+      return h("div", { class: `ws-day ${d.status}${d.today ? " today" : ""}`, title: word },
+        h("span", { class: "ws-mark", "aria-hidden": "true" }, mark), h("span", { class: "ws-label" }, d.today ? "heute" : d.label),
+        h("span", { class: "sr-only" }, `${d.label}: ${word}`));
+    })),
+    h("div", { class: "ws-goal" }, w.reward_ready ? null : starRow(w.progress, w.goal, true), h("span", {}, left)));
 }
 
 // ---------------------------------------------------------------- Kind: Startseite
@@ -56,7 +97,8 @@ export async function viewLernwelt(root) {
     ? `${p.weekday}: Mathe ist geschafft! Wenn du magst, sammelst du unten noch Extra-Sterne.`
     : `${p.weekday}: Mathe ist geschafft. Super!`;
   else line = `${p.weekday}: Heute ist Mathe dran.`;
-  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line)));
+  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line),
+    d.woche ? weekStrip(d.woche) : null));
 
   if (math) root.append(mathCard(math));
   if (extras.length) {

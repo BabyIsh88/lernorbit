@@ -113,3 +113,23 @@ def week_review(m, today: date | None = None) -> dict | None:
         "better": better[:3], "strong": [s["name"] for s in strong[:3]],
         "next": [s["name"] for s in need[:2]], "badges": new_badges,
     }
+
+
+def week_strip(m, today: date | None = None) -> dict | None:
+    """0.1.36: Wochenstreifen auf der Startseite (Mo bis Fr): Stern, Haken oder heute, dazu die Mathesterne.
+
+    Nur an Lerntagen der Woche; sobald freitags der Wochenrückblick erscheint und am Wochenende übernimmt dieser.
+    In einer Woche ganz ohne Lerntage (Ferien) gibt es keinen Streifen.
+    """
+    today = today or m.clock.today()
+    if today.weekday() >= 5 or visible(m, today):
+        return None
+    mon = today - timedelta(days=today.weekday())
+    days = _days(m, mon, today)
+    if all(d["status"] == "frei" for d in days):
+        return None
+    for d in days:
+        d["today"] = d["day"] == today.isoformat()
+    s = m.stars_summary()
+    return {"days": days, "progress": s["progress"], "goal": s["goal"], "missing": s["missing"],
+            "reward_ready": bool(s["open_rewards"])}
