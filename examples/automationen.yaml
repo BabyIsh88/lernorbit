@@ -82,6 +82,19 @@
         data:
           url: /XXXXXXXX_mathewelt
 
+- alias: "Mathewelt: Wunschtag für die Belohnung"
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_belohnung_wunsch
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Wunschtag für die Belohnung"
+        message: "Gewünscht: {{ as_datetime(trigger.event.data.day).strftime('%d.%m.') }} ({{ trigger.event.data.fach_name }}). Bitte im Elternbereich genehmigen."
+        data:
+          url: /XXXXXXXX_mathewelt
+
 - alias: "Mathewelt: Belohnungstag genehmigt"
   mode: queued
   triggers:

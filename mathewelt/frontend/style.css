@@ -913,3 +913,32 @@ a.subject-tile::after { content: "›"; position: absolute; right: 16px; top: 16
 .enough-card .enough-ico { font-size: 3rem; line-height: 1; margin-bottom: 4px; }
 .enough-card .btn.big { min-width: 260px; margin-top: 6px; }
 .fb-slot:not(:empty) { margin: 4px 0 12px; }
+
+/* 0.1.36: Wochenstreifen in der Begrüßung */
+.week-strip { margin-top: 16px; }
+.ws-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ws-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 12px;
+  background: rgba(255, 255, 255, .16); }
+.ws-day .ws-mark { font-size: 1.35rem; line-height: 1.2; }
+.ws-day .ws-label { font-size: .8rem; font-weight: 700; opacity: .9; }
+.ws-day.stern .ws-mark { color: #ffd54a; }
+.ws-day.ausgefallen, .ws-day.frei { opacity: .6; }
+.ws-day.today { background: rgba(255, 255, 255, .32); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85); }
+.ws-goal { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; font-weight: 700; font-size: .95rem; }
+.ws-goal .stars { margin: 0; }
+.ws-goal .stars svg { width: 22px; height: 22px; }
+
+/* 0.1.36: Etappen im Tagestraining */
+.progress span.etappe-end { margin-right: clamp(4px, 1.6vw, 12px); }
+.etappe-pill { font-weight: 700; font-size: .95rem; padding: 4px 12px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); }
+.etappe-card .enough-ico { font-size: 3rem; line-height: 1; margin-bottom: 4px; }
+.etappe-card .btn.big { min-width: 260px; margin-top: 6px; }
+.etappe-clock { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+@media (max-width: 520px) { .learn-head .etappe-pill { display: none; } }
+
+/* 0.1.36: Wunschtag für die Belohnung */
+.wish { margin-top: 10px; }
+.wish-days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.wish-day { min-height: 44px; }
+.wish-day.on { outline: 3px solid var(--warn); }
+.wish-change { margin-top: 4px; }

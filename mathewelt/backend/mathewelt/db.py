@@ -239,6 +239,7 @@ ADDED_COLUMNS = [
     ("review_items", "stage", "INTEGER NOT NULL DEFAULT 0"),  # 0.6.7: Wiederholen nach 1, 3, 7 Tagen
     ("lw_tasks", "fh_id", "INTEGER"),                          # Lernwelt 0.1.8: Aufgabe kam aus dem Fehlerheft
     ("subject_topics", "paused", "INTEGER NOT NULL DEFAULT 0"),  # 0.1.8: „Hatten wir noch nicht“
+    ("rewards", "wish_day", "TEXT"),                           # 0.1.36: Wunschtag des Kindes für die Belohnung
 ] + [
     # Lernwelt 0.1.0: alles Bisherige gehört zum Fach Mathematik
     (t, "subject_id", "TEXT NOT NULL DEFAULT 'mathe'")
@@ -399,6 +400,7 @@ CREATE TABLE rewards_v2 (
     redeemed_by TEXT,
     note        TEXT NOT NULL DEFAULT '',
     seen        INTEGER NOT NULL DEFAULT 0,
+    wish_day    TEXT,
     UNIQUE (subject_id, seq)
 )"""
 STARS_PER_REWARD = 5
