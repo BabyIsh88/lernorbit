@@ -258,7 +258,7 @@ export function badgeGrid(list) {
 }
 
 // 0.1.35: Wochenrückblick ab Freitag nach der Kontrolle und am Wochenende – nur Ermutigung, keine Noten.
-const DAY_MARK = { stern: ["★", "Stern"], geschafft: ["✓", "geschafft"], ausgefallen: ["–", "ausgefallen"],
+export const DAY_MARK = { stern: ["★", "Stern"], geschafft: ["✓", "geschafft"], ausgefallen: ["–", "ausgefallen"],
   offen: ["·", "offen"], frei: ["☀", "frei"] };
 
 export function reviewCard(r) {
