@@ -3,6 +3,7 @@
 import { WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
 import { badgeGrid, newBadgesPopup, reviewCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
+import { wishBox } from "./lernwelt.js";
 
 const learn = { session: null, sending: false };
 
@@ -19,7 +20,8 @@ function rewardBanner(stars) {
     `Super gemacht${comma(names.me)}! Du hast dir einen ${names.reward} verdient!`,
     approved.length
       ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
-      : h("div", { class: "small" }, `${eltern("nom", true)} suchen gleich einen Samstag oder Sonntag dafür aus.`));
+      : null,
+    open.filter((r) => r.status === "earned").map((r) => wishBox(r)));   // 0.1.36: Wunschtag
 }
 
 function starCard(stars) {
@@ -205,8 +207,10 @@ function progressBar(s) {
   const cur = s.current ? s.current.id : null;
   const hide = s.mode === "probe" && s.status === "open"; // während der Probearbeit keine Rückmeldung
   const cls = (t) => t.id === cur ? "cur" : t.status !== "done" ? "" : hide ? "fix" : t.first_correct ? "ok" : t.final_correct ? "fix" : "bad";
+  const marks = new Set((s.etappen && s.etappen.marks) || []);   // 0.1.36: Lücke nach jeder Etappe
   return h("div", {},
-    h("div", { class: "progress", "aria-label": `${s.done} von ${s.total} erledigt` }, originals.map((t) => h("span", { class: cls(t) }))),
+    h("div", { class: "progress", "aria-label": `${s.done} von ${s.total} erledigt` },
+      originals.map((t, i) => h("span", { class: cls(t) + (marks.has(i + 1) ? " etappe-end" : "") }))),
     retries.length ? h("div", { class: "small muted" }, "Nachbearbeitung") : null,
     retries.length ? h("div", { class: "progress" }, retries.map((t) => h("span", { class: cls(t) }))) : null);
 }
@@ -227,6 +231,7 @@ function learnHead(s, root) {
     h("h2", { style: { margin: 0 } }, kindLabel(s)),
     h("span", { class: "spacer" }),
     probe ? probeTimer(s, root) : clockPill(s),
+    s.etappen && s.status === "open" && !s.etappen.pending ? h("span", { class: "etappe-pill" }, `Etappe ${s.etappen.now} von ${s.etappen.of}`) : null,
     h("span", { class: "count-pill" }, `${s.done} von ${s.total}`));
 }
 
@@ -237,7 +242,50 @@ function renderLearn(root) {
   root.append(progressBar(s));
   if (!s.current) { renderSummary(root, s); return; }
   if (s.clock && s.clock.can_end && !keepGoing.has(s.id)) { renderEnough(root, s); return; }
+  if (s.etappen && s.etappen.pending) { renderEtappe(root, s); return; }
   renderTask(root, s.current, null, s.mode === "probe");
+}
+
+// 0.1.36: Etappe geschafft. Kurz feiern, dann weiter oder 2 Minuten Pause (zählt nicht als Übungszeit).
+let etappeTimer = null;
+function renderEtappe(root, s) {
+  const p = s.etappen.pending;
+  clearInterval(etappeTimer);
+  const send = async (pause, btn) => {
+    if (btn) btn.disabled = true;
+    try {
+      learn.session = await api(`child/session/${s.id}/etappe`, { method: "POST", body: { n: p.n, pause } });
+      clearInterval(etappeTimer);
+      renderLearn(root);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) { toast(err.message); if (btn) btn.disabled = false; }
+  };
+  const left = s.total - s.done;
+  const card = h("div", { class: "card center summary-card etappe-card" },
+    h("div", { class: "enough-ico", "aria-hidden": "true" }, p.n === 1 ? "🚀" : "🎉"),
+    h("h2", {}, `Etappe ${p.n} von ${p.of} geschafft!`),
+    h("p", {}, `${p.done} Aufgaben sind fertig, noch ${left} ${left === 1 ? "Aufgabe" : "Aufgaben"}. ${p.n + 1 === p.of ? "Jetzt kommt die letzte Etappe!" : "Weiter so!"}`));
+  if (p.pause_left === null || p.pause_left === undefined) {
+    card.append(
+      h("button", { class: "btn big", onclick: (e) => send(false, e.currentTarget) }, "Weiter", h("span", { class: "ico", "aria-hidden": "true" }, "→")),
+      h("div", { class: "actions", style: { justifyContent: "center" } },
+        h("button", { class: "btn ghost sm", onclick: (e) => send(true, e.currentTarget) }, `☕ ${Math.round(p.pause_seconds / 60)} Minuten Pause`)));
+  } else {
+    // Pause läuft (auch nach dem Neuladen weiter, die Zeit kommt vom Server)
+    const end = Date.now() + p.pause_left * 1000;
+    const clock = h("div", { class: "etappe-clock", "aria-live": "polite" });
+    const go = h("button", { class: "btn big", onclick: (e) => send(false, e.currentTarget) }, "Weiter", h("span", { class: "ico", "aria-hidden": "true" }, "→"));
+    const tick = () => {
+      const sec = Math.max(0, Math.round((end - Date.now()) / 1000));
+      clock.textContent = sec ? `Pause: noch ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "Pause vorbei. Auf geht's!";
+      if (!sec) clearInterval(etappeTimer);
+    };
+    tick();
+    etappeTimer = setInterval(() => { if (!document.body.contains(clock)) { clearInterval(etappeTimer); return; } tick(); }, 1000);
+    card.append(h("p", { class: "small muted" }, "Steh kurz auf, trink etwas oder schau aus dem Fenster. Die Pause zählt nicht als Übungszeit."),
+      clock, go);
+  }
+  root.append(card);
 }
 
 // Ab 45 Minuten: freundlicher Abschluss statt immer weiterer Aufgaben

@@ -35,6 +35,8 @@ PROBE_MINUTES = 20  # Probe-Klassenarbeit: Zeit
 PROBE_COUNT = 10    # Probe-Klassenarbeit: Aufgaben (3 leicht, 4 mittel, 3 schwer)
 PROBE_GRACE_SECONDS = 30  # Antworten kurz nach Ablauf zählen noch (Netz, letzter Tipp)
 PAUSE_SECONDS = 600  # längere Lücken zählen als Pause
+ETAPPE_PAUSE_SECONDS = 120  # 0.1.36: kurze Pause zwischen zwei Etappen des Tagestrainings
+ETAPPE_MIN_TASKS = 8  # 0.1.36: kürzere Tagestrainings werden nicht in Etappen geteilt
 
 def first_name(name: str) -> str:
     """Erstes Wort des Anzeigenamens, z. B. "Mia Muster" -> "Mia"."""
@@ -75,6 +77,7 @@ DEFAULT_SETTINGS = {
     "child_grade": None,
     "review_previous": False,
     "lehrstoff_anteil": 25,  # 0.1.32: so viel Prozent des Tagestrainings kommen fest aus dem Lehrstoff der Woche (0 = aus)
+    "etappen": 3,  # 0.1.36: Mathe-Tagestraining in so viele Etappen teilen (0 = aus)
     "review_per_day": 4,  # Fehlerheft (0.1.31: 4 statt 3): höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
 }
 
@@ -131,7 +134,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.35"
+APP_VERSION = "0.1.36"
 
 
 class MathError(Exception):
@@ -312,7 +315,7 @@ class Mathewelt:
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
                    "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "klassenbuch_mathe_auto", "fach_anzahl_auto", "mathe_anzahl_auto",
-                   "eltern_wort", "ha_praefix", "lehrstoff_anteil"}
+                   "eltern_wort", "ha_praefix", "lehrstoff_anteil", "etappen"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -351,6 +354,14 @@ class Mathewelt:
             if not 0 <= la <= 50:
                 raise MathError("Lehrstoff-Anteil: 0 bis 50 Prozent.")
             changes = {**changes, "lehrstoff_anteil": la}
+        if "etappen" in changes:
+            try:
+                et = int(changes["etappen"])
+            except (TypeError, ValueError):
+                raise MathError("Etappen: aus, 2, 3 oder 4.") from None
+            if et not in (0, 2, 3, 4):
+                raise MathError("Etappen: aus, 2, 3 oder 4.")
+            changes = {**changes, "etappen": et}
         if "reward_name" in changes:
             rn = str(changes["reward_name"] or "").strip()[:40]
             changes = {**changes, "reward_name": rn or DEFAULT_SETTINGS["reward_name"]}
@@ -1593,9 +1604,10 @@ class Mathewelt:
         prev = datetime.fromisoformat(session_row["created_at"])
         active = 0
         pauses = 0
+        breaks = self._etappe_breaks(session_row)
         for r in rows:
             ts = datetime.fromisoformat(r["created_at"])
-            gap = max(0, int((ts - prev).total_seconds()))
+            gap = max(0, int((ts - prev).total_seconds()) - self._break_overlap(breaks, prev, ts))
             d = per_task.setdefault(r["task_id"], {"seconds": 0, "pause": False})
             if gap > PAUSE_SECONDS:
                 d["pause"] = True
@@ -1643,6 +1655,9 @@ class Mathewelt:
         clock = self._daily_clock(row, tasks, timing)
         if clock:
             out["clock"] = clock
+        et = self._etappen(row, tasks)
+        if et:
+            out["etappen"] = et
         if self._is_probe(row) and row["status"] == "open" and not reveal:
             # Wie in einer echten Arbeit: während der Arbeit keine Rückmeldung, ob etwas richtig war
             for t in out["tasks"]:
@@ -1668,7 +1683,9 @@ class Mathewelt:
         last = self.db.one("SELECT MAX(a.created_at) m FROM attempts a JOIN tasks t ON t.id=a.task_id "
                            "WHERE t.session_id=?", (row["id"],))["m"] or row["created_at"]
         try:
-            gap = (self.clock.now() - datetime.fromisoformat(last)).total_seconds()
+            now = self.clock.now()
+            gap = (now - datetime.fromisoformat(last)).total_seconds()
+            gap -= self._break_overlap(self._etappe_breaks(row), datetime.fromisoformat(last), now)
         except (TypeError, ValueError):
             gap = 0
         active = (timing.get("active_seconds") or 0) + (gap if 0 < gap <= PAUSE_SECONDS else 0)
@@ -1685,6 +1702,88 @@ class Mathewelt:
                 "over": active >= limit * 60,
                 "can_end": bool(active >= limit * 60 and len(done) >= self.MATH_DAILY_MIN and current is not None
                                 and current["attempts"] == 0 and current["retry_of"] is None)}
+
+    # ---------------------------------------------------------------- 0.1.36: Etappen im Tagestraining
+
+    def _etappe_marks(self, row, tasks) -> list[int]:
+        """Nach so vielen fertigen Aufgaben endet eine Etappe (ohne die letzte, die endet mit der Serie)."""
+        if row["kind"] != "daily" or self._is_probe(row):
+            return []
+        n = int(self.settings.get("etappen", 3) or 0)
+        total = sum(1 for t in tasks if t["retry_of"] is None)
+        if n < 2 or total < ETAPPE_MIN_TASKS:
+            return []
+        return sorted({round(total * k / n) for k in range(1, n)} - {0, total})
+
+    def _etappen(self, row, tasks) -> dict | None:
+        """Etappen des laufenden Tagestrainings: Grenzen für den Fortschrittsbalken und ob gerade eine geschafft ist.
+
+        Eine Etappe gilt als geschafft, sobald so viele Aufgaben fertig sind und die nächste noch nicht angefangen
+        ist. Dann zeigt die Kinderseite „Etappe geschafft“ mit „Weiter“ oder einer kurzen Pause. Was schon gezeigt
+        wurde, steht in der Serie (``config.etappen``) und kommt nach dem Neuladen nicht wieder.
+        """
+        marks = self._etappe_marks(row, tasks)
+        if not marks:
+            return None
+        originals = [t for t in tasks if t["retry_of"] is None]
+        done = sum(1 for t in originals if t["status"] == "done")
+        current = next((t for t in originals if t["status"] == "open"), None)
+        reached = [k for k, b in enumerate(marks, 1) if done >= b]
+        seen = (json.loads(row["config"] or "{}").get("etappen") or {})
+        out = {"marks": marks, "of": len(marks) + 1, "now": len(reached) + 1, "pending": None}
+        if (row["status"] == "open" and not row["retry_used"] and reached and current is not None
+                and current["attempts"] == 0):
+            k = reached[-1]
+            info = seen.get(str(k)) or {}
+            if not info.get("weiter"):
+                p = info.get("pause_from")
+                left = None
+                if p:
+                    left = max(0, ETAPPE_PAUSE_SECONDS - int((self.clock.now() - datetime.fromisoformat(p)).total_seconds()))
+                out["pending"] = {"n": k, "of": len(marks) + 1, "done": done, "total": len(originals),
+                                  "pause_seconds": ETAPPE_PAUSE_SECONDS, "pause_left": left}
+        return out
+
+    def _etappe_breaks(self, row) -> list[tuple[datetime, datetime]]:
+        """Pausen zwischen Etappen, die nicht als Übungszeit zählen (höchstens PAUSE_SECONDS lang)."""
+        try:
+            cfg = json.loads(row["config"] or "{}")
+        except (KeyError, IndexError, TypeError, ValueError):
+            return []
+        out = []
+        for info in (cfg.get("etappen") or {}).values():
+            if not info.get("pause_from"):
+                continue
+            a = datetime.fromisoformat(info["pause_from"])
+            b = datetime.fromisoformat(info["pause_to"]) if info.get("pause_to") else a + timedelta(seconds=ETAPPE_PAUSE_SECONDS)
+            out.append((a, min(b, a + timedelta(seconds=PAUSE_SECONDS))))
+        return out
+
+    @staticmethod
+    def _break_overlap(breaks, a: datetime, b: datetime) -> int:
+        return sum(max(0, int((min(b, y) - max(a, x)).total_seconds())) for x, y in breaks)
+
+    def etappe(self, session_id: int, n: int, pause: bool = False) -> dict:
+        """Etappe geschafft: „Weiter“ (weiterrechnen) oder „Pause“ (zählt nicht als Übungszeit)."""
+        with self.db.tx():
+            row = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))
+            if not row:
+                raise MathError("Serie nicht gefunden", 404)
+            tasks = self.db.q("SELECT * FROM tasks WHERE session_id=? ORDER BY pos", (session_id,))
+            et = self._etappen(row, tasks)
+            if not et or not et["pending"] or et["pending"]["n"] != int(n):
+                return self.session_view(session_id)   # schon erledigt oder doppelt angetippt: nichts tun
+            cfg = json.loads(row["config"] or "{}")
+            info = (cfg.setdefault("etappen", {})).setdefault(str(int(n)), {})
+            now = self.clock.iso()
+            if pause:
+                info.setdefault("pause_from", now)
+            else:
+                if info.get("pause_from") and not info.get("pause_to"):
+                    info["pause_to"] = now
+                info["weiter"] = now
+            self.db.x("UPDATE sessions SET config=? WHERE id=?", (_j(cfg), session_id))
+        return self.session_view(session_id)
 
     def finish_early(self, session_id: int) -> dict:
         """Tagestraining nach der Höchstzeit beenden: Unangefangene Aufgaben fallen weg.
@@ -2080,6 +2179,12 @@ class Mathewelt:
         balance = self.star_balance(subject)
         rewards = [dict(r) for r in self.db.q("SELECT * FROM rewards WHERE subject_id=? ORDER BY seq DESC", (subject,))]
         open_r = [r for r in rewards if r["status"] in ("earned", "approved")]
+        today = self.clock.today().isoformat()
+        for r in open_r:   # 0.1.36: Wunschtag des Kindes (vergangene Wünsche gelten nicht mehr)
+            if (r.get("wish_day") or "") < today:
+                r["wish_day"] = None
+            if r["status"] == "earned":
+                r["wish_options"] = self.wish_options()
         progress = min(STARS_PER_REWARD - 1, max(0, balance - STARS_PER_REWARD * len(open_r)))
         return {
             "subject": subject, "subject_name": sub["name"], "color": sub["color"], "icon": sub["icon"],
@@ -2121,6 +2226,35 @@ class Mathewelt:
             self.audit(user, "star_correction", {"delta": delta, "reason": reason, "subject": subject})
         self.publish()
         return self.stars_summary(subject)
+
+    def wish_options(self, n: int = 4) -> list[str]:
+        """Die nächsten Samstage und Sonntage ab morgen, aus denen sich das Kind einen Wunschtag aussucht."""
+        d, out = self.clock.today() + timedelta(days=1), []
+        while len(out) < n:
+            if d.weekday() >= 5:
+                out.append(d.isoformat())
+            d += timedelta(days=1)
+        return out
+
+    def wish_reward(self, reward_id: int, day: date, user: str = "Kind") -> dict:
+        """0.1.36: Das Kind wünscht sich einen Samstag oder Sonntag. Festlegen und einlösen bleibt bei den Eltern."""
+        if day.isoformat() not in self.wish_options():
+            raise MathError("Such dir einen der nächsten Samstage oder Sonntage aus.")
+        with self.db.tx():
+            r = self.db.one("SELECT * FROM rewards WHERE id=?", (reward_id,))
+            if not r:
+                raise MathError("Belohnung nicht gefunden", 404)
+            if r["status"] != "earned":
+                raise MathError("Für diese Belohnung steht der Tag schon fest.", 409)
+            changed = r["wish_day"] != day.isoformat()
+            if changed:
+                self.db.x("UPDATE rewards SET wish_day=? WHERE id=?", (day.isoformat(), reward_id))
+                self.audit(user, "reward_wish", {"id": reward_id, "day": day.isoformat(), "subject": r["subject_id"]})
+        if changed:
+            self._event("belohnung_wunsch", {"id": reward_id, "day": day.isoformat(), "fach": r["subject_id"],
+                                             "fach_name": self._subject(r["subject_id"])["name"]})
+            self.publish()
+        return self.stars_summary(r["subject_id"])
 
     def approve_reward(self, reward_id: int, reward_day: date, user: str) -> dict:
         if reward_day.weekday() < 5:

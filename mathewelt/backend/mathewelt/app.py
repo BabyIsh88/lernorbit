@@ -292,6 +292,26 @@ def child_finish_early(sid: int, u: User = Depends(child_or_parent)):
     return mw().finish_early(sid)
 
 
+@app.post("/api/child/session/{sid}/etappe")
+async def child_etappe(sid: int, request: Request, u: User = Depends(child_or_parent)):
+    """0.1.36: Etappe im Tagestraining geschafft: weiter oder kurze Pause."""
+    body = await request.json()
+    try:
+        n = int(body.get("n"))
+    except (TypeError, ValueError):
+        raise HTTPException(400, "Etappe fehlt") from None
+    return mw().etappe(sid, n, bool(body.get("pause")))
+
+
+@app.post("/api/child/rewards/{rid}/wish")
+async def child_reward_wish(rid: int, request: Request, u: User = Depends(child_or_parent)):
+    """0.1.36: Wunschtag für die Belohnung. Festlegen und einlösen können nur die Eltern."""
+    if u.role != "child":
+        raise HTTPException(403, "Den Wunschtag sucht das Kind aus. Du legst den Tag unter Sterne & Belohnungen fest.")
+    b = await request.json()
+    return mw().wish_reward(rid, _date(b.get("day")), u.label)
+
+
 @app.post("/api/child/session/{sid}/retry")
 def child_retry(sid: int, u: User = Depends(child_or_parent)):
     return mw().retry_session(sid)
@@ -316,7 +336,8 @@ def child_lernwelt(u: User = Depends(child_or_parent)):
     m = mw()
     return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
             "badges_unseen": badges.unseen(m), "goals": goals.week_goals(m),
-            "rueckblick": rueckblick.week_review(m)}   # 0.1.35: Wochenrückblick
+            "rueckblick": rueckblick.week_review(m),   # 0.1.35: Wochenrückblick
+            "woche": rueckblick.week_strip(m)}         # 0.1.36: Wochenstreifen Mo–Fr
 
 
 def blitz() -> Blitz:

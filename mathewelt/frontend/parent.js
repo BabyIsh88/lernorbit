@@ -196,8 +196,10 @@ function todoCard(o, kb) {
     const n = (s.open_rewards || []).length;
     if (!n) continue;
     const wait = s.open_rewards.filter((r) => r.status === "earned").length;
+    const wishes = s.open_rewards.filter((r) => r.status === "earned" && r.wish_day).map((r) => fmtDate(r.wish_day, true));
     items.push(["🎁", `${s.subject_name || "Mathematik"}: ${n} Belohnung${n === 1 ? "" : "en"}`,
-      wait ? "verdient, bitte einen Tag genehmigen" : "genehmigt, nach dem Belohnungstag als eingelöst markieren", "#/eltern/sterne", wait ? "Genehmigen" : "Ansehen"]);
+      wait ? (wishes.length ? `verdient, ${kid()} wünscht sich ${wishes.join(" und ")}` : "verdient, bitte einen Tag genehmigen")
+        : "genehmigt, nach dem Belohnungstag als eingelöst markieren", "#/eltern/sterne", wait ? "Genehmigen" : "Ansehen"]);
   }
   if (o.reviews) items.push(["✍️", `${o.reviews} freie Antwort${o.reviews === 1 ? "" : "en"} zu prüfen`, "Erst danach zählt die Serie.", "#/eltern/pruefen", "Jetzt prüfen"]);
   const paused = (o.not_taught || []).length + (o.fach_not_taught || []).length;
@@ -817,12 +819,16 @@ export async function pStars(root) {
   if (!open.length) rw.append(empty("🎁", "Gerade keine offenen Belohnungen.", `${kid()} braucht noch ${s.missing ?? s.goal - s.progress} ${(s.missing ?? 1) === 1 ? "Stern" : "Sterne"} in Mathe bis zur nächsten.`));
   for (const r of open) {
     const days = nextWeekendDays();
-    const pick = h("select", { "aria-label": "Tag der Belohnung" }, days.map((x) => h("option", { value: x, selected: x === r.reward_day }, fmtDate(x, true))));
+    if (r.wish_day && !days.includes(r.wish_day)) days.push(r.wish_day);
+    const want = r.status === "approved" ? r.reward_day : r.wish_day;   // 0.1.36: Wunschtag des Kindes vorausgewählt
+    const pick = h("select", { "aria-label": "Tag der Belohnung" }, days.map((x) => h("option", { value: x, selected: x === want },
+      fmtDate(x, true) + (x === r.wish_day && r.status === "earned" ? " (Wunsch)" : ""))));
     const approved = r.status === "approved";
     rw.append(h("div", { class: "topic eb-reward " + (approved ? "ok" : "warn") },
       h("div", { class: "row" }, h("span", { class: "eb-reward-ico", "aria-hidden": "true" }, "🎁"),
         h("div", { style: { flex: 1, minWidth: "12em" } }, h("strong", {}, `${subName[r.subject_id] || "Mathematik"}: Belohnung Nr. ${r.seq}`),
-          h("div", { class: "small muted" }, `verdient am ${fmtDate(r.earned_at, true)}`)),
+          h("div", { class: "small muted" }, `verdient am ${fmtDate(r.earned_at, true)}`),
+          !approved && r.wish_day ? h("div", { class: "small" }, `💭 ${kid()} wünscht sich ${fmtDate(r.wish_day, true)}`) : null),
         h("span", { class: "badge " + (approved ? "ok" : "warn") }, approved ? `genehmigt für ${fmtDate(r.reward_day, true)}` : "wartet auf deine Freigabe")),
       h("div", { class: "eb-reward-act" }, field(approved ? "Tag ändern" : "An welchem Tag?", pick),
         btn(approved ? "Tag ändern" : "Genehmigen", async () => {
@@ -1017,6 +1023,7 @@ export async function pSettings(root) {
 
   const rpd = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.review_per_day ?? 4) === x }, x === 0 ? "aus" : `bis zu ${x}`)));
   const lsa = h("select", {}, [0, 15, 25, 35, 50].map((x) => h("option", { value: x, selected: (s.lehrstoff_anteil ?? 25) === x }, x === 0 ? "aus (nur höheres Gewicht im Thema)" : `${x} %`)));
+  const etp = h("select", {}, [0, 2, 3, 4].map((x) => h("option", { value: x, selected: (s.etappen ?? 3) === x }, x === 0 ? "aus" : `${x} Etappen`)));
   const bsec = h("select", {}, [30, 60, 90, 120].map((x) => h("option", { value: x, selected: s.blitz_seconds === x }, `${x} Sekunden`)));
   const blev = h("select", {}, [["klein", "Kleines 1×1 (auch mit Lücke)"], ["gross", "Mit großem 1×1 (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
   root.append(h("div", { class: "eb-cards2" },
@@ -1024,6 +1031,8 @@ export async function pSettings(root) {
       field("Aufgaben pro Tag", rpd), btn("Speichern", put(() => ({ review_per_day: Number(rpd.value) })))),
     settingCard("Anteil Lehrstoff der Woche", "So viel vom Mathe-Tagestraining kommt fest aus dem Lehrstoff der Woche (mindestens 2 Aufgaben, höchstens die Hälfte). Bei mehreren Schwerpunkten wird gleichmäßig verteilt. Ein Tagesplan für einen bestimmten Tag hat Vorrang.",
       field("Anteil", lsa), btn("Speichern", put(() => ({ lehrstoff_anteil: Number(lsa.value) })))),
+    settingCard("Etappen im Mathe-Tagestraining", `Das Tagestraining wird in Etappen geteilt. Nach jeder Etappe sieht ${kid(false)} „Etappe geschafft“ und kann gleich weitermachen oder 2 Minuten Pause machen; die Pause zählt nicht als Übungszeit. Erst ab 8 Aufgaben, nicht bei der Lernzielkontrolle.`,
+      field("Etappen", etp), btn("Speichern", put(() => ({ etappen: Number(etp.value) })))),
     settingCard("⚡ Blitzrunde Einmaleins", "Freiwillige Kopfrechen-Runde auf Zeit, ohne Sterne. Ein Rekord zählt jeweils für dieselbe Dauer.",
       h("div", { class: "eb-grid2" }, field("Dauer", bsec), field("Aufgaben", blev)),
       btn("Speichern", put(() => ({ blitz_seconds: Number(bsec.value), blitz_levels: blev.value }))))));
@@ -1129,7 +1138,7 @@ export async function pSettings(root) {
 const AUDIT_LABELS = {
   topic_update: "Thema geändert", topic_create: "Thema angelegt", subtopic_update: "Unterthema geändert",
   subtopic_create: "Unterthema angelegt", star_correction: "Sterne korrigiert", settings: "Einstellungen",
-  session_start: "Übung gestartet", reward_redeem: "Belohnung eingelöst", reward_approve: "Belohnung bestätigt",
+  session_start: "Übung gestartet", reward_redeem: "Belohnung eingelöst", reward_approve: "Belohnung bestätigt", reward_wish: "Wunschtag für die Belohnung",
   placement_required: "Einstufung ausgelöst", not_taught_reactivate: "Unterthema wieder aktiv",
   free_day: "Lernfreier Tag", extra_release: "Zusatzübung freigegeben", day_plan_delete: "Tagesplan gelöscht",
   day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
@@ -1145,7 +1154,7 @@ const AUDIT_KEYS = {
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", eltern_wort: "Anrede der Eltern", ha_praefix: "Präfix in Home Assistant", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor", lehrstoff_entity: "Lehrstoff-Textfeld", text: "Text", unknown: "nicht erkannt",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
-  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
+  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", etappen: "Etappen", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
 };
 const AUDIT_VALUES = {
   immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",
