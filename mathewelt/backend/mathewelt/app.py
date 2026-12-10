@@ -15,6 +15,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.background import BackgroundTask
 
 from .auth import RoleResolver, User
 from .blitz import Blitz, BlitzError
@@ -159,6 +160,33 @@ def current_user(request: Request) -> User:
     return u
 
 
+MAX_BODY = 64 * 1024  # 0.1.38: Anfragen außer dem Wiederherstellen sind klein (Antworten, Einstellungen)
+
+
+@app.middleware("http")
+async def _limit_body(request: Request, call_next):
+    """Zu große Anfragen gleich ablehnen, damit niemand die Datenbank mit Riesenantworten füllt."""
+    if request.method in ("POST", "PUT", "PATCH") and request.url.path != "/api/parent/import":
+        try:
+            size = int(request.headers.get("content-length") or 0)
+        except ValueError:
+            size = MAX_BODY + 1
+        if size > MAX_BODY:
+            return JSONResponse({"detail": "Die Anfrage ist zu groß."}, status_code=413)
+    return await call_next(request)
+
+
+async def _body(request: Request) -> dict:
+    """JSON-Inhalt einer Anfrage; alles andere als ein Objekt ist ein Fehler der Anfrage (400), kein Absturz."""
+    try:
+        body = await request.json()
+    except ValueError:
+        raise HTTPException(400, "Die Anfrage ist kein gültiges JSON.") from None
+    if not isinstance(body, dict):
+        raise HTTPException(400, "Die Anfrage hat das falsche Format.")
+    return body
+
+
 def child_or_parent(u: User = Depends(current_user)) -> User:
     return u
 
@@ -251,7 +279,7 @@ def child_extra(sid: int, u: User = Depends(child_or_parent)):
 
 @app.post("/api/child/task/{tid}/answer")
 async def child_answer(tid: int, request: Request, u: User = Depends(child_or_parent)):
-    body = await request.json()
+    body = await _body(request)
     return mw().answer(tid, body.get("answer") or {}, body.get("attempt_no"))
 
 
@@ -277,13 +305,13 @@ def child_help(tid: int, u: User = Depends(child_or_parent)):
 
 @app.post("/api/child/task/{tid}/grid")
 async def child_grid(tid: int, request: Request, u: User = Depends(child_or_parent)):
-    body = await request.json()
+    body = await _body(request)
     return mw().check_grid(tid, body.get("cells", []))
 
 
 @app.post("/api/child/probe")
 async def child_probe(request: Request, u: User = Depends(child_or_parent)):
-    body = await request.json()
+    body = await _body(request)
     return mw().start_probe(str(body.get("topic", "")), u.label)
 
 
@@ -302,7 +330,7 @@ def child_finish_early(sid: int, u: User = Depends(child_or_parent)):
 @app.post("/api/child/session/{sid}/etappe")
 async def child_etappe(sid: int, request: Request, u: User = Depends(child_or_parent)):
     """0.1.36: Etappe im Tagestraining geschafft: weiter oder kurze Pause."""
-    body = await request.json()
+    body = await _body(request)
     try:
         n = int(body.get("n"))
     except (TypeError, ValueError):
@@ -315,7 +343,7 @@ async def child_reward_wish(rid: int, request: Request, u: User = Depends(child_
     """0.1.36: Wunschtag für die Belohnung. Festlegen und einlösen können nur die Eltern."""
     if u.role != "child":
         raise HTTPException(403, "Den Wunschtag sucht das Kind aus. Du legst den Tag unter Sterne & Belohnungen fest.")
-    b = await request.json()
+    b = await _body(request)
     return mw().wish_reward(rid, _date(b.get("day")), u.label)
 
 
@@ -369,7 +397,7 @@ def child_blitz_view(rid: int, u: User = Depends(child_or_parent)):
 
 @app.post("/api/child/blitz/item/{iid}/answer")
 async def child_blitz_answer(iid: int, request: Request, u: User = Depends(child_or_parent)):
-    body = await request.json()
+    body = await _body(request)
     return blitz().answer(iid, str(body.get("text", ""))[:40])
 
 
@@ -441,7 +469,7 @@ def p_grades(u: User = Depends(parent_only)):
 
 @app.post("/api/parent/grades")
 async def p_grades_add(request: Request, u: User = Depends(parent_only)):
-    body = await request.json()
+    body = await _body(request)
     return _grades().add(mw(), body or {}, u.label)
 
 
@@ -482,14 +510,14 @@ def p_config(u: User = Depends(parent_only)):
 
 @app.post("/api/parent/config")
 async def p_config_save(request: Request, u: User = Depends(parent_only)):
-    body = await request.json()
+    body = await _body(request)
     return mw().save_config(body.get("config") or {}, body.get("mode", "next_day"), u.label, body.get("note", ""))
 
 
 @app.post("/api/parent/config/preview")
 async def p_config_preview(request: Request, u: User = Depends(parent_only)):
     """Zeigt, wie viele Aufgaben pro Thema bei dieser Einstellung entstehen."""
-    body = await request.json()
+    body = await _body(request)
     m = mw()
     cfg = m.validate_config(body.get("config") or {})
     out = {}
@@ -516,25 +544,25 @@ async def p_config_preview(request: Request, u: User = Depends(parent_only)):
 
 @app.post("/api/parent/topics")
 async def p_topic_create(request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     return mw().create_topic(b.get("name", ""), b.get("description", ""), b.get("grade", 7), u.label)
 
 
 @app.patch("/api/parent/topics/{tid}")
 async def p_topic_update(tid: str, request: Request, u: User = Depends(parent_only)):
-    mw().update_topic(tid, await request.json(), u.label)
+    mw().update_topic(tid, await _body(request), u.label)
     return {"ok": True}
 
 
 @app.post("/api/parent/topics/{tid}/subtopics")
 async def p_sub_create(tid: str, request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     return mw().create_subtopic(tid, b.get("name", ""), b.get("generator"), b.get("description", ""), u.label)
 
 
 @app.patch("/api/parent/subtopics/{sid}")
 async def p_sub_update(sid: str, request: Request, u: User = Depends(parent_only)):
-    mw().update_subtopic(sid, await request.json(), u.label)
+    mw().update_subtopic(sid, await _body(request), u.label)
     return {"ok": True}
 
 
@@ -561,14 +589,14 @@ def p_plan_preview(start: str, u: User = Depends(parent_only)):
 
 @app.put("/api/parent/plans/{day}")
 async def p_plan_set(day: str, request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     mw().set_day_plan(_date(day), b.get("plan"), u.label, b.get("note", ""))
     return {"ok": True}
 
 
 @app.put("/api/parent/free/{day}")
 async def p_free_set(day: str, request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     mw().set_free_day(_date(day), bool(b.get("free")), b.get("reason", ""), u.label)
     return {"ok": True}
 
@@ -581,7 +609,7 @@ def p_placement(u: User = Depends(parent_only)):
 
 @app.post("/api/parent/reset")
 async def p_reset(request: Request, u: User = Depends(parent_only)):
-    body = await request.json()
+    body = await _body(request)
     if (body or {}).get("confirm") != "NEU":
         raise HTTPException(400, "Bitte zur Bestätigung NEU eingeben.")
     m = mw()
@@ -591,7 +619,7 @@ async def p_reset(request: Request, u: User = Depends(parent_only)):
 
 @app.post("/api/parent/extra")
 async def p_extra(request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     return mw().release_extra(b.get("count", 5), b.get("weights"), u.label)
 
 
@@ -627,7 +655,7 @@ def child_fach(subject: str, u: User = Depends(child_or_parent)):
 @app.post("/api/child/fach/task/{tid}/answer")
 async def child_fach_answer(tid: int, request: Request, u: User = Depends(child_or_parent)):
     from . import katalog
-    body = await request.json()
+    body = await _body(request)
     return katalog.answer(mw(), tid, body.get("answer"))
 
 
@@ -646,7 +674,7 @@ def p_katalog(subject: str, u: User = Depends(parent_only)):
 @app.put("/api/parent/katalog/{subject}/topics/{topic}")
 async def p_katalog_topic(subject: str, topic: str, request: Request, u: User = Depends(parent_only)):
     from . import katalog
-    return katalog.set_topic(mw(), subject, topic, bool((await request.json()).get("enabled")), u.label)
+    return katalog.set_topic(mw(), subject, topic, bool((await _body(request)).get("enabled")), u.label)
 
 
 @app.post("/api/parent/katalog/{subject}/topics/{topic}/reactivate")
@@ -658,7 +686,7 @@ def p_katalog_reactivate(subject: str, topic: str, u: User = Depends(parent_only
 @app.put("/api/parent/katalog/task/{task_id}")
 async def p_katalog_task(task_id: str, request: Request, u: User = Depends(parent_only)):
     from . import katalog
-    return katalog.set_task_locked(mw(), task_id, bool((await request.json()).get("locked")), u.label)
+    return katalog.set_task_locked(mw(), task_id, bool((await _body(request)).get("locked")), u.label)
 
 
 @app.get("/api/parent/reviews")
@@ -670,7 +698,7 @@ def p_reviews(u: User = Depends(parent_only)):
 @app.post("/api/parent/reviews/{tid}")
 async def p_review(tid: int, request: Request, u: User = Depends(parent_only)):
     from . import katalog
-    b = await request.json()
+    b = await _body(request)
     return katalog.review(mw(), tid, bool(b.get("ok")), b.get("note", ""), u.label)
 
 
@@ -683,25 +711,25 @@ def p_lernwelt(u: User = Depends(parent_only)):
 @app.put("/api/parent/subjects/{sid}")
 async def p_subject(sid: str, request: Request, u: User = Depends(parent_only)):
     from . import lernwelt
-    return lernwelt.update_subject(mw(), sid, await request.json(), u.label)
+    return lernwelt.update_subject(mw(), sid, await _body(request), u.label)
 
 
 @app.put("/api/parent/lernplan")
 async def p_lernplan(request: Request, u: User = Depends(parent_only)):
     from . import lernwelt
-    b = await request.json()
+    b = await _body(request)
     return lernwelt.set_plan(mw(), b.get("plans") or {}, b.get("ab") or "morgen", u.label)
 
 
 @app.post("/api/parent/stars/correct")
 async def p_stars_correct(request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     return mw().correct_stars(b.get("delta", 0), b.get("reason", ""), u.label, b.get("subject") or "mathe")
 
 
 @app.post("/api/parent/rewards/{rid}/approve")
 async def p_reward_approve(rid: int, request: Request, u: User = Depends(parent_only)):
-    b = await request.json()
+    b = await _body(request)
     return mw().approve_reward(rid, _date(b.get("day")), u.label)
 
 
@@ -730,7 +758,7 @@ def p_report_build(week: str, u: User = Depends(parent_only)):
 
 @app.put("/api/parent/settings")
 async def p_settings(request: Request, u: User = Depends(parent_only)):
-    return mw().update_settings(await request.json(), u.label)
+    return mw().update_settings(await _body(request), u.label)
 
 
 @app.get("/api/parent/lehrstoff")
@@ -741,7 +769,7 @@ def p_lehrstoff(u: User = Depends(parent_only)):
 
 @app.post("/api/parent/lehrstoff")
 async def p_lehrstoff_set(request: Request, u: User = Depends(parent_only)):
-    body = await request.json()
+    body = await _body(request)
     if _kb().math_auto_on(mw()):
         raise HTTPException(409, "Der Lehrstoff kommt automatisch aus dem Klassenbuch. Von Hand geht es nur, wenn "
                                  "„Mathe-Lehrstoff automatisch aus dem Klassenbuch“ ausgeschaltet ist.")
@@ -769,14 +797,14 @@ def p_klassenbuch_apply_all(u: User = Depends(parent_only)):
 @app.post("/api/parent/klassenbuch/freischalten")
 async def p_klassenbuch_apply(request: Request, u: User = Depends(parent_only)):
     from . import klassenbuch
-    body = await request.json()
+    body = await _body(request)
     return klassenbuch.apply(mw(), str(body.get("subject", "")), str(body.get("target", "")), u.label)
 
 
 @app.post("/api/parent/klassenbuch/passt-nicht")
 async def p_klassenbuch_dismiss(request: Request, u: User = Depends(parent_only)):
     from . import klassenbuch
-    body = await request.json()
+    body = await _body(request)
     return klassenbuch.dismiss(mw(), str(body.get("subject", "")), str(body.get("target", "")), u.label)
 
 
@@ -789,7 +817,7 @@ def p_klassenbuch_proposal_new(u: User = Depends(parent_only)):
 @app.post("/api/parent/klassenbuch/vorschlag/uebernehmen")
 async def p_klassenbuch_proposal_accept(request: Request, u: User = Depends(parent_only)):
     from . import klassenbuch
-    body = await request.json()
+    body = await _body(request)
     return klassenbuch.accept_math(mw(), body.get("items"), u.label)
 
 
@@ -802,7 +830,7 @@ def p_klassenbuch_proposal_reject(u: User = Depends(parent_only)):
 @app.post("/api/parent/klassenbuch/lernplan/uebernehmen")
 async def p_klassenbuch_plan_accept(request: Request, u: User = Depends(parent_only)):
     from . import klassenbuch
-    body = await request.json()
+    body = await _body(request)
     return klassenbuch.accept_plan(mw(), body.get("subjects"), u.label)
 
 
@@ -822,12 +850,21 @@ def p_export(u: User = Depends(parent_only)):
     tmp = Path(tempfile.mkdtemp()) / f"mathewelt-export-{m.clock.today().isoformat()}.sqlite"
     m.db.backup_to(tmp)
     m.audit(u.label, "export", {})
-    return FileResponse(tmp, filename=tmp.name, media_type="application/vnd.sqlite3")
+    # 0.1.38: Kopie nach dem Senden löschen, sonst sammeln sich vollständige Datenbank-Kopien in /tmp
+    return FileResponse(tmp, filename=tmp.name, media_type="application/vnd.sqlite3",
+                        background=BackgroundTask(shutil.rmtree, tmp.parent, ignore_errors=True))
 
 
 @app.post("/api/parent/import")
 async def p_import(file: UploadFile = File(...), u: User = Depends(parent_only)):
     tmpdir = Path(tempfile.mkdtemp())
+    try:
+        return _import_from(tmpdir, file, u)
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)  # 0.1.38: hochgeladene Datei nicht liegen lassen
+
+
+def _import_from(tmpdir: Path, file: UploadFile, u: User) -> dict:
     path = tmpdir / "upload.sqlite"
     with path.open("wb") as f:
         shutil.copyfileobj(file.file, f)

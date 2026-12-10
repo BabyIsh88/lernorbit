@@ -46,6 +46,11 @@ def short(q, answers, explain, hint="", img=None):
     add("short", q, explain, hint, img, answers=answers)
 
 
+def calc(q, answer, explain, hint=""):
+    """0.1.38: Rechenaufgabe wie in Physik: answer wie „50 t“, die Zahl allein gilt auch."""
+    add("short", q, explain, hint, answers=[answer], strict=True)
+
+
 def cloze(q, gaps, explain, hint=""):
     add("cloze", q, explain, hint, gaps=gaps)
 
@@ -108,6 +113,7 @@ TOPICS = [
     {"id": "gesteine", "name": "Gesteine, Gesteinskreislauf und Erdgeschichte", "grade": "7/8"},
     {"id": "formung", "name": "Eis, Wasser und Wind formen die Erde", "grade": "7/8"},
     {"id": "regionen", "name": "Afrika, Lateinamerika und Asien auf der Karte", "grade": "7/8"},
+    {"id": "nachhaltigkeit", "name": "Nachhaltigkeit, Wald und Klimaschutz", "grade": "7/8"},
 ]
 
 # ------------------------------------------------------------------ Kontinente und Ozeane
@@ -1050,6 +1056,130 @@ image("Tippe auf Indien.", "karte_suedostasien", "in", "Indien liegt in Südasie
 image("Tippe auf Thailand.", "karte_suedostasien", "th", "Thailand liegt in Südostasien. Hauptstadt ist Bangkok.")
 image("Tippe auf Bolivien, ein Land ohne Zugang zum Meer.", "karte_suedamerika", "bo",
       "Bolivien liegt in den Anden und hat seit 1884 keinen Zugang zum Meer mehr.")
+
+# ------------------------------------------------------------------ 0.1.38: Nachhaltigkeit, Wald und Klimaschutz (48)
+topic("nachhaltigkeit")
+mc("Was bedeutet „nachhaltig“?", ["so handeln, dass auch spätere Generationen noch gut leben können",
+   "möglichst schnell möglichst viel verbrauchen", "nur an heute denken", "alles verbieten"], 0,
+   "Nachhaltig heißt: heute nur so viel nutzen, dass für morgen genug bleibt.")
+mc("Woher kommt der Begriff Nachhaltigkeit ursprünglich?", ["aus der Forstwirtschaft", "aus dem Fußball",
+   "aus der Raumfahrt", "aus der Computertechnik"], 0,
+   "Hans Carl von Carlowitz schrieb 1713: Man soll nur so viel Holz schlagen, wie nachwachsen kann.")
+tf("Ein Wald wird nachhaltig genutzt, wenn nicht mehr Holz geschlagen wird, als nachwächst.", True,
+   "Richtig. So bleibt der Wald dauerhaft erhalten.")
+match("Ordne die drei Säulen der Nachhaltigkeit zu.", [["Ökologie", "Natur und Umwelt schützen"],
+      ["Ökonomie", "wirtschaftlich gut auskommen"], ["Soziales", "gerecht und gut zusammenleben"]],
+      "Nachhaltig ist etwas erst, wenn alle drei Bereiche beachtet werden.")
+multi("Was leistet ein Wald für Mensch und Umwelt?", ["Er speichert Kohlenstoffdioxid (CO₂).", "Er bildet Sauerstoff.",
+      "Er speichert Wasser und schützt vor Erosion.", "Er erhöht den Meeresspiegel."], [0, 1, 2],
+      "Wälder sind Klimaschützer, Wasserspeicher und Lebensraum.")
+mc("Wie nehmen Bäume CO₂ aus der Luft auf?", ["durch Fotosynthese in den Blättern", "über die Wurzeln aus dem Boden",
+   "durch die Rinde nachts", "gar nicht"], 0, "Mit Licht, Wasser und CO₂ bauen sie Zucker und Holz auf und geben Sauerstoff ab.")
+tf("Holz speichert Kohlenstoff, solange es nicht verbrannt wird oder verrottet.", True,
+   "Richtig. Ein Holzhaus oder ein Holzmöbel hält den Kohlenstoff lange fest.")
+mc("Was ist eine Monokultur im Wald?", ["ein Wald aus nur einer Baumart, oft gleich alt", "ein Wald mit vielen Baumarten",
+   "ein einzelner Baum", "ein Wald ohne Tiere"], 0, "Viele Fichtenforste in Deutschland sind Monokulturen.")
+mc("Warum sind Mischwälder widerstandsfähiger als Monokulturen?", ["Schädlinge und Stürme treffen nicht alle Bäume gleich stark.",
+   "Mischwälder wachsen schneller.", "In Mischwäldern regnet es mehr.", "Mischwälder brauchen kein Wasser."], 0,
+   "Fällt eine Baumart aus, bleiben die anderen stehen.")
+mc("Welcher Schädling hat in den letzten Jahren in Thüringen und im Harz viele Fichten zerstört?", ["der Borkenkäfer",
+   "der Maikäfer", "der Marienkäfer", "der Kartoffelkäfer"], 0,
+   "Nach trockenen, heißen Sommern sind Fichten geschwächt, der Borkenkäfer vermehrt sich stark.")
+mc("Warum leiden Fichten besonders unter heißen, trockenen Sommern?", ["Sie haben flache Wurzeln und brauchen viel Wasser.",
+   "Sie mögen keine Sonne.", "Sie verlieren im Sommer die Nadeln.", "Sie wachsen nur im Wasser."], 0,
+   "Flachwurzler kommen in Trockenzeiten nicht an tiefes Wasser.")
+mc("Was bedeutet „Waldumbau“?", ["Fichtenforste nach und nach in klimastabile Mischwälder umwandeln",
+   "Wälder abholzen und Häuser bauen", "Bäume anmalen", "Wälder einzäunen"], 0,
+   "Man pflanzt z. B. Buchen, Eichen und Tannen dazu.")
+mc("Was zeigt das FSC- oder PEFC-Siegel auf Holz und Papier?", ["dass das Holz aus nachhaltig bewirtschafteten Wäldern stammt",
+   "dass das Holz besonders billig ist", "dass es aus dem Regenwald kommt", "dass es wasserfest ist"], 0,
+   "Solche Siegel helfen beim nachhaltigen Einkaufen.")
+mc("Woher stammen die meisten Weihnachtsbäume in Deutschland?", ["aus Plantagen (Weihnachtsbaumkulturen)",
+   "aus dem Regenwald", "aus Naturschutzgebieten", "aus dem Meer"], 0,
+   "Die meisten werden auf Feldern als Kultur angebaut, oft über 8 bis 12 Jahre.")
+mc("Welche Baumart ist in Deutschland der beliebteste Weihnachtsbaum?", ["Nordmanntanne", "Eiche", "Birke", "Palme"], 0,
+   "Die Nordmanntanne nadelt wenig und ist deshalb am beliebtesten.")
+multi("Was macht einen Weihnachtsbaum nachhaltiger?", ["aus der Region statt mit langem Transport", "aus Bio-Anbau ohne Spritzmittel",
+      "Bio-Siegel oder FSC-Siegel", "jedes Jahr ein Plastikbaum, der nach einem Jahr weggeworfen wird"], [0, 1, 2],
+      "Kurze Wege und ohne Gift. Ein Plastikbaum lohnt sich erst nach vielen Jahren Nutzung.")
+tf("Ein Plastik-Weihnachtsbaum ist immer umweltfreundlicher als ein echter Baum.", False,
+   "Falsch. Ein Plastikbaum müsste viele Jahre (oft über 10) benutzt werden, damit er besser abschneidet.")
+mc("Was passiert in vielen Orten nach Weihnachten mit den Bäumen?", ["Sie werden eingesammelt und kompostiert oder zu Energie verbrannt.",
+   "Sie werden wieder eingepflanzt.", "Sie kommen in den Restmüll.", "Sie werden ins Meer geworfen."], 0,
+   "So wird der Baum noch verwertet.")
+mc("Was ist der ökologische Fußabdruck?", ["wie viel Fläche der Erde man für seinen Lebensstil braucht",
+   "die Schuhgröße", "die Spur im Waldboden", "die Zahl der Bäume im Garten"], 0,
+   "Er zeigt, wie viel Natur jemand verbraucht, z. B. für Essen, Wohnen und Verkehr.")
+mc("Was bedeutet der „Erdüberlastungstag“?", ["den Tag, an dem die Menschheit alle Ressourcen verbraucht hat, die die Erde im Jahr erneuern kann",
+   "einen Feiertag", "den kürzesten Tag des Jahres", "den Tag mit den meisten Erdbeben"], 0,
+   "Er liegt inzwischen schon im Sommer. Danach leben wir auf Kosten der Zukunft.")
+multi("Was ist im Alltag nachhaltig?", ["Fahrrad fahren oder Bus nehmen statt Auto", "regionale und saisonale Lebensmittel",
+      "Dinge reparieren statt neu kaufen", "das Licht in leeren Räumen anlassen"], [0, 1, 2], "Kleine Dinge summieren sich.")
+mc("Was bedeutet „saisonal“ beim Einkaufen?", ["Obst und Gemüse kaufen, das gerade bei uns geerntet wird",
+   "nur im Sommer einkaufen", "nur Tiefkühlware kaufen", "nur exotische Früchte kaufen"], 0,
+   "Erdbeeren im Juni statt im Dezember aus dem Flugzeug.")
+mc("Welches Gas ist vor allem für den menschengemachten Klimawandel verantwortlich?", ["Kohlenstoffdioxid (CO₂)", "Sauerstoff",
+   "Stickstoff", "Helium"], 0, "CO₂ entsteht vor allem beim Verbrennen von Kohle, Erdöl und Erdgas.")
+mc("Was ist der Treibhauseffekt?", ["Gase in der Luft halten Wärme fest, die die Erde abstrahlt.", "Gewächshäuser heizen die Erde.",
+   "Die Sonne wird heißer.", "Der Mond spiegelt Wärme zur Erde."], 0,
+   "Ein natürlicher Treibhauseffekt ist lebenswichtig. Durch mehr CO₂ wird er verstärkt.")
+tf("Ohne den natürlichen Treibhauseffekt wäre es auf der Erde viel kälter.", True,
+   "Richtig. Die Durchschnittstemperatur läge bei etwa −18 °C statt etwa +15 °C.")
+multi("Welche Folgen hat der Klimawandel?", ["mehr Hitze und Dürre", "Gletscher schmelzen", "der Meeresspiegel steigt",
+      "die Erde dreht sich langsamer"], [0, 1, 2], "Auch Starkregen und Stürme werden häufiger.")
+multi("Welche Energiequellen sind erneuerbar?", ["Windkraft", "Sonnenenergie", "Wasserkraft", "Erdöl", "Braunkohle"], [0, 1, 2],
+      "Erneuerbare Energien stehen immer wieder zur Verfügung und setzen beim Betrieb kaum CO₂ frei. Erdöl und Kohle sind endlich.")
+mc("Warum gilt Holz als nachwachsender Rohstoff?", ["Bäume wachsen wieder nach, wenn man nachpflanzt.", "Holz wächst im Lager weiter.",
+   "Holz ist aus Plastik.", "Holz kommt aus Erdöl."], 0, "Wichtig ist, nicht mehr zu ernten, als nachwächst.")
+mc("Was ist Abholzung des Regenwaldes vor allem eine Folge von?", ["Flächen für Rinderweiden, Soja- und Palmölplantagen",
+   "zu viel Regen", "Vulkanausbrüchen", "Tourismus in der Antarktis"], 0,
+   "Für Fleisch, Futter und Palmöl werden riesige Flächen gerodet.")
+tf("Wenn Regenwald brennt, wird CO₂ freigesetzt.", True, "Richtig. Der gespeicherte Kohlenstoff geht dann in die Luft.")
+mc("Was bedeutet „Recycling“?", ["Abfälle sammeln und daraus neue Rohstoffe oder Produkte machen", "Müll verbrennen",
+   "Müll im Wald vergraben", "Fahrrad fahren"], 0, "Zum Beispiel wird aus Altpapier neues Papier.")
+order("Ordne von „am nachhaltigsten“ bis „am wenigsten nachhaltig“.",
+      ["Müll vermeiden", "wiederverwenden", "recyceln", "verbrennen", "deponieren"],
+      "Am besten ist Abfall, der gar nicht erst entsteht.")
+mc("Ein Baum braucht etwa 80 bis 100 Jahre, bis er als Bauholz geerntet wird. Was folgt daraus für die Forstwirtschaft?",
+   ["Man muss sehr langfristig planen, über Generationen.", "Man kann jedes Jahr alles abholzen.", "Bäume sind unwichtig.",
+    "Man pflanzt besser gar nicht nach."], 0, "Förster pflanzen heute für ihre Enkel.")
+calc("Ein Hektar Wald bindet ungefähr 10 Tonnen CO₂ im Jahr. Wie viel CO₂ binden 5 Hektar in einem Jahr?", "50 t",
+     "5 · 10 t = 50 t.", "Hektar mal Tonnen pro Hektar.")
+calc("Ein Mensch in Deutschland verursacht etwa 10 Tonnen CO₂ im Jahr. Wie viel verursachen 4 Personen zusammen?", "40 t",
+     "4 · 10 t = 40 t.")
+calc("Ein Weihnachtsbaum wächst 10 Jahre auf der Plantage. Er wird mit 2 m Höhe geschlagen. Wie viele Zentimeter ist er im Durchschnitt pro Jahr gewachsen?", "20 cm",
+     "2 m = 200 cm, 200 cm : 10 = 20 cm pro Jahr.")
+mc("Was ist ein Naturschutzgebiet?", ["ein Gebiet, in dem Natur und seltene Arten besonders geschützt sind",
+   "ein Gebiet für Industrie", "ein Freizeitpark", "ein Gebiet ohne Pflanzen"], 0,
+   "Dort gelten strenge Regeln, z. B. Wege nicht verlassen.")
+mc("Welcher Nationalpark liegt in Thüringen?", ["Nationalpark Hainich", "Nationalpark Wattenmeer", "Nationalpark Bayerischer Wald",
+   "Nationalpark Jasmund"], 0, "Der Hainich ist bekannt für seine alten Buchenwälder und gehört zum UNESCO-Welterbe.")
+tf("Im Nationalpark Hainich darf sich ein großer Teil des Waldes ohne Holzernte natürlich entwickeln.", True,
+   "Richtig. „Natur Natur sein lassen“ ist dort das Ziel.")
+mc("Was sind die „Ziele für nachhaltige Entwicklung“ (SDGs) der Vereinten Nationen?", ["17 weltweite Ziele, z. B. kein Hunger, Klimaschutz, Bildung",
+   "17 Fußballregeln", "17 Länder der EU", "17 Naturschutzgebiete"], 0, "Alle Staaten haben sich 2015 darauf geeinigt.")
+cloze("Wer nachhaltig handelt, verbraucht nur so viel, wie ___ kann. Wälder speichern ___, deshalb sind sie wichtig für den ___.",
+      [["nachwachsen", "nachwächst", "sich erneuern"], ["CO2", "CO₂", "Kohlenstoffdioxid", "Kohlendioxid", "Kohlenstoff"],
+       ["Klimaschutz", "Klima"]], "Nachhaltigkeit, CO₂-Speicher und Klimaschutz gehören zusammen.")
+short("Wie heißt die Wirtschaft, die Wälder pflegt und Holz erntet?", ["Forstwirtschaft", "Forst"],
+      "Förster und Försterinnen arbeiten in der Forstwirtschaft.")
+short("Wie heißt das Gas, das Pflanzen bei der Fotosynthese abgeben?", ["Sauerstoff", "O2", "O₂"],
+      "Pflanzen nehmen CO₂ auf und geben Sauerstoff ab.")
+mc("Welche Verkehrsmittel verursachen pro Person und Kilometer am wenigsten CO₂?", ["Fahrrad und Zug", "Flugzeug",
+   "Auto mit einer Person", "Kreuzfahrtschiff"], 0, "Zu Fuß und mit dem Rad entsteht gar kein CO₂ beim Fahren.")
+mc("Was ist „virtuelles Wasser“?", ["das Wasser, das zur Herstellung eines Produkts verbraucht wurde", "Wasser im Computerspiel",
+   "Regenwasser", "Wasser in Wolken"], 0, "Für ein Kilo Rindfleisch braucht man z. B. rund 15.000 Liter Wasser.")
+mc("Was bedeutet „Kahlschlag“?", ["Alle Bäume einer Fläche werden auf einmal gefällt.", "Ein Baum verliert im Herbst die Blätter.",
+   "Ein Förster schneidet einzelne Äste ab.", "Ein Wald wird neu gepflanzt."], 0,
+   "Kahlschläge schaden Boden und Tieren. Nachhaltiger ist es, nur einzelne Bäume zu entnehmen.")
+free("Nenne zwei Gründe, warum ein Mischwald besser mit dem Klimawandel zurechtkommt als ein Fichtenforst.",
+     "Im Mischwald wachsen verschiedene Baumarten. Wenn Trockenheit oder Borkenkäfer eine Art schwächen, bleiben die anderen stehen. "
+     "Laubbäume wie Buche und Eiche wurzeln tiefer und kommen besser an Wasser.",
+     ["verschiedene Baumarten, Ausfall einer Art ist nicht so schlimm", "tiefere Wurzeln oder weniger Schädlinge genannt"])
+free("Beschreibe in 2 bis 3 Sätzen, was deine Familie beim Weihnachtsbaum nachhaltig machen kann.",
+     "Wir kaufen einen Baum aus der Region, am besten mit Bio-Siegel und ohne Spritzmittel. Nach Weihnachten geben wir ihn zur Sammlung, "
+     "damit er kompostiert wird. Oder wir nehmen einen Baum im Topf, der danach wieder eingepflanzt wird.",
+     ["regional oder Bio genannt", "Verwertung nach Weihnachten oder Topfbaum genannt"])
 
 
 def main(out):
