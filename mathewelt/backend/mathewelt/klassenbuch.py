@@ -67,6 +67,8 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
         "ausdehnung": ["ausdehnung", "dehnung", "verlaengerung", "laengenausdehnung", "bimetall", "volumenausdehnung"],
         "waermeuebertragung": ["waermeuebertragung", "waermeleitung", "waermestroemung", "waermestrahlung", "daemmung",
                                "waermedaemmung", "leidenfrost", "konvektion", "isolation"],
+        # 0.1.38
+        "protokoll": ["protokoll", "versuchsprotokoll", "hypothese", "messfehler", "messreihe", "experimentieren"],
     },
     "geografie": {
         "erdaufbau": ["platten", "plattenbewegung", "plattentektonik", "kontinentaldrift", "erdkruste", "erdmantel",
@@ -83,6 +85,9 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
         "landwirtschaft": ["landwirtschaft", "ernaehrung", "anbau", "plantage"],
         "energie": ["energierohstoff", "erdoel", "kohle", "erdgas", "erneuerbar"],
         "tourismus": ["tourismus", "freizeit", "urlaub"],
+        # 0.1.38
+        "nachhaltigkeit": ["nachhaltigkeit", "nachhaltig", "weihnachtsbaum", "weihnachtsbaeume", "forstwirtschaft", "fussabdruck",
+                           "klimaschutz", "klimawandel", "waldsterben", "mischwald", "borkenkaefer"],
     },
     "chemie": {
         "labor": ["labor", "laborfuehrerschein", "belehrung", "sicherheit", "brenner", "laborgeraete", "gasbrenner"],

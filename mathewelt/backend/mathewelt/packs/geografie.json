@@ -78,6 +78,11 @@
    "id": "regionen",
    "name": "Afrika, Lateinamerika und Asien auf der Karte",
    "grade": "7/8"
+  },
+  {
+   "id": "nachhaltigkeit",
+   "name": "Nachhaltigkeit, Wald und Klimaschutz",
+   "grade": "7/8"
   }
  ],
  "tasks": [
@@ -7466,6 +7471,664 @@
    },
    "answer": "bo",
    "explain": "Bolivien liegt in den Anden und hat seit 1884 keinen Zugang zum Meer mehr."
+  },
+  {
+   "id": "geo-nachhaltigkeit-01",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was bedeutet „nachhaltig“?",
+   "options": [
+    "so handeln, dass auch spätere Generationen noch gut leben können",
+    "möglichst schnell möglichst viel verbrauchen",
+    "nur an heute denken",
+    "alles verbieten"
+   ],
+   "answer": 0,
+   "explain": "Nachhaltig heißt: heute nur so viel nutzen, dass für morgen genug bleibt."
+  },
+  {
+   "id": "geo-nachhaltigkeit-02",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Woher kommt der Begriff Nachhaltigkeit ursprünglich?",
+   "options": [
+    "aus der Forstwirtschaft",
+    "aus dem Fußball",
+    "aus der Raumfahrt",
+    "aus der Computertechnik"
+   ],
+   "answer": 0,
+   "explain": "Hans Carl von Carlowitz schrieb 1713: Man soll nur so viel Holz schlagen, wie nachwachsen kann."
+  },
+  {
+   "id": "geo-nachhaltigkeit-03",
+   "topic": "nachhaltigkeit",
+   "format": "tf",
+   "q": "Ein Wald wird nachhaltig genutzt, wenn nicht mehr Holz geschlagen wird, als nachwächst.",
+   "answer": true,
+   "explain": "Richtig. So bleibt der Wald dauerhaft erhalten."
+  },
+  {
+   "id": "geo-nachhaltigkeit-04",
+   "topic": "nachhaltigkeit",
+   "format": "match",
+   "q": "Ordne die drei Säulen der Nachhaltigkeit zu.",
+   "pairs": [
+    [
+     "Ökologie",
+     "Natur und Umwelt schützen"
+    ],
+    [
+     "Ökonomie",
+     "wirtschaftlich gut auskommen"
+    ],
+    [
+     "Soziales",
+     "gerecht und gut zusammenleben"
+    ]
+   ],
+   "explain": "Nachhaltig ist etwas erst, wenn alle drei Bereiche beachtet werden."
+  },
+  {
+   "id": "geo-nachhaltigkeit-05",
+   "topic": "nachhaltigkeit",
+   "format": "multi",
+   "q": "Was leistet ein Wald für Mensch und Umwelt?",
+   "options": [
+    "Er speichert Kohlenstoffdioxid (CO₂).",
+    "Er bildet Sauerstoff.",
+    "Er speichert Wasser und schützt vor Erosion.",
+    "Er erhöht den Meeresspiegel."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Wälder sind Klimaschützer, Wasserspeicher und Lebensraum."
+  },
+  {
+   "id": "geo-nachhaltigkeit-06",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Wie nehmen Bäume CO₂ aus der Luft auf?",
+   "options": [
+    "durch Fotosynthese in den Blättern",
+    "über die Wurzeln aus dem Boden",
+    "durch die Rinde nachts",
+    "gar nicht"
+   ],
+   "answer": 0,
+   "explain": "Mit Licht, Wasser und CO₂ bauen sie Zucker und Holz auf und geben Sauerstoff ab."
+  },
+  {
+   "id": "geo-nachhaltigkeit-07",
+   "topic": "nachhaltigkeit",
+   "format": "tf",
+   "q": "Holz speichert Kohlenstoff, solange es nicht verbrannt wird oder verrottet.",
+   "answer": true,
+   "explain": "Richtig. Ein Holzhaus oder ein Holzmöbel hält den Kohlenstoff lange fest."
+  },
+  {
+   "id": "geo-nachhaltigkeit-08",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was ist eine Monokultur im Wald?",
+   "options": [
+    "ein Wald aus nur einer Baumart, oft gleich alt",
+    "ein Wald mit vielen Baumarten",
+    "ein einzelner Baum",
+    "ein Wald ohne Tiere"
+   ],
+   "answer": 0,
+   "explain": "Viele Fichtenforste in Deutschland sind Monokulturen."
+  },
+  {
+   "id": "geo-nachhaltigkeit-09",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Warum sind Mischwälder widerstandsfähiger als Monokulturen?",
+   "options": [
+    "Schädlinge und Stürme treffen nicht alle Bäume gleich stark.",
+    "Mischwälder wachsen schneller.",
+    "In Mischwäldern regnet es mehr.",
+    "Mischwälder brauchen kein Wasser."
+   ],
+   "answer": 0,
+   "explain": "Fällt eine Baumart aus, bleiben die anderen stehen."
+  },
+  {
+   "id": "geo-nachhaltigkeit-10",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Welcher Schädling hat in den letzten Jahren in Thüringen und im Harz viele Fichten zerstört?",
+   "options": [
+    "der Borkenkäfer",
+    "der Maikäfer",
+    "der Marienkäfer",
+    "der Kartoffelkäfer"
+   ],
+   "answer": 0,
+   "explain": "Nach trockenen, heißen Sommern sind Fichten geschwächt, der Borkenkäfer vermehrt sich stark."
+  },
+  {
+   "id": "geo-nachhaltigkeit-11",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Warum leiden Fichten besonders unter heißen, trockenen Sommern?",
+   "options": [
+    "Sie haben flache Wurzeln und brauchen viel Wasser.",
+    "Sie mögen keine Sonne.",
+    "Sie verlieren im Sommer die Nadeln.",
+    "Sie wachsen nur im Wasser."
+   ],
+   "answer": 0,
+   "explain": "Flachwurzler kommen in Trockenzeiten nicht an tiefes Wasser."
+  },
+  {
+   "id": "geo-nachhaltigkeit-12",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was bedeutet „Waldumbau“?",
+   "options": [
+    "Fichtenforste nach und nach in klimastabile Mischwälder umwandeln",
+    "Wälder abholzen und Häuser bauen",
+    "Bäume anmalen",
+    "Wälder einzäunen"
+   ],
+   "answer": 0,
+   "explain": "Man pflanzt z. B. Buchen, Eichen und Tannen dazu."
+  },
+  {
+   "id": "geo-nachhaltigkeit-13",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was zeigt das FSC- oder PEFC-Siegel auf Holz und Papier?",
+   "options": [
+    "dass das Holz aus nachhaltig bewirtschafteten Wäldern stammt",
+    "dass das Holz besonders billig ist",
+    "dass es aus dem Regenwald kommt",
+    "dass es wasserfest ist"
+   ],
+   "answer": 0,
+   "explain": "Solche Siegel helfen beim nachhaltigen Einkaufen."
+  },
+  {
+   "id": "geo-nachhaltigkeit-14",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Woher stammen die meisten Weihnachtsbäume in Deutschland?",
+   "options": [
+    "aus Plantagen (Weihnachtsbaumkulturen)",
+    "aus dem Regenwald",
+    "aus Naturschutzgebieten",
+    "aus dem Meer"
+   ],
+   "answer": 0,
+   "explain": "Die meisten werden auf Feldern als Kultur angebaut, oft über 8 bis 12 Jahre."
+  },
+  {
+   "id": "geo-nachhaltigkeit-15",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Welche Baumart ist in Deutschland der beliebteste Weihnachtsbaum?",
+   "options": [
+    "Nordmanntanne",
+    "Eiche",
+    "Birke",
+    "Palme"
+   ],
+   "answer": 0,
+   "explain": "Die Nordmanntanne nadelt wenig und ist deshalb am beliebtesten."
+  },
+  {
+   "id": "geo-nachhaltigkeit-16",
+   "topic": "nachhaltigkeit",
+   "format": "multi",
+   "q": "Was macht einen Weihnachtsbaum nachhaltiger?",
+   "options": [
+    "aus der Region statt mit langem Transport",
+    "aus Bio-Anbau ohne Spritzmittel",
+    "Bio-Siegel oder FSC-Siegel",
+    "jedes Jahr ein Plastikbaum, der nach einem Jahr weggeworfen wird"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Kurze Wege und ohne Gift. Ein Plastikbaum lohnt sich erst nach vielen Jahren Nutzung."
+  },
+  {
+   "id": "geo-nachhaltigkeit-17",
+   "topic": "nachhaltigkeit",
+   "format": "tf",
+   "q": "Ein Plastik-Weihnachtsbaum ist immer umweltfreundlicher als ein echter Baum.",
+   "answer": false,
+   "explain": "Falsch. Ein Plastikbaum müsste viele Jahre (oft über 10) benutzt werden, damit er besser abschneidet."
+  },
+  {
+   "id": "geo-nachhaltigkeit-18",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was passiert in vielen Orten nach Weihnachten mit den Bäumen?",
+   "options": [
+    "Sie werden eingesammelt und kompostiert oder zu Energie verbrannt.",
+    "Sie werden wieder eingepflanzt.",
+    "Sie kommen in den Restmüll.",
+    "Sie werden ins Meer geworfen."
+   ],
+   "answer": 0,
+   "explain": "So wird der Baum noch verwertet."
+  },
+  {
+   "id": "geo-nachhaltigkeit-19",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was ist der ökologische Fußabdruck?",
+   "options": [
+    "wie viel Fläche der Erde man für seinen Lebensstil braucht",
+    "die Schuhgröße",
+    "die Spur im Waldboden",
+    "die Zahl der Bäume im Garten"
+   ],
+   "answer": 0,
+   "explain": "Er zeigt, wie viel Natur jemand verbraucht, z. B. für Essen, Wohnen und Verkehr."
+  },
+  {
+   "id": "geo-nachhaltigkeit-20",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was bedeutet der „Erdüberlastungstag“?",
+   "options": [
+    "den Tag, an dem die Menschheit alle Ressourcen verbraucht hat, die die Erde im Jahr erneuern kann",
+    "einen Feiertag",
+    "den kürzesten Tag des Jahres",
+    "den Tag mit den meisten Erdbeben"
+   ],
+   "answer": 0,
+   "explain": "Er liegt inzwischen schon im Sommer. Danach leben wir auf Kosten der Zukunft."
+  },
+  {
+   "id": "geo-nachhaltigkeit-21",
+   "topic": "nachhaltigkeit",
+   "format": "multi",
+   "q": "Was ist im Alltag nachhaltig?",
+   "options": [
+    "Fahrrad fahren oder Bus nehmen statt Auto",
+    "regionale und saisonale Lebensmittel",
+    "Dinge reparieren statt neu kaufen",
+    "das Licht in leeren Räumen anlassen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Kleine Dinge summieren sich."
+  },
+  {
+   "id": "geo-nachhaltigkeit-22",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was bedeutet „saisonal“ beim Einkaufen?",
+   "options": [
+    "Obst und Gemüse kaufen, das gerade bei uns geerntet wird",
+    "nur im Sommer einkaufen",
+    "nur Tiefkühlware kaufen",
+    "nur exotische Früchte kaufen"
+   ],
+   "answer": 0,
+   "explain": "Erdbeeren im Juni statt im Dezember aus dem Flugzeug."
+  },
+  {
+   "id": "geo-nachhaltigkeit-23",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Welches Gas ist vor allem für den menschengemachten Klimawandel verantwortlich?",
+   "options": [
+    "Kohlenstoffdioxid (CO₂)",
+    "Sauerstoff",
+    "Stickstoff",
+    "Helium"
+   ],
+   "answer": 0,
+   "explain": "CO₂ entsteht vor allem beim Verbrennen von Kohle, Erdöl und Erdgas."
+  },
+  {
+   "id": "geo-nachhaltigkeit-24",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was ist der Treibhauseffekt?",
+   "options": [
+    "Gase in der Luft halten Wärme fest, die die Erde abstrahlt.",
+    "Gewächshäuser heizen die Erde.",
+    "Die Sonne wird heißer.",
+    "Der Mond spiegelt Wärme zur Erde."
+   ],
+   "answer": 0,
+   "explain": "Ein natürlicher Treibhauseffekt ist lebenswichtig. Durch mehr CO₂ wird er verstärkt."
+  },
+  {
+   "id": "geo-nachhaltigkeit-25",
+   "topic": "nachhaltigkeit",
+   "format": "tf",
+   "q": "Ohne den natürlichen Treibhauseffekt wäre es auf der Erde viel kälter.",
+   "answer": true,
+   "explain": "Richtig. Die Durchschnittstemperatur läge bei etwa −18 °C statt etwa +15 °C."
+  },
+  {
+   "id": "geo-nachhaltigkeit-26",
+   "topic": "nachhaltigkeit",
+   "format": "multi",
+   "q": "Welche Folgen hat der Klimawandel?",
+   "options": [
+    "mehr Hitze und Dürre",
+    "Gletscher schmelzen",
+    "der Meeresspiegel steigt",
+    "die Erde dreht sich langsamer"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Auch Starkregen und Stürme werden häufiger."
+  },
+  {
+   "id": "geo-nachhaltigkeit-27",
+   "topic": "nachhaltigkeit",
+   "format": "multi",
+   "q": "Welche Energiequellen sind erneuerbar?",
+   "options": [
+    "Windkraft",
+    "Sonnenenergie",
+    "Wasserkraft",
+    "Erdöl",
+    "Braunkohle"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Erneuerbare Energien stehen immer wieder zur Verfügung und setzen beim Betrieb kaum CO₂ frei. Erdöl und Kohle sind endlich."
+  },
+  {
+   "id": "geo-nachhaltigkeit-28",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Warum gilt Holz als nachwachsender Rohstoff?",
+   "options": [
+    "Bäume wachsen wieder nach, wenn man nachpflanzt.",
+    "Holz wächst im Lager weiter.",
+    "Holz ist aus Plastik.",
+    "Holz kommt aus Erdöl."
+   ],
+   "answer": 0,
+   "explain": "Wichtig ist, nicht mehr zu ernten, als nachwächst."
+  },
+  {
+   "id": "geo-nachhaltigkeit-29",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was ist Abholzung des Regenwaldes vor allem eine Folge von?",
+   "options": [
+    "Flächen für Rinderweiden, Soja- und Palmölplantagen",
+    "zu viel Regen",
+    "Vulkanausbrüchen",
+    "Tourismus in der Antarktis"
+   ],
+   "answer": 0,
+   "explain": "Für Fleisch, Futter und Palmöl werden riesige Flächen gerodet."
+  },
+  {
+   "id": "geo-nachhaltigkeit-30",
+   "topic": "nachhaltigkeit",
+   "format": "tf",
+   "q": "Wenn Regenwald brennt, wird CO₂ freigesetzt.",
+   "answer": true,
+   "explain": "Richtig. Der gespeicherte Kohlenstoff geht dann in die Luft."
+  },
+  {
+   "id": "geo-nachhaltigkeit-31",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was bedeutet „Recycling“?",
+   "options": [
+    "Abfälle sammeln und daraus neue Rohstoffe oder Produkte machen",
+    "Müll verbrennen",
+    "Müll im Wald vergraben",
+    "Fahrrad fahren"
+   ],
+   "answer": 0,
+   "explain": "Zum Beispiel wird aus Altpapier neues Papier."
+  },
+  {
+   "id": "geo-nachhaltigkeit-32",
+   "topic": "nachhaltigkeit",
+   "format": "order",
+   "q": "Ordne von „am nachhaltigsten“ bis „am wenigsten nachhaltig“.",
+   "items": [
+    "Müll vermeiden",
+    "wiederverwenden",
+    "recyceln",
+    "verbrennen",
+    "deponieren"
+   ],
+   "explain": "Am besten ist Abfall, der gar nicht erst entsteht."
+  },
+  {
+   "id": "geo-nachhaltigkeit-33",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Ein Baum braucht etwa 80 bis 100 Jahre, bis er als Bauholz geerntet wird. Was folgt daraus für die Forstwirtschaft?",
+   "options": [
+    "Man muss sehr langfristig planen, über Generationen.",
+    "Man kann jedes Jahr alles abholzen.",
+    "Bäume sind unwichtig.",
+    "Man pflanzt besser gar nicht nach."
+   ],
+   "answer": 0,
+   "explain": "Förster pflanzen heute für ihre Enkel."
+  },
+  {
+   "id": "geo-nachhaltigkeit-34",
+   "topic": "nachhaltigkeit",
+   "format": "short",
+   "q": "Ein Hektar Wald bindet ungefähr 10 Tonnen CO₂ im Jahr. Wie viel CO₂ binden 5 Hektar in einem Jahr?",
+   "answers": [
+    "50 t"
+   ],
+   "strict": true,
+   "hint": "Hektar mal Tonnen pro Hektar.",
+   "explain": "5 · 10 t = 50 t."
+  },
+  {
+   "id": "geo-nachhaltigkeit-35",
+   "topic": "nachhaltigkeit",
+   "format": "short",
+   "q": "Ein Mensch in Deutschland verursacht etwa 10 Tonnen CO₂ im Jahr. Wie viel verursachen 4 Personen zusammen?",
+   "answers": [
+    "40 t"
+   ],
+   "strict": true,
+   "explain": "4 · 10 t = 40 t."
+  },
+  {
+   "id": "geo-nachhaltigkeit-36",
+   "topic": "nachhaltigkeit",
+   "format": "short",
+   "q": "Ein Weihnachtsbaum wächst 10 Jahre auf der Plantage. Er wird mit 2 m Höhe geschlagen. Wie viele Zentimeter ist er im Durchschnitt pro Jahr gewachsen?",
+   "answers": [
+    "20 cm"
+   ],
+   "strict": true,
+   "explain": "2 m = 200 cm, 200 cm : 10 = 20 cm pro Jahr."
+  },
+  {
+   "id": "geo-nachhaltigkeit-37",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was ist ein Naturschutzgebiet?",
+   "options": [
+    "ein Gebiet, in dem Natur und seltene Arten besonders geschützt sind",
+    "ein Gebiet für Industrie",
+    "ein Freizeitpark",
+    "ein Gebiet ohne Pflanzen"
+   ],
+   "answer": 0,
+   "explain": "Dort gelten strenge Regeln, z. B. Wege nicht verlassen."
+  },
+  {
+   "id": "geo-nachhaltigkeit-38",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Welcher Nationalpark liegt in Thüringen?",
+   "options": [
+    "Nationalpark Hainich",
+    "Nationalpark Wattenmeer",
+    "Nationalpark Bayerischer Wald",
+    "Nationalpark Jasmund"
+   ],
+   "answer": 0,
+   "explain": "Der Hainich ist bekannt für seine alten Buchenwälder und gehört zum UNESCO-Welterbe."
+  },
+  {
+   "id": "geo-nachhaltigkeit-39",
+   "topic": "nachhaltigkeit",
+   "format": "tf",
+   "q": "Im Nationalpark Hainich darf sich ein großer Teil des Waldes ohne Holzernte natürlich entwickeln.",
+   "answer": true,
+   "explain": "Richtig. „Natur Natur sein lassen“ ist dort das Ziel."
+  },
+  {
+   "id": "geo-nachhaltigkeit-40",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was sind die „Ziele für nachhaltige Entwicklung“ (SDGs) der Vereinten Nationen?",
+   "options": [
+    "17 weltweite Ziele, z. B. kein Hunger, Klimaschutz, Bildung",
+    "17 Fußballregeln",
+    "17 Länder der EU",
+    "17 Naturschutzgebiete"
+   ],
+   "answer": 0,
+   "explain": "Alle Staaten haben sich 2015 darauf geeinigt."
+  },
+  {
+   "id": "geo-nachhaltigkeit-41",
+   "topic": "nachhaltigkeit",
+   "format": "cloze",
+   "q": "Wer nachhaltig handelt, verbraucht nur so viel, wie ___ kann. Wälder speichern ___, deshalb sind sie wichtig für den ___.",
+   "gaps": [
+    [
+     "nachwachsen",
+     "nachwächst",
+     "sich erneuern"
+    ],
+    [
+     "CO2",
+     "CO₂",
+     "Kohlenstoffdioxid",
+     "Kohlendioxid",
+     "Kohlenstoff"
+    ],
+    [
+     "Klimaschutz",
+     "Klima"
+    ]
+   ],
+   "explain": "Nachhaltigkeit, CO₂-Speicher und Klimaschutz gehören zusammen."
+  },
+  {
+   "id": "geo-nachhaltigkeit-42",
+   "topic": "nachhaltigkeit",
+   "format": "short",
+   "q": "Wie heißt die Wirtschaft, die Wälder pflegt und Holz erntet?",
+   "answers": [
+    "Forstwirtschaft",
+    "Forst"
+   ],
+   "explain": "Förster und Försterinnen arbeiten in der Forstwirtschaft."
+  },
+  {
+   "id": "geo-nachhaltigkeit-43",
+   "topic": "nachhaltigkeit",
+   "format": "short",
+   "q": "Wie heißt das Gas, das Pflanzen bei der Fotosynthese abgeben?",
+   "answers": [
+    "Sauerstoff",
+    "O2",
+    "O₂"
+   ],
+   "explain": "Pflanzen nehmen CO₂ auf und geben Sauerstoff ab."
+  },
+  {
+   "id": "geo-nachhaltigkeit-44",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Welche Verkehrsmittel verursachen pro Person und Kilometer am wenigsten CO₂?",
+   "options": [
+    "Fahrrad und Zug",
+    "Flugzeug",
+    "Auto mit einer Person",
+    "Kreuzfahrtschiff"
+   ],
+   "answer": 0,
+   "explain": "Zu Fuß und mit dem Rad entsteht gar kein CO₂ beim Fahren."
+  },
+  {
+   "id": "geo-nachhaltigkeit-45",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was ist „virtuelles Wasser“?",
+   "options": [
+    "das Wasser, das zur Herstellung eines Produkts verbraucht wurde",
+    "Wasser im Computerspiel",
+    "Regenwasser",
+    "Wasser in Wolken"
+   ],
+   "answer": 0,
+   "explain": "Für ein Kilo Rindfleisch braucht man z. B. rund 15.000 Liter Wasser."
+  },
+  {
+   "id": "geo-nachhaltigkeit-46",
+   "topic": "nachhaltigkeit",
+   "format": "mc",
+   "q": "Was bedeutet „Kahlschlag“?",
+   "options": [
+    "Alle Bäume einer Fläche werden auf einmal gefällt.",
+    "Ein Baum verliert im Herbst die Blätter.",
+    "Ein Förster schneidet einzelne Äste ab.",
+    "Ein Wald wird neu gepflanzt."
+   ],
+   "answer": 0,
+   "explain": "Kahlschläge schaden Boden und Tieren. Nachhaltiger ist es, nur einzelne Bäume zu entnehmen."
+  },
+  {
+   "id": "geo-nachhaltigkeit-47",
+   "topic": "nachhaltigkeit",
+   "format": "free",
+   "q": "Nenne zwei Gründe, warum ein Mischwald besser mit dem Klimawandel zurechtkommt als ein Fichtenforst.",
+   "model": "Im Mischwald wachsen verschiedene Baumarten. Wenn Trockenheit oder Borkenkäfer eine Art schwächen, bleiben die anderen stehen. Laubbäume wie Buche und Eiche wurzeln tiefer und kommen besser an Wasser.",
+   "criteria": [
+    "verschiedene Baumarten, Ausfall einer Art ist nicht so schlimm",
+    "tiefere Wurzeln oder weniger Schädlinge genannt"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "geo-nachhaltigkeit-48",
+   "topic": "nachhaltigkeit",
+   "format": "free",
+   "q": "Beschreibe in 2 bis 3 Sätzen, was deine Familie beim Weihnachtsbaum nachhaltig machen kann.",
+   "model": "Wir kaufen einen Baum aus der Region, am besten mit Bio-Siegel und ohne Spritzmittel. Nach Weihnachten geben wir ihn zur Sammlung, damit er kompostiert wird. Oder wir nehmen einen Baum im Topf, der danach wieder eingepflanzt wird.",
+   "criteria": [
+    "regional oder Bio genannt",
+    "Verwertung nach Weihnachten oder Topfbaum genannt"
+   ],
+   "explain": ""
   }
  ]
 }

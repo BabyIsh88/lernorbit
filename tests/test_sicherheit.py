@@ -133,8 +133,9 @@ def test_huge_request_is_refused_before_storing(client, monkeypatch):
 def test_normal_answer_still_works(client, monkeypatch):
     s = _start(client, monkeypatch)
     tid = s["current"]["id"]
-    r = client.post(f"/api/child/task/{tid}/answer", headers=H_CHILD, json={"answer": {"text": "12345"}, "attempt_no": 1})
-    assert r.status_code == 200
+    sample = json.loads(appmod.state.mw.db.one("SELECT data FROM tasks WHERE id=?", (tid,))["data"])["sample"]
+    r = client.post(f"/api/child/task/{tid}/answer", headers=H_CHILD, json={"answer": sample, "attempt_no": 1})
+    assert r.status_code == 200 and r.json()["result"]["correct"]
     assert appmod.state.mw.db.one("SELECT attempts FROM tasks WHERE id=?", (tid,))["attempts"] == 1
 
 
