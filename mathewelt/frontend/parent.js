@@ -3,6 +3,7 @@
 import { KIND, goalsCard, kindLabel, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
 import { badgeSVG } from "./visual.js";
 import { todayCard } from "./lernwelt.js";
+import { boardAnswerText } from "./board.js";
 
 const kidGen = () => gen(names.child) || "den";
 
@@ -473,6 +474,7 @@ function timingLine(t) {
 }
 
 function fmtAnswer(a) {
+  if (a.tick !== undefined || a.points || a.deg !== undefined) return boardAnswerText(a);   // 0.1.37: Ziehen und Setzen
   if (a.q !== undefined) return `${a.q} Rest ${a.r || 0}`;
   if (a.choice) return a.choice;
   return a.text || "";
@@ -1024,6 +1026,8 @@ export async function pSettings(root) {
   const rpd = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.review_per_day ?? 4) === x }, x === 0 ? "aus" : `bis zu ${x}`)));
   const lsa = h("select", {}, [0, 15, 25, 35, 50].map((x) => h("option", { value: x, selected: (s.lehrstoff_anteil ?? 25) === x }, x === 0 ? "aus (nur höheres Gewicht im Thema)" : `${x} %`)));
   const etp = h("select", {}, [0, 2, 3, 4].map((x) => h("option", { value: x, selected: (s.etappen ?? 3) === x }, x === 0 ? "aus" : `${x} Etappen`)));
+  const ffOn = h("input", { type: "checkbox", checked: s.ferien_fitness ?? true });
+  const ffMin = h("select", {}, [5, 10, 15].map((x) => h("option", { value: x, selected: (s.ferien_minuten ?? 10) === x }, `etwa ${x} Minuten`)));
   const bsec = h("select", {}, [30, 60, 90, 120].map((x) => h("option", { value: x, selected: s.blitz_seconds === x }, `${x} Sekunden`)));
   const blev = h("select", {}, [["klein", "Kleines 1×1 (auch mit Lücke)"], ["gross", "Mit großem 1×1 (11–19)"]].map(([k, v]) => h("option", { value: k, selected: s.blitz_levels === k }, v)));
   root.append(h("div", { class: "eb-cards2" },
@@ -1033,6 +1037,9 @@ export async function pSettings(root) {
       field("Anteil", lsa), btn("Speichern", put(() => ({ lehrstoff_anteil: Number(lsa.value) })))),
     settingCard("Etappen im Mathe-Tagestraining", `Das Tagestraining wird in Etappen geteilt. Nach jeder Etappe sieht ${kid(false)} „Etappe geschafft“ und kann gleich weitermachen oder 2 Minuten Pause machen; die Pause zählt nicht als Übungszeit. Erst ab 8 Aufgaben, nicht bei der Lernzielkontrolle.`,
       field("Etappen", etp), btn("Speichern", put(() => ({ etappen: Number(etp.value) })))),
+    settingCard("☀️ Ferien-Fitness", `An Ferientagen von Montag bis Freitag kann ${kid(false)} freiwillig ein kurzes Training machen: unsichere und lange nicht geübte Themen, dazu fällige Aufgaben aus dem Fehlerheft. Ohne Stern, dafür mit eigenen Abzeichen. Ferientage erkennt die App über die Ferien-Sensoren oder einen lernfreien Tag mit „Ferien“ im Grund.`,
+      h("div", {}, h("label", { class: "inline eb-check" }, ffOn, "Ferien-Fitness anbieten"), field("Dauer", ffMin)),
+      btn("Speichern", put(() => ({ ferien_fitness: ffOn.checked, ferien_minuten: Number(ffMin.value) })))),
     settingCard("⚡ Blitzrunde Einmaleins", "Freiwillige Kopfrechen-Runde auf Zeit, ohne Sterne. Ein Rekord zählt jeweils für dieselbe Dauer.",
       h("div", { class: "eb-grid2" }, field("Dauer", bsec), field("Aufgaben", blev)),
       btn("Speichern", put(() => ({ blitz_seconds: Number(bsec.value), blitz_levels: blev.value }))))));
@@ -1154,7 +1161,7 @@ const AUDIT_KEYS = {
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", eltern_wort: "Anrede der Eltern", ha_praefix: "Präfix in Home Assistant", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor", lehrstoff_entity: "Lehrstoff-Textfeld", text: "Text", unknown: "nicht erkannt",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
-  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", etappen: "Etappen", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
+  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", etappen: "Etappen", ferien_fitness: "Ferien-Fitness", ferien_minuten: "Ferien-Fitness Minuten", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
 };
 const AUDIT_VALUES = {
   immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",

@@ -114,8 +114,8 @@ def test_generator_independent(gid):
             if a["type"] == "compare":
                 pass
             # falsche Antwort wird nie als richtig gewertet
-            if a["type"] == "number":
-                assert not check(a, {"text": str(F(a["value"]) + 1)}).correct
+            if a["type"] == "number":  # gemessene Werte (Winkel messen) dürfen bis tol daneben sein
+                assert not check(a, {"text": str(F(a["value"]) + F(a.get("tol", 0)) + 1)}).correct
         assert len(sigs) >= 15, f"{gid} Stufe {level}: zu wenig verschiedene Aufgaben ({len(sigs)})"
 
 

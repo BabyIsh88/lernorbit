@@ -8,7 +8,7 @@ from test_katalog import correct_answer, wrong_answer
 from test_klassenbuch_vorschlag import friday, lesson, math_results, sub_cfg  # noqa: F401
 
 OLD = [("Prozentrechnung", "proz.kopf"), ("Brüche kürzen", "frac.kuerzen"), ("Brüche erweitern", "frac.erweitern"),
-       ("Einfache Gleichungen", "gl.einfach"), ("Winkel messen", "winkel.arten"), ("Brüche addieren", "frac.addieren"),
+       ("Einfache Gleichungen", "gl.einfach"), ("Winkelarten erkennen", "winkel.arten"), ("Brüche addieren", "frac.addieren"),
        ("Terme ausmultiplizieren", "term.ausmultiplizieren")]
 
 

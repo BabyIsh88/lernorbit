@@ -1,5 +1,6 @@
 // Lernwelt-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
+import { ferienCard } from "./child.js";
 
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
 import { DAY_MARK, badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
@@ -100,6 +101,7 @@ export async function viewLernwelt(root) {
   root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line),
     d.woche ? weekStrip(d.woche) : null));
 
+  if (p.free && d.ferien) { const fc = ferienCard(d.ferien); if (fc) root.append(fc); }   // 0.1.37: Ferien-Fitness
   if (math) root.append(mathCard(math));
   if (extras.length) {
     const card = h("div", { class: "card extra-card" }, h("h3", {}, "⭐ Extra-Sterne sammeln"),
