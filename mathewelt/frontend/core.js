@@ -157,7 +157,8 @@ export const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 export const WDL = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 export const KIND = { daily: "Tagestraining", friday: "Lernzielkontrolle", placement: "Einstufungstest", extra: "Zusatzübung" };
 /** Art einer Serie für Überschriften; Probearbeiten sind Zusatzübungen mit eigenem Modus. */
-export const kindLabel = (s) => s.mode === "probe" ? `Probearbeit${s.probe_topic ? " " + s.probe_topic : ""}` : KIND[s.kind] || "Übung";
+export const kindLabel = (s) => s.mode === "probe" ? `Probearbeit${s.probe_topic ? " " + s.probe_topic : ""}`
+  : s.mode === "ferien" ? "Ferien-Fitness" : KIND[s.kind] || "Übung";
 
 export function fmtDate(iso, withYear = false) {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);

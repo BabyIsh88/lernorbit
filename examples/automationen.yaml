@@ -52,6 +52,22 @@
           ({{ trigger.event.data.final_correct }} nach Hilfen).
           {% if trigger.event.data.grade %}Stufe: {{ trigger.event.data.grade }}.{% endif %}
 
+- alias: "Mathewelt: Ferien-Fitness geschafft"
+  # 0.1.37: freiwillige Mini-Runde an Ferientagen (kein Stern), Feld art = ferien
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_serie_abgeschlossen
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.event.data.art == 'ferien' }}"
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "☀️ Ferien-Fitness geschafft"
+        message: >-
+          {{ trigger.event.data.first_correct }} von {{ trigger.event.data.total }} beim ersten Versuch richtig.
+
 - alias: "Mathewelt: Lernzielkontrolle noch offen"
   # 0.1.31: Freitag bis Sonntag ab 19 Uhr, einmal pro Abend
   mode: queued

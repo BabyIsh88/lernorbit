@@ -214,7 +214,8 @@ def child_home(u: User = Depends(child_or_parent)):
     return {"today": m.today_state(), "stars": m.stars_summary(), "name": m.name_for(u.id, u.label),
             "badges_unseen": badges.unseen(m), "fehlerheft": review.summary(m),
             "probe_topics": m.probe_topics(), "goals": goals.week_goals(m),
-            "rueckblick": rueckblick.week_review(m)}   # 0.1.35: Wochenrückblick ab Freitag nach der Kontrolle
+            "rueckblick": rueckblick.week_review(m),   # 0.1.35: Wochenrückblick ab Freitag nach der Kontrolle
+            "ferien": m.ferien_state()}               # 0.1.37: Ferien-Fitness an Ferientagen
 
 
 @app.get("/api/child/badges")
@@ -286,6 +287,12 @@ async def child_probe(request: Request, u: User = Depends(child_or_parent)):
     return mw().start_probe(str(body.get("topic", "")), u.label)
 
 
+@app.post("/api/child/ferien")
+def child_ferien(u: User = Depends(child_or_parent)):
+    """0.1.37: Ferien-Fitness starten oder fortsetzen (freiwillig, ohne Stern, einmal am Tag)."""
+    return mw().start_ferien(u.label)
+
+
 @app.post("/api/child/session/{sid}/finish_early")
 def child_finish_early(sid: int, u: User = Depends(child_or_parent)):
     """0.1.29: Tagestraining nach 45 Minuten beenden (nur Kind-Ansicht, Server prüft Zeit und Mindestzahl)."""
@@ -337,7 +344,8 @@ def child_lernwelt(u: User = Depends(child_or_parent)):
     return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
             "badges_unseen": badges.unseen(m), "goals": goals.week_goals(m),
             "rueckblick": rueckblick.week_review(m),   # 0.1.35: Wochenrückblick
-            "woche": rueckblick.week_strip(m)}         # 0.1.36: Wochenstreifen Mo–Fr
+            "woche": rueckblick.week_strip(m),         # 0.1.36: Wochenstreifen Mo–Fr
+            "ferien": m.ferien_state()}                # 0.1.37: Ferien-Fitness an Ferientagen
 
 
 def blitz() -> Blitz:

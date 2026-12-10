@@ -28,7 +28,7 @@ class Task:
     hints: list[str]
     steps: list[str]
     signature: str
-    input: str = "number"  # number | remainder | compare
+    input: str = "number"  # number | remainder | compare | expr | set | numberline | points | angle
     sample: dict = field(default_factory=dict)  # eine korrekte Beispielantwort
     expr: str | None = None  # unabhängige Rechnung für Tests (Fraction-Ausdruck)
     unit: str = ""  # Einheit, die neben dem Eingabefeld steht
@@ -43,6 +43,12 @@ class Task:
     # Erster Schritt im Lösungsweg, der das Ergebnis verrät. Vor dem letzten Versuch zeigt die
     # App den Rechenweg nur bis davor. None = nur der letzte Schritt wird zurückgehalten.
     reveal: int | None = None
+    # 0.1.37: Zeichnung IN der Aufgabe zum Ziehen und Setzen (nicht erst als Hinweis), siehe gen_board.py:
+    #   {"kind": "numberline", "min": "0", "max": "2", "step": "1/4", "labels": "1"}
+    #   {"kind": "coord", "min": -6, "max": 6, "points": [...], "lines": [["A", "B"]], "place": ["A'"]}
+    #   {"kind": "angle", "deg": 65, "rot": 20, "tool": "fixed"}  Winkel messen mit Geodreieck
+    #   {"kind": "angle_draw", "rot": 20, "tool": "vertex"}       Winkel zeichnen
+    board: dict | None = None
 
     def as_dict(self) -> dict:
         return asdict(self)

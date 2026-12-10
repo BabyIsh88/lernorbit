@@ -16,6 +16,7 @@ import secrets
 import sqlite3
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
+from fractions import Fraction as F
 
 from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
@@ -79,6 +80,8 @@ DEFAULT_SETTINGS = {
     "lehrstoff_anteil": 25,  # 0.1.32: so viel Prozent des Tagestrainings kommen fest aus dem Lehrstoff der Woche (0 = aus)
     "etappen": 3,  # 0.1.36: Mathe-Tagestraining in so viele Etappen teilen (0 = aus)
     "review_per_day": 4,  # Fehlerheft (0.1.31: 4 statt 3): höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
+    "ferien_fitness": True,  # 0.1.37: freiwillige Ferien-Fitness an Ferientagen Mo–Fr (ohne Stern, mit Abzeichen)
+    "ferien_minuten": 10,  # 0.1.37: so lange etwa (5, 10 oder 15 Minuten)
 }
 
 ERROR_LABELS = {
@@ -108,6 +111,12 @@ ERROR_LABELS = {
     "sign_term": "Vorzeichenfehler in einem Glied",
     "power": "Hochzahl falsch (x statt x²)",
     "missing_term": "ein Glied vergessen",
+    # 0.1.37: Ziehen und Setzen
+    "xy_swapped": "x und y vertauscht",
+    "partly": "nur ein Teil der Punkte richtig",
+    "wrong_scale": "falsche Skala am Geodreieck",
+    "reflex_inner": "Winkel auf der falschen Seite gemessen",
+    "frac_flipped": "Zähler und Nenner vertauscht",
 }
 
 # Was hinter einem Fehler meistens steckt und wie man zu Hause helfen kann (Elternübersicht)
@@ -129,12 +138,17 @@ ERROR_TIPS = {
     "added_denominators": "Nenner addiert statt gleichnamig gemacht. Bruchstreifen helfen beim Verständnis.",
     "subtracted_denominators": "Nenner subtrahiert statt gleichnamig gemacht. Bruchstreifen helfen beim Verständnis.",
     "remainder_too_big": "Der Rest war größer als der Teiler, also passt die Zahl noch einmal mehr hinein.",
+    "xy_swapped": "x und y vertauscht. Merksatz: erst in den Flur (x, waagerecht), dann die Treppe hoch (y).",
+    "partly": "Einige Punkte stimmen, andere nicht. Gemeinsam Punkt für Punkt nachzählen.",
+    "wrong_scale": "Am Geodreieck an der falschen Skala abgelesen. Vor dem Ablesen fragen: spitz oder stumpf?",
+    "reflex_inner": "Beim überstumpfen Winkel nur die andere Seite gemessen. Danach 360° minus diesen Wert rechnen.",
+    "frac_flipped": "Zähler und Nenner vertauscht. Mit einer Pizza erklären: Nenner = Stücke insgesamt, Zähler = genommene Stücke.",
 }
 
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.36"
+APP_VERSION = "0.1.37"
 
 
 class MathError(Exception):
@@ -201,6 +215,41 @@ def _without_result(steps: list[str], written: dict | None, reveal: int | None =
             r["cells"] = ["" if i in hidden_q else c for i, c in enumerate(r["cells"])]
         rows.append(r)
     return steps[:keep], {**written, "rows": rows, "upto": upto}
+
+
+def _answer_text(ans: dict) -> str:
+    """Eine gespeicherte Antwort als kurzer Text (Elternübersicht)."""
+    if "text" in ans:
+        return str(ans.get("text") or "")
+    if "q" in ans:
+        return f"{ans.get('q', '')} Rest {ans.get('r', '')}"
+    if "tick" in ans:  # 0.1.37: Zahlenstrahl
+        x = ans.get("x")
+        try:
+            x = str(F(str(x))).replace("-", "−") if x is not None else "?"
+        except (ValueError, ZeroDivisionError):
+            x = "?"
+        return f"Punkt bei {x}"
+    if isinstance(ans.get("points"), dict):
+        return ", ".join(f"{k}({v[0]} | {v[1]})" for k, v in ans["points"].items()
+                         if isinstance(v, (list, tuple)) and len(v) == 2)
+    if "deg" in ans:
+        return f"{ans['deg']}°"
+    return str(ans.get("choice", ""))
+
+
+def _board_solution(data: dict) -> dict | None:
+    """Richtige Lösung für die Zeichnung (nur für fertige Aufgaben): Teilstrich, Punkte oder Winkel."""
+    if not data.get("board"):
+        return None
+    a = data["answer"]
+    if a["type"] == "numberline":
+        return {"tick": int((F(a["value"]) - F(a["min"])) / F(a["step"]))}
+    if a["type"] == "points":
+        return {"points": a["points"]}
+    if a["type"] in ("angle", "number"):
+        return {"deg": int(F(a["value"]))}
+    return None
 
 
 class Mathewelt:
@@ -315,12 +364,16 @@ class Mathewelt:
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
                    "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "klassenbuch_mathe_auto", "fach_anzahl_auto", "mathe_anzahl_auto",
-                   "eltern_wort", "ha_praefix", "lehrstoff_anteil", "etappen"}
+                   "eltern_wort", "ha_praefix", "lehrstoff_anteil", "etappen", "ferien_fitness", "ferien_minuten"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
         if "blitz_seconds" in changes and changes["blitz_seconds"] not in (30, 60, 90, 120):
             raise MathError("Die Blitzrunde dauert 30, 60, 90 oder 120 Sekunden.")
+        if "ferien_fitness" in changes:
+            changes = {**changes, "ferien_fitness": bool(changes["ferien_fitness"])}
+        if "ferien_minuten" in changes and changes["ferien_minuten"] not in (5, 10, 15):
+            raise MathError("Ferien-Fitness dauert 5, 10 oder 15 Minuten.")
         if "blitz_levels" in changes and changes["blitz_levels"] not in ("klein", "gross"):
             raise MathError("Blitzrunde: kleines oder großes Einmaleins wählen.")
         grade_changed = False
@@ -962,7 +1015,7 @@ class Mathewelt:
                 out[tid] = sorted(ok)
         return out
 
-    def plan_for(self, day: date, kind: str, cfg: dict | None = None) -> dict:
+    def plan_for(self, day: date, kind: str, cfg: dict | None = None, total: int | None = None) -> dict:
         """Welche Themen mit wie vielen Aufgaben? (ohne Aufgaben zu erzeugen)"""
         cfg = cfg or self.config_for(day)
         s = self.settings
@@ -970,8 +1023,9 @@ class Mathewelt:
         if not usable:
             raise MathError("Es ist kein Thema mit unterstütztem Aufgabentyp aktiv.", 409)
         explain = []
-        total = {"daily": self.math_daily_count(day)["count"] if kind == "daily" else s["daily_count"],
-                 "friday": s["friday_count"], "placement": s["placement_count"]}.get(kind, 0)
+        if total is None:
+            total = {"daily": self.math_daily_count(day)["count"] if kind == "daily" else s["daily_count"],
+                     "friday": s["friday_count"], "placement": s["placement_count"]}.get(kind, 0)
         auto = kind in ("daily", "extra") and cfg.get("auto", True)
         needs: dict[str, dict[str, tuple[float, str]]] = {}
         reserve: dict[str, dict[str, int]] = {}
@@ -1177,6 +1231,9 @@ class Mathewelt:
         reviews = {}
         if kind == "daily":
             reviews = fehlerheft.pick(self, day, items, self._usable(cfg), int(self.settings.get("review_per_day", 4)))
+        elif plan.get("mode") == "ferien":  # 0.1.37: Ferien-Fitness holt fällige Fehlerheft-Aufgaben nach (höchstens die Hälfte)
+            reviews = fehlerheft.pick(self, day, items, self._usable(cfg),
+                                      min(int(self.settings.get("review_per_day", 4)), len(items) // 2))
         for pos, (tid, sid) in enumerate(items):
             rv = reviews.get(pos)
             if rv:  # Fehlerheft: neue Aufgabe vom selben Typ, mit anderen Zahlen
@@ -1425,6 +1482,69 @@ class Mathewelt:
             raise MathError("Diese Zusatzübung gibt es nicht.", 404)
         return self.session_view(session_id)
 
+    # ---------------------------------------------------------------- 0.1.37: Ferien-Fitness
+
+    FERIEN_MIN, FERIEN_MAX = 4, 12   # Grenzen der Aufgabenzahl
+
+    def is_ferien_day(self, day: date) -> bool:
+        """Ferientag Mo–Fr: lernfrei wegen Schulferien (Ferien-Sensor oder eigener lernfreier Tag mit „Ferien“ im Grund)."""
+        info = self.day_info(day)
+        return day.weekday() < 5 and info["reason"] == "free" and "ferien" in (info["label"] or "").lower()
+
+    def ferien_count(self, day: date) -> tuple[int, int]:
+        """(Aufgaben, Minuten): so viele Aufgaben, wie in die eingestellte Zeit passen (gemessene Zeit je Aufgabe)."""
+        minutes = int(self.settings.get("ferien_minuten") or 10)
+        sec, _ = self.math_seconds_per_task(day)
+        n = max(self.FERIEN_MIN, min(self.FERIEN_MAX, round(minutes * 60 / max(30.0, sec))))
+        return n, minutes
+
+    def _ferien_session(self, day: date):
+        for r in self.db.q("SELECT * FROM sessions WHERE day=? AND kind='extra' ORDER BY id", (day.isoformat(),)):
+            if self._plan_of(r).get("mode") == "ferien":
+                return r
+        return None
+
+    def ferien_state(self) -> dict | None:
+        """Für die Startseite des Kindes: gibt es heute Ferien-Fitness, und wie weit ist sie?"""
+        today = self.clock.today()
+        row = self._ferien_session(today)
+        if not row and not (self.settings.get("ferien_fitness", True) and self.is_ferien_day(today)):
+            return None
+        if not row and not self._usable(self.config_for(today)):
+            return None
+        n, minutes = self.ferien_count(today)
+        return {"count": n, "minutes": minutes, "session": self._session_summary(row) if row else None,
+                "days": self.ferien_days()}
+
+    def ferien_days(self) -> int:
+        """An wie vielen Tagen die Ferien-Fitness geschafft wurde (für Abzeichen)."""
+        return len({r["day"] for r in self.db.q("SELECT day, config FROM sessions WHERE kind='extra' AND status='completed'")
+                    if self._plan_of(r).get("mode") == "ferien"})
+
+    def start_ferien(self, user: str) -> dict:
+        """Ferien-Fitness starten oder fortsetzen. Freiwillig, ohne Stern, einmal am Tag."""
+        today = self.clock.today()
+        with self.db.tx():
+            row = self._ferien_session(today)
+            if row:
+                return {"session_id": row["id"]}
+            if not self.settings.get("ferien_fitness", True):
+                raise MathError("Ferien-Fitness ist ausgeschaltet.", 409)
+            if not self.is_ferien_day(today):
+                raise MathError("Ferien-Fitness gibt es nur an Ferientagen von Montag bis Freitag.", 409)
+            n, minutes = self.ferien_count(today)
+            plan = self.plan_for(today, "extra", total=n)
+            plan.update({"mode": "ferien", "minutes": minutes,
+                         "explain": [f"Ferien-Fitness: {n} Aufgaben, etwa {minutes} Minuten, freiwillig und ohne Stern. "
+                                     "Unsichere und lange nicht geübte Themen kommen öfter, dazu fällige Aufgaben aus dem "
+                                     "Fehlerheft."] + plan.get("explain", [])})
+            seq = (self.db.one("SELECT MAX(seq) m FROM sessions WHERE day=? AND kind='extra'",
+                               (today.isoformat(),))["m"] or 0) + 1
+            sid = self._create_session(today, "extra", seq, plan)
+            self.audit(user, "ferien_start", {"session": sid, "count": n})
+        self.publish()
+        return {"session_id": sid}
+
     # ---------------------------------------------------------------- Probe-Klassenarbeit
 
     @staticmethod
@@ -1584,6 +1704,9 @@ class Mathewelt:
             # Leeres Rechenkästchen zum Selbstrechnen (nur beim neuen Raster, solange die Aufgabe offen ist)
             "grid_blank": _blank(data.get("written")) if not done and not reveal else None,
             "result_hidden": False,
+            # 0.1.37: Zeichnung zum Ziehen und Setzen; die richtige Stelle erst, wenn die Aufgabe fertig ist
+            "board": data.get("board"),
+            "board_solution": _board_solution(data) if done or reveal else None,
         }
         if not done and not reveal and out["steps"]:
             # Noch ein Versuch offen: Rechenweg ohne den letzten Schritt (dort steht das Ergebnis)
@@ -2365,8 +2488,7 @@ class Mathewelt:
                 seen.add((r["code"], r["task_id"]))
                 data = json.loads(r["data"])
                 ans = json.loads(r["answer"] or "{}")
-                given = ans.get("text") if "text" in ans else (
-                    f"{ans.get('q', '')} Rest {ans.get('r', '')}" if "q" in ans else ans.get("choice", ""))
+                given = _answer_text(ans)
                 g["examples"].append({"prompt": data["prompt"], "given": str(given or "").replace("-", "−"),
                                       "solution": data["solution"], "day": r["created_at"][:10]})
         out = []
@@ -2547,8 +2669,9 @@ class Mathewelt:
         return info
 
     def _notify_finished(self, session_id: int, result: dict) -> None:
-        s = self.db.one("SELECT kind, day FROM sessions WHERE id=?", (session_id,))
-        self._event("serie_abgeschlossen", {"kind": s["kind"], "day": s["day"], **{
+        s = self.db.one("SELECT kind, day, config FROM sessions WHERE id=?", (session_id,))
+        mode = self._plan_of(s).get("mode")
+        self._event("serie_abgeschlossen", {"kind": s["kind"], "day": s["day"], "art": mode or s["kind"], **{
             k: result.get(k) for k in ("total", "first_correct", "final_correct", "success", "grade", "star_new")}})
 
     def ha_state(self) -> dict:
@@ -2577,6 +2700,7 @@ class Mathewelt:
                                                         else (today.get("daily_plan") or {}).get("count", self.settings["daily_count"])
                                                         if today["kind"] else 0),
                 "richtig": main["final_correct"] if main else 0, "grund": today["free_label"],
+                "ferien_fitness": self._ferien_ha(),
                 "app_version": APP_VERSION}},
             "sterne": {"state": stars["balance"], "attributes": {
                 "friendly_name": "Mathewelt Sterne", "icon": "mdi:star", "unit_of_measurement": "Sterne",
@@ -2585,6 +2709,14 @@ class Mathewelt:
                 "genehmigt": [r["reward_day"] for r in stars["open_rewards"] if r["status"] == "approved"]}},
             "woche": self._ha_week(),
         }
+
+    def _ferien_ha(self) -> str | None:
+        """0.1.37: Ferien-Fitness heute: None (gibt es nicht), offen, in_arbeit oder geschafft."""
+        f = self.ferien_state()
+        if not f:
+            return None
+        sess = f["session"]
+        return "offen" if not sess else "geschafft" if sess["status"] == "completed" else "in_arbeit"
 
     def _ha_week(self) -> dict:
         """Tagesübersicht für das Dashboard: Wochenziele, Abzeichen, Fehlerheft, Lehrstoff, letzte Probearbeit."""

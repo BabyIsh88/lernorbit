@@ -1,5 +1,28 @@
 # Änderungen
 
+## 0.1.37
+- **Ziehen und Setzen**: Acht neue Mathe-Aufgabentypen, bei denen das Kind nicht tippt, sondern in einer Zeichnung
+  setzt. Zahlenstrahl: Bruch oder Dezimalzahl auf dem Zahlenstrahl setzen (`frac.zahlenstrahl`), rationale Zahl auf der
+  Zahlengerade setzen (`rat.zahlenstrahl_setzen`); Antippen oder Ziehen rastet auf die Striche ein, ◀ ▶ schieben um einen
+  Strich. Koordinatensystem: Punkte setzen, gespiegelte und verschobene Punkte setzen, fehlenden Eckpunkt setzen
+  (`koord.setzen`, `koord.spiegeln_setzen`, `koord.verschieben_setzen`, `koord.eckpunkt_setzen`); Punkte lassen sich
+  verschieben und neu setzen. Geodreieck: Winkel messen (`winkel.messen`, auf 2° genau) und Winkel zeichnen
+  (`winkel.zeichnen`, auf 1° genau); das Geodreieck lässt sich verschieben und drehen (Knopf ↻, ⟲ ⟳ um 1°), es rastet am
+  Scheitel und am Schenkel ein. Auf Stufe 1 liegt es schon richtig, auf Stufe 2 am Scheitel, auf Stufe 3 frei.
+  Fehler werden erkannt: x und y vertauscht, Vorzeichen, einen Strich daneben, Kehrwert, falsche Skala am Geodreieck
+  (180° − Winkel), überstumpfer Winkel (360° − Winkel), „2 von 3 Punkten stimmen schon“. Nach dem letzten Versuch zeigt
+  die Zeichnung die richtige Lage grün. Neue Prüfarten `numberline`, `points`, `angle`, Zahlen mit Toleranz (`tol`).
+  Wie immer bei einem Update **ausgeschaltet**; einschalten unter Mathe-Themen (bei neuen Installationen schaltet die
+  Klasse sie ein). Das Klassenbuch ordnet „Winkel messen“ jetzt dem neuen Typ zu.
+- **Ferien-Fitness**: An Ferientagen (Montag bis Freitag, erkannt über den Ferien-Sensor oder einen von Hand
+  eingetragenen freien Tag mit „Ferien“ im Namen) zeigt die Startseite eine freiwillige Mini-Runde Mathe, etwa 10
+  Minuten (4 bis 12 Aufgaben nach dem gemessenen Tempo, bis zur Hälfte aus dem Fehlerheft). Kein Stern, keine Pflicht,
+  keine Erinnerung; dafür die Abzeichen „Ferien-Fit“ (1 Tag), „Ferien-Profi“ (5) und „Ferien-Held“ (10). Einstellungen →
+  Lernen → „Ferien-Fitness“ (an/aus, 5, 10 oder 15 Minuten; Standard an, 10 Minuten). Sensor `sensor.mathewelt_heute`
+  hat das neue Attribut `ferien_fitness` (offen, in_arbeit, geschafft oder leer); `mathewelt_serie_abgeschlossen` hat
+  das neue Feld `art` (z. B. `ferien`). Beispiel-Automation in `examples/automationen.yaml`.
+- 3 neue Abzeichen (insgesamt 77), 26 neue Tests (insgesamt 1381).
+
 ## 0.1.36
 - **Wochenstreifen auf der Startseite**: In der Begrüßung stehen Montag bis Freitag als kleine Felder mit Stern, Haken,
   „heute“, ausgefallen oder frei, dazu die Mathesterne und „Noch 2 Sterne bis zum Belohnungstag“ (oder „Belohnungstag
