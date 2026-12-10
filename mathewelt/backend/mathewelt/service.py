@@ -148,7 +148,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.37"
+APP_VERSION = "0.1.38"
 
 
 class MathError(Exception):
@@ -215,6 +215,24 @@ def _without_result(steps: list[str], written: dict | None, reveal: int | None =
             r["cells"] = ["" if i in hidden_q else c for i, c in enumerate(r["cells"])]
         rows.append(r)
     return steps[:keep], {**written, "rows": rows, "upto": upto}
+
+
+ANSWER_MAX = 400  # 0.1.38: Zeichen einer Antwort (Zahlen, Terme, Punkte); längere sind Unsinn
+
+
+def _safe_check(spec: dict, payload) -> "CheckResult":
+    """Antwort prüfen, ohne dass Unsinn (Riesenzahlen, tausend Klammern, falsches Format) die App stolpern lässt.
+
+    Zu lange oder unlesbare Eingaben zählen nicht als Versuch, das Kind bekommt einen freundlichen Hinweis.
+    """
+    if not isinstance(payload, dict):
+        payload = {}
+    if len(_j(payload)) > ANSWER_MAX:
+        raise MathError("Die Antwort ist zu lang. Schreib nur das Ergebnis hin.", 400)
+    try:
+        return check(spec, payload)
+    except (ValueError, ArithmeticError, RecursionError, TypeError):
+        raise MathError("Diese Eingabe kann ich nicht lesen. Schreib das Ergebnis bitte anders.", 400) from None
 
 
 def _answer_text(ans: dict) -> str:
@@ -1973,7 +1991,7 @@ class Mathewelt:
                 return {"result": None, "duplicate": True, "task": self._task_public(t),
                         "session": self._session_summary(s)}
             data = json.loads(t["data"])
-            res = check(data["answer"], payload or {})
+            res = _safe_check(data["answer"], payload)
             if not res.counts:
                 return {"result": res.as_dict(), "task": self._task_public(t), "session": self._session_summary(s)}
             n = t["attempts"] + 1
