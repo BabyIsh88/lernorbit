@@ -75,6 +75,7 @@ def solve(mw, session_id, correct=True, wrong_first=False):
 
 
 def wrong_answer(task):
+    from fractions import Fraction
     a = task["answer"]
     if a["type"] == "number":
         from fractions import Fraction
@@ -85,4 +86,11 @@ def wrong_answer(task):
         return {"text": "; ".join(str(9990 + i) for i in range(max(1, len(a["values"]))))}
     if a["type"] == "expr":
         return {"text": "999"}
+    if a["type"] == "numberline":  # 0.1.37: anderer Teilstrich
+        want = int((Fraction(a["value"]) - Fraction(a["min"])) / Fraction(a["step"]))
+        return {"tick": 0 if want else int(a["ticks"])}
+    if a["type"] == "points":
+        return {"points": {k: [v[0] + 7, v[1] + 9] for k, v in a["points"].items()}}
+    if a["type"] == "angle":
+        return {"deg": 90 if abs(int(Fraction(a["value"])) - 90) > 10 else 30}
     return {"choice": {"<": ">", ">": "=", "=": "<"}[a["value"]]}

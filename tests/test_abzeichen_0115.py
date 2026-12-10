@@ -11,7 +11,7 @@ def _star_day(mw, subject, day, key):
 
 
 def test_74_abzeichen_und_10_je_fach(mw):
-    assert len(badges.BADGES) == 74 and len(badges.SUBJECT_BADGES) == 10
+    assert len(badges.BADGES) == 77 and len(badges.SUBJECT_BADGES) == 10   # 0.1.37: +3 Ferien-Fitness
     assert all(len(v) == 4 and v[0] and v[1] for v in badges.BADGES.values())
 
 

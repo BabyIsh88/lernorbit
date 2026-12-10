@@ -13,6 +13,7 @@ from mathewelt.mathcore.algebra import parse_term, term_value
 from mathewelt.mathcore.registry import selftest
 
 NEW = sorted(g for g, i in REGISTRY.items() if i.func.__module__.endswith("gen_klasse7_mehr"))
+LATER = sorted(g for g, i in REGISTRY.items() if i.func.__module__.endswith("gen_board"))  # 0.1.37, gab es damals auch noch nicht
 
 
 def _tasks(gid, n=60, seed=17):
@@ -326,7 +327,7 @@ def test_temperatur_mit_einheit_eingeben():
 def _simulate_old_version(mw):
     """Stand vor dem Update: neue Aufgabentypen und Themen gab es noch nicht."""
     new_topics = ("winkel", "daten")
-    for gid in NEW:
+    for gid in NEW + LATER:
         mw.db.x("DELETE FROM subtopics WHERE id=?", (gid,))
     for tid in new_topics:
         mw.db.x("DELETE FROM topics WHERE id=?", (tid,))
@@ -336,7 +337,7 @@ def _simulate_old_version(mw):
         for tid in new_topics:
             d["topics"].pop(tid, None)
         for t in d["topics"].values():
-            for gid in NEW:
+            for gid in NEW + LATER:
                 t.get("subtopics", {}).pop(gid, None)
         mw.db.x("UPDATE config_versions SET data=? WHERE id=?", (json.dumps(d), r["id"]))
 

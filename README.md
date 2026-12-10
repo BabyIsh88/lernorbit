@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.35-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.37-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -37,8 +37,8 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Auf einen Blick | |
 |---|---|
 | Fächer | Mathematik (Klasse 5–12), Deutsch, Geografie, Chemie, Physik mit Astronomie, Biologie (Klasse 7/8) |
-| Aufgaben | Mathe: 141 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48 |
-| Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 74 Abzeichen plus je Fach zehn eigene |
+| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48 |
+| Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
 
@@ -55,10 +55,10 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Textaufgaben verstehen.** Mit dem Textmarker markiert das Kind Zahlen, Angaben und die Frage direkt in der Aufgabe.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
-- **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je freiwilligem Fach als Bonusziel so viele Sterne, wie der Lernplan Tage hat) und 74 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
+- **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je freiwilligem Fach als Bonusziel so viele Sterne, wie der Lernplan Tage hat) und 77 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
 - **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
-- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 141 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
+- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 149 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das bekommt einen festen Teil des Tagestrainings (Standard ein Viertel, einstellbar).
 - **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. In Mathe macht die Lernwelt freitags einen Wochenvorschlag (Schwerpunkt und Wiederholung), den die Eltern genehmigen; den Lernplan der anderen Fächer schlägt sie nach dem Stundenplan vor. In den anderen Fächern verteilt die Lernwelt die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener. Lektüren und Organisatorisches erkennt sie und macht daraus keine Aufgaben.
@@ -71,7 +71,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
   </tr>
   <tr>
     <td><b>Bildhilfen:</b> Zum Hinweis gibt es Bruchstreifen und -kreise, ein Punktefeld beim Einmaleins und einen Zahlenstrahl bei negativen Zahlen.</td>
-    <td><b>Abzeichen:</b> 74 Medaillen mit eigener Grafik, eigene Abzeichen je Fach und ein Profi-Abzeichen je Thema. Sie zeigen Fortschritt, ohne an den Sternen etwas zu ändern.</td>
+    <td><b>Abzeichen:</b> 77 Medaillen mit eigener Grafik, eigene Abzeichen je Fach und ein Profi-Abzeichen je Thema. Sie zeigen Fortschritt, ohne an den Sternen etwas zu ändern.</td>
   </tr>
   <tr>
     <td><img src="docs/bilder/kind-start.png" alt="Startseite des Kindes mit neuen Abzeichen"></td>
@@ -139,7 +139,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
 | Noch nicht im Unterricht | Das Kind kann eine Aufgabe über das Menü „⋯“ als „Hatten wir noch nicht“ melden, in Mathe und in allen anderen Fächern. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
-| Aufgaben | 141 Aufgabentypen in 26 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
+| Aufgaben | 149 Aufgabentypen in 26 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
 | Rechenkästchen | Schriftliche Aufgaben selbst im Kästchenraster rechnen. „Kästchen prüfen“ zählt nicht als Versuch und markiert nur das erste falsche Kästchen |
@@ -150,10 +150,12 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und bekommen einen festen Anteil des Mathe-Tagestrainings (Standard 25 %, mindestens 2 Aufgaben, höchstens die Hälfte; einstellbar 0–50 %, ein eigener Tagesplan hat Vorrang). Optional aus einem `input_text`-Helfer in Home Assistant |
 | Klassenbuch (EduPage) | Optional: Lehrstoff aus EduPage (Schüler- oder Elternkonto) für das ganze Schuljahr, danach werktags ab 15 Uhr. Zuordnung zu Thema bzw. Mathe-Unterthema, je Thema „wie oft, zuletzt“. Vorschlag mit Knopf oder automatisch freischalten (Ereignis `mathewelt_klassenbuch`). **Mathe automatisch** (Standard, abschaltbar): Nach jedem Abruf wird der Mathe-Stoff der letzten 7 Tage ohne Freigabe Lehrstoff der Woche, mit Festigen und Wiederholung wie im Wochenvorschlag (Ereignis `mathewelt_klassenbuch_mathe`); ohne Mathe-Stoff (Ferien) bleibt alles, wie es ist, und Lehrstoff von Hand oder aus dem Textfeld ist dann aus. Ausgeschaltet gilt der **Mathe-Wochenvorschlag** freitags nach dem Abruf: Schwerpunkt (Stoff der letzten Woche, dreifach), Festigen (Unterrichtsstoff des ganzen Schuljahrs, bei dem von den letzten 15 Aufgaben unter 80 % beim ersten Versuch richtig waren, 1,5- bis 2,5-fach, höchstens 6, die unsichersten zuerst; älterer Stoff nur, wenn eingeschaltet; fällt weg, sobald es sitzt) und Wiederholung (vor 2–4 Wochen), neue Unterthemen auf „leicht“; einzeln abwählbar, Stufe wählbar, gilt erst nach „Übernehmen“ (Ereignis `mathewelt_klassenbuch_vorschlag`). **Auch unter der Woche**: Nach „Jetzt abrufen“ oder mit „Mathe-Vorschlag auch unter der Woche“ kommt bei neuem Mathe-Stoff ein Vorschlag für die laufende Woche, neue Themen markiert, gilt nach „Übernehmen“ sofort. **Lernplan nach Stundenplan**: jedes Fach am Schultag nach der Stunde, mit einem Knopf übernehmen. In den anderen Fächern zählt, wie lange ein Thema her ist: gerade dran etwa viermal so oft wie altes oder nie eingetragenes, der Vorsprung halbiert sich alle drei Wochen; Unterrichtsstoff des ganzen Schuljahrs mit vielen Fehlern kommt zusätzlich 1,5- bis 2,5-mal so oft, bis er sitzt (abschaltbar), Anteil je Thema sichtbar |
 | Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
-| Abzeichen | 74 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Volltreffer mit allen 6 Fächern an einem Tag, Alleskönner, Alles erledigt, Sterne aller Fächer, Ein Jahr dabei, Themen-Sammler, Abzeichen-Sammler …). Je eingeschaltetem Fach zehn eigene: erster Stern, 10, 25, 50 und 100 Sterne, eine Serie fehlerfrei, 3 und 6 Themen entdeckt, 3 Profi-Themen, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
+| Abzeichen | 77 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Volltreffer mit allen 6 Fächern an einem Tag, Alleskönner, Alles erledigt, Sterne aller Fächer, Ein Jahr dabei, Themen-Sammler, Abzeichen-Sammler …). Je eingeschaltetem Fach zehn eigene: erster Stern, 10, 25, 50 und 100 Sterne, eine Serie fehlerfrei, 3 und 6 Themen entdeckt, 3 Profi-Themen, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
 | Wochenziele | Automatisch aus dem Lernstand: Mathe-Sterne der Woche, je eingeschaltetem Fach so viele Sterne wie Lerntage im Plan als Bonusziel (freiwillig, zählt nicht für „alle geschafft“; ab 4 Tagen darf einer fehlen), Fehlerheft-Aufgaben aller Fächer richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Wochenrückblick für das Kind | Ab Freitag nach der Lernzielkontrolle und am Wochenende auf der Startseite: Lerntage Mo–Fr (Stern, geschafft, ausgefallen, frei), Aufgaben und Sterne der Woche, Ergebnis der Kontrolle, was besser geworden ist (mind. 15 Prozentpunkte zur Vorwoche), was schon richtig gut klappt, was nächste Woche weiter geübt wird, neue Abzeichen. Keine Noten, nur Ermutigung; in Ferienwochen ohne Übung nicht sichtbar ([Bild](docs/bilder/wochenrueckblick-vorschau.png)) |
+| Ziehen und Setzen | Aufgaben zum Anfassen: Zahlen auf dem Zahlenstrahl setzen, Punkte im Koordinatensystem setzen, spiegeln und verschieben, Winkel mit einem drehbaren Geodreieck messen und zeichnen. Erkennt typische Fehler (x und y vertauscht, falsche Skala am Geodreieck) und zeigt danach die richtige Lage |
+| Ferien-Fitness | An Ferientagen Mo–Fr eine freiwillige Mini-Runde Mathe (Standard 10 Minuten, einstellbar 5/10/15 oder aus), teils aus dem Fehlerheft. Kein Stern, keine Pflicht, eigene Abzeichen |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
 | Wochenstreifen | An Lerntagen in der Begrüßung: Mo–Fr mit Stern, Haken, heute, ausgefallen oder frei, dazu die Mathesterne und wie viele noch bis zur Belohnung fehlen. Freitags nach der Kontrolle und am Wochenende übernimmt der Wochenrückblick ([Bild](docs/bilder/wochenstreifen-wunschtag.png)) |
 | Etappen | Das Mathe-Tagestraining ist in Etappen geteilt (Standard 3, einstellbar aus/2/3/4, ab 8 Aufgaben). Nach jeder Etappe „Etappe geschafft!“ mit „Weiter“ oder 2 Minuten Pause; die Pause zählt nicht als Übungszeit ([Bild](docs/bilder/etappe.png)) |
@@ -166,18 +168,18 @@ Mathe erzeugt die Aufgaben jedes Mal neu, mit drei Schwierigkeitsstufen. Die and
 Aufgabenpakete für Klasse 7/8 (Gymnasium Thüringen) mit ein paar Wiederholungsthemen aus Klasse 5/6. Dort sind alle
 Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Unterricht dran ist.
 
-### Mathematik (141 Aufgabentypen)
+### Mathematik (149 Aufgabentypen)
 
 | Klasse | Thema | Beispiele |
 |---|---|---|
 | 5–6 | Teilbarkeit | Teiler, ggT, kgV |
 | 5–6 | Flächen und Volumen | Rechteck, Dreieck, Parallelogramm, Quader |
 | 5–7 | Multiplikation, Division | Einmaleins, schriftlich, Dezimalzahlen, negative Zahlen, Sachaufgaben |
-| 6–7 | Bruchrechnung | Kürzen, Erweitern, Vergleichen, alle Grundrechenarten, gemischte Zahlen |
-| 7 | Rationale Zahlen | Plus und Minus mit Vorzeichen, Klammern, Punkt vor Strich, vergleichen, ordnen, mal und geteilt, Betrag, Rechenketten, Temperatur, Kontostand, Zahlengerade |
-| 6–7 | Koordinatensystem | Alle vier Quadranten, Punkte spiegeln, Abstände, Mittelpunkt, Verschieben, fehlender Eckpunkt, Flächen |
+| 6–7 | Bruchrechnung | Kürzen, Erweitern, Vergleichen, alle Grundrechenarten, gemischte Zahlen, auf dem Zahlenstrahl setzen |
+| 7 | Rationale Zahlen | Plus und Minus mit Vorzeichen, Klammern, Punkt vor Strich, vergleichen, ordnen, mal und geteilt, Betrag, Rechenketten, Temperatur, Kontostand, Zahlengerade (auch selbst setzen) |
+| 6–7 | Koordinatensystem | Alle vier Quadranten, Punkte spiegeln, Abstände, Mittelpunkt, Verschieben, fehlender Eckpunkt, Flächen; Punkte selbst setzen, spiegeln und verschieben |
 | 6–7 | Daten auswerten | Mittelwert, Median, Spannweite, fehlender Wert, relative Häufigkeit |
-| 7 | Winkel | Winkelarten, Neben- und Scheitelwinkel, Stufen- und Wechselwinkel, Winkelsumme im Dreieck und Viereck |
+| 7 | Winkel | Winkel mit dem Geodreieck messen und zeichnen, Winkelarten, Neben- und Scheitelwinkel, Stufen- und Wechselwinkel, Winkelsumme im Dreieck und Viereck |
 | 7 | Zuordnungen | Proportional, antiproportional erkennen, Dreisatz (auch zusammengesetzt), Wertetabellen mit Lücken, Graph, Preisvergleich, Rezepte |
 | 7–8 | Prozentrechnung | Prozentwert, Grundwert, Prozentsatz, Rabatt, Zinsen |
 | 7–8 | Terme | Aufstellen aus Text, Term und Text, Figuren, Wertetabellen, Minusklammer, Zusammenfassen, Ausmultiplizieren, Ausklammern, binomische Formeln (ab 8) |

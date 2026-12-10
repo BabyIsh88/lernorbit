@@ -4,6 +4,7 @@ import { WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewH
 import { badgeGrid, newBadgesPopup, reviewCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 import { wishBox } from "./lernwelt.js";
+import { boardView } from "./board.js";
 
 const learn = { session: null, sending: false };
 
@@ -55,6 +56,8 @@ export async function viewStart(root) {
     root.append(h("div", { class: "hero" },
       h("h2", {}, wk ? `Schönes Wochenende${comma(names.me)}! Du hast heute lernfrei!` : `Heute ist lernfrei${comma(names.me)}!`),
       h("p", {}, wk ? "Erhol dich gut. Deine Sterne und Belohnungen bleiben dir erhalten." : `Grund: ${t.free_label}. Genieß den Tag!`)));
+    const fc = ferienCard(data.ferien);
+    if (fc) root.append(fc);
     if (data.rueckblick) root.append(reviewCard(data.rueckblick));
     root.append(starCard(s));
     if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
@@ -152,8 +155,37 @@ function blitzCard(root) {
       h("span", { class: "small muted" }, "Wie viele schaffst du in einer Minute? Freiwillig, ohne Sterne."))));
 }
 
+// 0.1.37: Ferien-Fitness. Freiwillig an Ferientagen, ohne Stern, mit eigenem Abzeichen.
+export function ferienCard(f) {
+  if (!f) return null;
+  const s = f.session;
+  const done = s && s.status === "completed";
+  const go = async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      const r = await api("child/ferien", { method: "POST" });
+      location.hash = `#/lernen/${r.session_id}`;
+    } catch (err) { toast(err.message); e.currentTarget.disabled = false; }
+  };
+  const card = h("div", { class: "card ferien-card" },
+    h("div", { class: "row" }, h("span", { class: "ferien-ico", "aria-hidden": "true" }, done ? "🏅" : "☀️"),
+      h("h2", { style: { margin: 0 } }, done ? "Ferien-Fitness geschafft!" : "Ferien-Fitness")));
+  if (done) {
+    const r = s.result || {};
+    card.append(h("p", {}, `${r.final_correct ?? s.final_correct} von ${r.total ?? s.total} richtig. Super, so bleibt alles frisch im Kopf!`),
+      h("p", { class: "small muted" }, `Schon an ${f.days} Ferientag${f.days === 1 ? "" : "en"} geschafft.`),
+      h("div", { class: "actions" }, h("a", { class: "btn soft sm", href: `#/lernen/${s.id}` }, "Ergebnis ansehen")));
+  } else {
+    card.append(h("p", {}, s ? `Du hast schon ${s.done} von ${s.total} Aufgaben geschafft.`
+      : `Nur ${f.count} Aufgaben, etwa ${f.minutes} Minuten, damit in den Ferien nichts vergessen wird.`),
+      h("p", { class: "small muted" }, "Freiwillig und ohne Stern. Dafür gibt es eigene Abzeichen: Ferien-Fit, Ferien-Profi und Ferien-Held."),
+      h("button", { class: "btn big ok", onclick: go }, s ? "Weitermachen" : "Los geht's"));
+  }
+  return card;
+}
+
 function extrasCard(root, t) {
-  t = { ...t, extras: (t.extras || []).filter((x) => x.mode !== "probe") };
+  t = { ...t, extras: (t.extras || []).filter((x) => x.mode !== "probe" && x.mode !== "ferien") };
   if (!t.extras.length) return;
   root.append(h("div", { class: "card" }, h("h2", {}, "Zusatzübungen"),
     h("p", { class: "muted" }, "Freiwillig, ohne Stern. Einfach zum Üben."),
@@ -334,7 +366,16 @@ function renderTask(root, task, lastResult = null, probe = false) {
   if (!twoCols) { right.classList.add("inline-help"); left.append(right); }
 
   const done = task.status === "done";
-  const st = { text: "", q: "", r: "", choice: "", field: "text" };
+  const st = { text: "", q: "", r: "", choice: "", field: "text", board: null };
+  // 0.1.37: Ziehen und Setzen. Die Antwort entsteht direkt in der Zeichnung (Zahlenstrahl, Punkte, Winkel).
+  const onBoard = ["numberline", "points", "angle"].includes(task.input);
+  let ready = false;
+  if (task.board) {
+    const hist = task.history || [];
+    const prev = hist.length ? hist[hist.length - 1].answer : null;
+    const view = boardView(task, {}, (v) => { st.board = v; if (ready) upd(); }, prev && typeof prev === "object" ? prev : null);
+    if (view) { if (right.parentNode === left) left.insertBefore(view, right); else left.append(view); }
+  }
 
   // Eingabe
   const inputs = h("div", {});
@@ -344,11 +385,12 @@ function renderTask(root, task, lastResult = null, probe = false) {
   const upd = () => {
     if (task.input === "number") preview.innerHTML = st.text ? "= " + inputPreviewHTML(st.text) : "";
     if (task.input === "expr") preview.innerHTML = st.text ? termPreviewHTML(st.text) : "";
-    const empty = !(textual ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
-    const same = last && (textual ? st.text === last.text : task.input === "remainder" ? st.q === last.q && st.r === last.r : st.choice === last.choice);
+    const empty = onBoard ? !st.board : !(textual ? st.text.trim() : task.input === "remainder" ? st.q.trim() : st.choice);
+    const same = last && (onBoard ? boardKey(st.board) === boardKey(last)
+      : textual ? st.text === last.text : task.input === "remainder" ? st.q === last.q && st.r === last.r : st.choice === last.choice);
     checkBtn.disabled = done || empty || same;
     // Der Knopf sagt, was noch fehlt, statt nur grau zu sein
-    if (!done && !probe) checkBtn.textContent = empty ? "Erst Antwort eingeben" : same ? "Antwort ändern, dann prüfen" : "Antwort prüfen";
+    if (!done && !probe) checkBtn.textContent = empty ? (onBoard ? "Erst in der Zeichnung setzen" : "Erst Antwort eingeben") : same ? "Antwort ändern, dann prüfen" : "Antwort prüfen";
   };
   // Nach einem Fehler steht die letzte Antwort wieder im Feld, damit man sie nur verbessern muss
   const lastTry = !done && task.attempts > 0 && (task.history || []).length ? task.history[task.history.length - 1].answer : null;
@@ -383,6 +425,8 @@ function renderTask(root, task, lastResult = null, probe = false) {
     inputs._fields = { q, r };
     if (last && last.q !== undefined) { st.q = String(last.q ?? ""); st.r = String(last.r ?? ""); q.value = st.q; r.value = st.r; }
     setField("q");
+  } else if (onBoard) {
+    // Antwort steht in der Zeichnung darüber, kein Eingabefeld
   } else {
     const box = h("div", { class: "compare" });
     for (const sym of ["<", "=", ">"]) {
@@ -400,7 +444,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   if (task.grid_blank && !done) left.append(selfGrid(task, probe));
 
   // Tastenfeld
-  if (task.input !== "compare" && !done) {
+  if (task.input !== "compare" && !onBoard && !done) {
     const keys = task.input === "expr"
       ? ["7", "8", "9", "⌫", "4", "5", "6", "x", "1", "2", "3", "²", "0", ",", "^", "C", "+", "−", "·", "/", "(", ")"]
       : task.input === "set"
@@ -444,6 +488,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   if (probe) checkBtn.textContent = "Antwort abgeben";
   if (done) actions.append(nextBtn); else { actions.append(checkBtn); if (!probe) actions.append(helpBtn); }
   left.append(actions);
+  ready = true;
   upd();
 
   // Hinweise / Lösungsweg rechts
@@ -488,7 +533,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
     if (learn.sending) return;
     learn.sending = true;
     checkBtn.disabled = true;
-    const answer = textual ? { text: st.text } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
+    const answer = onBoard ? st.board : textual ? { text: st.text } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
     try {
       const r = await api(`child/task/${task.id}/answer`, { method: "POST", body: { answer, attempt_no: task.attempts + 1 } });
       if (r.duplicate) { await reload(); return; }
@@ -530,6 +575,15 @@ function renderTask(root, task, lastResult = null, probe = false) {
 
   async function next() { await reload(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   async function reload() { learn.session = await api(`child/session/${learn.session.id}`); renderLearn(root); }
+}
+
+// 0.1.37: Vergleich zweier Antworten aus der Zeichnung (gleiche Antwort nicht noch einmal prüfen)
+function boardKey(a) {
+  if (!a) return "";
+  if (a.tick !== undefined) return `t${a.tick}`;
+  if (a.points) return "p" + JSON.stringify(Object.keys(a.points).sort().map((k) => [k, a.points[k]]));
+  if (a.deg !== undefined) return `d${a.deg}`;
+  return JSON.stringify(a);
 }
 
 // Selbst rechnen im Rechenkästchen wie im Heft. Die App prüft auf Wunsch, ohne dass es als Versuch zählt,
@@ -661,6 +715,10 @@ function renderSummary(root, s) {
     card.append(h("h2", {}, s.kind === "friday" ? "Lernzielkontrolle geschafft!" : "Für heute geschafft!"),
       starRow(1, 1), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`));
     if (s.kind !== "extra") card.append(h("p", {}, "Dafür bekommst du einen Stern. Super gemacht!"));
+  } else if (s.mode === "ferien") {
+    card.append(h("div", { class: "enough-ico", "aria-hidden": "true" }, "☀️"), h("h2", {}, "Ferien-Fitness geschafft!"),
+      h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`),
+      h("p", {}, "Toll, dass du auch in den Ferien drangeblieben bist. Jetzt aber raus und Ferien genießen!"));
   } else if (s.kind === "extra" && !r.probe) {
     card.append(h("h2", {}, "Zusatzübung fertig!"), h("p", { class: "starnum" }, `${r.final_correct} von ${r.total} richtig`));
   } else if (!r.probe) {

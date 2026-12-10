@@ -87,6 +87,15 @@ Ab Klasse 8 gibt es zusätzlich (in `mathcore/build.py`):
 - `set_task`: mehrere Zahlen, getrennt durch `;`. Mit `ordered=True` zählt die Reihenfolge (z. B. Scheitelpunkt x; y).
 - `rounded_task`: gerundetes Ergebnis (π, Wurzeln, sin/cos/tan). Richtig ist jede Antwort mit höchstens so vielen Nachkommastellen, die höchstens eine halbe Einheit der letzten Stelle vom exakten Wert abweicht.
 
+Zum Ziehen und Setzen (ab 0.1.37, Beispiele in `mathcore/gen_board.py`): `task.input` = `numberline`, `points` oder
+`angle`, dazu `task.board` mit der Zeichnung (`kind` = `numberline`, `coord`, `angle`, `angle_draw`) und
+`task.answer` mit `type`:
+- `numberline`: `value`, `min`, `step`, `ticks`; das Kind schickt `{"tick": n}`.
+- `points`: `points` = `{"A'": [x, y]}`; das Kind schickt `{"points": {...}}`. Erkennt `xy_swapped`, `sign`, `partly`.
+- `angle`: `value`, `tol` und `near` (z. B. `wrong_scale` = 180° − Winkel); das Kind schickt `{"deg": d}`.
+- Zahlen mit Toleranz: bei `type: number` `tol` setzen (z. B. Winkel messen auf 2° genau), `near` wie oben.
+Die Lösung (`board_solution`) bekommt das Kind erst, wenn die Aufgabe fertig ist.
+
 ## Rechenweg
 Jeder Schritt ist ein Text in `steps`. Beginnt er mit drei Leerzeichen, ist er ein Teilschritt und wird eingerückt.
 Das Kind klickt sich Schritt für Schritt durch. `reveal` (Index des ersten Schritts, der das Ergebnis verrät) sorgt dafür,
