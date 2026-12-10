@@ -87,6 +87,10 @@ BADGES: dict[str, tuple[str, str, str, str]] = {
     "wochenziel_20": ("Ziel-Legende", "In 20 Wochen alle Wochenziele geschafft", "target", "red"),
     "probe_5": ("Prüfungs-Routine", "5 Probe-Klassenarbeiten geschrieben", "clock", "blue"),
     "probe_sehr_gut_3": ("Dreifach-Ass", "3 Probe-Klassenarbeiten mit „sehr gut“", "medal", "gold"),
+    # 0.1.37: Ferien-Fitness (freiwillig an Ferientagen)
+    "ferien_1": ("Ferien-Fit", "Die erste Ferien-Fitness geschafft", "sun", "pink"),
+    "ferien_5": ("Ferien-Profi", "An 5 Ferientagen die Ferien-Fitness geschafft", "sun", "gold"),
+    "ferien_10": ("Ferien-Held", "An 10 Ferientagen die Ferien-Fitness geschafft", "mountain", "teal"),
     "faecher_6": ("Volltreffer", "An einem Tag in allen 6 Fächern einen Stern verdient", "planet", "violet"),
     "alles_geschafft_50": ("Vorbild", "An 50 Tagen alle geplanten Fächer geschafft", "heart", "red"),
     "themen_profi_5": ("Themen-Sammler", "5 Profi-Abzeichen für einzelne Themen", "medal", "teal"),
@@ -164,7 +168,7 @@ def _stats(mw) -> dict:
             "flawless": flawless, "very_good": very_good, "rounds": rounds,
             "probes": len(probes), "probe_grades": {p.get("grade") for p in probes},
             "comeback": comeback, "topics20": topics20, "top_level": top,
-            "goal_weeks": weeks_all_done(mw), **_streaks(mw)}
+            "goal_weeks": weeks_all_done(mw), "ferien_days": mw.ferien_days(), **_streaks(mw)}
 
 
 def _streaks(mw) -> dict:
@@ -234,6 +238,7 @@ def earned_codes(mw) -> set[str]:
         "fehlerheft_100": st["fixed"] >= 100, "kontrolle_sehr_gut_5": st["very_good_n"] >= 5,
         "blitz_runden_50": st["rounds"] >= 50, "wochenziel_20": st["goal_weeks"] >= 20,
         "probe_5": st["probes"] >= 5, "probe_sehr_gut_3": st["probe_very_good"] >= 3,
+        "ferien_1": st["ferien_days"] >= 1, "ferien_5": st["ferien_days"] >= 5, "ferien_10": st["ferien_days"] >= 10,
     }
     codes = {c for c, ok in rules.items() if ok}
     codes |= {f"profi:{t}" for t in _profi_topics(mw)}

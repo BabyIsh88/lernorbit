@@ -16,6 +16,15 @@ Spezifikationen:
               | upto_const (Stammfunktion: konstanter Summand und "+ C" egal)
     {"type": "set", "values": ["2", "-3"], "ordered": false}
         mehrere Zahlen, getrennt durch ";" (ordered: Reihenfolge zählt, z. B. Punkt x; y)
+    {"type": "number", "value": "65", "tol": 2, "near": [{"value": 115, "code": "wrong_scale", "hint": "…"}]}
+        gemessener Wert (0.1.37, Winkel messen): richtig, wenn höchstens tol entfernt
+    {"type": "numberline", "value": "3/4", "min": "0", "step": "1/4", "ticks": 8}   Antwort {"tick": 3}
+        Punkt auf dem Zahlenstrahl setzen (0.1.37): Der Punkt rastet auf Teilstrichen ein (0 = min),
+        geprüft wird exakt min + tick · step. Ein mitgeschicktes "x" ist nur Anzeige für die Eltern.
+    {"type": "points", "points": {"A": [2, 3]}}           Antwort {"points": {"A": [2, 3]}}
+        Punkte ins Koordinatensystem setzen (0.1.37), Gitterpunkte, exakt je Name
+    {"type": "angle", "value": 65, "tol": 1}               Antwort {"deg": 65}
+        Winkel zeichnen (0.1.37): Schenkel ziehen, richtig bis tol Grad daneben
 
 Ergebnis-Status:
     correct  richtig
@@ -86,6 +95,12 @@ def check(spec: dict, answer: dict) -> CheckResult:
         return _check_expr(spec, answer)
     if kind == "set":
         return _check_set(spec, answer)
+    if kind == "numberline":
+        return _check_numberline(spec, answer)
+    if kind == "points":
+        return _check_points(spec, answer)
+    if kind == "angle":
+        return _check_angle(spec, answer)
     raise ValueError(f"Unbekannter Antworttyp: {kind}")
 
 
@@ -127,6 +142,9 @@ def _check_number(spec: dict, answer: dict) -> CheckResult:
     p = parse_number(text)
     if p is None:
         return _invalid()
+
+    if "tol" in spec:
+        return _check_tolerance(expected, p.value, spec)
 
     if "round" in spec:
         places = int(spec["round"])
@@ -334,3 +352,110 @@ def _check_set(spec: dict, answer: dict) -> CheckResult:
         n = len(set(want))
         return CheckResult("wrong", "missing", f"Das stimmt schon, aber es gibt {n} Lösungen.")
     return CheckResult("wrong", "wrong", "")
+
+
+# ---------------------------------------------------------------- 0.1.37: Ziehen und Setzen
+
+def _check_tolerance(expected: Fraction, got: Fraction, spec: dict) -> CheckResult:
+    """Messen und Zeichnen: Ein, zwei Grad daneben ist kein Fehler, genauer schafft das auch kein Geodreieck.
+
+    ``near`` nennt typische Verwechslungen, z. B. an der falschen Skala abgelesen:
+    [{"value": 115, "code": "wrong_scale", "hint": "…"}], ebenfalls mit Toleranz verglichen.
+    """
+    tol = F(spec["tol"])
+    if abs(got - expected) <= tol:
+        note = "" if got == expected else f"Richtig! Ganz genau sind es {_fmt(expected)}{spec.get('unit_note', '')}."
+        return CheckResult("correct", "ok", note=note, normalized=str(got))
+    for alt in spec.get("near", []):
+        if abs(got - F(alt["value"])) <= tol:
+            return CheckResult("wrong", alt.get("code", "misconception"), alt.get("hint", ""), normalized=str(got))
+    code, hint = _diagnose(expected, got, {k: v for k, v in spec.items() if k != "misconceptions"})
+    return CheckResult("wrong", code, hint, normalized=str(got))
+
+
+def _fmt(v: Fraction) -> str:
+    if v.denominator == 1:
+        return str(v.numerator)
+    return str(float(v)).replace(".", ",")
+
+
+def _check_numberline(spec: dict, answer: dict) -> CheckResult:
+    raw = answer.get("tick")
+    if isinstance(raw, bool) or not isinstance(raw, (int, str)) or not str(raw).strip().lstrip("-").isdigit():
+        return _invalid("Zieh den Punkt an die richtige Stelle auf dem Zahlenstrahl.")
+    tick = int(str(raw).strip())
+    if not 0 <= tick <= int(spec["ticks"]):
+        return _invalid("Zieh den Punkt an die richtige Stelle auf dem Zahlenstrahl.")
+    step = F(spec["step"])
+    got = F(spec["min"]) + tick * step
+    expected = F(spec["value"])
+    norm = str(got)
+    if got == expected:
+        return CheckResult("correct", "ok", normalized=norm)
+    if expected != 0 and got == -expected:
+        return CheckResult("wrong", "sign", "Schau noch einmal auf das Vorzeichen: Liegt die Zahl links oder rechts von 0?",
+                           normalized=norm)
+    if abs(got - expected) == step:
+        return CheckResult("wrong", "off_by_one", "Ganz knapp, nur einen Teilstrich daneben. Zähle die Abschnitte noch einmal.",
+                           normalized=norm)
+    if expected.denominator > 1 and expected.numerator > 0 and got == F(expected.denominator, expected.numerator):
+        return CheckResult("wrong", "frac_flipped", "Du hast Zähler und Nenner vertauscht. Der Nenner sagt, in wie viele "
+                           "Teile ein Ganzes zerlegt ist, der Zähler, wie viele davon.", normalized=norm)
+    return CheckResult("wrong", "wrong", "", normalized=norm)
+
+
+def _as_point(v) -> tuple[int, int] | None:
+    try:
+        x, y = v
+        if isinstance(x, bool) or isinstance(y, bool):
+            return None
+        fx, fy = F(str(x)), F(str(y))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    if fx.denominator != 1 or fy.denominator != 1:
+        return None
+    return int(fx), int(fy)
+
+
+def _check_points(spec: dict, answer: dict) -> CheckResult:
+    want = {k: (int(v[0]), int(v[1])) for k, v in spec["points"].items()}
+    got_raw = answer.get("points") if isinstance(answer.get("points"), dict) else {}
+    got = {}
+    for k in want:
+        if k in got_raw:
+            p = _as_point(got_raw[k])
+            if p is None:
+                return _invalid("Tippe auf einen Gitterpunkt, um den Punkt zu setzen.")
+            got[k] = p
+    missing = [k for k in want if k not in got]
+    if len(missing) == len(want):
+        return _invalid("Tippe ins Koordinatensystem, um den Punkt zu setzen."
+                        if len(want) == 1 else "Tippe ins Koordinatensystem, um die Punkte zu setzen.")
+    if missing:
+        return _invalid(f"Es fehlt noch: {', '.join(missing)}. Setze alle Punkte, dann prüfe.")
+    wrong = [k for k in want if got[k] != want[k]]
+    norm = "; ".join(f"{k}({got[k][0]}|{got[k][1]})" for k in want)
+    if not wrong:
+        return CheckResult("correct", "ok", normalized=norm)
+    if all(got[k] == (want[k][1], want[k][0]) for k in wrong):
+        return CheckResult("wrong", "xy_swapped", "Du hast x und y vertauscht. Zuerst geht es nach rechts oder links "
+                           "(x-Wert), dann nach oben oder unten (y-Wert).", normalized=norm)
+    if all(abs(got[k][0]) == abs(want[k][0]) and abs(got[k][1]) == abs(want[k][1]) for k in wrong):
+        return CheckResult("wrong", "sign", "Die Abstände stimmen, aber ein Vorzeichen nicht. Minus bei x heißt links, "
+                           "minus bei y heißt unten.", normalized=norm)
+    if len(want) > 1 and len(wrong) < len(want):
+        ok = len(want) - len(wrong)
+        return CheckResult("wrong", "partly", f"{ok} von {len(want)} Punkten stimmen schon. Schau dir "
+                           f"{', '.join(wrong)} noch einmal an.", normalized=norm)
+    return CheckResult("wrong", "wrong", "", normalized=norm)
+
+
+def _check_angle(spec: dict, answer: dict) -> CheckResult:
+    raw = answer.get("deg")
+    try:
+        got = F(str(raw))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return _invalid("Zieh den freien Schenkel, bis der Winkel stimmt.")
+    if raw is None or got <= 0:
+        return _invalid("Zieh den freien Schenkel, bis der Winkel stimmt.")
+    return _check_tolerance(F(spec["value"]), got, {**spec, "unit_note": "°"})
