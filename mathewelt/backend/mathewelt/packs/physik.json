@@ -88,6 +88,11 @@
    "id": "magnetismus",
    "name": "Magnetismus und Elektromotor",
    "grade": "7/8"
+  },
+  {
+   "id": "protokoll",
+   "name": "Experimente und Versuchsprotokoll",
+   "grade": "7/8"
   }
  ],
  "tasks": [
@@ -6686,6 +6691,684 @@
    "q": "Wärme fließt von selbst immer vom kälteren zum wärmeren Körper.",
    "answer": false,
    "explain": "Falsch. Von selbst fließt Wärme immer vom wärmeren zum kälteren Körper."
+  },
+  {
+   "id": "phy-protokoll-01",
+   "topic": "protokoll",
+   "format": "order",
+   "q": "Bring die Teile eines Versuchsprotokolls in die richtige Reihenfolge.",
+   "items": [
+    "Frage bzw. Aufgabe",
+    "Vermutung (Hypothese)",
+    "Geräte und Aufbau",
+    "Durchführung",
+    "Beobachtung bzw. Messwerte",
+    "Auswertung"
+   ],
+   "explain": "So kann jeder den Versuch nachvollziehen und wiederholen."
+  },
+  {
+   "id": "phy-protokoll-02",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was gehört in die „Durchführung“ eines Versuchsprotokolls?",
+   "options": [
+    "was man nacheinander gemacht hat",
+    "was man vorher vermutet hat",
+    "nur die Ergebnisse",
+    "die Erklärung, warum es so ist"
+   ],
+   "answer": 0,
+   "explain": "Die Durchführung beschreibt Schritt für Schritt, was getan wurde, damit andere es nachmachen können."
+  },
+  {
+   "id": "phy-protokoll-03",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was ist eine Vermutung (Hypothese)?",
+   "options": [
+    "eine begründete Annahme, was beim Versuch herauskommt",
+    "das Ergebnis des Versuchs",
+    "eine Liste der Geräte",
+    "eine Zeichnung des Aufbaus"
+   ],
+   "answer": 0,
+   "explain": "Die Vermutung steht vor dem Versuch. Danach prüft man, ob sie stimmt."
+  },
+  {
+   "id": "phy-protokoll-04",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "In welchen Teil des Protokolls gehört der Satz „Die Kugel rollt schneller, je steiler die Rampe ist.“, wenn man ihn gesehen hat?",
+   "options": [
+    "Beobachtung",
+    "Geräte",
+    "Vermutung",
+    "Aufbau"
+   ],
+   "answer": 0,
+   "explain": "Was man sieht oder misst, ist Beobachtung. Erst die Auswertung erklärt es."
+  },
+  {
+   "id": "phy-protokoll-05",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "In welchen Teil gehört: „Wir glauben, dass die Kugel auf der steileren Rampe schneller ist.“?",
+   "options": [
+    "Vermutung",
+    "Beobachtung",
+    "Auswertung",
+    "Durchführung"
+   ],
+   "answer": 0,
+   "explain": "„Wir glauben …“ vor dem Versuch ist eine Vermutung."
+  },
+  {
+   "id": "phy-protokoll-06",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "In welchen Teil gehört: „Je größer die Neigung, desto größer die Geschwindigkeit. Die Vermutung wurde bestätigt.“?",
+   "options": [
+    "Auswertung",
+    "Beobachtung",
+    "Geräte",
+    "Aufbau"
+   ],
+   "answer": 0,
+   "explain": "In der Auswertung zieht man aus den Messwerten einen Schluss und prüft die Vermutung."
+  },
+  {
+   "id": "phy-protokoll-07",
+   "topic": "protokoll",
+   "format": "tf",
+   "q": "In der Beobachtung erklärt man schon, warum etwas passiert.",
+   "answer": false,
+   "explain": "Falsch. In der Beobachtung steht nur, was man sieht oder misst. Das Warum kommt in die Auswertung."
+  },
+  {
+   "id": "phy-protokoll-08",
+   "topic": "protokoll",
+   "format": "tf",
+   "q": "Ein Versuchsprotokoll soll so genau sein, dass jemand anderes den Versuch nachmachen kann.",
+   "answer": true,
+   "explain": "Richtig. Das ist der wichtigste Zweck eines Protokolls."
+  },
+  {
+   "id": "phy-protokoll-09",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Wie schreibt man die Durchführung üblicherweise?",
+   "options": [
+    "sachlich, in der Reihenfolge, oft im Präsens oder Präteritum",
+    "als spannende Geschichte mit Gefühlen",
+    "nur in Stichpunkten ohne Reihenfolge",
+    "in der Ich-Form mit Ausrufezeichen"
+   ],
+   "answer": 0,
+   "explain": "Ein Protokoll ist ein Sachtext: knapp, genau und in der richtigen Reihenfolge."
+  },
+  {
+   "id": "phy-protokoll-10",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Wie stellt man den Versuchsaufbau am besten dar?",
+   "options": [
+    "mit einer beschrifteten Skizze",
+    "mit einem Foto ohne Beschriftung",
+    "gar nicht",
+    "nur mit einem Satz"
+   ],
+   "answer": 0,
+   "explain": "Eine Skizze mit Beschriftung zeigt, wie alles angeordnet ist."
+  },
+  {
+   "id": "phy-protokoll-11",
+   "topic": "protokoll",
+   "format": "multi",
+   "q": "Was gehört in eine gute Messwerttabelle?",
+   "options": [
+    "Überschriften für jede Spalte",
+    "Einheiten der Größen",
+    "die Messwerte in der richtigen Zeile",
+    "Smileys für gute Werte"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Ohne Einheit weiß niemand, ob 5 Sekunden oder 5 Minuten gemeint sind."
+  },
+  {
+   "id": "phy-protokoll-12",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Wo steht in einer Messwerttabelle die Einheit?",
+   "options": [
+    "im Kopf der Spalte, z. B. „Zeit t in s“",
+    "nirgends",
+    "nur unter der Tabelle",
+    "bei jedem Wert dreimal"
+   ],
+   "answer": 0,
+   "explain": "So muss man sie nicht bei jedem Wert wiederholen."
+  },
+  {
+   "id": "phy-protokoll-13",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Warum misst man bei einem Versuch oft mehrmals?",
+   "options": [
+    "um Messfehler zu erkennen und einen Mittelwert zu bilden",
+    "weil es Spaß macht",
+    "weil die erste Messung immer falsch ist",
+    "damit das Protokoll länger wird"
+   ],
+   "answer": 0,
+   "explain": "Einzelne Messungen schwanken. Der Mittelwert ist verlässlicher."
+  },
+  {
+   "id": "phy-protokoll-14",
+   "topic": "protokoll",
+   "format": "short",
+   "q": "Drei Messungen der Fallzeit ergeben 1,2 s, 1,4 s und 1,3 s. Wie groß ist der Mittelwert?",
+   "answers": [
+    "1,3 s"
+   ],
+   "strict": true,
+   "hint": "Alle Werte addieren und durch die Anzahl teilen.",
+   "explain": "(1,2 + 1,4 + 1,3) s : 3 = 3,9 s : 3 = 1,3 s."
+  },
+  {
+   "id": "phy-protokoll-15",
+   "topic": "protokoll",
+   "format": "short",
+   "q": "Vier Messungen ergeben 20 cm, 22 cm, 21 cm und 21 cm. Wie groß ist der Mittelwert?",
+   "answers": [
+    "21 cm"
+   ],
+   "strict": true,
+   "explain": "(20 + 22 + 21 + 21) cm : 4 = 84 cm : 4 = 21 cm."
+  },
+  {
+   "id": "phy-protokoll-16",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Bei fünf Messungen liegt ein Wert weit weg von den anderen. Was macht man?",
+   "options": [
+    "den Ausreißer prüfen und den Versuch wenn nötig wiederholen",
+    "den Wert heimlich ändern",
+    "alle anderen Werte streichen",
+    "einfach weitermachen, ohne es zu erwähnen"
+   ],
+   "answer": 0,
+   "explain": "Ausreißer haben oft einen Grund, z. B. einen Ablesefehler. Man nennt ihn im Protokoll."
+  },
+  {
+   "id": "phy-protokoll-17",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was ist ein Messfehler durch falsches Ablesen?",
+   "options": [
+    "Man schaut schräg auf die Skala und liest einen falschen Wert ab.",
+    "Das Messgerät ist zu teuer.",
+    "Man misst bei Sonne.",
+    "Man schreibt mit Bleistift."
+   ],
+   "answer": 0,
+   "explain": "Beim Ablesen schaut man immer senkrecht auf die Skala (Parallaxenfehler vermeiden)."
+  },
+  {
+   "id": "phy-protokoll-18",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Mit der Stoppuhr per Hand gemessene Zeiten sind ungenau. Woran liegt das vor allem?",
+   "options": [
+    "an der Reaktionszeit beim Drücken",
+    "an der Batterie",
+    "an der Farbe der Uhr",
+    "an der Uhrzeit"
+   ],
+   "answer": 0,
+   "explain": "Der Mensch reagiert etwa 0,2 s verzögert, beim Start und beim Stopp."
+  },
+  {
+   "id": "phy-protokoll-19",
+   "topic": "protokoll",
+   "format": "match",
+   "q": "Ordne jedem Teil des Protokolls einen passenden Satz zu.",
+   "pairs": [
+    [
+     "Frage",
+     "Hängt die Fallzeit von der Masse ab?"
+    ],
+    [
+     "Vermutung",
+     "Schwere Kugeln fallen schneller."
+    ],
+    [
+     "Beobachtung",
+     "Beide Kugeln kamen fast gleichzeitig unten an."
+    ],
+    [
+     "Auswertung",
+     "Die Fallzeit hängt nicht von der Masse ab, die Vermutung stimmt nicht."
+    ]
+   ],
+   "explain": "Eine Vermutung darf auch falsch sein. Das zeigt dann der Versuch."
+  },
+  {
+   "id": "phy-protokoll-20",
+   "topic": "protokoll",
+   "format": "tf",
+   "q": "Wenn die Vermutung nicht stimmt, war der Versuch umsonst.",
+   "answer": false,
+   "explain": "Falsch. Auch eine widerlegte Vermutung ist ein Ergebnis. Man hat etwas gelernt."
+  },
+  {
+   "id": "phy-protokoll-21",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was bedeutet „nur eine Größe verändern“ bei einem Experiment?",
+   "options": [
+    "Man ändert eine Sache und lässt alles andere gleich.",
+    "Man ändert möglichst viel auf einmal.",
+    "Man misst nur einmal.",
+    "Man benutzt nur ein Gerät."
+   ],
+   "answer": 0,
+   "explain": "Nur so weiß man, welche Änderung die Wirkung verursacht hat."
+  },
+  {
+   "id": "phy-protokoll-22",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Lena will prüfen, ob die Länge eines Pendels die Schwingdauer beeinflusst. Was muss gleich bleiben?",
+   "options": [
+    "Masse des Pendelkörpers und Auslenkung",
+    "nur die Länge",
+    "gar nichts",
+    "die Schwingdauer"
+   ],
+   "answer": 0,
+   "explain": "Nur die Länge wird verändert, alles andere bleibt gleich (Variablenkontrolle)."
+  },
+  {
+   "id": "phy-protokoll-23",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Bei einem Versuch wird die Temperatur von Wasser jede Minute gemessen. Wie stellt man die Werte am besten dar?",
+   "options": [
+    "als Liniendiagramm: Zeit nach rechts, Temperatur nach oben",
+    "als Kreisdiagramm",
+    "als Foto",
+    "gar nicht"
+   ],
+   "answer": 0,
+   "explain": "Ein Liniendiagramm zeigt, wie sich eine Größe mit der Zeit ändert."
+  },
+  {
+   "id": "phy-protokoll-24",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Welche Größe trägt man im Diagramm meistens nach rechts (x-Achse) ab?",
+   "options": [
+    "die Größe, die man selbst verändert, z. B. die Zeit",
+    "immer die Temperatur",
+    "das Ergebnis",
+    "die Seitenzahl"
+   ],
+   "answer": 0,
+   "explain": "Nach rechts die veränderte Größe, nach oben die gemessene Größe."
+  },
+  {
+   "id": "phy-protokoll-25",
+   "topic": "protokoll",
+   "format": "multi",
+   "q": "Was muss an jede Achse eines Diagramms?",
+   "options": [
+    "Name der Größe",
+    "Einheit",
+    "eine gleichmäßige Einteilung",
+    "der Name des Lehrers"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Zum Beispiel „Zeit t in min“ mit gleich großen Abständen."
+  },
+  {
+   "id": "phy-protokoll-26",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was gehört in die Geräteliste?",
+   "options": [
+    "alle Geräte und Stoffe, die man braucht",
+    "nur das wichtigste Gerät",
+    "die Ergebnisse",
+    "die Namen der Gruppe"
+   ],
+   "answer": 0,
+   "explain": "Mit der Liste kann jemand anderes alles bereitlegen."
+  },
+  {
+   "id": "phy-protokoll-27",
+   "topic": "protokoll",
+   "format": "multi",
+   "q": "Welche Regeln gelten beim Experimentieren im Fachraum?",
+   "options": [
+    "Anweisungen der Lehrkraft befolgen",
+    "Schutzbrille tragen, wenn verlangt",
+    "Geräte erst nach der Erlaubnis einschalten",
+    "Versuche auf eigene Faust abwandeln"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Sicherheit geht immer vor."
+  },
+  {
+   "id": "phy-protokoll-28",
+   "topic": "protokoll",
+   "format": "tf",
+   "q": "Man darf im Physikraum zwischen den Versuchen essen und trinken.",
+   "answer": false,
+   "explain": "Falsch. Im Fachraum wird nicht gegessen und getrunken."
+  },
+  {
+   "id": "phy-protokoll-29",
+   "topic": "protokoll",
+   "format": "cloze",
+   "q": "Im Protokoll steht zuerst die ___, dann die Vermutung. Nach der Durchführung notiert man die ___ und zieht in der ___ einen Schluss.",
+   "gaps": [
+    [
+     "Frage",
+     "Fragestellung",
+     "Aufgabe"
+    ],
+    [
+     "Beobachtung",
+     "Beobachtungen",
+     "Messwerte",
+     "Messergebnisse"
+    ],
+    [
+     "Auswertung",
+     "Erklärung"
+    ]
+   ],
+   "explain": "Frage, Vermutung, Aufbau, Durchführung, Beobachtung, Auswertung."
+  },
+  {
+   "id": "phy-protokoll-30",
+   "topic": "protokoll",
+   "format": "short",
+   "q": "Wie heißt der Fachbegriff für eine begründete Vermutung vor einem Versuch?",
+   "answers": [
+    "Hypothese"
+   ],
+   "explain": "Eine Hypothese wird durch den Versuch geprüft."
+  },
+  {
+   "id": "phy-protokoll-31",
+   "topic": "protokoll",
+   "format": "short",
+   "q": "Wie nennt man einen einzelnen Messwert, der stark von den anderen abweicht?",
+   "answers": [
+    "Ausreißer",
+    "Ausreisser"
+   ],
+   "explain": "Ausreißer prüft man besonders genau."
+  },
+  {
+   "id": "phy-protokoll-32",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen Beobachtung und Auswertung?",
+   "options": [
+    "Beobachtung beschreibt, Auswertung erklärt und zieht Schlüsse.",
+    "Es gibt keinen.",
+    "Beobachtung kommt am Ende.",
+    "Auswertung enthält nur Zahlen."
+   ],
+   "answer": 0,
+   "explain": "Erst sammeln, dann deuten."
+  },
+  {
+   "id": "phy-protokoll-33",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Welcher Satz ist eine gute Beobachtung?",
+   "options": [
+    "Das Wasser begann nach 4 Minuten zu sieden.",
+    "Das Wasser war cool.",
+    "Wasser ist immer heiß.",
+    "Ich mag Wasser."
+   ],
+   "answer": 0,
+   "explain": "Eine gute Beobachtung ist genau und überprüfbar, am besten mit Zahl und Einheit."
+  },
+  {
+   "id": "phy-protokoll-34",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Welche Messwertangabe ist vollständig?",
+   "options": [
+    "12,5 cm",
+    "12,5",
+    "ungefähr viel",
+    "cm 12"
+   ],
+   "answer": 0,
+   "explain": "Zahl und Einheit gehören immer zusammen."
+  },
+  {
+   "id": "phy-protokoll-35",
+   "topic": "protokoll",
+   "format": "tf",
+   "q": "„Die Lampe leuchtet heller, weil mehr Strom fließt.“ ist eine reine Beobachtung.",
+   "answer": false,
+   "explain": "Falsch. „weil …“ ist schon eine Erklärung und gehört in die Auswertung."
+  },
+  {
+   "id": "phy-protokoll-36",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Ein Versuch soll zeigen, ob Wärme in Metall schneller geleitet wird als in Holz. Was ist eine faire Durchführung?",
+   "options": [
+    "gleich lange und gleich dicke Stäbe gleich lange erhitzen",
+    "den Metallstab länger erhitzen",
+    "nur den Holzstab erhitzen",
+    "unterschiedlich dicke Stäbe nehmen"
+   ],
+   "answer": 0,
+   "explain": "Nur das Material ist verschieden, sonst ist alles gleich."
+  },
+  {
+   "id": "phy-protokoll-37",
+   "topic": "protokoll",
+   "format": "short",
+   "q": "Eine Kerze ist vor dem Versuch 12,0 cm lang, nach 30 Minuten 10,5 cm. Um wie viel ist sie kürzer geworden?",
+   "answers": [
+    "1,5 cm"
+   ],
+   "strict": true,
+   "explain": "12,0 cm − 10,5 cm = 1,5 cm."
+  },
+  {
+   "id": "phy-protokoll-38",
+   "topic": "protokoll",
+   "format": "short",
+   "q": "Ein Wagen fährt in 4 s eine Strecke von 2 m. Wie groß ist die Geschwindigkeit in m/s?",
+   "answers": [
+    "0,5 m/s"
+   ],
+   "strict": true,
+   "hint": "Geschwindigkeit = Weg geteilt durch Zeit.",
+   "explain": "v = s : t = 2 m : 4 s = 0,5 m/s."
+  },
+  {
+   "id": "phy-protokoll-39",
+   "topic": "protokoll",
+   "format": "order",
+   "q": "Ordne die Schritte, wie man eine Temperaturkurve aufnimmt.",
+   "items": [
+    "Thermometer ins Wasser stellen und Anfangstemperatur notieren",
+    "Brenner anzünden und Stoppuhr starten",
+    "jede Minute die Temperatur ablesen und in die Tabelle schreiben",
+    "aus der Tabelle ein Diagramm zeichnen"
+   ],
+   "explain": "Erst messen und notieren, dann darstellen."
+  },
+  {
+   "id": "phy-protokoll-40",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Warum notiert man auch Dinge, die schiefgegangen sind?",
+   "options": [
+    "Sie können das Ergebnis erklären und beim nächsten Mal vermieden werden.",
+    "Damit die Lehrkraft schimpft.",
+    "Das macht man nicht.",
+    "Damit das Protokoll lustig wird."
+   ],
+   "answer": 0,
+   "explain": "Das nennt man Fehlerbetrachtung. Sie gehört zu einer guten Auswertung."
+  },
+  {
+   "id": "phy-protokoll-41",
+   "topic": "protokoll",
+   "format": "multi",
+   "q": "Was sind typische Fehlerquellen bei einem Schulversuch?",
+   "options": [
+    "Ablesefehler an der Skala",
+    "Reaktionszeit beim Stoppen",
+    "ungenaue Messgeräte",
+    "das richtige Notieren der Einheit"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Richtig notierte Einheiten sind kein Fehler."
+  },
+  {
+   "id": "phy-protokoll-42",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was ist ein Modellexperiment?",
+   "options": [
+    "ein Versuch im Kleinen, der etwas Großes nachstellt",
+    "ein Versuch mit Spielzeug ohne Sinn",
+    "ein Versuch, der nicht funktioniert",
+    "eine Rechnung im Kopf"
+   ],
+   "answer": 0,
+   "explain": "Zum Beispiel ein Tisch-Vulkan oder ein Modell der Mondphasen."
+  },
+  {
+   "id": "phy-protokoll-43",
+   "topic": "protokoll",
+   "format": "tf",
+   "q": "Ein Experiment kann eine Vermutung bestätigen oder widerlegen.",
+   "answer": true,
+   "explain": "Richtig. Dafür macht man es."
+  },
+  {
+   "id": "phy-protokoll-44",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Zwei Gruppen messen dieselbe Größe und bekommen leicht verschiedene Werte. Was ist die beste Erklärung?",
+   "options": [
+    "Jede Messung hat kleine Ungenauigkeiten.",
+    "Eine Gruppe hat geschummelt.",
+    "Physik gilt nicht immer.",
+    "Das Gerät war kaputt, sicher."
+   ],
+   "answer": 0,
+   "explain": "Kleine Abweichungen sind normal. Große Abweichungen sollte man untersuchen."
+  },
+  {
+   "id": "phy-protokoll-45",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Was beschreibt der Satz „Je länger das Pendel, desto länger die Schwingdauer.“?",
+   "options": [
+    "einen Je-desto-Zusammenhang aus der Auswertung",
+    "eine Geräteliste",
+    "einen Sicherheitshinweis",
+    "eine Beobachtung ohne Bezug"
+   ],
+   "answer": 0,
+   "explain": "Je-desto-Sätze fassen zusammen, wie zwei Größen zusammenhängen."
+  },
+  {
+   "id": "phy-protokoll-46",
+   "topic": "protokoll",
+   "format": "match",
+   "q": "Ordne jedem Messgerät die Größe zu.",
+   "pairs": [
+    [
+     "Messzylinder",
+     "Volumen"
+    ],
+    [
+     "Waage",
+     "Masse"
+    ],
+    [
+     "Thermometer",
+     "Temperatur"
+    ],
+    [
+     "Stoppuhr",
+     "Zeit"
+    ]
+   ],
+   "explain": "Jede Größe hat ihr Messgerät."
+  },
+  {
+   "id": "phy-protokoll-47",
+   "topic": "protokoll",
+   "format": "mc",
+   "q": "Wie liest man einen Messzylinder richtig ab?",
+   "options": [
+    "auf Augenhöhe am unteren Rand der Wölbung",
+    "von oben schräg",
+    "am oberen Rand des Glases",
+    "egal wie"
+   ],
+   "answer": 0,
+   "explain": "Die Wasseroberfläche wölbt sich. Man liest unten an der Wölbung ab, mit dem Auge auf gleicher Höhe."
+  },
+  {
+   "id": "phy-protokoll-48",
+   "topic": "protokoll",
+   "format": "free",
+   "q": "Schreibe eine kurze Durchführung (3 bis 5 Sätze) für den Versuch: „Wie lange braucht ein Eiswürfel in warmem und in kaltem Wasser zum Schmelzen?“",
+   "model": "Wir füllen zwei gleiche Gläser mit gleich viel Wasser, eins mit warmem und eins mit kaltem Wasser. Wir messen die Temperaturen. Dann legen wir gleichzeitig in jedes Glas einen gleich großen Eiswürfel und starten die Stoppuhr. Wir stoppen die Zeit, bis der Eiswürfel ganz geschmolzen ist.",
+   "criteria": [
+    "Schritte in sinnvoller Reihenfolge",
+    "gleiche Bedingungen (gleiche Menge, gleich große Eiswürfel)",
+    "Messung der Zeit genannt"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "phy-protokoll-49",
+   "topic": "protokoll",
+   "format": "free",
+   "q": "Erkläre in 2 bis 3 Sätzen, warum man in einem Versuch immer nur eine Größe verändern soll.",
+   "model": "Wenn man mehrere Dinge gleichzeitig ändert, weiß man nicht, welche Änderung das Ergebnis verursacht hat. Ändert man nur eine Größe, kann man die Wirkung genau dieser Größe zuordnen.",
+   "criteria": [
+    "mehrere Änderungen machen die Ursache unklar",
+    "nur so lässt sich die Wirkung einer Größe zuordnen"
+   ],
+   "explain": ""
   }
  ]
 }

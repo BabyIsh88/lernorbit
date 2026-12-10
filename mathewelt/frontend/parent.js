@@ -711,6 +711,19 @@ export async function pPlan(root, weekStart) {
           Object.entries(pt.subtopics || {}).map(([tid, subs]) => h("div", { class: "small muted" },
             h("span", { style: { fontWeight: 600 } }, `${names[tid] || tid}: `),
             Object.entries(subs).filter(([, n]) => n).map(([sid, n]) => `${subNames[sid] || sid} ${n}`).join(", ")))));
+        if (practiced.status === "open") {
+          // 0.1.38: aus Versehen angefangen? Der Tag lässt sich trotzdem lernfrei machen (ohne Stern, ohne Erinnerung).
+          const unfreeP = free && free.source === "manual";
+          const reasonP = h("input", { type: "text", placeholder: "Grund, z. B. krank, Ausflug", value: free?.reason || "", "aria-label": "Grund für lernfrei" });
+          card.append(h("div", { class: "row" },
+            free ? h("span", { class: "badge warn" }, `lernfrei: ${free.reason || "ja"}`) : null,
+            h("div", { class: "eb-free" }, unfreeP ? null : reasonP,
+              h("button", { class: "btn ghost sm", type: "button", onclick: (e) => run(e.currentTarget, async () => {
+                await api(`parent/free/${d.day}`, { method: "PUT", body: { free: !free || free.source === "ha", reason: reasonP.value || "lernfrei" } }); setTimeout(load, 700);
+                return unfreeP ? "Wieder ein Lerntag" : "Als lernfrei markiert";
+              }, unfreeP ? "Aufgehoben" : "Markiert") }, unfreeP ? "Lernfrei aufheben" : "Trotzdem lernfrei machen"))),
+            h("p", { class: "small muted" }, "Das angefangene Training wird dann nicht weitergeführt und zählt nicht als ausgefallen."));
+        }
         box.append(card);
         continue;
       }

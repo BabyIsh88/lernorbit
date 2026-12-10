@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.37-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.38-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -131,8 +131,8 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Sterne | Eigenes Sternenkonto je Fach, höchstens ein Stern je Fach und Tag. 5 Sterne im selben Fach = Belohnungstag (Name einstellbar). Nur Eltern genehmigen (Sa/So) und lösen ein (−5 Sterne aus diesem Fach). Sterne verschiedener Fächer werden nie zusammengezählt. Es wird nichts automatisch freigeschaltet. |
 | Fächer und Lernplan | Startseite mit Tagesplan und sechs Fachkacheln. Nur Mathe ist Pflicht; alle anderen Fächer sind freiwillig und bringen Extra-Sterne. Eltern legen je Fach fest, an welchen Wochentagen es drankommt; die Aufgabenzahl wählt die App nach dem Lernstand der letzten 4 Wochen (4 bei sicher und stabil bis 12 bei vielen Fehlern, abschaltbar) (sofort, ab morgen oder ab nächster Woche) und die Erfolgsregel (Standard: Stern ab 80 % richtig). Mathe ist Pflicht (Mo–Do nach Lernstand, freitags 20). Ein Fach lässt sich erst einschalten, wenn es geprüfte Aufgaben dafür gibt |
 | Biologie und Aufgabenkatalog | 312 geprüfte Aufgaben Klasse 7/8 in 12 Themen, alle zuerst aus. Eltern sehen jede Aufgabe mit Lösung, geben Themen frei und sperren einzelne Aufgaben. Neun Formate: Auswahl, Mehrfachauswahl, richtig/falsch, Kurzantwort, Lückentext, Zuordnung, Reihenfolge, Bild antippen, freie Antwort (Elternprüfung). Zwei Versuche, Tipp, Erklärung. Mindestens 24 Aufgaben je Thema, neue Themen 48; die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat |
-| Geografie mit Karten | 360 geprüfte Aufgaben Klasse 7/8 in 15 Themen (Gradnetz, Plattentektonik, Klima und Klimadiagramme, Vegetationszonen, Tourismus, Landwirtschaft, Energie, Bevölkerung, Gesteine, Kontinente und Staaten). Echte Karten (Welt, Europa, Afrika, Lateinamerika, Asien) zum Antippen, vergrößerbar; Klimadiagramme, Bevölkerungsdiagramme und Schemazeichnungen. Nach der Auflösung zeigt die Karte die richtige Stelle grün |
-| Physik und Astronomie | 480 geprüfte Aufgaben Klasse 7/8 in 17 Themen (Dichte, Geschwindigkeit, Kraft, Druck, Licht, Linsen, Erde und Mond, Energie, Sonnensystem, Stromkreis, ohmsches Gesetz, Wärme, Temperatur und Thermometer, Ausdehnung bei Erwärmung, Wärmeübertragung und Dämmung, Magnetismus). Bilder zum Antippen: Schaltzeichen, Schaltungen, Schatten, Linsen, Mondphasen, Finsternisse, Planeten, Teilchenmodell, Erwärmungskurve. Rechenaufgaben werden genau geprüft: 2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein |
+| Geografie mit Karten | 408 geprüfte Aufgaben Klasse 7/8 in 16 Themen (Gradnetz, Plattentektonik, Klima und Klimadiagramme, Vegetationszonen, Tourismus, Landwirtschaft, Energie, Bevölkerung, Gesteine, Kontinente und Staaten, Nachhaltigkeit und Wald). Echte Karten (Welt, Europa, Afrika, Lateinamerika, Asien) zum Antippen, vergrößerbar; Klimadiagramme, Bevölkerungsdiagramme und Schemazeichnungen. Nach der Auflösung zeigt die Karte die richtige Stelle grün |
+| Physik und Astronomie | 529 geprüfte Aufgaben Klasse 7/8 in 18 Themen (Dichte, Geschwindigkeit, Kraft, Druck, Licht, Linsen, Erde und Mond, Energie, Sonnensystem, Stromkreis, ohmsches Gesetz, Wärme, Temperatur und Thermometer, Ausdehnung bei Erwärmung, Wärmeübertragung und Dämmung, Magnetismus, Experimente und Versuchsprotokoll). Bilder zum Antippen: Schaltzeichen, Schaltungen, Schatten, Linsen, Mondphasen, Finsternisse, Planeten, Teilchenmodell, Erwärmungskurve. Rechenaufgaben werden genau geprüft: 2,5 und 2.5 zählen gleich, die Einheit darf fehlen, aber nicht falsch sein |
 | Chemie | 432 geprüfte Aufgaben Klasse 7/8 in 18 Themen (Laborgeräte und Sicherheit, chemische Reaktion und Energie, Atombau, Periodensystem, Stoffmenge, Sauerstoff, Wasserstoff, Wasser, Metalle, Redoxreaktion und Hochofen, Säuren, Basen, Neutralisation, Salze), dazu drei Wiederholungsthemen aus Mensch-Natur-Technik. Bilder zum Antippen: Laborgeräte, Gasbrenner, Trennverfahren, Schalenmodell, Periodensystem, pH-Skala, Energiediagramme. Formeln dürfen mit normalen Ziffern getippt werden (H2O) |
 | Deutsch | 480 geprüfte Aufgaben Klasse 7/8 in 19 Themen (Figuren charakterisieren, Aktiv und Passiv, Konjunktiv und indirekte Rede, Pronomen, Attribute, Satzgefüge, Zeichensetzung, Rechtschreibung, Wortbildung, Sprachwandel, Kurzgeschichte und Novelle, Gedichte und Balladen, Stilmittel, Sachtexte, Inhaltsangabe und Erörterung, Textverstehen), dazu drei Wiederholungsthemen aus Klasse 5/6. Eigene Lesetexte stehen in einem Kasten über der Frage. Rechtschreibaufgaben prüfen genau: das/dass, s/ss/ß sowie Groß- und Kleinschreibung zählen |
 | Einstufung | 12 Aufgaben ohne Stern beim ersten Start, setzt die Startschwierigkeit. Was noch nicht im Unterricht war, kann das Kind beliebig oft überspringen |
@@ -222,7 +222,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Schreiben: Inhaltsangabe, Bericht, Erörterung | 24 |
 | 7–8 | Texte lesen und verstehen | 24 |
 
-### Geografie (360 Aufgaben)
+### Geografie (408 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -241,6 +241,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Gesteine, Gesteinskreislauf und Erdgeschichte | 24 |
 | 7–8 | Eis, Wasser und Wind formen die Erde | 24 |
 | 7–8 | Afrika, Lateinamerika und Asien auf der Karte | 24 |
+| 7–8 | Nachhaltigkeit, Wald und Klimaschutz | 48 |
 
 ### Chemie (432 Aufgaben)
 
@@ -265,7 +266,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Salze | 24 |
 | 7–8 | Teilchen, Bindungen und Stoffgruppen | 24 |
 
-### Physik und Astronomie (480 Aufgaben)
+### Physik und Astronomie (529 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -286,6 +287,7 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 | 7–8 | Ausdehnung bei Erwärmung | 48 |
 | 7–8 | Wärmeübertragung und Wärmedämmung | 48 |
 | 7–8 | Magnetismus und Elektromotor | 24 |
+| 7–8 | Experimente und Versuchsprotokoll | 49 |
 
 ### Biologie (312 Aufgaben)
 
@@ -396,6 +398,8 @@ Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in 
 - Benutzerangaben werden nur vom Ingress-Proxy des Supervisors angenommen. Kein offener Port, keine PIN, kein gespeichertes Token.
 - Für Home Assistant nutzt die App nur das vom Supervisor gesetzte `SUPERVISOR_TOKEN`.
 - Das Konto des Kindes darf kein Administrator sein, sonst könnte es die App-Konfiguration ändern.
+- Eingaben werden begrenzt: Anfragen über 64 KB lehnt die App ab, Antworten über 400 Zeichen oder unlesbare Eingaben (Riesenzahlen, tausend Klammern) bekommen eine freundliche Meldung, zählen nicht als Versuch und landen nicht in der Datenbank. Kopien für „Sicherung herunterladen“ und „Wiederherstellen“ werden danach gelöscht.
+- `tests/test_sicherheit.py` prüft das bei jedem Lauf für alle Schnittstellen: Elternbereich für Kind, fremde Konten und Aufrufe ohne Home Assistant gesperrt, gefälschte Kopfzeilen wirkungslos, Lösungen bis zur Antwort verborgen, Unsinn-Eingaben ohne Absturz.
 - EduPage-Zugangsdaten stehen nur in der App-Konfiguration von Home Assistant (Passwortfeld). Die Lernwelt legt sie nicht in ihrer Datenbank oder in ihren Sicherungen ab und schreibt sie nicht ins Protokoll.
 
 ## Daten und Sicherung

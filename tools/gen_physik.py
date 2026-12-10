@@ -112,6 +112,7 @@ TOPICS = [
     {"id": "ausdehnung", "name": "Ausdehnung bei Erwärmung", "grade": "7/8"},
     {"id": "waermeuebertragung", "name": "Wärmeübertragung und Wärmedämmung", "grade": "7/8"},
     {"id": "magnetismus", "name": "Magnetismus und Elektromotor", "grade": "7/8"},
+    {"id": "protokoll", "name": "Experimente und Versuchsprotokoll", "grade": "7/8"},
 ]
 
 # ------------------------------------------------------------------ Kennenlernen
@@ -1453,6 +1454,131 @@ cloze("Dunkle Flächen ___ Wärmestrahlung gut, helle glänzende Flächen ___ si
       "Deshalb sind Sonnenkollektoren schwarz und Rettungsdecken glänzend.")
 tf("Wärme fließt von selbst immer vom kälteren zum wärmeren Körper.", False,
    "Falsch. Von selbst fließt Wärme immer vom wärmeren zum kälteren Körper.")
+
+# ------------------------------------------------------------------ 0.1.38: Experimente und Versuchsprotokoll (48)
+topic("protokoll")
+order("Bring die Teile eines Versuchsprotokolls in die richtige Reihenfolge.",
+      ["Frage bzw. Aufgabe", "Vermutung (Hypothese)", "Geräte und Aufbau", "Durchführung", "Beobachtung bzw. Messwerte", "Auswertung"],
+      "So kann jeder den Versuch nachvollziehen und wiederholen.")
+mc("Was gehört in die „Durchführung“ eines Versuchsprotokolls?", ["was man nacheinander gemacht hat",
+   "was man vorher vermutet hat", "nur die Ergebnisse", "die Erklärung, warum es so ist"], 0,
+   "Die Durchführung beschreibt Schritt für Schritt, was getan wurde, damit andere es nachmachen können.")
+mc("Was ist eine Vermutung (Hypothese)?", ["eine begründete Annahme, was beim Versuch herauskommt",
+   "das Ergebnis des Versuchs", "eine Liste der Geräte", "eine Zeichnung des Aufbaus"], 0,
+   "Die Vermutung steht vor dem Versuch. Danach prüft man, ob sie stimmt.")
+mc("In welchen Teil des Protokolls gehört der Satz „Die Kugel rollt schneller, je steiler die Rampe ist.“, wenn man ihn gesehen hat?",
+   ["Beobachtung", "Geräte", "Vermutung", "Aufbau"], 0, "Was man sieht oder misst, ist Beobachtung. Erst die Auswertung erklärt es.")
+mc("In welchen Teil gehört: „Wir glauben, dass die Kugel auf der steileren Rampe schneller ist.“?",
+   ["Vermutung", "Beobachtung", "Auswertung", "Durchführung"], 0, "„Wir glauben …“ vor dem Versuch ist eine Vermutung.")
+mc("In welchen Teil gehört: „Je größer die Neigung, desto größer die Geschwindigkeit. Die Vermutung wurde bestätigt.“?",
+   ["Auswertung", "Beobachtung", "Geräte", "Aufbau"], 0, "In der Auswertung zieht man aus den Messwerten einen Schluss und prüft die Vermutung.")
+tf("In der Beobachtung erklärt man schon, warum etwas passiert.", False,
+   "Falsch. In der Beobachtung steht nur, was man sieht oder misst. Das Warum kommt in die Auswertung.")
+tf("Ein Versuchsprotokoll soll so genau sein, dass jemand anderes den Versuch nachmachen kann.", True,
+   "Richtig. Das ist der wichtigste Zweck eines Protokolls.")
+mc("Wie schreibt man die Durchführung üblicherweise?", ["sachlich, in der Reihenfolge, oft im Präsens oder Präteritum",
+   "als spannende Geschichte mit Gefühlen", "nur in Stichpunkten ohne Reihenfolge", "in der Ich-Form mit Ausrufezeichen"], 0,
+   "Ein Protokoll ist ein Sachtext: knapp, genau und in der richtigen Reihenfolge.")
+mc("Wie stellt man den Versuchsaufbau am besten dar?", ["mit einer beschrifteten Skizze", "mit einem Foto ohne Beschriftung",
+   "gar nicht", "nur mit einem Satz"], 0, "Eine Skizze mit Beschriftung zeigt, wie alles angeordnet ist.")
+multi("Was gehört in eine gute Messwerttabelle?", ["Überschriften für jede Spalte", "Einheiten der Größen",
+      "die Messwerte in der richtigen Zeile", "Smileys für gute Werte"], [0, 1, 2],
+      "Ohne Einheit weiß niemand, ob 5 Sekunden oder 5 Minuten gemeint sind.")
+mc("Wo steht in einer Messwerttabelle die Einheit?", ["im Kopf der Spalte, z. B. „Zeit t in s“", "nirgends",
+   "nur unter der Tabelle", "bei jedem Wert dreimal"], 0, "So muss man sie nicht bei jedem Wert wiederholen.")
+mc("Warum misst man bei einem Versuch oft mehrmals?", ["um Messfehler zu erkennen und einen Mittelwert zu bilden",
+   "weil es Spaß macht", "weil die erste Messung immer falsch ist", "damit das Protokoll länger wird"], 0,
+   "Einzelne Messungen schwanken. Der Mittelwert ist verlässlicher.")
+calc("Drei Messungen der Fallzeit ergeben 1,2 s, 1,4 s und 1,3 s. Wie groß ist der Mittelwert?", "1,3 s",
+     "(1,2 + 1,4 + 1,3) s : 3 = 3,9 s : 3 = 1,3 s.", "Alle Werte addieren und durch die Anzahl teilen.")
+calc("Vier Messungen ergeben 20 cm, 22 cm, 21 cm und 21 cm. Wie groß ist der Mittelwert?", "21 cm",
+     "(20 + 22 + 21 + 21) cm : 4 = 84 cm : 4 = 21 cm.")
+mc("Bei fünf Messungen liegt ein Wert weit weg von den anderen. Was macht man?", ["den Ausreißer prüfen und den Versuch wenn nötig wiederholen",
+   "den Wert heimlich ändern", "alle anderen Werte streichen", "einfach weitermachen, ohne es zu erwähnen"], 0,
+   "Ausreißer haben oft einen Grund, z. B. einen Ablesefehler. Man nennt ihn im Protokoll.")
+mc("Was ist ein Messfehler durch falsches Ablesen?", ["Man schaut schräg auf die Skala und liest einen falschen Wert ab.",
+   "Das Messgerät ist zu teuer.", "Man misst bei Sonne.", "Man schreibt mit Bleistift."], 0,
+   "Beim Ablesen schaut man immer senkrecht auf die Skala (Parallaxenfehler vermeiden).")
+mc("Mit der Stoppuhr per Hand gemessene Zeiten sind ungenau. Woran liegt das vor allem?", ["an der Reaktionszeit beim Drücken",
+   "an der Batterie", "an der Farbe der Uhr", "an der Uhrzeit"], 0, "Der Mensch reagiert etwa 0,2 s verzögert, beim Start und beim Stopp.")
+match("Ordne jedem Teil des Protokolls einen passenden Satz zu.",
+      [["Frage", "Hängt die Fallzeit von der Masse ab?"], ["Vermutung", "Schwere Kugeln fallen schneller."],
+       ["Beobachtung", "Beide Kugeln kamen fast gleichzeitig unten an."],
+       ["Auswertung", "Die Fallzeit hängt nicht von der Masse ab, die Vermutung stimmt nicht."]],
+      "Eine Vermutung darf auch falsch sein. Das zeigt dann der Versuch.")
+tf("Wenn die Vermutung nicht stimmt, war der Versuch umsonst.", False,
+   "Falsch. Auch eine widerlegte Vermutung ist ein Ergebnis. Man hat etwas gelernt.")
+mc("Was bedeutet „nur eine Größe verändern“ bei einem Experiment?", ["Man ändert eine Sache und lässt alles andere gleich.",
+   "Man ändert möglichst viel auf einmal.", "Man misst nur einmal.", "Man benutzt nur ein Gerät."], 0,
+   "Nur so weiß man, welche Änderung die Wirkung verursacht hat.")
+mc("Lena will prüfen, ob die Länge eines Pendels die Schwingdauer beeinflusst. Was muss gleich bleiben?",
+   ["Masse des Pendelkörpers und Auslenkung", "nur die Länge", "gar nichts", "die Schwingdauer"], 0,
+   "Nur die Länge wird verändert, alles andere bleibt gleich (Variablenkontrolle).")
+mc("Bei einem Versuch wird die Temperatur von Wasser jede Minute gemessen. Wie stellt man die Werte am besten dar?",
+   ["als Liniendiagramm: Zeit nach rechts, Temperatur nach oben", "als Kreisdiagramm", "als Foto", "gar nicht"], 0,
+   "Ein Liniendiagramm zeigt, wie sich eine Größe mit der Zeit ändert.")
+mc("Welche Größe trägt man im Diagramm meistens nach rechts (x-Achse) ab?", ["die Größe, die man selbst verändert, z. B. die Zeit",
+   "immer die Temperatur", "das Ergebnis", "die Seitenzahl"], 0, "Nach rechts die veränderte Größe, nach oben die gemessene Größe.")
+multi("Was muss an jede Achse eines Diagramms?", ["Name der Größe", "Einheit", "eine gleichmäßige Einteilung", "der Name des Lehrers"], [0, 1, 2],
+      "Zum Beispiel „Zeit t in min“ mit gleich großen Abständen.")
+mc("Was gehört in die Geräteliste?", ["alle Geräte und Stoffe, die man braucht", "nur das wichtigste Gerät",
+   "die Ergebnisse", "die Namen der Gruppe"], 0, "Mit der Liste kann jemand anderes alles bereitlegen.")
+multi("Welche Regeln gelten beim Experimentieren im Fachraum?", ["Anweisungen der Lehrkraft befolgen", "Schutzbrille tragen, wenn verlangt",
+      "Geräte erst nach der Erlaubnis einschalten", "Versuche auf eigene Faust abwandeln"], [0, 1, 2],
+      "Sicherheit geht immer vor.")
+tf("Man darf im Physikraum zwischen den Versuchen essen und trinken.", False, "Falsch. Im Fachraum wird nicht gegessen und getrunken.")
+cloze("Im Protokoll steht zuerst die ___, dann die Vermutung. Nach der Durchführung notiert man die ___ und zieht in der ___ einen Schluss.",
+      [["Frage", "Fragestellung", "Aufgabe"], ["Beobachtung", "Beobachtungen", "Messwerte", "Messergebnisse"], ["Auswertung", "Erklärung"]],
+      "Frage, Vermutung, Aufbau, Durchführung, Beobachtung, Auswertung.")
+short("Wie heißt der Fachbegriff für eine begründete Vermutung vor einem Versuch?", ["Hypothese"],
+      "Eine Hypothese wird durch den Versuch geprüft.")
+short("Wie nennt man einen einzelnen Messwert, der stark von den anderen abweicht?", ["Ausreißer", "Ausreisser"],
+      "Ausreißer prüft man besonders genau.")
+mc("Was ist der Unterschied zwischen Beobachtung und Auswertung?", ["Beobachtung beschreibt, Auswertung erklärt und zieht Schlüsse.",
+   "Es gibt keinen.", "Beobachtung kommt am Ende.", "Auswertung enthält nur Zahlen."], 0,
+   "Erst sammeln, dann deuten.")
+mc("Welcher Satz ist eine gute Beobachtung?", ["Das Wasser begann nach 4 Minuten zu sieden.", "Das Wasser war cool.",
+   "Wasser ist immer heiß.", "Ich mag Wasser."], 0, "Eine gute Beobachtung ist genau und überprüfbar, am besten mit Zahl und Einheit.")
+mc("Welche Messwertangabe ist vollständig?", ["12,5 cm", "12,5", "ungefähr viel", "cm 12"], 0, "Zahl und Einheit gehören immer zusammen.")
+tf("„Die Lampe leuchtet heller, weil mehr Strom fließt.“ ist eine reine Beobachtung.", False,
+   "Falsch. „weil …“ ist schon eine Erklärung und gehört in die Auswertung.")
+mc("Ein Versuch soll zeigen, ob Wärme in Metall schneller geleitet wird als in Holz. Was ist eine faire Durchführung?",
+   ["gleich lange und gleich dicke Stäbe gleich lange erhitzen", "den Metallstab länger erhitzen", "nur den Holzstab erhitzen",
+    "unterschiedlich dicke Stäbe nehmen"], 0, "Nur das Material ist verschieden, sonst ist alles gleich.")
+calc("Eine Kerze ist vor dem Versuch 12,0 cm lang, nach 30 Minuten 10,5 cm. Um wie viel ist sie kürzer geworden?", "1,5 cm",
+     "12,0 cm − 10,5 cm = 1,5 cm.")
+calc("Ein Wagen fährt in 4 s eine Strecke von 2 m. Wie groß ist die Geschwindigkeit in m/s?", "0,5 m/s",
+     "v = s : t = 2 m : 4 s = 0,5 m/s.", "Geschwindigkeit = Weg geteilt durch Zeit.")
+order("Ordne die Schritte, wie man eine Temperaturkurve aufnimmt.",
+      ["Thermometer ins Wasser stellen und Anfangstemperatur notieren", "Brenner anzünden und Stoppuhr starten",
+       "jede Minute die Temperatur ablesen und in die Tabelle schreiben", "aus der Tabelle ein Diagramm zeichnen"],
+      "Erst messen und notieren, dann darstellen.")
+mc("Warum notiert man auch Dinge, die schiefgegangen sind?", ["Sie können das Ergebnis erklären und beim nächsten Mal vermieden werden.",
+   "Damit die Lehrkraft schimpft.", "Das macht man nicht.", "Damit das Protokoll lustig wird."], 0,
+   "Das nennt man Fehlerbetrachtung. Sie gehört zu einer guten Auswertung.")
+multi("Was sind typische Fehlerquellen bei einem Schulversuch?", ["Ablesefehler an der Skala", "Reaktionszeit beim Stoppen",
+      "ungenaue Messgeräte", "das richtige Notieren der Einheit"], [0, 1, 2], "Richtig notierte Einheiten sind kein Fehler.")
+mc("Was ist ein Modellexperiment?", ["ein Versuch im Kleinen, der etwas Großes nachstellt", "ein Versuch mit Spielzeug ohne Sinn",
+   "ein Versuch, der nicht funktioniert", "eine Rechnung im Kopf"], 0, "Zum Beispiel ein Tisch-Vulkan oder ein Modell der Mondphasen.")
+tf("Ein Experiment kann eine Vermutung bestätigen oder widerlegen.", True, "Richtig. Dafür macht man es.")
+mc("Zwei Gruppen messen dieselbe Größe und bekommen leicht verschiedene Werte. Was ist die beste Erklärung?",
+   ["Jede Messung hat kleine Ungenauigkeiten.", "Eine Gruppe hat geschummelt.", "Physik gilt nicht immer.", "Das Gerät war kaputt, sicher."], 0,
+   "Kleine Abweichungen sind normal. Große Abweichungen sollte man untersuchen.")
+mc("Was beschreibt der Satz „Je länger das Pendel, desto länger die Schwingdauer.“?", ["einen Je-desto-Zusammenhang aus der Auswertung",
+   "eine Geräteliste", "einen Sicherheitshinweis", "eine Beobachtung ohne Bezug"], 0,
+   "Je-desto-Sätze fassen zusammen, wie zwei Größen zusammenhängen.")
+match("Ordne jedem Messgerät die Größe zu.", [["Messzylinder", "Volumen"], ["Waage", "Masse"], ["Thermometer", "Temperatur"],
+      ["Stoppuhr", "Zeit"]], "Jede Größe hat ihr Messgerät.")
+mc("Wie liest man einen Messzylinder richtig ab?", ["auf Augenhöhe am unteren Rand der Wölbung", "von oben schräg",
+   "am oberen Rand des Glases", "egal wie"], 0, "Die Wasseroberfläche wölbt sich. Man liest unten an der Wölbung ab, mit dem Auge auf gleicher Höhe.")
+free("Schreibe eine kurze Durchführung (3 bis 5 Sätze) für den Versuch: „Wie lange braucht ein Eiswürfel in warmem und in kaltem Wasser zum Schmelzen?“",
+     "Wir füllen zwei gleiche Gläser mit gleich viel Wasser, eins mit warmem und eins mit kaltem Wasser. Wir messen die Temperaturen. "
+     "Dann legen wir gleichzeitig in jedes Glas einen gleich großen Eiswürfel und starten die Stoppuhr. Wir stoppen die Zeit, bis der Eiswürfel ganz geschmolzen ist.",
+     ["Schritte in sinnvoller Reihenfolge", "gleiche Bedingungen (gleiche Menge, gleich große Eiswürfel)", "Messung der Zeit genannt"])
+free("Erkläre in 2 bis 3 Sätzen, warum man in einem Versuch immer nur eine Größe verändern soll.",
+     "Wenn man mehrere Dinge gleichzeitig ändert, weiß man nicht, welche Änderung das Ergebnis verursacht hat. Ändert man nur eine Größe, "
+     "kann man die Wirkung genau dieser Größe zuordnen.",
+     ["mehrere Änderungen machen die Ursache unklar", "nur so lässt sich die Wirkung einer Größe zuordnen"])
 
 
 def main(out):

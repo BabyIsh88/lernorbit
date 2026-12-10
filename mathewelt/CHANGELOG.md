@@ -1,5 +1,25 @@
 # Änderungen
 
+## 0.1.38
+- **Sicherheitsprüfung**: Rollentrennung, Lösungen und Eingaben für alle Schnittstellen geprüft. Die Trennung von Kind
+  und Eltern hält überall (auch mit gefälschten Kopfzeilen), Lösungen bleiben bis zur Antwort verborgen. Behoben:
+  - Sehr lange oder unsinnige Antworten (über 4.300 Ziffern, tausende Klammern) führten zu einem Serverfehler; jetzt
+    kommt „Diese Eingabe kann ich nicht lesen“ bzw. „Die Antwort ist zu lang“, ohne dass ein Versuch zählt.
+  - Antworten wurden ungeprüft mit beliebigen Zusatzfeldern gespeichert (auch mehrere MB); jetzt höchstens 400 Zeichen,
+    Anfragen über 64 KB werden abgelehnt (außer „Wiederherstellen“).
+  - Anfragen ohne gültiges JSON oder mit falschem Format ergaben einen Serverfehler statt einer Meldung (400).
+  - „Sicherung herunterladen“ und „Wiederherstellen“ ließen eine Kopie der Datenbank im Zwischenordner liegen.
+- **Lernfrei trotz angefangenem Training**: Im Mathe-Wochenplan hat ein Tag mit begonnenem, aber nicht fertigem
+  Training jetzt „Trotzdem lernfrei machen“ (vorher fehlte der Knopf, sobald das Kind angefangen hatte). Der Tag zählt
+  dann als frei statt ausgefallen, und es gibt keine Erinnerung mehr.
+- **Zwei neue Themen** (aus Vertretungsstunden im Klassenbuch, die bisher kein Thema fanden): Physik „Experimente und
+  Versuchsprotokoll“ (49 Aufgaben: Aufbau eines Protokolls, Beobachtung und Auswertung, Messwerttabellen und Diagramme,
+  Mittelwert, Fehlerquellen, nur eine Größe verändern) und Geografie „Nachhaltigkeit, Wald und Klimaschutz“ (48 Aufgaben:
+  nachhaltige Forstwirtschaft, Mischwald und Waldumbau, Borkenkäfer, Weihnachtsbäume, ökologischer Fußabdruck,
+  Treibhauseffekt, Nationalpark Hainich). Beide sind zuerst aus; das Klassenbuch ordnet passende Einträge jetzt zu.
+- Neue Datei `tests/test_sicherheit.py` mit 19 Tests, die alle Eltern- und Kinder-Schnittstellen automatisch abdecken,
+  dazu 3 Tests für die neuen Themen (insgesamt 1403).
+
 ## 0.1.37
 - **Ziehen und Setzen**: Acht neue Mathe-Aufgabentypen, bei denen das Kind nicht tippt, sondern in einer Zeichnung
   setzt. Zahlenstrahl: Bruch oder Dezimalzahl auf dem Zahlenstrahl setzen (`frac.zahlenstrahl`), rationale Zahl auf der
