@@ -1,5 +1,17 @@
 # Änderungen
 
+## 0.1.38
+- **Sicherheitsprüfung**: Rollentrennung, Lösungen und Eingaben für alle Schnittstellen geprüft. Die Trennung von Kind
+  und Eltern hält überall (auch mit gefälschten Kopfzeilen), Lösungen bleiben bis zur Antwort verborgen. Behoben:
+  - Sehr lange oder unsinnige Antworten (über 4.300 Ziffern, tausende Klammern) führten zu einem Serverfehler; jetzt
+    kommt „Diese Eingabe kann ich nicht lesen“ bzw. „Die Antwort ist zu lang“, ohne dass ein Versuch zählt.
+  - Antworten wurden ungeprüft mit beliebigen Zusatzfeldern gespeichert (auch mehrere MB); jetzt höchstens 400 Zeichen,
+    Anfragen über 64 KB werden abgelehnt (außer „Wiederherstellen“).
+  - Anfragen ohne gültiges JSON oder mit falschem Format ergaben einen Serverfehler statt einer Meldung (400).
+  - „Sicherung herunterladen“ und „Wiederherstellen“ ließen eine Kopie der Datenbank im Zwischenordner liegen.
+- Neue Datei `tests/test_sicherheit.py` mit 19 Tests, die alle Eltern- und Kinder-Schnittstellen automatisch abdecken
+  (insgesamt 1400).
+
 ## 0.1.37
 - **Ziehen und Setzen**: Acht neue Mathe-Aufgabentypen, bei denen das Kind nicht tippt, sondern in einer Zeichnung
   setzt. Zahlenstrahl: Bruch oder Dezimalzahl auf dem Zahlenstrahl setzen (`frac.zahlenstrahl`), rationale Zahl auf der

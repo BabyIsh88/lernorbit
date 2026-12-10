@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.37-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.38-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -396,6 +396,8 @@ Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in 
 - Benutzerangaben werden nur vom Ingress-Proxy des Supervisors angenommen. Kein offener Port, keine PIN, kein gespeichertes Token.
 - Für Home Assistant nutzt die App nur das vom Supervisor gesetzte `SUPERVISOR_TOKEN`.
 - Das Konto des Kindes darf kein Administrator sein, sonst könnte es die App-Konfiguration ändern.
+- Eingaben werden begrenzt: Anfragen über 64 KB lehnt die App ab, Antworten über 400 Zeichen oder unlesbare Eingaben (Riesenzahlen, tausend Klammern) bekommen eine freundliche Meldung, zählen nicht als Versuch und landen nicht in der Datenbank. Kopien für „Sicherung herunterladen“ und „Wiederherstellen“ werden danach gelöscht.
+- `tests/test_sicherheit.py` prüft das bei jedem Lauf für alle Schnittstellen: Elternbereich für Kind, fremde Konten und Aufrufe ohne Home Assistant gesperrt, gefälschte Kopfzeilen wirkungslos, Lösungen bis zur Antwort verborgen, Unsinn-Eingaben ohne Absturz.
 - EduPage-Zugangsdaten stehen nur in der App-Konfiguration von Home Assistant (Passwortfeld). Die Lernwelt legt sie nicht in ihrer Datenbank oder in ihren Sicherungen ab und schreibt sie nicht ins Protokoll.
 
 ## Daten und Sicherung
