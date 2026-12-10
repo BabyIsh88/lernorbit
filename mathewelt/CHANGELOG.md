@@ -9,6 +9,9 @@
     Anfragen über 64 KB werden abgelehnt (außer „Wiederherstellen“).
   - Anfragen ohne gültiges JSON oder mit falschem Format ergaben einen Serverfehler statt einer Meldung (400).
   - „Sicherung herunterladen“ und „Wiederherstellen“ ließen eine Kopie der Datenbank im Zwischenordner liegen.
+- **Lernfrei trotz angefangenem Training**: Im Mathe-Wochenplan hat ein Tag mit begonnenem, aber nicht fertigem
+  Training jetzt „Trotzdem lernfrei machen“ (vorher fehlte der Knopf, sobald das Kind angefangen hatte). Der Tag zählt
+  dann als frei statt ausgefallen, und es gibt keine Erinnerung mehr.
 - Neue Datei `tests/test_sicherheit.py` mit 19 Tests, die alle Eltern- und Kinder-Schnittstellen automatisch abdecken
   (insgesamt 1400).
 
