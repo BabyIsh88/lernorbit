@@ -5,6 +5,7 @@ import { badgeGrid, newBadgesPopup, reviewCard, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
 import { wishBox } from "./lernwelt.js";
 import { boardView } from "./board.js";
+import { icon } from "./icons.js";
 
 const learn = { session: null, sending: false };
 
@@ -482,7 +483,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   }
 
   const checkBtn = h("button", { class: "btn big", disabled: true, onclick: () => submit() }, "Antwort prüfen");
-  const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, h("span", { class: "ico", "aria-hidden": "true" }, "💡"), "Hilfe");
+  const helpBtn = h("button", { class: "btn soft", onclick: () => askHelp() }, h("span", { class: "ico", "aria-hidden": "true", html: icon("hilfe") }), "Hilfe");
   const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe", h("span", { class: "ico", "aria-hidden": "true" }, "→"));
   const actions = h("div", { class: "actions learn-actions" });
   if (probe) checkBtn.textContent = "Antwort abgeben";

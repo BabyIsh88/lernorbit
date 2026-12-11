@@ -995,3 +995,191 @@ a.subject-tile::after { content: "›"; position: absolute; right: 16px; top: 16
 /* 0.1.37: Ferien-Fitness */
 .ferien-card { border-left: 6px solid var(--ok); }
 .ferien-card .ferien-ico { font-size: 2rem; }
+
+/* ================================================================== Lernorbit-Design (0.1.40)
+   Passend zum Logo: Verlauf Violett → Pink, goldene Sterne, Schrift Inter, weiche Glas-Flächen.
+   Alles hier überschreibt nur Farben und Formen; Aufbau und Abstände der Seiten bleiben. */
+@font-face { font-family: "Inter LO"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter LO"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter LO"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/inter-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Inter LO"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/inter-ExtraBold.woff2") format("woff2"); }
+
+:root {
+  --bg: #f6f4fe; --card: #ffffff; --ink: #18163a; --muted: #5f5a7d; --line: #e7e2f6;
+  --brand: #7c3aed; --brand-soft: #f1eaff; --accent: #db2777; --star: #f5b301;
+  --grad: linear-gradient(135deg, #8b5cf6 0%, #a855f7 45%, #ec4899 100%);
+  --grad-ok: linear-gradient(135deg, #10b981, #22c55e);
+  --btn: #7c3aed; --hero-a: #6d28d9; --hero-b: #db2777;
+  --glass: rgba(255, 255, 255, .78); --edge: rgba(124, 58, 237, .10);
+  --shadow: 0 1px 2px rgba(24, 22, 58, .04), 0 8px 24px -8px rgba(76, 29, 149, .14);
+  --shadow-lg: 0 18px 40px -12px rgba(76, 29, 149, .28);
+  --glow: 0 10px 24px -8px rgba(168, 85, 247, .55);
+  --radius: 22px; --radius-sm: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0a1a; --card: #16132b; --ink: #f5f3ff; --muted: #aaa3c9; --line: #2a2547;
+    --brand: #a78bfa; --brand-soft: #241d45; --accent: #f472b6; --star: #fcd34d;
+    --btn: #8b5cf6; --btn-off: #2a2547; --btn-off-ink: #8f88b0; --hero-a: #4c1d95; --hero-b: #be185d;
+    --glass: rgba(22, 19, 43, .72); --edge: rgba(167, 139, 250, .14);
+    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px -12px rgba(0, 0, 0, .6);
+    --shadow-lg: 0 20px 44px -14px rgba(0, 0, 0, .7);
+    --glow: 0 10px 26px -8px rgba(168, 85, 247, .65);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0a1a; --card: #16132b; --ink: #f5f3ff; --muted: #aaa3c9; --line: #2a2547;
+  --brand: #a78bfa; --brand-soft: #241d45; --accent: #f472b6; --star: #fcd34d;
+  --btn: #8b5cf6; --btn-off: #2a2547; --btn-off-ink: #8f88b0; --hero-a: #4c1d95; --hero-b: #be185d;
+  --glass: rgba(22, 19, 43, .72); --edge: rgba(167, 139, 250, .14);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 20px 44px -14px rgba(0, 0, 0, .7);
+  --glow: 0 10px 26px -8px rgba(168, 85, 247, .65);
+}
+
+/* Grund: Schrift und ein leiser Weltraum-Schimmer im Hintergrund */
+body { font-family: "Inter LO", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01", "cv11"; min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 105% -8%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
+    radial-gradient(800px 520px at -12% 4%, color-mix(in srgb, var(--brand) 15%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed; }
+h1, h2, h3, .kpi, .btn, .tabbar a { letter-spacing: -.015em; }
+.top { margin: 4px 0 18px; }
+.top h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; }
+.brand-logo { height: 42px; width: 42px; filter: drop-shadow(0 4px 10px rgba(168, 85, 247, .35)); }
+
+/* Karten: weiße bzw. dunkle Glasflächen mit feiner Kante */
+.card, .ptabs ~ main .eb-tile, .subject-tile, .count-pill {
+  border: 1px solid var(--edge); }
+.card { border-radius: var(--radius); }
+
+/* Knöpfe: Hauptknopf im Logo-Verlauf mit Glanz */
+.btn:not(.soft):not(.ghost):not(.ok):not(.danger):not(:disabled) { background: var(--grad); box-shadow: var(--glow); }
+.btn.ok:not(:disabled) { background: var(--grad-ok); box-shadow: 0 10px 24px -10px rgba(16, 185, 129, .6); }
+.btn { border-radius: 16px; }
+.btn.big { border-radius: 20px; }
+.btn.soft { background: var(--brand-soft); color: var(--brand); }
+.btn.ghost { border: 1.5px solid color-mix(in srgb, var(--brand) 35%, var(--line)); }
+@media (hover: hover) { .btn:not(:disabled):hover { filter: brightness(1.07) saturate(1.05); transform: translateY(-1px); } }
+
+/* Begrüßung: Verlauf wie das Logo, Umlaufbahn und Funkelstern als Deko */
+.hero { border-radius: 30px; color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 255, 255, .18), transparent 45%),
+    linear-gradient(135deg, var(--hero-a) 0%, #7c3aed 45%, var(--hero-b) 100%);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, .08) inset; }
+.hero::after { right: -90px; top: -40px; width: 380px; height: 120px; border-radius: 50%; background: none;
+  border: 2px solid rgba(255, 255, 255, .22); transform: rotate(-18deg); }
+.hero::before { content: ""; position: absolute; right: 34px; top: 22px; width: 34px; height: 34px; pointer-events: none; z-index: 0;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'%3E%3Cpath d='M0,-1 C0.12,-0.25 0.25,-0.12 1,0 C0.25,0.12 0.12,0.25 0,1 C-0.12,0.25 -0.25,0.12 -1,0 C-0.25,-0.12 -0.12,-0.25 0,-1Z' fill='%23fcd34d'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 8px rgba(252, 211, 77, .7)); }
+.hero h2 { font-weight: 800; letter-spacing: -.03em; }
+.hero-meter .bar > i { background: linear-gradient(90deg, #fde68a, #fcd34d); }
+.blitz-hero { background: linear-gradient(135deg, #f59e0b, #f43f5e 60%, #db2777); }
+
+/* Kind: schwebende Leiste unten */
+.tabbar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 26px;
+  background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shadow-lg); max-width: 760px; margin: 0 auto; }
+.tabbar a { border-radius: 20px; }
+.tabbar a.on { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+.app { padding-bottom: 130px; }
+
+/* Eltern: Reiterleiste als Glas-Pille, aktiver Reiter im Verlauf */
+.eb-tabs { background: var(--glass); border: 1px solid var(--edge); border-radius: 22px; padding: 6px;
+  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+.eb-tabs a { border-radius: 16px; font-weight: 600; }
+.eb-tabs a.on, .eb-tabs a.on:hover { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+.ptabs ~ main .eb-tile { border-top: 0; position: relative; overflow: hidden; padding-top: 18px; }
+.ptabs ~ main .eb-tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--line); }
+.ptabs ~ main .eb-tile.ok::before { background: var(--grad-ok); }
+.ptabs ~ main .eb-tile.brand::before { background: var(--grad); }
+.ptabs ~ main .eb-tile.warn::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.ptabs ~ main .eb-tile-big { font-weight: 800; letter-spacing: -.02em; }
+.ptabs ~ main .eb-section h2::before { background: var(--grad); width: 6px; }
+.ptabs ~ main .eb-todo { border-left: 0; position: relative; overflow: hidden; }
+.ptabs ~ main .eb-todo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #f59e0b, #f97316); }
+.ptabs ~ main .eb-todo.done::before { background: var(--grad-ok); }
+.ptabs ~ main .eb-chip.on { background: var(--grad); color: #fff; border-color: transparent; }
+
+/* Fortschritt in Verlaufsfarben */
+.goal-bar span, .progress span.cur, .meter > i { background: var(--grad); }
+.goal.done .goal-bar span, .progress span.ok { background: var(--grad-ok); }
+.goal-bar, .meter { background: color-mix(in srgb, var(--brand) 12%, var(--line)); }
+.switch input:checked + span { background: var(--grad); }
+.badge.brand { background: var(--brand-soft); color: var(--brand); }
+
+/* Fachkacheln: farbige Leuchtkante oben */
+.subject-tile { border-radius: 22px; }
+@media (hover: hover) { a.subject-tile:hover { box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); } }
+
+/* Eingaben */
+.answer, .answer-text, .answer-free, input[type=number], input[type=text], input[type=date], select, textarea { border-radius: 14px; }
+.answer:focus, .answer.active { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
+.choice.on, .compare button.sel { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+.toast { border-radius: 16px; box-shadow: var(--shadow-lg); }
+.eb-tabs a { padding: 8px 10px; font-size: .88rem; }
+
+/* ------------------------------------------------------------------ Kinderseite für Teenager (0.1.40)
+   Ruhiger und erwachsener: dunkle Hauptkarte mit Leuchtkante statt Bonbon-Verlauf, Linien-Symbole statt Emojis,
+   kleinere Rundungen, schlichte Menüleiste. Gilt nur für die Kinderseite (data-role="child"). */
+.lo-ico { width: 1em; height: 1em; display: block; }
+:root[data-role="child"] { --radius: 18px; --radius-sm: 12px; }
+:root[data-role="child"] body {
+  background:
+    radial-gradient(700px 420px at 110% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
+    radial-gradient(640px 420px at -15% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 60%),
+    var(--bg); background-attachment: fixed; }
+:root[data-role="child"] .top h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+:root[data-role="child"] .brand-logo { height: 34px; width: 34px; }
+:root[data-role="child"] h2, :root[data-role="child"] .section-title { font-weight: 700; letter-spacing: -.02em; }
+:root[data-role="child"] .card { border-radius: var(--radius); box-shadow: 0 1px 2px rgba(15, 12, 40, .05), 0 6px 18px -10px rgba(15, 12, 40, .18); }
+:root[data-role="child"] .btn { border-radius: 12px; font-weight: 600; }
+:root[data-role="child"] .btn.big { border-radius: 14px; }
+:root[data-role="child"] .btn:not(.soft):not(.ghost):not(.ok):not(.danger):not(:disabled) {
+  background: linear-gradient(135deg, #7c3aed, #9333ea 60%, #c026d3); box-shadow: 0 8px 20px -10px rgba(124, 58, 237, .7); }
+:root[data-role="child"] .btn .ico .lo-ico, :root[data-role="child"] .btn .ico { display: inline-flex; }
+:root[data-role="child"] .btn .lo-ico { width: 1.15em; height: 1.15em; }
+
+/* Hauptkarte: tiefes Nachtblau, Leuchten in Violett/Pink, feine Umlaufbahn */
+:root[data-role="child"] .hero { border-radius: 22px; color: #f5f3ff;
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(236, 72, 153, .30), transparent 55%),
+    radial-gradient(70% 120% at 0% 100%, rgba(124, 58, 237, .35), transparent 60%),
+    linear-gradient(160deg, #1b1738 0%, #14112b 100%);
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, .22) inset, 0 18px 40px -18px rgba(20, 17, 43, .8); }
+:root[data-role="child"] .hero::after { border: 1px solid rgba(255, 255, 255, .14); }
+:root[data-role="child"] .hero::before { width: 18px; height: 18px; right: 26px; top: 22px; filter: drop-shadow(0 0 6px rgba(252, 211, 77, .6)); }
+:root[data-role="child"] .hero h2 { font-weight: 700; font-size: 1.7rem; letter-spacing: -.03em; }
+:root[data-role="child"] .hero p { color: rgba(245, 243, 255, .72); }
+:root[data-role="child"] .hero .ws-day { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09); border-radius: 12px; padding: 7px 0; }
+:root[data-role="child"] .hero .ws-day .ws-mark { font-size: 1.1rem; }
+:root[data-role="child"] .hero .ws-day .ws-label { font-weight: 600; opacity: .75; font-size: .75rem; letter-spacing: .02em; text-transform: uppercase; }
+:root[data-role="child"] .hero .ws-day.today { background: rgba(167, 139, 250, .16); box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .7); }
+:root[data-role="child"] .hero .ws-goal { font-weight: 600; font-size: .9rem; color: rgba(245, 243, 255, .85); }
+:root[data-role="child"] .hero .ws-goal .stars svg { width: 18px; height: 18px; }
+:root[data-role="child"] .blitz-hero { background:
+    radial-gradient(80% 120% at 100% 0%, rgba(245, 158, 11, .35), transparent 55%), linear-gradient(160deg, #1b1738, #14112b); }
+
+/* Mathe-Karte und Fächer: Linien-Symbol in getönter Fläche, keine Farbkante oben */
+:root[data-role="child"] .math-cta-ico, :root[data-role="child"] .tile-ico {
+  display: inline-grid; place-items: center; color: var(--c, var(--brand)); font-size: 22px;
+  background: color-mix(in srgb, var(--c, var(--brand)) 12%, transparent); border-radius: 12px; }
+:root[data-role="child"] .math-cta-ico { width: 48px; height: 48px; font-size: 26px; }
+:root[data-role="child"] .tile-ico { width: 40px; height: 40px; }
+:root[data-role="child"] .subject-tile { border-radius: 16px; border: 1px solid var(--edge) !important; }
+:root[data-role="child"] .subject-tile .tile-ico { color: var(--c); }
+:root[data-role="child"] .subject-tile.off { opacity: .55; }
+:root[data-role="child"] .star-row, :root[data-role="child"] .stars { font-size: .92em; }
+
+/* Menüleiste: schlicht, aktiver Punkt in Violett statt Verlaufsknopf */
+:root[data-role="child"] .tabbar { border-radius: 20px; padding: 6px; }
+:root[data-role="child"] .tabbar a { border-radius: 14px; font-weight: 600; font-size: .78rem; color: var(--muted); gap: 4px; }
+:root[data-role="child"] .tabbar a .ico { font-size: 22px; display: grid; place-items: center; height: 26px; }
+:root[data-role="child"] .tabbar a.on { background: var(--brand-soft); color: var(--brand); box-shadow: none; }
+/* Ziffernblock: flache Tasten mit feiner Kante statt Bonbon-Knöpfe */
+:root[data-role="child"] .keypad button { border-radius: 12px; box-shadow: none; font-weight: 600;
+  background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line)); }
+:root[data-role="child"] .keypad button.op { background: color-mix(in srgb, var(--brand) 7%, var(--card)); }
+:root[data-role="child"] .answer { border-radius: 12px; }

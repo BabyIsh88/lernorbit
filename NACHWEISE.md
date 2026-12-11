@@ -19,8 +19,7 @@ Diese Inhalte sind für Lernorbit geschrieben bzw. gezeichnet und stehen wie der
   keine Auszüge aus Büchern oder Schulbüchern. Figuren wie „Jonas“ oder „Paula“ sind ausgedacht.
 - **Bilder und Schemazeichnungen** (Laborgeräte, Schaltzeichen, Mondphasen, Klimadiagramme, Periodensystem usw.)
   in `mathewelt/frontend/bilder/`, erzeugt aus `tools/gen_*_bilder.py`
-- **Logo, App-Symbol und Abzeichen-Grafiken**. Der Schriftzug im Logo ist in Pfade umgewandelt, es wird keine
-  Schriftdatei mitgeliefert. Die App nutzt die Systemschrift des Geräts.
+- **Logo, App-Symbol und Abzeichen-Grafiken**. Der Schriftzug im Logo ist in Pfade umgewandelt (Schrift Inter, siehe unten).
 - **Bildschirmfotos** in `docs/bilder/`, aufgenommen mit erfundenen Beispieldaten
 
 Emojis (z. B. 🧮 📖 🌍) zeichnet das Gerät mit seiner eigenen Emoji-Schrift. Die App liefert keine Emoji-Grafiken mit.
@@ -48,8 +47,17 @@ Die App läuft im offiziellen Python-Basis-Image von Home Assistant
 ([home-assistant/docker-base](https://github.com/home-assistant/docker-base), Apache-2.0), siehe
 [`mathewelt/build.yaml`](mathewelt/build.yaml).
 
-Die Oberfläche kommt ohne fremde JavaScript-Bibliotheken, Schriften oder CDN aus. Alles in `mathewelt/frontend/`
-ist eigener Code.
+Die Oberfläche kommt ohne fremde JavaScript-Bibliotheken oder CDN aus. Alles in `mathewelt/frontend/` ist eigener
+Code, mit einer Ausnahme:
+
+## Schrift Inter
+
+Seit 0.1.40 liefert die App die Schrift **Inter** mit (© The Inter Project Authors, https://github.com/rsms/inter),
+damit die Oberfläche auf jedem Gerät gleich aussieht. Sie steht unter der
+[SIL Open Font License 1.1](https://openfontlicense.org/). Die Dateien in `mathewelt/frontend/fonts/` sind
+verkleinerte Teilmengen (nur lateinische Buchstaben und Rechenzeichen) der Schnitte Regular, SemiBold, Bold und
+ExtraBold. Der Lizenztext liegt daneben in `mathewelt/frontend/fonts/OFL.txt`. Die Schrift wird lokal aus der App
+geladen, nicht aus dem Internet.
 
 ## EduPage-Anbindung (optional)
 

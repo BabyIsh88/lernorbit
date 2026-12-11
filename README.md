@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.39-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.40-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -43,7 +43,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
 
 > **Von der Mathewelt über die Lernwelt zu Lernorbit.** Lernorbit ist die Weiterentwicklung der Mathewelt und hieß bis
-> Version 0.1.38 „Lernwelt“. Neuer Name und neues Logo ab 0.1.39, alles andere (Daten, Sensoren, Ereignisse) bleibt gleich. Mathe läuft wie bisher.
+> Version 0.1.38 „Lernwelt“. Neuer Name und neues Logo ab 0.1.39, modernes Design passend zum Logo ab 0.1.40, alles andere (Daten, Sensoren, Ereignisse) bleibt gleich. Mathe läuft wie bisher.
 > Die Versionszählung begann mit 0.1.0 neu. Wer die Mathewelt 0.6.x installiert hat, steigt einmalig per
 > Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).

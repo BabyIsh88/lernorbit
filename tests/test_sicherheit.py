@@ -162,6 +162,14 @@ def test_frontend_has_no_unescaped_html_sinks():
             if re.search(r"insertAdjacentHTML|outerHTML\s*=|document\.write|\beval\(|new Function", line):
                 bad.append(f"{f.name}:{i}")
             m = re.search(r"html:\s*(.+)", line)
-            if m and not re.search(r"mathHTML|esc\(|inputPreviewHTML|termPreviewHTML|^\s*\"", m.group(1)):
+            # icon(): feste SVG-Zeichnungen aus icons.js, unbekannte Namen fallen auf ein festes Symbol zurück
+            if m and not re.search(r"mathHTML|esc\(|inputPreviewHTML|termPreviewHTML|icon\(|^\s*\"", m.group(1)):
                 bad.append(f"{f.name}:{i}")
     assert bad == []
+
+
+def test_icons_are_fixed_svg():
+    """icons.js setzt nur feste Zeichnungen ein; der Name wird nie selbst ausgegeben."""
+    from pathlib import Path
+    src = (Path(appmod.__file__).resolve().parents[2] / "frontend" / "icons.js").read_text()
+    assert "${name}" not in src and "P[name] || P.fach" in src
