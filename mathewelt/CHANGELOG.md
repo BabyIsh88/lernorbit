@@ -1,5 +1,17 @@
 # Änderungen
 
+## 0.1.40
+- **Modernes Design passend zum neuen Logo**, für Kind und Eltern, hell und dunkel:
+  - Farben aus dem Logo: Violett-Pink-Verlauf für Hauptknöpfe, Fortschrittsbalken, Schalter und aktive Reiter;
+    Gold für Sterne. Hintergrund mit sanftem violett-pinkem Schimmer, Karten mit feinem Rand und weicheren Schatten.
+  - Kinderseite: Begrüßungskarte im Logo-Verlauf mit Umlaufbahn und Funkelstern, schwebende Menüleiste unten.
+  - Elternbereich: Reiter als Pillenleiste, Kacheln mit farbiger Statuslinie (grün erledigt, violett offen,
+    orange Achtung), Abschnittsüberschriften mit Verlaufsstrich.
+- **Schrift Inter** wird jetzt mit der App ausgeliefert (lokal, kein Internet nötig, SIL Open Font License, siehe
+  NACHWEISE.md). Vorher hing das Aussehen von der Systemschrift des Tablets ab.
+- Das App-Protokoll meldet beim Start jetzt „Lernorbit gestartet“ statt „Mathewelt gestartet“.
+- Keine Änderungen an Daten, Aufgaben, Sensoren oder Ereignissen.
+
 ## 0.1.39
 - **Neuer Name: Lernorbit** (bisher „Lernwelt“). Der Name „Lernwelt“ ist in Deutschland schon mehrfach vergeben
   (Lernsoftware, Landesportale, Nachhilfe). Alle Texte in der App, im Elternbereich, in Meldungen und in der Doku
