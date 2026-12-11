@@ -237,17 +237,17 @@ CREATE TABLE IF NOT EXISTS audit (
 # Spalten, die nach der ersten Version dazugekommen sind (ältere Datenbanken bekommen sie beim Start)
 ADDED_COLUMNS = [
     ("review_items", "stage", "INTEGER NOT NULL DEFAULT 0"),  # 0.6.7: Wiederholen nach 1, 3, 7 Tagen
-    ("lw_tasks", "fh_id", "INTEGER"),                          # Lernwelt 0.1.8: Aufgabe kam aus dem Fehlerheft
+    ("lw_tasks", "fh_id", "INTEGER"),                          # Lernorbit 0.1.8: Aufgabe kam aus dem Fehlerheft
     ("subject_topics", "paused", "INTEGER NOT NULL DEFAULT 0"),  # 0.1.8: „Hatten wir noch nicht“
     ("rewards", "wish_day", "TEXT"),                           # 0.1.36: Wunschtag des Kindes für die Belohnung
 ] + [
-    # Lernwelt 0.1.0: alles Bisherige gehört zum Fach Mathematik
+    # Lernorbit 0.1.0: alles Bisherige gehört zum Fach Mathematik
     (t, "subject_id", "TEXT NOT NULL DEFAULT 'mathe'")
     for t in ("topics", "skills", "review_items", "badges", "weekly_reports", "sessions", "tasks",
               "not_taught", "blitz_rounds", "school_grades")
 ]
 
-# Schema 2 (Lernwelt): Fächer, getrennte Sternenkonten und Belohnungen je Fach
+# Schema 2 (Lernorbit): Fächer, getrennte Sternenkonten und Belohnungen je Fach
 SUBJECTS_TABLE = """
 CREATE TABLE IF NOT EXISTS subjects (
     id         TEXT PRIMARY KEY,
@@ -354,7 +354,7 @@ CREATE TABLE IF NOT EXISTS lw_not_taught (
     resolved_at TEXT,
     resolved_by TEXT
 );
--- Lernwelt 0.1.12: Lehrstoff aus dem EduPage-Klassenbuch
+-- Lernorbit 0.1.12: Lehrstoff aus dem EduPage-Klassenbuch
 CREATE TABLE IF NOT EXISTS kb_lessons (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     day        TEXT NOT NULL,
@@ -481,7 +481,7 @@ class Database:
                 "VALUES(?,?,?,?,?,?,1,?,datetime('now'))", (sid, name, color, icon, enabled, sort, json.dumps(rules)))
 
     def _migrate_v2(self, backup: bool = True) -> dict:
-        """Lernwelt: Sterne und Belohnungen bekommen ein Fach; alles Bisherige wird Mathematik.
+        """Lernorbit: Sterne und Belohnungen bekommen ein Fach; alles Bisherige wird Mathematik.
 
         Vorher wird die Datenbank nach backups/vor-lernwelt-<Zeit>.sqlite kopiert. Die Umstellung
         läuft in einer Transaktion; weichen Prüfwerte vorher/nachher ab, wird alles zurückgerollt.
@@ -525,7 +525,7 @@ class Database:
             if c.execute("PRAGMA foreign_key_check").fetchall():
                 problems.append("Fremdschlüssel")
             if problems:
-                raise MigrationError("Umstellung auf die Lernwelt abgebrochen, Daten unverändert: "
+                raise MigrationError("Umstellung auf Lernorbit abgebrochen, Daten unverändert: "
                                      + ", ".join(problems))
             report = {"from": 1, "to": 2, "stars": after["balance"], "entries": len(after["ledger"]),
                       "rewards": len(after["rewards"]), "open_rewards": after["open_rewards"],

@@ -11,18 +11,18 @@ Alles liegt in `/data` der App: `mathewelt.sqlite` (SQLite, WAL) und `backups/`.
 
 ## Wiederherstellen
 - Elternbereich → Einstellungen → Datei wählen → „Wiederherstellen“: Die Datei wird geprüft (Integrität, Tabellen). Vorher legt die App selbst eine Sicherung des aktuellen Stands an. Sicherungen der Mathewelt 0.6.x werden dabei auf die Fächer umgestellt; klappt das nicht, bleibt der vorherige Stand.
-- Alternativ die App aus einer HA-Sicherung wiederherstellen (Einstellungen → System → Sicherungen → Sicherung → nur „Lernwelt“ bzw. „Mathewelt“ auswählen).
+- Alternativ die App aus einer HA-Sicherung wiederherstellen (Einstellungen → System → Sicherungen → Sicherung → nur „Lernorbit“ bzw. „Mathewelt“ auswählen).
 
-## Umstieg von der Mathewelt 0.6.x auf die Lernwelt 0.1.0
+## Umstieg von der Mathewelt 0.6.x auf Lernorbit 0.1.0
 
-Mit der Lernwelt beginnt die Versionszählung neu bei 0.1.0. Home Assistant bietet ein Update aber nur an, wenn die
+Mit Lernorbit beginnt die Versionszählung neu bei 0.1.0. Home Assistant bietet ein Update aber nur an, wenn die
 neue Nummer größer ist. Der Umstieg geht deshalb einmalig über Neuinstallation und Wiederherstellen:
 
 1. Elternbereich → Einstellungen → **Sicherung herunterladen** und die `.sqlite`-Datei aufheben.
 2. Zusätzlich eine Home-Assistant-Sicherung anlegen (Einstellungen → System → Sicherungen), mit der App.
 3. Benutzer-IDs aus der Konfiguration der App notieren (`parent_users`, `child_user`).
 4. App **deinstallieren** (dabei wird `/data` gelöscht, deshalb Schritt 1).
-5. Im App-Store nach Updates suchen, die **Lernwelt** installieren, Benutzer-IDs wieder eintragen, starten.
+5. Im App-Store nach Updates suchen, **Lernorbit** installieren, Benutzer-IDs wieder eintragen, starten.
 6. Elternbereich → Einstellungen → Datei aus Schritt 1 wählen → **Wiederherstellen**.
 
 Beim Wiederherstellen stellt die App die Datei automatisch auf die Fächer um: Alle bisherigen Sterne, Einlösungen und
@@ -48,7 +48,7 @@ Die Rolle wird bei jeder Anfrage auf dem Server geprüft. Kopfzeilen werden nur 
 Es gibt keinen offenen Port, keine PIN und kein gespeichertes Token. Für HA nutzt die App das vom Supervisor gesetzte `SUPERVISOR_TOKEN`.
 
 ## Protokolle
-Einstellungen → Apps → Lernwelt → Protokoll. Änderungen durch Eltern stehen zusätzlich im Elternbereich unter Fächer & Lernplan → Mathe-Themen → Änderungsverlauf und unter Einstellungen → „Protokoll“ (Übungsstarts des Kindes zuschaltbar).
+Einstellungen → Apps → Lernorbit → Protokoll. Änderungen durch Eltern stehen zusätzlich im Elternbereich unter Fächer & Lernplan → Mathe-Themen → Änderungsverlauf und unter Einstellungen → „Protokoll“ (Übungsstarts des Kindes zuschaltbar).
 
 ## Update
-Neue Version auf GitHub hochladen und dabei `version` in `mathewelt/config.yaml`, `APP_VERSION` in `service.py`, das Versions-Abzeichen in der README und `CHANGELOG.md` anpassen. In HA unter Apps → App-Store → ⋮ → „Nach Updates suchen“, dann bei der Lernwelt „Aktualisieren“. Die Datenbank wird beim Start automatisch ergänzt; vorhandene Daten bleiben. Vorher lohnt sich eine Sicherung nur dieser App (Einstellungen → System → Sicherungen → Sicherung erstellen → Teilsicherung, nur die Lernwelt). Ändern sich Name oder Symbol in der Seitenleiste (`panel_title`, `panel_icon`), zeigt Home Assistant das erst nach einem Neustart von Home Assistant an; die Update-Karte kann bis dahin auch noch den alten Namen tragen.
+Neue Version auf GitHub hochladen und dabei `version` in `mathewelt/config.yaml`, `APP_VERSION` in `service.py`, das Versions-Abzeichen in der README und `CHANGELOG.md` anpassen. In HA unter Apps → App-Store → ⋮ → „Nach Updates suchen“, dann bei Lernorbit „Aktualisieren“. Die Datenbank wird beim Start automatisch ergänzt; vorhandene Daten bleiben. Vorher lohnt sich eine Sicherung nur dieser App (Einstellungen → System → Sicherungen → Sicherung erstellen → Teilsicherung, nur Lernorbit). Ändern sich Name oder Symbol in der Seitenleiste (`panel_title`, `panel_icon`), zeigt Home Assistant das erst nach einem Neustart von Home Assistant an; die Update-Karte kann bis dahin auch noch den alten Namen tragen.

@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.5: Chemie-Paket mit Laborbildern, Periodensystem, pH-Skala und Formeln."""
+"""Lernorbit 0.1.5: Chemie-Paket mit Laborbildern, Periodensystem, pH-Skala und Formeln."""
 
 import re
 

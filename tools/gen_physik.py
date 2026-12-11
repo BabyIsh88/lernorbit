@@ -1068,7 +1068,7 @@ mc("Wozu dient ein Transformator?", ["um Wechselspannungen herauf- oder herabzus
    "um Wasser zu erwärmen"], 0, "Ein Ladegerät setzt zum Beispiel die 230 V der Steckdose auf wenige Volt herab.")
 
 
-# ================================================================== Lernwelt 0.1.13: Wärmelehre in drei weiteren Themen
+# ================================================================== Lernorbit 0.1.13: Wärmelehre in drei weiteren Themen
 topic("temperatur")
 mc("Mit welchem Gerät misst man die Temperatur?", ["Thermometer", "Barometer", "Tachometer", "Kompass"], 0,
    "Das Thermometer misst die Temperatur. Ein Barometer misst den Luftdruck, ein Tachometer die Geschwindigkeit.")

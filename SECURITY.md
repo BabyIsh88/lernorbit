@@ -1,6 +1,6 @@
 # Sicherheit
 
-Die Lernwelt verwaltet Lerndaten von Kindern. Sicherheitsprobleme nehmen wir deshalb besonders ernst.
+Lernorbit verwaltet Lerndaten von Kindern. Sicherheitsprobleme nehmen wir deshalb besonders ernst.
 
 ## Unterstützte Versionen
 

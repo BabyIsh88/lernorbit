@@ -1,4 +1,4 @@
-"""Lernwelt-Rahmen: Fächer, Lernplan je Wochentag und der Tagesplan über alle Fächer.
+"""Lernorbit-Rahmen: Fächer, Lernplan je Wochentag und der Tagesplan über alle Fächer.
 
 Mathematik hat einen festen Plan (15 Aufgaben Montag bis Donnerstag, 20 am Freitag)
 und lässt sich hier weder kürzen noch ausschalten. Für die übrigen Fächer legen die
@@ -149,7 +149,7 @@ def set_plan(m, plans: dict, mode: str, user: str) -> dict:
     clean: dict[str, list[dict]] = {}
     for sid, days in plans.items():
         if sid == MATH:
-            raise _err("Mathe plant die Lernwelt selbst (Montag bis Donnerstag nach Lernstand, höchstens etwa 30 Minuten; freitags 20 Aufgaben).")
+            raise _err("Mathe plant Lernorbit selbst (Montag bis Donnerstag nach Lernstand, höchstens etwa 30 Minuten; freitags 20 Aufgaben).")
         m._subject(sid)
         if not isinstance(days, list) or len(days) != 5:
             raise _err("Der Plan braucht genau fünf Wochentage (Montag bis Freitag).")

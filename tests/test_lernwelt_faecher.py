@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.0: Fächer, getrennte Sternenkonten, Umstellung alter Datenbanken."""
+"""Lernorbit 0.1.0: Fächer, getrennte Sternenkonten, Umstellung alter Datenbanken."""
 
 import json
 import sqlite3

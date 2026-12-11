@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.3: Geografie-Paket, Karten und Bilder zu Aufgaben."""
+"""Lernorbit 0.1.3: Geografie-Paket, Karten und Bilder zu Aufgaben."""
 
 import json
 import re

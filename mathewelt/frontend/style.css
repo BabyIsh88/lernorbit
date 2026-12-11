@@ -464,7 +464,7 @@ table.written.self tr.carry td { height: 1.2em; font-size: .85rem; }
 .probe-table { margin: 8px auto 0; text-align: left; }
 .probe-table td { padding: 4px 10px; }
 
-/* Lernwelt: Fachkacheln, Tagesplan, Sternenkonten, Lernplan */
+/* Lernorbit: Fachkacheln, Tagesplan, Sternenkonten, Lernplan */
 .section-title { font-size: 1.25rem; margin: 8px 4px 12px; }
 .subject-tiles { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
 @media (orientation: landscape) and (min-width: 760px) { .subject-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

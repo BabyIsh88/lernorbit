@@ -2,7 +2,7 @@
 
 Die App meldet sich mit dem Konto aus der App-Konfiguration bei EduPage an (Schülerkonto
 oder Elternkonto mit ausgewähltem Kind), liest für die letzten Schultage den eingetragenen
-Lehrstoff je Stunde und ordnet ihn den Themen der Lernwelt zu.
+Lehrstoff je Stunde und ordnet ihn den Themen von Lernorbit zu.
 
 Standard ist ein Vorschlag im Elternbereich („Freischalten“ oder „Passt nicht“). In den
 Einstellungen lässt sich auf automatisches Freischalten umstellen.
@@ -31,7 +31,7 @@ FETCH_HOUR = 15     # ab dieser Uhrzeit einmal täglich abrufen
 RETRY_HOURS = 3
 
 
-# EduPage-Fachname -> Fach der Lernwelt (Teilwort, klein, ohne Umlaute)
+# EduPage-Fachname -> Fach von Lernorbit (Teilwort, klein, ohne Umlaute)
 SUBJECT_WORDS = [("mathe", "mathe"), ("deutsch", "deutsch"), ("biolog", "biologie"), ("chemie", "chemie"),
                  ("physik", "physik"), ("geograf", "geografie"), ("geograph", "geografie"), ("erdkunde", "geografie")]
 SKIP_SUBJECT_WORDS = ("forder", "foerder", "daz")  # Matheförderung, DaZ usw. nicht zuordnen
@@ -262,7 +262,7 @@ def edupage_fetch(opts: dict, days: list[date]) -> list[dict]:
         raise MathError(f"Anmeldung bei EduPage fehlgeschlagen ({type(exc).__name__}). "
                         "Benutzername, Passwort und Schul-Adresse prüfen.") from None
     if second is not None:
-        raise MathError("Dieses EduPage-Konto verlangt eine Zwei-Faktor-Anmeldung. Das unterstützt die Lernwelt nicht.")
+        raise MathError("Dieses EduPage-Konto verlangt eine Zwei-Faktor-Anmeldung. Das unterstützt Lernorbit nicht.")
     if "rodic" in str(e.get_user_id() or "").lower():  # Elternkonto: Kind auswählen
         kids = e.get_students() or []
         want = _fold(opts.get("child", ""))
@@ -889,7 +889,7 @@ def new_math_proposal(m) -> dict:
     prop = build_math_proposal(m)
     if not prop["items"]:
         from .service import MathError
-        raise MathError("Im Klassenbuch der letzten vier Wochen steht kein Mathe-Stoff, den die Lernwelt zuordnen kann.", 409)
+        raise MathError("Im Klassenbuch der letzten vier Wochen steht kein Mathe-Stoff, den Lernorbit zuordnen kann.", 409)
     m.db.set_meta("kb_math_proposal", prop)
     return overview(m)
 

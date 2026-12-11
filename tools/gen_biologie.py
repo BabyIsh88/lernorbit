@@ -851,7 +851,7 @@ tf("Wenn dich jemand gegen deinen Willen anfasst, darfst du laut Nein sagen und 
    "Richtig. Du darfst dich immer wehren und Hilfe holen, zum Beispiel bei Eltern, Lehrkräften oder der Nummer gegen Kummer (116 111).")
 
 
-# ================================================================== Lernwelt 0.1.13: Kennzeichen des Lebens
+# ================================================================== Lernorbit 0.1.13: Kennzeichen des Lebens
 topic("kennzeichen")
 multi("Welche Merkmale haben alle Lebewesen?", ["Stoffwechsel", "Wachstum", "Fortpflanzung", "Fell"], [0, 1, 2],
       "Fell haben nur manche Säugetiere. Stoffwechsel, Wachstum und Fortpflanzung gehören zu allen Lebewesen.")

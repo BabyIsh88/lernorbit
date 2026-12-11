@@ -1,4 +1,4 @@
-// Elternbereich der Lernwelt. Die Rechte prüft der Server; hier nur Oberfläche.
+// Elternbereich von Lernorbit. Die Rechte prüft der Server; hier nur Oberfläche.
 
 import { KIND, goalsCard, kindLabel, WDL, addDays, api, fmtDate, gen, h, kid, localToday, longDate, math, mathHTML, mondayOf, names, pct, starRow, toast } from "./core.js";
 import { badgeSVG } from "./visual.js";
@@ -830,7 +830,7 @@ export async function pStars(root) {
       h("li", {}, h("strong", {}, "Verdient: "), `nach 5 Sternen in einem Fach.`),
       h("li", {}, h("strong", {}, "Genehmigen: "), `du wählst den Tag für den ${names.reward || "Belohnungstag"}.`),
       h("li", {}, h("strong", {}, "Einlösen: "), "danach als eingelöst markieren, dabei werden 5 Sterne abgezogen.")),
-    h("p", { class: "small muted" }, "Die Lernwelt verwaltet nur die Belohnung. Was am Belohnungstag erlaubt ist (z. B. mehr Spielzeit), gibst du selbst frei; sie schaltet nichts automatisch frei."));
+    h("p", { class: "small muted" }, "Lernorbit verwaltet nur die Belohnung. Was am Belohnungstag erlaubt ist (z. B. mehr Spielzeit), gibst du selbst frei; die App schaltet nichts automatisch frei."));
   if (!open.length) rw.append(empty("🎁", "Gerade keine offenen Belohnungen.", `${kid()} braucht noch ${s.missing ?? s.goal - s.progress} ${(s.missing ?? 1) === 1 ? "Stern" : "Sterne"} in Mathe bis zur nächsten.`));
   for (const r of open) {
     const days = nextWeekendDays();
@@ -978,11 +978,11 @@ function namesCard(people) {
   const ROLE = { child: "Kind", parent: "Eltern" };
   const fields = people.map((p) => [p, h("input", { type: "text", maxlength: 30, value: p.name, placeholder: p.ha_name || "Name", "aria-label": `Name für ${p.ha_name || ROLE[p.role]}` })]);
   const card = h("div", { class: "card" }, h("h2", {}, "Namen"),
-    h("p", { class: "small muted" }, "So spricht die Lernwelt die angemeldete Person an. Leer lassen = Name aus Home Assistant."));
-  if (!people.length) { card.append(empty("👤", "Noch kein Konto bekannt.", "Ein Konto erscheint hier, sobald es die Lernwelt einmal geöffnet hat.")); return card; }
+    h("p", { class: "small muted" }, "So spricht Lernorbit die angemeldete Person an. Leer lassen = Name aus Home Assistant."));
+  if (!people.length) { card.append(empty("👤", "Noch kein Konto bekannt.", "Ein Konto erscheint hier, sobald es Lernorbit einmal geöffnet hat.")); return card; }
   card.append(h("div", { class: "eb-people" }, fields.map(([p, inp]) => h("div", { class: "eb-person" },
     h("div", {}, h("span", { class: "badge" }, ROLE[p.role] || p.role), " ", h("span", { class: "small muted" }, p.ha_name || "ohne Namen")), inp))),
-    h("p", { class: "small muted" }, "Ein Konto erscheint hier, sobald es die Lernwelt einmal geöffnet hat."),
+    h("p", { class: "small muted" }, "Ein Konto erscheint hier, sobald es Lernorbit einmal geöffnet hat."),
     h("div", { class: "actions" }, btn("Speichern", async () => {
       const body = { names: Object.fromEntries(fields.map(([p, inp]) => [p.id, inp.value.trim()])) };
       await api("parent/settings", { method: "PUT", body }); return "Gespeichert. Gilt beim nächsten Öffnen.";
@@ -1007,12 +1007,12 @@ export async function pSettings(root) {
   root.append(jump);
 
   // ---- Familie
-  root.append(group("familie", "👪 Familie und Anrede", "Wie die Lernwelt euch nennt und wie die Belohnung heißt."));
+  root.append(group("familie", "👪 Familie und Anrede", "Wie Lernorbit euch nennt und wie die Belohnung heißt."));
   root.append(namesCard(people));
   const ewort = h("input", { type: "text", maxlength: 40, value: s.eltern_wort || "", placeholder: "deine Eltern" });
   const rname = h("input", { type: "text", maxlength: 40, value: s.reward_name || "", placeholder: "Belohnungstag" });
   root.append(h("div", { class: "eb-cards2" },
-    settingCard("Anrede der Eltern", "So nennt die Lernwelt euch gegenüber dem Kind, z. B. „Mama oder Papa“. Leer lassen für „deine Eltern“.",
+    settingCard("Anrede der Eltern", "So nennt Lernorbit euch gegenüber dem Kind, z. B. „Mama oder Papa“. Leer lassen für „deine Eltern“.",
       field("Anrede", ewort), btn("Speichern", put(() => ({ eltern_wort: ewort.value }), "Gespeichert. Gilt beim nächsten Öffnen."))),
     settingCard("Name der Belohnung", "So heißt die Belohnung für 5 Sterne, z. B. „Spieletag“ oder „Kinotag“.",
       field("Belohnung", rname), btn("Speichern", put(() => ({ reward_name: rname.value }), "Gespeichert. Gilt beim nächsten Öffnen.")))));
@@ -1070,7 +1070,7 @@ export async function pSettings(root) {
       }, { kind: "soft", done: "Ausgelöst" }))));
 
   // ---- Home Assistant
-  root.append(group("ha", "🏡 Home Assistant", "Optional: Verbindung zu Sensoren und Helfern in Home Assistant. Ohne diese Angaben funktioniert die Lernwelt genauso."));
+  root.append(group("ha", "🏡 Home Assistant", "Optional: Verbindung zu Sensoren und Helfern in Home Assistant. Ohne diese Angaben funktioniert Lernorbit genauso."));
   const hol = h("input", { type: "checkbox", checked: s.holidays_free });
   const ents = h("input", { type: "text", value: (s.holiday_entities || []).join(", "), placeholder: "z. B. calendar.schulferien" });
   const wd = h("input", { type: "text", value: s.workday_entity || "", placeholder: "z. B. binary_sensor.workday_sensor" });

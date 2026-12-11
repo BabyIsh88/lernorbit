@@ -38,7 +38,7 @@ function header(title) {
 
 async function renderChild(parts, root) {
   const [page, id] = parts;
-  root.append(header("Lernwelt"));
+  root.append(header("Lernorbit"));
   const main = h("main");
   root.append(main);
   if (page === "lernen" && id) await viewLearn(main, Number(id));
@@ -54,7 +54,7 @@ async function renderChild(parts, root) {
 
 async function renderParent(parts, root) {
   const [, page = "uebersicht", arg] = parts;
-  root.append(header("Lernwelt Elternbereich"));
+  root.append(header("Lernorbit Elternbereich"));
   const tab = page === "serie" ? "ergebnisse" : ["katalog", "pruefen", "themen", "wochenplan"].includes(page) ? "faecher" : page;
   root.append(parentNav(tab));
   const main = h("main");
@@ -101,7 +101,7 @@ async function route() {
       h("button", { class: "btn", onclick: () => route() }, "Nochmal versuchen")));
   }
   if (my !== renderId) return; // inzwischen wurde weiter navigiert
-  if (me.version) root.append(h("p", { class: "app-version" }, `Lernwelt ${me.version}`));
+  if (me.version) root.append(h("p", { class: "app-version" }, `Lernorbit ${me.version}`));
   app.replaceChildren(root);
   window.scrollTo(0, 0);
 }
@@ -109,15 +109,15 @@ async function route() {
 // Hinweis für Konten ohne Rolle. Beim ersten Start ist noch niemand eingetragen.
 function setupCard(m) {
   const a = m.account || {};
-  const card = h("div", { class: "card" }, h("h2", {}, m.configured === false ? "Willkommen in der Lernwelt" : "Kein Zugang"));
+  const card = h("div", { class: "card" }, h("h2", {}, m.configured === false ? "Willkommen bei Lernorbit" : "Kein Zugang"));
   if (m.configured === false) {
-    card.append(h("p", {}, "Die Lernwelt ist noch nicht eingerichtet. Ein Administrator trägt einmalig ein, wer Elternteil und wer Kind ist:"),
+    card.append(h("p", {}, "Lernorbit ist noch nicht eingerichtet. Ein Administrator trägt einmalig ein, wer Elternteil und wer Kind ist:"),
       h("ol", {},
-        h("li", {}, "Einstellungen → Apps → Lernwelt → Konfiguration öffnen."),
+        h("li", {}, "Einstellungen → Apps → Lernorbit → Konfiguration öffnen."),
         h("li", {}, "Unter „parent_users“ die Eltern eintragen, unter „child_user“ das Kind. Eingetragen wird die Benutzer-ID (32 Zeichen) aus Einstellungen → Personen → Benutzer. Jedes Konto sieht seine ID auch hier unten auf dieser Seite."),
         h("li", {}, "Speichern und die App neu starten, dann diese Seite neu laden.")));
   } else {
-    card.append(h("p", {}, "Dieses Konto ist für die Lernwelt nicht freigeschaltet. Ein Elternteil kann es in der Konfiguration der App eintragen."));
+    card.append(h("p", {}, "Dieses Konto ist für Lernorbit nicht freigeschaltet. Ein Elternteil kann es in der Konfiguration der App eintragen."));
   }
   if (a.id) {
     card.append(h("p", { class: "small muted" }, "Dein Konto: ",
@@ -133,7 +133,7 @@ async function boot() {
     if (e.status === 403) me = { role: "none" };
   }
   if (!me) {
-    app.replaceChildren(h("div", { class: "card" }, h("h2", {}, "Keine Verbindung"), h("p", {}, "Die Lernwelt ist gerade nicht erreichbar. Bitte später nochmal versuchen.")));
+    app.replaceChildren(h("div", { class: "card" }, h("h2", {}, "Keine Verbindung"), h("p", {}, "Lernorbit ist gerade nicht erreichbar. Bitte später nochmal versuchen.")));
     return;
   }
   names.me = me.name || "";
