@@ -1,4 +1,4 @@
-"""Lernwelt-Berichte und Home-Assistant-Sensoren für alle Fächer (Etappe 8).
+"""Lernorbit-Berichte und Home-Assistant-Sensoren für alle Fächer (Etappe 8).
 
 * ``week_subjects``: Wochenbericht je Fach (Serien, Quote im ersten Versuch, Themen, Fehler, Sterne) und eine
   Zeile je Fach für den Gesamtbericht. Mathe kommt aus dem bisherigen Wochenbericht, die anderen Fächer aus
@@ -138,7 +138,7 @@ def ha_states(m) -> dict[str, tuple]:
         st = m.stars_summary(sid)
         status = item["status"]
         attrs = {
-            "friendly_name": f"Lernwelt {item['name']}", "icon": item["icon"], "unit_of_measurement": "Sterne",
+            "friendly_name": f"Lernorbit {item['name']}", "icon": item["icon"], "unit_of_measurement": "Sterne",
             "fach": sid, "fach_name": item["name"], "eingeschaltet": item["enabled"],
             "heute": status, "heute_text": status_text(m, status),
             "aufgaben_heute": item["count"] if item["enabled"] and status != "frei" else 0,
@@ -161,7 +161,7 @@ def ha_states(m) -> dict[str, tuple]:
     else:
         text = f"{len(done)} von {len(planned)} Fächern geschafft"
     out[f"sensor.{m.ha_prefix}{HA_PREFIX}_heute"] = (len(done), {
-        "friendly_name": "Lernwelt heute", "icon": "mdi:school", "unit_of_measurement": "Fächer",
+        "friendly_name": "Lernorbit heute", "icon": "mdi:school", "unit_of_measurement": "Fächer",
         "geplant": len(planned), "alles_geschafft": plan["done"], "lernfrei": plan["free"],
         "offen": [i["name"] for i in planned if i["status"] not in DONE], "pflicht_offen": missing,
         "faecher": {i["subject"]: i["status"] for i in plan["items"] if i["enabled"]},

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/readme-banner-dunkel.png">
-    <img alt="Lernwelt" src="docs/logo/readme-banner-hell.png" width="100%">
+    <img alt="Lernorbit" src="docs/logo/readme-banner-hell.png" width="100%">
   </picture>
 </p>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.38-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.39-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#warum-die-lernwelt">Funktionen</a> ·
+  <a href="#warum-lernorbit">Funktionen</a> ·
   <a href="#installation-in-home-assistant">Installation</a> ·
   <a href="#alle-regeln-im-überblick">Regeln</a> ·
   <a href="#themen">Themen</a> ·
@@ -42,12 +42,13 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
 
-> **Von der Mathewelt zur Lernwelt.** Die Lernwelt ist die Weiterentwicklung der Mathewelt; Mathe läuft wie bisher.
+> **Von der Mathewelt über die Lernwelt zu Lernorbit.** Lernorbit ist die Weiterentwicklung der Mathewelt und hieß bis
+> Version 0.1.38 „Lernwelt“. Neuer Name und neues Logo ab 0.1.39, alles andere (Daten, Sensoren, Ereignisse) bleibt gleich. Mathe läuft wie bisher.
 > Die Versionszählung begann mit 0.1.0 neu. Wer die Mathewelt 0.6.x installiert hat, steigt einmalig per
 > Neuinstallation und „Wiederherstellen“ um, siehe
 > [docs/wartung.md](docs/wartung.md#umstieg-von-der-mathewelt-06x-auf-die-lernwelt-010).
 
-## Warum die Lernwelt?
+## Warum Lernorbit?
 
 - **Jeden Tag ein bisschen statt Stress vor der Arbeit.** Mathe an Schultagen passend zum Lernstand, 30 bis 45 Minuten, freitags eine kleine Lernzielkontrolle, am Wochenende frei. Ferien und Feiertage erkennt die App über Home Assistant.
 - **Motivation, die die Eltern in der Hand haben.** Sterne sammeln, fünf Sterne sind ein Belohnungstag. Den genehmigen nur die Eltern, nichts wird automatisch freigeschaltet.
@@ -61,7 +62,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 149 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das bekommt einen festen Teil des Tagestrainings (Standard ein Viertel, einstellbar).
-- **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Die Lernwelt liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. In Mathe macht die Lernwelt freitags einen Wochenvorschlag (Schwerpunkt und Wiederholung), den die Eltern genehmigen; den Lernplan der anderen Fächer schlägt sie nach dem Stundenplan vor. In den anderen Fächern verteilt die Lernwelt die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener. Lektüren und Organisatorisches erkennt sie und macht daraus keine Aufgaben.
+- **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Lernorbit liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. In Mathe macht Lernorbit freitags einen Wochenvorschlag (Schwerpunkt und Wiederholung), den die Eltern genehmigen; den Lernplan der anderen Fächer schlägt die App nach dem Stundenplan vor. In den anderen Fächern verteilt Lernorbit die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener. Lektüren und Organisatorisches erkennt die App und macht daraus keine Aufgaben.
 - **Privat und sicher.** Läuft nur in deinem Home Assistant, keine Werbung, keine KI, keine Daten an Dritte. Einzige Ausnahme ist das freiwillige Klassenbuch: dann fragt die App die eigene Schule bei EduPage ab.
 
 <table>
@@ -308,6 +309,11 @@ Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Un
 
 ## Häufige Fragen
 
+**Warum heißen die Sensoren noch `lernwelt` und `mathewelt`?**
+Die App hieß bis 0.1.38 „Lernwelt“ und davor „Mathewelt“. Seit 0.1.39 heißt sie Lernorbit, die Namen von Sensoren,
+Ereignissen, Datenbank und App-Slug bleiben aber gleich. So laufen Automationen, Karten und gespeicherte Daten ohne
+Änderung weiter. Nur die Anzeigenamen (z. B. „Lernorbit heute“) sind neu.
+
 **Braucht die App Internet oder ein Konto bei einem Anbieter?**
 Nein. Sie läuft vollständig in deinem Home Assistant. Zum Installieren lädt Home Assistant den Code einmal von GitHub.
 Nur wenn du das Klassenbuch einrichtest, ruft die App werktags die eigene Schule bei EduPage ab, mit dem Konto des
@@ -322,7 +328,7 @@ Im Elternbereich unter „Lehrstoff der Woche“ eintragen, was dran war, z. B. 
 Die Unterthemen werden eingeschaltet, bekommen das dreifache Gewicht und auf Wunsch eine feste Stufe. Ein Minus davor
 (`-Binomische Formeln`) schaltet ein Unterthema aus. Mit einem `input_text`-Helfer (Einstellungen → Lehrstoff-Textfeld)
 geht das auch aus Home Assistant, z. B. per Sprachassistent oder Automation.
-Nutzt die Schule EduPage, geht es auch automatisch: Mit den Zugangsdaten in der App-Konfiguration liest die Lernwelt
+Nutzt die Schule EduPage, geht es auch automatisch: Mit den Zugangsdaten in der App-Konfiguration liest Lernorbit
 das Klassenbuch des ganzen Schuljahrs und schlägt die passenden Themen vor (Fächer & Lernplan → Klassenbuch).
 
 **Was ist, wenn ein Thema in der Schule noch gar nicht dran war?**
@@ -344,8 +350,8 @@ Die App legt den Anteil „beim ersten Versuch richtig“ der 14 Tage vor der Ar
 Themen und Unterthemen legst du im Elternbereich an. Neue Aufgabentypen brauchen etwas Python, siehe [docs/erweitern.md](docs/erweitern.md).
 Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/lernwelt/issues/new/choose).
 
-**Darf ich die Lernwelt weitergeben oder verändern?**
-Ja, die Lernwelt steht unter der GNU General Public License 3.0 (GPL-3.0). Du darfst sie nutzen, verändern und
+**Darf ich Lernorbit weitergeben oder verändern?**
+Ja, Lernorbit steht unter der GNU General Public License 3.0 (GPL-3.0). Du darfst es nutzen, verändern und
 weitergeben. Gibst du eine veränderte Fassung weiter, muss sie ebenfalls unter der GPL-3.0 stehen und ihr Quellcode
 mitgeliefert werden. Für fremde Bestandteile gelten deren Lizenzen, z. B. ODbL für die Ländernamen der Karten.
 Alles steht in [NACHWEISE.md](NACHWEISE.md).
@@ -373,7 +379,7 @@ Voraussetzung: Home Assistant OS oder Supervised (dort gibt es den Bereich **App
 1. **Einstellungen → Apps → App-Store** öffnen.
 2. Oben rechts **⋮ → Repositories**, die Adresse dieses Repositorys einfügen
    (`https://github.com/BabyIsh88/lernwelt`) und **Hinzufügen**.
-3. Liste neu laden (⋮ → Nach Updates suchen). Die **Lernwelt** erscheint unten in einem eigenen Abschnitt.
+3. Liste neu laden (⋮ → Nach Updates suchen). **Lernorbit** erscheint unten in einem eigenen Abschnitt.
 4. **Installieren**. Home Assistant baut die App dabei selbst; auf kleinen Geräten dauert das einige Minuten.
 5. **In Seitenleiste anzeigen** einschalten und **Starten**.
 6. Einrichtung wie unten beschrieben.
@@ -383,10 +389,10 @@ Voraussetzung: Home Assistant OS oder Supervised (dort gibt es den Bereich **App
 Frisch installiert ist niemand eingetragen, deshalb hat zunächst niemand Zugriff. Die App zeigt dann eine Einrichtungshilfe mit dem Benutzernamen des eigenen Kontos.
 
 1. Das Kind braucht ein eigenes Home-Assistant-Konto, das **kein Administrator** ist (Einstellungen → Personen → Benutzer).
-2. Einstellungen → Apps → Lernwelt → **Konfiguration**:
+2. Einstellungen → Apps → Lernorbit → **Konfiguration**:
    - `parent_users`: ein oder mehrere Eltern als Benutzer-ID (32 Zeichen, Einstellungen → Personen → Benutzer, oder auf der Startseite der App ablesen). Namen werden aus Sicherheitsgründen nicht akzeptiert
    - `child_user`: das Konto des Kindes, ebenfalls als Benutzer-ID
-3. Speichern, App **neu starten**, Lernwelt neu öffnen.
+3. Speichern, App **neu starten**, Lernorbit neu öffnen.
 4. Im Elternbereich unter **Einstellungen → Klasse** die Klasse des Kindes wählen.
 5. Optional: Namen für die Anrede, Anrede der Eltern (z. B. „Mama oder Papa“), Name der Belohnung, eine Vorsilbe für die Namen in Home Assistant, Ferien- und Feiertagssensoren, ein Textfeld für den Lehrstoff der Woche.
 
@@ -400,13 +406,13 @@ Optionale Beispiele für Benachrichtigungen und eine Dashboard-Kachel liegen in 
 - Das Konto des Kindes darf kein Administrator sein, sonst könnte es die App-Konfiguration ändern.
 - Eingaben werden begrenzt: Anfragen über 64 KB lehnt die App ab, Antworten über 400 Zeichen oder unlesbare Eingaben (Riesenzahlen, tausend Klammern) bekommen eine freundliche Meldung, zählen nicht als Versuch und landen nicht in der Datenbank. Kopien für „Sicherung herunterladen“ und „Wiederherstellen“ werden danach gelöscht.
 - `tests/test_sicherheit.py` prüft das bei jedem Lauf für alle Schnittstellen: Elternbereich für Kind, fremde Konten und Aufrufe ohne Home Assistant gesperrt, gefälschte Kopfzeilen wirkungslos, Lösungen bis zur Antwort verborgen, Unsinn-Eingaben ohne Absturz.
-- EduPage-Zugangsdaten stehen nur in der App-Konfiguration von Home Assistant (Passwortfeld). Die Lernwelt legt sie nicht in ihrer Datenbank oder in ihren Sicherungen ab und schreibt sie nicht ins Protokoll.
+- EduPage-Zugangsdaten stehen nur in der App-Konfiguration von Home Assistant (Passwortfeld). Lernorbit legt sie nicht in seiner Datenbank oder in seinen Sicherungen ab und schreibt sie nicht ins Protokoll.
 
 ## Daten und Sicherung
 
 `/data/mathewelt.sqlite` in der App, jede Nacht eine Kopie in `/data/backups/` (30 Tage). Die App ist Teil jeder HA-Sicherung.
 Im Elternbereich gibt es zusätzlich „Sicherung herunterladen“ und „Wiederherstellen“. Mehr in [docs/wartung.md](docs/wartung.md).
-Der Dateiname bleibt `mathewelt.sqlite`; beim ersten Start der Lernwelt wird eine Mathewelt-Datenbank automatisch auf die Fächer umgestellt (vorher Sicherung `vor-lernwelt-<Zeit>.sqlite`).
+Der Dateiname bleibt `mathewelt.sqlite`; beim ersten Start von Lernorbit wird eine Mathewelt-Datenbank automatisch auf die Fächer umgestellt (vorher Sicherung `vor-lernwelt-<Zeit>.sqlite`).
 
 ## Sensoren und Ereignisse
 
@@ -463,13 +469,13 @@ Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md).
 Copyright © 2026 BabyIsh88
 
 Der Code und die eigenen Inhalte (Aufgaben, Lesetexte, Bilder, Logo) stehen seit Version 0.1.17 unter der
-[GNU General Public License, Version 3](LICENSE) (GPL-3.0). Die Lernwelt darf genutzt, verändert und weitergegeben
+[GNU General Public License, Version 3](LICENSE) (GPL-3.0). Lernorbit darf genutzt, verändert und weitergegeben
 werden; veränderte Fassungen müssen wieder unter der GPL-3.0 und mit Quellcode weitergegeben werden. Es gibt keine
 Gewährleistung. Ältere Versionen bis 0.1.16 wurden unter der MIT-Lizenz veröffentlicht.
 
 Fremde Bestandteile behalten ihre Lizenz. Die wichtigsten:
 
-- **edupage-api** für das optionale Klassenbuch: GPL-3.0-or-later, passt zur Lizenz der Lernwelt. Nicht im
+- **edupage-api** für das optionale Klassenbuch: GPL-3.0-or-later, passt zur Lizenz von Lernorbit. Nicht im
   Repository, Home Assistant lädt die Bibliothek beim Bauen der App.
 - **Karten:** [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei) über world-atlas (ISC); Ländernamen aus
   [world-countries](https://github.com/mledoze/countries) (ODbL 1.0)

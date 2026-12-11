@@ -156,7 +156,7 @@ def current_user(request: Request) -> User:
     dev_role = request.cookies.get("mw_dev_role") or request.query_params.get("as")
     u = state.roles.resolve(ip, request.headers, dev_role)
     if u.role == "none":
-        raise HTTPException(403, "Für dieses Konto ist die Lernwelt nicht freigeschaltet.")
+        raise HTTPException(403, "Für dieses Konto ist Lernorbit nicht freigeschaltet.")
     return u
 
 
@@ -217,7 +217,7 @@ def me(request: Request):
     u = state.roles.resolve(ip, request.headers, dev_role)
     if u.role == "none":
         if not u.id:  # nicht über Home Assistant angemeldet
-            raise HTTPException(403, "Für dieses Konto ist die Lernwelt nicht freigeschaltet.")
+            raise HTTPException(403, "Für dieses Konto ist Lernorbit nicht freigeschaltet.")
         # Nur die eigenen Kontodaten, damit ein Elternteil weiß, was in die App-Konfiguration gehört.
         return {"role": "none", "configured": state.roles.configured(),
                 "account": {"id": u.id, "name": u.name, "display": u.display}}
@@ -366,7 +366,7 @@ def child_stars_all(u: User = Depends(child_or_parent)):
 
 @app.get("/api/child/lernwelt")
 def child_lernwelt(u: User = Depends(child_or_parent)):
-    """Startseite der Lernwelt: Tagesplan über alle Fächer und die Sternenkonten."""
+    """Startseite von Lernorbit: Tagesplan über alle Fächer und die Sternenkonten."""
     from . import badges, goals, lernwelt, rueckblick
     m = mw()
     return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
@@ -869,7 +869,7 @@ def _import_from(tmpdir: Path, file: UploadFile, u: User) -> dict:
     with path.open("wb") as f:
         shutil.copyfileobj(file.file, f)
     if not validate_backup_file(path):
-        raise HTTPException(400, "Die Datei ist keine gültige Sicherung der Lernwelt (oder Mathewelt).")
+        raise HTTPException(400, "Die Datei ist keine gültige Sicherung von Lernorbit (oder Mathewelt).")
     m = mw()
     # aktuellen Stand vorher sichern
     before = DATA_DIR / "backups" / f"vor-import-{m.clock.iso().replace(':', '-')}.sqlite"

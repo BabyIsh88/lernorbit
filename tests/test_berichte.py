@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.7: Wochenbericht je Fach, HA-Sensoren für alle Fächer, Ereignis „alles geschafft“."""
+"""Lernorbit 0.1.7: Wochenbericht je Fach, HA-Sensoren für alle Fächer, Ereignis „alles geschafft“."""
 
 from datetime import date
 

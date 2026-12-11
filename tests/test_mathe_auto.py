@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.26: Mathe Mo–Do nach Lernstand (höchstens etwa 30 Minuten), Reihenfolge nach Thema und Stärke."""
+"""Lernorbit 0.1.26: Mathe Mo–Do nach Lernstand (höchstens etwa 30 Minuten), Reihenfolge nach Thema und Stärke."""
 
 from datetime import datetime, timedelta
 
