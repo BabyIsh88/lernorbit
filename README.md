@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.41-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.42-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
-  <a href="https://github.com/BabyIsh88/lernwelt/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/lernwelt/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/BabyIsh88/lernorbit/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/lernorbit/actions/workflows/tests.yml/badge.svg"></a>
   <a href="NACHWEISE.md"><img alt="Nachweise und Lizenzen" src="https://img.shields.io/badge/Nachweise-Lizenzen-64748b"></a>
 </p>
 
@@ -314,6 +314,11 @@ Die App hieß bis 0.1.38 „Lernwelt“ und davor „Mathewelt“. Seit 0.1.39 h
 Ereignissen, Datenbank und App-Slug bleiben aber gleich. So laufen Automationen, Karten und gespeicherte Daten ohne
 Änderung weiter. Nur die Anzeigenamen (z. B. „Lernorbit heute“) sind neu.
 
+**Ich habe die App noch über `github.com/BabyIsh88/lernwelt` eingetragen. Muss ich etwas ändern?**
+Nein. Das Repository heißt seit Dezember 2026 `lernorbit`, GitHub leitet die alte Adresse aber dauerhaft weiter. Updates
+kommen weiter an. Bitte die Adresse im App-Store nicht austauschen: Home Assistant würde die App sonst als neue App
+behandeln, und sie müsste neu installiert werden.
+
 **Braucht die App Internet oder ein Konto bei einem Anbieter?**
 Nein. Sie läuft vollständig in deinem Home Assistant. Zum Installieren lädt Home Assistant den Code einmal von GitHub.
 Nur wenn du das Klassenbuch einrichtest, ruft die App werktags die eigene Schule bei EduPage ab, mit dem Konto des
@@ -348,7 +353,7 @@ Die App legt den Anteil „beim ersten Versuch richtig“ der 14 Tage vor der Ar
 
 **Kann ich eigene Aufgaben hinzufügen?**
 Themen und Unterthemen legst du im Elternbereich an. Neue Aufgabentypen brauchen etwas Python, siehe [docs/erweitern.md](docs/erweitern.md).
-Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/lernwelt/issues/new/choose).
+Ideen für Aufgabentypen gern als [Issue](https://github.com/BabyIsh88/lernorbit/issues/new/choose).
 
 **Darf ich Lernorbit weitergeben oder verändern?**
 Ja, Lernorbit steht unter der GNU General Public License 3.0 (GPL-3.0). Du darfst es nutzen, verändern und
@@ -378,7 +383,7 @@ Voraussetzung: Home Assistant OS oder Supervised (dort gibt es den Bereich **App
 
 1. **Einstellungen → Apps → App-Store** öffnen.
 2. Oben rechts **⋮ → Repositories**, die Adresse dieses Repositorys einfügen
-   (`https://github.com/BabyIsh88/lernwelt`) und **Hinzufügen**.
+   (`https://github.com/BabyIsh88/lernorbit`) und **Hinzufügen**.
 3. Liste neu laden (⋮ → Nach Updates suchen). **Lernorbit** erscheint unten in einem eigenen Abschnitt.
 4. **Installieren**. Home Assistant baut die App dabei selbst; auf kleinen Geräten dauert das einige Minuten.
 5. **In Seitenleiste anzeigen** einschalten und **Starten**.

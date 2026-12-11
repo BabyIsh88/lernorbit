@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.42
+- Das GitHub-Repository heißt jetzt `BabyIsh88/lernorbit` (vorher `lernwelt`). Alle Links in App, Doku und Store-Angaben
+  zeigen auf die neue Adresse. Wer die App über die alte Adresse eingetragen hat, muss nichts ändern: GitHub leitet
+  weiter, Updates kommen wie gewohnt.
+
 ## 0.1.41
 - Vorbereitung für die Veröffentlichung: In drei Physik-Aufgaben und in den Tests heißt das Beispielkind jetzt „Mia“
   (wie in der Doku und auf den Bildschirmfotos). Sonst keine Änderungen.
