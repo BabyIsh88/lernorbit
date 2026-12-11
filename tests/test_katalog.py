@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.2: Aufgabenkatalog, Aufgabenformate, Fachserien, Elternprüfung, Biologie-Paket."""
+"""Lernorbit 0.1.2: Aufgabenkatalog, Aufgabenformate, Fachserien, Elternprüfung, Biologie-Paket."""
 
 import json
 import random

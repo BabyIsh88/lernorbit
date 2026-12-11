@@ -1,7 +1,7 @@
 # Nachweise und Lizenzen
 
-Die Lernwelt selbst steht unter der [GNU General Public License, Version 3](LICENSE) (GPL-3.0), Copyright © 2026
-BabyIsh88. Versionen bis 0.1.16 wurden unter der MIT-Lizenz veröffentlicht. Die Lernwelt nutzt fremde Bibliotheken, Kartendaten und
+Lernorbit selbst steht unter der [GNU General Public License, Version 3](LICENSE) (GPL-3.0), Copyright © 2026
+BabyIsh88. Versionen bis 0.1.16 wurden unter der MIT-Lizenz veröffentlicht. Lernorbit nutzt fremde Bibliotheken, Kartendaten und
 Lehrpläne. Hier steht, was woher kommt und unter welcher Lizenz es steht.
 
 **Inhalt:** [Eigene Inhalte](#eigene-inhalte) · [Bibliotheken in der App](#bibliotheken-in-der-app) ·
@@ -10,7 +10,7 @@ Lehrpläne. Hier steht, was woher kommt und unter welcher Lizenz es steht.
 
 ## Eigene Inhalte
 
-Diese Inhalte sind für die Lernwelt geschrieben bzw. gezeichnet und stehen wie der Code unter der GPL-3.0:
+Diese Inhalte sind für Lernorbit geschrieben bzw. gezeichnet und stehen wie der Code unter der GPL-3.0:
 
 - **Programmcode** von Server und Oberfläche (`mathewelt/backend`, `mathewelt/frontend`), Tests und Werkzeuge
 - **Aufgaben aller Fächer** (`mathewelt/backend/mathewelt/packs/*.json`, erzeugt aus `tools/gen_*.py`) mit Lösungen,
@@ -53,13 +53,13 @@ ist eigener Code.
 
 ## EduPage-Anbindung (optional)
 
-Für das Klassenbuch nutzt die Lernwelt die Bibliothek **edupage-api** (© EdupageAPI-Mitwirkende), die unter der
+Für das Klassenbuch nutzt Lernorbit die Bibliothek **edupage-api** (© EdupageAPI-Mitwirkende), die unter der
 [GNU General Public License v3.0 oder später](https://www.gnu.org/licenses/gpl-3.0.html) steht.
 
 - Die Bibliothek ist nicht in diesem Repository enthalten. Home Assistant lädt sie beim Bauen der App von PyPI.
-- Die Lernwelt nutzt sie unverändert und spricht sie nur in `mathewelt/backend/mathewelt/klassenbuch.py` an.
-- Lernwelt und edupage-api stehen beide unter der GPL-3.0 und passen damit zusammen. Wer eine fertig gebaute App
-  weitergibt, gibt den Quellcode beider Teile mit bzw. verweist darauf: die Lernwelt in diesem Repository,
+- Lernorbit nutzt sie unverändert und spricht sie nur in `mathewelt/backend/mathewelt/klassenbuch.py` an.
+- Lernorbit und edupage-api stehen beide unter der GPL-3.0 und passen damit zusammen. Wer eine fertig gebaute App
+  weitergibt, gibt den Quellcode beider Teile mit bzw. verweist darauf: Lernorbit in diesem Repository,
   edupage-api unter <https://github.com/EdupageAPI/edupage-api>.
 - Die Anbindung ist inoffiziell und nicht von EduPage unterstützt. Zugangsdaten stehen nur in der App-Konfiguration
   von Home Assistant und gehen nur an die eigene Schule bei EduPage.
@@ -106,7 +106,7 @@ Die Abzeichen oben in der README kommen von [shields.io](https://shields.io/).
 ## Marken
 
 Home Assistant ist eine Marke der Open Home Foundation. EduPage ist eine Marke der asc Applied Software Consultants,
-s.r.o. Die Lernwelt ist ein privates Projekt und mit keinem dieser Anbieter verbunden.
+s.r.o. Lernorbit ist ein privates Projekt und mit keinem dieser Anbieter verbunden.
 
 ## Fehlt etwas?
 

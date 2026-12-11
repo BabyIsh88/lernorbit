@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.39
+- **Neuer Name: Lernorbit** (bisher „Lernwelt“). Der Name „Lernwelt“ ist in Deutschland schon mehrfach vergeben
+  (Lernsoftware, Landesportale, Nachhilfe). Alle Texte in der App, im Elternbereich, in Meldungen und in der Doku
+  heißen jetzt „Lernorbit“.
+- **Neues, moderneres Logo**: flacher Planet mit Verlauf von Violett zu Pink, goldenem Ring und Funkelstern; im
+  Schriftzug „lernorbit“ ist das „o“ ein kleiner Planet. Als App-Symbol (Home Assistant, Tablet-Startbildschirm,
+  Favicon) der weiße Planet auf einer Kachel mit Farbverlauf. Das Buch aus dem alten Logo ist weg.
+- **Bleibt gleich**: App-Slug `mathewelt`, Datenbank `mathewelt.sqlite`, Sensoren (`sensor.*lernwelt_*`,
+  `sensor.*mathewelt_*`) und Ereignisse. Automationen, Karten und gespeicherte Daten laufen ohne Änderung weiter; nur
+  Anzeigenamen wie „Lernorbit heute“ sind neu.
+
 ## 0.1.38
 - **Sicherheitsprüfung**: Rollentrennung, Lösungen und Eingaben für alle Schnittstellen geprüft. Die Trennung von Kind
   und Eltern hält überall (auch mit gefälschten Kopfzeilen), Lösungen bleiben bis zur Antwort verborgen. Behoben:

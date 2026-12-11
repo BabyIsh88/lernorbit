@@ -161,9 +161,9 @@
         title: "Mathewelt: noch nicht im Unterricht"
         message: "Gemeldet: {{ trigger.event.data.unterthema }}. Freigeben im Elternbereich unter Übersicht."
 
-# ---------------------------------------------------------------- Lernwelt: alle Fächer (ab 0.1.7)
+# ---------------------------------------------------------------- Lernorbit: alle Fächer (ab 0.1.7)
 
-- alias: "Lernwelt: Erinnerung an offene Pflichtfächer"
+- alias: "Lernorbit: Erinnerung an offene Pflichtfächer"
   description: "Mo–Fr um 17 Uhr erinnern, wenn ein Pflichtfach heute noch offen ist."
   mode: single
   triggers:
@@ -177,14 +177,14 @@
   actions:
     - action: notify.mobile_app_KIND
       data:
-        title: "Lernwelt"
+        title: "Lernorbit"
         message: >-
           Noch offen: {{ state_attr('sensor.lernwelt_heute', 'pflicht_offen') | join(', ') }}.
           {{ state_attr('sensor.lernwelt_heute', 'text') }}. Du schaffst das!
         data:
           url: /XXXXXXXX_mathewelt
 
-- alias: "Lernwelt: Fach geschafft"
+- alias: "Lernorbit: Fach geschafft"
   description: "Eltern erfahren, wie eine Serie in Deutsch, Geografie, Chemie, Physik oder Biologie lief."
   mode: queued
   triggers:
@@ -196,7 +196,7 @@
         title: "{{ trigger.event.data.fach_name }}: {{ '⭐ Stern' if trigger.event.data.stern else 'kein Stern' }}"
         message: "{{ trigger.event.data.richtig }} von {{ trigger.event.data.gesamt }} richtig."
 
-- alias: "Lernwelt: Alles geschafft"
+- alias: "Lernorbit: Alles geschafft"
   description: "Einmal am Tag, sobald alle geplanten Fächer erledigt sind."
   mode: single
   triggers:
@@ -209,11 +209,11 @@
         message: "Für heute bist du fertig. Genieß den Nachmittag!"
     - action: notify.mobile_app_ELTERN
       data:
-        title: "Lernwelt: heute alles erledigt"
+        title: "Lernorbit: heute alles erledigt"
         message: "{{ state_attr('sensor.lernwelt_heute', 'text') }}."
 
-- alias: "Lernwelt: Neue Themen aus dem Klassenbuch"
-  description: "Eltern erfahren, welche Themen die Lernwelt nach dem EduPage-Abruf freigeschaltet hat (nur bei „automatisch freischalten“)."
+- alias: "Lernorbit: Neue Themen aus dem Klassenbuch"
+  description: "Eltern erfahren, welche Themen Lernorbit nach dem EduPage-Abruf freigeschaltet hat (nur bei „automatisch freischalten“)."
   mode: queued
   triggers:
     - trigger: event
@@ -221,10 +221,10 @@
   actions:
     - action: notify.mobile_app_ELTERN
       data:
-        title: "Lernwelt: neue Themen aus dem Klassenbuch"
+        title: "Lernorbit: neue Themen aus dem Klassenbuch"
         message: "{{ trigger.event.data.freigeschaltet | join(', ') }}"
 
-- alias: "Lernwelt: Mathe-Lehrstoff aus dem Klassenbuch"
+- alias: "Lernorbit: Mathe-Lehrstoff aus dem Klassenbuch"
   description: "Mathe-Lehrstoff wurde automatisch aus dem EduPage-Klassenbuch gesetzt (nur zur Info)."
   mode: single
   triggers:
@@ -233,12 +233,12 @@
   actions:
     - action: notify.mobile_app_ELTERN
       data:
-        title: "Lernwelt: Mathe-Lehrstoff aus dem Klassenbuch"
+        title: "Lernorbit: Mathe-Lehrstoff aus dem Klassenbuch"
         message: >-
           Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
           Festigen: {{ trigger.event.data.festigen | join(', ') or '–' }}.
 
-- alias: "Lernwelt: Mathe-Wochenvorschlag wartet"
+- alias: "Lernorbit: Mathe-Wochenvorschlag wartet"
   description: "Freitags nach dem EduPage-Abruf: Mathe-Vorschlag für die nächste Woche; unter der Woche bei neuem Stoff für die laufende Woche (Fächer & Lernplan → Klassenbuch)."
   mode: single
   triggers:
@@ -248,8 +248,8 @@
     - action: notify.mobile_app_ELTERN
       data:
         title: >-
-          {{ 'Lernwelt: neuer Mathe-Stoff, Plan für diese Woche anpassen?' if trigger.event.data.unter_der_woche | default(false)
-             else 'Lernwelt: Mathe-Vorschlag für nächste Woche' }}
+          {{ 'Lernorbit: neuer Mathe-Stoff, Plan für diese Woche anpassen?' if trigger.event.data.unter_der_woche | default(false)
+             else 'Lernorbit: Mathe-Vorschlag für nächste Woche' }}
         message: >-
           {% if trigger.event.data.neu is defined %}Neu: {{ trigger.event.data.neu | join(', ') }}. {% endif %}Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
           Wiederholung: {{ trigger.event.data.wiederholung | join(', ') or '–' }}.

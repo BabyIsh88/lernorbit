@@ -1,4 +1,4 @@
-"""Schulfächer der Lernwelt.
+"""Schulfächer von Lernorbit.
 
 Jedes Fach hat ein eigenes Sternenkonto und eigene Belohnungen. Mathematik
 ist das erste Fach und bringt seine bisherigen Regeln mit (15 Aufgaben

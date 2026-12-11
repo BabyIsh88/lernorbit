@@ -1,4 +1,4 @@
-// Lernwelt-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
+// Lernorbit-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 import { ferienCard } from "./child.js";
 
@@ -257,7 +257,7 @@ export async function pSubjects(root) {
           s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
           s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
         s.fixed
-          ? h("p", { class: "small muted" }, "Immer an und Pflicht. Montag bis Donnerstag wählt die Lernwelt die Zahl nach Lernstand (meist 30 bis 45 Minuten, ab 45 Minuten darf das Kind aufhören, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).")
+          ? h("p", { class: "small muted" }, "Immer an und Pflicht. Montag bis Donnerstag wählt Lernorbit die Zahl nach Lernstand (meist 30 bis 45 Minuten, ab 45 Minuten darf das Kind aufhören, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).")
           : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),
             h("label", {}, retry, " Nachbearbeitung zählt")),
         h("div", { class: "row small" }, h("label", {}, "Farbe ", color), h("button", { class: "btn sm soft", onclick: save }, "Speichern"))));
@@ -306,7 +306,7 @@ export async function pSubjects(root) {
     };
     const pc = h("div", { class: "card scroll" }, h("h2", {}, "Lernplan"),
       h("p", { class: "small muted" }, (v.auto_count
-        ? "An welchen Wochentagen ein Fach drankommt. Wie viele Aufgaben es sind, entscheidet die Lernwelt selbst nach dem Lernstand der letzten 4 Wochen: sicher und stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10 (zuletzt schwächer +2, viel im Fehlerheft +1, höchstens 12). "
+        ? "An welchen Wochentagen ein Fach drankommt. Wie viele Aufgaben es sind, entscheidet Lernorbit selbst nach dem Lernstand der letzten 4 Wochen: sicher und stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10 (zuletzt schwächer +2, viel im Fehlerheft +1, höchstens 12). "
         : "Wie viele Aufgaben an welchem Wochentag kommen. ")
         + "Nur Mathe ist Pflicht: Montag bis Donnerstag nach Lernstand (mindestens 30, höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest, sicher und stabil 30 Minuten bis viele Fehler 45 Minuten, die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl; wer sicher ist und schnell löst, ist auch früher fertig: dann reichen 15 Aufgaben, bei „klappt gut“ 20; schwache Themen zuerst, sichere zum Warmwerden und zum Schluss), freitags 20 Aufgaben. Alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
       nextDay ? h("div", { class: "row" },
@@ -315,7 +315,7 @@ export async function pSubjects(root) {
       planView === "naechste" ? h("p", { class: "small" }, `Das ist der Plan ab ${fmtDate(nextDay, true)}. Änderungen hier mit „ab nächster Woche“ speichern.`) : null,
       h("label", { class: "small" }, h("input", { type: "checkbox", checked: !!v.auto_count, onchange: async (e) => {
         try { await api("parent/settings", { method: "PUT", body: { fach_anzahl_auto: e.target.checked } });
-          toast(e.target.checked ? "Die Lernwelt wählt die Aufgabenzahl ab jetzt selbst" : "Aufgabenzahl ab jetzt von Hand");
+          toast(e.target.checked ? "Lernorbit wählt die Aufgabenzahl ab jetzt selbst" : "Aufgabenzahl ab jetzt von Hand");
           render(await api("parent/lernwelt")); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
         " Aufgabenzahl automatisch nach Lernstand (freiwillige Fächer)"),
       h("label", { class: "small" }, h("input", { type: "checkbox", checked: !!(v.subjects.find((s) => s.fixed)?.auto?.auto), onchange: async (e) => {
@@ -345,8 +345,8 @@ async function klassenbuchCard(card, data = null) {
   }
   card.replaceChildren(h("h2", {}, "📒 Klassenbuch (EduPage)"));
   if (!d.configured) {
-    card.append(h("p", { class: "small muted" }, "Die Lernwelt kann den Lehrstoff aus dem EduPage-Klassenbuch lesen und die passenden Themen freischalten. "
-      + "Dafür in Einstellungen → Apps → Lernwelt → Konfiguration „edupage_username“, „edupage_password“ und „edupage_subdomain“ eintragen "
+    card.append(h("p", { class: "small muted" }, "Lernorbit kann den Lehrstoff aus dem EduPage-Klassenbuch lesen und die passenden Themen freischalten. "
+      + "Dafür in Einstellungen → Apps → Lernorbit → Konfiguration „edupage_username“, „edupage_password“ und „edupage_subdomain“ eintragen "
       + "(Schülerkonto des Kindes oder Elternkonto, dann zusätzlich „edupage_child“ mit dem Namen des Kindes) und die App neu starten."));
     return;
   }
@@ -387,7 +387,7 @@ async function klassenbuchCard(card, data = null) {
       toast(daily.checked ? "Neuer Mathe-Stoff bringt ab jetzt auch unter der Woche einen Vorschlag" : "Mathe-Vorschlag ab jetzt nur freitags"); klassenbuchCard(card); }
     catch (e) { toast(e.message); daily.checked = !daily.checked; }
   };
-  let line = "Noch nicht abgerufen. Beim ersten Abruf holt die Lernwelt das ganze Schuljahr, danach werktags ab 15 Uhr die neuen Tage.";
+  let line = "Noch nicht abgerufen. Beim ersten Abruf holt Lernorbit das ganze Schuljahr, danach werktags ab 15 Uhr die neuen Tage.";
   if (st.last_ok) line = `Zuletzt abgerufen ${fmtDate(st.last_ok.slice(0, 10))}, ${st.last_ok.slice(11, 16)} Uhr: ${st.lessons} Stunden, davon ${st.with_curriculum} mit Lehrstoff.`;
   card.append(h("p", { class: "small muted" }, line));
   if (st.last_ok && st.lessons && !st.with_curriculum) {
@@ -405,10 +405,10 @@ async function klassenbuchCard(card, data = null) {
     h("label", {}, auto, " passende Themen automatisch freischalten (außer Mathe)"),
     h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)"),
     h("label", { title: "Nach jedem Abruf (werktags ab 15 Uhr) wird der Mathe-Stoff der letzten 7 Tage Lehrstoff der Woche, ohne Freigabe. Dazu Festigen und Wiederholung wie im Wochenvorschlag." }, mauto, " Mathe-Lehrstoff automatisch aus dem Klassenbuch"),
-    d.math_auto ? null : h("label", { title: "Nach dem täglichen Abruf (werktags ab 15 Uhr): Steht neuer Mathe-Stoff im Klassenbuch, schlägt die Lernwelt vor, die laufende Woche anzupassen. Übernommen wird erst, wenn du zustimmst." }, daily, " Mathe-Vorschlag auch unter der Woche bei neuem Stoff")));
+    d.math_auto ? null : h("label", { title: "Nach dem täglichen Abruf (werktags ab 15 Uhr): Steht neuer Mathe-Stoff im Klassenbuch, schlägt Lernorbit vor, die laufende Woche anzupassen. Übernommen wird erst, wenn du zustimmst." }, daily, " Mathe-Vorschlag auch unter der Woche bei neuem Stoff")));
   card.append(mathProposalBox(card, d), planProposalBox(card, d));
   if (!groups.length) {
-    if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer der Lernwelt im Klassenbuch."));
+    if (st.last_ok) card.append(h("p", { class: "small muted" }, "In diesem Schuljahr steht noch kein Lehrstoff für Fächer von Lernorbit im Klassenbuch."));
     return;
   }
   card.append(h("p", { class: "small muted" }, `Seit ${fmtDate(d.school_year_start, true)} im Unterricht, je Thema zusammengefasst. In Mathe wird der Stoff der letzten Woche zusätzlich öfter geübt.${d.weighting !== false ? " In den anderen Fächern kommt ein Thema öfter, je kürzer es her ist: gerade dran etwa viermal so oft wie ein Thema, das lange zurückliegt oder nie im Klassenbuch stand; der Vorsprung halbiert sich alle drei Wochen." : ""}`));
@@ -460,7 +460,7 @@ function mathProposalBox(card, d) {
     return box;
   }
   if (!p) {
-    box.append(h("p", { class: "small muted" }, "Freitags nach dem Abruf schlägt die Lernwelt aus dem Klassenbuch vor, welche Mathe-Themen nächste Woche drankommen. "
+    box.append(h("p", { class: "small muted" }, "Freitags nach dem Abruf schlägt Lernorbit aus dem Klassenbuch vor, welche Mathe-Themen nächste Woche drankommen. "
       + (d.math_daily ? "Unter der Woche kommt ein Vorschlag, sobald neuer Mathe-Stoff im Klassenbuch steht. " : "Rufst du unter der Woche von Hand ab, kommt bei neuem Mathe-Stoff ein Vorschlag für die laufende Woche. ")
       + "Du genehmigst den Vorschlag, vorher ändert sich in Mathe nichts."), again);
     return box;
@@ -513,10 +513,10 @@ function planProposalBox(card, d) {
   const props = (d.plan_proposal || []);
   const box = h("div", { class: "topic" }, h("h3", { style: { margin: "0 0 6px" } }, "📅 Lernplan nach Stundenplan"));
   if (!props.length) {
-    box.append(h("p", { class: "small muted" }, "Sobald Stunden im Klassenbuch stehen, schlägt die Lernwelt vor, an welchen Tagen die anderen Fächer drankommen."));
+    box.append(h("p", { class: "small muted" }, "Sobald Stunden im Klassenbuch stehen, schlägt Lernorbit vor, an welchen Tagen die anderen Fächer drankommen."));
     return box;
   }
-  box.append(h("p", { class: "small muted" }, "Jedes Fach kommt am Schultag nach der Stunde dran (Freitag → Montag), solange der Stoff frisch ist. Übernommen gilt ab morgen, freitags und am Wochenende ab Montag. Die Themen im Fach verteilt die Lernwelt selbst."));
+  box.append(h("p", { class: "small muted" }, "Jedes Fach kommt am Schultag nach der Stunde dran (Freitag → Montag), solange der Stoff frisch ist. Übernommen gilt ab morgen, freitags und am Wochenende ab Montag. Die Themen im Fach verteilt Lernorbit selbst."));
   const fmt = (plan) => plan.map((x, i) => x.count ? `${WD[i]} ${x.count}` : null).filter(Boolean).join(", ") || "kein Tag";
   const picks = [];
   for (const p of props) {

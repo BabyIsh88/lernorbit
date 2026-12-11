@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.4: Physik-Paket, Rechenaufgaben mit Zahlen und Einheiten."""
+"""Lernorbit 0.1.4: Physik-Paket, Rechenaufgaben mit Zahlen und Einheiten."""
 
 import re
 

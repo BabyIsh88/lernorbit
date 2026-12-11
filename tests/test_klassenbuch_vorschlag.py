@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.18: Wochenvorschlag aus dem Klassenbuch (Mathe zum Genehmigen, Lernplan nach Stundenplan)."""
+"""Lernorbit 0.1.18: Wochenvorschlag aus dem Klassenbuch (Mathe zum Genehmigen, Lernplan nach Stundenplan)."""
 
 from datetime import datetime
 

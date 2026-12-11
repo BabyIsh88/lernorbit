@@ -148,7 +148,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.38"
+APP_VERSION = "0.1.39"
 
 
 class MathError(Exception):
@@ -490,7 +490,7 @@ class Mathewelt:
         out = {}
         for uid, name in names.items():
             if uid not in seen:
-                raise MathError("Unbekanntes Konto. Es muss die Lernwelt einmal geöffnet haben.")
+                raise MathError("Unbekanntes Konto. Es muss Lernorbit einmal geöffnet haben.")
             name = " ".join(str(name or "").split())
             if len(name) > 30:
                 raise MathError("Ein Name darf höchstens 30 Zeichen haben.")
