@@ -1,5 +1,6 @@
 // Lernorbit-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
+import { icon } from "./icons.js";
 import { ferienCard } from "./child.js";
 
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
@@ -122,7 +123,7 @@ export async function viewLernwelt(root) {
   for (const i of p.items) {
     const s = stars[i.subject] || { progress: 0, goal: 5, text: "" };
     const inner = [
-      h("div", { class: "tile-head" }, h("span", { class: "tile-ico", "aria-hidden": "true" }, emoji(i.subject)), h("strong", {}, i.name)),
+      h("div", { class: "tile-head" }, h("span", { class: "tile-ico", "aria-hidden": "true", html: icon(i.subject) }), h("strong", {}, i.name)),
       starRow(s.progress, s.goal, true),
       i.enabled ? h("div", { class: "small muted" }, s.text) : null,
       h("div", { class: "tile-foot" }, i.enabled && i.count && !p.free
@@ -159,7 +160,7 @@ function mathCard(i) {
   const label = done ? "Ergebnis ansehen" : started ? "Weitermachen" : i.status === "einstufung" ? "Einstufung starten" : "Los geht's";
   return h("div", { class: "card math-cta" + (done ? " is-done" : ""), style: `--c:${i.color}` },
     h("div", { class: "math-cta-head" },
-      h("span", { class: "math-cta-ico", "aria-hidden": "true" }, done ? "✅" : "🧮"),
+      h("span", { class: "math-cta-ico", "aria-hidden": "true", html: icon(done ? "fertig" : "mathe") }),
       h("div", {}, h("div", { class: "small muted" }, `Mathe · ${i.label || "heute"}`), h("h2", {}, done ? "Mathe ist geschafft" : "Mathe für heute"))),
     h("p", { class: "math-cta-sub" }, sub),
     started ? h("div", { class: "progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": i.total, "aria-valuenow": i.done },
@@ -178,7 +179,7 @@ export async function viewStarsAll(root) {
     h("p", { class: "muted" }, `Jedes Fach hat sein eigenes Sternenkonto. Pro Fach gibt es höchstens einen Stern am Tag. Bei 5 Sternen im selben Fach bekommst du einen ${names.reward}.`)));
   for (const s of d.subjects) {
     const card = h("div", { class: "card subject-stars" + (s.enabled ? "" : " off"), style: `border-left-color:${s.color};--c:${s.color}` },
-      h("div", { class: "row" }, h("span", { class: "tile-ico", "aria-hidden": "true" }, emoji(s.subject)), h("h3", { style: { margin: 0 } }, s.subject_name),
+      h("div", { class: "row" }, h("span", { class: "tile-ico", "aria-hidden": "true", html: icon(s.subject) }), h("h3", { style: { margin: 0 } }, s.subject_name),
         h("span", { class: "spacer" }), h("span", { class: "muted small" }, s.enabled ? `${s.balance} Stern${s.balance === 1 ? "" : "e"}` : "kommt bald")),
       starRow(s.progress, s.goal, true),
       h("div", {}, s.text));

@@ -2,6 +2,7 @@
 // Die Rolle bestimmt nur, welche Oberfläche angezeigt wird. Der Schutz liegt im Server (403).
 
 import { api, h, names } from "./core.js";
+import { icon } from "./icons.js";
 import { viewLearn, viewProgress, viewStart } from "./child.js";
 import { viewBlitz, viewBlitzRound } from "./blitz.js";
 import { pSubjects, viewLernwelt, viewStarsAll } from "./lernwelt.js";
@@ -21,7 +22,7 @@ const CHILD_TABS = [
 function childTabbar(active) {
   return h("nav", { class: "tabbar", "aria-label": "Navigation" },
     CHILD_TABS.map(([id, ico, label]) =>
-      h("a", { href: `#/${id}`, class: id === active ? "on" : "" }, h("span", { class: "ico", "aria-hidden": "true" }, ico), label)));
+      h("a", { href: `#/${id}`, class: id === active ? "on" : "" }, h("span", { class: "ico", "aria-hidden": "true", html: icon(id) }), label)));
 }
 
 function devBar() {
@@ -86,6 +87,7 @@ async function route() {
   const my = ++renderId;
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const root = h("div");
+  document.documentElement.dataset.role = me.role || "";   // 0.1.40: Kinderseite hat eigenen Stil
   const bar = devBar();
   if (bar) root.append(bar);
   try {
