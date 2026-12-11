@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.6: Deutsch-Paket mit Lesetexten und genauer Rechtschreibprüfung."""
+"""Lernorbit 0.1.6: Deutsch-Paket mit Lesetexten und genauer Rechtschreibprüfung."""
 
 from mathewelt import katalog, lernwelt
 

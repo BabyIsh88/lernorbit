@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.29: Wochenbericht nur aus der eigenen Woche, laufende Woche immer frisch, Fehler je Aufgabe einmal."""
+"""Lernorbit 0.1.29: Wochenbericht nur aus der eigenen Woche, laufende Woche immer frisch, Fehler je Aufgabe einmal."""
 
 import json
 from datetime import datetime

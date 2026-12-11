@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.1: Lernplan je Fach, Fach-Einstellungen, Tagesplan und Startseite."""
+"""Lernorbit 0.1.1: Lernplan je Fach, Fach-Einstellungen, Tagesplan und Startseite."""
 
 import json
 from datetime import datetime

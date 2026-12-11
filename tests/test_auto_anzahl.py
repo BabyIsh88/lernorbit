@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.25: Aufgabenzahl der freiwilligen Fächer nach Lernstand."""
+"""Lernorbit 0.1.25: Aufgabenzahl der freiwilligen Fächer nach Lernstand."""
 
 from datetime import date, timedelta
 

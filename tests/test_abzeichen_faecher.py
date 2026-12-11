@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.10/0.1.11: Abzeichen und Wochenziele für alle Fächer."""
+"""Lernorbit 0.1.10/0.1.11: Abzeichen und Wochenziele für alle Fächer."""
 
 from datetime import datetime
 
@@ -115,7 +115,7 @@ def test_startseite_liefert_wochenziele(client):
     assert g["total"] + g["bonus_total"] == len(g["goals"]) and any(x["code"] == "blitz" for x in g["goals"])
 
 
-# Lernwelt 0.1.11: noch mehr Abzeichen
+# Lernorbit 0.1.11: noch mehr Abzeichen
 
 def _stars(mw, subject, n, start=1):
     for i in range(start, start + n):

@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.17: Was zuletzt im Unterricht war, kommt öfter dran (außer Mathe)."""
+"""Lernorbit 0.1.17: Was zuletzt im Unterricht war, kommt öfter dran (außer Mathe)."""
 
 import random
 from datetime import date, datetime

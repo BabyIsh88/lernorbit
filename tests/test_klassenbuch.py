@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.12: Lehrstoff aus dem EduPage-Klassenbuch."""
+"""Lernorbit 0.1.12: Lehrstoff aus dem EduPage-Klassenbuch."""
 
 import json
 from datetime import datetime

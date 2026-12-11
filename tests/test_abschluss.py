@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.8 (Abschluss): Fehlerheft und „Hatten wir noch nicht“ für alle Fächer, dazu Tests für Rechte,
+"""Lernorbit 0.1.8 (Abschluss): Fehlerheft und „Hatten wir noch nicht“ für alle Fächer, dazu Tests für Rechte,
 Neustart, Wochenwechsel, Update und Wiederherstellung."""
 
 import json

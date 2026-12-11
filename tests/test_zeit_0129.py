@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.29: Übungszeit im Tagestraining (clock) und vorzeitiges Beenden nach 45 Minuten (finish_early)."""
+"""Lernorbit 0.1.29: Übungszeit im Tagestraining (clock) und vorzeitiges Beenden nach 45 Minuten (finish_early)."""
 
 import json
 from datetime import datetime

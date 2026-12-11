@@ -47,12 +47,12 @@ BADGES: dict[str, tuple[str, str, str, str]] = {
     "comeback": ("Nicht aufgegeben", "Mit der Nachbearbeitung doch noch einen Stern geholt", "heart", "pink"),
     "allrounder": ("Allrounder", "In 5 verschiedenen Themen je 20 Aufgaben gelöst", "compass", "teal"),
     "gipfel": ("Gipfelstürmer", "In einem Unterthema die Stufe „schwer“ erreicht", "mountain", "blue"),
-    # Lernwelt 0.1.10: fächerübergreifend
+    # Lernorbit 0.1.10: fächerübergreifend
     "faecher_3": ("Vielseitig", "An einem Tag in 3 Fächern einen Stern verdient", "compass", "violet"),
     "faecher_alle": ("Alleskönner", "In jedem eingeschalteten Fach mindestens einen Stern", "crown", "violet"),
     "alles_geschafft": ("Alles erledigt", "An einem Tag alle geplanten Fächer geschafft", "check", "green"),
     "alles_geschafft_5": ("Volles Programm", "An 5 Tagen alle geplanten Fächer geschafft", "trophy", "green"),
-    # Lernwelt 0.1.11
+    # Lernorbit 0.1.11
     "faecher_5": ("Universalgenie", "An einem Tag in 5 Fächern einen Stern verdient", "brain", "violet"),
     "alles_geschafft_20": ("Pflichtbewusst", "An 20 Tagen alle geplanten Fächer geschafft", "crown", "green"),
     "gesamt_50": ("Sternschnuppen", "50 Sterne in allen Fächern zusammen", "stars", "pink"),

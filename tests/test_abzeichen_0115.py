@@ -1,4 +1,4 @@
-"""Lernwelt 0.1.15: noch mehr Abzeichen."""
+"""Lernorbit 0.1.15: noch mehr Abzeichen."""
 
 from mathewelt import badges
 

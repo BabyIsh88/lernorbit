@@ -1,12 +1,12 @@
 # Mitmachen
 
-Schön, dass du die Lernwelt besser machen willst! Fehler melden, Ideen vorschlagen und Code beitragen ist willkommen.
+Schön, dass du Lernorbit besser machen willst! Fehler melden, Ideen vorschlagen und Code beitragen ist willkommen.
 Bitte halte dich an den [Verhaltenskodex](CODE_OF_CONDUCT.md).
 
 ## Fehler melden oder Ideen vorschlagen
 
 - Lege ein [Issue](../../issues) an und beschreibe kurz, was passiert ist und was du erwartet hast.
-- Nenne die Version der App (Einstellungen → Apps → Lernwelt) und deine Home-Assistant-Version.
+- Nenne die Version der App (Einstellungen → Apps → Lernorbit) und deine Home-Assistant-Version.
 - **Keine echten Namen oder Lerndaten von Kindern** in Issues, Screenshots oder Logs.
 - Sicherheitslücken bitte nicht öffentlich melden, sondern wie in [SECURITY.md](SECURITY.md) beschrieben.
 

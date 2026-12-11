@@ -4,7 +4,7 @@ Aufruf: python tools/gen_deutsch.py mathewelt/backend/mathewelt/packs/deutsch.js
 
 Grundlage ist der Lehrplan Deutsch Gymnasium Thüringen (Erprobungsfassung 2026/27), Klassenstufen 7/8, mit den
 Inhaltsübersichten in Abschnitt 3 (Lesen, Schreiben, Sprachreflexion). Grammatik aus Klasse 5/6, die der Plan in 7/8
-festigt, steht als Wiederholung dabei. Alle Lesetexte und Gedichtzeilen sind für die Lernwelt selbst geschrieben.
+festigt, steht als Wiederholung dabei. Alle Lesetexte und Gedichtzeilen sind für Lernorbit selbst geschrieben.
 
 Rechtschreibaufgaben nutzen exact=True: Dann zählt Groß- und Kleinschreibung, und es gibt keine Tippfehler-Toleranz.
 Ein Lesetext (text=...) steht in einem Kasten über der Frage.
@@ -1399,7 +1399,7 @@ tf("Unbekannte Wörter kann man oft aus dem Zusammenhang erschließen.", True,
    "Richtig. Der Satz drumherum verrät oft die Bedeutung. Sonst hilft ein Wörterbuch.")
 
 
-# ================================================================== Lernwelt 0.1.13: Figuren charakterisieren
+# ================================================================== Lernorbit 0.1.13: Figuren charakterisieren
 FIG = ("Jonas stand wie jeden Morgen als Erster am Bus. Seine Jacke war ihm zu groß, die Ärmel hatte er zweimal "
        "umgekrempelt. Als Lea ihr Pausenbrot in den Matsch fallen ließ, brach er wortlos seines in zwei Hälften und "
        "hielt ihr eine hin. „Ich hab eh keinen Hunger“, murmelte er und sah dabei auf seine Schuhe. In der Klasse "
