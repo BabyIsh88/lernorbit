@@ -68,7 +68,7 @@ def test_alle_themen_starten_aus(mw):
 
 def test_karte_zeigt_richtige_stelle_erst_nach_der_aufloesung(mw):
     geo_ready(mw, ("regionen",), count=3)
-    s = katalog.start(mw, "geografie", "Nele")
+    s = katalog.start(mw, "geografie", "Mia")
     t = s["tasks"][0]
     assert t["format"] == "image" and t["payload"]["image"].startswith("karte_")
     assert "solution_region" not in t and "answer" not in t["payload"]
@@ -81,7 +81,7 @@ def test_karte_zeigt_richtige_stelle_erst_nach_der_aufloesung(mw):
 
 def test_bild_zu_auswahlaufgabe(mw):
     geo_ready(mw, ("klimadiagramme",), count=11)
-    s = katalog.start(mw, "geografie", "Nele")
+    s = katalog.start(mw, "geografie", "Mia")
     with_img = [t for t in s["tasks"] if t["format"] == "mc" and t["payload"].get("image")]
     assert with_img and all(t["payload"]["image"].startswith("klima_") for t in with_img)
     for t in s["tasks"]:

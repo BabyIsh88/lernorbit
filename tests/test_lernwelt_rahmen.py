@@ -116,7 +116,7 @@ def test_tagesplan_freitag_und_wochenende(mw, clock):
 
 def test_tagesplan_mathe_geschafft(mw):
     mw.db.set_meta("placement_required", False)
-    s = mw.start_today("Nele")
+    s = mw.start_today("Mia")
     solve(mw, s["id"])
     t = lernwelt.today_plan(mw)
     assert {i["subject"]: i["status"] for i in t["items"]}["mathe"] == "geschafft"
@@ -135,7 +135,7 @@ def test_sterne_mit_historie(mw):
 
 ID_P, ID_K = "a1" * 16, "c3" * 16
 HP = {"X-Remote-User-Id": ID_P, "X-Remote-User-Name": "papa", "X-Remote-User-Display-Name": "Papa"}
-HK = {"X-Remote-User-Id": ID_K, "X-Remote-User-Name": "nele", "X-Remote-User-Display-Name": "Nele"}
+HK = {"X-Remote-User-Id": ID_K, "X-Remote-User-Name": "mia", "X-Remote-User-Display-Name": "Mia"}
 
 
 @pytest.fixture

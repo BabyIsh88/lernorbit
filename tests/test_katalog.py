@@ -153,17 +153,17 @@ def test_fach_ohne_freigabe_und_plan(mw):
     katalog.set_topic(mw, "biologie", "zellen", True, "Papa")
     lernwelt.update_subject(mw, "biologie", {"enabled": True}, "Papa")
     with pytest.raises(MathError) as e:
-        katalog.start(mw, "biologie", "Nele")
+        katalog.start(mw, "biologie", "Mia")
     assert "nicht auf dem Plan" in str(e.value)
     with pytest.raises(MathError):
-        katalog.start(mw, "mathe", "Nele")
+        katalog.start(mw, "mathe", "Mia")
 
 
 def test_serie_ohne_loesung_auf_dem_tablet(mw):
     bio_ready(mw)
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     assert s["total"] == 5 and s["status"] == "open"
-    assert katalog.start(mw, "biologie", "Nele")["id"] == s["id"]          # idempotent
+    assert katalog.start(mw, "biologie", "Mia")["id"] == s["id"]          # idempotent
     blob = json.dumps(s["tasks"])
     for t in s["tasks"]:
         assert "solution" not in t and "explain" not in t
@@ -173,7 +173,7 @@ def test_serie_ohne_loesung_auf_dem_tablet(mw):
 
 def test_zwei_versuche_mit_tipp(mw):
     bio_ready(mw, topics=("mikroskop",), count=3)
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     t = next(x for x in s["tasks"] if x["format"] != "free")
     r = katalog.answer(mw, t["id"], wrong_answer(mw, t))
     assert r["result"]["correct"] is False and not r["task"]["done"] and r["task"]["hint"]
@@ -184,7 +184,7 @@ def test_zwei_versuche_mit_tipp(mw):
 
 def test_stern_bei_erfolg_und_nur_einmal(mw):
     bio_ready(mw, topics=("zellen", "insekten", "mikroskop"), count=5)
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     for t in s["tasks"]:
         r = katalog.answer(mw, t["id"], correct_answer(mw, t))
         if r["result"].get("review"):
@@ -201,7 +201,7 @@ def test_stern_bei_erfolg_und_nur_einmal(mw):
 
 def test_kein_stern_unter_erfolgsregel(mw):
     bio_ready(mw, topics=("mikroskop", "zellen"), count=5, success=80)
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     for i, t in enumerate(s["tasks"]):
         if t["format"] == "free":
             katalog.answer(mw, t["id"], "Antwort")
@@ -219,7 +219,7 @@ def test_kein_stern_unter_erfolgsregel(mw):
 def test_nachbearbeitung_zaehlt_nicht(mw):
     bio_ready(mw, topics=("mikroskop",), count=5)
     lernwelt.update_subject(mw, "biologie", {"retry_counts": False, "success_pct": 100}, "Papa")
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     first = s["tasks"][0]
     katalog.answer(mw, first["id"], wrong_answer(mw, first))
     katalog.answer(mw, first["id"], correct_answer(mw, first))
@@ -231,7 +231,7 @@ def test_nachbearbeitung_zaehlt_nicht(mw):
 
 def test_elternpruefung_haelt_den_stern_zurueck(mw):
     bio_ready(mw, topics=("insekten",), count=24)                  # 24 = alle Aufgaben des Themas
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     free = [t for t in s["tasks"] if t["format"] == "free"]
     assert free, "Das Thema hat eine freie Antwort"
     for t in s["tasks"]:
@@ -258,7 +258,7 @@ def test_gesperrte_aufgaben_und_themen(mw):
     assert katalog.available_count(mw, "biologie") == 2
     lernwelt.update_subject(mw, "biologie", {"enabled": True}, "Papa")
     lernwelt.set_plan(mw, {"biologie": PLAN5}, "sofort", "Papa")
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     assert s["total"] == 2                                   # nur freigegebene, nicht gesperrte Aufgaben
     assert {katalog._task_row(mw, t["id"])["bank_id"] for t in s["tasks"]} == set(ids[-2:])
     # letztes Thema aus: Fach schaltet sich mit aus
@@ -268,14 +268,14 @@ def test_gesperrte_aufgaben_und_themen(mw):
 
 def test_wiederholung_falscher_aufgaben(mw, clock):
     bio_ready(mw, topics=("zellen", "insekten", "wirbellose", "weichtiere"), count=5)
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     wrong = next(t for t in s["tasks"] if t["format"] != "free")     # freie Antworten bewerten die Eltern
     katalog.answer(mw, wrong["id"], wrong_answer(mw, wrong))
     katalog.answer(mw, wrong["id"], wrong_answer(mw, wrong))
     bank_wrong = katalog._task_row(mw, wrong["id"])["bank_id"]
     first_ids = {katalog._task_row(mw, t["id"])["bank_id"] for t in s["tasks"]}
     clock.set(datetime(2026, 11, 10, 15, 0, tzinfo=TZ))
-    s2 = katalog.start(mw, "biologie", "Nele")
+    s2 = katalog.start(mw, "biologie", "Mia")
     ids2 = {katalog._task_row(mw, t["id"])["bank_id"] for t in s2["tasks"]}
     assert bank_wrong in ids2                                 # falsch Gelöstes kommt wieder
     assert len(ids2 & first_ids) == 1                         # sonst neue Aufgaben
@@ -283,7 +283,7 @@ def test_wiederholung_falscher_aufgaben(mw, clock):
 
 def test_alte_serie_nicht_mehr_bearbeitbar(mw, clock):
     bio_ready(mw)
-    s = katalog.start(mw, "biologie", "Nele")
+    s = katalog.start(mw, "biologie", "Mia")
     clock.set(datetime(2026, 11, 10, 0, 30, tzinfo=TZ))       # bis 1 Uhr geht es noch
     katalog.answer(mw, s["tasks"][0]["id"], correct_answer(mw, s["tasks"][0]))
     clock.set(datetime(2026, 11, 10, 15, 0, tzinfo=TZ))
@@ -295,14 +295,14 @@ def test_tagesplan_zeigt_fachstatus(mw):
     bio_ready(mw)
     t = {i["subject"]: i for i in lernwelt.today_plan(mw)["items"]}
     assert t["biologie"]["status"] == "offen" and t["biologie"]["enabled"]
-    katalog.start(mw, "biologie", "Nele")
+    katalog.start(mw, "biologie", "Mia")
     t = {i["subject"]: i for i in lernwelt.today_plan(mw)["items"]}
     assert t["biologie"]["status"] == "in_arbeit"
 
 
 def test_neu_anfangen_laesst_fachserien_in_ruhe(mw):
     bio_ready(mw)
-    katalog.start(mw, "biologie", "Nele")
+    katalog.start(mw, "biologie", "Mia")
     mw.reset_progress("Papa", keep_stars=False)
     assert mw.db.one("SELECT COUNT(*) c FROM lw_sessions")["c"] == 1
 
@@ -311,7 +311,7 @@ def test_neu_anfangen_laesst_fachserien_in_ruhe(mw):
 
 ID_P, ID_K = "a1" * 16, "c3" * 16
 HP = {"X-Remote-User-Id": ID_P, "X-Remote-User-Name": "papa", "X-Remote-User-Display-Name": "Papa"}
-HK = {"X-Remote-User-Id": ID_K, "X-Remote-User-Name": "nele", "X-Remote-User-Display-Name": "Nele"}
+HK = {"X-Remote-User-Id": ID_K, "X-Remote-User-Name": "mia", "X-Remote-User-Display-Name": "Mia"}
 
 
 @pytest.fixture

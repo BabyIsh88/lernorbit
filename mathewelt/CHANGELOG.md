@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.41
+- Vorbereitung für die Veröffentlichung: In drei Physik-Aufgaben und in den Tests heißt das Beispielkind jetzt „Mia“
+  (wie in der Doku und auf den Bildschirmfotos). Sonst keine Änderungen.
+
 ## 0.1.40
 - **Modernes Design passend zum neuen Logo**, für Kind und Eltern, hell und dunkel:
   - Farben aus dem Logo: Violett-Pink-Verlauf für Hauptknöpfe, Fortschrittsbalken, Schalter und aktive Reiter;

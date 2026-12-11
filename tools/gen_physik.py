@@ -569,7 +569,7 @@ mc("Warum misst man in der Physik oft mehrmals und bildet einen Mittelwert?",
    ["damit zufällige Messfehler weniger ins Gewicht fallen", "weil die erste Messung immer falsch ist",
     "damit das Protokoll länger wird", "weil das Messgerät sonst kaputtgeht"], 0,
    "Jede Messung schwankt ein wenig. Der Mittelwert aus mehreren Messungen ist zuverlässiger.")
-calc("Nele misst dreimal die Zeit für eine Pendelschwingung: 2,1 s, 1,9 s und 2,0 s. Wie groß ist der Mittelwert in s?",
+calc("Mia misst dreimal die Zeit für eine Pendelschwingung: 2,1 s, 1,9 s und 2,0 s. Wie groß ist der Mittelwert in s?",
      "2 s", "(2,1 + 1,9 + 2,0) : 3 = 6,0 : 3 = 2,0 s.", "Addiere alle Werte und teile durch die Anzahl der Messungen.")
 multi("Welche davon sind physikalische Größen, die man messen kann?", ["Länge", "Zeit", "Temperatur", "Schönheit"], [0, 1, 2],
       "Eine physikalische Größe hat einen Zahlenwert und eine Einheit, zum Beispiel 3 m oder 20 °C. Schönheit kann man nicht messen.")
@@ -610,7 +610,7 @@ calc("Wie viele m/s sind 36 km/h?", "10 m/s", "36 km/h = 36 000 m : 3600 s = 10 
      "Teile die Zahl in km/h durch 3,6.")
 calc("Eine Schnecke kriecht 2 mm pro Sekunde. Wie viele Millimeter schafft sie in 60 s?", "120 mm",
      "s = v · t = 2 mm/s · 60 s = 120 mm.", "Weg = Geschwindigkeit · Zeit")
-calc("Nele fährt mit dem Fahrrad 15 km/h. Wie viele Minuten braucht sie für 5 km zur Schule?", "20 min",
+calc("Mia fährt mit dem Fahrrad 15 km/h. Wie viele Minuten braucht sie für 5 km zur Schule?", "20 min",
      "t = s : v = 5 km : 15 km/h = 1/3 h = 20 min.", "Rechne erst in Stunden, dann in Minuten um.")
 mc("Was zeigt eine steigende Gerade in einem Weg-Zeit-Diagramm?", ["eine Bewegung mit gleichbleibender Geschwindigkeit",
                                                                   "einen ruhenden Körper", "einen Körper, der immer schneller wird",
@@ -760,7 +760,7 @@ mc("Was ist die ISS?", ["eine Raumstation, die in etwa 400 km Höhe um die Erde 
 more("energie")
 calc("Eine LED bekommt 10 J elektrische Energie und gibt 4 J als Licht ab. Wie groß ist ihr Wirkungsgrad in Prozent?", "40 %",
      "η = 4 J : 10 J = 0,4 = 40 %. Der Rest wird zu Wärme.", "Wirkungsgrad = nutzbare Energie : zugeführte Energie")
-calc("Nele trägt einen Rucksack mit der Gewichtskraft 50 N eine 6 m hohe Treppe hinauf. Wie groß ist die Hubarbeit am Rucksack in J?",
+calc("Mia trägt einen Rucksack mit der Gewichtskraft 50 N eine 6 m hohe Treppe hinauf. Wie groß ist die Hubarbeit am Rucksack in J?",
      "300 J", "W = F · h = 50 N · 6 m = 300 J.", "Hubarbeit = Gewichtskraft · Höhe")
 calc("Ein Motor verrichtet in 10 s eine Arbeit von 600 J. Wie groß ist seine Leistung in Watt?", "60 W",
      "P = W : t = 600 J : 10 s = 60 W.", "Leistung = Arbeit : Zeit")

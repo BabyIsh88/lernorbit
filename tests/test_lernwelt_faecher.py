@@ -193,7 +193,7 @@ def test_neu_anfangen_loescht_nur_mathesterne(mw):
 
 def test_tagesstern_mathe_wird_mit_serie_verknuepft(mw):
     from conftest import solve
-    s = mw.start_today("Nele")
+    s = mw.start_today("Mia")
     solve(mw, s["session"]["id"] if "session" in s else s["id"])
     row = mw.db.one("SELECT subject_id, session_id FROM star_ledger WHERE reason='daily'")
     assert row["subject_id"] == "mathe" and row["session_id"] is not None

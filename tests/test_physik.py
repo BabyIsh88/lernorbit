@@ -58,7 +58,7 @@ def test_zahlen_werden_genau_geprueft():
 
 def test_rechenaufgaben_in_der_serie(mw):
     phy_ready(mw, ("bewegung",), count=10)
-    s = katalog.start(mw, "physik", "Nele")
+    s = katalog.start(mw, "physik", "Mia")
     calc = [t for t in s["tasks"] if t["format"] == "short"]
     assert calc
     t = calc[0]

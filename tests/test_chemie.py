@@ -66,7 +66,7 @@ def test_stoffmenge_rechnet_genau():
 
 def test_serie_mit_bildern(mw):
     chem_ready(mw, ("pse", "labor"), count=10)
-    s = katalog.start(mw, "chemie", "Nele")
+    s = katalog.start(mw, "chemie", "Mia")
     assert any(t["format"] == "image" for t in s["tasks"])
     for t in s["tasks"]:
         r = katalog.answer(mw, t["id"], correct_answer(mw, t))
