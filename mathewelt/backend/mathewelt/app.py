@@ -118,7 +118,7 @@ async def lifespan(app: FastAPI):
     badges.award_new(state.mw, notify=False)  # rückwirkend, ohne Benachrichtigungsflut
     t = threading.Thread(target=_scheduler, name="scheduler", daemon=True)
     t.start()
-    log.info("Mathewelt gestartet (%d Aufgabentypen, %d deaktiviert)", len(REGISTRY), len(bad))
+    log.info("Lernorbit gestartet (%d Aufgabentypen, %d deaktiviert)", len(REGISTRY), len(bad))
     yield
     state.stop.set()
     db.close()
