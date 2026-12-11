@@ -4,7 +4,9 @@
 - **Modernes Design passend zum neuen Logo**, für Kind und Eltern, hell und dunkel:
   - Farben aus dem Logo: Violett-Pink-Verlauf für Hauptknöpfe, Fortschrittsbalken, Schalter und aktive Reiter;
     Gold für Sterne. Hintergrund mit sanftem violett-pinkem Schimmer, Karten mit feinem Rand und weicheren Schatten.
-  - Kinderseite: Begrüßungskarte im Logo-Verlauf mit Umlaufbahn und Funkelstern, schwebende Menüleiste unten.
+  - Kinderseite erwachsener, für Teenager: dunkle Begrüßungskarte mit violett-pinkem Leuchten, feiner Umlaufbahn
+    und kleinem Funkelstern; schlichte Linien-Symbole statt Emojis (Menüleiste, Fächer, Mathe-Karte, Hilfe); flache
+    Zifferntasten; kleinere Rundungen und ruhigere Schrift; schwebende Menüleiste unten.
   - Elternbereich: Reiter als Pillenleiste, Kacheln mit farbiger Statuslinie (grün erledigt, violett offen,
     orange Achtung), Abschnittsüberschriften mit Verlaufsstrich.
 - **Schrift Inter** wird jetzt mit der App ausgeliefert (lokal, kein Internet nötig, SIL Open Font License, siehe
