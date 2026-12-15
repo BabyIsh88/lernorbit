@@ -148,7 +148,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.43"
+APP_VERSION = "0.1.44"
 
 
 class MathError(Exception):
@@ -2338,13 +2338,25 @@ class Mathewelt:
         }
 
     def subjects(self, include_disabled: bool = True) -> list[dict]:
+        from .subjects import in_grade
         w = "" if include_disabled else " WHERE enabled=1"
-        return [{**dict(r), "rules": json.loads(r["rules"] or "{}")}
+        g = self.settings.get("child_grade")
+        # in_grade: passt zur eingestellten Klasse (0.1.44); ein eingeschaltetes Fach gilt immer als passend
+        return [{**dict(r), "rules": json.loads(r["rules"] or "{}"),
+                 "in_grade": bool(r["enabled"]) or in_grade(r["id"], g)}
                 for r in self.db.q(f"SELECT * FROM subjects{w} ORDER BY sort, name")]
 
     def stars_all(self) -> list[dict]:
         """Sternenkonten aller Fächer, getrennt (für „Meine Sterne“ und die Lernverwaltung)."""
-        return [self.stars_summary(s["id"]) for s in self.subjects() if not s["archived"]]
+        out = []
+        for s in self.subjects():
+            if s["archived"]:
+                continue
+            sm = self.stars_summary(s["id"])
+            # Fächer anderer Klassenstufen nur, wenn dort schon Sterne oder Belohnungen sind (0.1.44)
+            if s["in_grade"] or sm["balance"] or sm["earned_total"]:
+                out.append(sm)
+        return out
 
     def ledger(self, limit: int = 200, subject: str | None = None) -> list[dict]:
         if subject:

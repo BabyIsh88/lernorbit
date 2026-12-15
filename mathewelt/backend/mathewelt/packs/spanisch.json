@@ -1,0 +1,7550 @@
+{
+ "subject": "spanisch",
+ "version": 1,
+ "title": "Spanisch Klasse 7/8 (Gymnasium Thüringen)",
+ "source": "Lehrplan Spanisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; Wiederholung aus Klasse 6",
+ "topics": [
+  {
+   "id": "grundlagen",
+   "name": "Begrüßen, Artikel, Plural und Zahlen bis 100",
+   "grade": "6",
+   "note": "Wiederholung aus Klasse 6 (erstes Lernjahr). Der Lehrplan baut in Klasse 7/8 darauf auf."
+  },
+  {
+   "id": "presente",
+   "name": "Präsens: regelmäßige Verben, ser, estar und hay",
+   "grade": "6",
+   "note": "Wiederholung aus Klasse 6 (erstes Lernjahr). Der Lehrplan baut in Klasse 7/8 darauf auf."
+  },
+  {
+   "id": "familia",
+   "name": "Persönliches: Familie, Aussehen, Kleidung",
+   "grade": "7/8"
+  },
+  {
+   "id": "escuela",
+   "name": "Schule, Uhrzeit und Zahlen",
+   "grade": "7/8"
+  },
+  {
+   "id": "tiempo_libre",
+   "name": "Freizeit, Hobbys und gustar",
+   "grade": "7/8"
+  },
+  {
+   "id": "comida",
+   "name": "Essen, Einkaufen und spanische Küche",
+   "grade": "7/8"
+  },
+  {
+   "id": "ciudad",
+   "name": "Wohnort, Stadt, Weg und Wetter",
+   "grade": "7/8"
+  },
+  {
+   "id": "rutina",
+   "name": "Tagesablauf und reflexive Verben",
+   "grade": "7/8"
+  },
+  {
+   "id": "futuro",
+   "name": "Pläne und Pflichten: ir a, tener que, estar + gerundio",
+   "grade": "7/8"
+  },
+  {
+   "id": "indefinido",
+   "name": "Vergangenheit: pretérito indefinido",
+   "grade": "7/8"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "spa-grundlagen-01",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Wie begrüßt man auf Spanisch jemanden am Vormittag höflich?",
+   "options": [
+    "Buenos días",
+    "Buenas noches",
+    "Hasta luego",
+    "De nada"
+   ],
+   "answer": 0,
+   "explain": "Buenos días sagt man bis etwa 13/14 Uhr, buenas tardes am Nachmittag, buenas noches am Abend und in der Nacht."
+  },
+  {
+   "id": "spa-grundlagen-02",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Was sagst du, wenn du dich verabschiedest?",
+   "options": [
+    "Adiós",
+    "Hola",
+    "Gracias",
+    "Por favor"
+   ],
+   "answer": 0,
+   "explain": "Adiós heißt „Tschüss/Auf Wiedersehen“. Hola ist die Begrüßung."
+  },
+  {
+   "id": "spa-grundlagen-03",
+   "topic": "grundlagen",
+   "format": "match",
+   "q": "Ordne die Ausdrücke ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "Hola",
+     "Hallo"
+    ],
+    [
+     "Gracias",
+     "Danke"
+    ],
+    [
+     "Por favor",
+     "Bitte (bei einer Bitte)"
+    ],
+    [
+     "De nada",
+     "Gern geschehen"
+    ],
+    [
+     "Hasta mañana",
+     "Bis morgen"
+    ]
+   ],
+   "explain": "Diese Höflichkeitsformen brauchst du jeden Tag."
+  },
+  {
+   "id": "spa-grundlagen-04",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Wie fragst du jemanden nach seinem Namen?",
+   "options": [
+    "¿Cómo te llamas?",
+    "¿Cuántos años tienes?",
+    "¿De dónde eres?",
+    "¿Dónde vives?"
+   ],
+   "answer": 0,
+   "explain": "¿Cómo te llamas? heißt wörtlich „Wie nennst du dich?“. Die Antwort: Me llamo …"
+  },
+  {
+   "id": "spa-grundlagen-05",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Ergänze die Antwort: „¿Cómo te llamas?“ – „___ llamo Lea.“ Schreib nur das fehlende Wort.",
+   "answers": [
+    "Me",
+    "me"
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen der 1. Person Singular.",
+   "explain": "Me llamo Lea. llamarse ist reflexiv: me llamo, te llamas, se llama."
+  },
+  {
+   "id": "spa-grundlagen-06",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Was bedeutet „¿Cuántos años tienes?“",
+   "options": [
+    "Wie alt bist du?",
+    "Wie heißt du?",
+    "Woher kommst du?",
+    "Wie geht es dir?"
+   ],
+   "answer": 0,
+   "explain": "Im Spanischen „hat“ man Jahre: Tengo trece años = Ich bin dreizehn Jahre alt."
+  },
+  {
+   "id": "spa-grundlagen-07",
+   "topic": "grundlagen",
+   "format": "tf",
+   "q": "Auf Spanisch sagt man „Soy trece años“, wenn man 13 Jahre alt ist.",
+   "answer": false,
+   "explain": "Falsch. Das Alter drückt man mit tener aus: Tengo trece años."
+  },
+  {
+   "id": "spa-grundlagen-08",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Was antwortest du auf „¿Qué tal?“?",
+   "options": [
+    "Muy bien, gracias.",
+    "Me llamo Ben.",
+    "Soy de Erfurt.",
+    "Tengo doce años."
+   ],
+   "answer": 0,
+   "explain": "¿Qué tal? heißt „Wie geht's?“. Passende Antworten: Muy bien, bien, regular, mal."
+  },
+  {
+   "id": "spa-grundlagen-09",
+   "topic": "grundlagen",
+   "format": "order",
+   "q": "Ordne das kurze Gespräch.",
+   "items": [
+    "¡Hola! ¿Cómo te llamas?",
+    "Me llamo Jonas. ¿Y tú?",
+    "Yo me llamo Mia. ¿De dónde eres?",
+    "Soy de Jena.",
+    "¡Encantada!"
+   ],
+   "explain": "Begrüßung, Name, Gegenfrage, Herkunft – so verläuft ein typisches erstes Gespräch."
+  },
+  {
+   "id": "spa-grundlagen-10",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ libro",
+   "options": [
+    "el",
+    "la",
+    "las",
+    "una"
+   ],
+   "answer": 0,
+   "hint": "Endung -o → meist männlich.",
+   "explain": "libro endet auf -o und ist männlich: el libro. Nomen auf -o sind meist männlich."
+  },
+  {
+   "id": "spa-grundlagen-11",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ mesa",
+   "options": [
+    "la",
+    "el",
+    "los",
+    "un"
+   ],
+   "answer": 0,
+   "explain": "mesa endet auf -a und ist weiblich: la mesa."
+  },
+  {
+   "id": "spa-grundlagen-12",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Welches Nomen ist männlich, obwohl es auf -a endet?",
+   "options": [
+    "el día",
+    "la casa",
+    "la mesa",
+    "la ventana"
+   ],
+   "answer": 0,
+   "explain": "el día ist eine wichtige Ausnahme. Auch el problema und el mapa sind männlich."
+  },
+  {
+   "id": "spa-grundlagen-13",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Welches Nomen ist weiblich, obwohl es auf -o endet?",
+   "options": [
+    "la mano",
+    "el libro",
+    "el perro",
+    "el año"
+   ],
+   "answer": 0,
+   "explain": "la mano (die Hand) ist weiblich, obwohl es auf -o endet."
+  },
+  {
+   "id": "spa-grundlagen-14",
+   "topic": "grundlagen",
+   "format": "multi",
+   "q": "Welche Nomen sind weiblich?",
+   "options": [
+    "la ciudad",
+    "la canción",
+    "el coche",
+    "la clase"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "explain": "Wörter auf -dad und -ción sind weiblich. Bei Wörtern auf -e muss man das Genus lernen: la clase, el coche."
+  },
+  {
+   "id": "spa-grundlagen-15",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: el amigo",
+   "answers": [
+    "los amigos",
+    "Los amigos"
+   ],
+   "exact": true,
+   "explain": "Endet ein Nomen auf Vokal, hängt man -s an. Der Artikel el wird zu los."
+  },
+  {
+   "id": "spa-grundlagen-16",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: la ciudad",
+   "answers": [
+    "las ciudades",
+    "Las ciudades"
+   ],
+   "exact": true,
+   "explain": "Endet ein Nomen auf Konsonant, hängt man -es an: ciudad → ciudades. la wird zu las."
+  },
+  {
+   "id": "spa-grundlagen-17",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: el profesor",
+   "answers": [
+    "los profesores",
+    "Los profesores"
+   ],
+   "exact": true,
+   "explain": "Konsonant am Ende → -es: profesores."
+  },
+  {
+   "id": "spa-grundlagen-18",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Bilde den Plural: el lápiz → los …",
+   "answers": [
+    "lápices",
+    "Lápices",
+    "lapices",
+    "Lapices"
+   ],
+   "exact": true,
+   "hint": "z wird vor e zu c.",
+   "explain": "Bei -z wird im Plural -ces geschrieben: el lápiz → los lápices. Auch: la luz → las luces."
+  },
+  {
+   "id": "spa-grundlagen-19",
+   "topic": "grundlagen",
+   "format": "cloze",
+   "q": "Setze den unbestimmten Artikel ein: Tengo ___ hermano y ___ hermana.",
+   "gaps": [
+    [
+     "un",
+     "Un"
+    ],
+    [
+     "una",
+     "Una"
+    ]
+   ],
+   "exact": true,
+   "explain": "un vor männlichen, una vor weiblichen Nomen."
+  },
+  {
+   "id": "spa-grundlagen-20",
+   "topic": "grundlagen",
+   "format": "cloze",
+   "q": "Setze die richtige Form ein: Voy ___ colegio. Es el libro ___ profesor. (a + el, de + el)",
+   "gaps": [
+    [
+     "al",
+     "Al"
+    ],
+    [
+     "del",
+     "Del"
+    ]
+   ],
+   "exact": true,
+   "explain": "a + el wird zu al, de + el wird zu del. Mit la passiert das nicht: a la, de la."
+  },
+  {
+   "id": "spa-grundlagen-21",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Welche Form ist richtig?",
+   "options": [
+    "Voy al parque.",
+    "Voy a el parque.",
+    "Voy a la parque.",
+    "Voy del parque."
+   ],
+   "answer": 0,
+   "explain": "a + el = al. parque ist männlich."
+  },
+  {
+   "id": "spa-grundlagen-22",
+   "topic": "grundlagen",
+   "format": "cloze",
+   "q": "Ergänze die Adjektivendung: una chica simpátic___, dos chicos alt___",
+   "gaps": [
+    [
+     "a",
+     "A"
+    ],
+    [
+     "os",
+     "Os"
+    ]
+   ],
+   "exact": true,
+   "explain": "Adjektive passen sich in Genus und Zahl an: simpática (weiblich Singular), altos (männlich Plural)."
+  },
+  {
+   "id": "spa-grundlagen-23",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Welche Form ist richtig?",
+   "options": [
+    "las casas blancas",
+    "las casas blancos",
+    "las casas blanca",
+    "la casas blancas"
+   ],
+   "answer": 0,
+   "explain": "Artikel, Nomen und Adjektiv stimmen überein: weiblich Plural → las … -as."
+  },
+  {
+   "id": "spa-grundlagen-24",
+   "topic": "grundlagen",
+   "format": "match",
+   "q": "Ordne die Zahlen zu.",
+   "pairs": [
+    [
+     "quince",
+     "15"
+    ],
+    [
+     "veinte",
+     "20"
+    ],
+    [
+     "treinta y dos",
+     "32"
+    ],
+    [
+     "cincuenta",
+     "50"
+    ],
+    [
+     "cien",
+     "100"
+    ]
+   ],
+   "explain": "Ab 31 schreibt man die Zehner und Einer mit „y“ getrennt: treinta y uno."
+  },
+  {
+   "id": "spa-grundlagen-25",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Schreib die Zahl 16 auf Spanisch.",
+   "answers": [
+    "dieciséis",
+    "Dieciséis",
+    "dieciseis",
+    "Dieciseis"
+   ],
+   "exact": true,
+   "explain": "16 = dieciséis (aus diez y seis). Von 16 bis 19 schreibt man ein Wort."
+  },
+  {
+   "id": "spa-grundlagen-26",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Schreib die Zahl 25 auf Spanisch.",
+   "answers": [
+    "veinticinco",
+    "Veinticinco"
+   ],
+   "exact": true,
+   "explain": "Von 21 bis 29 schreibt man ein Wort: veintiuno, veintidós, … veinticinco."
+  },
+  {
+   "id": "spa-grundlagen-27",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Schreib die Zahl 47 auf Spanisch.",
+   "answers": [
+    "cuarenta y siete",
+    "Cuarenta y siete"
+   ],
+   "exact": true,
+   "explain": "Ab 31: Zehner + y + Einer, getrennt geschrieben."
+  },
+  {
+   "id": "spa-grundlagen-28",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Welche Zahl ist „setenta y tres“? Schreib die Ziffern.",
+   "answers": [
+    "73"
+   ],
+   "explain": "setenta = 70, tres = 3."
+  },
+  {
+   "id": "spa-grundlagen-29",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Welche Zahl ist „noventa y nueve“? Schreib die Ziffern.",
+   "answers": [
+    "99"
+   ],
+   "explain": "noventa = 90, nueve = 9."
+  },
+  {
+   "id": "spa-grundlagen-30",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Was ist richtig? 60 heißt …",
+   "options": [
+    "sesenta",
+    "setenta",
+    "seisenta",
+    "sesienta"
+   ],
+   "answer": 0,
+   "explain": "60 = sesenta, 70 = setenta. Diese beiden verwechselt man leicht."
+  },
+  {
+   "id": "spa-grundlagen-31",
+   "topic": "grundlagen",
+   "format": "tf",
+   "q": "Im Spanischen werden Wochentage und Monatsnamen kleingeschrieben.",
+   "answer": true,
+   "explain": "Richtig: el lunes, en marzo. Auch Sprachen und Nationalitäten schreibt man klein: el español, alemán."
+  },
+  {
+   "id": "spa-grundlagen-32",
+   "topic": "grundlagen",
+   "format": "match",
+   "q": "Ordne die Länder den Sprachen zu.",
+   "pairs": [
+    [
+     "Alemania",
+     "alemán"
+    ],
+    [
+     "España",
+     "español"
+    ],
+    [
+     "Francia",
+     "francés"
+    ],
+    [
+     "Inglaterra",
+     "inglés"
+    ],
+    [
+     "Italia",
+     "italiano"
+    ]
+   ],
+   "explain": "Sprachen werden im Spanischen kleingeschrieben."
+  },
+  {
+   "id": "spa-grundlagen-33",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Ergänze: Soy de Alemania. Soy ___ (männlich).",
+   "answers": [
+    "alemán",
+    "Alemán",
+    "aleman",
+    "Aleman"
+   ],
+   "exact": true,
+   "explain": "alemán (männlich), alemana (weiblich)."
+  },
+  {
+   "id": "spa-grundlagen-34",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Lea kommt aus Deutschland. Wie sagt sie das?",
+   "options": [
+    "Soy alemana.",
+    "Soy alemán.",
+    "Estoy alemana.",
+    "Tengo alemana."
+   ],
+   "answer": 0,
+   "explain": "Nationalität: ser + Adjektiv, angepasst an das Genus: Lea → alemana."
+  },
+  {
+   "id": "spa-grundlagen-35",
+   "topic": "grundlagen",
+   "format": "mc",
+   "q": "Was bedeutet „¿De dónde eres?“",
+   "options": [
+    "Woher kommst du?",
+    "Wo wohnst du?",
+    "Wohin gehst du?",
+    "Wer bist du?"
+   ],
+   "answer": 0,
+   "explain": "de dónde = woher. dónde = wo, adónde = wohin."
+  },
+  {
+   "id": "spa-grundlagen-36",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „der Junge“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el chico",
+    "El chico"
+   ],
+   "exact": true,
+   "explain": "„der Junge“ heißt auf Spanisch „el chico“."
+  },
+  {
+   "id": "spa-grundlagen-37",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „la chica“ auf Deutsch?",
+   "answers": [
+    "das Mädchen",
+    "Mädchen"
+   ],
+   "explain": "„la chica“ bedeutet „das Mädchen“."
+  },
+  {
+   "id": "spa-grundlagen-38",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „der Freund“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el amigo",
+    "El amigo"
+   ],
+   "exact": true,
+   "explain": "„der Freund“ heißt auf Spanisch „el amigo“."
+  },
+  {
+   "id": "spa-grundlagen-39",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „la amiga“ auf Deutsch?",
+   "answers": [
+    "die Freundin",
+    "Freundin"
+   ],
+   "explain": "„la amiga“ bedeutet „die Freundin“."
+  },
+  {
+   "id": "spa-grundlagen-40",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „der Hund“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el perro",
+    "El perro"
+   ],
+   "exact": true,
+   "explain": "„der Hund“ heißt auf Spanisch „el perro“."
+  },
+  {
+   "id": "spa-grundlagen-41",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „el gato“ auf Deutsch?",
+   "answers": [
+    "die Katze",
+    "Kater",
+    "der Kater"
+   ],
+   "explain": "„el gato“ bedeutet „die Katze“."
+  },
+  {
+   "id": "spa-grundlagen-42",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „das Haus“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la casa",
+    "La casa"
+   ],
+   "exact": true,
+   "explain": "„das Haus“ heißt auf Spanisch „la casa“."
+  },
+  {
+   "id": "spa-grundlagen-43",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „el país“ auf Deutsch?",
+   "answers": [
+    "das Land",
+    "Staat"
+   ],
+   "explain": "„el país“ bedeutet „das Land“."
+  },
+  {
+   "id": "spa-grundlagen-44",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „die Stadt“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la ciudad",
+    "La ciudad"
+   ],
+   "exact": true,
+   "explain": "„die Stadt“ heißt auf Spanisch „la ciudad“."
+  },
+  {
+   "id": "spa-grundlagen-45",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „el idioma“ auf Deutsch?",
+   "answers": [
+    "die Sprache",
+    "Sprache"
+   ],
+   "explain": "„el idioma“ bedeutet „die Sprache“."
+  },
+  {
+   "id": "spa-grundlagen-46",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „die Straße“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la calle",
+    "La calle"
+   ],
+   "exact": true,
+   "explain": "„die Straße“ heißt auf Spanisch „la calle“."
+  },
+  {
+   "id": "spa-grundlagen-47",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „el nombre“ auf Deutsch?",
+   "answers": [
+    "der Name",
+    "Vorname"
+   ],
+   "explain": "„el nombre“ bedeutet „der Name“."
+  },
+  {
+   "id": "spa-grundlagen-48",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „das Jahr“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el año",
+    "El año"
+   ],
+   "exact": true,
+   "explain": "„das Jahr“ heißt auf Spanisch „el año“."
+  },
+  {
+   "id": "spa-grundlagen-49",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Was bedeutet „la semana“ auf Deutsch?",
+   "answers": [
+    "die Woche"
+   ],
+   "explain": "„la semana“ bedeutet „die Woche“."
+  },
+  {
+   "id": "spa-grundlagen-50",
+   "topic": "grundlagen",
+   "format": "short",
+   "q": "Wie heißt „der Tag“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el día",
+    "El día",
+    "el dia",
+    "El dia"
+   ],
+   "exact": true,
+   "explain": "„der Tag“ heißt auf Spanisch „el día“."
+  },
+  {
+   "id": "spa-grundlagen-51",
+   "topic": "grundlagen",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el chico",
+     "der Junge"
+    ],
+    [
+     "la chica",
+     "das Mädchen"
+    ],
+    [
+     "el amigo",
+     "der Freund"
+    ],
+    [
+     "la amiga",
+     "die Freundin"
+    ],
+    [
+     "el perro",
+     "der Hund"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-grundlagen-52",
+   "topic": "grundlagen",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el gato",
+     "die Katze"
+    ],
+    [
+     "la casa",
+     "das Haus"
+    ],
+    [
+     "el país",
+     "das Land"
+    ],
+    [
+     "la ciudad",
+     "die Stadt"
+    ],
+    [
+     "el idioma",
+     "die Sprache"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-grundlagen-53",
+   "topic": "grundlagen",
+   "format": "match",
+   "q": "Wortschatz, Teil 3: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la calle",
+     "die Straße"
+    ],
+    [
+     "el nombre",
+     "der Name"
+    ],
+    [
+     "el año",
+     "das Jahr"
+    ],
+    [
+     "la semana",
+     "die Woche"
+    ],
+    [
+     "el día",
+     "der Tag"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-presente-01",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „hablar“ im Präsens: yo ___, tú ___, nosotros ___, ellos ___",
+   "gaps": [
+    [
+     "hablo",
+     "Hablo"
+    ],
+    [
+     "hablas",
+     "Hablas"
+    ],
+    [
+     "hablamos",
+     "Hablamos"
+    ],
+    [
+     "hablan",
+     "Hablan"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -ar: o, as, a, amos, áis, an · -er: o, es, e, emos, éis, en · -ir: o, es, e, imos, ís, en",
+   "explain": "hablar: yo hablo, tú hablas, él/ella habla, nosotros hablamos, vosotros habláis, ellos/ellas hablan."
+  },
+  {
+   "id": "spa-presente-02",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „comer“ im Präsens: yo ___, tú ___, nosotros ___, ellos ___",
+   "gaps": [
+    [
+     "como",
+     "Como"
+    ],
+    [
+     "comes",
+     "Comes"
+    ],
+    [
+     "comemos",
+     "Comemos"
+    ],
+    [
+     "comen",
+     "Comen"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -ar: o, as, a, amos, áis, an · -er: o, es, e, emos, éis, en · -ir: o, es, e, imos, ís, en",
+   "explain": "comer: yo como, tú comes, él/ella come, nosotros comemos, vosotros coméis, ellos/ellas comen."
+  },
+  {
+   "id": "spa-presente-03",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „vivir“ im Präsens: yo ___, tú ___, nosotros ___, ellos ___",
+   "gaps": [
+    [
+     "vivo",
+     "Vivo"
+    ],
+    [
+     "vives",
+     "Vives"
+    ],
+    [
+     "vivimos",
+     "Vivimos"
+    ],
+    [
+     "viven",
+     "Viven"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -ar: o, as, a, amos, áis, an · -er: o, es, e, emos, éis, en · -ir: o, es, e, imos, ís, en",
+   "explain": "vivir: yo vivo, tú vives, él/ella vive, nosotros vivimos, vosotros vivís, ellos/ellas viven."
+  },
+  {
+   "id": "spa-presente-04",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „estudiar“ im Präsens: yo ___, tú ___, nosotros ___, ellos ___",
+   "gaps": [
+    [
+     "estudio",
+     "Estudio"
+    ],
+    [
+     "estudias",
+     "Estudias"
+    ],
+    [
+     "estudiamos",
+     "Estudiamos"
+    ],
+    [
+     "estudian",
+     "Estudian"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -ar: o, as, a, amos, áis, an · -er: o, es, e, emos, éis, en · -ir: o, es, e, imos, ís, en",
+   "explain": "estudiar: yo estudio, tú estudias, él/ella estudia, nosotros estudiamos, vosotros estudiáis, ellos/ellas estudian."
+  },
+  {
+   "id": "spa-presente-05",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „leer“ im Präsens: yo ___, tú ___, nosotros ___, ellos ___",
+   "gaps": [
+    [
+     "leo",
+     "Leo"
+    ],
+    [
+     "lees",
+     "Lees"
+    ],
+    [
+     "leemos",
+     "Leemos"
+    ],
+    [
+     "leen",
+     "Leen"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -ar: o, as, a, amos, áis, an · -er: o, es, e, emos, éis, en · -ir: o, es, e, imos, ís, en",
+   "explain": "leer: yo leo, tú lees, él/ella lee, nosotros leemos, vosotros leéis, ellos/ellas leen."
+  },
+  {
+   "id": "spa-presente-06",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „escribir“ im Präsens: yo ___, tú ___, nosotros ___, ellos ___",
+   "gaps": [
+    [
+     "escribo",
+     "Escribo"
+    ],
+    [
+     "escribes",
+     "Escribes"
+    ],
+    [
+     "escribimos",
+     "Escribimos"
+    ],
+    [
+     "escriben",
+     "Escriben"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -ar: o, as, a, amos, áis, an · -er: o, es, e, emos, éis, en · -ir: o, es, e, imos, ís, en",
+   "explain": "escribir: yo escribo, tú escribes, él/ella escribe, nosotros escribimos, vosotros escribís, ellos/ellas escriben."
+  },
+  {
+   "id": "spa-presente-07",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: vosotros (hablar)",
+   "answers": [
+    "habláis",
+    "Habláis",
+    "hablais",
+    "Hablais"
+   ],
+   "exact": true,
+   "explain": "vosotros-Formen tragen einen Akzent: habláis, coméis, vivís."
+  },
+  {
+   "id": "spa-presente-08",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: nosotros (vivir)",
+   "answers": [
+    "vivimos",
+    "Vivimos"
+   ],
+   "exact": true,
+   "explain": "-ir-Verben: nosotros -imos (vivimos), bei -er-Verben -emos (comemos)."
+  },
+  {
+   "id": "spa-presente-09",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: ella (trabajar)",
+   "answers": [
+    "trabaja",
+    "Trabaja"
+   ],
+   "exact": true,
+   "explain": "-ar-Verb, 3. Person Singular: Stamm + a → trabaja."
+  },
+  {
+   "id": "spa-presente-10",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: ellos (aprender)",
+   "answers": [
+    "aprenden",
+    "Aprenden"
+   ],
+   "exact": true,
+   "explain": "-er-Verb, 3. Person Plural: Stamm + en → aprenden."
+  },
+  {
+   "id": "spa-presente-11",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Formen von ser zu.",
+   "pairs": [
+    [
+     "yo",
+     "soy"
+    ],
+    [
+     "tú",
+     "eres"
+    ],
+    [
+     "él",
+     "es"
+    ],
+    [
+     "nosotros",
+     "somos"
+    ],
+    [
+     "ellos",
+     "son"
+    ]
+   ],
+   "explain": "ser ist unregelmäßig: soy, eres, es, somos, sois, son."
+  },
+  {
+   "id": "spa-presente-12",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Formen von estar zu.",
+   "pairs": [
+    [
+     "yo",
+     "estoy"
+    ],
+    [
+     "tú",
+     "estás"
+    ],
+    [
+     "ella",
+     "está"
+    ],
+    [
+     "vosotros",
+     "estáis"
+    ],
+    [
+     "ellas",
+     "están"
+    ]
+   ],
+   "explain": "estar: estoy, estás, está, estamos, estáis, están."
+  },
+  {
+   "id": "spa-presente-13",
+   "topic": "presente",
+   "format": "mc",
+   "q": "ser oder estar? Madrid ___ la capital de España.",
+   "options": [
+    "es",
+    "está",
+    "hay",
+    "son"
+   ],
+   "answer": 0,
+   "explain": "Wer oder was etwas ist (Identität, Eigenschaft): ser. Madrid es la capital."
+  },
+  {
+   "id": "spa-presente-14",
+   "topic": "presente",
+   "format": "mc",
+   "q": "ser oder estar? Madrid ___ en el centro de España.",
+   "options": [
+    "está",
+    "es",
+    "hay",
+    "estoy"
+   ],
+   "answer": 0,
+   "explain": "Die Lage eines bestimmten Ortes oder Dings drückt man mit estar aus."
+  },
+  {
+   "id": "spa-presente-15",
+   "topic": "presente",
+   "format": "mc",
+   "q": "ser oder estar? Hoy Ben ___ cansado.",
+   "options": [
+    "está",
+    "es",
+    "son",
+    "hay"
+   ],
+   "answer": 0,
+   "explain": "Vorübergehende Zustände (müde, krank, froh) → estar."
+  },
+  {
+   "id": "spa-presente-16",
+   "topic": "presente",
+   "format": "mc",
+   "q": "ser oder estar? Mi hermana ___ muy simpática.",
+   "options": [
+    "es",
+    "está",
+    "estoy",
+    "hay"
+   ],
+   "answer": 0,
+   "explain": "Charaktereigenschaften → ser."
+  },
+  {
+   "id": "spa-presente-17",
+   "topic": "presente",
+   "format": "mc",
+   "q": "ser oder estar? Nosotros ___ de Alemania.",
+   "options": [
+    "somos",
+    "estamos",
+    "son",
+    "hay"
+   ],
+   "answer": 0,
+   "explain": "Herkunft: ser de."
+  },
+  {
+   "id": "spa-presente-18",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze ser oder estar: Mia ___ alemana. Ahora ___ en Barcelona.",
+   "gaps": [
+    [
+     "es",
+     "Es"
+    ],
+    [
+     "está",
+     "Está",
+     "esta",
+     "Esta"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer bist du? → ser. Wo bist du? → estar.",
+   "explain": "Nationalität → ser. Aufenthaltsort → estar."
+  },
+  {
+   "id": "spa-presente-19",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze ser oder estar: ¿Cómo ___ (tú)? – ___ bien, gracias.",
+   "gaps": [
+    [
+     "estás",
+     "Estás",
+     "estas",
+     "Estas"
+    ],
+    [
+     "Estoy",
+     "estoy"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach dem Befinden fragt man mit estar: ¿Cómo estás? – Estoy bien."
+  },
+  {
+   "id": "spa-presente-20",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Was passt? En mi clase ___ veinte alumnos.",
+   "options": [
+    "hay",
+    "están",
+    "son",
+    "es"
+   ],
+   "answer": 0,
+   "explain": "hay = es gibt. Es steht bei unbestimmter Menge oder unbestimmtem Artikel und bleibt immer gleich."
+  },
+  {
+   "id": "spa-presente-21",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Was passt? El cine ___ al lado del parque.",
+   "options": [
+    "está",
+    "hay",
+    "es",
+    "son"
+   ],
+   "answer": 0,
+   "explain": "Bestimmter Ort mit bestimmtem Artikel (el cine) → estar."
+  },
+  {
+   "id": "spa-presente-22",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Was passt? En la calle ___ un supermercado.",
+   "options": [
+    "hay",
+    "está",
+    "es",
+    "tiene"
+   ],
+   "answer": 0,
+   "explain": "Unbestimmter Artikel (un supermercado) → hay."
+  },
+  {
+   "id": "spa-presente-23",
+   "topic": "presente",
+   "format": "tf",
+   "q": "„hay“ verändert sich im Plural nicht: hay un libro, hay dos libros.",
+   "answer": true,
+   "explain": "Richtig. hay bleibt immer gleich."
+  },
+  {
+   "id": "spa-presente-24",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die unregelmäßigen Formen dem Infinitiv zu.",
+   "pairs": [
+    [
+     "tengo",
+     "tener"
+    ],
+    [
+     "voy",
+     "ir"
+    ],
+    [
+     "hago",
+     "hacer"
+    ],
+    [
+     "pongo",
+     "poner"
+    ],
+    [
+     "salgo",
+     "salir"
+    ]
+   ],
+   "explain": "Viele Verben sind nur in der 1. Person Singular unregelmäßig: hago, pongo, salgo."
+  },
+  {
+   "id": "spa-presente-25",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „tener“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "tengo",
+     "Tengo"
+    ],
+    [
+     "tienes",
+     "Tienes"
+    ],
+    [
+     "tenemos",
+     "Tenemos"
+    ]
+   ],
+   "exact": true,
+   "explain": "tener: tengo, tienes, tiene, tenemos, tenéis, tienen. Bei nosotros/vosotros kein ie."
+  },
+  {
+   "id": "spa-presente-26",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „ir“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "voy",
+     "Voy"
+    ],
+    [
+     "vas",
+     "Vas"
+    ],
+    [
+     "vamos",
+     "Vamos"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir: voy, vas, va, vamos, vais, van."
+  },
+  {
+   "id": "spa-presente-27",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „querer“: yo ___, nosotros ___",
+   "gaps": [
+    [
+     "quiero",
+     "Quiero"
+    ],
+    [
+     "queremos",
+     "Queremos"
+    ]
+   ],
+   "exact": true,
+   "explain": "querer ist diphthongierend (e → ie): quiero, quieres, quiere, queremos, queréis, quieren."
+  },
+  {
+   "id": "spa-presente-28",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „poder“: yo ___, ellos ___, nosotros ___",
+   "gaps": [
+    [
+     "puedo",
+     "Puedo"
+    ],
+    [
+     "pueden",
+     "Pueden"
+    ],
+    [
+     "podemos",
+     "Podemos"
+    ]
+   ],
+   "exact": true,
+   "explain": "poder (o → ue): puedo, puedes, puede, podemos, podéis, pueden."
+  },
+  {
+   "id": "spa-presente-29",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: ella (hacer)",
+   "answers": [
+    "hace",
+    "Hace"
+   ],
+   "exact": true,
+   "explain": "hacer: hago, haces, hace, hacemos, hacéis, hacen."
+  },
+  {
+   "id": "spa-presente-30",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: tú (jugar)",
+   "answers": [
+    "juegas",
+    "Juegas"
+   ],
+   "exact": true,
+   "explain": "jugar (u → ue): juego, juegas, juega, jugamos, jugáis, juegan."
+  },
+  {
+   "id": "spa-presente-31",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: yo (empezar)",
+   "answers": [
+    "empiezo",
+    "Empiezo"
+   ],
+   "exact": true,
+   "explain": "empezar (e → ie): empiezo, empiezas, … empezamos."
+  },
+  {
+   "id": "spa-presente-32",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Bei welcher Form ändert sich der Stammvokal NICHT?",
+   "options": [
+    "podemos",
+    "puedo",
+    "pueden",
+    "puedes"
+   ],
+   "answer": 0,
+   "explain": "Bei nosotros und vosotros bleibt der Stamm unverändert: podemos, podéis."
+  },
+  {
+   "id": "spa-presente-33",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Wie verneint man „Hablo francés.“?",
+   "options": [
+    "No hablo francés.",
+    "Hablo no francés.",
+    "Hablo francés no.",
+    "Nada hablo francés."
+   ],
+   "answer": 0,
+   "explain": "no steht direkt vor dem Verb."
+  },
+  {
+   "id": "spa-presente-34",
+   "topic": "presente",
+   "format": "order",
+   "q": "Bilde einen Satz.",
+   "items": [
+    "Mis",
+    "amigos",
+    "no",
+    "viven",
+    "en",
+    "Weimar"
+   ],
+   "explain": "Subjekt – no – Verb – Ergänzung."
+  },
+  {
+   "id": "spa-presente-35",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Subjektpronomen zu.",
+   "pairs": [
+    [
+     "ich",
+     "yo"
+    ],
+    [
+     "du",
+     "tú"
+    ],
+    [
+     "wir",
+     "nosotros"
+    ],
+    [
+     "ihr",
+     "vosotros"
+    ],
+    [
+     "sie (Plural)",
+     "ellos"
+    ]
+   ],
+   "explain": "Subjektpronomen lässt man oft weg, weil die Verbendung die Person zeigt."
+  },
+  {
+   "id": "spa-presente-36",
+   "topic": "presente",
+   "format": "tf",
+   "q": "Im Spanischen muss das Subjektpronomen (yo, tú …) immer genannt werden.",
+   "answer": false,
+   "explain": "Falsch. Meist reicht die Verbform: Hablo español. Das Pronomen betont nur."
+  },
+  {
+   "id": "spa-presente-37",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Welche Form passt zu „usted“ (Sie, höflich)?",
+   "options": [
+    "habla",
+    "hablas",
+    "hablo",
+    "hablan"
+   ],
+   "answer": 0,
+   "explain": "usted wird wie die 3. Person Singular konjugiert: usted habla. ustedes wie die 3. Person Plural."
+  },
+  {
+   "id": "spa-presente-38",
+   "topic": "presente",
+   "format": "short",
+   "q": "Übersetze: Wir wohnen in Erfurt.",
+   "answers": [
+    "Vivimos en Erfurt.",
+    "vivimos en Erfurt.",
+    "Nosotros vivimos en Erfurt.",
+    "nosotros vivimos en Erfurt."
+   ],
+   "exact": true,
+   "explain": "vivir → vivimos. Das Pronomen nosotros kann man weglassen."
+  },
+  {
+   "id": "spa-presente-39",
+   "topic": "presente",
+   "format": "short",
+   "q": "Übersetze: Ich habe einen Bruder.",
+   "answers": [
+    "Tengo un hermano.",
+    "tengo un hermano.",
+    "Yo tengo un hermano.",
+    "yo tengo un hermano."
+   ],
+   "exact": true,
+   "explain": "tener → tengo, un hermano."
+  },
+  {
+   "id": "spa-presente-40",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze die Verben: Ben ___ (comer) en casa y ___ (beber) agua.",
+   "gaps": [
+    [
+     "come",
+     "Come"
+    ],
+    [
+     "bebe",
+     "Bebe"
+    ]
+   ],
+   "exact": true,
+   "explain": "-er-Verben, 3. Person Singular: -e."
+  },
+  {
+   "id": "spa-presente-41",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze: ¿Qué ___ (hacer) vosotros? – ___ (estudiar) para el examen.",
+   "gaps": [
+    [
+     "hacéis",
+     "Hacéis",
+     "haceis",
+     "Haceis"
+    ],
+    [
+     "Estudiamos",
+     "estudiamos"
+    ]
+   ],
+   "exact": true,
+   "explain": "hacéis (vosotros), estudiamos (nosotros), weil die Antwort für „wir“ steht."
+  },
+  {
+   "id": "spa-presente-42",
+   "topic": "presente",
+   "format": "free",
+   "q": "Stell dich auf Spanisch vor: Name, Alter, Herkunft, Wohnort und eine Sache, die du gern machst (4–5 Sätze).",
+   "model": "Hola, me llamo Ben. Tengo trece años. Soy alemán y vivo en Gera. Hablo alemán, inglés y un poco de español. Me gusta jugar al fútbol.",
+   "criteria": [
+    "Name mit me llamo",
+    "Alter mit tener",
+    "Herkunft mit ser",
+    "Wohnort mit vivir",
+    "Verben richtig konjugiert"
+   ]
+  },
+  {
+   "id": "spa-presente-43",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Fragewörter zu.",
+   "pairs": [
+    [
+     "¿Qué?",
+     "Was?"
+    ],
+    [
+     "¿Quién?",
+     "Wer?"
+    ],
+    [
+     "¿Dónde?",
+     "Wo?"
+    ],
+    [
+     "¿Cuándo?",
+     "Wann?"
+    ],
+    [
+     "¿Por qué?",
+     "Warum?"
+    ]
+   ],
+   "explain": "Fragewörter tragen immer einen Akzent."
+  },
+  {
+   "id": "spa-presente-44",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Fragewörter zu.",
+   "pairs": [
+    [
+     "¿Cómo?",
+     "Wie?"
+    ],
+    [
+     "¿Cuánto?",
+     "Wie viel?"
+    ],
+    [
+     "¿Adónde?",
+     "Wohin?"
+    ],
+    [
+     "¿Cuál?",
+     "Welche(r)?"
+    ]
+   ],
+   "explain": "¿Cuántos? / ¿Cuántas? richtet sich nach dem Nomen: ¿Cuántas hermanas tienes?"
+  },
+  {
+   "id": "spa-presente-45",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze das Fragewort: ¿___ vives? – Vivo en Suhl.",
+   "gaps": [
+    [
+     "Dónde",
+     "dónde"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach dem Ort fragt man mit dónde – mit Akzent."
+  },
+  {
+   "id": "spa-presente-46",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze das Fragewort: ¿___ años tienes? – Tengo doce.",
+   "gaps": [
+    [
+     "Cuántos",
+     "cuántos"
+    ]
+   ],
+   "exact": true,
+   "explain": "años ist männlich Plural → cuántos."
+  },
+  {
+   "id": "spa-presente-47",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze das Fragewort: ¿___ estudias español? – Porque me gusta.",
+   "gaps": [
+    [
+     "Por qué",
+     "por qué"
+    ]
+   ],
+   "exact": true,
+   "explain": "Frage: por qué (getrennt, mit Akzent). Antwort: porque (zusammen, ohne Akzent)."
+  },
+  {
+   "id": "spa-presente-48",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Welche Schreibweise ist in der Frage „___ te llamas?“ richtig?",
+   "options": [
+    "¿Cómo",
+    "¿Como",
+    "¿Cómó",
+    "¿Komo"
+   ],
+   "answer": 0,
+   "explain": "Als Fragewort trägt cómo einen Akzent. Ohne Akzent heißt como „wie (Vergleich)“ oder „ich esse“."
+  },
+  {
+   "id": "spa-presente-49",
+   "topic": "presente",
+   "format": "tf",
+   "q": "„porque“ (zusammen, ohne Akzent) bedeutet „weil“.",
+   "answer": true,
+   "explain": "Richtig. ¿Por qué? = Warum? · porque = weil."
+  },
+  {
+   "id": "spa-presente-50",
+   "topic": "presente",
+   "format": "short",
+   "q": "Übersetze die Frage: Wo ist der Bahnhof?",
+   "answers": [
+    "¿Dónde está la estación?",
+    "Dónde está la estación",
+    "dónde está la estación"
+   ],
+   "exact": true,
+   "explain": "Ort eines bestimmten Gebäudes → estar. dónde mit Akzent."
+  },
+  {
+   "id": "spa-familia-01",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „der Vater“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el padre",
+    "El padre"
+   ],
+   "exact": true,
+   "explain": "„der Vater“ heißt auf Spanisch „el padre“."
+  },
+  {
+   "id": "spa-familia-02",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la madre“ auf Deutsch?",
+   "answers": [
+    "die Mutter",
+    "Mama"
+   ],
+   "explain": "„la madre“ bedeutet „die Mutter“."
+  },
+  {
+   "id": "spa-familia-03",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „der Bruder“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el hermano",
+    "El hermano"
+   ],
+   "exact": true,
+   "explain": "„der Bruder“ heißt auf Spanisch „el hermano“."
+  },
+  {
+   "id": "spa-familia-04",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la hermana“ auf Deutsch?",
+   "answers": [
+    "die Schwester"
+   ],
+   "explain": "„la hermana“ bedeutet „die Schwester“."
+  },
+  {
+   "id": "spa-familia-05",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „der Großvater“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el abuelo",
+    "El abuelo"
+   ],
+   "exact": true,
+   "explain": "„der Großvater“ heißt auf Spanisch „el abuelo“."
+  },
+  {
+   "id": "spa-familia-06",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la abuela“ auf Deutsch?",
+   "answers": [
+    "die Großmutter",
+    "Oma",
+    "die Oma"
+   ],
+   "explain": "„la abuela“ bedeutet „die Großmutter“."
+  },
+  {
+   "id": "spa-familia-07",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „der Onkel“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el tío",
+    "El tío",
+    "el tio",
+    "El tio"
+   ],
+   "exact": true,
+   "explain": "„der Onkel“ heißt auf Spanisch „el tío“."
+  },
+  {
+   "id": "spa-familia-08",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la tía“ auf Deutsch?",
+   "answers": [
+    "die Tante"
+   ],
+   "explain": "„la tía“ bedeutet „die Tante“."
+  },
+  {
+   "id": "spa-familia-09",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „der Cousin“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el primo",
+    "El primo"
+   ],
+   "exact": true,
+   "explain": "„der Cousin“ heißt auf Spanisch „el primo“."
+  },
+  {
+   "id": "spa-familia-10",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la prima“ auf Deutsch?",
+   "answers": [
+    "die Cousine",
+    "Kusine",
+    "die Kusine"
+   ],
+   "explain": "„la prima“ bedeutet „die Cousine“."
+  },
+  {
+   "id": "spa-familia-11",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „die Eltern“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "los padres",
+    "Los padres"
+   ],
+   "exact": true,
+   "explain": "„die Eltern“ heißt auf Spanisch „los padres“."
+  },
+  {
+   "id": "spa-familia-12",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „el hijo“ auf Deutsch?",
+   "answers": [
+    "der Sohn"
+   ],
+   "explain": "„el hijo“ bedeutet „der Sohn“."
+  },
+  {
+   "id": "spa-familia-13",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „das T-Shirt“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la camiseta",
+    "La camiseta"
+   ],
+   "exact": true,
+   "explain": "„das T-Shirt“ heißt auf Spanisch „la camiseta“."
+  },
+  {
+   "id": "spa-familia-14",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „los pantalones“ auf Deutsch?",
+   "answers": [
+    "die Hose",
+    "Hosen"
+   ],
+   "explain": "„los pantalones“ bedeutet „die Hose“."
+  },
+  {
+   "id": "spa-familia-15",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „die Schuhe“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "los zapatos",
+    "Los zapatos"
+   ],
+   "exact": true,
+   "explain": "„die Schuhe“ heißt auf Spanisch „los zapatos“."
+  },
+  {
+   "id": "spa-familia-16",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la chaqueta“ auf Deutsch?",
+   "answers": [
+    "die Jacke"
+   ],
+   "explain": "„la chaqueta“ bedeutet „die Jacke“."
+  },
+  {
+   "id": "spa-familia-17",
+   "topic": "familia",
+   "format": "short",
+   "q": "Wie heißt „das Kleid“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el vestido",
+    "El vestido"
+   ],
+   "exact": true,
+   "explain": "„das Kleid“ heißt auf Spanisch „el vestido“."
+  },
+  {
+   "id": "spa-familia-18",
+   "topic": "familia",
+   "format": "short",
+   "q": "Was bedeutet „la falda“ auf Deutsch?",
+   "answers": [
+    "der Rock"
+   ],
+   "explain": "„la falda“ bedeutet „der Rock“."
+  },
+  {
+   "id": "spa-familia-19",
+   "topic": "familia",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el padre",
+     "der Vater"
+    ],
+    [
+     "la madre",
+     "die Mutter"
+    ],
+    [
+     "el hermano",
+     "der Bruder"
+    ],
+    [
+     "la hermana",
+     "die Schwester"
+    ],
+    [
+     "el abuelo",
+     "der Großvater"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-familia-20",
+   "topic": "familia",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la abuela",
+     "die Großmutter"
+    ],
+    [
+     "el tío",
+     "der Onkel"
+    ],
+    [
+     "la tía",
+     "die Tante"
+    ],
+    [
+     "el primo",
+     "der Cousin"
+    ],
+    [
+     "la prima",
+     "die Cousine"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-familia-21",
+   "topic": "familia",
+   "format": "match",
+   "q": "Wortschatz, Teil 3: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "los padres",
+     "die Eltern"
+    ],
+    [
+     "el hijo",
+     "der Sohn"
+    ],
+    [
+     "la camiseta",
+     "das T-Shirt"
+    ],
+    [
+     "los pantalones",
+     "die Hose"
+    ],
+    [
+     "los zapatos",
+     "die Schuhe"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-familia-22",
+   "topic": "familia",
+   "format": "match",
+   "q": "Wortschatz, Teil 4: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la chaqueta",
+     "die Jacke"
+    ],
+    [
+     "el vestido",
+     "das Kleid"
+    ],
+    [
+     "la falda",
+     "der Rock"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-familia-23",
+   "topic": "familia",
+   "format": "match",
+   "q": "Ordne die Adjektive zu.",
+   "pairs": [
+    [
+     "alto",
+     "groß (Körper)"
+    ],
+    [
+     "bajo",
+     "klein (Körper)"
+    ],
+    [
+     "rubio",
+     "blond"
+    ],
+    [
+     "moreno",
+     "dunkelhaarig"
+    ],
+    [
+     "delgado",
+     "schlank"
+    ]
+   ],
+   "explain": "Für das Aussehen benutzt man ser: Lea es alta y rubia."
+  },
+  {
+   "id": "spa-familia-24",
+   "topic": "familia",
+   "format": "match",
+   "q": "Ordne die Charaktereigenschaften zu.",
+   "pairs": [
+    [
+     "simpático",
+     "nett"
+    ],
+    [
+     "divertido",
+     "lustig"
+    ],
+    [
+     "tímido",
+     "schüchtern"
+    ],
+    [
+     "inteligente",
+     "klug"
+    ],
+    [
+     "perezoso",
+     "faul"
+    ]
+   ],
+   "explain": "Adjektive auf -o haben eine weibliche Form auf -a. Adjektive auf -e bleiben gleich: inteligente."
+  },
+  {
+   "id": "spa-familia-25",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Wer ist „el hermano de mi madre“?",
+   "options": [
+    "mi tío",
+    "mi abuelo",
+    "mi primo",
+    "mi padre"
+   ],
+   "answer": 0,
+   "explain": "Der Bruder der Mutter ist der Onkel: el tío."
+  },
+  {
+   "id": "spa-familia-26",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Wer ist „la hija de mi tía“?",
+   "options": [
+    "mi prima",
+    "mi hermana",
+    "mi abuela",
+    "mi sobrina"
+   ],
+   "answer": 0,
+   "explain": "Die Tochter der Tante ist die Cousine: la prima."
+  },
+  {
+   "id": "spa-familia-27",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Was bedeutet „los hermanos“ in „Tengo dos hermanos: Ben y Lea.“?",
+   "options": [
+    "die Geschwister",
+    "die Brüder",
+    "die Eltern",
+    "die Cousins"
+   ],
+   "answer": 0,
+   "explain": "Der männliche Plural umfasst auch gemischte Gruppen: los hermanos = Geschwister (Ben und Lea)."
+  },
+  {
+   "id": "spa-familia-28",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Ergänze den Possessivbegleiter: Lea tiene un perro. ___ perro se llama Toby. (ihr)",
+   "gaps": [
+    [
+     "Su",
+     "su"
+    ]
+   ],
+   "exact": true,
+   "explain": "su = sein/ihr/Ihr. Er richtet sich nach dem Besitz, nicht nach dem Besitzer."
+  },
+  {
+   "id": "spa-familia-29",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Ergänze: (meine) ___ hermanas son simpáticas.",
+   "gaps": [
+    [
+     "Mis",
+     "mis"
+    ]
+   ],
+   "exact": true,
+   "explain": "Plural → mis. Singular → mi."
+  },
+  {
+   "id": "spa-familia-30",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Ergänze: (unsere) ___ casa es grande.",
+   "gaps": [
+    [
+     "Nuestra",
+     "nuestra"
+    ]
+   ],
+   "exact": true,
+   "explain": "nuestro/nuestra/nuestros/nuestras passt sich in Genus und Zahl an: la casa → nuestra."
+  },
+  {
+   "id": "spa-familia-31",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Ergänze: ¿Dónde están (deine) ___ zapatos?",
+   "gaps": [
+    [
+     "tus",
+     "Tus"
+    ]
+   ],
+   "exact": true,
+   "explain": "tu (Singular), tus (Plural). zapatos ist Plural → tus."
+  },
+  {
+   "id": "spa-familia-32",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Das sind eure Eltern.“",
+   "options": [
+    "Son vuestros padres.",
+    "Son vuestras padres.",
+    "Son vuestro padres.",
+    "Son sus padre."
+   ],
+   "answer": 0,
+   "explain": "los padres ist männlich Plural → vuestros."
+  },
+  {
+   "id": "spa-familia-33",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Was bedeutet „Es su abuela.“ in einem Satz über Ben?",
+   "options": [
+    "Das ist seine Großmutter.",
+    "Das ist meine Großmutter.",
+    "Das ist deine Großmutter.",
+    "Das ist unsere Großmutter."
+   ],
+   "answer": 0,
+   "explain": "su kann sein/ihr/Ihr heißen. Im Satz über Ben heißt es „seine“."
+  },
+  {
+   "id": "spa-familia-34",
+   "topic": "familia",
+   "format": "tf",
+   "q": "Bei „tu“ (dein) steht kein Akzent, bei „tú“ (du) schon.",
+   "answer": true,
+   "explain": "Richtig. Der Akzent unterscheidet: tú eres (du bist) – tu libro (dein Buch)."
+  },
+  {
+   "id": "spa-familia-35",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Setze tú oder tu ein: ¿___ tienes un perro? – Sí, y ¿cómo se llama ___ gato?",
+   "gaps": [
+    [
+     "Tú",
+     "tú"
+    ],
+    [
+     "tu",
+     "Tu"
+    ]
+   ],
+   "exact": true,
+   "explain": "tú = du (Pronomen, mit Akzent), tu = dein (ohne Akzent)."
+  },
+  {
+   "id": "spa-familia-36",
+   "topic": "familia",
+   "format": "mc",
+   "q": "ser oder tener? Mi padre ___ el pelo corto.",
+   "options": [
+    "tiene",
+    "es",
+    "está",
+    "hay"
+   ],
+   "answer": 0,
+   "explain": "Haare und Augen: tener. Mi padre tiene el pelo corto y los ojos azules."
+  },
+  {
+   "id": "spa-familia-37",
+   "topic": "familia",
+   "format": "mc",
+   "q": "ser oder tener? Mi hermana ___ alta y morena.",
+   "options": [
+    "es",
+    "tiene",
+    "está",
+    "hace"
+   ],
+   "answer": 0,
+   "explain": "Größe und Typ: ser + Adjektiv."
+  },
+  {
+   "id": "spa-familia-38",
+   "topic": "familia",
+   "format": "short",
+   "q": "Übersetze: Ich habe braune Augen.",
+   "answers": [
+    "Tengo los ojos marrones.",
+    "tengo los ojos marrones.",
+    "Tengo ojos marrones.",
+    "tengo ojos marrones.",
+    "Tengo los ojos castaños.",
+    "tengo los ojos castaños."
+   ],
+   "exact": true,
+   "explain": "Augen und Haare mit tener: tengo los ojos marrones."
+  },
+  {
+   "id": "spa-familia-39",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Vergleiche: Jonas es ___ alto ___ Ben. (größer als)",
+   "gaps": [
+    [
+     "más",
+     "Más",
+     "mas",
+     "Mas"
+    ],
+    [
+     "que",
+     "Que"
+    ]
+   ],
+   "exact": true,
+   "explain": "Komparativ: más + Adjektiv + que. Ben es menos alto que Jonas."
+  },
+  {
+   "id": "spa-familia-40",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Vergleiche: Lea es tan simpática ___ Mia. (genauso … wie)",
+   "gaps": [
+    [
+     "como",
+     "Como"
+    ]
+   ],
+   "exact": true,
+   "explain": "Gleichheit: tan + Adjektiv + como."
+  },
+  {
+   "id": "spa-familia-41",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Was bedeutet „Mi hermano es mayor que yo.“?",
+   "options": [
+    "Mein Bruder ist älter als ich.",
+    "Mein Bruder ist größer als ich.",
+    "Mein Bruder ist jünger als ich.",
+    "Mein Bruder ist kleiner als ich."
+   ],
+   "answer": 0,
+   "explain": "mayor = älter, menor = jünger. Das sind unregelmäßige Formen."
+  },
+  {
+   "id": "spa-familia-42",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Mi abuelo es mayor que mi abuela.",
+    "Mi abuelo es más mayor que mi abuela.",
+    "Mi abuelo es mayor como mi abuela.",
+    "Mi abuelo es mayor de mi abuela."
+   ],
+   "answer": 0,
+   "explain": "mayor ist schon ein Komparativ, darum kein más davor. Vergleich mit que."
+  },
+  {
+   "id": "spa-familia-43",
+   "topic": "familia",
+   "format": "cloze",
+   "q": "Ergänze die Adjektivform: Mia lleva una falda ___ (rojo) y unos zapatos ___ (blanco).",
+   "gaps": [
+    [
+     "roja",
+     "Roja"
+    ],
+    [
+     "blancos",
+     "Blancos"
+    ]
+   ],
+   "exact": true,
+   "explain": "Farbadjektive passen sich an: falda → roja, zapatos → blancos."
+  },
+  {
+   "id": "spa-familia-44",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Welches Farbadjektiv hat keine eigene weibliche Form?",
+   "options": [
+    "verde",
+    "rojo",
+    "amarillo",
+    "blanco"
+   ],
+   "answer": 0,
+   "explain": "verde endet auf -e und hat keine eigene weibliche Form: la camiseta verde, el jersey verde."
+  },
+  {
+   "id": "spa-familia-45",
+   "topic": "familia",
+   "format": "mc",
+   "q": "Was bedeutet „Llevo unos vaqueros y una camiseta.“?",
+   "options": [
+    "Ich trage eine Jeans und ein T-Shirt.",
+    "Ich kaufe eine Jeans und ein T-Shirt.",
+    "Ich suche eine Jeans und ein T-Shirt.",
+    "Ich wasche eine Jeans und ein T-Shirt."
+   ],
+   "answer": 0,
+   "explain": "llevar = tragen (Kleidung), auch: mitnehmen."
+  },
+  {
+   "id": "spa-familia-46",
+   "topic": "familia",
+   "format": "order",
+   "q": "Ordne die Beschreibung.",
+   "items": [
+    "Mi mejor amiga se llama Lea.",
+    "Tiene trece años.",
+    "Es alta y tiene el pelo largo.",
+    "Es muy divertida.",
+    "Siempre lleva vaqueros."
+   ],
+   "explain": "Erst Name und Alter, dann Aussehen, Charakter und Kleidung."
+  },
+  {
+   "id": "spa-familia-47",
+   "topic": "familia",
+   "format": "tf",
+   "q": "„Estoy alto“ ist richtig, wenn man über die Körpergröße spricht.",
+   "answer": false,
+   "explain": "Falsch. Körpergröße beschreibt man mit ser: Soy alto."
+  },
+  {
+   "id": "spa-familia-48",
+   "topic": "familia",
+   "format": "free",
+   "q": "Beschreibe auf Spanisch ein Familienmitglied oder eine Freundin/einen Freund: Name, Alter, Aussehen, Charakter (4–5 Sätze).",
+   "model": "Mi hermano se llama Jonas. Tiene quince años. Es alto y delgado y tiene el pelo corto y rubio. Es divertido, pero a veces es un poco perezoso.",
+   "criteria": [
+    "Name und Alter",
+    "Aussehen mit ser und tener",
+    "mindestens zwei Charaktereigenschaften",
+    "Adjektive angeglichen"
+   ]
+  },
+  {
+   "id": "spa-escuela-01",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „Mathematik“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "las matemáticas",
+    "Las matemáticas",
+    "las matematicas",
+    "Las matematicas"
+   ],
+   "exact": true,
+   "explain": "„Mathematik“ heißt auf Spanisch „las matemáticas“."
+  },
+  {
+   "id": "spa-escuela-02",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „la historia“ auf Deutsch?",
+   "answers": [
+    "Geschichte"
+   ],
+   "explain": "„la historia“ bedeutet „Geschichte“."
+  },
+  {
+   "id": "spa-escuela-03",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „Biologie“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la biología",
+    "La biología",
+    "la biologia",
+    "La biologia"
+   ],
+   "exact": true,
+   "explain": "„Biologie“ heißt auf Spanisch „la biología“."
+  },
+  {
+   "id": "spa-escuela-04",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „la educación física“ auf Deutsch?",
+   "answers": [
+    "Sport (Schulfach)",
+    "Sport",
+    "Sportunterricht"
+   ],
+   "explain": "„la educación física“ bedeutet „Sport (Schulfach)“."
+  },
+  {
+   "id": "spa-escuela-05",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „das Buch“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el libro",
+    "El libro"
+   ],
+   "exact": true,
+   "explain": "„das Buch“ heißt auf Spanisch „el libro“."
+  },
+  {
+   "id": "spa-escuela-06",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „el cuaderno“ auf Deutsch?",
+   "answers": [
+    "das Heft"
+   ],
+   "explain": "„el cuaderno“ bedeutet „das Heft“."
+  },
+  {
+   "id": "spa-escuela-07",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „der Rucksack“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la mochila",
+    "La mochila"
+   ],
+   "exact": true,
+   "explain": "„der Rucksack“ heißt auf Spanisch „la mochila“."
+  },
+  {
+   "id": "spa-escuela-08",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „el bolígrafo“ auf Deutsch?",
+   "answers": [
+    "der Kugelschreiber",
+    "Kuli"
+   ],
+   "explain": "„el bolígrafo“ bedeutet „der Kugelschreiber“."
+  },
+  {
+   "id": "spa-escuela-09",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „die Tafel“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la pizarra",
+    "La pizarra"
+   ],
+   "exact": true,
+   "explain": "„die Tafel“ heißt auf Spanisch „la pizarra“."
+  },
+  {
+   "id": "spa-escuela-10",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „el recreo“ auf Deutsch?",
+   "answers": [
+    "die Pause",
+    "Hofpause",
+    "große Pause"
+   ],
+   "explain": "„el recreo“ bedeutet „die Pause“."
+  },
+  {
+   "id": "spa-escuela-11",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „der Stundenplan“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el horario",
+    "El horario"
+   ],
+   "exact": true,
+   "explain": "„der Stundenplan“ heißt auf Spanisch „el horario“."
+  },
+  {
+   "id": "spa-escuela-12",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „los deberes“ auf Deutsch?",
+   "answers": [
+    "die Hausaufgaben",
+    "Hausaufgabe"
+   ],
+   "explain": "„los deberes“ bedeutet „die Hausaufgaben“."
+  },
+  {
+   "id": "spa-escuela-13",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „die Prüfung“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el examen",
+    "El examen"
+   ],
+   "exact": true,
+   "explain": "„die Prüfung“ heißt auf Spanisch „el examen“."
+  },
+  {
+   "id": "spa-escuela-14",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Was bedeutet „la asignatura“ auf Deutsch?",
+   "answers": [
+    "das Schulfach",
+    "Fach",
+    "Unterrichtsfach"
+   ],
+   "explain": "„la asignatura“ bedeutet „das Schulfach“."
+  },
+  {
+   "id": "spa-escuela-15",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie heißt „das Lineal“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la regla",
+    "La regla"
+   ],
+   "exact": true,
+   "explain": "„das Lineal“ heißt auf Spanisch „la regla“."
+  },
+  {
+   "id": "spa-escuela-16",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "las matemáticas",
+     "Mathematik"
+    ],
+    [
+     "la historia",
+     "Geschichte"
+    ],
+    [
+     "la biología",
+     "Biologie"
+    ],
+    [
+     "la educación física",
+     "Sport (Schulfach)"
+    ],
+    [
+     "el libro",
+     "das Buch"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-escuela-17",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el cuaderno",
+     "das Heft"
+    ],
+    [
+     "la mochila",
+     "der Rucksack"
+    ],
+    [
+     "el bolígrafo",
+     "der Kugelschreiber"
+    ],
+    [
+     "la pizarra",
+     "die Tafel"
+    ],
+    [
+     "el recreo",
+     "die Pause"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-escuela-18",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Wortschatz, Teil 3: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el horario",
+     "der Stundenplan"
+    ],
+    [
+     "los deberes",
+     "die Hausaufgaben"
+    ],
+    [
+     "el examen",
+     "die Prüfung"
+    ],
+    [
+     "la asignatura",
+     "das Schulfach"
+    ],
+    [
+     "la regla",
+     "das Lineal"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-escuela-19",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Ordne die Wochentage zu.",
+   "pairs": [
+    [
+     "lunes",
+     "Montag"
+    ],
+    [
+     "martes",
+     "Dienstag"
+    ],
+    [
+     "miércoles",
+     "Mittwoch"
+    ],
+    [
+     "jueves",
+     "Donnerstag"
+    ],
+    [
+     "viernes",
+     "Freitag"
+    ]
+   ],
+   "explain": "Wochentage schreibt man klein. Am Montag = el lunes."
+  },
+  {
+   "id": "spa-escuela-20",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Was bedeutet „Los sábados no tengo clase.“?",
+   "options": [
+    "Samstags habe ich keinen Unterricht.",
+    "Am Sonntag habe ich keinen Unterricht.",
+    "Am Montag habe ich Unterricht.",
+    "Samstags habe ich keine Klasse."
+   ],
+   "answer": 0,
+   "explain": "los sábados = samstags (immer). el sábado = am (diesen) Samstag."
+  },
+  {
+   "id": "spa-escuela-21",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Wie fragst du nach der Uhrzeit? (Wie spät ist es?)",
+   "answers": [
+    "¿Qué hora es?",
+    "Qué hora es",
+    "qué hora es",
+    "¿Que hora es?",
+    "Que hora es",
+    "que hora es"
+   ],
+   "exact": true,
+   "explain": "¿Qué hora es? – Es la una / Son las dos."
+  },
+  {
+   "id": "spa-escuela-22",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Wie sagt man 1:00 Uhr?",
+   "options": [
+    "Es la una.",
+    "Son las una.",
+    "Es las uno.",
+    "Son la una."
+   ],
+   "answer": 0,
+   "explain": "Nur bei ein Uhr: Es la una. Sonst: Son las dos, son las tres …"
+  },
+  {
+   "id": "spa-escuela-23",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Wie sagt man 8:30 Uhr?",
+   "options": [
+    "Son las ocho y media.",
+    "Son las ocho y cuarto.",
+    "Son las nueve menos media.",
+    "Es la ocho y media."
+   ],
+   "answer": 0,
+   "explain": "y media = halb (nach der vollen Stunde). Achtung: Auf Deutsch sagt man „halb neun“."
+  },
+  {
+   "id": "spa-escuela-24",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Wie sagt man 9:45 Uhr?",
+   "options": [
+    "Son las diez menos cuarto.",
+    "Son las nueve menos cuarto.",
+    "Son las nueve y media.",
+    "Son las diez y cuarto."
+   ],
+   "answer": 0,
+   "explain": "Viertel vor zehn = las diez menos cuarto."
+  },
+  {
+   "id": "spa-escuela-25",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Ordne die Uhrzeiten zu.",
+   "pairs": [
+    [
+     "Son las tres y cuarto.",
+     "3:15"
+    ],
+    [
+     "Son las siete y diez.",
+     "7:10"
+    ],
+    [
+     "Son las once menos veinte.",
+     "10:40"
+    ],
+    [
+     "Son las doce en punto.",
+     "12:00"
+    ]
+   ],
+   "explain": "y = nach, menos = vor, cuarto = Viertel, en punto = genau."
+  },
+  {
+   "id": "spa-escuela-26",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Schreib auf Spanisch: Es ist 4:20 Uhr.",
+   "answers": [
+    "Son las cuatro y veinte.",
+    "son las cuatro y veinte."
+   ],
+   "exact": true,
+   "explain": "Minuten nach der Stunde mit y."
+  },
+  {
+   "id": "spa-escuela-27",
+   "topic": "escuela",
+   "format": "cloze",
+   "q": "Ergänze: La clase empieza ___ las ocho. (um)",
+   "gaps": [
+    [
+     "a",
+     "A"
+    ]
+   ],
+   "exact": true,
+   "explain": "um … Uhr = a la una / a las ocho."
+  },
+  {
+   "id": "spa-escuela-28",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Was bedeutet „¿A qué hora empieza el recreo?“",
+   "options": [
+    "Um wie viel Uhr beginnt die Pause?",
+    "Wie spät ist es in der Pause?",
+    "Wie lange dauert die Pause?",
+    "Wann endet die Pause?"
+   ],
+   "answer": 0,
+   "explain": "¿A qué hora …? fragt nach dem Zeitpunkt. ¿Qué hora es? fragt nach der aktuellen Uhrzeit."
+  },
+  {
+   "id": "spa-escuela-29",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Ordne die Zahlen zu.",
+   "pairs": [
+    [
+     "ciento veinte",
+     "120"
+    ],
+    [
+     "doscientos",
+     "200"
+    ],
+    [
+     "quinientos",
+     "500"
+    ],
+    [
+     "mil",
+     "1000"
+    ],
+    [
+     "setecientos",
+     "700"
+    ]
+   ],
+   "explain": "500 = quinientos und 700 = setecientos sind unregelmäßig."
+  },
+  {
+   "id": "spa-escuela-30",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Schreib die Zahl 100 auf Spanisch, so wie in „100 Schüler“.",
+   "answers": [
+    "cien",
+    "Cien"
+   ],
+   "exact": true,
+   "explain": "Genau 100 vor einem Nomen: cien alumnos. Ab 101: ciento uno."
+  },
+  {
+   "id": "spa-escuela-31",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Schreib die Zahl 150 auf Spanisch.",
+   "answers": [
+    "ciento cincuenta",
+    "Ciento cincuenta"
+   ],
+   "exact": true,
+   "explain": "Ab 101 heißt es ciento: ciento cincuenta (ohne y)."
+  },
+  {
+   "id": "spa-escuela-32",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Welche Zahl ist „novecientos noventa“? Schreib die Ziffern.",
+   "answers": [
+    "990"
+   ],
+   "explain": "novecientos = 900, noventa = 90."
+  },
+  {
+   "id": "spa-escuela-33",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Welche Zahl ist „dos mil veintisiete“? Schreib die Ziffern.",
+   "answers": [
+    "2027"
+   ],
+   "explain": "dos mil = 2000, veintisiete = 27."
+  },
+  {
+   "id": "spa-escuela-34",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Welche Form passt? ___ chicas (300)",
+   "options": [
+    "trescientas",
+    "trescientos",
+    "tres cientas",
+    "treinta"
+   ],
+   "answer": 0,
+   "explain": "Hunderter passen sich an weibliche Nomen an: doscientas, trescientas personas."
+  },
+  {
+   "id": "spa-escuela-35",
+   "topic": "escuela",
+   "format": "match",
+   "q": "Ordne die Ordnungszahlen zu.",
+   "pairs": [
+    [
+     "primero",
+     "1."
+    ],
+    [
+     "segundo",
+     "2."
+    ],
+    [
+     "tercero",
+     "3."
+    ],
+    [
+     "cuarto",
+     "4."
+    ],
+    [
+     "quinto",
+     "5."
+    ]
+   ],
+   "explain": "Vor männlichen Nomen im Singular verkürzt man: el primer día, el tercer piso."
+  },
+  {
+   "id": "spa-escuela-36",
+   "topic": "escuela",
+   "format": "cloze",
+   "q": "Ergänze: Es mi ___ (1.) día en el instituto.",
+   "gaps": [
+    [
+     "primer",
+     "Primer"
+    ]
+   ],
+   "exact": true,
+   "explain": "primero wird vor männlichem Nomen im Singular zu primer."
+  },
+  {
+   "id": "spa-escuela-37",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „die zweite Stunde“",
+   "options": [
+    "la segunda hora",
+    "la segundo hora",
+    "el segundo hora",
+    "la secunda hora"
+   ],
+   "answer": 0,
+   "explain": "Ordnungszahlen passen sich an: la segunda."
+  },
+  {
+   "id": "spa-escuela-38",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Was ist „el instituto“ in Spanien?",
+   "options": [
+    "die weiterführende Schule (ab etwa 12 Jahren)",
+    "die Grundschule",
+    "die Universität",
+    "der Kindergarten"
+   ],
+   "answer": 0,
+   "explain": "In Spanien geht man bis etwa 12 in den colegio (primaria) und danach ins instituto (ESO)."
+  },
+  {
+   "id": "spa-escuela-39",
+   "topic": "escuela",
+   "format": "tf",
+   "q": "Die Sommerferien in Spanien sind meist länger als in Deutschland (oft von Ende Juni bis Mitte September).",
+   "answer": true,
+   "explain": "Richtig. Wegen der Hitze im Sommer sind die Sommerferien in Spanien deutlich länger."
+  },
+  {
+   "id": "spa-escuela-40",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Welche Note ist in Spanien die beste?",
+   "options": [
+    "10 (sobresaliente)",
+    "1 (sehr gut)",
+    "6",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "In Spanien gibt es Noten von 0 bis 10. 10 ist die beste Note, ab 5 hat man bestanden."
+  },
+  {
+   "id": "spa-escuela-41",
+   "topic": "escuela",
+   "format": "cloze",
+   "q": "Ergänze mit gustar: Me ___ la biología, pero no me ___ las matemáticas.",
+   "gaps": [
+    [
+     "gusta",
+     "Gusta"
+    ],
+    [
+     "gustan",
+     "Gustan"
+    ]
+   ],
+   "exact": true,
+   "explain": "gusta bei einer Sache (Singular), gustan bei mehreren (Plural)."
+  },
+  {
+   "id": "spa-escuela-42",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Übersetze: Ich habe am Montag Englisch.",
+   "answers": [
+    "El lunes tengo inglés.",
+    "el lunes tengo inglés.",
+    "El lunes tengo ingles.",
+    "el lunes tengo ingles.",
+    "Tengo inglés el lunes.",
+    "tengo inglés el lunes.",
+    "Tengo ingles el lunes.",
+    "tengo ingles el lunes.",
+    "Los lunes tengo inglés.",
+    "los lunes tengo inglés.",
+    "Los lunes tengo ingles.",
+    "los lunes tengo ingles.",
+    "Tengo inglés los lunes.",
+    "tengo inglés los lunes.",
+    "Tengo ingles los lunes.",
+    "tengo ingles los lunes."
+   ],
+   "exact": true,
+   "explain": "Am Montag = el lunes (ohne en). Schulfächer und Sprachen klein."
+  },
+  {
+   "id": "spa-escuela-43",
+   "topic": "escuela",
+   "format": "order",
+   "q": "Ordne den Schultag.",
+   "items": [
+    "Llego al instituto a las ocho.",
+    "Tengo tres clases.",
+    "A las once es el recreo.",
+    "Después tengo dos clases más.",
+    "A las dos vuelvo a casa."
+   ],
+   "explain": "Die Uhrzeiten helfen beim Ordnen."
+  },
+  {
+   "id": "spa-escuela-44",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Welches Wort passt nicht in die Reihe?",
+   "options": [
+    "la falda",
+    "el cuaderno",
+    "el bolígrafo",
+    "la regla"
+   ],
+   "answer": 0,
+   "explain": "la falda (Rock) ist Kleidung, die anderen sind Schulsachen."
+  },
+  {
+   "id": "spa-escuela-45",
+   "topic": "escuela",
+   "format": "free",
+   "q": "Beschreibe auf Spanisch deinen Schultag: Wann beginnt die Schule, welche Fächer hast du, was magst du (4–5 Sätze)?",
+   "model": "Las clases empiezan a las siete y media. Los lunes tengo matemáticas, inglés y español. Mi asignatura favorita es la historia. No me gusta la física. A la una y media vuelvo a casa.",
+   "criteria": [
+    "Uhrzeiten richtig angegeben",
+    "Schulfächer genannt",
+    "gusta/gustan richtig",
+    "Verben konjugiert"
+   ]
+  },
+  {
+   "id": "spa-escuela-46",
+   "topic": "escuela",
+   "format": "cloze",
+   "q": "Ergänze: ¿Cuántos alumnos hay en tu clase? – ___ veintiocho alumnos.",
+   "gaps": [
+    [
+     "Hay",
+     "hay"
+    ]
+   ],
+   "exact": true,
+   "explain": "Auf eine Frage mit hay antwortet man mit hay: Hay veintiocho alumnos."
+  },
+  {
+   "id": "spa-escuela-47",
+   "topic": "escuela",
+   "format": "short",
+   "q": "Übersetze: Mein Lieblingsfach ist Kunst.",
+   "answers": [
+    "Mi asignatura favorita es el arte.",
+    "mi asignatura favorita es el arte.",
+    "Mi asignatura favorita es arte.",
+    "mi asignatura favorita es arte.",
+    "Mi asignatura preferida es el arte.",
+    "mi asignatura preferida es el arte.",
+    "Mi asignatura preferida es arte.",
+    "mi asignatura preferida es arte.",
+    "Mi asignatura favorita es la plástica.",
+    "mi asignatura favorita es la plástica.",
+    "Mi asignatura favorita es la plastica.",
+    "mi asignatura favorita es la plastica.",
+    "Mi asignatura favorita es plástica.",
+    "mi asignatura favorita es plástica.",
+    "Mi asignatura favorita es plastica.",
+    "mi asignatura favorita es plastica."
+   ],
+   "exact": true,
+   "explain": "Lieblings… = … favorito/favorita. Kunst heißt als Schulfach el arte oder la (educación) plástica."
+  },
+  {
+   "id": "spa-escuela-48",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Was bedeutet „Tenemos que hacer los deberes.“?",
+   "options": [
+    "Wir müssen die Hausaufgaben machen.",
+    "Wir machen gern Hausaufgaben.",
+    "Wir haben keine Hausaufgaben.",
+    "Wir haben die Hausaufgaben gemacht."
+   ],
+   "answer": 0,
+   "explain": "tener que + Infinitiv = müssen."
+  },
+  {
+   "id": "spa-escuela-49",
+   "topic": "escuela",
+   "format": "mc",
+   "q": "Was sagt die Lehrerin, wenn ihr die Bücher öffnen sollt?",
+   "options": [
+    "Abrid los libros.",
+    "Cerrad los libros.",
+    "Escuchad.",
+    "Sentaos."
+   ],
+   "answer": 0,
+   "explain": "abrir = öffnen. abrid ist der Imperativ für vosotros (ihr)."
+  },
+  {
+   "id": "spa-tiempo_libre-01",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „schwimmen“ auf Spanisch?",
+   "answers": [
+    "nadar",
+    "Nadar"
+   ],
+   "exact": true,
+   "explain": "„schwimmen“ heißt auf Spanisch „nadar“."
+  },
+  {
+   "id": "spa-tiempo_libre-02",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „bailar“ auf Deutsch?",
+   "answers": [
+    "tanzen"
+   ],
+   "explain": "„bailar“ bedeutet „tanzen“."
+  },
+  {
+   "id": "spa-tiempo_libre-03",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „lesen“ auf Spanisch?",
+   "answers": [
+    "leer",
+    "Leer"
+   ],
+   "exact": true,
+   "explain": "„lesen“ heißt auf Spanisch „leer“."
+  },
+  {
+   "id": "spa-tiempo_libre-04",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „cantar“ auf Deutsch?",
+   "answers": [
+    "singen"
+   ],
+   "explain": "„cantar“ bedeutet „singen“."
+  },
+  {
+   "id": "spa-tiempo_libre-05",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „zeichnen“ auf Spanisch?",
+   "answers": [
+    "dibujar",
+    "Dibujar"
+   ],
+   "exact": true,
+   "explain": "„zeichnen“ heißt auf Spanisch „dibujar“."
+  },
+  {
+   "id": "spa-tiempo_libre-06",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „montar en bicicleta“ auf Deutsch?",
+   "answers": [
+    "Fahrrad fahren",
+    "Rad fahren",
+    "radfahren"
+   ],
+   "explain": "„montar en bicicleta“ bedeutet „Fahrrad fahren“."
+  },
+  {
+   "id": "spa-tiempo_libre-07",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „fernsehen“ auf Spanisch?",
+   "answers": [
+    "ver la tele",
+    "Ver la tele"
+   ],
+   "exact": true,
+   "explain": "„fernsehen“ heißt auf Spanisch „ver la tele“."
+  },
+  {
+   "id": "spa-tiempo_libre-08",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „escuchar música“ auf Deutsch?",
+   "answers": [
+    "Musik hören"
+   ],
+   "explain": "„escuchar música“ bedeutet „Musik hören“."
+  },
+  {
+   "id": "spa-tiempo_libre-09",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „mit Freunden ausgehen“ auf Spanisch?",
+   "answers": [
+    "salir con amigos",
+    "Salir con amigos"
+   ],
+   "exact": true,
+   "explain": "„mit Freunden ausgehen“ heißt auf Spanisch „salir con amigos“."
+  },
+  {
+   "id": "spa-tiempo_libre-10",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „el fin de semana“ auf Deutsch?",
+   "answers": [
+    "das Wochenende"
+   ],
+   "explain": "„el fin de semana“ bedeutet „das Wochenende“."
+  },
+  {
+   "id": "spa-tiempo_libre-11",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „der Film“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la película",
+    "La película",
+    "la pelicula",
+    "La pelicula"
+   ],
+   "exact": true,
+   "explain": "„der Film“ heißt auf Spanisch „la película“."
+  },
+  {
+   "id": "spa-tiempo_libre-12",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „el partido“ auf Deutsch?",
+   "answers": [
+    "das Spiel (Sport)",
+    "Spiel",
+    "Match"
+   ],
+   "explain": "„el partido“ bedeutet „das Spiel (Sport)“."
+  },
+  {
+   "id": "spa-tiempo_libre-13",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „die Mannschaft“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el equipo",
+    "El equipo"
+   ],
+   "exact": true,
+   "explain": "„die Mannschaft“ heißt auf Spanisch „el equipo“."
+  },
+  {
+   "id": "spa-tiempo_libre-14",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Was bedeutet „la canción“ auf Deutsch?",
+   "answers": [
+    "das Lied",
+    "Song"
+   ],
+   "explain": "„la canción“ bedeutet „das Lied“."
+  },
+  {
+   "id": "spa-tiempo_libre-15",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Wie heißt „die Freizeit“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el tiempo libre",
+    "El tiempo libre"
+   ],
+   "exact": true,
+   "explain": "„die Freizeit“ heißt auf Spanisch „el tiempo libre“."
+  },
+  {
+   "id": "spa-tiempo_libre-16",
+   "topic": "tiempo_libre",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "nadar",
+     "schwimmen"
+    ],
+    [
+     "bailar",
+     "tanzen"
+    ],
+    [
+     "leer",
+     "lesen"
+    ],
+    [
+     "cantar",
+     "singen"
+    ],
+    [
+     "dibujar",
+     "zeichnen"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-tiempo_libre-17",
+   "topic": "tiempo_libre",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "montar en bicicleta",
+     "Fahrrad fahren"
+    ],
+    [
+     "ver la tele",
+     "fernsehen"
+    ],
+    [
+     "escuchar música",
+     "Musik hören"
+    ],
+    [
+     "salir con amigos",
+     "mit Freunden ausgehen"
+    ],
+    [
+     "el fin de semana",
+     "das Wochenende"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-tiempo_libre-18",
+   "topic": "tiempo_libre",
+   "format": "match",
+   "q": "Wortschatz, Teil 3: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la película",
+     "der Film"
+    ],
+    [
+     "el partido",
+     "das Spiel (Sport)"
+    ],
+    [
+     "el equipo",
+     "die Mannschaft"
+    ],
+    [
+     "la canción",
+     "das Lied"
+    ],
+    [
+     "el tiempo libre",
+     "die Freizeit"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-tiempo_libre-19",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze gusta oder gustan: Me ___ el fútbol.",
+   "gaps": [
+    [
+     "gusta",
+     "Gusta"
+    ]
+   ],
+   "exact": true,
+   "explain": "el fútbol ist eine Sache (Singular) → gusta."
+  },
+  {
+   "id": "spa-tiempo_libre-20",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze gusta oder gustan: Me ___ los videojuegos.",
+   "gaps": [
+    [
+     "gustan",
+     "Gustan"
+    ]
+   ],
+   "exact": true,
+   "explain": "los videojuegos ist Plural → gustan."
+  },
+  {
+   "id": "spa-tiempo_libre-21",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze gusta oder gustan: Nos ___ bailar y cantar.",
+   "gaps": [
+    [
+     "gusta",
+     "Gusta"
+    ]
+   ],
+   "exact": true,
+   "explain": "Vor Verben im Infinitiv steht immer gusta, auch bei mehreren."
+  },
+  {
+   "id": "spa-tiempo_libre-22",
+   "topic": "tiempo_libre",
+   "format": "match",
+   "q": "Ordne die Pronomen bei gustar zu.",
+   "pairs": [
+    [
+     "ich",
+     "me gusta"
+    ],
+    [
+     "du",
+     "te gusta"
+    ],
+    [
+     "er/sie",
+     "le gusta"
+    ],
+    [
+     "wir",
+     "nos gusta"
+    ],
+    [
+     "ihr",
+     "os gusta"
+    ]
+   ],
+   "explain": "Bei gustar steht ein Pronomen davor: me, te, le, nos, os, les."
+  },
+  {
+   "id": "spa-tiempo_libre-23",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze das Pronomen: A Ben ___ gusta nadar.",
+   "gaps": [
+    [
+     "le",
+     "Le"
+    ]
+   ],
+   "exact": true,
+   "explain": "A Ben (ihm) → le gusta. Bei mehreren Personen: les gusta."
+  },
+  {
+   "id": "spa-tiempo_libre-24",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze das Pronomen: A mis padres ___ gusta viajar.",
+   "gaps": [
+    [
+     "les",
+     "Les"
+    ]
+   ],
+   "exact": true,
+   "explain": "mis padres = sie (Plural) → les."
+  },
+  {
+   "id": "spa-tiempo_libre-25",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Was bedeutet „A mí no me gusta nada el baloncesto.“?",
+   "options": [
+    "Ich mag Basketball überhaupt nicht.",
+    "Ich mag Basketball sehr.",
+    "Ich spiele nie Basketball.",
+    "Mir gefällt nur Basketball."
+   ],
+   "answer": 0,
+   "explain": "no … nada = überhaupt nicht. A mí betont „ich“."
+  },
+  {
+   "id": "spa-tiempo_libre-26",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Me encantan los perros.",
+    "Me encanta los perros.",
+    "Yo encanto los perros.",
+    "Me encantas los perros."
+   ],
+   "answer": 0,
+   "explain": "encantar (sehr mögen, lieben) funktioniert wie gustar: los perros (Plural) → encantan."
+  },
+  {
+   "id": "spa-tiempo_libre-27",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Wie sagst du „Ich mag Musik auch.“, wenn jemand „Me gusta la música.“ sagt?",
+   "options": [
+    "A mí también.",
+    "A mí tampoco.",
+    "Yo también.",
+    "Yo tampoco."
+   ],
+   "answer": 0,
+   "explain": "Bei gustar antwortet man mit a mí también / a mí tampoco. „Yo también“ passt zu normalen Verben (Yo juego al tenis. – Yo también.)"
+  },
+  {
+   "id": "spa-tiempo_libre-28",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Antwort auf „No me gusta el pescado.“ – Du magst ihn auch nicht:",
+   "options": [
+    "A mí tampoco.",
+    "A mí también.",
+    "Yo no.",
+    "A mí sí."
+   ],
+   "answer": 0,
+   "explain": "tampoco = auch nicht. A mí sí = Ich schon."
+  },
+  {
+   "id": "spa-tiempo_libre-29",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze: Ben juega ___ fútbol y Lea toca ___ guitarra.",
+   "gaps": [
+    [
+     "al",
+     "Al"
+    ],
+    [
+     "la",
+     "La"
+    ]
+   ],
+   "exact": true,
+   "explain": "Sport: jugar a (+ el = al). Instrument: tocar + Artikel."
+  },
+  {
+   "id": "spa-tiempo_libre-30",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Welches Verb passt? Mia ___ el piano.",
+   "options": [
+    "toca",
+    "juega",
+    "hace",
+    "va"
+   ],
+   "answer": 0,
+   "explain": "Instrumente spielt man mit tocar."
+  },
+  {
+   "id": "spa-tiempo_libre-31",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Welches Verb passt? Mis amigos ___ al tenis.",
+   "options": [
+    "juegan",
+    "tocan",
+    "hacen",
+    "están"
+   ],
+   "answer": 0,
+   "explain": "Ballspiele: jugar a."
+  },
+  {
+   "id": "spa-tiempo_libre-32",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Welches Verb passt? Los domingos ___ deporte.",
+   "options": [
+    "hago",
+    "juego",
+    "toco",
+    "voy"
+   ],
+   "answer": 0,
+   "explain": "Sport treiben = hacer deporte."
+  },
+  {
+   "id": "spa-tiempo_libre-33",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Bilde die Form: tú (preferir)",
+   "answers": [
+    "prefieres",
+    "Prefieres"
+   ],
+   "exact": true,
+   "explain": "preferir (e → ie): prefiero, prefieres, prefiere, preferimos, preferís, prefieren."
+  },
+  {
+   "id": "spa-tiempo_libre-34",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Bilde die Form: yo (salir)",
+   "answers": [
+    "salgo",
+    "Salgo"
+   ],
+   "exact": true,
+   "explain": "salir ist in der 1. Person unregelmäßig: salgo, sales, sale …"
+  },
+  {
+   "id": "spa-tiempo_libre-35",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Übersetze: Ich gehe am Wochenende ins Kino.",
+   "answers": [
+    "El fin de semana voy al cine.",
+    "el fin de semana voy al cine.",
+    "Voy al cine el fin de semana.",
+    "voy al cine el fin de semana."
+   ],
+   "exact": true,
+   "explain": "ir a + el cine → voy al cine."
+  },
+  {
+   "id": "spa-tiempo_libre-36",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Was bedeutet „¿Quedamos el sábado?“",
+   "options": [
+    "Treffen wir uns am Samstag?",
+    "Bleiben wir am Samstag zu Hause?",
+    "Was machen wir am Samstag?",
+    "Hast du am Samstag Zeit?"
+   ],
+   "answer": 0,
+   "explain": "quedar (con alguien) = sich verabreden/treffen."
+  },
+  {
+   "id": "spa-tiempo_libre-37",
+   "topic": "tiempo_libre",
+   "format": "order",
+   "q": "Ordne die Verabredung.",
+   "items": [
+    "¿Quieres ir al cine el viernes?",
+    "¡Sí, vale! ¿A qué hora?",
+    "A las seis.",
+    "¿Dónde quedamos?",
+    "Delante del cine."
+   ],
+   "explain": "Vorschlag – Zusage – Uhrzeit – Treffpunkt."
+  },
+  {
+   "id": "spa-tiempo_libre-38",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Was bedeutet „Lo siento, no puedo.“?",
+   "options": [
+    "Tut mir leid, ich kann nicht.",
+    "Ich sehe es nicht.",
+    "Ich will nicht.",
+    "Das weiß ich nicht."
+   ],
+   "answer": 0,
+   "explain": "So sagt man höflich ab."
+  },
+  {
+   "id": "spa-tiempo_libre-39",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Wie oft? „a veces“ bedeutet …",
+   "options": [
+    "manchmal",
+    "immer",
+    "nie",
+    "oft"
+   ],
+   "answer": 0,
+   "explain": "siempre = immer, a menudo = oft, a veces = manchmal, nunca = nie."
+  },
+  {
+   "id": "spa-tiempo_libre-40",
+   "topic": "tiempo_libre",
+   "format": "order",
+   "q": "Ordne von „immer“ bis „nie“.",
+   "items": [
+    "siempre",
+    "a menudo",
+    "a veces",
+    "nunca"
+   ],
+   "explain": "Häufigkeitsadverbien: immer → oft → manchmal → nie."
+  },
+  {
+   "id": "spa-tiempo_libre-41",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Welcher Satz bedeutet „Ich lese nie Comics.“?",
+   "options": [
+    "Nunca leo cómics.",
+    "Siempre leo cómics.",
+    "Nunca no leo cómics.",
+    "Leo nunca cómics."
+   ],
+   "answer": 0,
+   "explain": "nunca vor dem Verb ersetzt no. Oder: No leo nunca cómics."
+  },
+  {
+   "id": "spa-tiempo_libre-42",
+   "topic": "tiempo_libre",
+   "format": "tf",
+   "q": "Fußball ist in Spanien sehr beliebt. Real Madrid und der FC Barcelona sind bekannte Vereine.",
+   "answer": true,
+   "explain": "Richtig. Ein Spiel zwischen den beiden heißt „el clásico“."
+  },
+  {
+   "id": "spa-tiempo_libre-43",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Welcher Tanz kommt ursprünglich aus Andalusien (Südspanien)?",
+   "options": [
+    "der Flamenco",
+    "der Tango",
+    "der Walzer",
+    "der Samba"
+   ],
+   "answer": 0,
+   "explain": "Flamenco stammt aus Andalusien. Tango kommt aus Argentinien und Uruguay, Samba aus Brasilien."
+  },
+  {
+   "id": "spa-tiempo_libre-44",
+   "topic": "tiempo_libre",
+   "format": "cloze",
+   "q": "Ergänze: Me gusta mucho ___ (tanzen) y ___ (singen).",
+   "gaps": [
+    [
+     "bailar",
+     "Bailar"
+    ],
+    [
+     "cantar",
+     "Cantar"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach gustar steht das Verb im Infinitiv."
+  },
+  {
+   "id": "spa-tiempo_libre-45",
+   "topic": "tiempo_libre",
+   "format": "short",
+   "q": "Übersetze: Wir mögen Tiere.",
+   "answers": [
+    "Nos gustan los animales.",
+    "nos gustan los animales."
+   ],
+   "exact": true,
+   "explain": "nos gustan, weil los animales Plural ist. Artikel nicht vergessen."
+  },
+  {
+   "id": "spa-tiempo_libre-46",
+   "topic": "tiempo_libre",
+   "format": "mc",
+   "q": "Was bedeutet „¿Qué haces en tu tiempo libre?“",
+   "options": [
+    "Was machst du in deiner Freizeit?",
+    "Wie viel Freizeit hast du?",
+    "Wann hast du frei?",
+    "Was hast du gestern gemacht?"
+   ],
+   "answer": 0,
+   "explain": "hacer = machen, el tiempo libre = die Freizeit."
+  },
+  {
+   "id": "spa-tiempo_libre-47",
+   "topic": "tiempo_libre",
+   "format": "tf",
+   "q": "„Me gustan jugar al fútbol.“ ist richtig.",
+   "answer": false,
+   "explain": "Falsch. Vor einem Infinitiv steht gusta: Me gusta jugar al fútbol."
+  },
+  {
+   "id": "spa-tiempo_libre-48",
+   "topic": "tiempo_libre",
+   "format": "free",
+   "q": "Schreibe auf Spanisch, was du in deiner Freizeit machst und was du (nicht) magst (4–5 Sätze).",
+   "model": "En mi tiempo libre juego al baloncesto y toco la guitarra. Los fines de semana salgo con mis amigos. Me encanta ver películas. No me gustan los videojuegos.",
+   "criteria": [
+    "mindestens drei Freizeitaktivitäten",
+    "gusta/gustan richtig",
+    "jugar a / tocar richtig",
+    "Verben konjugiert"
+   ]
+  },
+  {
+   "id": "spa-comida-01",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „das Brot“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el pan",
+    "El pan"
+   ],
+   "exact": true,
+   "explain": "„das Brot“ heißt auf Spanisch „el pan“."
+  },
+  {
+   "id": "spa-comida-02",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „la leche“ auf Deutsch?",
+   "answers": [
+    "die Milch"
+   ],
+   "explain": "„la leche“ bedeutet „die Milch“."
+  },
+  {
+   "id": "spa-comida-03",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „der Käse“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el queso",
+    "El queso"
+   ],
+   "exact": true,
+   "explain": "„der Käse“ heißt auf Spanisch „el queso“."
+  },
+  {
+   "id": "spa-comida-04",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „la manzana“ auf Deutsch?",
+   "answers": [
+    "der Apfel"
+   ],
+   "explain": "„la manzana“ bedeutet „der Apfel“."
+  },
+  {
+   "id": "spa-comida-05",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „das Wasser“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el agua",
+    "El agua"
+   ],
+   "exact": true,
+   "explain": "„das Wasser“ heißt auf Spanisch „el agua“."
+  },
+  {
+   "id": "spa-comida-06",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „el pollo“ auf Deutsch?",
+   "answers": [
+    "das Hähnchen",
+    "Huhn",
+    "Hühnchen",
+    "Hähnchenfleisch"
+   ],
+   "explain": "„el pollo“ bedeutet „das Hähnchen“."
+  },
+  {
+   "id": "spa-comida-07",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „die Kartoffeln“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "las patatas",
+    "Las patatas"
+   ],
+   "exact": true,
+   "explain": "„die Kartoffeln“ heißt auf Spanisch „las patatas“."
+  },
+  {
+   "id": "spa-comida-08",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „el pescado“ auf Deutsch?",
+   "answers": [
+    "der Fisch"
+   ],
+   "explain": "„el pescado“ bedeutet „der Fisch“."
+  },
+  {
+   "id": "spa-comida-09",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „das Fleisch“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la carne",
+    "La carne"
+   ],
+   "exact": true,
+   "explain": "„das Fleisch“ heißt auf Spanisch „la carne“."
+  },
+  {
+   "id": "spa-comida-10",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „el huevo“ auf Deutsch?",
+   "answers": [
+    "das Ei"
+   ],
+   "explain": "„el huevo“ bedeutet „das Ei“."
+  },
+  {
+   "id": "spa-comida-11",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „der Orangensaft“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el zumo de naranja",
+    "El zumo de naranja"
+   ],
+   "exact": true,
+   "explain": "„der Orangensaft“ heißt auf Spanisch „el zumo de naranja“."
+  },
+  {
+   "id": "spa-comida-12",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „las verduras“ auf Deutsch?",
+   "answers": [
+    "das Gemüse",
+    "Gemüse"
+   ],
+   "explain": "„las verduras“ bedeutet „das Gemüse“."
+  },
+  {
+   "id": "spa-comida-13",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „das Frühstück“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el desayuno",
+    "El desayuno"
+   ],
+   "exact": true,
+   "explain": "„das Frühstück“ heißt auf Spanisch „el desayuno“."
+  },
+  {
+   "id": "spa-comida-14",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „la cena“ auf Deutsch?",
+   "answers": [
+    "das Abendessen",
+    "Abendbrot"
+   ],
+   "explain": "„la cena“ bedeutet „das Abendessen“."
+  },
+  {
+   "id": "spa-comida-15",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie heißt „das Obst“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la fruta",
+    "La fruta"
+   ],
+   "exact": true,
+   "explain": "„das Obst“ heißt auf Spanisch „la fruta“."
+  },
+  {
+   "id": "spa-comida-16",
+   "topic": "comida",
+   "format": "short",
+   "q": "Was bedeutet „el tomate“ auf Deutsch?",
+   "answers": [
+    "die Tomate"
+   ],
+   "explain": "„el tomate“ bedeutet „die Tomate“."
+  },
+  {
+   "id": "spa-comida-17",
+   "topic": "comida",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el pan",
+     "das Brot"
+    ],
+    [
+     "la leche",
+     "die Milch"
+    ],
+    [
+     "el queso",
+     "der Käse"
+    ],
+    [
+     "la manzana",
+     "der Apfel"
+    ],
+    [
+     "el agua",
+     "das Wasser"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-comida-18",
+   "topic": "comida",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el pollo",
+     "das Hähnchen"
+    ],
+    [
+     "las patatas",
+     "die Kartoffeln"
+    ],
+    [
+     "el pescado",
+     "der Fisch"
+    ],
+    [
+     "la carne",
+     "das Fleisch"
+    ],
+    [
+     "el huevo",
+     "das Ei"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-comida-19",
+   "topic": "comida",
+   "format": "match",
+   "q": "Wortschatz, Teil 3: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el zumo de naranja",
+     "der Orangensaft"
+    ],
+    [
+     "las verduras",
+     "das Gemüse"
+    ],
+    [
+     "el desayuno",
+     "das Frühstück"
+    ],
+    [
+     "la cena",
+     "das Abendessen"
+    ],
+    [
+     "la fruta",
+     "das Obst"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-comida-20",
+   "topic": "comida",
+   "format": "tf",
+   "q": "„el agua“ ist weiblich, obwohl der Artikel el davorsteht.",
+   "answer": true,
+   "explain": "Richtig. Vor betontem a- steht el: el agua fría, aber las aguas."
+  },
+  {
+   "id": "spa-comida-21",
+   "topic": "comida",
+   "format": "match",
+   "q": "Ordne die Mahlzeiten zu.",
+   "pairs": [
+    [
+     "el desayuno",
+     "Frühstück"
+    ],
+    [
+     "la comida",
+     "Mittagessen"
+    ],
+    [
+     "la merienda",
+     "Nachmittagsimbiss"
+    ],
+    [
+     "la cena",
+     "Abendessen"
+    ]
+   ],
+   "explain": "In Spanien isst man oft erst gegen 14 Uhr zu Mittag und nach 21 Uhr zu Abend."
+  },
+  {
+   "id": "spa-comida-22",
+   "topic": "comida",
+   "format": "tf",
+   "q": "In Spanien isst man meist später zu Abend als in Deutschland, oft erst gegen 21 oder 22 Uhr.",
+   "answer": true,
+   "explain": "Richtig. Auch das Mittagessen ist später, meist zwischen 14 und 15 Uhr."
+  },
+  {
+   "id": "spa-comida-23",
+   "topic": "comida",
+   "format": "match",
+   "q": "Ordne die Gerichte ihrer Herkunft zu.",
+   "pairs": [
+    [
+     "la paella",
+     "Valencia (Spanien)"
+    ],
+    [
+     "los tacos",
+     "México"
+    ],
+    [
+     "el gazpacho",
+     "Andalucía (Spanien)"
+    ],
+    [
+     "las arepas",
+     "Venezuela y Colombia"
+    ]
+   ],
+   "explain": "Spanisch spricht man in über 20 Ländern, jedes hat eigene Gerichte."
+  },
+  {
+   "id": "spa-comida-24",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Was ist „gazpacho“?",
+   "options": [
+    "eine kalte Gemüsesuppe mit Tomaten",
+    "ein Reisgericht mit Meeresfrüchten",
+    "ein süßes Gebäck",
+    "ein warmes Bohnengericht"
+   ],
+   "answer": 0,
+   "explain": "Gazpacho isst man kalt, besonders im heißen Sommer in Südspanien."
+  },
+  {
+   "id": "spa-comida-25",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Was sind „tapas“?",
+   "options": [
+    "kleine Portionen verschiedener Speisen",
+    "ein Getränk",
+    "ein Nachtisch aus Milch",
+    "ein Fischgericht"
+   ],
+   "answer": 0,
+   "explain": "Tapas sind kleine Häppchen, die man oft mit Freunden teilt."
+  },
+  {
+   "id": "spa-comida-26",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Was ist eine „tortilla española“?",
+   "options": [
+    "ein Omelett mit Kartoffeln und Eiern",
+    "ein Maisfladen",
+    "ein Brot mit Tomate",
+    "ein Hähnchengericht"
+   ],
+   "answer": 0,
+   "explain": "In Spanien ist die tortilla ein Kartoffelomelett. In Mexiko ist eine tortilla dagegen ein Maisfladen."
+  },
+  {
+   "id": "spa-comida-27",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Im Restaurant: Was bedeutet „¿Qué desea?“",
+   "options": [
+    "Was möchten Sie?",
+    "Was kostet das?",
+    "Wo ist die Toilette?",
+    "Hat es geschmeckt?"
+   ],
+   "answer": 0,
+   "explain": "desear = wünschen. So fragt die Bedienung höflich."
+  },
+  {
+   "id": "spa-comida-28",
+   "topic": "comida",
+   "format": "order",
+   "q": "Ordne das Gespräch im Restaurant.",
+   "items": [
+    "Buenas tardes, ¿qué desean?",
+    "Para mí, una paella, por favor.",
+    "¿Y para beber?",
+    "Un agua sin gas.",
+    "¿Algo más?",
+    "No, gracias. La cuenta, por favor."
+   ],
+   "explain": "Bestellung Essen, dann Getränk, am Ende die Rechnung."
+  },
+  {
+   "id": "spa-comida-29",
+   "topic": "comida",
+   "format": "short",
+   "q": "Wie bittest du im Restaurant um die Rechnung?",
+   "answers": [
+    "La cuenta, por favor.",
+    "la cuenta, por favor.",
+    "¿Me trae la cuenta, por favor?",
+    "Me trae la cuenta, por favor",
+    "me trae la cuenta, por favor",
+    "¿Nos trae la cuenta, por favor?",
+    "Nos trae la cuenta, por favor",
+    "nos trae la cuenta, por favor"
+   ],
+   "exact": true,
+   "explain": "la cuenta = die Rechnung."
+  },
+  {
+   "id": "spa-comida-30",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Was bedeutet „Quisiera un bocadillo de queso.“?",
+   "options": [
+    "Ich hätte gern ein Käsebrötchen.",
+    "Ich esse ein Käsebrötchen.",
+    "Ich mag kein Käsebrötchen.",
+    "Ich mache ein Käsebrötchen."
+   ],
+   "answer": 0,
+   "explain": "quisiera = ich hätte gern (höflich). Un bocadillo ist ein belegtes Baguettebrötchen."
+  },
+  {
+   "id": "spa-comida-31",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Im Geschäft: Wie fragst du nach dem Preis?",
+   "options": [
+    "¿Cuánto cuesta?",
+    "¿Cuántos años tiene?",
+    "¿Qué hora es?",
+    "¿Cómo está?"
+   ],
+   "answer": 0,
+   "explain": "¿Cuánto cuesta? (eine Sache) – ¿Cuánto cuestan? (mehrere)."
+  },
+  {
+   "id": "spa-comida-32",
+   "topic": "comida",
+   "format": "cloze",
+   "q": "Ergänze: ¿Cuánto ___ las manzanas? – ___ dos euros el kilo.",
+   "gaps": [
+    [
+     "cuestan",
+     "Cuestan"
+    ],
+    [
+     "Cuestan",
+     "cuestan",
+     "Son",
+     "son"
+    ]
+   ],
+   "exact": true,
+   "explain": "costar (o → ue): cuesta, cuestan. las manzanas ist Plural → cuestan."
+  },
+  {
+   "id": "spa-comida-33",
+   "topic": "comida",
+   "format": "match",
+   "q": "Ordne die Mengenangaben zu.",
+   "pairs": [
+    [
+     "un kilo de",
+     "ein Kilo"
+    ],
+    [
+     "medio kilo de",
+     "ein halbes Kilo"
+    ],
+    [
+     "una botella de",
+     "eine Flasche"
+    ],
+    [
+     "un paquete de",
+     "eine Packung"
+    ],
+    [
+     "una docena de",
+     "ein Dutzend"
+    ]
+   ],
+   "explain": "Nach Mengenangaben steht de ohne Artikel: un kilo de tomates."
+  },
+  {
+   "id": "spa-comida-34",
+   "topic": "comida",
+   "format": "short",
+   "q": "Übersetze: ein Liter Milch",
+   "answers": [
+    "un litro de leche",
+    "Un litro de leche"
+   ],
+   "exact": true,
+   "explain": "Mengenangabe + de + Nomen ohne Artikel."
+  },
+  {
+   "id": "spa-comida-35",
+   "topic": "comida",
+   "format": "match",
+   "q": "Ordne die Geschäfte zu.",
+   "pairs": [
+    [
+     "la panadería",
+     "Bäckerei"
+    ],
+    [
+     "la carnicería",
+     "Fleischerei"
+    ],
+    [
+     "la frutería",
+     "Obstladen"
+    ],
+    [
+     "el supermercado",
+     "Supermarkt"
+    ],
+    [
+     "la pescadería",
+     "Fischgeschäft"
+    ]
+   ],
+   "explain": "Geschäfte enden oft auf -ería: pan → panadería."
+  },
+  {
+   "id": "spa-comida-36",
+   "topic": "comida",
+   "format": "cloze",
+   "q": "Ersetze das Nomen durch ein Pronomen: ¿Compras el pan? – Sí, ___ compro.",
+   "gaps": [
+    [
+     "lo",
+     "Lo"
+    ]
+   ],
+   "exact": true,
+   "explain": "el pan (männlich) → lo. Das Objektpronomen steht vor dem konjugierten Verb."
+  },
+  {
+   "id": "spa-comida-37",
+   "topic": "comida",
+   "format": "cloze",
+   "q": "Ersetze das Nomen durch ein Pronomen: ¿Comes las uvas? – Sí, ___ como.",
+   "gaps": [
+    [
+     "las",
+     "Las"
+    ]
+   ],
+   "exact": true,
+   "explain": "las uvas (weiblich Plural) → las."
+  },
+  {
+   "id": "spa-comida-38",
+   "topic": "comida",
+   "format": "cloze",
+   "q": "Ersetze das Nomen durch ein Pronomen: ¿Bebes la leche? – No, no ___ bebo.",
+   "gaps": [
+    [
+     "la",
+     "La"
+    ]
+   ],
+   "exact": true,
+   "explain": "la leche → la. no steht vor dem Pronomen."
+  },
+  {
+   "id": "spa-comida-39",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Welches Pronomen passt? ¿Dónde están los tomates? – ___ tengo yo.",
+   "options": [
+    "Los",
+    "Las",
+    "Le",
+    "Lo"
+   ],
+   "answer": 0,
+   "explain": "los tomates → los."
+  },
+  {
+   "id": "spa-comida-40",
+   "topic": "comida",
+   "format": "cloze",
+   "q": "Ergänze den Demonstrativbegleiter: Quiero ___ pastel (dieser hier) y ___ galletas (diese hier).",
+   "gaps": [
+    [
+     "este",
+     "Este"
+    ],
+    [
+     "estas",
+     "Estas"
+    ]
+   ],
+   "exact": true,
+   "explain": "este (männlich), esta (weiblich), estos, estas (Plural)."
+  },
+  {
+   "id": "spa-comida-41",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Was bedeutet „Tengo hambre.“?",
+   "options": [
+    "Ich habe Hunger.",
+    "Ich habe Durst.",
+    "Ich bin satt.",
+    "Ich habe keine Zeit."
+   ],
+   "answer": 0,
+   "explain": "tener hambre = Hunger haben, tener sed = Durst haben."
+  },
+  {
+   "id": "spa-comida-42",
+   "topic": "comida",
+   "format": "short",
+   "q": "Übersetze: Ich habe Durst.",
+   "answers": [
+    "Tengo sed.",
+    "tengo sed."
+   ],
+   "exact": true,
+   "explain": "Durst haben = tener sed."
+  },
+  {
+   "id": "spa-comida-43",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Was bedeutet „Está muy rico.“ beim Essen?",
+   "options": [
+    "Es schmeckt sehr gut.",
+    "Es ist sehr teuer.",
+    "Es ist sehr scharf.",
+    "Es ist sehr viel."
+   ],
+   "answer": 0,
+   "explain": "Beim Essen heißt rico „lecker“. estar rico = gut schmecken."
+  },
+  {
+   "id": "spa-comida-44",
+   "topic": "comida",
+   "format": "tf",
+   "q": "„el chocolate con churros“ ist ein beliebtes spanisches Frühstück oder ein Snack.",
+   "answer": true,
+   "explain": "Richtig. Churros sind frittiertes Spritzgebäck, das man in dicke heiße Schokolade tunkt."
+  },
+  {
+   "id": "spa-comida-45",
+   "topic": "comida",
+   "format": "free",
+   "q": "Du bist mit Freunden in einer spanischen Tapas-Bar. Schreibe einen kurzen Dialog mit der Bedienung (Bestellung von Essen und Getränk, Frage nach dem Preis).",
+   "model": "– Hola, ¿qué queréis? – Para mí, una tortilla y un zumo de naranja, por favor. – Y yo quiero unas patatas bravas y un agua. – Muy bien. – ¿Cuánto es? – Son doce euros.",
+   "criteria": [
+    "Begrüßung und Bestellung",
+    "höfliche Formen (por favor, quisiera)",
+    "Frage nach dem Preis",
+    "Lebensmittel richtig mit Artikel"
+   ]
+  },
+  {
+   "id": "spa-comida-46",
+   "topic": "comida",
+   "format": "cloze",
+   "q": "Ergänze: Para beber, quiero un vaso ___ agua.",
+   "gaps": [
+    [
+     "de",
+     "De"
+    ]
+   ],
+   "exact": true,
+   "explain": "ein Glas Wasser = un vaso de agua."
+  },
+  {
+   "id": "spa-comida-47",
+   "topic": "comida",
+   "format": "tf",
+   "q": "Eine Paella wird traditionell in einer großen, flachen Pfanne gekocht.",
+   "answer": true,
+   "explain": "Richtig. Die Pfanne heißt selbst „paella“ oder „paellera“. Hauptzutat ist Reis."
+  },
+  {
+   "id": "spa-comida-48",
+   "topic": "comida",
+   "format": "mc",
+   "q": "Welches Wort gehört NICHT zu den Getränken?",
+   "options": [
+    "el arroz",
+    "el zumo",
+    "el café",
+    "el agua"
+   ],
+   "answer": 0,
+   "explain": "el arroz ist Reis."
+  },
+  {
+   "id": "spa-ciudad-01",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „der Bahnhof“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la estación",
+    "La estación",
+    "la estacion",
+    "La estacion"
+   ],
+   "exact": true,
+   "explain": "„der Bahnhof“ heißt auf Spanisch „la estación“."
+  },
+  {
+   "id": "spa-ciudad-02",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „el ayuntamiento“ auf Deutsch?",
+   "answers": [
+    "das Rathaus"
+   ],
+   "explain": "„el ayuntamiento“ bedeutet „das Rathaus“."
+  },
+  {
+   "id": "spa-ciudad-03",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „die Kirche“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la iglesia",
+    "La iglesia"
+   ],
+   "exact": true,
+   "explain": "„die Kirche“ heißt auf Spanisch „la iglesia“."
+  },
+  {
+   "id": "spa-ciudad-04",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „el museo“ auf Deutsch?",
+   "answers": [
+    "das Museum"
+   ],
+   "explain": "„el museo“ bedeutet „das Museum“."
+  },
+  {
+   "id": "spa-ciudad-05",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „der Platz“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la plaza",
+    "La plaza"
+   ],
+   "exact": true,
+   "explain": "„der Platz“ heißt auf Spanisch „la plaza“."
+  },
+  {
+   "id": "spa-ciudad-06",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „el puente“ auf Deutsch?",
+   "answers": [
+    "die Brücke"
+   ],
+   "explain": "„el puente“ bedeutet „die Brücke“."
+  },
+  {
+   "id": "spa-ciudad-07",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „die Wohnung“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el piso",
+    "El piso"
+   ],
+   "exact": true,
+   "explain": "„die Wohnung“ heißt auf Spanisch „el piso“."
+  },
+  {
+   "id": "spa-ciudad-08",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „el pueblo“ auf Deutsch?",
+   "answers": [
+    "das Dorf"
+   ],
+   "explain": "„el pueblo“ bedeutet „das Dorf“."
+  },
+  {
+   "id": "spa-ciudad-09",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „der Fluss“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el río",
+    "El río",
+    "el rio",
+    "El rio"
+   ],
+   "exact": true,
+   "explain": "„der Fluss“ heißt auf Spanisch „el río“."
+  },
+  {
+   "id": "spa-ciudad-10",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „la montaña“ auf Deutsch?",
+   "answers": [
+    "der Berg",
+    "Gebirge"
+   ],
+   "explain": "„la montaña“ bedeutet „der Berg“."
+  },
+  {
+   "id": "spa-ciudad-11",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „das Meer“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el mar",
+    "El mar"
+   ],
+   "exact": true,
+   "explain": "„das Meer“ heißt auf Spanisch „el mar“."
+  },
+  {
+   "id": "spa-ciudad-12",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „la farmacia“ auf Deutsch?",
+   "answers": [
+    "die Apotheke"
+   ],
+   "explain": "„la farmacia“ bedeutet „die Apotheke“."
+  },
+  {
+   "id": "spa-ciudad-13",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „das Krankenhaus“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "el hospital",
+    "El hospital"
+   ],
+   "exact": true,
+   "explain": "„das Krankenhaus“ heißt auf Spanisch „el hospital“."
+  },
+  {
+   "id": "spa-ciudad-14",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Was bedeutet „la biblioteca“ auf Deutsch?",
+   "answers": [
+    "die Bibliothek",
+    "Bücherei"
+   ],
+   "explain": "„la biblioteca“ bedeutet „die Bibliothek“."
+  },
+  {
+   "id": "spa-ciudad-15",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie heißt „die Bushaltestelle“ auf Spanisch? Schreib den Artikel mit.",
+   "answers": [
+    "la parada de autobús",
+    "La parada de autobús",
+    "la parada de autobus",
+    "La parada de autobus"
+   ],
+   "exact": true,
+   "explain": "„die Bushaltestelle“ heißt auf Spanisch „la parada de autobús“."
+  },
+  {
+   "id": "spa-ciudad-16",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la estación",
+     "der Bahnhof"
+    ],
+    [
+     "el ayuntamiento",
+     "das Rathaus"
+    ],
+    [
+     "la iglesia",
+     "die Kirche"
+    ],
+    [
+     "el museo",
+     "das Museum"
+    ],
+    [
+     "la plaza",
+     "der Platz"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-ciudad-17",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el puente",
+     "die Brücke"
+    ],
+    [
+     "el piso",
+     "die Wohnung"
+    ],
+    [
+     "el pueblo",
+     "das Dorf"
+    ],
+    [
+     "el río",
+     "der Fluss"
+    ],
+    [
+     "la montaña",
+     "der Berg"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-ciudad-18",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Wortschatz, Teil 3: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "el mar",
+     "das Meer"
+    ],
+    [
+     "la farmacia",
+     "die Apotheke"
+    ],
+    [
+     "el hospital",
+     "das Krankenhaus"
+    ],
+    [
+     "la biblioteca",
+     "die Bibliothek"
+    ],
+    [
+     "la parada de autobús",
+     "die Bushaltestelle"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-ciudad-19",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Ordne die Präpositionen zu.",
+   "pairs": [
+    [
+     "al lado de",
+     "neben"
+    ],
+    [
+     "delante de",
+     "vor"
+    ],
+    [
+     "detrás de",
+     "hinter"
+    ],
+    [
+     "enfrente de",
+     "gegenüber"
+    ],
+    [
+     "entre",
+     "zwischen"
+    ]
+   ],
+   "explain": "Bei Präpositionen mit de: de + el = del (al lado del banco)."
+  },
+  {
+   "id": "spa-ciudad-20",
+   "topic": "ciudad",
+   "format": "cloze",
+   "q": "Ergänze: La farmacia está al lado ___ banco.",
+   "gaps": [
+    [
+     "del",
+     "Del"
+    ]
+   ],
+   "exact": true,
+   "explain": "al lado de + el banco → al lado del banco."
+  },
+  {
+   "id": "spa-ciudad-21",
+   "topic": "ciudad",
+   "format": "cloze",
+   "q": "Ergänze: El cine está ___ la plaza y el museo. (zwischen)",
+   "gaps": [
+    [
+     "entre",
+     "Entre"
+    ]
+   ],
+   "exact": true,
+   "explain": "entre … y … = zwischen … und …"
+  },
+  {
+   "id": "spa-ciudad-22",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Was bedeutet „Sigue todo recto.“?",
+   "options": [
+    "Geh immer geradeaus.",
+    "Bieg rechts ab.",
+    "Geh zurück.",
+    "Überquere die Straße."
+   ],
+   "answer": 0,
+   "explain": "seguir todo recto = geradeaus gehen. Sigue ist der Imperativ (tú)."
+  },
+  {
+   "id": "spa-ciudad-23",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Ordne die Wegbeschreibungen zu.",
+   "pairs": [
+    [
+     "Gira a la derecha.",
+     "Bieg rechts ab."
+    ],
+    [
+     "Gira a la izquierda.",
+     "Bieg links ab."
+    ],
+    [
+     "Cruza la calle.",
+     "Überquere die Straße."
+    ],
+    [
+     "Toma la segunda calle.",
+     "Nimm die zweite Straße."
+    ]
+   ],
+   "explain": "Imperativ für tú = 3. Person Singular Präsens: gira, cruza, toma."
+  },
+  {
+   "id": "spa-ciudad-24",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Bilde den Imperativ (tú) von „girar“: ___ a la derecha.",
+   "answers": [
+    "Gira",
+    "gira"
+   ],
+   "exact": true,
+   "explain": "Bejahter Imperativ tú bei regelmäßigen Verben = 3. Person Singular Präsens: gira."
+  },
+  {
+   "id": "spa-ciudad-25",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Bilde den Imperativ (tú) von „cruzar“: ___ la plaza.",
+   "answers": [
+    "Cruza",
+    "cruza"
+   ],
+   "exact": true,
+   "explain": "cruzar → cruza."
+  },
+  {
+   "id": "spa-ciudad-26",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Was ist der bejahte Imperativ (tú) von „venir“?",
+   "options": [
+    "ven",
+    "viene",
+    "vienes",
+    "veni"
+   ],
+   "answer": 0,
+   "explain": "Einige Imperative sind unregelmäßig und kurz: ven (venir), ten (tener), pon (poner), sal (salir), haz (hacer), di (decir), ve (ir)."
+  },
+  {
+   "id": "spa-ciudad-27",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Was ist der bejahte Imperativ (tú) von „hacer“?",
+   "options": [
+    "haz",
+    "hace",
+    "haces",
+    "hago"
+   ],
+   "answer": 0,
+   "explain": "hacer → haz: ¡Haz los deberes!"
+  },
+  {
+   "id": "spa-ciudad-28",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Wie fragst du höflich nach dem Weg?",
+   "options": [
+    "Perdón, ¿dónde está la estación?",
+    "¿Dónde estás tú, estación?",
+    "¡Ven a la estación!",
+    "La estación, ¿qué es?"
+   ],
+   "answer": 0,
+   "explain": "Perdón / Perdone = Entschuldigung. Dann die Frage mit dónde está."
+  },
+  {
+   "id": "spa-ciudad-29",
+   "topic": "ciudad",
+   "format": "cloze",
+   "q": "Ergänze ser/estar/hay: En mi ciudad ___ un castillo. El castillo ___ en una montaña.",
+   "gaps": [
+    [
+     "hay",
+     "Hay"
+    ],
+    [
+     "está",
+     "Está",
+     "esta",
+     "Esta"
+    ]
+   ],
+   "exact": true,
+   "explain": "un castillo (unbestimmt) → hay. el castillo (bestimmt, Lage) → está."
+  },
+  {
+   "id": "spa-ciudad-30",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Was bedeutet „Vivo en un pueblo pequeño cerca de Erfurt.“?",
+   "options": [
+    "Ich wohne in einem kleinen Dorf in der Nähe von Erfurt.",
+    "Ich wohne in einer kleinen Stadt weit weg von Erfurt.",
+    "Ich wohne in einem kleinen Haus in Erfurt.",
+    "Ich wohne in der Mitte von Erfurt."
+   ],
+   "answer": 0,
+   "explain": "cerca de = in der Nähe von, lejos de = weit weg von."
+  },
+  {
+   "id": "spa-ciudad-31",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Ordne die Städte den Ländern zu.",
+   "pairs": [
+    [
+     "Madrid",
+     "España"
+    ],
+    [
+     "Ciudad de México",
+     "México"
+    ],
+    [
+     "Buenos Aires",
+     "Argentina"
+    ],
+    [
+     "Bogotá",
+     "Colombia"
+    ],
+    [
+     "Lima",
+     "Perú"
+    ]
+   ],
+   "explain": "Das sind die Hauptstädte dieser Länder."
+  },
+  {
+   "id": "spa-ciudad-32",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Welche Stadt ist die Hauptstadt Spaniens?",
+   "options": [
+    "Madrid",
+    "Barcelona",
+    "Sevilla",
+    "Valencia"
+   ],
+   "answer": 0,
+   "explain": "Madrid liegt in der Mitte Spaniens."
+  },
+  {
+   "id": "spa-ciudad-33",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "In welcher Stadt steht die Kirche „Sagrada Familia“ von Antoni Gaudí?",
+   "options": [
+    "Barcelona",
+    "Madrid",
+    "Granada",
+    "Bilbao"
+   ],
+   "answer": 0,
+   "explain": "Die Sagrada Familia in Barcelona wird seit 1882 gebaut."
+  },
+  {
+   "id": "spa-ciudad-34",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "In welcher Region liegt Barcelona? Dort spricht man auch Katalanisch.",
+   "options": [
+    "Cataluña",
+    "Andalucía",
+    "Galicia",
+    "Castilla"
+   ],
+   "answer": 0,
+   "explain": "In Spanien gibt es weitere Sprachen: Katalanisch, Galicisch und Baskisch."
+  },
+  {
+   "id": "spa-ciudad-35",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Wie heißt die große Burg- und Palastanlage in Granada?",
+   "options": [
+    "la Alhambra",
+    "el Prado",
+    "la Mezquita",
+    "el Escorial"
+   ],
+   "answer": 0,
+   "explain": "Die Alhambra wurde von maurischen Herrschern gebaut. Granada liegt in Andalusien."
+  },
+  {
+   "id": "spa-ciudad-36",
+   "topic": "ciudad",
+   "format": "tf",
+   "q": "Die Pyrenäen (los Pirineos) bilden die Grenze zwischen Spanien und Frankreich.",
+   "answer": true,
+   "explain": "Richtig. Das Gebirge liegt im Norden Spaniens."
+  },
+  {
+   "id": "spa-ciudad-37",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Ordne die Wetterausdrücke zu.",
+   "pairs": [
+    [
+     "Hace sol.",
+     "Die Sonne scheint."
+    ],
+    [
+     "Hace frío.",
+     "Es ist kalt."
+    ],
+    [
+     "Hace calor.",
+     "Es ist heiß."
+    ],
+    [
+     "Llueve.",
+     "Es regnet."
+    ],
+    [
+     "Nieva.",
+     "Es schneit."
+    ]
+   ],
+   "explain": "Viele Wetterausdrücke bildet man mit hace: hace sol, hace viento, hace buen tiempo."
+  },
+  {
+   "id": "spa-ciudad-38",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Wie fragst du nach dem Wetter? (Wie ist das Wetter?)",
+   "answers": [
+    "¿Qué tiempo hace?",
+    "Qué tiempo hace",
+    "qué tiempo hace",
+    "¿Que tiempo hace?",
+    "Que tiempo hace",
+    "que tiempo hace"
+   ],
+   "exact": true,
+   "explain": "el tiempo = das Wetter (und die Zeit)."
+  },
+  {
+   "id": "spa-ciudad-39",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Was bedeutet „Está nublado.“?",
+   "options": [
+    "Es ist bewölkt.",
+    "Es ist neblig und kalt.",
+    "Es ist windig.",
+    "Es ist sonnig."
+   ],
+   "answer": 0,
+   "explain": "nublado = bewölkt. Hay niebla = Es ist neblig."
+  },
+  {
+   "id": "spa-ciudad-40",
+   "topic": "ciudad",
+   "format": "cloze",
+   "q": "Ergänze: Hoy ___ mucho viento.",
+   "gaps": [
+    [
+     "hace",
+     "Hace"
+    ]
+   ],
+   "exact": true,
+   "explain": "Wind: hace viento."
+  },
+  {
+   "id": "spa-ciudad-41",
+   "topic": "ciudad",
+   "format": "match",
+   "q": "Ordne die Jahreszeiten zu.",
+   "pairs": [
+    [
+     "la primavera",
+     "Frühling"
+    ],
+    [
+     "el verano",
+     "Sommer"
+    ],
+    [
+     "el otoño",
+     "Herbst"
+    ],
+    [
+     "el invierno",
+     "Winter"
+    ]
+   ],
+   "explain": "Jahreszeiten schreibt man klein."
+  },
+  {
+   "id": "spa-ciudad-42",
+   "topic": "ciudad",
+   "format": "tf",
+   "q": "Wenn in Spanien Sommer ist, ist in Argentinien Winter.",
+   "answer": true,
+   "explain": "Richtig. Argentinien liegt auf der Südhalbkugel, dort sind die Jahreszeiten umgekehrt."
+  },
+  {
+   "id": "spa-ciudad-43",
+   "topic": "ciudad",
+   "format": "order",
+   "q": "Ordne die Wegbeschreibung vom Bahnhof zum Museum.",
+   "items": [
+    "Sal de la estación.",
+    "Gira a la izquierda.",
+    "Sigue todo recto hasta la plaza.",
+    "Cruza la plaza.",
+    "El museo está enfrente de la iglesia."
+   ],
+   "explain": "Eine Wegbeschreibung beginnt am Startpunkt und endet am Ziel."
+  },
+  {
+   "id": "spa-ciudad-44",
+   "topic": "ciudad",
+   "format": "free",
+   "q": "Beschreibe auf Spanisch deinen Wohnort: Wo liegt er, was gibt es dort, was gefällt dir (4–5 Sätze)?",
+   "model": "Vivo en Jena, una ciudad en Turingia. Está en el este de Alemania. En Jena hay una universidad y un río, el Saale. El centro es bonito. Me gusta porque hay muchos parques.",
+   "criteria": [
+    "Lage mit estar",
+    "Sehenswürdigkeiten mit hay",
+    "Begründung mit porque",
+    "Adjektive angeglichen"
+   ]
+  },
+  {
+   "id": "spa-ciudad-45",
+   "topic": "ciudad",
+   "format": "short",
+   "q": "Übersetze: Der Park ist hinter dem Rathaus.",
+   "answers": [
+    "El parque está detrás del ayuntamiento.",
+    "el parque está detrás del ayuntamiento.",
+    "El parque esta detras del ayuntamiento.",
+    "el parque esta detras del ayuntamiento."
+   ],
+   "exact": true,
+   "explain": "Lage → estar. detrás de + el → detrás del."
+  },
+  {
+   "id": "spa-ciudad-46",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "Welcher Fluss fließt durch Sevilla?",
+   "options": [
+    "el Guadalquivir",
+    "el Ebro",
+    "el Tajo",
+    "el Duero"
+   ],
+   "answer": 0,
+   "explain": "Der Guadalquivir fließt durch Andalusien und Sevilla in den Atlantik."
+  },
+  {
+   "id": "spa-ciudad-47",
+   "topic": "ciudad",
+   "format": "tf",
+   "q": "In Brasilien ist Spanisch die Amtssprache.",
+   "answer": false,
+   "explain": "Falsch. In Brasilien spricht man Portugiesisch."
+  },
+  {
+   "id": "spa-ciudad-48",
+   "topic": "ciudad",
+   "format": "mc",
+   "q": "In wie vielen Ländern ist Spanisch Amtssprache?",
+   "options": [
+    "in etwa 20 Ländern",
+    "in 2 Ländern",
+    "in etwa 50 Ländern",
+    "in 5 Ländern"
+   ],
+   "answer": 0,
+   "explain": "Spanisch ist in etwa 20 Ländern Amtssprache, die meisten liegen in Lateinamerika."
+  },
+  {
+   "id": "spa-rutina-01",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Konjugiere „levantarse“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "me levanto",
+     "Me levanto"
+    ],
+    [
+     "te levantas",
+     "Te levantas"
+    ],
+    [
+     "nos levantamos",
+     "Nos levantamos"
+    ]
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen me, te, se, nos, os, se vor dem Verb.",
+   "explain": "levantarse: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan."
+  },
+  {
+   "id": "spa-rutina-02",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ellos (levantarse)",
+   "answers": [
+    "se levantan",
+    "Se levantan"
+   ],
+   "exact": true,
+   "explain": "ellos → se: se levantan."
+  },
+  {
+   "id": "spa-rutina-03",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Konjugiere „ducharse“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "me ducho",
+     "Me ducho"
+    ],
+    [
+     "te duchas",
+     "Te duchas"
+    ],
+    [
+     "nos duchamos",
+     "Nos duchamos"
+    ]
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen me, te, se, nos, os, se vor dem Verb.",
+   "explain": "ducharse: me ducho, te duchas, se ducha, nos duchamos, os ducháis, se duchan."
+  },
+  {
+   "id": "spa-rutina-04",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ellos (ducharse)",
+   "answers": [
+    "se duchan",
+    "Se duchan"
+   ],
+   "exact": true,
+   "explain": "ellos → se: se duchan."
+  },
+  {
+   "id": "spa-rutina-05",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Konjugiere „acostarse“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "me acuesto",
+     "Me acuesto"
+    ],
+    [
+     "te acuestas",
+     "Te acuestas"
+    ],
+    [
+     "nos acostamos",
+     "Nos acostamos"
+    ]
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen me, te, se, nos, os, se vor dem Verb.",
+   "explain": "acostarse: me acuesto, te acuestas, se acuesta, nos acostamos, os acostáis, se acuestan."
+  },
+  {
+   "id": "spa-rutina-06",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ellos (acostarse)",
+   "answers": [
+    "se acuestan",
+    "Se acuestan"
+   ],
+   "exact": true,
+   "explain": "ellos → se: se acuestan."
+  },
+  {
+   "id": "spa-rutina-07",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Konjugiere „despertarse“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "me despierto",
+     "Me despierto"
+    ],
+    [
+     "te despiertas",
+     "Te despiertas"
+    ],
+    [
+     "nos despertamos",
+     "Nos despertamos"
+    ]
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen me, te, se, nos, os, se vor dem Verb.",
+   "explain": "despertarse: me despierto, te despiertas, se despierta, nos despertamos, os despertáis, se despiertan."
+  },
+  {
+   "id": "spa-rutina-08",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ellos (despertarse)",
+   "answers": [
+    "se despiertan",
+    "Se despiertan"
+   ],
+   "exact": true,
+   "explain": "ellos → se: se despiertan."
+  },
+  {
+   "id": "spa-rutina-09",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Konjugiere „vestirse“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "me visto",
+     "Me visto"
+    ],
+    [
+     "te vistes",
+     "Te vistes"
+    ],
+    [
+     "nos vestimos",
+     "Nos vestimos"
+    ]
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen me, te, se, nos, os, se vor dem Verb.",
+   "explain": "vestirse: me visto, te vistes, se viste, nos vestimos, os vestís, se visten."
+  },
+  {
+   "id": "spa-rutina-10",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ellos (vestirse)",
+   "answers": [
+    "se visten",
+    "Se visten"
+   ],
+   "exact": true,
+   "explain": "ellos → se: se visten."
+  },
+  {
+   "id": "spa-rutina-11",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Konjugiere „lavarse“: yo ___, tú ___, nosotros ___",
+   "gaps": [
+    [
+     "me lavo",
+     "Me lavo"
+    ],
+    [
+     "te lavas",
+     "Te lavas"
+    ],
+    [
+     "nos lavamos",
+     "Nos lavamos"
+    ]
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen me, te, se, nos, os, se vor dem Verb.",
+   "explain": "lavarse: me lavo, te lavas, se lava, nos lavamos, os laváis, se lavan."
+  },
+  {
+   "id": "spa-rutina-12",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ellos (lavarse)",
+   "answers": [
+    "se lavan",
+    "Se lavan"
+   ],
+   "exact": true,
+   "explain": "ellos → se: se lavan."
+  },
+  {
+   "id": "spa-rutina-13",
+   "topic": "rutina",
+   "format": "match",
+   "q": "Ordne die Reflexivpronomen zu.",
+   "pairs": [
+    [
+     "yo",
+     "me"
+    ],
+    [
+     "tú",
+     "te"
+    ],
+    [
+     "nosotros",
+     "nos"
+    ],
+    [
+     "vosotros",
+     "os"
+    ],
+    [
+     "él/ellos",
+     "se"
+    ]
+   ],
+   "explain": "Das Reflexivpronomen passt zur Person: me ducho, te duchas …"
+  },
+  {
+   "id": "spa-rutina-14",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Wie heißt „aufwachen“ auf Spanisch?",
+   "answers": [
+    "despertarse",
+    "Despertarse"
+   ],
+   "exact": true,
+   "explain": "„aufwachen“ heißt auf Spanisch „despertarse“."
+  },
+  {
+   "id": "spa-rutina-15",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Was bedeutet „levantarse“ auf Deutsch?",
+   "answers": [
+    "aufstehen"
+   ],
+   "explain": "„levantarse“ bedeutet „aufstehen“."
+  },
+  {
+   "id": "spa-rutina-16",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Wie heißt „duschen“ auf Spanisch?",
+   "answers": [
+    "ducharse",
+    "Ducharse"
+   ],
+   "exact": true,
+   "explain": "„duschen“ heißt auf Spanisch „ducharse“."
+  },
+  {
+   "id": "spa-rutina-17",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Was bedeutet „lavarse los dientes“ auf Deutsch?",
+   "answers": [
+    "sich die Zähne putzen",
+    "Zähne putzen"
+   ],
+   "explain": "„lavarse los dientes“ bedeutet „sich die Zähne putzen“."
+  },
+  {
+   "id": "spa-rutina-18",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Wie heißt „sich anziehen“ auf Spanisch?",
+   "answers": [
+    "vestirse",
+    "Vestirse"
+   ],
+   "exact": true,
+   "explain": "„sich anziehen“ heißt auf Spanisch „vestirse“."
+  },
+  {
+   "id": "spa-rutina-19",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Was bedeutet „peinarse“ auf Deutsch?",
+   "answers": [
+    "sich kämmen",
+    "kämmen",
+    "sich die Haare kämmen"
+   ],
+   "explain": "„peinarse“ bedeutet „sich kämmen“."
+  },
+  {
+   "id": "spa-rutina-20",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Wie heißt „ins Bett gehen“ auf Spanisch?",
+   "answers": [
+    "acostarse",
+    "Acostarse"
+   ],
+   "exact": true,
+   "explain": "„ins Bett gehen“ heißt auf Spanisch „acostarse“."
+  },
+  {
+   "id": "spa-rutina-21",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Was bedeutet „desayunar“ auf Deutsch?",
+   "answers": [
+    "frühstücken"
+   ],
+   "explain": "„desayunar“ bedeutet „frühstücken“."
+  },
+  {
+   "id": "spa-rutina-22",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Wie heißt „nach Hause zurückkehren“ auf Spanisch?",
+   "answers": [
+    "volver a casa",
+    "Volver a casa"
+   ],
+   "exact": true,
+   "explain": "„nach Hause zurückkehren“ heißt auf Spanisch „volver a casa“."
+  },
+  {
+   "id": "spa-rutina-23",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Was bedeutet „dormir“ auf Deutsch?",
+   "answers": [
+    "schlafen"
+   ],
+   "explain": "„dormir“ bedeutet „schlafen“."
+  },
+  {
+   "id": "spa-rutina-24",
+   "topic": "rutina",
+   "format": "match",
+   "q": "Wortschatz, Teil 1: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "despertarse",
+     "aufwachen"
+    ],
+    [
+     "levantarse",
+     "aufstehen"
+    ],
+    [
+     "ducharse",
+     "duschen"
+    ],
+    [
+     "lavarse los dientes",
+     "sich die Zähne putzen"
+    ],
+    [
+     "vestirse",
+     "sich anziehen"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-rutina-25",
+   "topic": "rutina",
+   "format": "match",
+   "q": "Wortschatz, Teil 2: Ordne die spanischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "peinarse",
+     "sich kämmen"
+    ],
+    [
+     "acostarse",
+     "ins Bett gehen"
+    ],
+    [
+     "desayunar",
+     "frühstücken"
+    ],
+    [
+     "volver a casa",
+     "nach Hause zurückkehren"
+    ],
+    [
+     "dormir",
+     "schlafen"
+    ]
+   ],
+   "explain": "Lerne Vokabeln immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "spa-rutina-26",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Was bedeutet „Me levanto a las seis y media.“?",
+   "options": [
+    "Ich stehe um halb sieben auf.",
+    "Ich stehe um sechs Uhr dreißig ins Bett.",
+    "Ich wache um halb sechs auf.",
+    "Ich gehe um halb sieben los."
+   ],
+   "answer": 0,
+   "explain": "seis y media = 6:30 = halb sieben."
+  },
+  {
+   "id": "spa-rutina-27",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Ergänze das Pronomen: Mi hermana ___ ducha por la mañana.",
+   "gaps": [
+    [
+     "se",
+     "Se"
+    ]
+   ],
+   "exact": true,
+   "explain": "mi hermana = sie → se ducha."
+  },
+  {
+   "id": "spa-rutina-28",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Ergänze das Pronomen: Nosotros ___ acostamos tarde.",
+   "gaps": [
+    [
+     "nos",
+     "Nos"
+    ]
+   ],
+   "exact": true,
+   "explain": "nosotros → nos."
+  },
+  {
+   "id": "spa-rutina-29",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Wo steht das Reflexivpronomen bei „ir a + Infinitiv“?",
+   "options": [
+    "Voy a levantarme. / Me voy a levantar. (beides geht)",
+    "nur: Me voy a levantar.",
+    "nur: Voy a me levantar.",
+    "nur: Voy levantarme a."
+   ],
+   "answer": 0,
+   "explain": "Beim Infinitiv kann das Pronomen angehängt werden (levantarme) oder vor dem konjugierten Verb stehen."
+  },
+  {
+   "id": "spa-rutina-30",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Hänge das Pronomen an: Tengo que (ducharse, yo) → Tengo que …",
+   "answers": [
+    "ducharme",
+    "Ducharme"
+   ],
+   "exact": true,
+   "explain": "Beim Infinitiv hängt man das Pronomen an: ducharme."
+  },
+  {
+   "id": "spa-rutina-31",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Welches Verb ist hier NICHT reflexiv gebraucht?",
+   "options": [
+    "Desayuno a las siete.",
+    "Me visto rápido.",
+    "Se acuesta a las diez.",
+    "Nos levantamos tarde."
+   ],
+   "answer": 0,
+   "explain": "desayunar (frühstücken) ist nicht reflexiv."
+  },
+  {
+   "id": "spa-rutina-32",
+   "topic": "rutina",
+   "format": "order",
+   "q": "Ordne den Tagesablauf von Jonas.",
+   "items": [
+    "Jonas se despierta a las seis.",
+    "Se levanta y se ducha.",
+    "Desayuna con su familia.",
+    "Va al instituto en autobús.",
+    "Por la tarde hace los deberes.",
+    "A las diez se acuesta."
+   ],
+   "explain": "Morgens → Schule → Nachmittag → Abend."
+  },
+  {
+   "id": "spa-rutina-33",
+   "topic": "rutina",
+   "format": "match",
+   "q": "Ordne die Tageszeiten zu.",
+   "pairs": [
+    [
+     "por la mañana",
+     "morgens/vormittags"
+    ],
+    [
+     "por la tarde",
+     "nachmittags"
+    ],
+    [
+     "por la noche",
+     "abends/nachts"
+    ],
+    [
+     "a mediodía",
+     "mittags"
+    ]
+   ],
+   "explain": "por la mañana / tarde / noche ohne Uhrzeit. Mit Uhrzeit: a las ocho de la mañana."
+  },
+  {
+   "id": "spa-rutina-34",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Was bedeutet „primero … después … luego … al final“?",
+   "options": [
+    "zuerst … danach … dann … am Ende",
+    "immer … nie … manchmal … oft",
+    "heute … morgen … gestern … jetzt",
+    "hier … dort … oben … unten"
+   ],
+   "answer": 0,
+   "explain": "Diese Wörter verbinden die Schritte eines Tagesablaufs."
+  },
+  {
+   "id": "spa-rutina-35",
+   "topic": "rutina",
+   "format": "tf",
+   "q": "„acostarse“ ist diphthongierend: me acuesto, aber nos acostamos.",
+   "answer": true,
+   "explain": "Richtig: o → ue außer bei nosotros und vosotros."
+  },
+  {
+   "id": "spa-rutina-36",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Übersetze: Um wie viel Uhr stehst du auf?",
+   "answers": [
+    "¿A qué hora te levantas?",
+    "A qué hora te levantas",
+    "a qué hora te levantas",
+    "¿A que hora te levantas?",
+    "A que hora te levantas",
+    "a que hora te levantas"
+   ],
+   "exact": true,
+   "explain": "A qué hora + te levantas (tú)."
+  },
+  {
+   "id": "spa-rutina-37",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Übersetze: Ich ziehe mich schnell an.",
+   "answers": [
+    "Me visto rápido.",
+    "me visto rápido.",
+    "Me visto rapido.",
+    "me visto rapido.",
+    "Me visto rápidamente.",
+    "me visto rápidamente.",
+    "Me visto rapidamente.",
+    "me visto rapidamente.",
+    "Me visto deprisa.",
+    "me visto deprisa."
+   ],
+   "exact": true,
+   "explain": "vestirse (e → i): me visto."
+  },
+  {
+   "id": "spa-rutina-38",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Was ist richtig? „Ich wasche mir die Hände.“",
+   "options": [
+    "Me lavo las manos.",
+    "Me lavo mis manos.",
+    "Lavo me las manos.",
+    "Me lava las manos."
+   ],
+   "answer": 0,
+   "explain": "Bei Körperteilen steht im Spanischen der Artikel statt des Possessivbegleiters: me lavo las manos."
+  },
+  {
+   "id": "spa-rutina-39",
+   "topic": "rutina",
+   "format": "free",
+   "q": "Beschreibe auf Spanisch deinen Tagesablauf an einem Schultag (5–6 Sätze) und verwende mindestens drei reflexive Verben.",
+   "model": "Me despierto a las seis y cuarto. Primero me ducho y me visto. Después desayuno con mi madre. A las siete y media voy al instituto. Por la tarde hago los deberes. A las diez me acuesto.",
+   "criteria": [
+    "mindestens drei reflexive Verben richtig",
+    "Uhrzeiten",
+    "Verbindungswörter (primero, después …)",
+    "Verben konjugiert"
+   ]
+  },
+  {
+   "id": "spa-rutina-40",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Was bedeutet „Me pongo la chaqueta.“?",
+   "options": [
+    "Ich ziehe die Jacke an.",
+    "Ich lege die Jacke hin.",
+    "Ich kaufe die Jacke.",
+    "Ich ziehe die Jacke aus."
+   ],
+   "answer": 0,
+   "explain": "ponerse = (Kleidung) anziehen, quitarse = ausziehen."
+  },
+  {
+   "id": "spa-rutina-41",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Ergänze llamarse: Mi amiga ___ Lea y sus hermanos ___ Ben y Jonas.",
+   "gaps": [
+    [
+     "se llama",
+     "Se llama"
+    ],
+    [
+     "se llaman",
+     "Se llaman"
+    ]
+   ],
+   "exact": true,
+   "explain": "llamarse ist reflexiv: se llama (sie), se llaman (sie, Plural)."
+  },
+  {
+   "id": "spa-rutina-42",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: vosotros (levantarse)",
+   "answers": [
+    "os levantáis",
+    "Os levantáis",
+    "os levantais",
+    "Os levantais"
+   ],
+   "exact": true,
+   "explain": "vosotros → os, Endung -áis."
+  },
+  {
+   "id": "spa-rutina-43",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Bilde die Form mit Pronomen: ella (sentarse)",
+   "answers": [
+    "se sienta",
+    "Se sienta"
+   ],
+   "exact": true,
+   "explain": "sentarse (e → ie): me siento, te sientas, se sienta …"
+  },
+  {
+   "id": "spa-rutina-44",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Was bedeutet „En clase a veces me aburro.“?",
+   "options": [
+    "Im Unterricht langweile ich mich manchmal.",
+    "Im Unterricht schlafe ich manchmal.",
+    "Im Unterricht freue ich mich immer.",
+    "Im Unterricht ärgere ich mich nie."
+   ],
+   "answer": 0,
+   "explain": "aburrirse = sich langweilen."
+  },
+  {
+   "id": "spa-rutina-45",
+   "topic": "rutina",
+   "format": "cloze",
+   "q": "Ergänze: Los sábados ___ (dormir, yo) hasta las diez.",
+   "gaps": [
+    [
+     "duermo",
+     "Duermo"
+    ]
+   ],
+   "exact": true,
+   "explain": "dormir (o → ue): duermo, duermes, duerme, dormimos …"
+  },
+  {
+   "id": "spa-rutina-46",
+   "topic": "rutina",
+   "format": "match",
+   "q": "Ordne die Gegensätze zu.",
+   "pairs": [
+    [
+     "temprano",
+     "früh"
+    ],
+    [
+     "tarde",
+     "spät"
+    ],
+    [
+     "rápido",
+     "schnell"
+    ],
+    [
+     "despacio",
+     "langsam"
+    ]
+   ],
+   "explain": "tarde heißt auch „Nachmittag“: la tarde."
+  },
+  {
+   "id": "spa-rutina-47",
+   "topic": "rutina",
+   "format": "short",
+   "q": "Übersetze: Wir gehen um 22 Uhr ins Bett.",
+   "answers": [
+    "Nos acostamos a las diez.",
+    "nos acostamos a las diez.",
+    "Nos acostamos a las diez de la noche.",
+    "nos acostamos a las diez de la noche.",
+    "Nos vamos a la cama a las diez.",
+    "nos vamos a la cama a las diez.",
+    "Nos vamos a la cama a las diez de la noche.",
+    "nos vamos a la cama a las diez de la noche."
+   ],
+   "exact": true,
+   "explain": "acostarse → nos acostamos. 22 Uhr sagt man meist „las diez (de la noche)“."
+  },
+  {
+   "id": "spa-rutina-48",
+   "topic": "rutina",
+   "format": "mc",
+   "q": "Was bedeutet „Los domingos me quedo en casa.“?",
+   "options": [
+    "Sonntags bleibe ich zu Hause.",
+    "Am Sonntag gehe ich nach Hause.",
+    "Sonntags räume ich mein Zimmer auf.",
+    "Am Sonntag bin ich nicht zu Hause."
+   ],
+   "answer": 0,
+   "explain": "quedarse = bleiben."
+  },
+  {
+   "id": "spa-futuro-01",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze die passende Form von „ir a“ (nahe Zukunft): yo ___ viajar",
+   "gaps": [
+    [
+     "voy a",
+     "Voy a"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir a + Infinitiv: yo voy a viajar. Die Form von ir passt zur Person."
+  },
+  {
+   "id": "spa-futuro-02",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze die passende Form von „ir a“ (nahe Zukunft): tú ___ estudiar",
+   "gaps": [
+    [
+     "vas a",
+     "Vas a"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir a + Infinitiv: tú vas a estudiar. Die Form von ir passt zur Person."
+  },
+  {
+   "id": "spa-futuro-03",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze die passende Form von „ir a“ (nahe Zukunft): ella ___ cantar",
+   "gaps": [
+    [
+     "va a",
+     "Va a"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir a + Infinitiv: ella va a cantar. Die Form von ir passt zur Person."
+  },
+  {
+   "id": "spa-futuro-04",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze die passende Form von „ir a“ (nahe Zukunft): nosotros ___ comer",
+   "gaps": [
+    [
+     "vamos a",
+     "Vamos a"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir a + Infinitiv: nosotros vamos a comer. Die Form von ir passt zur Person."
+  },
+  {
+   "id": "spa-futuro-05",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze die passende Form von „ir a“ (nahe Zukunft): vosotros ___ jugar",
+   "gaps": [
+    [
+     "vais a",
+     "Vais a"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir a + Infinitiv: vosotros vais a jugar. Die Form von ir passt zur Person."
+  },
+  {
+   "id": "spa-futuro-06",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze die passende Form von „ir a“ (nahe Zukunft): ellos ___ salir",
+   "gaps": [
+    [
+     "van a",
+     "Van a"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir a + Infinitiv: ellos van a salir. Die Form von ir passt zur Person."
+  },
+  {
+   "id": "spa-futuro-07",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was drückt „ir a + Infinitiv“ aus?",
+   "options": [
+    "eine Absicht oder etwas, das bald passiert",
+    "etwas Vergangenes",
+    "eine Gewohnheit",
+    "einen Befehl"
+   ],
+   "answer": 0,
+   "explain": "Voy a visitar a mi abuela = Ich werde meine Oma besuchen / Ich habe vor, … zu besuchen."
+  },
+  {
+   "id": "spa-futuro-08",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Mañana voy a jugar al tenis.",
+    "Mañana voy jugar al tenis.",
+    "Mañana voy a juego al tenis.",
+    "Mañana a voy jugar al tenis."
+   ],
+   "answer": 0,
+   "explain": "ir (konjugiert) + a + Infinitiv."
+  },
+  {
+   "id": "spa-futuro-09",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Übersetze mit ir a: Wir werden einen Film sehen.",
+   "answers": [
+    "Vamos a ver una película.",
+    "vamos a ver una película.",
+    "Vamos a ver una pelicula.",
+    "vamos a ver una pelicula."
+   ],
+   "exact": true,
+   "explain": "nosotros → vamos a + ver."
+  },
+  {
+   "id": "spa-futuro-10",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Übersetze mit ir a: Was wirst du am Wochenende machen?",
+   "answers": [
+    "¿Qué vas a hacer el fin de semana?",
+    "Qué vas a hacer el fin de semana",
+    "qué vas a hacer el fin de semana",
+    "¿Que vas a hacer el fin de semana?",
+    "Que vas a hacer el fin de semana",
+    "que vas a hacer el fin de semana"
+   ],
+   "exact": true,
+   "explain": "tú → vas a + hacer."
+  },
+  {
+   "id": "spa-futuro-11",
+   "topic": "futuro",
+   "format": "order",
+   "q": "Bilde einen Satz.",
+   "items": [
+    "El",
+    "verano",
+    "que",
+    "viene",
+    "vamos",
+    "a",
+    "ir",
+    "a",
+    "Málaga"
+   ],
+   "explain": "el verano que viene = nächsten Sommer. vamos a ir = wir werden fahren."
+  },
+  {
+   "id": "spa-futuro-12",
+   "topic": "futuro",
+   "format": "match",
+   "q": "Ordne die Zeitangaben zu.",
+   "pairs": [
+    [
+     "mañana",
+     "morgen"
+    ],
+    [
+     "pasado mañana",
+     "übermorgen"
+    ],
+    [
+     "la semana que viene",
+     "nächste Woche"
+    ],
+    [
+     "el año próximo",
+     "nächstes Jahr"
+    ],
+    [
+     "esta tarde",
+     "heute Nachmittag"
+    ]
+   ],
+   "explain": "Diese Zeitangaben passen gut zu ir a + Infinitiv."
+  },
+  {
+   "id": "spa-futuro-13",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „Tengo que estudiar.“?",
+   "options": [
+    "Ich muss lernen.",
+    "Ich will lernen.",
+    "Ich kann lernen.",
+    "Ich lerne gern."
+   ],
+   "answer": 0,
+   "explain": "tener que + Infinitiv = müssen."
+  },
+  {
+   "id": "spa-futuro-14",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze tener que: Ben ___ ___ ordenar su habitación.",
+   "gaps": [
+    [
+     "tiene",
+     "Tiene"
+    ],
+    [
+     "que",
+     "Que"
+    ]
+   ],
+   "exact": true,
+   "explain": "Ben → tiene que + Infinitiv."
+  },
+  {
+   "id": "spa-futuro-15",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze tener que: Nosotros ___ que ayudar en casa.",
+   "gaps": [
+    [
+     "tenemos",
+     "Tenemos"
+    ]
+   ],
+   "exact": true,
+   "explain": "nosotros → tenemos que."
+  },
+  {
+   "id": "spa-futuro-16",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Übersetze: Du musst die Hausaufgaben machen.",
+   "answers": [
+    "Tienes que hacer los deberes.",
+    "tienes que hacer los deberes.",
+    "Tú tienes que hacer los deberes.",
+    "tú tienes que hacer los deberes.",
+    "Tu tienes que hacer los deberes.",
+    "tu tienes que hacer los deberes."
+   ],
+   "exact": true,
+   "explain": "tú → tienes que + hacer."
+  },
+  {
+   "id": "spa-futuro-17",
+   "topic": "futuro",
+   "format": "match",
+   "q": "Ordne die Modalverben zu.",
+   "pairs": [
+    [
+     "tener que",
+     "müssen"
+    ],
+    [
+     "querer",
+     "wollen"
+    ],
+    [
+     "poder",
+     "können/dürfen"
+    ],
+    [
+     "deber",
+     "sollen"
+    ]
+   ],
+   "explain": "Nach diesen Verben steht der Infinitiv: Quiero ir. Puedo nadar."
+  },
+  {
+   "id": "spa-futuro-18",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „¿Puedo abrir la ventana?“",
+   "options": [
+    "Darf ich das Fenster öffnen?",
+    "Muss ich das Fenster öffnen?",
+    "Will ich das Fenster öffnen?",
+    "Werde ich das Fenster öffnen?"
+   ],
+   "answer": 0,
+   "explain": "poder = können oder dürfen."
+  },
+  {
+   "id": "spa-futuro-19",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze querer: Mis amigos ___ ir a la playa.",
+   "gaps": [
+    [
+     "quieren",
+     "Quieren"
+    ]
+   ],
+   "exact": true,
+   "explain": "querer (e → ie): quieren."
+  },
+  {
+   "id": "spa-futuro-20",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze poder: ¿___ (tú) venir a mi fiesta?",
+   "gaps": [
+    [
+     "Puedes",
+     "puedes"
+    ]
+   ],
+   "exact": true,
+   "explain": "poder (o → ue): puedes."
+  },
+  {
+   "id": "spa-futuro-21",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „hablar“.",
+   "answers": [
+    "hablando",
+    "Hablando"
+   ],
+   "exact": true,
+   "explain": "hablar → hablando. -ar → -ando, -er/-ir → -iendo."
+  },
+  {
+   "id": "spa-futuro-22",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „comer“.",
+   "answers": [
+    "comiendo",
+    "Comiendo"
+   ],
+   "exact": true,
+   "explain": "comer → comiendo. -ar → -ando, -er/-ir → -iendo."
+  },
+  {
+   "id": "spa-futuro-23",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „escribir“.",
+   "answers": [
+    "escribiendo",
+    "Escribiendo"
+   ],
+   "exact": true,
+   "explain": "escribir → escribiendo. -ar → -ando, -er/-ir → -iendo."
+  },
+  {
+   "id": "spa-futuro-24",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „leer“.",
+   "answers": [
+    "leyendo",
+    "Leyendo"
+   ],
+   "exact": true,
+   "explain": "leer → leyendo. -ar → -ando, -er/-ir → -iendo. Zwischen zwei Vokalen wird i zu y."
+  },
+  {
+   "id": "spa-futuro-25",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „dormir“.",
+   "answers": [
+    "durmiendo",
+    "Durmiendo"
+   ],
+   "exact": true,
+   "explain": "dormir → durmiendo. -ar → -ando, -er/-ir → -iendo. dormir ändert den Stammvokal: o → u."
+  },
+  {
+   "id": "spa-futuro-26",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „jugar“.",
+   "answers": [
+    "jugando",
+    "Jugando"
+   ],
+   "exact": true,
+   "explain": "jugar → jugando. -ar → -ando, -er/-ir → -iendo."
+  },
+  {
+   "id": "spa-futuro-27",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze estar + gerundio: Ahora Mia ___ ___ (hablar) por teléfono.",
+   "gaps": [
+    [
+     "está",
+     "Está",
+     "esta",
+     "Esta"
+    ],
+    [
+     "hablando",
+     "Hablando"
+    ]
+   ],
+   "exact": true,
+   "explain": "estar + Gerundium beschreibt, was gerade passiert."
+  },
+  {
+   "id": "spa-futuro-28",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze estar + gerundio: ¿Qué ___ ___ (hacer) vosotros?",
+   "gaps": [
+    [
+     "estáis",
+     "Estáis",
+     "estais",
+     "Estais"
+    ],
+    [
+     "haciendo",
+     "Haciendo"
+    ]
+   ],
+   "exact": true,
+   "explain": "vosotros → estáis + haciendo."
+  },
+  {
+   "id": "spa-futuro-29",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „Estamos comiendo.“?",
+   "options": [
+    "Wir essen gerade.",
+    "Wir haben gegessen.",
+    "Wir werden essen.",
+    "Wir essen immer."
+   ],
+   "answer": 0,
+   "explain": "estar + Gerundium = gerade etwas tun (Verlaufsform)."
+  },
+  {
+   "id": "spa-futuro-30",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Welcher Satz beschreibt, was gerade jetzt passiert?",
+   "options": [
+    "Lea está leyendo un libro.",
+    "Lea lee libros.",
+    "Lea va a leer un libro.",
+    "Lea tiene que leer un libro."
+   ],
+   "answer": 0,
+   "explain": "estar + leyendo = gerade lesen."
+  },
+  {
+   "id": "spa-futuro-31",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Welche Zeitform passt? „Mañana ___ a mis abuelos.“",
+   "options": [
+    "voy a visitar",
+    "estoy visitando",
+    "visité",
+    "visitando"
+   ],
+   "answer": 0,
+   "explain": "mañana zeigt die Zukunft → ir a + Infinitiv."
+  },
+  {
+   "id": "spa-futuro-32",
+   "topic": "futuro",
+   "format": "tf",
+   "q": "„Estoy estudiando“ bedeutet „Ich muss lernen.“",
+   "answer": false,
+   "explain": "Falsch. Es bedeutet „Ich lerne gerade.“ Müssen = tener que."
+  },
+  {
+   "id": "spa-futuro-33",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Welche Antwort passt? „¿Qué vas a hacer después del colegio?“",
+   "options": [
+    "Voy a jugar al fútbol.",
+    "Jugué al fútbol.",
+    "Estoy jugando al fútbol.",
+    "Juego al fútbol ayer."
+   ],
+   "answer": 0,
+   "explain": "Frage mit ir a → Antwort mit ir a."
+  },
+  {
+   "id": "spa-futuro-34",
+   "topic": "futuro",
+   "format": "match",
+   "q": "Ordne die Formen ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "Voy a comer.",
+     "Ich werde essen."
+    ],
+    [
+     "Tengo que comer.",
+     "Ich muss essen."
+    ],
+    [
+     "Estoy comiendo.",
+     "Ich esse gerade."
+    ],
+    [
+     "Quiero comer.",
+     "Ich will essen."
+    ]
+   ],
+   "explain": "Mit Hilfsverben drückt man Zukunft, Pflicht, Verlauf und Wunsch aus."
+  },
+  {
+   "id": "spa-futuro-35",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „No tienes que venir.“?",
+   "options": [
+    "Du musst nicht kommen.",
+    "Du darfst nicht kommen.",
+    "Du kommst nicht.",
+    "Komm nicht!"
+   ],
+   "answer": 0,
+   "explain": "no tener que = nicht müssen. Verbot: no poder."
+  },
+  {
+   "id": "spa-futuro-36",
+   "topic": "futuro",
+   "format": "order",
+   "q": "Bilde einen Satz.",
+   "items": [
+    "Esta",
+    "tarde",
+    "tengo",
+    "que",
+    "ayudar",
+    "a",
+    "mi",
+    "padre"
+   ],
+   "explain": "tener que + Infinitiv. ayudar a alguien."
+  },
+  {
+   "id": "spa-futuro-37",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Übersetze: Ich will Spanisch lernen.",
+   "answers": [
+    "Quiero aprender español.",
+    "quiero aprender español.",
+    "Yo quiero aprender español.",
+    "yo quiero aprender español."
+   ],
+   "exact": true,
+   "explain": "querer + Infinitiv."
+  },
+  {
+   "id": "spa-futuro-38",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze ir a: Este verano mi familia ___ ___ viajar a México.",
+   "gaps": [
+    [
+     "va",
+     "Va"
+    ],
+    [
+     "a",
+     "A"
+    ]
+   ],
+   "exact": true,
+   "explain": "mi familia = sie (Singular) → va a."
+  },
+  {
+   "id": "spa-futuro-39",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Ich gehe gerade.“ (salir)",
+   "options": [
+    "Estoy saliendo.",
+    "Estoy salido.",
+    "Estoy saliando.",
+    "Soy saliendo."
+   ],
+   "answer": 0,
+   "explain": "salir → saliendo. Verlaufsform immer mit estar."
+  },
+  {
+   "id": "spa-futuro-40",
+   "topic": "futuro",
+   "format": "tf",
+   "q": "Bei „ir a + Infinitiv“ wird nur „ir“ konjugiert.",
+   "answer": true,
+   "explain": "Richtig: voy a jugar, vamos a jugar. Der Infinitiv bleibt gleich."
+  },
+  {
+   "id": "spa-futuro-41",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Übersetze mit ir a: Es wird regnen.",
+   "answers": [
+    "Va a llover.",
+    "va a llover."
+   ],
+   "exact": true,
+   "explain": "Wetter: llover (regnen) → va a llover."
+  },
+  {
+   "id": "spa-futuro-42",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „Hay que llevar ropa de deporte.“?",
+   "options": [
+    "Man muss Sportkleidung mitbringen.",
+    "Es gibt Sportkleidung.",
+    "Ich habe Sportkleidung.",
+    "Sportkleidung ist teuer."
+   ],
+   "answer": 0,
+   "explain": "hay que + Infinitiv = man muss (allgemein). tener que bezieht sich auf eine Person."
+  },
+  {
+   "id": "spa-futuro-43",
+   "topic": "futuro",
+   "format": "free",
+   "q": "Schreibe auf Spanisch, was du in den nächsten Ferien vorhast (ir a) und was du vorher noch erledigen musst (tener que). 4–5 Sätze.",
+   "model": "En las vacaciones voy a viajar a España con mi familia. Vamos a visitar Barcelona. Voy a nadar en el mar. Pero antes tengo que hacer la maleta y tengo que estudiar para un examen.",
+   "criteria": [
+    "ir a + Infinitiv mindestens zweimal",
+    "tener que + Infinitiv",
+    "Zeitangaben",
+    "Formen von ir richtig"
+   ]
+  },
+  {
+   "id": "spa-futuro-44",
+   "topic": "futuro",
+   "format": "cloze",
+   "q": "Ergänze deber: Lea ___ estudiar más.",
+   "gaps": [
+    [
+     "debe",
+     "Debe"
+    ]
+   ],
+   "exact": true,
+   "explain": "deber + Infinitiv = sollen: debo, debes, debe …"
+  },
+  {
+   "id": "spa-futuro-45",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „Voy a ir al médico.“?",
+   "options": [
+    "Ich werde zum Arzt gehen.",
+    "Ich bin beim Arzt gewesen.",
+    "Ich gehe gerade zum Arzt.",
+    "Ich muss zum Arzt gehen."
+   ],
+   "answer": 0,
+   "explain": "ir a + ir: Das zweite ir ist der Infinitiv."
+  },
+  {
+   "id": "spa-futuro-46",
+   "topic": "futuro",
+   "format": "short",
+   "q": "Bilde das Gerundium von „decir“.",
+   "answers": [
+    "diciendo",
+    "Diciendo"
+   ],
+   "exact": true,
+   "explain": "decir ist unregelmäßig: diciendo (e → i)."
+  },
+  {
+   "id": "spa-futuro-47",
+   "topic": "futuro",
+   "format": "tf",
+   "q": "Das Gerundium von „ir“ heißt „yendo“.",
+   "answer": true,
+   "explain": "Richtig. yendo ist eine unregelmäßige Form: Estoy yendo a casa."
+  },
+  {
+   "id": "spa-futuro-48",
+   "topic": "futuro",
+   "format": "mc",
+   "q": "Was bedeutet „Los chicos están jugando en el parque.“?",
+   "options": [
+    "Die Jungen spielen gerade im Park.",
+    "Die Jungen spielen immer im Park.",
+    "Die Jungen werden im Park spielen.",
+    "Die Jungen haben im Park gespielt."
+   ],
+   "answer": 0,
+   "explain": "están jugando = spielen gerade."
+  },
+  {
+   "id": "spa-indefinido-01",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Konjugiere „hablar“ im pretérito indefinido: yo ___, tú ___, él ___, ellos ___",
+   "gaps": [
+    [
+     "hablé",
+     "Hablé"
+    ],
+    [
+     "hablaste",
+     "Hablaste"
+    ],
+    [
+     "habló",
+     "Habló"
+    ],
+    [
+     "hablaron",
+     "Hablaron"
+    ]
+   ],
+   "exact": true,
+   "hint": "-ar: é, aste, ó, amos, asteis, aron · -er/-ir: í, iste, ió, imos, isteis, ieron",
+   "explain": "hablar: hablé, hablaste, habló, hablamos, hablasteis, hablaron. Die Formen für yo und él tragen einen Akzent."
+  },
+  {
+   "id": "spa-indefinido-02",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Konjugiere „comer“ im pretérito indefinido: yo ___, tú ___, él ___, ellos ___",
+   "gaps": [
+    [
+     "comí",
+     "Comí"
+    ],
+    [
+     "comiste",
+     "Comiste"
+    ],
+    [
+     "comió",
+     "Comió"
+    ],
+    [
+     "comieron",
+     "Comieron"
+    ]
+   ],
+   "exact": true,
+   "hint": "-ar: é, aste, ó, amos, asteis, aron · -er/-ir: í, iste, ió, imos, isteis, ieron",
+   "explain": "comer: comí, comiste, comió, comimos, comisteis, comieron. Die Formen für yo und él tragen einen Akzent."
+  },
+  {
+   "id": "spa-indefinido-03",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Konjugiere „vivir“ im pretérito indefinido: yo ___, tú ___, él ___, ellos ___",
+   "gaps": [
+    [
+     "viví",
+     "Viví"
+    ],
+    [
+     "viviste",
+     "Viviste"
+    ],
+    [
+     "vivió",
+     "Vivió"
+    ],
+    [
+     "vivieron",
+     "Vivieron"
+    ]
+   ],
+   "exact": true,
+   "hint": "-ar: é, aste, ó, amos, asteis, aron · -er/-ir: í, iste, ió, imos, isteis, ieron",
+   "explain": "vivir: viví, viviste, vivió, vivimos, vivisteis, vivieron. Die Formen für yo und él tragen einen Akzent."
+  },
+  {
+   "id": "spa-indefinido-04",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Konjugiere „visitar“ im pretérito indefinido: yo ___, tú ___, él ___, ellos ___",
+   "gaps": [
+    [
+     "visité",
+     "Visité"
+    ],
+    [
+     "visitaste",
+     "Visitaste"
+    ],
+    [
+     "visitó",
+     "Visitó"
+    ],
+    [
+     "visitaron",
+     "Visitaron"
+    ]
+   ],
+   "exact": true,
+   "hint": "-ar: é, aste, ó, amos, asteis, aron · -er/-ir: í, iste, ió, imos, isteis, ieron",
+   "explain": "visitar: visité, visitaste, visitó, visitamos, visitasteis, visitaron. Die Formen für yo und él tragen einen Akzent."
+  },
+  {
+   "id": "spa-indefinido-05",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Konjugiere „escribir“ im pretérito indefinido: yo ___, tú ___, él ___, ellos ___",
+   "gaps": [
+    [
+     "escribí",
+     "Escribí"
+    ],
+    [
+     "escribiste",
+     "Escribiste"
+    ],
+    [
+     "escribió",
+     "Escribió"
+    ],
+    [
+     "escribieron",
+     "Escribieron"
+    ]
+   ],
+   "exact": true,
+   "hint": "-ar: é, aste, ó, amos, asteis, aron · -er/-ir: í, iste, ió, imos, isteis, ieron",
+   "explain": "escribir: escribí, escribiste, escribió, escribimos, escribisteis, escribieron. Die Formen für yo und él tragen einen Akzent."
+  },
+  {
+   "id": "spa-indefinido-06",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Welche Form bedeutet „er sprach / er hat gesprochen“?",
+   "options": [
+    "habló",
+    "hablo",
+    "habla",
+    "hablé"
+   ],
+   "answer": 0,
+   "explain": "Der Akzent macht den Unterschied: hablo = ich spreche, habló = er sprach."
+  },
+  {
+   "id": "spa-indefinido-07",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Welche Form bedeutet „ich aß / ich habe gegessen“?",
+   "options": [
+    "comí",
+    "como",
+    "comió",
+    "comía"
+   ],
+   "answer": 0,
+   "explain": "comí = ich aß. comió = er aß."
+  },
+  {
+   "id": "spa-indefinido-08",
+   "topic": "indefinido",
+   "format": "tf",
+   "q": "„hablamos“ kann Präsens (wir sprechen) und indefinido (wir sprachen) sein.",
+   "answer": true,
+   "explain": "Richtig. Bei -ar- und -ir-Verben ist die nosotros-Form gleich. Der Zusammenhang (ayer, hoy) entscheidet."
+  },
+  {
+   "id": "spa-indefinido-09",
+   "topic": "indefinido",
+   "format": "match",
+   "q": "Ordne die Formen von ir/ser im indefinido zu.",
+   "pairs": [
+    [
+     "yo",
+     "fui"
+    ],
+    [
+     "tú",
+     "fuiste"
+    ],
+    [
+     "él",
+     "fue"
+    ],
+    [
+     "nosotros",
+     "fuimos"
+    ],
+    [
+     "ellos",
+     "fueron"
+    ]
+   ],
+   "explain": "ir und ser haben im indefinido die gleichen Formen: fui, fuiste, fue, fuimos, fuisteis, fueron."
+  },
+  {
+   "id": "spa-indefinido-10",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (ir)",
+   "answers": [
+    "fui",
+    "Fui"
+   ],
+   "exact": true,
+   "explain": "ir → fui. Fui al cine = Ich ging ins Kino."
+  },
+  {
+   "id": "spa-indefinido-11",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: ella (ir)",
+   "answers": [
+    "fue",
+    "Fue"
+   ],
+   "exact": true,
+   "explain": "ir → fue (ohne Akzent)."
+  },
+  {
+   "id": "spa-indefinido-12",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (hacer)",
+   "answers": [
+    "hice",
+    "Hice"
+   ],
+   "exact": true,
+   "explain": "hacer: hice, hiciste, hizo, hicimos, hicisteis, hicieron."
+  },
+  {
+   "id": "spa-indefinido-13",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: él (hacer)",
+   "answers": [
+    "hizo",
+    "Hizo"
+   ],
+   "exact": true,
+   "explain": "hacer → hizo. Vor o schreibt man z statt c."
+  },
+  {
+   "id": "spa-indefinido-14",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (tener)",
+   "answers": [
+    "tuve",
+    "Tuve"
+   ],
+   "exact": true,
+   "explain": "tener: tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron."
+  },
+  {
+   "id": "spa-indefinido-15",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: nosotros (estar)",
+   "answers": [
+    "estuvimos",
+    "Estuvimos"
+   ],
+   "exact": true,
+   "explain": "estar: estuve, estuviste, estuvo, estuvimos …"
+  },
+  {
+   "id": "spa-indefinido-16",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (jugar)",
+   "answers": [
+    "jugué",
+    "Jugué"
+   ],
+   "exact": true,
+   "explain": "Bei -gar wird in der yo-Form -gué geschrieben, damit die Aussprache bleibt."
+  },
+  {
+   "id": "spa-indefinido-17",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (buscar)",
+   "answers": [
+    "busqué",
+    "Busqué"
+   ],
+   "exact": true,
+   "explain": "Bei -car wird in der yo-Form -qué geschrieben: buscar → busqué."
+  },
+  {
+   "id": "spa-indefinido-18",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (empezar)",
+   "answers": [
+    "empecé",
+    "Empecé"
+   ],
+   "exact": true,
+   "explain": "Bei -zar wird z vor e zu c: empezar → empecé."
+  },
+  {
+   "id": "spa-indefinido-19",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: él (leer)",
+   "answers": [
+    "leyó",
+    "Leyó"
+   ],
+   "exact": true,
+   "explain": "leer: leí, leíste, leyó, leímos, leísteis, leyeron."
+  },
+  {
+   "id": "spa-indefinido-20",
+   "topic": "indefinido",
+   "format": "match",
+   "q": "Ordne die Signalwörter zu.",
+   "pairs": [
+    [
+     "ayer",
+     "gestern"
+    ],
+    [
+     "anteayer",
+     "vorgestern"
+    ],
+    [
+     "el año pasado",
+     "letztes Jahr"
+    ],
+    [
+     "la semana pasada",
+     "letzte Woche"
+    ],
+    [
+     "hace dos días",
+     "vor zwei Tagen"
+    ]
+   ],
+   "explain": "Diese Zeitangaben zeigen einen abgeschlossenen Zeitpunkt → indefinido."
+  },
+  {
+   "id": "spa-indefinido-21",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Welcher Satz steht im indefinido?",
+   "options": [
+    "Ayer visité a mi abuela.",
+    "Visito a mi abuela.",
+    "Voy a visitar a mi abuela.",
+    "Estoy visitando a mi abuela."
+   ],
+   "answer": 0,
+   "explain": "ayer + visité (yo, indefinido)."
+  },
+  {
+   "id": "spa-indefinido-22",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: Ayer Ben ___ (jugar) al fútbol y ___ (ganar).",
+   "gaps": [
+    [
+     "jugó",
+     "Jugó"
+    ],
+    [
+     "ganó",
+     "Ganó"
+    ]
+   ],
+   "exact": true,
+   "explain": "él/ella: -ó mit Akzent."
+  },
+  {
+   "id": "spa-indefinido-23",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: El sábado pasado nosotros ___ (ir) a la playa.",
+   "gaps": [
+    [
+     "fuimos",
+     "Fuimos"
+    ]
+   ],
+   "exact": true,
+   "explain": "ir → fuimos."
+  },
+  {
+   "id": "spa-indefinido-24",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: ¿Qué ___ (hacer, tú) ayer?",
+   "gaps": [
+    [
+     "hiciste",
+     "Hiciste"
+    ]
+   ],
+   "exact": true,
+   "explain": "hacer → hiciste (tú)."
+  },
+  {
+   "id": "spa-indefinido-25",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: Mis padres ___ (comprar) un coche nuevo.",
+   "gaps": [
+    [
+     "compraron",
+     "Compraron"
+    ]
+   ],
+   "exact": true,
+   "explain": "ellos → -aron."
+  },
+  {
+   "id": "spa-indefinido-26",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: Anoche yo ___ (ver) una película.",
+   "gaps": [
+    [
+     "vi",
+     "Vi"
+    ]
+   ],
+   "exact": true,
+   "explain": "ver: vi, viste, vio, vimos, visteis, vieron (ohne Akzent)."
+  },
+  {
+   "id": "spa-indefinido-27",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Übersetze: Gestern war ich im Kino.",
+   "answers": [
+    "Ayer fui al cine.",
+    "ayer fui al cine.",
+    "Ayer estuve en el cine.",
+    "ayer estuve en el cine."
+   ],
+   "exact": true,
+   "explain": "„ins Kino gehen“ → fui al cine. Oder „im Kino sein“ → estuve en el cine."
+  },
+  {
+   "id": "spa-indefinido-28",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Übersetze: Letztes Jahr reisten wir nach Spanien.",
+   "answers": [
+    "El año pasado viajamos a España.",
+    "el año pasado viajamos a España.",
+    "Viajamos a España el año pasado.",
+    "viajamos a España el año pasado."
+   ],
+   "exact": true,
+   "explain": "viajar → viajamos (nosotros)."
+  },
+  {
+   "id": "spa-indefinido-29",
+   "topic": "indefinido",
+   "format": "order",
+   "q": "Ordne die Erzählung.",
+   "items": [
+    "El sábado pasado me levanté temprano.",
+    "Primero desayuné con mi familia.",
+    "Después fuimos en tren a Erfurt.",
+    "Allí visitamos la catedral.",
+    "Por la noche volvimos a casa."
+   ],
+   "explain": "Zeitangaben und Verbindungswörter zeigen die Reihenfolge."
+  },
+  {
+   "id": "spa-indefinido-30",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Was bedeutet „Lea nació en 2012.“?",
+   "options": [
+    "Lea wurde 2012 geboren.",
+    "Lea zog 2012 um.",
+    "Lea fing 2012 an zu lernen.",
+    "Lea war 2012 krank."
+   ],
+   "answer": 0,
+   "explain": "nacer = geboren werden. nació = wurde geboren."
+  },
+  {
+   "id": "spa-indefinido-31",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Welche Antwort passt? „¿Qué tal el fin de semana?“",
+   "options": [
+    "Muy bien. Fui a la playa con mis amigos.",
+    "Muy bien. Voy a la playa.",
+    "Mañana voy a nadar.",
+    "Estoy en la playa."
+   ],
+   "answer": 0,
+   "explain": "Die Frage bezieht sich auf das vergangene Wochenende → indefinido."
+  },
+  {
+   "id": "spa-indefinido-32",
+   "topic": "indefinido",
+   "format": "tf",
+   "q": "„fue“ kann „er ging“ und „er war“ bedeuten.",
+   "answer": true,
+   "explain": "Richtig. ir und ser haben im indefinido dieselben Formen."
+  },
+  {
+   "id": "spa-indefinido-33",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Was ist richtig? „Gestern hatte ich einen Test.“",
+   "options": [
+    "Ayer tuve un examen.",
+    "Ayer tengo un examen.",
+    "Ayer tené un examen.",
+    "Ayer tuvo un examen."
+   ],
+   "answer": 0,
+   "explain": "tener → tuve (yo)."
+  },
+  {
+   "id": "spa-indefinido-34",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Welche Form gehört NICHT zum indefinido?",
+   "options": [
+    "hablaba",
+    "hablé",
+    "hablaron",
+    "hablaste"
+   ],
+   "answer": 0,
+   "explain": "hablaba ist das pretérito imperfecto (Klasse 8), nicht das indefinido."
+  },
+  {
+   "id": "spa-indefinido-35",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: ellos (decir)",
+   "answers": [
+    "dijeron",
+    "Dijeron"
+   ],
+   "exact": true,
+   "explain": "decir: dije, dijiste, dijo, dijimos, dijisteis, dijeron."
+  },
+  {
+   "id": "spa-indefinido-36",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (venir)",
+   "answers": [
+    "vine",
+    "Vine"
+   ],
+   "exact": true,
+   "explain": "venir: vine, viniste, vino, vinimos, vinisteis, vinieron."
+  },
+  {
+   "id": "spa-indefinido-37",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Was bedeutet „En 1492 Cristóbal Colón llegó a América.“?",
+   "options": [
+    "1492 kam Christoph Kolumbus in Amerika an.",
+    "1492 verließ Kolumbus Amerika.",
+    "1492 wurde Kolumbus geboren.",
+    "1492 entdeckte Kolumbus Spanien."
+   ],
+   "answer": 0,
+   "explain": "llegar a = ankommen in. Mit seiner Ankunft begann die spanische Eroberung (conquista) Amerikas."
+  },
+  {
+   "id": "spa-indefinido-38",
+   "topic": "indefinido",
+   "format": "free",
+   "q": "Erzähle auf Spanisch im pretérito indefinido, was du am letzten Wochenende gemacht hast (5 Sätze).",
+   "model": "El sábado pasado me levanté a las nueve. Por la mañana jugué al fútbol con Jonas. Por la tarde fui al cine con mi hermana. Vimos una película muy divertida. El domingo visité a mis abuelos.",
+   "criteria": [
+    "Zeitangaben (el sábado pasado, ayer …)",
+    "mindestens fünf Verben im indefinido",
+    "unregelmäßige Formen (fui, hice …) richtig",
+    "Akzente bei yo/él-Formen"
+   ]
+  },
+  {
+   "id": "spa-indefinido-39",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (llegar)",
+   "answers": [
+    "llegué",
+    "Llegué"
+   ],
+   "exact": true,
+   "explain": "Bei -gar wird in der yo-Form -gué geschrieben: llegué."
+  },
+  {
+   "id": "spa-indefinido-40",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: tú (estudiar)",
+   "answers": [
+    "estudiaste",
+    "Estudiaste"
+   ],
+   "exact": true,
+   "explain": "tú-Form: -aste, ohne Akzent."
+  },
+  {
+   "id": "spa-indefinido-41",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: yo (poner)",
+   "answers": [
+    "puse",
+    "Puse"
+   ],
+   "exact": true,
+   "explain": "poner: puse, pusiste, puso, pusimos, pusisteis, pusieron."
+  },
+  {
+   "id": "spa-indefinido-42",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Bilde das indefinido: ella (poder)",
+   "answers": [
+    "pudo",
+    "Pudo"
+   ],
+   "exact": true,
+   "explain": "poder: pude, pudiste, pudo …"
+  },
+  {
+   "id": "spa-indefinido-43",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: Mi abuelo ___ (trabajar) muchos años en una fábrica.",
+   "gaps": [
+    [
+     "trabajó",
+     "Trabajó"
+    ]
+   ],
+   "exact": true,
+   "explain": "él → -ó mit Akzent."
+  },
+  {
+   "id": "spa-indefinido-44",
+   "topic": "indefinido",
+   "format": "cloze",
+   "q": "Ergänze das indefinido: ¿Cuándo ___ (llegar, vosotros) a Madrid?",
+   "gaps": [
+    [
+     "llegasteis",
+     "Llegasteis"
+    ]
+   ],
+   "exact": true,
+   "explain": "vosotros → -asteis."
+  },
+  {
+   "id": "spa-indefinido-45",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Welche Zeitangabe passt NICHT zum indefinido?",
+   "options": [
+    "mañana",
+    "ayer",
+    "el lunes pasado",
+    "en 2020"
+   ],
+   "answer": 0,
+   "explain": "mañana (morgen) bezieht sich auf die Zukunft."
+  },
+  {
+   "id": "spa-indefinido-46",
+   "topic": "indefinido",
+   "format": "tf",
+   "q": "Unregelmäßige indefinido-Formen wie hice, tuve und estuve haben keinen Akzent.",
+   "answer": true,
+   "explain": "Richtig. Nur die regelmäßigen Formen (hablé, habló) tragen einen Akzent."
+  },
+  {
+   "id": "spa-indefinido-47",
+   "topic": "indefinido",
+   "format": "match",
+   "q": "Ordne die indefinido-Form (yo) dem Infinitiv zu.",
+   "pairs": [
+    [
+     "tener",
+     "tuve"
+    ],
+    [
+     "estar",
+     "estuve"
+    ],
+    [
+     "querer",
+     "quise"
+    ],
+    [
+     "saber",
+     "supe"
+    ],
+    [
+     "venir",
+     "vine"
+    ]
+   ],
+   "explain": "Diese Verben haben einen eigenen Stamm im indefinido."
+  },
+  {
+   "id": "spa-indefinido-48",
+   "topic": "indefinido",
+   "format": "short",
+   "q": "Übersetze: Wir haben Pizza gegessen.",
+   "answers": [
+    "Comimos pizza.",
+    "comimos pizza.",
+    "Comimos una pizza.",
+    "comimos una pizza.",
+    "Nosotros comimos pizza.",
+    "nosotros comimos pizza."
+   ],
+   "exact": true,
+   "explain": "comer → comimos (nosotros)."
+  },
+  {
+   "id": "spa-indefinido-49",
+   "topic": "indefinido",
+   "format": "mc",
+   "q": "Was bedeutet „Me gustó mucho la película.“?",
+   "options": [
+    "Der Film hat mir sehr gefallen.",
+    "Der Film gefällt mir sehr.",
+    "Der Film wird mir gefallen.",
+    "Mir gefallen Filme."
+   ],
+   "answer": 0,
+   "explain": "gustó ist das indefinido von gustar."
+  }
+ ]
+}

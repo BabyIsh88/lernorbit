@@ -1,5 +1,17 @@
 # Änderungen
 
+## 0.1.44
+- **Sechs neue Fächer** nach den Lehrplänen für das Gymnasium in Thüringen, Aufgaben für Klasse 7/8 mit ein paar
+  Wiederholungsthemen: Englisch (721 Aufgaben), Spanisch als zweite Fremdsprache (489), Geschichte (586), Ethik (591),
+  Musik (616) und Medienbildung und Informatik (602), mindestens 48 je Thema. Alle Texte selbst geschrieben.
+  Die Fächer starten ausgeschaltet.
+- **Fächer nach Klassenstufe**: Ist eine Klasse eingestellt, erscheinen nur die Fächer, die es dort gibt (Chemie,
+  Physik, Biologie ab 7, Spanisch ab 6, Musik und MBI bis 10). Ein schon eingeschaltetes Fach bleibt sichtbar,
+  Sterne bleiben erhalten. Katalogthemen höherer Klassen kommen nicht dran und sind im Katalog markiert.
+- **Klassenbuch**: Die neuen Fächer werden in EduPage erkannt (Fachnamen) und ihr Stoff den Themen zugeordnet; die
+  Stichwörter stehen in `packs/klassenbuch/<fach>.json`. Englisch wird damit nicht mehr übergangen.
+- Doku: „Gymnasium Thüringen, Klasse 5–12; Regelschule folgt“.
+
 ## 0.1.43
 - **Zufallsaufgaben in Physik, Chemie, Geografie, Biologie und Deutsch**: 51 Aufgabenarten, die wie in Mathe bei
   jedem Stellen neue Zahlen bzw. Wörter bekommen, ausgewählt nach den Thüringer Lehrplänen Klasse 7/8: Physik 17

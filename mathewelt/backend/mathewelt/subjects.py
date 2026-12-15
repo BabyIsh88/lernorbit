@@ -18,7 +18,42 @@ SUBJECTS: list[tuple[str, str, str, str, int, int]] = [
     ("chemie", "Chemie", "#9B59B6", "mdi:flask-outline", 0, 40),
     ("physik", "Physik", "#F39C12", "mdi:lightning-bolt", 0, 50),
     ("biologie", "Biologie", "#16A085", "mdi:leaf", 0, 60),
+    # 0.1.44: weitere Fächer des Gymnasiums (Thüringen); starten ausgeschaltet
+    ("englisch", "Englisch", "#2563EB", "mdi:translate", 0, 70),
+    ("spanisch", "Spanisch", "#DC2626", "mdi:translate-variant", 0, 80),
+    ("geschichte", "Geschichte", "#A16207", "mdi:castle", 0, 90),
+    ("ethik", "Ethik", "#7C3AED", "mdi:scale-balance", 0, 100),
+    ("musik", "Musik", "#DB2777", "mdi:music", 0, 110),
+    ("mbi", "Medienbildung und Informatik", "#0891B2", "mdi:laptop", 0, 120),
 ]
+
+# 0.1.44: In welchen Klassenstufen ein Fach am Gymnasium in Thüringen unterrichtet wird. Ist eine Klasse
+# eingestellt, erscheinen nur die Fächer dieser Klasse (ein schon eingeschaltetes Fach bleibt sichtbar).
+GRADES: dict[str, tuple[int, int]] = {
+    MATH: (5, 12), "deutsch": (5, 12), "geografie": (5, 12), "chemie": (7, 12), "physik": (7, 12),
+    "biologie": (7, 12), "englisch": (5, 12), "spanisch": (6, 12), "geschichte": (5, 12), "ethik": (5, 12),
+    "musik": (5, 10), "mbi": (5, 10),
+}
+
+
+def in_grade(subject: str, grade) -> bool:
+    """Gehört das Fach zur Klasse? Ohne eingestellte Klasse: ja."""
+    try:
+        g = int(grade)
+    except (TypeError, ValueError):
+        return True
+    lo, hi = GRADES.get(subject, (5, 12))
+    return lo <= g <= hi
+
+
+def topic_in_grade(topic_grade: str, grade) -> bool:
+    """Ein Thema „7/8“ kommt ab Klasse 7; frühere Themen bleiben als Wiederholung."""
+    try:
+        g = int(grade)
+        lo = int(str(topic_grade).replace("–", "/").replace("-", "/").split("/")[0])
+    except (TypeError, ValueError):
+        return True
+    return lo <= g
 
 # Standardregel für neue Fächer: alle Pflichtaufgaben bearbeitet und mindestens
 # 80 % richtig, Nachbearbeitung zählt.
