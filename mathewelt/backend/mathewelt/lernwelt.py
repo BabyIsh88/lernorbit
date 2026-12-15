@@ -227,7 +227,7 @@ def today_plan(m) -> dict:
     t = m.today_state()
     items = []
     for s in m.subjects():
-        if s["archived"]:
+        if s["archived"] or not s["in_grade"]:
             continue
         sid = s["id"]
         plan = plan_for(m, sid, today)
@@ -297,14 +297,17 @@ def stars_detail(m, history: int = 30) -> list[dict]:
 
 def parent_view(m) -> dict:
     from . import katalog
-    subs = []
+    subs, hidden = [], []
     for s in m.subjects():
         if s["archived"]:
+            continue
+        if not s["in_grade"]:
+            hidden.append(s["name"])
             continue
         subs.append({"id": s["id"], "name": s["name"], "color": s["color"], "icon": s["icon"],
                      "enabled": bool(s["enabled"]), "fixed": s["id"] == MATH, "rules": s["rules"],
                      "available": 1 if s["id"] == MATH else katalog.available_count(m, s["id"]),
                      "has_catalog": s["id"] != MATH and katalog.has_catalog(m, s["id"]), "plan": plan_for(m, s["id"]),
                      "auto": m.math_daily_count() if s["id"] == MATH else auto_count(m, s["id"])})
-    return {"subjects": subs, "pending": pending_plans(m), "weekdays": WEEKDAY_NAMES,
+    return {"subjects": subs, "hidden_by_grade": hidden, "pending": pending_plans(m), "weekdays": WEEKDAY_NAMES,
             "max_count": MAX_COUNT, "auto_count": auto_on(m), "today": today_plan(m), "reviews": len(katalog.pending_reviews(m))}

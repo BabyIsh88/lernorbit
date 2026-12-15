@@ -1,0 +1,136 @@
+{
+ "subject_words": [
+  "geschichte",
+  "gesch"
+ ],
+ "grades": [
+  5,
+  12
+ ],
+ "keywords": {
+  "roemer": [
+   "roem",
+   "antike",
+   "republik",
+   "caesar",
+   "augustus",
+   "limes",
+   "germanen",
+   "voelkerwanderung",
+   "legion"
+  ],
+  "mittelalter": [
+   "mittelalter",
+   "lehns",
+   "grundherr",
+   "kloster",
+   "burg",
+   "ritter",
+   "staende",
+   "kreuzz",
+   "pest"
+  ],
+  "neuzeit": [
+   "renaissance",
+   "humanis",
+   "gutenberg",
+   "buchdruck",
+   "entdeck",
+   "kolumbus",
+   "fugger",
+   "weltbild",
+   "eroberung"
+  ],
+  "reformation": [
+   "reformation",
+   "luther",
+   "ablass",
+   "thesen",
+   "bauernkrieg",
+   "dreissigj",
+   "westfael",
+   "konfession"
+  ],
+  "absolutismus": [
+   "absolutis",
+   "ludwig xiv",
+   "sonnenkoenig",
+   "versailles",
+   "merkantil",
+   "residenz",
+   "barock",
+   "manufaktur"
+  ],
+  "aufklaerung": [
+   "aufklaerung",
+   "kant",
+   "montesquieu",
+   "gewaltenteilung",
+   "friedrich ii",
+   "reformabsol",
+   "toleranz",
+   "weimar"
+  ],
+  "revolution": [
+   "franzoesische rev",
+   "revolution 1789",
+   "bastille",
+   "menschenrechte",
+   "generalstaende",
+   "jakobiner",
+   "robespierre",
+   "dritter stand"
+  ],
+  "napoleon": [
+   "napoleon",
+   "rheinbund",
+   "preussische reform",
+   "tilsit",
+   "hardenberg",
+   "befreiungskrieg",
+   "code civil",
+   "voelkerschlacht"
+  ],
+  "industrialisierung": [
+   "industrial",
+   "soziale frage",
+   "dampfmaschine",
+   "arbeiter",
+   "fabrik",
+   "eisenbahn",
+   "marx",
+   "gewerkschaft"
+  ],
+  "nationalstaat": [
+   "wiener kongress",
+   "vormaerz",
+   "1848",
+   "paulskirche",
+   "burschenschaft",
+   "wartburgfest",
+   "hambach",
+   "nationalismus",
+   "liberalismus"
+  ],
+  "kaiserreich": [
+   "kaiserreich",
+   "reichsgruendung",
+   "bismarck",
+   "kulturkampf",
+   "sozialistengesetz",
+   "sozialversicherung",
+   "1871",
+   "wilhelm"
+  ],
+  "imperialismus": [
+   "imperialis",
+   "kolonie",
+   "kolonial",
+   "erster weltkrieg",
+   "weltkrieg",
+   "sarajevo",
+   "1917",
+   "flottenbau"
+  ]
+ }
+}

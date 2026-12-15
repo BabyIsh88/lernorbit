@@ -1,0 +1,148 @@
+{
+ "subject_words": [
+  "ethik"
+ ],
+ "grades": [
+  5,
+  12
+ ],
+ "keywords": {
+  "judentum_christentum": [
+   "judentum",
+   "christentum",
+   "bibel",
+   "jesus",
+   "tora",
+   "synagoge",
+   "zehn gebote",
+   "gleichnis",
+   "abraham",
+   "mose"
+  ],
+  "mythen": [
+   "mythos",
+   "mythen",
+   "mythologie",
+   "prometheus",
+   "ikarus",
+   "schoepfung",
+   "goetter",
+   "weltbild",
+   "logos"
+  ],
+  "erwachsen": [
+   "erwachsen",
+   "jugend",
+   "pubertaet",
+   "freiheit",
+   "autonomie",
+   "muendig",
+   "identitaet",
+   "gruppenzwang",
+   "lebensziel",
+   "volljaehrig"
+  ],
+  "werte": [
+   "wert",
+   "norm",
+   "menschenrecht",
+   "menschenwuerde",
+   "grundgesetz",
+   "tugend",
+   "kinderrecht",
+   "toleranz",
+   "kategorisch"
+  ],
+  "gewissen": [
+   "gewissen",
+   "dilemma",
+   "kohlberg",
+   "heinz",
+   "freud",
+   "zivilcourage",
+   "perspektivwechsel",
+   "schuld",
+   "reue"
+  ],
+  "liebe": [
+   "liebe",
+   "freundschaft",
+   "partnerschaft",
+   "sexualitaet",
+   "familie",
+   "eros",
+   "agape",
+   "beziehung",
+   "vertrauen"
+  ],
+  "konflikte": [
+   "konflikt",
+   "streit",
+   "eisberg",
+   "ich-botschaft",
+   "zuhoeren",
+   "schlichtung",
+   "mediation",
+   "mobbing",
+   "eskalation",
+   "kompromiss"
+  ],
+  "islam": [
+   "islam",
+   "muslim",
+   "mohammed",
+   "koran",
+   "moschee",
+   "ramadan",
+   "saeule",
+   "mekka",
+   "sure",
+   "halal"
+  ],
+  "religionen": [
+   "religion",
+   "monotheis",
+   "abrahamitisch",
+   "ringparabel",
+   "nathan",
+   "weltreligion",
+   "dialog",
+   "religionsfreiheit",
+   "vergleich"
+  ],
+  "technik": [
+   "technik",
+   "erfindung",
+   "natur und kultur",
+   "kulturwesen",
+   "maengelwesen",
+   "industriali",
+   "digital",
+   "kuenstliche intelligenz",
+   "fortschritt"
+  ],
+  "umweltethik": [
+   "umwelt",
+   "umweltethik",
+   "nachhaltig",
+   "klima",
+   "tierschutz",
+   "oekolog",
+   "schweitzer",
+   "jonas",
+   "anthropozentr",
+   "artenschutz"
+  ],
+  "vorurteile": [
+   "vorurteil",
+   "wahrnehmung",
+   "urteil",
+   "stereotyp",
+   "manipulation",
+   "fake",
+   "taeuschung",
+   "hoehlengleichnis",
+   "diskriminier"
+  ]
+ }
+}

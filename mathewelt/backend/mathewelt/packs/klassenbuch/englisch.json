@@ -1,0 +1,128 @@
+{
+ "subject_words": [
+  "englisch",
+  "engl",
+  "english"
+ ],
+ "grades": [
+  5,
+  12
+ ],
+ "keywords": {
+  "present": [
+   "simple present",
+   "present progressive",
+   "present continuous",
+   "gegenwart",
+   "praesens",
+   "signal word",
+   "state verb"
+  ],
+  "comparison": [
+   "comparison",
+   "comparative",
+   "superlative",
+   "steigerung",
+   "vergleich",
+   "adjective"
+  ],
+  "past": [
+   "simple past",
+   "past progressive",
+   "past continuous",
+   "vergangenheit",
+   "irregular verb",
+   "unregelmaessig",
+   "story"
+  ],
+  "perfect": [
+   "present perfect",
+   "past perfect",
+   "perfekt",
+   "since",
+   "already",
+   "vorvergangenheit"
+  ],
+  "future": [
+   "future",
+   "going to",
+   "will-future",
+   "zukunft",
+   "futur",
+   "plans"
+  ],
+  "passive": [
+   "passive",
+   "passiv",
+   "active",
+   "by-agent"
+  ],
+  "conditionals": [
+   "if-clause",
+   "if clause",
+   "conditional",
+   "bedingung",
+   "type i",
+   "type ii",
+   "unless"
+  ],
+  "relative": [
+   "relative",
+   "relativ",
+   "contact clause",
+   "who which",
+   "whose",
+   "defining"
+  ],
+  "reported": [
+   "reported",
+   "indirect",
+   "indirekte rede",
+   "backshift",
+   "direct speech",
+   "say and tell"
+  ],
+  "adverbs": [
+   "adverb",
+   "-ly",
+   "manner",
+   "adjective or adverb",
+   "art und weise"
+  ],
+  "modals": [
+   "modal",
+   "substitute",
+   "ersatzform",
+   "have to",
+   "be able to",
+   "allowed",
+   "mustn"
+  ],
+  "tags": [
+   "question tag",
+   "frageanhaengsel",
+   "anhaengsel",
+   "intonation",
+   "nicht wahr"
+  ],
+  "gerund": [
+   "gerund",
+   "-ing",
+   "participle",
+   "partizip",
+   "infinitiv"
+  ],
+  "vocab": [
+   "vocabulary",
+   "vokabel",
+   "wortschatz",
+   "british",
+   "american",
+   "environment",
+   "media",
+   "school",
+   "great britain",
+   "word formation"
+  ]
+ }
+}

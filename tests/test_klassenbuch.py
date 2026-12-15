@@ -41,8 +41,8 @@ def by_text(ov):
 def test_zuordnung_fach_und_thema(mw):
     assert klassenbuch.map_subject("Mathematik") == "mathe"
     assert klassenbuch.map_subject("Geografie") == "geografie"
-    assert klassenbuch.map_subject("Matheförderung") is None
-    assert klassenbuch.map_subject("Englisch") is None
+    assert klassenbuch.map_subject("Englisch") == "englisch"                # seit 0.1.44 ein eigenes Fach
+    assert klassenbuch.map_subject("Sport") is None
     m = klassenbuch.match(mw, "mathe", "Terme ausklammern")
     assert (m["topic"], m["sub"]) == ("terme", "term.ausklammern")
     m = klassenbuch.match(mw, "mathe", "Kürzen und Erweitern von Brüchen")
@@ -72,7 +72,7 @@ def test_abruf_und_vorschlaege(mw, edupage):
     assert e["Terme ausklammern"]["status"] == "neu"
     assert e["Terme ausklammern"]["match"]["label"] == "Terme → Ausklammern"
     assert e["Der Regenwurm"]["status"] == "neu" and e["Der Regenwurm"]["match"]["target"] == "ringelwuermer"
-    assert "mdl. Lk Dialogues" not in e and "Brüche" not in e             # Englisch, Förderunterricht: nicht zugeordnet
+    assert e["mdl. Lk Dialogues"]["subject_id"] == "englisch" and "Brüche" not in e  # Förderunterricht: nicht zugeordnet
     assert ov["applied"] == []                                            # Standard: nur Vorschlag
     klassenbuch.fetch(mw)                                                 # zweiter Abruf: kürzer, keine Doppelten
     assert len(edupage[1][1]) == 7
@@ -106,7 +106,7 @@ def test_automatisch_freischalten_mit_meldung(mw, edupage, ha):
     ov = klassenbuch.fetch(mw)
     assert ov["applied"] == ["Biologie: Ringelwürmer (Regenwurm)"]          # Mathe nie automatisch (0.1.18)
     assert ("mathewelt_klassenbuch", {"freigeschaltet": ov["applied"]}) in ha.events
-    assert {g["subject_id"]: g["status"] for g in ov["topics"]} == {"mathe": "neu", "biologie": "frei"}
+    assert {g["subject_id"]: g["status"] for g in ov["topics"]} == {"mathe": "neu", "biologie": "frei", "englisch": "unbekannt"}
     katalog.set_topic(mw, "biologie", "ringelwuermer", False, "Papa")     # später wieder aus: kein erneutes Einschalten ohne neuen Abruf
     assert klassenbuch.fetch(mw)["applied"] == ["Biologie: Ringelwürmer (Regenwurm)"]
 
@@ -152,7 +152,7 @@ def test_api(client, tmp_path, monkeypatch):  # noqa: F811
     assert "geheim" not in r.text
     klassenbuch._thread.join(5)
     r = client.get("api/parent/klassenbuch", headers=HP)
-    assert r.json()["running"] is False and len(r.json()["topics"]) == 2
+    assert r.json()["running"] is False and len(r.json()["topics"]) == 3
     r = client.post("api/parent/klassenbuch/freischalten", headers=HP, json={"subject": "biologie", "target": "ringelwuermer"})
     assert r.status_code == 200
     r = client.put("api/parent/settings", headers=HP, json={"klassenbuch_auto": True})

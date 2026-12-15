@@ -6,7 +6,8 @@ import { ferienCard } from "./child.js";
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
 import { DAY_MARK, badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
 
-export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿" };
+export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿",
+  englisch: "🇬🇧", spanisch: "🇪🇸", geschichte: "🏰", ethik: "⚖️", musik: "🎵", mbi: "💻" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
 let planView = "jetzt"; // Lernplan-Tabelle: "jetzt" oder "naechste" (vorgemerkter Plan)
 
@@ -239,7 +240,8 @@ export async function pSubjects(root) {
 
     // Fächer
     const sc = h("div", { class: "card" }, h("h2", {}, "Fächer"),
-      h("p", { class: "small muted" }, "Mathematik ist fest eingestellt. Die anderen Fächer lassen sich einschalten, sobald es für sie geprüfte Aufgaben gibt. Die Erfolgsregel sagt, wie viel Prozent richtig sein müssen, damit es einen Stern gibt."));
+      h("p", { class: "small muted" }, "Mathematik ist fest eingestellt. Die anderen Fächer lassen sich einschalten, sobald es für sie geprüfte Aufgaben gibt. Die Erfolgsregel sagt, wie viel Prozent richtig sein müssen, damit es einen Stern gibt."),
+      (v.hidden_by_grade || []).length ? h("p", { class: "small muted" }, `Nicht in dieser Klassenstufe und deshalb ausgeblendet: ${v.hidden_by_grade.join(", ")}. Die Klasse stellst du unter Einstellungen ein.`) : null);
     for (const s of v.subjects) {
       const pctIn = h("input", { type: "number", min: 50, max: 100, value: s.rules.success_pct ?? 80, style: { width: "5em" }, disabled: s.fixed });
       const retry = h("input", { type: "checkbox", checked: s.rules.retry_counts !== false, disabled: s.fixed });

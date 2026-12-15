@@ -105,6 +105,22 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
         "schreiben": ["inhaltsangabe", "bericht", "eroerterung", "beschreibung", "argumentieren"],
     },
 }
+
+
+def _load_extra_subjects() -> None:
+    """0.1.44: Fachnamen und Stichwörter der neuen Fächer stehen neben den Paketen in packs/klassenbuch/<fach>.json."""
+    import json
+    from pathlib import Path
+    for path in sorted((Path(__file__).parent / "packs" / "klassenbuch").glob("*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        sid = path.stem
+        for w in d.get("subject_words", []):
+            if (w, sid) not in SUBJECT_WORDS:
+                SUBJECT_WORDS.append((w, sid))
+        KEYWORDS.setdefault(sid, {}).update(d.get("keywords", {}))
+
+
+_load_extra_subjects()
 STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "mit", "von", "vom", "zum",
         "zur", "fuer", "auf", "aus", "bei", "nach", "ueber", "unter", "im", "in", "am", "an", "zu", "als",
         "einfuehrung", "wiederholung", "uebung", "uebungen", "ueben", "test", "kontrolle", "lernkontrolle",
@@ -997,9 +1013,10 @@ def plan_proposal(m) -> list[dict]:
             days.setdefault(sid, set()).add(wd)
     week = proposal_week(today)
     out = []
+    from .subjects import in_grade
     for row in m.db.q("SELECT id, name, enabled FROM subjects WHERE archived=0 AND id!='mathe' ORDER BY sort, id"):
         sid = row["id"]
-        if sid not in days:
+        if sid not in days or not (row["enabled"] or in_grade(sid, m.settings.get("child_grade"))):
             continue
         practice = {(wd + 1) % 5 if wd < 4 else 0 for wd in days[sid]}
         current = lernwelt.plan_for(m, sid, week)

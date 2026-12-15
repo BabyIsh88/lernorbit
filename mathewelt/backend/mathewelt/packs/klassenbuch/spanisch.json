@@ -1,0 +1,123 @@
+{
+ "subject_words": [
+  "spanisch",
+  "span",
+  "espanol"
+ ],
+ "grades": [
+  6,
+  12
+ ],
+ "keywords": {
+  "grundlagen": [
+   "saludo",
+   "presentar",
+   "artikel",
+   "articulo",
+   "plural",
+   "genus",
+   "numero",
+   "zahlen",
+   "vorstellen",
+   "begruess"
+  ],
+  "presente": [
+   "presente",
+   "praesens",
+   "konjug",
+   "ser y estar",
+   "estar",
+   "hay",
+   "verbo",
+   "pregunta",
+   "fragewort",
+   "unregelm"
+  ],
+  "familia": [
+   "familia",
+   "familie",
+   "posesiv",
+   "possessiv",
+   "aspecto",
+   "aussehen",
+   "ropa",
+   "kleidung",
+   "comparac",
+   "vergleich"
+  ],
+  "escuela": [
+   "escuela",
+   "colegio",
+   "instituto",
+   "schule",
+   "asignatura",
+   "hora",
+   "uhrzeit",
+   "horario",
+   "ordinal"
+  ],
+  "tiempo_libre": [
+   "tiempo libre",
+   "freizeit",
+   "hobby",
+   "gustar",
+   "deporte",
+   "musica",
+   "encantar",
+   "aficion"
+  ],
+  "comida": [
+   "comida",
+   "essen",
+   "comer",
+   "compra",
+   "einkauf",
+   "mercado",
+   "restaurante",
+   "tapas",
+   "cocina",
+   "objektpronomen"
+  ],
+  "ciudad": [
+   "ciudad",
+   "stadt",
+   "barrio",
+   "wohnort",
+   "camino",
+   "wegbeschreib",
+   "imperativ",
+   "tiempo hace",
+   "wetter",
+   "clima"
+  ],
+  "rutina": [
+   "rutina",
+   "tagesablauf",
+   "reflexiv",
+   "dia a dia",
+   "levantarse",
+   "tagesroutine",
+   "alltag"
+  ],
+  "futuro": [
+   "ir a +",
+   "futuro",
+   "zukunft",
+   "planes",
+   "tener que",
+   "gerundio",
+   "gerundium",
+   "verlaufsform",
+   "modal"
+  ],
+  "indefinido": [
+   "indefinido",
+   "preterito",
+   "vergangenheit",
+   "pasado",
+   "ayer",
+   "fin de semana pasado",
+   "vacaciones"
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 """Lernorbit 0.1.0: Fächer, getrennte Sternenkonten, Umstellung alter Datenbanken."""
 
+from mathewelt.subjects import SUBJECTS
 import json
 import sqlite3
 from datetime import date
@@ -47,8 +48,9 @@ def test_neue_datenbank_hat_sechs_faecher(tmp_path):
     d = Database(tmp_path / "neu.sqlite")
     assert d.get_meta("schema_version") == 2
     rows = d.q("SELECT id, enabled FROM subjects ORDER BY sort")
-    assert [r["id"] for r in rows] == ["mathe", "deutsch", "geografie", "chemie", "physik", "biologie"]
-    assert [r["enabled"] for r in rows] == [1, 0, 0, 0, 0, 0]
+    assert [r["id"] for r in rows][:6] == ["mathe", "deutsch", "geografie", "chemie", "physik", "biologie"]
+    assert [r["id"] for r in rows] == [s[0] for s in SUBJECTS]
+    assert [r["enabled"] for r in rows] == [1] + [0] * (len(SUBJECTS) - 1)
     # Eine neue Datenbank braucht keine Sicherungskopie
     assert not (tmp_path / "backups").exists()
 
@@ -129,7 +131,8 @@ def test_ein_stern_je_fach_und_tag(mw):
     # zweiter Stern im selben Fach am selben Tag: wird nicht gebucht
     assert not mw._add_star("day:2026-11-09", 1, "daily", "2026-11-09", "system", "x", subject="deutsch")
     assert {s["subject"]: s["balance"] for s in mw.stars_all()} == {
-        "mathe": 1, "deutsch": 1, "geografie": 0, "chemie": 0, "physik": 0, "biologie": 1}
+        "mathe": 1, "deutsch": 1, "geografie": 0, "chemie": 0, "physik": 0, "biologie": 1,
+        **{s[0]: 0 for s in SUBJECTS[6:]}}
 
 
 def test_unbekanntes_fach_wird_abgelehnt(mw):

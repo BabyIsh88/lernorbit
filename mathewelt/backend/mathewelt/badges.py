@@ -114,7 +114,9 @@ SUBJECT_BADGES = {
 ENTDECKER_THEMEN, ENTDECKER_AUFGABEN, FACH_FEHLERHEFT = 3, 5, 5
 FORSCHER_THEMEN, ASS_THEMEN = 6, 3
 SUBJECT_STYLE = {"deutsch": ("book", "red"), "geografie": ("globe", "green"), "chemie": ("flask", "violet"),
-                 "physik": ("atom", "orange"), "biologie": ("leaf", "teal")}
+                 "physik": ("atom", "orange"), "biologie": ("leaf", "teal"), "englisch": ("letter", "blue"),
+                 "spanisch": ("letter", "red"), "geschichte": ("crown", "orange"), "ethik": ("scale", "violet"),
+                 "musik": ("heart", "red"), "mbi": ("grid", "blue")}
 PROFI_RUN = 10  # so viele Aufgaben eines Themas hintereinander beim ersten Versuch richtig
 TOPIC_ICONS = {"brueche": "pie", "multiplikation": "times", "division": "divide", "rationale": "plusminus",
                "zuordnungen": "scale", "terme": "letter", "gleichungen": "scale", "koordinaten": "grid",

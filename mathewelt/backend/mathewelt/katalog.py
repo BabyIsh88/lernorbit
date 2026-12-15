@@ -415,9 +415,13 @@ def _instance(b, rng) -> tuple[str, dict, str | None]:
 
 def _available(m, subject: str) -> list:
     """Aufgaben aus eingeschalteten, nicht pausierten Themen, die nicht gesperrt sind."""
-    return m.db.q("SELECT b.* FROM task_bank b JOIN subject_topics t ON t.subject_id=b.subject_id AND t.id=b.topic_id "
-                  "WHERE b.subject_id=? AND t.enabled=1 AND t.paused=0 AND b.locked=0 AND b.retired=0 ORDER BY b.id",
-                  (subject,))
+    from .subjects import topic_in_grade
+    g = m.settings.get("child_grade")
+    # 0.1.44: Themen höherer Klassen kommen nicht dran, auch wenn sie eingeschaltet sind
+    return [r for r in m.db.q("SELECT b.*, t.grade AS topic_grade FROM task_bank b JOIN subject_topics t "
+                              "ON t.subject_id=b.subject_id AND t.id=b.topic_id WHERE b.subject_id=? AND t.enabled=1 "
+                              "AND t.paused=0 AND b.locked=0 AND b.retired=0 ORDER BY b.id", (subject,))
+            if topic_in_grade(r["topic_grade"], g)]
 
 
 def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) -> list[tuple]:
@@ -720,6 +724,7 @@ def status_for_today(m, subject: str) -> str | None:
 
 
 def catalog(m, subject: str) -> dict:
+    from .subjects import topic_in_grade
     row = _subject_row(m, subject)
     sync(m)
     topics = []
@@ -741,6 +746,7 @@ def catalog(m, subject: str) -> dict:
         stats = m.db.one("SELECT COUNT(*) n, SUM(COALESCE(t.first_correct,0)) ok FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
                          "WHERE b.subject_id=? AND b.topic_id=? AND t.done=1 AND t.review IS NULL", (subject, t["id"]))
         topics.append({"id": t["id"], "name": t["name"], "grade": t["grade"], "sensitive": bool(t["sensitive"]),
+                       "later": not topic_in_grade(t["grade"], m.settings.get("child_grade")),
                        "note": t["note"], "enabled": bool(t["enabled"]), "paused": bool(t["paused"]), "tasks": tasks,
                        "answered": stats["n"] or 0, "first_correct": stats["ok"] or 0})
     return {"subject": subject, "name": row["name"], "color": row["color"], "enabled": bool(row["enabled"]),
