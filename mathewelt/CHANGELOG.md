@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.48
+- Elternbereich, Karte „Heute je Fach“: Es stehen nur noch die Fächer da, die heute drankommen. Ausgeschaltete Fächer
+  und Fächer ohne Aufgaben an diesem Tag sind ausgeblendet.
+
 ## 0.1.47
 - **Fächer aus dem Stundenplan einschalten:** Nach dem EduPage-Abruf schaltet Lernorbit jedes Fach ein, das in den
   letzten vier Wochen im Stundenplan stand und zur eingestellten Klasse passt. Dabei werden die Themen freigegeben, die
