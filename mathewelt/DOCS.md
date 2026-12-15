@@ -1,6 +1,6 @@
 # Lernorbit
 
-Lernen für ein Kind in sechs Fächern (Start mit Mathematik, Klasse 5–12) mit Sternen je Fach, Belohnungstag und Elternbereich.
+Lernen für ein Kind in 20 Fächern des Gymnasiums (Thüringen, Klasse 5–12) mit Sternen je Fach, Belohnungstag und Elternbereich.
 Bis Version 0.6.9 hieß die App „Mathewelt“. Umstieg siehe unten unter „Daten“.
 Alles läuft lokal in Home Assistant, ohne Cloud und ohne eigenes Passwort.
 Themen und Aufgaben richten sich zurzeit nach den Lehrplänen für das Gymnasium in Thüringen (Klasse 5–12); Regelschule und weitere Bundesländer sind geplant.
