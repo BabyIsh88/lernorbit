@@ -1,0 +1,136 @@
+{
+ "subject_words": [
+  "mnt",
+  "mensch natur technik",
+  "mensch-natur-technik",
+  "mensch - natur - technik",
+  "mensch – natur – technik"
+ ],
+ "grades": [
+  5,
+  6
+ ],
+ "keywords": {
+  "arbeiten": [
+   "forschend",
+   "vermutung",
+   "protokoll",
+   "experiment",
+   "sicherheit",
+   "laborgeraet",
+   "modell",
+   "beobacht"
+  ],
+  "messen": [
+   "volumen",
+   "masse",
+   "messzylinder",
+   "waage",
+   "einheit",
+   "differenzmethode",
+   "ueberlauf",
+   "messen",
+   "groesse"
+  ],
+  "stoffe": [
+   "stoffeigenschaft",
+   "eigenschaft",
+   "leitfaehig",
+   "loeslich",
+   "magnet",
+   "metall",
+   "reinstoff",
+   "schmelztemperatur",
+   "siedetemperatur"
+  ],
+  "teilchen": [
+   "teilchen",
+   "aggregatzust",
+   "schmelzen",
+   "verdampf",
+   "kondens",
+   "gefrier",
+   "kugelmodell",
+   "teilchenbewegung"
+  ],
+  "trennen": [
+   "stoffgemisch",
+   "gemisch",
+   "trennen",
+   "trennverfahren",
+   "filtr",
+   "eindampf",
+   "sediment",
+   "dekant",
+   "chromatogr"
+  ],
+  "reaktionen": [
+   "chemische reaktion",
+   "verbrennung",
+   "verbrennen",
+   "sauerstoff",
+   "brandschutz",
+   "feuer",
+   "stoffumwandlung",
+   "energieumwandlung"
+  ],
+  "wasser_bionik": [
+   "kohaesion",
+   "adhaesion",
+   "kapillar",
+   "oberflaechenspannung",
+   "benetz",
+   "bionik",
+   "lotus",
+   "klett",
+   "leichtbau",
+   "nebel"
+  ],
+  "pflanzen": [
+   "lebewesen",
+   "kennzeichen",
+   "samenpflanze",
+   "wurzel",
+   "sprossachse",
+   "laubblatt",
+   "fotosynthese",
+   "photosynthese",
+   "chlorophyll"
+  ],
+  "bluete": [
+   "bluete",
+   "bestaeub",
+   "befrucht",
+   "samen",
+   "keimung",
+   "quellung",
+   "kreuzbluet",
+   "pflanzenfamilie",
+   "steckling"
+  ],
+  "wirbeltiere": [
+   "wirbeltier",
+   "fisch",
+   "lurch",
+   "kriechtier",
+   "vogel",
+   "saeugetier",
+   "forelle",
+   "frosch",
+   "nesthocker",
+   "nestfluechter"
+  ],
+  "mensch": [
+   "skelett",
+   "knochen",
+   "gelenk",
+   "muskel",
+   "wirbelsaeule",
+   "ernaehrung",
+   "naehrstoff",
+   "verdauung",
+   "karies",
+   "gesund"
+  ]
+ }
+}

@@ -1,0 +1,7825 @@
+{
+ "subject": "russisch",
+ "version": 1,
+ "title": "Russisch Klasse 7/8 (Gymnasium Thüringen)",
+ "source": "Lehrplan Russisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; Wiederholung aus Klasse 6",
+ "topics": [
+  {
+   "id": "alphabet",
+   "name": "Kyrillische Schrift und Lesen",
+   "grade": "6",
+   "note": "Wiederholung aus Klasse 6 (erstes Lernjahr). Der Lehrplan baut in Klasse 7/8 darauf auf."
+  },
+  {
+   "id": "begruessung",
+   "name": "Begrüßen, Vorstellen und Höflichkeit",
+   "grade": "6",
+   "note": "Wiederholung aus Klasse 6 (erstes Lernjahr). Der Lehrplan baut in Klasse 7/8 darauf auf."
+  },
+  {
+   "id": "familie",
+   "name": "Familie, Genus und Possessivpronomen",
+   "grade": "7/8"
+  },
+  {
+   "id": "schule",
+   "name": "Schule, Unterricht und Plural",
+   "grade": "7/8"
+  },
+  {
+   "id": "verben",
+   "name": "Verben im Präsens: e- und i-Konjugation",
+   "grade": "7/8"
+  },
+  {
+   "id": "freizeit",
+   "name": "Freizeit, Hobbys und Meinungen",
+   "grade": "7/8"
+  },
+  {
+   "id": "essen",
+   "name": "Essen, Trinken und Akkusativ",
+   "grade": "7/8"
+  },
+  {
+   "id": "stadt",
+   "name": "Stadt, Wohnort und Präpositiv",
+   "grade": "7/8"
+  },
+  {
+   "id": "zahlen",
+   "name": "Zahlen, Alter, Uhrzeit und Wochentage",
+   "grade": "7/8"
+  },
+  {
+   "id": "zeiten",
+   "name": "Vergangenheit und Zukunft",
+   "grade": "7/8"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "rus-alphabet-01",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „В“ aus?",
+   "options": [
+    "w (wie in „Wasser“)",
+    "stimmloses s (wie in „Bus“)",
+    "stimmhaftes s (wie in „Sonne“)",
+    "langes, weiches sch (schtsch)"
+   ],
+   "answer": 0,
+   "hint": "Vorsicht: Manche Buchstaben sehen aus wie lateinische, klingen aber anders.",
+   "explain": "„В“ (в) spricht man als w (wie in „Wasser“)."
+  },
+  {
+   "id": "rus-alphabet-02",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Н“ aus?",
+   "options": [
+    "n (wie in „Nase“)",
+    "u (wie in „Uhr“)",
+    "z (wie in „Zeit“)",
+    "kurzes j (wie in „Mai“)"
+   ],
+   "answer": 0,
+   "hint": "Vorsicht: Manche Buchstaben sehen aus wie lateinische, klingen aber anders.",
+   "explain": "„Н“ (н) spricht man als n (wie in „Nase“)."
+  },
+  {
+   "id": "rus-alphabet-03",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Р“ aus?",
+   "options": [
+    "gerolltes r",
+    "ch (wie in „Bach“)",
+    "tsch (wie in „Matsch“)",
+    "ja"
+   ],
+   "answer": 0,
+   "hint": "Vorsicht: Manche Buchstaben sehen aus wie lateinische, klingen aber anders.",
+   "explain": "„Р“ (р) spricht man als gerolltes r."
+  },
+  {
+   "id": "rus-alphabet-04",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „С“ aus?",
+   "options": [
+    "stimmloses s (wie in „Bus“)",
+    "stimmhaftes sch (wie in „Garage“)",
+    "sch (wie in „Schule“)",
+    "ju"
+   ],
+   "answer": 0,
+   "hint": "Vorsicht: Manche Buchstaben sehen aus wie lateinische, klingen aber anders.",
+   "explain": "„С“ (с) spricht man als stimmloses s (wie in „Bus“)."
+  },
+  {
+   "id": "rus-alphabet-05",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „У“ aus?",
+   "options": [
+    "u (wie in „Uhr“)",
+    "stimmhaftes s (wie in „Sonne“)",
+    "langes, weiches sch (schtsch)",
+    "jo"
+   ],
+   "answer": 0,
+   "hint": "Vorsicht: Manche Buchstaben sehen aus wie lateinische, klingen aber anders.",
+   "explain": "„У“ (у) spricht man als u (wie in „Uhr“)."
+  },
+  {
+   "id": "rus-alphabet-06",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Х“ aus?",
+   "options": [
+    "ch (wie in „Bach“)",
+    "z (wie in „Zeit“)",
+    "kurzes j (wie in „Mai“)",
+    "e (wie in „Ende“)"
+   ],
+   "answer": 0,
+   "hint": "Vorsicht: Manche Buchstaben sehen aus wie lateinische, klingen aber anders.",
+   "explain": "„Х“ (х) spricht man als ch (wie in „Bach“)."
+  },
+  {
+   "id": "rus-alphabet-07",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ж“ aus?",
+   "options": [
+    "stimmhaftes sch (wie in „Garage“)",
+    "tsch (wie in „Matsch“)",
+    "ja",
+    "dumpfes i (Zunge weit hinten)"
+   ],
+   "answer": 0,
+   "explain": "„Ж“ (ж) spricht man als stimmhaftes sch (wie in „Garage“)."
+  },
+  {
+   "id": "rus-alphabet-08",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „З“ aus?",
+   "options": [
+    "stimmhaftes s (wie in „Sonne“)",
+    "sch (wie in „Schule“)",
+    "ju",
+    "w (wie in „Wasser“)"
+   ],
+   "answer": 0,
+   "explain": "„З“ (з) spricht man als stimmhaftes s (wie in „Sonne“)."
+  },
+  {
+   "id": "rus-alphabet-09",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ц“ aus?",
+   "options": [
+    "z (wie in „Zeit“)",
+    "langes, weiches sch (schtsch)",
+    "jo",
+    "n (wie in „Nase“)"
+   ],
+   "answer": 0,
+   "explain": "„Ц“ (ц) spricht man als z (wie in „Zeit“)."
+  },
+  {
+   "id": "rus-alphabet-10",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ч“ aus?",
+   "options": [
+    "tsch (wie in „Matsch“)",
+    "kurzes j (wie in „Mai“)",
+    "e (wie in „Ende“)",
+    "gerolltes r"
+   ],
+   "answer": 0,
+   "explain": "„Ч“ (ч) spricht man als tsch (wie in „Matsch“)."
+  },
+  {
+   "id": "rus-alphabet-11",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ш“ aus?",
+   "options": [
+    "sch (wie in „Schule“)",
+    "ja",
+    "dumpfes i (Zunge weit hinten)",
+    "stimmloses s (wie in „Bus“)"
+   ],
+   "answer": 0,
+   "explain": "„Ш“ (ш) spricht man als sch (wie in „Schule“)."
+  },
+  {
+   "id": "rus-alphabet-12",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Щ“ aus?",
+   "options": [
+    "langes, weiches sch (schtsch)",
+    "ju",
+    "w (wie in „Wasser“)",
+    "u (wie in „Uhr“)"
+   ],
+   "answer": 0,
+   "explain": "„Щ“ (щ) spricht man als langes, weiches sch (schtsch)."
+  },
+  {
+   "id": "rus-alphabet-13",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Й“ aus?",
+   "options": [
+    "kurzes j (wie in „Mai“)",
+    "jo",
+    "n (wie in „Nase“)",
+    "ch (wie in „Bach“)"
+   ],
+   "answer": 0,
+   "explain": "„Й“ (й) spricht man als kurzes j (wie in „Mai“)."
+  },
+  {
+   "id": "rus-alphabet-14",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Я“ aus?",
+   "options": [
+    "ja",
+    "e (wie in „Ende“)",
+    "gerolltes r",
+    "stimmhaftes sch (wie in „Garage“)"
+   ],
+   "answer": 0,
+   "explain": "„Я“ (я) spricht man als ja."
+  },
+  {
+   "id": "rus-alphabet-15",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ю“ aus?",
+   "options": [
+    "ju",
+    "dumpfes i (Zunge weit hinten)",
+    "stimmloses s (wie in „Bus“)",
+    "stimmhaftes s (wie in „Sonne“)"
+   ],
+   "answer": 0,
+   "explain": "„Ю“ (ю) spricht man als ju."
+  },
+  {
+   "id": "rus-alphabet-16",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ё“ aus?",
+   "options": [
+    "jo",
+    "w (wie in „Wasser“)",
+    "u (wie in „Uhr“)",
+    "z (wie in „Zeit“)"
+   ],
+   "answer": 0,
+   "explain": "„Ё“ (ё) spricht man als jo."
+  },
+  {
+   "id": "rus-alphabet-17",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Э“ aus?",
+   "options": [
+    "e (wie in „Ende“)",
+    "n (wie in „Nase“)",
+    "ch (wie in „Bach“)",
+    "tsch (wie in „Matsch“)"
+   ],
+   "answer": 0,
+   "explain": "„Э“ (э) spricht man als e (wie in „Ende“)."
+  },
+  {
+   "id": "rus-alphabet-18",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie spricht man den kyrillischen Buchstaben „Ы“ aus?",
+   "options": [
+    "dumpfes i (Zunge weit hinten)",
+    "gerolltes r",
+    "stimmhaftes sch (wie in „Garage“)",
+    "sch (wie in „Schule“)"
+   ],
+   "answer": 0,
+   "explain": "„Ы“ (ы) spricht man als dumpfes i (Zunge weit hinten)."
+  },
+  {
+   "id": "rus-alphabet-19",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Welcher Buchstabe steht für den Laut „sch (wie in „Schule“)“?",
+   "options": [
+    "Ш",
+    "Щ",
+    "Ж",
+    "Ч"
+   ],
+   "answer": 0,
+   "explain": "Den Laut „sch (wie in „Schule“)“ schreibt man mit „Ш“."
+  },
+  {
+   "id": "rus-alphabet-20",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Welcher Buchstabe steht für den Laut „tsch“?",
+   "options": [
+    "Ч",
+    "Ц",
+    "Ш",
+    "Х"
+   ],
+   "answer": 0,
+   "explain": "Den Laut „tsch“ schreibt man mit „Ч“."
+  },
+  {
+   "id": "rus-alphabet-21",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Welcher Buchstabe steht für den Laut „z (wie in „Zeit“)“?",
+   "options": [
+    "Ц",
+    "З",
+    "С",
+    "Ч"
+   ],
+   "answer": 0,
+   "explain": "Den Laut „z (wie in „Zeit“)“ schreibt man mit „Ц“."
+  },
+  {
+   "id": "rus-alphabet-22",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Welcher Buchstabe steht für den Laut „w“?",
+   "options": [
+    "В",
+    "Б",
+    "У",
+    "Ф"
+   ],
+   "answer": 0,
+   "explain": "Den Laut „w“ schreibt man mit „В“."
+  },
+  {
+   "id": "rus-alphabet-23",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Welcher Buchstabe steht für den Laut „ja“?",
+   "options": [
+    "Я",
+    "Ю",
+    "Ё",
+    "Й"
+   ],
+   "answer": 0,
+   "explain": "Den Laut „ja“ schreibt man mit „Я“."
+  },
+  {
+   "id": "rus-alphabet-24",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Welcher Buchstabe steht für den Laut „ch (wie in „Bach“)“?",
+   "options": [
+    "Х",
+    "К",
+    "Ч",
+    "Ж"
+   ],
+   "answer": 0,
+   "explain": "Den Laut „ch (wie in „Bach“)“ schreibt man mit „Х“."
+  },
+  {
+   "id": "rus-alphabet-25",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ТАКСИ",
+   "answers": [
+    "Taxi"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ТАКСИ (такси) liest man ungefähr wie das deutsche Wort „Taxi“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-26",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ПАРК",
+   "answers": [
+    "Park"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ПАРК (парк) liest man ungefähr wie das deutsche Wort „Park“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-27",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ТЕАТР",
+   "answers": [
+    "Theater"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ТЕАТР (театр) liest man ungefähr wie das deutsche Wort „Theater“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-28",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? МУЗЕЙ",
+   "answers": [
+    "Museum"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "МУЗЕЙ (музей) liest man ungefähr wie das deutsche Wort „Museum“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-29",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ФУТБОЛ",
+   "answers": [
+    "Fußball",
+    "Fussball"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ФУТБОЛ (футбол) liest man ungefähr wie das deutsche Wort „Fußball“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-30",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? КОМПЬЮТЕР",
+   "answers": [
+    "Computer",
+    "Rechner"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "КОМПЬЮТЕР (компьютер) liest man ungefähr wie das deutsche Wort „Computer“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-31",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ТЕЛЕФОН",
+   "answers": [
+    "Telefon",
+    "Handy"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ТЕЛЕФОН (телефон) liest man ungefähr wie das deutsche Wort „Telefon“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-32",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ШОКОЛАД",
+   "answers": [
+    "Schokolade"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ШОКОЛАД (шоколад) liest man ungefähr wie das deutsche Wort „Schokolade“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-33",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? РАДИО",
+   "answers": [
+    "Radio"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "РАДИО (радио) liest man ungefähr wie das deutsche Wort „Radio“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-34",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? БАНАН",
+   "answers": [
+    "Banane"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "БАНАН (банан) liest man ungefähr wie das deutsche Wort „Banane“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-35",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ХОККЕЙ",
+   "answers": [
+    "Hockey",
+    "Eishockey"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ХОККЕЙ (хоккей) liest man ungefähr wie das deutsche Wort „Hockey“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-36",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? КАФЕ",
+   "answers": [
+    "Café",
+    "Cafe",
+    "Kaffeehaus"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "КАФЕ (кафе) liest man ungefähr wie das deutsche Wort „Café“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-37",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? ЛАМПА",
+   "answers": [
+    "Lampe"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "ЛАМПА (лампа) liest man ungefähr wie das deutsche Wort „Lampe“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-38",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? РАКЕТА",
+   "answers": [
+    "Rakete"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "РАКЕТА (ракета) liest man ungefähr wie das deutsche Wort „Rakete“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-39",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Lies das russische Wort laut. Welches deutsche Wort steckt darin? АВТОБУС",
+   "answers": [
+    "Bus",
+    "Autobus",
+    "Omnibus"
+   ],
+   "hint": "Lies Buchstabe für Buchstabe und sprich das Wort laut aus.",
+   "explain": "АВТОБУС (автобус) liest man ungefähr wie das deutsche Wort „Bus“. Solche Wörter heißen Internationalismen."
+  },
+  {
+   "id": "rus-alphabet-40",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Haus“ in kyrillischen Buchstaben. Es klingt wie „dom“.",
+   "answers": [
+    "дом",
+    "Дом"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„dom“ schreibt man kyrillisch „дом“."
+  },
+  {
+   "id": "rus-alphabet-41",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Kater“ in kyrillischen Buchstaben. Es klingt wie „kot“.",
+   "answers": [
+    "кот",
+    "Кот"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„kot“ schreibt man kyrillisch „кот“."
+  },
+  {
+   "id": "rus-alphabet-42",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Suppe“ in kyrillischen Buchstaben. Es klingt wie „sup“.",
+   "answers": [
+    "суп",
+    "Суп"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„sup“ schreibt man kyrillisch „суп“."
+  },
+  {
+   "id": "rus-alphabet-43",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Saft“ in kyrillischen Buchstaben. Es klingt wie „sok“.",
+   "answers": [
+    "сок",
+    "Сок"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„sok“ schreibt man kyrillisch „сок“."
+  },
+  {
+   "id": "rus-alphabet-44",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Mama“ in kyrillischen Buchstaben. Es klingt wie „mama“.",
+   "answers": [
+    "мама",
+    "Мама"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„mama“ schreibt man kyrillisch „мама“."
+  },
+  {
+   "id": "rus-alphabet-45",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Papa“ in kyrillischen Buchstaben. Es klingt wie „papa“.",
+   "answers": [
+    "папа",
+    "Папа"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„papa“ schreibt man kyrillisch „папа“."
+  },
+  {
+   "id": "rus-alphabet-46",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Torte“ in kyrillischen Buchstaben. Es klingt wie „tort“.",
+   "answers": [
+    "торт",
+    "Торт"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„tort“ schreibt man kyrillisch „торт“."
+  },
+  {
+   "id": "rus-alphabet-47",
+   "topic": "alphabet",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Nase“ in kyrillischen Buchstaben. Es klingt wie „nos“.",
+   "answers": [
+    "нос",
+    "Нос"
+   ],
+   "exact": true,
+   "hint": "Viele kyrillische Buchstaben wie а, о, к, м, т sehen aus wie lateinische.",
+   "explain": "„nos“ schreibt man kyrillisch „нос“."
+  },
+  {
+   "id": "rus-alphabet-48",
+   "topic": "alphabet",
+   "format": "match",
+   "q": "Ordne jedem Großbuchstaben den passenden Kleinbuchstaben zu.",
+   "pairs": [
+    [
+     "Б",
+     "б"
+    ],
+    [
+     "Д",
+     "д"
+    ],
+    [
+     "Ж",
+     "ж"
+    ],
+    [
+     "Я",
+     "я"
+    ],
+    [
+     "Г",
+     "г"
+    ]
+   ],
+   "explain": "Bei den meisten kyrillischen Buchstaben sieht der Kleinbuchstabe aus wie ein kleiner Großbuchstabe. Ausnahmen sind z. B. б und д."
+  },
+  {
+   "id": "rus-alphabet-49",
+   "topic": "alphabet",
+   "format": "match",
+   "q": "Ordne die Buchstaben ihrem Laut zu.",
+   "pairs": [
+    [
+     "Е",
+     "je"
+    ],
+    [
+     "Ё",
+     "jo"
+    ],
+    [
+     "Ю",
+     "ju"
+    ],
+    [
+     "Я",
+     "ja"
+    ],
+    [
+     "Э",
+     "e"
+    ]
+   ],
+   "explain": "Е, Ё, Ю und Я stehen am Wortanfang und nach Vokalen für j + Vokal. Э ist ein reines e."
+  },
+  {
+   "id": "rus-alphabet-50",
+   "topic": "alphabet",
+   "format": "tf",
+   "q": "Das russische Alphabet hat 33 Buchstaben.",
+   "answer": true,
+   "explain": "Richtig: 33 Buchstaben, davon 10 Vokalbuchstaben, 21 Konsonantenbuchstaben und zwei Zeichen ohne eigenen Laut (ъ, ь)."
+  },
+  {
+   "id": "rus-alphabet-51",
+   "topic": "alphabet",
+   "format": "tf",
+   "q": "Das Weichheitszeichen „ь“ hat keinen eigenen Laut.",
+   "answer": true,
+   "explain": "Richtig. „ь“ macht den Konsonanten davor weich, z. B. in „тетрадь“ (Heft)."
+  },
+  {
+   "id": "rus-alphabet-52",
+   "topic": "alphabet",
+   "format": "tf",
+   "q": "Im Russischen schreibt man Nomen wie im Deutschen groß.",
+   "answer": false,
+   "explain": "Falsch. Im Russischen schreibt man nur Satzanfänge und Namen groß: „Это школа.“ – aber „школа“ klein."
+  },
+  {
+   "id": "rus-alphabet-53",
+   "topic": "alphabet",
+   "format": "tf",
+   "q": "In Büchern und Zeitungen wird „ё“ oft ohne die zwei Punkte als „е“ gedruckt.",
+   "answer": true,
+   "explain": "Richtig. Man muss das Wort kennen, um zu wissen, dass es „jo“ heißt, z. B. „ещё“ oder „еще“."
+  },
+  {
+   "id": "rus-alphabet-54",
+   "topic": "alphabet",
+   "format": "tf",
+   "q": "Ein unbetontes „о“ spricht man fast wie „a“, z. B. in „молоко“ (malako).",
+   "answer": true,
+   "explain": "Richtig. Das nennt man Akanje. Nur das betonte о klingt wie o."
+  },
+  {
+   "id": "rus-alphabet-55",
+   "topic": "alphabet",
+   "format": "tf",
+   "q": "Die kyrillische Schrift ist nach dem Gelehrten Kyrill benannt.",
+   "answer": true,
+   "explain": "Richtig. Kyrill und sein Bruder Method lebten im 9. Jahrhundert. Die kyrillische Schrift wurde später nach Kyrill benannt."
+  },
+  {
+   "id": "rus-alphabet-56",
+   "topic": "alphabet",
+   "format": "order",
+   "q": "Bringe die Buchstaben in die Reihenfolge des Alphabets.",
+   "items": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д"
+   ],
+   "explain": "Das russische Alphabet beginnt mit А, Б, В, Г, Д, Е, Ё, Ж, З …"
+  },
+  {
+   "id": "rus-alphabet-57",
+   "topic": "alphabet",
+   "format": "order",
+   "q": "Bringe diese Buchstaben in die Reihenfolge des Alphabets.",
+   "items": [
+    "Р",
+    "С",
+    "Т",
+    "У",
+    "Ф"
+   ],
+   "explain": "… П, Р, С, Т, У, Ф, Х, Ц, Ч, Ш, Щ …"
+  },
+  {
+   "id": "rus-alphabet-58",
+   "topic": "alphabet",
+   "format": "order",
+   "q": "Bringe die letzten Buchstaben des Alphabets in die richtige Reihenfolge.",
+   "items": [
+    "Ш",
+    "Щ",
+    "Э",
+    "Ю",
+    "Я"
+   ],
+   "explain": "Das Alphabet endet mit … Ш, Щ, Ъ, Ы, Ь, Э, Ю, Я."
+  },
+  {
+   "id": "rus-alphabet-59",
+   "topic": "alphabet",
+   "format": "multi",
+   "q": "Welche Buchstaben sehen aus wie lateinische, klingen aber anders?",
+   "options": [
+    "В",
+    "Н",
+    "Р",
+    "С",
+    "К",
+    "М"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hint": "Denk an „РЕСТОРАН“ (Restaurant).",
+   "explain": "В = w, Н = n, Р = r, С = s. К und М klingen wie im Deutschen."
+  },
+  {
+   "id": "rus-alphabet-60",
+   "topic": "alphabet",
+   "format": "multi",
+   "q": "Welche Buchstaben sind Vokalbuchstaben?",
+   "options": [
+    "А",
+    "Ы",
+    "Л",
+    "Я",
+    "Т",
+    "Ю"
+   ],
+   "answer": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "explain": "Л und Т sind Konsonanten. А, Ы, Я und Ю sind Vokalbuchstaben."
+  },
+  {
+   "id": "rus-alphabet-61",
+   "topic": "alphabet",
+   "format": "cloze",
+   "q": "Ergänze den fehlenden Buchstaben: шко___а (Schule)",
+   "gaps": [
+    [
+     "л",
+     "Л"
+    ]
+   ],
+   "exact": true,
+   "explain": "„школа“ – das л klingt wie ein dunkles l."
+  },
+  {
+   "id": "rus-alphabet-62",
+   "topic": "alphabet",
+   "format": "cloze",
+   "q": "Ergänze den fehlenden Buchstaben: ___ай (Tee)",
+   "gaps": [
+    [
+     "ч",
+     "Ч"
+    ]
+   ],
+   "exact": true,
+   "explain": "„чай“ spricht man „tschai“."
+  },
+  {
+   "id": "rus-alphabet-63",
+   "topic": "alphabet",
+   "format": "cloze",
+   "q": "Ergänze den fehlenden Buchstaben: тетра___ь (Heft)",
+   "gaps": [
+    [
+     "д",
+     "Д"
+    ]
+   ],
+   "exact": true,
+   "explain": "„тетрадь“ – am Wortende klingt д wie t."
+  },
+  {
+   "id": "rus-alphabet-64",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Was bewirkt das Weichheitszeichen „ь“?",
+   "options": [
+    "Es macht den Konsonanten davor weich.",
+    "Es wird wie „i“ gesprochen.",
+    "Es zeigt eine Frage an.",
+    "Es macht das Wort zum Plural."
+   ],
+   "answer": 0,
+   "explain": "Beispiel: „брат“ (Bruder) und „брать“ (nehmen) unterscheiden sich durch das weiche т."
+  },
+  {
+   "id": "rus-alphabet-65",
+   "topic": "alphabet",
+   "format": "mc",
+   "q": "Wie heißt die Stadt „МОСКВА“ auf Deutsch?",
+   "options": [
+    "Moskau",
+    "Minsk",
+    "Murmansk",
+    "Odessa"
+   ],
+   "answer": 0,
+   "explain": "МОСКВА spricht man „Maskwa“. Auf Deutsch heißt die Stadt Moskau."
+  },
+  {
+   "id": "rus-begruessung-01",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „Guten Tag (förmlicher Gruß)“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "здравствуйте",
+    "Здравствуйте"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Guten Tag (förmlicher Gruß)“ heißt auf Russisch „здравствуйте“."
+  },
+  {
+   "id": "rus-begruessung-02",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „привет“ auf Deutsch?",
+   "answers": [
+    "Hallo (unter Freunden)",
+    "Hallo",
+    "Hi",
+    "Servus"
+   ],
+   "explain": "„привет“ bedeutet „Hallo (unter Freunden)“."
+  },
+  {
+   "id": "rus-begruessung-03",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „Auf Wiedersehen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "до свидания",
+    "До свидания"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Auf Wiedersehen“ heißt auf Russisch „до свидания“."
+  },
+  {
+   "id": "rus-begruessung-04",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „пока“ auf Deutsch?",
+   "answers": [
+    "Tschüss",
+    "Ciao",
+    "bis dann"
+   ],
+   "explain": "„пока“ bedeutet „Tschüss“."
+  },
+  {
+   "id": "rus-begruessung-05",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „danke“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "спасибо",
+    "Спасибо"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„danke“ heißt auf Russisch „спасибо“."
+  },
+  {
+   "id": "rus-begruessung-06",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „пожалуйста“ auf Deutsch?",
+   "answers": [
+    "bitte",
+    "bitte schön",
+    "bitteschön",
+    "gern geschehen"
+   ],
+   "explain": "„пожалуйста“ bedeutet „bitte“."
+  },
+  {
+   "id": "rus-begruessung-07",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „Entschuldigen Sie“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "извините",
+    "Извините"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Entschuldigen Sie“ heißt auf Russisch „извините“."
+  },
+  {
+   "id": "rus-begruessung-08",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „доброе утро“ auf Deutsch?",
+   "answers": [
+    "Guten Morgen"
+   ],
+   "explain": "„доброе утро“ bedeutet „Guten Morgen“."
+  },
+  {
+   "id": "rus-begruessung-09",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „Guten Abend“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "добрый вечер",
+    "Добрый вечер"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Guten Abend“ heißt auf Russisch „добрый вечер“."
+  },
+  {
+   "id": "rus-begruessung-10",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „спокойной ночи“ auf Deutsch?",
+   "answers": [
+    "Gute Nacht"
+   ],
+   "explain": "„спокойной ночи“ bedeutet „Gute Nacht“."
+  },
+  {
+   "id": "rus-begruessung-11",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „Wie geht's?“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "как дела?",
+    "Как дела?",
+    "как дела",
+    "Как дела"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Wie geht's?“ heißt auf Russisch „как дела?“."
+  },
+  {
+   "id": "rus-begruessung-12",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „хорошо“ auf Deutsch?",
+   "answers": [
+    "gut",
+    "okay"
+   ],
+   "explain": "„хорошо“ bedeutet „gut“."
+  },
+  {
+   "id": "rus-begruessung-13",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „schlecht“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "плохо",
+    "Плохо"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„schlecht“ heißt auf Russisch „плохо“."
+  },
+  {
+   "id": "rus-begruessung-14",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „нормально“ auf Deutsch?",
+   "answers": [
+    "ganz gut (es geht)",
+    "normal",
+    "es geht",
+    "geht so",
+    "in Ordnung",
+    "ganz gut"
+   ],
+   "explain": "„нормально“ bedeutet „ganz gut (es geht)“."
+  },
+  {
+   "id": "rus-begruessung-15",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „Freut mich (sehr angenehm)“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "очень приятно",
+    "Очень приятно"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Freut mich (sehr angenehm)“ heißt auf Russisch „очень приятно“."
+  },
+  {
+   "id": "rus-begruessung-16",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „до встречи“ auf Deutsch?",
+   "answers": [
+    "Bis bald (bis zum Treffen)",
+    "bis bald",
+    "bis zum nächsten Mal",
+    "bis zum Treffen"
+   ],
+   "explain": "„до встречи“ bedeutet „Bis bald (bis zum Treffen)“."
+  },
+  {
+   "id": "rus-begruessung-17",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „wer“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "кто",
+    "Кто"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„wer“ heißt auf Russisch „кто“."
+  },
+  {
+   "id": "rus-begruessung-18",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „что“ auf Deutsch?",
+   "answers": [
+    "was"
+   ],
+   "explain": "„что“ bedeutet „was“."
+  },
+  {
+   "id": "rus-begruessung-19",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Wie heißt „wo“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "где",
+    "Где"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„wo“ heißt auf Russisch „где“."
+  },
+  {
+   "id": "rus-begruessung-20",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Was bedeutet „откуда“ auf Deutsch?",
+   "answers": [
+    "woher"
+   ],
+   "explain": "„откуда“ bedeutet „woher“."
+  },
+  {
+   "id": "rus-begruessung-21",
+   "topic": "begruessung",
+   "format": "match",
+   "q": "Grüße und Fragewörter, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "здравствуйте",
+     "Guten Tag (förmlicher Gruß)"
+    ],
+    [
+     "привет",
+     "Hallo (unter Freunden)"
+    ],
+    [
+     "до свидания",
+     "Auf Wiedersehen"
+    ],
+    [
+     "пока",
+     "Tschüss"
+    ],
+    [
+     "спасибо",
+     "danke"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-begruessung-22",
+   "topic": "begruessung",
+   "format": "match",
+   "q": "Grüße und Fragewörter, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "пожалуйста",
+     "bitte"
+    ],
+    [
+     "извините",
+     "Entschuldigen Sie"
+    ],
+    [
+     "доброе утро",
+     "Guten Morgen"
+    ],
+    [
+     "добрый вечер",
+     "Guten Abend"
+    ],
+    [
+     "спокойной ночи",
+     "Gute Nacht"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-begruessung-23",
+   "topic": "begruessung",
+   "format": "match",
+   "q": "Grüße und Fragewörter, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "как дела?",
+     "Wie geht's?"
+    ],
+    [
+     "хорошо",
+     "gut"
+    ],
+    [
+     "плохо",
+     "schlecht"
+    ],
+    [
+     "нормально",
+     "ganz gut (es geht)"
+    ],
+    [
+     "очень приятно",
+     "Freut mich (sehr angenehm)"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-begruessung-24",
+   "topic": "begruessung",
+   "format": "match",
+   "q": "Grüße und Fragewörter, Teil 4: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "до встречи",
+     "Bis bald (bis zum Treffen)"
+    ],
+    [
+     "кто",
+     "wer"
+    ],
+    [
+     "что",
+     "was"
+    ],
+    [
+     "где",
+     "wo"
+    ],
+    [
+     "откуда",
+     "woher"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-begruessung-25",
+   "topic": "begruessung",
+   "format": "match",
+   "q": "Ordne die Personalpronomen zu.",
+   "pairs": [
+    [
+     "я",
+     "ich"
+    ],
+    [
+     "ты",
+     "du"
+    ],
+    [
+     "он",
+     "er"
+    ],
+    [
+     "она",
+     "sie (eine Person)"
+    ],
+    [
+     "мы",
+     "wir"
+    ],
+    [
+     "они",
+     "sie (mehrere)"
+    ]
+   ],
+   "explain": "вы bedeutet „ihr“ oder die höfliche Anrede „Sie“."
+  },
+  {
+   "id": "rus-begruessung-26",
+   "topic": "begruessung",
+   "format": "match",
+   "q": "Ordne jeder Frage die passende Antwort zu.",
+   "pairs": [
+    [
+     "Как тебя зовут?",
+     "Меня зовут Бен."
+    ],
+    [
+     "Сколько тебе лет?",
+     "Мне тринадцать лет."
+    ],
+    [
+     "Откуда ты?",
+     "Я из Германии."
+    ],
+    [
+     "Как дела?",
+     "Спасибо, хорошо."
+    ],
+    [
+     "Где ты живёшь?",
+     "Я живу в Йене."
+    ]
+   ],
+   "explain": "Diese Fragen brauchst du, wenn du jemanden kennenlernst."
+  },
+  {
+   "id": "rus-begruessung-27",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Du triffst morgens deine Lehrerin. Wie begrüßt du sie?",
+   "options": [
+    "Здравствуйте!",
+    "Привет!",
+    "Пока!",
+    "Спокойной ночи!"
+   ],
+   "answer": 0,
+   "explain": "Erwachsene begrüßt man höflich mit „Здравствуйте!“. „Привет!“ sagt man zu Freunden."
+  },
+  {
+   "id": "rus-begruessung-28",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Dein Freund geht nach Hause. Was sagst du?",
+   "options": [
+    "Пока!",
+    "Здравствуйте!",
+    "Доброе утро!",
+    "Спасибо!"
+   ],
+   "answer": 0,
+   "explain": "„Пока!“ ist das lockere „Tschüss“ unter Freunden."
+  },
+  {
+   "id": "rus-begruessung-29",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Wie fragst du einen Freund nach seinem Namen?",
+   "options": [
+    "Как тебя зовут?",
+    "Как вас зовут?",
+    "Сколько тебе лет?",
+    "Откуда ты?"
+   ],
+   "answer": 0,
+   "explain": "„Как тебя зовут?“ – wörtlich: Wie ruft man dich? Mit „вас“ fragst du höflich einen Erwachsenen."
+  },
+  {
+   "id": "rus-begruessung-30",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Welches Pronomen benutzt du, wenn du mit deiner Lehrerin sprichst?",
+   "options": [
+    "вы",
+    "ты",
+    "она",
+    "они"
+   ],
+   "answer": 0,
+   "explain": "Erwachsene, die man nicht gut kennt, spricht man mit „вы“ (Sie) an."
+  },
+  {
+   "id": "rus-begruessung-31",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Welches Pronomen ersetzt „Бен“?",
+   "options": [
+    "он",
+    "она",
+    "оно",
+    "они"
+   ],
+   "answer": 0,
+   "explain": "Бен ist ein Junge: он (er)."
+  },
+  {
+   "id": "rus-begruessung-32",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Welches Pronomen ersetzt „Мия“?",
+   "options": [
+    "она",
+    "он",
+    "мы",
+    "вы"
+   ],
+   "answer": 0,
+   "explain": "Мия ist ein Mädchen: она (sie)."
+  },
+  {
+   "id": "rus-begruessung-33",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Welches Pronomen ersetzt „Мия и Бен“?",
+   "options": [
+    "они",
+    "мы",
+    "вы",
+    "она"
+   ],
+   "answer": 0,
+   "explain": "Mehrere Personen: они (sie)."
+  },
+  {
+   "id": "rus-begruessung-34",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Welches Pronomen ersetzt „Лея и я“?",
+   "options": [
+    "мы",
+    "они",
+    "вы",
+    "я"
+   ],
+   "answer": 0,
+   "explain": "Lea und ich = wir: мы."
+  },
+  {
+   "id": "rus-begruessung-35",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Lehrerin Anna Iwanowna: Was ist „Iwanowna“?",
+   "options": [
+    "der Vatersname (ihr Vater heißt Iwan)",
+    "ihr Nachname",
+    "ihr Spitzname",
+    "der Name ihrer Stadt"
+   ],
+   "answer": 0,
+   "explain": "Russen haben einen Vatersnamen (отчество). Lehrkräfte spricht man mit Vorname und Vatersname an."
+  },
+  {
+   "id": "rus-begruessung-36",
+   "topic": "begruessung",
+   "format": "mc",
+   "q": "Jemand sagt „Спасибо!“. Was antwortest du?",
+   "options": [
+    "Пожалуйста!",
+    "Здравствуйте!",
+    "До свидания!",
+    "Извините!"
+   ],
+   "answer": 0,
+   "explain": "„Пожалуйста“ heißt hier „Bitte schön / gern geschehen“."
+  },
+  {
+   "id": "rus-begruessung-37",
+   "topic": "begruessung",
+   "format": "tf",
+   "q": "Einen fremden Erwachsenen spricht man auf Russisch mit „ты“ an.",
+   "answer": false,
+   "explain": "Falsch. Fremde Erwachsene spricht man mit „вы“ an. „ты“ sagt man zu Freunden, Familie und Kindern."
+  },
+  {
+   "id": "rus-begruessung-38",
+   "topic": "begruessung",
+   "format": "tf",
+   "q": "Auf „Спасибо!“ kann man auch „Не за что!“ antworten.",
+   "answer": true,
+   "explain": "Richtig. „Не за что“ heißt „keine Ursache“."
+  },
+  {
+   "id": "rus-begruessung-39",
+   "topic": "begruessung",
+   "format": "tf",
+   "q": "In „что“ spricht man das „ч“ wie „sch“ aus: „schto“.",
+   "answer": true,
+   "explain": "Richtig. Das ist eine Ausnahme: что = „schto“."
+  },
+  {
+   "id": "rus-begruessung-40",
+   "topic": "begruessung",
+   "format": "tf",
+   "q": "„Здравствуйте“ kann man zu jeder Tageszeit sagen.",
+   "answer": true,
+   "explain": "Richtig. „Доброе утро“, „Добрый день“ und „Добрый вечер“ hängen dagegen von der Tageszeit ab."
+  },
+  {
+   "id": "rus-begruessung-41",
+   "topic": "begruessung",
+   "format": "cloze",
+   "q": "Меня ___ Лея.",
+   "gaps": [
+    [
+     "зовут",
+     "Зовут"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wörtlich: Mich ruft man …",
+   "explain": "„Меня зовут …“ heißt „Ich heiße …“."
+  },
+  {
+   "id": "rus-begruessung-42",
+   "topic": "begruessung",
+   "format": "cloze",
+   "q": "Я ___ Германии.",
+   "gaps": [
+    [
+     "из",
+     "Из"
+    ]
+   ],
+   "exact": true,
+   "explain": "„из“ + Genitiv bedeutet „aus“: Я из Германии."
+  },
+  {
+   "id": "rus-begruessung-43",
+   "topic": "begruessung",
+   "format": "cloze",
+   "q": "Как у ___ дела? (dir)",
+   "gaps": [
+    [
+     "тебя",
+     "Тебя"
+    ]
+   ],
+   "exact": true,
+   "explain": "„Как у тебя дела?“ = Wie geht es dir?"
+  },
+  {
+   "id": "rus-begruessung-44",
+   "topic": "begruessung",
+   "format": "cloze",
+   "q": "Очень ___! (Freut mich!)",
+   "gaps": [
+    [
+     "приятно",
+     "Приятно"
+    ]
+   ],
+   "exact": true,
+   "explain": "„Очень приятно!“ sagt man, wenn man jemanden kennenlernt."
+  },
+  {
+   "id": "rus-begruessung-45",
+   "topic": "begruessung",
+   "format": "cloze",
+   "q": "___ свидания!",
+   "gaps": [
+    [
+     "до",
+     "До"
+    ]
+   ],
+   "exact": true,
+   "explain": "„До свидания!“ = Auf Wiedersehen!"
+  },
+  {
+   "id": "rus-begruessung-46",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich heiße Mia.",
+   "answers": [
+    "Меня зовут Мия.",
+    "меня зовут Мия.",
+    "Меня зовут Мия",
+    "меня зовут Мия",
+    "Меня зовут Миа.",
+    "меня зовут Миа.",
+    "Меня зовут Миа",
+    "меня зовут Миа",
+    "Я Мия.",
+    "я Мия.",
+    "Я Мия",
+    "я Мия"
+   ],
+   "exact": true,
+   "hint": "Beginne mit „Меня …“.",
+   "explain": "„Меня зовут Мия.“"
+  },
+  {
+   "id": "rus-begruessung-47",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Frage einen Freund auf Russisch: Wie heißt du?",
+   "answers": [
+    "Как тебя зовут?",
+    "как тебя зовут?",
+    "Как тебя зовут",
+    "как тебя зовут"
+   ],
+   "exact": true,
+   "explain": "„Как тебя зовут?“"
+  },
+  {
+   "id": "rus-begruessung-48",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich komme aus Deutschland.",
+   "answers": [
+    "Я из Германии.",
+    "я из Германии.",
+    "Я из Германии",
+    "я из Германии"
+   ],
+   "exact": true,
+   "explain": "„из“ + Genitiv: Германия → Германии."
+  },
+  {
+   "id": "rus-begruessung-49",
+   "topic": "begruessung",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich bin zwölf Jahre alt. Schreib die Zahl als Wort.",
+   "answers": [
+    "Мне двенадцать лет.",
+    "мне двенадцать лет.",
+    "Мне двенадцать лет",
+    "мне двенадцать лет"
+   ],
+   "exact": true,
+   "hint": "Wörtlich: Mir sind zwölf Jahre.",
+   "explain": "Das Alter sagt man mit dem Dativ: мне (mir) двенадцать лет."
+  },
+  {
+   "id": "rus-begruessung-50",
+   "topic": "begruessung",
+   "format": "order",
+   "q": "Bringe den Dialog in die richtige Reihenfolge.",
+   "items": [
+    "Привет, Лея!",
+    "Привет, Бен! Как дела?",
+    "Спасибо, хорошо. А у тебя?",
+    "Тоже хорошо.",
+    "Ну, пока!"
+   ],
+   "explain": "Ein typisches Gespräch: Begrüßung, Frage nach dem Befinden, Antwort, Verabschiedung."
+  },
+  {
+   "id": "rus-begruessung-51",
+   "topic": "begruessung",
+   "format": "order",
+   "q": "Ordne die Wörter zu einer Frage: Wie heißt du?",
+   "items": [
+    "Как",
+    "тебя",
+    "зовут?"
+   ],
+   "explain": "Как тебя зовут?"
+  },
+  {
+   "id": "rus-begruessung-52",
+   "topic": "begruessung",
+   "format": "multi",
+   "q": "Welche Ausdrücke sind Verabschiedungen?",
+   "options": [
+    "До свидания!",
+    "Пока!",
+    "До встречи!",
+    "Здравствуйте!",
+    "Привет!"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Здравствуйте und Привет sind Begrüßungen."
+  },
+  {
+   "id": "rus-begruessung-53",
+   "topic": "begruessung",
+   "format": "free",
+   "q": "Stell dich auf Russisch vor: Name, Alter, Herkunft, Wohnort und wie es dir geht (4–5 Sätze).",
+   "model": "Привет! Меня зовут Бен. Мне тринадцать лет. Я из Германии. Я живу в Гере. У меня всё хорошо.",
+   "criteria": [
+    "Name mit „Меня зовут“",
+    "Alter mit „Мне … лет“",
+    "Herkunft mit „Я из …“",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-familie-01",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Mama“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "мама",
+    "Мама"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Mama“ heißt auf Russisch „мама“."
+  },
+  {
+   "id": "rus-familie-02",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „папа“ auf Deutsch?",
+   "answers": [
+    "Papa"
+   ],
+   "explain": "„папа“ bedeutet „Papa“."
+  },
+  {
+   "id": "rus-familie-03",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Mutter“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "мать",
+    "Мать",
+    "мама",
+    "Мама"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Mutter“ heißt auf Russisch „мать“."
+  },
+  {
+   "id": "rus-familie-04",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „отец“ auf Deutsch?",
+   "answers": [
+    "Vater",
+    "Papa"
+   ],
+   "explain": "„отец“ bedeutet „Vater“."
+  },
+  {
+   "id": "rus-familie-05",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Bruder“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "брат",
+    "Брат"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Bruder“ heißt auf Russisch „брат“."
+  },
+  {
+   "id": "rus-familie-06",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „сестра“ auf Deutsch?",
+   "answers": [
+    "Schwester"
+   ],
+   "explain": "„сестра“ bedeutet „Schwester“."
+  },
+  {
+   "id": "rus-familie-07",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Oma (Großmutter)“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "бабушка",
+    "Бабушка"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Oma (Großmutter)“ heißt auf Russisch „бабушка“."
+  },
+  {
+   "id": "rus-familie-08",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „дедушка“ auf Deutsch?",
+   "answers": [
+    "Opa (Großvater)",
+    "Opa",
+    "Großvater"
+   ],
+   "explain": "„дедушка“ bedeutet „Opa (Großvater)“."
+  },
+  {
+   "id": "rus-familie-09",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Sohn“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "сын",
+    "Сын"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Sohn“ heißt auf Russisch „сын“."
+  },
+  {
+   "id": "rus-familie-10",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „дочь“ auf Deutsch?",
+   "answers": [
+    "Tochter"
+   ],
+   "explain": "„дочь“ bedeutet „Tochter“."
+  },
+  {
+   "id": "rus-familie-11",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Familie“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "семья",
+    "Семья"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Familie“ heißt auf Russisch „семья“."
+  },
+  {
+   "id": "rus-familie-12",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „родители“ auf Deutsch?",
+   "answers": [
+    "Eltern"
+   ],
+   "explain": "„родители“ bedeutet „Eltern“."
+  },
+  {
+   "id": "rus-familie-13",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Onkel“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "дядя",
+    "Дядя"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Onkel“ heißt auf Russisch „дядя“."
+  },
+  {
+   "id": "rus-familie-14",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „тётя“ auf Deutsch?",
+   "answers": [
+    "Tante"
+   ],
+   "explain": "„тётя“ bedeutet „Tante“."
+  },
+  {
+   "id": "rus-familie-15",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Freund“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "друг",
+    "Друг"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Freund“ heißt auf Russisch „друг“."
+  },
+  {
+   "id": "rus-familie-16",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „подруга“ auf Deutsch?",
+   "answers": [
+    "Freundin",
+    "eine Freundin"
+   ],
+   "explain": "„подруга“ bedeutet „Freundin“."
+  },
+  {
+   "id": "rus-familie-17",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Hund“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "собака",
+    "Собака"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Hund“ heißt auf Russisch „собака“."
+  },
+  {
+   "id": "rus-familie-18",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „кошка“ auf Deutsch?",
+   "answers": [
+    "Katze"
+   ],
+   "explain": "„кошка“ bedeutet „Katze“."
+  },
+  {
+   "id": "rus-familie-19",
+   "topic": "familie",
+   "format": "short",
+   "q": "Wie heißt „Ehemann“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "муж",
+    "Муж"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Ehemann“ heißt auf Russisch „муж“."
+  },
+  {
+   "id": "rus-familie-20",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „жена“ auf Deutsch?",
+   "answers": [
+    "Ehefrau",
+    "Frau",
+    "Ehefrau"
+   ],
+   "explain": "„жена“ bedeutet „Ehefrau“."
+  },
+  {
+   "id": "rus-familie-21",
+   "topic": "familie",
+   "format": "match",
+   "q": "Familie, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "мама",
+     "Mama"
+    ],
+    [
+     "папа",
+     "Papa"
+    ],
+    [
+     "мать",
+     "Mutter"
+    ],
+    [
+     "отец",
+     "Vater"
+    ],
+    [
+     "брат",
+     "Bruder"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-familie-22",
+   "topic": "familie",
+   "format": "match",
+   "q": "Familie, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "сестра",
+     "Schwester"
+    ],
+    [
+     "бабушка",
+     "Oma (Großmutter)"
+    ],
+    [
+     "дедушка",
+     "Opa (Großvater)"
+    ],
+    [
+     "сын",
+     "Sohn"
+    ],
+    [
+     "дочь",
+     "Tochter"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-familie-23",
+   "topic": "familie",
+   "format": "match",
+   "q": "Familie, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "семья",
+     "Familie"
+    ],
+    [
+     "родители",
+     "Eltern"
+    ],
+    [
+     "дядя",
+     "Onkel"
+    ],
+    [
+     "тётя",
+     "Tante"
+    ],
+    [
+     "друг",
+     "Freund"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-familie-24",
+   "topic": "familie",
+   "format": "match",
+   "q": "Familie, Teil 4: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "подруга",
+     "Freundin"
+    ],
+    [
+     "собака",
+     "Hund"
+    ],
+    [
+     "кошка",
+     "Katze"
+    ],
+    [
+     "муж",
+     "Ehemann"
+    ],
+    [
+     "жена",
+     "Ehefrau"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-familie-25",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „сестра“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 1,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "Wörter auf -а sind meist feminin."
+  },
+  {
+   "id": "rus-familie-26",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „брат“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 0,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "Wörter auf Konsonant sind maskulin."
+  },
+  {
+   "id": "rus-familie-27",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „окно“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 2,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "Wörter auf -о sind neutrum."
+  },
+  {
+   "id": "rus-familie-28",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „папа“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 0,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "папа endet auf -а, bezeichnet aber einen Mann: maskulin."
+  },
+  {
+   "id": "rus-familie-29",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „семья“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 1,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "Wörter auf -я sind meist feminin."
+  },
+  {
+   "id": "rus-familie-30",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „дочь“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 1,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "дочь endet auf -ь. Diese Wörter muss man lernen: дочь ist feminin."
+  },
+  {
+   "id": "rus-familie-31",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „море“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 2,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "Wörter auf -е sind neutrum."
+  },
+  {
+   "id": "rus-familie-32",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welches Genus hat „музей“?",
+   "options": [
+    "maskulin",
+    "feminin",
+    "neutrum"
+   ],
+   "answer": 0,
+   "hint": "Schau auf die Endung – und darauf, wen das Wort bezeichnet.",
+   "explain": "Wörter auf -й sind maskulin."
+  },
+  {
+   "id": "rus-familie-33",
+   "topic": "familie",
+   "format": "tf",
+   "q": "Nomen auf „-ь“ können maskulin oder feminin sein.",
+   "answer": true,
+   "explain": "Richtig: „учитель“ (Lehrer) ist maskulin, „тетрадь“ (Heft) und „дочь“ sind feminin."
+  },
+  {
+   "id": "rus-familie-34",
+   "topic": "familie",
+   "format": "match",
+   "q": "Ordne die Endung dem Genus zu.",
+   "pairs": [
+    [
+     "Konsonant oder -й (брат, музей)",
+     "maskulin"
+    ],
+    [
+     "-а oder -я (сестра, семья)",
+     "feminin"
+    ],
+    [
+     "-о oder -е (окно, море)",
+     "neutrum"
+    ]
+   ],
+   "explain": "Die Endung im Nominativ Singular verrät meist das Genus."
+  },
+  {
+   "id": "rus-familie-35",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это ___ мама. (meine)",
+   "gaps": [
+    [
+     "моя",
+     "Моя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "мама ist feminin: моя."
+  },
+  {
+   "id": "rus-familie-36",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это ___ брат. (mein)",
+   "gaps": [
+    [
+     "мой",
+     "Мой"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "брат ist maskulin: мой."
+  },
+  {
+   "id": "rus-familie-37",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это ___ родители. (meine)",
+   "gaps": [
+    [
+     "мои",
+     "Мои"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "родители ist Plural: мои."
+  },
+  {
+   "id": "rus-familie-38",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это ___ сестра? (deine)",
+   "gaps": [
+    [
+     "твоя",
+     "Твоя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "сестра ist feminin: твоя."
+  },
+  {
+   "id": "rus-familie-39",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Где ___ дедушка? (dein)",
+   "gaps": [
+    [
+     "твой",
+     "Твой"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "дедушка ist maskulin (ein Mann): твой."
+  },
+  {
+   "id": "rus-familie-40",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это ___ окно. (mein)",
+   "gaps": [
+    [
+     "моё",
+     "Моё",
+     "мое",
+     "Мое"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "окно ist neutrum: моё."
+  },
+  {
+   "id": "rus-familie-41",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это ___ семья. (unsere)",
+   "gaps": [
+    [
+     "наша",
+     "Наша"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Possessivpronomen richtet sich nach dem Genus des Nomens.",
+   "explain": "семья ist feminin: наша."
+  },
+  {
+   "id": "rus-familie-42",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Wie sagt man „Das ist ihr Bruder.“ (der Bruder von Mia)?",
+   "options": [
+    "Это её брат.",
+    "Это его брат.",
+    "Это их брат.",
+    "Это моя брат."
+   ],
+   "answer": 0,
+   "explain": "её = ihr (von einer Frau), его = sein, их = ihr (von mehreren)."
+  },
+  {
+   "id": "rus-familie-43",
+   "topic": "familie",
+   "format": "tf",
+   "q": "Die Possessivpronomen „его“, „её“ und „их“ verändern sich nicht.",
+   "answer": true,
+   "explain": "Richtig: его мама, его брат, его родители – immer gleich."
+  },
+  {
+   "id": "rus-familie-44",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Wie spricht man „его“ aus?",
+   "options": [
+    "jewo",
+    "jego",
+    "ego",
+    "jeko"
+   ],
+   "answer": 0,
+   "explain": "In der Endung -ого/-его spricht man г wie w: jewo."
+  },
+  {
+   "id": "rus-familie-45",
+   "topic": "familie",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich habe einen Bruder.",
+   "answers": [
+    "У меня есть брат.",
+    "у меня есть брат.",
+    "У меня есть брат",
+    "у меня есть брат"
+   ],
+   "exact": true,
+   "hint": "Wörtlich: Bei mir ist ein Bruder.",
+   "explain": "„у меня есть“ + Nominativ = ich habe."
+  },
+  {
+   "id": "rus-familie-46",
+   "topic": "familie",
+   "format": "short",
+   "q": "Frage auf Russisch: Hast du eine Schwester?",
+   "answers": [
+    "У тебя есть сестра?",
+    "у тебя есть сестра?",
+    "У тебя есть сестра",
+    "у тебя есть сестра"
+   ],
+   "exact": true,
+   "explain": "„У тебя есть …?“ = Hast du …?"
+  },
+  {
+   "id": "rus-familie-47",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "У меня нет ___. (брат)",
+   "gaps": [
+    [
+     "брата",
+     "Брата"
+    ]
+   ],
+   "exact": true,
+   "hint": "Maskulin: Endung -а.",
+   "explain": "Nach „нет“ steht der Genitiv: брат → брата."
+  },
+  {
+   "id": "rus-familie-48",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "У меня нет ___. (сестра)",
+   "gaps": [
+    [
+     "сестры",
+     "Сестры"
+    ]
+   ],
+   "exact": true,
+   "explain": "Feminin auf -а: Genitiv auf -ы: сестра → сестры."
+  },
+  {
+   "id": "rus-familie-49",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "У меня нет ___. (собака)",
+   "gaps": [
+    [
+     "собаки",
+     "Собаки"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denk an die Rechtschreibregel nach г, к, х.",
+   "explain": "Nach к schreibt man и statt ы: собака → собаки."
+  },
+  {
+   "id": "rus-familie-50",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Wie sagt man „Ich habe keine Katze.“?",
+   "options": [
+    "У меня нет кошки.",
+    "У меня нет кошка.",
+    "У меня есть кошки.",
+    "Я нет кошка."
+   ],
+   "answer": 0,
+   "explain": "„нет“ + Genitiv: кошка → кошки."
+  },
+  {
+   "id": "rus-familie-51",
+   "topic": "familie",
+   "format": "multi",
+   "q": "Welche Wörter bezeichnen männliche Personen?",
+   "options": [
+    "папа",
+    "дедушка",
+    "дядя",
+    "тётя",
+    "дочь"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "папа, дедушка und дядя enden auf -а/-я, sind aber maskulin, weil sie Männer bezeichnen."
+  },
+  {
+   "id": "rus-familie-52",
+   "topic": "familie",
+   "format": "match",
+   "q": "Ordne die Adjektive ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "высокий",
+     "groß (gewachsen)"
+    ],
+    [
+     "весёлый",
+     "lustig"
+    ],
+    [
+     "добрый",
+     "gutherzig"
+    ],
+    [
+     "умный",
+     "klug"
+    ],
+    [
+     "маленький",
+     "klein"
+    ]
+   ],
+   "explain": "Adjektive richten sich nach dem Nomen: весёлый брат, весёлая сестра."
+  },
+  {
+   "id": "rus-familie-53",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Это моя ___ сестра. (младший)",
+   "gaps": [
+    [
+     "младшая",
+     "Младшая"
+    ]
+   ],
+   "exact": true,
+   "explain": "сестра ist feminin: младшая (jüngere)."
+  },
+  {
+   "id": "rus-familie-54",
+   "topic": "familie",
+   "format": "cloze",
+   "q": "Мой ___ брат. (старший)",
+   "gaps": [
+    [
+     "старший",
+     "Старший"
+    ]
+   ],
+   "exact": true,
+   "explain": "брат ist maskulin: старший (älterer)."
+  },
+  {
+   "id": "rus-familie-55",
+   "topic": "familie",
+   "format": "short",
+   "q": "Was bedeutet „старший брат“?",
+   "answers": [
+    "älterer Bruder",
+    "großer Bruder",
+    "der ältere Bruder"
+   ],
+   "explain": "старший = älter."
+  },
+  {
+   "id": "rus-familie-56",
+   "topic": "familie",
+   "format": "mc",
+   "q": "Welche Form passt? „Моя мама очень ___.“",
+   "options": [
+    "добрая",
+    "добрый",
+    "доброе",
+    "добрые"
+   ],
+   "answer": 0,
+   "explain": "мама ist feminin: добрая."
+  },
+  {
+   "id": "rus-familie-57",
+   "topic": "familie",
+   "format": "order",
+   "q": "Ordne die Wörter zu einem Satz: Ich habe einen älteren Bruder.",
+   "items": [
+    "У",
+    "меня",
+    "есть",
+    "старший",
+    "брат."
+   ],
+   "explain": "У меня есть старший брат."
+  },
+  {
+   "id": "rus-familie-58",
+   "topic": "familie",
+   "format": "order",
+   "q": "Ordne von der ältesten zur jüngsten Generation.",
+   "items": [
+    "дедушка",
+    "папа",
+    "сын"
+   ],
+   "explain": "Opa – Papa – Sohn."
+  },
+  {
+   "id": "rus-familie-59",
+   "topic": "familie",
+   "format": "free",
+   "q": "Beschreibe auf Russisch deine Familie oder eine ausgedachte Familie (4–5 Sätze).",
+   "model": "У меня есть мама, папа и брат. Мою маму зовут Анна. Мой брат старший, ему пятнадцать лет. У меня нет сестры. У нас есть собака.",
+   "criteria": [
+    "„у меня есть“ / „нет“ + Genitiv",
+    "Possessivpronomen richtig",
+    "Namen mit „зовут“",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-schule-01",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Schule“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "школа",
+    "Школа"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Schule“ heißt auf Russisch „школа“."
+  },
+  {
+   "id": "rus-schule-02",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „класс“ auf Deutsch?",
+   "answers": [
+    "Klasse"
+   ],
+   "explain": "„класс“ bedeutet „Klasse“."
+  },
+  {
+   "id": "rus-schule-03",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Lehrer“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "учитель",
+    "Учитель"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Lehrer“ heißt auf Russisch „учитель“."
+  },
+  {
+   "id": "rus-schule-04",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „учительница“ auf Deutsch?",
+   "answers": [
+    "Lehrerin"
+   ],
+   "explain": "„учительница“ bedeutet „Lehrerin“."
+  },
+  {
+   "id": "rus-schule-05",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Schüler“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "ученик",
+    "Ученик"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Schüler“ heißt auf Russisch „ученик“."
+  },
+  {
+   "id": "rus-schule-06",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „ученица“ auf Deutsch?",
+   "answers": [
+    "Schülerin"
+   ],
+   "explain": "„ученица“ bedeutet „Schülerin“."
+  },
+  {
+   "id": "rus-schule-07",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Unterrichtsstunde“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "урок",
+    "Урок"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Unterrichtsstunde“ heißt auf Russisch „урок“."
+  },
+  {
+   "id": "rus-schule-08",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „ручка“ auf Deutsch?",
+   "answers": [
+    "Kugelschreiber",
+    "Kuli",
+    "Füller",
+    "Stift"
+   ],
+   "explain": "„ручка“ bedeutet „Kugelschreiber“."
+  },
+  {
+   "id": "rus-schule-09",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Bleistift“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "карандаш",
+    "Карандаш"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Bleistift“ heißt auf Russisch „карандаш“."
+  },
+  {
+   "id": "rus-schule-10",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „тетрадь“ auf Deutsch?",
+   "answers": [
+    "Heft"
+   ],
+   "explain": "„тетрадь“ bedeutet „Heft“."
+  },
+  {
+   "id": "rus-schule-11",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Buch“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "книга",
+    "Книга"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Buch“ heißt auf Russisch „книга“."
+  },
+  {
+   "id": "rus-schule-12",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „учебник“ auf Deutsch?",
+   "answers": [
+    "Lehrbuch",
+    "Schulbuch"
+   ],
+   "explain": "„учебник“ bedeutet „Lehrbuch“."
+  },
+  {
+   "id": "rus-schule-13",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Rucksack“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "рюкзак",
+    "Рюкзак"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Rucksack“ heißt auf Russisch „рюкзак“."
+  },
+  {
+   "id": "rus-schule-14",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „доска“ auf Deutsch?",
+   "answers": [
+    "Tafel"
+   ],
+   "explain": "„доска“ bedeutet „Tafel“."
+  },
+  {
+   "id": "rus-schule-15",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Pause“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "перемена",
+    "Перемена"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Pause“ heißt auf Russisch „перемена“."
+  },
+  {
+   "id": "rus-schule-16",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „расписание“ auf Deutsch?",
+   "answers": [
+    "Stundenplan",
+    "Plan"
+   ],
+   "explain": "„расписание“ bedeutet „Stundenplan“."
+  },
+  {
+   "id": "rus-schule-17",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Hausaufgabe“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "домашнее задание",
+    "Домашнее задание"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Hausaufgabe“ heißt auf Russisch „домашнее задание“."
+  },
+  {
+   "id": "rus-schule-18",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „оценка“ auf Deutsch?",
+   "answers": [
+    "Note",
+    "Zensur",
+    "Schulnote"
+   ],
+   "explain": "„оценка“ bedeutet „Note“."
+  },
+  {
+   "id": "rus-schule-19",
+   "topic": "schule",
+   "format": "short",
+   "q": "Wie heißt „Lineal“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "линейка",
+    "Линейка"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Lineal“ heißt auf Russisch „линейка“."
+  },
+  {
+   "id": "rus-schule-20",
+   "topic": "schule",
+   "format": "short",
+   "q": "Was bedeutet „словарь“ auf Deutsch?",
+   "answers": [
+    "Wörterbuch"
+   ],
+   "explain": "„словарь“ bedeutet „Wörterbuch“."
+  },
+  {
+   "id": "rus-schule-21",
+   "topic": "schule",
+   "format": "match",
+   "q": "Schule, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "школа",
+     "Schule"
+    ],
+    [
+     "класс",
+     "Klasse"
+    ],
+    [
+     "учитель",
+     "Lehrer"
+    ],
+    [
+     "учительница",
+     "Lehrerin"
+    ],
+    [
+     "ученик",
+     "Schüler"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-schule-22",
+   "topic": "schule",
+   "format": "match",
+   "q": "Schule, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "ученица",
+     "Schülerin"
+    ],
+    [
+     "урок",
+     "Unterrichtsstunde"
+    ],
+    [
+     "ручка",
+     "Kugelschreiber"
+    ],
+    [
+     "карандаш",
+     "Bleistift"
+    ],
+    [
+     "тетрадь",
+     "Heft"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-schule-23",
+   "topic": "schule",
+   "format": "match",
+   "q": "Schule, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "книга",
+     "Buch"
+    ],
+    [
+     "учебник",
+     "Lehrbuch"
+    ],
+    [
+     "рюкзак",
+     "Rucksack"
+    ],
+    [
+     "доска",
+     "Tafel"
+    ],
+    [
+     "перемена",
+     "Pause"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-schule-24",
+   "topic": "schule",
+   "format": "match",
+   "q": "Schule, Teil 4: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "расписание",
+     "Stundenplan"
+    ],
+    [
+     "домашнее задание",
+     "Hausaufgabe"
+    ],
+    [
+     "оценка",
+     "Note"
+    ],
+    [
+     "линейка",
+     "Lineal"
+    ],
+    [
+     "словарь",
+     "Wörterbuch"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-schule-25",
+   "topic": "schule",
+   "format": "match",
+   "q": "Ordne die Schulfächer zu.",
+   "pairs": [
+    [
+     "математика",
+     "Mathematik"
+    ],
+    [
+     "история",
+     "Geschichte"
+    ],
+    [
+     "биология",
+     "Biologie"
+    ],
+    [
+     "физкультура",
+     "Sport"
+    ],
+    [
+     "музыка",
+     "Musik"
+    ]
+   ],
+   "explain": "Viele Fächer klingen ähnlich wie im Deutschen. физкультура ist die Abkürzung für „Körperkultur“."
+  },
+  {
+   "id": "rus-schule-26",
+   "topic": "schule",
+   "format": "match",
+   "q": "Ordne die Sprachen und Fächer zu.",
+   "pairs": [
+    [
+     "немецкий язык",
+     "Deutsch"
+    ],
+    [
+     "английский язык",
+     "Englisch"
+    ],
+    [
+     "русский язык",
+     "Russisch"
+    ],
+    [
+     "география",
+     "Geografie"
+    ],
+    [
+     "химия",
+     "Chemie"
+    ]
+   ],
+   "explain": "язык heißt „Sprache“: немецкий язык = deutsche Sprache."
+  },
+  {
+   "id": "rus-schule-27",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: книга",
+   "answers": [
+    "книги",
+    "Книги"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "книга → книги. Nach г schreibt man и statt ы."
+  },
+  {
+   "id": "rus-schule-28",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: ручка",
+   "answers": [
+    "ручки",
+    "Ручки"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "ручка → ручки. Nach к schreibt man и statt ы."
+  },
+  {
+   "id": "rus-schule-29",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: урок",
+   "answers": [
+    "уроки",
+    "Уроки"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "урок → уроки. Nach к schreibt man и statt ы."
+  },
+  {
+   "id": "rus-schule-30",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: класс",
+   "answers": [
+    "классы",
+    "Классы"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "класс → классы. Maskulin auf Konsonant: + ы."
+  },
+  {
+   "id": "rus-schule-31",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: тетрадь",
+   "answers": [
+    "тетради",
+    "Тетради"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "тетрадь → тетради. Wörter auf -ь: ь → и."
+  },
+  {
+   "id": "rus-schule-32",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: школа",
+   "answers": [
+    "школы",
+    "Школы"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "школа → школы. Feminin auf -а: а → ы."
+  },
+  {
+   "id": "rus-schule-33",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: карандаш",
+   "answers": [
+    "карандаши",
+    "Карандаши"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "карандаш → карандаши. Nach ш schreibt man и statt ы."
+  },
+  {
+   "id": "rus-schule-34",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: учебник",
+   "answers": [
+    "учебники",
+    "Учебники"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "учебник → учебники. Nach к: и."
+  },
+  {
+   "id": "rus-schule-35",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: парта",
+   "answers": [
+    "парты",
+    "Парты"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "парта → парты. Feminin auf -а: а → ы."
+  },
+  {
+   "id": "rus-schule-36",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: окно",
+   "answers": [
+    "окна",
+    "Окна"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "окно → окна. Neutrum auf -о: о → а."
+  },
+  {
+   "id": "rus-schule-37",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: учитель",
+   "answers": [
+    "учителя",
+    "Учителя"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "учитель → учителя. Ausnahme: учитель → учителя (Betonung auf der Endung)."
+  },
+  {
+   "id": "rus-schule-38",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: словарь",
+   "answers": [
+    "словари",
+    "Словари"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "словарь → словари. Wörter auf -ь: ь → и."
+  },
+  {
+   "id": "rus-schule-39",
+   "topic": "schule",
+   "format": "short",
+   "q": "Bilde den Plural: ученица",
+   "answers": [
+    "ученицы",
+    "Ученицы"
+   ],
+   "exact": true,
+   "hint": "Endungen -ы/-и (maskulin, feminin), -а/-я (neutrum).",
+   "explain": "ученица → ученицы. Feminin auf -а: а → ы."
+  },
+  {
+   "id": "rus-schule-40",
+   "topic": "schule",
+   "format": "mc",
+   "q": "Nach welchen Buchstaben schreibt man im Plural „и“ statt „ы“?",
+   "options": [
+    "г, к, х, ж, ш, ч, щ",
+    "б, в, д, з",
+    "а, о, у",
+    "л, м, н, р"
+   ],
+   "answer": 0,
+   "explain": "Das ist die Rechtschreibregel der sieben Buchstaben: Nach г, к, х, ж, ш, ч, щ steht nie ы."
+  },
+  {
+   "id": "rus-schule-41",
+   "topic": "schule",
+   "format": "tf",
+   "q": "Nach „ш“ schreibt man nie „ы“.",
+   "answer": true,
+   "explain": "Richtig: карандаш → карандаши."
+  },
+  {
+   "id": "rus-schule-42",
+   "topic": "schule",
+   "format": "tf",
+   "q": "In Russland beginnt das Schuljahr am 1. September.",
+   "answer": true,
+   "explain": "Richtig. Der 1. September heißt „День знаний“ (Tag des Wissens)."
+  },
+  {
+   "id": "rus-schule-43",
+   "topic": "schule",
+   "format": "mc",
+   "q": "Welche Note ist in Russland die beste?",
+   "options": [
+    "5 (пять, отлично)",
+    "1 (один)",
+    "6 (шесть)",
+    "3 (три)"
+   ],
+   "answer": 0,
+   "explain": "In Russland ist 5 die beste Note („отлично“), 2 bedeutet „schlecht“."
+  },
+  {
+   "id": "rus-schule-44",
+   "topic": "schule",
+   "format": "tf",
+   "q": "An russischen Schulen gibt es 11 Klassenstufen.",
+   "answer": true,
+   "explain": "Richtig. Die allgemeinbildende Schule geht in Russland bis zur 11. Klasse."
+  },
+  {
+   "id": "rus-schule-45",
+   "topic": "schule",
+   "format": "match",
+   "q": "Ordne die Sätze für den Unterricht zu.",
+   "pairs": [
+    [
+     "Ты можешь повторить вопрос?",
+     "Kannst du die Frage wiederholen?"
+    ],
+    [
+     "Что это значит?",
+     "Was bedeutet das?"
+    ],
+    [
+     "Как сказать по-русски …?",
+     "Wie sagt man auf Russisch …?"
+    ],
+    [
+     "Я не понимаю.",
+     "Ich verstehe nicht."
+    ],
+    [
+     "Можно выйти?",
+     "Darf ich hinausgehen?"
+    ]
+   ],
+   "explain": "Mit diesen Sätzen kannst du im Unterricht nachfragen."
+  },
+  {
+   "id": "rus-schule-46",
+   "topic": "schule",
+   "format": "cloze",
+   "q": "Я ___ русский язык. (lernen)",
+   "gaps": [
+    [
+     "изучаю",
+     "Изучаю",
+     "учу",
+     "Учу"
+    ]
+   ],
+   "exact": true,
+   "explain": "„изучать“ oder „учить“ + Akkusativ: Ich lerne Russisch."
+  },
+  {
+   "id": "rus-schule-47",
+   "topic": "schule",
+   "format": "mc",
+   "q": "Wie fragst du nach einer Person auf einem Foto?",
+   "options": [
+    "Кто это?",
+    "Что это?",
+    "Где это?",
+    "Как это?"
+   ],
+   "answer": 0,
+   "explain": "Nach Personen (und Tieren) fragt man mit „кто“, nach Dingen mit „что“."
+  },
+  {
+   "id": "rus-schule-48",
+   "topic": "schule",
+   "format": "mc",
+   "q": "Was bedeutet „У нас сейчас урок математики.“?",
+   "options": [
+    "Wir haben jetzt Mathestunde.",
+    "Wir hatten Mathe.",
+    "Morgen haben wir Mathe.",
+    "Mathe gefällt uns."
+   ],
+   "answer": 0,
+   "explain": "сейчас = jetzt; урок математики = Mathestunde."
+  },
+  {
+   "id": "rus-schule-49",
+   "topic": "schule",
+   "format": "mc",
+   "q": "Was ist „дневник“ in einer russischen Schule?",
+   "options": [
+    "Hausaufgaben- und Notenheft",
+    "Stundenplan",
+    "Schultasche",
+    "Klassenraum"
+   ],
+   "answer": 0,
+   "explain": "Im дневник stehen Hausaufgaben und Noten; die Eltern unterschreiben ihn."
+  },
+  {
+   "id": "rus-schule-50",
+   "topic": "schule",
+   "format": "short",
+   "q": "Sag auf Russisch: Das ist mein Heft.",
+   "answers": [
+    "Это моя тетрадь.",
+    "это моя тетрадь.",
+    "Это моя тетрадь",
+    "это моя тетрадь"
+   ],
+   "exact": true,
+   "hint": "Achtung Genus: тетрадь endet auf -ь.",
+   "explain": "тетрадь ist feminin: моя тетрадь."
+  },
+  {
+   "id": "rus-schule-51",
+   "topic": "schule",
+   "format": "order",
+   "q": "Ordne die Wörter: Wir haben heute sechs Stunden.",
+   "items": [
+    "Сегодня",
+    "у нас",
+    "шесть",
+    "уроков."
+   ],
+   "explain": "Сегодня у нас шесть уроков. Nach шесть steht der Genitiv Plural."
+  },
+  {
+   "id": "rus-schule-52",
+   "topic": "schule",
+   "format": "multi",
+   "q": "Welche Dinge sind Schulsachen?",
+   "options": [
+    "ручка",
+    "тетрадь",
+    "линейка",
+    "собака",
+    "суп"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "собака = Hund, суп = Suppe."
+  },
+  {
+   "id": "rus-schule-53",
+   "topic": "schule",
+   "format": "free",
+   "q": "Beschreibe auf Russisch deinen Schultag oder dein Lieblingsfach (3–5 Sätze).",
+   "model": "Я учусь в седьмом классе. Мой любимый урок – биология, потому что это интересно. В рюкзаке у меня книги, тетради и ручка.",
+   "criteria": [
+    "Schulwortschatz",
+    "Begründung mit „потому что“",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-verben-01",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ книгу. (читать)",
+   "gaps": [
+    [
+     "читаю",
+     "Читаю"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "читать (e-Konjugation): я читаю. Formen: читаю, читаешь, читает …"
+  },
+  {
+   "id": "rus-verben-02",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Вы ___ журнал? (читать)",
+   "gaps": [
+    [
+     "читаете",
+     "Читаете"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "читать (e-Konjugation): вы читаете. Formen: читаю, читаешь, читает …"
+  },
+  {
+   "id": "rus-verben-03",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Что ты ___? (делать)",
+   "gaps": [
+    [
+     "делаешь",
+     "Делаешь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "делать (e-Konjugation): ты делаешь. Formen: делаю, делаешь, делает …"
+  },
+  {
+   "id": "rus-verben-04",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Они ___ домашнее задание. (делать)",
+   "gaps": [
+    [
+     "делают",
+     "Делают"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "делать (e-Konjugation): они делают. Formen: делаю, делаешь, делает …"
+  },
+  {
+   "id": "rus-verben-05",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я не ___. (знать)",
+   "gaps": [
+    [
+     "знаю",
+     "Знаю"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "знать (e-Konjugation): я знаю. Formen: знаю, знаешь, знает …"
+  },
+  {
+   "id": "rus-verben-06",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Мы ___ ответ. (знать)",
+   "gaps": [
+    [
+     "знаем",
+     "Знаем"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "знать (e-Konjugation): мы знаем. Formen: знаю, знаешь, знает …"
+  },
+  {
+   "id": "rus-verben-07",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Бен ___ музыку. (слушать)",
+   "gaps": [
+    [
+     "слушает",
+     "Слушает"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "слушать (e-Konjugation): он слушает. Formen: слушаю, слушаешь, слушает …"
+  },
+  {
+   "id": "rus-verben-08",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Вы ___ радио? (слушать)",
+   "gaps": [
+    [
+     "слушаете",
+     "Слушаете"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "слушать (e-Konjugation): вы слушаете. Formen: слушаю, слушаешь, слушает …"
+  },
+  {
+   "id": "rus-verben-09",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Мы ___ в футбол. (играть)",
+   "gaps": [
+    [
+     "играем",
+     "Играем"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "играть (e-Konjugation): мы играем. Formen: играю, играешь, играет …"
+  },
+  {
+   "id": "rus-verben-10",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Ты ___ на гитаре? (играть)",
+   "gaps": [
+    [
+     "играешь",
+     "Играешь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "играть (e-Konjugation): ты играешь. Formen: играю, играешь, играет …"
+  },
+  {
+   "id": "rus-verben-11",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Папа ___ в банке. (работать)",
+   "gaps": [
+    [
+     "работает",
+     "Работает"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "работать (e-Konjugation): он работает. Formen: работаю, работаешь, работает …"
+  },
+  {
+   "id": "rus-verben-12",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Мои родители ___ в Эрфурте. (работать)",
+   "gaps": [
+    [
+     "работают",
+     "Работают"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "работать (e-Konjugation): они работают. Formen: работаю, работаешь, работает …"
+  },
+  {
+   "id": "rus-verben-13",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ по-русски. (говорить)",
+   "gaps": [
+    [
+     "говорю",
+     "Говорю"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "говорить (i-Konjugation): я говорю. Formen: говорю, говоришь, говорит …"
+  },
+  {
+   "id": "rus-verben-14",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Они ___ по-немецки. (говорить)",
+   "gaps": [
+    [
+     "говорят",
+     "Говорят"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "говорить (i-Konjugation): они говорят. Formen: говорю, говоришь, говорит …"
+  },
+  {
+   "id": "rus-verben-15",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Ты ___ телевизор? (смотреть)",
+   "gaps": [
+    [
+     "смотришь",
+     "Смотришь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "смотреть (i-Konjugation): ты смотришь. Formen: смотрю, смотришь, смотрит …"
+  },
+  {
+   "id": "rus-verben-16",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Мы ___ фильм. (смотреть)",
+   "gaps": [
+    [
+     "смотрим",
+     "Смотрим"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "смотреть (i-Konjugation): мы смотрим. Formen: смотрю, смотришь, смотрит …"
+  },
+  {
+   "id": "rus-verben-17",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ шоколад. (любить)",
+   "gaps": [
+    [
+     "люблю",
+     "Люблю"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "любить (i-Konjugation): я люблю. Formen: люблю, любишь, любит …"
+  },
+  {
+   "id": "rus-verben-18",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Мия ___ музыку. (любить)",
+   "gaps": [
+    [
+     "любит",
+     "Любит"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "любить (i-Konjugation): он любит. Formen: люблю, любишь, любит …"
+  },
+  {
+   "id": "rus-verben-19",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ слова. (учить)",
+   "gaps": [
+    [
+     "учу",
+     "Учу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "учить (i-Konjugation): я учу. Formen: учу, учишь, учит …"
+  },
+  {
+   "id": "rus-verben-20",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Вы ___ русский язык? (учить)",
+   "gaps": [
+    [
+     "учите",
+     "Учите"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "учить (i-Konjugation): вы учите. Formen: учу, учишь, учит …"
+  },
+  {
+   "id": "rus-verben-21",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Где ты ___? (жить)",
+   "gaps": [
+    [
+     "живёшь",
+     "Живёшь",
+     "живешь",
+     "Живешь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "жить (unregelmäßig (Stammwechsel)): ты живёшь. Formen: живу, живёшь, живёт …"
+  },
+  {
+   "id": "rus-verben-22",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Они ___ в Москве. (жить)",
+   "gaps": [
+    [
+     "живут",
+     "Живут"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "жить (unregelmäßig (Stammwechsel)): они живут. Formen: живу, живёшь, живёт …"
+  },
+  {
+   "id": "rus-verben-23",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ письмо. (писать)",
+   "gaps": [
+    [
+     "пишу",
+     "Пишу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "писать (unregelmäßig (Stammwechsel)): я пишу. Formen: пишу, пишешь, пишет …"
+  },
+  {
+   "id": "rus-verben-24",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Лея ___ сообщение. (писать)",
+   "gaps": [
+    [
+     "пишет",
+     "Пишет"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wer handelt? Daraus folgt die Endung.",
+   "explain": "писать (unregelmäßig (Stammwechsel)): он пишет. Formen: пишу, пишешь, пишет …"
+  },
+  {
+   "id": "rus-verben-25",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: они (читать)",
+   "answers": [
+    "читают",
+    "Читают"
+   ],
+   "exact": true,
+   "explain": "они читают."
+  },
+  {
+   "id": "rus-verben-26",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: он (говорить)",
+   "answers": [
+    "говорит",
+    "Говорит"
+   ],
+   "exact": true,
+   "explain": "он говорит."
+  },
+  {
+   "id": "rus-verben-27",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: вы (смотреть)",
+   "answers": [
+    "смотрите",
+    "Смотрите"
+   ],
+   "exact": true,
+   "explain": "вы смотрите."
+  },
+  {
+   "id": "rus-verben-28",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: мы (жить)",
+   "answers": [
+    "живём",
+    "Живём",
+    "живем",
+    "Живем"
+   ],
+   "exact": true,
+   "explain": "мы живём."
+  },
+  {
+   "id": "rus-verben-29",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: ты (писать)",
+   "answers": [
+    "пишешь",
+    "Пишешь"
+   ],
+   "exact": true,
+   "explain": "ты пишешь."
+  },
+  {
+   "id": "rus-verben-30",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: ты (любить)",
+   "answers": [
+    "любишь",
+    "Любишь"
+   ],
+   "exact": true,
+   "explain": "ты любишь."
+  },
+  {
+   "id": "rus-verben-31",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Zu welcher Konjugation gehört „говорить“?",
+   "options": [
+    "e-Konjugation",
+    "i-Konjugation"
+   ],
+   "answer": 1,
+   "hint": "Verben auf -ать gehören meist zur e-, viele Verben auf -ить zur i-Konjugation.",
+   "explain": "говорить: говорю, говоришь … – Endungen mit и: -ишь, -ит."
+  },
+  {
+   "id": "rus-verben-32",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Zu welcher Konjugation gehört „читать“?",
+   "options": [
+    "e-Konjugation",
+    "i-Konjugation"
+   ],
+   "answer": 0,
+   "hint": "Verben auf -ать gehören meist zur e-, viele Verben auf -ить zur i-Konjugation.",
+   "explain": "читать: читаю, читаешь … – Endungen mit е: -ешь, -ет."
+  },
+  {
+   "id": "rus-verben-33",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Zu welcher Konjugation gehört „смотреть“?",
+   "options": [
+    "e-Konjugation",
+    "i-Konjugation"
+   ],
+   "answer": 1,
+   "hint": "Verben auf -ать gehören meist zur e-, viele Verben auf -ить zur i-Konjugation.",
+   "explain": "смотреть: смотрю, смотришь … – Endungen mit и: -ишь, -ит."
+  },
+  {
+   "id": "rus-verben-34",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Zu welcher Konjugation gehört „делать“?",
+   "options": [
+    "e-Konjugation",
+    "i-Konjugation"
+   ],
+   "answer": 0,
+   "hint": "Verben auf -ать gehören meist zur e-, viele Verben auf -ить zur i-Konjugation.",
+   "explain": "делать: делаю, делаешь … – Endungen mit е: -ешь, -ет."
+  },
+  {
+   "id": "rus-verben-35",
+   "topic": "verben",
+   "format": "match",
+   "q": "e-Konjugation: Ordne die Endungen zu (читать).",
+   "pairs": [
+    [
+     "я",
+     "-ю"
+    ],
+    [
+     "ты",
+     "-ешь"
+    ],
+    [
+     "он/она",
+     "-ет"
+    ],
+    [
+     "мы",
+     "-ем"
+    ],
+    [
+     "вы",
+     "-ете"
+    ],
+    [
+     "они",
+     "-ют"
+    ]
+   ],
+   "explain": "читаю, читаешь, читает, читаем, читаете, читают."
+  },
+  {
+   "id": "rus-verben-36",
+   "topic": "verben",
+   "format": "match",
+   "q": "i-Konjugation: Ordne die Endungen zu (говорить).",
+   "pairs": [
+    [
+     "я",
+     "-ю"
+    ],
+    [
+     "ты",
+     "-ишь"
+    ],
+    [
+     "он/она",
+     "-ит"
+    ],
+    [
+     "мы",
+     "-им"
+    ],
+    [
+     "вы",
+     "-ите"
+    ],
+    [
+     "они",
+     "-ят"
+    ]
+   ],
+   "explain": "говорю, говоришь, говорит, говорим, говорите, говорят."
+  },
+  {
+   "id": "rus-verben-37",
+   "topic": "verben",
+   "format": "tf",
+   "q": "Bei „любить“ wird in der я-Form ein „л“ eingeschoben: я люблю.",
+   "answer": true,
+   "explain": "Richtig: люблю, aber любишь, любит …"
+  },
+  {
+   "id": "rus-verben-38",
+   "topic": "verben",
+   "format": "tf",
+   "q": "Im Präsens endet die ты-Form immer auf „-шь“.",
+   "answer": true,
+   "explain": "Richtig: читаешь, говоришь, живёшь, пишешь."
+  },
+  {
+   "id": "rus-verben-39",
+   "topic": "verben",
+   "format": "tf",
+   "q": "Bei „писать“ ändert sich der Stamm: я пишу.",
+   "answer": true,
+   "explain": "Richtig: с wird zu ш: пишу, пишешь, пишет …"
+  },
+  {
+   "id": "rus-verben-40",
+   "topic": "verben",
+   "format": "tf",
+   "q": "„учить“ hat in der я-Form die Endung „-ю“: я учю.",
+   "answer": false,
+   "explain": "Falsch. Nach ч schreibt man у: я учу, они учат."
+  },
+  {
+   "id": "rus-verben-41",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Wie heißt „sie (mehrere) sprechen“?",
+   "options": [
+    "они говорят",
+    "они говорют",
+    "они говорит",
+    "они говорим"
+   ],
+   "answer": 0,
+   "explain": "i-Konjugation: они -ят."
+  },
+  {
+   "id": "rus-verben-42",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Мы ___ в Йене.“",
+   "options": [
+    "живём",
+    "живим",
+    "живут",
+    "жить"
+   ],
+   "answer": 0,
+   "explain": "жить: мы живём (е statt ё geht auch)."
+  },
+  {
+   "id": "rus-verben-43",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Was bedeutet „Я не понимаю.“?",
+   "options": [
+    "Ich verstehe nicht.",
+    "Ich weiß es.",
+    "Ich spreche nicht.",
+    "Ich lese nicht."
+   ],
+   "answer": 0,
+   "explain": "не vor dem Verb verneint: понимать = verstehen."
+  },
+  {
+   "id": "rus-verben-44",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ понимаю. (nicht)",
+   "gaps": [
+    [
+     "не",
+     "Не"
+    ]
+   ],
+   "exact": true,
+   "explain": "Verneinung: не steht direkt vor dem Verb."
+  },
+  {
+   "id": "rus-verben-45",
+   "topic": "verben",
+   "format": "match",
+   "q": "Ordne die Verben ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "читать",
+     "lesen"
+    ],
+    [
+     "слушать",
+     "hören"
+    ],
+    [
+     "смотреть",
+     "schauen"
+    ],
+    [
+     "писать",
+     "schreiben"
+    ],
+    [
+     "говорить",
+     "sprechen"
+    ],
+    [
+     "жить",
+     "wohnen"
+    ]
+   ],
+   "explain": "Lerne Verben mit zwei Formen: читать – читаешь, говорить – говоришь."
+  },
+  {
+   "id": "rus-verben-46",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Я ___ спать. (хотеть)",
+   "gaps": [
+    [
+     "хочу",
+     "Хочу"
+    ]
+   ],
+   "exact": true,
+   "explain": "хотеть ist unregelmäßig: хочу, хочешь, хочет, хотим, хотите, хотят."
+  },
+  {
+   "id": "rus-verben-47",
+   "topic": "verben",
+   "format": "cloze",
+   "q": "Мы ___ гулять. (хотеть)",
+   "gaps": [
+    [
+     "хотим",
+     "Хотим"
+    ]
+   ],
+   "exact": true,
+   "explain": "хотеть: мы хотим – im Plural wie die i-Konjugation."
+  },
+  {
+   "id": "rus-verben-48",
+   "topic": "verben",
+   "format": "short",
+   "q": "Konjugiere: мы (учить)",
+   "answers": [
+    "учим",
+    "Учим"
+   ],
+   "exact": true,
+   "explain": "учить: я учу, ты учишь, мы учим."
+  },
+  {
+   "id": "rus-verben-49",
+   "topic": "verben",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Ты ___ по-русски?“",
+   "options": [
+    "говоришь",
+    "говорешь",
+    "говорит",
+    "говорите"
+   ],
+   "answer": 0,
+   "explain": "i-Konjugation: ты говоришь."
+  },
+  {
+   "id": "rus-verben-50",
+   "topic": "verben",
+   "format": "order",
+   "q": "Ordne die Wörter: Sprichst du Russisch?",
+   "items": [
+    "Ты",
+    "говоришь",
+    "по-русски?"
+   ],
+   "explain": "Ты говоришь по-русски? Die Frage erkennt man an der Satzmelodie."
+  },
+  {
+   "id": "rus-freizeit-01",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Freizeit“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "свободное время",
+    "Свободное время"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Freizeit“ heißt auf Russisch „свободное время“."
+  },
+  {
+   "id": "rus-freizeit-02",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „хобби“ auf Deutsch?",
+   "answers": [
+    "Hobby"
+   ],
+   "explain": "„хобби“ bedeutet „Hobby“."
+  },
+  {
+   "id": "rus-freizeit-03",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Schwimmbad“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "бассейн",
+    "Бассейн"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Schwimmbad“ heißt auf Russisch „бассейн“."
+  },
+  {
+   "id": "rus-freizeit-04",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „стадион“ auf Deutsch?",
+   "answers": [
+    "Stadion"
+   ],
+   "explain": "„стадион“ bedeutet „Stadion“."
+  },
+  {
+   "id": "rus-freizeit-05",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Film“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "фильм",
+    "Фильм"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Film“ heißt auf Russisch „фильм“."
+  },
+  {
+   "id": "rus-freizeit-06",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „гитара“ auf Deutsch?",
+   "answers": [
+    "Gitarre"
+   ],
+   "explain": "„гитара“ bedeutet „Gitarre“."
+  },
+  {
+   "id": "rus-freizeit-07",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Klavier“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "пианино",
+    "Пианино"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Klavier“ heißt auf Russisch „пианино“."
+  },
+  {
+   "id": "rus-freizeit-08",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „шахматы“ auf Deutsch?",
+   "answers": [
+    "Schach"
+   ],
+   "explain": "„шахматы“ bedeutet „Schach“."
+  },
+  {
+   "id": "rus-freizeit-09",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „schwimmen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "плавать",
+    "Плавать"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„schwimmen“ heißt auf Russisch „плавать“."
+  },
+  {
+   "id": "rus-freizeit-10",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „танцевать“ auf Deutsch?",
+   "answers": [
+    "tanzen"
+   ],
+   "explain": "„танцевать“ bedeutet „tanzen“."
+  },
+  {
+   "id": "rus-freizeit-11",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „malen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "рисовать",
+    "Рисовать"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„malen“ heißt auf Russisch „рисовать“."
+  },
+  {
+   "id": "rus-freizeit-12",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „гулять“ auf Deutsch?",
+   "answers": [
+    "spazieren gehen",
+    "spazieren",
+    "bummeln",
+    "draußen spielen"
+   ],
+   "explain": "„гулять“ bedeutet „spazieren gehen“."
+  },
+  {
+   "id": "rus-freizeit-13",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Rad fahren“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "кататься на велосипеде",
+    "Кататься на велосипеде"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Rad fahren“ heißt auf Russisch „кататься на велосипеде“."
+  },
+  {
+   "id": "rus-freizeit-14",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „фотографировать“ auf Deutsch?",
+   "answers": [
+    "fotografieren"
+   ],
+   "explain": "„фотографировать“ bedeutet „fotografieren“."
+  },
+  {
+   "id": "rus-freizeit-15",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „singen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "петь",
+    "Петь"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„singen“ heißt auf Russisch „петь“."
+  },
+  {
+   "id": "rus-freizeit-16",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „компьютерные игры“ auf Deutsch?",
+   "answers": [
+    "Computerspiele",
+    "Videospiele"
+   ],
+   "explain": "„компьютерные игры“ bedeutet „Computerspiele“."
+  },
+  {
+   "id": "rus-freizeit-17",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Wochenende“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "выходные",
+    "Выходные"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Wochenende“ heißt auf Russisch „выходные“."
+  },
+  {
+   "id": "rus-freizeit-18",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „концерт“ auf Deutsch?",
+   "answers": [
+    "Konzert"
+   ],
+   "explain": "„концерт“ bedeutet „Konzert“."
+  },
+  {
+   "id": "rus-freizeit-19",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Wie heißt „Freunde“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "друзья",
+    "Друзья"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Freunde“ heißt auf Russisch „друзья“."
+  },
+  {
+   "id": "rus-freizeit-20",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Was bedeutet „кататься на коньках“ auf Deutsch?",
+   "answers": [
+    "Schlittschuh laufen",
+    "Schlittschuh fahren",
+    "Eislaufen"
+   ],
+   "explain": "„кататься на коньках“ bedeutet „Schlittschuh laufen“."
+  },
+  {
+   "id": "rus-freizeit-21",
+   "topic": "freizeit",
+   "format": "match",
+   "q": "Freizeit, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "свободное время",
+     "Freizeit"
+    ],
+    [
+     "хобби",
+     "Hobby"
+    ],
+    [
+     "бассейн",
+     "Schwimmbad"
+    ],
+    [
+     "стадион",
+     "Stadion"
+    ],
+    [
+     "фильм",
+     "Film"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-freizeit-22",
+   "topic": "freizeit",
+   "format": "match",
+   "q": "Freizeit, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "гитара",
+     "Gitarre"
+    ],
+    [
+     "пианино",
+     "Klavier"
+    ],
+    [
+     "шахматы",
+     "Schach"
+    ],
+    [
+     "плавать",
+     "schwimmen"
+    ],
+    [
+     "танцевать",
+     "tanzen"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-freizeit-23",
+   "topic": "freizeit",
+   "format": "match",
+   "q": "Freizeit, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "рисовать",
+     "malen"
+    ],
+    [
+     "гулять",
+     "spazieren gehen"
+    ],
+    [
+     "кататься на велосипеде",
+     "Rad fahren"
+    ],
+    [
+     "фотографировать",
+     "fotografieren"
+    ],
+    [
+     "петь",
+     "singen"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-freizeit-24",
+   "topic": "freizeit",
+   "format": "match",
+   "q": "Freizeit, Teil 4: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "компьютерные игры",
+     "Computerspiele"
+    ],
+    [
+     "выходные",
+     "Wochenende"
+    ],
+    [
+     "концерт",
+     "Konzert"
+    ],
+    [
+     "друзья",
+     "Freunde"
+    ],
+    [
+     "кататься на коньках",
+     "Schlittschuh laufen"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-freizeit-25",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Wie sagt man „Ich spiele Fußball.“?",
+   "options": [
+    "Я играю в футбол.",
+    "Я играю на футбол.",
+    "Я играю футболе.",
+    "Я играю в футболе."
+   ],
+   "answer": 0,
+   "hint": "Sport und Spiele: в. Musikinstrumente: на.",
+   "explain": "Sport: играть в + Akkusativ."
+  },
+  {
+   "id": "rus-freizeit-26",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Wie sagt man „Ich spiele Gitarre.“?",
+   "options": [
+    "Я играю на гитаре.",
+    "Я играю в гитару.",
+    "Я играю гитара.",
+    "Я играю на гитара."
+   ],
+   "answer": 0,
+   "hint": "Sport und Spiele: в. Musikinstrumente: на.",
+   "explain": "Instrument: играть на + Präpositiv."
+  },
+  {
+   "id": "rus-freizeit-27",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Wie sagt man „Wir spielen Schach.“?",
+   "options": [
+    "Мы играем в шахматы.",
+    "Мы играем на шахматах.",
+    "Мы играем шахматы.",
+    "Мы играют в шахматы."
+   ],
+   "answer": 0,
+   "hint": "Sport und Spiele: в. Musikinstrumente: на.",
+   "explain": "Spiel: играть в + Akkusativ."
+  },
+  {
+   "id": "rus-freizeit-28",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Wie sagt man „Mia spielt Klavier.“?",
+   "options": [
+    "Мия играет на пианино.",
+    "Мия играет в пианино.",
+    "Мия играю на пианино.",
+    "Мия играет пианино."
+   ],
+   "answer": 0,
+   "hint": "Sport und Spiele: в. Musikinstrumente: на.",
+   "explain": "Instrument: на + Präpositiv. пианино verändert sich nicht."
+  },
+  {
+   "id": "rus-freizeit-29",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Я играю ___ теннис.",
+   "gaps": [
+    [
+     "в",
+     "В"
+    ]
+   ],
+   "exact": true,
+   "explain": "Sport: играть в + Akkusativ."
+  },
+  {
+   "id": "rus-freizeit-30",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Бен играет ___ пианино.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "explain": "Instrument: играть на."
+  },
+  {
+   "id": "rus-freizeit-31",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Мия играет на ___. (гитара)",
+   "gaps": [
+    [
+     "гитаре",
+     "Гитаре"
+    ]
+   ],
+   "exact": true,
+   "explain": "на + Präpositiv: гитара → гитаре."
+  },
+  {
+   "id": "rus-freizeit-32",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Лея играет в ___. (хоккей)",
+   "gaps": [
+    [
+     "хоккей",
+     "Хоккей"
+    ]
+   ],
+   "exact": true,
+   "explain": "хоккей ist maskulin und unbelebt: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-freizeit-33",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Мне ___ музыка. (gefällt)",
+   "gaps": [
+    [
+     "нравится",
+     "Нравится"
+    ]
+   ],
+   "exact": true,
+   "explain": "Singular: мне нравится + Nominativ."
+  },
+  {
+   "id": "rus-freizeit-34",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Мне ___ фильмы. (gefallen)",
+   "gaps": [
+    [
+     "нравятся",
+     "Нравятся"
+    ]
+   ],
+   "exact": true,
+   "explain": "Plural: мне нравятся."
+  },
+  {
+   "id": "rus-freizeit-35",
+   "topic": "freizeit",
+   "format": "tf",
+   "q": "„Мне нравится“ bedeutet wörtlich „Mir gefällt“.",
+   "answer": true,
+   "explain": "Richtig. Wer etwas mag, steht im Dativ: мне, тебе, ему, ей."
+  },
+  {
+   "id": "rus-freizeit-36",
+   "topic": "freizeit",
+   "format": "match",
+   "q": "Ordne die Gefühle und Bewertungen zu.",
+   "pairs": [
+    [
+     "мне интересно",
+     "ich finde es spannend"
+    ],
+    [
+     "мне скучно",
+     "mir ist langweilig"
+    ],
+    [
+     "мне весело",
+     "ich habe Spaß"
+    ],
+    [
+     "мне холодно",
+     "mir ist kalt"
+    ]
+   ],
+   "explain": "мне + Adverb drückt ein Gefühl oder eine Bewertung aus."
+  },
+  {
+   "id": "rus-freizeit-37",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich schwimme gern.",
+   "answers": [
+    "Я люблю плавать.",
+    "я люблю плавать.",
+    "Я люблю плавать",
+    "я люблю плавать"
+   ],
+   "exact": true,
+   "explain": "я люблю + Infinitiv = ich mache etwas gern."
+  },
+  {
+   "id": "rus-freizeit-38",
+   "topic": "freizeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich tanze gern.",
+   "answers": [
+    "Я люблю танцевать.",
+    "я люблю танцевать.",
+    "Я люблю танцевать",
+    "я люблю танцевать"
+   ],
+   "exact": true,
+   "explain": "я люблю + Infinitiv."
+  },
+  {
+   "id": "rus-freizeit-39",
+   "topic": "freizeit",
+   "format": "cloze",
+   "q": "Я люблю футбол, ___ ___ это интересно. (weil)",
+   "gaps": [
+    [
+     "потому",
+     "Потому"
+    ],
+    [
+     "что",
+     "Что"
+    ]
+   ],
+   "exact": true,
+   "explain": "„потому что“ = weil."
+  },
+  {
+   "id": "rus-freizeit-40",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Was bedeutet „Я думаю, что это скучно.“?",
+   "options": [
+    "Ich denke, dass das langweilig ist.",
+    "Ich finde das spannend.",
+    "Ich weiß nicht, ob das langweilig ist.",
+    "Das war langweilig."
+   ],
+   "answer": 0,
+   "explain": "„Я думаю, что …“ = Ich denke, dass … – so äußerst du deine Meinung."
+  },
+  {
+   "id": "rus-freizeit-41",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Was bedeutet „Мне кажется, …“?",
+   "options": [
+    "Mir scheint, … / Ich glaube, …",
+    "Ich sage, …",
+    "Mir gefällt, …",
+    "Ich muss, …"
+   ],
+   "answer": 0,
+   "explain": "„Мне кажется“ ist eine vorsichtige Meinungsäußerung."
+  },
+  {
+   "id": "rus-freizeit-42",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Was bedeutet „Давай пойдём в кино!“?",
+   "options": [
+    "Lass uns ins Kino gehen!",
+    "Ich war im Kino.",
+    "Geh ins Kino!",
+    "Das Kino ist zu."
+   ],
+   "answer": 0,
+   "explain": "„Давай …“ leitet einen Vorschlag ein: Lass uns …!"
+  },
+  {
+   "id": "rus-freizeit-43",
+   "topic": "freizeit",
+   "format": "match",
+   "q": "Ordne die Reaktionen zu.",
+   "pairs": [
+    [
+     "Да, конечно!",
+     "Ja, natürlich!"
+    ],
+    [
+     "Может быть.",
+     "Vielleicht."
+    ],
+    [
+     "Нет, я не думаю.",
+     "Nein, das glaube ich nicht."
+    ],
+    [
+     "Хорошая идея!",
+     "Gute Idee!"
+    ]
+   ],
+   "explain": "So stimmst du zu oder lehnst ab."
+  },
+  {
+   "id": "rus-freizeit-44",
+   "topic": "freizeit",
+   "format": "mc",
+   "q": "Wie fragst du: „Was machst du in deiner Freizeit?“",
+   "options": [
+    "Что ты делаешь в свободное время?",
+    "Где ты живёшь?",
+    "Сколько тебе лет?",
+    "Что ты делал вчера?"
+   ],
+   "answer": 0,
+   "explain": "в свободное время = in der Freizeit."
+  },
+  {
+   "id": "rus-freizeit-45",
+   "topic": "freizeit",
+   "format": "tf",
+   "q": "„Хобби“ verändert seine Form nicht.",
+   "answer": true,
+   "explain": "Richtig. Fremdwörter auf -и/-о wie хобби, кино, пианино werden nicht dekliniert."
+  },
+  {
+   "id": "rus-freizeit-46",
+   "topic": "freizeit",
+   "format": "order",
+   "q": "Ordne die Wörter: Am Wochenende spiele ich Tennis.",
+   "items": [
+    "В выходные",
+    "я",
+    "играю",
+    "в теннис."
+   ],
+   "explain": "В выходные я играю в теннис."
+  },
+  {
+   "id": "rus-freizeit-47",
+   "topic": "freizeit",
+   "format": "multi",
+   "q": "Welche Hobbys spielt man mit „играть на“?",
+   "options": [
+    "гитара",
+    "пианино",
+    "скрипка",
+    "футбол",
+    "шахматы"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Instrumente (Gitarre, Klavier, Geige): на. Sport und Spiele: в."
+  },
+  {
+   "id": "rus-freizeit-48",
+   "topic": "freizeit",
+   "format": "free",
+   "q": "Schreibe auf Russisch über deine Hobbys: Was machst du gern und warum? (3–5 Sätze)",
+   "model": "В свободное время я играю в футбол и играю на гитаре. Я люблю рисовать. Мне нравится музыка, потому что это весело.",
+   "criteria": [
+    "играть в / на richtig",
+    "„я люблю“ oder „мне нравится“",
+    "Begründung mit „потому что“"
+   ]
+  },
+  {
+   "id": "rus-essen-01",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Brot“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "хлеб",
+    "Хлеб"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Brot“ heißt auf Russisch „хлеб“."
+  },
+  {
+   "id": "rus-essen-02",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „молоко“ auf Deutsch?",
+   "answers": [
+    "Milch"
+   ],
+   "explain": "„молоко“ bedeutet „Milch“."
+  },
+  {
+   "id": "rus-essen-03",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Saft“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "сок",
+    "Сок"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Saft“ heißt auf Russisch „сок“."
+  },
+  {
+   "id": "rus-essen-04",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „вода“ auf Deutsch?",
+   "answers": [
+    "Wasser"
+   ],
+   "explain": "„вода“ bedeutet „Wasser“."
+  },
+  {
+   "id": "rus-essen-05",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Tee“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "чай",
+    "Чай"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Tee“ heißt auf Russisch „чай“."
+  },
+  {
+   "id": "rus-essen-06",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „кофе“ auf Deutsch?",
+   "answers": [
+    "Kaffee"
+   ],
+   "explain": "„кофе“ bedeutet „Kaffee“."
+  },
+  {
+   "id": "rus-essen-07",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Käse“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "сыр",
+    "Сыр"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Käse“ heißt auf Russisch „сыр“."
+  },
+  {
+   "id": "rus-essen-08",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „масло“ auf Deutsch?",
+   "answers": [
+    "Butter",
+    "Öl"
+   ],
+   "explain": "„масло“ bedeutet „Butter“."
+  },
+  {
+   "id": "rus-essen-09",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Apfel“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "яблоко",
+    "Яблоко"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Apfel“ heißt auf Russisch „яблоко“."
+  },
+  {
+   "id": "rus-essen-10",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „мясо“ auf Deutsch?",
+   "answers": [
+    "Fleisch"
+   ],
+   "explain": "„мясо“ bedeutet „Fleisch“."
+  },
+  {
+   "id": "rus-essen-11",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Fisch“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "рыба",
+    "Рыба"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Fisch“ heißt auf Russisch „рыба“."
+  },
+  {
+   "id": "rus-essen-12",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „суп“ auf Deutsch?",
+   "answers": [
+    "Suppe"
+   ],
+   "explain": "„суп“ bedeutet „Suppe“."
+  },
+  {
+   "id": "rus-essen-13",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Brei“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "каша",
+    "Каша"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Brei“ heißt auf Russisch „каша“."
+  },
+  {
+   "id": "rus-essen-14",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „салат“ auf Deutsch?",
+   "answers": [
+    "Salat"
+   ],
+   "explain": "„салат“ bedeutet „Salat“."
+  },
+  {
+   "id": "rus-essen-15",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Eis (Speiseeis)“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "мороженое",
+    "Мороженое"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Eis (Speiseeis)“ heißt auf Russisch „мороженое“."
+  },
+  {
+   "id": "rus-essen-16",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „торт“ auf Deutsch?",
+   "answers": [
+    "Torte",
+    "Kuchen"
+   ],
+   "explain": "„торт“ bedeutet „Torte“."
+  },
+  {
+   "id": "rus-essen-17",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Frühstück“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "завтрак",
+    "Завтрак"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Frühstück“ heißt auf Russisch „завтрак“."
+  },
+  {
+   "id": "rus-essen-18",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „обед“ auf Deutsch?",
+   "answers": [
+    "Mittagessen"
+   ],
+   "explain": "„обед“ bedeutet „Mittagessen“."
+  },
+  {
+   "id": "rus-essen-19",
+   "topic": "essen",
+   "format": "short",
+   "q": "Wie heißt „Abendessen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "ужин",
+    "Ужин"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Abendessen“ heißt auf Russisch „ужин“."
+  },
+  {
+   "id": "rus-essen-20",
+   "topic": "essen",
+   "format": "short",
+   "q": "Was bedeutet „колбаса“ auf Deutsch?",
+   "answers": [
+    "Wurst"
+   ],
+   "explain": "„колбаса“ bedeutet „Wurst“."
+  },
+  {
+   "id": "rus-essen-21",
+   "topic": "essen",
+   "format": "match",
+   "q": "Essen und Trinken, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "хлеб",
+     "Brot"
+    ],
+    [
+     "молоко",
+     "Milch"
+    ],
+    [
+     "сок",
+     "Saft"
+    ],
+    [
+     "вода",
+     "Wasser"
+    ],
+    [
+     "чай",
+     "Tee"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-essen-22",
+   "topic": "essen",
+   "format": "match",
+   "q": "Essen und Trinken, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "кофе",
+     "Kaffee"
+    ],
+    [
+     "сыр",
+     "Käse"
+    ],
+    [
+     "масло",
+     "Butter"
+    ],
+    [
+     "яблоко",
+     "Apfel"
+    ],
+    [
+     "мясо",
+     "Fleisch"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-essen-23",
+   "topic": "essen",
+   "format": "match",
+   "q": "Essen und Trinken, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "рыба",
+     "Fisch"
+    ],
+    [
+     "суп",
+     "Suppe"
+    ],
+    [
+     "каша",
+     "Brei"
+    ],
+    [
+     "салат",
+     "Salat"
+    ],
+    [
+     "мороженое",
+     "Eis (Speiseeis)"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-essen-24",
+   "topic": "essen",
+   "format": "match",
+   "q": "Essen und Trinken, Teil 4: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "торт",
+     "Torte"
+    ],
+    [
+     "завтрак",
+     "Frühstück"
+    ],
+    [
+     "обед",
+     "Mittagessen"
+    ],
+    [
+     "ужин",
+     "Abendessen"
+    ],
+    [
+     "колбаса",
+     "Wurst"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-essen-25",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (вода)",
+   "gaps": [
+    [
+     "воду",
+     "Воду"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: вода → воду. Feminin auf -а: Endung -у."
+  },
+  {
+   "id": "rus-essen-26",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (каша)",
+   "gaps": [
+    [
+     "кашу",
+     "Кашу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: каша → кашу. Feminin auf -а: Endung -у."
+  },
+  {
+   "id": "rus-essen-27",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (рыба)",
+   "gaps": [
+    [
+     "рыбу",
+     "Рыбу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: рыба → рыбу. Feminin auf -а: Endung -у."
+  },
+  {
+   "id": "rus-essen-28",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (колбаса)",
+   "gaps": [
+    [
+     "колбасу",
+     "Колбасу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: колбаса → колбасу. Feminin auf -а: Endung -у."
+  },
+  {
+   "id": "rus-essen-29",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (пицца)",
+   "gaps": [
+    [
+     "пиццу",
+     "Пиццу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: пицца → пиццу. Feminin auf -а: Endung -у."
+  },
+  {
+   "id": "rus-essen-30",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (сок)",
+   "gaps": [
+    [
+     "сок",
+     "Сок"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: сок → сок. Maskulin (unbelebt) und neutrum: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-essen-31",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (молоко)",
+   "gaps": [
+    [
+     "молоко",
+     "Молоко"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: молоко → молоко. Maskulin (unbelebt) und neutrum: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-essen-32",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (суп)",
+   "gaps": [
+    [
+     "суп",
+     "Суп"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: суп → суп. Maskulin (unbelebt) und neutrum: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-essen-33",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (чай)",
+   "gaps": [
+    [
+     "чай",
+     "Чай"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: чай → чай. Maskulin (unbelebt) und neutrum: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-essen-34",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я хочу ___. (мороженое)",
+   "gaps": [
+    [
+     "мороженое",
+     "Мороженое"
+    ]
+   ],
+   "exact": true,
+   "hint": "Feminine Wörter auf -а bekommen im Akkusativ -у.",
+   "explain": "Akkusativ: мороженое → мороженое. Maskulin (unbelebt) und neutrum: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-essen-35",
+   "topic": "essen",
+   "format": "tf",
+   "q": "Im Akkusativ ändern feminine Nomen ihre Endung: -а wird zu -у, -я wird zu -ю.",
+   "answer": true,
+   "explain": "Richtig: вода → воду, неделя → неделю."
+  },
+  {
+   "id": "rus-essen-36",
+   "topic": "essen",
+   "format": "tf",
+   "q": "Unbelebte maskuline Nomen (z. B. „сок“) verändern sich im Akkusativ nicht.",
+   "answer": true,
+   "explain": "Richtig: Я пью сок."
+  },
+  {
+   "id": "rus-essen-37",
+   "topic": "essen",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig?",
+   "options": [
+    "Я ем рыбу.",
+    "Я ем рыба.",
+    "Я ем рыбы.",
+    "Я ем рыбой."
+   ],
+   "answer": 0,
+   "explain": "есть + Akkusativ: рыба → рыбу."
+  },
+  {
+   "id": "rus-essen-38",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Что ты ___ на завтрак? (есть)",
+   "gaps": [
+    [
+     "ешь",
+     "Ешь"
+    ]
+   ],
+   "exact": true,
+   "explain": "есть (essen) ist unregelmäßig: я ем, ты ешь, он ест, мы едим, вы едите, они едят."
+  },
+  {
+   "id": "rus-essen-39",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Мия ___ суп. (есть)",
+   "gaps": [
+    [
+     "ест",
+     "Ест"
+    ]
+   ],
+   "exact": true,
+   "explain": "есть: он/она ест."
+  },
+  {
+   "id": "rus-essen-40",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Мы ___ чай. (пить)",
+   "gaps": [
+    [
+     "пьём",
+     "Пьём",
+     "пьем",
+     "Пьем"
+    ]
+   ],
+   "exact": true,
+   "explain": "пить: я пью, ты пьёшь, он пьёт, мы пьём, вы пьёте, они пьют."
+  },
+  {
+   "id": "rus-essen-41",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Они ___ молоко. (пить)",
+   "gaps": [
+    [
+     "пьют",
+     "Пьют"
+    ]
+   ],
+   "exact": true,
+   "explain": "пить: они пьют."
+  },
+  {
+   "id": "rus-essen-42",
+   "topic": "essen",
+   "format": "cloze",
+   "q": "Я ___ сок. (пить)",
+   "gaps": [
+    [
+     "пью",
+     "Пью"
+    ]
+   ],
+   "exact": true,
+   "explain": "пить: я пью."
+  },
+  {
+   "id": "rus-essen-43",
+   "topic": "essen",
+   "format": "match",
+   "q": "Ordne die Sätze für Tisch und Restaurant zu.",
+   "pairs": [
+    [
+     "Приятного аппетита!",
+     "Guten Appetit!"
+    ],
+    [
+     "Счёт, пожалуйста.",
+     "Die Rechnung, bitte."
+    ],
+    [
+     "Можно меню?",
+     "Kann ich die Speisekarte haben?"
+    ],
+    [
+     "Я хочу пить.",
+     "Ich habe Durst."
+    ],
+    [
+     "Я хочу есть.",
+     "Ich habe Hunger."
+    ]
+   ],
+   "explain": "Mit „Можно …?“ bittest du höflich um etwas."
+  },
+  {
+   "id": "rus-essen-44",
+   "topic": "essen",
+   "format": "match",
+   "q": "Ordne die russischen Gerichte zu.",
+   "pairs": [
+    [
+     "борщ",
+     "Suppe mit Roter Bete"
+    ],
+    [
+     "блины",
+     "dünne Pfannkuchen"
+    ],
+    [
+     "пельмени",
+     "gefüllte Teigtaschen"
+    ],
+    [
+     "сметана",
+     "saure Sahne"
+    ],
+    [
+     "квас",
+     "Getränk aus Brot"
+    ]
+   ],
+   "explain": "Diese Speisen gehören zur russischen Küche."
+  },
+  {
+   "id": "rus-essen-45",
+   "topic": "essen",
+   "format": "mc",
+   "q": "Was isst man traditionell zur „Масленица“ (Butterwoche vor der Fastenzeit)?",
+   "options": [
+    "блины",
+    "борщ",
+    "пельмени",
+    "мороженое"
+   ],
+   "answer": 0,
+   "explain": "Zur Масленица backt man Pfannkuchen (блины). Sie sind rund und golden wie die Sonne."
+  },
+  {
+   "id": "rus-essen-46",
+   "topic": "essen",
+   "format": "tf",
+   "q": "Борщ ist eine Suppe, die durch Rote Bete rot wird.",
+   "answer": true,
+   "explain": "Richtig. Oft isst man ihn mit сметана (saurer Sahne)."
+  },
+  {
+   "id": "rus-essen-47",
+   "topic": "essen",
+   "format": "order",
+   "q": "Bringe die Mahlzeiten in die Reihenfolge des Tages.",
+   "items": [
+    "завтрак",
+    "обед",
+    "ужин"
+   ],
+   "explain": "Frühstück – Mittagessen – Abendessen."
+  },
+  {
+   "id": "rus-essen-48",
+   "topic": "essen",
+   "format": "order",
+   "q": "Bringe das Gespräch im Café in die richtige Reihenfolge.",
+   "items": [
+    "Здравствуйте! Что вы хотите?",
+    "Я хочу чай и блины, пожалуйста.",
+    "Пожалуйста. Приятного аппетита!",
+    "Спасибо! Счёт, пожалуйста."
+   ],
+   "explain": "Bestellen, bekommen, bezahlen."
+  },
+  {
+   "id": "rus-essen-49",
+   "topic": "essen",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich möchte Wasser.",
+   "answers": [
+    "Я хочу воду.",
+    "я хочу воду.",
+    "Я хочу воду",
+    "я хочу воду",
+    "Я хочу воды.",
+    "я хочу воды.",
+    "Я хочу воды",
+    "я хочу воды"
+   ],
+   "exact": true,
+   "explain": "вода → воду (Akkusativ). „воды“ (etwas Wasser) ist auch richtig."
+  },
+  {
+   "id": "rus-essen-50",
+   "topic": "essen",
+   "format": "short",
+   "q": "Frage auf Russisch: Was möchtest du?",
+   "answers": [
+    "Что ты хочешь?",
+    "что ты хочешь?",
+    "Что ты хочешь",
+    "что ты хочешь"
+   ],
+   "exact": true,
+   "explain": "хотеть: я хочу, ты хочешь."
+  },
+  {
+   "id": "rus-essen-51",
+   "topic": "essen",
+   "format": "mc",
+   "q": "Was bedeutet „Мне нравится этот торт.“?",
+   "options": [
+    "Mir schmeckt diese Torte.",
+    "Ich backe eine Torte.",
+    "Ich möchte keine Torte.",
+    "Die Torte ist alt."
+   ],
+   "answer": 0,
+   "explain": "мне нравится = mir gefällt / mir schmeckt."
+  },
+  {
+   "id": "rus-essen-52",
+   "topic": "essen",
+   "format": "multi",
+   "q": "Welche Wörter sind Getränke?",
+   "options": [
+    "чай",
+    "сок",
+    "кофе",
+    "хлеб",
+    "сыр"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "хлеб = Brot, сыр = Käse."
+  },
+  {
+   "id": "rus-essen-53",
+   "topic": "essen",
+   "format": "tf",
+   "q": "„Кофе“ ist im Russischen maskulin, obwohl es auf -е endet.",
+   "answer": true,
+   "explain": "Richtig: Man sagt „чёрный кофе“. Das ist eine Ausnahme."
+  },
+  {
+   "id": "rus-essen-54",
+   "topic": "essen",
+   "format": "mc",
+   "q": "Welche Form passt? „Я не ем ___.“ (мясо)",
+   "options": [
+    "мясо",
+    "мяса",
+    "мясу",
+    "мясом"
+   ],
+   "answer": 0,
+   "explain": "мясо ist neutrum: Akkusativ = Nominativ. (In verneinten Sätzen hört man auch „мяса“, im Unterricht lernst du zuerst „мясо“.)"
+  },
+  {
+   "id": "rus-stadt-01",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Stadt“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "город",
+    "Город"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Stadt“ heißt auf Russisch „город“."
+  },
+  {
+   "id": "rus-stadt-02",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „улица“ auf Deutsch?",
+   "answers": [
+    "Straße"
+   ],
+   "explain": "„улица“ bedeutet „Straße“."
+  },
+  {
+   "id": "rus-stadt-03",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Platz“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "площадь",
+    "Площадь"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Platz“ heißt auf Russisch „площадь“."
+  },
+  {
+   "id": "rus-stadt-04",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „магазин“ auf Deutsch?",
+   "answers": [
+    "Geschäft",
+    "Laden"
+   ],
+   "explain": "„магазин“ bedeutet „Geschäft“."
+  },
+  {
+   "id": "rus-stadt-05",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Kino“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "кинотеатр",
+    "Кинотеатр"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Kino“ heißt auf Russisch „кинотеатр“."
+  },
+  {
+   "id": "rus-stadt-06",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „библиотека“ auf Deutsch?",
+   "answers": [
+    "Bibliothek",
+    "Bücherei"
+   ],
+   "explain": "„библиотека“ bedeutet „Bibliothek“."
+  },
+  {
+   "id": "rus-stadt-07",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Krankenhaus“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "больница",
+    "Больница"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Krankenhaus“ heißt auf Russisch „больница“."
+  },
+  {
+   "id": "rus-stadt-08",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „аптека“ auf Deutsch?",
+   "answers": [
+    "Apotheke"
+   ],
+   "explain": "„аптека“ bedeutet „Apotheke“."
+  },
+  {
+   "id": "rus-stadt-09",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Bahnhof“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "вокзал",
+    "Вокзал"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Bahnhof“ heißt auf Russisch „вокзал“."
+  },
+  {
+   "id": "rus-stadt-10",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „остановка“ auf Deutsch?",
+   "answers": [
+    "Haltestelle"
+   ],
+   "explain": "„остановка“ bedeutet „Haltestelle“."
+  },
+  {
+   "id": "rus-stadt-11",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Straßenbahn“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "трамвай",
+    "Трамвай"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Straßenbahn“ heißt auf Russisch „трамвай“."
+  },
+  {
+   "id": "rus-stadt-12",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „почта“ auf Deutsch?",
+   "answers": [
+    "Post",
+    "Postamt"
+   ],
+   "explain": "„почта“ bedeutet „Post“."
+  },
+  {
+   "id": "rus-stadt-13",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Hotel“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "гостиница",
+    "Гостиница"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Hotel“ heißt auf Russisch „гостиница“."
+  },
+  {
+   "id": "rus-stadt-14",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „рынок“ auf Deutsch?",
+   "answers": [
+    "Markt"
+   ],
+   "explain": "„рынок“ bedeutet „Markt“."
+  },
+  {
+   "id": "rus-stadt-15",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Kirche“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "церковь",
+    "Церковь"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Kirche“ heißt auf Russisch „церковь“."
+  },
+  {
+   "id": "rus-stadt-16",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „мост“ auf Deutsch?",
+   "answers": [
+    "Brücke"
+   ],
+   "explain": "„мост“ bedeutet „Brücke“."
+  },
+  {
+   "id": "rus-stadt-17",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Fluss“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "река",
+    "Река"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Fluss“ heißt auf Russisch „река“."
+  },
+  {
+   "id": "rus-stadt-18",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „деревня“ auf Deutsch?",
+   "answers": [
+    "Dorf"
+   ],
+   "explain": "„деревня“ bedeutet „Dorf“."
+  },
+  {
+   "id": "rus-stadt-19",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Wie heißt „Gebäude“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "здание",
+    "Здание"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Gebäude“ heißt auf Russisch „здание“."
+  },
+  {
+   "id": "rus-stadt-20",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Was bedeutet „музей“ auf Deutsch?",
+   "answers": [
+    "Museum"
+   ],
+   "explain": "„музей“ bedeutet „Museum“."
+  },
+  {
+   "id": "rus-stadt-21",
+   "topic": "stadt",
+   "format": "match",
+   "q": "Stadt, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "город",
+     "Stadt"
+    ],
+    [
+     "улица",
+     "Straße"
+    ],
+    [
+     "площадь",
+     "Platz"
+    ],
+    [
+     "магазин",
+     "Geschäft"
+    ],
+    [
+     "кинотеатр",
+     "Kino"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-stadt-22",
+   "topic": "stadt",
+   "format": "match",
+   "q": "Stadt, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "библиотека",
+     "Bibliothek"
+    ],
+    [
+     "больница",
+     "Krankenhaus"
+    ],
+    [
+     "аптека",
+     "Apotheke"
+    ],
+    [
+     "вокзал",
+     "Bahnhof"
+    ],
+    [
+     "остановка",
+     "Haltestelle"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-stadt-23",
+   "topic": "stadt",
+   "format": "match",
+   "q": "Stadt, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "трамвай",
+     "Straßenbahn"
+    ],
+    [
+     "почта",
+     "Post"
+    ],
+    [
+     "гостиница",
+     "Hotel"
+    ],
+    [
+     "рынок",
+     "Markt"
+    ],
+    [
+     "церковь",
+     "Kirche"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-stadt-24",
+   "topic": "stadt",
+   "format": "match",
+   "q": "Stadt, Teil 4: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "мост",
+     "Brücke"
+    ],
+    [
+     "река",
+     "Fluss"
+    ],
+    [
+     "деревня",
+     "Dorf"
+    ],
+    [
+     "здание",
+     "Gebäude"
+    ],
+    [
+     "музей",
+     "Museum"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-stadt-25",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (город)",
+   "gaps": [
+    [
+     "городе",
+     "Городе"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: город → городе (maskulin: + е)."
+  },
+  {
+   "id": "rus-stadt-26",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (школа)",
+   "gaps": [
+    [
+     "школе",
+     "Школе"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: школа → школе (-а → -е)."
+  },
+  {
+   "id": "rus-stadt-27",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (парк)",
+   "gaps": [
+    [
+     "парке",
+     "Парке"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: парк → парке (+ е)."
+  },
+  {
+   "id": "rus-stadt-28",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (Москва)",
+   "gaps": [
+    [
+     "Москве",
+     "москве"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: Москва → Москве (-а → -е)."
+  },
+  {
+   "id": "rus-stadt-29",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (Германия)",
+   "gaps": [
+    [
+     "Германии",
+     "германии"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: Германия → Германии (-ия → -ии)."
+  },
+  {
+   "id": "rus-stadt-30",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (библиотека)",
+   "gaps": [
+    [
+     "библиотеке",
+     "Библиотеке"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: библиотека → библиотеке (-а → -е)."
+  },
+  {
+   "id": "rus-stadt-31",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас в ___. (музей)",
+   "gaps": [
+    [
+     "музее",
+     "Музее"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? в + Präpositiv: музей → музее (-й → -е)."
+  },
+  {
+   "id": "rus-stadt-32",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас на ___. (улица)",
+   "gaps": [
+    [
+     "улице",
+     "Улице"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? на + Präpositiv: улица → улице (-а → -е)."
+  },
+  {
+   "id": "rus-stadt-33",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас на ___. (площадь)",
+   "gaps": [
+    [
+     "площади",
+     "Площади"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? на + Präpositiv: площадь → площади (-ь (feminin) → -и)."
+  },
+  {
+   "id": "rus-stadt-34",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас на ___. (вокзал)",
+   "gaps": [
+    [
+     "вокзале",
+     "Вокзале"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? на + Präpositiv: вокзал → вокзале (+ е)."
+  },
+  {
+   "id": "rus-stadt-35",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас на ___. (почта)",
+   "gaps": [
+    [
+     "почте",
+     "Почте"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? на + Präpositiv: почта → почте (-а → -е)."
+  },
+  {
+   "id": "rus-stadt-36",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я сейчас на ___. (стадион)",
+   "gaps": [
+    [
+     "стадионе",
+     "Стадионе"
+    ]
+   ],
+   "exact": true,
+   "hint": "Auf die Frage „где?“ (wo?) folgt der Präpositiv, meist mit der Endung -е.",
+   "explain": "Wo? на + Präpositiv: стадион → стадионе (+ е)."
+  },
+  {
+   "id": "rus-stadt-37",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Welche Präposition passt? „Мы ___ вокзале.“",
+   "options": [
+    "на",
+    "в",
+    "из",
+    "к"
+   ],
+   "answer": 0,
+   "explain": "Man sagt „на вокзале“, „на почте“, „на стадионе“ – das muss man lernen."
+  },
+  {
+   "id": "rus-stadt-38",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Welche Präposition passt? „Бен ___ школе.“",
+   "options": [
+    "в",
+    "на",
+    "из",
+    "у"
+   ],
+   "answer": 0,
+   "explain": "в школе = in der Schule."
+  },
+  {
+   "id": "rus-stadt-39",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Welche Frage passt zu „В школу.“?",
+   "options": [
+    "Куда ты идёшь?",
+    "Где ты?",
+    "Откуда ты?",
+    "Кто ты?"
+   ],
+   "answer": 0,
+   "explain": "куда? = wohin? Dann folgt в/на + Akkusativ: в школу. где? = wo? → в школе."
+  },
+  {
+   "id": "rus-stadt-40",
+   "topic": "stadt",
+   "format": "tf",
+   "q": "„Где“ fragt nach dem Ort (wo?), „куда“ nach der Richtung (wohin?).",
+   "answer": true,
+   "explain": "Richtig: Где ты? – В парке. Куда ты идёшь? – В парк."
+  },
+  {
+   "id": "rus-stadt-41",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Du fährst mit dem Bus in die Stadt. Welches Verb passt?",
+   "options": [
+    "ехать (я еду)",
+    "идти (я иду)",
+    "жить (я живу)",
+    "стоять (я стою)"
+   ],
+   "answer": 0,
+   "explain": "идти = zu Fuß gehen, ехать = fahren."
+  },
+  {
+   "id": "rus-stadt-42",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Я ___ в школу пешком. (gehe)",
+   "gaps": [
+    [
+     "иду",
+     "Иду"
+    ]
+   ],
+   "exact": true,
+   "explain": "идти: я иду, ты идёшь, они идут. пешком = zu Fuß."
+  },
+  {
+   "id": "rus-stadt-43",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Мы ___ на автобусе. (fahren)",
+   "gaps": [
+    [
+     "едем",
+     "Едем"
+    ]
+   ],
+   "exact": true,
+   "explain": "ехать: я еду, ты едешь, мы едем, они едут."
+  },
+  {
+   "id": "rus-stadt-44",
+   "topic": "stadt",
+   "format": "match",
+   "q": "Ordne die Wegbeschreibungen zu.",
+   "pairs": [
+    [
+     "направо",
+     "nach rechts"
+    ],
+    [
+     "налево",
+     "nach links"
+    ],
+    [
+     "прямо",
+     "geradeaus"
+    ],
+    [
+     "далеко",
+     "weit weg"
+    ],
+    [
+     "близко",
+     "in der Nähe"
+    ]
+   ],
+   "explain": "Как пройти к вокзалу? – Идите прямо, потом направо."
+  },
+  {
+   "id": "rus-stadt-45",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Was bedeutet „Как пройти к вокзалу?“",
+   "options": [
+    "Wie komme ich zum Bahnhof?",
+    "Wo ist der Bahnhof?",
+    "Wann fährt der Zug?",
+    "Ist der Bahnhof weit?"
+   ],
+   "answer": 0,
+   "explain": "So fragst du nach dem Weg."
+  },
+  {
+   "id": "rus-stadt-46",
+   "topic": "stadt",
+   "format": "match",
+   "q": "Ordne die Sehenswürdigkeiten ihrer Stadt zu.",
+   "pairs": [
+    [
+     "Красная площадь",
+     "Moskau"
+    ],
+    [
+     "Эрмитаж",
+     "Sankt Petersburg"
+    ],
+    [
+     "Вартбург",
+     "Eisenach"
+    ],
+    [
+     "Эрфуртский собор",
+     "Erfurt"
+    ]
+   ],
+   "explain": "Der Rote Platz liegt in Moskau, die Eremitage (ein Kunstmuseum) in Sankt Petersburg."
+  },
+  {
+   "id": "rus-stadt-47",
+   "topic": "stadt",
+   "format": "tf",
+   "q": "Die Wolga (Волга) ist der längste Fluss Europas.",
+   "answer": true,
+   "explain": "Richtig. Sie ist etwa 3500 km lang und fließt ins Kaspische Meer."
+  },
+  {
+   "id": "rus-stadt-48",
+   "topic": "stadt",
+   "format": "tf",
+   "q": "Der Baikalsee (Байкал) ist der tiefste See der Erde.",
+   "answer": true,
+   "explain": "Richtig. Er ist über 1600 m tief und liegt in Sibirien."
+  },
+  {
+   "id": "rus-stadt-49",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Wie heißt die Hauptstadt Russlands auf Russisch?",
+   "options": [
+    "Москва",
+    "Санкт-Петербург",
+    "Казань",
+    "Новосибирск"
+   ],
+   "answer": 0,
+   "explain": "Москва (Moskau) ist die Hauptstadt. Санкт-Петербург ist die zweitgrößte Stadt."
+  },
+  {
+   "id": "rus-stadt-50",
+   "topic": "stadt",
+   "format": "cloze",
+   "q": "Столица Тюрингии – ___.",
+   "gaps": [
+    [
+     "Эрфурт",
+     "эрфурт"
+    ]
+   ],
+   "exact": true,
+   "explain": "Die Hauptstadt Thüringens ist Erfurt."
+  },
+  {
+   "id": "rus-stadt-51",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich wohne in Deutschland.",
+   "answers": [
+    "Я живу в Германии.",
+    "я живу в Германии.",
+    "Я живу в Германии",
+    "я живу в Германии"
+   ],
+   "exact": true,
+   "explain": "в + Präpositiv: Германия → Германии."
+  },
+  {
+   "id": "rus-stadt-52",
+   "topic": "stadt",
+   "format": "short",
+   "q": "Frage auf Russisch: Wo wohnst du?",
+   "answers": [
+    "Где ты живёшь?",
+    "где ты живёшь?",
+    "Где ты живёшь",
+    "где ты живёшь",
+    "Где ты живешь?",
+    "где ты живешь?",
+    "Где ты живешь",
+    "где ты живешь"
+   ],
+   "exact": true,
+   "explain": "жить: ты живёшь (auch: живешь)."
+  },
+  {
+   "id": "rus-stadt-53",
+   "topic": "stadt",
+   "format": "multi",
+   "q": "Welche Orte stehen mit „на“?",
+   "options": [
+    "вокзал",
+    "почта",
+    "стадион",
+    "школа",
+    "музей"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "на вокзале, на почте, на стадионе – aber в школе, в музее."
+  },
+  {
+   "id": "rus-stadt-54",
+   "topic": "stadt",
+   "format": "order",
+   "q": "Ordne die Wörter: Im Zentrum gibt es ein Museum.",
+   "items": [
+    "В центре",
+    "есть",
+    "музей."
+   ],
+   "explain": "В центре есть музей. есть = es gibt."
+  },
+  {
+   "id": "rus-stadt-55",
+   "topic": "stadt",
+   "format": "mc",
+   "q": "Was bedeutet „В городе есть метро.“?",
+   "options": [
+    "In der Stadt gibt es eine U-Bahn.",
+    "Die Stadt ist groß.",
+    "Ich fahre mit der U-Bahn.",
+    "Die U-Bahn ist neu."
+   ],
+   "answer": 0,
+   "explain": "есть = es gibt."
+  },
+  {
+   "id": "rus-stadt-56",
+   "topic": "stadt",
+   "format": "free",
+   "q": "Beschreibe auf Russisch deinen Wohnort (3–5 Sätze): Wo wohnst du, was gibt es dort, wohin gehst du gern?",
+   "model": "Я живу в Йене. Это небольшой город в Тюрингии. В городе есть музей, парк и кинотеатр. Я люблю гулять в парке.",
+   "criteria": [
+    "в/на + Präpositiv",
+    "„есть“ für „es gibt“",
+    "Stadtwortschatz"
+   ]
+  },
+  {
+   "id": "rus-zahlen-01",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 1 als Wort auf Russisch.",
+   "answers": [
+    "один",
+    "Один"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "1 = один."
+  },
+  {
+   "id": "rus-zahlen-02",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „два“? Schreib sie als Ziffer.",
+   "answers": [
+    "2"
+   ],
+   "explain": "два = 2."
+  },
+  {
+   "id": "rus-zahlen-03",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 3 als Wort auf Russisch.",
+   "answers": [
+    "три",
+    "Три"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "3 = три."
+  },
+  {
+   "id": "rus-zahlen-04",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „четыре“? Schreib sie als Ziffer.",
+   "answers": [
+    "4"
+   ],
+   "explain": "четыре = 4."
+  },
+  {
+   "id": "rus-zahlen-05",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 5 als Wort auf Russisch.",
+   "answers": [
+    "пять",
+    "Пять"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "5 = пять."
+  },
+  {
+   "id": "rus-zahlen-06",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „шесть“? Schreib sie als Ziffer.",
+   "answers": [
+    "6"
+   ],
+   "explain": "шесть = 6."
+  },
+  {
+   "id": "rus-zahlen-07",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 7 als Wort auf Russisch.",
+   "answers": [
+    "семь",
+    "Семь"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "7 = семь."
+  },
+  {
+   "id": "rus-zahlen-08",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „восемь“? Schreib sie als Ziffer.",
+   "answers": [
+    "8"
+   ],
+   "explain": "восемь = 8."
+  },
+  {
+   "id": "rus-zahlen-09",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 9 als Wort auf Russisch.",
+   "answers": [
+    "девять",
+    "Девять"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "9 = девять."
+  },
+  {
+   "id": "rus-zahlen-10",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „десять“? Schreib sie als Ziffer.",
+   "answers": [
+    "10"
+   ],
+   "explain": "десять = 10."
+  },
+  {
+   "id": "rus-zahlen-11",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 11 als Wort auf Russisch.",
+   "answers": [
+    "одиннадцать",
+    "Одиннадцать"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "11 = одиннадцать."
+  },
+  {
+   "id": "rus-zahlen-12",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „двенадцать“? Schreib sie als Ziffer.",
+   "answers": [
+    "12"
+   ],
+   "explain": "двенадцать = 12."
+  },
+  {
+   "id": "rus-zahlen-13",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 13 als Wort auf Russisch.",
+   "answers": [
+    "тринадцать",
+    "Тринадцать"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "13 = тринадцать."
+  },
+  {
+   "id": "rus-zahlen-14",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „четырнадцать“? Schreib sie als Ziffer.",
+   "answers": [
+    "14"
+   ],
+   "explain": "четырнадцать = 14."
+  },
+  {
+   "id": "rus-zahlen-15",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 15 als Wort auf Russisch.",
+   "answers": [
+    "пятнадцать",
+    "Пятнадцать"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "15 = пятнадцать."
+  },
+  {
+   "id": "rus-zahlen-16",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „шестнадцать“? Schreib sie als Ziffer.",
+   "answers": [
+    "16"
+   ],
+   "explain": "шестнадцать = 16."
+  },
+  {
+   "id": "rus-zahlen-17",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 17 als Wort auf Russisch.",
+   "answers": [
+    "семнадцать",
+    "Семнадцать"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "17 = семнадцать."
+  },
+  {
+   "id": "rus-zahlen-18",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „восемнадцать“? Schreib sie als Ziffer.",
+   "answers": [
+    "18"
+   ],
+   "explain": "восемнадцать = 18."
+  },
+  {
+   "id": "rus-zahlen-19",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 19 als Wort auf Russisch.",
+   "answers": [
+    "девятнадцать",
+    "Девятнадцать"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "19 = девятнадцать."
+  },
+  {
+   "id": "rus-zahlen-20",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „двадцать“? Schreib sie als Ziffer.",
+   "answers": [
+    "20"
+   ],
+   "explain": "двадцать = 20."
+  },
+  {
+   "id": "rus-zahlen-21",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 30 als Wort auf Russisch.",
+   "answers": [
+    "тридцать",
+    "Тридцать"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "30 = тридцать."
+  },
+  {
+   "id": "rus-zahlen-22",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „сорок“? Schreib sie als Ziffer.",
+   "answers": [
+    "40"
+   ],
+   "explain": "сорок = 40."
+  },
+  {
+   "id": "rus-zahlen-23",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 50 als Wort auf Russisch.",
+   "answers": [
+    "пятьдесят",
+    "Пятьдесят"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "50 = пятьдесят."
+  },
+  {
+   "id": "rus-zahlen-24",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „девяносто“? Schreib sie als Ziffer.",
+   "answers": [
+    "90"
+   ],
+   "explain": "девяносто = 90."
+  },
+  {
+   "id": "rus-zahlen-25",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 100 als Wort auf Russisch.",
+   "answers": [
+    "сто",
+    "Сто"
+   ],
+   "exact": true,
+   "hint": "Kyrillisch schreiben; Betonungszeichen brauchst du nicht.",
+   "explain": "100 = сто."
+  },
+  {
+   "id": "rus-zahlen-26",
+   "topic": "zahlen",
+   "format": "mc",
+   "q": "Wie heißt 25 auf Russisch?",
+   "options": [
+    "двадцать пять",
+    "пятьдесят два",
+    "двенадцать пять",
+    "двадцать пятый"
+   ],
+   "answer": 0,
+   "explain": "Zehner + Einer: двадцать пять."
+  },
+  {
+   "id": "rus-zahlen-27",
+   "topic": "zahlen",
+   "format": "mc",
+   "q": "Wie heißt 40 auf Russisch?",
+   "options": [
+    "сорок",
+    "четырнадцать",
+    "четыредцать",
+    "четыреста"
+   ],
+   "answer": 0,
+   "explain": "40 ist eine Ausnahme: сорок."
+  },
+  {
+   "id": "rus-zahlen-28",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Мне тринадцать ___.",
+   "gaps": [
+    [
+     "лет",
+     "Лет"
+    ]
+   ],
+   "exact": true,
+   "explain": "Ab 5 (und 11–20) sagt man „лет“: мне тринадцать лет."
+  },
+  {
+   "id": "rus-zahlen-29",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Мне двадцать один ___.",
+   "gaps": [
+    [
+     "год",
+     "Год"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach 1 (auch 21, 31 …): год."
+  },
+  {
+   "id": "rus-zahlen-30",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Брату три ___.",
+   "gaps": [
+    [
+     "года",
+     "Года"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach 2, 3, 4: года."
+  },
+  {
+   "id": "rus-zahlen-31",
+   "topic": "zahlen",
+   "format": "mc",
+   "q": "Welche Form passt? „Сестре четыре ___.“",
+   "options": [
+    "года",
+    "лет",
+    "год",
+    "годы"
+   ],
+   "answer": 0,
+   "explain": "2, 3, 4 → года."
+  },
+  {
+   "id": "rus-zahlen-32",
+   "topic": "zahlen",
+   "format": "tf",
+   "q": "Man sagt „мне пять лет“.",
+   "answer": true,
+   "explain": "Richtig. Nach 5–20 steht „лет“."
+  },
+  {
+   "id": "rus-zahlen-33",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Сейчас пять ___.",
+   "gaps": [
+    [
+     "часов",
+     "Часов"
+    ]
+   ],
+   "exact": true,
+   "explain": "Uhrzeit: 1 – час, 2–4 – часа, 5–20 – часов."
+  },
+  {
+   "id": "rus-zahlen-34",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Сейчас три ___.",
+   "gaps": [
+    [
+     "часа",
+     "Часа"
+    ]
+   ],
+   "exact": true,
+   "explain": "Nach 2, 3, 4: часа."
+  },
+  {
+   "id": "rus-zahlen-35",
+   "topic": "zahlen",
+   "format": "mc",
+   "q": "Was fragt man mit „Который час?“",
+   "options": [
+    "Wie spät ist es?",
+    "Wie alt bist du?",
+    "Wie viel kostet das?",
+    "Welcher Tag ist heute?"
+   ],
+   "answer": 0,
+   "explain": "„Который час?“ oder „Сколько времени?“ = Wie spät ist es?"
+  },
+  {
+   "id": "rus-zahlen-36",
+   "topic": "zahlen",
+   "format": "mc",
+   "q": "Wie sagt man „um zwei Uhr“?",
+   "options": [
+    "в два часа",
+    "на два часа",
+    "два часов",
+    "в два час"
+   ],
+   "answer": 0,
+   "explain": "„в“ + Uhrzeit: в два часа."
+  },
+  {
+   "id": "rus-zahlen-37",
+   "topic": "zahlen",
+   "format": "match",
+   "q": "Ordne die Wochentage zu (1).",
+   "pairs": [
+    [
+     "понедельник",
+     "Montag"
+    ],
+    [
+     "вторник",
+     "Dienstag"
+    ],
+    [
+     "среда",
+     "Mittwoch"
+    ],
+    [
+     "четверг",
+     "Donnerstag"
+    ]
+   ],
+   "explain": "вторник kommt von второй (zweiter), четверг von четыре (vier)."
+  },
+  {
+   "id": "rus-zahlen-38",
+   "topic": "zahlen",
+   "format": "match",
+   "q": "Ordne die Wochentage zu (2).",
+   "pairs": [
+    [
+     "пятница",
+     "Freitag"
+    ],
+    [
+     "суббота",
+     "Samstag"
+    ],
+    [
+     "воскресенье",
+     "Sonntag"
+    ]
+   ],
+   "explain": "пятница kommt von пять (fünf)."
+  },
+  {
+   "id": "rus-zahlen-39",
+   "topic": "zahlen",
+   "format": "order",
+   "q": "Bringe die Wochentage in die richtige Reihenfolge.",
+   "items": [
+    "понедельник",
+    "вторник",
+    "среда",
+    "четверг",
+    "пятница"
+   ],
+   "explain": "Die russische Woche beginnt mit dem Montag."
+  },
+  {
+   "id": "rus-zahlen-40",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Я играю в теннис в ___. (суббота)",
+   "gaps": [
+    [
+     "субботу",
+     "Субботу"
+    ]
+   ],
+   "exact": true,
+   "explain": "„am“ + Wochentag: в + Akkusativ: суббота → субботу."
+  },
+  {
+   "id": "rus-zahlen-41",
+   "topic": "zahlen",
+   "format": "cloze",
+   "q": "Урок русского языка в ___. (среда)",
+   "gaps": [
+    [
+     "среду",
+     "Среду"
+    ]
+   ],
+   "exact": true,
+   "explain": "в + Akkusativ: среда → среду."
+  },
+  {
+   "id": "rus-zahlen-42",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Sag auf Russisch: am Montag",
+   "answers": [
+    "в понедельник",
+    "В понедельник"
+   ],
+   "exact": true,
+   "explain": "понедельник ist maskulin: Akkusativ = Nominativ."
+  },
+  {
+   "id": "rus-zahlen-43",
+   "topic": "zahlen",
+   "format": "tf",
+   "q": "Die Währung in Russland heißt Rubel (рубль).",
+   "answer": true,
+   "explain": "Richtig. Ein Rubel hat 100 Kopeken (копейка)."
+  },
+  {
+   "id": "rus-zahlen-44",
+   "topic": "zahlen",
+   "format": "mc",
+   "q": "Was bedeutet „Сколько это стоит?“",
+   "options": [
+    "Wie viel kostet das?",
+    "Wie spät ist es?",
+    "Wie viele sind das?",
+    "Wo steht das?"
+   ],
+   "answer": 0,
+   "explain": "стоить = kosten."
+  },
+  {
+   "id": "rus-zahlen-45",
+   "topic": "zahlen",
+   "format": "match",
+   "q": "Ordne Zahl und Wort zu.",
+   "pairs": [
+    [
+     "7",
+     "семь"
+    ],
+    [
+     "8",
+     "восемь"
+    ],
+    [
+     "17",
+     "семнадцать"
+    ],
+    [
+     "70",
+     "семьдесят"
+    ]
+   ],
+   "explain": "семь, семнадцать (7 + 10), семьдесят (7 × 10)."
+  },
+  {
+   "id": "rus-zahlen-46",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Welche Zahl ist „тридцать семь“? Schreib sie als Ziffer.",
+   "answers": [
+    "37"
+   ],
+   "explain": "тридцать (30) + семь (7) = 37."
+  },
+  {
+   "id": "rus-zahlen-47",
+   "topic": "zahlen",
+   "format": "short",
+   "q": "Schreib die Zahl 60 als Wort auf Russisch.",
+   "answers": [
+    "шестьдесят",
+    "Шестьдесят"
+   ],
+   "exact": true,
+   "explain": "60 = шестьдесят (шесть + десят)."
+  },
+  {
+   "id": "rus-zahlen-48",
+   "topic": "zahlen",
+   "format": "tf",
+   "q": "Für 1 Uhr sagt man meist einfach „час“: Сейчас час.",
+   "answer": true,
+   "explain": "Richtig. „один“ lässt man bei der Uhrzeit meist weg."
+  },
+  {
+   "id": "rus-zahlen-49",
+   "topic": "zahlen",
+   "format": "free",
+   "q": "Schreibe auf Russisch, wann du in dieser Woche was machst (3–4 Sätze mit Wochentag und Uhrzeit).",
+   "model": "В понедельник в три часа я играю в футбол. Во вторник у меня урок музыки. В субботу в десять часов я иду в бассейн.",
+   "criteria": [
+    "в + Wochentag im Akkusativ",
+    "Uhrzeit mit час/часа/часов"
+   ]
+  },
+  {
+   "id": "rus-zeiten-01",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера Бен ___ книгу. (Präteritum von читать)",
+   "gaps": [
+    [
+     "читал",
+     "Читал"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. Бен ist männlich: -л."
+  },
+  {
+   "id": "rus-zeiten-02",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера Мия ___ книгу. (Präteritum von читать)",
+   "gaps": [
+    [
+     "читала",
+     "Читала"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. Мия ist weiblich: -ла."
+  },
+  {
+   "id": "rus-zeiten-03",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "В субботу мы ___ в футбол. (Präteritum von играть)",
+   "gaps": [
+    [
+     "играли",
+     "Играли"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. Plural: -ли."
+  },
+  {
+   "id": "rus-zeiten-04",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Лея ___ дома. (Präteritum von быть)",
+   "gaps": [
+    [
+     "была",
+     "Была"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. быть: был, была, было, были."
+  },
+  {
+   "id": "rus-zeiten-05",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Бен ___ в школе. (Präteritum von быть)",
+   "gaps": [
+    [
+     "был",
+     "Был"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. быть, männlich: был."
+  },
+  {
+   "id": "rus-zeiten-06",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Они ___ фильм. (Präteritum von смотреть)",
+   "gaps": [
+    [
+     "смотрели",
+     "Смотрели"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. Plural: -ли."
+  },
+  {
+   "id": "rus-zeiten-07",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Мама ___ письмо. (Präteritum von писать)",
+   "gaps": [
+    [
+     "писала",
+     "Писала"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. weiblich: -ла."
+  },
+  {
+   "id": "rus-zeiten-08",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Раньше мой дедушка ___ в Москве. (Präteritum von жить)",
+   "gaps": [
+    [
+     "жил",
+     "Жил"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. männlich: жил."
+  },
+  {
+   "id": "rus-zeiten-09",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера Бен ___ в кино. (Präteritum von ходить)",
+   "gaps": [
+    [
+     "ходил",
+     "Ходил"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. ходить = hingehen (und zurück): ходил."
+  },
+  {
+   "id": "rus-zeiten-10",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера погода ___ хорошая. (Präteritum von быть)",
+   "gaps": [
+    [
+     "была",
+     "Была"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. погода ist feminin: была."
+  },
+  {
+   "id": "rus-zeiten-11",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Это ___ интересно. (Präteritum von быть)",
+   "gaps": [
+    [
+     "было",
+     "Было"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. это / neutrum: было."
+  },
+  {
+   "id": "rus-zeiten-12",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Мия и Лея ___ музыку. (Präteritum von слушать)",
+   "gaps": [
+    [
+     "слушали",
+     "Слушали"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Endung richtet sich nach Geschlecht und Zahl, nicht nach der Person.",
+   "explain": "Präteritum: Infinitivstamm + л/ла/ло/ли. Mehrere Personen: -ли."
+  },
+  {
+   "id": "rus-zeiten-13",
+   "topic": "zeiten",
+   "format": "tf",
+   "q": "Im russischen Präteritum richtet sich die Endung nach dem Geschlecht: он читал, она читала.",
+   "answer": true,
+   "explain": "Richtig. Es gibt nur vier Formen: -л, -ла, -ло, -ли."
+  },
+  {
+   "id": "rus-zeiten-14",
+   "topic": "zeiten",
+   "format": "match",
+   "q": "Ordne die Formen von „быть“ (Präteritum) zu.",
+   "pairs": [
+    [
+     "он",
+     "был"
+    ],
+    [
+     "она",
+     "была"
+    ],
+    [
+     "оно",
+     "было"
+    ],
+    [
+     "они",
+     "были"
+    ]
+   ],
+   "explain": "быть im Präteritum: был, была, было, были."
+  },
+  {
+   "id": "rus-zeiten-15",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Mia sagt: „Gestern habe ich gelesen.“ Was ist richtig?",
+   "options": [
+    "Вчера я читала.",
+    "Вчера я читал.",
+    "Вчера я читали.",
+    "Вчера я читаю."
+   ],
+   "answer": 0,
+   "explain": "Mia ist ein Mädchen: я читала."
+  },
+  {
+   "id": "rus-zeiten-16",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Was ist richtig? „Бен ___ в магазин.“ (ging)",
+   "options": [
+    "пошёл",
+    "пошла",
+    "пошли",
+    "пошло"
+   ],
+   "answer": 0,
+   "explain": "пойти ist unregelmäßig: он пошёл, она пошла, они пошли."
+  },
+  {
+   "id": "rus-zeiten-17",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "У меня ___ собака. (hatte)",
+   "gaps": [
+    [
+     "была",
+     "Была"
+    ]
+   ],
+   "exact": true,
+   "explain": "У меня была собака: собака ist feminin → была."
+  },
+  {
+   "id": "rus-zeiten-18",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера у нас ___ урок. (hatten)",
+   "gaps": [
+    [
+     "был",
+     "Был"
+    ]
+   ],
+   "exact": true,
+   "explain": "урок ist maskulin → был."
+  },
+  {
+   "id": "rus-zeiten-19",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Завтра я ___ читать.",
+   "gaps": [
+    [
+     "буду",
+     "Буду"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Form von быть richtet sich nach der Person.",
+   "explain": "Futur: быть (буду, будешь …) + Infinitiv. Hier: буду."
+  },
+  {
+   "id": "rus-zeiten-20",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Что ты ___ делать летом?",
+   "gaps": [
+    [
+     "будешь",
+     "Будешь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Form von быть richtet sich nach der Person.",
+   "explain": "Futur: быть (буду, будешь …) + Infinitiv. Hier: будешь."
+  },
+  {
+   "id": "rus-zeiten-21",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Мия ___ играть в теннис.",
+   "gaps": [
+    [
+     "будет",
+     "Будет"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Form von быть richtet sich nach der Person.",
+   "explain": "Futur: быть (буду, будешь …) + Infinitiv. Hier: будет."
+  },
+  {
+   "id": "rus-zeiten-22",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Мы ___ смотреть фильм.",
+   "gaps": [
+    [
+     "будем",
+     "Будем"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Form von быть richtet sich nach der Person.",
+   "explain": "Futur: быть (буду, будешь …) + Infinitiv. Hier: будем."
+  },
+  {
+   "id": "rus-zeiten-23",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вы ___ работать?",
+   "gaps": [
+    [
+     "будете",
+     "Будете"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Form von быть richtet sich nach der Person.",
+   "explain": "Futur: быть (буду, будешь …) + Infinitiv. Hier: будете."
+  },
+  {
+   "id": "rus-zeiten-24",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Они ___ жить в Москве.",
+   "gaps": [
+    [
+     "будут",
+     "Будут"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Form von быть richtet sich nach der Person.",
+   "explain": "Futur: быть (буду, будешь …) + Infinitiv. Hier: будут."
+  },
+  {
+   "id": "rus-zeiten-25",
+   "topic": "zeiten",
+   "format": "match",
+   "q": "Ordne die Futur-Formen von „быть“ zu.",
+   "pairs": [
+    [
+     "я",
+     "буду"
+    ],
+    [
+     "ты",
+     "будешь"
+    ],
+    [
+     "он/она",
+     "будет"
+    ],
+    [
+     "мы",
+     "будем"
+    ],
+    [
+     "вы",
+     "будете"
+    ],
+    [
+     "они",
+     "будут"
+    ]
+   ],
+   "explain": "Zusammengesetztes Futur: я буду играть = ich werde spielen."
+  },
+  {
+   "id": "rus-zeiten-26",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Was bedeutet „Летом я буду играть в теннис.“?",
+   "options": [
+    "Im Sommer werde ich Tennis spielen.",
+    "Im Sommer habe ich Tennis gespielt.",
+    "Im Sommer spiele ich nie Tennis.",
+    "Ich spiele jetzt Tennis."
+   ],
+   "answer": 0,
+   "explain": "буду + Infinitiv = Futur."
+  },
+  {
+   "id": "rus-zeiten-27",
+   "topic": "zeiten",
+   "format": "match",
+   "q": "Ordne die Zeitangaben zu.",
+   "pairs": [
+    [
+     "вчера",
+     "gestern"
+    ],
+    [
+     "сегодня",
+     "heute"
+    ],
+    [
+     "завтра",
+     "morgen"
+    ],
+    [
+     "летом",
+     "im Sommer"
+    ],
+    [
+     "на прошлой неделе",
+     "letzte Woche"
+    ]
+   ],
+   "explain": "Zeitangaben zeigen, ob etwas vergangen, gegenwärtig oder zukünftig ist."
+  },
+  {
+   "id": "rus-zeiten-28",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Welcher Satz steht in der Zukunft?",
+   "options": [
+    "Завтра я буду дома.",
+    "Вчера я был дома.",
+    "Сейчас я дома.",
+    "Я была дома."
+   ],
+   "answer": 0,
+   "explain": "завтра + буду = Zukunft."
+  },
+  {
+   "id": "rus-zeiten-29",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "„читать – прочитать“: Was drückt „прочитать“ aus?",
+   "options": [
+    "dass man fertig gelesen hat (vollendet)",
+    "dass man oft liest",
+    "dass man gerade liest",
+    "dass man nicht liest"
+   ],
+   "answer": 0,
+   "explain": "Das ist der vollendete (perfektive) Aspekt: Я прочитал книгу = Ich habe das Buch ausgelesen."
+  },
+  {
+   "id": "rus-zeiten-30",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Welcher Satz sagt, dass das Buch zu Ende gelesen ist?",
+   "options": [
+    "Я прочитала книгу.",
+    "Я читала книгу.",
+    "Я буду читать книгу.",
+    "Я читаю книгу."
+   ],
+   "answer": 0,
+   "explain": "прочитать (perfektiv) = fertig lesen."
+  },
+  {
+   "id": "rus-zeiten-31",
+   "topic": "zeiten",
+   "format": "tf",
+   "q": "Mit „буду“ + Infinitiv bildet man das Futur von unvollendeten Verben wie „читать“.",
+   "answer": true,
+   "explain": "Richtig: я буду читать. Perfektive Verben bilden das Futur anders (я прочитаю)."
+  },
+  {
+   "id": "rus-zeiten-32",
+   "topic": "zeiten",
+   "format": "order",
+   "q": "Bringe die Geschichte in die richtige Reihenfolge.",
+   "items": [
+    "Сначала я позавтракал.",
+    "Потом я пошёл в школу.",
+    "Наконец я пришёл домой."
+   ],
+   "explain": "сначала = zuerst, потом = dann, наконец = schließlich."
+  },
+  {
+   "id": "rus-zeiten-33",
+   "topic": "zeiten",
+   "format": "order",
+   "q": "Bringe Mias Tag in die richtige Reihenfolge.",
+   "items": [
+    "Утром Мия была в школе.",
+    "Днём она обедала.",
+    "Вечером она смотрела фильм."
+   ],
+   "explain": "утром = morgens, днём = mittags/tagsüber, вечером = abends."
+  },
+  {
+   "id": "rus-zeiten-34",
+   "topic": "zeiten",
+   "format": "short",
+   "q": "Sag auf Russisch (als Junge): Ich war im Kino.",
+   "answers": [
+    "Я был в кино.",
+    "я был в кино.",
+    "Я был в кино",
+    "я был в кино"
+   ],
+   "exact": true,
+   "explain": "Junge: я был. кино ist unveränderlich."
+  },
+  {
+   "id": "rus-zeiten-35",
+   "topic": "zeiten",
+   "format": "short",
+   "q": "Sag auf Russisch: Morgen werde ich lesen.",
+   "answers": [
+    "Завтра я буду читать.",
+    "завтра я буду читать.",
+    "Завтра я буду читать",
+    "завтра я буду читать",
+    "Я буду читать завтра.",
+    "я буду читать завтра.",
+    "Я буду читать завтра",
+    "я буду читать завтра"
+   ],
+   "exact": true,
+   "explain": "буду + Infinitiv."
+  },
+  {
+   "id": "rus-zeiten-36",
+   "topic": "zeiten",
+   "format": "short",
+   "q": "Was bedeutet „На прошлой неделе мы были в Москве.“?",
+   "answers": [
+    "Letzte Woche waren wir in Moskau.",
+    "Vergangene Woche waren wir in Moskau.",
+    "In der letzten Woche waren wir in Moskau."
+   ],
+   "explain": "были = waren; на прошлой неделе = letzte Woche."
+  },
+  {
+   "id": "rus-zeiten-37",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера я (Бен) ___ домашнее задание. (делать)",
+   "gaps": [
+    [
+     "делал",
+     "Делал"
+    ]
+   ],
+   "exact": true,
+   "explain": "Бен ist männlich: делал."
+  },
+  {
+   "id": "rus-zeiten-38",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Вчера Мия ___ на гитаре. (играть)",
+   "gaps": [
+    [
+     "играла",
+     "Играла"
+    ]
+   ],
+   "exact": true,
+   "explain": "Мия ist weiblich: играла."
+  },
+  {
+   "id": "rus-zeiten-39",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Летом мы ___ в Москве. (быть)",
+   "gaps": [
+    [
+     "были",
+     "Были"
+    ]
+   ],
+   "exact": true,
+   "explain": "мы → Plural: были."
+  },
+  {
+   "id": "rus-zeiten-40",
+   "topic": "zeiten",
+   "format": "cloze",
+   "q": "Раньше бабушка ___ в деревне. (жить)",
+   "gaps": [
+    [
+     "жила",
+     "Жила"
+    ]
+   ],
+   "exact": true,
+   "explain": "бабушка ist weiblich: жила."
+  },
+  {
+   "id": "rus-zeiten-41",
+   "topic": "zeiten",
+   "format": "short",
+   "q": "Sag auf Russisch (als Mädchen): Ich habe ein Buch gelesen.",
+   "answers": [
+    "Я читала книгу.",
+    "я читала книгу.",
+    "Я читала книгу",
+    "я читала книгу",
+    "Я прочитала книгу.",
+    "я прочитала книгу.",
+    "Я прочитала книгу",
+    "я прочитала книгу"
+   ],
+   "exact": true,
+   "explain": "Mädchen: я читала / прочитала."
+  },
+  {
+   "id": "rus-zeiten-42",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Welche Form passt? „Вчера у нас не ___ урока.“",
+   "options": [
+    "было",
+    "был",
+    "была",
+    "были"
+   ],
+   "answer": 0,
+   "explain": "„не было“ + Genitiv bedeutet „es gab nicht / wir hatten nicht“. Diese Form ist immer neutrum."
+  },
+  {
+   "id": "rus-zeiten-43",
+   "topic": "zeiten",
+   "format": "tf",
+   "q": "Die Präteritumformen richten sich nach der Person (я, ты, мы) wie im Präsens.",
+   "answer": false,
+   "explain": "Falsch. Sie richten sich nach Geschlecht und Zahl: я читал (Junge), я читала (Mädchen), мы читали."
+  },
+  {
+   "id": "rus-zeiten-44",
+   "topic": "zeiten",
+   "format": "short",
+   "q": "Was bedeutet „Что ты делал вчера?“",
+   "answers": [
+    "Was hast du gestern gemacht?",
+    "Was hast du gestern getan?",
+    "Was machtest du gestern?"
+   ],
+   "explain": "делал = Präteritum von делать (machen); вчера = gestern."
+  },
+  {
+   "id": "rus-zeiten-45",
+   "topic": "zeiten",
+   "format": "short",
+   "q": "Frage auf Russisch: Was wirst du morgen machen?",
+   "answers": [
+    "Что ты будешь делать завтра?",
+    "что ты будешь делать завтра?",
+    "Что ты будешь делать завтра",
+    "что ты будешь делать завтра",
+    "Что ты будешь завтра делать?",
+    "что ты будешь завтра делать?",
+    "Что ты будешь завтра делать",
+    "что ты будешь завтра делать",
+    "Что будешь делать завтра?",
+    "что будешь делать завтра?",
+    "Что будешь делать завтра",
+    "что будешь делать завтра",
+    "Завтра что ты будешь делать?",
+    "завтра что ты будешь делать?",
+    "Завтра что ты будешь делать",
+    "завтра что ты будешь делать"
+   ],
+   "exact": true,
+   "explain": "будешь + Infinitiv."
+  },
+  {
+   "id": "rus-zeiten-46",
+   "topic": "zeiten",
+   "format": "match",
+   "q": "Ordne die passende Präteritumform zu.",
+   "pairs": [
+    [
+     "Бен (жить)",
+     "жил"
+    ],
+    [
+     "Лея (жить)",
+     "жила"
+    ],
+    [
+     "родители (жить)",
+     "жили"
+    ],
+    [
+     "радио (работать)",
+     "работало"
+    ]
+   ],
+   "explain": "-л (männlich), -ла (weiblich), -ло (neutrum), -ли (Plural)."
+  },
+  {
+   "id": "rus-zeiten-47",
+   "topic": "zeiten",
+   "format": "mc",
+   "q": "Was bedeutet „сначала“?",
+   "options": [
+    "zuerst",
+    "danach",
+    "schließlich",
+    "gestern"
+   ],
+   "answer": 0,
+   "explain": "сначала = zuerst, потом = dann, наконец = schließlich."
+  },
+  {
+   "id": "rus-zeiten-48",
+   "topic": "zeiten",
+   "format": "multi",
+   "q": "Welche Formen sind Präteritum?",
+   "options": [
+    "играл",
+    "читала",
+    "были",
+    "буду",
+    "читаю"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Präteritum erkennst du am -л."
+  },
+  {
+   "id": "rus-zeiten-49",
+   "topic": "zeiten",
+   "format": "free",
+   "q": "Schreibe auf Russisch, was du am letzten Wochenende gemacht hast und was du nächstes Wochenende machen wirst (4–5 Sätze).",
+   "model": "В субботу я был в бассейне. Потом я смотрел фильм. В воскресенье мы были у бабушки. В следующие выходные я буду играть в футбол.",
+   "criteria": [
+    "Präteritum mit richtiger Endung (-л/-ла/-ли)",
+    "Futur mit буду + Infinitiv",
+    "Zeitangaben und Konnektoren"
+   ]
+  }
+ ]
+}

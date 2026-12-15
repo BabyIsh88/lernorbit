@@ -1,0 +1,132 @@
+{
+ "subject_words": [
+  "sozialkunde",
+  "sozialk",
+  "sozkunde"
+ ],
+ "grades": [
+  9,
+  12
+ ],
+ "keywords": {
+  "grundgesetz": [
+   "grundgesetz",
+   "grundrecht",
+   "menschenwuerde",
+   "menschenrecht",
+   "meinungsfreiheit",
+   "verfassungsbeschwerde",
+   "parlamentarischer rat",
+   "buergerrecht"
+  ],
+  "demokratie": [
+   "demokratie",
+   "gewaltenteilung",
+   "rechtsstaat",
+   "volkssouveraen",
+   "herrschaftsform",
+   "diktatur",
+   "pluralismus",
+   "politikbegriff",
+   "artikel 20",
+   "partizipation"
+  ],
+  "wahlen": [
+   "wahl",
+   "erststimme",
+   "zweitstimme",
+   "wahlgrundsae",
+   "wahlrecht",
+   "wahlsystem",
+   "sperrklausel",
+   "koalition"
+  ],
+  "verfassungsorgane": [
+   "bundestag",
+   "bundesrat",
+   "bundesregierung",
+   "bundespraesident",
+   "bundeskanzler",
+   "verfassungsgericht",
+   "misstrauensvotum",
+   "verfassungsorgan",
+   "bundesversammlung"
+  ],
+  "gesetzgebung": [
+   "gesetzgebung",
+   "gesetzgebungsverfahren",
+   "gesetzentwurf",
+   "lesung",
+   "vermittlungsausschuss",
+   "zustimmungsgesetz",
+   "einspruchsgesetz",
+   "lobby"
+  ],
+  "foederalismus": [
+   "foederalismus",
+   "bundesstaat",
+   "landtag",
+   "landesregierung",
+   "ministerpraesident",
+   "kommune",
+   "gemeinde",
+   "thueringer verfassung",
+   "bundesland"
+  ],
+  "parteien": [
+   "partei",
+   "parteiprogramm",
+   "parteiverbot",
+   "fraktion",
+   "ideologie",
+   "opposition",
+   "parteienfinanz",
+   "links-rechts"
+  ],
+  "medien": [
+   "medien",
+   "presse",
+   "rundfunk",
+   "fake",
+   "vierte gewalt",
+   "social media",
+   "karikatur",
+   "desinformation",
+   "filterblase",
+   "nachricht"
+  ],
+  "jugend_recht": [
+   "jugend und recht",
+   "geschaeftsfaehig",
+   "strafmuendig",
+   "jugendschutz",
+   "jugendstraf",
+   "taschengeld",
+   "jugendgericht",
+   "rechtsfaehig",
+   "jugendarbeitsschutz"
+  ],
+  "eu": [
+   "europa",
+   "europaeische union",
+   "eu-",
+   "binnenmarkt",
+   "kommission",
+   "europaparlament",
+   "euro",
+   "schengen",
+   "integration"
+  ],
+  "sozialstaat": [
+   "sozialstaat",
+   "sozialversicherung",
+   "rente",
+   "armut",
+   "ungleichheit",
+   "demografi",
+   "sozialer wandel",
+   "solidar",
+   "generationenvertrag"
+  ]
+ }
+}

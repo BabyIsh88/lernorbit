@@ -1,5 +1,17 @@
 # Änderungen
 
+## 0.1.46
+- **Acht weitere Fächer** (Gymnasium Thüringen), mindestens 48 Aufgaben je Thema, alle Texte selbst geschrieben,
+  starten ausgeschaltet:
+  - Französisch (621), Latein (634), Russisch (536), Italienisch (522): 2. Fremdsprache, Themen Klasse 7/8 mit
+    Wiederholung aus Klasse 6; Antworten in der Fremdsprache werden genau geprüft (Russisch in kyrillischer Schrift,
+    е statt ё erlaubt).
+  - Sozialkunde (551), Wirtschaft und Recht (492), Informatik (496): ab Klasse 9, Themen 9/10, politisch neutral.
+  - Mensch – Natur – Technik (528): Klasse 5/6.
+- Damit sind es 20 Fächer und über 10.000 Aufgaben außerhalb von Mathe. Angezeigt werden nur die Fächer der Klasse.
+- Klassenbuch: Bei mehreren passenden Fachnamen gewinnt der längste („Medienbildung und Informatik“ → MBI,
+  „Informatik“ → Informatik).
+
 ## 0.1.45
 - Sicherheit: Vier Muster der Mathe-Antwortprüfung (Einheit am Ende, Punktschreibweise, Trennzeichen bei mehreren
   Zahlen, „f(x) =“ vorne) arbeiten jetzt ohne verschachtelte Leerzeichen-Suche. Sehr lange Eingaben aus vielen

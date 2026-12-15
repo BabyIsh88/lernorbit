@@ -6,7 +6,8 @@ import pytest
 from mathewelt import katalog, klassenbuch, lernwelt
 from mathewelt.subjects import GRADES, SUBJECTS, in_grade, topic_in_grade
 
-NEW = ("englisch", "spanisch", "geschichte", "ethik", "musik", "mbi")
+NEW = ("englisch", "spanisch", "geschichte", "ethik", "musik", "mbi",
+       "franzoesisch", "latein", "russisch", "italienisch", "sozialkunde", "wirtschaft_recht", "informatik", "mnt")
 
 
 @pytest.mark.parametrize("sid", NEW)
@@ -33,6 +34,14 @@ def test_fachnamen_aus_edupage():
     assert klassenbuch.map_subject("Musik") == "musik"
     assert klassenbuch.map_subject("Medienbildung und Informatik") == "mbi"
     assert klassenbuch.map_subject("Mathematik") == "mathe"
+    assert klassenbuch.map_subject("Informatik") == "informatik"
+    assert klassenbuch.map_subject("Französisch") == "franzoesisch"
+    assert klassenbuch.map_subject("Latein") == "latein"
+    assert klassenbuch.map_subject("Russisch") == "russisch"
+    assert klassenbuch.map_subject("Italienisch") == "italienisch"
+    assert klassenbuch.map_subject("Sozialkunde") == "sozialkunde"
+    assert klassenbuch.map_subject("Wirtschaft und Recht") == "wirtschaft_recht"
+    assert klassenbuch.map_subject("Mensch-Natur-Technik") == "mnt"
 
 
 def test_klassenstufen():
@@ -51,3 +60,11 @@ def test_faecher_nach_klasse_ausgeblendet(mw):
     ids = {i["subject"] for i in lernwelt.today_plan(mw)["items"]}
     assert "musik" not in ids and "mbi" not in ids and "englisch" in ids
     assert "Musik" in lernwelt.parent_view(mw)["hidden_by_grade"]
+    assert "sozialkunde" in ids and "mnt" not in ids
+
+
+def test_klasse_7_zeigt_keine_oberstufenfaecher(mw):
+    mw.update_settings({"child_grade": 7}, "papa")
+    ids = {i["subject"] for i in lernwelt.today_plan(mw)["items"]}
+    assert {"englisch", "spanisch", "latein", "musik", "mbi"} <= ids
+    assert not ids & {"sozialkunde", "wirtschaft_recht", "informatik", "mnt"}

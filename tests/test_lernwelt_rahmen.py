@@ -63,7 +63,7 @@ def test_plan_wird_geprueft(mw):
         with pytest.raises(MathError):
             lernwelt.set_plan(mw, {"deutsch": bad}, "sofort", "Papa")
     with pytest.raises(MathError):
-        lernwelt.set_plan(mw, {"latein": PLAN_BIO}, "sofort", "Papa")
+        lernwelt.set_plan(mw, {"sport": PLAN_BIO}, "sofort", "Papa")
     with pytest.raises(MathError):
         lernwelt.set_plan(mw, {"deutsch": PLAN_BIO}, "gestern", "Papa")
     # Pflicht ohne Aufgaben gibt es nicht

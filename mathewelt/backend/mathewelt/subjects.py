@@ -25,6 +25,15 @@ SUBJECTS: list[tuple[str, str, str, str, int, int]] = [
     ("ethik", "Ethik", "#7C3AED", "mdi:scale-balance", 0, 100),
     ("musik", "Musik", "#DB2777", "mdi:music", 0, 110),
     ("mbi", "Medienbildung und Informatik", "#0891B2", "mdi:laptop", 0, 120),
+    # 0.1.45: weitere Sprachen und Fächer
+    ("franzoesisch", "Französisch", "#1D4ED8", "mdi:translate-variant", 0, 82),
+    ("latein", "Latein", "#92400E", "mdi:pillar", 0, 84),
+    ("russisch", "Russisch", "#B91C1C", "mdi:translate-variant", 0, 86),
+    ("italienisch", "Italienisch", "#15803D", "mdi:translate-variant", 0, 88),
+    ("sozialkunde", "Sozialkunde", "#0F766E", "mdi:account-group", 0, 130),
+    ("wirtschaft_recht", "Wirtschaft und Recht", "#B45309", "mdi:briefcase", 0, 140),
+    ("informatik", "Informatik", "#4338CA", "mdi:code-tags", 0, 150),
+    ("mnt", "Mensch – Natur – Technik", "#65A30D", "mdi:microscope", 0, 160),
 ]
 
 # 0.1.44: In welchen Klassenstufen ein Fach am Gymnasium in Thüringen unterrichtet wird. Ist eine Klasse
@@ -33,6 +42,8 @@ GRADES: dict[str, tuple[int, int]] = {
     MATH: (5, 12), "deutsch": (5, 12), "geografie": (5, 12), "chemie": (7, 12), "physik": (7, 12),
     "biologie": (7, 12), "englisch": (5, 12), "spanisch": (6, 12), "geschichte": (5, 12), "ethik": (5, 12),
     "musik": (5, 10), "mbi": (5, 10),
+    "franzoesisch": (6, 12), "latein": (5, 12), "russisch": (6, 12), "italienisch": (6, 12),
+    "sozialkunde": (9, 12), "wirtschaft_recht": (9, 12), "informatik": (9, 12), "mnt": (5, 6),
 }
 
 
