@@ -65,7 +65,7 @@ def test_biologie_paket_ist_gueltig():
     assert {t["id"] for t in pack["topics"]} >= {"zellen", "insekten", "sinne_nerven", "ernaehrung", "pubertaet"}
     assert [t for t in pack["topics"] if t.get("sensitive")] == [t for t in pack["topics"] if t["id"] == "pubertaet"]
     formats = {t["format"] for t in pack["tasks"]}
-    assert formats == katalog.FORMATS
+    assert formats == katalog.FORMATS - {"gen"}  # Zufallsaufgaben kommen aus katgen
 
 
 def test_bilder_haben_alle_bereiche():

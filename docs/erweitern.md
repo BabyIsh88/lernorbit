@@ -54,6 +54,18 @@ Kennung und lege neue Aufgaben mit neuen Kennungen an. Fällt eine Aufgabe aus d
 Fehlerheft nicht mehr gestellt. Ein pausiertes Thema (`subject_topics.paused`) bleibt eingeschaltet, liefert aber
 keine Aufgaben, bis die Eltern es wieder freigeben.
 
+## Zufallsaufgaben in den Katalogfächern (ab 0.1.43)
+
+`mathewelt/backend/mathewelt/katgen.py` enthält Generatoren, die bei jedem Stellen eine normale Katalogaufgabe
+(`mc`, `short`, `cloze`, `tf`) mit neuen Werten bauen. Ein Generator ist eine Funktion mit dem Dekorator
+`@gen("<fach>.<name>", "<fach>", "Titel")`, bekommt ein `random.Random` und gibt ein Aufgaben-Wörterbuch ohne `id` und
+`topic` zurück. Hilfen: `calc(frage, wert, einheit, erklärung, tipp, nd)` für Rechenaufgaben (Zahl genau, Einheit darf
+fehlen), `mc(frage, richtig, falsch, erklärung, tipp)`, `de()` für deutsche Zahlen. Rechne mit `Fraction`/`Decimal`,
+damit die erlaubte Antwort exakt stimmt. Das Thema steht in `TOPICS`. Beim Start kommen alle Generatoren als Aufgaben
+`gen.<kennung>` mit Format `gen` in `task_bank`; `katalog.start` erzeugt die Aufgabe und speichert sie in
+`lw_tasks.gen`, alle Abfragen lesen Format und Daten von dort (`katalog.EFF`). `tests/test_katgen.py` erzeugt jeden
+Generator 200-mal und prüft Paketregeln, eindeutige Auswahlantworten und dass die Musterlösung als richtig erkannt wird.
+
 ## Thema ohne Programmierung
 Elternbereich → Fächer & Lernplan → Mathe-Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
 wenn ihm ein geprüfter Aufgabentyp zugeordnet ist. Sonst steht dort „noch nicht unterstützt“.
