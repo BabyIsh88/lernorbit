@@ -248,7 +248,8 @@ _VAR_PREFIX = re.compile(r"^\s*[a-z](?:_?\d)?\s*=\s*", re.I)
 
 
 _RE_DOT_GROUPS = re.compile(r"^[+\-−–]?\d{1,3}(\.\d{3})+$")
-_RE_UNIT = re.compile(r"(?<=[\d/,])\s*(€|%|°C?|[A-Za-zÄÖÜäöüß]{1,10}[²³]?)\.?$")
+# Einheit am Ende (ohne führende Leerzeichen im Muster, damit lange Eingaben nicht langsam werden; CodeQL)
+_RE_UNIT = re.compile(r"(€|%|°C?|[A-Za-zÄÖÜäöüß]{1,10}[²³]?)\.?$")
 
 
 def _strip_parens(text: str) -> str:
@@ -261,7 +262,13 @@ def _strip_parens(text: str) -> str:
 
 def _strip_unit(text: str) -> str:
     """'12,50 €' oder '8 cm' als Zahl lesen (die Einheit steht ohnehin neben dem Feld)."""
-    return _RE_UNIT.sub("", text.strip()).strip()
+    t = text.strip()
+    m = _RE_UNIT.search(t)
+    if m:
+        head = t[:m.start()].rstrip()
+        if head and head[-1] in "0123456789/,":
+            return head
+    return t
 
 
 def _strip_var(text: str) -> str:
@@ -317,10 +324,10 @@ def _check_expr(spec: dict, answer: dict) -> CheckResult:
     return CheckResult("correct", "ok")
 
 
-_SPLIT = re.compile(r"\s*(?:;|\||\bund\b|\boder\b)\s*")
-_SPLIT_ORDERED = re.compile(r"\s*(?:;|\||<|\bund\b|\boder\b)\s*")
+_SPLIT = re.compile(r";|\||\bund\b|\boder\b")            # Teile werden danach gestrippt (CodeQL)
+_SPLIT_ORDERED = re.compile(r";|\||<|\bund\b|\boder\b")
 # Punkt- oder Vektorname vor einer Klammer: P'(2 | 3), S(−1|4), M = (1; 2; 3), AB = (…)
-_RE_POINT = re.compile(r"^\s*(?:[A-Za-z]{1,2}['’′]*\s*=?\s*)?\((.*)\)\s*$")
+_RE_POINT = re.compile(r"^(?:[A-Za-z]{1,2}['’′]*\s*(?:=\s*)?)?\((.*)\)$")  # auf gestripptem Text
 
 
 def _check_set(spec: dict, answer: dict) -> CheckResult:
@@ -331,7 +338,7 @@ def _check_set(spec: dict, answer: dict) -> CheckResult:
     if m and "(" not in m.group(1) and ")" not in m.group(1):
         text = m.group(1).strip()  # Koordinaten wie in der Lösung abgeschrieben
     splitter = _SPLIT_ORDERED if spec.get("ordered", False) else _SPLIT
-    parts = [x for x in splitter.split(text) if x.strip()]
+    parts = [x.strip() for x in splitter.split(text) if x.strip()]
     vals = []
     for part in parts:
         q = parse_number(_strip_var(part))

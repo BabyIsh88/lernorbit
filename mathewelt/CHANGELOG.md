@@ -12,6 +12,11 @@
 - Klassenbuch: Bei mehreren passenden Fachnamen gewinnt der längste („Medienbildung und Informatik“ → MBI,
   „Informatik“ → Informatik).
 
+## 0.1.45
+- Sicherheit: Vier Muster der Mathe-Antwortprüfung (Einheit am Ende, Punktschreibweise, Trennzeichen bei mehreren
+  Zahlen, „f(x) =“ vorne) arbeiten jetzt ohne verschachtelte Leerzeichen-Suche. Sehr lange Eingaben aus vielen
+  Leerzeichen konnten die Prüfung vorher verlangsamen (CodeQL-Hinweise). Das Verhalten bei normalen Antworten bleibt gleich.
+
 ## 0.1.44
 - **Sechs neue Fächer** nach den Lehrplänen für das Gymnasium in Thüringen, Aufgaben für Klasse 7/8 mit ein paar
   Wiederholungsthemen: Englisch (721 Aufgaben), Spanisch als zweite Fremdsprache (489), Geschichte (586), Ethik (591),
