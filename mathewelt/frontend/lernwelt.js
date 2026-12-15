@@ -374,6 +374,12 @@ async function klassenbuchCard(card, data = null) {
       toast(auto.checked ? "Passende Themen werden ab jetzt nach jedem Abruf freigeschaltet" : "Ab jetzt nur Vorschläge"); }
     catch (e) { toast(e.message); auto.checked = !auto.checked; }
   };
+  const fauto = h("input", { type: "checkbox", checked: d.subjects_auto !== false });
+  fauto.onchange = async () => {
+    try { await api("parent/settings", { method: "PUT", body: { klassenbuch_faecher_auto: fauto.checked } });
+      toast(fauto.checked ? "Fächer aus dem Stundenplan werden ab jetzt selbst eingeschaltet" : "Fächer schaltest du ab jetzt selbst ein"); }
+    catch (e) { toast(e.message); fauto.checked = !fauto.checked; }
+  };
   const weigh = h("input", { type: "checkbox", checked: d.weighting !== false });
   weigh.onchange = async () => {
     try { await api("parent/settings", { method: "PUT", body: { klassenbuch_gewichtung: weigh.checked } });
@@ -407,6 +413,7 @@ async function klassenbuchCard(card, data = null) {
     catch (e) { toast(e.message); }
   };
   card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
+    h("label", { title: "Nach jedem Abruf: Ein Fach, das im Stundenplan steht und zur Klasse passt, wird eingeschaltet, mit den Themen, die schon dran waren, und einem Lernplan am Tag nach der Stunde. Schaltest du es danach aus, bleibt es aus." }, fauto, " Fächer aus dem Stundenplan automatisch einschalten"),
     h("label", {}, auto, " passende Themen automatisch freischalten (außer Mathe)"),
     h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)"),
     h("label", { title: "Nach jedem Abruf (werktags ab 15 Uhr) wird der Mathe-Stoff der letzten 7 Tage Lehrstoff der Woche, ohne Freigabe. Dazu Festigen und Wiederholung wie im Wochenvorschlag." }, mauto, " Mathe-Lehrstoff automatisch aus dem Klassenbuch"),
