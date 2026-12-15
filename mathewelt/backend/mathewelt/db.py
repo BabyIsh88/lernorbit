@@ -240,6 +240,7 @@ ADDED_COLUMNS = [
     ("lw_tasks", "fh_id", "INTEGER"),                          # Lernorbit 0.1.8: Aufgabe kam aus dem Fehlerheft
     ("subject_topics", "paused", "INTEGER NOT NULL DEFAULT 0"),  # 0.1.8: „Hatten wir noch nicht“
     ("rewards", "wish_day", "TEXT"),                           # 0.1.36: Wunschtag des Kindes für die Belohnung
+    ("lw_tasks", "gen", "TEXT"),                               # 0.1.43: erzeugte Zufallsaufgabe (Format und Daten)
 ] + [
     # Lernorbit 0.1.0: alles Bisherige gehört zum Fach Mathematik
     (t, "subject_id", "TEXT NOT NULL DEFAULT 'mathe'")

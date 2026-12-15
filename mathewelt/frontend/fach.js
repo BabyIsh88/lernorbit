@@ -300,7 +300,7 @@ export async function pKatalog(root, subject) {
         try { d = await api(`parent/katalog/${subject}/topics/${t.id}`, { method: "PUT", body: { enabled: e.target.checked } }); draw(); }
         catch (err) { toast(err.message); e.target.checked = !e.target.checked; }
       } });
-      const det = h("details", { class: "errtype" }, h("summary", {}, `${t.tasks.length} Aufgaben ansehen`),
+      const det = h("details", { class: "errtype" }, h("summary", {}, (() => { const g = t.tasks.filter((x) => x.gen).length; return `${t.tasks.length - g} Aufgaben` + (g ? ` + ${g} Zufallsaufgabe${g > 1 ? "n" : ""}` : "") + " ansehen"; })()),
         t.tasks.map((x) => taskRow(x)));
       root.append(h("div", { class: "card topic" + (t.enabled ? "" : " off") },
         h("div", { class: "row" }, h("label", { class: "row", style: { gap: "8px" } }, on, h("strong", {}, t.name)),
@@ -321,9 +321,11 @@ export async function pKatalog(root, subject) {
       catch (err) { toast(err.message); e.target.checked = !e.target.checked; }
     } });
     return h("div", { class: "kat-task" + (x.locked ? " off" : "") },
-      h("div", { class: "row small muted" }, h("span", {}, FORMAT[x.format] || x.format), h("span", { class: "spacer" }), h("label", {}, lock, " sperren")),
+      h("div", { class: "row small muted" }, h("span", {}, FORMAT[x.format] || x.format),
+        x.gen ? h("span", { class: "badge ok", title: "Jedes Mal andere Zahlen bzw. Wörter. Unten steht ein Beispiel." }, "Zufallsaufgabe: " + x.gen.title) : null,
+        h("span", { class: "spacer" }), h("label", {}, lock, " sperren")),
       x.text ? h("div", { class: "lesetext small" }, x.text) : null,
-      h("div", {}, x.q),
+      h("div", {}, x.gen ? "Beispiel: " + x.q : x.q),
       x.options ? h("div", { class: "small muted" }, "Auswahl: ", x.options.join(" · ")) : null,
       h("div", { class: "small" }, h("strong", {}, x.format === "free" ? "Musterlösung: " : "Lösung: "), x.solution),
       x.image ? imageDetails(x) : null,

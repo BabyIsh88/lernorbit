@@ -1,5 +1,22 @@
 # Änderungen
 
+## 0.1.43
+- **Zufallsaufgaben in Physik, Chemie, Geografie, Biologie und Deutsch**: 51 Aufgabenarten, die wie in Mathe bei
+  jedem Stellen neue Zahlen bzw. Wörter bekommen, ausgewählt nach den Thüringer Lehrplänen Klasse 7/8: Physik 17
+  (Dichte, Geschwindigkeit, Gewichtskraft, Auflagedruck, Ohmsches Gesetz, Wirkungsgrad, Arbeit und Leistung, Wärme,
+  Kelvin, Reflexion, Mittelwert, Lichtlaufzeit …), Chemie 10 (molare Masse, Stoffmenge, Massenanteil, Atombau,
+  Verhältnisformeln, Ionenladung, pH, Massenerhaltung), Geografie 8 (Maßstab, Ortszeit, Gradnetz, Klimadaten,
+  Höhentemperatur, Bevölkerungsdichte und -wachstum), Biologie 5 (Mikroskop, Insekten und Spinnen, Bakterien,
+  Energiegehalt, Herz), Deutsch 11 (Präteritum, Zeitformen, Leitformen, Konjunktiv I/II, Steigerung, Passiv,
+  Satzglieder, Wortarten, Pronomen, Komma). Sie gehören zu bestehenden Themen und kommen nur, wenn das Thema
+  freigegeben ist. Geprüft wird wie bei allen Aufgaben fest nach Regeln: Zahlen genau, die Einheit darf fehlen.
+- Aufgabenkatalog: Zufallsaufgaben mit Abzeichen und einem Beispiel, einzeln sperrbar.
+- Fehlerheft: Eine Zufallsaufgabe kommt mit neuen Werten wieder.
+- Minuszeichen „−“ wird bei Zahlenantworten wie „-“ gelesen.
+- Doku: Lernorbit richtet sich zurzeit nach den Lehrplänen für das Gymnasium in Thüringen; weitere Bundesländer
+  sind geplant.
+- Datenbank: neue Spalte `lw_tasks.gen` (wird beim Start automatisch angelegt).
+
 ## 0.1.42
 - Das GitHub-Repository heißt jetzt `BabyIsh88/lernorbit` (vorher `lernwelt`). Alle Links in App, Doku und Store-Angaben
   zeigen auf die neue Adresse. Wer die App über die alte Adresse eingetragen hat, muss nichts ändern: GitHub leitet
