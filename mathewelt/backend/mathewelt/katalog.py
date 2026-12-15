@@ -189,15 +189,15 @@ def _lev(a: str, b: str, limit: int) -> int:
     return prev[-1]
 
 
-_NUM = re.compile(r"^\s*(-?\d+(?:[.,]\d+)?)\s*(.*?)\s*$")
+_NUM = re.compile(r"(-?\d+(?:[.,]\d+)?)(.*)", re.S)  # Text vorher strippen; ohne verschachtelte \s* (CodeQL)
 
 
 def _num_unit(text: str):
     """Zahl mit optionaler Einheit: „2,5 m/s“ → (2.5, "m/s"). Sonst None."""
-    m = _NUM.match(str(text or "").replace("−", "-"))
+    m = _NUM.fullmatch(str(text or "").replace("−", "-").strip())
     if not m:
         return None
-    unit = m.group(2).lower().replace(" ", "").replace("³", "3").replace("²", "2").rstrip(".")
+    unit = m.group(2).strip().lower().replace(" ", "").replace("³", "3").replace("²", "2").rstrip(".")
     return float(m.group(1).replace(",", ".")), unit
 
 
