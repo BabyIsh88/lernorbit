@@ -1,0 +1,16 @@
+{
+ "subject_words": ["russisch", "russ"],
+ "grades": [6, 12],
+ "keywords": {
+  "alphabet": ["alphabet", "kyrill", "buchstab", "schreibschrift", "lesetechn", "ausspr", "betonung"],
+  "begruessung": ["begruess", "vorstell", "hoeflich", "verabschied", "personalpron", "anrede", "kennenlern"],
+  "familie": ["familie", "genus", "possessiv", "geschlecht", "u menja", "genitiv", "personenbeschr", "adjektiv"],
+  "schule": ["schule", "unterricht", "schulsach", "plural", "mehrzahl", "schulfach", "stundenplan"],
+  "verben": ["konjugation", "verb", "praesens", "gegenwart", "e-konj", "i-konj", "verneinung"],
+  "freizeit": ["freizeit", "hobby", "sport", "musik", "meinung", "nravitsja", "vorschlag"],
+  "essen": ["essen", "trinken", "speise", "kueche", "akkusativ", "restaurant", "lebensmittel", "mahlzeit"],
+  "stadt": ["stadt", "wohnort", "praepositiv", "wegbeschr", "orientier", "verkehr", "moskau", "sehenswuerd"],
+  "zahlen": ["zahl", "uhrzeit", "alter", "wochentag", "datum", "preis", "rubel"],
+  "zeiten": ["vergangenheit", "praeteritum", "futur", "zukunft", "aspekt", "erlebnis", "wochenende"]
+ }
+}

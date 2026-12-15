@@ -177,10 +177,9 @@ def map_subject(name: str) -> str | None:
     f = _fold(name)
     if any(x in f for x in SKIP_SUBJECT_WORDS):
         return None
-    for word, sid in SUBJECT_WORDS:
-        if word in f:
-            return sid
-    return None
+    # 0.1.45: das längste passende Teilwort gewinnt („Medienbildung und Informatik“ -> MBI, „Informatik“ -> Informatik)
+    hits = [(len(word), -i, sid) for i, (word, sid) in enumerate(SUBJECT_WORDS) if word in f]
+    return max(hits)[2] if hits else None
 
 
 # ------------------------------------------------------------------ Zuordnung

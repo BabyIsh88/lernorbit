@@ -1,0 +1,25 @@
+{
+ "subject_words": [
+  "wirtschaft",
+  "w&r",
+  "w & r",
+  "w+r",
+  "w-r"
+ ],
+ "grades": [
+  9,
+  12
+ ],
+ "keywords": {
+  "konsum": ["beduerfnis", "gueter", "knappheit", "oekonomisches prinzip", "maximalprinzip", "minimalprinzip", "nachhaltigkeitsdreieck", "werbung", "konsument", "verkaufsstrategie"],
+  "geld": ["geld", "zahlungsverkehr", "girokonto", "bankgeschaeft", "haushaltsplan", "verschuldung", "schulden", "kredit", "sparen", "ueberweisung"],
+  "unternehmen": ["unternehmen", "wirtschaftskreislauf", "wertschoepfung", "produktionsfaktor", "wirtschaftssektor", "strukturwandel", "arbeitsteilung", "produzent"],
+  "markt": ["markt", "angebot", "nachfrage", "preisbildung", "gleichgewichtspreis", "monopol", "oligopol", "polypol", "marktform", "wettbewerb"],
+  "beruf": ["berufswahl", "beruf", "praktikum", "bewerbung", "ausbildung", "arbeitswelt", "lebenslauf", "studium", "berufsorientierung"],
+  "rechtsordnung": ["rechtsordnung", "funktion des rechts", "gericht", "rechtsgebiet", "zivilrecht", "strafprozess", "rechtsstaat", "gesetz"],
+  "minderjaehrige": ["geschaeftsfaehig", "rechtsfaehig", "deliktsfaehig", "strafmuendig", "taschengeld", "minderjaehrig", "jugendstrafrecht", "jugendschutz"],
+  "kaufvertrag": ["kaufvertrag", "willenserklaerung", "rechtsgeschaeft", "vertrag", "besitz", "eigentum", "sachmangel", "gewaehrleistung", "verbraucherschutz", "widerruf"],
+  "marktwirtschaft": ["marktwirtschaft", "wirtschaftsordnung", "planwirtschaft", "zentralverwaltungswirtschaft", "sozialstaat", "sozialversicherung", "magisches sechseck", "staatshaushalt", "steuern"],
+  "global": ["konjunktur", "globalisierung", "europaeische union", "binnenmarkt", "import", "export", "fuenf-sektoren", "sektoren-modell", "lieferkette", "welthandel"]
+ }
+}
