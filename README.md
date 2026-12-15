@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.43-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.44-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
-  <img alt="Lehrplan Thüringen" src="https://img.shields.io/badge/Lehrplan-Th%C3%BCringen%20(Gymnasium)-16a34a">
+  <img alt="Lehrplan Thüringen" src="https://img.shields.io/badge/Lehrplan-Th%C3%BCringen%20Gymnasium%20Kl.%205%E2%80%9312-16a34a">
   <a href="https://github.com/BabyIsh88/lernorbit/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/lernorbit/actions/workflows/tests.yml/badge.svg"></a>
   <a href="NACHWEISE.md"><img alt="Nachweise und Lizenzen" src="https://img.shields.io/badge/Nachweise-Lizenzen-64748b"></a>
 </p>
@@ -35,16 +35,17 @@ Alles läuft lokal in Home Assistant, ohne Cloud-Dienst, ohne eigenes Passwort u
 Ob eine Antwort richtig ist, entscheidet immer der Code exakt und nachvollziehbar: in Mathe der Rechenkern, in den
 anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
-> **Zurzeit nur für Thüringen.** Themen, Aufgaben und Klassenstufen richten sich nach den Lehrplänen für das
-> **Gymnasium in Thüringen**. In anderen Bundesländern kommen manche Themen früher, später oder gar nicht dran.
+> **Zurzeit nur für Thüringen, Gymnasium, Klasse 5 bis 12.** Themen, Aufgaben und Klassenstufen richten sich nach den
+> Lehrplänen für das **Gymnasium in Thüringen**. Die **Regelschule** (Hauptschul- und Realschulabschluss) fehlt noch
+> und folgt. In anderen Bundesländern kommen manche Themen früher, später oder gar nicht dran.
 > Weitere Bundesländer mit ihren eigenen Lehrplänen sind geplant. Bis dahin lassen sich Themen im Elternbereich
 > passend zum eigenen Unterricht ein- und ausschalten.
 
 | Auf einen Blick | |
 |---|---|
-| Lehrplan | Thüringen, Gymnasium (weitere Bundesländer geplant) |
-| Fächer | Mathematik (Klasse 5–12), Deutsch, Geografie, Chemie, Physik mit Astronomie, Biologie (Klasse 7/8) |
-| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
+| Lehrplan | Thüringen, Gymnasium, Klasse 5–12 (Regelschule und weitere Bundesländer geplant) |
+| Fächer | Mathematik (Klasse 5–12); Deutsch, Englisch, Spanisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben für Klasse 7/8). Es erscheinen nur die Fächer der eingestellten Klasse |
+| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 5.700 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -326,6 +327,107 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Ernährung und Verdauung | 24 |
 | 7–8 | Pubertät, Sexualität und Verhütung | 24 |
 
+### Englisch (721 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Simple present und present progressive | 50 |
+| 5–6 | Adjektive und Steigerung (comparison) | 50 |
+| 7–8 | Simple past und past progressive | 54 |
+| 7–8 | Present perfect und past perfect | 50 |
+| 7–8 | Zukunft: will-future und going to-future | 50 |
+| 7–8 | Passiv (passive voice) | 49 |
+| 7–8 | Bedingungssätze (if-clauses Typ I und II) | 49 |
+| 7–8 | Relativsätze (relative clauses) | 52 |
+| 7–8 | Indirekte Rede (reported speech) | 52 |
+| 7–8 | Adjektiv oder Adverb (adverbs of manner) | 59 |
+| 7–8 | Modalverben und Ersatzformen | 48 |
+| 7–8 | Frageanhängsel (question tags) | 50 |
+| 7–8 | -ing-Formen: Gerund und present participle | 51 |
+| 7–8 | Wortschatz: Schule, Medien, Umwelt, UK und USA | 57 |
+
+### Spanisch (2. Fremdsprache) (489 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 6 | Begrüßen, Artikel, Plural und Zahlen bis 100 | 53 |
+| 6 | Präsens: regelmäßige Verben, ser, estar und hay | 50 |
+| 7–8 | Persönliches: Familie, Aussehen, Kleidung | 48 |
+| 7–8 | Schule, Uhrzeit und Zahlen | 49 |
+| 7–8 | Freizeit, Hobbys und gustar | 48 |
+| 7–8 | Essen, Einkaufen und spanische Küche | 48 |
+| 7–8 | Wohnort, Stadt, Weg und Wetter | 48 |
+| 7–8 | Tagesablauf und reflexive Verben | 48 |
+| 7–8 | Pläne und Pflichten: ir a, tener que, estar + gerundio | 48 |
+| 7–8 | Vergangenheit: pretérito indefinido | 49 |
+
+### Geschichte (586 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Das Römische Reich (Wiederholung) | 51 |
+| 5–6 | Leben im Mittelalter (Wiederholung) | 48 |
+| 7–8 | Renaissance, Humanismus, Erfindungen und Entdeckungen | 49 |
+| 7–8 | Reformation und Dreißigjähriger Krieg | 50 |
+| 7–8 | Absolutismus in Frankreich und Thüringen | 50 |
+| 7–8 | Aufklärung und Reformabsolutismus | 49 |
+| 7–8 | Französische Revolution | 48 |
+| 7–8 | Napoleon und die Preußischen Reformen | 48 |
+| 7–8 | Industrialisierung und Soziale Frage | 48 |
+| 7–8 | Wiener Kongress, Vormärz und Revolution 1848/49 | 48 |
+| 7–8 | Reichsgründung und Deutsches Kaiserreich | 48 |
+| 7–8 | Imperialismus und Erster Weltkrieg | 49 |
+
+### Ethik (591 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Judentum und Christentum | 49 |
+| 5–6 | Mythen und Welterklärung | 49 |
+| 7–8 | Erwachsenwerden: Freiheit und Verantwortung | 51 |
+| 7–8 | Werte, Normen und Menschenrechte | 48 |
+| 7–8 | Gewissen und Dilemma | 50 |
+| 7–8 | Liebe, Freundschaft und Partnerschaft | 49 |
+| 7–8 | Konflikte und Konfliktlösung | 49 |
+| 7–8 | Der Islam | 50 |
+| 7–8 | Judentum, Christentum und Islam im Vergleich | 49 |
+| 7–8 | Mensch, Natur und Technik | 49 |
+| 7–8 | Umweltethik und Verantwortung für die Natur | 49 |
+| 7–8 | Wahrnehmung, Urteile und Vorurteile | 49 |
+
+### Musik (616 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Notenschrift, Stammtöne und Vorzeichen (Wiederholung) | 54 |
+| 5–6 | Instrumentenkunde (Wiederholung) | 50 |
+| 7–8 | Notenwerte, Takte und Rhythmus | 53 |
+| 7–8 | Tonleitern und Tonarten: Dur und Moll | 55 |
+| 7–8 | Intervalle | 54 |
+| 7–8 | Dreiklänge, Akkordsymbole, Kadenz und 4-Chord-Song | 59 |
+| 7–8 | Motiv, Thema, Form und Blues | 49 |
+| 7–8 | Stimme und Gehör | 49 |
+| 7–8 | Rock- und Popmusik | 48 |
+| 7–8 | Barock: Bach und das Concerto grosso | 48 |
+| 7–8 | Wiener Klassik | 48 |
+| 7–8 | Musiktheater und Opernhaus | 49 |
+
+### Medienbildung und Informatik (MBI) (602 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Binärzahlen und Rastergrafiken | 63 |
+| 5–6 | Informatiksysteme, Netzwerke und Internet | 49 |
+| 7–8 | Daten, Information und Diagramme | 49 |
+| 7–8 | Tabellenkalkulation | 49 |
+| 7–8 | Digitale Medien: Formate, Codierung, Kompression | 49 |
+| 7–8 | Urheberrecht, Recht am eigenen Bild und Barrierefreiheit | 49 |
+| 7–8 | Social Media | 49 |
+| 7–8 | Datenschutz, Datenspuren und sichere Passwörter | 49 |
+| 7–8 | Suchmaschinen, Algorithmen und generative KI | 49 |
+| 7–8 | Eingebettete Systeme: Sensoren und Aktoren | 49 |
+| 7–8 | Algorithmen und Struktogramme | 49 |
+| 7–8 | Datenbanken und Datenmodelle | 49 |
 ## Häufige Fragen
 
 **Warum heißen die Sensoren noch `lernwelt` und `mathewelt`?**
@@ -392,6 +494,8 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
+- **Regelschule** (Hauptschul- und Realschulabschluss) mit eigenen Lehrplänen
+- **Weitere Fächer**: Latein, Französisch, Russisch, Italienisch, Sozialkunde, Wirtschaft und Recht, Informatik, MNT (Lehrpläne liegen vor)
 - **Weitere Bundesländer**: Themen und Aufgaben nach den Lehrplänen weiterer Länder, auswählbar in den Einstellungen. Zurzeit gilt alles für das Gymnasium in Thüringen
 - **Weitere Klassenstufen**: geprüfte Pakete für Klasse 5/6 und 9/10. Alle sechs Fächer sind seit 0.1.6 dabei, seit 0.1.9 mit mindestens 24 Aufgaben je Thema
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht

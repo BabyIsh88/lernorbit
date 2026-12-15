@@ -54,6 +54,14 @@ Kennung und lege neue Aufgaben mit neuen Kennungen an. Fällt eine Aufgabe aus d
 Fehlerheft nicht mehr gestellt. Ein pausiertes Thema (`subject_topics.paused`) bleibt eingeschaltet, liefert aber
 keine Aufgaben, bis die Eltern es wieder freigeben.
 
+## Neues Fach (ab 0.1.44)
+
+1. In `mathewelt/backend/mathewelt/subjects.py` in `SUBJECTS` eintragen (Kennung, Name, Farbe, Symbol, aus, Sortierung) und in
+   `GRADES` die Klassenstufen am Gymnasium. Bestehende Datenbanken bekommen das Fach beim nächsten Start (ausgeschaltet).
+2. Paket mit `tools/gen_<fach>.py` erzeugen (Aufbau wie `tools/gen_englisch.py`), mindestens 48 Aufgaben je Thema.
+3. `packs/klassenbuch/<fach>.json` mit `subject_words` (Teilwörter des EduPage-Fachnamens), `grades` und `keywords` je Thema.
+4. Symbol in `frontend/icons.js`, Emoji in `frontend/lernwelt.js`, Abzeichen-Stil in `badges.SUBJECT_STYLE`.
+
 ## Zufallsaufgaben in den Katalogfächern (ab 0.1.43)
 
 `mathewelt/backend/mathewelt/katgen.py` enthält Generatoren, die bei jedem Stellen eine normale Katalogaufgabe

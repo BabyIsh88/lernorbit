@@ -1,5 +1,6 @@
 """Lernorbit 0.1.1: Lernplan je Fach, Fach-Einstellungen, Tagesplan und Startseite."""
 
+from mathewelt.subjects import SUBJECTS
 import json
 from datetime import datetime
 
@@ -126,7 +127,7 @@ def test_tagesplan_mathe_geschafft(mw):
 def test_sterne_mit_historie(mw):
     mw.correct_stars(2, "Test", "Papa", subject="physik")
     d = {s["subject"]: s for s in lernwelt.stars_detail(mw)}
-    assert len(d) == 6 and d["physik"]["balance"] == 2
+    assert len(d) == len(SUBJECTS) and d["physik"]["balance"] == 2
     assert d["physik"]["history"][0]["delta"] == 2 and d["mathe"]["history"] == []
     assert d["mathe"]["available"] and not d["physik"]["available"]
 
@@ -151,9 +152,9 @@ def client(tmp_path, monkeypatch):
 
 def test_api_lernwelt(client):
     home = client.get("/api/child/lernwelt", headers=HK)
-    assert home.status_code == 200 and len(home.json()["plan"]["items"]) == 6
+    assert home.status_code == 200 and len(home.json()["plan"]["items"]) == len(SUBJECTS)
     stars = client.get("/api/child/stars/all", headers=HK).json()
-    assert len(stars["subjects"]) == 6 and "history" in stars["subjects"][0]
+    assert len(stars["subjects"]) == len(SUBJECTS) and "history" in stars["subjects"][0]
     # Kind darf nichts verwalten
     assert client.get("/api/parent/lernwelt", headers=HK).status_code == 403
     assert client.put("/api/parent/lernplan", headers=HK, json={"plans": {"biologie": PLAN_BIO}}).status_code == 403
@@ -169,7 +170,7 @@ def test_api_lernwelt(client):
     assert client.put("/api/parent/subjects/deutsch", headers=HP, json={"enabled": True}).status_code == 400
     assert client.put("/api/parent/subjects/deutsch", headers=HP, json={"success_pct": 75}).status_code == 200
     ov = client.get("/api/parent/overview", headers=HP).json()
-    assert len(ov["lernwelt"]["items"]) == 6
+    assert len(ov["lernwelt"]["items"]) == len(SUBJECTS)
 
 
 # ---- 0.1.24: nur Mathe ist Pflicht, andere Fächer freiwillig (Extra-Sterne)

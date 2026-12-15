@@ -1,0 +1,144 @@
+{
+ "subject_words": [
+  "musik",
+  "musikunterricht"
+ ],
+ "grades": [
+  5,
+  10
+ ],
+ "keywords": {
+  "notenlehre": [
+   "notenschrift",
+   "notensystem",
+   "stammton",
+   "vorzeichen",
+   "schluessel",
+   "violinschl",
+   "bassschl",
+   "versetzung",
+   "dynamik",
+   "klaviatur"
+  ],
+  "instrumente": [
+   "instrument",
+   "orchester",
+   "streich",
+   "blaeser",
+   "blechblas",
+   "holzblas",
+   "schlagwerk",
+   "tonerzeugung",
+   "sinfonieorchester"
+  ],
+  "rhythmus": [
+   "rhythm",
+   "notenwert",
+   "takt",
+   "pause",
+   "binaer",
+   "ternaer",
+   "triole",
+   "metrum",
+   "synkop",
+   "swing"
+  ],
+  "tonleitern": [
+   "tonleiter",
+   "tonart",
+   "dur-",
+   "moll",
+   "quintenzirkel",
+   "parallel",
+   "pentaton",
+   "halbton"
+  ],
+  "intervalle": [
+   "intervall",
+   "terz",
+   "quinte",
+   "quarte",
+   "septime",
+   "sekunde",
+   "oktave",
+   "prime"
+  ],
+  "dreiklaenge": [
+   "dreiklang",
+   "akkord",
+   "kadenz",
+   "tonika",
+   "dominant",
+   "subdominant",
+   "4-chord",
+   "four chord",
+   "liedbegleitung"
+  ],
+  "form_blues": [
+   "motiv",
+   "periode",
+   "form",
+   "blues",
+   "bluesschema",
+   "rondo",
+   "variation",
+   "kanon",
+   "improvis"
+  ],
+  "stimme": [
+   "stimme",
+   "gehoer",
+   "stimmbruch",
+   "mutation",
+   "stimmhygien",
+   "einsingen",
+   "ohr",
+   "laerm",
+   "stimmlage"
+  ],
+  "rockpop": [
+   "rock",
+   "pop",
+   "popsong",
+   "hip-hop",
+   "hiphop",
+   "band",
+   "songaufbau",
+   "refrain",
+   "reggae",
+   "musikbranche"
+  ],
+  "barock": [
+   "barock",
+   "bach",
+   "concerto grosso",
+   "concerto",
+   "haendel",
+   "vivaldi",
+   "corelli",
+   "generalbass",
+   "fuge"
+  ],
+  "klassik": [
+   "klassik",
+   "mozart",
+   "haydn",
+   "beethoven",
+   "sinfonie",
+   "sonatenhauptsatz",
+   "menuett",
+   "streichquartett"
+  ],
+  "musiktheater": [
+   "musiktheater",
+   "oper",
+   "opernhaus",
+   "theater",
+   "mehrsparten",
+   "buehne",
+   "musical",
+   "operette",
+   "theaterberuf"
+  ]
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "subject_words": [
+  "mbi",
+  "medienbildung",
+  "informatik",
+  "medien und informatik"
+ ],
+ "grades": [
+  5,
+  10
+ ],
+ "keywords": {
+  "binaer": [
+   "binaer",
+   "dualzahl",
+   "dualsystem",
+   "bits",
+   "byte",
+   "rgb",
+   "pixel",
+   "farbtiefe",
+   "rastergrafik",
+   "aufloesung"
+  ],
+  "systeme": [
+   "informatiksystem",
+   "hardware",
+   "software",
+   "eva-prinzip",
+   "netzwerk",
+   "internet",
+   "router",
+   "ip-adresse",
+   "dateiendung",
+   "betriebssystem"
+  ],
+  "daten": [
+   "datenerheb",
+   "information",
+   "datentyp",
+   "diagramm",
+   "umfrage",
+   "mittelwert",
+   "visualisierung",
+   "auswert"
+  ],
+  "tabellen": [
+   "tabellenkalkulation",
+   "zelle",
+   "formel",
+   "funktion",
+   "zellbezug",
+   "absolut",
+   "relativ",
+   "summe",
+   "tabelle"
+  ],
+  "medien": [
+   "dateiformat",
+   "kompression",
+   "codierung",
+   "streaming",
+   "podcast",
+   "video",
+   "blog",
+   "medienprodukt",
+   "bitrate"
+  ],
+  "recht": [
+   "urheberrecht",
+   "lizenz",
+   "creative commons",
+   "recht am eigenen bild",
+   "quellenangabe",
+   "zitat",
+   "barrierefrei",
+   "gemeinfrei"
+  ],
+  "social": [
+   "social media",
+   "influencer",
+   "cybermobbing",
+   "fake news",
+   "filterblase",
+   "plattform",
+   "soziale netzwerk",
+   "feed"
+  ],
+  "datenschutz": [
+   "datenschutz",
+   "dsgvo",
+   "passwort",
+   "datenspur",
+   "privatsphaere",
+   "phishing",
+   "tracking",
+   "cookie",
+   "personenbezogen"
+  ],
+  "recherche": [
+   "suchmaschine",
+   "recherche",
+   "suchoperator",
+   "kuenstliche intelligenz",
+   "sprachmodell",
+   "deepfake",
+   "rueckwaertssuche",
+   "quellenbewertung"
+  ],
+  "eingebettet": [
+   "sensor",
+   "aktor",
+   "mikrocontroller",
+   "roboter",
+   "eingebettet",
+   "physical computing",
+   "smart home",
+   "steuerung"
+  ],
+  "algorithmen": [
+   "algorithmus",
+   "algorithmen",
+   "struktogramm",
+   "schleife",
+   "verzweigung",
+   "sequenz",
+   "programmier",
+   "variable"
+  ],
+  "datenbanken": [
+   "datenbank",
+   "datensatz",
+   "attribut",
+   "entitaet",
+   "er-modell",
+   "primaerschluessel",
+   "abfrage",
+   "kardinalitaet"
+  ]
+ }
+}

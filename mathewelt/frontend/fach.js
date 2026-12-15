@@ -306,6 +306,7 @@ export async function pKatalog(root, subject) {
         h("div", { class: "row" }, h("label", { class: "row", style: { gap: "8px" } }, on, h("strong", {}, t.name)),
           t.sensitive ? h("span", { class: "badge warn" }, "sensibel") : null,
           t.paused ? h("span", { class: "badge warn", title: "Als „Hatten wir noch nicht“ gemeldet. Kommt erst wieder, wenn du es freigibst." }, "pausiert") : null,
+          t.later ? h("span", { class: "badge", title: "Thema einer höheren Klasse. Es kommt erst dran, wenn die Klasse unter Einstellungen passt." }, `ab Klasse ${String(t.grade).split("/")[0]}`) : null,
           t.paused ? h("button", { class: "btn sm soft", onclick: async () => {
             try { await api(`parent/katalog/${subject}/topics/${t.id}/reactivate`, { method: "POST" }); d = await api(`parent/katalog/${subject}`); toast(`${t.name} ist wieder aktiv`); draw(); } catch (err) { toast(err.message); }
           } }, "Wieder freigeben") : null,
