@@ -17,6 +17,8 @@ Formate
   order   Reihenfolge                              items: in richtiger Reihenfolge
   image   Bereich in einer Zeichnung antippen      image, regions, answer
   free    freie Antwort, prüfen die Eltern         model: Musterlösung für die Eltern
+  gen     Aufgabe mit Zufallswerten (0.1.43)       gen: Kennung in katgen.GENS; beim Stellen entsteht eine der
+          obigen Aufgaben mit neuen Werten, gespeichert in lw_tasks.gen
 
 Jede Aufgabe kann zusätzlich ein Bild (image) oder einen Lesetext (text) über der Frage zeigen.
 
@@ -39,7 +41,10 @@ from pathlib import Path
 from .subjects import MATH
 
 PACK_DIR = Path(__file__).parent / "packs"
-FORMATS = {"mc", "multi", "tf", "short", "cloze", "match", "order", "image", "free"}
+FORMATS = {"mc", "multi", "tf", "short", "cloze", "match", "order", "image", "free", "gen"}
+# Wirksames Format und Daten einer gestellten Aufgabe: bei Zufallsaufgaben die erzeugte Aufgabe, sonst die aus task_bank
+EFF = ("COALESCE(json_extract(t.gen,'$.format'), b.format) AS format, "
+       "COALESCE(json_extract(t.gen,'$.data'), b.data) AS data")
 MAX_ATTEMPTS = 2
 RECENT_DAYS = 21  # so lange kommt eine Aufgabe möglichst nicht wieder
 FH_STAGES = (1, 3, 7)  # Fehlerheft: Abstand in Tagen vor der 1., 2. und 3. Wiederholung
@@ -81,6 +86,11 @@ def validate_pack(pack: dict) -> list[str]:
             out.append(f"{tid}: unbekanntes Thema")
         if not str(t.get("q", "")).strip():
             out.append(f"{tid}: keine Frage")
+        if f == "gen":
+            from . import katgen
+            if t.get("gen") not in katgen.GENS:
+                out.append(f"{tid}: unbekannter Generator")
+            continue
         if f != "free" and not str(t.get("explain", "")).strip():
             out.append(f"{tid}: keine Erklärung")
         opts = t.get("options", [])
@@ -116,6 +126,11 @@ def sync(m) -> None:
         for path in sorted(PACK_DIR.glob("*.json")):
             pack = load_pack(path)
             sid = pack["subject"]
+            from . import katgen
+            pack["tasks"] = pack["tasks"] + katgen.pack_tasks(sid)
+            problems = validate_pack(pack)
+            if problems:
+                raise ValueError(f"{path.name} (Zufallsaufgaben): " + "; ".join(problems[:5]))
             if sid == MATH or not m.db.one("SELECT 1 FROM subjects WHERE id=?", (sid,)):
                 continue
             for i, t in enumerate(pack["topics"]):
@@ -179,7 +194,7 @@ _NUM = re.compile(r"^\s*(-?\d+(?:[.,]\d+)?)\s*(.*?)\s*$")
 
 def _num_unit(text: str):
     """Zahl mit optionaler Einheit: „2,5 m/s“ → (2.5, "m/s"). Sonst None."""
-    m = _NUM.match(str(text or ""))
+    m = _NUM.match(str(text or "").replace("−", "-"))
     if not m:
         return None
     unit = m.group(2).lower().replace(" ", "").replace("³", "3").replace("²", "2").rstrip(".")
@@ -379,11 +394,23 @@ def start(m, subject: str, user: str) -> dict:
                      (subject, today.isoformat(), len(picks), m.clock.iso()))
         sid = cur.lastrowid
         for i, (b, fh_id) in enumerate(picks):
-            payload = make_payload(b["format"], json.loads(b["data"]), rng)
-            m.db.x("INSERT INTO lw_tasks(session_id,idx,bank_id,payload,fh_id) VALUES(?,?,?,?,?)",
-                   (sid, i, b["id"], json.dumps(payload, ensure_ascii=False), fh_id))
+            fmt, data, made = _instance(b, rng)
+            payload = make_payload(fmt, data, rng)
+            m.db.x("INSERT INTO lw_tasks(session_id,idx,bank_id,payload,fh_id,gen) VALUES(?,?,?,?,?,?)",
+                   (sid, i, b["id"], json.dumps(payload, ensure_ascii=False), fh_id, made))
         m.audit(user, "fach_serie_start", {"subject": subject, "id": sid, "total": len(picks)})
     return session_view(m, sid)
+
+
+def _instance(b, rng) -> tuple[str, dict, str | None]:
+    """(Format, Daten, gespeicherte Zufallsaufgabe als JSON oder None) für eine Aufgabe aus task_bank."""
+    data = json.loads(b["data"])
+    if b["format"] != "gen":
+        return b["format"], data, None
+    from . import katgen
+    t = katgen.generate(data["gen"], rng)
+    fmt = t.pop("format")
+    return fmt, t, json.dumps({"format": fmt, "data": t}, ensure_ascii=False)
 
 
 def _available(m, subject: str) -> list:
@@ -408,7 +435,10 @@ def _pick(m, subject: str, count: int, day: date, exclude: set | None = None) ->
     last_seen = {r["bank_id"]: r["last"] for r in m.db.q(
         "SELECT t.bank_id, MAX(s.day) last FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id "
         "WHERE s.subject_id=? GROUP BY t.bank_id", (subject,))}
-    recent = {b for b, d in last_seen.items() if d >= since}
+    # Zufallsaufgaben haben jedes Mal neue Werte: sie gelten nur am selben und am Vortag als „schon gesehen“
+    gen_since = (day - timedelta(days=1)).isoformat()
+    gen_ids = {r["id"] for r in rows if r["format"] == "gen"}
+    recent = {b for b, d in last_seen.items() if d >= (gen_since if b in gen_ids else since)}
     open_fh = {r["bank_id"] for r in m.db.q("SELECT bank_id FROM lw_review WHERE subject_id=? AND status='open'",
                                             (subject,))}
     rng = m._rng("lw-pick", subject, day.isoformat(), len(exclude or ()))
@@ -512,11 +542,12 @@ def not_taught(m, tid: int, user: str) -> dict:
             raise _err(f"Es gibt gerade keine andere Aufgabe. Sag {m.eltern('dat')} Bescheid.", 409)
         new = cand[0][0]
         rng = m._rng("lw-nt", sid, row["idx"], used)
-        payload = make_payload(new["format"], json.loads(new["data"]), rng)
+        fmt, data, made = _instance(new, rng)
+        payload = make_payload(fmt, data, rng)
         m.db.x("INSERT INTO lw_not_taught(subject_id,topic_id,bank_id,session_id,task_idx,created_at) VALUES(?,?,?,?,?,?)",
                (row["subject_id"], topic, row["bank_id"], sid, row["idx"], m.clock.iso()))
         m.db.x("UPDATE lw_tasks SET bank_id=?, payload=?, answer=NULL, attempts=0, first_correct=NULL, final_correct=NULL, "
-               "fh_id=NULL WHERE id=?", (new["id"], json.dumps(payload, ensure_ascii=False), tid))
+               "fh_id=NULL, gen=? WHERE id=?", (new["id"], json.dumps(payload, ensure_ascii=False), made, tid))
         m.audit(user, "fach_nicht_im_unterricht", {"subject": row["subject_id"], "topic": topic, "task": row["bank_id"]})
     tname = m.db.one("SELECT name FROM subject_topics WHERE subject_id=? AND id=?", (row["subject_id"], topic))["name"]
     m._event("nicht_im_unterricht", {"fach": row["subject_id"], "fach_name": m._subject(row["subject_id"])["name"],
@@ -552,7 +583,7 @@ def reactivate_topic(m, subject: str, topic: str, user: str) -> dict:
 
 
 def _task_row(m, tid: int):
-    row = m.db.one("SELECT t.*, s.subject_id, s.day, s.status AS session_status, b.format, b.data, b.topic_id "
+    row = m.db.one(f"SELECT t.*, s.subject_id, s.day, s.status AS session_status, {EFF}, b.topic_id "
                    "FROM lw_tasks t JOIN lw_sessions s ON s.id=t.session_id JOIN task_bank b ON b.id=t.bank_id WHERE t.id=?",
                    (tid,))
     if not row:
@@ -584,7 +615,7 @@ def session_view(m, sid: int) -> dict:
     if not s:
         raise _err("Serie nicht gefunden", 404)
     sub = m._subject(s["subject_id"])
-    rows = m.db.q("SELECT t.*, b.format, b.data, b.topic_id FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
+    rows = m.db.q(f"SELECT t.*, {EFF}, b.topic_id FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
                   "WHERE t.session_id=? ORDER BY t.idx", (sid,))
     tasks = [_task_view(r) for r in rows]
     return {"id": sid, "subject": s["subject_id"], "subject_name": sub["name"], "color": sub["color"], "day": s["day"],
@@ -696,12 +727,17 @@ def catalog(m, subject: str) -> dict:
         tasks = []
         for b in m.db.q("SELECT * FROM task_bank WHERE subject_id=? AND topic_id=? AND retired=0 ORDER BY id",
                         (subject, t["id"])):
-            data = json.loads(b["data"])
-            tasks.append({"id": b["id"], "format": b["format"], "q": data["q"], "options": data.get("options"),
-                          "solution": solution_text(b["format"], data), "hint": data.get("hint", ""),
+            data, fmt, gen = json.loads(b["data"]), b["format"], None
+            if fmt == "gen":
+                from . import katgen
+                gen = {"id": data["gen"], "title": data["q"]}
+                data = katgen.example(data["gen"])
+                fmt = data.pop("format")
+            tasks.append({"id": b["id"], "format": fmt, "q": data["q"], "options": data.get("options"),
+                          "solution": solution_text(fmt, data), "hint": data.get("hint", ""),
                           "explain": data.get("explain", ""), "locked": bool(b["locked"]), "image": data.get("image"),
-                          "text": data.get("text"),
-                          "region": data.get("answer") if b["format"] == "image" else None})
+                          "text": data.get("text"), "gen": gen,
+                          "region": data.get("answer") if fmt == "image" else None})
         stats = m.db.one("SELECT COUNT(*) n, SUM(COALESCE(t.first_correct,0)) ok FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
                          "WHERE b.subject_id=? AND b.topic_id=? AND t.done=1 AND t.review IS NULL", (subject, t["id"]))
         topics.append({"id": t["id"], "name": t["name"], "grade": t["grade"], "sensitive": bool(t["sensitive"]),
@@ -739,7 +775,7 @@ def set_task_locked(m, task_id: str, locked: bool, user: str) -> dict:
 
 def pending_reviews(m) -> list[dict]:
     out = []
-    for r in m.db.q("SELECT t.*, s.subject_id, s.day, b.format, b.data, b.topic_id FROM lw_tasks t "
+    for r in m.db.q(f"SELECT t.*, s.subject_id, s.day, {EFF}, b.topic_id FROM lw_tasks t "
                     "JOIN lw_sessions s ON s.id=t.session_id JOIN task_bank b ON b.id=t.bank_id "
                     "WHERE t.review='pending' ORDER BY t.answered_at"):
         data = json.loads(r["data"])
