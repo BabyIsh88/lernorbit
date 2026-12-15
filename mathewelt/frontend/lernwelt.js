@@ -216,7 +216,10 @@ export async function viewStarsAll(root) {
 export function todayCard(p) {
   const card = h("div", { class: "card" }, h("h2", {}, `Heute je Fach (${p.weekday})`));
   if (p.free) card.append(h("p", { class: "muted" }, `Lernfrei: ${p.free_label}.`));
-  card.append(h("table", {}, h("tbody", {}, p.items.map((i) => h("tr", {},
+  // 0.1.48 (Fabi): nur Fächer, die heute drankommen (ausgeschaltete und „heute nicht dran“ ausblenden)
+  const items = p.items.filter((i) => i.enabled && i.count && !["nicht_dran", "aus", "bald", "frei"].includes(i.status));
+  if (!items.length && !p.free) card.append(h("p", { class: "muted" }, "Heute kommt kein Fach dran."));
+  if (items.length) card.append(h("table", {}, h("tbody", {}, items.map((i) => h("tr", {},
     h("td", {}, h("span", { class: "subject-dot", style: { background: i.color } }), ` ${i.name}`),
     h("td", {}, i.enabled && i.count ? `${i.count} Aufgaben${i.required ? ", Pflicht" : ", freiwillig"}` : "–"),
     h("td", {}, statusBadge(i.status)))))));
