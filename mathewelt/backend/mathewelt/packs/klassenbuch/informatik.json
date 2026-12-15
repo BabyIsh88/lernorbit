@@ -1,0 +1,121 @@
+{
+ "subject_words": [
+  "informatik"
+ ],
+ "grades": [
+  9,
+  12
+ ],
+ "keywords": {
+  "algorithmen": [
+   "algorithm",
+   "schleife",
+   "verzweigung",
+   "kontrollstruktur",
+   "struktogramm",
+   "programmablauf",
+   "pseudocode",
+   "suchen",
+   "sortier",
+   "wiederholung"
+  ],
+  "variablen": [
+   "variable",
+   "datentyp",
+   "wertzuweisung",
+   "syntax",
+   "semantik",
+   "fehleranalyse",
+   "fehlermeldung",
+   "python",
+   "programmier"
+  ],
+  "zahlensysteme": [
+   "binaer",
+   "dualzahl",
+   "dualsystem",
+   "hexadezimal",
+   "zahlensystem",
+   "stellenwert",
+   "bits",
+   "byte"
+  ],
+  "logik": [
+   "logik",
+   "boolesch",
+   "boole",
+   "wahrheitstafel",
+   "wahrheitswert",
+   "gatter",
+   "nand",
+   "schaltung",
+   "logisch"
+  ],
+  "information": [
+   "information",
+   "nachricht",
+   "codierung",
+   "digitalisier",
+   "kompression",
+   "komprimier",
+   "ascii",
+   "dateiformat",
+   "sender",
+   "empfaenger"
+  ],
+  "datenbanken": [
+   "datenbank",
+   "select",
+   "abfrage",
+   "primaerschluessel",
+   "fremdschluessel",
+   "relation",
+   "datensatz",
+   "datenmodell",
+   "dbms"
+  ],
+  "netzwerke": [
+   "netzwerk",
+   "internet",
+   "protokoll",
+   "domain",
+   "http",
+   "client",
+   "server",
+   "router",
+   "routing",
+   "mail"
+  ],
+  "verschluesselung": [
+   "verschluessel",
+   "kryptolog",
+   "kryptograph",
+   "caesar",
+   "geheimtext",
+   "klartext",
+   "asymmetr",
+   "enigma"
+  ],
+  "sicherheit": [
+   "datenschutz",
+   "dsgvo",
+   "sicherheit",
+   "passwort",
+   "phishing",
+   "malware",
+   "virus",
+   "backup",
+   "datenspur"
+  ],
+  "modellierung": [
+   "modellier",
+   "objekt",
+   "klassendiagramm",
+   "klassenkarte",
+   "attribut",
+   "zustand",
+   "automat",
+   "diagramm"
+  ]
+ }
+}

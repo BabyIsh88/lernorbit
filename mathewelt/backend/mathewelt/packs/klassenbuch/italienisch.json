@@ -1,0 +1,23 @@
+{
+ "subject_words": [
+  "italienisch",
+  "ital",
+  "italiano"
+ ],
+ "grades": [
+  6,
+  12
+ ],
+ "keywords": {
+  "basi": ["saluto", "begruess", "articol", "artikel", "plural", "genus", "numer", "zahlen", "presentar", "vorstellen"],
+  "presente": ["presente", "praesens", "konjug", "essere", "avere", "c'e", "ci sono", "domand", "fragewort", "verneinung"],
+  "famiglia": ["famiglia", "familie", "possessiv", "aspetto", "aussehen", "abbigliamento", "kleidung", "vestit", "compara", "personenbeschr"],
+  "scuola": ["scuola", "schule", "materi", "orario", "uhrzeit", "ore sono", "imperativ", "ordinal", "stundenplan"],
+  "tempo_libero": ["tempo libero", "freizeit", "hobby", "piacere", "piace", "modalverb", "potere", "volere", "dovere", "sport"],
+  "cibo": ["cibo", "mangiare", "essen", "spesa", "einkauf", "partitiv", "teilungsartikel", "cucina italiana", "ristorante", "mercato"],
+  "citta": ["citta", "stadt", "wegbeschreib", "indicazion", "preposizion", "praeposition", "tempo fa", "wetter", "stagion", "wohnort"],
+  "giornata": ["giornata", "tagesablauf", "riflessiv", "reflexiv", "routine", "alzarsi", "mi alzo", "quotidian"],
+  "passato": ["passato prossimo", "passato", "vergangenheit", "perfekt", "participio", "partizip", "ieri"],
+  "italia": ["italia", "landeskunde", "regioni", "region", "geografi", "roma", "venezia", "festa", "feste", "storia"]
+ }
+}

@@ -1,0 +1,7851 @@
+{
+ "subject": "italienisch",
+ "version": 1,
+ "title": "Italienisch Klasse 7/8 (Gymnasium Thüringen)",
+ "source": "Lehrplan Italienisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; Wiederholung aus Klasse 6",
+ "topics": [
+  {
+   "id": "basi",
+   "name": "Begrüßen, Artikel, Plural und Zahlen bis 100",
+   "grade": "6",
+   "note": "Wiederholung aus Klasse 6 (erstes Lernjahr). Der Lehrplan baut in Klasse 7/8 darauf auf."
+  },
+  {
+   "id": "presente",
+   "name": "Präsens: Verben auf -are/-ere/-ire, essere, avere, c'è/ci sono, Fragen",
+   "grade": "6",
+   "note": "Wiederholung aus Klasse 6 (erstes Lernjahr). Der Lehrplan baut in Klasse 7/8 darauf auf."
+  },
+  {
+   "id": "famiglia",
+   "name": "Persönliches: Familie, Aussehen, Kleidung",
+   "grade": "7/8"
+  },
+  {
+   "id": "scuola",
+   "name": "Schule, Uhrzeit und Zahlen",
+   "grade": "7/8"
+  },
+  {
+   "id": "tempo_libero",
+   "name": "Freizeit, Hobbys, piacere und Modalverben",
+   "grade": "7/8"
+  },
+  {
+   "id": "cibo",
+   "name": "Essen, Einkaufen und italienische Küche",
+   "grade": "7/8"
+  },
+  {
+   "id": "citta",
+   "name": "Wohnort, Stadt, Weg und Wetter",
+   "grade": "7/8"
+  },
+  {
+   "id": "giornata",
+   "name": "Tagesablauf und reflexive Verben",
+   "grade": "7/8"
+  },
+  {
+   "id": "passato",
+   "name": "Vergangenheit: passato prossimo",
+   "grade": "7/8"
+  },
+  {
+   "id": "italia",
+   "name": "Landeskunde Italien: Städte, Geografie, Feste, Persönlichkeiten",
+   "grade": "7/8"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ita-basi-01",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Wie begrüßt du deine Lehrerin am Vormittag höflich?",
+   "options": [
+    "Buongiorno",
+    "Buonanotte",
+    "Arrivederci",
+    "Prego"
+   ],
+   "answer": 0,
+   "explain": "Buongiorno sagt man bis zum Nachmittag, buonasera am späten Nachmittag und Abend, buonanotte vor dem Schlafengehen."
+  },
+  {
+   "id": "ita-basi-02",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Was sagst du, bevor du schlafen gehst?",
+   "options": [
+    "Buonanotte",
+    "Buongiorno",
+    "Buon appetito",
+    "Piacere"
+   ],
+   "answer": 0,
+   "explain": "Buonanotte heißt „Gute Nacht“."
+  },
+  {
+   "id": "ita-basi-03",
+   "topic": "basi",
+   "format": "match",
+   "q": "Ordne die Ausdrücke ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "Grazie",
+     "Danke"
+    ],
+    [
+     "Per favore",
+     "Bitte (bei einer Bitte)"
+    ],
+    [
+     "Prego",
+     "Gern geschehen"
+    ],
+    [
+     "A domani",
+     "Bis morgen"
+    ],
+    [
+     "Arrivederci",
+     "Auf Wiedersehen"
+    ]
+   ],
+   "explain": "Diese Höflichkeitsformen brauchst du jeden Tag."
+  },
+  {
+   "id": "ita-basi-04",
+   "topic": "basi",
+   "format": "tf",
+   "q": "„Ciao“ kann man zur Begrüßung und zum Abschied sagen.",
+   "answer": true,
+   "explain": "Richtig. Ciao heißt „Hallo“ und „Tschüss“. Man sagt es zu Freunden und Familie, nicht zu Fremden oder Lehrkräften."
+  },
+  {
+   "id": "ita-basi-05",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Wie fragst du jemanden in deinem Alter nach dem Namen?",
+   "options": [
+    "Come ti chiami?",
+    "Quanti anni hai?",
+    "Di dove sei?",
+    "Dove abiti?"
+   ],
+   "answer": 0,
+   "explain": "Come ti chiami? heißt wörtlich „Wie nennst du dich?“. Die Antwort: Mi chiamo …"
+  },
+  {
+   "id": "ita-basi-06",
+   "topic": "basi",
+   "format": "short",
+   "q": "Ergänze die Antwort: „Come ti chiami?“ – „___ chiamo Lea.“ Schreib nur das fehlende Wort.",
+   "answers": [
+    "Mi",
+    "mi"
+   ],
+   "exact": true,
+   "hint": "Reflexivpronomen der 1. Person Singular.",
+   "explain": "Mi chiamo Lea. chiamarsi ist reflexiv: mi chiamo, ti chiami, si chiama."
+  },
+  {
+   "id": "ita-basi-07",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Was bedeutet „Quanti anni hai?“",
+   "options": [
+    "Wie alt bist du?",
+    "Wie heißt du?",
+    "Woher kommst du?",
+    "Wie geht es dir?"
+   ],
+   "answer": 0,
+   "explain": "Im Italienischen „hat“ man Jahre: Ho tredici anni = Ich bin dreizehn Jahre alt."
+  },
+  {
+   "id": "ita-basi-08",
+   "topic": "basi",
+   "format": "tf",
+   "q": "Wenn man 13 Jahre alt ist, sagt man auf Italienisch „Sono tredici anni“.",
+   "answer": false,
+   "explain": "Falsch. Das Alter drückt man mit avere aus: Ho tredici anni."
+  },
+  {
+   "id": "ita-basi-09",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Was antwortest du auf „Come stai?“?",
+   "options": [
+    "Bene, grazie. E tu?",
+    "Mi chiamo Ben.",
+    "Sono di Erfurt.",
+    "Ho dodici anni."
+   ],
+   "answer": 0,
+   "explain": "Come stai? heißt „Wie geht es dir?“. Antworten: benissimo, bene, così così, male."
+  },
+  {
+   "id": "ita-basi-10",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Du fragst deinen Lehrer höflich, wie es ihm geht. Was sagst du?",
+   "options": [
+    "Come sta?",
+    "Come stai?",
+    "Come ti chiami?",
+    "Come va a scuola?"
+   ],
+   "answer": 0,
+   "explain": "Erwachsene, die man nicht duzt, spricht man mit Lei an. Das Verb steht dann in der 3. Person: Come sta?"
+  },
+  {
+   "id": "ita-basi-11",
+   "topic": "basi",
+   "format": "order",
+   "q": "Ordne das kurze Gespräch.",
+   "items": [
+    "Ciao! Come ti chiami?",
+    "Mi chiamo Jonas. E tu?",
+    "Io mi chiamo Mia. Di dove sei?",
+    "Sono di Jena. E tu?",
+    "Sono di Weimar. Piacere!"
+   ],
+   "explain": "Begrüßung, Name, Gegenfrage, Herkunft – so verläuft ein typisches erstes Gespräch."
+  },
+  {
+   "id": "ita-basi-12",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ libro",
+   "options": [
+    "il",
+    "lo",
+    "la",
+    "l'"
+   ],
+   "answer": 0,
+   "hint": "Endung -o → meist männlich.",
+   "explain": "libro ist männlich und beginnt mit einem einfachen Konsonanten: il libro."
+  },
+  {
+   "id": "ita-basi-13",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ studente",
+   "options": [
+    "lo",
+    "il",
+    "la",
+    "l'"
+   ],
+   "answer": 0,
+   "explain": "Vor s + Konsonant (st, sp, sc …), vor z, gn, ps und y steht lo: lo studente, lo zaino."
+  },
+  {
+   "id": "ita-basi-14",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ amica",
+   "options": [
+    "l'",
+    "la",
+    "lo",
+    "il"
+   ],
+   "answer": 0,
+   "explain": "Vor Vokal wird la (und lo) zu l': l'amica, l'amico."
+  },
+  {
+   "id": "ita-basi-15",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ zaino",
+   "options": [
+    "lo",
+    "il",
+    "la",
+    "i"
+   ],
+   "answer": 0,
+   "explain": "Vor z steht lo: lo zaino, lo zio."
+  },
+  {
+   "id": "ita-basi-16",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welcher Artikel passt? ___ casa",
+   "options": [
+    "la",
+    "il",
+    "lo",
+    "gli"
+   ],
+   "answer": 0,
+   "explain": "casa endet auf -a und ist weiblich: la casa."
+  },
+  {
+   "id": "ita-basi-17",
+   "topic": "basi",
+   "format": "multi",
+   "q": "Welche Nomen sind weiblich?",
+   "options": [
+    "mano",
+    "problema",
+    "città",
+    "giornale"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "la mano und la città sind weiblich. il problema (auf -a!) und il giornale sind männlich. Bei Nomen auf -e muss man das Genus lernen."
+  },
+  {
+   "id": "ita-basi-18",
+   "topic": "basi",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: il ragazzo",
+   "answers": [
+    "i ragazzi",
+    "I ragazzi"
+   ],
+   "exact": true,
+   "explain": "Männliche Nomen auf -o bilden den Plural auf -i. il wird zu i."
+  },
+  {
+   "id": "ita-basi-19",
+   "topic": "basi",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: la ragazza",
+   "answers": [
+    "le ragazze",
+    "Le ragazze"
+   ],
+   "exact": true,
+   "explain": "Weibliche Nomen auf -a bilden den Plural auf -e. la wird zu le."
+  },
+  {
+   "id": "ita-basi-20",
+   "topic": "basi",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: lo studente",
+   "answers": [
+    "gli studenti",
+    "Gli studenti"
+   ],
+   "exact": true,
+   "explain": "Nomen auf -e haben im Plural -i. lo wird zu gli."
+  },
+  {
+   "id": "ita-basi-21",
+   "topic": "basi",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: l'amico",
+   "answers": [
+    "gli amici",
+    "Gli amici"
+   ],
+   "exact": true,
+   "explain": "l'amico ist männlich, deshalb im Plural gli amici. Achtung: amico → amici (ohne h)."
+  },
+  {
+   "id": "ita-basi-22",
+   "topic": "basi",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: la città",
+   "answers": [
+    "le città",
+    "Le città"
+   ],
+   "exact": true,
+   "explain": "Nomen, die auf einen betonten Vokal mit Akzent enden, bleiben im Plural gleich: la città → le città."
+  },
+  {
+   "id": "ita-basi-23",
+   "topic": "basi",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: il fiore",
+   "answers": [
+    "i fiori",
+    "I fiori"
+   ],
+   "exact": true,
+   "explain": "Nomen auf -e: Plural auf -i. il fiore → i fiori."
+  },
+  {
+   "id": "ita-basi-24",
+   "topic": "basi",
+   "format": "cloze",
+   "q": "Setze den unbestimmten Artikel ein: Ho ___ fratello e ___ sorella.",
+   "gaps": [
+    [
+     "un",
+     "Un"
+    ],
+    [
+     "una",
+     "Una"
+    ]
+   ],
+   "exact": true,
+   "explain": "un vor männlichen, una vor weiblichen Nomen."
+  },
+  {
+   "id": "ita-basi-25",
+   "topic": "basi",
+   "format": "cloze",
+   "q": "Setze den unbestimmten Artikel ein: Ho ___ zio e ___ amica.",
+   "gaps": [
+    [
+     "uno",
+     "Uno"
+    ],
+    [
+     "un'",
+     "Un'",
+     "un’",
+     "Un’"
+    ]
+   ],
+   "exact": true,
+   "explain": "uno vor s + Konsonant und z (uno zio), un' vor weiblichen Nomen mit Vokal (un'amica)."
+  },
+  {
+   "id": "ita-basi-26",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welche Form mit unbestimmtem Artikel ist richtig?",
+   "options": [
+    "un'amica",
+    "un amica",
+    "uno amica",
+    "una amica"
+   ],
+   "answer": 0,
+   "explain": "Vor Vokal wird una zu un' verkürzt. Beim männlichen un amico steht kein Apostroph."
+  },
+  {
+   "id": "ita-basi-27",
+   "topic": "basi",
+   "format": "cloze",
+   "q": "Ergänze die Adjektivendung: una ragazza simpatic___, due ragazzi alt___",
+   "gaps": [
+    [
+     "a",
+     "A"
+    ],
+    [
+     "i",
+     "I"
+    ]
+   ],
+   "exact": true,
+   "explain": "Adjektive passen sich in Genus und Zahl an: simpatica (weiblich Singular), alti (männlich Plural)."
+  },
+  {
+   "id": "ita-basi-28",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Welche Form ist richtig (Artikel, Nomen, Adjektiv)?",
+   "options": [
+    "le case bianche",
+    "le case bianchi",
+    "le case bianca",
+    "la case bianche"
+   ],
+   "answer": 0,
+   "explain": "Artikel, Nomen und Adjektiv stimmen überein: weiblich Plural → le … -e. bianca → bianche (mit h)."
+  },
+  {
+   "id": "ita-basi-29",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Ergänze: un ragazzo inglese, una ragazza ___",
+   "options": [
+    "inglese",
+    "inglesa",
+    "ingleso",
+    "inglesi"
+   ],
+   "answer": 0,
+   "explain": "Adjektive auf -e sind im Singular für männlich und weiblich gleich: inglese."
+  },
+  {
+   "id": "ita-basi-30",
+   "topic": "basi",
+   "format": "match",
+   "q": "Ordne die Zahlen zu.",
+   "pairs": [
+    [
+     "quindici",
+     "15"
+    ],
+    [
+     "venti",
+     "20"
+    ],
+    [
+     "trentadue",
+     "32"
+    ],
+    [
+     "cinquanta",
+     "50"
+    ],
+    [
+     "cento",
+     "100"
+    ]
+   ],
+   "explain": "Zehner und Einer schreibt man im Italienischen zusammen: trentadue."
+  },
+  {
+   "id": "ita-basi-31",
+   "topic": "basi",
+   "format": "short",
+   "q": "Schreib die Zahl 16 auf Italienisch.",
+   "answers": [
+    "sedici",
+    "Sedici"
+   ],
+   "exact": true,
+   "explain": "16 = sedici. Ab 17 heißt es dicia-: diciassette, diciotto, diciannove."
+  },
+  {
+   "id": "ita-basi-32",
+   "topic": "basi",
+   "format": "short",
+   "q": "Schreib die Zahl 28 auf Italienisch.",
+   "answers": [
+    "ventotto",
+    "Ventotto"
+   ],
+   "exact": true,
+   "explain": "Vor uno und otto fällt der Endvokal des Zehners weg: ventuno, ventotto."
+  },
+  {
+   "id": "ita-basi-33",
+   "topic": "basi",
+   "format": "short",
+   "q": "Schreib die Zahl 23 auf Italienisch.",
+   "answers": [
+    "ventitré",
+    "Ventitré"
+   ],
+   "exact": true,
+   "explain": "Endet eine Zahl auf -tre, bekommt sie einen Akzent: ventitré, trentatré."
+  },
+  {
+   "id": "ita-basi-34",
+   "topic": "basi",
+   "format": "short",
+   "q": "Welche Zahl ist „settantuno“? Schreib die Ziffern.",
+   "answers": [
+    "71"
+   ],
+   "explain": "settanta = 70, uno = 1, der Vokal a fällt weg."
+  },
+  {
+   "id": "ita-basi-35",
+   "topic": "basi",
+   "format": "short",
+   "q": "Welche Zahl ist „novantotto“? Schreib die Ziffern.",
+   "answers": [
+    "98"
+   ],
+   "explain": "novanta = 90, otto = 8."
+  },
+  {
+   "id": "ita-basi-36",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Wie heißt 60 auf Italienisch?",
+   "options": [
+    "sessanta",
+    "settanta",
+    "sedici",
+    "seicento"
+   ],
+   "answer": 0,
+   "explain": "60 = sessanta, 70 = settanta, 16 = sedici, 600 = seicento."
+  },
+  {
+   "id": "ita-basi-37",
+   "topic": "basi",
+   "format": "tf",
+   "q": "Im Italienischen werden Wochentage und Monatsnamen kleingeschrieben.",
+   "answer": true,
+   "explain": "Richtig: lunedì, a marzo. Auch Sprachen und Nationalitäten schreibt man klein: l'italiano, tedesco."
+  },
+  {
+   "id": "ita-basi-38",
+   "topic": "basi",
+   "format": "match",
+   "q": "Ordne die Länder den Sprachen zu.",
+   "pairs": [
+    [
+     "la Germania",
+     "il tedesco"
+    ],
+    [
+     "l'Italia",
+     "l'italiano"
+    ],
+    [
+     "la Francia",
+     "il francese"
+    ],
+    [
+     "la Spagna",
+     "lo spagnolo"
+    ],
+    [
+     "l'Inghilterra",
+     "l'inglese"
+    ]
+   ],
+   "explain": "Sprachen werden im Italienischen kleingeschrieben und sind männlich."
+  },
+  {
+   "id": "ita-basi-39",
+   "topic": "basi",
+   "format": "short",
+   "q": "Lea kommt aus Deutschland. Ergänze: „Sono ___.“",
+   "answers": [
+    "tedesca",
+    "Tedesca"
+   ],
+   "exact": true,
+   "explain": "tedesco (männlich), tedesca (weiblich)."
+  },
+  {
+   "id": "ita-basi-40",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Was bedeutet „Di dove sei?“",
+   "options": [
+    "Woher kommst du?",
+    "Wo wohnst du?",
+    "Wohin gehst du?",
+    "Wer bist du?"
+   ],
+   "answer": 0,
+   "explain": "di dove = woher. dove = wo."
+  },
+  {
+   "id": "ita-basi-41",
+   "topic": "basi",
+   "format": "tf",
+   "q": "„c“ vor e und i spricht man wie „tsch“ aus, z. B. in ciao und cena.",
+   "answer": true,
+   "explain": "Richtig. Vor a, o, u und vor h spricht man c wie „k“: casa, che."
+  },
+  {
+   "id": "ita-basi-42",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Wie spricht man „ch“ in „chiave“ aus?",
+   "options": [
+    "wie „k“",
+    "wie „tsch“",
+    "wie „sch“",
+    "wie „ch“ in „ich“"
+   ],
+   "answer": 0,
+   "explain": "ch vor e und i klingt wie „k“: che, chi, chiave. Das h verhindert die „tsch“-Aussprache."
+  },
+  {
+   "id": "ita-basi-43",
+   "topic": "basi",
+   "format": "mc",
+   "q": "Wie spricht man „gn“ in „lasagne“ aus?",
+   "options": [
+    "wie „nj“ (ähnlich wie in Champagner)",
+    "g und n getrennt",
+    "wie „ng“ in Ring",
+    "wie „kn“"
+   ],
+   "answer": 0,
+   "explain": "gn ist ein Laut, ähnlich wie „nj“: lasagne, bagno, gnocchi."
+  },
+  {
+   "id": "ita-basi-44",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „der Junge“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il ragazzo",
+    "Il ragazzo"
+   ],
+   "exact": true,
+   "explain": "„der Junge“ heißt auf Italienisch „il ragazzo“."
+  },
+  {
+   "id": "ita-basi-45",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „la ragazza“ auf Deutsch?",
+   "answers": [
+    "das Mädchen",
+    "Mädchen"
+   ],
+   "explain": "„la ragazza“ bedeutet „das Mädchen“."
+  },
+  {
+   "id": "ita-basi-46",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „der Freund“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'amico",
+    "L'amico",
+    "l’amico",
+    "L’amico"
+   ],
+   "exact": true,
+   "explain": "„der Freund“ heißt auf Italienisch „l'amico“."
+  },
+  {
+   "id": "ita-basi-47",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „l'amica“ auf Deutsch?",
+   "answers": [
+    "die Freundin",
+    "Freundin"
+   ],
+   "explain": "„l'amica“ bedeutet „die Freundin“."
+  },
+  {
+   "id": "ita-basi-48",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „der Hund“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il cane",
+    "Il cane"
+   ],
+   "exact": true,
+   "explain": "„der Hund“ heißt auf Italienisch „il cane“."
+  },
+  {
+   "id": "ita-basi-49",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „il gatto“ auf Deutsch?",
+   "answers": [
+    "die Katze",
+    "Katze",
+    "Kater",
+    "der Kater"
+   ],
+   "explain": "„il gatto“ bedeutet „die Katze“."
+  },
+  {
+   "id": "ita-basi-50",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „das Haus“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la casa",
+    "La casa"
+   ],
+   "exact": true,
+   "explain": "„das Haus“ heißt auf Italienisch „la casa“."
+  },
+  {
+   "id": "ita-basi-51",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „la lingua“ auf Deutsch?",
+   "answers": [
+    "die Sprache",
+    "Sprache",
+    "Zunge",
+    "die Zunge"
+   ],
+   "explain": "„la lingua“ bedeutet „die Sprache“."
+  },
+  {
+   "id": "ita-basi-52",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „die Stadt“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la città",
+    "La città"
+   ],
+   "exact": true,
+   "explain": "„die Stadt“ heißt auf Italienisch „la città“."
+  },
+  {
+   "id": "ita-basi-53",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „la via“ auf Deutsch?",
+   "answers": [
+    "die Straße",
+    "Straße",
+    "Weg"
+   ],
+   "explain": "„la via“ bedeutet „die Straße“."
+  },
+  {
+   "id": "ita-basi-54",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „der Name“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il nome",
+    "Il nome"
+   ],
+   "exact": true,
+   "explain": "„der Name“ heißt auf Italienisch „il nome“."
+  },
+  {
+   "id": "ita-basi-55",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „l'anno“ auf Deutsch?",
+   "answers": [
+    "das Jahr",
+    "Jahr"
+   ],
+   "explain": "„l'anno“ bedeutet „das Jahr“."
+  },
+  {
+   "id": "ita-basi-56",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „die Woche“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la settimana",
+    "La settimana"
+   ],
+   "exact": true,
+   "explain": "„die Woche“ heißt auf Italienisch „la settimana“."
+  },
+  {
+   "id": "ita-basi-57",
+   "topic": "basi",
+   "format": "short",
+   "q": "Was bedeutet „il giorno“ auf Deutsch?",
+   "answers": [
+    "der Tag",
+    "Tag"
+   ],
+   "explain": "„il giorno“ bedeutet „der Tag“."
+  },
+  {
+   "id": "ita-basi-58",
+   "topic": "basi",
+   "format": "short",
+   "q": "Wie heißt „das Wort“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la parola",
+    "La parola"
+   ],
+   "exact": true,
+   "explain": "„das Wort“ heißt auf Italienisch „la parola“."
+  },
+  {
+   "id": "ita-basi-59",
+   "topic": "basi",
+   "format": "match",
+   "q": "Wortschatz Grundlagen, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il ragazzo",
+     "der Junge"
+    ],
+    [
+     "la ragazza",
+     "das Mädchen"
+    ],
+    [
+     "l'amico",
+     "der Freund"
+    ],
+    [
+     "l'amica",
+     "die Freundin"
+    ],
+    [
+     "il cane",
+     "der Hund"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-basi-60",
+   "topic": "basi",
+   "format": "match",
+   "q": "Wortschatz Grundlagen, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il gatto",
+     "die Katze"
+    ],
+    [
+     "la casa",
+     "das Haus"
+    ],
+    [
+     "la lingua",
+     "die Sprache"
+    ],
+    [
+     "la città",
+     "die Stadt"
+    ],
+    [
+     "la via",
+     "die Straße"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-basi-61",
+   "topic": "basi",
+   "format": "match",
+   "q": "Wortschatz Grundlagen, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il nome",
+     "der Name"
+    ],
+    [
+     "l'anno",
+     "das Jahr"
+    ],
+    [
+     "la settimana",
+     "die Woche"
+    ],
+    [
+     "il giorno",
+     "der Tag"
+    ],
+    [
+     "la parola",
+     "das Wort"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-presente-01",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „parlare“ im Präsens: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "parlo",
+     "Parlo"
+    ],
+    [
+     "parli",
+     "Parli"
+    ],
+    [
+     "parliamo",
+     "Parliamo"
+    ],
+    [
+     "parlano",
+     "Parlano"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -are: o, i, a, iamo, ate, ano · -ere: o, i, e, iamo, ete, ono · -ire: o, i, e, iamo, ite, ono",
+   "explain": "parlare: io parlo, tu parli, lui/lei parla, noi parliamo, voi parlate, loro parlano."
+  },
+  {
+   "id": "ita-presente-02",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „abitare“ im Präsens: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "abito",
+     "Abito"
+    ],
+    [
+     "abiti",
+     "Abiti"
+    ],
+    [
+     "abitiamo",
+     "Abitiamo"
+    ],
+    [
+     "abitano",
+     "Abitano"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -are: o, i, a, iamo, ate, ano · -ere: o, i, e, iamo, ete, ono · -ire: o, i, e, iamo, ite, ono",
+   "explain": "abitare: io abito, tu abiti, lui/lei abita, noi abitiamo, voi abitate, loro abitano."
+  },
+  {
+   "id": "ita-presente-03",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „mangiare“ im Präsens: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "mangio",
+     "Mangio"
+    ],
+    [
+     "mangi",
+     "Mangi"
+    ],
+    [
+     "mangiamo",
+     "Mangiamo"
+    ],
+    [
+     "mangiano",
+     "Mangiano"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -are: o, i, a, iamo, ate, ano · -ere: o, i, e, iamo, ete, ono · -ire: o, i, e, iamo, ite, ono",
+   "explain": "mangiare: io mangio, tu mangi, lui/lei mangia, noi mangiamo, voi mangiate, loro mangiano."
+  },
+  {
+   "id": "ita-presente-04",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „prendere“ im Präsens: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "prendo",
+     "Prendo"
+    ],
+    [
+     "prendi",
+     "Prendi"
+    ],
+    [
+     "prendiamo",
+     "Prendiamo"
+    ],
+    [
+     "prendono",
+     "Prendono"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -are: o, i, a, iamo, ate, ano · -ere: o, i, e, iamo, ete, ono · -ire: o, i, e, iamo, ite, ono",
+   "explain": "prendere: io prendo, tu prendi, lui/lei prende, noi prendiamo, voi prendete, loro prendono."
+  },
+  {
+   "id": "ita-presente-05",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „leggere“ im Präsens: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "leggo",
+     "Leggo"
+    ],
+    [
+     "leggi",
+     "Leggi"
+    ],
+    [
+     "leggiamo",
+     "Leggiamo"
+    ],
+    [
+     "leggono",
+     "Leggono"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -are: o, i, a, iamo, ate, ano · -ere: o, i, e, iamo, ete, ono · -ire: o, i, e, iamo, ite, ono",
+   "explain": "leggere: io leggo, tu leggi, lui/lei legge, noi leggiamo, voi leggete, loro leggono."
+  },
+  {
+   "id": "ita-presente-06",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „dormire“ im Präsens: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "dormo",
+     "Dormo"
+    ],
+    [
+     "dormi",
+     "Dormi"
+    ],
+    [
+     "dormiamo",
+     "Dormiamo"
+    ],
+    [
+     "dormono",
+     "Dormono"
+    ]
+   ],
+   "exact": true,
+   "hint": "Stamm + Endung. -are: o, i, a, iamo, ate, ano · -ere: o, i, e, iamo, ete, ono · -ire: o, i, e, iamo, ite, ono",
+   "explain": "dormire: io dormo, tu dormi, lui/lei dorme, noi dormiamo, voi dormite, loro dormono."
+  },
+  {
+   "id": "ita-presente-07",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: voi (parlare)",
+   "answers": [
+    "parlate",
+    "Parlate"
+   ],
+   "exact": true,
+   "explain": "voi-Formen: -ate (parlate), -ete (prendete), -ite (dormite)."
+  },
+  {
+   "id": "ita-presente-08",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: noi (dormire)",
+   "answers": [
+    "dormiamo",
+    "Dormiamo"
+   ],
+   "exact": true,
+   "explain": "Die noi-Form endet bei allen Verben auf -iamo."
+  },
+  {
+   "id": "ita-presente-09",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: lei (lavorare)",
+   "answers": [
+    "lavora",
+    "Lavora"
+   ],
+   "exact": true,
+   "explain": "-are-Verb, 3. Person Singular: Stamm + a → lavora."
+  },
+  {
+   "id": "ita-presente-10",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: loro (vedere)",
+   "answers": [
+    "vedono",
+    "Vedono"
+   ],
+   "exact": true,
+   "explain": "-ere-Verb, 3. Person Plural: Stamm + ono → vedono."
+  },
+  {
+   "id": "ita-presente-11",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: tu (giocare)",
+   "answers": [
+    "giochi",
+    "Giochi"
+   ],
+   "exact": true,
+   "hint": "Denk an das h.",
+   "explain": "Bei -care und -gare schiebt man vor i ein h ein, damit der Laut gleich bleibt: giochi, giochiamo."
+  },
+  {
+   "id": "ita-presente-12",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: tu (cercare)",
+   "answers": [
+    "cerchi",
+    "Cerchi"
+   ],
+   "exact": true,
+   "explain": "cercare → tu cerchi, noi cerchiamo (mit h)."
+  },
+  {
+   "id": "ita-presente-13",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Formen von essere zu.",
+   "pairs": [
+    [
+     "io",
+     "sono"
+    ],
+    [
+     "tu",
+     "sei"
+    ],
+    [
+     "lei",
+     "è"
+    ],
+    [
+     "noi",
+     "siamo"
+    ],
+    [
+     "voi",
+     "siete"
+    ]
+   ],
+   "explain": "essere ist unregelmäßig: sono, sei, è, siamo, siete, sono."
+  },
+  {
+   "id": "ita-presente-14",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Formen von avere zu.",
+   "pairs": [
+    [
+     "io",
+     "ho"
+    ],
+    [
+     "tu",
+     "hai"
+    ],
+    [
+     "lui",
+     "ha"
+    ],
+    [
+     "noi",
+     "abbiamo"
+    ],
+    [
+     "loro",
+     "hanno"
+    ]
+   ],
+   "explain": "avere: ho, hai, ha, abbiamo, avete, hanno. Das h spricht man nicht."
+  },
+  {
+   "id": "ita-presente-15",
+   "topic": "presente",
+   "format": "tf",
+   "q": "Bei „ho“, „hai“, „ha“ und „hanno“ spricht man das h nicht aus.",
+   "answer": true,
+   "explain": "Richtig. Das h zeigt nur, dass es Formen von avere sind (ha = er hat, a = nach/in)."
+  },
+  {
+   "id": "ita-presente-16",
+   "topic": "presente",
+   "format": "mc",
+   "q": "è oder e? Mia ___ italiana.",
+   "options": [
+    "è",
+    "e",
+    "ha",
+    "sono"
+   ],
+   "answer": 0,
+   "explain": "è (mit Akzent) = ist. e (ohne Akzent) = und."
+  },
+  {
+   "id": "ita-presente-17",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Setze è (ist) oder e (und) ein: Ben ___ tedesco ___ Mia ___ italiana.",
+   "gaps": [
+    [
+     "è",
+     "È"
+    ],
+    [
+     "e",
+     "E"
+    ],
+    [
+     "è",
+     "È"
+    ]
+   ],
+   "exact": true,
+   "hint": "Akzent beachten!",
+   "explain": "è mit Akzent ist die Verbform von essere, e ohne Akzent heißt „und“."
+  },
+  {
+   "id": "ita-presente-18",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Übersetze: Wir haben einen Hund.",
+   "options": [
+    "Abbiamo un cane.",
+    "Siamo un cane.",
+    "Avete un cane.",
+    "Hanno un cane."
+   ],
+   "answer": 0,
+   "explain": "avere, 1. Person Plural: abbiamo."
+  },
+  {
+   "id": "ita-presente-19",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Übersetze: Ich habe Hunger.",
+   "options": [
+    "Ho fame.",
+    "Sono fame.",
+    "Faccio fame.",
+    "Ho la fame."
+   ],
+   "answer": 0,
+   "explain": "Hunger und Durst „hat“ man ohne Artikel: ho fame, ho sete."
+  },
+  {
+   "id": "ita-presente-20",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Was passt? Nella mia classe ___ venti alunni.",
+   "options": [
+    "ci sono",
+    "c'è",
+    "è",
+    "sono"
+   ],
+   "answer": 0,
+   "explain": "c'è = es gibt (Singular), ci sono = es gibt (Plural). venti alunni ist Plural."
+  },
+  {
+   "id": "ita-presente-21",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Was passt? Nella mia città ___ un museo.",
+   "options": [
+    "c'è",
+    "ci sono",
+    "è",
+    "ha"
+   ],
+   "answer": 0,
+   "explain": "un museo ist Singular → c'è."
+  },
+  {
+   "id": "ita-presente-22",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Ergänze c'è oder ci sono: Nel mio zaino ___ un libro e ___ tre quaderni.",
+   "gaps": [
+    [
+     "c'è",
+     "C'è",
+     "c’è",
+     "C’è"
+    ],
+    [
+     "ci sono",
+     "Ci sono"
+    ]
+   ],
+   "exact": true,
+   "explain": "un libro (Singular) → c'è, tre quaderni (Plural) → ci sono."
+  },
+  {
+   "id": "ita-presente-23",
+   "topic": "presente",
+   "format": "short",
+   "q": "Verneine den Satz: Parlo inglese.",
+   "answers": [
+    "Non parlo inglese.",
+    "non parlo inglese."
+   ],
+   "exact": true,
+   "explain": "Die Verneinung non steht direkt vor dem Verb."
+  },
+  {
+   "id": "ita-presente-24",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig verneint?",
+   "options": [
+    "Non mangio la carne.",
+    "Mangio non la carne.",
+    "Io mangio la carne non.",
+    "Mangio la non carne."
+   ],
+   "answer": 0,
+   "explain": "non steht vor dem konjugierten Verb."
+  },
+  {
+   "id": "ita-presente-25",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Was bedeutet „Dove abiti?“",
+   "options": [
+    "Wo wohnst du?",
+    "Woher kommst du?",
+    "Wann kommst du?",
+    "Wie alt bist du?"
+   ],
+   "answer": 0,
+   "explain": "dove = wo, abitare = wohnen."
+  },
+  {
+   "id": "ita-presente-26",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Fragewörter zu.",
+   "pairs": [
+    [
+     "chi",
+     "wer"
+    ],
+    [
+     "che cosa",
+     "was"
+    ],
+    [
+     "dove",
+     "wo"
+    ],
+    [
+     "quando",
+     "wann"
+    ],
+    [
+     "perché",
+     "warum"
+    ]
+   ],
+   "explain": "Fragewörter stehen am Anfang der Frage: Quando arrivi?"
+  },
+  {
+   "id": "ita-presente-27",
+   "topic": "presente",
+   "format": "short",
+   "q": "Wie heißt „warum“ auf Italienisch?",
+   "answers": [
+    "perché",
+    "Perché"
+   ],
+   "exact": true,
+   "explain": "perché heißt „warum“ und „weil“. Achte auf den Akzent: é."
+  },
+  {
+   "id": "ita-presente-28",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Wie fragst du, wann der Film beginnt?",
+   "options": [
+    "Quando comincia il film?",
+    "Dove comincia il film?",
+    "Chi comincia il film?",
+    "Perché comincia il film?"
+   ],
+   "answer": 0,
+   "explain": "quando = wann."
+  },
+  {
+   "id": "ita-presente-29",
+   "topic": "presente",
+   "format": "tf",
+   "q": "Man kann im Italienischen aus einem Aussagesatz eine Frage machen, indem man nur die Satzmelodie hebt.",
+   "answer": true,
+   "explain": "Richtig: Parli italiano. → Parli italiano? Die Wortstellung bleibt oft gleich."
+  },
+  {
+   "id": "ita-presente-30",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Konjugiere „finire“: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "finisco",
+     "Finisco"
+    ],
+    [
+     "finisci",
+     "Finisci"
+    ],
+    [
+     "finiamo",
+     "Finiamo"
+    ],
+    [
+     "finiscono",
+     "Finiscono"
+    ]
+   ],
+   "exact": true,
+   "explain": "finire gehört zu den -isc-Verben: finisco, finisci, finisce, finiamo, finite, finiscono. noi und voi haben kein -isc-."
+  },
+  {
+   "id": "ita-presente-31",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: lei (capire)",
+   "answers": [
+    "capisce",
+    "Capisce"
+   ],
+   "exact": true,
+   "explain": "capire ist ein -isc-Verb: capisco, capisci, capisce …"
+  },
+  {
+   "id": "ita-presente-32",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Übersetze: Ich mag lieber Pizza.",
+   "options": [
+    "Preferisco la pizza.",
+    "Prefero la pizza.",
+    "Preferio la pizza.",
+    "Preferiamo la pizza."
+   ],
+   "answer": 0,
+   "explain": "preferire ist ein -isc-Verb: preferisco."
+  },
+  {
+   "id": "ita-presente-33",
+   "topic": "presente",
+   "format": "tf",
+   "q": "Das Subjektpronomen (io, tu …) lässt man im Italienischen oft weg.",
+   "answer": true,
+   "explain": "Richtig. Die Verbendung zeigt schon die Person: Parlo italiano = Ich spreche Italienisch."
+  },
+  {
+   "id": "ita-presente-34",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Mit welchem Pronomen sprichst du eine erwachsene Fremde höflich an?",
+   "options": [
+    "Lei",
+    "tu",
+    "voi",
+    "loro"
+   ],
+   "answer": 0,
+   "explain": "Die Höflichkeitsform ist Lei (großgeschrieben) mit dem Verb in der 3. Person Singular."
+  },
+  {
+   "id": "ita-presente-35",
+   "topic": "presente",
+   "format": "cloze",
+   "q": "Höflichkeitsform: Signora Rossi, di dove ___ (essere, Lei)?",
+   "gaps": [
+    [
+     "è",
+     "È"
+    ]
+   ],
+   "exact": true,
+   "explain": "Lei + 3. Person Singular: Lei è."
+  },
+  {
+   "id": "ita-presente-36",
+   "topic": "presente",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge.",
+   "items": [
+    "Mia",
+    "non",
+    "abita",
+    "a",
+    "Roma."
+   ],
+   "explain": "Subjekt – non – Verb – Ortsangabe: Mia non abita a Roma."
+  },
+  {
+   "id": "ita-presente-37",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Welche Präposition passt? Abito ___ Erfurt.",
+   "options": [
+    "a",
+    "in",
+    "da",
+    "su"
+   ],
+   "answer": 0,
+   "explain": "Vor Städten steht a: abito a Erfurt."
+  },
+  {
+   "id": "ita-presente-38",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Welche Präposition passt? Abito ___ Germania.",
+   "options": [
+    "in",
+    "a",
+    "da",
+    "su"
+   ],
+   "answer": 0,
+   "explain": "Vor Ländern und Regionen steht in: in Germania, in Turingia."
+  },
+  {
+   "id": "ita-presente-39",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Ergänze: Che cosa ___ (tu) oggi?",
+   "options": [
+    "fai",
+    "fa",
+    "fate",
+    "faccio"
+   ],
+   "answer": 0,
+   "explain": "fare: faccio, fai, fa, facciamo, fate, fanno."
+  },
+  {
+   "id": "ita-presente-40",
+   "topic": "presente",
+   "format": "match",
+   "q": "Ordne die Formen von andare zu.",
+   "pairs": [
+    [
+     "io",
+     "vado"
+    ],
+    [
+     "tu",
+     "vai"
+    ],
+    [
+     "lui",
+     "va"
+    ],
+    [
+     "noi",
+     "andiamo"
+    ],
+    [
+     "loro",
+     "vanno"
+    ]
+   ],
+   "explain": "andare ist unregelmäßig: vado, vai, va, andiamo, andate, vanno."
+  },
+  {
+   "id": "ita-presente-41",
+   "topic": "presente",
+   "format": "short",
+   "q": "Bilde die Form: noi (fare)",
+   "answers": [
+    "facciamo",
+    "Facciamo"
+   ],
+   "exact": true,
+   "explain": "fare: noi facciamo."
+  },
+  {
+   "id": "ita-presente-42",
+   "topic": "presente",
+   "format": "mc",
+   "q": "Welches Bindewort passt? Mi piace la matematica, ___ non mi piace la fisica.",
+   "options": [
+    "ma",
+    "e",
+    "perché",
+    "o"
+   ],
+   "answer": 0,
+   "explain": "ma = aber, e = und, perché = weil, o = oder."
+  },
+  {
+   "id": "ita-presente-43",
+   "topic": "presente",
+   "format": "short",
+   "q": "Wie heißt „zuhören“ auf Italienisch?",
+   "answers": [
+    "ascoltare",
+    "Ascoltare"
+   ],
+   "exact": true,
+   "explain": "„zuhören“ heißt auf Italienisch „ascoltare“."
+  },
+  {
+   "id": "ita-presente-44",
+   "topic": "presente",
+   "format": "short",
+   "q": "Was bedeutet „guardare“ auf Deutsch?",
+   "answers": [
+    "anschauen",
+    "schauen",
+    "ansehen",
+    "sehen"
+   ],
+   "explain": "„guardare“ bedeutet „anschauen“."
+  },
+  {
+   "id": "ita-presente-45",
+   "topic": "presente",
+   "format": "short",
+   "q": "Wie heißt „arbeiten“ auf Italienisch?",
+   "answers": [
+    "lavorare",
+    "Lavorare"
+   ],
+   "exact": true,
+   "explain": "„arbeiten“ heißt auf Italienisch „lavorare“."
+  },
+  {
+   "id": "ita-presente-46",
+   "topic": "presente",
+   "format": "short",
+   "q": "Was bedeutet „cantare“ auf Deutsch?",
+   "answers": [
+    "singen"
+   ],
+   "explain": "„cantare“ bedeutet „singen“."
+  },
+  {
+   "id": "ita-presente-47",
+   "topic": "presente",
+   "format": "short",
+   "q": "Wie heißt „öffnen“ auf Italienisch?",
+   "answers": [
+    "aprire",
+    "Aprire"
+   ],
+   "exact": true,
+   "explain": "„öffnen“ heißt auf Italienisch „aprire“."
+  },
+  {
+   "id": "ita-presente-48",
+   "topic": "presente",
+   "format": "short",
+   "q": "Was bedeutet „chiudere“ auf Deutsch?",
+   "answers": [
+    "schließen",
+    "zumachen"
+   ],
+   "explain": "„chiudere“ bedeutet „schließen“."
+  },
+  {
+   "id": "ita-presente-49",
+   "topic": "presente",
+   "format": "short",
+   "q": "Wie heißt „antworten“ auf Italienisch?",
+   "answers": [
+    "rispondere",
+    "Rispondere"
+   ],
+   "exact": true,
+   "explain": "„antworten“ heißt auf Italienisch „rispondere“."
+  },
+  {
+   "id": "ita-presente-50",
+   "topic": "presente",
+   "format": "short",
+   "q": "Was bedeutet „chiedere“ auf Deutsch?",
+   "answers": [
+    "fragen",
+    "bitten"
+   ],
+   "explain": "„chiedere“ bedeutet „fragen“."
+  },
+  {
+   "id": "ita-presente-51",
+   "topic": "presente",
+   "format": "short",
+   "q": "Wie heißt „ankommen“ auf Italienisch?",
+   "answers": [
+    "arrivare",
+    "Arrivare"
+   ],
+   "exact": true,
+   "explain": "„ankommen“ heißt auf Italienisch „arrivare“."
+  },
+  {
+   "id": "ita-presente-52",
+   "topic": "presente",
+   "format": "short",
+   "q": "Was bedeutet „cominciare“ auf Deutsch?",
+   "answers": [
+    "anfangen",
+    "beginnen"
+   ],
+   "explain": "„cominciare“ bedeutet „anfangen“."
+  },
+  {
+   "id": "ita-presente-53",
+   "topic": "presente",
+   "format": "match",
+   "q": "Wortschatz Verben, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "ascoltare",
+     "zuhören"
+    ],
+    [
+     "guardare",
+     "anschauen"
+    ],
+    [
+     "lavorare",
+     "arbeiten"
+    ],
+    [
+     "cantare",
+     "singen"
+    ],
+    [
+     "aprire",
+     "öffnen"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-presente-54",
+   "topic": "presente",
+   "format": "match",
+   "q": "Wortschatz Verben, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "chiudere",
+     "schließen"
+    ],
+    [
+     "rispondere",
+     "antworten"
+    ],
+    [
+     "chiedere",
+     "fragen"
+    ],
+    [
+     "arrivare",
+     "ankommen"
+    ],
+    [
+     "cominciare",
+     "anfangen"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-presente-55",
+   "topic": "presente",
+   "format": "free",
+   "q": "Stell dich auf Italienisch in fünf Sätzen vor: Name, Alter, Wohnort, Sprachen und was du (nicht) magst.",
+   "model": "Ciao! Mi chiamo Ben e ho tredici anni. Abito a Gotha, in Germania. Parlo tedesco e inglese e studio l'italiano. Mi piace il calcio, ma non mi piace la pizza con il pesce.",
+   "criteria": [
+    "Name mit mi chiamo",
+    "Alter mit ho … anni",
+    "Wohnort mit abito a",
+    "Verben richtig konjugiert"
+   ]
+  },
+  {
+   "id": "ita-famiglia-01",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Vater“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il padre",
+    "Il padre"
+   ],
+   "exact": true,
+   "explain": "„der Vater“ heißt auf Italienisch „il padre“."
+  },
+  {
+   "id": "ita-famiglia-02",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „la madre“ auf Deutsch?",
+   "answers": [
+    "die Mutter",
+    "Mutter",
+    "Mama"
+   ],
+   "explain": "„la madre“ bedeutet „die Mutter“."
+  },
+  {
+   "id": "ita-famiglia-03",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Bruder“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il fratello",
+    "Il fratello"
+   ],
+   "exact": true,
+   "explain": "„der Bruder“ heißt auf Italienisch „il fratello“."
+  },
+  {
+   "id": "ita-famiglia-04",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „la sorella“ auf Deutsch?",
+   "answers": [
+    "die Schwester",
+    "Schwester"
+   ],
+   "explain": "„la sorella“ bedeutet „die Schwester“."
+  },
+  {
+   "id": "ita-famiglia-05",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Großvater“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il nonno",
+    "Il nonno"
+   ],
+   "exact": true,
+   "explain": "„der Großvater“ heißt auf Italienisch „il nonno“."
+  },
+  {
+   "id": "ita-famiglia-06",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „la nonna“ auf Deutsch?",
+   "answers": [
+    "die Großmutter",
+    "Großmutter",
+    "Oma",
+    "die Oma"
+   ],
+   "explain": "„la nonna“ bedeutet „die Großmutter“."
+  },
+  {
+   "id": "ita-famiglia-07",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Onkel“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "lo zio",
+    "Lo zio"
+   ],
+   "exact": true,
+   "explain": "„der Onkel“ heißt auf Italienisch „lo zio“."
+  },
+  {
+   "id": "ita-famiglia-08",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „la zia“ auf Deutsch?",
+   "answers": [
+    "die Tante",
+    "Tante"
+   ],
+   "explain": "„la zia“ bedeutet „die Tante“."
+  },
+  {
+   "id": "ita-famiglia-09",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Cousin“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il cugino",
+    "Il cugino"
+   ],
+   "exact": true,
+   "explain": "„der Cousin“ heißt auf Italienisch „il cugino“."
+  },
+  {
+   "id": "ita-famiglia-10",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „la cugina“ auf Deutsch?",
+   "answers": [
+    "die Cousine",
+    "Cousine",
+    "Kusine"
+   ],
+   "explain": "„la cugina“ bedeutet „die Cousine“."
+  },
+  {
+   "id": "ita-famiglia-11",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „die Eltern“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "i genitori",
+    "I genitori"
+   ],
+   "exact": true,
+   "explain": "„die Eltern“ heißt auf Italienisch „i genitori“."
+  },
+  {
+   "id": "ita-famiglia-12",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „il figlio“ auf Deutsch?",
+   "answers": [
+    "der Sohn",
+    "Sohn"
+   ],
+   "explain": "„il figlio“ bedeutet „der Sohn“."
+  },
+  {
+   "id": "ita-famiglia-13",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „die Tochter“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la figlia",
+    "La figlia"
+   ],
+   "exact": true,
+   "explain": "„die Tochter“ heißt auf Italienisch „la figlia“."
+  },
+  {
+   "id": "ita-famiglia-14",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „il marito“ auf Deutsch?",
+   "answers": [
+    "der Ehemann",
+    "Ehemann",
+    "Mann"
+   ],
+   "explain": "„il marito“ bedeutet „der Ehemann“."
+  },
+  {
+   "id": "ita-famiglia-15",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „die Ehefrau“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la moglie",
+    "La moglie"
+   ],
+   "exact": true,
+   "explain": "„die Ehefrau“ heißt auf Italienisch „la moglie“."
+  },
+  {
+   "id": "ita-famiglia-16",
+   "topic": "famiglia",
+   "format": "match",
+   "q": "Wortschatz Familie, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il padre",
+     "der Vater"
+    ],
+    [
+     "la madre",
+     "die Mutter"
+    ],
+    [
+     "il fratello",
+     "der Bruder"
+    ],
+    [
+     "la sorella",
+     "die Schwester"
+    ],
+    [
+     "il nonno",
+     "der Großvater"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-famiglia-17",
+   "topic": "famiglia",
+   "format": "match",
+   "q": "Wortschatz Familie, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la nonna",
+     "die Großmutter"
+    ],
+    [
+     "lo zio",
+     "der Onkel"
+    ],
+    [
+     "la zia",
+     "die Tante"
+    ],
+    [
+     "il cugino",
+     "der Cousin"
+    ],
+    [
+     "la cugina",
+     "die Cousine"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-famiglia-18",
+   "topic": "famiglia",
+   "format": "match",
+   "q": "Wortschatz Familie, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "i genitori",
+     "die Eltern"
+    ],
+    [
+     "il figlio",
+     "der Sohn"
+    ],
+    [
+     "la figlia",
+     "die Tochter"
+    ],
+    [
+     "il marito",
+     "der Ehemann"
+    ],
+    [
+     "la moglie",
+     "die Ehefrau"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-famiglia-19",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: ___ madre è insegnante.",
+   "options": [
+    "Mia",
+    "La mia",
+    "Il mio",
+    "Mio"
+   ],
+   "answer": 0,
+   "explain": "Vor Familienmitgliedern im Singular steht kein Artikel: mia madre, mio padre."
+  },
+  {
+   "id": "ita-famiglia-20",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: ___ genitori abitano a Jena.",
+   "options": [
+    "I miei",
+    "Miei",
+    "Le mie",
+    "Il mio"
+   ],
+   "answer": 0,
+   "explain": "Im Plural steht der Artikel auch bei Familienmitgliedern: i miei genitori, le mie sorelle."
+  },
+  {
+   "id": "ita-famiglia-21",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Ben, dov'è ___ zaino?",
+   "options": [
+    "il tuo",
+    "tuo",
+    "la tua",
+    "i tuoi"
+   ],
+   "answer": 0,
+   "explain": "Bei Gegenständen steht der Artikel vor dem Possessivbegleiter: il tuo zaino."
+  },
+  {
+   "id": "ita-famiglia-22",
+   "topic": "famiglia",
+   "format": "cloze",
+   "q": "Ergänze die Possessivbegleiter: Questa è ___ (meine) sorella e questi sono ___ (meine) fratelli.",
+   "gaps": [
+    [
+     "mia",
+     "Mia"
+    ],
+    [
+     "i miei",
+     "I miei"
+    ]
+   ],
+   "exact": true,
+   "explain": "Singular Familie: ohne Artikel (mia sorella). Plural: mit Artikel (i miei fratelli)."
+  },
+  {
+   "id": "ita-famiglia-23",
+   "topic": "famiglia",
+   "format": "tf",
+   "q": "Vor einem Familienmitglied im Singular steht beim Possessivbegleiter kein Artikel, z. B. mio padre.",
+   "answer": true,
+   "explain": "Richtig. Ausnahme: loro hat immer den Artikel (il loro padre)."
+  },
+  {
+   "id": "ita-famiglia-24",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Lea und Ben lieben ihren Hund: Lea e Ben amano ___ cane.",
+   "options": [
+    "il loro",
+    "loro",
+    "il suo",
+    "i loro"
+   ],
+   "answer": 0,
+   "explain": "loro (ihr, von mehreren Besitzern) steht immer mit Artikel und verändert sich nicht: il loro cane."
+  },
+  {
+   "id": "ita-famiglia-25",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Das ist Mias Bruder: Questo è ___ fratello.",
+   "options": [
+    "suo",
+    "il suo",
+    "sua",
+    "loro"
+   ],
+   "answer": 0,
+   "explain": "suo/sua richtet sich nach dem Besitz (fratello, männlich), nicht nach der Person. Kein Artikel bei Familie im Singular."
+  },
+  {
+   "id": "ita-famiglia-26",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Übersetze: meine Großeltern",
+   "answers": [
+    "i miei nonni",
+    "I miei nonni"
+   ],
+   "exact": true,
+   "explain": "nonni ist Plural, also mit Artikel: i miei nonni."
+  },
+  {
+   "id": "ita-famiglia-27",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Lea ha perso ___ penna.",
+   "options": [
+    "la sua",
+    "il suo",
+    "sua",
+    "suo"
+   ],
+   "answer": 0,
+   "explain": "penna ist weiblich: la sua penna. Bei Gegenständen steht der Artikel."
+  },
+  {
+   "id": "ita-famiglia-28",
+   "topic": "famiglia",
+   "format": "match",
+   "q": "Ordne die Beschreibungen zu.",
+   "pairs": [
+    [
+     "alto",
+     "groß"
+    ],
+    [
+     "basso",
+     "klein"
+    ],
+    [
+     "magro",
+     "schlank"
+    ],
+    [
+     "i capelli ricci",
+     "lockige Haare"
+    ],
+    [
+     "gli occhi azzurri",
+     "blaue Augen"
+    ]
+   ],
+   "explain": "Mit avere beschreibt man Haare und Augen: Ho gli occhi azzurri."
+  },
+  {
+   "id": "ita-famiglia-29",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Mia ha i capelli ___ (blond).",
+   "options": [
+    "biondi",
+    "bionda",
+    "biondo",
+    "bionde"
+   ],
+   "answer": 0,
+   "explain": "capelli ist männlich Plural → biondi."
+  },
+  {
+   "id": "ita-famiglia-30",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Jonas ha gli occhi ___ (grün).",
+   "options": [
+    "verdi",
+    "verde",
+    "verda",
+    "verdo"
+   ],
+   "answer": 0,
+   "explain": "verde endet auf -e, im Plural -i: occhi verdi."
+  },
+  {
+   "id": "ita-famiglia-31",
+   "topic": "famiglia",
+   "format": "cloze",
+   "q": "Ergänze die Adjektive: Mia è ___ (groß) e ha i capelli ___ (lang).",
+   "gaps": [
+    [
+     "alta",
+     "Alta"
+    ],
+    [
+     "lunghi",
+     "Lunghi"
+    ]
+   ],
+   "exact": true,
+   "explain": "Mia → alta (weiblich). capelli → lunghi (männlich Plural, mit h)."
+  },
+  {
+   "id": "ita-famiglia-32",
+   "topic": "famiglia",
+   "format": "tf",
+   "q": "Die Farbadjektive „blu“ und „rosa“ verändern sich nicht: due magliette blu.",
+   "answer": true,
+   "explain": "Richtig. Auch viola bleibt gleich: una gonna viola, due gonne viola."
+  },
+  {
+   "id": "ita-famiglia-33",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Zwei rosa Röcke: Welche Form ist richtig?",
+   "options": [
+    "due gonne rosa",
+    "due gonne rose",
+    "due gonne rosi",
+    "due gonna rosa"
+   ],
+   "answer": 0,
+   "explain": "rosa ist unveränderlich."
+  },
+  {
+   "id": "ita-famiglia-34",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Übersetze: eine hellrote Jacke",
+   "options": [
+    "una giacca rosso chiaro",
+    "una giacca rossa chiara",
+    "una giacca chiara rossa",
+    "una giacca rosso chiara"
+   ],
+   "answer": 0,
+   "explain": "Zusammengesetzte Farben wie rosso chiaro oder blu scuro bleiben unverändert."
+  },
+  {
+   "id": "ita-famiglia-35",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „das T-Shirt“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la maglietta",
+    "La maglietta"
+   ],
+   "exact": true,
+   "explain": "„das T-Shirt“ heißt auf Italienisch „la maglietta“."
+  },
+  {
+   "id": "ita-famiglia-36",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „i pantaloni“ auf Deutsch?",
+   "answers": [
+    "die Hose",
+    "Hose",
+    "Hosen"
+   ],
+   "explain": "„i pantaloni“ bedeutet „die Hose“."
+  },
+  {
+   "id": "ita-famiglia-37",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Rock“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la gonna",
+    "La gonna"
+   ],
+   "exact": true,
+   "explain": "„der Rock“ heißt auf Italienisch „la gonna“."
+  },
+  {
+   "id": "ita-famiglia-38",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „le scarpe“ auf Deutsch?",
+   "answers": [
+    "die Schuhe",
+    "Schuhe"
+   ],
+   "explain": "„le scarpe“ bedeutet „die Schuhe“."
+  },
+  {
+   "id": "ita-famiglia-39",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „die Jacke“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la giacca",
+    "La giacca"
+   ],
+   "exact": true,
+   "explain": "„die Jacke“ heißt auf Italienisch „la giacca“."
+  },
+  {
+   "id": "ita-famiglia-40",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „il cappello“ auf Deutsch?",
+   "answers": [
+    "der Hut",
+    "Hut",
+    "Mütze"
+   ],
+   "explain": "„il cappello“ bedeutet „der Hut“."
+  },
+  {
+   "id": "ita-famiglia-41",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „das Hemd“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la camicia",
+    "La camicia"
+   ],
+   "exact": true,
+   "explain": "„das Hemd“ heißt auf Italienisch „la camicia“."
+  },
+  {
+   "id": "ita-famiglia-42",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „il vestito“ auf Deutsch?",
+   "answers": [
+    "das Kleid",
+    "Kleid",
+    "Anzug"
+   ],
+   "explain": "„il vestito“ bedeutet „das Kleid“."
+  },
+  {
+   "id": "ita-famiglia-43",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Wie heißt „der Kapuzenpulli“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la felpa",
+    "La felpa"
+   ],
+   "exact": true,
+   "explain": "„der Kapuzenpulli“ heißt auf Italienisch „la felpa“."
+  },
+  {
+   "id": "ita-famiglia-44",
+   "topic": "famiglia",
+   "format": "short",
+   "q": "Was bedeutet „il maglione“ auf Deutsch?",
+   "answers": [
+    "der Pullover",
+    "Pullover",
+    "Pulli"
+   ],
+   "explain": "„il maglione“ bedeutet „der Pullover“."
+  },
+  {
+   "id": "ita-famiglia-45",
+   "topic": "famiglia",
+   "format": "match",
+   "q": "Wortschatz Kleidung, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la maglietta",
+     "das T-Shirt"
+    ],
+    [
+     "i pantaloni",
+     "die Hose"
+    ],
+    [
+     "la gonna",
+     "der Rock"
+    ],
+    [
+     "le scarpe",
+     "die Schuhe"
+    ],
+    [
+     "la giacca",
+     "die Jacke"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-famiglia-46",
+   "topic": "famiglia",
+   "format": "match",
+   "q": "Wortschatz Kleidung, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il cappello",
+     "der Hut"
+    ],
+    [
+     "la camicia",
+     "das Hemd"
+    ],
+    [
+     "il vestito",
+     "das Kleid"
+    ],
+    [
+     "la felpa",
+     "der Kapuzenpulli"
+    ],
+    [
+     "il maglione",
+     "der Pullover"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-famiglia-47",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Che ___ ragazzo!",
+   "options": [
+    "bel",
+    "bello",
+    "bell'",
+    "bella"
+   ],
+   "answer": 0,
+   "explain": "bello verhält sich wie der Artikel: il ragazzo → bel ragazzo, lo zaino → bello zaino, l'albero → bell'albero."
+  },
+  {
+   "id": "ita-famiglia-48",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Che ___ occhi!",
+   "options": [
+    "begli",
+    "bei",
+    "belli",
+    "belle"
+   ],
+   "answer": 0,
+   "explain": "gli occhi → begli occhi (wie der Artikel gli)."
+  },
+  {
+   "id": "ita-famiglia-49",
+   "topic": "famiglia",
+   "format": "cloze",
+   "q": "Ben ist größer als Jonas: Ben è ___ alto ___ Jonas.",
+   "gaps": [
+    [
+     "più",
+     "Più"
+    ],
+    [
+     "di",
+     "Di"
+    ]
+   ],
+   "exact": true,
+   "explain": "Komparativ: più + Adjektiv + di. Akzent auf più!"
+  },
+  {
+   "id": "ita-famiglia-50",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze: Mia è meno alta ___ Lea.",
+   "options": [
+    "di",
+    "come",
+    "a",
+    "da"
+   ],
+   "answer": 0,
+   "explain": "Beim Vergleich mit Personen steht di: meno alta di Lea."
+  },
+  {
+   "id": "ita-famiglia-51",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Übersetze: Lea ist so groß wie Mia.",
+   "options": [
+    "Lea è alta come Mia.",
+    "Lea è più alta di Mia.",
+    "Lea è meno alta di Mia.",
+    "Lea è alta di Mia."
+   ],
+   "answer": 0,
+   "explain": "Gleichheit: (così) … come oder (tanto) … quanto."
+  },
+  {
+   "id": "ita-famiglia-52",
+   "topic": "famiglia",
+   "format": "tf",
+   "q": "„Il nonno è più vecchio del padre“ bedeutet: Der Großvater ist älter als der Vater.",
+   "answer": true,
+   "explain": "Richtig. del = di + il."
+  },
+  {
+   "id": "ita-famiglia-53",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Ergänze das Relativpronomen: Ho un'amica ___ abita a Roma.",
+   "options": [
+    "che",
+    "chi",
+    "dove",
+    "quale"
+   ],
+   "answer": 0,
+   "explain": "che verbindet als Relativpronomen zwei Sätze: eine Freundin, die in Rom wohnt."
+  },
+  {
+   "id": "ita-famiglia-54",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Wie alt ist Ben?",
+   "options": [
+    "9 Jahre",
+    "13 Jahre",
+    "10 Jahre",
+    "19 Jahre"
+   ],
+   "answer": 0,
+   "text": "Mi chiamo Lea, ho tredici anni e abito a Erfurt. Ho un fratello, Ben, che ha nove anni. Mia madre è medico e mio padre lavora in una banca. Ho i capelli castani e gli occhi verdi. Abbiamo un gatto che si chiama Micio.",
+   "explain": "„Ben, che ha nove anni“ – nove = 9."
+  },
+  {
+   "id": "ita-famiglia-55",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Welchen Beruf hat Leas Mutter?",
+   "options": [
+    "Ärztin",
+    "Lehrerin",
+    "Bankangestellte",
+    "Verkäuferin"
+   ],
+   "answer": 0,
+   "text": "Mi chiamo Lea, ho tredici anni e abito a Erfurt. Ho un fratello, Ben, che ha nove anni. Mia madre è medico e mio padre lavora in una banca. Ho i capelli castani e gli occhi verdi. Abbiamo un gatto che si chiama Micio.",
+   "explain": "„Mia madre è medico“ – medico = Arzt/Ärztin."
+  },
+  {
+   "id": "ita-famiglia-56",
+   "topic": "famiglia",
+   "format": "mc",
+   "q": "Welche Augenfarbe hat Lea?",
+   "options": [
+    "grün",
+    "braun",
+    "blau",
+    "grau"
+   ],
+   "answer": 0,
+   "text": "Mi chiamo Lea, ho tredici anni e abito a Erfurt. Ho un fratello, Ben, che ha nove anni. Mia madre è medico e mio padre lavora in una banca. Ho i capelli castani e gli occhi verdi. Abbiamo un gatto che si chiama Micio.",
+   "explain": "„gli occhi verdi“ = grüne Augen."
+  },
+  {
+   "id": "ita-famiglia-57",
+   "topic": "famiglia",
+   "format": "tf",
+   "q": "Lea hat einen Hund.",
+   "answer": false,
+   "text": "Mi chiamo Lea, ho tredici anni e abito a Erfurt. Ho un fratello, Ben, che ha nove anni. Mia madre è medico e mio padre lavora in una banca. Ho i capelli castani e gli occhi verdi. Abbiamo un gatto che si chiama Micio.",
+   "explain": "Falsch. Die Familie hat eine Katze: un gatto."
+  },
+  {
+   "id": "ita-famiglia-58",
+   "topic": "famiglia",
+   "format": "free",
+   "q": "Beschreibe ein Familienmitglied auf Italienisch (Name, Alter, Aussehen, Kleidung, Charakter; 5 Sätze).",
+   "model": "Mia nonna si chiama Anna e ha settant'anni. È bassa e ha i capelli grigi e corti. Ha gli occhi azzurri. Di solito porta una gonna blu e una camicia bianca. È molto simpatica e generosa.",
+   "criteria": [
+    "Possessivbegleiter richtig (mia nonna)",
+    "Alter mit avere",
+    "Adjektive angeglichen",
+    "Kleidung mit portare"
+   ]
+  },
+  {
+   "id": "ita-scuola-01",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „das Heft“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il quaderno",
+    "Il quaderno"
+   ],
+   "exact": true,
+   "explain": "„das Heft“ heißt auf Italienisch „il quaderno“."
+  },
+  {
+   "id": "ita-scuola-02",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „la penna“ auf Deutsch?",
+   "answers": [
+    "der Kuli",
+    "Kuli",
+    "Kugelschreiber",
+    "Füller",
+    "Stift"
+   ],
+   "explain": "„la penna“ bedeutet „der Kuli“."
+  },
+  {
+   "id": "ita-scuola-03",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „der Bleistift“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la matita",
+    "La matita"
+   ],
+   "exact": true,
+   "explain": "„der Bleistift“ heißt auf Italienisch „la matita“."
+  },
+  {
+   "id": "ita-scuola-04",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „la gomma“ auf Deutsch?",
+   "answers": [
+    "der Radiergummi",
+    "Radiergummi",
+    "Radierer"
+   ],
+   "explain": "„la gomma“ bedeutet „der Radiergummi“."
+  },
+  {
+   "id": "ita-scuola-05",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „der Rucksack“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "lo zaino",
+    "Lo zaino"
+   ],
+   "exact": true,
+   "explain": "„der Rucksack“ heißt auf Italienisch „lo zaino“."
+  },
+  {
+   "id": "ita-scuola-06",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „l'astuccio“ auf Deutsch?",
+   "answers": [
+    "das Federmäppchen",
+    "Federmäppchen",
+    "Mäppchen",
+    "Federtasche"
+   ],
+   "explain": "„l'astuccio“ bedeutet „das Federmäppchen“."
+  },
+  {
+   "id": "ita-scuola-07",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „das Lineal“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il righello",
+    "Il righello"
+   ],
+   "exact": true,
+   "explain": "„das Lineal“ heißt auf Italienisch „il righello“."
+  },
+  {
+   "id": "ita-scuola-08",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „la lavagna“ auf Deutsch?",
+   "answers": [
+    "die Tafel",
+    "Tafel"
+   ],
+   "explain": "„la lavagna“ bedeutet „die Tafel“."
+  },
+  {
+   "id": "ita-scuola-09",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „die Schulbank“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il banco",
+    "Il banco"
+   ],
+   "exact": true,
+   "explain": "„die Schulbank“ heißt auf Italienisch „il banco“."
+  },
+  {
+   "id": "ita-scuola-10",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „la calcolatrice“ auf Deutsch?",
+   "answers": [
+    "der Taschenrechner",
+    "Taschenrechner"
+   ],
+   "explain": "„la calcolatrice“ bedeutet „der Taschenrechner“."
+  },
+  {
+   "id": "ita-scuola-11",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „das Klassenzimmer“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'aula",
+    "L'aula",
+    "l’aula",
+    "L’aula"
+   ],
+   "exact": true,
+   "explain": "„das Klassenzimmer“ heißt auf Italienisch „l'aula“."
+  },
+  {
+   "id": "ita-scuola-12",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „la lezione“ auf Deutsch?",
+   "answers": [
+    "die Unterrichtsstunde",
+    "Unterrichtsstunde",
+    "Stunde",
+    "Unterricht"
+   ],
+   "explain": "„la lezione“ bedeutet „die Unterrichtsstunde“."
+  },
+  {
+   "id": "ita-scuola-13",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „die Hausaufgaben“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "i compiti",
+    "I compiti"
+   ],
+   "exact": true,
+   "explain": "„die Hausaufgaben“ heißt auf Italienisch „i compiti“."
+  },
+  {
+   "id": "ita-scuola-14",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Was bedeutet „il voto“ auf Deutsch?",
+   "answers": [
+    "die Note",
+    "Note",
+    "Schulnote"
+   ],
+   "explain": "„il voto“ bedeutet „die Note“."
+  },
+  {
+   "id": "ita-scuola-15",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „der Stundenplan“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'orario",
+    "L'orario",
+    "l’orario",
+    "L’orario"
+   ],
+   "exact": true,
+   "explain": "„der Stundenplan“ heißt auf Italienisch „l'orario“."
+  },
+  {
+   "id": "ita-scuola-16",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Wortschatz Schule, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il quaderno",
+     "das Heft"
+    ],
+    [
+     "la penna",
+     "der Kuli"
+    ],
+    [
+     "la matita",
+     "der Bleistift"
+    ],
+    [
+     "la gomma",
+     "der Radiergummi"
+    ],
+    [
+     "lo zaino",
+     "der Rucksack"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-scuola-17",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Wortschatz Schule, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "l'astuccio",
+     "das Federmäppchen"
+    ],
+    [
+     "il righello",
+     "das Lineal"
+    ],
+    [
+     "la lavagna",
+     "die Tafel"
+    ],
+    [
+     "il banco",
+     "die Schulbank"
+    ],
+    [
+     "la calcolatrice",
+     "der Taschenrechner"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-scuola-18",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Wortschatz Schule, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "l'aula",
+     "das Klassenzimmer"
+    ],
+    [
+     "la lezione",
+     "die Unterrichtsstunde"
+    ],
+    [
+     "i compiti",
+     "die Hausaufgaben"
+    ],
+    [
+     "il voto",
+     "die Note"
+    ],
+    [
+     "l'orario",
+     "der Stundenplan"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-scuola-19",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Ordne die Schulfächer zu.",
+   "pairs": [
+    [
+     "matematica",
+     "Mathematik"
+    ],
+    [
+     "storia",
+     "Geschichte"
+    ],
+    [
+     "educazione fisica",
+     "Sport"
+    ],
+    [
+     "geografia",
+     "Geografie"
+    ],
+    [
+     "inglese",
+     "Englisch"
+    ]
+   ],
+   "explain": "Schulfächer schreibt man klein."
+  },
+  {
+   "id": "ita-scuola-20",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Ordne weitere Schulfächer zu.",
+   "pairs": [
+    [
+     "arte",
+     "Kunst"
+    ],
+    [
+     "musica",
+     "Musik"
+    ],
+    [
+     "scienze",
+     "Naturwissenschaften"
+    ],
+    [
+     "italiano",
+     "Italienisch"
+    ],
+    [
+     "tecnologia",
+     "Technik"
+    ]
+   ],
+   "explain": "Im Italienischen heißt das Fach: l'italiano, la musica …"
+  },
+  {
+   "id": "ita-scuola-21",
+   "topic": "scuola",
+   "format": "order",
+   "q": "Ordne die Wochentage, beginnend mit Montag.",
+   "items": [
+    "lunedì",
+    "martedì",
+    "mercoledì",
+    "giovedì",
+    "venerdì",
+    "sabato",
+    "domenica"
+   ],
+   "explain": "Die Woche beginnt mit lunedì. Montag bis Freitag enden auf -dì (mit Akzent)."
+  },
+  {
+   "id": "ita-scuola-22",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Welcher Tag ist „giovedì“?",
+   "options": [
+    "Donnerstag",
+    "Dienstag",
+    "Mittwoch",
+    "Freitag"
+   ],
+   "answer": 0,
+   "explain": "giovedì = Donnerstag (von Giove = Jupiter)."
+  },
+  {
+   "id": "ita-scuola-23",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Wie heißt „Freitag“ auf Italienisch?",
+   "answers": [
+    "venerdì",
+    "Venerdì"
+   ],
+   "exact": true,
+   "explain": "venerdì mit Akzent auf dem i."
+  },
+  {
+   "id": "ita-scuola-24",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Es ist 3 Uhr. Che ore sono?",
+   "options": [
+    "Sono le tre.",
+    "È le tre.",
+    "Sono tre.",
+    "È la tre."
+   ],
+   "answer": 0,
+   "explain": "Uhrzeit: Sono le + Zahl. Nur bei ein Uhr: È l'una."
+  },
+  {
+   "id": "ita-scuola-25",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Es ist 1 Uhr. Che ore sono?",
+   "options": [
+    "È l'una.",
+    "Sono le una.",
+    "È una.",
+    "Sono l'una."
+   ],
+   "answer": 0,
+   "explain": "Ein Uhr ist Singular: È l'una."
+  },
+  {
+   "id": "ita-scuola-26",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Es ist 8:30 Uhr. Che ore sono?",
+   "options": [
+    "Sono le otto e mezza.",
+    "Sono le otto meno mezza.",
+    "Sono le nove e mezza.",
+    "Sono le mezza otto."
+   ],
+   "answer": 0,
+   "explain": "halb = e mezza (oder e mezzo), immer nach der vollen Stunde: le otto e mezza = 8:30."
+  },
+  {
+   "id": "ita-scuola-27",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Es ist 10:15 Uhr. Che ore sono?",
+   "options": [
+    "Sono le dieci e un quarto.",
+    "Sono le dieci meno un quarto.",
+    "Sono le undici meno un quarto.",
+    "Sono le dieci e tre quarti."
+   ],
+   "answer": 0,
+   "explain": "e un quarto = Viertel nach. meno un quarto = Viertel vor."
+  },
+  {
+   "id": "ita-scuola-28",
+   "topic": "scuola",
+   "format": "short",
+   "q": "„Sono le nove meno un quarto.“ Wie spät ist es? Schreib die Uhrzeit mit Ziffern (z. B. 7:30).",
+   "answers": [
+    "8:45",
+    "8.45",
+    "08:45",
+    "20:45",
+    "20.45"
+   ],
+   "explain": "nove meno un quarto = neun minus Viertel = 8:45."
+  },
+  {
+   "id": "ita-scuola-29",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Was bedeutet „mezzogiorno“?",
+   "options": [
+    "12 Uhr mittags",
+    "Mitternacht",
+    "halb zwölf",
+    "Nachmittag"
+   ],
+   "answer": 0,
+   "explain": "mezzogiorno = Mittag, mezzanotte = Mitternacht."
+  },
+  {
+   "id": "ita-scuola-30",
+   "topic": "scuola",
+   "format": "cloze",
+   "q": "Ergänze: La scuola comincia ___ otto.",
+   "gaps": [
+    [
+     "alle",
+     "Alle"
+    ]
+   ],
+   "exact": true,
+   "explain": "Um … Uhr: alle (a + le) otto. Um ein Uhr: all'una."
+  },
+  {
+   "id": "ita-scuola-31",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Schreib die Zahl 200 auf Italienisch.",
+   "answers": [
+    "duecento",
+    "Duecento"
+   ],
+   "exact": true,
+   "explain": "200 = duecento, 300 = trecento."
+  },
+  {
+   "id": "ita-scuola-32",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Schreib die Zahl 1000 auf Italienisch.",
+   "answers": [
+    "mille",
+    "Mille"
+   ],
+   "exact": true,
+   "explain": "1000 = mille, aber 2000 = duemila."
+  },
+  {
+   "id": "ita-scuola-33",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Schreib die Zahl 2000 auf Italienisch.",
+   "answers": [
+    "duemila",
+    "Duemila"
+   ],
+   "exact": true,
+   "explain": "Ab 2000 heißt es -mila: duemila, tremila."
+  },
+  {
+   "id": "ita-scuola-34",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Welche Zahl ist „trecentocinquanta“? Schreib die Ziffern.",
+   "answers": [
+    "350"
+   ],
+   "explain": "trecento = 300, cinquanta = 50."
+  },
+  {
+   "id": "ita-scuola-35",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Wie liest man die Jahreszahl 2026?",
+   "options": [
+    "duemilaventisei",
+    "duemilleventisei",
+    "venti ventisei",
+    "duemila e venti sei"
+   ],
+   "answer": 0,
+   "explain": "Jahreszahlen liest man wie normale Zahlen und schreibt sie zusammen: duemilaventisei."
+  },
+  {
+   "id": "ita-scuola-36",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Ordne die Ordnungszahlen zu.",
+   "pairs": [
+    [
+     "primo",
+     "1."
+    ],
+    [
+     "secondo",
+     "2."
+    ],
+    [
+     "terzo",
+     "3."
+    ],
+    [
+     "quinto",
+     "5."
+    ],
+    [
+     "decimo",
+     "10."
+    ]
+   ],
+   "explain": "Ordnungszahlen passen sich an: la prima lezione, il terzo giorno."
+  },
+  {
+   "id": "ita-scuola-37",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Ein italienisches Kind der 7. Klasse geht in die …",
+   "options": [
+    "seconda media",
+    "settima classe",
+    "prima media",
+    "terza media"
+   ],
+   "answer": 0,
+   "explain": "Die scuola media (scuola secondaria di primo grado) dauert drei Jahre: prima (6.), seconda (7.) und terza media (8. Klasse)."
+  },
+  {
+   "id": "ita-scuola-38",
+   "topic": "scuola",
+   "format": "tf",
+   "q": "In Italien ist 10 die beste Note.",
+   "answer": true,
+   "explain": "Richtig. Noten gehen von 1 bis 10, ab 6 ist die Leistung ausreichend (sufficiente)."
+  },
+  {
+   "id": "ita-scuola-39",
+   "topic": "scuola",
+   "format": "tf",
+   "q": "In Italien sind die Sommerferien kürzer als in Deutschland.",
+   "answer": false,
+   "explain": "Falsch. Die Sommerferien dauern in Italien etwa drei Monate, von Juni bis September."
+  },
+  {
+   "id": "ita-scuola-40",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Wie heißt die Abschlussprüfung am Ende der Oberschule in Italien?",
+   "options": [
+    "la maturità",
+    "la pagella",
+    "la scuola media",
+    "il diploma di guida"
+   ],
+   "answer": 0,
+   "explain": "la maturità (offiziell esame di Stato) entspricht dem Abitur. la pagella ist das Zeugnis."
+  },
+  {
+   "id": "ita-scuola-41",
+   "topic": "scuola",
+   "format": "match",
+   "q": "Was sagt die Lehrerin? Ordne die Aufforderungen zu.",
+   "pairs": [
+    [
+     "Apri il libro!",
+     "Öffne das Buch!"
+    ],
+    [
+     "Ascoltate!",
+     "Hört zu!"
+    ],
+    [
+     "Scrivi!",
+     "Schreib!"
+    ],
+    [
+     "Ripetete!",
+     "Wiederholt!"
+    ],
+    [
+     "Chiudi la porta!",
+     "Schließ die Tür!"
+    ]
+   ],
+   "explain": "Imperativ tu: -are → -a (parla), -ere/-ire → -i (scrivi, apri). Imperativ voi = Präsensform (ascoltate)."
+  },
+  {
+   "id": "ita-scuola-42",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Wie fordert die Lehrerin die ganze Klasse auf, zu lesen?",
+   "options": [
+    "Leggete!",
+    "Leggi!",
+    "Legge!",
+    "Leggono!"
+   ],
+   "answer": 0,
+   "explain": "Imperativ voi = voi-Form des Präsens: leggete."
+  },
+  {
+   "id": "ita-scuola-43",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Bilde den Imperativ (tu): parlare",
+   "answers": [
+    "parla",
+    "Parla"
+   ],
+   "exact": true,
+   "explain": "-are-Verben: Imperativ tu endet auf -a: parla!"
+  },
+  {
+   "id": "ita-scuola-44",
+   "topic": "scuola",
+   "format": "short",
+   "q": "Bilde den Imperativ (tu): scrivere",
+   "answers": [
+    "scrivi",
+    "Scrivi"
+   ],
+   "exact": true,
+   "explain": "-ere- und -ire-Verben: Imperativ tu = tu-Form des Präsens: scrivi!"
+  },
+  {
+   "id": "ita-scuola-45",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Was bedeutet „Posso andare in bagno?“",
+   "options": [
+    "Darf ich auf die Toilette gehen?",
+    "Kann ich das Buch haben?",
+    "Wo ist das Bad?",
+    "Ich gehe baden."
+   ],
+   "answer": 0,
+   "explain": "posso = ich kann/darf, il bagno = die Toilette/das Bad."
+  },
+  {
+   "id": "ita-scuola-46",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Du hast etwas nicht verstanden. Was sagst du?",
+   "options": [
+    "Non ho capito. Può ripetere, per favore?",
+    "Ho capito tutto.",
+    "Apri la finestra!",
+    "Che ore sono?"
+   ],
+   "answer": 0,
+   "explain": "Non ho capito = Ich habe nicht verstanden. Può ripetere? = Können Sie wiederholen?"
+  },
+  {
+   "id": "ita-scuola-47",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Wann endet Bens Schule?",
+   "options": [
+    "um 13:30 Uhr",
+    "um 8 Uhr",
+    "um 12 Uhr",
+    "um 14:30 Uhr"
+   ],
+   "answer": 0,
+   "text": "Ben frequenta la seconda media a Bologna. La scuola comincia alle otto e finisce all'una e mezza. Il lunedì ha due ore di matematica, poi italiano e inglese. La sua materia preferita è la storia. Il pomeriggio fa i compiti.",
+   "explain": "all'una e mezza = um halb zwei."
+  },
+  {
+   "id": "ita-scuola-48",
+   "topic": "scuola",
+   "format": "mc",
+   "q": "Welches Fach mag Ben am liebsten?",
+   "options": [
+    "Geschichte",
+    "Mathematik",
+    "Englisch",
+    "Italienisch"
+   ],
+   "answer": 0,
+   "text": "Ben frequenta la seconda media a Bologna. La scuola comincia alle otto e finisce all'una e mezza. Il lunedì ha due ore di matematica, poi italiano e inglese. La sua materia preferita è la storia. Il pomeriggio fa i compiti.",
+   "explain": "la materia preferita = das Lieblingsfach."
+  },
+  {
+   "id": "ita-scuola-49",
+   "topic": "scuola",
+   "format": "tf",
+   "q": "Ben hat montags zwei Stunden Mathematik.",
+   "answer": true,
+   "text": "Ben frequenta la seconda media a Bologna. La scuola comincia alle otto e finisce all'una e mezza. Il lunedì ha due ore di matematica, poi italiano e inglese. La sua materia preferita è la storia. Il pomeriggio fa i compiti.",
+   "explain": "„Il lunedì ha due ore di matematica.“"
+  },
+  {
+   "id": "ita-scuola-50",
+   "topic": "scuola",
+   "format": "free",
+   "q": "Beschreibe deinen Schultag auf Italienisch: Wann beginnt die Schule, welche Fächer hast du, welches Fach magst du? (5 Sätze)",
+   "model": "La mia scuola comincia alle sette e mezza. Il martedì ho matematica, tedesco e italiano. La mia materia preferita è la biologia. Le lezioni finiscono all'una. Il pomeriggio faccio i compiti.",
+   "criteria": [
+    "Uhrzeiten mit alle",
+    "Wochentag mit Artikel (il martedì)",
+    "Schulfächer",
+    "Verben im Präsens"
+   ]
+  },
+  {
+   "id": "ita-tempo_libero-01",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Wie heißt „Fußball spielen“ auf Italienisch?",
+   "answers": [
+    "giocare a calcio",
+    "Giocare a calcio"
+   ],
+   "exact": true,
+   "explain": "„Fußball spielen“ heißt auf Italienisch „giocare a calcio“."
+  },
+  {
+   "id": "ita-tempo_libero-02",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Was bedeutet „suonare la chitarra“ auf Deutsch?",
+   "answers": [
+    "Gitarre spielen"
+   ],
+   "explain": "„suonare la chitarra“ bedeutet „Gitarre spielen“."
+  },
+  {
+   "id": "ita-tempo_libero-03",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Wie heißt „schwimmen“ auf Italienisch?",
+   "answers": [
+    "nuotare",
+    "Nuotare"
+   ],
+   "exact": true,
+   "explain": "„schwimmen“ heißt auf Italienisch „nuotare“."
+  },
+  {
+   "id": "ita-tempo_libero-04",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Was bedeutet „ballare“ auf Deutsch?",
+   "answers": [
+    "tanzen"
+   ],
+   "explain": "„ballare“ bedeutet „tanzen“."
+  },
+  {
+   "id": "ita-tempo_libero-05",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Wie heißt „zeichnen“ auf Italienisch?",
+   "answers": [
+    "disegnare",
+    "Disegnare"
+   ],
+   "exact": true,
+   "explain": "„zeichnen“ heißt auf Italienisch „disegnare“."
+  },
+  {
+   "id": "ita-tempo_libero-06",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Was bedeutet „ascoltare la musica“ auf Deutsch?",
+   "answers": [
+    "Musik hören"
+   ],
+   "explain": "„ascoltare la musica“ bedeutet „Musik hören“."
+  },
+  {
+   "id": "ita-tempo_libero-07",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Wie heißt „Fahrrad fahren“ auf Italienisch?",
+   "answers": [
+    "andare in bicicletta",
+    "Andare in bicicletta"
+   ],
+   "exact": true,
+   "explain": "„Fahrrad fahren“ heißt auf Italienisch „andare in bicicletta“."
+  },
+  {
+   "id": "ita-tempo_libero-08",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Was bedeutet „guardare la TV“ auf Deutsch?",
+   "answers": [
+    "fernsehen",
+    "Fernsehen schauen"
+   ],
+   "explain": "„guardare la TV“ bedeutet „fernsehen“."
+  },
+  {
+   "id": "ita-tempo_libero-09",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Wie heißt „Sport treiben“ auf Italienisch?",
+   "answers": [
+    "fare sport",
+    "Fare sport"
+   ],
+   "exact": true,
+   "explain": "„Sport treiben“ heißt auf Italienisch „fare sport“."
+  },
+  {
+   "id": "ita-tempo_libero-10",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Was bedeutet „cucinare“ auf Deutsch?",
+   "answers": [
+    "kochen"
+   ],
+   "explain": "„cucinare“ bedeutet „kochen“."
+  },
+  {
+   "id": "ita-tempo_libero-11",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Wie heißt „mit Freunden ausgehen“ auf Italienisch?",
+   "answers": [
+    "uscire con gli amici",
+    "Uscire con gli amici"
+   ],
+   "exact": true,
+   "explain": "„mit Freunden ausgehen“ heißt auf Italienisch „uscire con gli amici“."
+  },
+  {
+   "id": "ita-tempo_libero-12",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Was bedeutet „giocare ai videogiochi“ auf Deutsch?",
+   "answers": [
+    "Videospiele spielen",
+    "Computerspiele spielen"
+   ],
+   "explain": "„giocare ai videogiochi“ bedeutet „Videospiele spielen“."
+  },
+  {
+   "id": "ita-tempo_libero-13",
+   "topic": "tempo_libero",
+   "format": "match",
+   "q": "Wortschatz Freizeit, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "giocare a calcio",
+     "Fußball spielen"
+    ],
+    [
+     "suonare la chitarra",
+     "Gitarre spielen"
+    ],
+    [
+     "nuotare",
+     "schwimmen"
+    ],
+    [
+     "ballare",
+     "tanzen"
+    ],
+    [
+     "disegnare",
+     "zeichnen"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-tempo_libero-14",
+   "topic": "tempo_libero",
+   "format": "match",
+   "q": "Wortschatz Freizeit, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "ascoltare la musica",
+     "Musik hören"
+    ],
+    [
+     "andare in bicicletta",
+     "Fahrrad fahren"
+    ],
+    [
+     "guardare la TV",
+     "fernsehen"
+    ],
+    [
+     "fare sport",
+     "Sport treiben"
+    ],
+    [
+     "cucinare",
+     "kochen"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-tempo_libero-15",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Ergänze: Ben ___ il pianoforte.",
+   "options": [
+    "suona",
+    "gioca",
+    "fa",
+    "va"
+   ],
+   "answer": 0,
+   "explain": "Ein Instrument spielt man mit suonare, ein Spiel oder Sport mit giocare."
+  },
+  {
+   "id": "ita-tempo_libero-16",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Ergänze: Mia ___ a tennis.",
+   "options": [
+    "gioca",
+    "suona",
+    "fa",
+    "va"
+   ],
+   "answer": 0,
+   "explain": "Sportspiele: giocare a + Sportart: gioca a tennis."
+  },
+  {
+   "id": "ita-tempo_libero-17",
+   "topic": "tempo_libero",
+   "format": "cloze",
+   "q": "Ergänze suonare oder giocare: Jonas ___ la batteria e ___ a pallavolo.",
+   "gaps": [
+    [
+     "suona",
+     "Suona"
+    ],
+    [
+     "gioca",
+     "Gioca"
+    ]
+   ],
+   "exact": true,
+   "explain": "Instrument → suonare, Spiel/Sport → giocare a."
+  },
+  {
+   "id": "ita-tempo_libero-18",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Ergänze: Mi ___ i videogiochi.",
+   "options": [
+    "piacciono",
+    "piace",
+    "piaci",
+    "piacciamo"
+   ],
+   "answer": 0,
+   "explain": "Was gefällt, ist das Subjekt: i videogiochi (Plural) → piacciono."
+  },
+  {
+   "id": "ita-tempo_libero-19",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Ergänze: Mi ___ leggere.",
+   "options": [
+    "piace",
+    "piacciono",
+    "piaccio",
+    "piacete"
+   ],
+   "answer": 0,
+   "explain": "Vor einem Infinitiv steht immer piace."
+  },
+  {
+   "id": "ita-tempo_libero-20",
+   "topic": "tempo_libero",
+   "format": "cloze",
+   "q": "Ergänze piace oder piacciono: Ti ___ il calcio? – Sì, e mi ___ anche le partite di basket.",
+   "gaps": [
+    [
+     "piace",
+     "Piace"
+    ],
+    [
+     "piacciono",
+     "Piacciono"
+    ]
+   ],
+   "exact": true,
+   "explain": "il calcio (Singular) → piace, le partite (Plural) → piacciono."
+  },
+  {
+   "id": "ita-tempo_libero-21",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Ben mag Musik: ___ piace la musica.",
+   "options": [
+    "Gli",
+    "Le",
+    "Mi",
+    "Ti"
+   ],
+   "answer": 0,
+   "explain": "a Ben = gli (ihm), a Mia = le (ihr)."
+  },
+  {
+   "id": "ita-tempo_libero-22",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Mia mag Pferde: ___ piacciono i cavalli.",
+   "options": [
+    "Le",
+    "Gli",
+    "La",
+    "Lo"
+   ],
+   "answer": 0,
+   "explain": "a Mia = le (ihr)."
+  },
+  {
+   "id": "ita-tempo_libero-23",
+   "topic": "tempo_libero",
+   "format": "tf",
+   "q": "„Mi piace“ bedeutet wörtlich „es gefällt mir“.",
+   "answer": true,
+   "explain": "Richtig. Deshalb richtet sich das Verb nach der Sache, die gefällt."
+  },
+  {
+   "id": "ita-tempo_libero-24",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Übersetze: Ich mag keine Hausaufgaben.",
+   "answers": [
+    "Non mi piacciono i compiti.",
+    "non mi piacciono i compiti."
+   ],
+   "exact": true,
+   "explain": "Verneinung vor mi: Non mi piacciono …; i compiti → Plural."
+  },
+  {
+   "id": "ita-tempo_libero-25",
+   "topic": "tempo_libero",
+   "format": "match",
+   "q": "Ordne die Formen von potere zu.",
+   "pairs": [
+    [
+     "io",
+     "posso"
+    ],
+    [
+     "tu",
+     "puoi"
+    ],
+    [
+     "lui",
+     "può"
+    ],
+    [
+     "noi",
+     "possiamo"
+    ],
+    [
+     "loro",
+     "possono"
+    ]
+   ],
+   "explain": "potere = können/dürfen. Nach dem Modalverb steht der Infinitiv: posso venire."
+  },
+  {
+   "id": "ita-tempo_libero-26",
+   "topic": "tempo_libero",
+   "format": "match",
+   "q": "Ordne die Formen von volere zu.",
+   "pairs": [
+    [
+     "io",
+     "voglio"
+    ],
+    [
+     "tu",
+     "vuoi"
+    ],
+    [
+     "lei",
+     "vuole"
+    ],
+    [
+     "noi",
+     "vogliamo"
+    ],
+    [
+     "voi",
+     "volete"
+    ]
+   ],
+   "explain": "volere = wollen. Höflicher: vorrei (ich möchte)."
+  },
+  {
+   "id": "ita-tempo_libero-27",
+   "topic": "tempo_libero",
+   "format": "match",
+   "q": "Ordne die Formen von dovere zu.",
+   "pairs": [
+    [
+     "io",
+     "devo"
+    ],
+    [
+     "tu",
+     "devi"
+    ],
+    [
+     "lui",
+     "deve"
+    ],
+    [
+     "noi",
+     "dobbiamo"
+    ],
+    [
+     "loro",
+     "devono"
+    ]
+   ],
+   "explain": "dovere = müssen."
+  },
+  {
+   "id": "ita-tempo_libero-28",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Übersetze: Ich kann heute nicht kommen.",
+   "options": [
+    "Oggi non posso venire.",
+    "Oggi non voglio venire.",
+    "Oggi non devo venire.",
+    "Oggi non posso vengo."
+   ],
+   "answer": 0,
+   "explain": "potere + Infinitiv: posso venire."
+  },
+  {
+   "id": "ita-tempo_libero-29",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Bilde die Form: lui (potere)",
+   "answers": [
+    "può",
+    "Può"
+   ],
+   "exact": true,
+   "explain": "lui può – mit Akzent auf dem o."
+  },
+  {
+   "id": "ita-tempo_libero-30",
+   "topic": "tempo_libero",
+   "format": "cloze",
+   "q": "Vuoi venire al cinema? – No, ___ (müssen, ich) studiare.",
+   "gaps": [
+    [
+     "devo",
+     "Devo"
+    ]
+   ],
+   "exact": true,
+   "explain": "dovere: devo."
+  },
+  {
+   "id": "ita-tempo_libero-31",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Wie lädst du Mia ins Kino ein?",
+   "options": [
+    "Vuoi venire al cinema con me?",
+    "Devi andare al cinema.",
+    "Sei al cinema?",
+    "Vai al cinema con te?"
+   ],
+   "answer": 0,
+   "explain": "Vuoi venire …? = Willst du … kommen? con me = mit mir."
+  },
+  {
+   "id": "ita-tempo_libero-32",
+   "topic": "tempo_libero",
+   "format": "match",
+   "q": "Ordne die Reaktionen zu.",
+   "pairs": [
+    [
+     "Volentieri!",
+     "Gerne!"
+    ],
+    [
+     "Mi dispiace, non posso.",
+     "Tut mir leid, ich kann nicht."
+    ],
+    [
+     "Perché no?",
+     "Warum nicht?"
+    ],
+    [
+     "D'accordo.",
+     "Einverstanden."
+    ],
+    [
+     "Che peccato!",
+     "Wie schade!"
+    ]
+   ],
+   "explain": "So nimmst du eine Einladung an oder lehnst sie höflich ab."
+  },
+  {
+   "id": "ita-tempo_libero-33",
+   "topic": "tempo_libero",
+   "format": "order",
+   "q": "Ordne von „nie“ bis „immer“.",
+   "items": [
+    "mai",
+    "qualche volta",
+    "spesso",
+    "sempre"
+   ],
+   "explain": "mai = nie, qualche volta = manchmal, spesso = oft, sempre = immer."
+  },
+  {
+   "id": "ita-tempo_libero-34",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Ich sehe nie fern: Non guardo ___ la TV.",
+   "options": [
+    "mai",
+    "sempre",
+    "spesso",
+    "ancora"
+   ],
+   "answer": 0,
+   "explain": "Doppelte Verneinung: non … mai = nie."
+  },
+  {
+   "id": "ita-tempo_libero-35",
+   "topic": "tempo_libero",
+   "format": "cloze",
+   "q": "Ergänze: In estate andiamo ___ mare, in inverno andiamo ___ montagna.",
+   "gaps": [
+    [
+     "al",
+     "Al"
+    ],
+    [
+     "in",
+     "In"
+    ]
+   ],
+   "exact": true,
+   "explain": "Feste Wendungen: al mare (ans Meer), in montagna (in die Berge)."
+  },
+  {
+   "id": "ita-tempo_libero-36",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Was macht Ben gerade? Ben ___ giocando a calcio.",
+   "options": [
+    "sta",
+    "è",
+    "ha",
+    "va"
+   ],
+   "answer": 0,
+   "explain": "stare + gerundio drückt aus, was gerade passiert: sta giocando = er spielt gerade."
+  },
+  {
+   "id": "ita-tempo_libero-37",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Bilde stare + gerundio: io (leggere)",
+   "answers": [
+    "sto leggendo",
+    "Sto leggendo"
+   ],
+   "exact": true,
+   "explain": "-ere → -endo: leggendo. -are → -ando: giocando."
+  },
+  {
+   "id": "ita-tempo_libero-38",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Was bedeutet „il fine settimana“?",
+   "options": [
+    "das Wochenende",
+    "das Ende der Woche in der Schule",
+    "der Feiertag",
+    "der Ferientag"
+   ],
+   "answer": 0,
+   "explain": "il fine settimana = das Wochenende: Il fine settimana vado in piscina."
+  },
+  {
+   "id": "ita-tempo_libero-39",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Wie oft spielt Jonas Fußball?",
+   "options": [
+    "zweimal pro Woche",
+    "einmal pro Woche",
+    "jeden Tag",
+    "nur am Wochenende"
+   ],
+   "answer": 0,
+   "text": "Jonas ha tredici anni e ama lo sport. Il lunedì e il giovedì gioca a calcio con la sua squadra. Il mercoledì suona la chitarra. Il fine settimana va in bicicletta con suo padre. Non gli piace guardare la TV.",
+   "explain": "lunedì e giovedì = Montag und Donnerstag."
+  },
+  {
+   "id": "ita-tempo_libero-40",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Was macht Jonas am Mittwoch?",
+   "options": [
+    "Er spielt Gitarre.",
+    "Er spielt Fußball.",
+    "Er fährt Rad.",
+    "Er sieht fern."
+   ],
+   "answer": 0,
+   "text": "Jonas ha tredici anni e ama lo sport. Il lunedì e il giovedì gioca a calcio con la sua squadra. Il mercoledì suona la chitarra. Il fine settimana va in bicicletta con suo padre. Non gli piace guardare la TV.",
+   "explain": "„Il mercoledì suona la chitarra.“"
+  },
+  {
+   "id": "ita-tempo_libero-41",
+   "topic": "tempo_libero",
+   "format": "tf",
+   "q": "Jonas sieht gern fern.",
+   "answer": false,
+   "text": "Jonas ha tredici anni e ama lo sport. Il lunedì e il giovedì gioca a calcio con la sua squadra. Il mercoledì suona la chitarra. Il fine settimana va in bicicletta con suo padre. Non gli piace guardare la TV.",
+   "explain": "Falsch: „Non gli piace guardare la TV.“"
+  },
+  {
+   "id": "ita-tempo_libero-42",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Mit wem fährt Jonas am Wochenende Rad?",
+   "options": [
+    "mit seinem Vater",
+    "mit seiner Mannschaft",
+    "mit seiner Schwester",
+    "allein"
+   ],
+   "answer": 0,
+   "text": "Jonas ha tredici anni e ama lo sport. Il lunedì e il giovedì gioca a calcio con la sua squadra. Il mercoledì suona la chitarra. Il fine settimana va in bicicletta con suo padre. Non gli piace guardare la TV.",
+   "explain": "„con suo padre“ = mit seinem Vater."
+  },
+  {
+   "id": "ita-tempo_libero-43",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Bilde die Form: io (uscire)",
+   "answers": [
+    "esco",
+    "Esco"
+   ],
+   "exact": true,
+   "explain": "uscire ist unregelmäßig: esco, esci, esce, usciamo, uscite, escono."
+  },
+  {
+   "id": "ita-tempo_libero-44",
+   "topic": "tempo_libero",
+   "format": "short",
+   "q": "Bilde die Form: loro (venire)",
+   "answers": [
+    "vengono",
+    "Vengono"
+   ],
+   "exact": true,
+   "explain": "venire: vengo, vieni, viene, veniamo, venite, vengono."
+  },
+  {
+   "id": "ita-tempo_libero-45",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Übersetze: Ich möchte ins Schwimmbad gehen.",
+   "options": [
+    "Vorrei andare in piscina.",
+    "Vorrei vado in piscina.",
+    "Voglio andando in piscina.",
+    "Vorrei andare a piscina."
+   ],
+   "answer": 0,
+   "explain": "vorrei + Infinitiv; andare in piscina = ins Schwimmbad gehen."
+  },
+  {
+   "id": "ita-tempo_libero-46",
+   "topic": "tempo_libero",
+   "format": "mc",
+   "q": "Was bedeutet „le vacanze“?",
+   "options": [
+    "die Ferien",
+    "die Freizeit",
+    "das Wochenende",
+    "die Hobbys"
+   ],
+   "answer": 0,
+   "explain": "le vacanze = die Ferien, der Urlaub. il tempo libero = die Freizeit."
+  },
+  {
+   "id": "ita-tempo_libero-47",
+   "topic": "tempo_libero",
+   "format": "cloze",
+   "q": "Ergänze im Präsens: Il sabato Mia ___ (uscire) con le amiche e ___ (fare) shopping.",
+   "gaps": [
+    [
+     "esce",
+     "Esce"
+    ],
+    [
+     "fa",
+     "Fa"
+    ]
+   ],
+   "exact": true,
+   "explain": "uscire: lei esce. fare: lei fa."
+  },
+  {
+   "id": "ita-tempo_libero-48",
+   "topic": "tempo_libero",
+   "format": "tf",
+   "q": "„Faccio sport“ bedeutet: Ich treibe Sport.",
+   "answer": true,
+   "explain": "Richtig. Viele Freizeitaktivitäten bildet man mit fare: fare sport, fare una passeggiata."
+  },
+  {
+   "id": "ita-tempo_libero-49",
+   "topic": "tempo_libero",
+   "format": "free",
+   "q": "Schreib auf Italienisch, was du in deiner Freizeit machst und was du gern und nicht gern magst (5 Sätze).",
+   "model": "Nel tempo libero gioco a pallavolo e suono il pianoforte. Il sabato esco con le mie amiche. Mi piace molto ballare. Non mi piacciono i videogiochi. La domenica vado spesso in bicicletta.",
+   "criteria": [
+    "giocare/suonare richtig",
+    "piace/piacciono richtig",
+    "Häufigkeitsangaben",
+    "Wochentage mit Artikel"
+   ]
+  },
+  {
+   "id": "ita-cibo-01",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „das Brot“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il pane",
+    "Il pane"
+   ],
+   "exact": true,
+   "explain": "„das Brot“ heißt auf Italienisch „il pane“."
+  },
+  {
+   "id": "ita-cibo-02",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „il latte“ auf Deutsch?",
+   "answers": [
+    "die Milch",
+    "Milch"
+   ],
+   "explain": "„il latte“ bedeutet „die Milch“."
+  },
+  {
+   "id": "ita-cibo-03",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „der Käse“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il formaggio",
+    "Il formaggio"
+   ],
+   "exact": true,
+   "explain": "„der Käse“ heißt auf Italienisch „il formaggio“."
+  },
+  {
+   "id": "ita-cibo-04",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „la carne“ auf Deutsch?",
+   "answers": [
+    "das Fleisch",
+    "Fleisch"
+   ],
+   "explain": "„la carne“ bedeutet „das Fleisch“."
+  },
+  {
+   "id": "ita-cibo-05",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „der Fisch“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il pesce",
+    "Il pesce"
+   ],
+   "exact": true,
+   "explain": "„der Fisch“ heißt auf Italienisch „il pesce“."
+  },
+  {
+   "id": "ita-cibo-06",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „la frutta“ auf Deutsch?",
+   "answers": [
+    "das Obst",
+    "Obst",
+    "Früchte"
+   ],
+   "explain": "„la frutta“ bedeutet „das Obst“."
+  },
+  {
+   "id": "ita-cibo-07",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „das Gemüse“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la verdura",
+    "La verdura"
+   ],
+   "exact": true,
+   "explain": "„das Gemüse“ heißt auf Italienisch „la verdura“."
+  },
+  {
+   "id": "ita-cibo-08",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „l'acqua“ auf Deutsch?",
+   "answers": [
+    "das Wasser",
+    "Wasser"
+   ],
+   "explain": "„l'acqua“ bedeutet „das Wasser“."
+  },
+  {
+   "id": "ita-cibo-09",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „der Saft“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il succo",
+    "Il succo"
+   ],
+   "exact": true,
+   "explain": "„der Saft“ heißt auf Italienisch „il succo“."
+  },
+  {
+   "id": "ita-cibo-10",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „la mela“ auf Deutsch?",
+   "answers": [
+    "der Apfel",
+    "Apfel"
+   ],
+   "explain": "„la mela“ bedeutet „der Apfel“."
+  },
+  {
+   "id": "ita-cibo-11",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „die Tomate“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il pomodoro",
+    "Il pomodoro"
+   ],
+   "exact": true,
+   "explain": "„die Tomate“ heißt auf Italienisch „il pomodoro“."
+  },
+  {
+   "id": "ita-cibo-12",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „l'uovo“ auf Deutsch?",
+   "answers": [
+    "das Ei",
+    "Ei"
+   ],
+   "explain": "„l'uovo“ bedeutet „das Ei“."
+  },
+  {
+   "id": "ita-cibo-13",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „die Butter“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il burro",
+    "Il burro"
+   ],
+   "exact": true,
+   "explain": "„die Butter“ heißt auf Italienisch „il burro“."
+  },
+  {
+   "id": "ita-cibo-14",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Was bedeutet „lo zucchero“ auf Deutsch?",
+   "answers": [
+    "der Zucker",
+    "Zucker"
+   ],
+   "explain": "„lo zucchero“ bedeutet „der Zucker“."
+  },
+  {
+   "id": "ita-cibo-15",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Wie heißt „das Eis“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il gelato",
+    "Il gelato"
+   ],
+   "exact": true,
+   "explain": "„das Eis“ heißt auf Italienisch „il gelato“."
+  },
+  {
+   "id": "ita-cibo-16",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Wortschatz Essen, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il pane",
+     "das Brot"
+    ],
+    [
+     "il latte",
+     "die Milch"
+    ],
+    [
+     "il formaggio",
+     "der Käse"
+    ],
+    [
+     "la carne",
+     "das Fleisch"
+    ],
+    [
+     "il pesce",
+     "der Fisch"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-cibo-17",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Wortschatz Essen, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la frutta",
+     "das Obst"
+    ],
+    [
+     "la verdura",
+     "das Gemüse"
+    ],
+    [
+     "l'acqua",
+     "das Wasser"
+    ],
+    [
+     "il succo",
+     "der Saft"
+    ],
+    [
+     "la mela",
+     "der Apfel"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-cibo-18",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Wortschatz Essen, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il pomodoro",
+     "die Tomate"
+    ],
+    [
+     "l'uovo",
+     "das Ei"
+    ],
+    [
+     "il burro",
+     "die Butter"
+    ],
+    [
+     "lo zucchero",
+     "der Zucker"
+    ],
+    [
+     "il gelato",
+     "das Eis"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-cibo-19",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Bilde den Plural mit Artikel: l'uovo",
+   "answers": [
+    "le uova",
+    "Le uova"
+   ],
+   "exact": true,
+   "explain": "Ausnahme: l'uovo (männlich) → le uova (weiblich im Plural)."
+  },
+  {
+   "id": "ita-cibo-20",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Ergänze den Teilungsartikel: Vorrei ___ pane.",
+   "options": [
+    "del",
+    "della",
+    "dello",
+    "dei"
+   ],
+   "answer": 0,
+   "explain": "Teilungsartikel = di + bestimmter Artikel: di + il = del. Er heißt „etwas, einige“."
+  },
+  {
+   "id": "ita-cibo-21",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Ergänze: Compro ___ mele.",
+   "options": [
+    "delle",
+    "dei",
+    "degli",
+    "della"
+   ],
+   "answer": 0,
+   "explain": "di + le = delle mele (einige Äpfel)."
+  },
+  {
+   "id": "ita-cibo-22",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Ergänze: Metto ___ zucchero nel caffè.",
+   "options": [
+    "dello",
+    "del",
+    "della",
+    "degli"
+   ],
+   "answer": 0,
+   "explain": "di + lo = dello zucchero."
+  },
+  {
+   "id": "ita-cibo-23",
+   "topic": "cibo",
+   "format": "cloze",
+   "q": "Ergänze die Teilungsartikel: Mangio ___ pasta e ___ spinaci.",
+   "gaps": [
+    [
+     "della",
+     "Della"
+    ],
+    [
+     "degli",
+     "Degli"
+    ]
+   ],
+   "exact": true,
+   "explain": "di + la = della, di + gli = degli."
+  },
+  {
+   "id": "ita-cibo-24",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Ergänze: Bevo ___ acqua.",
+   "options": [
+    "dell'",
+    "della",
+    "dello",
+    "del"
+   ],
+   "answer": 0,
+   "explain": "di + l' = dell'acqua."
+  },
+  {
+   "id": "ita-cibo-25",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Ordne die Mengenangaben zu.",
+   "pairs": [
+    [
+     "un chilo di",
+     "1 kg"
+    ],
+    [
+     "mezzo chilo di",
+     "500 g"
+    ],
+    [
+     "un etto di",
+     "100 g"
+    ],
+    [
+     "un litro di",
+     "1 Liter"
+    ],
+    [
+     "una bottiglia di",
+     "eine Flasche"
+    ]
+   ],
+   "explain": "Nach Mengenangaben steht nur di ohne Artikel: un chilo di mele."
+  },
+  {
+   "id": "ita-cibo-26",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Ein Kilo Tomaten: Welche Form ist richtig?",
+   "options": [
+    "un chilo di pomodori",
+    "un chilo dei pomodori",
+    "un chilo pomodori",
+    "un chilo da pomodori"
+   ],
+   "answer": 0,
+   "explain": "Nach Mengenangaben steht di ohne Artikel."
+  },
+  {
+   "id": "ita-cibo-27",
+   "topic": "cibo",
+   "format": "order",
+   "q": "Ordne das Gespräch auf dem Markt.",
+   "items": [
+    "Buongiorno, desidera?",
+    "Vorrei un chilo di mele, per favore.",
+    "Ecco a Lei. Altro?",
+    "No, basta così. Quanto costa?",
+    "Due euro e cinquanta."
+   ],
+   "explain": "Verkäufer fragt, Kundin bestellt, Verkäufer gibt die Ware, Kundin fragt nach dem Preis."
+  },
+  {
+   "id": "ita-cibo-28",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Wie fragst du nach dem Preis?",
+   "options": [
+    "Quanto costa?",
+    "Quanti anni hai?",
+    "Che ore sono?",
+    "Come stai?"
+   ],
+   "answer": 0,
+   "explain": "Quanto costa? = Wie viel kostet das?"
+  },
+  {
+   "id": "ita-cibo-29",
+   "topic": "cibo",
+   "format": "cloze",
+   "q": "Ergänze costa oder costano: Quanto ___ il gelato? Quanto ___ le fragole?",
+   "gaps": [
+    [
+     "costa",
+     "Costa"
+    ],
+    [
+     "costano",
+     "Costano"
+    ]
+   ],
+   "exact": true,
+   "explain": "Singular → costa, Plural → costano."
+  },
+  {
+   "id": "ita-cibo-30",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was bedeutet „Vorrei …“?",
+   "options": [
+    "Ich hätte gern …",
+    "Ich habe …",
+    "Ich muss …",
+    "Ich war …"
+   ],
+   "answer": 0,
+   "explain": "vorrei (von volere) ist die höfliche Form: Ich möchte / hätte gern."
+  },
+  {
+   "id": "ita-cibo-31",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Ordne die Mahlzeiten zu.",
+   "pairs": [
+    [
+     "la colazione",
+     "das Frühstück"
+    ],
+    [
+     "il pranzo",
+     "das Mittagessen"
+    ],
+    [
+     "la cena",
+     "das Abendessen"
+    ],
+    [
+     "la merenda",
+     "der Snack am Nachmittag"
+    ]
+   ],
+   "explain": "fare colazione = frühstücken, pranzare, cenare."
+  },
+  {
+   "id": "ita-cibo-32",
+   "topic": "cibo",
+   "format": "order",
+   "q": "Ordne die Gänge eines italienischen Essens.",
+   "items": [
+    "l'antipasto",
+    "il primo",
+    "il secondo con il contorno",
+    "il dolce"
+   ],
+   "explain": "Vorspeise, erster Gang (Pasta, Risotto, Suppe), Hauptgang (Fleisch, Fisch) mit Beilage, Nachtisch."
+  },
+  {
+   "id": "ita-cibo-33",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was isst man typischerweise als „primo piatto“?",
+   "options": [
+    "Pasta oder Risotto",
+    "Fleisch oder Fisch",
+    "Kuchen",
+    "Obstsalat"
+   ],
+   "answer": 0,
+   "explain": "Der primo ist meist Pasta, Risotto oder Suppe. Fleisch oder Fisch kommen als secondo."
+  },
+  {
+   "id": "ita-cibo-34",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was frühstücken viele Italienerinnen und Italiener?",
+   "options": [
+    "einen Cappuccino und ein Cornetto",
+    "Wurstbrot und Ei",
+    "Pasta mit Tomatensoße",
+    "Gemüsesuppe"
+   ],
+   "answer": 0,
+   "explain": "Das italienische Frühstück ist meist süß und klein, oft in einer Bar."
+  },
+  {
+   "id": "ita-cibo-35",
+   "topic": "cibo",
+   "format": "tf",
+   "q": "Die Pizza Margherita zeigt mit Basilikum, Mozzarella und Tomate die Farben der italienischen Flagge.",
+   "answer": true,
+   "explain": "Richtig: grün, weiß, rot."
+  },
+  {
+   "id": "ita-cibo-36",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Aus welcher Stadt stammt die Pizza?",
+   "options": [
+    "Napoli",
+    "Milano",
+    "Torino",
+    "Venezia"
+   ],
+   "answer": 0,
+   "explain": "Die Pizza wurde in Neapel (Napoli) berühmt."
+  },
+  {
+   "id": "ita-cibo-37",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was ist Parmigiano Reggiano?",
+   "options": [
+    "ein Hartkäse",
+    "ein Schinken",
+    "eine Nudelsorte",
+    "ein Nachtisch"
+   ],
+   "answer": 0,
+   "explain": "Parmigiano Reggiano ist ein Hartkäse aus der Gegend um Parma und Reggio Emilia."
+  },
+  {
+   "id": "ita-cibo-38",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was ist ein Tiramisù?",
+   "options": [
+    "ein Nachtisch mit Kaffee und Mascarpone",
+    "eine Pizza mit Schinken",
+    "eine Gemüsesuppe",
+    "ein Brot"
+   ],
+   "answer": 0,
+   "explain": "Tiramisù heißt wörtlich „zieh mich hoch“ und ist ein Dessert."
+  },
+  {
+   "id": "ita-cibo-39",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Im Restaurant: Ordne zu.",
+   "pairs": [
+    [
+     "il menù",
+     "die Speisekarte"
+    ],
+    [
+     "il cameriere",
+     "der Kellner"
+    ],
+    [
+     "il conto",
+     "die Rechnung"
+    ],
+    [
+     "la mancia",
+     "das Trinkgeld"
+    ],
+    [
+     "il coperto",
+     "die Gedeckgebühr"
+    ]
+   ],
+   "explain": "Il conto, per favore! = Die Rechnung, bitte!"
+  },
+  {
+   "id": "ita-cibo-40",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Übersetze: Ich habe Durst.",
+   "options": [
+    "Ho sete.",
+    "Sono sete.",
+    "Ho fame.",
+    "Faccio sete."
+   ],
+   "answer": 0,
+   "explain": "avere sete = Durst haben."
+  },
+  {
+   "id": "ita-cibo-41",
+   "topic": "cibo",
+   "format": "match",
+   "q": "Ordne die Formen von bere zu.",
+   "pairs": [
+    [
+     "io",
+     "bevo"
+    ],
+    [
+     "tu",
+     "bevi"
+    ],
+    [
+     "lei",
+     "beve"
+    ],
+    [
+     "noi",
+     "beviamo"
+    ],
+    [
+     "loro",
+     "bevono"
+    ]
+   ],
+   "explain": "bere (trinken) bildet die Formen mit dem Stamm bev-."
+  },
+  {
+   "id": "ita-cibo-42",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Bestelle höflich ein Wasser: „___ un'acqua, per favore.“ Schreib das fehlende Wort.",
+   "answers": [
+    "Vorrei",
+    "vorrei"
+   ],
+   "exact": true,
+   "explain": "vorrei = ich hätte gern. Höflicher als voglio."
+  },
+  {
+   "id": "ita-cibo-43",
+   "topic": "cibo",
+   "format": "tf",
+   "q": "Mit „la bar“ meint man in Italien ein Café, in dem man morgens Kaffee trinkt.",
+   "answer": false,
+   "explain": "Falsch: Es heißt il bar (männlich). Ein bar ist in Italien ein Café, in dem man frühstückt und Kaffee trinkt."
+  },
+  {
+   "id": "ita-cibo-44",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was bedeutet „Buon appetito!“?",
+   "options": [
+    "Guten Appetit!",
+    "Prost!",
+    "Lecker!",
+    "Ich bin satt."
+   ],
+   "answer": 0,
+   "explain": "Prost heißt Salute! oder Cin cin!"
+  },
+  {
+   "id": "ita-cibo-45",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Bilde die Form: voi (bere)",
+   "answers": [
+    "bevete",
+    "Bevete"
+   ],
+   "exact": true,
+   "explain": "bere: bevo, bevi, beve, beviamo, bevete, bevono."
+  },
+  {
+   "id": "ita-cibo-46",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Was bedeutet „Basta così, grazie.“?",
+   "options": [
+    "Das ist alles, danke.",
+    "Noch etwas mehr, bitte.",
+    "Das ist zu teuer.",
+    "Ich nehme das nicht."
+   ],
+   "answer": 0,
+   "explain": "Basta così = Das reicht so."
+  },
+  {
+   "id": "ita-cibo-47",
+   "topic": "cibo",
+   "format": "tf",
+   "q": "„Una pasta“ kann in Italien auch ein kleines süßes Gebäckstück sein.",
+   "answer": true,
+   "explain": "Richtig. la pasta sind Nudeln, una pasta ist auch ein Teilchen aus der Konditorei (pasticceria)."
+  },
+  {
+   "id": "ita-cibo-48",
+   "topic": "cibo",
+   "format": "mc",
+   "q": "Welches Wort ist kein Obst?",
+   "options": [
+    "la carota",
+    "la mela",
+    "la pera",
+    "la banana"
+   ],
+   "answer": 0,
+   "explain": "la carota (Karotte) ist Gemüse."
+  },
+  {
+   "id": "ita-cibo-49",
+   "topic": "cibo",
+   "format": "short",
+   "q": "Übersetze: Ich mag Eis.",
+   "answers": [
+    "Mi piace il gelato.",
+    "mi piace il gelato."
+   ],
+   "exact": true,
+   "explain": "Mi piace + Singular mit Artikel: Mi piace il gelato."
+  },
+  {
+   "id": "ita-cibo-50",
+   "topic": "cibo",
+   "format": "free",
+   "q": "Schreib einen kurzen Dialog (6 Zeilen) zwischen dir und einem Verkäufer auf dem Markt. Kaufe Obst und Gemüse und frag nach dem Preis.",
+   "model": "– Buongiorno! Desidera? – Buongiorno! Vorrei mezzo chilo di pomodori, per favore. – Ecco. Altro? – Sì, un chilo di mele. Quanto costa tutto? – Quattro euro. – Ecco a Lei. Grazie e arrivederci!",
+   "criteria": [
+    "Begrüßung und Abschied",
+    "vorrei",
+    "Mengenangaben mit di",
+    "Frage nach dem Preis"
+   ]
+  },
+  {
+   "id": "ita-citta-01",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „der Platz“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la piazza",
+    "La piazza"
+   ],
+   "exact": true,
+   "explain": "„der Platz“ heißt auf Italienisch „la piazza“."
+  },
+  {
+   "id": "ita-citta-02",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „la chiesa“ auf Deutsch?",
+   "answers": [
+    "die Kirche",
+    "Kirche"
+   ],
+   "explain": "„la chiesa“ bedeutet „die Kirche“."
+  },
+  {
+   "id": "ita-citta-03",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „das Museum“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il museo",
+    "Il museo"
+   ],
+   "exact": true,
+   "explain": "„das Museum“ heißt auf Italienisch „il museo“."
+  },
+  {
+   "id": "ita-citta-04",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „la stazione“ auf Deutsch?",
+   "answers": [
+    "der Bahnhof",
+    "Bahnhof"
+   ],
+   "explain": "„la stazione“ bedeutet „der Bahnhof“."
+  },
+  {
+   "id": "ita-citta-05",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „das Kino“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il cinema",
+    "Il cinema"
+   ],
+   "exact": true,
+   "explain": "„das Kino“ heißt auf Italienisch „il cinema“."
+  },
+  {
+   "id": "ita-citta-06",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „il supermercato“ auf Deutsch?",
+   "answers": [
+    "der Supermarkt",
+    "Supermarkt"
+   ],
+   "explain": "„il supermercato“ bedeutet „der Supermarkt“."
+  },
+  {
+   "id": "ita-citta-07",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „die Apotheke“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la farmacia",
+    "La farmacia"
+   ],
+   "exact": true,
+   "explain": "„die Apotheke“ heißt auf Italienisch „la farmacia“."
+  },
+  {
+   "id": "ita-citta-08",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „l'ospedale“ auf Deutsch?",
+   "answers": [
+    "das Krankenhaus",
+    "Krankenhaus",
+    "Klinik"
+   ],
+   "explain": "„l'ospedale“ bedeutet „das Krankenhaus“."
+  },
+  {
+   "id": "ita-citta-09",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „die Bibliothek“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la biblioteca",
+    "La biblioteca"
+   ],
+   "exact": true,
+   "explain": "„die Bibliothek“ heißt auf Italienisch „la biblioteca“."
+  },
+  {
+   "id": "ita-citta-10",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „il parco“ auf Deutsch?",
+   "answers": [
+    "der Park",
+    "Park"
+   ],
+   "explain": "„il parco“ bedeutet „der Park“."
+  },
+  {
+   "id": "ita-citta-11",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „die Brücke“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il ponte",
+    "Il ponte"
+   ],
+   "exact": true,
+   "explain": "„die Brücke“ heißt auf Italienisch „il ponte“."
+  },
+  {
+   "id": "ita-citta-12",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „il negozio“ auf Deutsch?",
+   "answers": [
+    "das Geschäft",
+    "Geschäft",
+    "Laden"
+   ],
+   "explain": "„il negozio“ bedeutet „das Geschäft“."
+  },
+  {
+   "id": "ita-citta-13",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „der Markt“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il mercato",
+    "Il mercato"
+   ],
+   "exact": true,
+   "explain": "„der Markt“ heißt auf Italienisch „il mercato“."
+  },
+  {
+   "id": "ita-citta-14",
+   "topic": "citta",
+   "format": "short",
+   "q": "Was bedeutet „la fermata“ auf Deutsch?",
+   "answers": [
+    "die Haltestelle",
+    "Haltestelle"
+   ],
+   "explain": "„la fermata“ bedeutet „die Haltestelle“."
+  },
+  {
+   "id": "ita-citta-15",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „das Stadtviertel“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il quartiere",
+    "Il quartiere"
+   ],
+   "exact": true,
+   "explain": "„das Stadtviertel“ heißt auf Italienisch „il quartiere“."
+  },
+  {
+   "id": "ita-citta-16",
+   "topic": "citta",
+   "format": "match",
+   "q": "Wortschatz Stadt, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la piazza",
+     "der Platz"
+    ],
+    [
+     "la chiesa",
+     "die Kirche"
+    ],
+    [
+     "il museo",
+     "das Museum"
+    ],
+    [
+     "la stazione",
+     "der Bahnhof"
+    ],
+    [
+     "il cinema",
+     "das Kino"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-citta-17",
+   "topic": "citta",
+   "format": "match",
+   "q": "Wortschatz Stadt, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il supermercato",
+     "der Supermarkt"
+    ],
+    [
+     "la farmacia",
+     "die Apotheke"
+    ],
+    [
+     "l'ospedale",
+     "das Krankenhaus"
+    ],
+    [
+     "la biblioteca",
+     "die Bibliothek"
+    ],
+    [
+     "il parco",
+     "der Park"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-citta-18",
+   "topic": "citta",
+   "format": "match",
+   "q": "Wortschatz Stadt, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il ponte",
+     "die Brücke"
+    ],
+    [
+     "il negozio",
+     "das Geschäft"
+    ],
+    [
+     "il mercato",
+     "der Markt"
+    ],
+    [
+     "la fermata",
+     "die Haltestelle"
+    ],
+    [
+     "il quartiere",
+     "das Stadtviertel"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-citta-19",
+   "topic": "citta",
+   "format": "match",
+   "q": "Ordne die Wegbeschreibungen zu.",
+   "pairs": [
+    [
+     "a destra",
+     "rechts"
+    ],
+    [
+     "a sinistra",
+     "links"
+    ],
+    [
+     "sempre dritto",
+     "immer geradeaus"
+    ],
+    [
+     "vicino a",
+     "in der Nähe von"
+    ],
+    [
+     "lontano da",
+     "weit weg von"
+    ]
+   ],
+   "explain": "Gira a destra! = Bieg rechts ab!"
+  },
+  {
+   "id": "ita-citta-20",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „Scusi, dov'è la stazione?“",
+   "options": [
+    "Entschuldigung, wo ist der Bahnhof?",
+    "Wann fährt der Zug?",
+    "Ist der Bahnhof weit?",
+    "Wie komme ich nach Hause?"
+   ],
+   "answer": 0,
+   "explain": "Scusi ist die höfliche Form (Lei) von scusa."
+  },
+  {
+   "id": "ita-citta-21",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „Gira a sinistra e poi vai sempre dritto.“?",
+   "options": [
+    "Bieg links ab und geh dann immer geradeaus.",
+    "Bieg rechts ab und bleib stehen.",
+    "Geh links vorbei und dann zurück.",
+    "Bieg links ab und dann rechts."
+   ],
+   "answer": 0,
+   "explain": "girare = abbiegen, a sinistra = links, sempre dritto = immer geradeaus."
+  },
+  {
+   "id": "ita-citta-22",
+   "topic": "citta",
+   "format": "match",
+   "q": "Ordne die Ortsangaben zu.",
+   "pairs": [
+    [
+     "davanti a",
+     "vor"
+    ],
+    [
+     "dietro",
+     "hinter"
+    ],
+    [
+     "accanto a",
+     "neben"
+    ],
+    [
+     "di fronte a",
+     "gegenüber von"
+    ],
+    [
+     "tra",
+     "zwischen"
+    ]
+   ],
+   "explain": "La farmacia è accanto alla chiesa = Die Apotheke ist neben der Kirche."
+  },
+  {
+   "id": "ita-citta-23",
+   "topic": "citta",
+   "format": "cloze",
+   "q": "Ergänze die verschmolzenen Präpositionen: Vado ___ cinema e poi ___ stazione.",
+   "gaps": [
+    [
+     "al",
+     "Al"
+    ],
+    [
+     "alla",
+     "Alla"
+    ]
+   ],
+   "exact": true,
+   "explain": "a + il = al, a + la = alla."
+  },
+  {
+   "id": "ita-citta-24",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Ergänze: Il libro è ___ tavolo.",
+   "options": [
+    "sul",
+    "sullo",
+    "sulla",
+    "sugli"
+   ],
+   "answer": 0,
+   "explain": "su + il = sul."
+  },
+  {
+   "id": "ita-citta-25",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Ergänze: La farmacia è vicino ___ stazione.",
+   "options": [
+    "alla",
+    "al",
+    "la",
+    "ai"
+   ],
+   "answer": 0,
+   "explain": "vicino a + la stazione = vicino alla stazione."
+  },
+  {
+   "id": "ita-citta-26",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Ergänze: Le chiavi sono ___ zaino.",
+   "options": [
+    "nello",
+    "nel",
+    "nella",
+    "negli"
+   ],
+   "answer": 0,
+   "explain": "in + lo = nello (zaino braucht lo)."
+  },
+  {
+   "id": "ita-citta-27",
+   "topic": "citta",
+   "format": "match",
+   "q": "Ordne die Verschmelzungen zu.",
+   "pairs": [
+    [
+     "di + il",
+     "del"
+    ],
+    [
+     "a + la",
+     "alla"
+    ],
+    [
+     "in + il",
+     "nel"
+    ],
+    [
+     "su + i",
+     "sui"
+    ],
+    [
+     "da + lo",
+     "dallo"
+    ]
+   ],
+   "explain": "Die Präpositionen di, a, da, in, su verschmelzen mit dem bestimmten Artikel."
+  },
+  {
+   "id": "ita-citta-28",
+   "topic": "citta",
+   "format": "short",
+   "q": "Verschmelze: in + la",
+   "answers": [
+    "nella",
+    "Nella"
+   ],
+   "exact": true,
+   "explain": "in wird zu ne-: nella."
+  },
+  {
+   "id": "ita-citta-29",
+   "topic": "citta",
+   "format": "short",
+   "q": "Verschmelze: di + gli",
+   "answers": [
+    "degli",
+    "Degli"
+   ],
+   "exact": true,
+   "explain": "di wird zu de-: degli."
+  },
+  {
+   "id": "ita-citta-30",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Wie fragst du, ob es in der Nähe eine Apotheke gibt?",
+   "options": [
+    "C'è una farmacia qui vicino?",
+    "Ci sono una farmacia qui vicino?",
+    "È una farmacia qui vicino?",
+    "Dove sono una farmacia?"
+   ],
+   "answer": 0,
+   "explain": "Gibt es …? = C'è …?"
+  },
+  {
+   "id": "ita-citta-31",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Übersetze: Ich gehe zu Fuß zur Schule.",
+   "options": [
+    "Vado a scuola a piedi.",
+    "Vado a scuola in piedi.",
+    "Vado a scuola con piedi.",
+    "Vado alla scuola da piedi."
+   ],
+   "answer": 0,
+   "explain": "a piedi = zu Fuß. in piedi heißt „stehend“."
+  },
+  {
+   "id": "ita-citta-32",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Ergänze: Vado in centro ___ autobus.",
+   "options": [
+    "in",
+    "a",
+    "da",
+    "su"
+   ],
+   "answer": 0,
+   "explain": "Verkehrsmittel mit in: in autobus, in treno, in bicicletta."
+  },
+  {
+   "id": "ita-citta-33",
+   "topic": "citta",
+   "format": "match",
+   "q": "Ordne die Wetterausdrücke zu.",
+   "pairs": [
+    [
+     "fa caldo",
+     "es ist heiß"
+    ],
+    [
+     "fa freddo",
+     "es ist kalt"
+    ],
+    [
+     "piove",
+     "es regnet"
+    ],
+    [
+     "nevica",
+     "es schneit"
+    ],
+    [
+     "c'è il sole",
+     "die Sonne scheint"
+    ]
+   ],
+   "explain": "Che tempo fa? = Wie ist das Wetter?"
+  },
+  {
+   "id": "ita-citta-34",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „Che tempo fa?“",
+   "options": [
+    "Wie ist das Wetter?",
+    "Wie spät ist es?",
+    "Was machst du?",
+    "Wie lange dauert es?"
+   ],
+   "answer": 0,
+   "explain": "il tempo = das Wetter (und die Zeit)."
+  },
+  {
+   "id": "ita-citta-35",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „C'è vento.“?",
+   "options": [
+    "Es ist windig.",
+    "Es ist neblig.",
+    "Es gewittert.",
+    "Es ist bewölkt."
+   ],
+   "answer": 0,
+   "explain": "il vento = der Wind. Bewölkt = è nuvoloso, neblig = c'è nebbia."
+  },
+  {
+   "id": "ita-citta-36",
+   "topic": "citta",
+   "format": "short",
+   "q": "Übersetze: Es regnet.",
+   "answers": [
+    "Piove.",
+    "piove."
+   ],
+   "exact": true,
+   "explain": "piovere = regnen: piove."
+  },
+  {
+   "id": "ita-citta-37",
+   "topic": "citta",
+   "format": "order",
+   "q": "Ordne die Jahreszeiten, beginnend mit dem Frühling.",
+   "items": [
+    "la primavera",
+    "l'estate",
+    "l'autunno",
+    "l'inverno"
+   ],
+   "explain": "Frühling, Sommer, Herbst, Winter. l'estate ist weiblich."
+  },
+  {
+   "id": "ita-citta-38",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Welche Jahreszeit ist „l'estate“?",
+   "options": [
+    "der Sommer",
+    "der Herbst",
+    "der Winter",
+    "der Frühling"
+   ],
+   "answer": 0,
+   "explain": "l'estate = der Sommer."
+  },
+  {
+   "id": "ita-citta-39",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „der Winter“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'inverno",
+    "L'inverno",
+    "l’inverno",
+    "L’inverno"
+   ],
+   "exact": true,
+   "explain": "l'inverno = der Winter."
+  },
+  {
+   "id": "ita-citta-40",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „Abito in un appartamento.“?",
+   "options": [
+    "Ich wohne in einer Wohnung.",
+    "Ich wohne in einem Haus mit Garten.",
+    "Ich wohne auf dem Land.",
+    "Ich wohne im Zentrum."
+   ],
+   "answer": 0,
+   "explain": "l'appartamento = die Wohnung, la casa = das Haus."
+  },
+  {
+   "id": "ita-citta-41",
+   "topic": "citta",
+   "format": "match",
+   "q": "Ordne die Räume zu.",
+   "pairs": [
+    [
+     "la cucina",
+     "die Küche"
+    ],
+    [
+     "il bagno",
+     "das Badezimmer"
+    ],
+    [
+     "la camera",
+     "das Zimmer"
+    ],
+    [
+     "il soggiorno",
+     "das Wohnzimmer"
+    ],
+    [
+     "il giardino",
+     "der Garten"
+    ]
+   ],
+   "explain": "la mia camera = mein Zimmer."
+  },
+  {
+   "id": "ita-citta-42",
+   "topic": "citta",
+   "format": "tf",
+   "q": "„Erfurt è il capoluogo della Turingia“ bedeutet: Erfurt ist die Landeshauptstadt Thüringens.",
+   "answer": true,
+   "explain": "Richtig. il capoluogo = Hauptstadt einer Region oder eines Bundeslandes."
+  },
+  {
+   "id": "ita-citta-43",
+   "topic": "citta",
+   "format": "short",
+   "q": "Wie heißt „Thüringen“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la Turingia",
+    "La Turingia"
+   ],
+   "exact": true,
+   "explain": "la Turingia. Bundesländer haben einen Artikel: la Baviera, la Sassonia."
+  },
+  {
+   "id": "ita-citta-44",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „la Wartburg si trova vicino a Eisenach“?",
+   "options": [
+    "Die Wartburg liegt in der Nähe von Eisenach.",
+    "Die Wartburg ist weit von Eisenach.",
+    "Die Wartburg ist in Eisenach geschlossen.",
+    "Die Wartburg wurde in Eisenach gebaut."
+   ],
+   "answer": 0,
+   "explain": "trovarsi = sich befinden, liegen."
+  },
+  {
+   "id": "ita-citta-45",
+   "topic": "citta",
+   "format": "short",
+   "q": "Bilde den Imperativ (tu): girare",
+   "answers": [
+    "gira",
+    "Gira"
+   ],
+   "exact": true,
+   "explain": "-are-Verb: gira! = bieg ab!"
+  },
+  {
+   "id": "ita-citta-46",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „È lontano?“",
+   "options": [
+    "Ist es weit?",
+    "Ist es nah?",
+    "Ist es geschlossen?",
+    "Ist es links?"
+   ],
+   "answer": 0,
+   "explain": "lontano = weit weg, vicino = nah."
+  },
+  {
+   "id": "ita-citta-47",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Ergänze: Andiamo ___ zoo.",
+   "options": [
+    "allo",
+    "al",
+    "alla",
+    "all'"
+   ],
+   "answer": 0,
+   "explain": "a + lo = allo (zoo braucht lo)."
+  },
+  {
+   "id": "ita-citta-48",
+   "topic": "citta",
+   "format": "mc",
+   "q": "Was bedeutet „È nuvoloso.“?",
+   "options": [
+    "Es ist bewölkt.",
+    "Es ist neblig.",
+    "Es regnet.",
+    "Die Sonne scheint."
+   ],
+   "answer": 0,
+   "explain": "la nuvola = die Wolke."
+  },
+  {
+   "id": "ita-citta-49",
+   "topic": "citta",
+   "format": "free",
+   "q": "Beschreibe auf Italienisch den Weg von deiner Schule zum Bahnhof oder zu einem anderen Ort (4–5 Sätze).",
+   "model": "Esci dalla scuola e gira a destra. Vai sempre dritto fino alla piazza. Poi gira a sinistra. La stazione è accanto al supermercato, di fronte al parco.",
+   "criteria": [
+    "Imperativ tu (gira, vai)",
+    "Richtungsangaben",
+    "verschmolzene Präpositionen",
+    "Ortsangaben"
+   ]
+  },
+  {
+   "id": "ita-giornata-01",
+   "topic": "giornata",
+   "format": "cloze",
+   "q": "Konjugiere „alzarsi“: io ___, tu ___, lui ___, noi ___",
+   "gaps": [
+    [
+     "mi alzo",
+     "Mi alzo"
+    ],
+    [
+     "ti alzi",
+     "Ti alzi"
+    ],
+    [
+     "si alza",
+     "Si alza"
+    ],
+    [
+     "ci alziamo",
+     "Ci alziamo"
+    ]
+   ],
+   "exact": true,
+   "explain": "Reflexivpronomen: mi, ti, si, ci, vi, si + Verbform: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano."
+  },
+  {
+   "id": "ita-giornata-02",
+   "topic": "giornata",
+   "format": "cloze",
+   "q": "Konjugiere „svegliarsi“: io ___, tu ___, noi ___, loro ___",
+   "gaps": [
+    [
+     "mi sveglio",
+     "Mi sveglio"
+    ],
+    [
+     "ti svegli",
+     "Ti svegli"
+    ],
+    [
+     "ci svegliamo",
+     "Ci svegliamo"
+    ],
+    [
+     "si svegliano",
+     "Si svegliano"
+    ]
+   ],
+   "exact": true,
+   "explain": "svegliarsi = aufwachen: mi sveglio, ti svegli, si sveglia, ci svegliamo, vi svegliate, si svegliano."
+  },
+  {
+   "id": "ita-giornata-03",
+   "topic": "giornata",
+   "format": "cloze",
+   "q": "Konjugiere „vestirsi“: io ___, lei ___, voi ___, loro ___",
+   "gaps": [
+    [
+     "mi vesto",
+     "Mi vesto"
+    ],
+    [
+     "si veste",
+     "Si veste"
+    ],
+    [
+     "vi vestite",
+     "Vi vestite"
+    ],
+    [
+     "si vestono",
+     "Si vestono"
+    ]
+   ],
+   "exact": true,
+   "explain": "vestirsi (-ire): mi vesto, ti vesti, si veste, ci vestiamo, vi vestite, si vestono."
+  },
+  {
+   "id": "ita-giornata-04",
+   "topic": "giornata",
+   "format": "cloze",
+   "q": "Konjugiere „lavarsi“: tu ___, noi ___, voi ___, loro ___",
+   "gaps": [
+    [
+     "ti lavi",
+     "Ti lavi"
+    ],
+    [
+     "ci laviamo",
+     "Ci laviamo"
+    ],
+    [
+     "vi lavate",
+     "Vi lavate"
+    ],
+    [
+     "si lavano",
+     "Si lavano"
+    ]
+   ],
+   "exact": true,
+   "explain": "lavarsi: mi lavo, ti lavi, si lava, ci laviamo, vi lavate, si lavano."
+  },
+  {
+   "id": "ita-giornata-05",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Bilde die Form: voi (divertirsi)",
+   "answers": [
+    "vi divertite",
+    "Vi divertite"
+   ],
+   "exact": true,
+   "explain": "divertirsi = Spaß haben: vi divertite."
+  },
+  {
+   "id": "ita-giornata-06",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Bilde die Form: lei (pettinarsi)",
+   "answers": [
+    "si pettina",
+    "Si pettina"
+   ],
+   "exact": true,
+   "explain": "pettinarsi = sich kämmen: si pettina."
+  },
+  {
+   "id": "ita-giornata-07",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Bilde die Form: noi (riposarsi)",
+   "answers": [
+    "ci riposiamo",
+    "Ci riposiamo"
+   ],
+   "exact": true,
+   "explain": "riposarsi = sich ausruhen: ci riposiamo."
+  },
+  {
+   "id": "ita-giornata-08",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Bilde die Form: loro (addormentarsi)",
+   "answers": [
+    "si addormentano",
+    "Si addormentano"
+   ],
+   "exact": true,
+   "explain": "addormentarsi = einschlafen: si addormentano."
+  },
+  {
+   "id": "ita-giornata-09",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Wie heißt „aufwachen“ auf Italienisch?",
+   "answers": [
+    "svegliarsi",
+    "Svegliarsi"
+   ],
+   "exact": true,
+   "explain": "„aufwachen“ heißt auf Italienisch „svegliarsi“."
+  },
+  {
+   "id": "ita-giornata-10",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Was bedeutet „alzarsi“ auf Deutsch?",
+   "answers": [
+    "aufstehen"
+   ],
+   "explain": "„alzarsi“ bedeutet „aufstehen“."
+  },
+  {
+   "id": "ita-giornata-11",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Wie heißt „sich waschen“ auf Italienisch?",
+   "answers": [
+    "lavarsi",
+    "Lavarsi"
+   ],
+   "exact": true,
+   "explain": "„sich waschen“ heißt auf Italienisch „lavarsi“."
+  },
+  {
+   "id": "ita-giornata-12",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Was bedeutet „vestirsi“ auf Deutsch?",
+   "answers": [
+    "sich anziehen"
+   ],
+   "explain": "„vestirsi“ bedeutet „sich anziehen“."
+  },
+  {
+   "id": "ita-giornata-13",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Wie heißt „duschen“ auf Italienisch?",
+   "answers": [
+    "farsi la doccia",
+    "Farsi la doccia"
+   ],
+   "exact": true,
+   "explain": "„duschen“ heißt auf Italienisch „farsi la doccia“."
+  },
+  {
+   "id": "ita-giornata-14",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Was bedeutet „pettinarsi“ auf Deutsch?",
+   "answers": [
+    "sich kämmen"
+   ],
+   "explain": "„pettinarsi“ bedeutet „sich kämmen“."
+  },
+  {
+   "id": "ita-giornata-15",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Wie heißt „sich die Zähne putzen“ auf Italienisch?",
+   "answers": [
+    "lavarsi i denti",
+    "Lavarsi i denti"
+   ],
+   "exact": true,
+   "explain": "„sich die Zähne putzen“ heißt auf Italienisch „lavarsi i denti“."
+  },
+  {
+   "id": "ita-giornata-16",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Was bedeutet „fare colazione“ auf Deutsch?",
+   "answers": [
+    "frühstücken"
+   ],
+   "explain": "„fare colazione“ bedeutet „frühstücken“."
+  },
+  {
+   "id": "ita-giornata-17",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Wie heißt „zu Mittag essen“ auf Italienisch?",
+   "answers": [
+    "pranzare",
+    "Pranzare"
+   ],
+   "exact": true,
+   "explain": "„zu Mittag essen“ heißt auf Italienisch „pranzare“."
+  },
+  {
+   "id": "ita-giornata-18",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Was bedeutet „cenare“ auf Deutsch?",
+   "answers": [
+    "zu Abend essen",
+    "Abendbrot essen",
+    "Abend essen"
+   ],
+   "explain": "„cenare“ bedeutet „zu Abend essen“."
+  },
+  {
+   "id": "ita-giornata-19",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Wie heißt „ins Bett gehen“ auf Italienisch?",
+   "answers": [
+    "andare a letto",
+    "Andare a letto"
+   ],
+   "exact": true,
+   "explain": "„ins Bett gehen“ heißt auf Italienisch „andare a letto“."
+  },
+  {
+   "id": "ita-giornata-20",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Was bedeutet „addormentarsi“ auf Deutsch?",
+   "answers": [
+    "einschlafen"
+   ],
+   "explain": "„addormentarsi“ bedeutet „einschlafen“."
+  },
+  {
+   "id": "ita-giornata-21",
+   "topic": "giornata",
+   "format": "match",
+   "q": "Wortschatz Tagesablauf, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "svegliarsi",
+     "aufwachen"
+    ],
+    [
+     "alzarsi",
+     "aufstehen"
+    ],
+    [
+     "lavarsi",
+     "sich waschen"
+    ],
+    [
+     "vestirsi",
+     "sich anziehen"
+    ],
+    [
+     "farsi la doccia",
+     "duschen"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-giornata-22",
+   "topic": "giornata",
+   "format": "match",
+   "q": "Wortschatz Tagesablauf, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "pettinarsi",
+     "sich kämmen"
+    ],
+    [
+     "lavarsi i denti",
+     "sich die Zähne putzen"
+    ],
+    [
+     "fare colazione",
+     "frühstücken"
+    ],
+    [
+     "pranzare",
+     "zu Mittag essen"
+    ],
+    [
+     "cenare",
+     "zu Abend essen"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-giornata-23",
+   "topic": "giornata",
+   "format": "order",
+   "q": "Ordne Mias Morgen.",
+   "items": [
+    "Mi sveglio alle sei e mezza.",
+    "Mi alzo subito.",
+    "Mi faccio la doccia.",
+    "Mi vesto.",
+    "Faccio colazione.",
+    "Vado a scuola."
+   ],
+   "explain": "Aufwachen, aufstehen, duschen, anziehen, frühstücken, losgehen."
+  },
+  {
+   "id": "ita-giornata-24",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Übersetze: Ich stehe um 7 Uhr auf.",
+   "options": [
+    "Mi alzo alle sette.",
+    "Mi alzo a sette.",
+    "Alzo alle sette.",
+    "Mi alziamo alle sette."
+   ],
+   "answer": 0,
+   "explain": "alzarsi ist reflexiv: mi alzo. Uhrzeit: alle sette."
+  },
+  {
+   "id": "ita-giornata-25",
+   "topic": "giornata",
+   "format": "tf",
+   "q": "Das Reflexivpronomen steht vor dem konjugierten Verb: Mi lavo.",
+   "answer": true,
+   "explain": "Richtig. Beim Infinitiv wird es angehängt: lavarmi."
+  },
+  {
+   "id": "ita-giornata-26",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Ergänze: Domani devo ___ presto.",
+   "options": [
+    "alzarmi",
+    "alzarsi",
+    "mi alzare",
+    "alzare"
+   ],
+   "answer": 0,
+   "explain": "Nach Modalverben hängt man das Pronomen an den Infinitiv: devo alzarmi (oder: mi devo alzare)."
+  },
+  {
+   "id": "ita-giornata-27",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Was ist der Unterschied? „Lavo la macchina“ – „Mi lavo“",
+   "options": [
+    "Ich wasche das Auto – Ich wasche mich",
+    "Ich wasche mich – Ich wasche das Auto",
+    "Beides heißt: Ich wasche mich",
+    "Beides heißt: Ich wasche das Auto"
+   ],
+   "answer": 0,
+   "explain": "Mit Reflexivpronomen tut man etwas an sich selbst."
+  },
+  {
+   "id": "ita-giornata-28",
+   "topic": "giornata",
+   "format": "match",
+   "q": "Ordne die Tageszeiten zu.",
+   "pairs": [
+    [
+     "la mattina",
+     "morgens"
+    ],
+    [
+     "il pomeriggio",
+     "nachmittags"
+    ],
+    [
+     "la sera",
+     "abends"
+    ],
+    [
+     "la notte",
+     "nachts"
+    ],
+    [
+     "di solito",
+     "normalerweise"
+    ]
+   ],
+   "explain": "La mattina vado a scuola. Il pomeriggio faccio i compiti."
+  },
+  {
+   "id": "ita-giornata-29",
+   "topic": "giornata",
+   "format": "order",
+   "q": "Ordne die Zeitwörter für eine Erzählung.",
+   "items": [
+    "prima",
+    "poi",
+    "dopo",
+    "alla fine"
+   ],
+   "explain": "zuerst – dann – danach – am Ende."
+  },
+  {
+   "id": "ita-giornata-30",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Übersetze: einmal pro Woche",
+   "options": [
+    "una volta alla settimana",
+    "una settimana alla volta",
+    "un giorno la volta",
+    "un tempo alla settimana"
+   ],
+   "answer": 0,
+   "explain": "la volta = das Mal: una volta, due volte alla settimana."
+  },
+  {
+   "id": "ita-giornata-31",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Wann wacht Mia auf?",
+   "options": [
+    "um 6:45 Uhr",
+    "um 6:15 Uhr",
+    "um 7:30 Uhr",
+    "um 7:45 Uhr"
+   ],
+   "answer": 0,
+   "text": "Di solito Mia si sveglia alle sei e quarantacinque. Si lava, si veste e fa colazione con suo fratello. Alle sette e mezza va a scuola in autobus. Le lezioni finiscono all'una e mezza. Il pomeriggio fa i compiti e due volte alla settimana va a nuotare. Cena alle otto con la famiglia e va a letto alle dieci.",
+   "explain": "sei e quarantacinque = 6:45."
+  },
+  {
+   "id": "ita-giornata-32",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Wie kommt Mia zur Schule?",
+   "options": [
+    "mit dem Bus",
+    "zu Fuß",
+    "mit dem Fahrrad",
+    "mit dem Auto"
+   ],
+   "answer": 0,
+   "text": "Di solito Mia si sveglia alle sei e quarantacinque. Si lava, si veste e fa colazione con suo fratello. Alle sette e mezza va a scuola in autobus. Le lezioni finiscono all'una e mezza. Il pomeriggio fa i compiti e due volte alla settimana va a nuotare. Cena alle otto con la famiglia e va a letto alle dieci.",
+   "explain": "in autobus = mit dem Bus."
+  },
+  {
+   "id": "ita-giornata-33",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Wie oft geht Mia schwimmen?",
+   "options": [
+    "zweimal pro Woche",
+    "jeden Tag",
+    "einmal pro Woche",
+    "am Wochenende"
+   ],
+   "answer": 0,
+   "text": "Di solito Mia si sveglia alle sei e quarantacinque. Si lava, si veste e fa colazione con suo fratello. Alle sette e mezza va a scuola in autobus. Le lezioni finiscono all'una e mezza. Il pomeriggio fa i compiti e due volte alla settimana va a nuotare. Cena alle otto con la famiglia e va a letto alle dieci.",
+   "explain": "due volte alla settimana = zweimal pro Woche."
+  },
+  {
+   "id": "ita-giornata-34",
+   "topic": "giornata",
+   "format": "tf",
+   "q": "Mia isst um 19 Uhr zu Abend.",
+   "answer": false,
+   "text": "Di solito Mia si sveglia alle sei e quarantacinque. Si lava, si veste e fa colazione con suo fratello. Alle sette e mezza va a scuola in autobus. Le lezioni finiscono all'una e mezza. Il pomeriggio fa i compiti e due volte alla settimana va a nuotare. Cena alle otto con la famiglia e va a letto alle dieci.",
+   "explain": "Falsch: „Cena alle otto“ = um 20 Uhr."
+  },
+  {
+   "id": "ita-giornata-35",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Übersetze: Er geht um zehn Uhr ins Bett.",
+   "answers": [
+    "Va a letto alle dieci.",
+    "va a letto alle dieci.",
+    "Lui va a letto alle dieci.",
+    "lui va a letto alle dieci."
+   ],
+   "exact": true,
+   "explain": "andare a letto = ins Bett gehen."
+  },
+  {
+   "id": "ita-giornata-36",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Welche Form passt? Noi ___ sempre alle sette.",
+   "options": [
+    "ci alziamo",
+    "si alziamo",
+    "ci alzano",
+    "vi alziamo"
+   ],
+   "answer": 0,
+   "explain": "noi → ci alziamo."
+  },
+  {
+   "id": "ita-giornata-37",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Welche Form passt? Ragazzi, a che ora ___ la mattina?",
+   "options": [
+    "vi svegliate",
+    "ci svegliate",
+    "si svegliano",
+    "ti svegli"
+   ],
+   "answer": 0,
+   "explain": "Ragazzi = ihr → vi svegliate."
+  },
+  {
+   "id": "ita-giornata-38",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Bilde die Form: tu (farsi la doccia)",
+   "answers": [
+    "ti fai la doccia",
+    "Ti fai la doccia"
+   ],
+   "exact": true,
+   "explain": "fare: tu fai. Mit Pronomen: ti fai la doccia."
+  },
+  {
+   "id": "ita-giornata-39",
+   "topic": "giornata",
+   "format": "tf",
+   "q": "„chiamarsi“ ist ein reflexives Verb: Mi chiamo Ben.",
+   "answer": true,
+   "explain": "Richtig. Wörtlich: Ich nenne mich Ben."
+  },
+  {
+   "id": "ita-giornata-40",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Was bedeutet „Mi diverto molto con i miei amici.“?",
+   "options": [
+    "Ich habe viel Spaß mit meinen Freunden.",
+    "Ich streite oft mit meinen Freunden.",
+    "Ich treffe meine Freunde selten.",
+    "Ich langweile mich mit meinen Freunden."
+   ],
+   "answer": 0,
+   "explain": "divertirsi = Spaß haben, sich amüsieren."
+  },
+  {
+   "id": "ita-giornata-41",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Was bedeutet „Il sabato mi riposo.“?",
+   "options": [
+    "Samstags ruhe ich mich aus.",
+    "Samstags stehe ich früh auf.",
+    "Am Samstag gehe ich aus.",
+    "Samstags arbeite ich."
+   ],
+   "answer": 0,
+   "explain": "riposarsi = sich ausruhen. Il sabato (mit Artikel) = jeden Samstag."
+  },
+  {
+   "id": "ita-giornata-42",
+   "topic": "giornata",
+   "format": "tf",
+   "q": "„Il lunedì vado in piscina“ bedeutet: Montags gehe ich (immer) ins Schwimmbad.",
+   "answer": true,
+   "explain": "Richtig. Mit Artikel heißt es „jeden Montag“, ohne Artikel (lunedì) „am kommenden Montag“."
+  },
+  {
+   "id": "ita-giornata-43",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Bilde die Form: tu (prepararsi)",
+   "answers": [
+    "ti prepari",
+    "Ti prepari"
+   ],
+   "exact": true,
+   "explain": "prepararsi = sich fertig machen: ti prepari."
+  },
+  {
+   "id": "ita-giornata-44",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Was bedeutet „Mi annoio.“?",
+   "options": [
+    "Ich langweile mich.",
+    "Ich ärgere mich.",
+    "Ich beeile mich.",
+    "Ich ruhe mich aus."
+   ],
+   "answer": 0,
+   "explain": "annoiarsi = sich langweilen."
+  },
+  {
+   "id": "ita-giornata-45",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Ergänze: A che ora ___ (tu)? – Alle sette.",
+   "options": [
+    "ti alzi",
+    "si alza",
+    "mi alzo",
+    "vi alzate"
+   ],
+   "answer": 0,
+   "explain": "tu → ti alzi."
+  },
+  {
+   "id": "ita-giornata-46",
+   "topic": "giornata",
+   "format": "tf",
+   "q": "„Faccio colazione“ bedeutet: Ich frühstücke.",
+   "answer": true,
+   "explain": "Richtig. fare colazione = frühstücken."
+  },
+  {
+   "id": "ita-giornata-47",
+   "topic": "giornata",
+   "format": "mc",
+   "q": "Wie heißt „sich beeilen“ auf Italienisch?",
+   "options": [
+    "sbrigarsi",
+    "svegliarsi",
+    "sedersi",
+    "riposarsi"
+   ],
+   "answer": 0,
+   "explain": "sbrigarsi = sich beeilen: Sbrigati! = Beeil dich!"
+  },
+  {
+   "id": "ita-giornata-48",
+   "topic": "giornata",
+   "format": "short",
+   "q": "Übersetze: Wir waschen uns.",
+   "answers": [
+    "Ci laviamo.",
+    "ci laviamo.",
+    "Noi ci laviamo.",
+    "noi ci laviamo."
+   ],
+   "exact": true,
+   "explain": "noi → ci laviamo."
+  },
+  {
+   "id": "ita-giornata-49",
+   "topic": "giornata",
+   "format": "free",
+   "q": "Beschreibe deinen Tagesablauf an einem Schultag auf Italienisch (6 Sätze, mit reflexiven Verben und Uhrzeiten).",
+   "model": "Di solito mi sveglio alle sei e mezza. Mi alzo, mi lavo e mi vesto. Alle sette faccio colazione. Poi vado a scuola in bicicletta. Il pomeriggio faccio i compiti e gioco a calcio. La sera ceno con la mia famiglia e vado a letto alle dieci.",
+   "criteria": [
+    "reflexive Verben mit richtigem Pronomen",
+    "Uhrzeiten mit alle",
+    "Zeitwörter (poi, dopo …)",
+    "mindestens sechs Sätze"
+   ]
+  },
+  {
+   "id": "ita-passato-01",
+   "topic": "passato",
+   "format": "tf",
+   "q": "Das passato prossimo bildet man mit avere oder essere im Präsens und dem Partizip.",
+   "answer": true,
+   "explain": "Richtig: ho mangiato, sono andato."
+  },
+  {
+   "id": "ita-passato-02",
+   "topic": "passato",
+   "format": "match",
+   "q": "Ordne die regelmäßigen Partizipien zu.",
+   "pairs": [
+    [
+     "parlare",
+     "parlato"
+    ],
+    [
+     "avere",
+     "avuto"
+    ],
+    [
+     "dormire",
+     "dormito"
+    ],
+    [
+     "capire",
+     "capito"
+    ],
+    [
+     "ricevere",
+     "ricevuto"
+    ]
+   ],
+   "explain": "-are → -ato, -ere → -uto, -ire → -ito."
+  },
+  {
+   "id": "ita-passato-03",
+   "topic": "passato",
+   "format": "match",
+   "q": "Ordne die unregelmäßigen Partizipien zu (1).",
+   "pairs": [
+    [
+     "fare",
+     "fatto"
+    ],
+    [
+     "leggere",
+     "letto"
+    ],
+    [
+     "scrivere",
+     "scritto"
+    ],
+    [
+     "vedere",
+     "visto"
+    ],
+    [
+     "prendere",
+     "preso"
+    ]
+   ],
+   "explain": "Diese Partizipien muss man auswendig lernen."
+  },
+  {
+   "id": "ita-passato-04",
+   "topic": "passato",
+   "format": "match",
+   "q": "Ordne die unregelmäßigen Partizipien zu (2).",
+   "pairs": [
+    [
+     "aprire",
+     "aperto"
+    ],
+    [
+     "dire",
+     "detto"
+    ],
+    [
+     "mettere",
+     "messo"
+    ],
+    [
+     "bere",
+     "bevuto"
+    ],
+    [
+     "chiudere",
+     "chiuso"
+    ]
+   ],
+   "explain": "Auch diese Formen sind unregelmäßig."
+  },
+  {
+   "id": "ita-passato-05",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „venire“?",
+   "answers": [
+    "venuto",
+    "Venuto"
+   ],
+   "exact": true,
+   "explain": "venire → venuto: sono venuto/a."
+  },
+  {
+   "id": "ita-passato-06",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „nascere“?",
+   "answers": [
+    "nato",
+    "Nato"
+   ],
+   "exact": true,
+   "explain": "nascere → nato: Sono nata nel 2013."
+  },
+  {
+   "id": "ita-passato-07",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „essere“?",
+   "answers": [
+    "stato",
+    "Stato"
+   ],
+   "exact": true,
+   "explain": "essere und stare haben dasselbe Partizip: stato."
+  },
+  {
+   "id": "ita-passato-08",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „rimanere“?",
+   "answers": [
+    "rimasto",
+    "Rimasto"
+   ],
+   "exact": true,
+   "explain": "rimanere → rimasto: Sono rimasto a casa."
+  },
+  {
+   "id": "ita-passato-09",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Ieri Ben ___ andato al cinema.",
+   "options": [
+    "è",
+    "ha",
+    "sono",
+    "hanno"
+   ],
+   "answer": 0,
+   "explain": "Verben der Bewegung (andare, venire, partire, arrivare …) bilden das passato prossimo mit essere."
+  },
+  {
+   "id": "ita-passato-10",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Mia ___ mangiato una pizza.",
+   "options": [
+    "ha",
+    "è",
+    "hanno",
+    "sono"
+   ],
+   "answer": 0,
+   "explain": "Die meisten Verben bilden das passato prossimo mit avere."
+  },
+  {
+   "id": "ita-passato-11",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Noi ___ arrivati tardi.",
+   "options": [
+    "siamo",
+    "abbiamo",
+    "sono",
+    "hanno"
+   ],
+   "answer": 0,
+   "explain": "arrivare → essere: siamo arrivati."
+  },
+  {
+   "id": "ita-passato-12",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Loro ___ visto un film.",
+   "options": [
+    "hanno",
+    "sono",
+    "abbiamo",
+    "siete"
+   ],
+   "answer": 0,
+   "explain": "vedere → avere: hanno visto."
+  },
+  {
+   "id": "ita-passato-13",
+   "topic": "passato",
+   "format": "cloze",
+   "q": "Ergänze die Endungen: Mia è andat___ a Roma. Ben e Jonas sono partit___ ieri.",
+   "gaps": [
+    [
+     "a",
+     "A"
+    ],
+    [
+     "i",
+     "I"
+    ]
+   ],
+   "exact": true,
+   "explain": "Bei essere passt sich das Partizip an das Subjekt an: Mia → andata, Ben e Jonas → partiti."
+  },
+  {
+   "id": "ita-passato-14",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Le ragazze sono ___ alle otto.",
+   "options": [
+    "uscite",
+    "usciti",
+    "uscito",
+    "uscita"
+   ],
+   "answer": 0,
+   "explain": "le ragazze = weiblich Plural → uscite."
+  },
+  {
+   "id": "ita-passato-15",
+   "topic": "passato",
+   "format": "tf",
+   "q": "Mit avere passt sich das Partizip normalerweise nicht an das Subjekt an: Mia ha mangiato.",
+   "answer": true,
+   "explain": "Richtig. Nur mit essere richtet sich das Partizip nach dem Subjekt."
+  },
+  {
+   "id": "ita-passato-16",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Lea erzählt: Stamattina mi sono ___ alle sette.",
+   "options": [
+    "alzata",
+    "alzato",
+    "alzati",
+    "alzate"
+   ],
+   "answer": 0,
+   "explain": "Reflexive Verben bilden das passato prossimo mit essere. Lea → alzata."
+  },
+  {
+   "id": "ita-passato-17",
+   "topic": "passato",
+   "format": "short",
+   "q": "Ben erzählt: Ich bin um 7 Uhr aufgestanden.",
+   "answers": [
+    "Mi sono alzato alle sette.",
+    "mi sono alzato alle sette."
+   ],
+   "exact": true,
+   "explain": "Ben ist männlich: mi sono alzato."
+  },
+  {
+   "id": "ita-passato-18",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: io (mangiare)",
+   "answers": [
+    "ho mangiato",
+    "Ho mangiato"
+   ],
+   "exact": true,
+   "explain": "mangiare → avere + mangiato."
+  },
+  {
+   "id": "ita-passato-19",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: tu (dormire)",
+   "answers": [
+    "hai dormito",
+    "Hai dormito"
+   ],
+   "exact": true,
+   "explain": "dormire → hai dormito."
+  },
+  {
+   "id": "ita-passato-20",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: noi (fare)",
+   "answers": [
+    "abbiamo fatto",
+    "Abbiamo fatto"
+   ],
+   "exact": true,
+   "explain": "fare → fatto (unregelmäßig)."
+  },
+  {
+   "id": "ita-passato-21",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: lei – Mia (andare)",
+   "answers": [
+    "è andata",
+    "È andata"
+   ],
+   "exact": true,
+   "explain": "andare → essere, Mia ist weiblich: è andata."
+  },
+  {
+   "id": "ita-passato-22",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: loro (scrivere)",
+   "answers": [
+    "hanno scritto",
+    "Hanno scritto"
+   ],
+   "exact": true,
+   "explain": "scrivere → scritto."
+  },
+  {
+   "id": "ita-passato-23",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: voi (leggere)",
+   "answers": [
+    "avete letto",
+    "Avete letto"
+   ],
+   "exact": true,
+   "explain": "leggere → letto."
+  },
+  {
+   "id": "ita-passato-24",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: lui – Jonas (tornare)",
+   "answers": [
+    "è tornato",
+    "È tornato"
+   ],
+   "exact": true,
+   "explain": "tornare → essere: è tornato."
+  },
+  {
+   "id": "ita-passato-25",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: io (vedere)",
+   "answers": [
+    "ho visto",
+    "Ho visto"
+   ],
+   "exact": true,
+   "explain": "vedere → visto."
+  },
+  {
+   "id": "ita-passato-26",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: noi – Mia und Lea (venire)",
+   "answers": [
+    "siamo venute",
+    "Siamo venute"
+   ],
+   "exact": true,
+   "explain": "venire → essere; Mia und Lea sind weiblich Plural: siamo venute."
+  },
+  {
+   "id": "ita-passato-27",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Welche Zeitangabe passt zum passato prossimo?",
+   "options": [
+    "ieri",
+    "domani",
+    "adesso",
+    "la settimana prossima"
+   ],
+   "answer": 0,
+   "explain": "ieri = gestern."
+  },
+  {
+   "id": "ita-passato-28",
+   "topic": "passato",
+   "format": "match",
+   "q": "Ordne die Zeitangaben zu.",
+   "pairs": [
+    [
+     "ieri",
+     "gestern"
+    ],
+    [
+     "l'anno scorso",
+     "letztes Jahr"
+    ],
+    [
+     "due giorni fa",
+     "vor zwei Tagen"
+    ],
+    [
+     "stamattina",
+     "heute Morgen"
+    ],
+    [
+     "la settimana scorsa",
+     "letzte Woche"
+    ]
+   ],
+   "explain": "fa steht nach der Zeitspanne: tre anni fa = vor drei Jahren."
+  },
+  {
+   "id": "ita-passato-29",
+   "topic": "passato",
+   "format": "short",
+   "q": "Verneine: Ho fatto i compiti.",
+   "answers": [
+    "Non ho fatto i compiti.",
+    "non ho fatto i compiti."
+   ],
+   "exact": true,
+   "explain": "non steht vor dem Hilfsverb."
+  },
+  {
+   "id": "ita-passato-30",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Wohin ist Jonas gefahren?",
+   "options": [
+    "nach Florenz",
+    "nach Bologna",
+    "nach Rom",
+    "nach Venedig"
+   ],
+   "answer": 0,
+   "text": "Sabato scorso Jonas è andato a Firenze con i suoi genitori. Hanno visitato il Duomo e hanno mangiato un gelato vicino al Ponte Vecchio. Jonas ha comprato una cartolina per la nonna. La sera sono tornati a Bologna in treno.",
+   "explain": "a Firenze = nach Florenz."
+  },
+  {
+   "id": "ita-passato-31",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Was hat Jonas für seine Großmutter gekauft?",
+   "options": [
+    "eine Postkarte",
+    "ein Eis",
+    "ein Buch",
+    "eine Fahrkarte"
+   ],
+   "answer": 0,
+   "text": "Sabato scorso Jonas è andato a Firenze con i suoi genitori. Hanno visitato il Duomo e hanno mangiato un gelato vicino al Ponte Vecchio. Jonas ha comprato una cartolina per la nonna. La sera sono tornati a Bologna in treno.",
+   "explain": "una cartolina = eine Postkarte."
+  },
+  {
+   "id": "ita-passato-32",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Wie sind sie zurückgefahren?",
+   "options": [
+    "mit dem Zug",
+    "mit dem Auto",
+    "mit dem Bus",
+    "mit dem Flugzeug"
+   ],
+   "answer": 0,
+   "text": "Sabato scorso Jonas è andato a Firenze con i suoi genitori. Hanno visitato il Duomo e hanno mangiato un gelato vicino al Ponte Vecchio. Jonas ha comprato una cartolina per la nonna. La sera sono tornati a Bologna in treno.",
+   "explain": "in treno = mit dem Zug."
+  },
+  {
+   "id": "ita-passato-33",
+   "topic": "passato",
+   "format": "tf",
+   "q": "Jonas war allein in Florenz.",
+   "answer": false,
+   "text": "Sabato scorso Jonas è andato a Firenze con i suoi genitori. Hanno visitato il Duomo e hanno mangiato un gelato vicino al Ponte Vecchio. Jonas ha comprato una cartolina per la nonna. La sera sono tornati a Bologna in treno.",
+   "explain": "Falsch: con i suoi genitori = mit seinen Eltern."
+  },
+  {
+   "id": "ita-passato-34",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Übersetze: Ich habe einen Brief geschrieben.",
+   "options": [
+    "Ho scritto una lettera.",
+    "Sono scritto una lettera.",
+    "Ho scrivuto una lettera.",
+    "Ho scritta una lettera."
+   ],
+   "answer": 0,
+   "explain": "scrivere → scritto, mit avere."
+  },
+  {
+   "id": "ita-passato-35",
+   "topic": "passato",
+   "format": "tf",
+   "q": "„Sono stato“ ist das passato prossimo von essere und von stare.",
+   "answer": true,
+   "explain": "Richtig: Sono stato a Roma = Ich war in Rom."
+  },
+  {
+   "id": "ita-passato-36",
+   "topic": "passato",
+   "format": "cloze",
+   "q": "Ergänze im passato prossimo: Ieri ___ (io, guardare) un film e ___ (io, bere) una limonata.",
+   "gaps": [
+    [
+     "ho guardato",
+     "Ho guardato"
+    ],
+    [
+     "ho bevuto",
+     "Ho bevuto"
+    ]
+   ],
+   "exact": true,
+   "explain": "guardare → guardato, bere → bevuto, beide mit avere."
+  },
+  {
+   "id": "ita-passato-37",
+   "topic": "passato",
+   "format": "cloze",
+   "q": "Ergänze im passato prossimo: Mia ___ (nascere) a Gera nel 2013.",
+   "gaps": [
+    [
+     "è nata",
+     "È nata"
+    ]
+   ],
+   "exact": true,
+   "explain": "nascere → essere + nato; Mia → nata."
+  },
+  {
+   "id": "ita-passato-38",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Ben e Mia ___ al mare.",
+   "options": [
+    "sono stati",
+    "hanno stati",
+    "sono stato",
+    "hanno stato"
+   ],
+   "answer": 0,
+   "explain": "essere → essere + stato; männlich und weiblich gemischt → stati."
+  },
+  {
+   "id": "ita-passato-39",
+   "topic": "passato",
+   "format": "order",
+   "q": "Ordne die Erzählung.",
+   "items": [
+    "Ieri mi sono svegliata tardi.",
+    "Poi ho fatto colazione in fretta.",
+    "Sono arrivata a scuola alle otto e dieci.",
+    "Alla fine la professoressa mi ha detto: „Domani arriva puntuale!“"
+   ],
+   "explain": "Zeitwörter wie poi und alla fine zeigen die Reihenfolge."
+  },
+  {
+   "id": "ita-passato-40",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Welche Form ist richtig? Lea: „Sono ___ a casa tutto il giorno.“",
+   "options": [
+    "rimasta",
+    "rimasto",
+    "rimanuta",
+    "rimasti"
+   ],
+   "answer": 0,
+   "explain": "rimanere → rimasto, mit essere; Lea → rimasta."
+  },
+  {
+   "id": "ita-passato-41",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Was hat Ben gemacht? „Ho perso l'autobus.“",
+   "options": [
+    "Er hat den Bus verpasst.",
+    "Er hat den Bus genommen.",
+    "Er hat im Bus geschlafen.",
+    "Er hat den Bus gesucht."
+   ],
+   "answer": 0,
+   "explain": "perdere = verlieren, verpassen; Partizip perso."
+  },
+  {
+   "id": "ita-passato-42",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „decidere“?",
+   "answers": [
+    "deciso",
+    "Deciso"
+   ],
+   "exact": true,
+   "explain": "decidere → deciso: Ho deciso."
+  },
+  {
+   "id": "ita-passato-43",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „rispondere“?",
+   "answers": [
+    "risposto",
+    "Risposto"
+   ],
+   "exact": true,
+   "explain": "rispondere → risposto."
+  },
+  {
+   "id": "ita-passato-44",
+   "topic": "passato",
+   "format": "short",
+   "q": "Wie lautet das Partizip von „chiedere“?",
+   "answers": [
+    "chiesto",
+    "Chiesto"
+   ],
+   "exact": true,
+   "explain": "chiedere → chiesto."
+  },
+  {
+   "id": "ita-passato-45",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Ergänze: Ieri sera noi ___ a casa.",
+   "options": [
+    "siamo stati",
+    "abbiamo stato",
+    "siamo stato",
+    "abbiamo stati"
+   ],
+   "answer": 0,
+   "explain": "essere/stare → essere + stato, angeglichen: siamo stati."
+  },
+  {
+   "id": "ita-passato-46",
+   "topic": "passato",
+   "format": "short",
+   "q": "Bilde das passato prossimo: tu – Lea (partire)",
+   "answers": [
+    "sei partita",
+    "Sei partita"
+   ],
+   "exact": true,
+   "explain": "partire → essere; Lea → partita."
+  },
+  {
+   "id": "ita-passato-47",
+   "topic": "passato",
+   "format": "mc",
+   "q": "Welches Verb bildet das passato prossimo mit essere?",
+   "options": [
+    "arrivare",
+    "mangiare",
+    "comprare",
+    "leggere"
+   ],
+   "answer": 0,
+   "explain": "arrivare ist ein Verb der Bewegung: sono arrivato/a."
+  },
+  {
+   "id": "ita-passato-48",
+   "topic": "passato",
+   "format": "tf",
+   "q": "„Ho andato al cinema“ ist richtig.",
+   "answer": false,
+   "explain": "Falsch. andare bildet das passato prossimo mit essere: sono andato/andata."
+  },
+  {
+   "id": "ita-passato-49",
+   "topic": "passato",
+   "format": "short",
+   "q": "Übersetze: Was hast du gestern gemacht?",
+   "answers": [
+    "Che cosa hai fatto ieri?",
+    "che cosa hai fatto ieri?",
+    "Che cosa hai fatto ieri",
+    "che cosa hai fatto ieri",
+    "Cosa hai fatto ieri?",
+    "cosa hai fatto ieri?",
+    "Cosa hai fatto ieri",
+    "cosa hai fatto ieri",
+    "Che hai fatto ieri?",
+    "che hai fatto ieri?",
+    "Che hai fatto ieri",
+    "che hai fatto ieri"
+   ],
+   "exact": true,
+   "explain": "fare → hai fatto."
+  },
+  {
+   "id": "ita-passato-50",
+   "topic": "passato",
+   "format": "free",
+   "q": "Erzähle auf Italienisch im passato prossimo, was du am letzten Wochenende gemacht hast (5 Sätze).",
+   "model": "Sabato scorso mi sono alzato alle nove. La mattina ho giocato a calcio con Jonas. Il pomeriggio sono andato al cinema con mia sorella. Abbiamo visto un film molto divertente. Domenica ho visitato il museo con i miei genitori.",
+   "criteria": [
+    "Zeitangaben (sabato scorso, ieri …)",
+    "avere/essere richtig gewählt",
+    "Partizipien bei essere angeglichen",
+    "unregelmäßige Partizipien"
+   ]
+  },
+  {
+   "id": "ita-italia-01",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wie heißt die Hauptstadt Italiens?",
+   "options": [
+    "Roma",
+    "Milano",
+    "Napoli",
+    "Firenze"
+   ],
+   "answer": 0,
+   "explain": "Roma ist seit 1871 die Hauptstadt Italiens."
+  },
+  {
+   "id": "ita-italia-02",
+   "topic": "italia",
+   "format": "match",
+   "q": "Ordne die Städte ihren Merkmalen zu.",
+   "pairs": [
+    [
+     "Venezia",
+     "Kanäle und Gondeln"
+    ],
+    [
+     "Pisa",
+     "schiefer Turm"
+    ],
+    [
+     "Milano",
+     "Mode, Wirtschaft und Dom"
+    ],
+    [
+     "Firenze",
+     "Ponte Vecchio und Uffizien"
+    ],
+    [
+     "Verona",
+     "Arena und Romeo und Julia"
+    ]
+   ],
+   "explain": "Jede dieser Städte hat berühmte Sehenswürdigkeiten."
+  },
+  {
+   "id": "ita-italia-03",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welches ist der längste Fluss Italiens?",
+   "options": [
+    "il Po",
+    "il Tevere",
+    "l'Arno",
+    "l'Adige"
+   ],
+   "answer": 0,
+   "explain": "Der Po fließt durch Norditalien von den Alpen bis zur Adria."
+  },
+  {
+   "id": "ita-italia-04",
+   "topic": "italia",
+   "format": "mc",
+   "q": "An welchem Fluss liegt Rom?",
+   "options": [
+    "il Tevere",
+    "il Po",
+    "l'Arno",
+    "l'Adige"
+   ],
+   "answer": 0,
+   "explain": "Der Tiber (il Tevere) fließt durch Rom."
+  },
+  {
+   "id": "ita-italia-05",
+   "topic": "italia",
+   "format": "mc",
+   "q": "An welchem Fluss liegt Florenz?",
+   "options": [
+    "l'Arno",
+    "il Tevere",
+    "il Po",
+    "il Piave"
+   ],
+   "answer": 0,
+   "explain": "Der Arno fließt durch Florenz und Pisa."
+  },
+  {
+   "id": "ita-italia-06",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welches Gebirge liegt im Norden Italiens?",
+   "options": [
+    "le Alpi",
+    "gli Appennini",
+    "i Pirenei",
+    "i Carpazi"
+   ],
+   "answer": 0,
+   "explain": "Die Alpen bilden die Grenze im Norden."
+  },
+  {
+   "id": "ita-italia-07",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welches Gebirge zieht sich wie ein Rückgrat durch die ganze Halbinsel?",
+   "options": [
+    "gli Appennini",
+    "le Alpi",
+    "le Dolomiti",
+    "i Pirenei"
+   ],
+   "answer": 0,
+   "explain": "Die Apenninen reichen von Ligurien bis Kalabrien."
+  },
+  {
+   "id": "ita-italia-08",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wie heißt der höchste Berg Italiens (an der Grenze zu Frankreich)?",
+   "options": [
+    "il Monte Bianco",
+    "l'Etna",
+    "il Vesuvio",
+    "il Monte Rosa"
+   ],
+   "answer": 0,
+   "explain": "Der Montblanc (Monte Bianco) ist über 4800 m hoch."
+  },
+  {
+   "id": "ita-italia-09",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welches ist die größte Insel Italiens?",
+   "options": [
+    "la Sicilia",
+    "la Sardegna",
+    "l'Elba",
+    "Capri"
+   ],
+   "answer": 0,
+   "explain": "Sizilien ist die größte Insel im Mittelmeer."
+  },
+  {
+   "id": "ita-italia-10",
+   "topic": "italia",
+   "format": "tf",
+   "q": "Sardinien (la Sardegna) gehört zu Italien.",
+   "answer": true,
+   "explain": "Richtig. Sardinien ist nach Sizilien die zweitgrößte Insel Italiens."
+  },
+  {
+   "id": "ita-italia-11",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Auf welcher Insel liegt der Vulkan Ätna?",
+   "options": [
+    "Sicilia",
+    "Sardegna",
+    "Capri",
+    "Elba"
+   ],
+   "answer": 0,
+   "explain": "Der Ätna (l'Etna) ist der höchste aktive Vulkan Europas."
+  },
+  {
+   "id": "ita-italia-12",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welcher Vulkan zerstörte im Jahr 79 n. Chr. die Stadt Pompeji?",
+   "options": [
+    "il Vesuvio",
+    "l'Etna",
+    "lo Stromboli",
+    "il Monte Bianco"
+   ],
+   "answer": 0,
+   "explain": "Der Vesuv liegt bei Neapel. Pompeji wurde unter Asche begraben."
+  },
+  {
+   "id": "ita-italia-13",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welches Meer liegt zwischen Italien und Kroatien?",
+   "options": [
+    "il Mar Adriatico",
+    "il Mar Tirreno",
+    "il Mar Ligure",
+    "il Mar Baltico"
+   ],
+   "answer": 0,
+   "explain": "Die Adria liegt östlich von Italien, das Tyrrhenische Meer westlich."
+  },
+  {
+   "id": "ita-italia-14",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welcher ist der größte See Italiens?",
+   "options": [
+    "il Lago di Garda",
+    "il Lago di Como",
+    "il Lago Maggiore",
+    "il Lago Trasimeno"
+   ],
+   "answer": 0,
+   "explain": "Der Gardasee liegt zwischen Lombardei, Venetien und Trentino."
+  },
+  {
+   "id": "ita-italia-15",
+   "topic": "italia",
+   "format": "multi",
+   "q": "Welche Staaten liegen vollständig innerhalb Italiens?",
+   "options": [
+    "San Marino",
+    "Città del Vaticano",
+    "Monaco",
+    "Malta"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "San Marino und die Vatikanstadt sind von Italien umgeben. Monaco liegt an der französischen Küste, Malta ist eine Insel südlich von Sizilien."
+  },
+  {
+   "id": "ita-italia-16",
+   "topic": "italia",
+   "format": "mc",
+   "q": "In wie viele Regionen ist Italien gegliedert?",
+   "options": [
+    "20",
+    "16",
+    "12",
+    "26"
+   ],
+   "answer": 0,
+   "explain": "Italien hat 20 Regionen, Deutschland 16 Bundesländer."
+  },
+  {
+   "id": "ita-italia-17",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Womit vergleicht man die Form Italiens oft?",
+   "options": [
+    "mit einem Stiefel",
+    "mit einem Herz",
+    "mit einem Dreieck",
+    "mit einem Hut"
+   ],
+   "answer": 0,
+   "explain": "Italien heißt deshalb auch „lo Stivale“."
+  },
+  {
+   "id": "ita-italia-18",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welche Farben hat die italienische Flagge (il Tricolore)?",
+   "options": [
+    "verde, bianco e rosso",
+    "rosso, bianco e blu",
+    "verde, giallo e rosso",
+    "nero, rosso e giallo"
+   ],
+   "answer": 0,
+   "explain": "Grün, Weiß, Rot in senkrechten Streifen."
+  },
+  {
+   "id": "ita-italia-19",
+   "topic": "italia",
+   "format": "tf",
+   "q": "Italienisch ist auch in der Schweiz eine Amtssprache.",
+   "answer": true,
+   "explain": "Richtig, vor allem im Kanton Tessin (Ticino)."
+  },
+  {
+   "id": "ita-italia-20",
+   "topic": "italia",
+   "format": "match",
+   "q": "Ordne die Regionen ihren Hauptstädten zu.",
+   "pairs": [
+    [
+     "Lombardia",
+     "Milano"
+    ],
+    [
+     "Toscana",
+     "Firenze"
+    ],
+    [
+     "Lazio",
+     "Roma"
+    ],
+    [
+     "Campania",
+     "Napoli"
+    ],
+    [
+     "Veneto",
+     "Venezia"
+    ]
+   ],
+   "explain": "Die Hauptstadt einer Region heißt il capoluogo."
+  },
+  {
+   "id": "ita-italia-21",
+   "topic": "italia",
+   "format": "mc",
+   "q": "In welcher Region liegt Turin (Torino)?",
+   "options": [
+    "Piemonte",
+    "Liguria",
+    "Sicilia",
+    "Puglia"
+   ],
+   "answer": 0,
+   "explain": "Torino ist die Hauptstadt des Piemont."
+  },
+  {
+   "id": "ita-italia-22",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welche Stadt ist die Hauptstadt Siziliens?",
+   "options": [
+    "Palermo",
+    "Catania",
+    "Cagliari",
+    "Bari"
+   ],
+   "answer": 0,
+   "explain": "Palermo; Cagliari ist die Hauptstadt Sardiniens."
+  },
+  {
+   "id": "ita-italia-23",
+   "topic": "italia",
+   "format": "match",
+   "q": "Ordne die Feiertage zu.",
+   "pairs": [
+    [
+     "il 6 gennaio",
+     "la Befana"
+    ],
+    [
+     "il 2 giugno",
+     "la Festa della Repubblica"
+    ],
+    [
+     "il 15 agosto",
+     "Ferragosto"
+    ],
+    [
+     "il 25 dicembre",
+     "Natale"
+    ],
+    [
+     "il 25 aprile",
+     "la Festa della Liberazione"
+    ]
+   ],
+   "explain": "An Ferragosto machen viele Italienerinnen und Italiener Urlaub."
+  },
+  {
+   "id": "ita-italia-24",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wer bringt in Italien am 6. Januar den Kindern Süßigkeiten?",
+   "options": [
+    "la Befana",
+    "Babbo Natale",
+    "Gesù Bambino",
+    "San Martino"
+   ],
+   "answer": 0,
+   "explain": "Die Befana ist eine freundliche Hexe. Unartige Kinder bekommen der Legende nach Kohle (carbone)."
+  },
+  {
+   "id": "ita-italia-25",
+   "topic": "italia",
+   "format": "mc",
+   "q": "In welcher Stadt ist der Karneval mit seinen Masken besonders berühmt?",
+   "options": [
+    "Venezia",
+    "Torino",
+    "Bari",
+    "Genova"
+   ],
+   "answer": 0,
+   "explain": "Der Carnevale di Venezia ist für seine kunstvollen Masken bekannt."
+  },
+  {
+   "id": "ita-italia-26",
+   "topic": "italia",
+   "format": "match",
+   "q": "Ordne die Persönlichkeiten zu.",
+   "pairs": [
+    [
+     "Leonardo da Vinci",
+     "Mona Lisa"
+    ],
+    [
+     "Michelangelo",
+     "Statue des David"
+    ],
+    [
+     "Galileo Galilei",
+     "Beobachtungen mit dem Fernrohr"
+    ],
+    [
+     "Dante Alighieri",
+     "Göttliche Komödie"
+    ],
+    [
+     "Giuseppe Verdi",
+     "Oper Aida"
+    ]
+   ],
+   "explain": "Alle fünf gehören zu den bekanntesten Italienern."
+  },
+  {
+   "id": "ita-italia-27",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wer reiste im 13. Jahrhundert von Venedig bis nach China?",
+   "options": [
+    "Marco Polo",
+    "Cristoforo Colombo",
+    "Amerigo Vespucci",
+    "Galileo Galilei"
+   ],
+   "answer": 0,
+   "explain": "Marco Polo beschrieb seine Reise im Buch „Il Milione“."
+  },
+  {
+   "id": "ita-italia-28",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Aus welcher Stadt stammte Christoph Kolumbus (Cristoforo Colombo)?",
+   "options": [
+    "Genova",
+    "Venezia",
+    "Napoli",
+    "Roma"
+   ],
+   "answer": 0,
+   "explain": "Kolumbus kam aus Genua und erreichte 1492 Amerika."
+  },
+  {
+   "id": "ita-italia-29",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Seit welchem Jahr gibt es einen geeinten italienischen Staat?",
+   "options": [
+    "1861",
+    "1492",
+    "1945",
+    "1990"
+   ],
+   "answer": 0,
+   "explain": "1861 wurde das Königreich Italien gegründet. Giuseppe Garibaldi spielte dabei eine wichtige Rolle."
+  },
+  {
+   "id": "ita-italia-30",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Seit wann ist Italien eine Republik?",
+   "options": [
+    "1946",
+    "1861",
+    "1918",
+    "1871"
+   ],
+   "answer": 0,
+   "explain": "Am 2. Juni 1946 stimmte die Bevölkerung für die Republik. Daran erinnert die Festa della Repubblica."
+  },
+  {
+   "id": "ita-italia-31",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Was ist das Kolosseum (il Colosseo)?",
+   "options": [
+    "ein antikes Amphitheater in Rom",
+    "eine Kirche in Mailand",
+    "ein Palast in Venedig",
+    "ein Museum in Florenz"
+   ],
+   "answer": 0,
+   "explain": "Im Kolosseum fanden in der Antike Gladiatorenkämpfe statt."
+  },
+  {
+   "id": "ita-italia-32",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wofür ist Maria Montessori bekannt?",
+   "options": [
+    "für ihre Pädagogik und Schulen",
+    "als Sängerin",
+    "als Malerin",
+    "als Rennfahrerin"
+   ],
+   "answer": 0,
+   "explain": "Die Ärztin Maria Montessori entwickelte eine Lernmethode, nach der heute weltweit Schulen arbeiten."
+  },
+  {
+   "id": "ita-italia-33",
+   "topic": "italia",
+   "format": "tf",
+   "q": "Beim Radrennen Giro d'Italia trägt der Führende ein rosa Trikot (la maglia rosa).",
+   "answer": true,
+   "explain": "Richtig. Die Farbe kommt von der rosa Sportzeitung, die das Rennen gegründet hat."
+  },
+  {
+   "id": "ita-italia-34",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wen nennt man „gli Azzurri“?",
+   "options": [
+    "die italienische Fußballnationalmannschaft",
+    "die Bewohner von Venedig",
+    "die Polizei",
+    "die Alpenbewohner"
+   ],
+   "answer": 0,
+   "explain": "Die Nationalmannschaft spielt in blauen Trikots (azzurro = himmelblau)."
+  },
+  {
+   "id": "ita-italia-35",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Welches Geld benutzt man in Italien?",
+   "options": [
+    "den Euro",
+    "die Lira",
+    "den Franken",
+    "den Dollar"
+   ],
+   "answer": 0,
+   "explain": "Seit 2002 zahlt man mit Euro, vorher mit der Lira."
+  },
+  {
+   "id": "ita-italia-36",
+   "topic": "italia",
+   "format": "short",
+   "q": "Wie heißt „der Fluss“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il fiume",
+    "Il fiume"
+   ],
+   "exact": true,
+   "explain": "„der Fluss“ heißt auf Italienisch „il fiume“."
+  },
+  {
+   "id": "ita-italia-37",
+   "topic": "italia",
+   "format": "short",
+   "q": "Was bedeutet „il lago“ auf Deutsch?",
+   "answers": [
+    "der See",
+    "See"
+   ],
+   "explain": "„il lago“ bedeutet „der See“."
+  },
+  {
+   "id": "ita-italia-38",
+   "topic": "italia",
+   "format": "short",
+   "q": "Wie heißt „das Meer“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il mare",
+    "Il mare"
+   ],
+   "exact": true,
+   "explain": "„das Meer“ heißt auf Italienisch „il mare“."
+  },
+  {
+   "id": "ita-italia-39",
+   "topic": "italia",
+   "format": "short",
+   "q": "Was bedeutet „la montagna“ auf Deutsch?",
+   "answers": [
+    "der Berg",
+    "Berg",
+    "Gebirge",
+    "das Gebirge"
+   ],
+   "explain": "„la montagna“ bedeutet „der Berg“."
+  },
+  {
+   "id": "ita-italia-40",
+   "topic": "italia",
+   "format": "short",
+   "q": "Wie heißt „die Insel“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'isola",
+    "L'isola",
+    "l’isola",
+    "L’isola"
+   ],
+   "exact": true,
+   "explain": "„die Insel“ heißt auf Italienisch „l'isola“."
+  },
+  {
+   "id": "ita-italia-41",
+   "topic": "italia",
+   "format": "short",
+   "q": "Was bedeutet „la costa“ auf Deutsch?",
+   "answers": [
+    "die Küste",
+    "Küste"
+   ],
+   "explain": "„la costa“ bedeutet „die Küste“."
+  },
+  {
+   "id": "ita-italia-42",
+   "topic": "italia",
+   "format": "short",
+   "q": "Wie heißt „die Region“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la regione",
+    "La regione"
+   ],
+   "exact": true,
+   "explain": "„die Region“ heißt auf Italienisch „la regione“."
+  },
+  {
+   "id": "ita-italia-43",
+   "topic": "italia",
+   "format": "short",
+   "q": "Was bedeutet „il capoluogo“ auf Deutsch?",
+   "answers": [
+    "die Hauptstadt einer Region",
+    "Regionalhauptstadt",
+    "Hauptstadt",
+    "Landeshauptstadt",
+    "Hauptort"
+   ],
+   "explain": "„il capoluogo“ bedeutet „die Hauptstadt einer Region“."
+  },
+  {
+   "id": "ita-italia-44",
+   "topic": "italia",
+   "format": "short",
+   "q": "Wie heißt „der Vulkan“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il vulcano",
+    "Il vulcano"
+   ],
+   "exact": true,
+   "explain": "„der Vulkan“ heißt auf Italienisch „il vulcano“."
+  },
+  {
+   "id": "ita-italia-45",
+   "topic": "italia",
+   "format": "short",
+   "q": "Was bedeutet „la capitale“ auf Deutsch?",
+   "answers": [
+    "die Hauptstadt eines Landes",
+    "Hauptstadt",
+    "Landeshauptstadt"
+   ],
+   "explain": "„la capitale“ bedeutet „die Hauptstadt eines Landes“."
+  },
+  {
+   "id": "ita-italia-46",
+   "topic": "italia",
+   "format": "match",
+   "q": "Wortschatz Geografie, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il fiume",
+     "der Fluss"
+    ],
+    [
+     "il lago",
+     "der See"
+    ],
+    [
+     "il mare",
+     "das Meer"
+    ],
+    [
+     "la montagna",
+     "der Berg"
+    ],
+    [
+     "l'isola",
+     "die Insel"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-italia-47",
+   "topic": "italia",
+   "format": "match",
+   "q": "Wortschatz Geografie, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la costa",
+     "die Küste"
+    ],
+    [
+     "la regione",
+     "die Region"
+    ],
+    [
+     "il capoluogo",
+     "die Hauptstadt einer Region"
+    ],
+    [
+     "il vulcano",
+     "der Vulkan"
+    ],
+    [
+     "la capitale",
+     "die Hauptstadt eines Landes"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-italia-48",
+   "topic": "italia",
+   "format": "mc",
+   "q": "In welcher Region liegt Rom?",
+   "options": [
+    "im Latium (Lazio)",
+    "in der Toskana",
+    "in Kampanien",
+    "in der Lombardei"
+   ],
+   "answer": 0,
+   "text": "Roma è la capitale d'Italia e si trova nel Lazio, sul fiume Tevere. È una città molto antica: secondo la leggenda è nata nel 753 a.C. Ogni anno milioni di turisti visitano il Colosseo e la Fontana di Trevi. Nel centro di Roma c'è anche uno Stato molto piccolo: la Città del Vaticano.",
+   "explain": "„si trova nel Lazio“."
+  },
+  {
+   "id": "ita-italia-49",
+   "topic": "italia",
+   "format": "mc",
+   "q": "Wann wurde Rom laut Legende gegründet?",
+   "options": [
+    "753 v. Chr.",
+    "1861",
+    "79 n. Chr.",
+    "1492"
+   ],
+   "answer": 0,
+   "text": "Roma è la capitale d'Italia e si trova nel Lazio, sul fiume Tevere. È una città molto antica: secondo la leggenda è nata nel 753 a.C. Ogni anno milioni di turisti visitano il Colosseo e la Fontana di Trevi. Nel centro di Roma c'è anche uno Stato molto piccolo: la Città del Vaticano.",
+   "explain": "„nel 753 a.C.“ – a.C. = avanti Cristo = vor Christus."
+  },
+  {
+   "id": "ita-italia-50",
+   "topic": "italia",
+   "format": "tf",
+   "q": "Laut Text liegt die Vatikanstadt in Rom.",
+   "answer": true,
+   "text": "Roma è la capitale d'Italia e si trova nel Lazio, sul fiume Tevere. È una città molto antica: secondo la leggenda è nata nel 753 a.C. Ogni anno milioni di turisti visitano il Colosseo e la Fontana di Trevi. Nel centro di Roma c'è anche uno Stato molto piccolo: la Città del Vaticano.",
+   "explain": "„Nel centro di Roma c'è … la Città del Vaticano.“"
+  },
+  {
+   "id": "ita-italia-51",
+   "topic": "italia",
+   "format": "free",
+   "q": "Stelle eine italienische Stadt deiner Wahl auf Italienisch vor (Lage, Sehenswürdigkeiten, was man dort essen oder machen kann; 4–5 Sätze).",
+   "model": "Venezia si trova nel nord-est dell'Italia, nel Veneto. È una città sull'acqua con tanti canali e ponti. Non ci sono macchine: la gente va a piedi o in barca. Ci sono Piazza San Marco e il Ponte di Rialto. A febbraio c'è il Carnevale.",
+   "criteria": [
+    "Lage (si trova …)",
+    "c'è/ci sono",
+    "mindestens zwei Sehenswürdigkeiten",
+    "Adjektive angeglichen"
+   ]
+  }
+ ]
+}

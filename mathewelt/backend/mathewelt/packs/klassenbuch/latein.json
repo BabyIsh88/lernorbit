@@ -1,0 +1,18 @@
+{
+ "subject_words": ["latein", "latin"],
+ "grades": [5, 12],
+ "keywords": {
+  "dekl56": ["a-dekl", "o-dekl", "konsonantische dekl", "kons. dekl", "deklination", "kasus", "substantiv", "nominativ", "genitiv", "vokativ"],
+  "praesens56": ["praesens", "imperativ", "esse", "konjugation", "personalendung", "infinitiv", "a-konj", "e-konj", "i-konj"],
+  "deklination": ["e-dekl", "u-dekl", "adjektiv", "adverb", "kng", "kongruenz", "steigerung", "komparativ", "zahlw", "numeral"],
+  "tempora": ["imperfekt", "futur", "posse", "ire", "tempus", "tempora", "zeitform"],
+  "perfekt": ["perfekt", "plusquamperfekt", "stammform", "perfektstamm", "v-perf", "u-perf", "s-perf", "reduplikation", "dehnungsperf"],
+  "pronomen": ["pronomen", "pronomina", "relativ", "personalpron", "possessiv", "reflexiv", "demonstrativ", "is ea id", "hic haec hoc"],
+  "kasus": ["praeposition", "ablativ", "kasusfunktion", "dativ", "akkusativ", "ablativus", "genitivus", "dativus"],
+  "aci": ["aci", "a.c.i", "akkusativ mit infinitiv", "accusativus cum", "infinitiv perfekt", "zeitverhaeltnis", "kopfverb"],
+  "partizip": ["partizip", "ppp", "ppa", "participium", "pc", "passiv", "coniunctum"],
+  "wortschatz": ["vokabel", "wortschatz", "lernwort", "fremdwort", "lehnwort", "wortfeld", "sachfeld", "wortfamilie", "romanische"],
+  "geschichte": ["republik", "kaiser", "caesar", "augustus", "konsul", "senat", "imperium", "provinz", "hannibal", "limes"],
+  "alltag": ["alltag", "goetter", "gott", "mythos", "mythen", "familie", "thermen", "gladiator", "sklave", "religion"]
+ }
+}

@@ -7,7 +7,9 @@ import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from
 import { DAY_MARK, badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿",
-  englisch: "🇬🇧", spanisch: "🇪🇸", geschichte: "🏰", ethik: "⚖️", musik: "🎵", mbi: "💻" };
+  englisch: "🇬🇧", spanisch: "🇪🇸", geschichte: "🏰", ethik: "⚖️", musik: "🎵", mbi: "💻",
+  franzoesisch: "🇫🇷", latein: "🏛️", russisch: "🇷🇺", italienisch: "🇮🇹", sozialkunde: "🗳️", wirtschaft_recht: "💼",
+  informatik: "⌨️", mnt: "🔬" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
 let planView = "jetzt"; // Lernplan-Tabelle: "jetzt" oder "naechste" (vorgemerkter Plan)
 

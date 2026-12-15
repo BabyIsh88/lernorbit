@@ -1,0 +1,128 @@
+{
+ "subject_words": [
+  "franzoesisch",
+  "franz",
+  "francais",
+  "french"
+ ],
+ "grades": [
+  5,
+  12
+ ],
+ "keywords": {
+  "bases": [
+   "artikel",
+   "genus",
+   "plural",
+   "zahlen",
+   "nombre",
+   "begruess",
+   "salut",
+   "bonjour"
+  ],
+  "present": [
+   "praesens",
+   "present",
+   "etre",
+   "avoir",
+   "faire",
+   "verneinung",
+   "est-ce que",
+   "ne pas",
+   "konjug"
+  ],
+  "famille": [
+   "famille",
+   "familie",
+   "possessiv",
+   "aussehen",
+   "personne",
+   "portrait",
+   "charakter"
+  ],
+  "ecole": [
+   "ecole",
+   "schule",
+   "uhrzeit",
+   "heure",
+   "college",
+   "emploi du temps",
+   "matiere",
+   "stundenplan"
+  ],
+  "loisirs": [
+   "loisir",
+   "freizeit",
+   "hobby",
+   "sport",
+   "verben auf -ir",
+   "verben auf -re",
+   "jouer",
+   "week-end"
+  ],
+  "manger": [
+   "manger",
+   "essen",
+   "teilungsartikel",
+   "article partitif",
+   "einkauf",
+   "courses",
+   "boulangerie",
+   "repas"
+  ],
+  "ville": [
+   "ville",
+   "stadt",
+   "wohnort",
+   "chemin",
+   "wegbeschreibung",
+   "wetter",
+   "meteo",
+   "quartier"
+  ],
+  "futur": [
+   "futur",
+   "aller + inf",
+   "zukunft",
+   "projet",
+   "plaene",
+   "futur proche",
+   "futur compose"
+  ],
+  "passe": [
+   "passe compose",
+   "vergangenheit",
+   "partizip",
+   "participe",
+   "perfekt",
+   "hilfsverb"
+  ],
+  "pronoms": [
+   "pronom",
+   "pronomen",
+   "objektpronomen",
+   "relativ",
+   "qui que",
+   "lui leur"
+  ],
+  "adjectifs": [
+   "adjektiv",
+   "adjectif",
+   "komparativ",
+   "superlativ",
+   "vergleich",
+   "comparaison",
+   "angleichung"
+  ],
+  "france": [
+   "landeskunde",
+   "france",
+   "frankreich",
+   "paris",
+   "francophonie",
+   "frankophon",
+   "region",
+   "civilisation"
+  ]
+ }
+}

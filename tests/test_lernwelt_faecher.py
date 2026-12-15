@@ -49,7 +49,7 @@ def test_neue_datenbank_hat_sechs_faecher(tmp_path):
     assert d.get_meta("schema_version") == 2
     rows = d.q("SELECT id, enabled FROM subjects ORDER BY sort")
     assert [r["id"] for r in rows][:6] == ["mathe", "deutsch", "geografie", "chemie", "physik", "biologie"]
-    assert [r["id"] for r in rows] == [s[0] for s in SUBJECTS]
+    assert [r["id"] for r in rows] == [s[0] for s in sorted(SUBJECTS, key=lambda s: s[5])]
     assert [r["enabled"] for r in rows] == [1] + [0] * (len(SUBJECTS) - 1)
     # Eine neue Datenbank braucht keine Sicherungskopie
     assert not (tmp_path / "backups").exists()
@@ -137,9 +137,9 @@ def test_ein_stern_je_fach_und_tag(mw):
 
 def test_unbekanntes_fach_wird_abgelehnt(mw):
     with pytest.raises(sqlite3.IntegrityError):
-        mw._add_star("day:2026-11-09", 1, "daily", "2026-11-09", "system", "x", subject="latein")
+        mw._add_star("day:2026-11-09", 1, "daily", "2026-11-09", "system", "x", subject="sport")
     with pytest.raises(MathError):
-        mw.correct_stars(1, "Test", "Papa", subject="latein")
+        mw.correct_stars(1, "Test", "Papa", subject="sport")
 
 
 def test_sterne_verschiedener_faecher_ergeben_keine_belohnung(mw):

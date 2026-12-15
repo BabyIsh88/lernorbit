@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.44-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.46-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -44,8 +44,8 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Auf einen Blick | |
 |---|---|
 | Lehrplan | Thüringen, Gymnasium, Klasse 5–12 (Regelschule und weitere Bundesländer geplant) |
-| Fächer | Mathematik (Klasse 5–12); Deutsch, Englisch, Spanisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben für Klasse 7/8). Es erscheinen nur die Fächer der eingestellten Klasse |
-| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 5.700 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
+| Fächer | 20 Fächer: Mathematik (Klasse 5–12); Deutsch, Englisch, Französisch, Latein, Russisch, Spanisch, Italienisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben für Klasse 7/8); Mensch – Natur – Technik (5/6); Sozialkunde, Wirtschaft und Recht, Informatik (ab 9). Es erscheinen nur die Fächer der eingestellten Klasse |
+| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 10.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -428,6 +428,131 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Eingebettete Systeme: Sensoren und Aktoren | 49 |
 | 7–8 | Algorithmen und Struktogramme | 49 |
 | 7–8 | Datenbanken und Datenmodelle | 49 |
+### Französisch (2. Fremdsprache) (621 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 6 | Begrüßen, Artikel, Plural und Zahlen | 61 |
+| 6 | Präsens: -er-Verben, être, avoir, aller, faire; ne … pas und Fragen | 48 |
+| 7–8 | Persönliches: Familie, Aussehen und Possessivbegleiter | 55 |
+| 7–8 | Schule, Uhrzeit und Schule in Frankreich | 51 |
+| 7–8 | Freizeit, Hobbys und Verben auf -ir und -re | 56 |
+| 7–8 | Essen, Einkaufen und Teilungsartikel | 49 |
+| 7–8 | Wohnort, Stadt, Weg und Wetter | 50 |
+| 7–8 | Pläne: futur composé (aller + Infinitiv) | 48 |
+| 7–8 | Vergangenheit: passé composé mit avoir und être | 48 |
+| 7–8 | Objektpronomen und Relativpronomen | 49 |
+| 7–8 | Adjektive: Angleichung, Komparativ und Superlativ | 54 |
+| 7–8 | Landeskunde: Frankreich und Frankophonie | 52 |
+
+### Latein (634 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Substantive: a-, o- und konsonantische Deklination | 62 |
+| 5–6 | Verben: Präsens, Imperativ und esse | 58 |
+| 7–8 | e- und u-Deklination, Adjektive und Adverbien | 54 |
+| 7–8 | Imperfekt und Futur (auch esse, posse, ire) | 54 |
+| 7–8 | Perfekt, Plusquamperfekt und Stammformen | 56 |
+| 7–8 | Pronomen | 50 |
+| 7–8 | Kasusfunktionen und Präpositionen | 49 |
+| 7–8 | AcI (Akkusativ mit Infinitiv) | 48 |
+| 7–8 | Passiv, Partizipien und Participium coniunctum | 50 |
+| 7–8 | Grundwortschatz, Fremd- und Lehnwörter | 55 |
+| 7–8 | Rom: Republik, Kaiserzeit und Imperium | 49 |
+| 7–8 | Römischer Alltag, Religion und Mythen | 49 |
+
+### Russisch (2. Fremdsprache) (536 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 6 | Kyrillische Schrift und Lesen | 65 |
+| 6 | Begrüßen, Vorstellen und Höflichkeit | 53 |
+| 7–8 | Familie, Genus und Possessivpronomen | 59 |
+| 7–8 | Schule, Unterricht und Plural | 53 |
+| 7–8 | Verben im Präsens: e- und i-Konjugation | 50 |
+| 7–8 | Freizeit, Hobbys und Meinungen | 48 |
+| 7–8 | Essen, Trinken und Akkusativ | 54 |
+| 7–8 | Stadt, Wohnort und Präpositiv | 56 |
+| 7–8 | Zahlen, Alter, Uhrzeit und Wochentage | 49 |
+| 7–8 | Vergangenheit und Zukunft | 49 |
+
+### Italienisch (2. Fremdsprache) (522 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 6 | Begrüßen, Artikel, Plural und Zahlen bis 100 | 61 |
+| 6 | Präsens: Verben auf -are/-ere/-ire, essere, avere, c'è/ci sono, Fragen | 55 |
+| 7–8 | Persönliches: Familie, Aussehen, Kleidung | 58 |
+| 7–8 | Schule, Uhrzeit und Zahlen | 50 |
+| 7–8 | Freizeit, Hobbys, piacere und Modalverben | 49 |
+| 7–8 | Essen, Einkaufen und italienische Küche | 50 |
+| 7–8 | Wohnort, Stadt, Weg und Wetter | 49 |
+| 7–8 | Tagesablauf und reflexive Verben | 49 |
+| 7–8 | Vergangenheit: passato prossimo | 50 |
+| 7–8 | Landeskunde Italien: Städte, Geografie, Feste, Persönlichkeiten | 51 |
+
+### Sozialkunde (ab Klasse 9) (551 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 9–10 | Grundgesetz und Grundrechte | 54 |
+| 9–10 | Demokratie und Verfassungsprinzipien | 51 |
+| 9–10 | Wahlen in Deutschland | 50 |
+| 9–10 | Bundestag, Bundesrat, Bundesregierung, Bundespräsident, Bundesverfassungsgericht | 50 |
+| 9–10 | Gesetzgebung des Bundes | 49 |
+| 9–10 | Föderalismus und Thüringer Landtag | 49 |
+| 9–10 | Parteien und politische Mitwirkung | 50 |
+| 9–10 | Medien und Politik | 49 |
+| 9–10 | Jugend und Recht | 50 |
+| 9–10 | Die Europäische Union | 49 |
+| 9–10 | Sozialstaat und sozialer Wandel | 50 |
+
+### Wirtschaft und Recht (ab Klasse 9) (492 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 9 | Bedürfnisse, Güter, Nachhaltigkeit und Werbung | 51 |
+| 9 | Geld, Konto und Haushaltsplan | 49 |
+| 9 | Unternehmen, Wirtschaftskreislauf und Arbeitsteilung | 49 |
+| 9 | Markt und Preisbildung | 49 |
+| 9 | Berufswahl und Arbeitswelt | 49 |
+| 9 | Rechtsordnung und Gerichte | 49 |
+| 9 | Rechtliche Stellung Minderjähriger und Taschengeld | 49 |
+| 9 | Kaufvertrag und Verbraucherschutz | 49 |
+| 10 | Wirtschaftsordnungen und soziale Marktwirtschaft | 49 |
+| 10 | Konjunktur, EU und Globalisierung | 49 |
+
+### Informatik (ab Klasse 9) (496 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 9–10 | Algorithmen und Kontrollstrukturen | 50 |
+| 9–10 | Variablen, Datentypen und Fehlersuche | 50 |
+| 9–10 | Binär- und Hexadezimalzahlen | 54 |
+| 9–10 | Logik und Boolesche Ausdrücke | 49 |
+| 9–10 | Information, Codierung und Kompression | 49 |
+| 9–10 | Datenbanken und SQL | 49 |
+| 9–10 | Netzwerke und Internetprotokolle | 49 |
+| 9–10 | Verschlüsselung und Kryptologie | 49 |
+| 9–10 | Datenschutz und IT-Sicherheit | 48 |
+| 9–10 | Modellierung: Objekte, Klassen und Automaten | 49 |
+
+### Mensch – Natur – Technik (Klasse 5/6) (528 Aufgaben)
+
+| Klasse | Thema | Aufgaben |
+|---|---|---|
+| 5–6 | Naturwissenschaftlich arbeiten und sicher experimentieren | 48 |
+| 5–6 | Körper, Volumen und Masse messen | 48 |
+| 5–6 | Stoffe und ihre Eigenschaften | 48 |
+| 5–6 | Teilchenmodell und Aggregatzustände | 48 |
+| 5–6 | Stoffgemische und Trennverfahren | 48 |
+| 5–6 | Chemische Reaktionen und Verbrennung | 48 |
+| 5–6 | Kohäsion, Adhäsion, Kapillarität und Bionik | 48 |
+| 5–6 | Vielfalt der Lebewesen, Bau und Ernährung der Samenpflanzen | 48 |
+| 5–6 | Blüte, Samen, Keimung und Nutzung der Pflanzen | 48 |
+| 5–6 | Wirbeltiere und ihre Angepasstheit | 48 |
+| 5–6 | Der Mensch: Skelett, Bewegung und Ernährung | 48 |
 ## Häufige Fragen
 
 **Warum heißen die Sensoren noch `lernwelt` und `mathewelt`?**
@@ -495,7 +620,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
 - **Regelschule** (Hauptschul- und Realschulabschluss) mit eigenen Lehrplänen
-- **Weitere Fächer**: Latein, Französisch, Russisch, Italienisch, Sozialkunde, Wirtschaft und Recht, Informatik, MNT (Lehrpläne liegen vor)
+- **Weitere Klassenstufen je Fach**: Aufgaben für Klasse 5/6 und 9–12 in allen Fächern (Lehrpläne liegen vor)
 - **Weitere Bundesländer**: Themen und Aufgaben nach den Lehrplänen weiterer Länder, auswählbar in den Einstellungen. Zurzeit gilt alles für das Gymnasium in Thüringen
 - **Weitere Klassenstufen**: geprüfte Pakete für Klasse 5/6 und 9/10. Alle sechs Fächer sind seit 0.1.6 dabei, seit 0.1.9 mit mindestens 24 Aufgaben je Thema
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
