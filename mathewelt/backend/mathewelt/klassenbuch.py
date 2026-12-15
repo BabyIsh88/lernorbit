@@ -364,6 +364,8 @@ def fetch(m, user: str = "Automatik") -> dict:
     m.db.set_meta("klassenbuch", info)
     m.audit(user, "klassenbuch_abruf", {"tage": len(days), "stunden": len(rows), "neu": new})
     applied = auto_apply(m) if m.settings.get("klassenbuch_auto") else []
+    if m.settings.get("klassenbuch_faecher_auto"):
+        applied += auto_subjects(m)   # 0.1.47: Fächer aus dem Stundenplan selbst einschalten
     if math_auto_on(m):
         auto_math(m)   # 0.1.33: Mathe-Lehrstoff ohne Freigabe aus dem Klassenbuch
     else:
@@ -598,7 +600,7 @@ def overview(m) -> dict:
             shares[(sid, t)] = round(100 * x / total) if total else 0
     for g in groups:
         g["share"] = shares.get((g["subject_id"], g["match"]["target"])) if g["match"] and g["status"] == "frei" else None
-    return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "status": status(m),
+    return {"configured": configured(), "auto": bool(m.settings.get("klassenbuch_auto")), "subjects_auto": bool(m.settings.get("klassenbuch_faecher_auto")), "status": status(m),
             "weighting": weighting_on(m), "math_daily": daily_on(m), "math_auto": math_auto_on(m), "math_proposal": math_proposal(m), "plan_proposal": plan_proposal(m),
             "running": _lock.locked(), "school_year_start": school_year_start(m.clock.today()).isoformat(),
             "topics": groups}
@@ -1027,6 +1029,53 @@ def plan_proposal(m) -> list[dict]:
                     "lesson_days": [WEEKDAYS[i] for i in sorted(days[sid])],
                     "practice_days": [WEEKDAYS[i] for i in sorted(practice)],
                     "current": current, "proposed": proposed, "changed": proposed != current})
+    return out
+
+
+def auto_subjects(m, user: str = "Klassenbuch", notify: bool = True) -> list[str]:
+    """0.1.47 (Fabi): Fächer aus dem Stundenplan selbst einschalten.
+
+    Ein Fach, das in den letzten vier Wochen im Stundenplan stand und zur Klasse passt, wird eingeschaltet: die Themen,
+    die laut Klassenbuch schon dran waren, werden freigegeben, das Fach geht an und bekommt den Lernplan aus dem
+    Stundenplan (üben am Tag nach der Stunde). Jedes Fach nur einmal: Schalten die Eltern es danach aus, bleibt es aus.
+    Solange kein Thema zum Unterrichtsstoff passt, wartet das Fach auf den nächsten Abruf.
+    """
+    from . import lernwelt
+    from .subjects import in_grade
+    done_before = set(m.db.get_meta("kb_faecher_auto") or [])
+    since = (m.clock.today() - timedelta(days=PLAN_DAYS)).isoformat()
+    in_plan = {map_subject(r["subject"]) for r in m.db.q("SELECT DISTINCT subject FROM kb_lessons WHERE day>=?", (since,))}
+    grade = m.settings.get("child_grade")
+    rows = {r["id"]: r for r in m.db.q("SELECT id, name, enabled FROM subjects WHERE archived=0 AND id!='mathe'")}
+    handled = set(done_before)
+    for sid, r in rows.items():
+        if r["enabled"]:
+            handled.add(sid)   # schon an: später ausgeschaltet bleibt es aus
+    for a in m.db.q("SELECT details FROM audit WHERE action='fach'"):
+        d = json.loads(a["details"] or "{}")
+        if d.get("enabled") is False:
+            handled.add(d.get("subject"))   # von Hand ausgeschaltet: bleibt aus
+    todo = [sid for sid in sorted(in_plan - {None, "mathe"}) if sid in rows and sid not in handled
+            and in_grade(sid, grade)]
+    out: list[str] = []
+    if todo:
+        new_topics = [g for g in topics(m) if g["status"] == "neu" and g["subject_id"] in todo]
+        for g in new_topics:
+            _enable_topic(m, g["subject_id"], g["match"]["target"], user)
+        props = {p["subject_id"]: p for p in plan_proposal(m)}
+        mode = "naechste_woche" if m.clock.today().weekday() >= 4 else "morgen"
+        for sid in todo:
+            if not lernwelt.has_tasks(m, sid):
+                continue   # noch kein passendes Thema: beim nächsten Abruf wieder prüfen
+            lernwelt.update_subject(m, sid, {"enabled": True}, user)
+            if sid in props:
+                lernwelt.set_plan(m, {sid: props[sid]["proposed"]}, mode, user)
+            handled.add(sid)
+            out.append(f"Fach {rows[sid]['name']} eingeschaltet")
+    if handled != done_before:
+        m.db.set_meta("kb_faecher_auto", sorted(handled))
+    if out and notify:
+        m._event("klassenbuch", {"freigeschaltet": out})
     return out
 
 

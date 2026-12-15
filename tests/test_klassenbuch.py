@@ -20,6 +20,13 @@ LESSONS = [
 ]
 
 
+@pytest.fixture(autouse=True)
+def _ohne_faecher_auto(monkeypatch):
+    """Diese Tests prüfen Vorschläge und Freigaben; das Einschalten ganzer Fächer (0.1.47) prüft test_0147."""
+    from mathewelt import service
+    monkeypatch.setitem(service.DEFAULT_SETTINGS, "klassenbuch_faecher_auto", False)
+
+
 @pytest.fixture
 def edupage(tmp_path, monkeypatch):
     opts = tmp_path / "options.json"

@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.47
+- **Fächer aus dem Stundenplan einschalten:** Nach dem EduPage-Abruf schaltet Lernorbit jedes Fach ein, das in den
+  letzten vier Wochen im Stundenplan stand und zur eingestellten Klasse passt. Dabei werden die Themen freigegeben, die
+  laut Klassenbuch schon dran waren, und das Fach bekommt einen Lernplan am Tag nach der Stunde. Jedes Fach wird nur
+  einmal eingeschaltet; schalten die Eltern es aus, bleibt es aus. Passt noch kein Thema zum Unterrichtsstoff, wartet
+  das Fach bis zum nächsten Abruf. Schalter „Fächer aus dem Stundenplan automatisch einschalten“ in der
+  Klassenbuch-Karte (Standard an).
+
 ## 0.1.46
 - **Acht weitere Fächer** (Gymnasium Thüringen), mindestens 48 Aufgaben je Thema, alle Texte selbst geschrieben,
   starten ausgeschaltet:
