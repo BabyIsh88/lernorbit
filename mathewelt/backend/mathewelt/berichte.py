@@ -46,7 +46,7 @@ def catalog_week(m, subject: str, start: date, end: date) -> dict:
     rows = []
     if ids:
         rows = m.db.q(
-            "SELECT t.*, b.topic_id, b.data bank FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
+            "SELECT t.*, b.topic_id, COALESCE(json_extract(t.gen,'$.data'), b.data) bank FROM lw_tasks t JOIN task_bank b ON b.id=t.bank_id "
             f"WHERE t.session_id IN ({','.join('?' * len(ids))}) AND t.done=1", ids)
     names = {r["id"]: r["name"] for r in m.db.q("SELECT id, name FROM subject_topics WHERE subject_id=?", (subject,))}
     topics: dict[str, dict] = {}

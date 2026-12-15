@@ -65,7 +65,7 @@ def test_biologie_paket_ist_gueltig():
     assert {t["id"] for t in pack["topics"]} >= {"zellen", "insekten", "sinne_nerven", "ernaehrung", "pubertaet"}
     assert [t for t in pack["topics"] if t.get("sensitive")] == [t for t in pack["topics"] if t["id"] == "pubertaet"]
     formats = {t["format"] for t in pack["tasks"]}
-    assert formats == katalog.FORMATS
+    assert formats == katalog.FORMATS - {"gen"}  # Zufallsaufgaben kommen aus katgen
 
 
 def test_bilder_haben_alle_bereiche():
@@ -230,7 +230,7 @@ def test_nachbearbeitung_zaehlt_nicht(mw):
 
 
 def test_elternpruefung_haelt_den_stern_zurueck(mw):
-    bio_ready(mw, topics=("insekten",), count=24)                  # 24 = alle Aufgaben des Themas
+    bio_ready(mw, topics=("insekten",), count=25)                  # 25 = alle Aufgaben des Themas (24 + 1 Zufallsaufgabe)
     s = katalog.start(mw, "biologie", "Mia")
     free = [t for t in s["tasks"] if t["format"] == "free"]
     assert free, "Das Thema hat eine freie Antwort"

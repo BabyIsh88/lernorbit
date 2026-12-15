@@ -10,11 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.42-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.43-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Klasse 5–12" src="https://img.shields.io/badge/Klasse-5%E2%80%9312-f59e0b">
+  <img alt="Lehrplan Thüringen" src="https://img.shields.io/badge/Lehrplan-Th%C3%BCringen%20(Gymnasium)-16a34a">
   <a href="https://github.com/BabyIsh88/lernorbit/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/BabyIsh88/lernorbit/actions/workflows/tests.yml/badge.svg"></a>
   <a href="NACHWEISE.md"><img alt="Nachweise und Lizenzen" src="https://img.shields.io/badge/Nachweise-Lizenzen-64748b"></a>
 </p>
@@ -34,10 +35,16 @@ Alles läuft lokal in Home Assistant, ohne Cloud-Dienst, ohne eigenes Passwort u
 Ob eine Antwort richtig ist, entscheidet immer der Code exakt und nachvollziehbar: in Mathe der Rechenkern, in den
 anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 
+> **Zurzeit nur für Thüringen.** Themen, Aufgaben und Klassenstufen richten sich nach den Lehrplänen für das
+> **Gymnasium in Thüringen**. In anderen Bundesländern kommen manche Themen früher, später oder gar nicht dran.
+> Weitere Bundesländer mit ihren eigenen Lehrplänen sind geplant. Bis dahin lassen sich Themen im Elternbereich
+> passend zum eigenen Unterricht ein- und ausschalten.
+
 | Auf einen Blick | |
 |---|---|
+| Lehrplan | Thüringen, Gymnasium (weitere Bundesländer geplant) |
 | Fächer | Mathematik (Klasse 5–12), Deutsch, Geografie, Chemie, Physik mit Astronomie, Biologie (Klasse 7/8) |
-| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48 |
+| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 2.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -58,7 +65,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je freiwilligem Fach als Bonusziel so viele Sterne, wie der Lernplan Tage hat) und 77 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
-- **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
+- **Sechs Fächer, viel Abwechslung.** Über 2.000 geprüfte Aufgaben für Deutsch, Geografie, Chemie, Physik und Biologie (Klasse 7/8), mit Karten, Bildern und eigenen Lesetexten. Dazu 51 Aufgabenarten mit Zufallswerten wie in Mathe (Dichte, Ohmsches Gesetz, molare Masse, Maßstab, Ortszeit, Leitformen, Konjunktiv und mehr), die jedes Mal neue Zahlen oder Wörter bringen. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 149 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das bekommt einen festen Teil des Tagestrainings (Standard ein Viertel, einstellbar).
@@ -168,6 +175,18 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 Mathe erzeugt die Aufgaben jedes Mal neu, mit drei Schwierigkeitsstufen. Die anderen Fächer haben geprüfte
 Aufgabenpakete für Klasse 7/8 (Gymnasium Thüringen) mit ein paar Wiederholungsthemen aus Klasse 5/6. Dort sind alle
 Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Unterricht dran ist.
+
+Seit 0.1.43 haben viele Themen zusätzlich **Zufallsaufgaben**: Ein Generator baut die Aufgabe bei jedem Stellen mit
+neuen Werten, geprüft wird genau wie in Mathe. Im Aufgabenkatalog stehen sie mit einem Beispiel und lassen sich
+einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
+
+| Fach | Zufallsaufgaben (0.1.43) |
+|---|---|
+| Physik | Dichte, Masse und Volumen aus der Dichte, Durchschnittsgeschwindigkeit, Weg, Zeit, km/h ↔ m/s, Gewichtskraft, Auflagedruck, Ohmsches Gesetz, Wirkungsgrad, Arbeit und Leistung, Wärme, Celsius ↔ Kelvin, Reflexionsgesetz, Mittelwert von Messwerten, Lichtlaufzeit |
+| Chemie | Molare Masse, Stoffmenge, Masse aus der Stoffmenge, Massenanteil, Protonen/Neutronen/Elektronen, Schalen, Verhältnisformel von Salzen, Ionenladung, pH-Wert, Erhaltung der Masse |
+| Geografie | Maßstab (beide Richtungen), Ortszeit über Längengrade, Lage im Gradnetz, Klimadaten auswerten, Temperatur in der Höhe, Bevölkerungsdichte, natürliches Wachstum |
+| Biologie | Vergrößerung am Mikroskop, Beine von Insekten und Spinnen, Vermehrung von Bakterien, Energiegehalt von Lebensmitteln, Herz und Blut |
+| Deutsch | Präteritum, Perfekt/Plusquamperfekt/Futur I, Leitformen, Konjunktiv I und II, Steigerung, Aktiv → Passiv, Satzglieder, Wortarten, Personalpronomen, Komma bei Nebensätzen |
 
 ### Mathematik (149 Aufgabentypen)
 
@@ -340,8 +359,13 @@ das Klassenbuch des ganzen Schuljahrs und schlägt die passenden Themen vor (Fä
 Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das geht in jedem Fach. Das Unterthema pausiert, bis die Eltern es in der Übersicht oder im Aufgabenkatalog wieder freigeben.
 Im Tagestraining geht das bis zu dreimal pro Serie, im Einstufungstest ohne Grenze.
 
+**Gilt das für mein Bundesland?**
+Zurzeit richtet sich Lernorbit nach den Lehrplänen für das Gymnasium in Thüringen. Vieles passt auch anderswo, aber
+Reihenfolge und Klassenstufen können abweichen. Themen schaltest du im Elternbereich passend zum Unterricht ein und aus.
+Weitere Bundesländer mit ihren eigenen Lehrplänen sind geplant.
+
 **Wiederholen sich die Aufgaben nicht ständig?**
-In Mathe werden die Zahlen jedes Mal neu erzeugt. In den anderen Fächern hat jedes Thema mindestens 24 Aufgaben (neue Themen 48), und
+In Mathe werden die Zahlen jedes Mal neu erzeugt, in den anderen Fächern bei den Zufallsaufgaben auch. In den anderen Fächern hat jedes Thema mindestens 24 Aufgaben (neue Themen 48), und
 die App nimmt zuerst die, die das Kind noch nie oder am längsten nicht gesehen hat. Bei zwei freigegebenen Themen und
 drei Serien pro Woche wiederholt sich drei Wochen lang nichts. Je mehr Themen frei sind, desto länger.
 
@@ -368,6 +392,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
+- **Weitere Bundesländer**: Themen und Aufgaben nach den Lehrplänen weiterer Länder, auswählbar in den Einstellungen. Zurzeit gilt alles für das Gymnasium in Thüringen
 - **Weitere Klassenstufen**: geprüfte Pakete für Klasse 5/6 und 9/10. Alle sechs Fächer sind seit 0.1.6 dabei, seit 0.1.9 mit mindestens 24 Aufgaben je Thema
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
