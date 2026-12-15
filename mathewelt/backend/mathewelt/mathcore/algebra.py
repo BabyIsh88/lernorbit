@@ -104,7 +104,7 @@ def normalize_term(text: str) -> str:
     s = s.replace("**", "^")
     s = re.sub(r"\^\s*\(\s*(\d+)\s*\)", r"^\1", s)  # x^(7)
     # "y =", "f(x) =", "u =", "t(x) =" vorne weglassen
-    s = re.sub(r"^\s*[a-z]\s*(?:\(\s*[a-z]\s*\))?\s*=\s*", "", s)
+    s = re.sub(r"^\s*[a-z]\s*(?:\(\s*[a-z]\s*\)\s*)?=\s*", "", s)  # ohne doppeltes \s* (CodeQL)
     return s
 
 
