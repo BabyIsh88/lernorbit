@@ -149,7 +149,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.48"
+APP_VERSION = "0.1.49"
 
 
 class MathError(Exception):
@@ -2925,6 +2925,26 @@ class Mathewelt:
             return False
         return True
 
+    _HOLIDAY_RE = re.compile(r"^binary_sensor\.(?=.*(?:schulferien|school_holiday))(?!.*(?:morgen|tomorrow)).*$")
+
+    def auto_holiday_entities(self) -> list[str]:
+        """0.1.49: Ist kein Ferien-Sensor eingetragen, den Schulferien-Sensor aus HA selbst finden (einmal am Tag).
+
+        Gesucht wird ein binary_sensor mit „schulferien“ oder „school_holiday“ im Namen, nicht der für morgen
+        (z. B. binary_sensor.thuringen_schulferien_heute). Ein von Hand eingetragener Sensor hat immer Vorrang.
+        """
+        today = self.clock.today().isoformat()
+        cached = self.db.get_meta("holiday_auto") or {}
+        if cached.get("day") == today:
+            return cached.get("entities") or []
+        lister = getattr(self.ha, "entity_ids", None)
+        ids = lister("binary_sensor") if lister else None
+        if ids is None:
+            return cached.get("entities") or []
+        found = [e for e in ids if self._HOLIDAY_RE.match(e)][:3]
+        self.db.set_meta("holiday_auto", {"day": today, "entities": found})
+        return found
+
     def sync_holidays(self) -> None:
         """Ferien/Feiertag für heute aus HA übernehmen (C1: lernfrei)."""
         if not self.ha:
@@ -2933,7 +2953,7 @@ class Mathewelt:
         s = self.settings
         reasons = []
         complete = True  # nur entfernen, wenn alle Sensoren gelesen werden konnten
-        for ent in s.get("holiday_entities") or []:
+        for ent in s.get("holiday_entities") or self.auto_holiday_entities():
             st = self.ha.get_state(ent)
             if st is None or st.get("state") in ("unknown", "unavailable"):
                 complete = False

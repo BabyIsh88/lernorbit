@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.49
+- **Schulferien ohne Einrichtung:** Ist in den Einstellungen kein Ferien-Sensor eingetragen, sucht Lernorbit einmal am
+  Tag selbst einen Schulferien-Sensor in Home Assistant (binary_sensor mit „schulferien“ oder „school_holiday“ im
+  Namen, nicht der für morgen) und macht Ferientage lernfrei. Ein eingetragener Sensor hat immer Vorrang. Die
+  Einstellungen zeigen, welcher Sensor gefunden wurde.
+
 ## 0.1.48
 - Elternbereich, Karte „Heute je Fach“: Es stehen nur noch die Fächer da, die heute drankommen. Ausgeschaltete Fächer
   und Fächer ohne Aufgaben an diesem Tag sind ausgeblendet.
