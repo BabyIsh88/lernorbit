@@ -1184,7 +1184,7 @@ mc("Wie viele Sauerstoff-Atome stehen auf der rechten Seite von 2 H₂ + O₂ �
 
 # ================================================================== Erweiterung: Klassenstufen 9 und 10
 # Lehrplan Chemie Gymnasium Thüringen (Erprobungsfassung 2026/27): Der Lehrplan trennt die Klassen 9 und 10,
-# deshalb steht bei den neuen Themen grade „9“ oder „10“. Die Klassenstufen 11/12 folgen später.
+# deshalb steht bei den neuen Themen grade „9“ oder „10“. Die Qualifikationsphase (11/12) folgt weiter unten.
 
 
 def num(q, answers, explain, hint=""):
@@ -2537,8 +2537,779 @@ free("Plane einen Versuch, mit dem du zeigst, wie der Zerteilungsgrad die Reakti
      ["nur der Zerteilungsgrad wird verändert", "Durchführung und Beobachtung", "Erklärung mit Oberfläche und Zusammenstößen", "Sicherheit erwähnt"])
 
 
+# ================================================================== Erweiterung: Qualifikationsphase (Klasse 11/12)
+# Grundlage: Lehrplan Chemie Gymnasium Thüringen, Qualifikationsphase (gA und eA). Fachlich anspruchsvollere Teile (eA) sind
+# in den Erklärungen kenntlich gemacht.
+
+
+def mc1(q, right, wrong, explain, hint=""):
+    """Multiple Choice: die richtige Antwort steht zuerst, die App mischt die Reihenfolge."""
+    mc(q, [right, *wrong], 0, explain, hint)
+
+
+def z(x, d=2):
+    """Zahl mit deutschem Komma, überflüssige Nullen weg."""
+    s = f"{x:.{d}f}".rstrip("0").rstrip(".") if d else f"{round(x)}"
+    return s.replace(".", ",")
+
+
+# ------------------------------------------------------------------ Atombau, Bindung, Wechselwirkungen (Kl. 11/12)
+new_topic("atombau_bindung", "Orbitale, Bindungen und zwischenmolekulare Kräfte", "11/12")
+mc1("Wie viele Elektronen passen höchstens in ein einzelnes Orbital?", "2", ["1", "4", "6"],
+    "Nach dem Pauli-Prinzip dürfen zwei Elektronen eines Orbitals nicht in allen Quantenzahlen übereinstimmen. Sie haben entgegengesetzten Spin.",
+    "Pauli-Prinzip")
+match("Wie viele Elektronen fasst das jeweilige Unterniveau höchstens?",
+      [["s-Unterniveau", "2 Elektronen"], ["p-Unterniveau", "6 Elektronen"], ["d-Unterniveau", "10 Elektronen"], ["f-Unterniveau", "14 Elektronen"]],
+      "Ein s-Unterniveau hat 1 Orbital, p hat 3, d hat 5 und f hat 7 Orbitale. Jedes Orbital fasst zwei Elektronen.",
+      "Anzahl der Orbitale mal 2")
+mc1("Wie viele Elektronen fasst die dritte Schale (n = 3) insgesamt höchstens?", "18", ["8", "9", "32"],
+    "Es gilt 2n². Für n = 3 ergibt das 2 · 9 = 18 Elektronen (3s: 2, 3p: 6, 3d: 10).", "2n²")
+mc1("Welche Aussage beschreibt die Hundsche Regel?",
+    "Energiegleiche Orbitale werden zuerst einzeln mit parallelem Spin besetzt, erst dann paaren sich die Elektronen.",
+    ["Jedes Orbital wird zuerst mit zwei Elektronen gefüllt.", "Elektronen besetzen immer zuerst die äußerste Schale.",
+     "Kein Orbital darf mehr als zwei Elektronen enthalten."],
+    "Das Elektronen-Abstoßungsprinzip erklärt das: Einzeln besetzte Orbitale sind energetisch günstiger. Die Aussage über zwei Elektronen pro Orbital ist das Pauli-Prinzip.",
+    "Wie sitzen Fahrgäste in einem leeren Bus?")
+mc1("Welche Aussage beschreibt das Energieprinzip (Aufbauprinzip)?", "Orbitale werden in der Reihenfolge steigender Energie besetzt.",
+    ["Alle Orbitale einer Schale werden gleichzeitig besetzt.", "Zuerst wird das Orbital mit der höchsten Energie besetzt.",
+     "Elektronen verteilen sich zufällig auf alle Orbitale."],
+    "Der Grundzustand eines Atoms ist der energieärmste Zustand. Deshalb werden zuerst die energieärmsten Orbitale besetzt.")
+order("Bringe die Unterniveaus in die Reihenfolge, in der sie im Grundzustand besetzt werden.", ["1s", "2s", "2p", "3s", "3p", "4s", "3d"],
+      "Das 4s-Niveau liegt energetisch unter 3d und wird daher zuerst besetzt. Erst danach folgt 3d.", "4s kommt vor 3d")
+mc1("Welche Elektronenkonfiguration hat ein Stickstoff-Atom (Z = 7) im Grundzustand?", "1s² 2s² 2p³", ["1s² 2s² 2p⁵", "1s² 2s³ 2p²", "1s² 2s² 2p⁶"],
+    "7 Elektronen: 2 + 2 + 3. Die drei 2p-Elektronen besetzen nach der Hundschen Regel einzeln je ein p-Orbital.", "7 Elektronen verteilen")
+mc1("Welche Elektronenkonfiguration hat ein Chlor-Atom (Z = 17)?", "1s² 2s² 2p⁶ 3s² 3p⁵", ["1s² 2s² 2p⁶ 3s² 3p⁶", "1s² 2s² 2p⁶ 3s² 3p³", "1s² 2s² 2p⁶ 3s³ 3p⁴"],
+    "2 + 2 + 6 + 2 + 5 = 17. Chlor hat sieben Valenzelektronen (3s² 3p⁵) und steht in der 7. Hauptgruppe.", "7 Valenzelektronen")
+mc1("Welches Atom hat die Elektronenkonfiguration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s²?", "Calcium", ["Kalium", "Argon", "Scandium"],
+    "Die Summe ist 20 Elektronen, also Ordnungszahl 20 (Calcium). Kalium hätte 19, Scandium 21 Elektronen.", "Zähle die Elektronen.")
+mc1("Welche Konfiguration hat ein Eisen-Atom (Z = 26) im Grundzustand?", "[Ar] 3d⁶ 4s²", ["[Ar] 3d⁸", "[Ar] 3d⁴ 4s⁴", "[Ar] 4s² 4p⁶"],
+    "Argon hat 18 Elektronen. Es folgen 4s² und dann 3d⁶ (2 + 6 = 8 weitere Elektronen, zusammen 26).", "[Ar] steht für 18 Elektronen.")
+mc1("Welche Konfiguration hat das Fe³⁺-Ion?", "[Ar] 3d⁵", ["[Ar] 3d⁶ 4s¹", "[Ar] 3d³ 4s²", "[Ar] 3d⁸"],
+    "Beim Bilden von Kationen verlassen zuerst die 4s-Elektronen das Atom, dann ein 3d-Elektron. Fe³⁺ hat 23 Elektronen: [Ar] 3d⁵ (halb besetzt, besonders stabil).",
+    "Zuerst geht 4s.")
+mc1("Welche Konfiguration hat ein Zn²⁺-Ion?", "[Ar] 3d¹⁰", ["[Ar] 3d⁸ 4s²", "[Ar] 3d¹⁰ 4s²", "[Ar] 3d⁹"],
+    "Zink ([Ar] 3d¹⁰ 4s²) gibt die beiden 4s-Elektronen ab. Die vollbesetzte 3d-Unterschale bleibt.", "Das Ion hat zwei Elektronen weniger.")
+tf("Beim Chrom-Atom ist die Konfiguration [Ar] 3d⁵ 4s¹ energetisch günstiger als [Ar] 3d⁴ 4s².", True,
+   "Richtig. Halb besetzte d-Unterschalen sind besonders stabil. Chrom (und ebenso Kupfer mit 3d¹⁰ 4s¹) ist deshalb eine bekannte Ausnahme vom einfachen Schema.")
+mc1("Wie viele ungepaarte Elektronen hat ein Sauerstoff-Atom im Grundzustand (1s² 2s² 2p⁴)?", "2", ["0", "4", "1"],
+    "Die vier 2p-Elektronen verteilen sich nach Hund: ein Orbital ist doppelt besetzt, zwei Orbitale haben je ein einzelnes Elektron.", "p-Orbitale: 3 Stück")
+calc("Wie viele ungepaarte Elektronen hat ein Kohlenstoff-Atom im Grundzustand (1s² 2s² 2p²)?", "2",
+     "Die beiden 2p-Elektronen besetzen nach der Hundschen Regel zwei verschiedene p-Orbitale mit parallelem Spin.", "Hundsche Regel")
+mc1("Was folgt aus der Elektronenkonfiguration 3s² 3p¹ für die Stellung im PSE?", "3. Periode, 3. Hauptgruppe (Aluminium)",
+    ["3. Periode, 1. Hauptgruppe", "1. Periode, 3. Hauptgruppe", "3. Periode, Nebengruppe"],
+    "Die höchste Schale (n = 3) gibt die Periode, die Zahl der Valenzelektronen (2 + 1 = 3) die Hauptgruppe.", "n gibt die Periode.")
+cloze("Bei den Hauptgruppenelementen werden ___- und ___-Orbitale der äußeren Schale besetzt.", [["s", "s-"], ["p", "p-"]],
+      "Der s-Block (1. und 2. Hauptgruppe) und der p-Block (13. bis 18. Gruppe) bilden die Hauptgruppen. Die Nebengruppen gehören zum d-Block.")
+cloze("Bei den Nebengruppenelementen wird die ___-Unterschale der zweitäußersten Schale aufgefüllt.", [["d", "d-"]],
+      "Auf 4s folgt 3d, auf 5s folgt 4d usw. Deshalb haben Nebengruppenelemente meist zwei s-Valenzelektronen und variable d-Elektronen.")
+mc1("Warum zeigen Nebengruppenelemente wie Eisen oft mehrere Oxidationsstufen?",
+    "Neben den s-Elektronen können auch d-Elektronen abgegeben werden, da 4s und 3d energetisch nahe beieinander liegen.",
+    ["Sie haben mehr Protonen als Hauptgruppenelemente.", "Sie besitzen keine Valenzelektronen.", "Ihre Atome sind größer als alle anderen."],
+    "Fe kann 2 Elektronen (Fe²⁺) oder 3 Elektronen (Fe³⁺) abgeben. Fe³⁺ mit halb besetzter d-Schale ist besonders stabil.")
+mc1("Wodurch entsteht die Flammenfärbung eines Salzes?",
+    "Elektronen werden angeregt und senden beim Zurückfallen auf ein tieferes Niveau Licht bestimmter Wellenlänge aus.",
+    ["Das Salz verbrennt zu farbigen Oxiden.", "Die Atomkerne senden Strahlung aus.", "Die Ionen schmelzen und leuchten wie glühendes Metall."],
+    "Die Wärme der Flamme hebt Elektronen auf höhere Energieniveaus. Beim Rückfall wird die Energiedifferenz als Licht abgegeben, dessen Farbe vom Element abhängt.")
+match("Ordne dem Metallion die typische Flammenfarbe zu.",
+      [["Natrium", "intensiv gelb"], ["Kalium", "violett"], ["Lithium", "karminrot"], ["Kupfer", "grün bis blaugrün"]],
+      "Die Flammenfärbung dient zum Nachweis von Elementen in Salzen, etwa zur Unterscheidung von Natrium- und Kaliumsalzen.", "Feuerwerk")
+tf("Ein Emissionsspektrum eines Elements besteht aus einzelnen Linien, weil nur bestimmte Energiesprünge der Elektronen möglich sind.", True,
+   "Richtig. Die Energieniveaus im Atom sind gequantelt. Jede Linie entspricht einem Übergang zwischen zwei Niveaus mit ΔE = h · f.",
+   "Quantelung")
+mc1("Welche Aussage zu Orbitalen ist richtig?", "Ein Orbital beschreibt den Raum, in dem ein Elektron mit hoher Wahrscheinlichkeit anzutreffen ist.",
+    ["Ein Orbital ist eine feste Kreisbahn des Elektrons.", "Ein Orbital ist ein Bereich im Atomkern.", "Ein Orbital kann beliebig viele Elektronen aufnehmen."],
+    "Das Orbitalmodell ersetzt die Kreisbahnen des Bohrschen Modells durch Aufenthaltswahrscheinlichkeiten.", "Wahrscheinlichkeit")
+match("Ordne die Bindungsart dem Beispiel zu.",
+      [["Ionenbindung", "Natriumchlorid NaCl"], ["unpolare Elektronenpaarbindung", "Chlor Cl₂"], ["polare Elektronenpaarbindung", "Chlorwasserstoff HCl"],
+       ["Metallbindung", "Kupfer Cu"]],
+      "Der Unterschied der Elektronegativität (ΔEN) entscheidet: Bei NaCl ist er sehr groß, bei HCl mittel, bei Cl₂ null. Metalle haben ein Elektronengas.",
+      "Berechne ΔEN.")
+calc("Berechne die Elektronegativitätsdifferenz der Bindung H–Cl (EN: H 2,2; Cl 3,0).", "0,8",
+     "ΔEN = 3,0 − 2,2 = 0,8. Die Bindung ist polar. Das Cl-Atom trägt eine negative Teilladung (δ−).", "Größere minus kleinere EN")
+mc1("Welche Bindung ist am stärksten polar? (EN: H 2,2; C 2,5; N 3,0; O 3,5)", "O–H", ["C–H", "N–H", "C–C"],
+    "ΔEN beträgt bei O–H 1,3, bei N–H 0,8, bei C–H 0,3 und bei C–C null.", "Größte Differenz")
+mc1("Warum leitet festes Natriumchlorid den Strom nicht, die Schmelze aber schon?", "Im Feststoff sind die Ionen im Gitter fixiert, in der Schmelze beweglich.",
+    ["Im Feststoff fehlen die Elektronen, in der Schmelze sind sie vorhanden.", "Natriumchlorid ist nur flüssig ein Salz.", "In der Schmelze bilden sich Metallatome."],
+    "Ladungsträger sind beim Salz die Ionen. Sie müssen sich frei bewegen können, was in Schmelze und Lösung gilt.")
+mc1("Warum sind Metalle gut verformbar?", "Die Atomrümpfe lassen sich im Elektronengas verschieben, ohne dass die Bindung bricht.",
+    ["Metalle bestehen aus einzelnen Molekülen, die aneinander vorbeigleiten.", "Metallbindungen sind gerichtet wie bei Diamant.", "Metalle enthalten Ionen mit gleicher Ladung."],
+    "Das Elektronengas hält die positiven Atomrümpfe zusammen, egal wie sie angeordnet sind. Ein Ionengitter dagegen bricht, wenn sich gleichnamige Ionen gegenüberstehen.")
+mc1("Warum sind Ionenkristalle spröde?", "Beim Verschieben des Gitters stehen sich gleichnamige Ionen gegenüber und stoßen sich ab.",
+    ["Die Ionen sind sehr klein.", "Die Elektronen im Gitter sind frei beweglich.", "Zwischen den Ionen wirken nur Wasserstoffbrücken."],
+    "Schon eine kleine Verschiebung um eine halbe Gitterposition lässt das Gitter zerspringen.")
+mc1("Welche Valenzstrichformel gehört zu Ammoniak NH₃?", "Das N-Atom hat drei Bindungen zu H und ein freies Elektronenpaar.",
+    ["Das N-Atom hat vier Bindungen zu H.", "Das N-Atom hat drei Bindungen und kein freies Elektronenpaar.", "Das N-Atom hat zwei Bindungen und zwei freie Elektronenpaare."],
+    "Stickstoff hat 5 Valenzelektronen. Drei bilden Bindungen, zwei bleiben als freies Paar. So entsteht das Oktett.", "5 Valenzelektronen")
+match("Ordne dem Molekül die Geometrie nach dem EPA-Modell zu.",
+      [["Kohlenstoffdioxid CO₂", "linear"], ["Wasser H₂O", "gewinkelt"], ["Methan CH₄", "tetraedrisch"], ["Ammoniak NH₃", "trigonal-pyramidal"]],
+      "Bindende und freie Elektronenpaare stoßen sich ab und gehen sich möglichst aus dem Weg. Freie Paare verengen den Bindungswinkel.", "Zähle freie Elektronenpaare.")
+mc1("Wie groß ist der Bindungswinkel im Methan-Molekül?", "etwa 109,5°", ["90°", "120°", "180°"],
+    "Vier bindende Elektronenpaare ordnen sich tetraedrisch an. Das gibt 109,5° zwischen den Bindungen.", "Tetraeder")
+mc1("Warum ist der H–O–H-Winkel im Wasser-Molekül kleiner als der Tetraederwinkel?", "Die beiden freien Elektronenpaare brauchen mehr Platz und drücken die Bindungen zusammen.",
+    ["Sauerstoff ist kleiner als Kohlenstoff.", "Wasserstoff-Atome ziehen einander an.", "Wasser ist ein Salz."],
+    "Der Winkel beträgt etwa 104,5°. Freie Paare stoßen die bindenden Paare stärker ab als bindende Paare einander.")
+mc1("Welche Form hat das Ammonium-Ion NH₄⁺?", "tetraedrisch", ["trigonal-pyramidal", "quadratisch-planar", "linear"],
+    "Das N-Atom hat vier bindende Elektronenpaare und kein freies Paar, also wie Methan ein Tetraeder.", "Wie viele freie Paare?")
+mc1("Warum ist das H₂O-Molekül ein Dipol, das CO₂-Molekül aber nicht?", "H₂O ist gewinkelt, die Teilladungen fallen nicht zusammen. CO₂ ist linear, die Wirkungen heben sich auf.",
+    ["CO₂ enthält keine polaren Bindungen.", "Wasser besitzt Ionenbindungen.", "Sauerstoff ist in CO₂ weniger elektronegativ."],
+    "Beide Moleküle haben polare Bindungen. Entscheidend ist die Geometrie.", "Geometrie")
+match("Ordne die zwischenmolekulare Kraft dem Beispiel zu.",
+      [["London-Kräfte (van-der-Waals)", "Methan CH₄"], ["Dipol-Dipol-Wechselwirkung", "Chlorwasserstoff HCl (flüssig)"],
+       ["Wasserstoffbrücken", "Wasser H₂O"], ["Ionen-Dipol-Wechselwirkung", "Natrium-Ionen in Wasser"]],
+      "Unpolare Moleküle haben nur van-der-Waals-Kräfte. Wasserstoffbrücken brauchen ein H-Atom an N, O oder F.", "Polar oder unpolar?")
+mc1("Welche Voraussetzung ist für Wasserstoffbrücken nötig?", "Ein H-Atom ist an N, O oder F gebunden und trifft auf ein freies Elektronenpaar eines solchen Atoms.",
+    ["Beide Moleküle müssen ein Metall enthalten.", "Die Moleküle müssen unpolar sein.", "Die Moleküle müssen Ionen sein."],
+    "Die stark polare X–H-Bindung macht H positiv. Es wird vom freien Elektronenpaar eines Nachbarmoleküls angezogen.")
+mc1("Warum siedet Wasser (100 °C) viel höher als Schwefelwasserstoff H₂S (−60 °C)?", "Zwischen Wassermolekülen wirken Wasserstoffbrücken.",
+    ["Wasser hat die größere Molekülmasse.", "Wasser ist ein Salz.", "H₂S bildet stärkere London-Kräfte."],
+    "Schwefel ist weniger elektronegativ als Sauerstoff. Zwischen H₂S-Molekülen bilden sich praktisch keine Wasserstoffbrücken.")
+mc1("Welcher Stoff hat die höchste Siedetemperatur?", "Ethanol C₂H₅OH (78 °C)", ["Ethan C₂H₆ (−89 °C)", "Methan CH₄ (−162 °C)", "Propan C₃H₈ (−42 °C)"],
+    "Ethanol hat eine OH-Gruppe und bildet Wasserstoffbrücken. Die Alkane haben nur schwache London-Kräfte.", "OH-Gruppe")
+mc1("Warum steigt die Siedetemperatur der unverzweigten Alkane mit der Kettenlänge?", "Mit der Molekülgröße nehmen die London-Kräfte zu.",
+    ["Die Bindungen zwischen C-Atomen werden polarer.", "Es bilden sich Wasserstoffbrücken.", "Die Moleküle werden zu Ionen."],
+    "Größere Moleküle haben mehr Elektronen und eine größere Kontaktfläche. Das verstärkt die Anziehung.")
+tf("Zwischen unpolaren Molekülen wirken keinerlei anziehende Kräfte.", False,
+   "Falsch. Kurzzeitige Ladungsverschiebungen erzeugen temporäre Dipole und damit London-Kräfte. Sonst könnten Gase wie Methan nicht verflüssigt werden.")
+mc1("Warum löst sich Natriumchlorid gut in Wasser?", "Wassermoleküle umgeben die Ionen (Hydratation) und lösen sie aus dem Gitter.",
+    ["Wasser ist unpolar wie das Salz.", "Natriumchlorid reagiert mit Wasser zu Wasserstoff.", "Natrium und Chlor bilden mit Wasser Metallbindungen."],
+    "Die Ionen-Dipol-Wechselwirkung und die frei werdende Hydratationsenthalpie gleichen die Gitterenergie aus.", "Ionen-Dipol")
+mc1("Warum löst sich Öl nicht in Wasser?", "Unpolare Ölmoleküle können keine Wasserstoffbrücken ausbilden. Wasser bleibt lieber unter sich.",
+    ["Öl hat eine höhere Elektronegativität.", "Öl ist ein Salz.", "Öl reagiert mit Wasser zu Säure."],
+    "Gleiches löst sich in Gleichem: polar in polar, unpolar in unpolar.", "Gleiches in Gleichem")
+mc1("Welcher Stoff löst sich am besten in Hexan (unpolar)?", "Heptan", ["Natriumchlorid", "Wasser", "Glucose"],
+    "Heptan ist ein unpolarer Kohlenwasserstoff und wird von Hexan über London-Kräfte gelöst.")
+mc1("Warum ist Diamant so hart?", "Jedes C-Atom ist über vier Elektronenpaarbindungen im Atomgitter verbunden.",
+    ["Zwischen den C-Atomen wirken starke Wasserstoffbrücken.", "Diamant besteht aus Ionen.", "Diamant ist ein Metall mit Elektronengas."],
+    "Das Atomgitter ist ein riesiges Molekül. Zum Schmelzen müssten viele Atombindungen gebrochen werden.")
+mc1("Welche Stoffeigenschaft ist typisch für Ionenverbindungen?", "hohe Schmelztemperatur", ["gute Leitfähigkeit im festen Zustand", "gute Verformbarkeit", "niedriger Siedepunkt"],
+    "Die starken Coulomb-Kräfte im Gitter erfordern viel Energie zum Auflösen. Fest leiten sie nicht, und sie sind spröde.")
+mc1("Welcher Satz zum Komplex [Cu(H₂O)₆]²⁺ stimmt?", "Das Cu²⁺-Ion ist Zentralteilchen, die Wassermoleküle sind Liganden mit freiem Elektronenpaar.",
+    ["Die Wassermoleküle sind das Zentralteilchen.", "Zwischen Cu²⁺ und Wasser liegt eine Ionenbindung.", "Der Komplex ist ungeladen."],
+    "Die koordinative Bindung entsteht, weil der Ligand beide Bindungselektronen liefert. Die Koordinationszahl ist hier 6.", "Ligand = Elektronenpaar-Spender")
+mc1("Wie lautet die Formel des tiefblauen Kupfer-Ammin-Komplexes?", "[Cu(NH₃)₄]²⁺", ["[Cu(H₂O)₆]²⁺", "[CuCl₄]²⁻", "[Fe(SCN)]²⁺"],
+    "Gibt man Ammoniak zu einer Kupfersalzlösung, tauschen vier Wassermoleküle gegen NH₃ aus (Ligandenaustausch). Die Lösung färbt sich tiefblau. Der Nachweis von Cu²⁺ ist damit möglich.",
+    "Ligandenaustausch")
+mc1("Womit weist man Fe³⁺-Ionen nach?", "mit Thiocyanat-Ionen (SCN⁻): blutrote Färbung", ["mit Silbernitrat: weißer Niederschlag", "mit Kalkwasser: Trübung", "mit Flammenprobe: violett"],
+    "Es bildet sich ein blutroter Eisen-Thiocyanato-Komplex, zum Beispiel [Fe(SCN)(H₂O)₅]²⁺.", "Blutrot")
+tf("In einer koordinativen Bindung stammen beide Bindungselektronen vom Liganden.", True,
+   "Richtig. Der Ligand stellt ein freies Elektronenpaar zur Verfügung, das Metall-Kation nimmt es auf.")
+order("Ordne die Teilchen nach zunehmender Stärke der zwischenmolekularen Kräfte (Siedetemperatur steigt).", ["Methan CH₄", "Chlorwasserstoff HCl", "Ethanol C₂H₅OH", "Wasser H₂O"],
+      "Methan hat nur schwache London-Kräfte, HCl ist ein Dipol, Ethanol und Wasser bilden Wasserstoffbrücken. Wasser bildet pro Molekül die meisten.",
+      "Von unpolar bis H-Brücken")
+cloze("Der Atomradius nimmt innerhalb einer Periode von links nach rechts ___, weil die Kernladung ___.", [["ab", "ab."], ["zunimmt", "steigt", "wächst"]],
+      "Die Elektronen werden stärker vom Kern angezogen, obwohl die Schale gleich bleibt.")
+mc1("Welches Teilchen hat die gleiche Elektronenkonfiguration wie Neon?", "Na⁺", ["Na", "Cl⁻", "Li⁺"],
+    "Na⁺ hat 10 Elektronen (1s² 2s² 2p⁶) wie Neon. Auch O²⁻, F⁻ und Mg²⁺ haben diese Edelgaskonfiguration.", "10 Elektronen")
+tf("Eine Doppelbindung besteht aus zwei gleichartigen σ-Bindungen.", False,
+   "Falsch. Eine Doppelbindung besteht aus einer σ- und einer π-Bindung. Die π-Bindung entsteht durch Überlappung seitlicher p-Orbitale (eA).")
+mc1("Was ist eine Nanostruktur?", "Ein Material, dessen Bausteine in mindestens einer Dimension etwa 1 bis 100 Nanometer groß sind.",
+    ["Ein Material, das nur aus einem einzigen Atom besteht.", "Ein Stoff mit Siedetemperatur unter 1 °C.", "Ein Stoff aus 100 000 Atomen pro Mikrometer."],
+    "Nanomaterialien wie Titandioxid-Teilchen in Sonnencreme haben wegen ihrer großen Oberfläche besondere Eigenschaften (eA).")
+
+
+# ------------------------------------------------------------------ Energetik chemischer Reaktionen (Kl. 11/12)
+def werte(v, einheit, *weitere):
+    """Erlaubte Schreibweisen für einen Zahlenwert mit Einheit (Zahl allein, Plus-Zeichen, Dezimalkomma oder -punkt)."""
+    s = str(v).replace(".", ",")
+    out = [f"{s} {einheit}", s]
+    if not str(v).startswith("-"):
+        out += [f"+{s} {einheit}", f"+{s}"]
+    for e in weitere:
+        out += [f"{s} {e}"]
+    return out + [x.replace(",", ".") for x in out if "," in x]
+
+
+HESS = ("Bildungsenthalpien ΔfH° in kJ/mol: CO₂(g) −394; H₂O(l) −286; H₂O(g) −242; CH₄(g) −75; C₃H₈(g) −104; "
+        "C₂H₅OH(l) −278; CaCO₃(s) −1207; CaO(s) −635; NH₃(g) −46; NO(g) +91; Fe₂O₃(s) −824; Al₂O₃(s) −1676.")
+new_topic("energetik", "Energetik: Enthalpie, Kalorimetrie und Satz von Hess", "11/12")
+mc1("Was ist ein abgeschlossenes (isoliertes) System?", "ein System, das weder Stoff noch Energie mit der Umgebung austauscht",
+    ["ein System, das nur Energie austauscht", "ein System, das nur Stoffe austauscht", "ein System, das beides frei austauscht"],
+    "Ein offenes System tauscht Stoff und Energie aus, ein geschlossenes nur Energie. Das ideale Thermosgefäß kommt dem abgeschlossenen System nahe.")
+match("Ordne das Systembeispiel der Systemart zu.",
+      [["offenes Becherglas mit Wasser", "offenes System"], ["verschlossener Kolben im Wasserbad", "geschlossenes System"],
+       ["ideale, verschlossene Thermosflasche", "abgeschlossenes System"]],
+      "Entscheidend ist, was die Systemgrenze passieren darf: Stoff, Energie oder beides.", "Stoff und Energie")
+cloze("Der erste Hauptsatz der Thermodynamik lautet: ΔU = ___ + ___ (Wärme plus Volumenarbeit).", [["Q"], ["W"]],
+      "Die Innere Energie U ändert sich nur, wenn das System Wärme Q oder Arbeit W mit der Umgebung austauscht. Energie geht nicht verloren.", "Energieerhaltung")
+mc1("Was gilt bei einer isochoren Reaktionsführung (konstantes Volumen)?", "Es wird keine Volumenarbeit verrichtet, deshalb ist ΔU gleich der ausgetauschten Wärme.",
+    ["Der Druck ändert sich nie.", "Die Temperatur bleibt immer konstant.", "ΔH ist immer gleich null."],
+    "Bei konstantem Volumen ist W = −p · ΔV = 0. Deshalb gilt ΔU = Q_V.")
+mc1("Was gilt bei einer isobaren Reaktionsführung (konstanter Druck, offenes Gefäß)?", "Die ausgetauschte Wärme entspricht der Enthalpieänderung ΔH.",
+    ["Die ausgetauschte Wärme entspricht der Entropie.", "Es wird keine Energie ausgetauscht.", "Das Volumen bleibt konstant."],
+    "Mit H = U + p · V gilt bei konstantem Druck ΔH = Q_p. Die meisten Laborversuche laufen isobar.", "Offenes Becherglas")
+mc1("Welches Vorzeichen hat ΔH bei einer exothermen Reaktion?", "negativ (Energie wird abgegeben)", ["positiv (Energie wird aufgenommen)", "null", "es hängt nur von der Temperatur ab"],
+    "Das System gibt Wärme an die Umgebung ab. Seine Enthalpie sinkt, also ist ΔH < 0.", "Das System verliert Energie.")
+tf("Bei einer endothermen Reaktion kühlt sich die Umgebung ab.", True,
+   "Richtig. Das System nimmt Wärme aus der Umgebung auf (ΔH > 0). Beispiel: Lösen von Ammoniumnitrat im Kältepack.")
+match("Ordne den Vorgang zu.", [["Verbrennung von Methan", "exotherm"], ["Zersetzung von Calciumcarbonat zu Branntkalk", "endotherm"],
+                                ["Neutralisation von Salzsäure mit Natronlauge", "exotherm, ΔH ≈ −57 kJ/mol"], ["Verdampfen von Wasser", "endotherm, ΔH > 0"]],
+      "Bindungsbildung setzt Energie frei, Bindungsspaltung und Verdampfen brauchen Energie.", "Wärme frei oder gebraucht?")
+mc1("Was bedeutet die Standardbildungsenthalpie ΔfH°?", "die Reaktionswärme bei der Bildung von 1 mol einer Verbindung aus den Elementen unter Standardbedingungen",
+    ["die Wärme beim Verbrennen von 1 g eines Stoffes", "die Wärme beim Lösen von 1 mol Salz", "die Energie zum Spalten aller Bindungen"],
+    "Standardbedingungen sind 25 °C (298 K) und 1013 hPa. Die Elemente liegen in ihrer stabilsten Form vor.")
+mc1("Welchen Wert hat ΔfH° für Sauerstoff O₂(g) bei Standardbedingungen?", "0 kJ/mol", ["−286 kJ/mol", "+249 kJ/mol", "−394 kJ/mol"],
+    "Elemente in ihrer stabilsten Form haben per Definition ΔfH° = 0. Das gilt auch für N₂, H₂, Fe und Graphit.", "Bildung aus sich selbst")
+mc1("Welche Reaktionsgleichung gehört zur Standardbildungsenthalpie von Wasser?", "H₂(g) + ½ O₂(g) → H₂O(l)", ["2 H₂(g) + O₂(g) → 2 H₂O(l)", "H₂O(l) → H₂(g) + ½ O₂(g)", "H(g) + OH(g) → H₂O(l)"],
+    "Es wird genau 1 mol Wasser aus den Elementen gebildet, daher der Bruch ½ als Koeffizient.", "Genau 1 mol des Produkts")
+mc1("Die Einheit der Reaktionsenthalpie ΔrH ist …", "kJ/mol", ["kJ/(mol·K)", "J/K", "kg/mol"], "ΔrH gibt die Reaktionswärme je mol Formelumsatz an.", "Energie pro Stoffmenge")
+mc1("Wie lautet die kalorimetrische Grundgleichung?", "Q = c · m · ΔT", ["Q = m / (c · ΔT)", "Q = c · ΔT / m", "Q = m · ΔT / c"],
+    "Die aufgenommene oder abgegebene Wärme hängt von der spezifischen Wärmekapazität, der Masse und der Temperaturänderung ab.")
+calc("Welche Wärme nehmen 250 g Wasser auf, wenn sie um 8,0 K erwärmt werden? (c = 4,18 J/(g·K); Ergebnis in J)", "8360 J",
+     "Q = 4,18 J/(g·K) · 250 g · 8,0 K = 8360 J (also 8,36 kJ).", "Q = c · m · ΔT")
+num("Wie viel Wärme (in kJ) wird frei, wenn sich 100 g Wasser von 90 °C auf 20 °C abkühlen? (c = 4,18 J/(g·K))", ["29,26 kJ", "29,26", "29,3 kJ"],
+     "ΔT = 70 K. Q = 4,18 · 100 · 70 = 29 260 J, also 29,26 kJ.", "Temperaturdifferenz zuerst berechnen")
+num("Im Kalorimeter lösen sich 4,0 g Natriumhydroxid in 100 g Wasser. Die Temperatur steigt um 10,0 K. Welche Wärme (in J) wurde an das Wasser abgegeben? (c = 4,18 J/(g·K))",
+    ["4180 J", "4180", "4,18 kJ"], "Q = 4,18 · 100 · 10,0 = 4180 J. Das Lösen von NaOH ist exotherm.", "Die Masse der Lösung ist hier vereinfacht 100 g.")
+num("Für 0,10 mol Natronlauge und Salzsäure in 100 g Lösung steigt die Temperatur um 13,6 K. Wie groß ist die Neutralisationsenthalpie je mol (in kJ/mol)? (c = 4,18 J/(g·K))",
+    ["-56,8 kJ/mol", "-56,8", "-56,85 kJ/mol", "-56,9 kJ/mol", "-57 kJ/mol", "-57"],
+    "Q = 4,18 · 100 · 13,6 = 5685 J = 5,685 kJ. Je mol: 5,685 kJ : 0,10 mol ≈ 56,9 kJ/mol. Die Reaktion ist exotherm, also ΔrH ≈ −57 kJ/mol.", "Q durch n teilen und Vorzeichen beachten")
+num("Bei der Neutralisation werden je mol 57 kJ frei. Wie viel Wärme (in kJ) entsteht, wenn 0,050 mol H⁺ mit 0,050 mol OH⁻ reagieren?", ["2,85 kJ", "2,85", "2,9 kJ"],
+    "Q = 57 kJ/mol · 0,050 mol = 2,85 kJ.", "Q = n · |ΔrH|")
+mc1("Was ist ein Nachteil eines einfachen Kalorimeters aus einem Becherglas?", "Ein Teil der Wärme geht an Gefäß und Umgebung verloren, der Messwert fällt zu klein aus.",
+    ["Die Reaktion läuft dann nicht ab.", "Die Temperatur kann nicht gemessen werden.", "Es kann nur Wasser benutzt werden."],
+    "Man bestimmt deshalb die Wärmekapazität des Kalorimeters oder isoliert es besser.")
+tf("Der Satz von Hess besagt, dass die Reaktionsenthalpie vom Reaktionsweg unabhängig ist.", True,
+   "Richtig. Die Enthalpie ist eine Zustandsgröße. Es zählen nur Anfangs- und Endzustand, nicht die Zwischenstufen.")
+mc1("Wie berechnet man die Reaktionsenthalpie aus Bildungsenthalpien?", "ΔrH = Σ ΔfH(Produkte) − Σ ΔfH(Edukte), jeweils mit den Koeffizienten multipliziert",
+    ["ΔrH = Σ ΔfH(Edukte) − Σ ΔfH(Produkte)", "ΔrH = Σ ΔfH(Produkte) + Σ ΔfH(Edukte)", "ΔrH = ΔfH(Produkt) · ΔfH(Edukt)"],
+    "Man „baut“ gedanklich erst die Edukte ab (umgekehrte Bildung) und dann die Produkte auf.", "Produkte minus Edukte")
+num(f"Berechne ΔrH für CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l). {HESS}", werte(-891, "kJ/mol"),
+    "ΔrH = [−394 + 2 · (−286)] − [−75 + 2 · 0] = −966 + 75 = −891 kJ/mol. O₂ ist ein Element, ΔfH = 0.", "Koeffizienten beachten")
+num(f"Berechne ΔrH für C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O(l). {HESS}", werte(-2222, "kJ/mol"),
+    "ΔrH = [3 · (−394) + 4 · (−286)] − [−104] = (−1182 − 1144) + 104 = −2222 kJ/mol.", "Produkte mit Koeffizienten")
+num(f"Berechne ΔrH für C₂H₅OH(l) + 3 O₂(g) → 2 CO₂(g) + 3 H₂O(l). {HESS}", werte(-1368, "kJ/mol"),
+    "ΔrH = [2 · (−394) + 3 · (−286)] − (−278) = −1646 + 278 = −1368 kJ/mol.", "Elemente haben 0")
+num(f"Berechne ΔrH für CaCO₃(s) → CaO(s) + CO₂(g). {HESS}", werte(178, "kJ/mol"),
+    "ΔrH = (−635 − 394) − (−1207) = −1029 + 1207 = +178 kJ/mol. Die Reaktion ist endotherm (Kalkbrennen).", "Vorzeichen: endotherm?")
+num(f"Berechne ΔrH für N₂(g) + O₂(g) → 2 NO(g). {HESS}", werte(182, "kJ/mol"),
+    "ΔrH = 2 · (+91) − 0 = +182 kJ/mol. Die Reaktion läuft nur bei sehr hohen Temperaturen, zum Beispiel im Motor oder im Blitz.", "Elemente: 0")
+num(f"Berechne ΔrH für Fe₂O₃(s) + 2 Al(s) → Al₂O₃(s) + 2 Fe(s) (Thermit-Reaktion). {HESS}", werte(-852, "kJ/mol"),
+    "ΔrH = (−1676 + 0) − (−824 + 0) = −852 kJ/mol. Die Reaktion ist stark exotherm und erzeugt flüssiges Eisen.", "Elemente Al und Fe: 0")
+num(f"Wie groß ist ΔrH für N₂(g) + 3 H₂(g) → 2 NH₃(g)? {HESS}", werte(-92, "kJ/mol"),
+    "ΔrH = 2 · (−46) − 0 = −92 kJ/mol. Das ist die exotherme Ammoniaksynthese nach Haber-Bosch.", "2 mol Ammoniak entstehen")
+num("Aus ΔfH°(CO₂) = −394 kJ/mol und der Reaktion CO + ½ O₂ → CO₂ mit ΔrH = −283 kJ/mol soll ΔfH° für CO berechnet werden. Wie groß ist ΔfH°(CO) in kJ/mol?",
+    werte(-111, "kJ/mol"),
+    "Die Reaktionsenthalpie ist −283 = (−394) − ΔfH(CO). Auflösen: ΔfH(CO) = −394 + 283 = −111 kJ/mol. Mit dem Satz von Hess lässt sich so ein Wert bestimmen, den man nicht direkt messen kann.",
+    "Zwei Reaktionen addieren")
+num("Bei der Verbrennung von Ethanol werden je mol 1368 kJ frei (M = 46 g/mol). Wie viel Energie wird beim Verbrennen von 23 g frei (in kJ)?", ["684 kJ", "684"],
+    "23 g sind 0,5 mol. 0,5 mol · 1368 kJ/mol = 684 kJ.", "n = m / M")
+num("Bei der Verbrennung von Methan werden je mol 891 kJ frei (M = 16 g/mol). Wie viel Energie wird beim Verbrennen von 32 g frei (in kJ)?", ["1782 kJ", "1782"],
+    "32 g sind 2 mol. 2 · 891 kJ = 1782 kJ.", "n = m / M")
+mc1("Welcher Brennstoff liefert je Gramm mehr Energie? (CH₄: 891 kJ/mol, M = 16 g/mol; C₂H₅OH: 1368 kJ/mol, M = 46 g/mol)", "Methan (≈ 56 kJ/g)",
+    ["Ethanol (≈ 30 kJ/g)", "beide gleich viel", "Man kann es nicht berechnen."],
+    "Methan: 891 : 16 ≈ 55,7 kJ/g. Ethanol: 1368 : 46 ≈ 29,7 kJ/g. Je Gramm ist Methan wirksamer.", "Durch M teilen")
+mc1("Warum ist die Verbrennungsenthalpie von Wasserstoff beim Bilden von flüssigem Wasser (−286 kJ/mol) größer im Betrag als beim Bilden von Wasserdampf (−242 kJ/mol)?",
+    "Beim Kondensieren des Dampfes wird zusätzlich Verdampfungswärme frei.", ["Wasserdampf enthält mehr Wasserstoff.", "Flüssiges Wasser hat eine höhere Dichte, deshalb mehr Masse.", "Die Reaktion verläuft bei anderem Druck."],
+    "286 − 242 = 44 kJ/mol. Das ist die Kondensationsenthalpie von Wasser. Daher unterscheidet man Brennwert und Heizwert.")
+mc1("Wie lässt sich der exotherme Lösevorgang von Natriumhydroxid erklären?", "Die frei werdende Hydratationsenthalpie ist größer als die für das Aufbrechen des Gitters nötige Gitterenthalpie.",
+    ["Die Gitterenthalpie ist größer als die Hydratationsenthalpie.", "Beim Lösen wird nur Gitterenergie frei.", "NaOH reagiert dabei mit der Luft."],
+    "ΔLH = Gitterenthalpie (aufwenden) + Hydratationsenthalpie (frei). Überwiegt die Hydratation, ist der Vorgang exotherm.", "Gitter brechen kostet, Hydratation setzt frei")
+tf("Beim Lösen von Ammoniumnitrat in Wasser überwiegt die Gitterenthalpie über die Hydratationsenthalpie.", True,
+   "Richtig. Der Lösevorgang ist endotherm (ΔLH > 0). Die Lösung kühlt sich ab, was in Kühlpacks genutzt wird.")
+mc1("Was beschreibt die Entropie S?", "ein Maß für die Unordnung (Zahl der Mikrozustände) eines Systems", ["die in einem Stoff gespeicherte Wärme", "die Energie, die zum Starten einer Reaktion nötig ist", "die Temperatur eines Stoffes"],
+    "Je mehr Möglichkeiten es gibt, die Teilchen und ihre Energie zu verteilen, desto größer ist S. Einheit: J/(mol·K).")
+order("Ordne die Aggregatzustände nach zunehmender molarer Entropie von Wasser.", ["Eis", "flüssiges Wasser", "Wasserdampf"],
+      "Im Gas sind die Teilchen am freiesten beweglich, im Feststoff am geordnetsten.", "Je freier, desto mehr Entropie")
+mc1("Bei welcher Reaktion nimmt die Entropie deutlich ab?", "N₂(g) + 3 H₂(g) → 2 NH₃(g)", ["CaCO₃(s) → CaO(s) + CO₂(g)", "2 H₂O(l) → 2 H₂(g) + O₂(g)", "H₂(g) + Cl₂(g) → 2 HCl(g)"],
+    "Aus 4 mol Gas werden 2 mol Gas, die Unordnung sinkt. Bei den anderen Reaktionen entsteht mehr Gas.", "Gasmoleküle zählen")
+num("Berechne ΔrS für N₂ + 3 H₂ → 2 NH₃. S°: N₂ 192, H₂ 131, NH₃ 193 (jeweils in J/(mol·K)). Ergebnis in J/(mol·K).",
+    werte(-199, "J/(mol·K)", "J/(mol K)", "J/mol/K"), "ΔrS = 2 · 193 − (192 + 3 · 131) = 386 − 585 = −199 J/(mol·K).", "Produkte minus Edukte")
+num("Berechne ΔrS für CaCO₃(s) → CaO(s) + CO₂(g). S°: CaCO₃ 93, CaO 38, CO₂ 214 (in J/(mol·K)).", werte(159, "J/(mol·K)", "J/(mol K)", "J/mol/K"),
+    "ΔrS = (38 + 214) − 93 = +159 J/(mol·K). Es entsteht ein Gas, die Entropie nimmt stark zu.", "Gasbildung")
+mc1("Wie lautet die Gibbs-Helmholtz-Gleichung?", "ΔG = ΔH − T · ΔS", ["ΔG = ΔH + T · ΔS", "ΔG = ΔS − T · ΔH", "ΔG = T / (ΔH · ΔS)"],
+    "Die freie Enthalpie ΔG verbindet Energieänderung und Unordnungsänderung. T muss in Kelvin angegeben werden.")
+mc1("Was bedeutet ΔG < 0 für eine Reaktion?", "Die Reaktion läuft freiwillig ab (exergonisch).", ["Die Reaktion läuft nie ab.", "Die Reaktion ist immer endotherm.", "Die Reaktion steht im Gleichgewicht."],
+    "ΔG = 0 bedeutet Gleichgewicht, ΔG > 0 eine endergonische Reaktion, die nicht freiwillig abläuft.")
+num("Berechne ΔG bei 298 K: ΔH = −92 kJ/mol, ΔS = −199 J/(mol·K). Ergebnis in kJ/mol (T · ΔS zuerst in kJ umrechnen).",
+    ["-32,7 kJ/mol", "-32,7", "-33 kJ/mol", "-33"], "ΔG = −92 − 298 · (−0,199) = −92 + 59,3 = −32,7 kJ/mol. Die Reaktion ist bei 298 K exergonisch.",
+    "J in kJ umrechnen")
+num("Berechne ΔG bei 298 K für CaCO₃ → CaO + CO₂: ΔH = +178 kJ/mol, ΔS = +159 J/(mol·K). Ergebnis in kJ/mol.",
+    ["130,6 kJ/mol", "130,6", "131 kJ/mol", "131", "+130,6 kJ/mol"], "ΔG = 178 − 298 · 0,159 = 178 − 47,4 = 130,6 kJ/mol. Bei Raumtemperatur läuft die Zersetzung nicht freiwillig ab.", "ΔS in kJ/(mol·K)")
+num("Ab welcher Temperatur (in K) läuft eine Reaktion mit ΔH = +180 kJ/mol und ΔS = +150 J/(mol·K) freiwillig ab?", ["1200 K", "1200"],
+    "Grenzfall ΔG = 0, also T = ΔH / ΔS = 180 000 J/mol : 150 J/(mol·K) = 1200 K. Oberhalb davon überwiegt der Entropiebeitrag.", "ΔG = 0 setzen")
+mc1("Eine Reaktion hat ΔH < 0 und ΔS > 0. Wann läuft sie freiwillig ab?", "bei jeder Temperatur", ["nur bei hoher Temperatur", "nur bei niedriger Temperatur", "nie"],
+    "Beide Beiträge machen ΔG = ΔH − T · ΔS negativ. Beispiel: Zerfall von Wasserstoffperoxid in Wasser und Sauerstoff.", "Beide Terme günstig")
+mc1("Eine Reaktion hat ΔH > 0 und ΔS < 0. Was gilt?", "Sie läuft bei keiner Temperatur freiwillig ab.", ["Sie läuft bei hohen Temperaturen ab.", "Sie läuft bei tiefen Temperaturen ab.", "Sie ist immer im Gleichgewicht."],
+    "ΔG = ΔH − T · ΔS ist stets positiv, weil −T · ΔS auch positiv ist.")
+mc1("Warum läuft die Ammoniaksynthese (ΔH < 0, ΔS < 0) bei tiefen Temperaturen thermodynamisch günstiger?", "Bei niedriger Temperatur ist der ungünstige Term −T · ΔS klein.",
+    ["Tiefe Temperatur senkt ΔH auf null.", "ΔS wird bei Kälte positiv.", "Der Druck sinkt von selbst."],
+    "Technisch wählt man trotzdem etwa 450 °C, weil die Reaktion bei niedriger Temperatur viel zu langsam abläuft.")
+tf("Die Entropie eines abgeschlossenen Systems kann bei einem freiwilligen Vorgang nicht abnehmen.", True,
+   "Richtig. Das ist der zweite Hauptsatz der Thermodynamik. Reaktionen können das System nur dann ordnen, wenn die Umgebung mehr Unordnung bekommt.")
+free("Erkläre, warum das Auflösen von Ammoniumnitrat in Wasser freiwillig abläuft, obwohl es endotherm ist. Gehe auf Enthalpie und Entropie ein.",
+     "Der Lösevorgang ist endotherm (ΔH > 0), weil die Gitterenthalpie größer ist als die Hydratationsenthalpie. Beim Lösen werden aber die geordneten Ionen im Kristall in der Lösung "
+     "frei beweglich, die Entropie nimmt stark zu (ΔS > 0). Bei Raumtemperatur ist der Term T·ΔS größer als ΔH, daher ist ΔG = ΔH − T·ΔS negativ und der Vorgang läuft freiwillig ab. "
+     "Die Lösung kühlt sich dabei ab.",
+     ["ΔH > 0 begründet", "ΔS > 0 begründet", "ΔG = ΔH − T·ΔS verwendet", "Schluss ΔG < 0"])
+
+
+# ------------------------------------------------------------------ Kinetik und chemisches Gleichgewicht (Kl. 11/12)
+new_topic("gleichgewicht", "Kinetik, chemisches Gleichgewicht und Löslichkeit", "11/12")
+mc1("Wie ist die Stoffmengenkonzentration c eines gelösten Stoffes definiert?", "c = n / V (Stoffmenge je Volumen der Lösung)", ["c = m / V", "c = n / m", "c = V / n"],
+    "Die Einheit ist mol/L. Die Massenkonzentration β = m / V (g/L) ist etwas anderes.", "Einheit mol/L")
+num("0,50 mol Natriumchlorid sind in 250 mL Lösung gelöst. Wie groß ist c in mol/L?", ["2 mol/L", "2", "2,0 mol/L", "2,0"],
+    "c = 0,50 mol : 0,250 L = 2,0 mol/L.", "250 mL = 0,250 L")
+num("5,85 g Natriumchlorid (M = 58,5 g/mol) werden zu 500 mL Lösung aufgefüllt. Berechne c in mol/L.", ["0,2 mol/L", "0,2", "0,20 mol/L", "0,20"],
+    "n = 5,85 g : 58,5 g/mol = 0,100 mol. c = 0,100 mol : 0,500 L = 0,20 mol/L.", "Erst n berechnen")
+num("Wie viel Natriumhydroxid (M = 40 g/mol) in g braucht man für 250 mL Natronlauge mit c = 0,40 mol/L?", ["4 g", "4", "4,0 g", "4,0"],
+    "n = c · V = 0,40 mol/L · 0,250 L = 0,10 mol. m = n · M = 0,10 mol · 40 g/mol = 4,0 g.", "n = c · V")
+num("Welche Stoffmenge (in mol) steckt in 200 mL Salzsäure mit c = 0,25 mol/L?", ["0,05 mol", "0,05", "0,050 mol", "0,050"], "n = c · V = 0,25 mol/L · 0,200 L = 0,050 mol.", "n = c · V")
+num("In 1,0 L Lösung sind 2,24 L Chlorwasserstoff-Gas (Normbedingungen, Vm = 22,4 L/mol) gelöst. Wie groß ist c(HCl) in mol/L?", ["0,1 mol/L", "0,1", "0,10 mol/L", "0,10"],
+    "n = V : Vm = 2,24 L : 22,4 L/mol = 0,10 mol. c = 0,10 mol : 1,0 L = 0,10 mol/L.", "n = V / Vm")
+mc1("Wie ist die Reaktionsgeschwindigkeit definiert?", "v = Änderung der Konzentration pro Zeit (Δc / Δt)", ["v = Änderung der Masse eines Gefäßes", "v = Δt / Δc", "v = Aktivierungsenergie / Zeit"],
+    "Für ein Produkt ist Δc positiv, für ein Edukt wird ein Minuszeichen gesetzt, damit v positiv bleibt.", "Konzentration pro Zeit")
+num("Die Konzentration eines Eduktes sinkt in 30 s von 0,80 mol/L auf 0,50 mol/L. Wie groß ist die mittlere Reaktionsgeschwindigkeit in mol/(L·s)?",
+    ["0,01 mol/(L·s)", "0,01", "0,010 mol/(L·s)", "0,010", "0,01 mol/L/s"], "v = −Δc / Δt = 0,30 mol/L : 30 s = 0,010 mol/(L·s).", "Δc geteilt durch Δt")
+mc1("Welche Methode eignet sich, die Geschwindigkeit der Reaktion Mg + 2 HCl → MgCl₂ + H₂ zu bestimmen?", "das entstehende Gasvolumen pro Zeit messen",
+    ["die Farbe der Lösung beobachten", "die Dichte von Magnesium bestimmen", "den Siedepunkt der Salzsäure messen"],
+    "Das Gas wird im Kolbenprober aufgefangen. Auch Massenabnahme, Leitfähigkeit oder Druck lassen sich verfolgen.")
+match("Welche Messgröße eignet sich für welche Reaktion?",
+      [["Magnesium + Salzsäure", "Volumen des entstehenden Wasserstoffs"], ["Marmor + Salzsäure im offenen Gefäß", "Masseabnahme durch CO₂"],
+       ["Iod wird verbraucht (braune Lösung)", "Lichtabsorption (Farbintensität)"], ["Ionen werden verbraucht", "elektrische Leitfähigkeit"]],
+      "Man wählt die Größe, die sich im Verlauf der Reaktion messbar ändert.", "Was ändert sich?")
+mc1("Wie erklärt die Stoßtheorie, dass eine höhere Konzentration die Reaktion beschleunigt?", "Es gibt mehr Zusammenstöße pro Zeit, also mehr wirksame Stöße.",
+    ["Die Aktivierungsenergie sinkt.", "Die Teilchen werden schneller.", "Die Teilchen verändern ihre Ladung."],
+    "Nur Stöße mit genügend Energie und richtiger Orientierung führen zur Reaktion. Mehr Stöße bedeuten mehr wirksame Stöße.")
+mc1("Wie erklärt die Stoßtheorie die RGT-Regel (+10 K ≈ doppelte Geschwindigkeit)?", "Bei höherer Temperatur haben deutlich mehr Teilchen die nötige Aktivierungsenergie.",
+    ["Die Teilchen stoßen nur häufiger, die Energie ist egal.", "Die Aktivierungsenergie sinkt um die Hälfte.", "Der Druck steigt um 10 %."],
+    "Der Anteil der Teilchen oberhalb der Aktivierungsenergie steigt stark. Auch die Stoßhäufigkeit wächst etwas.", "Teilchen mit genug Energie")
+num("Nach der RGT-Regel verdoppelt sich die Geschwindigkeit je 10 K Temperaturerhöhung. Um welchen Faktor ist die Reaktion bei +30 K schneller?", ["8", "achtfach", "8-fach"],
+    "Je 10 K Faktor 2, also 2 · 2 · 2 = 2³ = 8.", "Dreimal verdoppeln")
+mc1("Was ist die Aktivierungsenergie?", "die Mindestenergie, die Teilchen beim Stoß für eine Reaktion benötigen", ["die bei der Reaktion frei werdende Wärme", "die Energie des Produkts", "die Wärmekapazität des Gefäßes"],
+    "Sie entspricht dem Energieberg zwischen Edukten und Übergangszustand im Energiediagramm.", "Energieberg")
+mc1("Wie wirkt ein Katalysator?", "Er senkt die Aktivierungsenergie über einen anderen Reaktionsweg mit anderem Übergangszustand.", ["Er erhöht die Reaktionsenthalpie.", "Er verschiebt das Gleichgewicht auf die Produktseite.", "Er wird dabei verbraucht."],
+    "Der Katalysator wird zurückgebildet, verändert aber weder ΔH noch die Lage des Gleichgewichts.")
+mc1("Was unterscheidet die homogene von der heterogenen Katalyse?", "Bei der homogenen Katalyse liegen Katalysator und Reaktanden in derselben Phase vor.",
+    ["Bei der heterogenen Katalyse wird der Katalysator verbraucht.", "Die homogene Katalyse braucht immer Metalle.", "Bei der heterogenen Katalyse gibt es keinen Übergangszustand."],
+    "Der Abgaskatalysator im Auto ist heterogen: festes Platin/Rhodium, gasförmige Reaktanden.")
+match("Homogen oder heterogen?", [["Edelmetall-Katalysator im Auto (fest) mit Abgasen (Gas)", "heterogene Katalyse"],
+                                  ["Iod-Ionen in wässriger Lösung zerlegen H₂O₂", "homogene Katalyse"]],
+      "Maßgeblich ist, ob alle Stoffe in einer Phase vorliegen.", "Phasen vergleichen")
+tf("Ein Katalysator verändert die Gleichgewichtskonstante Kc einer Reaktion nicht.", True,
+   "Richtig. Er beschleunigt Hin- und Rückreaktion gleichermaßen. Das Gleichgewicht stellt sich nur schneller ein.")
+tf("Enzyme sind Katalysatoren, die meist nur ein bestimmtes Substrat umsetzen (selektive Wirkung).", True,
+   "Richtig. Enzyme sind Biokatalysatoren. Ihre Wirkung ist hoch selektiv und passt zum Schlüssel-Schloss-Prinzip.")
+mc1("Was kennzeichnet ein chemisches Gleichgewicht auf Teilchenebene?", "Hin- und Rückreaktion laufen mit gleicher Geschwindigkeit weiter (dynamisches Gleichgewicht).", ["Alle Reaktionen sind zum Stillstand gekommen.", "Es gibt keine Edukte mehr.", "Die Rückreaktion läuft nie ab."],
+    "Auf Stoffebene bleiben die Konzentrationen konstant, aber auf Teilchenebene wandeln sich ständig Edukte in Produkte um und umgekehrt.", "dynamisch")
+mc1("Welche Aussage über Gleichgewichtsreaktionen stimmt?", "Man kann das Gleichgewicht von beiden Seiten aus erreichen.", ["Der Stoffumsatz ist stets vollständig.", "Es läuft nur die Hinreaktion ab.", "Die Konzentrationen aller Stoffe sind gleich."],
+    "Startet man mit reinen Edukten oder mit reinen Produkten, stellt sich dasselbe Gleichgewicht ein (bei gleicher Temperatur und Gesamtmenge).")
+mc1("Welches Diagramm gehört zu einem Gleichgewicht, wenn man mit reinen Edukten startet?", "Die Geschwindigkeit der Hinreaktion sinkt, die der Rückreaktion steigt, bis beide gleich sind.",
+    ["Beide Geschwindigkeiten steigen dauerhaft.", "Die Hinreaktion wird null.", "Die Rückreaktion ist von Anfang an am schnellsten."],
+    "Am Anfang ist die Rückreaktion noch null. Mit steigender Produktkonzentration wird sie schneller, bis v(hin) = v(rück) gilt.")
+mc1("Wie lautet das Massenwirkungsgesetz für N₂ + 3 H₂ ⇌ 2 NH₃?", "Kc = c²(NH₃) / (c(N₂) · c³(H₂))", ["Kc = c(NH₃) / (c(N₂) · c(H₂))", "Kc = c(N₂) · c³(H₂) / c²(NH₃)", "Kc = 2 · c(NH₃) / (c(N₂) + 3 · c(H₂))"],
+    "Produkte im Zähler, Edukte im Nenner, jede Konzentration mit dem Koeffizienten als Exponent.", "Koeffizienten werden Exponenten")
+mc1("Wie lautet Kc für H₂ + I₂ ⇌ 2 HI?", "Kc = c²(HI) / (c(H₂) · c(I₂))", ["Kc = c(HI) / (c(H₂) · c(I₂))", "Kc = c(H₂) · c(I₂) / c²(HI)", "Kc = c²(HI) · c(H₂) · c(I₂)"],
+    "Hier gilt Δν = 0, die Einheit von Kc fällt weg.")
+mc1("Wie lautet Kc für CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O?", "Kc = c(Ester) · c(Wasser) / (c(Säure) · c(Alkohol))", ["Kc = c(Säure) · c(Alkohol) / (c(Ester) · c(Wasser))", "Kc = c(Ester) / c(Säure)", "Kc = c(Wasser) / c(Alkohol)"],
+    "Kc der Veresterung beträgt bei Raumtemperatur etwa 4.")
+num("Im Gleichgewicht H₂ + I₂ ⇌ 2 HI gilt: c(H₂) = 0,20 mol/L, c(I₂) = 0,20 mol/L, c(HI) = 0,80 mol/L. Berechne Kc.", ["16"],
+    "Kc = 0,80² : (0,20 · 0,20) = 0,64 : 0,04 = 16. Kc hat hier keine Einheit.", "Zähler: c(HI) zum Quadrat")
+num("Im Gleichgewicht N₂ + 3 H₂ ⇌ 2 NH₃ gilt: c(N₂) = 0,10 mol/L, c(H₂) = 0,20 mol/L, c(NH₃) = 0,40 mol/L. Berechne Kc (in L²/mol²).",
+    ["200 L²/mol²", "200", "200 l²/mol²"], "Kc = 0,40² : (0,10 · 0,20³) = 0,16 : 0,0008 = 200 L²/mol².", "c(H₂) wird mit 3 potenziert")
+mc1("Was sagt ein sehr großer Wert von Kc (z. B. 10¹⁰) aus?", "Das Gleichgewicht liegt weit auf der Seite der Produkte.", ["Das Gleichgewicht liegt weit auf der Seite der Edukte.", "Die Reaktion läuft sehr langsam.", "Die Reaktion ist endotherm."],
+    "Kc ist ein Maß für die Lage des Gleichgewichts, sagt aber nichts über die Geschwindigkeit.", "Produkte im Zähler")
+mc1("Was gilt, wenn Kc deutlich kleiner als 1 ist (z. B. 10⁻⁵)?", "Im Gleichgewicht überwiegen die Edukte.", ["Im Gleichgewicht überwiegen die Produkte.", "Es gibt keine Hinreaktion.", "Die Reaktion ist exotherm."],
+    "Kleine Kc-Werte bedeuten einen kleinen Zähler, also wenig Produkt.")
+mc1("Warum hängt Kc von der Temperatur ab?", "Die Temperatur beschleunigt Hin- und Rückreaktion unterschiedlich stark, die endotherme Richtung profitiert mehr.", ["Kc hängt nur vom Druck ab.", "Kc hängt vom Katalysator ab.", "Kc ändert sich nicht, wenn man erwärmt."],
+    "Bei exothermen Reaktionen sinkt Kc mit steigender Temperatur, bei endothermen steigt es.")
+num("Je 1,0 mol Ethansäure und Ethanol werden gemischt. Im Gleichgewicht gilt Kc = 4 (Veresterung). Wie viel mol Ester sind im Gleichgewicht entstanden?",
+    ["0,67 mol", "0,67", "2/3", "0,666", "0,667", "0,667 mol"],
+    "Sei x die Stoffmenge des Esters. Kc = x² / (1 − x)² = 4, also x / (1 − x) = 2 und x = 2/3 ≈ 0,67 mol. Das Volumen kürzt sich, weil Δν = 0 ist.", "x / (1 − x) = 2")
+mc1("Wie wirkt sich eine Druckerhöhung auf N₂ + 3 H₂ ⇌ 2 NH₃ aus?", "Das Gleichgewicht verschiebt sich zur Seite mit weniger Gasteilchen (zum Ammoniak).", ["Es verschiebt sich zu den Edukten.", "Es verschiebt sich nicht.", "Es verschiebt sich nach dem Katalysator."],
+    "Nach Le Chatelier weicht das System dem Zwang aus. Links stehen 4 mol Gas, rechts 2 mol.", "Gasmol links und rechts zählen")
+mc1("Wie wirkt sich eine Temperaturerhöhung auf die exotherme Ammoniaksynthese aus?", "Das Gleichgewicht verschiebt sich zu den Edukten.", ["Das Gleichgewicht verschiebt sich zum Ammoniak.", "Es ändert sich nichts.", "Der Druck sinkt auf null."],
+    "Das System weicht der Erwärmung aus, indem es die endotherme Rückreaktion begünstigt.", "Endotherme Richtung")
+mc1("Was geschieht, wenn man bei der Ammoniaksynthese laufend Ammoniak entfernt?", "Das Gleichgewicht verschiebt sich zum Ammoniak.", ["Das Gleichgewicht verschiebt sich zu N₂ und H₂.", "Kc sinkt.", "Der Katalysator wird zerstört."],
+    "Weil c(NH₃) im Zähler sinkt, wird Ammoniak nachgebildet. Technisch wird NH₃ auskondensiert.", "Zähler wird kleiner")
+mc1("Wie verändert ein Katalysator die Lage des Gleichgewichts?", "gar nicht", ["Er verschiebt es zu den Produkten.", "Er verschiebt es zu den Edukten.", "Er verdoppelt Kc."],
+    "Er verkürzt nur die Zeit bis zur Gleichgewichtseinstellung.")
+match("Wohin verschiebt sich das Gleichgewicht der Reaktion 2 NO₂ (braun) ⇌ N₂O₄ (farblos), ΔH < 0?",
+      [["Gemisch wird stark erwärmt", "zum braunen NO₂"], ["Gemisch wird gekühlt", "zum farblosen N₂O₄"], ["Druck wird erhöht", "zum farblosen N₂O₄ (weniger Gasteilchen)"]],
+      "Erwärmen begünstigt die endotherme Rückreaktion, Kühlen und Druck begünstigen die Dimerisierung (weniger Teilchen).", "Prinzip von Le Chatelier")
+mc1("Wie lässt sich die Ausbeute der Veresterung erhöhen?", "Das entstehende Wasser fortlaufend entfernen.", ["Einen Katalysator zusetzen.", "Den Druck erhöhen.", "Kc vergrößern, indem man abkühlt."],
+    "Wasser steht im Zähler. Wenn man es entfernt, wird mehr Ester nachgebildet. Der Katalysator beschleunigt nur.")
+mc1("Warum arbeitet man bei der technischen Ammoniaksynthese bei etwa 450 °C, obwohl die Reaktion exotherm ist?", "Bei niedrigeren Temperaturen wäre die Reaktion trotz Katalysator viel zu langsam. 450 °C ist ein Kompromiss.", ["Weil die Ausbeute dann am höchsten ist.", "Weil Ammoniak erst bei 450 °C stabil ist.", "Weil der Katalysator bei Kälte explodiert."],
+    "Hohe Temperaturen beschleunigen die Einstellung, vermindern aber die Ausbeute im Gleichgewicht.")
+cloze("Bei der Haber-Bosch-Synthese verwendet man einen ___-Katalysator und einen Druck von etwa 200 bar. Das gebildete Ammoniak wird durch ___ aus dem Gemisch entfernt.", [["Eisen", "Fe"], ["Kondensation", "Abkühlen", "Kühlen", "Verflüssigen", "Auskondensieren"]],
+      "Nicht umgesetztes Gas wird im Kreislauf zurückgeführt. So erreicht man insgesamt einen fast vollständigen Umsatz.")
+mc1("Wie lässt sich die Löslichkeit von CO₂ in einer Sprudelflasche mit Le Chatelier erklären?", "Beim Öffnen sinkt der Druck, das Gleichgewicht verschiebt sich zu gasförmigem CO₂, die Flüssigkeit sprudelt.",
+    ["Beim Öffnen steigt der CO₂-Druck.", "Beim Öffnen reagiert CO₂ mit Sauerstoff.", "Die Kohlensäure wird zu Wasserstoff."],
+    "Das System weicht dem Druckabfall aus, indem es mehr Gas bildet.")
+mc1("Was beschreibt das Löslichkeitsprodukt KL?", "das Produkt der Ionenkonzentrationen in einer gesättigten Lösung eines schwer löslichen Salzes",
+    ["die Masse des Salzes in 100 g Wasser", "die Löslichkeit in g/L bei 20 °C", "die Summe der Ionenkonzentrationen in einer ungesättigten Lösung"],
+    "Für AgCl gilt KL = c(Ag⁺) · c(Cl⁻). Es gilt nur für gesättigte Lösungen mit Bodensatz.")
+mc1("Wie lautet der Ausdruck für KL von Calciumfluorid CaF₂?", "KL = c(Ca²⁺) · c²(F⁻)", ["KL = c(Ca²⁺) · c(F⁻)", "KL = c(Ca²⁺) / c²(F⁻)", "KL = 2 · c(Ca²⁺) · c(F⁻)"],
+    "Die Koeffizienten im Lösungsgleichgewicht CaF₂ ⇌ Ca²⁺ + 2 F⁻ erscheinen als Exponenten.")
+mc1("Für Bariumsulfat gilt KL ≈ 1 · 10⁻¹⁰ mol²/L². Wie groß ist die Löslichkeit (Sättigungskonzentration)?", "1 · 10⁻⁵ mol/L", ["1 · 10⁻¹⁰ mol/L", "5 · 10⁻¹¹ mol/L", "1 · 10⁻²⁰ mol/L"],
+    "BaSO₄ ⇌ Ba²⁺ + SO₄²⁻, daher c(Ba²⁺) = c(SO₄²⁻) = l. KL = l², also l = √(1 · 10⁻¹⁰) = 1 · 10⁻⁵ mol/L.", "Wurzel ziehen")
+mc1("Warum nimmt die Löslichkeit von AgCl ab, wenn man Natriumchlorid-Lösung zugibt?", "Zusätzliche Cl⁻-Ionen verschieben das Gleichgewicht zum festen AgCl (gleichioniger Zusatz).", ["Natrium-Ionen reagieren mit Silber.", "Die Temperatur steigt.", "Chlorid ist ein Katalysator."],
+    "Da c(Ag⁺) · c(Cl⁻) = KL konstant bleibt, muss c(Ag⁺) sinken, wenn c(Cl⁻) steigt.")
+match("Ordne dem Silberhalogenid die Farbe des Niederschlags zu.", [["AgCl", "weiß"], ["AgBr", "cremefarben"], ["AgI", "gelb"]],
+      "Mit Silbernitrat-Lösung lassen sich Chlorid, Bromid und Iodid nachweisen. Die Löslichkeit sinkt von AgCl zu AgI.", "Je größer das Halogenid, desto dunkler")
+formel("Welche Formel hat der weiße Niederschlag beim Nachweis von Chlorid mit Silbernitrat-Lösung?", "AgCl", "Ag⁺ + Cl⁻ → AgCl↓. Der Niederschlag löst sich in verdünnter Ammoniak-Lösung wieder auf.", "Silberchlorid")
+tf("Ein Niederschlag fällt aus, wenn das Ionenprodukt größer als KL ist.", True,
+   "Richtig. Ist c(Ag⁺) · c(Cl⁻) > KL, ist die Lösung übersättigt und der Überschuss fällt als Feststoff aus.")
+tf("Bei Salzen desselben Formeltyps ist die Löslichkeit umso größer, je kleiner KL ist.", False,
+   "Falsch. Ein kleiner KL-Wert bedeutet geringe Löslichkeit. Salze mit gleichem Formeltyp (z. B. AgCl, AgBr, AgI) lassen sich direkt nach KL vergleichen.")
+mc1("Warum löst sich Silberchlorid in verdünnter Ammoniak-Lösung?", "Ag⁺ bildet mit NH₃ den Komplex [Ag(NH₃)₂]⁺ und c(Ag⁺) wird so klein, dass KL unterschritten wird.", ["NH₃ ist ein starkes Oxidationsmittel.", "NH₃ fällt Chlorid als NH₄Cl aus.", "Silber reagiert mit Wasser."],
+    "Komplexbildung entzieht Ag⁺-Ionen aus dem Gleichgewicht, das Salz löst sich weiter.", "Ligandenaustausch")
+order("Ordne die Abläufe bei der Einstellung eines Gleichgewichts (Start mit reinen Edukten).", ["Hinreaktion läuft schnell, Produkte entstehen", "Rückreaktion beginnt langsam", "Die Geschwindigkeit der Hinreaktion nimmt ab, die der Rückreaktion zu",
+                                                                                           "v(hin) = v(rück), die Konzentrationen bleiben konstant"],
+      "Im Gleichgewicht laufen beide Reaktionen weiter. Die Netto-Konzentrationen ändern sich nicht mehr.")
+free("Begründe, welche Bedingungen für Temperatur und Druck die Ausbeute der Reaktion 2 SO₂ + O₂ ⇌ 2 SO₃ (ΔH < 0) verbessern, und warum man trotzdem einen Kompromiss wählt.",
+     "Weil die Reaktion exotherm ist, begünstigt eine niedrige Temperatur die Produktseite. Wegen der Verringerung der Gasteilchenzahl (3 mol auf 2 mol) begünstigt hoher Druck SO₃. "
+     "Bei zu niedriger Temperatur ist die Reaktion zu langsam, deshalb wählt man zusätzlich einen Katalysator (V₂O₅) und eine mittlere Temperatur (ca. 400 bis 450 °C). "
+     "Der Druck wird meist nur gering erhöht, da die Ausbeute schon hoch ist und hoher Druck teuer ist.",
+     ["Temperatur: exotherm, niedrig günstig", "Druck: weniger Gasteilchen rechts", "Kompromiss wegen Geschwindigkeit/Katalysator"])
+
+
+# ------------------------------------------------------------------ Säure-Base-Gleichgewichte, pH-Wert und Puffer (Kl. 11/12)
+new_topic("saeure_base_gg", "Säure-Base-Gleichgewichte, pH-Wert und Puffer", "11/12")
+mc1("Was ist nach Brønsted eine Säure?", "ein Teilchen, das Protonen abgeben kann (Protonendonator)", ["ein Teilchen, das Protonen aufnimmt", "ein Teilchen, das Elektronen abgibt", "ein Teilchen, das OH⁻-Ionen abgibt"],
+    "Eine Base ist der Protonenakzeptor. Die Protonenübertragung (Protolyse) ist eine Donator-Akzeptor-Reaktion.", "Donator")
+formel("Wie lautet die korrespondierende Base zur Säure NH₄⁺?", "NH₃", "NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. Die Base ist die Säure ohne Proton.", "Ein Proton weniger")
+formel("Wie lautet die korrespondierende Säure zur Base HCO₃⁻ (nimmt ein Proton auf)?", "H₂CO₃", "HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O. Die Säure ist die Base plus ein Proton.", "Ein Proton mehr")
+formel("Wie lautet die korrespondierende Base zur Säure H₂SO₄ (erste Stufe)?", "HSO₄⁻", "Schwefelsäure gibt zuerst ein Proton ab. Es entsteht das Hydrogensulfat-Ion.", "Ein H⁺ weniger, Ladung −1")
+match("Ordne dem Teilchen sein korrespondierendes Paar zu.", [["H₂O (als Base)", "H₃O⁺"], ["CH₃COOH", "CH₃COO⁻"], ["NH₃", "NH₄⁺"], ["H₂CO₃", "HCO₃⁻"]],
+      "Korrespondierende Paare unterscheiden sich um ein Proton. Wasser kann als Base (zu H₃O⁺) oder als Säure (zu OH⁻) reagieren.", "Ein Proton Unterschied")
+mc1("Was ist ein Ampholyt?", "ein Teilchen, das sowohl als Säure als auch als Base reagieren kann", ["ein Teilchen, das nur Protonen abgibt", "ein Stoff, der Elektronen aufnimmt", "eine Lösung mit pH 7"],
+    "Beispiele: H₂O, HCO₃⁻, H₂PO₄⁻. Sie besitzen sowohl ein abgebbares H als auch ein freies Elektronenpaar.")
+multi("Welche Teilchen sind Ampholyte?", ["H₂O", "HCO₃⁻", "H₂PO₄⁻", "Cl⁻"], [0, 1, 2],
+      "Cl⁻ kann ein Proton aufnehmen, aber praktisch nie als Säure reagieren (HCl ist eine sehr starke Säure). Es ist daher eine sehr schwache Base und kein Ampholyt.", "Gibt es abspaltbares H und freies Paar?")
+mc1("Was beschreibt die Autoprotolyse des Wassers?", "2 H₂O ⇌ H₃O⁺ + OH⁻", ["H₂O → H₂ + O₂", "H₂O + H⁺ → H₃O", "2 H₂O → 2 H₂ + O₂"],
+    "Ein Wassermolekül gibt ein Proton an ein anderes ab. Reines Wasser enthält daher geringe Mengen H₃O⁺ und OH⁻.")
+mc1("Wie groß ist das Ionenprodukt des Wassers bei 25 °C?", "Kw = c(H₃O⁺) · c(OH⁻) = 10⁻¹⁴ mol²/L²", ["Kw = 10⁻⁷ mol²/L²", "Kw = 14", "Kw = 10⁷ mol²/L²"],
+    "In reinem Wasser ist c(H₃O⁺) = c(OH⁻) = 10⁻⁷ mol/L. Daher gilt pKw = 14 und pH = 7.")
+mc1("Wie hängen pH und pOH bei 25 °C zusammen?", "pH + pOH = 14", ["pH − pOH = 14", "pH · pOH = 14", "pH + pOH = 7"], "Aus Kw = 10⁻¹⁴ folgt durch Logarithmieren pKw = pH + pOH = 14.", "pKw")
+cloze("pH = −lg c(___) und pOH = −lg c(___).", [["H₃O⁺", "H3O+", "H₃O"], ["OH⁻", "OH-", "OH"]], "Beide sind dekadische Logarithmen. Ein pH-Sprung um 1 bedeutet das Zehnfache der Konzentration.", "Die Konzentrationen in mol/L")
+calc("Wie groß ist der pH-Wert einer Salzsäure mit c(HCl) = 0,01 mol/L?", "2", "HCl ist eine starke Säure und dissoziiert vollständig: c(H₃O⁺) = 0,01 = 10⁻² mol/L. pH = −lg 10⁻² = 2.", "vollständige Protolyse")
+calc("Wie groß ist der pH-Wert einer Salzsäure mit c(HCl) = 0,001 mol/L?", "3", "c(H₃O⁺) = 10⁻³ mol/L, also pH = 3.")
+num("Wie groß ist der pH-Wert von Salzsäure mit c(HCl) = 0,05 mol/L? (Auf zwei Stellen runden.)", ["1,3", "1,30"], "pH = −lg 0,05 = 1,30.", "lg 5 ≈ 0,70")
+num("Wie groß ist der pH-Wert von Natronlauge mit c(NaOH) = 0,01 mol/L?", ["12"], "Starke Base: c(OH⁻) = 10⁻² mol/L, pOH = 2, pH = 14 − 2 = 12.", "Erst pOH")
+num("Wie groß ist der pH-Wert von Natronlauge mit c(NaOH) = 0,02 mol/L? (Auf zwei Stellen runden.)", ["12,3", "12,30"], "pOH = −lg 0,02 = 1,70, pH = 14 − 1,70 = 12,30.", "pOH berechnen")
+num("Wie groß ist der pH-Wert von Calciumhydroxid-Lösung mit c(Ca(OH)₂) = 0,005 mol/L (vollständig dissoziiert)?", ["12"],
+    "Je Formeleinheit entstehen 2 OH⁻. c(OH⁻) = 0,010 mol/L, pOH = 2, pH = 12.", "2 OH⁻ pro Formeleinheit")
+num("Eine Lösung hat pH = 4. Wie groß ist c(H₃O⁺) in mol/L?", ["0,0001 mol/L", "0,0001", "1e-4", "10^-4", "10⁻⁴ mol/L", "1 · 10⁻⁴ mol/L", "1*10^-4 mol/L", "1·10⁻⁴ mol/L"], "c(H₃O⁺) = 10^(−pH) = 10⁻⁴ mol/L.", "c = 10^(−pH)")
+num("Eine Lösung hat pH = 9. Wie groß ist pOH?", ["5"], "pOH = 14 − 9 = 5. Also ist c(OH⁻) = 10⁻⁵ mol/L.")
+mc1("Um welchen Faktor unterscheidet sich c(H₃O⁺) bei pH 3 und pH 5?", "um den Faktor 100", ["um den Faktor 2", "um den Faktor 10", "um den Faktor 1000"], "Zwei pH-Einheiten bedeuten 10² = 100-fache Konzentration. Bei pH 3 ist sie höher.", "Logarithmische Skala")
+mc1("Wie lautet das Massenwirkungsgesetz für die Reaktion einer Säure HA mit Wasser?", "KS = c(H₃O⁺) · c(A⁻) / c(HA)", ["KS = c(HA) / (c(H₃O⁺) · c(A⁻))", "KS = c(H₃O⁺) + c(A⁻)", "KS = c(HA) · c(H₂O)"],
+    "Die konstante Wasserkonzentration ist in KS eingerechnet. Je größer KS, desto stärker die Säure.")
+mc1("Wie lautet der Zusammenhang für pKS?", "pKS = −lg KS", ["pKS = lg(1/pH)", "pKS = KS − 14", "pKS = 14 · KS"], "Je kleiner pKS, desto stärker die Säure. Ethansäure hat pKS = 4,76.")
+order("Ordne die Säuren nach zunehmender Säurestärke (pKS-Werte: HF 3,14; CH₃COOH 4,76; HCN 9,21; HCl −6).", ["HCN", "CH₃COOH", "HF", "HCl"],
+      "Kleiner pKS-Wert bedeutet stärkere Säure.", "Der kleinste pKS ist am stärksten.")
+num("Für Ethansäure gilt KS = 1,74 · 10⁻⁵ mol/L. Berechne pKS (auf zwei Stellen runden).", ["4,76", "4,8"], "pKS = −lg(1,74 · 10⁻⁵) ≈ 4,76.", "lg 1,74 ≈ 0,24")
+num("Ammoniak hat pKB = 4,75. Wie groß ist pKS des Ammonium-Ions NH₄⁺?", ["9,25"], "Für ein korrespondierendes Paar gilt pKS + pKB = 14, also pKS = 14 − 4,75 = 9,25.", "pKS + pKB = 14")
+mc1("Was folgt aus pKS(CH₃COOH) = 4,76 für die korrespondierende Base CH₃COO⁻?", "pKB = 9,24", ["pKB = 4,76", "pKB = 18,76", "pKB = −4,76"], "pKB = 14 − 4,76 = 9,24. Die Base ist schwach, weil die Säure nur mittelstark ist.")
+mc1("Warum reagiert eine Lösung von Natriumethanoat (Natriumacetat) basisch?", "Ethanoat-Ionen sind Basen: CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻", ["Natrium-Ionen sind Basen.", "Ethanoat-Ionen sind Säuren.", "Das Salz reagiert mit Luft."],
+    "Na⁺ ist neutral. Das Anion der schwachen Säure Ethansäure nimmt ein Proton vom Wasser auf, dabei entstehen OH⁻-Ionen.")
+mc1("Warum reagiert eine Ammoniumchlorid-Lösung sauer?", "NH₄⁺ gibt Protonen an Wasser ab: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺", ["Chlorid-Ionen sind Säuren.", "Ammonium-Ionen sind Basen.", "Das Salz zerfällt zu Salzsäure und Wasserstoff."],
+    "Das Kation einer schwachen Base ist eine Säure. Cl⁻ ist eine sehr schwache Base und reagiert nicht mit Wasser.")
+match("Wie reagiert die wässrige Lösung des Salzes?", [["Natriumchlorid NaCl", "neutral"], ["Ammoniumchlorid NH₄Cl", "sauer"], ["Natriumcarbonat Na₂CO₃", "basisch"], ["Natriumethanoat CH₃COONa", "basisch (schwächer als Carbonat)"]],
+      "Entscheidend ist, ob das Kation oder das Anion eines Salzes Protonen abgeben bzw. aufnehmen kann.", "Starke oder schwache Säure/Base?")
+mc1("Warum reagiert eine Lösung von Aluminiumchlorid AlCl₃ sauer?", "Hydratisierte Al³⁺-Ionen [Al(H₂O)₆]³⁺ geben Protonen von den Wasserliganden ab.", ["Chlorid-Ionen sind starke Basen.", "Al³⁺ nimmt Protonen auf.", "AlCl₃ ist eine Base."],
+    "Das hochgeladene Kation polarisiert die O–H-Bindungen der Liganden. Dadurch geben diese leicht H⁺ ab (eA).")
+num("Berechne den pH-Wert einer Ethansäure-Lösung mit c = 0,10 mol/L (pKS = 4,76) mit der Näherung pH = ½ · (pKS − lg c).", ["2,88", "2,9"], "pH = ½ · (4,76 − lg 0,10) = ½ · (4,76 + 1) = 2,88. Ethansäure ist nur zu etwa 1 % protolysiert (eA).", "lg 0,1 = −1")
+num("Berechne den pH-Wert einer Ammoniak-Lösung mit c = 0,10 mol/L (pKB = 4,76) mit pOH = ½ · (pKB − lg c).", ["11,12", "11,1", "11,12"], "pOH = ½ · (4,76 + 1) = 2,88. pH = 14 − 2,88 = 11,12 (eA).", "Zuerst pOH")
+mc1("Zwei Säuren haben gleiche Konzentration 0,1 mol/L, HA hat pKS = 2, HB hat pKS = 5. Welche Lösung hat den kleineren pH-Wert?", "HA", ["HB", "beide gleich", "Das lässt sich nicht sagen."], "Je kleiner pKS, desto weiter ist die Protolyse fortgeschritten und desto mehr H₃O⁺ liegt vor.")
+tf("Salzsäure und Ethansäure mit gleicher Konzentration haben denselben pH-Wert.", False, "Falsch. HCl protolysiert vollständig, Ethansäure nur zu wenigen Prozent. Daher ist der pH der Ethansäure höher.")
+tf("Ein pH-Wert kann auch negativ oder größer als 14 sein.", True, "Richtig. Bei sehr konzentrierten starken Säuren (z. B. 10 mol/L HCl) ist der pH negativ. Üblich ist der Bereich 0 bis 14 aber nicht zwingend.")
+mc1("Was ist ein Puffer?", "eine Lösung aus einer schwachen Säure und ihrer korrespondierenden Base, die den pH-Wert weitgehend konstant hält", ["eine Lösung aus einer starken Säure und einer starken Base", "reines Wasser", "eine Lösung ohne Ionen"],
+    "Zugesetzte Säure wird von der Pufferbase, zugesetzte Base von der Puffersäure abgefangen.")
+multi("Welche Stoffpaare bilden ein Puffersystem?", ["CH₃COOH und CH₃COONa", "NH₃ und NH₄Cl", "H₂CO₃ und HCO₃⁻", "HCl und NaCl"], [0, 1, 2],
+      "HCl ist eine starke Säure, Cl⁻ ist eine zu schwache Base. Es entsteht kein Puffer.", "Schwache Säure und ihre Base")
+mc1("Wie lautet die Henderson-Hasselbalch-Gleichung?", "pH = pKS + lg( c(A⁻) / c(HA) )", ["pH = pKS − lg(c(A⁻) · c(HA))", "pH = 14 − pKS", "pH = pKS + c(A⁻) / c(HA)"], "Sie gilt für Puffer. Sind Säure und Base gleich konzentriert, ist pH = pKS.")
+num("Ein Ethansäure-Ethanoat-Puffer enthält beide Komponenten mit je 0,10 mol/L (pKS = 4,76). Wie groß ist der pH-Wert?", ["4,76"], "lg(1) = 0, also pH = pKS = 4,76.", "Verhältnis 1:1")
+num("Ein Puffer enthält 0,20 mol/L Ethanoat und 0,10 mol/L Ethansäure (pKS = 4,76). Berechne den pH-Wert (auf zwei Stellen).", ["5,06", "5,1"], "pH = 4,76 + lg 2 = 4,76 + 0,30 = 5,06.", "lg 2 ≈ 0,30")
+num("Ein Puffer enthält 0,10 mol/L Ethanoat und 0,20 mol/L Ethansäure (pKS = 4,76). Berechne den pH-Wert (auf zwei Stellen).", ["4,46", "4,5"], "pH = 4,76 + lg 0,5 = 4,76 − 0,30 = 4,46.", "Verhältnis kleiner 1")
+num("Ein Puffer hat pKS = 4,76 und das Verhältnis c(Base) : c(Säure) = 10 : 1. Wie groß ist der pH-Wert?", ["5,76"], "pH = 4,76 + lg 10 = 5,76. Ein Puffer wirkt etwa im Bereich pKS ± 1.", "lg 10 = 1")
+num("Ein Puffer enthält je 0,010 mol Ethansäure und Ethanoat. Es werden 0,002 mol HCl zugesetzt. Wie groß ist danach der pH-Wert (pKS = 4,76; auf zwei Stellen)?", ["4,58"],
+    "Die Base wird verbraucht: Ethanoat 0,008 mol, Ethansäure 0,012 mol. pH = 4,76 + lg(0,008 : 0,012) = 4,76 − 0,18 = 4,58. Der pH sinkt nur gering.", "n(Base) sinkt, n(Säure) steigt")
+mc1("Wovon hängt die Pufferkapazität ab?", "von den Stoffmengen der Puffersäure und der Pufferbase", ["nur vom pH-Wert", "nur von der Temperatur", "nur vom Volumen des Wassers"], "Je mehr Puffersäure und -base vorhanden sind, desto mehr H₃O⁺ oder OH⁻ kann abgefangen werden. Am größten ist sie bei gleichen Anteilen.")
+mc1("Welches Puffersystem hält den pH-Wert im menschlichen Blut bei etwa 7,4?", "Kohlensäure-Hydrogencarbonat-System", ["Salzsäure-Chlorid-System", "Ethanol-Wasser-System", "Schwefelsäure-Sulfat-System"], "H₂CO₃/HCO₃⁻ hält mit weiteren Puffern den Blut-pH sehr eng zwischen 7,35 und 7,45.")
+mc1("Wie erklärt man die Pufferwirkung bei Zugabe von Säure mit Le Chatelier?", "H₃O⁺ verschiebt CH₃COO⁻ + H₃O⁺ ⇌ CH₃COOH + H₂O nach rechts und wird so abgefangen.", ["H₃O⁺ verändert Kw.", "H₃O⁺ zerstört den Puffer sofort.", "H₃O⁺ wird zu Sauerstoff."], "Die zugesetzten Protonen werden von der Base gebunden, der pH ändert sich nur wenig.")
+free("Mia möchte einen Ethansäure-Ethanoat-Puffer mit pH 4,76 herstellen. Beschreibe, wie sie vorgehen kann, und erkläre, was bei Zugabe von etwas Natronlauge im Puffer geschieht.",
+     "Mia mischt gleiche Stoffmengen Ethansäure und Natriumethanoat (gleiche Konzentration, gleiches Volumen), denn für c(Säure) = c(Base) gilt pH = pKS = 4,76. Alternativ kann sie "
+     "Ethansäure vorlegen und halb mit Natronlauge neutralisieren. Gibt man etwas Natronlauge zu, reagieren die OH⁻-Ionen mit der Puffersäure: CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O. Die Stoffmenge der Säure sinkt, "
+     "die der Base steigt etwas, das Verhältnis ändert sich nur wenig, und der pH-Wert bleibt fast konstant.",
+     ["gleiche Stoffmengen Säure und Base", "pH = pKS begründet", "Reaktion der Puffersäure mit OH⁻", "pH ändert sich kaum"])
+
+
+calc("Wie groß ist der pH-Wert einer Salpetersäure mit c(HNO₃) = 0,1 mol/L? (HNO₃ ist eine starke Säure.)", "1", "Vollständige Protolyse: c(H₃O⁺) = 0,1 mol/L = 10⁻¹ mol/L, also pH = 1.", "Starke Säure")
+mc1("Welche der folgenden Säuren ist eine starke Säure (vollständige Protolyse in Wasser)?", "Salpetersäure HNO₃ (pKS ≈ −1,4)", ["Ethansäure CH₃COOH (pKS = 4,76)", "Kohlensäure H₂CO₃ (pKS = 6,35)", "Blausäure HCN (pKS = 9,21)"],
+    "Starke Säuren haben pKS-Werte unter etwa 0. Alle anderen genannten Säuren protolysieren nur zu einem kleinen Teil.", "pKS < 0")
+tf("Ein Puffer wirkt am besten, wenn sein pH-Wert nahe dem pKS-Wert der Puffersäure liegt.", True, "Richtig. Bei pH = pKS liegen Säure und Base in gleicher Menge vor. Dann kann der Puffer Säure und Base gleich gut abfangen.")
+mc1("Wie verändert sich der pH-Wert, wenn man 1 mL Salzsäure (c = 0,1 mol/L) zu 1 L reinem Wasser gibt, im Vergleich zu 1 L Puffer pH 7,0?", "Im reinen Wasser sinkt der pH-Wert stark (auf etwa 4), im Puffer nur minimal.", ["In beiden Fällen sinkt er um denselben Betrag.", "Im Puffer sinkt er stärker.", "Im Wasser bleibt er konstant."],
+    "In Wasser: c(H₃O⁺) ≈ 10⁻⁴ mol/L, also pH ≈ 4. Puffer fangen H₃O⁺ ab und halten den pH nahezu konstant.", "Das Wasser hat keine Pufferkapazität.")
+
+
+# ------------------------------------------------------------------ Titration und Analytik (Kl. 11/12)
+new_topic("titration", "Säure-Base-Titration und Konzentrationsbestimmung", "11/12")
+mc1("Was versteht man unter einer Titration?", "Eine Maßlösung bekannter Konzentration wird zugetropft, bis die Probe vollständig umgesetzt ist (Äquivalenzpunkt).", ["Eine Probe wird über einem Brenner eingedampft.", "Eine Lösung wird mit Wasser verdünnt.", "Ein Gas wird in Kalkwasser eingeleitet."],
+    "Aus dem Verbrauch der Maßlösung berechnet man die unbekannte Konzentration der Analysenlösung.")
+match("Ordne das Gerät seiner Aufgabe bei der Titration zu.", [["Bürette", "gibt die Maßlösung genau dosiert ab"], ["Vollpipette", "misst ein genaues Volumen der Probe ab"],
+                                                           ["Erlenmeyerkolben", "enthält die Probe mit Indikator"], ["Messkolben", "bereitet Lösungen mit genau bekanntem Volumen"]],
+      "Die Genauigkeit der Titration hängt vor allem von Bürette und Pipette ab.", "Wer misst was?")
+mc1("Was ist der Äquivalenzpunkt?", "der Zeitpunkt, an dem Stoffmenge von Säure und Base nach der Reaktionsgleichung genau übereinstimmen", ["der Moment, in dem die Farbe zuerst aufblitzt", "der Punkt, an dem die Maßlösung aufgebraucht ist", "der pH-Wert 7"],
+    "Der Äquivalenzpunkt muss nicht pH 7 haben (z. B. bei schwachen Säuren). Der Farbumschlag des Indikators ist der Endpunkt.", "Stoffmengen")
+mc1("Warum muss die Maßlösung genau bekannt sein?", "Nur mit bekannter Konzentration lässt sich aus dem Verbrauch die Stoffmenge berechnen.", ["Weil sie das Gleichgewicht verschiebt.", "Weil die Probe sonst gefriert.", "Damit die Bürette nicht tropft."], "n(Maßlösung) = c · V, daraus folgt n(Probe) über die Reaktionsgleichung.")
+cloze("Bei der Titration von HCl mit NaOH gilt am Äquivalenzpunkt: n(H₃O⁺) = n(___).", [["OH⁻", "OH-", "OH"]], "Die Neutralisation H₃O⁺ + OH⁻ → 2 H₂O verläuft im Verhältnis 1 : 1.")
+num("25,0 mL Salzsäure unbekannter Konzentration werden mit Natronlauge c = 0,100 mol/L titriert. Verbrauch: 20,0 mL. Berechne c(HCl) in mol/L.", ["0,08 mol/L", "0,08", "0,0800 mol/L", "0,0800", "0,080 mol/L", "0,080"],
+    "n(NaOH) = 0,100 · 0,0200 = 2,00 mmol = n(HCl). c(HCl) = 2,00 mmol : 25,0 mL = 0,0800 mol/L.", "n(NaOH) = c · V")
+num("20,0 mL Salzsäure verbrauchen bis zum Umschlag 15,0 mL Natronlauge (c = 0,100 mol/L). Wie groß ist c(HCl) in mol/L?", ["0,075 mol/L", "0,075", "0,0750"], "n = 0,100 · 0,0150 = 1,50 mmol. c(HCl) = 1,50 mmol : 20,0 mL = 0,0750 mol/L.", "1 : 1")
+num("10,0 mL Natronlauge unbekannter Konzentration verbrauchen 12,5 mL Salzsäure (c = 0,100 mol/L). Berechne c(NaOH).", ["0,125 mol/L", "0,125", "0,1250"], "n(HCl) = 0,100 · 0,0125 = 1,25 mmol. c(NaOH) = 1,25 mmol : 10,0 mL = 0,125 mol/L.", "Maßlösung ist die Säure")
+num("25,0 mL Schwefelsäure werden mit Natronlauge (c = 0,200 mol/L) titriert. Verbrauch 20,0 mL. Berechne c(H₂SO₄). Beide Protonen werden neutralisiert.", ["0,08 mol/L", "0,08", "0,0800 mol/L", "0,0800", "0,080 mol/L", "0,080"],
+    "n(NaOH) = 0,200 · 0,0200 = 4,00 mmol. H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O, also n(H₂SO₄) = 2,00 mmol. c = 2,00 : 25,0 = 0,0800 mol/L.", "Verhältnis 1 : 2")
+num("Bei der Titration von 20,0 mL Phosphorsäure bis zum Umschlag von Phenolphthalein werden (zwei Protonen erfasst) 20,0 mL Natronlauge (0,100 mol/L) verbraucht. Wie viel mmol H₃PO₄ waren in der Probe?",
+    ["1 mmol", "1", "1,0 mmol", "1,00 mmol"], "n(NaOH) = 2,00 mmol, zwei OH⁻ je H₃PO₄ bis zum Umschlag bei pH ≈ 9,5. Also n(H₃PO₄) = 1,00 mmol.", "Stufen zählen")
+num("Die Analysenlösung enthält c(HCl) = 0,080 mol/L (M = 36,5 g/mol). Berechne die Massenkonzentration β in g/L.", ["2,92 g/L", "2,92", "2,9 g/L"], "β = c · M = 0,080 mol/L · 36,5 g/mol = 2,92 g/L.", "β = c · M")
+num("Eine Essigprobe (10,0 mL) verbraucht 16,7 mL Natronlauge (c = 0,500 mol/L). Wie groß ist c(CH₃COOH) in mol/L?", ["0,835 mol/L", "0,835", "0,84 mol/L", "0,84"], "n = 0,500 · 0,0167 = 8,35 mmol. c = 8,35 mmol : 10,0 mL = 0,835 mol/L.", "1 : 1")
+num("Wie groß ist die Massenkonzentration der Ethansäure im Essig aus der vorigen Aufgabe (c = 0,835 mol/L, M = 60 g/mol) in g/L?", ["50,1 g/L", "50,1", "50 g/L", "50"], "β = 0,835 · 60 = 50,1 g/L. Bei einer Dichte von etwa 1,0 g/mL entspricht das einem Massenanteil von etwa 5 %.", "β = c · M")
+num("Die Massenkonzentration von Ethansäure in einem Essig beträgt 50 g/L, die Dichte der Lösung 1,00 g/mL. Wie groß ist der Massenanteil in %?", ["5 %", "5", "5%", "5,0 %", "5,0"], "In 1 L (1000 g) Lösung sind 50 g Ethansäure: 50 : 1000 = 0,05 = 5 %.", "w = m(Stoff) / m(Lösung)")
+num("Drei Titrationen ergaben Verbräuche von 19,8 mL, 20,0 mL und 20,2 mL. Welches Volumen setzt man für die Berechnung an (Mittelwert)?", ["20,0 mL", "20,0", "20 mL", "20"], "Mittelwert: (19,8 + 20,0 + 20,2) : 3 = 20,0 mL. Man wiederholt die Titration, bis die Werte nahe beieinanderliegen.", "Mittelwert")
+mc1("Warum führt man eine Titration mehrfach durch?", "Um zufällige Fehler zu mindern und die Messwerte zu überprüfen.", ["Weil die Maßlösung beim ersten Mal verbraucht wird.", "Damit sich das Gleichgewicht einstellt.", "Weil der Indikator beim ersten Mal nicht wirkt."], "Meist beginnt man mit einer Vortitration und wiederholt dann genau bis zur Übereinstimmung der Werte (±0,1 mL).")
+match("Ordne dem Indikator den Umschlagsbereich und die Farbänderung zu.",
+      [["Methylorange", "pH 3,1 bis 4,4: rot nach gelb"], ["Bromthymolblau", "pH 6,0 bis 7,6: gelb nach blau"], ["Phenolphthalein", "pH 8,2 bis 10: farblos nach pink"]],
+      "Indikatoren sind selbst schwache Säuren oder Basen, deren korrespondierende Formen unterschiedlich gefärbt sind.", "Methylorange ist sauer, Phenolphthalein basisch.")
+mc1("Warum ändert ein Indikator seine Farbe mit dem pH-Wert?", "HInd und Ind⁻ besitzen unterschiedliche Farben, und das Gleichgewicht HInd + H₂O ⇌ Ind⁻ + H₃O⁺ verschiebt sich.", ["Der Indikator reagiert mit der Maßlösung zu einem Niederschlag.", "Der Indikator zerfällt in Atome.", "Der Indikator ändert seine Masse."], "Mit Le Chatelier: Viel H₃O⁺ begünstigt HInd, wenig H₃O⁺ begünstigt Ind⁻.", "Säure-Base-Paar")
+mc1("Wann liegt ein Indikator-Umschlag etwa vor?", "bei pH ≈ pKS(HInd), wenn beide Formen gleich konzentriert sind", ["bei pH 7 immer", "bei pH 0", "bei pH 14"], "Umschlagsbereich ist ungefähr pKS(HInd) ± 1.")
+mc1("Welcher Indikator eignet sich für die Titration einer starken Säure mit einer starken Base?", "praktisch jeder, weil der pH-Sprung groß ist (z. B. Bromthymolblau)", ["nur Methylorange", "nur Phenolphthalein", "keiner"], "Der Sprung reicht von etwa pH 3 bis pH 11, alle gängigen Indikatoren (Methylorange, BTB, Phenolphthalein) schlagen innerhalb des Sprungs um.")
+mc1("Welcher Indikator ist bei der Titration von Ethansäure mit Natronlauge geeignet?", "Phenolphthalein", ["Methylorange", "Kongorot", "Universalindikatorpapier"], "Am Äquivalenzpunkt liegt eine Natriumethanoat-Lösung mit pH ≈ 8,7 vor. Phenolphthalein (pH 8,2–10) schlägt dort um.", "Äquivalenzpunkt basisch")
+mc1("Welcher Indikator ist bei der Titration von Ammoniak mit Salzsäure geeignet?", "Methylorange", ["Phenolphthalein", "Thymolphthalein", "kein Indikator"], "Am Äquivalenzpunkt liegt eine NH₄Cl-Lösung mit pH ≈ 5 vor. Methylorange (3,1–4,4) liegt am nächsten.", "Äquivalenzpunkt sauer")
+num("Welchen pH-Wert hat eine Salzsäure mit 0,100 mol/L zu Beginn der Titration?", ["1"], "c(H₃O⁺) = 0,100 mol/L, pH = 1.", "Starke Säure")
+num("20,0 mL Salzsäure (0,100 mol/L) werden mit 10,0 mL Natronlauge (0,100 mol/L) versetzt. Wie groß ist der pH-Wert (auf zwei Stellen)?", ["1,48", "1,5"], "Rest-n(H₃O⁺) = 2,00 − 1,00 = 1,00 mmol in 30,0 mL: c = 0,0333 mol/L, pH = 1,48.", "Rest-Stoffmenge")
+num("20,0 mL Salzsäure (0,100 mol/L) werden mit 30,0 mL Natronlauge (0,100 mol/L) versetzt. Wie groß ist der pH-Wert (auf zwei Stellen)?", ["12,3", "12,30"], "Überschuss an OH⁻: 3,00 − 2,00 = 1,00 mmol in 50,0 mL: c = 0,0200 mol/L. pOH = 1,70, pH = 12,30.", "NaOH im Überschuss")
+mc1("Welchen pH-Wert hat die Lösung am Äquivalenzpunkt der Titration einer starken Säure mit einer starken Base (25 °C)?", "7", ["1", "10", "14"], "Es liegt nur das neutrale Salz (z. B. NaCl) vor.")
+mc1("Welchen pH-Wert hat die Lösung am Äquivalenzpunkt der Titration von Ethansäure mit Natronlauge?", "größer als 7", ["genau 7", "kleiner als 7", "genau 14"], "Es liegt Natriumethanoat vor. Das Anion der schwachen Säure ist eine Base und erzeugt eine alkalische Lösung.")
+num("Berechne den pH-Wert einer Natriumethanoat-Lösung mit c = 0,050 mol/L (pKS(CH₃COOH) = 4,76) mit pH = 7 + ½ · (pKS + lg c).", ["8,73", "8,7"], "pH = 7 + ½ · (4,76 + lg 0,050) = 7 + ½ · (4,76 − 1,30) = 7 + 1,73 = 8,73 (eA).", "lg 0,05 = −1,30")
+mc1("Was gilt am Halbäquivalenzpunkt der Titration einer schwachen Säure HA mit starker Base?", "c(HA) = c(A⁻), daher pH = pKS", ["pH = 7", "pH = 14 − pKS", "c(HA) = 0"], "Nach der Hälfte des Verbrauchs ist die Hälfte der Säure in Base umgewandelt. Nach Henderson-Hasselbalch ist lg 1 = 0 und pH = pKS.", "Henderson-Hasselbalch")
+num("Bei der Titration einer schwachen Säure liest man am Halbäquivalenzpunkt pH = 4,76 ab. Wie groß ist pKS?", ["4,76"], "Am Halbäquivalenzpunkt gilt pH = pKS.")
+mc1("Wie sieht die Titrationskurve einer starken Säure mit einer starken Base aus?", "Der pH-Wert steigt zunächst langsam, springt am Äquivalenzpunkt von etwa 3 auf 11 und steigt dann wieder langsam.", ["Der pH-Wert sinkt gleichmäßig.", "Der pH-Wert bleibt konstant.", "Der pH-Wert springt bei 14."], "Wegen der logarithmischen Skala ändert sich der pH-Wert nahe dem Äquivalenzpunkt sprunghaft.")
+mc1("Wodurch unterscheidet sich die Titrationskurve einer schwachen Säure von der einer starken Säure?", "Es gibt einen flachen Pufferbereich um den Halbäquivalenzpunkt, der Äquivalenzpunkt liegt oberhalb von pH 7, der Sprung ist kleiner.", ["Es gibt gar keinen Äquivalenzpunkt.", "Die Kurve ist identisch.", "Der Äquivalenzpunkt liegt bei pH 0."], "Der Pufferbereich entsteht, weil Säure und korrespondierende Base nebeneinander vorliegen.")
+mc1("Was misst man bei der konduktometrischen Titration?", "die elektrische Leitfähigkeit der Lösung", ["die Masse der Lösung", "die Dichte der Lösung", "die Farbe des Indikators"], "Die Leitfähigkeit ändert sich, weil bei der Reaktion Ionen verbraucht oder zugegeben werden.")
+mc1("Wie verläuft die Leitfähigkeit bei der Titration von Salzsäure mit Natronlauge bis zum Äquivalenzpunkt?", "Sie sinkt, weil sehr gut leitende H₃O⁺-Ionen durch weniger gut leitende Na⁺-Ionen ersetzt werden.", ["Sie steigt stark an.", "Sie bleibt konstant.", "Sie sinkt auf null."], "Am Äquivalenzpunkt ist die Leitfähigkeit am geringsten. Danach steigt sie durch überschüssige OH⁻-Ionen wieder an.", "Ionenbeweglichkeit")
+mc1("Warum haben H₃O⁺- und OH⁻-Ionen eine besonders große Ionenbeweglichkeit?", "Protonen werden zwischen Wassermolekülen weitergereicht (Grotthuß-Mechanismus), statt dass sich ein Ion durch die Lösung bewegt.", ["Sie sind die kleinsten Ionen.", "Sie tragen keine Ladung.", "Sie sind schwerer als alle anderen Ionen."], "Das ist die Sonderstellung der Ionen H₃O⁺ und OH⁻ (eA).")
+mc1("Wie viele mL Natronlauge (c = 0,100 mol/L) werden für 25,0 mL Salzsäure (c = 0,100 mol/L) benötigt?", "25,0 mL", ["12,5 mL", "50,0 mL", "100 mL"], "Gleiche Konzentration und 1 : 1 Reaktion bedeuten gleiches Volumen.")
+num("Wie viele mL Natronlauge (c = 0,200 mol/L) braucht man für 40,0 mL Salzsäure (c = 0,100 mol/L)?", ["20,0 mL", "20", "20,0", "20 mL"], "n(HCl) = 4,00 mmol. V(NaOH) = 4,00 mmol : 0,200 mol/L = 20,0 mL.", "n = c · V")
+mc1("Welche Bedingung muss eine Reaktion für die Titration erfüllen?", "Sie muss schnell, vollständig und eindeutig nach einer Reaktionsgleichung verlaufen.", ["Sie muss langsam und unvollständig sein.", "Sie muss ein Gas freisetzen.", "Sie muss endotherm sein."], "Nur dann liefert der Verbrauch der Maßlösung eine verlässliche Stoffmenge.")
+tf("Beim Titrieren darf man die Bürette mit Wasser gespült benutzen, ohne sie vorher mit Maßlösung zu spülen.", False, "Falsch. Restwasser würde die Maßlösung verdünnen. Man spült die Bürette deshalb mit etwas Maßlösung (konditionieren).")
+tf("Der Erlenmeyerkolben muss vor dem Titrieren nicht trocken sein, wenn die Probe mit der Pipette genau abgemessen wurde.", True, "Richtig. Zusätzliches Wasser verdünnt die Probe im Kolben, ihre Stoffmenge bleibt aber gleich, und nur die Stoffmenge zählt.")
+order("Bringe die Schritte einer Säure-Base-Titration in eine sinnvolle Reihenfolge.", ["Bürette mit Maßlösung spülen und füllen", "Probe mit der Pipette in den Erlenmeyerkolben geben", "Indikator zugeben", "Maßlösung zutropfen bis zum Farbumschlag", "Verbrauch ablesen und c berechnen"],
+      "Erst Vorbereitung, dann Titrieren und zuletzt die Auswertung.")
+mc1("Was geschieht, wenn man zu viel Indikator verwendet?", "Der Indikator selbst reagiert als Säure oder Base und verfälscht das Ergebnis.", ["Die Titration gelingt besser.", "Die Maßlösung wird stärker.", "Der Äquivalenzpunkt verschiebt sich auf pH 7."], "Man verwendet deshalb nur wenige Tropfen.")
+mc1("Was passiert, wenn man den Farbumschlag um einen Tropfen überschreitet?", "Der gemessene Verbrauch ist etwas zu groß, die berechnete Konzentration fällt etwas zu hoch aus.", ["Der Verbrauch ist zu klein.", "Es ändert sich nichts.", "Die Probe wird zerstört."], "Ein Tropfen entspricht etwa 0,05 mL. Gute Titrationen enden mit einem ganz schwachen, bleibenden Farbumschlag.")
+mc1("Warum eignet sich Salzsäure schlecht als Urtitersubstanz zur Einstellung einer Natronlauge?", "Salzsäure ist nicht in einer genau definierten Konzentration verfügbar (HCl entweicht, Konzentration ändert sich).", ["Salzsäure ist eine schwache Säure.", "Salzsäure reagiert nicht mit Natronlauge.", "Salzsäure ist bei 25 °C ein Feststoff."], "Urtitersubstanzen wie Oxalsäure oder Kaliumhydrogenphthalat sind rein, stabil und genau einwägbar.")
+mc1("Welche Aussage über potentiometrische Titration stimmt?", "Der pH-Wert wird mit einer Elektrode gemessen, der Äquivalenzpunkt liegt im Wendepunkt der Kurve.", ["Die Farbe der Lösung wird gemessen.", "Die Masse der Lösung wird gemessen.", "Die Temperatur der Lösung wird gemessen."], "Die Messwerte lassen sich digital erfassen und grafisch auswerten.")
+match("Welche Aussage gehört zu welcher Titration?", [["starke Säure + starke Base", "Äquivalenzpunkt bei pH 7"], ["schwache Säure + starke Base", "Äquivalenzpunkt bei pH > 7"], ["schwache Base + starke Säure", "Äquivalenzpunkt bei pH < 7"]],
+      "Am Äquivalenzpunkt liegt jeweils das Salz vor, dessen Ionen den pH-Wert bestimmen.", "Welches Ion reagiert mit Wasser?")
+free("Beschreibe, wie du die Konzentration einer unbekannten Salzsäure durch Titration mit Natronlauge (c = 0,100 mol/L) bestimmst. Nenne Geräte, Ablauf und Auswertung mit Formel.",
+     "Mit der Vollpipette 25,0 mL Salzsäure in einen Erlenmeyerkolben geben, 2 bis 3 Tropfen Indikator (z. B. Bromthymolblau) zufügen. Eine Bürette wird mit Natronlauge gefüllt. "
+     "Unter Schwenken wird die Lauge zugetropft, bis der Indikator umschlägt (gelb nach blau). Verbrauch ablesen, Titration mindestens dreimal wiederholen und den Mittelwert bilden. "
+     "Auswertung: n(NaOH) = c(NaOH) · V(NaOH); wegen HCl + NaOH → NaCl + H₂O gilt n(HCl) = n(NaOH), und c(HCl) = n(HCl) / V(Probe).",
+     ["Geräte genannt (Pipette, Bürette, Erlenmeyerkolben, Indikator)", "Durchführung bis zum Umschlag und Wiederholung", "n(NaOH) = c · V", "Verhältnis 1 : 1 und c(HCl) berechnet"])
+
+
+num("50,0 mL Kalkwasser (Ca(OH)₂-Lösung) verbrauchen bis zum Umschlag 10,0 mL Salzsäure (c = 0,100 mol/L). Berechne c(Ca(OH)₂) in mol/L.", ["0,01 mol/L", "0,01", "0,010 mol/L", "0,010"],
+    "n(HCl) = 1,00 mmol = n(OH⁻). Ca(OH)₂ liefert 2 OH⁻, also n(Ca(OH)₂) = 0,50 mmol. c = 0,50 mmol : 50,0 mL = 0,010 mol/L.", "Verhältnis 1 : 2")
+tf("Äquivalenzpunkt und Endpunkt (Farbumschlag) einer Titration fallen bei geeigneter Indikatorwahl nahezu zusammen.", True, "Richtig. Man wählt einen Indikator, dessen Umschlagsbereich im pH-Sprung am Äquivalenzpunkt liegt. Dann ist der Titrationsfehler klein.")
+mc1("In der Bürettenspitze steckt zu Beginn eine Luftblase, die während der Titration herausgedrückt wird. Wie wirkt sich das aus?", "Der abgelesene Verbrauch ist zu groß, die berechnete Konzentration der Probe fällt zu hoch aus.", ["Der Verbrauch ist zu klein.", "Die Konzentration ist korrekt.", "Der Äquivalenzpunkt verschiebt sich."], "Ein Teil des abgelesenen Volumens besteht aus Luft statt aus Maßlösung. Deshalb wirkt es, als wäre mehr Lösung verbraucht worden.", "Messfehler")
+
+
+# ------------------------------------------------------------------ Redoxgleichgewichte, galvanische Elemente und Elektrolyse (Kl. 11/12)
+POT = "Standardpotenziale E° in V: Zn²⁺/Zn −0,76; Fe²⁺/Fe −0,44; H⁺/H₂ 0,00; Cu²⁺/Cu +0,34; Ag⁺/Ag +0,80; Cl₂/Cl⁻ +1,36."
+new_topic("redox_elektro", "Redoxgleichgewichte, galvanische Elemente und Elektrolyse", "11/12")
+mc1("Was ist eine Oxidation nach dem Donator-Akzeptor-Prinzip?", "Abgabe von Elektronen (Erhöhung der Oxidationszahl)", ["Aufnahme von Elektronen", "Abgabe von Protonen", "Aufnahme von Sauerstoff-Atomen immer ohne Elektronenübergang"],
+    "Das Reduktionsmittel gibt Elektronen ab und wird dabei oxidiert. Das Oxidationsmittel nimmt sie auf und wird reduziert.", "OIL RIG")
+match("Bestimme die Oxidationszahl des genannten Atoms.", [["Mn in KMnO₄", "+VII"], ["S in H₂SO₄", "+VI"], ["N in NH₃", "−III"], ["Cl in HClO₃", "+V"]],
+      "Summe aller Oxidationszahlen = Ladung des Teilchens. Sauerstoff hat meist −II, Wasserstoff +I.", "Summenregel")
+calc("Welche Oxidationszahl hat Chrom in K₂Cr₂O₇? (Antwort als Zahl, z. B. 6)", "6", "2 · (+I) + 2 · x + 7 · (−II) = 0, also 2x = 12 und x = +VI.", "Summe = 0")
+mc1("Welche Oxidationszahl hat Schwefel in SO₂?", "+IV", ["+II", "+VI", "−II"], "x + 2 · (−II) = 0, also x = +IV. In H₂S ist sie −II, in SO₃ und H₂SO₄ +VI.")
+mc1("Welche Oxidationszahl hat Kohlenstoff in Methan CH₄?", "−IV", ["+IV", "0", "−II"], "Kohlenstoff ist elektronegativer als Wasserstoff: x + 4 · (+I) = 0, also x = −IV.", "H hat +I")
+mc1("Welche Oxidationszahl hat Kohlenstoff in Kohlenstoffdioxid CO₂?", "+IV", ["−IV", "+II", "0"], "x + 2 · (−II) = 0, also x = +IV. Vergleich: Bei der Verbrennung von Methan steigt die OZ von −IV auf +IV, das C-Atom wird oxidiert.")
+mc1("Welche Oxidationszahl hat Sauerstoff in Wasserstoffperoxid H₂O₂?", "−I", ["−II", "0", "+I"], "In Peroxiden gilt −I. Deshalb kann H₂O₂ sowohl oxidieren (zu −II) als auch reduzieren (zu 0, O₂).")
+tf("Elemente im elementaren Zustand (z. B. O₂, Fe, Cl₂) haben die Oxidationszahl 0.", True, "Richtig. Es gibt keine Elektronenverschiebung zwischen gleichen Atomen.")
+mc1("Was geschieht bei der Reaktion Zn + Cu²⁺ → Zn²⁺ + Cu?", "Zn wird oxidiert, Cu²⁺ wird reduziert.", ["Zn wird reduziert, Cu²⁺ wird oxidiert.", "Beide werden oxidiert.", "Es ändert sich keine Oxidationszahl."], "Zn gibt zwei Elektronen ab (0 → +II), Cu²⁺ nimmt zwei auf (+II → 0). Zink ist das Reduktionsmittel.")
+match("Ordne den Teilgleichungen zu.", [["Zn → Zn²⁺ + 2 e⁻", "Oxidation von Zink"], ["Cu²⁺ + 2 e⁻ → Cu", "Reduktion von Kupfer-Ionen"], ["Cl₂ + 2 e⁻ → 2 Cl⁻", "Reduktion von Chlor"], ["Fe²⁺ → Fe³⁺ + e⁻", "Oxidation von Eisen(II)"]],
+      "Bei der Oxidation stehen die Elektronen auf der Produktseite, bei der Reduktion auf der Eduktseite.", "Wo stehen die Elektronen?")
+mc1("Welche Teilgleichung beschreibt die Reduktion von Permanganat im sauren Milieu?", "MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O", ["MnO₄⁻ + 8 H⁺ → Mn²⁺ + 4 H₂O", "Mn²⁺ + 4 H₂O → MnO₄⁻ + 8 H⁺ + 5 e⁻", "MnO₄⁻ + e⁻ → MnO₂"],
+    "Mn wechselt von +VII zu +II: 5 Elektronen. Die Ladungsbilanz −1 + 8 − 5 = +2 stimmt.", "5 Elektronen")
+mc1("Wie lautet die Gesamtgleichung von MnO₄⁻ mit Fe²⁺ im Sauren?", "MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O", ["MnO₄⁻ + Fe²⁺ + 8 H⁺ → Mn²⁺ + Fe³⁺ + 4 H₂O", "MnO₄⁻ + 5 Fe²⁺ → Mn²⁺ + 5 Fe³⁺", "2 MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → 2 Mn²⁺ + 5 Fe³⁺ + 4 H₂O"],
+    "Fe²⁺ → Fe³⁺ + e⁻ muss mit 5 multipliziert werden, damit die 5 Elektronen der Mn-Reduktion abgegeben werden.", "Elektronenzahl angleichen")
+match("Welches Produkt entsteht aus Permanganat-Ionen MnO₄⁻ (violett) je nach Milieu?", [["sauer", "Mn²⁺ (nahezu farblos)"], ["neutral", "MnO₂ (braun, Braunstein)"], ["stark alkalisch", "MnO₄²⁻ (grün)"]],
+      "Das Oxidationsvermögen von Permanganat ist im Sauren am größten, weil H⁺-Ionen an der Reaktion beteiligt sind (eA).", "pH-Abhängigkeit")
+num("20,0 mL einer Eisen(II)-Lösung verbrauchen bei der Titration mit Kaliumpermanganat (c = 0,0200 mol/L) 12,0 mL. Berechne c(Fe²⁺) in mol/L (n(Fe²⁺) : n(MnO₄⁻) = 5 : 1).", ["0,06 mol/L", "0,06", "0,060 mol/L", "0,060"],
+    "n(MnO₄⁻) = 0,0200 · 0,0120 = 0,240 mmol. n(Fe²⁺) = 5 · 0,240 = 1,20 mmol. c(Fe²⁺) = 1,20 mmol : 20,0 mL = 0,060 mol/L (eA).", "Faktor 5")
+mc1("Warum benötigt man bei der manganometrischen Titration keinen zusätzlichen Indikator?", "Permanganat ist violett, der erste Tropfen Überschuss färbt die Lösung bleibend rosa.", ["Mn²⁺ ist ein Indikator.", "Eisen ist farblos.", "Die Reaktion erzeugt eine Flamme."], "Mn²⁺ ist fast farblos, daher zeigt die erste bleibende Violettfärbung den Endpunkt an.")
+mc1("Was ist die elektrochemische Spannungsreihe?", "die Anordnung von Redoxpaaren nach ihren Standardpotenzialen", ["die Reihenfolge der Elemente nach der Atommasse", "eine Liste aller Salze nach Löslichkeit", "die Anordnung der Edelgase"], "Je negativer E°, desto stärker reduzierend wirkt das Metall. Je positiver E°, desto stärker oxidierend wirkt das Kation.")
+mc1("Wie wird das Standardpotenzial E° einer Halbzelle gemessen?", "gegen die Standardwasserstoffelektrode, deren Potenzial als 0,00 V festgelegt ist", ["gegen ein Voltmeter ohne zweite Elektrode", "gegen reines Wasser bei 100 °C", "gegen Kupfer, das als 1,00 V festgelegt ist"], "Die Standardwasserstoffelektrode besteht aus einem von H₂ (1013 hPa) umspülten Platinblech in Säure mit c(H₃O⁺) = 1 mol/L, 25 °C.")
+cloze("Eine Standardwasserstoffelektrode taucht in Lösung mit c(H₃O⁺) = ___ mol/L und wird von ___ umspült.", [["1", "1,0"], ["Wasserstoff", "H₂", "H2", "Wasserstoffgas"]], "Das Platinblech ist dabei Elektronenleiter und Katalysator (eA).")
+num(f"Berechne die Zellspannung ΔE° des Daniell-Elements (Zn/Zn²⁺ und Cu/Cu²⁺). {POT}", ["1,10 V", "1,1 V", "1,10", "1,1"], "ΔE° = E°(Pluspol) − E°(Minuspol) = 0,34 V − (−0,76 V) = 1,10 V.", "Positiv minus negativ")
+num(f"Berechne ΔE° der Zelle Cu/Cu²⁺ und Ag/Ag⁺. {POT}", ["0,46 V", "0,46"], "Silber ist edler (E° = +0,80 V), also Pluspol. ΔE° = 0,80 − 0,34 = 0,46 V.", "Edleres Metall = Pluspol")
+num(f"Berechne ΔE° der Zelle Zn/Zn²⁺ und Fe/Fe²⁺. {POT}", ["0,32 V", "0,32"], "Eisen hat das höhere Potenzial: ΔE° = −0,44 − (−0,76) = 0,32 V. Zink ist der Minuspol.", "−0,44 minus −0,76")
+mc1("Was geschieht bei der Reaktion eines Eisenblechs in Kupfersulfat-Lösung?", "Eisen löst sich auf und Kupfer scheidet sich ab (Fe + Cu²⁺ → Fe²⁺ + Cu).", ["Nichts, weil Eisen edler ist als Kupfer.", "Kupfer löst sich auf und Eisen scheidet sich ab.", "Es entsteht Wasserstoff."], "E°(Fe²⁺/Fe) = −0,44 V < E°(Cu²⁺/Cu) = +0,34 V, Eisen ist unedler und gibt Elektronen ab (Zementation).")
+mc1("Reagiert Kupfer mit verdünnter Salzsäure unter Wasserstoffentwicklung?", "Nein, denn Kupfer ist edler als Wasserstoff (E° = +0,34 V > 0).", ["Ja, jedes Metall löst sich in Säure.", "Ja, weil Kupfer ein starkes Reduktionsmittel ist.", "Nur mit konzentrierter Salzsäure."], "Nur unedle Metalle (E° < 0 V) wie Zn oder Fe lösen sich in Säuren unter H₂-Bildung.", "Spannungsreihe")
+order("Ordne die Metalle nach zunehmender Edelmetall-Eigenschaft (Standardpotenzial steigt).", ["Magnesium", "Zink", "Eisen", "Kupfer", "Silber"], "Mg (−2,37 V) < Zn (−0,76 V) < Fe (−0,44 V) < Cu (+0,34 V) < Ag (+0,80 V).", "Je höher E°, desto edler")
+mc1("Welche Aussage über das Daniell-Element stimmt?", "Zn ist der Minuspol (Oxidation), Cu der Pluspol (Reduktion). Die Salzbrücke schließt den Stromkreis.", ["Zn ist der Pluspol, an dem Elektronen aufgenommen werden.", "Es gibt keine Salzbrücke.", "Cu wird an der Kupferelektrode aufgelöst."], "Elektronen fließen im äußeren Leiter vom Zink zum Kupfer. Die Salzbrücke wandert Ionen und gleicht die Ladungen aus.", "Zink ist unedler")
+mc1("Welche Funktion hat die Salzbrücke (Diaphragma) in einem galvanischen Element?", "Sie ermöglicht den Ionentransport und hält beide Halbzellen elektrisch neutral.", ["Sie liefert die Elektronen.", "Sie verhindert jede Reaktion.", "Sie erhöht die Spannung."], "Ohne Ionenwanderung würde sich die Zelle sofort aufladen und der Strom stoppen.")
+num("Berechne das Potenzial einer Kupferelektrode in Cu²⁺-Lösung mit c = 0,010 mol/L mit E = E° + (0,059 V / z) · lg c (E°= +0,34 V, z = 2; auf drei Stellen).", ["0,281 V", "0,28 V", "0,281", "0,28"], "E = 0,34 + (0,059 / 2) · lg 0,010 = 0,34 + 0,0295 · (−2) = 0,281 V (eA, Nernst-Gleichung).", "lg 0,01 = −2")
+num("Zwei Cu-Halbzellen haben c(Cu²⁺) = 1,0 mol/L und 0,010 mol/L. Welche Spannung hat dieses Konzentrationselement (Nernst, z = 2; in V, auf drei Stellen)?", ["0,059 V", "0,059", "0,06 V", "0,06"], "ΔE = (0,059 / 2) · lg(1,0 / 0,010) = 0,0295 · 2 = 0,059 V (eA).", "Verhältnis 100")
+mc1("Was ist ein Primärelement?", "eine nicht wiederaufladbare Batterie", ["ein wiederaufladbarer Akku", "eine Brennstoffzelle", "ein Kondensator"], "Beispiele: Zink-Kohle-Batterie, Alkali-Mangan-Batterie. Sekundärelemente sind Akkus, Tertiärelemente Brennstoffzellen.")
+match("Ordne den Spannungsquellen den Typ zu.", [["Alkali-Mangan-Batterie", "Primärelement"], ["Bleiakku im Auto", "Sekundärelement"], ["Wasserstoff-Brennstoffzelle", "Tertiärelement"], ["Lithium-Ionen-Akku", "Sekundärelement (anderer Typ)"]],
+      "Bei der Brennstoffzelle werden die Reaktanden laufend von außen zugeführt.", "Aufladbar? Zufuhr von außen?")
+mc1("Welche Reaktion läuft in einer Wasserstoff-Sauerstoff-Brennstoffzelle insgesamt ab?", "2 H₂ + O₂ → 2 H₂O", ["2 H₂O → 2 H₂ + O₂", "H₂ + O₂ → H₂O₂", "CH₄ + 2 O₂ → CO₂ + 2 H₂O"], "Wasserstoff wird an der Anode oxidiert, Sauerstoff an der Kathode reduziert. Dabei fließt elektrischer Strom und es entsteht nur Wasser.")
+mc1("Welche Gesamtreaktion läuft beim Entladen eines Bleiakkus ab?", "Pb + PbO₂ + 2 H₂SO₄ → 2 PbSO₄ + 2 H₂O", ["Pb + 2 H₂O → Pb(OH)₂ + H₂", "PbSO₄ → Pb + SO₄", "2 PbO → 2 Pb + O₂"], "Beide Elektroden werden zu Blei(II)-sulfat. Dabei sinkt die Schwefelsäure-Konzentration. Eine Zelle liefert etwa 2 V.")
+mc1("Warum sollte man Batterien und Akkus recyceln?", "Sie enthalten wertvolle und teils giftige Metalle (z. B. Cobalt, Nickel, Cadmium, Blei).", ["Sie enthalten kein Metall und sind harmlos.", "Sie bestehen aus reinem Kohlenstoff.", "Sie lösen sich im Hausmüll vollständig auf."], "Recycling schont Rohstoffe und verhindert Schadstoffeinträge. Es ist aber aufwendig und energieintensiv.")
+mc1("Wie läuft die Sauerstoffkorrosion von Eisen in feuchter Umgebung ab?", "Anode: Fe → Fe²⁺ + 2 e⁻; Kathode: O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻", ["Anode: O₂ → 2 O²⁻; Kathode: Fe → Fe²⁺", "Anode: 2 H⁺ + 2 e⁻ → H₂; Kathode: Fe → Fe²⁺", "Es läuft keine Redoxreaktion ab."], "Fe²⁺ und OH⁻ bilden Fe(OH)₂, das mit Sauerstoff zu Rost (Eisen(III)-oxid-hydroxid) weiter oxidiert wird.")
+mc1("Wie läuft die Säurekorrosion von Eisen ab?", "Fe + 2 H₃O⁺ → Fe²⁺ + H₂ + 2 H₂O", ["Fe + O₂ → FeO", "Fe + 2 OH⁻ → Fe(OH)₂", "Fe + 2 H₂O → Fe(OH)₂ + H₂ bei pH 7"], "Wasserstoff-Ionen werden zu H₂ reduziert. Das ist möglich, weil Fe unedler ist als Wasserstoff.")
+mc1("Warum schützt eine Zinkschicht (Verzinken) Eisen auch dann, wenn sie beschädigt ist?", "Zink ist unedler als Eisen und löst sich bevorzugt auf (Opferanode).", ["Zink ist edler als Eisen.", "Zink bildet eine Flamme.", "Zink entzieht dem Eisen den Sauerstoff nicht."], "Das Zink wird oxidiert, das Eisen bleibt geschützt (kathodischer Korrosionsschutz). Bei Weißblech (Zinn) ist es umgekehrt: Das Eisen rostet verstärkt, wenn die Schicht verletzt ist.")
+multi("Welche Maßnahmen schützen Eisen vor Korrosion?", ["Lackieren", "Verzinken", "Opferanode aus Magnesium", "Dauerhaft in Salzwasser lagern"], [0, 1, 2], "Salzwasser erhöht die Leitfähigkeit und beschleunigt die Korrosion. Alle anderen Maßnahmen schirmen ab oder bieten ein unedleres Opfermetall.")
+mc1("Was unterscheidet eine Elektrolyse von einem galvanischen Element?", "Bei der Elektrolyse wird durch eine äußere Spannung eine nicht freiwillig ablaufende Redoxreaktion erzwungen.", ["Es gibt keine Elektroden.", "Es läuft keine Redoxreaktion ab.", "Es werden keine Ionen benötigt."], "Beim galvanischen Element liefert eine freiwillige Reaktion Strom, bei der Elektrolyse wird Strom zugeführt.")
+match("Ordne den Elektroden Vorzeichen und Vorgang zu.", [["Anode im galvanischen Element", "Minuspol, Oxidation"], ["Kathode im galvanischen Element", "Pluspol, Reduktion"], ["Anode bei der Elektrolyse", "Pluspol, Oxidation"], ["Kathode bei der Elektrolyse", "Minuspol, Reduktion"]],
+      "An der Anode läuft immer die Oxidation, an der Kathode immer die Reduktion ab. Die Polung dreht sich um.", "Anode = Oxidation")
+mc1("Was passiert bei der Elektrolyse einer Kupferchlorid-Lösung CuCl₂?", "An der Kathode scheidet sich Kupfer ab, an der Anode entsteht Chlor.", ["An der Kathode entsteht Chlor, an der Anode Kupfer.", "An beiden Elektroden entsteht Wasserstoff.", "Es passiert nichts, weil CuCl₂ ein Salz ist."], "Kathode: Cu²⁺ + 2 e⁻ → Cu. Anode: 2 Cl⁻ → Cl₂ + 2 e⁻. Chlor erkennt man am stechenden Geruch.", "Kationen wandern zur Kathode")
+num(f"Welche Mindestspannung (Zersetzungsspannung ohne Überspannung) braucht man für die Elektrolyse von CuCl₂-Lösung? {POT}", ["1,02 V", "1,02", "1 V", "1"], "UZ = E°(Cl₂/Cl⁻) − E°(Cu²⁺/Cu) = 1,36 − 0,34 = 1,02 V.", "Differenz der Potenziale")
+mc1("Was entsteht bei der Elektrolyse einer Natriumchlorid-Lösung an der Kathode?", "Wasserstoff und Hydroxid-Ionen", ["Natrium", "Chlor", "Sauerstoff"], "Wasser wird leichter reduziert als Na⁺: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. Die Lösung wird alkalisch.")
+mc1("Warum entsteht bei der Elektrolyse konzentrierter NaCl-Lösung an der Anode Chlor und nicht Sauerstoff, obwohl E°(O₂/H₂O) kleiner ist?", "Die Überspannung für die Sauerstoffbildung ist so groß, dass Chlor bevorzugt entsteht.", ["Chlorid ist ein Metall.", "Sauerstoff ist ein Edelgas.", "Natrium verhindert die Sauerstoffbildung."], "Das ist die Grundlage der Chlor-Alkali-Elektrolyse. Überspannung ist ein kinetischer Effekt an der Elektrodenoberfläche (eA).")
+mc1("Was geschieht bei der Kupferraffination?", "Rohkupfer ist die Anode und löst sich auf, reines Kupfer scheidet sich an der Kathode ab.", ["Rohkupfer ist die Kathode.", "Kupfer wird verbrannt.", "Man verwendet Salzsäure statt Kupfersulfat."], "Edlere Begleitmetalle wie Silber und Gold fallen als Anodenschlamm ab, unedlere bleiben gelöst.")
+num("Wie viel Ladung (in C) fließt bei 2,0 A in 4825 s? (Q = I · t)", ["9650 C", "9650", "9650 As"], "Q = 2,0 A · 4825 s = 9650 C.", "Q = I · t")
+num("Mit F = 96 500 C/mol: Welche Stoffmenge an Elektronen (in mol) entspricht einer Ladung von 9650 C?", ["0,1 mol", "0,1", "0,10 mol", "0,10"], "n(e⁻) = Q : F = 9650 : 96 500 = 0,10 mol.", "n = Q / F")
+num("Wie viel Kupfer (in g) scheidet sich bei einer Ladung von 9650 C aus Cu²⁺-Lösung ab? (F = 96 500 C/mol, M = 63,5 g/mol)", ["3,175 g", "3,18 g", "3,2 g", "3,175", "3,18"], "n(e⁻) = 0,10 mol, n(Cu) = 0,050 mol (z = 2), m = 0,050 · 63,5 = 3,175 g (eA, Faraday).", "z = 2")
+num("Bei der Elektrolyse von angesäuertem Wasser fließen 19 300 C. Welches Volumen Wasserstoff (in L, Vm = 22,4 L/mol) entsteht an der Kathode?", ["2,24 L", "2,24", "2,24 Liter"], "n(e⁻) = 19 300 : 96 500 = 0,20 mol. 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O, also n(H₂) = 0,10 mol, V = 0,10 · 22,4 = 2,24 L.", "2 e⁻ je H₂")
+mc1("Wie wird Aluminium großtechnisch hergestellt?", "durch Schmelzflusselektrolyse von Aluminiumoxid in Kryolith-Schmelze", ["durch Reduktion mit Kohlenstoff im Hochofen", "durch Elektrolyse einer wässrigen Aluminiumsulfat-Lösung", "durch Verbrennen von Bauxit"], "Aluminium ist so unedel (E° = −1,66 V), dass in wässriger Lösung Wasserstoff statt Aluminium entstünde. Kryolith senkt die Schmelztemperatur auf etwa 960 °C. Der Prozess braucht viel Strom.")
+mc1("Welche Reaktion läuft bei der Aluminium-Schmelzflusselektrolyse an der Kathode ab?", "Al³⁺ + 3 e⁻ → Al", ["2 O²⁻ → O₂ + 4 e⁻", "Al → Al³⁺ + 3 e⁻", "2 H⁺ + 2 e⁻ → H₂"], "An der Graphitanode reagiert Sauerstoff mit dem Kohlenstoff zu CO₂, die Anoden verbrauchen sich.")
+mc1("Ein Elektrolysevorgang hat einen Wirkungsgrad η = 80 %. Was bedeutet das?", "Nur 80 % der eingesetzten Ladung führen zur gewünschten Stoffumwandlung, der Rest geht in Nebenreaktionen und Verluste.", ["80 % der Stoffe lösen sich.", "Die Spannung beträgt 80 V.", "80 % des Wassers verdampfen."], "Man rechnet die theoretische Masse nach Faraday und multipliziert mit η (eA).")
+free("Erkläre, warum eine verzinkte Regenrinne auch an einer Kratzstelle lange nicht rostet. Verwende die Begriffe Spannungsreihe, Anode und Kathode.",
+     "Zink (E° = −0,76 V) ist unedler als Eisen (E° = −0,44 V). An der Kratzstelle bildet sich bei Feuchtigkeit ein Lokalelement: Zink ist die Anode und wird oxidiert (Zn → Zn²⁺ + 2 e⁻), "
+     "das Eisen ist die Kathode, an der Sauerstoff reduziert wird (O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻). Das Zink opfert sich, deshalb wird Eisen nicht oxidiert und rostet nicht (kathodischer Korrosionsschutz).",
+     ["Zink unedler als Eisen (Spannungsreihe)", "Zink = Anode, Oxidation", "Eisen = Kathode, Sauerstoffreduktion", "Opferanode / Schutzwirkung"])
+
+
+# ------------------------------------------------------------------ Organische Chemie: Stoffklassen und Reaktionsmechanismen (Kl. 11/12)
+new_topic("organik_q", "Organische Chemie: Stoffklassen, Nomenklatur und Reaktionstypen", "11/12")
+match("Ordne der funktionellen Gruppe die Stoffklasse zu.", [["–OH (Hydroxygruppe)", "Alkohole (Alkanole)"], ["–CHO (Aldehydgruppe)", "Aldehyde (Alkanale)"], ["–COOH (Carboxygruppe)", "Carbonsäuren"], ["–NH₂ (Aminogruppe)", "Amine"]],
+      "Funktionelle Gruppen bestimmen die typischen Eigenschaften und Reaktionen einer Stoffklasse.", "Gruppe lesen")
+match("Ordne die allgemeine Formel der Stoffklasse zu.", [["CₙH₂ₙ₊₂", "Alkane"], ["CₙH₂ₙ", "Alkene (und Cycloalkane)"], ["CₙH₂ₙ₋₂", "Alkine"], ["CₙH₂ₙ₊₁OH", "Alkanole"]],
+      "Jede Doppelbindung oder jeder Ring verringert die Zahl der Wasserstoff-Atome um 2.", "Doppelbindung = −2 H")
+calc("Wie viele Wasserstoff-Atome hat ein Alken mit 5 Kohlenstoff-Atomen?", "10", "Alkene haben die Summenformel CₙH₂ₙ. Für n = 5 ergibt das C₅H₁₀.", "CₙH₂ₙ")
+calc("Wie viele Wasserstoff-Atome hat ein Alkin mit 4 Kohlenstoff-Atomen?", "6", "Alkine haben die Summenformel CₙH₂ₙ₋₂. Für n = 4 ergibt das C₄H₆.", "CₙH₂ₙ₋₂")
+mc1("Wie heißt die Verbindung CH₃–CH(CH₃)–CH₂–CH₃ nach IUPAC?", "2-Methylbutan", ["3-Methylbutan", "Pentan", "2-Ethylpropan"], "Die längste Kette hat 4 C-Atome (Butan). Die Methylgruppe sitzt am zweiten C-Atom, die Kette wird so nummeriert, dass die Zahl möglichst klein ist.", "Längste Kette")
+mc1("Wie heißt CH₃–CH=CH–CH₂–CH₃ nach IUPAC?", "Pent-2-en", ["Pent-3-en", "Penten-1", "Pentan"], "Die Doppelbindung beginnt am zweiten C-Atom. Die Nummerierung beginnt auf der Seite, die der Doppelbindung näher ist.", "Doppelbindung bekommt die kleinste Zahl")
+mc1("Wie heißt CH₃–CH(OH)–CH₂–CH₃ nach IUPAC?", "Butan-2-ol", ["Butan-1-ol", "Butanal", "Butansäure"], "Die OH-Gruppe sitzt am zweiten C-Atom einer Kette mit vier C-Atomen. Endung -ol für Alkohole.", "Endung -ol")
+mc1("Wie heißt CH₃–CH₂–CHO nach IUPAC?", "Propanal", ["Propanon", "Propan-1-ol", "Propansäure"], "Das C-Atom der Aldehydgruppe gehört zur Kette (3 C-Atome). Endung -al.", "Endung -al")
+mc1("Wie heißt CH₃–CO–CH₃ nach IUPAC?", "Propanon (Aceton)", ["Propanal", "Propansäure", "Propan-2-ol"], "Die Carbonylgruppe sitzt in der Kettenmitte, also ein Keton (Endung -on).", "Endung -on")
+mc1("Wie heißt CH₃–CH₂–COOH nach IUPAC?", "Propansäure", ["Propanal", "Propanol", "Essigsäure"], "Das Kohlenstoff-Atom der Carboxygruppe gehört zur Kette. Endung -säure. Ethansäure heißt umgangssprachlich Essigsäure.", "Endung -säure")
+mc1("Wie heißt CH₃–COO–CH₂–CH₃ nach IUPAC?", "Ethylethanoat (Essigsäureethylester)", ["Ethanoylethan", "Diethylether", "Ethansäureethanol"], "Der Ester besteht aus dem Säurerest (Ethanoat) und dem Alkoholrest (Ethyl). Der Name nennt zuerst den Alkylrest.", "Ester = Alkoholrest + Säurerest")
+mc1("Wie heißt CH₃–CH₂–NH₂?", "Ethanamin (Ethylamin)", ["Ethanamid", "Ethanol", "Ethansäure"], "Die Endung -amin steht für die Aminogruppe.", "Endung -amin")
+calc("Wie viele Strukturisomere hat Butan (C₄H₁₀)?", "2", "Butan (unverzweigt) und 2-Methylpropan (verzweigt).", "Kette oder verzweigt")
+calc("Wie viele Strukturisomere hat Pentan (C₅H₁₂)?", "3", "Pentan, 2-Methylbutan und 2,2-Dimethylpropan.", "Verzweigungen")
+tf("Ethanol (C₂H₆O) und Dimethylether (CH₃–O–CH₃) sind Strukturisomere.", True, "Richtig. Beide haben die Summenformel C₂H₆O, aber verschiedene funktionelle Gruppen (Hydroxy- und Ethergruppe). Ethanol siedet viel höher, weil Wasserstoffbrücken möglich sind.")
+mc1("Warum siedet Ethanol (78 °C) viel höher als Dimethylether (−24 °C)?", "Ethanol bildet Wasserstoffbrücken, Dimethylether nicht.", ["Ethanol hat eine größere Molekülmasse.", "Dimethylether ist ein Salz.", "Ethanol enthält Metalle."], "Beide haben gleiche Molekülmasse. Nur Ethanol besitzt ein H-Atom an einem O-Atom.")
+order("Ordne nach steigender Siedetemperatur: Propan, Propanal, Propan-1-ol, Propansäure.", ["Propan", "Propanal", "Propan-1-ol", "Propansäure"], "Propan (−42 °C) hat nur London-Kräfte, Propanal (49 °C) Dipol-Dipol-Kräfte, Propan-1-ol (97 °C) Wasserstoffbrücken, Propansäure (141 °C) sehr stabile Doppel-Wasserstoffbrücken.", "Polarität und H-Brücken")
+mc1("Warum nimmt die Wasserlöslichkeit der Alkanole mit wachsender Kettenlänge ab?", "Der unpolare, wasserabweisende Alkylrest wird größer, die polare OH-Gruppe fällt weniger ins Gewicht.", ["Die OH-Gruppe verschwindet.", "Die Moleküle werden zu Ionen.", "Wasser reagiert mit dem Alkohol."], "Methanol und Ethanol sind mit Wasser unbegrenzt mischbar, Hexan-1-ol nur noch sehr wenig.", "hydrophil und hydrophob")
+mc1("Womit weist man eine Aldehydgruppe nach?", "mit Fehling-Lösung (roter Niederschlag) oder Tollens-Reagenz (Silberspiegel)", ["mit Bromwasser", "mit Kalkwasser", "mit Eisen(III)-chlorid"], "Aldehyde werden dabei zu Carbonsäuren oxidiert und wirken reduzierend. Ketone zeigen diese Reaktionen nicht.", "Aldehyde sind Reduktionsmittel")
+mc1("Womit weist man eine C=C-Doppelbindung nach?", "mit Bromwasser (Entfärbung)", ["mit Fehling-Lösung", "mit Universalindikator", "mit Silbernitrat"], "Brom addiert sich an die Doppelbindung. Die braune Farbe verschwindet.", "Addition")
+mc1("Womit weist man eine Carboxygruppe nach?", "mit Indikator (sauer) oder Natriumhydrogencarbonat (CO₂-Entwicklung)", ["mit Bromwasser", "mit Tollens-Reagenz", "mit Flammenprobe"], "Carbonsäuren sind Säuren und setzen aus Carbonaten Kohlenstoffdioxid frei.", "Säure")
+match("Ordne das Reaktionsprodukt der Oxidation zu.", [["primärer Alkohol (Ethanol), vollständig oxidiert", "Carbonsäure"], ["primärer Alkohol, bei Teiloxidation", "Aldehyd"], ["sekundärer Alkohol (Propan-2-ol)", "Keton"], ["tertiärer Alkohol (2-Methylpropan-2-ol)", "keine Oxidation unter diesen Bedingungen"]],
+      "Entscheidend ist die Zahl der H-Atome am C-Atom der Hydroxygruppe: Ein tertiäres C-Atom hat keines mehr.", "Wie viele H am C–OH?")
+formel("Welche Formel hat der Aldehyd, der bei der Oxidation von Ethanol entsteht? (Summenformel)", "C₂H₄O", "Ethanal CH₃CHO hat die Summenformel C₂H₄O. Weiteroxidation führt zu Ethansäure C₂H₄O₂.", "Zwei H weniger als Ethanol")
+mc1("Wie lautet die Gleichung für die Oxidation von Propan-1-ol mit Kupferoxid?", "CH₃CH₂CH₂OH + CuO → CH₃CH₂CHO + Cu + H₂O", ["CH₃CH₂CH₂OH + CuO → CH₃CH₂COOH + Cu", "CH₃CH₂CH₂OH + Cu → CH₃CH₂CHO + CuO", "CH₃CH₂CH₂OH → CH₃CH=CH₂ + H₂O + Cu"], "Der Alkohol gibt zwei H-Atome ab und wird zu Propanal oxidiert, CuO wird zu Cu reduziert (schwarz nach rot).", "Das Kupferoxid wird reduziert")
+mc1("Welche drei Reaktionstypen kennt man bei organischen Stoffen grundlegend?", "Substitution, Addition, Eliminierung", ["Oxidation, Reduktion, Neutralisation", "Synthese, Analyse, Destillation", "Fällung, Lösung, Verdampfung"], "Substitution tauscht Atome aus, Addition lagert an Mehrfachbindungen an, Eliminierung spaltet kleine Moleküle (z. B. H₂O) ab und erzeugt eine Mehrfachbindung.")
+match("Ordne die Reaktion dem Typ zu.", [["CH₄ + Cl₂ → CH₃Cl + HCl", "Substitution"], ["CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br", "Addition"], ["CH₃CH₂OH → CH₂=CH₂ + H₂O", "Eliminierung"], ["Veresterung: Säure + Alkohol → Ester + Wasser", "Kondensation (Substitution am C der Carboxygruppe)"]],
+      "Ein Atom ersetzt ein anderes (S), zwei Teilchen verbinden sich zu einem (A), ein kleines Molekül wird abgespalten (E).", "Was passiert mit der Mehrfachbindung?")
+mc1("An welcher Stoffklasse läuft die radikalische Substitution (SR) typischerweise ab?", "an Alkanen", ["an Alkenen", "an Carbonsäuren", "an Salzen"], "Alkane haben nur unpolare σ-Bindungen. Mit Halogenen reagieren sie unter Lichteinwirkung über Radikale.")
+order("Ordne die Schritte der radikalischen Substitution von Methan mit Brom.", ["Br₂ → 2 Br· (Kettenstart durch Licht)", "Br· + CH₄ → HBr + ·CH₃", "·CH₃ + Br₂ → CH₃Br + Br·", "Br· + ·CH₃ → CH₃Br (Kettenabbruch)"],
+      "Kettenstart, zwei Schritte der Kettenfortpflanzung, dann Abbruch durch Rekombination zweier Radikale.", "Start – Fortpflanzung – Abbruch")
+mc1("Was ist ein Radikal?", "ein Teilchen mit mindestens einem ungepaarten Elektron", ["ein negativ geladenes Ion", "ein Molekül ohne Elektronen", "ein Atomkern"], "Radikale entstehen durch homolytische Spaltung einer Bindung und sind sehr reaktiv.")
+tf("Bei der homolytischen Bindungsspaltung erhält jedes Atom ein Elektron des Bindungselektronenpaares.", True, "Richtig. Es entstehen zwei Radikale. Bei der heterolytischen Spaltung bekommt ein Atom beide Elektronen, es entstehen Ionen.")
+mc1("Wie verläuft die elektrophile Addition (AE) von Brom an Ethen?", "Das polarisierte Brom-Molekül wird von der Doppelbindung angegriffen, es entsteht ein Bromonium-/Carbenium-Ion, dann greift Br⁻ an.", ["Brom ersetzt ein H-Atom und HBr wird frei.", "Zuerst entstehen zwei Radikale.", "Das Ethen zerfällt in zwei Methylradikale."], "Die π-Elektronen der Doppelbindung sind nucleophil. Das Bromid-Ion greift im zweiten Schritt von der Rückseite an. Es entsteht 1,2-Dibromethan.", "π-Elektronen")
+mc1("Warum addiert sich Brom leicht an Ethen, reagiert aber nicht mit Ethan ohne Licht?", "Die π-Bindung des Ethens ist elektronenreich und leicht angreifbar, Ethan hat nur feste, unpolare σ-Bindungen.", ["Ethan ist zu groß.", "Ethen ist ein Salz.", "Ethan reagiert nur mit Säuren."], "Elektrophile greifen die π-Elektronen an.")
+mc1("Wie verläuft die nucleophile Substitution (SN1) bei tert-Butylbromid in Wasser?", "Zuerst spaltet sich Br⁻ ab (stabiles tertiäres Carbenium-Ion), dann greift Wasser als Nucleophil an.", ["Wasser und Br⁻ tauschen gleichzeitig ihren Platz.", "Zuerst bilden sich zwei Radikale.", "Es bildet sich eine Doppelbindung zu Brom."], "Der geschwindigkeitsbestimmende erste Schritt ist die Abspaltung des Bromid-Ions. Er hängt nur von der Konzentration des Halogenalkans ab (eA).", "2 Schritte")
+mc1("Was ist ein Nucleophil?", "ein Teilchen mit freiem Elektronenpaar, das ein positiv polarisiertes Zentrum angreift", ["ein positives Teilchen, das Elektronen aufnimmt", "ein Teilchen mit ungepaartem Elektron", "ein Katalysator"], "Beispiele: OH⁻, H₂O, NH₃, Br⁻. Das Gegenstück ist das Elektrophil.", "Kernliebend")
+mc1("Welche Gleichung beschreibt die Bildung eines Esters?", "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O", ["CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂ (vollständig)", "CH₃COOH + C₂H₅OH ⇌ CH₃CH₂COOCH₃ + H₂O", "2 CH₃COOH ⇌ (CH₃CO)₂O + H₂O"], "Die Veresterung ist eine Gleichgewichtsreaktion. Schwefelsäure dient als Katalysator und bindet zusätzlich Wasser.")
+mc1("Wie kann man die Ausbeute einer Estersynthese erhöhen?", "Alkohol im Überschuss einsetzen und Wasser entfernen.", ["Die Temperatur auf −20 °C senken.", "Den Katalysator weglassen.", "Mehr Wasser zugeben."], "Nach Le Chatelier verschiebt sich das Gleichgewicht zu den Produkten, wenn man Edukte zugibt oder Produkte entfernt.", "Le Chatelier")
+mc1("Wie nennt man die Rückreaktion der Estersynthese?", "Esterhydrolyse (Verseifung bei Zugabe von Basen)", ["Veresterung", "Neutralisation", "Eliminierung"], "Mit Wasser (und Säure als Katalysator) entstehen Alkohol und Carbonsäure zurück. Mit Natronlauge spricht man von Verseifung.")
+mc1("Wie sind natürliche Fette aufgebaut?", "als Triester aus Propan-1,2,3-triol (Glycerin) und drei Fettsäuren", ["als Salze der Fettsäuren mit Natrium", "als Alkane mit 100 C-Atomen", "als Polysaccharide"], "Gesättigte Fettsäuren haben keine C=C-Doppelbindungen (feste Fette), ungesättigte schon (flüssige Öle).")
+mc1("Warum sind Öle bei Raumtemperatur flüssig, viele tierische Fette aber fest?", "Ungesättigte Fettsäuren sind geknickt und können sich schlechter packen. London-Kräfte sind schwächer.", ["Öle enthalten kein Kohlenstoff.", "Öle sind Salze.", "Fette enthalten keinen Sauerstoff."], "Die cis-Doppelbindung bewirkt einen Knick in der Kette.", "Packung der Moleküle")
+mc1("Was ist die Besonderheit des Benzen-Moleküls C₆H₆?", "Es besitzt ein delokalisiertes π-Elektronensystem, alle C–C-Bindungen sind gleich lang.", ["Es hat drei isolierte Doppelbindungen.", "Es ist ein Alkan.", "Es besteht aus Ionen."], "Dargestellt wird das Molekül mit mesomeren Grenzstrukturen (Kekulé). Die reale Struktur liegt dazwischen (eA).", "Mesomerie")
+mc1("Warum reagiert Benzen mit Brom bevorzugt durch Substitution und nicht durch Addition?", "Bei der Substitution bleibt das stabile aromatische System erhalten.", ["Brom kann nicht addieren.", "Benzen hat keine π-Elektronen.", "Addition ist nur mit Licht möglich."], "Die Mesomerieenergie macht das aromatische System besonders stabil. Die elektrophile Substitution (SE) benötigt einen Katalysator wie FeBr₃ (eA).")
+mc1("Welche Valenzstrichformel passt zur Aminogruppe in Methylamin CH₃–NH₂?", "Das N-Atom bindet drei Atome und besitzt ein freies Elektronenpaar.", ["Das N-Atom bindet vier Atome.", "Das N-Atom bindet nur ein Atom.", "Das N-Atom hat kein freies Elektronenpaar."], "Das freie Elektronenpaar macht Amine zu Basen: CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻.")
+mc1("Wie reagiert eine wässrige Lösung von Methylamin?", "basisch", ["sauer", "neutral", "stark sauer"], "Amine nehmen Protonen auf, ähnlich wie Ammoniak, und bilden Alkylammonium-Ionen.")
+formel("Welche Summenformel hat das Alkan mit 7 Kohlenstoff-Atomen (Heptan)?", "C₇H₁₆", "CₙH₂ₙ₊₂ mit n = 7 ergibt C₇H₁₆.", "2n + 2")
+word("Wie heißt die Stoffklasse mit der funktionellen Gruppe C=O in der Kettenmitte?", ["Ketone", "Keton"], "Die Carbonylgruppe zwischen zwei C-Atomen kennzeichnet Ketone, am Kettenende Aldehyde.", "Beginnt mit K.")
+mc1("Welche Aussage über Skelettformeln ist richtig?", "Jeder Knick und jedes Ende steht für ein C-Atom, H-Atome an C werden nicht gezeichnet.", ["Jedes Eck steht für ein O-Atom.", "H-Atome müssen immer eingezeichnet werden.", "Jede Linie steht für ein Elektron."], "Skelettformeln sind eine kurze Schreibweise für größere organische Moleküle.", "Ecken = C")
+mc1("Welche Form hat ein C-Atom mit vier Einfachbindungen?", "tetraedrisch (109,5°)", ["linear (180°)", "trigonal-planar (120°)", "quadratisch-planar (90°)"], "Das gilt zum Beispiel für das C-Atom in Methan oder in der CH₃-Gruppe. Bei einer Doppelbindung ist die Umgebung trigonal-planar.", "EPA-Modell")
+mc1("Welche Form hat das Ethen-Molekül C₂H₄?", "Alle sechs Atome liegen in einer Ebene, die H–C–H-Winkel betragen etwa 120°.", ["Die C-Atome sind tetraedrisch umgeben.", "Das Molekül ist linear.", "Die H-Atome liegen alle auf einer Seite."], "Jedes C-Atom hat drei Bindungspartner (trigonal-planar). Die Doppelbindung verhindert eine freie Drehbarkeit.", "Doppelbindung")
+free("Erkläre am Beispiel der Reaktion von Methan mit Chlor unter Lichteinwirkung den Ablauf der radikalischen Substitution. Nenne Kettenstart, Kettenfortpflanzung und Kettenabbruch mit Gleichungen.",
+     "Kettenstart: Cl₂ → 2 Cl· (Licht spaltet die Bindung homolytisch). Kettenfortpflanzung: Cl· + CH₄ → HCl + ·CH₃ und ·CH₃ + Cl₂ → CH₃Cl + Cl·. Das Chlor-Radikal wird dabei zurückgebildet, die Kette läuft weiter. "
+     "Kettenabbruch: zwei Radikale reagieren miteinander, z. B. Cl· + Cl· → Cl₂, ·CH₃ + Cl· → CH₃Cl oder ·CH₃ + ·CH₃ → C₂H₆. Bei weiterem Angriff entstehen auch CH₂Cl₂ usw.",
+     ["Kettenstart mit Radikalbildung", "zwei Fortpflanzungsschritte", "Kettenabbruch durch Rekombination"])
+
+
+# ------------------------------------------------------------------ Proteine, Kohlenhydrate und Kunststoffe (Kl. 11/12)
+new_topic("biomolekuele", "Proteine, Kohlenhydrate und Kunststoffe", "11/12")
+mc1("Was kennzeichnet eine α-Aminosäure?", "Am selben C-Atom (Cα) sitzen eine Aminogruppe, eine Carboxygruppe, ein H-Atom und ein Rest R.", ["Sie besitzt zwei Carboxygruppen und keinen Rest.", "Sie besitzt keine Stickstoff-Atome.", "Sie besteht nur aus C und H."], "Allgemeine Formel: H₂N–CH(R)–COOH. Der Rest R unterscheidet die 20 proteinogenen Aminosäuren.", "Amino + Carboxy")
+mc1("Welche Aminosäure ist die einfachste (R = H)?", "Glycin", ["Alanin", "Cystein", "Serin"], "Glycin H₂N–CH₂–COOH hat als einzige proteinogene Aminosäure kein Chiralitätszentrum, weil zwei H-Atome am Cα sitzen.")
+mc1("Was ist ein Chiralitätszentrum?", "ein C-Atom mit vier verschiedenen Substituenten", ["ein C-Atom mit einer Doppelbindung", "ein C-Atom mit zwei H-Atomen", "ein C-Atom im Benzenring"], "Dann gibt es zwei spiegelbildliche Formen (Enantiomere), die sich nicht zur Deckung bringen lassen (eA).", "wie linke und rechte Hand")
+tf("Das Cα-Atom von Alanin (R = CH₃) ist ein Chiralitätszentrum.", True, "Richtig. Es trägt vier verschiedene Gruppen: NH₂, COOH, H und CH₃. Es gibt daher D- und L-Alanin. In Proteinen kommen nur L-Aminosäuren vor.")
+mc1("Warum liegen Aminosäuren in Wasser meist als Zwitter-Ionen vor?", "Die Carboxygruppe gibt ein Proton an die Aminogruppe ab: ⁺H₃N–CHR–COO⁻.", ["Sie zerfallen in Atome.", "Sie reagieren mit Wasser zu Alkohol.", "Sie sind Salze mit Natrium."], "Aminosäuren sind Ampholyte. Das Zwitter-Ion ist insgesamt ungeladen.")
+mc1("Was ist der isoelektrische Punkt (pI) einer Aminosäure?", "der pH-Wert, bei dem die Aminosäure als Zwitter-Ion vorliegt und insgesamt ungeladen ist", ["der pH-Wert 7", "der Siedepunkt", "der Schmelzpunkt"], "Bei pH < pI überwiegt das Kation, bei pH > pI das Anion. Am isoelektrischen Punkt wandern die Moleküle im elektrischen Feld nicht (eA).")
+mc1("Wie liegt Glycin bei sehr niedrigem pH-Wert (stark sauer) vor?", "als Kation ⁺H₃N–CH₂–COOH", ["als Anion H₂N–CH₂–COO⁻", "als Zwitter-Ion", "als Radikal"], "Im stark sauren Milieu wird auch die Carboxygruppe protoniert. Bei hohem pH ist die Aminosäure ein Anion.", "viel H⁺")
+mc1("Wie entsteht eine Peptidbindung?", "Aus der Carboxygruppe einer und der Aminogruppe einer anderen Aminosäure entsteht unter Wasserabspaltung eine Amidgruppe –CO–NH–.", ["Aus zwei Aminogruppen unter Abspaltung von Wasserstoff.", "Aus zwei Carboxygruppen und Wasser.", "Durch Anlagerung von Sauerstoff."], "Es handelt sich um eine Kondensationsreaktion. Die Peptidgruppe ist eben gebaut und kaum drehbar.", "Wasser entsteht")
+num("Glycin (M = 75 g/mol) und Alanin (M = 89 g/mol) bilden ein Dipeptid. Wie groß ist die molare Masse des Dipeptids in g/mol?", ["146 g/mol", "146"], "M = 75 + 89 − 18 = 146 g/mol. Bei der Kondensation wird ein Molekül Wasser abgespalten.", "M(Wasser) = 18 g/mol")
+num("Wie groß ist die molare Masse von Triglycin (drei Glycin-Moleküle, je 75 g/mol, bilden ein Tripeptid)?", ["189 g/mol", "189"], "Zwei Peptidbindungen, also zwei Wassermoleküle: M = 3 · 75 − 2 · 18 = 189 g/mol.", "Zwei Bindungen")
+calc("Wie viele Peptidbindungen enthält ein Tripeptid?", "2", "Bei n Aminosäuren gibt es n − 1 Peptidbindungen.", "n − 1")
+mc1("Was geschieht bei der Hydrolyse eines Peptids?", "Peptidbindungen werden unter Wasseraufnahme gespalten, es entstehen Aminosäuren.", ["Es entstehen Fette.", "Es entstehen Zucker.", "Es entsteht ein größeres Protein."], "Die Hydrolyse ist die Umkehrung der Kondensation und verläuft im Körper durch Enzyme (Proteasen).")
+match("Ordne die Proteinstruktur ihrer Beschreibung zu.", [["Primärstruktur", "Reihenfolge der Aminosäuren (Sequenz)"], ["Sekundärstruktur", "α-Helix und β-Faltblatt durch Wasserstoffbrücken im Rückgrat"], ["Tertiärstruktur", "räumliche Faltung einer Kette durch Wechselwirkungen der Reste"], ["Quartärstruktur", "Zusammenlagerung mehrerer Peptidketten"]],
+      "Jede Ebene baut auf der vorherigen auf. Die Primärstruktur legt letztlich alle höheren Strukturen fest.", "Von der Kette zum Komplex")
+multi("Welche Wechselwirkungen stabilisieren die Tertiärstruktur?", ["Disulfidbrücken zwischen Cystein-Resten", "Ionenbindungen zwischen geladenen Resten", "Wasserstoffbrücken", "Kernspaltung"], [0, 1, 2], "Dazu kommen hydrophobe Wechselwirkungen unpolarer Reste im Inneren des Proteins.", "Kräfte zwischen Resten")
+mc1("Was passiert bei der Denaturierung eines Proteins?", "Die räumliche Struktur wird zerstört, die Primärstruktur bleibt erhalten.", ["Die Peptidbindungen werden gespalten.", "Das Protein wird zu Fett.", "Es entstehen neue Aminosäuren."], "Hitze, starke Säuren, Schwermetall-Ionen oder Ethanol brechen die schwachen Wechselwirkungen. Gekochtes Eiklar bleibt fest.", "Primär bleibt")
+multi("Was kann ein Protein denaturieren?", ["Erhitzen auf 90 °C", "starke Säure", "Schwermetallsalze wie Blei-Ionen", "Abkühlen auf 5 °C"], [0, 1, 2], "Kälte schädigt die Struktur normalerweise nicht, höchstens bei starkem Gefrieren.", "Strukturbruch")
+mc1("Womit weist man Proteine allgemein nach?", "mit der Biuret-Reaktion (Violettfärbung mit Kupfer(II)-Ionen in alkalischer Lösung)", ["mit Iod-Kaliumiodid-Lösung", "mit Fehling-Lösung", "mit Kalkwasser"], "Kupfer-Ionen bilden mit mindestens zwei Peptidbindungen einen violetten Komplex.", "Violett")
+mc1("Womit kann man Aminosäuren nachweisen?", "mit Ninhydrin (blauviolette Färbung)", ["mit Bromwasser", "mit Silbernitrat", "mit Phenolphthalein"], "Ninhydrin reagiert mit der Aminogruppe. Man nutzt es zum Anfärben von Chromatogrammen (eA).")
+num("Bei einer Dünnschichtchromatographie wandert die Laufmittelfront 8,0 cm, ein Fleck 4,0 cm. Berechne den Rf-Wert.", ["0,5", "0,50"], "Rf = Strecke der Substanz : Strecke der Laufmittelfront = 4,0 : 8,0 = 0,50.", "Fleck durch Front")
+num("Die Laufmittelfront hat 6,0 cm zurückgelegt, ein Fleck 2,4 cm. Wie groß ist der Rf-Wert?", ["0,4", "0,40"], "Rf = 2,4 : 6,0 = 0,40. Der Rf-Wert liegt immer zwischen 0 und 1.", "Keine Einheit")
+mc1("Wie sind Kohlenhydrate zusammengesetzt?", "als Zucker mit mehreren OH-Gruppen und einer Carbonyl-Gruppe, oft mit der Formel Cₙ(H₂O)ₙ", ["als Ester aus Fettsäuren", "als lange Ketten aus Aminosäuren", "als Salze der Phosphorsäure"], "Name: „Hydrate des Kohlenstoffs“. Glucose hat die Summenformel C₆H₁₂O₆.")
+match("Ordne die Zucker der Klasse zu.", [["Glucose", "Monosaccharid"], ["Saccharose", "Disaccharid"], ["Stärke", "Polysaccharid"], ["Raffinose (3 Einheiten)", "Oligosaccharid"]],
+      "Mono = ein Zucker, Di = zwei Zucker, Oligo = wenige (3–10), Poly = viele Einheiten.", "Zahl der Zuckereinheiten")
+mc1("Woraus besteht Saccharose (Haushaltszucker)?", "aus Glucose und Fructose", ["aus zwei Glucose-Molekülen", "aus Glucose und Galactose", "aus Fructose und Ribose"], "Die beiden Zucker sind über eine glycosidische Bindung verknüpft.")
+mc1("Woraus besteht Maltose?", "aus zwei Glucose-Einheiten (α-1,4-glycosidisch)", ["aus Glucose und Fructose", "aus Fructose und Galactose", "aus Aminosäuren"], "Maltose entsteht beim Abbau von Stärke und besitzt noch eine freie Halbacetalgruppe, wirkt also reduzierend.")
+mc1("Wie bildet sich ein Disaccharid aus zwei Monosacchariden?", "durch Kondensation unter Wasserabspaltung, es entsteht eine glycosidische Bindung", ["durch Addition von Sauerstoff", "durch Zerlegen in Atome", "durch Neutralisation"], "Zwei OH-Gruppen reagieren unter Bildung einer C–O–C-Brücke. Die Hydrolyse (z. B. mit Säure oder Enzymen) spaltet sie wieder.")
+mc1("Was ist die Cyclisierung der D-Glucose?", "Die OH-Gruppe an C5 greift die Aldehydgruppe an C1 an, es entsteht ein cyclisches Halbacetal.", ["Zwei Glucose-Moleküle verbinden sich zu einem Ring.", "Die Glucose verbrennt zu CO₂.", "Die Aldehydgruppe wird zur Carboxygruppe."], "Dabei entsteht ein neues Chiralitätszentrum (C1) mit den Anomeren α und β (eA, nucleophiler Angriff).", "Halbacetal")
+mc1("Was unterscheidet α- von β-D-Glucopyranose?", "die Stellung der OH-Gruppe am anomeren C1-Atom", ["die Zahl der C-Atome", "das Fehlen einer OH-Gruppe", "die Ringgröße"], "In der Haworth-Projektion zeigt die OH-Gruppe bei der α-Form nach unten, bei der β-Form nach oben.", "C1")
+mc1("Wie viele Atome besitzt der Pyranose-Ring der Glucose?", "6 (fünf C-Atome und ein O-Atom)", ["5", "4", "7"], "Furanose-Ringe haben dagegen 5 Atome (vier C und ein O), z. B. bei Fructose.", "Pyran = Sechsring")
+mc1("Womit weist man reduzierende Zucker nach?", "mit Fehling-Reagenz (roter Niederschlag von Cu₂O) oder Tollens-Reagenz", ["mit Iod-Lösung", "mit Bromwasser", "mit Kalkwasser"], "Glucose, Fructose (in alkalischer Lösung) und Maltose reduzieren. Saccharose reduziert nicht.", "Aldehyd-ähnlich")
+tf("Saccharose wirkt reduzierend, weil sie eine freie Aldehydgruppe besitzt.", False, "Falsch. Bei Saccharose sind beide anomeren C-Atome an der glycosidischen Bindung beteiligt. Es gibt keine freie Halbacetalgruppe, deshalb fällt der Fehling-Test negativ aus.")
+mc1("Warum zeigt auch Fructose die Fehling-Reaktion?", "Im alkalischen Milieu wandelt sich Fructose über die Keto-Enol-Tautomerie in Glucose um.", ["Fructose enthält eine Aldehydgruppe von Natur aus.", "Fructose ist ein Salz.", "Fructose bildet Wasser."], "Die Ketogruppe selbst reduziert nicht. Über das Endiol-Zwischenprodukt entsteht aber ein Aldehyd (eA).")
+mc1("Wie weist man Stärke nach?", "mit Iod-Kaliumiodid-Lösung: blauviolette Färbung", ["mit Fehling-Lösung: roter Niederschlag", "mit Bromwasser: Entfärbung", "mit Kalkwasser: Trübung"], "Iod-Moleküle lagern sich in die Helix der Amylose ein (Iod-Stärke-Komplex).", "Iod-Einlagerung")
+match("Ordne die Stärkebestandteile bzw. Cellulose zu.", [["Amylose", "unverzweigt, α-1,4-verknüpft, schraubenförmig"], ["Amylopektin", "verzweigt (α-1,4 und α-1,6)"], ["Cellulose", "β-1,4-verknüpfte Glucose, gestreckte Ketten"], ["Glykogen", "stark verzweigt, Speicher in Leber und Muskel"]],
+      "Die Art der Verknüpfung entscheidet über die Eigenschaften: Stärke ist verdaulich, Cellulose nicht.", "α oder β?")
+mc1("Warum kann der Mensch Cellulose nicht verdauen?", "Es fehlen Enzyme, die β-1,4-glycosidische Bindungen spalten.", ["Cellulose enthält kein Kohlenstoff.", "Cellulose ist ein Fett.", "Cellulose ist zu kalt."], "Wiederkäuer nutzen Mikroorganismen mit Cellulase.")
+mc1("Was kennzeichnet Thermoplaste?", "Sie erweichen beim Erwärmen und sind formbar, weil die Ketten nicht vernetzt sind.", ["Sie sind stark vernetzt und nicht schmelzbar.", "Sie sind gummielastisch und schwach vernetzt.", "Sie bestehen aus Metall."], "Beispiele: Polyethylen, PVC, Polystyrol, PET.", "Ketten gleiten")
+match("Ordne den Kunststofftyp der Struktur zu.", [["Thermoplast", "unvernetzte oder verzweigte Ketten"], ["Elastomer", "weitmaschig vernetzt, gummielastisch"], ["Duroplast", "engmaschig vernetzt, hart, nicht schmelzbar"]],
+      "Je dichter die Vernetzung, desto härter und unlöslicher ist der Kunststoff.", "Vernetzungsgrad")
+mc1("Wie lautet das Monomer von Polyethylen?", "Ethen (CH₂=CH₂)", ["Ethan", "Ethin", "Propen"], "Bei der Polymerisation öffnen sich die Doppelbindungen und verbinden sich zu langen Ketten: n CH₂=CH₂ → (–CH₂–CH₂–)ₙ.")
+mc1("Wie lautet das Monomer von PVC?", "Chlorethen (Vinylchlorid)", ["Chlormethan", "Dichlorethan", "Ethen"], "PVC = Polyvinylchlorid, die Wiederholeinheit ist –CH₂–CHCl–.")
+mc1("Was geschieht beim Kettenstart der radikalischen Polymerisation?", "Ein Initiator zerfällt in Radikale, die an ein Monomer addieren.", ["Zwei Monomere kondensieren zu Wasser.", "Die Polymerkette wird hydrolysiert.", "Das Monomer wird oxidiert."], "Danach folgt das Kettenwachstum und schließlich der Kettenabbruch durch Rekombination oder Disproportionierung (eA).", "Radikal")
+order("Bringe die Schritte der radikalischen Polymerisation in die richtige Reihenfolge.", ["Initiator zerfällt in Radikale", "Radikal addiert ein Monomer und bildet ein neues Radikal", "Kette wächst durch Addition weiterer Monomere", "Zwei Kettenradikale reagieren miteinander (Abbruch)"],
+      "Start, Wachstum und Abbruch, wie bei jeder Radikalkettenreaktion.", "Start – Wachstum – Abbruch")
+num("Ein Polyethylen hat eine mittlere molare Masse von 28 000 g/mol. Wie viele Ethen-Einheiten (M = 28 g/mol) sind im Mittel enthalten?", ["1000", "1000 Einheiten"], "Polymerisationsgrad = 28 000 : 28 = 1000.", "M(Polymer) durch M(Monomer)")
+mc1("Was kennzeichnet eine Polykondensation?", "Monomere verknüpfen sich unter Abspaltung kleiner Moleküle (z. B. Wasser).", ["Monomere addieren ohne Nebenprodukt.", "Nur Radikale sind beteiligt.", "Es entstehen nur Gase."], "Beispiele: Polyester (PET) aus Terephthalsäure und Ethan-1,2-diol, Polyamide (Nylon) aus Dicarbonsäure und Diamin. Beide Monomere haben zwei funktionelle Gruppen.", "Nebenprodukt")
+match("Ordne den Kunststoff dem Herstellungsverfahren zu.", [["Polyethylen (PE)", "radikalische Polymerisation"], ["Polyethylenterephthalat (PET)", "Polykondensation (Polyester)"], ["Nylon 6,6", "Polykondensation (Polyamid)"], ["Polystyrol (PS)", "Polymerisation von Styrol"]],
+      "Bei Polymerisation entstehen keine Nebenprodukte, bei Polykondensation entsteht z. B. Wasser.", "Doppelbindung oder zwei Gruppen")
+mc1("Welche Bindung verknüpft die Bausteine bei Polyamiden wie Nylon?", "Amidbindung (wie die Peptidbindung)", ["Esterbindung", "Etherbindung", "Ionenbindung"], "Polyamide sind synthetische Verwandte der Proteine. Sie entstehen aus Dicarbonsäure und Diamin.")
+mc1("Welche Bindung verknüpft die Bausteine bei PET?", "Esterbindung", ["Amidbindung", "Glycosidische Bindung", "Disulfidbrücke"], "PET entsteht aus Terephthalsäure und Ethan-1,2-diol unter Wasserabspaltung.", "Säure + Alkohol")
+match("Ordne das Recyclingverfahren zu.", [["werkstoffliches Recycling", "Einschmelzen und Neuformen des Kunststoffs"], ["rohstoffliches Recycling", "Aufspalten in Monomere oder Erdölprodukte (z. B. Pyrolyse)"], ["energetisches Recycling", "Verbrennen zur Energiegewinnung"]],
+      "Das werkstoffliche Recycling ist ökologisch meist am günstigsten, setzt aber sortenreine Abfälle voraus.", "Stoff, Rohstoff oder Energie?")
+mc1("Warum ist das Sortieren von Kunststoffabfällen für das Recycling wichtig?", "Verschiedene Kunststoffe schmelzen bei unterschiedlichen Temperaturen und sind nicht gut mischbar, Gemische liefern minderwertige Produkte.", ["Alle Kunststoffe sind chemisch gleich.", "Sortieren verhindert jede Verbrennung.", "Kunststoffe leiten Strom."], "Pfandflaschen aus PET lassen sich dank sortenreiner Sammlung gut recyceln.")
+mc1("Was ist Polymilchsäure (PLA)?", "ein Polyester aus Milchsäure, die aus nachwachsenden Rohstoffen wie Stärke gewonnen wird", ["ein Polyamid aus Erdöl", "ein Duroplast aus Phenol", "ein Silikon"], "PLA ist biologisch abbaubar unter industriellen Kompostbedingungen. Anbau der Rohstoffe konkurriert aber mit Nahrungsmitteln und erfordert Flächen und Dünger (BNE).", "Milchsäure = Hydroxycarbonsäure")
+free("Bewerte Vor- und Nachteile von Kunststoffen auf Basis nachwachsender Rohstoffe (z. B. PLA aus Maisstärke) gegenüber Kunststoffen aus Erdöl.",
+     "Vorteile: Rohstoffe wachsen nach, bei Verbrennung und Abbau wird nur das zuvor gebundene CO₂ frei, teilweise biologisch abbaubar, geringere Abhängigkeit von Erdöl. "
+     "Nachteile: Flächenbedarf und Konkurrenz zur Nahrungsmittelproduktion, Dünger- und Pestizideinsatz, Wasserverbrauch, oft nur industriell kompostierbar, Recycling-Stoffströme werden gestört, wenn PLA in PET-Abfall gerät. "
+     "Fazit: Der ökologische Vorteil hängt von Anbau, Energieeinsatz und Entsorgung ab. Am besten sind Vermeidung, Wiederverwendung und werkstoffliches Recycling.",
+     ["mindestens ein Vorteil genannt", "mindestens ein Nachteil genannt", "Begründung oder Abwägung/Fazit"])
+
+
 def main(out):
-    pack = {"subject": "chemie", "version": 1, "title": "Chemie Klasse 7 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "chemie", "version": 1, "title": "Chemie Klasse 7 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Chemie Gymnasium Thüringen, Erprobungsfassung 2026/27; Vorwissen aus Mensch-Natur-Technik",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:

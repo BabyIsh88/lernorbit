@@ -103,6 +103,93 @@
    "strahlungshaushalt",
    "klima",
    "albedo"
+  ],
+  "elfeld": [
+   "elektrisches feld",
+   "feldstaerke",
+   "kondensator",
+   "kapazitaet",
+   "coulomb",
+   "plattenkondensator",
+   "elementarladung",
+   "influenz"
+  ],
+  "magfeld": [
+   "magnetfeld",
+   "lorentz",
+   "induktion",
+   "flussdichte",
+   "spule",
+   "transformator",
+   "generator",
+   "selbstinduktion"
+  ],
+  "wellen_optik": [
+   "schwingung",
+   "pendel",
+   "resonanz",
+   "welle",
+   "interferenz",
+   "doppelspalt",
+   "beugung",
+   "gitter",
+   "dopplereffekt",
+   "schwingkreis"
+  ],
+  "quanten": [
+   "photoeffekt",
+   "photon",
+   "quant",
+   "planck",
+   "materiewelle",
+   "de broglie",
+   "unschaerfe",
+   "welle teilchen",
+   "austrittsarbeit"
+  ],
+  "atomhuelle": [
+   "atommodell",
+   "rutherford",
+   "energieniveau",
+   "spektrum",
+   "spektrallinie",
+   "franck",
+   "laser",
+   "orbital"
+  ],
+  "kernphysik": [
+   "kernphysik",
+   "massendefekt",
+   "bindungsenergie",
+   "halbwertszeit",
+   "zerfall",
+   "radioaktiv",
+   "kernspaltung",
+   "fusion",
+   "strahlenschutz",
+   "dosis"
+  ],
+  "relativitaet": [
+   "relativitaet",
+   "einstein",
+   "zeitdilatation",
+   "laengenkontraktion",
+   "lichtgeschwindigkeit",
+   "lorentz faktor",
+   "inertialsystem",
+   "raumzeit"
+  ],
+  "thermodynamik": [
+   "thermodynamik",
+   "gasgesetz",
+   "ideales gas",
+   "hauptsatz",
+   "entropie",
+   "waermekraftmaschine",
+   "wirkungsgrad",
+   "carnot",
+   "isotherm",
+   "adiabatisch"
   ]
  }
 }

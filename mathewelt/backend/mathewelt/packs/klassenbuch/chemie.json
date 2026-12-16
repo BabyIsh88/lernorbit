@@ -79,6 +79,94 @@
    "rgt",
    "enzym",
    "zerteilungsgrad"
+  ],
+  "atombau_bindung": [
+   "orbital",
+   "elektronenkonfig",
+   "elektronenpaar",
+   "bindung",
+   "ionenbindung",
+   "metallbindung",
+   "wasserstoffbruecke",
+   "zwischenmolekular",
+   "flammenfaerbung"
+  ],
+  "energetik": [
+   "enthalpie",
+   "energetik",
+   "kalorimet",
+   "entropie",
+   "gibbs",
+   "exotherm",
+   "endotherm",
+   "bildungsenthalpie"
+  ],
+  "gleichgewicht": [
+   "gleichgewicht",
+   "massenwirkung",
+   "chatelier",
+   "reaktionsgeschwindigkeit",
+   "kinetik",
+   "katalys",
+   "loeslichkeit",
+   "konzentration",
+   "ammoniaksynthese"
+  ],
+  "saeure_base_gg": [
+   "puffer",
+   "saeure",
+   "basen",
+   "protolyse",
+   "autoprotolyse",
+   "ampholyt",
+   "saeurekonstante",
+   "bronsted"
+  ],
+  "titration": [
+   "titration",
+   "massloesung",
+   "indikator",
+   "aequivalenzpunkt",
+   "buerette",
+   "konzentrationsbestimmung",
+   "leitfaehigkeit",
+   "analytik"
+  ],
+  "redox_elektro": [
+   "redox",
+   "oxidationszahl",
+   "galvanisch",
+   "spannungsreihe",
+   "elektrolyse",
+   "korrosion",
+   "daniell",
+   "brennstoffzelle",
+   "akkumulator",
+   "standardpotenzial"
+  ],
+  "organik_q": [
+   "alkohol",
+   "aldehyd",
+   "keton",
+   "carbonsaeure",
+   "ester",
+   "substitution",
+   "addition",
+   "eliminierung",
+   "nomenklatur",
+   "radikal"
+  ],
+  "biomolekuele": [
+   "protein",
+   "aminosaeure",
+   "peptid",
+   "kohlenhydrat",
+   "glucose",
+   "staerke",
+   "cellulose",
+   "kunststoff",
+   "polymer",
+   "recycling"
   ]
  }
 }

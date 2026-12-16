@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/physik.json (Physik und Astronomie, Gymnasium Thüringen, Klasse 7 bis 10).
+"""Erzeugt mathewelt/backend/mathewelt/packs/physik.json (Physik und Astronomie, Gymnasium Thüringen, Klasse 7 bis 12).
 
 Aufruf: python tools/gen_physik.py mathewelt/backend/mathewelt/packs/physik.json
 
@@ -2873,9 +2873,887 @@ mc("Warum schützt man sich mit Sonnencreme und Sonnenbrille?", ["Sie halten ein
    "UV-Strahlung schädigt Haut und Augen. Gute Sonnenbrillen tragen die Angabe UV400.", "UV.")
 
 
+# ------------------------------------------------------------------ Kl. 11/12: Elektrisches Feld und Kondensator
+TOPICS.append({"id": "elfeld", "name": "Elektrisches Feld und Kondensator", "grade": "11/12"})
+topic("elfeld")
+mc("Wie ist die elektrische Feldstärke E an einem Ort definiert?", ["E = F : q (Kraft pro Probeladung)", "E = F · q", "E = q : F", "E = F · s"], 0,
+   "Man bringt eine kleine positive Probeladung q in das Feld und misst die Kraft F auf sie. Der Quotient F : q ist die Feldstärke, ihre Einheit ist N/C = V/m.", "Kraft pro Ladung.")
+mc("Welche Einheit hat die elektrische Feldstärke?", ["V/m", "V · m", "A/m", "C/V"], 0,
+   "1 N/C = 1 V/m. Die Einheit V/m ist beim Plattenkondensator besonders praktisch.", "Spannung pro Länge.")
+tf("Die Richtung des elektrischen Feldes ist als die Richtung der Kraft auf eine positive Probeladung festgelegt.", True,
+   "Richtig. Feldlinien verlaufen deshalb außerhalb der Ladungen von Plus nach Minus.", "Positive Probeladung.")
+mc("Wie verlaufen die Feldlinien eines positiv geladenen Körpers?", ["von ihm weg, radial nach außen", "auf ihn zu", "als geschlossene Kreise um ihn herum", "parallel zu seiner Oberfläche"], 0,
+   "Elektrische Feldlinien beginnen auf positiven und enden auf negativen Ladungen. Sie sind nie geschlossen (anders als beim Magnetfeld).", "Quellen und Senken.")
+tf("Elektrische Feldlinien können sich kreuzen.", False,
+   "Falsch. An jedem Punkt hat das Feld nur eine Richtung. Würden sich Feldlinien kreuzen, gäbe es dort zwei Richtungen.", "Eindeutige Richtung.")
+mc("Wie sieht das Feld zwischen zwei großen, parallelen, entgegengesetzt geladenen Platten aus (ohne Randbereich)?", ["homogen: parallele Feldlinien mit gleichem Abstand", "radial", "es gibt kein Feld", "schwächer in der Mitte"], 0,
+   "Im Plattenkondensator ist die Feldstärke zwischen den Platten überall gleich groß und gleich gerichtet.", "Gleichmäßig.")
+mc("Wie hängen Feldstärke E, Spannung U und Plattenabstand d im Plattenkondensator zusammen?", ["E = U : d", "E = U · d", "E = d : U", "E = U : d²"], 0,
+   "Bei konstanter Spannung nimmt die Feldstärke mit größerem Abstand ab: E = U : d.", "Volt pro Meter.")
+calc("An einem Plattenkondensator liegt die Spannung 600 V an, der Plattenabstand beträgt 2 cm. Wie groß ist die Feldstärke in V/m?", "30000 V/m",
+     "E = U : d = 600 V : 0,02 m = 30 000 V/m.", "Abstand in Meter umrechnen.", alt=["30 000 V/m", "30000"])
+calc("Zwischen zwei Platten im Abstand 5 cm herrscht die Feldstärke 8000 V/m. Welche Spannung liegt an?", "400 V",
+     "U = E · d = 8000 V/m · 0,05 m = 400 V.", "U = E · d.")
+calc("Ein Plattenkondensator hat den Abstand 4 mm. Welche Spannung braucht man für die Feldstärke 50 000 V/m?", "200 V",
+     "U = E · d = 50 000 V/m · 0,004 m = 200 V.", "4 mm = 0,004 m.")
+mc("Welche Kraft wirkt auf eine Ladung q in einem Feld der Stärke E?", ["F = q · E", "F = q : E", "F = E : q", "F = q · E²"], 0,
+   "Aus E = F : q folgt F = q · E. Bei negativer Ladung zeigt die Kraft entgegen der Feldrichtung.", "Umstellen der Definition.")
+calc("Eine Ladung von 2 µC befindet sich in einem Feld der Stärke 5000 N/C. Wie groß ist die Kraft in mN? (1 µC = 0,000001 C)", "10 mN",
+     "F = q · E = 0,000002 C · 5000 N/C = 0,01 N = 10 mN.", "Mikrocoulomb in Coulomb umrechnen.", alt=["0,01 N", "0.01 N"])
+mc("Ein Elektron befindet sich im Feld eines Plattenkondensators. In welche Richtung wird es beschleunigt?", ["entgegen der Feldrichtung, zur positiven Platte", "in Feldrichtung, zur negativen Platte", "senkrecht zu den Feldlinien", "gar nicht"], 0,
+   "Das Elektron ist negativ geladen. Die Kraft auf negative Ladungen zeigt entgegen der Feldrichtung.", "Negative Ladung.")
+mc("Welche Bahn beschreibt ein Elektron, das senkrecht zu den Feldlinien in einen Plattenkondensator fliegt?", ["eine Parabel", "eine Gerade", "einen Kreis", "eine Schraubenlinie"], 0,
+   "In Flugrichtung bleibt die Geschwindigkeit konstant, quer dazu wirkt eine konstante Kraft. Das ist wie beim waagerechten Wurf: eine Parabel.", "Waagerechter Wurf.")
+mc("Welche Spannung beschleunigt ein Teilchen der Ladung q aus der Ruhe auf die kinetische Energie E_kin?", ["E_kin = q · U", "E_kin = q : U", "E_kin = U : q", "E_kin = q · U²"], 0,
+   "Das Feld verrichtet die Arbeit W = q · U. Sie wird vollständig in kinetische Energie umgewandelt.", "Arbeit im Feld.")
+calc("Ein Elektron wird aus der Ruhe durch die Spannung 100 V beschleunigt. Wie groß ist seine kinetische Energie in Elektronvolt (eV)?", "100 eV",
+     "Ein Elektron, das 1 V durchläuft, gewinnt 1 eV. Bei 100 V sind es 100 eV.", "1 eV = e · 1 V.")
+mc("Was ist ein Elektronvolt (eV)?", ["die Energie, die ein Elektron beim Durchlaufen von 1 V gewinnt", "die Spannung eines Elektrons", "die Masse eines Elektrons", "die Ladung eines Elektrons"], 0,
+   "1 eV = 1,6 · 10⁻¹⁹ J. Es ist eine Energieeinheit, die in der Atom- und Teilchenphysik üblich ist.", "Es ist eine Energie.")
+mc("Welchen Wert hat die Elementarladung e?", ["etwa 1,6 · 10⁻¹⁹ C", "etwa 1,6 · 10⁻⁹ C", "etwa 9,1 · 10⁻³¹ C", "etwa 6,0 · 10²³ C"], 0,
+   "Jede in der Natur frei vorkommende Ladung ist ein ganzzahliges Vielfaches von e (ohne Quarks).", "Millikan.")
+mc("Welche Entdeckung machte Millikan mit seinem Öltröpfchenversuch?", ["Ladungen treten nur als ganzzahlige Vielfache der Elementarladung auf.", "Elektronen sind Wellen.", "Licht ist ein Teilchenstrom.", "Atome haben einen Kern."], 0,
+   "Millikan hielt geladene Öltröpfchen im Kondensatorfeld in der Schwebe. Aus dem Kräftegleichgewicht q · E = m · g ergaben sich nur Vielfache von e.", "Schwebende Tröpfchen.")
+calc("Ein Öltröpfchen der Masse 2 · 10⁻¹⁵ kg schwebt im Kondensatorfeld. Die Gewichtskraft beträgt dann 2 · 10⁻¹⁴ N (g = 10 N/kg). Wie groß ist die elektrische Kraft in 10⁻¹⁴ N?", "2",
+     "Beim Schweben ist die elektrische Kraft genauso groß wie die Gewichtskraft und zeigt nach oben: 2 · 10⁻¹⁴ N.", "Kräftegleichgewicht.", alt=["2 · 10⁻¹⁴ N"])
+mc("Was beschreibt das Coulombsche Gesetz?", ["die Kraft zwischen zwei Punktladungen", "die Spannung an einem Widerstand", "die Induktion in einer Spule", "die Energie eines Photons"], 0,
+   "F = (1 : 4πε₀) · Q₁ · Q₂ : r². Die Kraft ist proportional zu beiden Ladungen und umgekehrt proportional zum Quadrat des Abstands.", "Charles Augustin de Coulomb.")
+mc("Der Abstand zwischen zwei Punktladungen wird verdoppelt. Was geschieht mit der Coulomb-Kraft?", ["Sie sinkt auf ein Viertel.", "Sie sinkt auf die Hälfte.", "Sie verdoppelt sich.", "Sie bleibt gleich."], 0,
+   "Die Kraft ist proportional zu 1 : r². Bei doppeltem r wird sie 1 : 4 so groß.", "1 : r².")
+mc("Eine der beiden Ladungen wird verdreifacht. Was geschieht mit der Coulomb-Kraft?", ["Sie verdreifacht sich.", "Sie verneunfacht sich.", "Sie bleibt gleich.", "Sie sinkt auf ein Drittel."], 0,
+   "Die Kraft ist proportional zum Produkt der Ladungen. Verdreifacht sich ein Faktor, verdreifacht sich auch die Kraft.", "Proportional.")
+tf("Zwei gleichnamige Ladungen ziehen sich an.", False,
+   "Falsch. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an.", "Plus und Plus.")
+mc("Welche Aussage über die Kapazität C eines Kondensators ist richtig?", ["C = Q : U", "C = Q · U", "C = U : Q", "C = Q : U²"], 0,
+   "Die Kapazität sagt, wie viel Ladung ein Kondensator pro Volt Spannung speichert. Einheit: 1 F (Farad) = 1 C : 1 V.", "Ladung pro Spannung.")
+calc("Ein Kondensator wird mit 12 V aufgeladen und speichert dabei die Ladung 600 µC. Wie groß ist seine Kapazität in µF?", "50 µF",
+     "C = Q : U = 600 µC : 12 V = 50 µF.", "C = Q : U.", alt=["50 uF", "50 μF"])
+calc("Ein Kondensator mit 20 µF liegt an 9 V. Welche Ladung trägt er in µC?", "180 µC",
+     "Q = C · U = 20 µF · 9 V = 180 µC.", "Q = C · U.", alt=["180 uC", "180 μC"])
+mc("Welche Formel gilt für die Kapazität eines Plattenkondensators?", ["C = ε₀ · ε_r · A : d", "C = ε₀ · d : A", "C = A · d : ε₀", "C = ε₀ · A · d"], 0,
+   "Größere Plattenfläche A und kleinerer Abstand d vergrößern die Kapazität. Ein Dielektrikum (ε_r > 1) vergrößert sie ebenfalls.", "Fläche durch Abstand.")
+mc("Wie ändert sich die Kapazität eines Plattenkondensators, wenn man den Plattenabstand verdoppelt?", ["Sie halbiert sich.", "Sie verdoppelt sich.", "Sie vervierfacht sich.", "Sie bleibt gleich."], 0,
+   "C ist proportional zu 1 : d. Doppelter Abstand bedeutet halbe Kapazität.", "C ~ 1 : d.")
+mc("Wie ändert sich die Kapazität, wenn man die Plattenfläche verdoppelt?", ["Sie verdoppelt sich.", "Sie halbiert sich.", "Sie vervierfacht sich.", "Sie bleibt gleich."], 0,
+   "C ist proportional zur Fläche A.", "C ~ A.")
+mc("Was bewirkt ein Dielektrikum (Isolator) zwischen den Kondensatorplatten?", ["Die Kapazität nimmt zu.", "Die Kapazität nimmt ab.", "Der Kondensator wird entladen.", "Die Spannung wird verdoppelt."], 0,
+   "Im Isolator richten sich die Moleküle im Feld aus (Polarisation) und schwächen das Feld ab. Bei gleicher Spannung passt mehr Ladung auf die Platten.", "ε_r ist größer als 1.")
+mc("Welche Energie steckt in einem geladenen Kondensator?", ["W = ½ · C · U²", "W = C · U²", "W = ½ · C · U", "W = C : U"], 0,
+   "Die Energie steckt im elektrischen Feld zwischen den Platten. Sie steigt quadratisch mit der Spannung.", "Halb mal C mal U Quadrat.")
+calc("Ein Kondensator mit 100 µF ist auf 20 V geladen. Wie viel Energie ist gespeichert, in mJ?", "20 mJ",
+     "W = ½ · C · U² = 0,5 · 0,0001 F · 400 V² = 0,02 J = 20 mJ.", "W = ½ · C · U².", alt=["0,02 J", "0.02 J"])
+mc("Zwei Kondensatoren werden parallel geschaltet. Wie groß ist die Gesamtkapazität?", ["C = C₁ + C₂", "C = C₁ · C₂", "1 : C = C₁ + C₂", "C = C₁ − C₂"], 0,
+   "Bei Parallelschaltung addieren sich die Plattenflächen, also auch die Kapazitäten.", "Flächen addieren sich.")
+calc("Zwei Kondensatoren mit 4 µF und 6 µF sind parallel geschaltet. Wie groß ist die Gesamtkapazität?", "10 µF",
+     "C = 4 µF + 6 µF = 10 µF.", "Addieren.", alt=["10 uF", "10 μF"])
+calc("Zwei Kondensatoren mit je 6 µF sind in Reihe geschaltet. Wie groß ist die Gesamtkapazität?", "3 µF",
+     "1 : C = 1 : 6 µF + 1 : 6 µF = 2 : 6 µF, also C = 3 µF.", "Kehrwerte addieren.", alt=["3 uF", "3 μF"])
+cloze("Ein geladener Kondensator, der von der Spannungsquelle getrennt wurde, behält seine ___. Vergrößert man den Plattenabstand, wird die Kapazität ___ und die Spannung ___.",
+      [["Ladung"], ["kleiner", "geringer"], ["größer", "grösser", "höher"]],
+      "Ohne Verbindung kann keine Ladung abfließen. Aus Q = C · U folgt bei kleinerem C und gleichem Q eine größere Spannung U.", "Q bleibt gleich.")
+cloze("Bei einem Kondensator, der an der Spannungsquelle bleibt, ist die ___ konstant. Zieht man die Platten auseinander, sinkt die ___ und Ladung fließt ab.",
+      [["Spannung"], ["Kapazität"]],
+      "Die Quelle hält U fest. Wird C kleiner, folgt aus Q = C · U eine kleinere Ladung.", "Die Quelle hält U fest.")
+mc("Welchen Verlauf hat die Spannung am Kondensator beim Aufladen über einen Widerstand?", ["Sie steigt zuerst schnell, dann immer langsamer (exponentiell) bis zur Quellenspannung.", "Sie steigt linear bis zur Quellenspannung.", "Sie springt sofort auf die Quellenspannung.", "Sie sinkt exponentiell."], 0,
+   "Anfangs fließt viel Strom, mit wachsender Kondensatorspannung wird der Strom kleiner: U(t) = U₀ · (1 − e^(−t : RC)).", "Der Strom nimmt ab.")
+mc("Wie nennt man das Produkt τ = R · C?", ["Zeitkonstante", "Kapazitätsfaktor", "Leitwert", "Phasenverschiebung"], 0,
+   "Nach der Zeit τ ist der Kondensator beim Entladen auf etwa 37 % (1 : e) seiner Anfangsspannung gesunken.", "Einheit Sekunde.")
+calc("Ein Kondensator mit 2000 µF wird über einen Widerstand von 10 kΩ entladen. Wie groß ist die Zeitkonstante in s? (2000 µF = 0,002 F, 10 kΩ = 10 000 Ω)", "20 s",
+     "τ = R · C = 10 000 Ω · 0,002 F = 20 s.", "τ = R · C.")
+mc("Welche Aussage über den Kondensatorstrom beim Entladen ist richtig?", ["Der Strom ist anfangs am größten und nimmt exponentiell ab.", "Der Strom ist konstant.", "Der Strom steigt erst an.", "Der Strom fließt nie."], 0,
+   "I = U : R mit sinkender Spannung U. Mit U nimmt auch I exponentiell ab.", "Ohmsches Gesetz.")
+mc("Ein Kondensator ist vollständig aufgeladen. Welcher Strom fließt dann im Gleichstromkreis?", ["keiner", "der größtmögliche", "der halbe Maximalstrom", "ein Wechselstrom"], 0,
+   "Nach dem Aufladen ist die Kondensatorspannung gleich der Quellenspannung, es fällt keine Spannung mehr am Widerstand ab. Ein Kondensator sperrt Gleichstrom.", "Spannungsdifferenz null.")
+multi("Wofür werden Kondensatoren verwendet?", ["als kurzzeitiger Energiespeicher im Blitzgerät", "zum Glätten von Gleichspannung im Netzteil", "in Schwingkreisen von Radios", "zur Erzeugung von Kernspaltung"], [0, 1, 2],
+      "Kondensatoren speichern Ladung und Energie. Mit Spulen bilden sie Schwingkreise. Mit Kernspaltung haben sie nichts zu tun.", "Drei Alltagsanwendungen.")
+mc("Was geschieht mit einem Metallkörper im elektrischen Feld (Influenz)?", ["Die frei beweglichen Elektronen verschieben sich, bis das Innere feldfrei ist.", "Er wird zum Magneten.", "Er schmilzt.", "Er verliert alle Protonen."], 0,
+   "Auf der Oberfläche entstehen Influenzladungen, die das äußere Feld im Inneren genau aufheben.", "Ladungstrennung.")
+mc("Was versteht man unter einem Faradayschen Käfig?", ["Eine geschlossene Metallhülle schirmt das Innere gegen äußere elektrische Felder ab.", "Einen Käfig zur Aufbewahrung von Ladungen.", "Eine Spule mit Eisenkern.", "Eine Batterie."], 0,
+   "Darum sind Insassen im Auto bei einem Blitzschlag geschützt: Die Karosserie leitet die Ladung außen ab.", "Auto beim Gewitter.")
+tf("Im Inneren eines geladenen Hohlleiters ist die Feldstärke null.", True,
+   "Richtig. Die Ladung sitzt nur außen auf der Oberfläche. Im Inneren heben sich die Felder auf.", "Faradayscher Käfig.")
+mc("Warum sind Blitzableiter spitz?", ["An Spitzen ist die Feldstärke besonders groß, daher entladen sich Ladungen dort zuerst.", "Spitzen sehen besser aus.", "Weil Metall dort kälter ist.", "Weil Spitzen den Regen ableiten."], 0,
+   "An stark gekrümmten Flächen drängen sich die Feldlinien. Dort kommt es zur Spitzenentladung.", "Feldlinien drängen sich.")
+match("Ordne die Größe der passenden Einheit zu.", [["Ladung Q", "Coulomb (C)"], ["Spannung U", "Volt (V)"], ["Kapazität C", "Farad (F)"], ["Feldstärke E", "Volt pro Meter (V/m)"]],
+      "Es gilt 1 F = 1 C : V und 1 V = 1 J : C.", "Namen großer Physiker.")
+match("Ordne den Größen die passende Formel zu.", [["Feldstärke im Plattenkondensator", "E = U : d"], ["Kraft auf eine Ladung im Feld", "F = q · E"],
+      ["Kapazität", "C = Q : U"], ["Energie des Kondensators", "W = ½ · C · U²"]],
+      "Alle vier Gleichungen werden im Abitur häufig kombiniert.", "Einheiten prüfen.")
+order("Ordne die Schritte eines Kondensatorversuchs: Aufladen und Entladen über eine Lampe.", ["Kondensator mit der Spannungsquelle verbinden", "Warten, bis keine Ladung mehr fließt",
+      "Quelle abtrennen", "Kondensator mit der Lampe verbinden", "Lampe leuchtet kurz auf und erlischt"],
+      "Zuerst speichert der Kondensator Energie, dann gibt er sie über die Lampe wieder ab.", "Laden vor Entladen.")
+short("Wie heißt die Einheit der Kapazität?", ["Farad", "F"], "Nach Michael Faraday. 1 F = 1 C : V. Typische Kondensatoren haben µF bis mF.", "Faraday.")
+short("Wie nennt man das Material zwischen den Kondensatorplatten, das die Kapazität erhöht?", ["Dielektrikum", "Isolator"], "Dielektrika sind elektrische Isolatoren, in denen sich Dipole im Feld ausrichten.", "Beginnt mit D.")
+free("Erkläre, warum ein Faradayscher Käfig das Innere vor einem äußeren elektrischen Feld schützt, und nenne ein Beispiel aus dem Alltag.",
+     "Im Metall sind Elektronen frei beweglich. Im äußeren Feld verschieben sie sich, bis auf der Oberfläche Influenzladungen sitzen, deren Feld das äußere Feld im Inneren genau aufhebt. Im Inneren ist die Feldstärke dann null. Beispiele: Auto bei Gewitter, Metallgehäuse von Geräten, Abschirmung von Kabeln.",
+     ["Elektronen sind im Metall frei beweglich", "Influenzladungen kompensieren das äußere Feld im Inneren", "Beispiel aus dem Alltag"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Magnetfeld, Lorentzkraft und Induktion
+TOPICS.append({"id": "magfeld", "name": "Magnetfeld, Lorentzkraft und Induktion", "grade": "11/12"})
+topic("magfeld")
+mc("Wie ist die magnetische Flussdichte B definiert (für einen geraden Leiter senkrecht zum Feld)?", ["B = F : (I · l)", "B = F · I · l", "B = I · l : F", "B = F : I"], 0,
+   "Auf einen Leiter der Länge l, der den Strom I führt, wirkt im Feld die Kraft F = B · I · l. Die Flussdichte ist die Kraft pro Stromstärke und Länge.", "Kraft durch Strom mal Länge.")
+mc("Welche Einheit hat die magnetische Flussdichte?", ["Tesla (T)", "Weber (Wb)", "Henry (H)", "Farad (F)"], 0,
+   "1 T = 1 N : (A · m) = 1 V · s : m². Das Erdmagnetfeld hat etwa 0,00005 T (50 µT).", "Nikola Tesla.")
+tf("Magnetische Feldlinien sind immer in sich geschlossen.", True,
+   "Richtig. Es gibt keine magnetischen Einzelpole (Monopole). Feldlinien laufen außerhalb vom Nord- zum Südpol und innerhalb des Magneten zurück.", "Keine Quellen.")
+mc("Wie sieht das Magnetfeld um einen langen geraden stromdurchflossenen Leiter aus?", ["Kreise um den Leiter", "gerade Linien parallel zum Leiter", "radiale Linien vom Leiter weg", "es gibt keins"], 0,
+   "Die Feldlinien umlaufen den Leiter. Die Richtung ergibt sich aus der Rechte-Faust-Regel: Daumen in Stromrichtung, Finger zeigen die Feldlinienrichtung.", "Rechte-Faust-Regel.")
+mc("Welches Feld herrscht im Inneren einer langen Spule (nicht am Rand)?", ["ein nahezu homogenes Feld", "ein radiales Feld", "kein Feld", "ein schwächer werdendes Feld"], 0,
+   "Im Inneren einer langen Spule verlaufen die Feldlinien parallel, die Flussdichte ist fast überall gleich.", "Gleichmäßig.")
+mc("Welche Formel gilt für die Flussdichte im Inneren einer langen Spule mit Luftfüllung?", ["B = µ₀ · N · I : l", "B = µ₀ · N · l : I", "B = N · I · l", "B = µ₀ · I : N"], 0,
+   "N ist die Windungszahl, l die Länge der Spule, µ₀ = 4π · 10⁻⁷ Vs/(Am) die magnetische Feldkonstante.", "Windungen pro Länge.")
+calc("Eine lange Spule hat 500 Windungen und ist 25 cm lang. Es fließen 2 A. Wie groß ist B in mT? (µ₀ = 4π · 10⁻⁷ Vs/(Am), Ergebnis auf 0,1 mT gerundet)", "5,0 mT",
+     "B = µ₀ · N · I : l = 4π · 10⁻⁷ · 500 · 2 : 0,25 T ≈ 0,005 T = 5,0 mT.", "Länge in Meter.", alt=["5 mT", "5,0", "5.0 mT"])
+mc("Wie ändert sich die Flussdichte in einer Spule, wenn man einen Eisenkern einsetzt?", ["Sie wird um ein Vielfaches größer.", "Sie wird kleiner.", "Sie bleibt gleich.", "Sie kehrt ihre Richtung um."], 0,
+   "Ferromagnetische Stoffe verstärken das Feld um den Faktor µ_r, der bei Eisen einige Hundert bis Tausend betragen kann.", "Elektromagnet.")
+mc("Wie lautet die Formel für die Lorentzkraft auf ein Teilchen der Ladung q mit der Geschwindigkeit v senkrecht zum Magnetfeld B?", ["F = q · v · B", "F = q · v : B", "F = q : (v · B)", "F = v · B : q"], 0,
+   "Die Lorentzkraft steht senkrecht auf v und B. Sie ändert deshalb nur die Richtung der Geschwindigkeit, nicht ihren Betrag.", "Ladung mal Geschwindigkeit mal Flussdichte.")
+tf("Die Lorentzkraft verrichtet an einem Teilchen im Magnetfeld Arbeit und erhöht dessen Geschwindigkeit.", False,
+   "Falsch. Die Kraft steht immer senkrecht zur Bewegungsrichtung, deshalb ändert sich nur die Richtung, nicht der Betrag der Geschwindigkeit.", "Senkrecht zur Bahn.")
+mc("Welche Bahn beschreibt ein geladenes Teilchen, das senkrecht zu einem homogenen Magnetfeld fliegt?", ["einen Kreis", "eine Parabel", "eine Gerade", "eine Spirale mit wachsendem Radius"], 0,
+   "Die Lorentzkraft wirkt als Zentripetalkraft: q · v · B = m · v² : r. Daraus folgt der Radius r = m · v : (q · B).", "Radialkraft.")
+mc("Welcher Zusammenhang gilt für den Bahnradius r eines Teilchens im Magnetfeld?", ["r = m · v : (q · B)", "r = q · B : (m · v)", "r = m · q : (v · B)", "r = v · B : (m · q)"], 0,
+   "Aus F_L = F_Z: q · v · B = m · v² : r folgt r = m · v : (q · B). Schnellere und schwerere Teilchen fliegen weitere Kreise.", "Lorentzkraft gleich Zentripetalkraft.")
+mc("Ein Teilchen fliegt doppelt so schnell senkrecht zum Magnetfeld. Was passiert mit dem Bahnradius?", ["Er verdoppelt sich.", "Er halbiert sich.", "Er vervierfacht sich.", "Er bleibt gleich."], 0,
+   "r ist proportional zu v.", "r ~ v.")
+mc("Wie ändert sich der Bahnradius, wenn man die Flussdichte B verdoppelt?", ["Er halbiert sich.", "Er verdoppelt sich.", "Er bleibt gleich.", "Er vervierfacht sich."], 0,
+   "r ist proportional zu 1 : B.", "r ~ 1 : B.")
+calc("Ein Elektron (m = 9,1 · 10⁻³¹ kg, e = 1,6 · 10⁻¹⁹ C) fliegt mit 8 · 10⁶ m/s senkrecht in ein Magnetfeld von 1 mT. Wie groß ist der Radius der Kreisbahn in cm? (Ergebnis auf 0,1 cm gerundet)", "4,5 cm",
+     "r = m · v : (e · B) = 9,1 · 10⁻³¹ · 8 · 10⁶ : (1,6 · 10⁻¹⁹ · 0,001) m ≈ 0,0455 m ≈ 4,5 cm.", "B = 0,001 T.", alt=["4,5", "4.5 cm", "4,6 cm"])
+mc("Mit welcher Regel bestimmt man die Richtung der Lorentzkraft auf ein bewegtes Elektron?", ["Drei-Finger-Regel der linken Hand (für Elektronen)", "Rechte-Faust-Regel", "Schraubenregel für Gewinde", "Es gibt keine solche Regel."], 0,
+   "Drei-Finger-Regel: Daumen = Ursache (Bewegung), Zeigefinger = Magnetfeld, Mittelfinger = Kraft. Mit der rechten Hand für die technische Stromrichtung, mit der linken für Elektronen.", "Für negative Ladung umkehren.")
+mc("Wozu dient ein Massenspektrometer?", ["Es trennt Ionen nach ihrer Masse anhand der Kreisbahnradien im Magnetfeld.", "Es misst die Temperatur von Ionen.", "Es erzeugt Röntgenstrahlung.", "Es zählt Photonen."], 0,
+   "Ionen gleicher Geschwindigkeit und Ladung durchlaufen im Magnetfeld Kreisbahnen mit Radius r ~ m. Schwerere Ionen landen weiter außen.", "r hängt von der Masse ab.")
+mc("Wie arbeitet ein Wienfilter (Geschwindigkeitsfilter)?", ["Elektrische und magnetische Kraft heben sich nur bei der Geschwindigkeit v = E : B auf.", "Er verlangsamt alle Teilchen.", "Er ändert die Ladung der Teilchen.", "Er erzeugt Magnetfelder."], 0,
+   "Bei q · E = q · v · B gehen Teilchen mit v = E : B ohne Ablenkung durch. Alle anderen werden abgelenkt.", "Kräftegleichgewicht.")
+calc("In einem Wienfilter beträgt die Feldstärke E = 20 000 V/m und die Flussdichte B = 0,1 T. Welche Geschwindigkeit haben die Teilchen, die unabgelenkt durchfliegen, in km/s?", "200 km/s",
+     "v = E : B = 20 000 V/m : 0,1 T = 200 000 m/s = 200 km/s.", "v = E : B.", alt=["200000 m/s", "200 000 m/s"])
+mc("Was ist ein Zyklotron?", ["ein Teilchenbeschleuniger, der Teilchen auf Spiralbahnen im Magnetfeld mit einem elektrischen Wechselfeld beschleunigt", "ein Windrad", "eine Röntgenröhre", "ein Transformator"], 0,
+   "Das Magnetfeld hält die Teilchen auf Kreisbahnen, bei jedem Halbumlauf beschleunigt sie ein elektrisches Feld im Spalt zwischen zwei Hälften.", "Kreisbahnen und Spalt.")
+mc("Was geschieht bei der Hall-Effekt-Messung in einem stromdurchflossenen Plättchen im Magnetfeld?", ["Quer zum Strom entsteht eine messbare Spannung (Hallspannung).", "Das Plättchen wird kälter.", "Der Strom wird null.", "Das Plättchen leuchtet."], 0,
+   "Die Lorentzkraft lenkt die Ladungsträger zur Seite ab. Es entsteht ein Querfeld, bis die elektrische Kraft die Lorentzkraft ausgleicht.", "Querspannung.")
+mc("Wofür verwendet man eine Hallsonde?", ["zur Messung der magnetischen Flussdichte", "zur Messung der Temperatur", "zur Messung der Kapazität", "zur Messung der Schallgeschwindigkeit"], 0,
+   "Die Hallspannung ist proportional zu B, so lässt sich B messen.", "Hallspannung ~ B.")
+mc("Welche physikalische Größe heißt magnetischer Fluss Φ bei einer senkrecht durchsetzten Fläche A?", ["Φ = B · A", "Φ = B : A", "Φ = A : B", "Φ = B · A²"], 0,
+   "Einheit: 1 Wb = 1 Vs = 1 T · m². Der Fluss gibt an, wie viel Feld die Fläche durchsetzt.", "Weber.")
+calc("Eine Spule mit der Querschnittsfläche 50 cm² wird senkrecht von einem Feld mit B = 0,2 T durchsetzt. Wie groß ist der magnetische Fluss in mWb? (50 cm² = 0,005 m²)", "1 mWb",
+     "Φ = B · A = 0,2 T · 0,005 m² = 0,001 Wb = 1 mWb.", "Fläche in m².", alt=["0,001 Wb", "0.001 Wb"])
+mc("Wie lautet das Induktionsgesetz für eine Spule mit N Windungen?", ["U_ind = −N · ΔΦ : Δt", "U_ind = N · Φ", "U_ind = N : (ΔΦ · Δt)", "U_ind = −Φ · Δt"], 0,
+   "Je schneller sich der Fluss ändert und je mehr Windungen die Spule hat, desto größer ist die induzierte Spannung. Das Minus beschreibt das Lenzsche Gesetz.", "Änderung des Flusses.")
+calc("Der magnetische Fluss durch eine Spule mit 200 Windungen nimmt in 0,5 s gleichmäßig von 0 auf 0,01 Wb zu. Wie groß ist die induzierte Spannung (Betrag)?", "4 V",
+     "U = N · ΔΦ : Δt = 200 · 0,01 Wb : 0,5 s = 4 V.", "Betrag ohne Vorzeichen.")
+calc("Ein Leiterstück der Länge 0,4 m wird mit 5 m/s senkrecht durch ein Feld mit B = 0,5 T bewegt. Welche Spannung wird induziert?", "1 V",
+     "U = B · l · v = 0,5 T · 0,4 m · 5 m/s = 1 V.", "U = B · l · v.")
+mc("Was sagt das Lenzsche Gesetz aus?", ["Der Induktionsstrom ist so gerichtet, dass er seiner Ursache entgegenwirkt.", "Der Induktionsstrom verstärkt seine Ursache.", "Induktion tritt nur bei Gleichstrom auf.", "Die induzierte Spannung ist immer null."], 0,
+   "Das Lenzsche Gesetz folgt aus der Energieerhaltung: Würde der Strom die Änderung verstärken, entstünde Energie aus dem Nichts.", "Gegenwirkung.")
+mc("Ein Stabmagnet wird mit dem Nordpol voran in eine Spule geschoben. Was bewirkt der Induktionsstrom?", ["Die Spule baut an dieser Seite einen Nordpol auf und stößt den Magneten ab.", "Die Spule baut einen Südpol auf und zieht den Magneten an.", "Es entsteht kein Feld.", "Der Magnet wird entmagnetisiert."], 0,
+   "Nach Lenz wirkt der Induktionsstrom der Bewegung entgegen: Der Magnet wird abgebremst, es entsteht ein gleichnamiger Pol.", "Gegen die Bewegung.")
+mc("Welcher Vorgang führt in einer Leiterschleife nicht zu einer Induktionsspannung?", ["Das Magnetfeld und die Fläche bleiben konstant und unverändert.", "Die Schleife wird aus dem Feld gezogen.", "Die Flussdichte ändert sich.", "Die Schleife wird gedreht."], 0,
+   "Induktion tritt nur bei Änderung des Flusses Φ = B · A · cos(α) auf, also bei Änderung von B, A oder dem Winkel.", "Änderung nötig.")
+mc("Wie entsteht im Generator eine Wechselspannung?", ["Eine Spule rotiert im Magnetfeld, sodass sich der Fluss periodisch ändert.", "Ein Magnet liegt ruhig neben einer ruhenden Spule.", "Man legt Gleichspannung an.", "Man erhitzt die Spule."], 0,
+   "Bei gleichmäßiger Drehung ergibt sich eine sinusförmige Spannung U(t) = Û · sin(ω · t).", "Rotation.")
+mc("Wie hängt die Amplitude der Generatorspannung von der Drehzahl ab?", ["Sie ist proportional zur Drehzahl.", "Sie ist umgekehrt proportional zur Drehzahl.", "Sie hängt nicht von der Drehzahl ab.", "Sie wächst quadratisch mit der Drehzahl."], 0,
+   "Je schneller die Drehung, desto schneller ändert sich der Fluss. Die Frequenz steigt ebenfalls mit der Drehzahl.", "Schneller dreht mehr Spannung.")
+calc("Eine Wechselspannung hat den Scheitelwert 325 V. Wie groß ist der Effektivwert ungefähr in V? (Ergebnis auf ganze V gerundet)", "230 V",
+     "U_eff = Û : √2 = 325 V : 1,414 ≈ 230 V.", "Dividiere durch √2.", alt=["230"])
+mc("Was gibt der Effektivwert einer Wechselspannung an?", ["die Gleichspannung, die an einem Widerstand dieselbe Leistung umsetzt", "den Höchstwert der Spannung", "den Mittelwert über eine Periode", "die Frequenz"], 0,
+   "Der Mittelwert einer Sinusspannung über eine Periode ist null. Deshalb nimmt man den Effektivwert, der die Heizwirkung beschreibt.", "Gleiche Leistung.")
+mc("Wie lautet die Gleichung der Selbstinduktionsspannung einer Spule mit Induktivität L?", ["U_ind = −L · ΔI : Δt", "U_ind = L · I", "U_ind = −L : (ΔI · Δt)", "U_ind = L · Δt"], 0,
+   "Ändert sich der Strom in der Spule, ändert sich ihr eigener Fluss und es wird eine Spannung induziert, die der Änderung entgegenwirkt.", "Induktivität mal Stromänderung.")
+mc("Welche Einheit hat die Induktivität?", ["Henry (H)", "Farad (F)", "Tesla (T)", "Ohm (Ω)"], 0,
+   "1 H = 1 V · s : A. Eine Spule hat 1 H, wenn eine Stromänderung von 1 A/s die Spannung 1 V induziert.", "Joseph Henry.")
+calc("In einer Spule mit L = 0,5 H nimmt der Strom in 0,1 s gleichmäßig um 2 A zu. Wie groß ist die Selbstinduktionsspannung (Betrag)?", "10 V",
+     "U = L · ΔI : Δt = 0,5 H · 2 A : 0,1 s = 10 V.", "ΔI : Δt = 20 A/s.")
+mc("Was geschieht beim Einschalten einer Spule im Gleichstromkreis?", ["Der Strom steigt wegen der Selbstinduktion nur allmählich an.", "Der Strom springt sofort auf seinen Endwert.", "Es fließt nie Strom.", "Der Strom ist zuerst am größten."], 0,
+   "Die Selbstinduktion wirkt der Stromzunahme entgegen. Die Zeitkonstante beträgt τ = L : R.", "Gegenspannung.")
+mc("Welche Energie ist im Magnetfeld einer Spule mit Strom I gespeichert?", ["W = ½ · L · I²", "W = L · I²", "W = ½ · L · I", "W = L : I"], 0,
+   "Die Spule speichert Energie im Magnetfeld, das beim Abschalten wieder abgebaut wird (Funken am Schalter).", "Analog zum Kondensator.")
+calc("Durch eine Spule mit L = 2 H fließen 3 A. Wie viel Energie steckt im Magnetfeld?", "9 J",
+     "W = ½ · L · I² = 0,5 · 2 H · 9 A² = 9 J.", "W = ½ · L · I².")
+mc("Wie ist ein Transformator aufgebaut?", ["Zwei Spulen auf einem gemeinsamen Eisenkern", "Eine Spule ohne Kern", "Zwei Batterien", "Ein Kondensator mit Eisenplatten"], 0,
+   "Der Wechselstrom in der Primärspule erzeugt ein wechselndes Feld im Eisenkern, das in der Sekundärspule eine Spannung induziert.", "Zwei Wicklungen.")
+calc("Ein Trafo hat primär 1000 Windungen an 230 V und sekundär 50 Windungen. Welche Spannung liegt sekundär an (unbelastet)? Ergebnis in V.", "11,5 V",
+     "U₂ = U₁ · N₂ : N₁ = 230 V · 50 : 1000 = 11,5 V.", "U₁ : U₂ = N₁ : N₂.", alt=["11.5 V"])
+mc("Warum überträgt man elektrische Energie über weite Strecken mit Hochspannung?", ["Bei hoher Spannung ist die Stromstärke klein, daher sind die Leitungsverluste I² · R gering.", "Hochspannung ist ungefährlicher.", "Weil Kabel dann leichter sind.", "Weil Strom bei Hochspannung schneller fließt."], 0,
+   "Bei gleicher Leistung P = U · I sinkt I, wenn U steigt. Die Verlustleistung ist P_V = I² · R.", "Verluste ~ I².")
+mc("Welche Aufgabe haben Wirbelströme in einem massiven Eisenkern eines Transformators?", ["Sie erzeugen unerwünschte Wärmeverluste.", "Sie erhöhen die Spannung.", "Sie verbessern die Isolation.", "Sie erzeugen Licht."], 0,
+   "Der Kern wird deshalb aus gegeneinander isolierten Blechen aufgebaut, das begrenzt die Wirbelströme.", "Blechpaket.")
+mc("Was versteht man unter einer Wirbelstrombremse?", ["Ein bewegtes Metallteil wird im Magnetfeld durch induzierte Ströme abgebremst.", "Eine Bremse mit Wasser.", "Eine Reibungsbremse.", "Eine Bremse mit Luftwiderstand."], 0,
+   "Nach Lenz bremsen die Wirbelströme die Bewegung. Das wird bei Zügen und Achterbahnen genutzt.", "Lenz in Aktion.")
+mc("Ein Aluminiumring wird über den Pol eines Elektromagneten gehalten und der Strom eingeschaltet. Was beobachtet man?", ["Der Ring wird abgestoßen und springt hoch.", "Der Ring wird angezogen.", "Nichts passiert.", "Der Ring schmilzt sofort."], 0,
+   "Der ansteigende Fluss induziert im Ring einen Strom, dessen Feld dem Magnetfeld entgegenwirkt (Lenzsche Regel).", "Thomsonscher Ringversuch.")
+mc("Ein Magnet fällt durch ein senkrecht gehaltenes Kupferrohr. Warum fällt er deutlich langsamer als frei?", ["Im Rohr induzierte Wirbelströme bremsen ihn.", "Kupfer ist magnetisch.", "Die Luft im Rohr bremst ihn.", "Das Rohr zieht den Magneten an."], 0,
+   "Der bewegte Magnet induziert im Rohr Ströme, deren Magnetfelder nach Lenz die Bewegung bremsen.", "Induktion.")
+mc("Welches Experiment zeigt die Induktion bei einer Änderung des Flusses durch Ein- und Ausschalten?", ["Zwei Spulen auf einem Eisenkern: Ein Stromstoß in der ersten induziert in der zweiten eine Spannung.", "Eine Batterie und eine Lampe.", "Ein Kondensator an Gleichspannung.", "Ein Thermometer im Wasser."], 0,
+   "Nur beim Ein- und Ausschalten ändert sich der Fluss, nur dann entsteht ein Spannungsstoß.", "Stoß beim Schalten.")
+match("Ordne den Größen ihre Einheit zu.", [["magnetische Flussdichte", "Tesla (T)"], ["magnetischer Fluss", "Weber (Wb)"], ["Induktivität", "Henry (H)"], ["Windungszahl N", "keine Einheit"]],
+      "Es gilt 1 Wb = 1 Vs = 1 T · m² und 1 H = 1 Vs/A.", "Namen berühmter Forscher.")
+match("Ordne dem Vorgang die passende Anwendung zu.", [["Lorentzkraft auf Elektronen", "Fernsehröhre, Elektronenstrahlablenkung"], ["Induktion durch Drehung", "Generator im Kraftwerk"],
+      ["Induktion zwischen zwei Spulen", "Transformator"], ["Wirbelstrom im Metall", "Induktionskochfeld"]],
+      "Alle Anwendungen beruhen auf der Wechselwirkung von bewegten Ladungen und Magnetfeldern.", "Kochfeld.")
+order("Ordne die Schritte, mit denen im Generator elektrische Energie entsteht.", ["Dampf oder Wasser treibt die Turbine an", "Die Turbine dreht den Läufer mit Magnet",
+      "Der magnetische Fluss durch die Spulen ändert sich", "In den Spulen wird eine Wechselspannung induziert", "Der Transformator hebt die Spannung für die Fernleitung"],
+      "Mechanische Energie wird über Induktion in elektrische Energie umgewandelt.", "Mechanisch vor elektrisch.")
+short("Wie heißt der Effekt, bei dem in einer Leiterschleife durch Änderung des magnetischen Flusses eine Spannung entsteht?", ["Induktion", "elektromagnetische Induktion"], "Michael Faraday entdeckte sie 1831.", "In…")
+short("Wie heißt die Kraft auf eine bewegte Ladung im Magnetfeld?", ["Lorentzkraft", "Lorentz-Kraft"], "Sie ist nach Hendrik Antoon Lorentz benannt.", "Name eines niederländischen Physikers.")
+free("Erkläre mit Hilfe des Lenzschen Gesetzes, warum ein Magnet in einem Kupferrohr langsamer fällt als außerhalb, und nenne den Zusammenhang mit der Energieerhaltung.",
+     "Der fallende Magnet ändert den magnetischen Fluss durch das Rohr. Dadurch werden im Kupfer Wirbelströme induziert. Nach Lenz erzeugen sie ein Magnetfeld, das der Bewegung entgegenwirkt und den Magneten bremst. "
+     "Die Lageenergie des Magneten wird zum Teil in Wärmeenergie im Rohr umgewandelt, die Gesamtenergie bleibt erhalten.",
+     ["Änderung des magnetischen Flusses induziert Wirbelströme", "Lenzsches Gesetz: Wirkung bremst die Ursache", "Energie wird in Wärme umgewandelt"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Schwingungen, Wellen und Interferenz
+TOPICS.append({"id": "wellen_optik", "name": "Harmonische Schwingungen, Wellen und Interferenz", "grade": "11/12"})
+topic("wellen_optik")
+mc("Wodurch ist eine harmonische Schwingung gekennzeichnet?", ["Die rücktreibende Kraft ist proportional zur Auslenkung.", "Die Kraft ist konstant.", "Die Kraft ist proportional zum Quadrat der Auslenkung.", "Es wirkt keine Kraft."], 0,
+   "F = −D · s. Die Kraft zeigt zur Ruhelage zurück. Die Auslenkung folgt dann einer Sinusfunktion s(t) = ŝ · sin(ω · t).", "Hookesches Gesetz.")
+mc("Welche Beziehung gilt zwischen Kreisfrequenz ω und Frequenz f?", ["ω = 2π · f", "ω = f : 2π", "ω = f", "ω = π · f"], 0,
+   "Eine Periode entspricht dem Winkel 2π. Mit T = 1 : f gilt auch ω = 2π : T.", "Kreisumfang.")
+calc("Ein Federpendel schwingt mit der Frequenz 2 Hz. Wie groß ist die Periodendauer in s?", "0,5 s",
+     "T = 1 : f = 1 : 2 Hz = 0,5 s.", "T = 1 : f.", alt=["0.5 s"])
+mc("Wie lautet die Periodendauer eines Federpendels mit Masse m und Federkonstante D?", ["T = 2π · √(m : D)", "T = 2π · √(D : m)", "T = 2π · m : D", "T = 2π · √(m · D)"], 0,
+   "Eine größere Masse macht die Schwingung langsamer, eine härtere Feder schneller.", "Wurzel aus m durch D.")
+calc("Ein Federpendel mit m = 0,1 kg und D = 10 N/m schwingt. Wie groß ist T in s? (Ergebnis auf 0,01 s gerundet)", "0,63 s",
+     "T = 2π · √(0,1 : 10) s = 2π · 0,1 s ≈ 0,63 s.", "√0,01 = 0,1.", alt=["0.63 s", "0,63"])
+mc("Wie ändert sich T eines Federpendels, wenn man die Masse vervierfacht?", ["T verdoppelt sich.", "T vervierfacht sich.", "T halbiert sich.", "T bleibt gleich."], 0,
+   "T ist proportional zu √m. Vierfache Masse bedeutet doppelte Periodendauer.", "Wurzel.")
+mc("Wie lautet die Periodendauer eines Fadenpendels bei kleinen Ausschlägen?", ["T = 2π · √(l : g)", "T = 2π · √(g : l)", "T = 2π · l : g", "T = 2π · √(m : l)"], 0,
+   "Die Periodendauer hängt nur von der Länge l und der Fallbeschleunigung g ab, nicht von der Masse.", "Masse spielt keine Rolle.")
+calc("Wie lang muss ein Fadenpendel sein, damit seine Periodendauer 2 s beträgt? (g = 9,8 m/s², Ergebnis auf 0,01 m gerundet)", "0,99 m",
+     "l = g · T² : (4π²) = 9,8 · 4 : 39,48 m ≈ 0,99 m. Ein Sekundenpendel ist fast 1 m lang.", "Formel umstellen.", alt=["0.99 m", "0,99"])
+tf("Die Periodendauer eines Fadenpendels hängt bei kleinen Ausschlägen von der Masse des Pendelkörpers ab.", False,
+   "Falsch. Die Masse kürzt sich heraus: T = 2π · √(l : g).", "Galileis Entdeckung.")
+mc("Welche Energieumwandlung findet beim ungedämpften Federpendel statt?", ["Spannenergie und kinetische Energie wandeln sich periodisch ineinander um.", "Wärme wird in Bewegung umgewandelt.", "Die Gesamtenergie nimmt zu.", "Es wird nur Lageenergie umgewandelt."], 0,
+   "Im Umkehrpunkt ist die Spannenergie maximal, in der Ruhelage die kinetische Energie. Die Summe ist konstant.", "Energie schwingt hin und her.")
+mc("Wo hat ein harmonisch schwingender Körper die größte Geschwindigkeit?", ["in der Ruhelage (Nulldurchgang)", "in den Umkehrpunkten", "genau in der Mitte zwischen Ruhelage und Umkehrpunkt", "überall gleich"], 0,
+   "In den Umkehrpunkten ist v = 0, in der Ruhelage ist die Geschwindigkeit maximal.", "Dort ist die Energie rein kinetisch.")
+mc("Wie sind Auslenkung s, Geschwindigkeit v und Beschleunigung a bei einer harmonischen Schwingung zueinander verschoben?", ["v eilt s um eine Viertelperiode voraus, a ist gegenphasig zu s.", "Alle drei sind in Phase.", "v ist in Phase mit s.", "a ist in Phase mit s."], 0,
+   "Beim Nulldurchgang ist v am größten, a null. In den Umkehrpunkten ist a am größten, v null: a = −ω² · s.", "Sinus und Kosinus.")
+mc("Was versteht man unter einer gedämpften Schwingung?", ["Die Amplitude nimmt durch Reibung allmählich ab.", "Die Frequenz nimmt zu.", "Die Amplitude wächst.", "Die Schwingung hat keine Energie."], 0,
+   "Energie wird in Wärme umgewandelt. Die Amplitude nimmt oft exponentiell ab.", "Reibung.")
+mc("Was ist Resonanz?", ["Eine Schwingung wird besonders stark angeregt, wenn die Erregerfrequenz nahe der Eigenfrequenz liegt.", "Das Aufhören einer Schwingung.", "Die Verdopplung der Frequenz.", "Ein Echo."], 0,
+   "Bei Resonanz wird dem schwingenden System besonders effektiv Energie zugeführt.", "Eigenfrequenz.")
+mc("Welche Folge kann Resonanz bei Brücken oder Gebäuden haben?", ["starke Schwingungen bis hin zu Schäden", "höhere Stabilität", "keine", "Abkühlung"], 0,
+   "Soldaten brechen deshalb auf Brücken den Gleichschritt. Auch die Tacoma-Narrows-Brücke wurde 1940 durch Schwingungen zerstört.", "Gleichschritt.")
+mc("Wie verhält sich die Amplitude bei Resonanz, wenn die Dämpfung sehr klein ist?", ["Sie wird sehr groß.", "Sie wird sehr klein.", "Sie bleibt gleich.", "Sie wird null."], 0,
+   "Je kleiner die Dämpfung, desto höher und schärfer der Resonanzgipfel.", "Dämpfung begrenzt die Amplitude.")
+mc("Welche zwei Größen bilden die Wellengleichung für die Ausbreitungsgeschwindigkeit?", ["c = λ · f", "c = λ : f", "c = f : λ", "c = λ + f"], 0,
+   "Eine Welle legt in einer Periode T genau eine Wellenlänge λ zurück: c = λ : T = λ · f.", "Wellenlänge mal Frequenz.")
+calc("Eine Welle hat die Frequenz 440 Hz und die Wellenlänge 0,78 m. Wie groß ist die Ausbreitungsgeschwindigkeit in m/s? (Ergebnis auf 1 m/s gerundet)", "343 m/s",
+     "c = λ · f = 0,78 m · 440 Hz ≈ 343 m/s, die Schallgeschwindigkeit in Luft.", "c = λ · f.", alt=["343"])
+mc("Was unterscheidet Transversalwellen von Longitudinalwellen?", ["Bei Transversalwellen schwingen die Teilchen quer zur Ausbreitungsrichtung, bei Longitudinalwellen in Ausbreitungsrichtung.", "Es gibt keinen Unterschied.", "Transversalwellen brauchen kein Medium, Longitudinalwellen schon.", "Longitudinalwellen sind schneller."], 0,
+   "Schall in Luft ist longitudinal, Licht und Seilwellen sind transversal.", "Quer oder längs.")
+tf("Nur Transversalwellen können polarisiert werden.", True,
+   "Richtig. Polarisation setzt eine Schwingungsrichtung quer zur Ausbreitung voraus. Das ist ein Beleg dafür, dass Licht eine Transversalwelle ist.", "Polarisationsfilter.")
+mc("Was versteht man unter Interferenz?", ["Überlagerung von Wellen, bei der sich die Auslenkungen addieren", "Absorption einer Welle", "Brechung an der Grenzfläche", "Reflexion"], 0,
+   "Beim Zusammentreffen von Wellen addieren sich die Auslenkungen am jeweiligen Ort (Superposition). Danach laufen die Wellen unverändert weiter.", "Superposition.")
+mc("Wann tritt konstruktive Interferenz auf?", ["Der Gangunterschied ist ein ganzzahliges Vielfaches der Wellenlänge.", "Der Gangunterschied ist ein halbzahliges Vielfaches der Wellenlänge.", "Die Wellen haben verschiedene Frequenzen.", "Der Gangunterschied ist null und die Amplitude auch."], 0,
+   "Δs = k · λ (k = 0, 1, 2, …): Die Wellenberge treffen auf Wellenberge, die Amplituden verstärken sich.", "Berg auf Berg.")
+mc("Wann tritt destruktive Interferenz auf?", ["Δs = (k + ½) · λ", "Δs = k · λ", "Δs = k · λ²", "Δs = λ : 2 · k²"], 0,
+   "Berge treffen auf Täler und löschen sich aus, wenn die Amplituden gleich groß sind.", "Berg auf Tal.")
+calc("Zwei gleiche Sender erzeugen Wellen der Wellenlänge 4 cm. In einem Punkt ist der Gangunterschied 10 cm. Wie viele Wellenlängen sind das?", "2,5",
+     "10 cm : 4 cm = 2,5, also ein halbzahliges Vielfaches. Dort löschen sich die Wellen aus (destruktive Interferenz).", "Δs : λ.", alt=["2.5"])
+mc("Was zeigt das Doppelspaltexperiment mit Licht?", ["Ein Interferenzmuster aus hellen und dunklen Streifen", "Nur zwei helle Flecken", "Ein gleichmäßig helles Feld", "Nichts, weil Licht keine Welle ist"], 0,
+   "Das Interferenzmuster ist ein starkes Argument für die Wellennatur des Lichts (Thomas Young, 1802).", "Streifenmuster.")
+mc("Wie lautet die Bedingung für Maxima beim Doppelspalt (kleine Winkel)?", ["d · sin α = k · λ", "d · sin α = (k + ½) · λ", "d : sin α = k · λ", "d = k · λ · sin α"], 0,
+   "d ist der Spaltabstand, α der Beugungswinkel. Für kleine Winkel gilt: Abstand der Maxima auf dem Schirm a ≈ k · λ · L : d.", "Gangunterschied k · λ.")
+calc("Licht der Wellenlänge 600 nm trifft auf einen Doppelspalt mit dem Spaltabstand 0,2 mm. Der Schirm ist 2 m entfernt. Wie groß ist der Abstand benachbarter Maxima in mm? (1 nm = 10⁻⁹ m)", "6 mm",
+     "a = λ · L : d = 600 · 10⁻⁹ m · 2 m : 0,0002 m = 0,006 m = 6 mm.", "a = λ · L : d.")
+mc("Wie ändert sich der Abstand der Interferenzstreifen, wenn man von rotem zu blauem Licht wechselt?", ["Er wird kleiner.", "Er wird größer.", "Er bleibt gleich.", "Das Muster verschwindet."], 0,
+   "Blau hat die kleinere Wellenlänge. Der Streifenabstand ist proportional zu λ.", "Kleinere Wellenlänge.")
+mc("Wie ändert sich der Streifenabstand, wenn man den Spaltabstand d verdoppelt?", ["Er halbiert sich.", "Er verdoppelt sich.", "Er bleibt gleich.", "Er vervierfacht sich."], 0,
+   "a ~ 1 : d.", "a ~ 1 : d.")
+mc("Welchen Vorteil hat ein optisches Gitter gegenüber einem Doppelspalt?", ["Die Maxima sind viel schärfer und heller.", "Das Muster ist unschärfer.", "Es entstehen keine Maxima.", "Es braucht weniger Licht."], 0,
+   "Viele Spalte (z. B. 500 pro mm) machen die Hauptmaxima sehr schmal. So lassen sich Wellenlängen genau messen.", "Viele Spalte.")
+calc("Ein Gitter hat 500 Striche pro mm. Wie groß ist die Gitterkonstante d in µm?", "2 µm",
+     "d = 1 mm : 500 = 0,002 mm = 2 µm.", "1 mm : 500.", alt=["2 um", "2 μm"])
+mc("Was beobachtet man, wenn weißes Licht auf ein Gitter fällt?", ["Im ersten Maximum entsteht ein Farbspektrum, außen rot und innen violett.", "Nur weiße Streifen", "Nur ein schwarzes Bild", "Ein roter Fleck"], 0,
+   "Für das Maximum 1. Ordnung gilt sin α = λ : d. Rotes Licht mit größerem λ wird stärker abgelenkt als violettes.", "Rot am weitesten außen.")
+mc("Was versteht man unter Beugung?", ["Wellen gelangen auch hinter ein Hindernis oder eine Öffnung in den geometrischen Schattenraum.", "Reflexion an einem Spiegel", "Absorption im Stoff", "Brechung beim Eintritt in Wasser"], 0,
+   "Beugung wird besonders deutlich, wenn die Öffnung etwa so groß ist wie die Wellenlänge.", "Wellen laufen ums Eck.")
+mc("Warum hört man Menschen hinter einer Ecke, sieht sie aber nicht?", ["Schallwellen haben eine viel größere Wellenlänge als Licht und werden stärker gebeugt.", "Schall ist schneller als Licht.", "Licht wird von Wänden absorbiert, Schall nicht.", "Schall ist elektromagnetisch."], 0,
+   "Schall hat Wellenlängen im Bereich von Zentimetern bis Metern, sichtbares Licht nur einige hundert Nanometer. Beugung ist bei großer Wellenlänge viel stärker.", "Größenordnung der Wellenlänge.")
+mc("Wie entsteht eine stehende Welle?", ["Durch Überlagerung einer Welle mit ihrer reflektierten Welle gleicher Frequenz", "Durch Absorption", "Durch Beugung am Gitter", "Durch Brechung"], 0,
+   "Es bilden sich ortsfeste Knoten (Amplitude null) und Bäuche (maximale Amplitude). Der Abstand zweier Knoten beträgt λ : 2.", "Hin- und rücklaufende Welle.")
+calc("Auf einem beidseitig eingespannten Seil bildet sich eine stehende Welle mit 3 Schwingungsbäuchen. Das Seil ist 1,5 m lang. Wie groß ist die Wellenlänge in m?", "1 m",
+     "Zwischen zwei Knoten liegt λ : 2. Bei 3 Bäuchen gilt l = 3 · λ : 2, also λ = 2 · l : 3 = 1 m.", "l = n · λ : 2.")
+mc("Welche Grundschwingung hat eine beidseitig eingespannte Saite der Länge l?", ["λ = 2 · l", "λ = l", "λ = l : 2", "λ = 4 · l"], 0,
+   "In der Grundschwingung gibt es einen Bauch und zwei Knoten an den Enden: l = λ : 2.", "Ein Bauch.")
+calc("Eine Gitarrensaite schwingt in der Grundschwingung mit λ = 1,3 m. Die Wellengeschwindigkeit auf der Saite beträgt 260 m/s. Wie groß ist die Frequenz in Hz?", "200 Hz",
+     "f = c : λ = 260 m/s : 1,3 m = 200 Hz.", "f = c : λ.")
+mc("Welche Aussage zu Orgelpfeifen ist richtig, die an einem Ende geschlossen sind?", ["Die Grundschwingung hat die Wellenlänge 4 · l.", "Die Grundschwingung hat die Wellenlänge l.", "Es gibt keine Töne.", "Es entstehen nur Obertöne."], 0,
+   "Am geschlossenen Ende ist ein Knoten, am offenen Ende ein Bauch: l = λ : 4.", "Knoten und Bauch.")
+mc("Was beschreibt der Dopplereffekt?", ["Die wahrgenommene Frequenz ändert sich, wenn sich Quelle und Beobachter relativ zueinander bewegen.", "Die Lautstärke ändert sich mit dem Abstand.", "Schall wird an Wänden reflektiert.", "Die Amplitude nimmt zu."], 0,
+   "Bewegt sich die Quelle auf den Beobachter zu, klingt es höher, bewegt sie sich weg, klingt es tiefer (Martinshorn).", "Krankenwagen.")
+mc("Ein Krankenwagen fährt mit Sirene an Ihnen vorbei. Wie ändert sich der gehörte Ton?", ["Beim Annähern hoch, beim Entfernen tiefer", "Beim Annähern tief, beim Entfernen höher", "Er bleibt gleich", "Er wird erst leiser, dann lauter ohne Änderung der Höhe"], 0,
+   "Die Wellenberge werden beim Annähern gestaucht (kleineres λ, höheres f), beim Entfernen gedehnt.", "Martinshorn.")
+mc("Wie lautet die Formel für die Frequenz, die ein ruhender Beobachter bei einer sich nähernden Schallquelle wahrnimmt?", ["f' = f · c : (c − v_Q)", "f' = f · (c − v_Q) : c", "f' = f · c : (c + v_Q)", "f' = f + v_Q"], 0,
+   "Nähert sich die Quelle mit v_Q, wird der Nenner kleiner, f' ist größer als f.", "Nenner wird kleiner.")
+calc("Ein ruhender Beobachter hört eine Pfeife (f = 600 Hz), die sich mit 34 m/s nähert. c = 340 m/s. Welche Frequenz hört er in Hz? (Ergebnis auf 1 Hz gerundet)", "667 Hz",
+     "f' = 600 · 340 : (340 − 34) Hz = 600 · 340 : 306 Hz ≈ 667 Hz.", "Nenner 306.", alt=["666,7 Hz", "666.7 Hz", "667"])
+mc("Wie nennt man den Zusammenhang zwischen Schwebung und den beiden Frequenzen f₁ und f₂ zweier nahe beieinander liegender Töne?", ["f_Schwebung = |f₁ − f₂|", "f_Schwebung = f₁ + f₂", "f_Schwebung = f₁ · f₂", "f_Schwebung = (f₁ + f₂) : 2"], 0,
+   "Die Lautstärke schwillt mit der Differenzfrequenz periodisch an und ab. Das nutzt man beim Stimmen von Instrumenten.", "Differenz.")
+calc("Zwei Stimmgabeln schwingen mit 440 Hz und 443 Hz. Wie oft pro Sekunde schwillt der Ton an?", "3",
+     "f = |443 Hz − 440 Hz| = 3 Hz, also 3 Schwebungen pro Sekunde.", "Differenz.", alt=["3 Hz"])
+mc("Was ist ein elektromagnetischer Schwingkreis?", ["Eine Schaltung aus Spule und Kondensator, in der Energie zwischen Magnet- und elektrischem Feld pendelt", "Ein Transformator", "Ein Widerstand mit Lampe", "Ein Generator"], 0,
+   "Energie wechselt zwischen elektrischem Feld des Kondensators und Magnetfeld der Spule, wie beim Federpendel.", "Spule und Kondensator.")
+mc("Welche Eigenfrequenz hat ein Schwingkreis mit Induktivität L und Kapazität C?", ["f = 1 : (2π · √(L · C))", "f = 2π · √(L · C)", "f = √(L : C)", "f = L · C"], 0,
+   "Die Thomson-Gleichung: T = 2π · √(L · C). Größere L oder C ergeben eine kleinere Frequenz.", "Thomsonsche Schwingungsgleichung.")
+calc("Ein Schwingkreis hat L = 0,1 H und C = 10 µF. Wie groß ist seine Periodendauer in ms? (Ergebnis auf 0,1 ms gerundet)", "6,3 ms",
+     "T = 2π · √(0,1 H · 0,00001 F) = 2π · √(10⁻⁶) s = 2π · 0,001 s ≈ 6,3 ms.", "√10⁻⁶ = 0,001.", alt=["6.3 ms", "6,3"])
+mc("Warum klingt eine Schwingung des Schwingkreises ohne Nachspeisung allmählich ab?", ["Durch den Widerstand wird elektrische Energie in Wärme umgewandelt.", "Der Kondensator verliert Masse.", "Die Spule wird kälter.", "Das Feld wird zu groß."], 0,
+   "Ohmsche Verluste dämpfen die Schwingung. Ein Sender gleicht sie durch Rückkopplung aus.", "Wärme.")
+match("Ordne den Größen die passende Einheit zu.", [["Frequenz", "Hertz (Hz)"], ["Wellenlänge", "Meter (m)"], ["Federkonstante D", "N/m"], ["Kreisfrequenz ω", "1/s (rad/s)"]],
+      "Hertz ist eine Schwingung pro Sekunde, 1 Hz = 1/s.", "Dimensionsanalyse.")
+match("Ordne dem Phänomen das passende Beispiel zu.", [["Interferenz", "Farben auf Seifenblasen"], ["Beugung", "Hören um die Ecke"], ["Resonanz", "Weinglas springt bei einem Ton"],
+      ["Doppler-Effekt", "Martinshorn beim Vorbeifahren"]],
+      "Alle diese Phänomene sind typische Welleneigenschaften.", "Alltagsbeispiele.")
+order("Ordne die Schwingungen nach ihrer Frequenz, die kleinste zuerst.", ["Schwingung eines Pendels mit T = 2 s", "Netzspannung mit 50 Hz", "Kammerton a mit 440 Hz", "UKW-Radiowelle mit 100 MHz"],
+      "0,5 Hz < 50 Hz < 440 Hz < 100 000 000 Hz.", "Alles in Hz umrechnen.")
+short("Wie nennt man den größten Abstand eines schwingenden Körpers von der Ruhelage?", ["Amplitude", "Elongation maximal", "Scheitelwert"], "Die Amplitude ist die maximale Auslenkung aus der Ruhelage.", "A…")
+short("Wie heißt die Stelle einer stehenden Welle, an der die Amplitude null ist?", ["Knoten", "Schwingungsknoten"], "Knoten haben die Amplitude null, Bäuche die maximale.", "Gegenteil von Bauch.")
+free("Beschreibe das Doppelspaltexperiment mit Licht und erkläre, warum das Interferenzmuster für die Wellennatur des Lichts spricht.",
+     "Licht einer Wellenlänge trifft auf zwei dicht beieinander liegende Spalte. Von jedem Spalt geht eine Elementarwelle aus. Auf dem Schirm überlagern sich die Wellen. Wo der Gangunterschied ein ganzzahliges Vielfaches von λ ist, verstärken sie sich (helle Streifen), bei halbzahligem Vielfachen löschen sie sich aus (dunkle Streifen). "
+     "Ein solches Streifenmuster lässt sich mit Teilchen-Bahnen nicht erklären, aber mit der Überlagerung von Wellen.",
+     ["Elementarwellen von beiden Spalten", "Gangunterschied bestimmt hell und dunkel", "Interferenz als Beleg für Wellen"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Quantenphysik: Photonen und Materiewellen
+TOPICS.append({"id": "quanten", "name": "Quantenphysik: Photoeffekt, Photonen und Materiewellen", "grade": "11/12"})
+topic("quanten")
+mc("Was versteht man unter dem äußeren Photoeffekt?", ["Licht löst Elektronen aus einer Metalloberfläche heraus.", "Licht erwärmt ein Metall.", "Licht wird an Metall reflektiert.", "Licht wird im Metall gebrochen."], 0,
+   "Trifft Licht geeigneter Frequenz auf eine saubere Metallplatte, treten Elektronen aus (Hallwachs-Effekt, 1888).", "Elektronen werden freigesetzt.")
+mc("Welche Beobachtung beim Photoeffekt lässt sich mit der Wellentheorie des Lichts NICHT erklären?", ["Unterhalb einer Grenzfrequenz treten auch bei sehr großer Intensität keine Elektronen aus.", "Es treten überhaupt Elektronen aus.", "Die Elektronen haben negative Ladung.", "Das Metall wird warm."], 0,
+   "Nach der Wellentheorie sollte jede ausreichend intensive Strahlung Elektronen freisetzen. Beobachtet wird aber eine Grenzfrequenz.", "Grenzfrequenz.")
+mc("Wie lautet die Energie eines Photons der Frequenz f?", ["E = h · f", "E = h : f", "E = f : h", "E = h · f²"], 0,
+   "h = 6,63 · 10⁻³⁴ Js ist das Plancksche Wirkungsquantum. Höhere Frequenz bedeutet energiereichere Photonen.", "Planck.")
+mc("Welchen Wert hat das Plancksche Wirkungsquantum?", ["etwa 6,6 · 10⁻³⁴ Js", "etwa 6,6 · 10⁻¹⁹ Js", "etwa 3,0 · 10⁸ Js", "etwa 9,8 Js"], 0,
+   "Es ist extrem klein, deshalb merken wir im Alltag nichts von der Quantelung.", "Sehr klein.")
+mc("Wie lautet die Einsteinsche Gleichung des Photoeffekts?", ["h · f = W_A + E_kin,max", "h · f = W_A · E_kin", "h · f = E_kin − W_A", "h : f = W_A + E_kin"], 0,
+   "Die Photonenenergie wird zum Teil für die Austrittsarbeit W_A verbraucht, der Rest ist kinetische Energie des Elektrons.", "Austrittsarbeit.")
+tf("Die Zahl der ausgelösten Elektronen pro Sekunde steigt beim Photoeffekt mit der Lichtintensität, ihre maximale kinetische Energie jedoch nicht.", True,
+   "Richtig. Mehr Photonen lösen mehr Elektronen aus. Die Energie jedes Elektrons hängt nur von der Frequenz ab.", "Intensität und Energie.")
+tf("Bei größerer Intensität bei gleicher Frequenz gewinnen die ausgelösten Elektronen mehr kinetische Energie.", False,
+   "Falsch. Ein Photon gibt seine Energie an ein einzelnes Elektron ab. Mehr Intensität bedeutet mehr Photonen, nicht energiereichere.", "Photon trifft Elektron.")
+calc("Wie groß ist die Energie eines Photons mit f = 6 · 10¹⁴ Hz in eV? (h = 4,14 · 10⁻¹⁵ eVs, Ergebnis auf 0,1 eV gerundet)", "2,5 eV",
+     "E = h · f = 4,14 · 10⁻¹⁵ eVs · 6 · 10¹⁴ Hz ≈ 2,5 eV.", "Mit eVs rechnen.", alt=["2.5 eV", "2,5", "2,48 eV"])
+calc("Die Austrittsarbeit von Zink beträgt 4,3 eV. Das Licht hat die Photonenenergie 5,0 eV. Wie groß ist die maximale kinetische Energie der Elektronen in eV?", "0,7 eV",
+     "E_kin,max = h · f − W_A = 5,0 eV − 4,3 eV = 0,7 eV.", "Photonenenergie minus Austrittsarbeit.", alt=["0.7 eV", "0,7"])
+calc("Die Austrittsarbeit von Caesium beträgt 2,0 eV. Wie groß ist die Grenzfrequenz in 10¹⁴ Hz? (h = 4,14 · 10⁻¹⁵ eVs, Ergebnis auf 0,1 gerundet)", "4,8",
+     "f_G = W_A : h = 2,0 eV : 4,14 · 10⁻¹⁵ eVs ≈ 4,8 · 10¹⁴ Hz.", "f_G = W_A : h.", alt=["4.8", "4,8 · 10^14 Hz"])
+mc("Warum benutzt man beim Photoeffekt eine Gegenfeldmethode?", ["Mit einer Gegenspannung misst man die maximale kinetische Energie der Elektronen.", "Um die Elektronen zu erzeugen.", "Um das Licht abzuschwächen.", "Um das Metall zu kühlen."], 0,
+   "Bei der Gegenspannung U_G, bei der der Strom null wird, gilt e · U_G = E_kin,max.", "e · U_G.")
+calc("Beim Photoeffekt wird der Photostrom durch eine Gegenspannung von 1,2 V gerade null. Wie groß ist E_kin,max in eV?", "1,2 eV",
+     "E_kin,max = e · U_G = 1,2 eV.", "1 eV = e · 1 V.", alt=["1.2 eV", "1,2"])
+mc("Welche Aussage zum Photonenmodell des Lichts ist richtig?", ["Licht wird in Energiepaketen (Photonen) abgegeben und aufgenommen.", "Licht ist ausschließlich eine Welle.", "Photonen haben Masse.", "Photonen sind elektrisch geladen."], 0,
+   "Photonen haben keine Ruhemasse und keine Ladung, tragen aber Energie E = h · f und Impuls p = h : λ.", "Lichtquanten.")
+mc("Wie groß ist der Impuls eines Photons der Wellenlänge λ?", ["p = h : λ", "p = h · λ", "p = λ : h", "p = h · f · c"], 0,
+   "Der Impuls ist umgekehrt proportional zur Wellenlänge. Das erklärt den Strahlungsdruck von Licht.", "Impuls von Photonen.")
+mc("Was versteht man unter dem Welle-Teilchen-Dualismus?", ["Licht und Materie zeigen je nach Experiment Wellen- oder Teilcheneigenschaften.", "Licht ist erst Teilchen und später Welle.", "Nur Licht hat zwei Eigenschaften.", "Teilchen sind schwerer als Wellen."], 0,
+   "Interferenz zeigt Welleneigenschaften, Photoeffekt Teilcheneigenschaften. Beides ergänzt sich.", "Komplementarität.")
+mc("Wie lautet die de-Broglie-Wellenlänge eines Teilchens mit Impuls p?", ["λ = h : p", "λ = h · p", "λ = p : h", "λ = h : p²"], 0,
+   "Louis de Broglie ordnete 1924 jedem Teilchen eine Welle zu: λ = h : (m · v).", "Wie beim Photon.")
+calc("Welche de-Broglie-Wellenlänge hat ein Ball der Masse 0,1 kg mit 10 m/s? (h = 6,6 · 10⁻³⁴ Js) Gib die Zehnerpotenz an: λ = 6,6 · 10^x m, x = ?", "-34",
+     "λ = h : (m · v) = 6,6 · 10⁻³⁴ : 1 m = 6,6 · 10⁻³⁴ m. Das ist unmessbar klein, deshalb sehen wir bei Alltagsgegenständen keine Welleneigenschaften.", "Impuls: 0,1 kg · 10 m/s.", alt=["−34", "10^-34"])
+mc("Welches Experiment bestätigte die Wellennatur von Elektronen?", ["Elektronenbeugung an Kristallen (Davisson und Germer)", "Millikan-Versuch", "Rutherford-Versuch", "Hallwachs-Versuch"], 0,
+   "Elektronen erzeugen an Kristallgittern ein Interferenzmuster, wie Röntgenstrahlen.", "Beugung.")
+mc("Warum nutzt man Elektronenmikroskope für sehr kleine Strukturen?", ["Beschleunigte Elektronen haben eine viel kleinere Wellenlänge als sichtbares Licht.", "Elektronen sind schwerer als Photonen.", "Elektronen sind farbig.", "Elektronen sind schneller als Licht."], 0,
+   "Das Auflösungsvermögen hängt von der Wellenlänge ab. Je kleiner λ, desto feinere Details lassen sich trennen.", "Wellenlänge.")
+mc("Wie ändert sich die de-Broglie-Wellenlänge eines Elektrons, wenn man die Beschleunigungsspannung erhöht?", ["Sie wird kleiner.", "Sie wird größer.", "Sie bleibt gleich.", "Sie wird negativ."], 0,
+   "Höhere Spannung bedeutet mehr kinetische Energie, mehr Impuls und damit kleineres λ = h : p.", "Mehr Impuls.")
+mc("Was besagt die Heisenbergsche Unschärferelation?", ["Ort und Impuls eines Teilchens lassen sich nicht gleichzeitig beliebig genau bestimmen.", "Messgeräte sind ungenau.", "Man kann nur die Masse messen.", "Photonen haben keine Energie."], 0,
+   "Δx · Δp ≥ h : (4π). Das ist keine Frage der Messtechnik, sondern eine Eigenschaft der Natur.", "Prinzipielle Grenze.")
+mc("Was geschieht mit der Ortsunschärfe, wenn man den Impuls eines Teilchens sehr genau festlegt?", ["Sie wird sehr groß.", "Sie wird null.", "Sie bleibt gleich.", "Sie halbiert sich."], 0,
+   "Das Produkt Δx · Δp hat eine untere Schranke. Sinkt Δp, muss Δx steigen.", "Produkt hat Untergrenze.")
+mc("Welche Aussage über das Doppelspaltexperiment mit einzelnen Elektronen ist richtig?", ["Auch bei einzelnen Elektronen baut sich nach vielen Ereignissen ein Interferenzmuster auf.", "Es entsteht nie ein Muster.", "Jedes Elektron erzeugt ein Streifenmuster.", "Es treffen alle Elektronen am selben Ort ein."], 0,
+   "Einzelne Elektronen treffen als Punkte auf, die Verteilung vieler Treffer folgt aber dem Interferenzmuster.", "Wahrscheinlichkeit.")
+mc("Was gibt das Betragsquadrat der Wellenfunktion |ψ|² an?", ["die Wahrscheinlichkeitsdichte, ein Teilchen an diesem Ort zu finden", "die Energie des Teilchens", "die Masse des Teilchens", "die Geschwindigkeit des Teilchens"], 0,
+   "Die Quantenmechanik macht nur Wahrscheinlichkeitsaussagen über Messergebnisse.", "Wahrscheinlichkeit.")
+tf("Ein einzelnes Photon kann am Doppelspalt „teilweise“ durch einen Spalt gehen und teilweise durch den anderen.", False,
+   "Falsch. Ein Photon wird als Ganzes nachgewiesen. Das Interferenzmuster ergibt sich erst aus der Verteilung vieler Photonen.", "Ein Photon wird ganz nachgewiesen.")
+mc("Wie funktioniert eine Solarzelle (Photovoltaik) im Kern?", ["Photonen lösen Ladungsträger im Halbleiter aus, es entsteht Spannung.", "Wärme dehnt Metall aus.", "Licht schmilzt Silizium.", "Sonnenlicht wird gespeichert."], 0,
+   "Das ist ein innerer Photoeffekt: Photonen heben Elektronen im Halbleiter ins Leitungsband.", "Innerer Photoeffekt.")
+mc("Welche Energie benötigt ein Photon mindestens, um in Silizium ein Elektron anzuregen (Bandlücke etwa 1,1 eV)?", ["etwa 1,1 eV", "etwa 11 eV", "etwa 0,01 eV", "beliebig wenig"], 0,
+   "Photonen mit weniger Energie als die Bandlücke werden vom Halbleiter nicht absorbiert.", "Bandlücke.")
+mc("Wofür nutzt man Leuchtdioden (LED)?", ["Elektronen und Löcher rekombinieren im Halbleiter und senden dabei Photonen aus.", "Sie erwärmen einen Draht bis zum Glühen.", "Sie reflektieren Licht.", "Sie erzeugen Röntgenstrahlen."], 0,
+   "Die Photonenenergie entspricht der Bandlücke: h · f ≈ E_Gap. Daraus ergibt sich die Farbe.", "Gegenteil der Solarzelle.")
+mc("Wie entsteht Röntgenstrahlung in einer Röntgenröhre?", ["Schnelle Elektronen werden in der Anode abgebremst oder regen Atome an.", "Durch Erhitzen der Anode bis zum Glühen.", "Durch Schall.", "Durch Magnete allein."], 0,
+   "Die Bremsstrahlung hat eine kurzwellige Grenze, bei der die gesamte kinetische Energie in ein Photon übergeht: e · U = h · f_max.", "Beschleunigte Elektronen.")
+calc("Elektronen werden mit 20 kV beschleunigt und erzeugen Röntgenbremsstrahlung. Wie groß ist die maximale Photonenenergie in keV?", "20 keV",
+     "Im Grenzfall wird die gesamte Elektronenenergie e · U = 20 keV auf ein Photon übertragen.", "e · U.")
+calc("Wie groß ist die Wellenlänge eines Photons mit 2,0 eV? (h · c = 1240 eV · nm, Ergebnis in nm)", "620 nm",
+     "λ = h · c : E = 1240 eV·nm : 2,0 eV = 620 nm. Das ist orangefarbenes Licht.", "λ = h · c : E.")
+calc("Welche Energie hat ein Photon mit λ = 400 nm in eV? (h · c = 1240 eV · nm)", "3,1 eV",
+     "E = h · c : λ = 1240 eV·nm : 400 nm = 3,1 eV.", "E = h · c : λ.", alt=["3.1 eV", "3,1"])
+mc("Welches Licht hat die energiereicheren Photonen?", ["blaues Licht", "rotes Licht", "grünes Licht", "alle gleich"], 0,
+   "Blau hat die größere Frequenz als Rot und deshalb die größere Photonenenergie.", "Kleineres λ.")
+mc("Welche Strahlung hat Photonen mit der größten Energie?", ["Gammastrahlung", "sichtbares Licht", "Radiowellen", "Infrarotstrahlung"], 0,
+   "Die Photonenenergie wächst mit der Frequenz: Radio < Infrarot < sichtbar < UV < Röntgen < Gamma.", "Kürzeste Wellenlänge.")
+mc("Warum gefährdet UV-Strahlung die Haut mehr als sichtbares Licht?", ["UV-Photonen tragen genug Energie, um Moleküle (z. B. DNA) zu verändern.", "UV ist heißer.", "UV hat mehr Masse.", "UV wird immer vollständig reflektiert."], 0,
+   "Entscheidend ist die Energie des einzelnen Photons, nicht die Gesamtintensität.", "Photonenenergie.")
+mc("Was versteht man unter Emissionsspektrum?", ["Das Licht, das ein Stoff selbst aussendet, zerlegt in seine Frequenzen", "Die Farbe eines Pigments", "Das Spiegelbild eines Gegenstands", "Die Temperatur eines Körpers"], 0,
+   "Glühende Gase senden Linienspektren, heiße Festkörper kontinuierliche Spektren aus.", "Aussendung.")
+mc("Wie ändert sich das Maximum der Strahlung eines heißen Körpers, wenn seine Temperatur steigt?", ["Es verschiebt sich zu kürzeren Wellenlängen.", "Es verschiebt sich zu längeren Wellenlängen.", "Es bleibt gleich.", "Es verschwindet."], 0,
+   "Wiensches Verschiebungsgesetz: λ_max · T = konstant. Heißere Sterne leuchten bläulich, kühlere rötlich.", "Glühender Stahl.")
+mc("Welche Beobachtung führte Planck 1900 zur Quantenhypothese?", ["die Strahlung eines schwarzen Körpers", "der Photoeffekt", "die Linienspektren des Wasserstoffs", "die Elektronenbeugung"], 0,
+   "Nur mit der Annahme, dass Energie in Portionen E = h · f ausgetauscht wird, ließ sich die gemessene Strahlungskurve erklären.", "Strahlungsgesetz.")
+tf("Ein Photon hat keine Ruhemasse, kann aber einen Impuls haben.", True,
+   "Richtig. Der Impuls beträgt p = h : λ. Er ermöglicht zum Beispiel Sonnensegel im All.", "Strahlungsdruck.")
+match("Ordne den Größen der Quantenphysik die passende Formel zu.", [["Photonenenergie", "E = h · f"], ["Photonenimpuls", "p = h : λ"], ["Einstein-Gleichung", "h · f = W_A + E_kin"], ["De-Broglie-Wellenlänge", "λ = h : (m · v)"]],
+      "Die vier Beziehungen verbinden Teilchen- und Wellenbild.", "Planck und de Broglie.")
+match("Ordne dem Experiment die Erkenntnis zu.", [["Photoeffekt", "Licht besteht aus Energieportionen"], ["Doppelspalt mit Licht", "Licht zeigt Interferenz"], ["Davisson-Germer-Versuch", "Elektronen zeigen Wellenverhalten"],
+      ["Millikan-Versuch", "Ladung ist gequantelt"]],
+      "Jedes Experiment zeigt einen Baustein der Quantenphysik.", "Vier Namen, vier Ideen.")
+order("Ordne die Schritte beim Photoeffekt.", ["Photon trifft auf die Metalloberfläche", "Photon überträgt seine Energie an ein Elektron", "Das Elektron überwindet die Austrittsarbeit", "Das Elektron verlässt das Metall mit Rest-Energie", "Im Stromkreis fließt ein Photostrom"],
+      "Ein Photon wirkt auf ein Elektron, entweder wird die Energie ganz übertragen oder gar nicht.", "Photon zuerst.")
+short("Wie heißt die Energiemenge, die mindestens nötig ist, um ein Elektron aus einem Metall zu lösen?", ["Austrittsarbeit", "Ablösearbeit"], "Jedes Metall hat eine eigene Austrittsarbeit, z. B. Zink etwa 4,3 eV.", "A…")
+short("Wie heißt das Teilchen des Lichts?", ["Photon", "Lichtquant", "Quant"], "Photonen sind Quanten des elektromagnetischen Feldes.", "Ph…")
+mc("Wie ändert sich die Grenzfrequenz beim Photoeffekt, wenn man ein Metall mit größerer Austrittsarbeit verwendet?", ["Sie wird größer.", "Sie wird kleiner.", "Sie bleibt gleich.", "Es gibt dann keine Grenzfrequenz."], 0,
+   "f_G = W_A : h. Je fester die Elektronen gebunden sind, desto energiereicher müssen die Photonen sein.", "f_G = W_A : h.")
+mc("Mit welchem Licht lässt sich bei Zink (Austrittsarbeit etwa 4,3 eV) ein Photoeffekt auslösen?", ["mit UV-Licht", "mit rotem Licht hoher Intensität", "mit Infrarotlicht", "mit Radiowellen"], 0,
+   "Rotes Licht hat nur etwa 1,8 eV pro Photon, UV-Licht über 4,3 eV. Auch sehr helles rotes Licht löst keine Elektronen aus.", "Photonenenergie über 4,3 eV.")
+tf("Ein Photon der Energie 2 eV kann aus einem Metall mit der Austrittsarbeit 3 eV ein Elektron auslösen, wenn man sehr lange wartet.", False,
+   "Falsch. Die Energie eines einzelnen Photons reicht nicht aus, und Photonen summieren ihre Energien nicht. Deshalb gibt es eine Grenzfrequenz.", "Ein Photon, ein Elektron.")
+mc("Was beobachtet man bei einer Vakuum-Photozelle, wenn die Lichtintensität bei gleicher Frequenz verdoppelt wird?", ["Der Photostrom verdoppelt sich ungefähr.", "Die Elektronen werden doppelt so schnell.", "Der Photostrom wird null.", "Die Gegenspannung verdoppelt sich."], 0,
+   "Doppelte Intensität bedeutet doppelt so viele Photonen pro Sekunde und damit doppelt so viele Elektronen.", "Photonen zählen.")
+calc("Ein Laser sendet pro Sekunde 10¹⁸ Photonen mit je 2 eV aus. Wie groß ist die Leistung in W? (1 eV = 1,6 · 10⁻¹⁹ J)", "0,32 W",
+     "Energie pro Sekunde: 10¹⁸ · 2 · 1,6 · 10⁻¹⁹ J = 0,32 J. Das sind 0,32 W.", "Photonenzahl mal Energie.", alt=["0.32 W", "0,32"])
+mc("Wie groß ist die Geschwindigkeit eines Photons im Vakuum?", ["etwa 300 000 km/s, unabhängig von der Frequenz", "abhängig von der Farbe", "null", "unendlich"], 0,
+   "Alle Photonen bewegen sich im Vakuum mit c. Photonen existieren nur als bewegte Quanten.", "Lichtgeschwindigkeit.")
+free("Erkläre, warum der Photoeffekt nur mit dem Photonenmodell, nicht mit der Wellentheorie des Lichts, verstanden werden kann. Gehe auf die Grenzfrequenz ein.",
+     "Nach der Wellentheorie sollte genügend intensives Licht jeder Frequenz Elektronen auslösen und die Elektronenenergie mit der Intensität wachsen. Beobachtet wird aber: Unterhalb einer Grenzfrequenz gibt es nie Elektronen, die Elektronenenergie hängt nur von der Frequenz ab, nicht von der Intensität. "
+     "Im Photonenmodell gibt ein Photon mit E = h · f seine Energie an ein Elektron ab. Reicht sie nicht für die Austrittsarbeit (h · f < W_A), wird kein Elektron ausgelöst. Es gilt h · f = W_A + E_kin.",
+     ["Grenzfrequenz nicht mit Wellentheorie erklärbar", "Photon überträgt Energie an ein Elektron", "Gleichung h · f = W_A + E_kin"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Atomhülle und Spektren
+TOPICS.append({"id": "atomhuelle", "name": "Atomhülle, Energieniveaus und Spektren", "grade": "11/12"})
+topic("atomhuelle")
+mc("Welche Erkenntnis lieferte der Rutherfordsche Streuversuch (1911)?", ["Die Masse eines Atoms ist in einem winzigen, positiv geladenen Kern konzentriert.", "Atome sind massive, gleichmäßig gefüllte Kugeln.", "Elektronen sind Wellen.", "Atome haben keine Elektronen."], 0,
+   "Die meisten α-Teilchen durchquerten die Goldfolie fast ungehindert, wenige wurden stark abgelenkt oder zurückgeworfen.", "Goldfolie.")
+mc("Welches Atommodell wurde durch den Rutherford-Versuch widerlegt?", ["das Thomsonsche Modell (Rosinenkuchen-Modell)", "das Kern-Hülle-Modell", "das Bohrsche Modell", "das Orbitalmodell"], 0,
+   "Nach Thomson sollten positive Ladung und Masse gleichmäßig verteilt sein. Dann hätte es keine Rückstreuung gegeben.", "Gleichmäßige Verteilung.")
+mc("Wie groß ist der Kern im Vergleich zum Atom?", ["etwa 10 000-mal kleiner im Durchmesser", "etwa gleich groß", "etwa doppelt so klein", "etwa 10-mal kleiner"], 0,
+   "Der Atomdurchmesser beträgt etwa 10⁻¹⁰ m, der Kerndurchmesser etwa 10⁻¹⁴ m.", "Fußballfeld und Stecknadel.")
+mc("Welche Schwäche hat das Rutherfordsche Atommodell?", ["Kreisende Elektronen müssten klassisch Energie abstrahlen und in den Kern stürzen.", "Es hat keinen Kern.", "Es erklärt die Streuung nicht.", "Es verlangt negative Protonen."], 0,
+   "Beschleunigte Ladungen senden elektromagnetische Wellen aus. Das Atom wäre nicht stabil. Bohr löste das Problem mit Postulaten.", "Abstrahlung.")
+mc("Was besagt das erste Bohrsche Postulat?", ["Elektronen bewegen sich auf bestimmten Bahnen strahlungsfrei.", "Elektronen strahlen ständig.", "Elektronen haben keine Energie.", "Der Kern strahlt Licht aus."], 0,
+   "Auf den erlaubten Bahnen hat das Elektron feste Energiewerte E₁, E₂, …, ohne dabei Energie abzustrahlen.", "Stationäre Zustände.")
+mc("Was besagt das zweite Bohrsche Postulat?", ["Beim Übergang zwischen zwei Zuständen wird ein Photon mit h · f = E_i − E_f ausgesandt oder aufgenommen.", "Elektronen springen nie.", "Photonen haben beliebige Energie.", "Die Energie nimmt stetig ab."], 0,
+   "Die Photonenenergie ist genau gleich dem Energieunterschied der beiden Zustände. Deshalb entstehen Linienspektren.", "Energiedifferenz.")
+mc("Welche Energiewerte hat das Wasserstoffatom (Bohr)?", ["E_n = −13,6 eV : n²", "E_n = 13,6 eV · n²", "E_n = −13,6 eV · n", "E_n = 13,6 eV : n"], 0,
+   "Der Grundzustand (n = 1) hat −13,6 eV, höhere Zustände liegen höher, bis 0 eV (Ionisierung). Die Energie ist negativ, weil das Elektron gebunden ist.", "n ist ganzzahlig.")
+calc("Wie groß ist die Energie des Wasserstoffatoms im Zustand n = 2 in eV? (E₁ = −13,6 eV)", "-3,4 eV",
+     "E₂ = −13,6 eV : 4 = −3,4 eV.", "Durch n² teilen.", alt=["−3,4 eV", "-3.4 eV", "-3,4", "−3,4"])
+calc("Wie viel Energie braucht man, um ein Wasserstoffatom im Grundzustand zu ionisieren, in eV?", "13,6 eV",
+     "Das Elektron muss von −13,6 eV auf 0 eV angehoben werden: ΔE = 13,6 eV.", "Ionisierungsenergie.", alt=["13.6 eV", "13,6"])
+calc("Ein Wasserstoffatom geht von n = 3 (−1,5 eV) in n = 2 (−3,4 eV) über. Wie groß ist die Photonenenergie in eV? (Ergebnis auf 0,1 eV gerundet)", "1,9 eV",
+     "E = E₃ − E₂ = −1,5 eV − (−3,4 eV) = 1,9 eV. Das Photon liegt im roten Bereich (Hα-Linie, 656 nm).", "Differenz der Niveaus.", alt=["1.9 eV", "1,9", "1,89 eV"])
+calc("Welche Wellenlänge hat ein Photon mit 1,9 eV? (h · c = 1240 eV · nm, Ergebnis auf 10 nm gerundet)", "650 nm",
+     "λ = 1240 eV·nm : 1,9 eV ≈ 653 nm, also etwa 650 nm.", "λ = h · c : E.", alt=["653 nm", "650", "653"])
+mc("Was ist ein Linienspektrum?", ["Ein Spektrum aus einzelnen scharfen Linien bestimmter Wellenlängen", "Ein lückenloser Regenbogen", "Ein Spektrum aus nur einer Farbe", "Ein Schwarzweißbild"], 0,
+   "Verdünnte, erhitzte Gase senden Licht nur bei bestimmten Wellenlängen aus, die für das Element charakteristisch sind.", "Gase leuchten in Linien.")
+mc("Was ist ein kontinuierliches Spektrum?", ["Ein lückenloses Spektrum, wie es heiße Festkörper (z. B. Glühwendel) senden", "Ein Spektrum aus einzelnen Linien", "Ein Spektrum ohne Farben", "Ein Spektrum nur im UV"], 0,
+   "Glühende Festkörper und Flüssigkeiten strahlen in allen Wellenlängen.", "Glühlampe.")
+mc("Was ist ein Absorptionsspektrum?", ["Ein kontinuierliches Spektrum mit dunklen Linien an den Wellenlängen, die das durchstrahlte Gas absorbiert hat", "Ein Spektrum mit hellen Linien auf dunklem Grund", "Ein Spektrum ohne Linien", "Ein Spektrum im Röntgenbereich"], 0,
+   "Das Gas nimmt genau die Photonen auf, die seinen Energieniveau-Abständen entsprechen. Die Fraunhoferschen Linien im Sonnenspektrum entstehen so.", "Dunkle Linien.")
+tf("Ein Gas absorbiert dieselben Wellenlängen, die es im heißen Zustand auch aussendet.", True,
+   "Richtig. Es sind die Übergänge zwischen denselben Energieniveaus, einmal aufwärts (Absorption), einmal abwärts (Emission).", "Kirchhoff.")
+mc("Wie kann man aus dem Sonnenspektrum auf die Zusammensetzung der Sonnenatmosphäre schließen?", ["Dunkle Linien (Fraunhofer-Linien) zeigen, welche Elemente absorbieren.", "Aus der Helligkeit allein.", "Gar nicht.", "Aus der Größe der Sonne."], 0,
+   "So wurde 1868 im Sonnenspektrum das Helium entdeckt, bevor man es auf der Erde fand.", "Helium.")
+mc("Wie nennt man die Linienserie des Wasserstoffs im sichtbaren Bereich?", ["Balmer-Serie", "Lyman-Serie", "Paschen-Serie", "Rutherford-Serie"], 0,
+   "Übergänge nach n = 2 liegen im sichtbaren Bereich (Balmer). Lyman (nach n = 1) liegt im UV, Paschen (nach n = 3) im Infrarot.", "Zweiter Zustand.")
+match("Ordne die Wasserstoff-Serie dem Endniveau zu.", [["Lyman-Serie", "Übergänge nach n = 1"], ["Balmer-Serie", "Übergänge nach n = 2"], ["Paschen-Serie", "Übergänge nach n = 3"]],
+      "Die Namen stammen von den Entdeckern der Linien.", "Je kleiner n, desto energiereicher.")
+mc("Welcher Wasserstoffübergang liefert die energiereichste Linie der Balmer-Serie?", ["Übergang aus sehr hohen Zuständen nach n = 2", "n = 3 nach n = 2", "n = 2 nach n = 1", "n = 4 nach n = 3"], 0,
+   "Je größer der Abstand der Niveaus, desto energiereicher das Photon. Für n → ∞ nach n = 2 beträgt die Energie 3,4 eV (Seriengrenze).", "Seriengrenze.")
+mc("Was geschieht beim Franck-Hertz-Versuch mit Quecksilberdampf?", ["Elektronen verlieren bei bestimmten Energien (4,9 eV) Energie durch unelastische Stöße.", "Elektronen werden schneller.", "Quecksilber verdampft nicht.", "Es entsteht Röntgenstrahlung."], 0,
+   "Der Strom bricht in regelmäßigen Spannungsabständen von etwa 4,9 V ein. Das beweist diskrete Energieniveaus der Atome.", "Diskrete Stufen.")
+mc("Wozu dient der Franck-Hertz-Versuch als Beleg?", ["Atome können Energie nur in festen Portionen aufnehmen.", "Atome sind teilbar.", "Licht ist eine Welle.", "Elektronen sind positiv geladen."], 0,
+   "Der Versuch bestätigte 1914 direkt die Existenz diskreter Energiezustände.", "Nobelpreis 1925.")
+mc("Welche Farbe hat das Licht, das beim Franck-Hertz-Versuch mit Quecksilber nach dem Stoß ausgesandt wird?", ["ultraviolett (λ ≈ 254 nm)", "rot", "grün", "gelb"], 0,
+   "4,9 eV entsprechen λ = 1240 eV·nm : 4,9 eV ≈ 253 nm, also UV-Licht.", "Rechne λ = h · c : E.")
+mc("Was ist die Ionisierungsenergie?", ["Die Energie, die nötig ist, um ein Elektron aus dem Atom ganz zu entfernen", "Die Energie des Kerns", "Die Energie eines Photons", "Die Masse des Elektrons"], 0,
+   "Für Wasserstoff beträgt sie 13,6 eV, für Helium etwa 24,6 eV.", "Ionisation.")
+mc("Welche Quantenzahl bestimmt im Bohr-Modell die Energie des Elektrons?", ["die Hauptquantenzahl n", "die Spinquantenzahl", "die Kernladungszahl", "die Massenzahl"], 0,
+   "n = 1, 2, 3, …: größeres n bedeutet höhere Energie und größeren mittleren Abstand vom Kern.", "n.")
+mc("Welche Aussage zum Orbitalmodell trifft zu?", ["Man kann nur die Wahrscheinlichkeit angeben, das Elektron in einem Raumbereich zu finden.", "Elektronen bewegen sich auf festen Kreisbahnen.", "Elektronen ruhen im Kern.", "Elektronen sind Würfel."], 0,
+   "In der Quantenmechanik beschreiben Orbitale Aufenthaltswahrscheinlichkeiten. Das Bohrsche Modell ist nur eine Näherung.", "|ψ|².")
+mc("Was besagt das Pauli-Prinzip?", ["Zwei Elektronen in einem Atom stimmen nie in allen Quantenzahlen überein.", "Elektronen dürfen sich nicht bewegen.", "Alle Elektronen sind im Grundzustand.", "Es gibt nur eine Elektronenschale."], 0,
+   "Daher können in einem Orbital höchstens zwei Elektronen mit entgegengesetztem Spin sitzen. Das erklärt den Schalenaufbau und das Periodensystem.", "Wolfgang Pauli.")
+mc("Wie viele Elektronen passen höchstens in die n-te Schale?", ["2 · n²", "n²", "2 · n", "n³"], 0,
+   "K-Schale: 2, L-Schale: 8, M-Schale: 18.", "2 · n².")
+calc("Wie viele Elektronen finden höchstens in der M-Schale (n = 3) Platz?", "18",
+     "2 · n² = 2 · 9 = 18.", "2 · n².")
+mc("Wie entsteht charakteristische Röntgenstrahlung?", ["Ein Elektron fällt aus einer äußeren Schale in eine durch Stoß freigewordene innere Schale.", "Der Kern zerfällt.", "Elektronen werden an der Anode gebremst.", "Photonen werden an Gittern gebeugt."], 0,
+   "Die ausgesandten Linien sind für das Anodenmaterial charakteristisch (K-, L-Linien).", "Innere Schale.")
+mc("Was unterscheidet Bremsstrahlung und charakteristische Strahlung im Röntgenspektrum?", ["Die Bremsstrahlung ist kontinuierlich, die charakteristische Strahlung besteht aus Linien.", "Beide sind gleich.", "Bremsstrahlung besteht aus Linien.", "Charakteristische Strahlung ist sichtbares Licht."], 0,
+   "Im Röntgenspektrum sitzen die scharfen Linien auf dem kontinuierlichen Untergrund.", "Kontinuum und Linien.")
+mc("Was bedeutet LASER?", ["Light Amplification by Stimulated Emission of Radiation", "Light Absorption by Spontaneous Energy Release", "Long And Strong Electric Radiation", "Linear Amplified Short Energy Rays"], 0,
+   "Lichtverstärkung durch stimulierte Emission von Strahlung.", "Englische Abkürzung.")
+mc("Was ist stimulierte Emission?", ["Ein Photon veranlasst ein angeregtes Atom zur Aussendung eines identischen Photons.", "Ein Atom sendet ohne Anlass Licht aus.", "Ein Atom absorbiert ein Photon.", "Ein Kern zerfällt."], 0,
+   "Das neue Photon hat gleiche Frequenz, Richtung und Phase. Dadurch entsteht kohärentes Laserlicht.", "Einstein 1917.")
+mc("Welche Besonderheit hat Laserlicht?", ["Es ist kohärent, nahezu einfarbig und stark gebündelt.", "Es ist weiß.", "Es hat kein Wellenverhalten.", "Es besteht aus Elektronen."], 0,
+   "Kohärenz bedeutet feste Phasenbeziehung der Wellen.", "Gleichschritt.")
+mc("Was ist eine Besetzungsinversion?", ["Mehr Atome im angeregten als im energieärmeren Zustand", "Alle Atome im Grundzustand", "Atome ohne Elektronen", "Gleiche Besetzung aller Niveaus"], 0,
+   "Nur dann überwiegt die stimulierte Emission die Absorption. Das erreicht man durch „Pumpen“.", "Pumpen.")
+mc("Welche Rolle spielt der Resonator (zwei Spiegel) in einem Laser?", ["Er schickt das Licht mehrfach durch das aktive Medium und verstärkt es.", "Er kühlt den Laser.", "Er absorbiert das Licht.", "Er erzeugt Elektronen."], 0,
+   "Durch einen teildurchlässigen Spiegel tritt ein Teil des Lichts als Laserstrahl aus.", "Zwei Spiegel.")
+mc("Wofür werden Laser eingesetzt?", ["z. B. Barcode-Scanner, Glasfaserkommunikation, Materialbearbeitung, Medizin", "zur Messung des Luftdrucks", "als Kühlmittel", "als Batterie"], 0,
+   "Die Bündelung und Kohärenz machen den Laser vielseitig einsetzbar.", "Mehrere Anwendungen.")
+mc("Warum leuchten Leuchtstoffröhren oder Neonlampen farbig?", ["Angeregte Gasatome senden Photonen bestimmter Energien aus.", "Das Glas ist gefärbt.", "Der Draht glüht.", "Die Elektronen sind farbig."], 0,
+   "Neon leuchtet rötlich-orange, Natrium gelb (589 nm).", "Linienspektrum.")
+mc("Was ist die Fluoreszenz?", ["Ein Stoff absorbiert Licht kürzerer Wellenlänge und sendet sofort Licht größerer Wellenlänge aus.", "Ein Stoff leuchtet stundenlang nach.", "Ein Stoff reflektiert Licht.", "Ein Stoff wird durchsichtig."], 0,
+   "Bei Leuchtstoffröhren wandelt die Beschichtung UV in sichtbares Licht um. Bei Phosphoreszenz dauert das Nachleuchten lange.", "Textmarker unter UV.")
+mc("Bei einem Spektrum wird weißes Licht durch Natriumdampf geschickt. Was beobachtet man?", ["Eine dunkle Linie bei etwa 589 nm im sonst kontinuierlichen Spektrum", "Nur eine gelbe Linie", "Ein Spektrum ohne Gelb", "Keinen Unterschied"], 0,
+   "Der Natriumdampf absorbiert genau die Photonen, die er auch aussenden könnte.", "Absorptionslinie.")
+mc("Mit welcher Methode kann man die Temperatur und Zusammensetzung ferner Sterne bestimmen?", ["durch Spektralanalyse ihres Lichts", "durch Wiegen", "durch Abtasten", "durch Fotografie mit Blitz"], 0,
+   "Linienlage zeigt die Elemente, Linienbreite und Kontinuum geben Hinweise auf Temperatur und Druck. Rot- oder Blauverschiebung zeigt die Bewegung.", "Spektrum.")
+calc("Eine Spektrallinie hat im Labor die Wellenlänge 500 nm. Im Licht einer Galaxie erscheint sie bei 505 nm. Um wie viel Prozent ist sie rotverschoben (λ-Zunahme)?", "1 %",
+     "Δλ : λ = 5 nm : 500 nm = 0,01 = 1 %. Die Galaxie entfernt sich mit etwa 1 % der Lichtgeschwindigkeit.", "Δλ : λ.", alt=["1", "0,01"])
+tf("Die Bohrsche Theorie erklärt alle Atome einschließlich Helium und Lithium exakt.", False,
+   "Falsch. Sie erklärt Wasserstoff und wasserstoffähnliche Ionen gut, für größere Atome braucht man die Quantenmechanik.", "Grenzen des Modells.")
+tf("Je größer die Hauptquantenzahl n, desto näher an 0 eV liegt die Energie des Elektrons im Wasserstoffatom.", True,
+   "Richtig. E_n = −13,6 eV : n² nähert sich 0 eV. Bei 0 eV ist das Elektron frei.", "Vorzeichen beachten.")
+tf("Ein Atom im Grundzustand kann ein Photon beliebiger Energie absorbieren.", False,
+   "Falsch. Es nimmt nur Photonen auf, deren Energie genau einem Niveauabstand entspricht (oder höher bei Ionisation).", "Nur passende Photonen.")
+order("Ordne die Energieniveaus des Wasserstoffatoms nach steigender Energie.", ["n = 1 (−13,6 eV)", "n = 2 (−3,4 eV)", "n = 3 (−1,5 eV)", "n = ∞ (0 eV)"],
+      "Je größer n, desto höher (weniger negativ) die Energie.", "Von sehr negativ bis null.")
+order("Ordne die Schritte der Lichtemission eines Gases in der Spektrallampe.", ["Elektronen werden im elektrischen Feld beschleunigt", "Elektronen stoßen mit Gasatomen", "Gasatome werden angeregt", "Angeregte Atome fallen in tiefere Zustände zurück", "Photonen bestimmter Wellenlängen werden ausgesandt"],
+      "Stoßanregung, danach Abregung unter Aussendung eines Photons.", "Stoß vor Licht.")
+short("Wie heißt der Zustand niedrigster Energie eines Atoms?", ["Grundzustand"], "Alle anderen Zustände nennt man angeregte Zustände.", "G…")
+short("Wie heißt der Physiker, der 1913 das Atommodell mit gequantelten Bahnen entwarf?", ["Bohr", "Niels Bohr"], "Niels Bohr kombinierte das Rutherford-Modell mit der Quantenhypothese.", "Dänischer Physiker.")
+free("Erkläre, wie Linienspektren entstehen und warum sie für ein chemisches Element charakteristisch sind. Nenne eine Anwendung.",
+     "Atome besitzen diskrete Energieniveaus. Wird ein Atom angeregt und fällt in ein tieferes Niveau zurück, sendet es ein Photon mit h · f = E_i − E_f aus. Da die Niveaus für jedes Element anders liegen, sind die Wellenlängen der Linien charakteristisch. "
+     "Anwendung: Spektralanalyse zur Bestimmung der Elemente in Sternen oder bei der Materialanalyse.",
+     ["diskrete Energieniveaus", "Photonenenergie = Energiedifferenz", "charakteristisch für jedes Element, Anwendung"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Kernphysik
+TOPICS.append({"id": "kernphysik", "name": "Kernphysik: Bindungsenergie, Zerfallsgesetz und Kernreaktionen", "grade": "11/12"})
+topic("kernphysik")
+mc("Was versteht man unter dem Massendefekt eines Atomkerns?", ["Die Masse des Kerns ist kleiner als die Summe der Massen seiner einzelnen Nukleonen.", "Der Kern hat zu viel Masse.", "Der Kern hat keine Masse.", "Die Masse der Elektronen fehlt."], 0,
+   "Beim Zusammenbau des Kerns wird Bindungsenergie frei. Nach E = m · c² entspricht sie einem Massenunterschied Δm.", "Nach Einstein.")
+mc("Wie hängt die Bindungsenergie mit dem Massendefekt zusammen?", ["E_B = Δm · c²", "E_B = Δm : c²", "E_B = Δm · c", "E_B = c² : Δm"], 0,
+   "1 u entspricht 931,5 MeV. Die Bindungsenergie ist die Energie, die man aufwenden muss, um den Kern in seine Nukleonen zu zerlegen.", "E = m · c².")
+calc("Ein Kern hat den Massendefekt 0,03 u. Wie groß ist seine Bindungsenergie in MeV? (1 u entspricht 931,5 MeV, Ergebnis auf 1 MeV gerundet)", "28 MeV",
+     "E_B = 0,03 · 931,5 MeV = 27,9 MeV ≈ 28 MeV. (Helium-4 hat Δm ≈ 0,0304 u.)", "Mit 931,5 MeV/u multiplizieren.", alt=["27,9 MeV", "28", "27.9 MeV"])
+calc("Helium-4 hat die Bindungsenergie 28,3 MeV. Wie groß ist die Bindungsenergie pro Nukleon in MeV? (Ergebnis auf 0,1 MeV gerundet)", "7,1 MeV",
+     "28,3 MeV : 4 Nukleonen ≈ 7,1 MeV.", "Teilen durch die Nukleonenzahl.", alt=["7.1 MeV", "7,1", "7,075 MeV"])
+mc("Bei welchem Kern ist die Bindungsenergie pro Nukleon am größten?", ["bei Eisen und Nickel (Massenzahl um 56 bis 62)", "bei Wasserstoff", "bei Uran", "bei Helium"], 0,
+   "Eisen-56 und Nickel-62 sind am festesten gebunden. Deshalb setzt Fusion leichter Kerne und Spaltung schwerer Kerne Energie frei.", "Maximum der Kurve.")
+mc("Warum setzt die Fusion leichter Kerne Energie frei?", ["Die Bindungsenergie pro Nukleon des Produkts ist größer als die der Ausgangskerne.", "Weil die Kerne kleiner sind.", "Weil Elektronen frei werden.", "Weil Kerne sich erhitzen."], 0,
+   "Der Kern wird fester gebunden. Der Unterschied der Bindungsenergien wird als kinetische Energie und Strahlung frei.", "Kurve der Bindungsenergie.")
+mc("Warum setzt auch die Spaltung eines Urankerns Energie frei?", ["Die Spaltprodukte haben eine größere Bindungsenergie pro Nukleon.", "Uran ist heiß.", "Die Kerne verlieren Masse als Elektronen.", "Neutronen sind negativ."], 0,
+   "Die Spaltprodukte liegen näher am Maximum der Kurve, die Differenz wird frei (etwa 200 MeV je Spaltung).", "Mittelschwere Kerne.")
+calc("Die Spaltung eines U-235-Kerns setzt etwa 200 MeV frei. Wie viele MeV sind das bei der Spaltung von 5 Kernen?", "1000 MeV",
+     "5 · 200 MeV = 1000 MeV.", "Multiplizieren.", alt=["1000"])
+mc("Wie lautet das Zerfallsgesetz für die Zahl N der noch nicht zerfallenen Kerne?", ["N(t) = N₀ · e^(−λ · t)", "N(t) = N₀ − λ · t", "N(t) = N₀ · λ · t", "N(t) = N₀ : t"], 0,
+   "λ ist die Zerfallskonstante. Die Zahl der Kerne nimmt exponentiell ab.", "Exponentialfunktion.")
+mc("Wie hängen Halbwertszeit T und Zerfallskonstante λ zusammen?", ["T = ln 2 : λ", "T = λ : ln 2", "T = λ · ln 2", "T = 1 : λ²"], 0,
+   "Nach der Zeit T ist N auf die Hälfte gesunken: e^(−λ · T) = ½.", "Halbierung.")
+calc("Ein Isotop hat die Zerfallskonstante λ = 0,0693 pro Stunde. Wie groß ist die Halbwertszeit in Stunden? (ln 2 = 0,693)", "10 h",
+     "T = ln 2 : λ = 0,693 : 0,0693 h = 10 h.", "T = ln 2 : λ.", alt=["10 Stunden", "10"])
+calc("Ein Präparat hat die Halbwertszeit 8 Tage. Wie viel Prozent der Kerne sind nach 24 Tagen noch vorhanden?", "12,5 %",
+     "24 Tage sind 3 Halbwertszeiten: (½)³ = 1/8 = 12,5 %.", "Halbwertszeiten zählen.", alt=["12,5", "12.5 %", "12.5"])
+calc("Von 800 000 Kernen sind nach 4 Halbwertszeiten noch wie viele vorhanden?", "50000",
+     "800 000 : 2⁴ = 800 000 : 16 = 50 000.", "Viermal halbieren.", alt=["50 000"])
+calc("Die Aktivität einer Probe beträgt 4000 Bq. Wie groß ist sie nach 2 Halbwertszeiten in Bq?", "1000 Bq",
+     "Die Aktivität nimmt wie die Kernzahl ab: 4000 Bq : 4 = 1000 Bq.", "Zweimal halbieren.", alt=["1000", "1 000 Bq"])
+mc("Was gibt die Aktivität einer radioaktiven Probe an?", ["die Anzahl der Zerfälle pro Sekunde", "die Masse der Probe", "die Zahl der Elektronen", "die Energie je Zerfall"], 0,
+   "Einheit: 1 Bq = 1 Zerfall pro Sekunde. Es gilt A = λ · N.", "Becquerel.")
+calc("In einer Probe sind 10¹² radioaktive Kerne mit λ = 0,001 pro Sekunde. Wie groß ist die Aktivität? Gib die Zehnerpotenz an: A = 10^x Bq, x = ?", "9",
+     "A = λ · N = 0,001 s⁻¹ · 10¹² = 10⁹ Bq.", "A = λ · N.", alt=["10^9", "10⁹ Bq"])
+mc("Wofür verwendet man die C-14-Methode?", ["zur Altersbestimmung organischer Funde bis etwa 50 000 Jahre", "zur Altersbestimmung von Gestein mit Millionen Jahren", "zur Messung der Temperatur", "zur Messung der Dichte"], 0,
+   "Lebende Organismen nehmen ständig C-14 auf, nach dem Tod zerfällt es mit T = 5730 Jahren. Aus dem Restanteil folgt das Alter.", "Radiokarbon.")
+calc("Eine Holzprobe enthält nur noch ein Viertel des C-14 lebender Bäume. Die Halbwertszeit beträgt 5730 Jahre. Wie alt ist die Probe in Jahren?", "11460 Jahre",
+     "Ein Viertel entspricht zwei Halbwertszeiten: 2 · 5730 = 11 460 Jahre.", "Zwei Halbierungen.", alt=["11 460 Jahre", "11460", "11 460"])
+match("Ordne dem Zerfall die Veränderung des Kerns zu.", [["α-Zerfall", "Ordnungszahl −2, Massenzahl −4"], ["β⁻-Zerfall", "Ordnungszahl +1, Massenzahl gleich"],
+      ["β⁺-Zerfall", "Ordnungszahl −1, Massenzahl gleich"], ["γ-Zerfall", "Ordnungszahl und Massenzahl bleiben gleich"]],
+      "Bei jedem Zerfall bleiben die Ladungszahl und die Nukleonenzahl insgesamt erhalten.", "Erhaltungssätze.")
+mc("Was entsteht, wenn Radium-226 (Z = 88) durch α-Zerfall zerfällt?", ["Radon-222 (Z = 86)", "Radon-226 (Z = 86)", "Actinium-226 (Z = 89)", "Thorium-222 (Z = 90)"], 0,
+   "Massenzahl 226 − 4 = 222, Ordnungszahl 88 − 2 = 86. Das ist Radon, ein radioaktives Edelgas.", "Zwei Protonen und zwei Neutronen weniger.")
+mc("Was entsteht, wenn Kohlenstoff-14 (Z = 6) durch β⁻-Zerfall zerfällt?", ["Stickstoff-14 (Z = 7)", "Bor-14 (Z = 5)", "Kohlenstoff-13", "Stickstoff-13"], 0,
+   "Ein Neutron wandelt sich in ein Proton, ein Elektron und ein Antineutrino. Die Massenzahl bleibt, die Ordnungszahl steigt um 1.", "Neutron → Proton.")
+mc("Welches Teilchen wird beim β⁻-Zerfall zusätzlich ausgesandt?", ["ein Antineutrino", "ein Neutron", "ein Proton", "ein Positron"], 0,
+   "Das Antineutrino wurde von Pauli postuliert, um den Energiesatz beim β-Zerfall zu retten.", "Pauli.")
+tf("Beim α-Zerfall bleibt die Anzahl der Nukleonen insgesamt erhalten.", True,
+   "Richtig. Ausgangskern: A Nukleonen. Tochterkern: A − 4, α-Teilchen: 4.", "Bilanz.")
+mc("Welche Strahlung wird schon durch ein Blatt Papier abgeschirmt?", ["α-Strahlung", "β-Strahlung", "γ-Strahlung", "keine"], 0,
+   "α-Teilchen sind doppelt positiv geladen und schwer. Sie haben in Luft nur wenige Zentimeter Reichweite.", "Größte Ionisation, kleinste Reichweite.")
+mc("Womit schirmt man γ-Strahlung wirksam ab?", ["dicken Blei- oder Betonwänden", "einem Blatt Papier", "Pappe", "einer Hand voll Luft"], 0,
+   "γ-Strahlung durchdringt viele Stoffe. Die Intensität nimmt mit der Dicke exponentiell ab.", "Hohe Dichte.")
+mc("Wie nennt man die Dosis, die die biologische Wirkung der Strahlung berücksichtigt?", ["Äquivalentdosis in Sievert (Sv)", "Energiedosis in Gray (Gy)", "Aktivität in Becquerel (Bq)", "Ladung in Coulomb (C)"], 0,
+   "Die Äquivalentdosis ist das Produkt aus Energiedosis und einem Strahlungswichtungsfaktor. α-Strahlung wirkt stärker als γ-Strahlung.", "Sievert.")
+calc("Ein Körper der Masse 70 kg nimmt 0,14 J γ-Strahlung auf. Wie groß ist die Energiedosis in mGy? (1 Gy = 1 J/kg)", "2 mGy",
+     "D = E : m = 0,14 J : 70 kg = 0,002 Gy = 2 mGy.", "D = E : m.", alt=["0,002 Gy", "0.002 Gy"])
+mc("Welche Aufgabe hat ein Geiger-Müller-Zählrohr?", ["Es weist ionisierende Strahlung nach, indem Ionisation einen Stromimpuls auslöst.", "Es erzeugt Strahlung.", "Es misst die Masse.", "Es schirmt Strahlung ab."], 0,
+   "Ein Teilchen ionisiert das Füllgas. Die Spannung im Zählrohr lässt eine Entladung entstehen, die als Knacken oder Zählimpuls registriert wird.", "Knacken.")
+mc("Was ist ein Isotop?", ["Atome mit gleicher Protonenzahl, aber verschiedener Neutronenzahl", "Atome mit gleicher Massenzahl, aber verschiedener Protonenzahl", "Atome mit gleicher Neutronenzahl", "Atome mit weniger Elektronen"], 0,
+   "Isotope gehören zum selben Element, haben aber unterschiedliche Massen, z. B. C-12 und C-14.", "Gleiches Element.")
+calc("Wie viele Neutronen hat ein Kern von Uran-235 (Ordnungszahl 92)?", "143",
+     "N = A − Z = 235 − 92 = 143.", "Massenzahl minus Protonenzahl.")
+mc("Welche Kernreaktion läuft im Reaktor eines Kernkraftwerks ab?", ["die durch Neutronen ausgelöste Spaltung von Uran-235", "die Fusion von Wasserstoff", "der α-Zerfall von Radon", "die Verbrennung von Uran"], 0,
+   "Ein Neutron spaltet U-235 in zwei Bruchstücke und setzt 2 bis 3 weitere Neutronen frei. Es kann eine Kettenreaktion entstehen.", "Neutron spaltet.")
+mc("Wozu dienen im Reaktor Moderatoren (z. B. Wasser)?", ["Sie bremsen die Neutronen ab, damit sie leichter weitere Kerne spalten.", "Sie beschleunigen die Neutronen.", "Sie erzeugen Neutronen.", "Sie absorbieren alle Neutronen."], 0,
+   "Langsame (thermische) Neutronen spalten U-235 mit viel größerer Wahrscheinlichkeit als schnelle.", "Abbremsen.")
+mc("Wozu dienen Steuerstäbe, zum Beispiel aus Cadmium oder Bor?", ["Sie absorbieren Neutronen und regeln so die Kettenreaktion.", "Sie erzeugen Neutronen.", "Sie kühlen das Wasser.", "Sie erzeugen Wärme."], 0,
+   "Werden sie tiefer eingefahren, nimmt die Neutronenzahl ab und die Leistung sinkt.", "Absorber.")
+mc("Was bedeutet der Multiplikationsfaktor k = 1 in einem Reaktor?", ["Die Kettenreaktion läuft gleichmäßig und stationär.", "Die Reaktion nimmt ab.", "Die Reaktion nimmt exponentiell zu.", "Es gibt keine Reaktion."], 0,
+   "k > 1: überkritisch (Leistung steigt), k < 1: unterkritisch (Reaktion erlischt).", "Gleichgewicht.")
+mc("Welche Bedingung muss für die Kernfusion erfüllt sein?", ["Sehr hohe Temperatur und hoher Druck, damit sich Kerne trotz Abstoßung nahekommen.", "Eine tiefe Temperatur.", "Ein Magnetfeld ersetzt alles.", "Wasser muss vorhanden sein."], 0,
+   "Die positiven Kerne stoßen sich ab. Sie müssen sehr schnell sein, in der Sonne etwa 15 Millionen Kelvin.", "Coulomb-Abstoßung.")
+mc("Welche Reaktion liefert in der Sonne die Energie?", ["Fusion von Wasserstoff zu Helium", "Spaltung von Uran", "Verbrennung von Wasserstoff", "Zerfall von Kohlenstoff"], 0,
+   "Vier Protonen verschmelzen über mehrere Schritte zu einem He-4-Kern, dabei werden 26,7 MeV frei.", "Proton-Proton-Reaktion.")
+calc("Bei der Fusion von vier Wasserstoffkernen zu einem Heliumkern werden 26,7 MeV frei. Wie viel Energie ist das für 3 Heliumkerne in MeV? (Ergebnis auf 0,1 MeV gerundet)", "80,1 MeV",
+     "3 · 26,7 MeV = 80,1 MeV.", "Multiplizieren.", alt=["80.1 MeV", "80,1"])
+calc("Die Sonne gibt eine Leistung von 4 · 10²⁶ W ab. Die Masse, die dabei pro Sekunde in Energie umgewandelt wird, folgt aus Δm = E : c². Wie viele Millionen kg sind das etwa pro Sekunde? (c = 3 · 10⁸ m/s, Ergebnis auf ganze Millionen kg gerundet)", "4444 Millionen kg",
+     "Δm = 4 · 10²⁶ J : 9 · 10¹⁶ m²/s² ≈ 4,4 · 10⁹ kg ≈ 4444 Millionen kg pro Sekunde.", "Δm = E : c².", alt=["4444", "4,4 Milliarden kg", "4,4 · 10⁹ kg"])
+mc("Welcher Vorteil wird der Kernfusion für die Energieversorgung nachgesagt?", ["Der Brennstoff (Wasserstoffisotope) ist reichlich vorhanden, und es fällt kein langlebiger Spaltmüll an.", "Sie ist bereits großtechnisch im Einsatz.", "Sie braucht keinen Brennstoff.", "Sie erzeugt keine Wärme."], 0,
+   "Bisher gibt es aber noch kein Fusionskraftwerk mit Nettoenergiegewinn im Dauerbetrieb.", "Noch in Entwicklung.")
+mc("Welcher Aufbau dient der Fusionsforschung mit magnetischem Einschluss?", ["Tokamak oder Stellarator", "Zyklotron", "Gaszentrifuge", "Dampfturbine"], 0,
+   "Das heiße Plasma wird durch starke Magnetfelder eingeschlossen, damit es die Wände nicht berührt. Der Stellarator Wendelstein 7-X steht in Greifswald.", "Plasma im Magnetfeld.")
+mc("Wie lautet die Äquivalenz von Masse und Energie?", ["E = m · c²", "E = m · c", "E = ½ · m · c", "E = m : c²"], 0,
+   "Einstein 1905. Schon kleine Massenänderungen entsprechen sehr großen Energien.", "Berühmteste Formel.")
+tf("Die Kernspaltung von Uran setzt pro Kilogramm Brennstoff viele Millionen Mal mehr Energie frei als die Verbrennung von Kohle.", True,
+   "Richtig. Pro Kernreaktion sind es MeV statt eV, also etwa eine Million Mal mehr Energie pro Teilchen.", "MeV statt eV.")
+tf("Bei jedem radioaktiven Zerfall bleibt die Gesamtladung erhalten.", True,
+   "Richtig. Ladungs-, Nukleonenzahl und Energie bleiben erhalten.", "Erhaltungssätze.")
+mc("Was versteht man unter natürlicher Strahlenbelastung in Deutschland?", ["etwa 2 bis 3 mSv pro Jahr durch Radon, kosmische und terrestrische Strahlung, Nahrung", "etwa 100 mSv pro Jahr", "keine Strahlung", "0,001 mSv pro Jahr"], 0,
+   "Der größte Anteil stammt vom Edelgas Radon. Eine Röntgenaufnahme der Lunge bringt etwa 0,02 mSv.", "Größenordnung mSv.")
+mc("Was versteht man unter dem Abstandsgesetz bei Strahlung einer punktförmigen Quelle?", ["Die Intensität nimmt mit dem Quadrat des Abstands ab.", "Die Intensität bleibt konstant.", "Die Intensität nimmt linear zu.", "Die Intensität nimmt mit der Wurzel zu."], 0,
+   "Doppelter Abstand bedeutet ein Viertel der Intensität. Abstand halten ist die einfachste Schutzmaßnahme.", "1 : r².")
+match("Ordne dem Strahlenschutzprinzip das Beispiel zu.", [["Abstand", "Quelle nicht mit den Händen anfassen"], ["Abschirmung", "Blei- oder Betonwand"], ["Zeit", "Aufenthalt in der Nähe kurz halten"], ["Aktivität", "möglichst geringe Menge verwenden"]],
+      "Diese Regeln gelten im Strahlenschutz für alle Arbeiten mit Strahlungsquellen.", "Vier A/Z-Regeln.")
+order("Ordne die Schritte einer Kettenreaktion im Reaktor.", ["Ein Neutron trifft einen U-235-Kern", "Der Kern spaltet sich in zwei Bruchstücke", "2 bis 3 Neutronen und Energie werden frei", "Moderatoren bremsen die Neutronen ab", "Die Neutronen spalten weitere Kerne"],
+      "Die Steuerstäbe halten die Zahl der Neutronen im Gleichgewicht.", "Neutron zuerst.")
+short("Wie nennt man die Zeit, in der die Hälfte der Kerne einer radioaktiven Probe zerfallen ist?", ["Halbwertszeit", "Halbwertzeit"], "Sie ist für jedes Isotop eine charakteristische Konstante.", "Halb...")
+short("Wie heißt die SI-Einheit der Aktivität?", ["Becquerel", "Bq"], "1 Bq entspricht einem Zerfall pro Sekunde.", "Nach einem französischen Physiker.")
+free("Erkläre, warum bei der Spaltung schwerer Kerne und bei der Fusion leichter Kerne Energie frei wird. Gehe auf die Bindungsenergie pro Nukleon ein.",
+     "Die Bindungsenergie pro Nukleon ist bei mittelschweren Kernen um Eisen am größten. Sowohl bei der Spaltung von Uran in mittelschwere Kerne als auch bei der Fusion leichter Kerne zu Helium entstehen Kerne, die fester gebunden sind. "
+     "Die Differenz der Bindungsenergien wird als Energie frei, was einem Massendefekt nach E = Δm · c² entspricht.",
+     ["Bindungsenergie pro Nukleon mit Maximum bei Eisen", "Produkte sind fester gebunden", "Massendefekt und E = Δm · c²"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Spezielle Relativitätstheorie
+TOPICS.append({"id": "relativitaet", "name": "Spezielle Relativitätstheorie", "grade": "11/12"})
+topic("relativitaet")
+mc("Welches Ergebnis lieferte der Michelson-Morley-Versuch (1887)?", ["Die Lichtgeschwindigkeit hängt nicht von der Bewegung der Erde ab.", "Licht braucht einen Äther.", "Licht ist unendlich schnell.", "Licht ist ein Teilchenstrom."], 0,
+   "Man fand keine Abhängigkeit der Lichtgeschwindigkeit von der Richtung relativ zur Erdbewegung. Der „Äther“ ließ sich nicht nachweisen.", "Kein Ätherwind.")
+mc("Was besagt das erste Postulat der Speziellen Relativitätstheorie?", ["Die physikalischen Gesetze gelten in allen Inertialsystemen in gleicher Form.", "Alle Beobachter sind in Ruhe.", "Es gibt ein ausgezeichnetes Bezugssystem.", "Die Zeit ist absolut."], 0,
+   "Relativitätsprinzip: Kein Inertialsystem ist gegenüber einem anderen ausgezeichnet.", "Gleichwertigkeit.")
+mc("Was besagt das zweite Postulat?", ["Die Lichtgeschwindigkeit im Vakuum ist in allen Inertialsystemen gleich groß.", "Licht ist unendlich schnell.", "Licht ist schneller, wenn die Quelle sich bewegt.", "Die Lichtgeschwindigkeit hängt von der Farbe ab."], 0,
+   "c ≈ 299 792 458 m/s gilt für jeden Beobachter, unabhängig von seiner Bewegung und der Bewegung der Quelle.", "Konstanz von c.")
+mc("Was ist ein Inertialsystem?", ["Ein Bezugssystem, in dem sich ein kräftefreier Körper geradlinig gleichförmig bewegt oder ruht", "Ein beschleunigtes Bezugssystem", "Ein rotierendes Bezugssystem", "Ein System ohne Beobachter"], 0,
+   "Jedes System, das sich relativ zu einem Inertialsystem mit konstanter Geschwindigkeit bewegt, ist ebenfalls ein Inertialsystem.", "Trägheitsgesetz gilt.")
+tf("Nach der klassischen Mechanik (Galilei) addieren sich Geschwindigkeiten einfach.", True,
+   "Richtig. Das gilt bei kleinen Geschwindigkeiten sehr gut, versagt aber bei Geschwindigkeiten nahe c.", "Vorläufer der Relativitätstheorie.")
+mc("Ein Zug fährt mit 100 km/h, ein Passagier geht mit 5 km/h in Fahrtrichtung. Welche Geschwindigkeit hat er relativ zum Boden nach der klassischen Mechanik?", ["105 km/h", "95 km/h", "100 km/h", "500 km/h"], 0,
+   "Die Geschwindigkeiten werden addiert: 100 + 5 = 105 km/h. Bei Lichtgeschwindigkeit gilt diese einfache Addition nicht.", "Addieren.")
+mc("Wie schnell ist das Licht einer Taschenlampe, die in einem mit 0,5 c fliegenden Raumschiff nach vorn leuchtet, im Ruhesystem der Erde?", ["c", "1,5 c", "0,5 c", "2 c"], 0,
+   "Nach dem zweiten Postulat ist die Lichtgeschwindigkeit in jedem System gleich c. Es gilt das relativistische Additionstheorem.", "Konstanz von c.")
+mc("Was versteht man unter Zeitdilatation?", ["Bewegte Uhren gehen aus Sicht eines ruhenden Beobachters langsamer.", "Alle Uhren gehen immer gleich.", "Die Zeit bleibt stehen.", "Uhren gehen schneller, wenn sie sich bewegen."], 0,
+   "Die Zeitspanne Δt, die der ruhende Beobachter misst, ist länger als die Eigenzeit Δt₀ der bewegten Uhr.", "Bewegte Uhren gehen nach.")
+mc("Wie lautet die Formel der Zeitdilatation?", ["Δt = Δt₀ : √(1 − v² : c²)", "Δt = Δt₀ · √(1 − v² : c²)", "Δt = Δt₀ · (1 − v : c)", "Δt = Δt₀ + v : c"], 0,
+   "Der Lorentzfaktor γ = 1 : √(1 − v² : c²) ist immer ≥ 1. Δt₀ ist die Eigenzeit, gemessen in dem System, in dem die Uhr ruht.", "Lorentzfaktor.")
+calc("Wie groß ist der Lorentzfaktor γ für v = 0,6 c?", "1,25",
+     "γ = 1 : √(1 − 0,36) = 1 : √0,64 = 1 : 0,8 = 1,25.", "√0,64 = 0,8.", alt=["1.25", "5/4"])
+calc("Wie groß ist der Lorentzfaktor γ für v = 0,8 c? (Ergebnis als Dezimalzahl auf 0,01 gerundet)", "1,67",
+     "γ = 1 : √(1 − 0,64) = 1 : 0,6 ≈ 1,67.", "√0,36 = 0,6.", alt=["1.67", "5/3"])
+calc("Ein Raumschiff fliegt mit 0,6 c. An Bord vergehen 10 Jahre. Wie viele Jahre vergehen für einen Beobachter auf der Erde?", "12,5 Jahre",
+     "Δt = γ · Δt₀ = 1,25 · 10 Jahre = 12,5 Jahre.", "γ = 1,25.", alt=["12,5", "12.5 Jahre", "12.5"])
+mc("Warum erreichen kosmische Myonen die Erdoberfläche, obwohl ihre Halbwertszeit in Ruhe nur 1,5 µs beträgt?", ["Wegen der Zeitdilatation zerfallen sie aus Sicht der Erde langsamer.", "Weil sie schneller als Licht sind.", "Weil sie sich nicht bewegen.", "Weil die Luft sie schützt."], 0,
+   "Bei v ≈ 0,99 c ist γ ≈ 7. Die Lebensdauer erscheint um diesen Faktor länger. Das ist ein experimenteller Beleg für die Zeitdilatation.", "Myonen in der Atmosphäre.")
+mc("Was versteht man unter Längenkontraktion?", ["Ein bewegter Körper erscheint in Bewegungsrichtung verkürzt.", "Ein Körper wird länger.", "Ein Körper bleibt immer gleich lang.", "Körper schrumpfen in alle Richtungen."], 0,
+   "l = l₀ · √(1 − v² : c²). Quer zur Bewegungsrichtung ändert sich nichts.", "Nur in Bewegungsrichtung.")
+calc("Ein Stab der Ruhelänge 10 m fliegt mit 0,6 c an dir vorbei. Welche Länge misst du in m?", "8 m",
+     "l = l₀ · √(1 − 0,36) = 10 m · 0,8 = 8 m.", "Faktor 0,8.")
+calc("Ein Raumschiff der Ruhelänge 100 m fliegt mit 0,8 c. Wie lang ist es für einen ruhenden Beobachter in m?", "60 m",
+     "l = l₀ · √(1 − 0,64) = 100 m · 0,6 = 60 m.", "Faktor 0,6.")
+tf("Beide Beobachter in zwei zueinander bewegten Inertialsystemen sehen die Uhr des jeweils anderen langsamer gehen.", True,
+   "Richtig. Die Zeitdilatation ist symmetrisch. Das Zwillingsparadoxon löst sich dadurch, dass ein Zwilling beschleunigt wird (kein Inertialsystem).", "Symmetrie.")
+mc("Worum geht es beim Zwillingsparadoxon?", ["Ein Zwilling reist mit hoher Geschwindigkeit und ist bei der Rückkehr jünger als der Daheimgebliebene.", "Beide sind gleich alt.", "Der Reisende ist älter.", "Zwillinge können nicht reisen."], 0,
+   "Der Reisende wechselt das Bezugssystem (Umkehr, Beschleunigung). Sein Weg durch die Raumzeit ist kürzer, seine Eigenzeit ist geringer.", "Beschleunigung ist entscheidend.")
+mc("Wie verändert sich die Masse eines Körpers bei Geschwindigkeiten nahe c, beschrieben mit der relativistischen Masse?", ["Sie nimmt zu: m = γ · m₀.", "Sie nimmt ab.", "Sie bleibt gleich.", "Sie wird null."], 0,
+   "Heute benutzt man meist die Ruhemasse m₀ und beschreibt den relativistischen Impuls p = γ · m₀ · v.", "Lorentzfaktor.")
+mc("Warum kann kein Körper mit Ruhemasse auf Lichtgeschwindigkeit beschleunigt werden?", ["Seine Energie und sein Impuls würden unendlich groß.", "Weil dazu ein Antrieb mit unendlich großem Schub nötig wäre.", "Weil die Masse null wird.", "Weil es keine Antriebe gibt."], 0,
+   "Je näher v an c kommt, desto stärker steigt γ. Für v = c wäre die benötigte Energie unendlich.", "γ geht gegen unendlich.")
+mc("Wie lautet die Gesamtenergie eines freien Körpers mit Ruhemasse m₀ und Geschwindigkeit v?", ["E = γ · m₀ · c²", "E = ½ · m₀ · v²", "E = m₀ · c", "E = m₀ · v²"], 0,
+   "Für v = 0 ergibt sich die Ruheenergie E₀ = m₀ · c². Die kinetische Energie ist E_kin = (γ − 1) · m₀ · c².", "Ruheenergie plus kinetische Energie.")
+calc("Wie groß ist die Ruheenergie von 1 g Masse in 10¹³ J? (c = 3 · 10⁸ m/s)", "9",
+     "E₀ = m · c² = 0,001 kg · 9 · 10¹⁶ m²/s² = 9 · 10¹³ J, soviel Energie setzt ein Kraftwerk in etwa einem Monat um.", "m in kg.", alt=["9 · 10¹³ J", "9*10^13"])
+calc("Ein Elektron hat die Ruheenergie 0,511 MeV. Wie groß ist seine Gesamtenergie bei γ = 2 in MeV?", "1,022 MeV",
+     "E = γ · m₀ · c² = 2 · 0,511 MeV = 1,022 MeV.", "E = γ · E₀.", alt=["1.022 MeV", "1,022", "1,02 MeV"])
+mc("Wie ändert sich die kinetische Energie bei relativistischen Geschwindigkeiten im Vergleich zu ½ · m · v²?", ["Sie wächst stärker, denn bei v → c geht sie gegen unendlich.", "Sie bleibt gleich.", "Sie wächst schwächer.", "Sie wird negativ."], 0,
+   "Die klassische Formel gilt nur für v ≪ c. Bei Teilchenbeschleunigern muss man relativistisch rechnen.", "Beschleuniger.")
+mc("Welche Beziehung gilt zwischen Energie, Impuls und Ruhemasse?", ["E² = (p · c)² + (m₀ · c²)²", "E = p · c · m₀", "E = p² : m₀", "E = m₀ · c · p"], 0,
+   "Für Photonen (m₀ = 0) folgt E = p · c, passend zu E = h · f und p = h : λ.", "Pythagoras der Energie.")
+mc("Wie nennt man das vierdimensionale Gebilde aus drei Raumkoordinaten und der Zeit?", ["Raumzeit", "Zeitraum", "Vakuum", "Äther"], 0,
+   "Minkowski fasste Raum und Zeit 1908 zur Raumzeit zusammen.", "Minkowski.")
+mc("Was ist ein Ereignis in der Relativitätstheorie?", ["ein Vorgang an einem bestimmten Ort zu einer bestimmten Zeit", "ein Experiment", "ein Teilchen", "ein Gesetz"], 0,
+   "Ein Ereignis wird durch die vier Koordinaten (x, y, z, t) beschrieben.", "Raum und Zeit.")
+mc("Was bedeutet Gleichzeitigkeit in der Relativitätstheorie?", ["Ereignisse, die in einem System gleichzeitig sind, müssen es in einem bewegten System nicht sein.", "Gleichzeitigkeit ist absolut.", "Es gibt keine Gleichzeitigkeit.", "Zeit gibt es nicht."], 0,
+   "Die Relativität der Gleichzeitigkeit ist eine Folge der konstanten Lichtgeschwindigkeit.", "Blitze am Zug.")
+mc("Zwei Blitze schlagen aus Sicht eines Beobachters am Bahnsteig gleichzeitig in die Zugspitze und das Zugende. Was sieht ein Beobachter im fahrenden Zug?", ["Der vordere Blitz schlug früher ein.", "Beide gleichzeitig.", "Der hintere Blitz schlug früher ein.", "Es gab keine Blitze."], 0,
+   "Der Zug bewegt sich dem vorderen Lichtsignal entgegen, es erreicht ihn früher.", "Einsteins Gedankenexperiment.")
+mc("Welche Geschwindigkeit ist die obere Grenze für die Ausbreitung von Informationen?", ["die Lichtgeschwindigkeit im Vakuum", "die Schallgeschwindigkeit", "unbegrenzt", "die Fluchtgeschwindigkeit"], 0,
+   "Kein Signal kann sich schneller als c ausbreiten. So bleibt die Kausalität gewahrt.", "c.")
+calc("Das Licht der Sonne benötigt 8,3 Minuten zur Erde (150 Millionen km). Wie viele Minuten braucht es für den doppelten Abstand?", "16,6 Minuten",
+     "Zeit = Weg : c, bei doppeltem Weg also die doppelte Zeit: 16,6 min.", "Proportional.", alt=["16,6", "16.6 Minuten", "16.6"])
+calc("Ein Lichtjahr ist die Strecke, die Licht in einem Jahr zurücklegt, also etwa 9,5 Billionen km. Wie viele Jahre braucht ein Lichtsignal für 4,3 Lichtjahre (Entfernung zu Proxima Centauri)?", "4,3 Jahre",
+     "Per Definition: Ein Lichtsignal braucht 1 Jahr pro Lichtjahr.", "Definition.", alt=["4,3", "4.3 Jahre", "4.3"])
+mc("Warum ist das Licht ferner Galaxien rotverschoben?", ["Das Universum expandiert und dehnt die Wellenlängen.", "Weil die Galaxien rot sind.", "Weil Licht schwerer wird.", "Weil Licht langsamer wird."], 0,
+   "Die kosmologische Rotverschiebung ist ein Hinweis auf die Expansion des Weltalls (Hubble 1929).", "Hubble.")
+mc("Was beschreibt die Allgemeine Relativitätstheorie zusätzlich zur Speziellen?", ["die Gravitation als Krümmung der Raumzeit", "die Elektrizität", "das Verhalten von Atomen", "die Zeitdilatation allein"], 0,
+   "Massen krümmen die Raumzeit, andere Körper bewegen sich entlang gekrümmter Bahnen (Einstein 1915).", "Gravitation.")
+mc("Was ist ein Schwarzes Loch?", ["Ein Objekt mit so starker Gravitation, dass auch Licht nicht entkommen kann", "Ein dunkler Planet", "Ein Loch im Weltraum", "Ein erloschener Stern ohne Masse"], 0,
+   "Hinter dem Ereignishorizont führt kein Weg nach außen. Der Schwarzschild-Radius beträgt r_s = 2 · G · M : c².", "Ereignishorizont.")
+mc("Welches Phänomen bestätigte 1919 die Lichtablenkung im Gravitationsfeld der Sonne?", ["Sternpositionen bei einer totalen Sonnenfinsternis", "Mondphasen", "Sonnenflecken", "Planetenbahnen"], 0,
+   "Die Messung von Eddington stützte die Vorhersage der Allgemeinen Relativitätstheorie.", "Eddington.")
+mc("Welche Messung bestätigte 2015 direkt die Allgemeine Relativitätstheorie?", ["der Nachweis von Gravitationswellen", "der Nachweis des Higgs-Teilchens", "die Entdeckung des Neutrons", "die Messung der Rotverschiebung"], 0,
+   "LIGO registrierte Gravitationswellen von zwei verschmelzenden Schwarzen Löchern.", "LIGO.")
+mc("Warum müssen GPS-Satelliten relativistische Effekte berücksichtigen?", ["Ihre Uhren gehen wegen Bewegung und schwächerer Gravitation anders als Uhren am Boden.", "Weil sie schneller als Licht fliegen.", "Weil sie keine Uhren haben.", "Weil sie sehr groß sind."], 0,
+   "Ohne Korrektur würde der Positionsfehler pro Tag viele Kilometer betragen.", "Anwendung im Alltag.")
+tf("Die Spezielle Relativitätstheorie gilt nur für sehr schnelle Teilchen, für Alltagsgeschwindigkeiten ist sie falsch.", False,
+   "Falsch. Sie gilt immer. Bei kleinen Geschwindigkeiten nähert sie sich der klassischen Mechanik an, die Abweichungen sind dann nicht messbar.", "Grenzfall.")
+tf("Ein Körper mit Ruhemasse kann in einem Inertialsystem schneller als das Licht fliegen.", False,
+   "Falsch. Die Lichtgeschwindigkeit ist eine Obergrenze für Körper mit Ruhemasse.", "Grenze c.")
+tf("Ein Photon hat Impuls, aber keine Ruhemasse.", True,
+   "Richtig. Es hat E = p · c und bewegt sich immer mit c.", "p = E : c.")
+tf("Der Lorentzfaktor γ kann kleiner als 1 sein.", False,
+   "Falsch. γ = 1 : √(1 − v² : c²) ist für alle v < c größer oder gleich 1.", "Wurzel kleiner 1.")
+match("Ordne dem Begriff die Bedeutung zu.", [["Eigenzeit", "Zeit, gemessen von einer mit dem Objekt mitbewegten Uhr"], ["Ruhelänge", "Länge in dem System, in dem der Körper ruht"], ["Lorentzfaktor", "γ = 1 : √(1 − v² : c²)"], ["Raumzeit", "vierdimensionales Kontinuum aus Raum und Zeit"]],
+      "Diese Begriffe tauchen in allen Aufgaben der Speziellen Relativitätstheorie auf.", "Mitbewegt.")
+match("Ordne dem Effekt die passende Ursache zu.", [["Zeitdilatation", "Konstanz der Lichtgeschwindigkeit"], ["Längenkontraktion", "bewegtes Objekt in Bewegungsrichtung"], ["E = m · c²", "Äquivalenz von Masse und Energie"], ["Rotverschiebung ferner Galaxien", "Expansion des Raumes"]],
+      "Alle diese Folgerungen stehen im Einklang mit Experimenten.", "Konsequenzen.")
+order("Ordne die Geschwindigkeiten nach ihrer Größe, die kleinste zuerst.", ["Fußgänger (5 km/h)", "Schall in Luft (340 m/s)", "Satellit im Orbit (7,7 km/s)", "Licht im Vakuum (300 000 km/s)"],
+      "Rechne alles in m/s um: 1,4 < 340 < 7700 < 300 000 000.", "Einheiten angleichen.")
+short("Wie heißt die Beziehung zwischen Masse und Energie bei Einstein?", ["E = m · c²", "E=mc²", "E = mc²", "E=m*c^2"], "Die Ruheenergie eines Körpers beträgt E₀ = m₀ · c².", "Berühmte Formel.")
+short("Wie heißt der Faktor γ = 1 : √(1 − v² : c²)?", ["Lorentzfaktor", "Lorentz-Faktor", "Gammafaktor"], "Er beschreibt, um welchen Faktor sich Zeit, Länge und Energie ändern.", "Hendrik Antoon …")
+free("Erkläre mit Hilfe der Zeitdilatation, warum Myonen aus der oberen Atmosphäre den Erdboden erreichen können, obwohl ihre Halbwertszeit nur 1,5 Mikrosekunden beträgt.",
+     "Myonen entstehen in etwa 10 bis 15 km Höhe und fliegen fast mit Lichtgeschwindigkeit. Ohne Relativität würden sie in 1,5 µs nur etwa 450 m weit kommen. Aus Sicht der Erde geht ihre Uhr wegen der Zeitdilatation langsamer: Δt = γ · Δt₀ mit γ ≈ 7 oder mehr. "
+     "Die Myonen leben deshalb länger und erreichen die Erdoberfläche. Aus Sicht der Myonen ist dagegen der Weg durch Längenkontraktion verkürzt.",
+     ["Myonen fliegen mit v nahe c", "Zeitdilatation verlängert die Lebensdauer aus Sicht der Erde", "alternativ Längenkontraktion im Ruhesystem des Myons"])
+
+
+# ------------------------------------------------------------------ Kl. 11/12: Thermodynamik
+TOPICS.append({"id": "thermodynamik", "name": "Thermodynamik: ideales Gas, Hauptsätze und Wärmekraftmaschinen", "grade": "11/12"})
+topic("thermodynamik")
+mc("Welche Eigenschaften hat das Modell „ideales Gas“?", ["Punktförmige Teilchen ohne gegenseitige Anziehung, die nur elastisch stoßen", "Teilchen mit großem Volumen", "Teilchen, die aneinander haften", "Teilchen, die sich nicht bewegen"], 0,
+   "Bei nicht zu hohem Druck und nicht zu tiefer Temperatur beschreibt das Modell reale Gase wie Luft sehr gut.", "Vereinfachtes Modell.")
+mc("Wie lautet die thermische Zustandsgleichung des idealen Gases?", ["p · V = n · R · T", "p · V = n : (R · T)", "p : V = n · R · T", "p + V = n · R · T"], 0,
+   "n ist die Stoffmenge in mol, R = 8,31 J/(mol·K) die universelle Gaskonstante, T die absolute Temperatur in K.", "R = 8,31.")
+calc("Wie groß ist die Temperatur 27 °C in Kelvin?", "300 K",
+     "T = 27 + 273 = 300 K. Für Gasgesetze muss immer in Kelvin gerechnet werden.", "T in K = ϑ in °C + 273.", alt=["300", "300,15 K"])
+calc("Ein Gas hat 600 K. Wie groß ist seine Temperatur in °C?", "327 °C",
+     "ϑ = T − 273 = 600 − 273 = 327 °C.", "Subtrahiere 273.", alt=["327", "326,85 °C"])
+mc("Was gilt bei einer isothermen Zustandsänderung eines idealen Gases?", ["p · V = konstant", "p : T = konstant", "V : T = konstant", "p · V² = konstant"], 0,
+   "Gesetz von Boyle-Mariotte: Bei konstanter Temperatur ist das Produkt aus Druck und Volumen konstant.", "T konstant.")
+mc("Was gilt bei einer isobaren Zustandsänderung eines idealen Gases?", ["V : T = konstant", "p · V = konstant", "p : T = konstant", "p · T = konstant"], 0,
+   "Gesetz von Gay-Lussac: Bei konstantem Druck ist das Volumen proportional zur absoluten Temperatur.", "p konstant.")
+mc("Was gilt bei einer isochoren Zustandsänderung eines idealen Gases?", ["p : T = konstant", "V : T = konstant", "p · V = konstant", "V · T = konstant"], 0,
+   "Bei konstantem Volumen ist der Druck proportional zur absoluten Temperatur (Amontons).", "V konstant.")
+calc("Ein Gas hat bei 1 bar das Volumen 6 L. Es wird isotherm auf 2 L zusammengedrückt. Wie groß ist der Druck dann in bar?", "3 bar",
+     "p₁ · V₁ = p₂ · V₂ ergibt p₂ = 1 bar · 6 L : 2 L = 3 bar.", "p · V = konstant.", alt=["3"])
+calc("Ein abgeschlossenes Gas hat bei 300 K den Druck 1,0 bar. Auf welchen Druck steigt er bei Erwärmung auf 600 K (konstantes Volumen)? Ergebnis in bar.", "2 bar",
+     "p : T = konstant, also p₂ = 1,0 bar · 600 : 300 = 2 bar.", "Mit Kelvin rechnen!", alt=["2", "2,0 bar", "2.0 bar"])
+calc("Ein Gas nimmt bei 250 K das Volumen 5 L ein. Wie groß ist das Volumen bei 300 K und gleichem Druck in L?", "6 L",
+     "V : T = konstant, also V₂ = 5 L · 300 : 250 = 6 L.", "Mit Kelvin rechnen.", alt=["6"])
+calc("Welches Volumen nimmt 1 mol eines idealen Gases bei 273 K und 101 300 Pa ein, in Litern? (R = 8,31 J/(mol·K), Ergebnis auf 0,1 L)", "22,4 L",
+     "V = n · R · T : p = 1 · 8,31 · 273 : 101 300 m³ ≈ 0,0224 m³ = 22,4 L (molares Normvolumen).", "p · V = n · R · T.", alt=["22.4 L", "22,4"])
+calc("Wie viel Stoffmenge enthält ein Gas mit p = 200 000 Pa, V = 0,01 m³ bei T = 300 K? (R = 8,3 J/(mol·K), Ergebnis auf 0,1 mol)", "0,8 mol",
+     "n = p · V : (R · T) = 200 000 · 0,01 : (8,3 · 300) mol ≈ 0,8 mol.", "n = p · V : (R · T).", alt=["0,80 mol", "0.8 mol", "0,8"])
+mc("Was beschreibt die Maxwell-Boltzmann-Verteilung?", ["die Verteilung der Geschwindigkeiten der Teilchen eines Gases", "die Verteilung der Massen", "die Verteilung der Ladungen", "die Verteilung der Wellenlängen"], 0,
+   "Nicht alle Teilchen sind gleich schnell. Mit steigender Temperatur verschiebt sich das Maximum zu höheren Geschwindigkeiten.", "Geschwindigkeitsverteilung.")
+mc("Welcher Zusammenhang gilt zwischen Temperatur und mittlerer kinetischer Energie der Gasteilchen?", ["E_kin = (3/2) · k_B · T", "E_kin = k_B : T", "E_kin = k_B · T²", "E_kin ist unabhängig von T"], 0,
+   "Die Temperatur ist ein Maß für die mittlere kinetische Energie der Teilchen: k_B = 1,38 · 10⁻²³ J/K.", "Boltzmann-Konstante.")
+mc("Wie wirkt sich eine Verdopplung der absoluten Temperatur auf die mittlere kinetische Energie der Teilchen aus?", ["Sie verdoppelt sich.", "Sie vervierfacht sich.", "Sie halbiert sich.", "Sie bleibt gleich."], 0,
+   "E_kin ist proportional zu T.", "E_kin ~ T.")
+mc("Wie ändert sich die mittlere Geschwindigkeit der Teilchen, wenn T vervierfacht wird?", ["Sie verdoppelt sich.", "Sie vervierfacht sich.", "Sie bleibt gleich.", "Sie halbiert sich."], 0,
+   "E_kin ~ v², also v ~ √T.", "v ~ √T.")
+mc("Wie erklärt die kinetische Gastheorie den Gasdruck?", ["Durch die Stöße der Teilchen auf die Gefäßwand", "Durch die Gewichtskraft der Teilchen", "Durch elektrische Anziehung", "Durch magnetische Kräfte"], 0,
+   "Viele Stöße übertragen Impuls auf die Wand. Die Kraft pro Fläche ist der Druck.", "Teilchenstöße.")
+mc("Was versteht man unter der inneren Energie U eines Gases?", ["die Summe aller Energien der ungeordneten Teilchenbewegung (und Wechselwirkung)", "die Energie der Bewegung des gesamten Gefäßes", "die Energie im Kern", "die Energie des Lichts"], 0,
+   "Beim idealen Gas ist U die Summe der kinetischen Energien der Teilchen. U steigt mit T.", "Teilchenenergie.")
+mc("Wie lautet der erste Hauptsatz der Thermodynamik?", ["ΔU = Q + W", "ΔU = Q · W", "ΔU = Q − W²", "ΔU = Q : W"], 0,
+   "Die Änderung der inneren Energie ist gleich der zugeführten Wärme plus der am System verrichteten Arbeit. Das ist der Energieerhaltungssatz.", "Energieerhaltung.")
+calc("Einem Gas werden 500 J Wärme zugeführt, und es verrichtet 200 J Arbeit nach außen (am System wird −200 J verrichtet). Wie groß ist die Änderung der inneren Energie in J?", "300 J",
+     "ΔU = Q + W = 500 J + (−200 J) = 300 J.", "Arbeit nach außen negativ.", alt=["300"])
+calc("Ein Gas wird um 40 J zusammengedrückt (W = +40 J) und gibt dabei 10 J Wärme ab (Q = −10 J). Wie groß ist ΔU in J?", "30 J",
+     "ΔU = Q + W = −10 J + 40 J = 30 J. Die innere Energie nimmt zu.", "Vorzeichen beachten.", alt=["30"])
+mc("Wie verhält sich ein ideales Gas bei isothermer Expansion?", ["Es nimmt Wärme auf und gibt Arbeit ab, ΔU = 0.", "Es kühlt sich ab.", "Es erwärmt sich.", "Es bleibt in Ruhe."], 0,
+   "Bei konstanter Temperatur bleibt U gleich. Die abgegebene Arbeit stammt aus der aufgenommenen Wärme.", "ΔU = 0.")
+mc("Was geschieht bei einer adiabatischen Kompression eines Gases?", ["Das Gas erwärmt sich, weil keine Wärme abgeführt wird.", "Das Gas kühlt sich ab.", "Das Gas bleibt kalt.", "Der Druck sinkt."], 0,
+   "Adiabatisch heißt ohne Wärmeaustausch (Q = 0). Die am Gas verrichtete Arbeit erhöht ΔU, also T. Beispiel: Fahrradpumpe.", "Q = 0.")
+mc("Warum kühlt sich Gas bei adiabatischer Expansion ab?", ["Es verrichtet Arbeit auf Kosten der inneren Energie.", "Es nimmt Wärme auf.", "Es wird komprimiert.", "Es verliert Teilchen."], 0,
+   "Entspannendes Gas, zum Beispiel aus einer Spraydose, wird kalt.", "Spraydose.")
+mc("Was versteht man unter der spezifischen Wärmekapazität c?", ["die Wärme, die 1 kg eines Stoffes um 1 K erwärmt", "die Temperatur eines Stoffes", "die Dichte", "die Leistung eines Heizers"], 0,
+   "Q = c · m · ΔT. Wasser hat c = 4,19 kJ/(kg·K), sehr hoch.", "Q = c · m · ΔT.")
+calc("Wie viel Wärme braucht man, um 2 kg Wasser von 20 °C auf 70 °C zu erwärmen? (c = 4,2 kJ/(kg·K)) Ergebnis in kJ.", "420 kJ",
+     "Q = c · m · ΔT = 4,2 kJ/(kg·K) · 2 kg · 50 K = 420 kJ.", "Q = c · m · ΔT.", alt=["420"])
+calc("Ein Kupferblock (m = 0,5 kg, c = 0,39 kJ/(kg·K)) wird von 20 °C auf 100 °C erwärmt. Wie viel Wärme in kJ? (Ergebnis auf 0,1 kJ)", "15,6 kJ",
+     "Q = 0,39 · 0,5 · 80 kJ = 15,6 kJ.", "Q = c · m · ΔT.", alt=["15.6 kJ", "15,6"])
+calc("In einem Kalorimeter werden 200 g Wasser (20 °C) mit 100 g Wasser (80 °C) gemischt. Welche Mischtemperatur stellt sich ein? Ergebnis in °C.", "40 °C",
+     "Wärmeabgabe gleich Wärmeaufnahme: 0,1 · (80 − T) = 0,2 · (T − 20). Daraus T = 40 °C.", "Q_ab = Q_auf.", alt=["40"])
+mc("Wie lautet der zweite Hauptsatz der Thermodynamik in der Formulierung nach Clausius?", ["Wärme fließt von selbst nur vom wärmeren zum kälteren Körper.", "Wärme fließt von selbst vom kälteren zum wärmeren Körper.", "Energie geht verloren.", "Temperaturen gleichen sich nie aus."], 0,
+   "Um Wärme vom Kalten zum Warmen zu transportieren, braucht man Arbeit (Kühlschrank, Wärmepumpe).", "Richtung des Wärmeflusses.")
+mc("Was beschreibt die Entropie S?", ["ein Maß für die Unordnung beziehungsweise die Zahl der möglichen Mikrozustände eines Systems", "die Temperatur", "die Masse", "die Ladung"], 0,
+   "Nach dem 2. Hauptsatz nimmt die Entropie in einem abgeschlossenen System nie ab.", "Unordnung.")
+mc("Welcher Vorgang ist irreversibel (nicht von selbst umkehrbar)?", ["Ein Tropfen Tinte verteilt sich im Wasser.", "Eine ideale Pendelschwingung ohne Reibung.", "Ein ideal elastischer Stoß.", "Das Schwingen einer reibungsfreien Feder."], 0,
+   "Vorgänge, bei denen die Entropie zunimmt, laufen nur in eine Richtung ab. Auch Wärmeleitung und Reibung sind irreversibel.", "Entropie nimmt zu.")
+mc("Was gibt der Wirkungsgrad einer Wärmekraftmaschine an?", ["η = W : Q_zu, das Verhältnis von abgegebener Arbeit zur zugeführten Wärme", "η = Q_zu : W", "η = W · Q_zu", "η = Q_ab : W"], 0,
+   "Der Wirkungsgrad ist immer kleiner als 1, weil immer Wärme Q_ab an die Umgebung abgegeben werden muss.", "Nutzen durch Aufwand.")
+calc("Eine Maschine nimmt 1000 J Wärme auf und gibt 600 J Wärme an die Umgebung ab. Wie groß ist ihr Wirkungsgrad in Prozent?", "40 %",
+     "W = Q_zu − Q_ab = 400 J, η = 400 J : 1000 J = 0,4 = 40 %.", "W = Q_zu − Q_ab.", alt=["40", "0,4"])
+mc("Wie lautet der maximal mögliche Wirkungsgrad (Carnot) einer Wärmekraftmaschine zwischen den Temperaturen T_h und T_k?", ["η = 1 − T_k : T_h", "η = 1 − T_h : T_k", "η = T_k : T_h", "η = T_h − T_k"], 0,
+   "Temperaturen in Kelvin. Je größer der Temperaturunterschied, desto höher der mögliche Wirkungsgrad.", "Kelvin!")
+calc("Eine Wärmekraftmaschine arbeitet zwischen 600 K und 300 K. Wie groß ist der Carnot-Wirkungsgrad in Prozent?", "50 %",
+     "η = 1 − 300 : 600 = 0,5 = 50 %.", "η = 1 − T_k : T_h.", alt=["50", "0,5"])
+calc("Dampf mit 500 K treibt eine Turbine, die Umgebung hat 300 K. Wie groß ist der maximal mögliche Wirkungsgrad in Prozent?", "40 %",
+     "η = 1 − 300 : 500 = 0,4 = 40 %.", "η = 1 − T_k : T_h.", alt=["40", "0,4"])
+tf("Mit einer Wärmekraftmaschine lässt sich Wärme vollständig in Arbeit umwandeln.", False,
+   "Falsch. Nach dem 2. Hauptsatz muss ein Teil der Wärme an das kältere Reservoir abgegeben werden. Der Wirkungsgrad ist stets kleiner als 1.", "2. Hauptsatz.")
+tf("Ein Perpetuum mobile erster Art würde mehr Energie abgeben, als es aufnimmt.", True,
+   "Richtig. Das widerspricht dem Energieerhaltungssatz (1. Hauptsatz) und ist unmöglich.", "Energie aus nichts.")
+tf("Ein Perpetuum mobile zweiter Art würde Wärme vollständig in Arbeit umwandeln. Es ist ebenfalls unmöglich.", True,
+   "Richtig. Es widerspricht dem 2. Hauptsatz der Thermodynamik.", "Kein 100 % Wirkungsgrad.")
+mc("Aus welchen Takten besteht der Viertakt-Ottomotor?", ["Ansaugen, Verdichten, Arbeiten, Ausstoßen", "Zünden, Kühlen, Pumpen, Rollen", "Verdichten, Kühlen, Aufladen, Tanken", "Ansaugen, Brennen, Schleudern, Pumpen"], 0,
+   "Im Arbeitstakt verbrennt das Gemisch, das heiße Gas dehnt sich aus und treibt den Kolben an.", "Vier Takte.")
+mc("Wie arbeitet ein Kühlschrank?", ["Er nimmt Wärme aus dem Innenraum auf und gibt sie mithilfe von Arbeit an die wärmere Umgebung ab.", "Er erzeugt Kälte aus nichts.", "Er vernichtet Wärme.", "Er transportiert Kälte ohne Energie."], 0,
+   "Der Kompressor leistet Arbeit. Die Wärme an der Rückseite entspricht Q_Innen + W.", "Umgekehrte Wärmekraftmaschine.")
+mc("Was versteht man unter der Leistungszahl einer Wärmepumpe?", ["das Verhältnis von abgegebener Heizwärme zur aufgewendeten elektrischen Arbeit", "das Verhältnis von Strom zu Spannung", "den Wirkungsgrad des Kompressors", "die Drehzahl"], 0,
+   "Typische Werte liegen bei 3 bis 5: Aus 1 kWh Strom entstehen 3 bis 5 kWh Heizwärme, weil Umweltwärme genutzt wird.", "Größer als 1.")
+calc("Eine Wärmepumpe mit der Leistungszahl 4 nimmt 2 kWh elektrische Energie auf. Wie viel Heizwärme gibt sie ab, in kWh?", "8 kWh",
+     "Q = 4 · 2 kWh = 8 kWh. 6 kWh stammen aus der Umwelt.", "Leistungszahl mal Energie.", alt=["8"])
+mc("Warum ist die Raumtemperatur bei offener Kühlschranktür auf Dauer nicht niedriger?", ["Der Kühlschrank gibt hinten mehr Wärme ab, als er vorn aufnimmt.", "Weil die Luft sich nicht abkühlt.", "Weil Wärme verschwindet.", "Weil die Tür nicht schließt."], 0,
+   "Der Kompressor führt zusätzlich Arbeit zu, die ebenfalls als Wärme an den Raum abgegeben wird.", "Energiebilanz.")
+mc("Was versteht man unter der absoluten Temperatur null (0 K)?", ["die tiefstmögliche Temperatur, etwa −273 °C", "die Gefriertemperatur von Wasser", "die Temperatur im Weltall", "die Zimmertemperatur"], 0,
+   "Bei 0 K ist die Teilchenbewegung auf ein Minimum reduziert. Der absolute Nullpunkt ist nicht erreichbar (3. Hauptsatz).", "−273,15 °C.")
+mc("Welche Aussage zum Wärmetransport stimmt?", ["Wärmestrahlung benötigt kein Medium.", "Wärmeleitung funktioniert im Vakuum.", "Konvektion funktioniert im Vakuum.", "Es gibt nur Konvektion."], 0,
+   "Strahlung kann auch durch das Vakuum übertragen werden, Leitung und Konvektion brauchen Stoff.", "Sonnenlicht.")
+mc("Wie lautet das Stefan-Boltzmann-Gesetz?", ["Die abgestrahlte Leistung eines schwarzen Körpers ist proportional zu T⁴.", "Die Leistung ist proportional zu T.", "Die Leistung ist proportional zu T².", "Die Leistung hängt nicht von T ab."], 0,
+   "P = σ · A · T⁴. Bei doppelter absoluter Temperatur wird 16-mal so viel abgestrahlt.", "Vierte Potenz.")
+calc("Die Temperatur eines schwarzen Körpers wird verdoppelt (in Kelvin). Auf das Wievielfache steigt die abgestrahlte Leistung?", "16",
+     "P ~ T⁴, also 2⁴ = 16.", "Vierte Potenz.", alt=["16-fach", "16 fache", "das 16-fache"])
+match("Ordne der Zustandsänderung die konstante Größe zu.", [["isotherm", "Temperatur"], ["isobar", "Druck"], ["isochor", "Volumen"], ["adiabatisch", "Wärmeaustausch gleich null"]],
+      "Die Vorsilben iso = gleich, therm = Wärme, bar = Druck, chor = Raum.", "Vorsilben.")
+match("Ordne dem Gesetz die Formel zu.", [["Boyle-Mariotte", "p · V = konstant"], ["Gay-Lussac", "V : T = konstant"], ["Amontons", "p : T = konstant"], ["allgemeine Gasgleichung", "p · V = n · R · T"]],
+      "Alle Gasgesetze sind Spezialfälle der allgemeinen Gasgleichung.", "Namen und Formeln.")
+order("Ordne die Takte eines Viertaktmotors.", ["Ansaugen des Kraftstoff-Luft-Gemischs", "Verdichten des Gemischs", "Zünden und Arbeiten (Expansion)", "Ausstoßen der Abgase"],
+      "Von den vier Takten liefert nur der dritte mechanische Arbeit.", "Zuerst muss etwas im Zylinder sein.")
+short("Wie heißt die SI-Einheit der absoluten Temperatur?", ["Kelvin", "K"], "Die Kelvin-Skala beginnt am absoluten Nullpunkt, 0 K = −273,15 °C.", "Lord …")
+short("Wie nennt man eine Zustandsänderung ohne Wärmeaustausch mit der Umgebung?", ["adiabatisch", "adiabat"], "Q = 0, deshalb ΔU = W.", "A…")
+free("Erkläre, warum der Wirkungsgrad einer Wärmekraftmaschine immer kleiner als 1 ist, und wovon der maximal mögliche Wirkungsgrad abhängt.",
+     "Nach dem 2. Hauptsatz kann Wärme nicht vollständig in Arbeit umgewandelt werden. Ein Teil der zugeführten Wärme muss an ein kälteres Reservoir abgegeben werden. "
+     "Der maximale (Carnot-)Wirkungsgrad ist η = 1 − T_k : T_h (Temperaturen in K). Er steigt mit der Temperatur der Wärmequelle und sinkt, wenn die Umgebung wärmer ist. Reale Maschinen erreichen wegen Reibung und Wärmeverlusten noch weniger.",
+     ["2. Hauptsatz: Abwärme unvermeidlich", "Formel η = 1 − T_k : T_h", "reale Maschinen schlechter"])
+
+
 def main(out):
-    pack = {"subject": "physik", "version": 4, "title": "Physik und Astronomie Klasse 7 bis 10 (Gymnasium Thüringen)",
-            "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
+    pack = {"subject": "physik", "version": 5, "title": "Physik und Astronomie Klasse 7 bis 12 (Gymnasium Thüringen)",
+            "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27; Qualifikationsphase nach den KMK-Bildungsstandards Physik (Allgemeine Hochschulreife)", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)
     print(len(T), "Aufgaben")
