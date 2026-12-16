@@ -106,6 +106,93 @@
    "flaechennutzungsplan",
    "pendler",
    "gebietsreform"
+  ],
+  "klimawandel": [
+   "klimawandel",
+   "treibhaus",
+   "klimaschutz",
+   "kohlenstoffdioxid",
+   "erderwaermung",
+   "meeresspiegel",
+   "pariser",
+   "emission"
+  ],
+  "zirkulation": [
+   "zirkulation",
+   "passat",
+   "monsun",
+   "el nino",
+   "elnino",
+   "walker",
+   "westwind",
+   "jetstream",
+   "corioliskraft",
+   "luftdruck"
+  ],
+  "geooekosysteme": [
+   "geooekosystem",
+   "landschaftszone",
+   "regenwald",
+   "tropen",
+   "hochgebirge",
+   "hoehenstufe",
+   "vegetationszone",
+   "alpen",
+   "anden"
+  ],
+  "stadtentwicklung": [
+   "stadtentwicklung",
+   "megacity",
+   "segregation",
+   "gentrifi",
+   "global city",
+   "schrumpfung",
+   "suburbanisierung",
+   "stadtgeografie",
+   "urban"
+  ],
+  "ressourcen": [
+   "ressource",
+   "rohstoff",
+   "reichweite",
+   "reserve",
+   "seltene erden",
+   "industriemineral",
+   "recycling",
+   "lagerstaette",
+   "bergbau"
+  ],
+  "wasser": [
+   "suesswasser",
+   "virtuelles wasser",
+   "wasserfussabdruck",
+   "wasserkonflikt",
+   "wasserknappheit",
+   "grundwasser",
+   "bewaesserung",
+   "wasserverbrauch"
+  ],
+  "globalisierung": [
+   "globalisierung",
+   "wertschoepfung",
+   "lieferkette",
+   "welthandel",
+   "transnational",
+   "outsourcing",
+   "standortfaktor",
+   "terms of trade"
+  ],
+  "strukturwandel": [
+   "strukturwandel",
+   "transformation",
+   "energiewende",
+   "energiewirtschaft",
+   "europaeische union",
+   "binnenmarkt",
+   "einzelhandel",
+   "tertiaer",
+   "treuhand",
+   "kohleausstieg"
   ]
  }
 }

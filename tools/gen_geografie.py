@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/geografie.json (Geografie Gymnasium Thüringen, Klasse 5 bis 10).
+"""Erzeugt mathewelt/backend/mathewelt/packs/geografie.json (Geografie Gymnasium Thüringen, Klasse 5 bis 12).
 
 Aufruf: python tools/gen_geografie.py mathewelt/backend/mathewelt/packs/geografie.json
 
@@ -123,6 +123,15 @@ TOPICS = [
     {"id": "wetter", "name": "Wetter und Wetterkarten", "grade": "9/10"},
     {"id": "landschaft", "name": "Landschaft, Geoökosysteme und Naturschutz in Thüringen", "grade": "9/10"},
     {"id": "demografie", "name": "Demografischer Wandel, Raumplanung und Mobilität", "grade": "9/10"},
+    {"id": "klimawandel", "name": "Klimawandel: Ursachen, Folgen und Klimaschutz", "grade": "11/12"},
+    {"id": "zirkulation", "name": "Atmosphärische und ozeanische Zirkulation (Passat, Monsun, El Niño)", "grade": "11/12"},
+    {"id": "geooekosysteme", "name": "Landschaftszonen und Geoökosysteme (Tropen, Hochgebirge)", "grade": "11/12"},
+    {"id": "stadtentwicklung", "name": "Stadtentwicklung: Megacities, Segregation und Schrumpfung", "grade": "11/12"},
+    {"id": "ressourcen", "name": "Natürliche Ressourcen: Reichweite, Industrieminerale und Seltene Erden", "grade": "11/12"},
+    {"id": "wasser", "name": "Süßwasser, virtuelles Wasser und Wasserkonflikte", "grade": "11/12"},
+    {"id": "globalisierung", "name": "Globalisierung, Wertschöpfungsketten und Welthandel", "grade": "11/12"},
+    {"id": "strukturwandel", "name": "Strukturwandel, Energiewirtschaft und EU-Wirtschaft", "grade": "11/12"},
+    # @@TOPICS
 ]
 
 # ------------------------------------------------------------------ Kontinente und Ozeane
@@ -1623,7 +1632,7 @@ tf("In Brasilien sind die Einkommensunterschiede zwischen Arm und Reich sehr gro
    "Richtig. Brasilien gehört zu den Ländern mit der ungleichsten Einkommensverteilung. Das zeigt sich etwa im Gegensatz von Favelas und reichen Vierteln.")
 mc("Was ist eine Freihandelszone?", ["ein Gebiet, in dem zwischen den Mitgliedsländern keine Zölle erhoben werden", "ein Duty-free-Laden am Flughafen",
    "ein Gebiet ohne Handel", "ein Naturschutzgebiet"], 0, "Beispiele sind der Raum des USMCA in Nordamerika und der Mercosur in Südamerika.", "Frei = ohne Zölle.")
-mc("Was ist ein Zoll?", ["eine Abgabe auf Waren, die über eine Grenze gebracht werden", "eine Längeneinheit für Straßen",
+mc("Was ist ein Einfuhrzoll im Welthandel?", ["eine Abgabe auf Waren, die über eine Grenze gebracht werden", "eine Längeneinheit für Straßen",
    "eine Steuer auf Einkommen", "ein Exportverbot"], 0,
    "Zölle verteuern Importe. Sie sollen die eigene Wirtschaft schützen, machen Waren für Verbraucher aber teurer.",
    "Es gibt auch die Längeneinheit Zoll, hier ist aber der Handel gemeint.")
@@ -2550,9 +2559,921 @@ free("Jonas wohnt in einem kleinen Dorf in Ostthüringen. Seine Schule soll schl
      "Eine Maßnahme wäre eine gemeinsame Schule mehrerer Dörfer mit gutem Schulbus oder eine Zuzugsförderung für Familien (Bauland, Kita).",
      ["zwei Ursachen (Geburten, Abwanderung, Alterung)", "eine sinnvolle Maßnahme"])
 
+# ------------------------------------------------------------------ 11/12: Klimawandel
+topic("klimawandel")
+mc("Was beschreibt der natürliche Treibhauseffekt?", ["Gase der Atmosphäre halten einen Teil der Wärmestrahlung der Erde zurück und erwärmen so die Erdoberfläche.",
+   "Die Sonne strahlt im Sommer stärker als im Winter.", "Die Atmosphäre reflektiert das gesamte Sonnenlicht ins All.", "Pflanzen geben Wärme an die Luft ab."], 0,
+   "Ohne den natürlichen Treibhauseffekt läge die mittlere Temperatur bei etwa −18 °C statt bei rund +15 °C. Er ist also Voraussetzung für Leben, wie wir es kennen.",
+   "Die Atmosphäre wirkt ähnlich wie das Glas eines Gewächshauses.")
+tf("Der natürliche Treibhauseffekt ist die Ursache des Klimawandels.", False,
+   "Der natürliche Treibhauseffekt macht die Erde bewohnbar. Der Klimawandel entsteht durch den zusätzlichen, vom Menschen verstärkten Treibhauseffekt.", "Unterscheide natürlich und zusätzlich.")
+mc("Um wie viel Grad Celsius erwärmt der natürliche Treibhauseffekt die Erde ungefähr?", ["um etwa 33 °C", "um etwa 3 °C", "um etwa 100 °C", "um etwa 0,3 °C"], 0,
+   "Die Mitteltemperatur liegt bei etwa +15 °C. Ohne Treibhausgase wären es etwa −18 °C. Der Unterschied beträgt rund 33 °C.", "−18 °C und +15 °C.")
+calcs("Ohne Treibhauseffekt läge die globale Mitteltemperatur bei −18 °C, mit ihm bei +15 °C. Um wie viel Grad erwärmt der Treibhauseffekt die Erde?",
+      ["33", "33 °C", "33 Grad", "33 K"], "15 − (−18) = 33. Der natürliche Treibhauseffekt erwärmt die Erde um 33 °C.", "Differenz zweier Temperaturen, Vorzeichen beachten.")
+multi("Welche Gase sind Treibhausgase?", ["Kohlenstoffdioxid (CO₂)", "Methan (CH₄)", "Distickstoffoxid (Lachgas, N₂O)", "Argon (Ar)"], [0, 1, 2],
+      "Argon ist ein Edelgas und strahlungsneutral. Wasserdampf ist ebenfalls ein wichtiges natürliches Treibhausgas.", "Einatomige Edelgase wirken nicht.")
+mc("Welches Treibhausgas trägt in der Summe am meisten zum zusätzlichen (anthropogenen) Treibhauseffekt bei?", ["Kohlenstoffdioxid", "Methan", "Distickstoffoxid", "Argon"], 0,
+   "CO₂ entsteht vor allem bei der Verbrennung von Kohle, Erdöl und Erdgas. Es hat den größten Anteil, weil es in sehr großen Mengen ausgestoßen wird.", "Es entsteht bei jeder Verbrennung.")
+mc("Woher stammt der größte Teil der zusätzlichen CO₂-Emissionen?", ["aus der Verbrennung fossiler Energieträger", "aus Vulkanausbrüchen", "aus der Atmung der Menschen", "aus dem Meerwasser"], 0,
+   "Vulkane stoßen zwar CO₂ aus, aber nur einen Bruchteil dessen, was Industrie, Verkehr und Heizungen freisetzen. Die Atmung gehört zum natürlichen Kreislauf.", "Kohle, Erdöl, Erdgas.")
+mc("Wie hoch war die CO₂-Konzentration der Atmosphäre vor der Industrialisierung ungefähr?", ["etwa 280 ppm", "etwa 28 ppm", "etwa 2 800 ppm", "etwa 420 ppm"], 0,
+   "Heute liegt der Wert bei über 420 ppm. Das ist der höchste Wert seit mindestens mehreren Hunderttausend Jahren.", "ppm = Teilchen pro Million Luftteilchen.")
+calcs("Die CO₂-Konzentration stieg von 280 ppm (vorindustriell) auf 420 ppm. Um wie viel Prozent ist sie gestiegen?", ["50", "50 %", "50 Prozent", "50%"],
+      "(420 − 280) : 280 = 140 : 280 = 0,5, also 50 %.", "Zuwachs durch Ausgangswert.")
+short("Wie heißt der Weltklimarat, der den Stand der Klimaforschung in Berichten zusammenfasst, mit seiner Abkürzung?", ["IPCC", "I.P.C.C."],
+      "IPCC steht für Intergovernmental Panel on Climate Change. Er wurde 1988 von der Weltorganisation für Meteorologie und dem UN-Umweltprogramm gegründet.", "Vier Buchstaben, englische Abkürzung.")
+tf("Der IPCC führt selbst Messungen durch und forscht in eigenen Laboren.", False,
+   "Der IPCC wertet die weltweit veröffentlichte Forschung aus und fasst sie zusammen. Tausende Fachleute arbeiten dafür ehrenamtlich.", "Er bewertet vorhandene Studien.")
+mc("Um wie viel Grad hat sich die globale Mitteltemperatur gegenüber der Zeit vor der Industrialisierung bis heute ungefähr erhöht?", ["um etwa 1,1 bis 1,5 °C", "um etwa 0,1 °C", "um etwa 5 °C", "um etwa 10 °C"], 0,
+   "Die Erwärmung ist über Land und in der Arktis stärker als der globale Mittelwert. Die letzten Jahre waren die wärmsten seit Beginn der Messungen.", "Es sind etwas mehr als ein Grad.")
+mc("Welche Folge der Erwärmung ist ein Grund für den globalen Meeresspiegelanstieg?", ["Schmelzen von Landeis und thermische Ausdehnung des Meerwassers", "Zunahme der Meeresströmungen", "mehr Niederschlag über den Ozeanen", "Absinken des Meeresbodens"], 0,
+   "Schmelzendes Meereis hebt den Meeresspiegel nicht, denn es schwimmt bereits. Landeis (Grönland, Antarktis, Gebirgsgletscher) schon. Warmes Wasser dehnt sich zusätzlich aus.", "Zwei Ursachen: mehr Wasser und wärmeres Wasser.")
+tf("Das Abschmelzen von schwimmendem Meereis in der Arktis lässt den Meeresspiegel stark ansteigen.", False,
+   "Schwimmendes Eis verdrängt schon so viel Wasser, wie es als Schmelzwasser hat. Anders ist es bei Eis, das auf Land liegt, etwa bei Grönland.", "Denke an einen Eiswürfel im Glas.")
+calcs("Der Meeresspiegel steigt aktuell um etwa 4 mm pro Jahr. Um wie viel Zentimeter steigt er bei gleichbleibender Rate in 50 Jahren?", ["20", "20 cm", "20 Zentimeter"],
+      "4 mm · 50 = 200 mm = 20 cm. Tatsächlich beschleunigt sich der Anstieg, die Zahl ist also eher eine Untergrenze.", "10 mm sind 1 cm.")
+match("Ordne die Rückkopplung ihrer Wirkung zu.",
+      [["Eis-Albedo-Rückkopplung", "Weniger helles Eis, dunklere Flächen nehmen mehr Wärme auf, die Erwärmung verstärkt sich."],
+       ["Permafrost-Rückkopplung", "Auftauende Böden setzen Methan und CO₂ frei, die Erwärmung verstärkt sich."],
+       ["Aufnahme von CO₂ durch die Ozeane", "Ozeane nehmen einen Teil des CO₂ auf und bremsen den Anstieg in der Luft."]],
+      "Positive Rückkopplungen verstärken, negative bremsen eine Veränderung.", "Verstärkt oder bremst der Effekt?")
+mc("Was bezeichnet die Albedo?", ["das Rückstrahlvermögen einer Oberfläche für Sonnenlicht", "die Menge des Niederschlags", "die Dichte der Luft", "die Länge des Tages"], 0,
+   "Frischer Schnee reflektiert bis zu 90 % des Lichts, dunkles Meerwasser nur etwa 6 %. Deshalb wirkt Eisschmelze verstärkend.", "Helle Flächen reflektieren viel.")
+mc("Was ist ein Kipppunkt im Klimasystem?", ["eine Schwelle, ab der sich ein Teilsystem schnell und kaum umkehrbar verändert", "der wärmste Tag eines Jahres", "ein Messgerät für Temperatur", "ein Wendepunkt der Erdbahn"], 0,
+   "Beispiele sind das Abschmelzen des Grönländischen Eisschildes oder das Absterben großer Teile des Amazonas-Regenwaldes. Wann genau Schwellen überschritten werden, ist wissenschaftlich unsicher.", "Ein Wippschalter, der umschlägt.")
+short("Wie nennt man den Zustand, in dem Menschen nicht mehr Treibhausgase ausstoßen, als der Atmosphäre wieder entzogen werden?", ["Klimaneutralität", "klimaneutral", "Netto-Null", "Nettonull", "Netto Null"],
+      "Dafür müssen Emissionen stark gesenkt und unvermeidbare Reste durch Senken wie Wälder oder Moore ausgeglichen werden.", "Das Wort hat mit der Rolle des Klimas zu tun: neutral.")
+mc("Was versteht man unter Klimaschutz im engeren Sinne (Mitigation)?", ["die Verminderung der Treibhausgasemissionen", "den Bau von Deichen", "die Bewässerung der Felder", "den Umzug aus Küstengebieten"], 0,
+   "Anpassung (Adaptation) bedeutet dagegen, mit den Folgen umzugehen, etwa durch Deiche oder hitzeresistente Pflanzen.", "Die Ursache bekämpfen.")
+match("Ordne die Maßnahme zu: Klimaschutz (Ursachen vermindern) oder Klimaanpassung (mit Folgen umgehen).",
+      [["Ausbau von Wind- und Solarenergie", "Klimaschutz"], ["Bau höherer Deiche an der Nordsee", "Klimaanpassung"],
+       ["Dachbegrünung zur Kühlung in Städten", "Klimaanpassung und Klimaschutz zugleich"], ["Energiesparende Gebäudedämmung", "Klimaschutz durch weniger Heizenergie"]],
+      "Viele Maßnahmen wirken auf beiden Ebenen. Wichtig ist, ob sie Ursachen oder Folgen betreffen.", "Ursache oder Folge?")
+mc("Was legt das Pariser Klimaabkommen von 2015 als Ziel fest?", ["Die Erwärmung soll deutlich unter 2 °C, möglichst unter 1,5 °C, begrenzt werden.", "Alle Staaten stellen sofort jede Industrie ein.", "Die CO₂-Konzentration soll auf 1 000 ppm steigen.", "Die Erwärmung soll mindestens 4 °C betragen."], 0,
+   "Als Vergleichswert gilt die vorindustrielle Zeit. Jeder Staat legt eigene Beiträge (NDCs) fest, die regelmäßig überprüft werden.", "Zwei Grenzwerte, 2 und 1,5.")
+tf("Das Kyoto-Protokoll von 1997 legte für Industriestaaten erstmals verbindliche Minderungsziele für Treibhausgase fest.", True,
+   "Entwicklungs- und Schwellenländer hatten damals keine verbindlichen Ziele. Das Pariser Abkommen bezieht dagegen alle Staaten ein.", "Das Protokoll gilt als Vorläufer des Pariser Abkommens.")
+mc("Wie unterscheiden sich Wetter und Klima, wenn man Klimawandel und Kaltwetterlagen vergleicht?", ["Klima ist der durchschnittliche Zustand der Atmosphäre über etwa 30 Jahre, Wetter der Zustand an einem Ort in kurzer Zeit.", "Wetter dauert Jahre, Klima Stunden.", "Es gibt keinen Unterschied.", "Klima gibt es nur in den Tropen."], 0,
+   "Ein kalter Wintertag widerlegt deshalb den Klimawandel nicht. Entscheidend sind langfristige Mittelwerte und Trends.", "Mindestens 30 Jahre Beobachtung.")
+mc("Welche natürliche Ursache von Klimaschwankungen führt über Zehntausende von Jahren zu Eis- und Warmzeiten?", ["Änderungen der Erdbahn und der Neigung der Erdachse (Milanković-Zyklen)", "Mondfinsternisse", "Wechsel der Jahreszeiten", "Erdbeben"], 0,
+   "Diese Zyklen verändern, wie viel Sonnenenergie auf welche Breiten trifft. Für die rasche Erwärmung seit etwa 1850 reichen sie als Erklärung nicht aus.", "Benannt nach dem serbischen Wissenschaftler Milutin Milanković.")
+mc("Was können Eisbohrkerne aus der Antarktis den Forschenden zeigen?", ["die Zusammensetzung der Atmosphäre und die Temperatur früherer Jahrtausende", "den heutigen Meeresspiegel", "die Anzahl der Pinguine", "die genaue Wetterlage von morgen"], 0,
+   "In den Eisschichten sind winzige Luftbläschen eingeschlossen. Daraus lassen sich CO₂-Gehalte über rund 800 000 Jahre ableiten.", "Das Eis konserviert alte Luft.")
+tf("Große Vulkanausbrüche können das Klima kurzfristig leicht abkühlen, weil Schwefelverbindungen in der Stratosphäre Sonnenlicht zurückwerfen.", True,
+   "Der Ausbruch des Pinatubo (1991) senkte die globale Temperatur für etwa ein bis zwei Jahre um rund 0,5 °C. Eine langfristige Erwärmung erklärt das nicht.", "Aerosole wirken wie ein Sonnenschirm.")
+mc("Welche Folge des Klimawandels betrifft besonders die Weltmeere durch die Aufnahme von CO₂?", ["Versauerung des Meerwassers", "Abnahme des Salzgehalts auf der ganzen Erde", "Vergrößerung der Wellen", "Abkühlung auf null Grad"], 0,
+   "CO₂ bildet mit Wasser Kohlensäure. Das schadet kalkbildenden Lebewesen wie Korallen und Muscheln.", "Kohlensäure macht das Wasser saurer.")
+cloze("Beim Verbrennen von Kohle entsteht das Treibhausgas ___. Das Gas ___ wird unter anderem im Reisanbau und von Wiederkäuern freigesetzt.",
+      [["Kohlenstoffdioxid", "CO2", "CO₂", "Kohlendioxid"], ["Methan", "CH4", "CH₄"]],
+      "Methan ist über 100 Jahre betrachtet etwa 28-mal so klimawirksam wie CO₂, verbleibt aber nur rund ein Jahrzehnt in der Atmosphäre.", "Zwei verschiedene Gase.")
+mc("Wie lange verbleibt ein großer Teil des ausgestoßenen CO₂ in der Atmosphäre?", ["viele Jahrhunderte bis Jahrtausende", "wenige Stunden", "etwa eine Woche", "genau ein Jahr"], 0,
+   "Deshalb ist die Wirkung heutiger Emissionen sehr langfristig. Ein Teil wird zwar vom Meer und von Pflanzen aufgenommen, der Rest bleibt lange.", "Deshalb nützt langes Warten nichts.")
+order("Bringe die Kette vom Ausstoß bis zu den Folgen in die richtige Reihenfolge.",
+      ["Verbrennung fossiler Energieträger setzt CO₂ frei", "Die CO₂-Konzentration in der Atmosphäre steigt", "Mehr Wärmestrahlung wird zurückgehalten, der Treibhauseffekt verstärkt sich",
+       "Die globale Mitteltemperatur steigt", "Gletscher schmelzen, der Meeresspiegel steigt"],
+      "Jedes Glied hängt vom vorigen ab. Rückkopplungen können einzelne Schritte noch verstärken.", "Beginne mit der Ursache.")
+mc("Wie wirkt sich der Klimawandel in Mitteleuropa voraussichtlich aus?", ["mehr Hitzeperioden, mehr Starkregen und häufiger Trockenphasen", "dauerhaft kältere Winter", "weniger Niederschläge in jeder Jahreszeit überall", "keine Veränderungen"], 0,
+   "Wärmere Luft nimmt mehr Wasserdampf auf, daher regnet es bei Gewittern stärker. Gleichzeitig verdunstet im Sommer mehr Wasser aus dem Boden.", "Extreme nehmen zu.")
+mc("Welche Region erwärmt sich im Vergleich zum globalen Mittel besonders stark?", ["die Arktis", "die Äquatorregion", "der Südpazifik", "der Atlantik vor Afrika"], 0,
+   "Die Arktis erwärmt sich etwa zwei- bis viermal so schnell wie der Durchschnitt (arktische Verstärkung). Wesentlich ist die Eis-Albedo-Rückkopplung.", "Hier schmilzt viel Eis.")
+mc("Was ist Emissionshandel?", ["Unternehmen brauchen Berechtigungen für ihren Treibhausgasausstoß, deren Gesamtmenge begrenzt ist und die handelbar sind.", "Der Verkauf von Autos ins Ausland", "Der Handel mit Frischluft in Flaschen", "Der Verkauf von Wetterdaten"], 0,
+   "In der EU gibt es das System seit 2005. Die Menge der Berechtigungen wird schrittweise gesenkt, der Preis macht Emissionen teurer.", "Begrenzte Menge plus Preis.")
+tf("Szenarien des IPCC sind genaue Wettervorhersagen für das Jahr 2100.", False,
+   "Szenarien zeigen mögliche Entwicklungen unter bestimmten Annahmen über Emissionen und Gesellschaft. Sie sind keine Wettervorhersagen.", "Wenn–dann-Aussagen.")
+short("Wie heißt die Abkürzung für Kohlenstoffdioxid?", ["CO2", "CO₂"], "Ein Kohlenstoffatom und zwei Sauerstoffatome bilden ein CO₂-Molekül.", "C und O mit einer Zahl.")
+mc("Welche Aussage über den Anstieg der CO₂-Konzentration seit 1958 am Mauna Loa (Hawaii) ist richtig?", ["Die Kurve zeigt einen langfristigen Anstieg mit jährlichen Schwankungen durch die Vegetation.", "Die Kurve fällt gleichmäßig.", "Die Kurve ist völlig waagerecht.", "Es gibt keine Schwankungen und keinen Trend."], 0,
+   "Die Keeling-Kurve schwankt jahreszeitlich, weil Pflanzen der Nordhalbkugel im Sommer CO₂ aufnehmen und im Winter weniger. Trotzdem steigt sie stetig.", "Sägezahn mit Aufwärtstrend.")
+mc("Welche Sektoren verursachen weltweit besonders viele Treibhausgase?", ["Energieerzeugung, Industrie, Verkehr und Landwirtschaft", "Bibliotheken", "Schulen", "Gärtnereien ohne Maschinen"], 0,
+   "Die Energiewirtschaft steht an erster Stelle. Auch Landnutzungsänderungen wie Rodung tragen bei.", "Wo wird viel Energie gebraucht?")
+tf("Die Treibhausgasemissionen pro Kopf sind weltweit in allen Staaten etwa gleich hoch.", False,
+   "Sie unterscheiden sich stark: In Industrie- und Erdölstaaten liegen sie bei mehr als 8 bis 15 t CO₂ pro Kopf, in vielen ärmeren Ländern unter 1 t. Das ist ein Argument in Gerechtigkeitsdebatten.", "Vergleiche Katar mit Mali.")
+mc("Welche Region ist besonders stark durch Meeresspiegelanstieg gefährdet?", ["niedrig gelegene Inselstaaten und Deltas wie Malediven und Bangladesch", "die Alpen", "die Hochebene Tibets", "die Sahara"], 0,
+   "Küstennahe Räume mit viel Bevölkerung und wenig Höhe sind besonders verwundbar. Viele dieser Staaten haben selbst kaum zu den Emissionen beigetragen.", "Wer liegt nur wenige Meter über dem Meer?")
+mc("Warum ist das Zwei-Grad-Ziel keine harmlose Grenze?", ["Schon bei 2 °C nehmen Extremwetter und Risiken für Ökosysteme deutlich zu.", "Bei 2 °C gibt es keine Folgen mehr.", "Es ist eine Vorgabe für die Schulferien.", "Es betrifft nur die Meeresströmungen."], 0,
+   "Die Grenze ist ein politisch gesetzter Orientierungswert. Bereits 1,5 °C bringen spürbare Folgen, bei 2 °C sind sie deutlich stärker.", "Es ist kein Schwellenwert „ab da erst Folgen“.")
+free("Mia sagt: „Wenn Deutschland allein weniger CO₂ ausstößt, bringt das für das Weltklima nichts.“ Nimm differenziert Stellung und nenne mindestens zwei Argumente.",
+     "Deutschland verursacht nur einen kleinen Teil der weltweiten Emissionen (etwa 2 %), der Beitrag pro Kopf ist aber vergleichsweise hoch. Das Klima ist ein globales Gemeingut: Jede Minderung zählt, "
+     "und Vorreiter können Technologien billiger machen und andere Staaten ermutigen. Andererseits wirken Maßnahmen nur, wenn viele Staaten mitmachen, deshalb braucht es internationale Abkommen. "
+     "Zudem liegt die historische Verantwortung bei den Industriestaaten.",
+     ["mindestens zwei Argumente", "Verweis auf globale Zusammenarbeit oder Vorbildfunktion", "sachlich und ausgewogen"])
+free("Erkläre mit Hilfe der Eis-Albedo-Rückkopplung, warum sich die Arktis schneller erwärmt als der Rest der Erde.",
+     "Eis und Schnee sind hell und reflektieren viel Sonnenlicht. Wenn es wärmer wird, schmilzt Eis, dunkles Meerwasser oder Land liegt frei und nimmt mehr Wärme auf. "
+     "Das führt zu weiterer Erwärmung und mehr Eisschmelze. Diese sich selbst verstärkende Rückkopplung erklärt die stärkere Erwärmung.",
+     ["Albedo von Eis erklärt", "Selbstverstärkung beschrieben"])
+
+# Ergänzung Klimawandel
+mc("Welche Aussage zu den Ursachen der heutigen Erwärmung ist wissenschaftlich gut belegt?", ["Der Mensch ist durch Treibhausgasemissionen die Hauptursache der Erwärmung seit etwa 1850.", "Allein die Sonnenaktivität erklärt die Erwärmung.", "Allein Vulkane erklären die Erwärmung.", "Die Erde erwärmt sich nicht."], 0,
+   "Die Sonnenaktivität blieb seit Jahrzehnten etwa gleich oder nahm leicht ab, während die Temperaturen stiegen. Messungen sprechen klar für den menschlichen Einfluss.", "Vergleiche die Verläufe von Sonne und Temperatur.")
+mc("Was ist ein CO₂-Fußabdruck?", ["die Menge an Treibhausgasen, die ein Mensch, Produkt oder Unternehmen insgesamt verursacht", "die Größe eines Schuhs", "die Spur eines Autos im Schnee", "die Fläche eines Waldes"], 0,
+   "Er wird meist in CO₂-Äquivalenten pro Jahr oder pro Produkt angegeben und hilft beim Vergleich von Lebensstilen.", "Eine Bilanz, kein echter Abdruck.")
+tf("Wälder und Moore können als Kohlenstoffsenken Treibhausgase aus der Atmosphäre binden.", True,
+   "Entwässerte Moore oder gerodete Wälder geben den gespeicherten Kohlenstoff dagegen wieder ab und werden zur Quelle.", "Senke nimmt auf, Quelle gibt ab.")
+short("Wie nennt man Fachleute der Atmosphären- und Klimaforschung, die das Wetter untersuchen?", ["Meteorologen", "Meteorologe", "Meteorologin", "Meteorologinnen"],
+      "Meteorologen untersuchen Wetter und Atmosphäre. Klimatologen betrachten die langfristigen Zustände.", "Von Meteor (Himmelserscheinung).")
+cloze("Der Weltklimarat heißt abgekürzt ___. Das Pariser Klimaabkommen wurde im Jahr ___ beschlossen.", [["IPCC"], ["2015"]],
+      "Der erste Bericht des IPCC erschien 1990. Das Abkommen von Paris trat 2016 in Kraft.", "Vier Buchstaben, Jahreszahl nach 2010.")
+match("Ordne Gas und Hauptquelle zu.",
+      [["Kohlenstoffdioxid", "Verbrennung von Kohle, Öl und Gas"], ["Methan", "Rinderhaltung, Reisanbau und Erdgasleckagen"], ["Lachgas (N₂O)", "Stickstoffdüngung in der Landwirtschaft"],
+       ["FCKW", "frühere Kühl- und Treibmittel"]],
+      "Jedes Gas hat eigene Quellen und eine eigene Treibhauswirksamkeit.", "Landwirtschaft taucht dreimal auf, Industrie einmal.")
+
+# ------------------------------------------------------------------ 11/12: Atmosphärische und ozeanische Zirkulation
+topic("zirkulation")
+mc("Was ist der Hauptantrieb der atmosphärischen Zirkulation?", ["die ungleiche Erwärmung der Erde durch die Sonne zwischen Äquator und Polen", "die Anziehungskraft des Mondes", "die Gezeiten", "Erdbeben"], 0,
+   "Am Äquator trifft die Strahlung steil auf, an den Polen flach. Die Atmosphäre gleicht diese Unterschiede durch Luftbewegungen teilweise aus.", "Wo ist es warm, wo kalt?")
+mc("Wie entsteht Wind?", ["Luft strömt vom Hochdruck- zum Tiefdruckgebiet.", "Luft strömt vom Tief- zum Hochdruckgebiet.", "Luft strömt immer von Ost nach West.", "Wind entsteht nur durch die Erdrotation."], 0,
+   "Je größer der Druckunterschied, desto stärker der Wind. Die Erdrotation lenkt die Strömung zusätzlich ab.", "Ausgleich von Druckunterschieden.")
+mc("Wie nennt man die Kraft, die bewegte Luft auf der Nordhalbkugel nach rechts, auf der Südhalbkugel nach links ablenkt?", ["Corioliskraft", "Zentrifugalkraft", "Gravitationskraft", "Reibungskraft"], 0,
+   "Sie entsteht durch die Erdrotation. Am Äquator ist sie null und nimmt zu den Polen zu.", "Benannt nach einem französischen Mathematiker.")
+short("Welche Kraft lenkt Winde durch die Erdrotation ab (Name mit C)?", ["Corioliskraft", "Coriolis-Kraft", "Coriolis", "Coriolis-Effekt", "Corioliseffekt"],
+      "Ohne diese Ablenkung würden Winde direkt von Hoch nach Tief wehen. Mit ihr entstehen Wirbel und ein Drehsinn um Hoch- und Tiefdruckgebiete.", "Gaspard Gustave de Coriolis.")
+mc("Wie heißt die Tiefdruckzone am Äquator, in der Passatwinde zusammenströmen und aufsteigen?", ["Innertropische Konvergenzzone (ITC)", "Subtropisches Hoch", "Polarfront", "Westwinddrift"], 0,
+   "Hier steigt feuchtwarme Luft auf, kühlt ab und führt zu Wolken und starken Regenfällen. Die ITC wandert mit dem Zenitstand der Sonne.", "Konvergenz = Zusammenströmen.")
+cloze("Die Passate wehen von den subtropischen ___ zum Äquator. Auf der Nordhalbkugel kommen sie aus ___, auf der Südhalbkugel aus Südosten.",
+      [["Hochdruckgebieten", "Hochdruckgürteln", "Hochdruckzonen", "Hochs", "Hochdruckgebiete"], ["Nordosten", "Nordost", "Nord-Osten"]],
+      "Wegen der Corioliskraft werden die Winde abgelenkt, deshalb weht der Passat nicht aus Norden, sondern aus Nordosten.", "Ablenkung nach rechts.")
+mc("Aus welcher Richtung weht der Nordost-Passat?", ["aus Nordosten", "aus Südwesten", "aus Westen", "aus Süden"], 0,
+   "Winde werden nach der Richtung benannt, aus der sie kommen. Der Name Passat stammt aus der Segelschifffahrt, wegen der beständigen Winde.", "Windrichtung = Herkunft.")
+mc("Welche Windzone herrscht in den gemäßigten Breiten, also auch in Deutschland?", ["die Westwindzone", "die Passatzone", "die Zone der Polarwinde", "die Zone der Monsune"], 0,
+   "Zwischen etwa 40° und 60° Breite überwiegen Westwinde. Sie bringen häufig feuchte Meeresluft vom Atlantik nach Mitteleuropa.", "Ozean liegt im Westen.")
+match("Ordne die Windzone der Region zu.",
+      [["Passate", "zwischen subtropischem Hoch und Äquator"], ["Westwinde", "mittlere Breiten, etwa 40° bis 60°"], ["polare Ostwinde", "rund um die Pole"], ["Windstillen (Kalmen)", "Zone am Äquator"]],
+      "Die Zonen ergeben ein symmetrisches System auf beiden Halbkugeln.", "Von Pol zu Äquator.")
+mc("Welche Zirkulationszelle bestimmt die Bewegung zwischen Äquator und etwa 30° Breite?", ["Hadley-Zelle", "Ferrel-Zelle", "Polare Zelle", "Walker-Zelle"], 0,
+   "In der Hadley-Zelle steigt Luft am Äquator auf, strömt in der Höhe polwärts, sinkt bei etwa 30° ab und fließt am Boden als Passat zurück.", "Benannt nach George Hadley (18. Jh.).")
+order("Bringe den Kreislauf der Hadley-Zelle auf der Nordhalbkugel in die richtige Reihenfolge.",
+      ["Luft wird am Äquator stark erwärmt und steigt auf", "In der Höhe strömt sie polwärts und kühlt ab", "Bei etwa 30° N sinkt die Luft ab",
+       "Am Boden strömt die Luft als Passat zum Äquator zurück"],
+      "So entsteht ein geschlossener Kreislauf. Die absinkende, trockene Luft erklärt die Wüsten der Subtropen.", "Aufsteigen, polwärts, absinken, zurück.")
+mc("Warum liegen viele große Wüsten wie die Sahara um die Wendekreise?", ["Dort sinkt trockene Luft ab und verhindert Wolkenbildung.", "Dort ist das Meer immer weit entfernt.", "Dort ist die Erde dicker.", "Dort gibt es keine Sonne."], 0,
+   "Absinkende Luft erwärmt sich und kann viel Wasserdampf aufnehmen. Wolken lösen sich auf, Niederschlag fällt kaum.", "Sinkende Luft, Hochdruck.")
+mc("Wie ändern sich die Niederschläge in den Tropen im Jahresverlauf?", ["Die Regenzeit folgt dem Zenitstand der Sonne mit der ITC.", "Es regnet jeden Tag gleich viel.", "Es regnet nur im Winter.", "Es regnet nie."], 0,
+   "Der Zenitstand wandert zwischen den Wendekreisen. Am Äquator gibt es zwei Regenzeiten, nahe den Wendekreisen nur eine.", "Die ITC folgt der Sonne.")
+mc("Was ist ein Monsun?", ["ein großräumiger Wind mit halbjährlichem Richtungswechsel und deutlichem Wechsel von Regen- und Trockenzeit", "ein Tropensturm", "ein Wind nur am Tag", "ein Gebirgswind"], 0,
+   "Das Wort stammt vom arabischen „mausim“ für Jahreszeit. Monsune sind besonders in Süd- und Südostasien prägend.", "Jahreszeitenwind.")
+mc("Wann bringt der Sommermonsun in Indien Regen?", ["etwa von Juni bis September", "von Dezember bis Februar", "ganzjährig", "nie"], 0,
+   "Im Sommer heizt sich Zentralasien stark auf, es entsteht Tiefdruck. Feuchte Meeresluft strömt vom Indischen Ozean ein und regnet ab.", "Im Sommer ist das Land wärmer als das Meer.")
+tf("Der Wintermonsun in Indien weht vom Land zum Meer und bringt meist trockenes Wetter.", True,
+   "Im Winter kühlt das Land stark ab, über Asien liegt ein Hoch. Die Luft strömt aus dem Landesinnern zum warmen Meer.", "Richtung umgekehrt zum Sommer.")
+mc("Welche Folge hat ein schwacher Monsun für Südasien?", ["Ernteausfälle und Wassermangel", "mehr Schnee im Himalaya", "keine Auswirkungen", "mehr Wintergetreide"], 0,
+   "Die Landwirtschaft in Indien hängt stark vom Sommermonsun ab. Zu viel Regen kann dagegen Überschwemmungen auslösen.", "Reis braucht Wasser.")
+mc("Wie nennt man die großräumige Zirkulation über dem tropischen Pazifik, bei der sich Luft in West-Ost-Richtung im Kreislauf bewegt?", ["Walker-Zirkulation", "Hadley-Zirkulation", "Monsun", "Passatwende"], 0,
+   "Sie ist nach dem britischen Meteorologen Gilbert Walker benannt, der Druckschwankungen zwischen Ost und West im Pazifik beschrieb.", "Ost-West statt Nord-Süd.")
+mc("Wie sieht die Walker-Zirkulation im Normalzustand aus?", ["Bodenwinde wehen nach Westen, Luft steigt im Westpazifik auf und sinkt im Ostpazifik ab.", "Bodenwinde wehen nach Osten, Luft steigt im Ostpazifik auf.", "Es gibt keine Luftbewegung.", "Die Luft steigt über den Polen auf."], 0,
+   "Der Passat treibt warmes Oberflächenwasser nach Westen. Vor Südamerika quillt kaltes Tiefenwasser auf.", "Passat von Ost nach West.")
+tf("Im Normalzustand ist das Wasser im westlichen Pazifik (vor Indonesien) wärmer als vor der Küste Perus.", True,
+   "Der Passat staut warmes Wasser im Westen. Vor Peru sorgt der kalte Humboldtstrom mit Auftrieb für kühles, nährstoffreiches Wasser.", "Warmwasserbecken im Westen.")
+mc("Was ist El Niño?", ["eine unregelmäßig auftretende Erwärmung des östlichen tropischen Pazifiks mit schwächeren Passaten", "ein Wirbelsturm in der Karibik", "eine kalte Meeresströmung vor Chile", "eine Wüste in Südamerika"], 0,
+   "Der Name bedeutet „das (Christ-)Kind“, weil das Phänomen oft um Weihnachten beginnt. Es tritt etwa alle 2 bis 7 Jahre auf.", "Wärmeres Wasser im Osten.")
+multi("Welche Folgen kann ein El-Niño-Ereignis haben?", ["starke Regenfälle und Überschwemmungen an der Küste Perus und Ecuadors", "Dürren in Indonesien und Nordaustralien", "Zusammenbruch der Fischerei vor Peru", "dauerhafte Abkühlung ganz Südamerikas"], [0, 1, 2],
+      "Der Auftrieb kalten, nährstoffreichen Wassers bleibt aus, daher bricht der Fischfang ein. Die Wirkungen sind teils weit über den Pazifik hinaus spürbar.", "Der Osten wird nass, der Westen trocken.")
+mc("Wie heißt das Gegenstück zu El Niño mit besonders kaltem Wasser im Ostpazifik?", ["La Niña", "El Sol", "Kalte Welle", "El Viento"], 0,
+   "Beide Phasen gehören zur ENSO (El Niño–Southern Oscillation). Bei La Niña sind die Passate besonders stark.", "Die „Schwester“.")
+short("Wofür steht die Abkürzung ENSO?", ["El Niño-Southern Oscillation", "El Niño Southern Oscillation", "El Nino Southern Oscillation", "El Niño und Southern Oscillation"],
+      "Sie fasst die ozeanische Komponente (El Niño) und die atmosphärische (Southern Oscillation, Druckschwankung) zusammen.", "Englischer Fachbegriff.")
+tf("Bei einem El-Niño-Ereignis verstärken sich die Passatwinde im Pazifik.", False,
+   "Sie schwächen sich ab, wodurch das Warmwasser nach Osten zurückströmt. Genau das beendet den Auftrieb vor Südamerika.", "Schwach, nicht stark.")
+mc("Welche Meeresströmung ist für das vergleichsweise milde Klima Mitteleuropas wichtig?", ["der Nordatlantikstrom (Golfstrom-System)", "der Humboldtstrom", "der Benguelastrom", "der Labradorstrom"], 0,
+   "Er transportiert warmes Wasser aus den Tropen nach Nordosten. Dadurch ist es in Norwegen deutlich wärmer als in gleichen Breiten Kanadas.", "Warme Strömung im Atlantik.")
+match("Ordne die Meeresströmung ihrer Art zu.",
+      [["Golfstrom", "warme Strömung"], ["Humboldtstrom", "kalte Strömung"], ["Kuroshio", "warme Strömung im Nordpazifik"], ["Benguelastrom", "kalte Strömung vor Südwestafrika"]],
+      "Kalte Strömungen an Westküsten der Kontinente fördern Küstenwüsten wie Atacama und Namib.", "Warm: Golf, Kuroshio. Kalt: Humboldt, Benguela.")
+mc("Welche Wirkung hat eine kalte Meeresströmung wie der Humboldtstrom auf die angrenzende Küste?", ["Sie kühlt die Luft, verhindert Wolkenbildung und fördert Küstenwüsten.", "Sie bringt viel Regen.", "Sie erwärmt die Küste stark.", "Sie lässt Palmen wachsen."], 0,
+   "Über kaltem Wasser verdunstet wenig. Die Luft ist stabil geschichtet, Wolken bilden sich kaum. Die Atacama gehört zu den trockensten Orten der Erde.", "Kaltes Wasser, wenig Verdunstung.")
+mc("Was beschreibt die thermohaline Zirkulation?", ["die globale Umwälzung der Ozeane durch Unterschiede in Temperatur und Salzgehalt", "den Wechsel von Ebbe und Flut", "die Entstehung von Wellen", "den Wasserkreislauf über Land"], 0,
+   "Man nennt sie auch „globales Förderband“. In hohen Breiten sinkt kaltes, salziges, dichtes Wasser ab.", "thermo = Wärme, halin = Salz.")
+tf("Starkes Abschmelzen von Eis im Nordatlantik könnte die thermohaline Zirkulation abschwächen, weil Süßwasser den Salzgehalt senkt.", True,
+   "Süßwasser ist leichter und sinkt schlechter ab. Wie stark der Effekt ist, ist Gegenstand der Forschung.", "Weniger Salz heißt weniger Dichte.")
+mc("Wie nennt man ein schmales, sehr schnelles Windband in etwa 10 km Höhe, das das Wetter in den mittleren Breiten beeinflusst?", ["Jetstream", "Passat", "Monsun", "Föhn"], 0,
+   "Der Jetstream trennt kalte Polarluft von wärmerer Luft. Seine Wellenbewegungen steuern Tiefdruckgebiete.", "Strahlstrom.")
+mc("Was ist die Polarfront?", ["die Grenze zwischen kalter Polarluft und wärmerer Subtropenluft in den mittleren Breiten", "die Grenze zwischen Land und Meer", "die Linie des Polarkreises", "die Eisgrenze des Meeres"], 0,
+   "An ihr entstehen viele Tiefdruckgebiete, die Mitteleuropa Wetterwechsel bringen.", "Hier treffen kalt und warm aufeinander.")
+mc("Warum werden Tiefdruckgebiete auf der Nordhalbkugel gegen den Uhrzeigersinn umströmt?", ["wegen der Corioliskraft, die die zum Tief strömende Luft nach rechts ablenkt", "wegen der Gezeiten", "weil der Mond sie dreht", "wegen der Erdanziehung"], 0,
+   "Die Luft strömt zum Tief und wird nach rechts abgelenkt. So entsteht ein Drehsinn gegen den Uhrzeigersinn, auf der Südhalbkugel umgekehrt.", "Rechtsablenkung nach innen.")
+mc("Wie entsteht ein Land-See-Wind-System an der Küste?", ["Land erwärmt sich am Tag stärker als Wasser, dadurch weht es tagsüber vom Meer zum Land.", "Das Meer ist immer wärmer als das Land.", "Der Wind weht immer ablandig.", "Er entsteht durch Gezeiten."], 0,
+   "Nachts kehrt sich die Richtung um, weil das Land schneller auskühlt. Ähnlich, nur im Großen, funktioniert der Monsun.", "Spezifische Wärme von Land und Wasser.")
+calcs("Ein Segelschiff fährt im Nordost-Passat mit einer Geschwindigkeit von 12 Knoten. Wie weit kommt es in 24 Stunden in Seemeilen?", ["288", "288 sm", "288 Seemeilen", "288 nm"],
+      "Ein Knoten ist eine Seemeile pro Stunde. 12 · 24 = 288 Seemeilen.", "1 Knoten = 1 Seemeile pro Stunde.")
+cloze("Warme, feuchte Luft steigt auf, kühlt sich ab, und der Wasserdampf ___ zu Wolkentröpfchen. Dabei wird ___ Wärme frei, die die Luft weiter aufsteigen lässt.",
+      [["kondensiert", "kondensieren"], ["latente", "Kondensationswärme", "Kondensations", "verborgene"]],
+      "Diese freigesetzte Wärme treibt auch die Hadley-Zelle und tropische Gewitter an.", "Aus Dampf wird Wasser.")
+mc("Welche Windzone war für den Segelhandel zwischen Europa und Amerika besonders wichtig?", ["die Passate", "die Windstillen der Rossbreiten", "die Polarwinde", "der Föhn"], 0,
+   "Die Passate führten die Schiffe von Europa nach Westen. Die Rossbreiten (Windstillen im subtropischen Hoch) fürchteten Seeleute.", "Beständige Winde.")
+mc("Welches Phänomen entsteht, wenn feuchte Luft ein Gebirge überströmt und auf der windabgewandten Seite absinkt?", ["Föhn", "Passat", "Monsun", "Taifun"], 0,
+   "Auf der Luvseite regnet sie ab, auf der Leeseite sinkt die trockene Luft und erwärmt sich um etwa 1 °C pro 100 m. Das wirkt warm und trocken.", "Warmer Fallwind der Alpen.")
+tf("Die Luft kühlt beim Aufsteigen ab, weil sie sich bei sinkendem Luftdruck ausdehnt.", True,
+   "Trockene Luft kühlt dabei um etwa 1 °C pro 100 m ab, feuchte Luft nach der Kondensation nur um etwa 0,5 °C pro 100 m.", "Ausdehnung braucht Energie.")
+calcs("Trockene Luft von 24 °C wird an einem Gebirge 2 000 m aufwärts gehoben und kühlt sich dabei um 1 °C pro 100 m ab. Welche Temperatur hat sie oben in °C?", ["4", "4 °C", "4 Grad"],
+      "2 000 m sind 20 · 100 m, also 20 °C Abkühlung. 24 − 20 = 4 °C.", "Wie oft passen 100 m in 2 000 m?")
+mc("Was bezeichnet „Tropenstürme“ (Hurrikan, Taifun, Zyklon) gemeinsam?", ["Sie entstehen über Meeresgebieten mit mindestens etwa 26 bis 27 °C Wassertemperatur.", "Sie entstehen über Wüsten.", "Sie entstehen nur in Polargebieten.", "Sie entstehen immer am Äquator selbst."], 0,
+   "Direkt am Äquator ist die Corioliskraft zu schwach für die Wirbelbildung. Die Namen unterscheiden sich nur nach der Region.", "Warmes Meerwasser als Treibstoff.")
+free("Beschreibe, wie sich die Walker-Zirkulation bei El Niño verändert und nenne zwei Folgen.",
+     "Bei El Niño schwächen sich die Passate ab, und warmes Wasser strömt nach Osten. Der Aufstiegsbereich der Luft verschiebt sich nach Osten, der Auftrieb kalten Wassers vor Südamerika bleibt aus. "
+     "Folgen: Starkregen und Überschwemmungen in Peru und Ecuador, Dürre und Waldbrände in Indonesien und Australien, Einbruch der Fischerei.",
+     ["Abschwächung der Passate und Verlagerung des Warmwassers", "zwei Folgen"])
+free("Erkläre, warum es in Indien eine ausgeprägte Regenzeit im Sommer gibt (Sommermonsun).",
+     "Im Sommer heizt sich der Kontinent stark auf, über Land entsteht ein Tiefdruckgebiet. Vom kühleren Indischen Ozean strömt feuchte Luft landeinwärts, "
+     "steigt auf, kühlt ab und regnet ab. Im Winter kehrt sich der Druckunterschied um, der Wind weht vom Land zum Meer und es ist trocken.",
+     ["Temperaturunterschied Land und Meer", "Windrichtung und Feuchtetransport"])
+
+# Ergänzung Zirkulation
+mc("Wo liegt die Westwinddrift besonders ausgeprägt auf der Südhalbkugel?", ["über dem Südpolarmeer, wo kaum Land die Winde bremst", "über der Sahara", "über dem Himalaya", "über dem Amazonasbecken"], 0,
+   "Auf Höhe von 40° bis 60° S liegt fast nur Wasser. Seefahrer sprachen von den „Roaring Forties“ (brüllende Vierziger).", "Wenig Land, wenig Reibung.")
+tf("In den Rossbreiten (um 30° Breite) herrschen oft lange Windstillen, weil dort Luft absinkt.", True,
+   "Absinkende Luft strömt am Boden nur schwach. Der Name soll auf Segelschiffe zurückgehen, die dort festlagen.", "Hochdruckgürtel.")
+short("Wie nennt man die Zone am Äquator, in der die Passate zusammentreffen (Abkürzung)?", ["ITC", "ITCZ", "Innertropische Konvergenzzone", "innertropische Konvergenzzone"],
+      "ITC bedeutet Innertropische Konvergenzzone. Auch „Mallungen“ oder Kalmengürtel werden damit in Verbindung gebracht.", "Drei Buchstaben.")
+mc("Wodurch entsteht der Auftrieb von kaltem Tiefenwasser vor der Küste Perus?", ["Der Passat treibt das Oberflächenwasser vom Land weg, kaltes Wasser steigt nach.", "Vulkane erhitzen das Wasser.", "Durch die Gezeiten.", "Durch das Schmelzen von Eis."], 0,
+   "Kaltes Tiefenwasser ist nährstoffreich. Vor Peru liegt deshalb eines der fischreichsten Meeresgebiete der Erde.", "Wasser wird weggeweht, Platz entsteht.")
+mc("Welche Bedeutung hat die Southern Oscillation im Begriff ENSO?", ["Druckunterschiede zwischen dem östlichen und westlichen Südpazifik schwanken gegenläufig.", "Die Sonne schwankt in ihrer Helligkeit.", "Die Mondphasen wechseln.", "Die Erdachse kippt."], 0,
+   "Steigt der Druck im Westen, fällt er im Osten. Solche Schwankungen sind eng an den Wechsel von El Niño und La Niña gekoppelt.", "Schaukel zwischen Ost und West.")
+match("Ordne die Begriffe der Zirkulation zu.",
+      [["Passat", "beständiger Wind zwischen Subtropen und Äquator"], ["Monsun", "Wind mit halbjährlichem Richtungswechsel"],
+       ["Jetstream", "schmales Starkwindband in großer Höhe"], ["Föhn", "warmer, trockener Fallwind im Lee eines Gebirges"]],
+      "Alle gehören zu unterschiedlichen Skalen: von der globalen Zirkulation bis zum regionalen Wind.", "Wann und wo tritt der Wind auf?")
+
+# ------------------------------------------------------------------ 11/12: Geoökosysteme und Landschaftszonen
+topic("geooekosysteme")
+mc("Was versteht man unter einem Geoökosystem?", ["ein Wirkungsgefüge aus Relief, Gestein, Boden, Wasser, Klima, Pflanzen, Tieren und Mensch in einem Raum", "eine Sammlung von Gesteinen", "ein Satellit für Erdbeobachtung", "einen Vulkankegel"], 0,
+   "Die Bestandteile beeinflussen sich gegenseitig, wie etwa Klima und Vegetation, Vegetation und Boden. Der Mensch ist ebenfalls ein Faktor.", "Geo = Erde, Öko = Haushalt, System = Gefüge.")
+tf("In einem Geoökosystem verändert sich bei der Änderung eines Faktors, etwa des Klimas, das gesamte Gefüge.", True,
+   "Ein Geoökosystem ist vernetzt. Weniger Niederschlag verändert zum Beispiel Vegetation, Bodenbildung und Wasserhaushalt zugleich.", "Alles hängt zusammen.")
+mc("Welche der folgenden Größen gehört NICHT zu den abiotischen Faktoren eines Geoökosystems?", ["Pflanzenarten", "Temperatur", "Niederschlag", "Bodenart"], 0,
+   "Abiotisch sind unbelebte Faktoren, biotisch sind Lebewesen. Pflanzenarten sind biotische Faktoren.", "a-biotisch = nicht lebendig.")
+match("Ordne den Faktor des Geoökosystems der Kategorie zu.",
+      [["Niederschlag", "Klima (abiotisch)"], ["Humusschicht", "Boden"], ["Epiphyten", "Pflanzenwelt (biotisch)"], ["Brandrodung", "menschlicher Einfluss"]],
+      "Die Wechselwirkungen zwischen diesen Bereichen machen den Charakter eines Raumes aus.", "Belebt oder unbelebt, natürlich oder menschlich?")
+mc("Was bezeichnet das Modell der Landschaftszonen?", ["eine Gliederung der Erde in großräumige Zonen mit ähnlichem Klima, Böden und Vegetation", "die Aufteilung in Staaten", "die Zeitzonen", "die Gliederung des Meeres in Tiefen"], 0,
+   "Die Zonen verlaufen grob breitenparallel, weil die Einstrahlung von der geografischen Breite abhängt. Abweichungen entstehen durch Gebirge, Meeresströmungen und Entfernung vom Meer.", "Zonen verlaufen etwa parallel zu den Breitenkreisen.")
+mc("Warum verlaufen die Landschaftszonen nicht überall genau parallel zu den Breitenkreisen?", ["Gebirge, Meeresströmungen und Kontinentalität verändern das Klima.", "Weil die Breitenkreise ungenau sind.", "Weil die Erde eine Scheibe ist.", "Weil die Zeitzonen anders verlaufen."], 0,
+   "Zum Beispiel liegt Westeuropa wegen des Golfstroms wärmer als das Innere Asiens in gleicher Breite.", "Nicht nur die Sonne bestimmt das Klima.")
+match("Ordne die Landschaftszone ihrer typischen Vegetation zu.",
+      [["immerfeuchte Tropen", "tropischer Regenwald"], ["Savanne", "Gras mit einzelnen Bäumen"], ["boreale Zone", "Nadelwald (Taiga)"], ["Polarzone", "Tundra, Moose und Flechten"]],
+      "Die Vegetation gilt als Spiegel des Klimas und wird deshalb zur Abgrenzung der Zonen genutzt.", "Von warm-feucht zu kalt.")
+mc("Wie ist das Klima der immerfeuchten Tropen gekennzeichnet?", ["gleichbleibend hohe Temperaturen um 26 °C und mehr als 2 000 mm Jahresniederschlag", "kalte Winter und warme Sommer", "Regen nur im Winter", "extrem trocken"], 0,
+   "Die Jahresschwankung der Temperatur ist kleiner als die Tagesschwankung. Man spricht vom Tageszeitenklima.", "Das ganze Jahr Sommer.")
+tf("In den immerfeuchten Tropen ist der Temperaturunterschied zwischen Tag und Nacht größer als der zwischen kältestem und wärmstem Monat.", True,
+   "Deshalb heißt es „Tageszeitenklima“. Die Jahreszeiten sind kaum ausgeprägt.", "Tageszeiten statt Jahreszeiten.")
+mc("Welche Pflanzen sitzen im tropischen Regenwald auf Ästen anderer Bäume, um mehr Licht zu bekommen?", ["Epiphyten", "Lianen", "Brettwurzler", "Moose am Boden"], 0,
+   "Epiphyten wie Orchideen und Bromelien schädigen den Wirt nicht. Sie beziehen Wasser und Nährstoffe aus der Luft und aus Regen.", "epi = auf.")
+cloze("Lianen und ___ wachsen im Regenwald nach oben zum Licht. Hohe Bäume stützen sich oft durch ___ ab.",
+      [["Epiphyten", "Epiphyt"], ["Brettwurzeln", "Stützwurzeln", "Brettwurzel"]],
+      "Der Boden ist nur flach durchwurzelt, so benötigen große Bäume eine zusätzliche Stütze.", "Mit Brettern verglichen.")
+order("Ordne die Stockwerke des tropischen Regenwaldes von oben nach unten.",
+      ["Überragende Baumriesen (Emergenten)", "geschlossenes Kronendach", "Strauchschicht", "Krautschicht am Boden"],
+      "Nur etwa 1 bis 2 % des Lichts erreichen den Boden. Die meisten Tiere leben deshalb im Kronendach.", "Von Licht zu Schatten.")
+mc("Warum ist das Wachstum im Regenwald trotz nährstoffarmer Böden so üppig?", ["Nährstoffe werden in einem fast geschlossenen Kreislauf direkt aus abgestorbenem Material wieder aufgenommen.", "Der Boden ist besonders fruchtbar.", "Dünger fällt aus der Luft.", "Es gibt keine Mikroorganismen."], 0,
+   "Abgestorbene Blätter werden in der Wärme und Feuchte rasch zersetzt. Pilze (Mykorrhiza) führen Nährstoffe sofort den Wurzeln zu. Die Nährstoffe stecken in der Biomasse, nicht im Boden.", "Schneller Kreislauf an der Oberfläche.")
+mc("Welche Bodeneigenschaft ist für tiefgründig verwitterte Böden der feuchten Tropen typisch?", ["rötliche Farbe und Nährstoffarmut durch Auswaschung", "schwarzer, humusreicher Boden", "salzhaltiger Boden", "gefrorener Boden"], 0,
+   "Bei intensiver chemischer Verwitterung bleiben Eisen- und Aluminiumoxide zurück, die die rote Farbe erzeugen. Nährstoffe werden ausgewaschen.", "Rote Böden (Ferralsole).")
+tf("Die Böden der immerfeuchten Tropen sind meist sehr humusreich, weil im Regenwald viel Laub anfällt.", False,
+   "Das Laub wird wegen Wärme und Feuchte rasch abgebaut, daher bildet sich kaum Humus. Das ist ein Unterschied zu Schwarzerde oder Waldböden der gemäßigten Zone.", "Zersetzung geht sehr schnell.")
+mc("Welche Folge hat die Abholzung des Regenwaldes für den Boden?", ["Der schützende Nährstoffkreislauf bricht zusammen, Starkregen erodiert den Boden.", "Der Boden wird dadurch fruchtbarer.", "Der Boden gefriert.", "Der Boden versalzt durch das Meer."], 0,
+   "Ohne Pflanzendecke spült Regen die oberste Schicht weg. Laterit kann verhärten und eine Nutzung unmöglich machen.", "Pflanzen halten Boden fest.")
+match("Ordne die Nutzungsform im Tropenwald ihrer Eigenschaft zu.",
+      [["Brandrodungs-Wanderfeldbau", "kleine Flächen werden gerodet, nach wenigen Jahren wird weitergezogen"], ["Plantage", "großflächiger Anbau einer Pflanze für den Verkauf"],
+       ["Agroforstwirtschaft", "Anbau von Nutzpflanzen zusammen mit Bäumen"], ["Weidewirtschaft", "Rodung für Rinderhaltung"]],
+      "Brandrodung funktioniert nachhaltig nur bei langen Brachezeiten und wenig Bevölkerung. Agroforst gilt als boden- und klimafreundliche Alternative.", "Wer zieht weiter, wer bleibt?")
+mc("Warum können Felder nach der Brandrodung nur wenige Jahre genutzt werden?", ["Die Asche liefert zunächst Nährstoffe, diese sind bald erschöpft oder ausgewaschen.", "Die Felder werden zu hoch.", "Der Boden ist sofort gefroren.", "Es gibt keine Sonne mehr."], 0,
+   "Danach wird eine neue Fläche gerodet. Bei langer Brache kann sich der Wald erholen.", "Asche ist nur ein kurzer Dünger.")
+mc("Welche Pflanze wird häufig auf ehemaligen Regenwaldflächen in Plantagen angebaut und steht wegen der Abholzung in der Kritik?", ["Ölpalme", "Weizen", "Kartoffel", "Zuckerrübe"], 0,
+   "Palmöl steckt in zahlreichen Lebensmitteln und Kosmetika. Zertifizierungen wie RSPO sollen Schäden verringern, werden aber unterschiedlich bewertet.", "Fett für Margarine und Kosmetika.")
+mc("Was kennzeichnet die Biodiversität der Tropenwälder?", ["Sie gehört zu den artenreichsten Lebensräumen der Erde, obwohl sie nur einen kleinen Teil der Landfläche bedeckt.", "Es gibt dort nur wenige Arten.", "Es gibt nur Pflanzen, keine Tiere.", "Sie ist nicht schützenswert."], 0,
+   "Die Wälder bedecken nur rund 6 bis 7 % der Landfläche, beherbergen aber über die Hälfte aller Arten. Viele Arten sind noch nicht beschrieben.", "Hotspot der Biodiversität.")
+mc("Welche zusätzliche Funktion erfüllen große Regenwälder für das Klima?", ["Sie speichern viel Kohlenstoff und beeinflussen den regionalen Wasserkreislauf.", "Sie erzeugen Schnee.", "Sie senken den Meeresspiegel.", "Sie haben keine Wirkung."], 0,
+   "Der Amazonas gibt durch Verdunstung viel Wasser an die Atmosphäre ab („fliegende Flüsse“). Bei großflächiger Rodung drohen Kipppunkte.", "Speicher und Wasserpumpe.")
+mc("Wie ändert sich die Temperatur in der Troposphäre durchschnittlich mit der Höhe?", ["Sie nimmt um etwa 0,6 °C je 100 m ab.", "Sie nimmt um etwa 6 °C je 100 m zu.", "Sie bleibt gleich.", "Sie nimmt um 1 °C je 1 m ab."], 0,
+   "Mit der Höhe sinkt der Luftdruck, Luft dehnt sich aus und kühlt ab. Diese Abnahme prägt die Höhenstufen im Gebirge.", "Rund 6 °C pro Kilometer.")
+calcs("Am Fuß eines Gebirges in den Tropen (0 m) sind es 26 °C. Die Temperatur sinkt um 0,6 °C je 100 m. Wie warm ist es auf 3 000 m Höhe?", ["8", "8 °C", "8 Grad"],
+      "3 000 m sind 30 · 100 m, also 30 · 0,6 °C = 18 °C weniger. 26 − 18 = 8 °C.", "Wie oft passen 100 m in 3 000 m?")
+calcs("Auf einer Station in 400 m Höhe misst Ben 15 °C. Wie warm ist es bei sonst gleichen Bedingungen auf dem Gipfel in 2 400 m Höhe (Abnahme 0,6 °C je 100 m)?", ["3", "3 °C", "3 Grad"],
+      "Höhenunterschied 2 000 m = 20 · 0,6 °C = 12 °C. 15 − 12 = 3 °C.", "Erst den Höhenunterschied bestimmen.")
+mc("Was bezeichnet man als Höhenstufen im Gebirge?", ["übereinander liegende Vegetations- und Nutzungsstufen, die vom Klima abhängen", "Stufen im Gebäude", "die Schichten der Atmosphäre", "Gesteinsschichten"], 0,
+   "Mit der Höhe nehmen die Temperatur und die Vegetationsperiode ab. Dadurch wechseln Wald, Matten und Fels.", "Stockwerke im Gebirge.")
+order("Ordne die Höhenstufen der Alpen von unten nach oben.",
+      ["Laubwald (kollin/submontan)", "Mischwald (montan)", "Nadelwald (subalpin)", "Matten und Zwergsträucher (alpin)", "Fels, Eis und Schnee (nival)"],
+      "Die Grenzen verschieben sich nach Süden und je nach Hangneigung und Exposition.", "Von warm zu kalt.")
+tf("In den tropischen Anden gibt es Höhenstufen, in denen in tiefen Lagen Bananen, höher Mais und noch höher Kartoffeln angebaut werden.", True,
+   "Die Stufen heißen Tierra caliente, templada und fría. Darüber folgen Weide (Páramo, Puna) und Schnee.", "Anbau nach Temperaturstufe.")
+match("Ordne die Höhenstufe der Anden dem Merkmal zu.",
+      [["Tierra caliente", "heißes Tiefland, z. B. Bananen, Kakao"], ["Tierra templada", "gemäßigte Stufe, z. B. Kaffee, Mais"], ["Tierra fría", "kühle Stufe, z. B. Kartoffeln, Getreide"],
+       ["Tierra helada", "Frostzone, Weide, kaum Ackerbau"]],
+      "Die Stufen entstehen durch die Temperaturabnahme mit der Höhe. Die Höhenlagen variieren je nach Breite.", "Von warm nach kalt.")
+mc("Was ist der Unterschied zwischen Wald- und Baumgrenze?", ["Die Waldgrenze ist die Höhe, bis zu der sich geschlossener Wald erstreckt; die Baumgrenze die Höhe der letzten einzelnen Bäume.", "Sie sind dasselbe.", "Die Waldgrenze liegt im Tal.", "Die Baumgrenze liegt unter dem Wald."], 0,
+   "Beide hängen von Wärme und Vegetationszeit ab. Die Waldgrenze liegt in den Alpen oft bei etwa 1 800 bis 2 200 m.", "Wald ist mehr als einzelne Bäume.")
+mc("Was beschreibt die Exposition eines Hangs?", ["die Himmelsrichtung, in die er geneigt ist", "seine Länge", "seine Gesteinsart", "den Namen des Berges"], 0,
+   "Sonnenhänge (Südhänge in den Alpen) sind wärmer und trockener als Schatten- bzw. Nordhänge. Sie unterscheiden sich in Vegetation und Nutzung.", "Der Hang schaut nach …")
+mc("Welche Aufgabe hat der Bergwald in den Alpen?", ["Er schützt vor Lawinen, Muren und Erosion.", "Er erzeugt Schnee.", "Er verhindert Regen.", "Er hat keine Aufgabe."], 0,
+   "Ein intakter Schutzwald hält Schnee fest und festigt den Boden. Wegen des Klimawandels und von Schäden ist er vielerorts gefährdet.", "Natürliche Schutzmauer.")
+multi("Welche Naturgefahren sind im Hochgebirge besonders typisch?", ["Lawinen", "Muren", "Steinschlag", "Meeresspiegelanstieg"], [0, 1, 2],
+      "Der Klimawandel verstärkt Gefahren durch auftauenden Permafrost und Gletscherrückgang. Meeresspiegelanstieg betrifft Küsten.", "Hang- und Schneeprozesse.")
+mc("Was ist Permafrost?", ["Boden, der mindestens zwei Jahre ununterbrochen gefroren ist", "eine Frostart im Sommer", "Eis im Meer", "ein kalter Wind"], 0,
+   "Er kommt in Polarregionen und in Hochgebirgen vor. Beim Auftauen werden Hänge instabil und es kann Treibhausgas frei werden.", "perma = dauerhaft.")
+mc("Welche Folge hat der Gletscherrückgang in den Alpen?", ["Der Wasserabfluss schwankt stärker, Wasserspeicher gehen langfristig verloren.", "Die Gipfel werden höher.", "Es gibt mehr Gletscher.", "Das Klima kühlt ab."], 0,
+   "Zunächst gibt es mehr Schmelzwasser, später weniger. Das betrifft Trinkwasser, Energie und Landwirtschaft in tiefer gelegenen Regionen.", "Gletscher als Wasserspeicher.")
+tf("Der Tourismus kann in Hochgebirgsräumen zu Konflikten zwischen Nutzung und Naturschutz führen.", True,
+   "Skigebiete, Straßen und Bahnen greifen in Landschaft, Boden und Tierwelt ein. Nachhaltiger Tourismus versucht, Belastungen zu begrenzen.", "Ökonomie gegen Ökologie.")
+mc("Was bezeichnet die Almwirtschaft?", ["die saisonale Weidenutzung der Hochlagen im Sommer", "den Bau von Straßen", "den Ackerbau im Tal", "die Fischzucht"], 0,
+   "Die Tiere werden im Sommer auf Almen getrieben. Das hält Bergwiesen offen und prägt die Kulturlandschaft.", "Vieh im Sommer auf den Berg.")
+mc("Welche Aussage zu den Modellen der Landschaftszonen ist richtig?", ["Modelle vereinfachen die Wirklichkeit und zeigen deshalb Aussagekraft und Grenzen.", "Sie beschreiben jeden Ort genau.", "Sie sind unveränderlich.", "Sie gelten nur für Europa."], 0,
+   "Ein Modell hebt Wichtiges hervor und lässt anderes weg. Es ist daher immer zu prüfen, wo es passt und wo nicht.", "Vereinfachung ist gewollt.")
+mc("Wer entwickelte eine bekannte Klimaklassifikation mit Buchstabencodes (z. B. Af, BW, Cfb), die auf Temperatur und Niederschlag beruht?", ["Wladimir Köppen", "Alexander von Humboldt", "Alfred Wegener", "Carl Troll"], 0,
+   "Das Köppen-Geiger-System wird in aktualisierter Form noch immer genutzt. Cfb steht zum Beispiel für das gemäßigte Seeklima.", "Das System heißt Köppen-Geiger.")
+short("Wie heißt der Wissenschaftler, nach dem das Klimadiagramm mit Temperatur- und Niederschlagskurve im Verhältnis 1 : 2 benannt ist (Walter und …)?", ["Lieth", "Heinrich Lieth", "Helmut Lieth"],
+      "Heinrich Walter und Helmut Lieth entwickelten die Klimadiagramme, die in Schulatlanten genutzt werden.", "Walter und L…")
+mc("Welche Aussage über die Nährstoffe in einer Savanne ist richtig?", ["Durch die Trockenzeit werden Nährstoffe weniger stark ausgewaschen als im Regenwald.", "Die Böden sind stets nährstoffärmer als im Regenwald.", "Die Böden sind wegen dauerhafter Staunässe besonders humusreich.", "Der Boden ist dauerhaft gefroren und daher nährstoffreich."], 0,
+   "Die Savanne mit Regen- und Trockenzeit hat daher etwas fruchtbarere Böden als der immerfeuchte Regenwald. Dort ist Ackerbau eher möglich.", "Weniger Regen heißt weniger Auswaschung.")
+mc("Welche der folgenden Maßnahmen gilt als nachhaltige Nutzung im tropischen Regenwald?", ["selektiver Holzeinschlag mit Zertifizierung und Mischkulturen", "Kahlschlag", "Verbrennen großer Flächen", "vollständige Umwandlung in Weide"], 0,
+   "Nachhaltigkeit bedeutet, dass die Funktionen des Waldes erhalten bleiben. Dazu gehören Schutzgebiete, Agroforstsysteme und Beteiligung der lokalen Bevölkerung.", "Nutzen und Erhalten.")
+free("Erkläre, warum der Boden unter einem tropischen Regenwald nährstoffarm ist, der Wald aber trotzdem sehr üppig wächst.",
+     "Starke Niederschläge und hohe Temperaturen führen zu tiefgründiger Verwitterung und Auswaschung der Nährstoffe. Die Nährstoffe stecken fast ausschließlich in der Biomasse. "
+     "Abgestorbenes Material wird rasch zersetzt und über Pilze direkt wieder von den Wurzeln aufgenommen (geschlossener Nährstoffkreislauf). Wird der Wald gerodet, geht dieser Kreislauf verloren.",
+     ["Auswaschung und nährstoffarmer Boden", "geschlossener Nährstoffkreislauf in der Vegetation"])
+free("Beschreibe Chancen und Probleme des Tourismus in einem Hochgebirgsraum wie den Alpen.",
+     "Chancen: Arbeitsplätze, Einkommen, Erhalt von Infrastruktur und Bergbauernhöfen. Probleme: Flächenverbrauch durch Skigebiete und Straßen, Belastung von Wald und Tierwelt, Verkehr, "
+     "hoher Wasser- und Energieverbrauch, Abhängigkeit vom Schnee. Nachhaltige Konzepte wie sanfter Tourismus und Schutzgebiete können Ausgleich schaffen.",
+     ["mindestens eine Chance und ein Problem", "Verweis auf nachhaltige Lösungen"])
+
+# Ergänzung Geoökosysteme
+mc("Welche Vegetationszone folgt in Afrika südlich der Sahara typischerweise auf die Wüste, wenn man nach Süden Richtung Äquator geht?", ["Dornstrauchsavanne und Trockensavanne (Sahel)", "Tundra", "Taiga", "Hartlaubwald"], 0,
+   "Mit zunehmendem Niederschlag folgen Dornsavanne, Trockensavanne, Feuchtsavanne und schließlich Regenwald. So ändern sich Vegetation und Nutzung zonal.", "Mehr Niederschlag Richtung Äquator.")
+tf("Die Vegetationsperiode (Zeit mit ausreichender Wärme für Wachstum) wird im Gebirge mit zunehmender Höhe kürzer.", True,
+   "Deshalb gibt es in höheren Lagen weniger Ackerbau und mehr Weidewirtschaft. Oberhalb der Waldgrenze reicht die Wärme für Bäume nicht mehr aus.", "Weniger Wärme, kürzere Zeit.")
+cloze("Im Regenwald beträgt die Jahresschwankung der Temperatur weniger als ___ °C. Der jährliche Niederschlag liegt meist über ___ mm.", [["3", "drei"], ["2000", "2 000", "2.000"]],
+      "Die Temperatur schwankt am Tag (etwa 10 K) mehr als im Jahr. Das Klima ist ganzjährig feucht und warm.", "Gering bei der Temperatur, hoch beim Niederschlag.")
+mc("Was kennzeichnet eine Monokultur im Vergleich zum natürlichen Regenwald?", ["geringe Artenvielfalt und höhere Anfälligkeit für Schädlinge und Bodenverlust", "höhere Artenvielfalt", "geschlossener Nährstoffkreislauf", "mehrere Stockwerke"], 0,
+   "Ein Wald mit vielen Arten ist stabiler, weil Ausfälle ausgeglichen werden. Monokulturen brauchen oft Dünger und Pestizide.", "Nur eine Art.")
+mc("Welche Folge hat die Zerstörung tropischer Regenwälder für Ureinwohner?", ["Verlust von Lebensraum, Nahrung und kultureller Identität", "Zugang zu mehr Jagdgebieten", "sinkende Konflikte um Land", "mehr Wild im Wald"], 0,
+   "Viele indigene Gruppen leben seit Generationen im Wald. Landrechte sind wichtig für Menschen und für den Schutz der Wälder.", "Der Wald ist ihr Lebensraum.")
+short("Wie heißt die Regenwaldregion in Südamerika, die größte der Erde?", ["Amazonas", "Amazonasbecken", "Amazonien", "Amazonas-Regenwald", "Amazonasregenwald"],
+      "Der Amazonas-Regenwald erstreckt sich über neun Staaten, den größten Teil davon in Brasilien.", "Sie ist nach einem Fluss benannt.")
+
+# ------------------------------------------------------------------ 11/12: Stadtentwicklung
+topic("stadtentwicklung")
+mc("Was bedeutet Verstädterung (Urbanisierung)?", ["die Zunahme des Anteils der Stadtbevölkerung und der städtischen Lebensweise", "die Verkleinerung von Städten", "der Umzug aufs Land", "der Bau von Dörfern"], 0,
+   "Seit 2007 leben weltweit mehr Menschen in Städten als auf dem Land. Der Anteil liegt heute bei über 55 %.", "Urbs = Stadt.")
+calcs("In einem Staat leben 80 Millionen Menschen, davon 60 Millionen in Städten. Wie groß ist der Verstädterungsgrad in Prozent?", ["75", "75 %", "75 Prozent", "75%"],
+      "60 : 80 = 0,75, also 75 %.", "Stadtbevölkerung geteilt durch Gesamtbevölkerung.")
+mc("Welche Definition gilt nach den Vereinten Nationen für eine Megacity?", ["Stadt (Agglomeration) mit mindestens 10 Millionen Einwohnern", "Stadt mit mehr als 100 000 Einwohnern", "Stadt mit mehr als einer Million Einwohnern", "Hauptstadt eines Staates"], 0,
+   "Man betrachtet die gesamte Agglomeration, also Kernstadt und zusammengewachsenes Umland. Heute gibt es über 30 solcher Städte, die meisten in Asien.", "Zehn Millionen.")
+multi("Welche Städte gelten als Megacities?", ["Tokio", "Delhi", "São Paulo", "Erfurt"], [0, 1, 2],
+      "Erfurt hat etwa 215 000 Einwohner. Die größten Agglomerationen liegen heute vor allem in Asien.", "Mindestens 10 Millionen.")
+tf("Die Mehrzahl der Megacities liegt heute in Entwicklungs- und Schwellenländern.", True,
+   "Das Wachstum dort ist besonders schnell. Dagegen wachsen viele Städte in Industrieländern kaum noch.", "Tokio ist eher die Ausnahme.")
+mc("Was bezeichnet der Begriff Metropolisierung?", ["die Konzentration von Bevölkerung, Wirtschaft und Funktionen in sehr großen Städten", "das Verlassen der Stadt", "die Gründung von Dörfern", "den Rückgang des Verkehrs"], 0,
+   "Metropolen sind große Städte mit überregionaler Bedeutung. Metropolisierung bezeichnet das überproportionale Wachstum dieser großen Zentren.", "Metropole = große Stadt mit weitem Einfluss.")
+mc("Was kennzeichnet eine Global City?", ["Sie hat eine weltweite Steuerungs- und Kontrollfunktion in Wirtschaft und Finanzen.", "Sie ist die größte Stadt eines Kontinents.", "Sie hat die meisten Einwohner.", "Sie liegt am Äquator."], 0,
+   "Global Cities wie New York, London und Tokio sind Sitz von Konzernzentralen, Börsen und Fachdiensten. Eine Megacity ist nicht automatisch eine Global City.", "Macht und Einfluss statt bloßer Größe.")
+tf("Jede Megacity ist automatisch auch eine Global City.", False,
+   "Megacity bezieht sich auf die Einwohnerzahl, Global City auf die Funktion im weltweiten Netzwerk. Dhaka etwa ist eine Megacity, aber keine Global City.", "Größe ist nicht gleich Einfluss.")
+match("Ordne die Stadt ihrem Merkmal zu.",
+      [["London", "Global City mit bedeutendem Finanzplatz"], ["Lagos", "Megacity mit starkem Wachstum und vielen informellen Siedlungen"], ["Singapur", "Stadtstaat und Knoten im Welthandel"], ["Detroit", "Stadt mit starkem Bevölkerungsrückgang"]],
+      "Städte unterscheiden sich in Größe, Entwicklung und Funktion im globalen Netz.", "Wachstum, Einfluss oder Schrumpfung?")
+mc("Was versteht man unter Segregation in der Stadt?", ["die räumliche Trennung von Bevölkerungsgruppen nach Einkommen, Herkunft oder Lebensstil", "die Zusammenlegung von Stadtteilen", "den Abriss von Gebäuden", "den Ausbau von Straßen"], 0,
+   "Ursachen sind zum Beispiel Mietpreise und Wohnungsangebot. Segregation kann freiwillig oder erzwungen sein.", "Trennung = Segregation.")
+mc("Was beschreibt Gentrifizierung?", ["die Aufwertung eines Stadtviertels, in dem einkommensschwächere Bewohner durch zahlungskräftigere verdrängt werden", "den Abriss eines Stadtteils", "das Schrumpfen einer Stadt", "den Bau eines Flughafens"], 0,
+   "Der Begriff geht auf die englische „gentry“ (niederer Adel) zurück. Typisch sind Sanierung, steigende Mieten und neue Cafés und Läden.", "Aufwertung und Verdrängung.")
+order("Bringe den typischen Ablauf der Gentrifizierung in eine sinnvolle Reihenfolge.",
+      ["Günstiges, wenig beachtetes Viertel mit niedrigen Mieten", "Künstler und Studierende ziehen ein", "Das Viertel wird bekannt und beliebt, Investoren sanieren", "Mieten steigen, ursprüngliche Bewohner ziehen weg"],
+      "Der Ablauf wird in Phasenmodellen beschrieben. Nicht in jedem Fall folgt er so, aber der Grundmechanismus ist ähnlich.", "Pioniere kommen zuerst.")
+mc("Was sind Gated Communities?", ["bewachte, abgeschlossene Wohnanlagen, zu denen nur Bewohner und Berechtigte Zutritt haben", "öffentliche Stadtparks mit freiem Zugang", "Einkaufszentren am Stadtrand", "Sozialwohnungen im Stadtzentrum"], 0,
+   "Sie sind besonders in Lateinamerika, Südafrika und den USA verbreitet. Kritiker sehen darin eine Verstärkung der sozialen Trennung.", "gated = mit Tor.")
+mc("Was bezeichnet Marginalisierung?", ["die Randständigkeit von Gruppen in Gesellschaft und Raum mit eingeschränkter Teilhabe", "die Mitte der Stadt", "den Zuzug in die City", "den Bau von Hochhäusern"], 0,
+   "Marginal bedeutet „am Rande“. Betroffen sind oft Menschen mit geringem Einkommen, die in schlecht versorgten Vierteln leben.", "Rand = margo.")
+match("Ordne den Fachbegriff dem Beispiel zu.",
+      [["Segregation", "Reiche und arme Haushalte leben in getrennten Stadtteilen"], ["Gentrifizierung", "Ein Altbauviertel wird teuer saniert, ältere Mieter ziehen weg"],
+       ["Schrumpfung", "Eine Stadt verliert Einwohner durch Abwanderung und geringe Geburtenzahl"], ["Suburbanisierung", "Familien ziehen in neue Wohngebiete am Stadtrand"]],
+      "Alle vier Prozesse prägen aktuelle Stadtentwicklung, oft gleichzeitig in einer Stadt.", "Trennung, Aufwertung, Rückgang, Randwanderung.")
+mc("Was bezeichnet man als Suburbanisierung?", ["die Verlagerung von Wohnen und Gewerbe vom Stadtkern an den Stadtrand und ins Umland", "den Zuzug in die City", "den Abriss von Vororten", "den Wegzug aus dem Land"], 0,
+   "Sub = unter/nahe bei. Das Auto und billiges Bauland am Stadtrand förderten dieses Wachstum.", "Aus der Stadt hinaus ins Umland.")
+tf("Reurbanisierung bedeutet die Rückkehr von Bewohnern und Funktionen in die Kernstädte.", True,
+   "Viele jüngere Menschen und Haushalte ohne Kinder schätzen kurze Wege und das städtische Angebot.", "Zurück in die Stadt.")
+mc("Welche Besonderheit zeigt Counterurbanisierung (Gegenverstädterung)?", ["Menschen ziehen aus der Stadt in ländliche Räume, auch weit außerhalb des Umlands.", "Alle Menschen ziehen in die City.", "Die Stadt wird größer.", "Dörfer werden zu Hochhäusern."], 0,
+   "Möglich wird das durch Homeoffice, Mobilität und den Wunsch nach Ruhe und Natur.", "counter = gegen.")
+mc("Was zeigen Stadtmodelle wie das Kreismodell (Burgess) oder das Sektorenmodell (Hoyt)?", ["vereinfacht die räumliche Anordnung von Nutzungen und Wohnvierteln in der Stadt", "den Verlauf der Flüsse", "die Lage der Vulkane", "die Geschichte der Stadtmauer"], 0,
+   "Das Kreismodell gliedert die Stadt in Ringe um die City, das Sektorenmodell in keilförmige Bereiche entlang von Verkehrswegen. Das Mehrkernmodell kennt mehrere Zentren.", "Modelle vereinfachen.")
+match("Ordne das Stadtmodell seiner Idee zu.",
+      [["Kreismodell", "Zonen wie Ringe um die Innenstadt"], ["Sektorenmodell", "keilförmige Bereiche entlang von Verkehrsachsen"], ["Mehrkernmodell", "mehrere Zentren, die sich unabhängig entwickeln"]],
+      "Alle drei Modelle entstanden in den USA im 20. Jahrhundert. Sie passen nur eingeschränkt auf andere Kulturräume.", "Ringe, Keile, Kerne.")
+mc("Wie sieht das Stadtgefüge europäischer Städte historisch aus?", ["Altstadt mit Marktplatz und Kirche, dann Gründerzeitviertel, später Siedlungen der Moderne und Stadtrand", "nur Hochhäuser", "ausschließlich Dörfer", "eine einheitliche Siedlung ohne Zentrum"], 0,
+   "Viele Stadtkerne gehen auf das Mittelalter oder römische Gründungen zurück. Ringstraßen zeigen oft den Verlauf alter Stadtmauern.", "Von innen nach außen jünger.")
+mc("Was ist ein Merkmal der „autogerechten Stadt“ der Nachkriegszeit?", ["breite Straßen und Funktionstrennung (Wohnen, Arbeiten, Einkaufen getrennt)", "enge Fußgängerzonen", "viele Straßenbahnen", "Verbot des Autoverkehrs"], 0,
+   "Das Leitbild folgte der Charta von Athen (1933). Heute strebt man stärker nach gemischter Nutzung und Stadt der kurzen Wege.", "Funktionstrennung.")
+mc("Was bedeutet „Stadt der kurzen Wege“?", ["Wohnen, Arbeiten, Einkaufen und Freizeit liegen nahe beieinander.", "Straßen sind besonders kurz.", "Es gibt keine Wege.", "Alle wohnen in der City."], 0,
+   "Das Leitbild reduziert Verkehr, spart Zeit und stärkt lokale Versorgung. Es ist ein Baustein nachhaltiger Stadtentwicklung.", "Nutzungsmischung.")
+mc("Was ist ein städtischer Wärmeinsel-Effekt?", ["Die Innenstadt ist durch Versiegelung und Bebauung deutlich wärmer als das Umland.", "Das Umland ist immer wärmer.", "Die Stadt liegt auf einer Insel.", "Die Stadt erzeugt Schnee."], 0,
+   "Im Sommer kann der Unterschied in der Nacht mehrere Grad betragen. Beton und Asphalt speichern Wärme, Verdunstung durch Pflanzen fehlt.", "Beton speichert Wärme.")
+multi("Welche Maßnahmen verringern die Hitzebelastung in Städten?", ["Begrünung von Dächern und Fassaden", "Stadtparks und Frischluftschneisen", "helle Oberflächen statt dunklem Asphalt", "mehr versiegelte Parkplätze"], [0, 1, 2],
+      "Pflanzen kühlen durch Verdunstung, helle Flächen reflektieren Licht. Neue Versiegelung verschärft das Problem.", "Kühlen durch Pflanzen und Albedo.")
+mc("Was versteht man unter Flächenversiegelung?", ["Abdeckung des Bodens mit undurchlässigen Materialien wie Asphalt oder Beton", "Verklebung von Papier", "Anlegen von Beeten", "Pflügen"], 0,
+   "Regenwasser kann nicht versickern, Abfluss und Überflutungsgefahr steigen. Das Grundwasser wird weniger neu gebildet.", "Wasser kann nicht durch.")
+mc("Welches Konzept soll Städte widerstandsfähiger gegen Starkregen machen?", ["Schwammstadt: Regenwasser wird vor Ort aufgenommen, gespeichert und verdunstet", "Hochhausstadt", "Betonstadt", "Autostadt"], 0,
+   "Durch Grünflächen, Mulden und durchlässige Beläge wird Wasser zurückgehalten. Das entlastet die Kanalisation und kühlt im Sommer.", "Wie ein Schwamm.")
+mc("Welche Merkmale haben informelle Siedlungen (Slums) in Städten des Globalen Südens häufig?", ["unsichere Landrechte, einfache Bauweise und mangelhafte Versorgung mit Wasser, Strom und Abwasser", "luxuriöse Villen", "perfekte Infrastruktur", "ausschließlich Grünflächen"], 0,
+   "Rund eine Milliarde Menschen leben in solchen Siedlungen. Sie sind zugleich Orte kreativer Selbsthilfe und informeller Wirtschaft.", "Unplanmäßig entstandene Siedlungen.")
+match("Ordne die Bezeichnung der informellen Siedlungen der Stadt zu.",
+      [["Favela", "Rio de Janeiro und andere Städte Brasiliens"], ["Barrio", "Caracas und andere Städte Lateinamerikas"], ["Bidonville", "frankophone Räume, z. B. Casablanca"], ["Township", "Südafrika"]],
+      "Die Namen unterscheiden sich, die Probleme sind ähnlich: Landrecht, Versorgung und Sicherheit.", "Regionale Bezeichnungen.")
+mc("Welche Push-Faktoren führen Menschen in Entwicklungsländern häufig in die Städte?", ["Armut, Landknappheit und fehlende Arbeit auf dem Land", "bessere Arbeitsplatzangebote in der Stadt", "gute medizinische Versorgung in der Stadt", "Bildungsangebote in der Stadt"], 0,
+   "Hinzu kommen Pull-Faktoren der Stadt wie Arbeitsplätze, Bildungs- und Gesundheitsangebote.", "Was treibt sie vom Land weg?")
+mc("Welche Folge hat die Bevölkerungskonzentration in Megacities häufig?", ["Verkehrsprobleme, Luftverschmutzung und Wohnungsmangel", "zu viel freie Fläche", "sinkende Mieten", "Wegfall der Abfälle"], 0,
+   "Gleichzeitig bieten Megacities Arbeitsplätze, Bildung, Gesundheitsversorgung und Innovation. Viele Probleme sind Folgen der schnellen Wachstumsgeschwindigkeit.", "Chancen und Probleme.")
+mc("Wodurch ist die Schrumpfung vieler ostdeutscher Städte nach 1990 vor allem verursacht worden?", ["Abwanderung, Geburtenrückgang und Arbeitsplatzverluste nach der Deindustrialisierung", "Zuzug aus ganz Europa", "mehr Geburten", "Mangel an Straßen"], 0,
+   "Besonders junge Menschen zogen weg, zurück blieb eine ältere Bevölkerung. Städte reagierten mit Stadtumbau, Rückbau und Aufwertungsprogrammen.", "Wirtschaftlicher Umbruch plus Demografie.")
+tf("Schrumpfende Städte haben Probleme, weil technische Infrastruktur wie Kanäle und Leitungen für weniger Menschen unterhalten werden muss.", True,
+   "Die Kosten pro Einwohner steigen. Ein Rückbau ganzer Quartiere kann die Struktur wieder anpassen.", "Fixkosten bleiben.")
+mc("Welche Besonderheit hat Leipzig in der jüngeren Entwicklung gezeigt?", ["Nach starker Schrumpfung nach 1990 wächst die Stadt wieder deutlich.", "Sie hat sich nie verändert.", "Sie hat Mauern gebaut.", "Sie wurde zur Millionenstadt."], 0,
+   "Leipzig verlor nach 1990 viele Einwohner. Seit etwa 2000 wächst die Stadt wieder (Reurbanisierung, Zuzug junger Menschen).", "Das Stichwort lautet Trendwende.")
+mc("Was bedeutet Urbanität?", ["städtische Lebensweise mit Vielfalt, Anonymität und kulturellem Angebot", "ländliche Idylle", "Stille", "Schutz vor Lärm"], 0,
+   "Urbanität bezeichnet weniger die Größe als eine Qualität des Zusammenlebens: Dichte, Mischung und Offenheit.", "Eigenschaft von Städten.")
+mc("Was ist ein Beispiel für historische Stadtentwicklung in Mitteleuropa?", ["Stadtgründungen im Mittelalter mit Marktrecht und Stadtmauer", "Bau von Satellitenstädten für Pendler im 14. Jahrhundert", "Entstehung von Hochhausvierteln im 12. Jahrhundert", "Anlage autogerechter Stadtautobahnen im Mittelalter"], 0,
+   "Mauer, Markt, Rathaus und Kirche prägten die Stadt. In der Gründerzeit (ab etwa 1870) wuchsen die Städte durch Industrialisierung stark.", "Marktrecht machte Städte.")
+cloze("Stadtbewohner leben auf engem Raum. Das Verhältnis aus Einwohnern und Fläche heißt Bevölkerungs___. In Megacities liegt sie oft über 10 000 Einwohnern je ___.",
+      [["dichte", "Dichte"], ["km²", "km2", "Quadratkilometer", "qkm", "Quadratkilometern"]],
+      "Die Dichte wird meist in Einwohnern je Quadratkilometer angegeben, z. B. etwa 4 000 in Berlin.", "Menschen je Fläche.")
+calcs("Eine Stadt mit 2 Millionen Einwohnern hat eine Fläche von 500 km². Wie viele Einwohner leben durchschnittlich auf einem Quadratkilometer?", ["4000", "4 000", "4000 Einwohner", "4 000 Einwohner", "4000 Einwohner pro km²"],
+      "2 000 000 : 500 = 4 000 Einwohner je km².", "Einwohner geteilt durch Fläche.")
+calcs("Eine Stadt wächst jährlich um 3 %. Wie viele Einwohner hat sie nach einem Jahr, wenn sie heute 500 000 hat?", ["515000", "515 000", "515000 Einwohner", "515 000 Einwohner"],
+      "3 % von 500 000 sind 15 000. 500 000 + 15 000 = 515 000.", "Prozentrechnung mit 1,03.")
+mc("Was beschreibt das Konzept der „Primatstadt“?", ["Eine Stadt ist um ein Vielfaches größer und bedeutender als die zweitgrößte Stadt des Landes.", "Die Städte eines Landes sind alle etwa gleich groß.", "Die Hauptstadt ist immer die kleinste Stadt.", "Die Stadt liegt immer an der Küste."], 0,
+   "Beispiele sind Paris in Frankreich oder Bangkok in Thailand. In Deutschland gibt es keine Primatstadt, weil die Verteilung ausgewogen ist.", "Sie dominiert das Land.")
+tf("Die Stadt bildet ein Geoökosystem mit eigenem Klima, veränderter Hydrologie und eigener Flora und Fauna.", True,
+   "Typisch sind Wärmeinseln, Versiegelung, veränderte Abflüsse und Pflanzen- und Tierarten, die an Siedlungen angepasst sind (z. B. Stadtfüchse).", "Auch Städte sind Lebensräume.")
+mc("Warum ist der Autoverkehr in vielen Megacities ein so großes Problem?", ["Hohe Bevölkerungsdichte, unzureichender öffentlicher Nahverkehr und viele Fahrzeuge verursachen Staus und Luftbelastung.", "Es gibt dort fast keine Straßen, daher fahren alle Auto.", "Autos sind dort grundsätzlich verboten.", "Der Autoverkehr nimmt in Megacities generell ab."], 0,
+   "Einige Megacities setzen auf Metros, Seilbahnen (La Paz) oder Schnellbussysteme (Bogotá), um Verkehr und Emissionen zu senken.", "Dichte plus Fahrzeuge.")
+mc("Was unterscheidet Mitteleuropäische Städte typischerweise von Städten Nordamerikas?", ["größere Dichte, kompaktere Struktur und mehr öffentlicher Nahverkehr", "geringere Dichte und autoorientiert", "ausschließlich Wolkenkratzer", "fehlende Zentren"], 0,
+   "Nordamerikanische Städte haben oft ein hochhausgeprägtes Zentrum (CBD) und viel Zersiedlung. Europäische Städte sind historisch gewachsen.", "Kompakt vs. weitläufig.")
+mc("Was ist ein CBD?", ["Central Business District, das Geschäftszentrum einer Stadt", "ein Getränk", "eine Bahnlinie", "ein Naturschutzgebiet"], 0,
+   "Der CBD ist typisch für Städte der USA und enthält Büros, Banken und Handel. Er ist tagsüber belebt, nachts oft leer.", "Business-Viertel.")
+free("Beschreibe zwei Probleme und zwei Chancen, die das schnelle Wachstum einer Megacity wie Lagos oder Dhaka mit sich bringt.",
+     "Probleme: Wohnungsmangel und Slums, Verkehrschaos, unzureichende Wasser- und Abwasserversorgung, Luftverschmutzung, soziale Ungleichheit. "
+     "Chancen: Arbeitsplätze und Einkommen, bessere Bildungs- und Gesundheitsangebote, wirtschaftliche Dynamik, Innovation, kürzere Wege in dichten Räumen.",
+     ["zwei Probleme", "zwei Chancen"])
+free("Mia wohnt in einem Stadtviertel, in dem die Mieten stark steigen. Erkläre, warum man von Gentrifizierung sprechen kann, und nenne zwei Folgen.",
+     "Gentrifizierung bedeutet Aufwertung und Verdrängung. Ein Viertel wird durch Sanierung und neue Bewohner attraktiver, die Mieten steigen, und Menschen mit geringem Einkommen müssen wegziehen. "
+     "Folgen: soziale Entmischung, Verlust gewachsener Nachbarschaften, steigender Wohnraumbedarf an anderen Orten. Positiv können bessere Gebäude und mehr Investitionen sein.",
+     ["Aufwertung und Verdrängung erklärt", "zwei Folgen"])
+
+# Ergänzung Stadtentwicklung
+mc("Welche Stadt wird häufig als Beispiel für eine Global City genannt?", ["New York", "Hildburghausen", "Ilmenau", "Zeulenroda"], 0,
+   "New York, London und Tokio gelten als führende Global Cities. Sie sind wichtige Knoten für Finanzen, Medien und Unternehmenszentralen.", "Sitz der Wall Street.")
+tf("In Städten steigt die Bedeutung des Dienstleistungssektors meist stärker als die der Industrie.", True,
+   "Banken, Verwaltung, Bildung und Handel stellen in den meisten Großstädten die Mehrheit der Arbeitsplätze. Das gilt besonders für Global Cities.", "Tertiärisierung.")
+short("Wie nennt man einen verdichteten Siedlungsraum aus Kernstadt und eng verflochtenem Umland, z. B. das Ruhrgebiet?", ["Agglomeration", "Ballungsraum", "Ballungsgebiet", "Verdichtungsraum"],
+      "Eine Agglomeration ist ein verdichteter Siedlungsraum mit Kernstadt und eng verflochtenem Umland, wie das Ruhrgebiet.", "Ballung.")
+
+# ------------------------------------------------------------------ 11/12: Natürliche Ressourcen
+topic("ressourcen")
+mc("Was ist der Unterschied zwischen Ressourcen und Reserven?", ["Reserven sind nachgewiesene und mit heutiger Technik wirtschaftlich abbaubare Vorkommen, Ressourcen umfassen zusätzlich vermutete oder derzeit nicht wirtschaftliche Vorkommen.", "Reserven sind nur Vorkommen unter dem Meer.", "Ressourcen sind immer kleiner als Reserven.", "Reserven sind nur Energierohstoffe, Ressourcen nur Metalle."], 0,
+   "Reserven sind der „sichere“ Teil der Ressourcen. Sie ändern sich mit Rohstoffpreis und Technik.", "Reserve = sicher und wirtschaftlich.")
+mc("Wie wird die statische Reichweite eines Rohstoffs berechnet?", ["Reserve geteilt durch die jährliche Förderung", "Jahresförderung mal Preis", "Reserve mal Jahresförderung", "Jahresförderung geteilt durch Reserve"], 0,
+   "Das Ergebnis sagt, wie viele Jahre die heutigen Reserven bei gleichbleibendem Verbrauch reichen würden.", "Wie oft passt die Jahresförderung in die Reserve?")
+calcs("Die Reserven eines Metalls betragen 600 Millionen Tonnen, die jährliche Förderung 20 Millionen Tonnen. Wie groß ist die statische Reichweite in Jahren?", ["30", "30 Jahre", "30 a"],
+      "600 : 20 = 30. Bei gleichbleibender Förderung reichen die Reserven rechnerisch 30 Jahre.", "Reserve durch Jahresförderung.")
+calcs("Von einem Rohstoff gibt es 2,4 Milliarden Tonnen Reserven. Der Jahresverbrauch beträgt 60 Millionen Tonnen. Wie viele Jahre beträgt die statische Reichweite?", ["40", "40 Jahre", "40 a"],
+      "2 400 Millionen : 60 Millionen = 40 Jahre.", "Achtung bei Einheiten: Milliarde = 1 000 Millionen.")
+calcs("Ein Rohstoff hat eine statische Reichweite von 25 Jahren bei einer Jahresförderung von 8 Millionen Tonnen. Wie groß sind die Reserven in Millionen Tonnen?", ["200", "200 Mio. t", "200 Millionen Tonnen", "200 Mio t"],
+      "Reserve = Reichweite · Jahresförderung = 25 · 8 = 200 Millionen Tonnen.", "Die Formel umstellen.")
+mc("Warum ist die statische Reichweite nur ein grober Orientierungswert?", ["Verbrauch, Preise, Technik und neue Funde ändern sich im Zeitverlauf.", "Weil sie ohne Zahlen berechnet wird.", "Weil Rohstoffe unendlich sind.", "Weil Reserven nie gemessen werden."], 0,
+   "Steigt der Verbrauch, sinkt die tatsächliche Reichweite. Neue Funde oder neue Techniken können sie dagegen verlängern. Die dynamische Reichweite berücksichtigt Veränderungen.", "Annahme: Alles bleibt wie heute.")
+tf("Die statische Reichweite von Erdöl ist in den letzten Jahrzehnten trotz hohen Verbrauchs nicht stark gesunken, weil neue Lagerstätten und Technologien erschlossen wurden.", True,
+   "Die Reserven wuchsen durch Exploration, Tiefseebohrungen und Fracking. Das bedeutet jedoch nicht, dass Öl unbegrenzt zur Verfügung steht.", "Die Reserve ist keine Konstante.")
+short("Wie nennt man die Suche nach neuen Lagerstätten?", ["Exploration", "Erkundung", "Prospektion"], "Zur Exploration gehören geologische Kartierung, Bohrungen und seismische Messungen.", "Erkundung auf Fachdeutsch.")
+match("Ordne den Rohstoffbegriff der passenden Erklärung zu.",
+      [["Ressource", "Vorkommen eines Rohstoffs, einschließlich der noch nicht nachgewiesenen"], ["Reserve", "sicher nachgewiesen und wirtschaftlich gewinnbar"],
+       ["Rohstoff", "natürlicher Stoff, der für die Produktion genutzt wird"], ["Substitution", "Ersatz eines Rohstoffs durch einen anderen"]],
+      "Die Begriffe unterscheiden sich in Sicherheit und Nutzbarkeit.", "Wie sicher ist das Vorkommen?")
+mc("Was versteht man unter Recycling?", ["die Rückgewinnung von Wertstoffen aus Abfällen für neue Produkte", "das Wegwerfen von Müll", "die Gewinnung von Rohstoffen aus Lagerstätten", "den Export von Müll"], 0,
+   "Recycling spart Rohstoffe und Energie, vor allem bei Metallen wie Aluminium (etwa 95 % Energie gespart).", "Wieder in den Kreislauf.")
+mc("Was ist Urban Mining?", ["die Rückgewinnung von Rohstoffen aus Gebäuden, Geräten und Infrastruktur der Städte", "der Bergbau unter Städten", "das Abbauen von Sand in Städten", "der Handel in Fußgängerzonen"], 0,
+   "Städte gelten als „Rohstofflager“. Gold, Kupfer und Seltene Erden stecken zum Beispiel in alten Elektronikgeräten.", "Die Stadt als Mine.")
+mc("Was beschreibt der ökologische Rucksack eines Produkts?", ["die Gesamtmenge an Material, die für Herstellung, Nutzung und Entsorgung bewegt wird, abzüglich des Eigengewichts", "das Gewicht der Verpackung", "ein Schulranzen", "die Menge des Mülls im Haushalt"], 0,
+   "Beim Abbau von Metallen wird viel Gestein bewegt. Der Rucksack macht verborgene Umweltbelastungen sichtbar.", "Die Last, die nicht im Produkt sichtbar ist.")
+tf("Ein Smartphone hat einen größeren ökologischen Rucksack als sein Eigengewicht, da für seine Metalle viel Gestein bewegt wird.", True,
+   "Das Gerät wiegt etwa 150 g, der Rucksack beträgt viele Dutzend Kilogramm. Das liegt vor allem an Gold, Kupfer und Seltenen Erden.", "Eine winzige Menge Metall braucht viel Gestein.")
+mc("Welche Rohstoffe gehören zu den Industriemineralen?", ["Salz, Kalk, Gips, Sand und Phosphat", "Erdöl und Erdgas", "Eisen und Kupfer", "Holz und Wolle"], 0,
+   "Industrieminerale werden nicht zur Metallgewinnung genutzt, sondern direkt in Bau, Chemie, Düngung und Glasherstellung. Metalle werden aus Erzen gewonnen.", "Nichtmetallische Rohstoffe.")
+mc("Wofür wird Phosphat vor allem benötigt?", ["als Dünger in der Landwirtschaft", "als Brennstoff", "als Baustahl", "als Treibstoff für Autos"], 0,
+   "Phosphor ist ein unersetzlicher Nährstoff für Pflanzen. Große Reserven liegen in Marokko und der Westsahara.", "Pflanzennährstoff.")
+mc("Welcher der folgenden Rohstoffe ist kein fossiler Energieträger?", ["Uran", "Erdöl", "Braunkohle", "Erdgas"], 0,
+   "Kohle, Erdöl und Erdgas entstanden aus Resten von Lebewesen vor Millionen Jahren. Uran ist ein Erz für Kernbrennstoff.", "Fossil = aus Lebewesen.")
+mc("Welche Eigenschaft ist typisch für Seltene Erden?", ["Sie sind in vielen Gesteinen verteilt, aber nur selten in abbauwürdigen Konzentrationen vorhanden.", "Sie sind in Meeressalz gelöst.", "Sie sind besonders häufig und leicht abbaubar.", "Sie stammen von Pflanzen."], 0,
+   "Die 17 Elemente (Scandium, Yttrium, Lanthanoide) sind nicht so selten wie Gold, aber ihre Gewinnung ist aufwendig und belastend.", "„Selten“ bedeutet hier schwer gewinnbar.")
+multi("Wofür werden Seltene Erden eingesetzt?", ["Dauermagnete in Windkraftanlagen und Elektromotoren", "Bildschirme und Leuchtstoffe", "Katalysatoren", "Brennstoff für Kohlekraftwerke"], [0, 1, 2],
+      "Neodym-Magnete stecken in Elektromotoren und Windrädern. Wegen der Energiewende wächst der Bedarf stark.", "Hightech statt Brennstoff.")
+mc("Welches Land dominiert Förderung und besonders Verarbeitung der Seltenen Erden?", ["China", "Brasilien", "Norwegen", "Italien"], 0,
+   "China kontrolliert den größten Teil der Weltproduktion und fast die gesamte Weiterverarbeitung. Dies birgt Risiken für die Versorgungssicherheit.", "Asiatischer Staat.")
+mc("Was bedeutet Versorgungssicherheit bei Rohstoffen?", ["eine zuverlässige Verfügbarkeit zu bezahlbaren Preisen", "den Schutz der Vorräte vor Diebstahl", "einen Vorrat für Jahrhunderte", "die Gleichverteilung der Rohstoffe"], 0,
+   "Staaten und Firmen suchen sie durch Lager, Recycling, mehrere Lieferländer und Partnerschaften zu sichern.", "Geht um Lieferketten.")
+multi("Welche Maßnahmen können die Versorgungssicherheit mit Rohstoffen erhöhen?", ["mehrere Lieferländer (Diversifizierung)", "Recycling und Substitution", "Rohstoffpartnerschaften und strategische Reserven", "Abhängigkeit von nur einem Land"], [0, 1, 2],
+      "Wer von einem einzigen Lieferanten abhängt, ist erpressbar. Die EU hat dafür eine eigene Rohstoffstrategie.", "Nicht alles auf eine Karte setzen.")
+mc("Was ist ein Embargo?", ["ein staatliches Verbot, Waren oder Rohstoffe mit einem bestimmten Land zu handeln", "ein Zollfreihafen", "ein Rohstoffvertrag", "ein Bergwerk"], 0,
+   "Das Ölembargo der arabischen Staaten 1973 löste die erste Ölkrise aus. Embargos wirken oft als politisches Druckmittel.", "Handelsverbot.")
+mc("Was versteht man unter Protektionismus?", ["Maßnahmen wie Zölle oder Exportbeschränkungen, um die eigene Wirtschaft zu schützen", "den Schutz der Natur", "die Verteilung von Hilfsgütern", "den Freihandel"], 0,
+   "Auch Exportbeschränkungen für Rohstoffe können Protektionismus sein. Sie erschweren anderen Ländern die Versorgung.", "Schutz der eigenen Wirtschaft.")
+mc("Welche geologischen Strukturen sind typisch für Erzlagerstätten wie Gold, Eisen und Nickel, z. B. in Kanada, Australien und Südafrika?", ["Schilde (alte Kontinentalkerne)", "junge Sedimentbecken", "Tiefseebecken", "Kalksteinhöhlen"], 0,
+   "In den alten, stark umgewandelten Gesteinen der Schilde sind Erze angereichert. Kohle und Erdöl entstehen dagegen in Sedimentbecken.", "Alte Kerne der Kontinente.")
+tf("Erdöl und Erdgas sind vor allem in Sedimentbecken zu finden, weil sie aus abgestorbenen Meeresorganismen entstanden.", True,
+   "Plankton sank auf den Meeresboden und wurde unter Luftabschluss von Sedimenten überdeckt. Durch Druck und Wärme entstanden Öl und Gas.", "Abgelagerte Organismen.")
+match("Ordne den Rohstoff dem Hauptverwendungszweck zu.",
+      [["Bauxit", "Aluminiumherstellung"], ["Kupfer", "Stromkabel und Elektronik"], ["Lithium", "Akkus in E-Autos und Smartphones"], ["Kalisalz", "Düngemittel"]],
+      "Der Bedarf an Lithium, Kupfer und Kobalt steigt mit dem Ausbau von Elektromobilität und erneuerbaren Energien.", "Wofür wird das Metall gebraucht?")
+mc("In welcher Region liegt das „Lithium-Dreieck“?", ["Chile, Argentinien und Bolivien", "Australien, Neuseeland und Fidschi", "Deutschland, Polen und Tschechien", "Marokko, Algerien und Tunesien"], 0,
+   "Lithium wird dort aus Salzseen (Salaren) gewonnen. Dafür wird viel Grundwasser genutzt, was Konflikte mit Bevölkerung und Landwirtschaft schafft.", "Südamerikanische Anden.")
+mc("Aus welchem Land stammt der größte Teil des weltweit geförderten Kobalts?", ["Demokratische Republik Kongo", "Kanada", "Norwegen", "Spanien"], 0,
+   "Kobalt wird für Akkus gebraucht. Beim Abbau, teils auch von Kindern in handwerklichen Minen, gibt es soziale Probleme.", "Ein Land in Zentralafrika.")
+mc("Was versteht man unter Konfliktrohstoffen?", ["Rohstoffe, deren Abbau und Handel bewaffnete Konflikte oder Menschenrechtsverletzungen mitfinanzieren", "Rohstoffe, die man nicht lagern kann", "Rohstoffe aus dem Meer", "Rohstoffe aus Recycling"], 0,
+   "Beispiele sind Zinn, Tantal (Coltan), Wolfram und Gold. Lieferkettengesetze verlangen Sorgfaltspflichten von Unternehmen.", "Finanzierung von Gewalt.")
+mc("Was bedeutet „Ressourcenfluch“?", ["Länder mit großem Rohstoffreichtum bleiben oft wirtschaftlich einseitig und politisch instabil.", "Rohstoffreiche Länder haben immer eine höhere Wirtschaftsleistung als rohstoffarme.", "Rohstoffreichtum führt zwangsläufig zu stabiler Demokratie.", "Rohstoffreiche Länder müssen keine Rohstoffe importieren."], 0,
+   "Hohe Rohstoffeinnahmen können andere Wirtschaftszweige verdrängen und Korruption begünstigen. Norwegen zeigt, dass es auch anders geht, durch einen Staatsfonds.", "Reichtum, der nicht nützt.")
+tf("Staaten, die stark vom Export eines einzigen Rohstoffs abhängen, sind besonders anfällig für Preisschwankungen auf dem Weltmarkt.", True,
+   "Fällt der Preis, brechen Einnahmen ein. Diversifizierung der Wirtschaft verringert dieses Risiko.", "Alles auf eine Karte.")
+mc("Welche Folge hat Tagebau (z. B. in der Lausitz) für die Landschaft?", ["großflächige Veränderung der Oberfläche, Grundwasserabsenkung und Umsiedlung von Orten", "keine Veränderung", "Entstehung von Wäldern ohne Eingriff", "Abnahme der Bodenfläche im Meer"], 0,
+   "Nach Ende des Abbaus werden Gruben rekultiviert, oft zu Seen. Dafür sind Jahrzehnte und viel Geld nötig.", "Der Tagebau verändert die gesamte Landschaft.")
+order("Bringe die Stationen von der Lagerstätte bis zum Produkt in eine sinnvolle Reihenfolge.",
+      ["Exploration der Lagerstätte", "Abbau des Erzes", "Aufbereitung und Verhüttung zum Metall", "Herstellung des Produkts", "Recycling des Produkts"],
+      "So entsteht eine Wertschöpfungskette. Recycling schließt den Kreis zur Kreislaufwirtschaft.", "Erst finden, dann fördern.")
+cloze("Rohstoffe, die sich nicht in menschlichen Zeiträumen erneuern, nennt man ___ Rohstoffe. Holz und Wasser gehören zu den ___ Rohstoffen.",
+      [["nicht erneuerbare", "nichterneuerbare", "endliche", "fossile", "nicht-erneuerbare"], ["erneuerbaren", "nachwachsenden", "erneuerbare"]],
+      "Auch erneuerbare Rohstoffe sind nur dann nachhaltig, wenn sie nicht schneller genutzt werden, als sie nachwachsen.", "Endlich oder erneuerbar.")
+mc("Welche Aussage über Sand ist richtig?", ["Sand wird weltweit in riesigen Mengen für Beton und Glas gebraucht, und Wüstensand ist dafür oft ungeeignet.", "Sand ist unbegrenzt und überall nutzbar.", "Sand wird nicht abgebaut.", "Sand ist kein Rohstoff."], 0,
+   "Wüstensand ist zu rund und glatt für Beton. Der Abbau in Flüssen und an Küsten verursacht Erosion und ökologische Schäden.", "Baurohstoff Nummer eins nach Menge.")
+mc("Was versteht man unter einer Kreislaufwirtschaft?", ["Produkte und Rohstoffe werden möglichst lange genutzt, repariert und wiederverwertet.", "Güter werden einmal genutzt und weggeworfen.", "Rohstoffe werden nur importiert und nie exportiert.", "Rohstoffe werden nur in einem Land abgebaut."], 0,
+   "Ziel ist es, Abfälle zu vermeiden und den Rohstoffbedarf zu senken. Sie ist ein Gegenmodell zur Linearwirtschaft (nehmen, herstellen, wegwerfen).", "Kreis statt Linie.")
+tf("Die Substitution eines knappen Rohstoffs durch einen anderen kann neue Abhängigkeiten schaffen.", True,
+   "Ersetzt man ein Metall durch ein anderes, hängt man von dessen Lieferländern ab. Substitution muss deshalb mit Blick auf Vorkommen und Umweltfolgen bewertet werden.", "Neue Abhängigkeit möglich.")
+mc("Wie viele Seltene-Erden-Elemente gibt es insgesamt?", ["17", "7", "70", "117"], 0,
+   "Dazu gehören Scandium, Yttrium und die 15 Lanthanoide, zum Beispiel Neodym und Cer.", "Etwa eine Handvoll mal drei.")
+mc("Warum ist der Abbau Seltener Erden oft umweltbelastend?", ["Zur Trennung werden Säuren eingesetzt, und es fallen teils radioaktive und giftige Rückstände an.", "Sie werden ausschließlich im tiefen Ozean geerntet.", "Sie sind unter Wasser radioaktiv.", "Es entstehen keinerlei Abfälle."], 0,
+   "Die Erze enthalten oft Thorium und Uran. Werden Rückstände unsachgemäß gelagert, drohen Boden- und Wasserverschmutzungen.", "Chemische Trennung.")
+mc("Welche Eigenschaft von Rohstoffmärkten führt zu großen Preisschwankungen?", ["Angebot und Nachfrage reagieren langsam, daher wirken Krisen und Spekulation stark.", "Rohstoffpreise werden von einer einzigen Weltbehörde festgelegt.", "Rohstoffe werden nur innerhalb eines Landes gehandelt.", "Rohstoffpreise sind seit Jahrzehnten unverändert."], 0,
+   "Der Aufbau neuer Minen dauert oft Jahre, während die Nachfrage plötzlich ansteigen kann.", "Verzögerte Anpassung.")
+free("Bewerte, ob die Gewinnung Seltener Erden für die Energiewende eher Chancen oder Risiken mit sich bringt. Nenne je zwei Argumente.",
+     "Chancen: Seltene Erden ermöglichen leistungsstarke Magnete für Windkraft und E-Motoren und tragen so zum Klimaschutz bei; neue Förderung kann Arbeitsplätze schaffen. "
+     "Risiken: starke Abhängigkeit von wenigen Lieferländern (China), Umweltschäden beim Abbau, teils radioaktive Rückstände, soziale Probleme. "
+     "Lösungsansätze sind Recycling, Substitution, Diversifizierung und strengere Umweltstandards.",
+     ["zwei Chancen", "zwei Risiken", "begründete Bewertung"])
+free("Erkläre, warum die statische Reichweite eines Rohstoffs nur begrenzt aussagekräftig ist, und nenne zwei Einflussfaktoren auf die tatsächliche Verfügbarkeit.",
+     "Die statische Reichweite teilt die heutigen Reserven durch die heutige Jahresförderung. Sie nimmt an, dass Verbrauch, Preise und Technik gleich bleiben. "
+     "Neue Funde, bessere Fördertechnik und höhere Preise können die Reserven vergrößern, wachsender Verbrauch oder politische Konflikte können die Verfügbarkeit verringern. Recycling und Substitution verlängern die Verfügbarkeit.",
+     ["Berechnung erklärt", "zwei Einflussfaktoren"])
+
+# Ergänzung Ressourcen
+tf("Eisenerz ist ein Rohstoff, aus dem durch Verhüttung Roheisen und später Stahl gewonnen wird.", True,
+   "Stahl entsteht aus Roheisen durch Entzug von Kohlenstoff. Eisen ist das mengenmäßig wichtigste Gebrauchsmetall.", "Hochofen.")
+short("Wie nennt man das Ausgangsgestein, aus dem Aluminium gewonnen wird?", ["Bauxit"], "Bauxit entsteht durch tiefgründige Verwitterung in den Tropen. Für 1 t Aluminium braucht man etwa 4 t Bauxit.", "Rotes Gestein aus den Tropen, benannt nach einem Ort in Südfrankreich.")
+mc("Wie wirkt sich das Recycling von Aluminium im Vergleich zur Neugewinnung aus Bauxit auf den Energiebedarf aus?", ["Das Recycling spart rund 95 % der Energie.", "Das Recycling braucht mehr Energie als die Neugewinnung.", "Das Recycling braucht ungefähr gleich viel Energie wie die Neugewinnung.", "Das Recycling spart nur etwa 5 % der Energie."], 0,
+   "Die Neugewinnung aus Bauxit verbraucht sehr viel Strom, das Einschmelzen nur einen Bruchteil. Aluminium lässt sich nahezu unbegrenzt recyceln.", "Einschmelzen statt Elektrolyse.")
+mc("Welche Rolle spielt Deutschland bei der Versorgung mit Metallen?", ["Es importiert die meisten metallischen Rohstoffe.", "Es exportiert fast alle metallischen Rohstoffe.", "Es fördert die meisten Metalle selbst.", "Es braucht keine Metalle."], 0,
+   "Deutschland ist als Industriestaat auf Importe angewiesen, besitzt aber Kenntnisse in Recycling und Verarbeitung. Es fördert vor allem Industrieminerale wie Salz, Kies und Sand.", "Hohe Importabhängigkeit.")
+calcs("Aus 4 t Bauxit entsteht etwa 1 t Aluminium. Wie viele Tonnen Bauxit werden für 25 t Aluminium benötigt?", ["100", "100 t", "100 Tonnen"], "25 · 4 = 100 Tonnen.", "Multipliziere mit dem Faktor 4.")
+mc("Wo liegen Manganknollen, die als künftiger Rohstoff diskutiert werden?", ["Sie liegen am Meeresboden in mehreren Kilometern Tiefe und enthalten Mangan, Nickel, Kobalt und Kupfer.", "Sie liegen in den Flachwasserzonen der Nordsee.", "Sie liegen in den Tiefen der Antarktis unter dem Eis.", "Sie liegen in den Gebirgen Mitteleuropas."], 0,
+   "Ihr Abbau wird diskutiert, doch die Folgen für das Ökosystem Tiefsee sind kaum erforscht. Die Internationale Meeresbodenbehörde reguliert die Lizenzen.", "Tiefsee in etwa 4 000 bis 6 000 m.")
+mc("Welche Aussage über Rohstoffe aus dem Tiefseebergbau ist richtig?", ["Ihr Abbau ist umstritten, weil die ökologischen Folgen noch kaum bekannt sind.", "Sie sind komplett risikofrei.", "Sie sind in Europa bereits die Hauptquelle.", "Sie werden nicht gebraucht."], 0,
+   "Befürworter hoffen auf Alternativen zu Landminen, Kritiker warnen vor unumkehrbaren Schäden.", "Vorsorgeprinzip.")
+
+# ------------------------------------------------------------------ 11/12: Süßwasser, virtuelles Wasser und Wasserkonflikte
+topic("wasser")
+mc("Wie groß ist der Anteil des Süßwassers am gesamten Wasser der Erde?", ["etwa 2,5 %", "etwa 25 %", "etwa 50 %", "etwa 0,025 %"], 0,
+   "Rund 97,5 % sind Salzwasser. Vom Süßwasser ist der größte Teil als Eis gebunden oder liegt als Grundwasser tief unter der Erde.", "Sehr wenig.")
+mc("In welcher Form liegt der größte Teil des Süßwassers der Erde vor?", ["als Eis in Gletschern und Eisschilden", "in Flüssen", "in Seen", "als Wasserdampf"], 0,
+   "Rund zwei Drittel des Süßwassers sind gefroren. Flüsse und Seen machen nur einen winzigen Anteil aus, obwohl sie für die Menschen so wichtig sind.", "Es ist kalt und schwer zugänglich.")
+tf("Der Großteil des vom Menschen genutzten Süßwassers kommt aus Flüssen, Seen und dem Grundwasser.", True,
+   "Diese Vorräte erneuern sich im Wasserkreislauf. Der leicht zugängliche Anteil ist nur ein winziger Bruchteil des Süßwassers.", "Zugänglich ist nur ein Bruchteil.")
+mc("Welcher Wirtschaftsbereich verbraucht weltweit den größten Anteil des entnommenen Süßwassers?", ["die Landwirtschaft (Bewässerung)", "die Haushalte", "die Industrie", "der Tourismus"], 0,
+   "Etwa 70 % der Entnahmen dienen der Bewässerung. Industrie und Energie folgen mit etwa 20 %, Haushalte mit etwa 10 %.", "Felder brauchen viel Wasser.")
+calcs("Weltweit werden jährlich etwa 4 000 km³ Süßwasser entnommen, davon rund 70 % für die Landwirtschaft. Wie viele km³ sind das?", ["2800", "2 800", "2800 km³", "2 800 km³", "2800 km3"],
+      "70 % von 4 000 = 0,7 · 4 000 = 2 800 km³.", "Prozentwert berechnen.")
+mc("Was ist die Falkenmark-Schwelle für Wasserstress?", ["weniger als etwa 1 700 m³ erneuerbares Wasser pro Person und Jahr", "mehr als 100 000 m³ pro Person und Jahr", "weniger als 1 m³ pro Tag", "mehr als 10 Liter pro Tag"], 0,
+   "Unter 1 000 m³ spricht man von Wasserknappheit, unter 500 m³ von absoluter Knappheit.", "Etwa 1 700 m³.")
+calcs("Ein Land verfügt über 6 Milliarden m³ erneuerbares Wasser pro Jahr und hat 5 Millionen Einwohner. Wie viele m³ stehen pro Kopf und Jahr zur Verfügung?", ["1200", "1 200", "1200 m³", "1 200 m³", "1200 m3"],
+      "6 000 000 000 : 5 000 000 = 1 200 m³. Das liegt unter 1 700 m³, also herrscht Wasserstress.", "Milliarde durch Million.")
+match("Ordne die Stufe der Wasserverfügbarkeit (m³ je Einwohner und Jahr) zu.",
+      [["mehr als 1 700", "ausreichend"], ["1 000 bis 1 700", "Wasserstress"], ["500 bis 1 000", "Wasserknappheit"], ["unter 500", "absolute Wasserknappheit"]],
+      "Die Stufen nach Falkenmark dienen als Orientierung. Entscheidend sind zusätzlich Verteilung und Nutzung.", "Weniger Wasser, höhere Not.")
+mc("Welche Region der Erde ist besonders von Wasserknappheit betroffen?", ["der Nahe Osten und Nordafrika", "Skandinavien", "das Amazonasbecken", "Irland"], 0,
+   "Dort ist es trocken, die Bevölkerung wächst, und große Flüsse queren mehrere Staaten. Das Konfliktpotenzial ist hoch.", "Trockengürtel.")
+mc("Was ist virtuelles Wasser?", ["die Wassermenge, die für die Herstellung eines Produkts insgesamt benötigt wird", "Wasser aus dem Internet", "Wasser, das man nicht sieht", "Wasser in einer Wolke"], 0,
+   "Das Konzept stammt von John Anthony Allan (1990er-Jahre). Es zeigt, wie viel Wasser in Waren steckt, die gehandelt werden.", "Verstecktes Wasser in Produkten.")
+tf("Beim Export eines Produkts wird indirekt auch das dafür benötigte Wasser exportiert.", True,
+   "Wasserarme Länder, die Wasser intensive Produkte exportieren, geben so knappes Wasser ab. Importe können dagegen Wasser sparen.", "Handel mit virtuellem Wasser.")
+match("Ordne die Ware dem ungefähren virtuellen Wasserbedarf zu.",
+      [["1 kg Rindfleisch", "etwa 15 000 Liter"], ["1 kg Weizenmehl", "etwa 1 500 Liter"], ["1 Baumwoll-T-Shirt", "etwa 2 700 Liter"], ["1 Tasse Kaffee", "etwa 140 Liter"]],
+      "Die Werte hängen von Anbauort und Methode ab. Besonders hoch ist der Bedarf bei tierischen Produkten, wegen des Futteranbaus.", "Fleisch ist am durstigsten.")
+mc("Warum benötigt Rindfleisch so viel virtuelles Wasser?", ["Futter muss angebaut werden, und die Tiere trinken über ihr gesamtes Leben.", "Rinder bestehen nur aus Wasser.", "Fleisch wird mit Wasser gekocht.", "Es wird in Wasser gelagert."], 0,
+   "Ein Rind frisst über Jahre große Mengen Futter. Der Wasserbedarf des Futteranbaus macht den größten Teil des Bedarfs aus.", "Futter ist der Schlüssel.")
+calcs("1 kg Rindfleisch braucht etwa 15 000 Liter virtuelles Wasser. Wie viele Liter sind es für ein Rindersteak von 250 g?", ["3750", "3 750", "3750 Liter", "3 750 Liter", "3750 l"],
+      "250 g sind ein Viertel von 1 kg. 15 000 : 4 = 3 750 Liter.", "Ein Viertel von 15 000.")
+calcs("Lea isst im Jahr 20 kg Rindfleisch. Wie viele Kubikmeter virtuelles Wasser sind das bei 15 000 Litern pro Kilogramm? (1 m³ = 1 000 Litern)", ["300", "300 m³", "300 m3"],
+      "20 · 15 000 l = 300 000 l = 300 m³.", "Liter in m³ umrechnen.")
+mc("Welche drei Anteile unterscheidet der Wasserfußabdruck?", ["blaues, grünes und graues Wasser", "rotes, gelbes und schwarzes Wasser", "salziges, süßes und saures Wasser", "kaltes, warmes und heißes Wasser"], 0,
+   "Blau: entnommenes Grund- und Oberflächenwasser. Grün: Regenwasser, das Pflanzen aufnehmen. Grau: Wasser, das zur Verdünnung von Schadstoffen nötig wäre.", "Farben stehen für die Herkunft des Wassers.")
+match("Ordne die Wasserfarbe ihrer Bedeutung zu.",
+      [["blaues Wasser", "entnommenes Grund- und Oberflächenwasser"], ["grünes Wasser", "im Boden gespeichertes Regenwasser, das Pflanzen nutzen"], ["graues Wasser", "Wassermenge zur Verdünnung belasteten Abwassers"]],
+      "Die Unterscheidung zeigt, ob knappes Süßwasser entnommen wird oder Regen genutzt wird.", "Blau Gewässer, grün Pflanzen.")
+mc("Wo entsteht der größte Teil des Wasserfußabdrucks eines Deutschen?", ["bei Produkten, die im Ausland hergestellt werden (Nahrung, Kleidung)", "beim Duschen", "beim Zähneputzen", "beim Spülen der Toilette"], 0,
+   "Der direkte Haushaltsverbrauch beträgt rund 125 Liter pro Tag. Der Fußabdruck inklusive virtuellen Wassers liegt bei ein paar tausend Litern.", "Virtuelles Wasser steckt in Importgütern.")
+tf("Der direkte tägliche Wasserverbrauch einer Person in Deutschland liegt bei über 1 000 Litern pro Tag.", False,
+   "Er liegt bei etwa 125 Litern. Wer das virtuelle Wasser der Konsumgüter einrechnet, kommt auf einige tausend Liter.", "Dusche, WC, Waschmaschine.")
+mc("Welche Aussage über Tröpfchenbewässerung stimmt?", ["Sie bringt Wasser gezielt an die Wurzeln und verringert Verdunstungsverluste.", "Sie verbraucht mehr Wasser als Flutbewässerung.", "Sie wird nur im Winter genutzt.", "Sie bewässert die Blätter von oben."], 0,
+   "Sie ist besonders in Trockenräumen sinnvoll. Die Effizienz liegt bei rund 90 %, bei Furchenbewässerung teils nur bei etwa 50 %.", "Wasser nur dort, wo es gebraucht wird.")
+mc("Welche Folge kann die Übernutzung von Grundwasser durch Bewässerung haben?", ["Absinken des Grundwasserspiegels, Versalzung und Austrocknung von Feuchtgebieten", "Zunahme von Gletschern", "Zunahme von Niederschlägen", "mehr Wasser in den Seen"], 0,
+   "Beispiele sind der Ogallala-Aquifer in den USA oder Indien. Fossiles Grundwasser wird nicht neu gebildet und geht bei Entnahme unwiederbringlich verloren.", "Wer mehr entnimmt, als nachfließt, leert den Speicher.")
+mc("Was bezeichnet man als fossiles Grundwasser?", ["Grundwasser, das vor langer Zeit gebildet wurde und sich heute kaum noch erneuert", "Grundwasser mit Fossilien", "Wasser aus Quellen", "Salzwasser aus dem Meer"], 0,
+   "Die Vorkommen unter der Sahara oder der Arabischen Halbinsel entstanden in feuchteren Klimaphasen. Ihre Nutzung ist daher wie Bergbau.", "Uraltes Wasser.")
+mc("Wie wird Meerwasser entsalzt, wenn Membranen eingesetzt werden?", ["durch Umkehrosmose", "durch Verdunstung allein", "durch Filtern mit Sand", "durch Einfrieren"], 0,
+   "Bei der Umkehrosmose wird Wasser mit hohem Druck durch eine Membran gepresst, die Salz zurückhält. Das Verfahren braucht viel Energie und hinterlässt salzreiche Sole.", "Druck und Membran.")
+tf("Meerwasserentsalzung ist weltweit besonders in Staaten mit Wasserknappheit und hohem Einkommen verbreitet, wie in Saudi-Arabien oder den Vereinigten Arabischen Emiraten.", True,
+   "Die Anlagen sind teuer und energieintensiv. Ärmere Länder können sich das oft nicht leisten.", "Teures Verfahren.")
+multi("Welche Staaten teilen sich das Einzugsgebiet des Nils (Auswahl)?", ["Ägypten", "Sudan", "Äthiopien", "Mongolei"], [0, 1, 2],
+      "Insgesamt haben elf Staaten Anteil am Einzugsgebiet. Der Blaue Nil entspringt in Äthiopien und liefert den Großteil des Wassers.", "Ostafrikanische Staaten.")
+mc("Worum geht es im Konflikt um den Grand-Ethiopian-Renaissance-Damm (GERD)?", ["Äthiopien baut am Blauen Nil einen Staudamm zur Stromerzeugung, Ägypten und Sudan fürchten um ihren Wasserzufluss.", "Ägypten baut einen Damm am Mekong.", "Äthiopien baut einen Damm am Jordan.", "Sudan baut einen Damm am Tigris."], 0,
+   "Ägypten bezieht fast sein gesamtes Wasser aus dem Nil. Äthiopien sieht den Damm als Chance für Entwicklung. Verhandlungen über Füllung und Betrieb dauern an.", "Oberlieger gegen Unterlieger.")
+mc("Was bedeutet Oberlieger und Unterlieger bei einem grenzüberschreitenden Fluss?", ["Oberlieger sind Staaten flussaufwärts, Unterlieger flussabwärts.", "Oberlieger liegen am Meer.", "Unterlieger sind Gebirgsstaaten.", "Beide liegen immer an der Mündung."], 0,
+   "Der Oberlieger kann die Wassermenge und Wasserqualität für die Unterlieger beeinflussen. Daraus können Konflikte entstehen.", "Flussaufwärts und flussabwärts.")
+match("Ordne den Fluss dem Konfliktraum zu.",
+      [["Nil", "Ägypten, Sudan, Äthiopien"], ["Euphrat und Tigris", "Türkei, Syrien, Irak"], ["Indus", "Indien und Pakistan"], ["Jordan", "Israel, Jordanien, Palästina"]],
+      "In allen Räumen spielen Bevölkerungswachstum, Klima und politische Spannungen zusammen.", "Fluss und Anrainer.")
+mc("Welches Bauwerk in der Türkei löste Streit mit Syrien und dem Irak aus, weil es den Euphrat aufstaut?", ["Atatürk-Staudamm", "Assuan-Staudamm", "Drei-Schluchten-Damm", "Hoover-Damm"], 0,
+   "Der Damm ist Teil des Südostanatolien-Projekts (GAP) zur Bewässerung und Stromerzeugung. Syrien und Irak befürchten weniger Wasser.", "Anatolien, benannt nach dem Staatsgründer.")
+tf("Der Indus-Wasservertrag zwischen Indien und Pakistan von 1960 regelt die Nutzung der Indus-Zuflüsse.", True,
+   "Er gilt als Beispiel für einen langjährigen Vertrag trotz politischer Spannungen. Dennoch wird er immer wieder diskutiert.", "Weltbank vermittelte.")
+mc("Welches Mittel gilt als besonders friedlich, um Wasserkonflikte zu entschärfen?", ["gemeinsame Flusskommissionen und Verträge zur Wassernutzung", "Abschneiden des Flusses", "militärische Besetzung der Quellgebiete", "Zerstören von Dämmen"], 0,
+   "Beispiele sind die Mekong-Kommission oder die Internationale Kommission zum Schutz des Rheins. Kooperation senkt das Konfliktrisiko.", "Zusammenarbeit.")
+mc("Welche Folgen hat der Bau großer Staudämme häufig für Menschen und Umwelt?", ["Umsiedlungen, veränderter Sedimenttransport und Eingriffe in Ökosysteme", "mehr Sediment im Unterlauf", "mehr natürliche Überschwemmungen", "weniger Strom"], 0,
+   "Staudämme liefern Strom und Wasser, halten aber Schlamm zurück, den Felder im Unterlauf als Dünger nutzten.", "Nutzen und Preis.")
+mc("Welche Länder sind im Mekong-Einzugsgebiet durch chinesische Staudämme im Oberlauf besonders betroffen?", ["Laos, Thailand, Kambodscha und Vietnam", "Indien und Pakistan", "Ägypten und Sudan", "Spanien und Portugal"], 0,
+   "Unterlieger fürchten sinkende Pegel, weniger Fischfang und Salzwasser im Mekongdelta.", "Südostasien.")
+mc("Wie kann der eigene Wasserfußabdruck beim Konsum verringert werden?", ["weniger Fleisch, regional und saisonal einkaufen, Kleidung länger tragen", "mehr tierische Produkte essen", "häufiger neue Kleidung kaufen", "mehr Lebensmittel wegwerfen"], 0,
+   "Wichtig ist die Herkunft: Ein Import aus einer wasserreichen Region ist weniger problematisch als aus einer Trockenregion.", "Bewusster Konsum.")
+tf("Ein Land kann seine Wasserknappheit mildern, indem es Wasser intensive Produkte importiert, statt sie selbst anzubauen.", True,
+   "Das wird als Handel mit virtuellem Wasser bezeichnet. Wasserarme Länder wie Ägypten importieren zum Beispiel Weizen.", "Importe sparen eigenes Wasser.")
+cloze("Wasser, das im Boden gespeichert ist und von Pflanzen genutzt wird, nennt man ___ Wasser. Wasser, das zur Verdünnung von Schadstoffen benötigt wird, heißt ___ Wasser.",
+      [["grünes", "grün"], ["graues", "grau"]],
+      "Bei der Bewässerung wird zusätzlich blaues Wasser aus Flüssen oder Grundwasser eingesetzt.", "Farben.")
+short("Wie heißt der See in Zentralasien, der durch Wasserentnahme für Baumwollfelder stark geschrumpft ist?", ["Aralsee", "Aral-See", "Aral See"],
+      "Zufluss aus Amudarja und Syrdarja wurde für Bewässerung abgezweigt. Der See verlor den größten Teil seiner Fläche.", "Der Name beginnt mit Aral…")
+mc("Welche Aussage zum Verhältnis von Wasserentnahme und Wassernutzung ist richtig?", ["Verbrauch heißt, dass Wasser nicht mehr in denselben Kreislauf zurückfließt, etwa durch Verdunstung oder Einbau in Produkte.", "Entnahme und Verbrauch sind immer gleich.", "Wasser verschwindet aus der Welt.", "Verbrauch gibt es nur in Haushalten."], 0,
+   "Landwirtschaft verbraucht viel Wasser durch Verdunstung. Kühlwasser in Kraftwerken wird dagegen größtenteils zurückgeleitet.", "Das Wasser kehrt nicht zurück.")
+mc("Welche Maßnahme senkt Wasserverluste in Städten wie Mexiko-Stadt?", ["Reparatur undichter Leitungen und Regenwassernutzung", "Ausbau von Bewässerungsanlagen für Parks", "Mehr Grundwasserentnahme in der Stadt", "Höhere Wasserpreise nur für Industrie ohne weitere Maßnahmen"], 0,
+   "Ein erheblicher Teil des Leitungswassers geht durch Lecks verloren. Technische Lösungen sind oft günstiger als neue Quellen.", "Dichte Leitungen.")
+mc("Welcher Begriff beschreibt die Nutzung von Regenwasser aus Dachflächen für Garten und Toilette?", ["Regenwassernutzung", "Entsalzung", "Wasserdampfspeicherung", "Tiefbrunnenbohrung"], 0,
+   "Sie schont Trinkwasser. In Deutschland wird sie vielfach gefördert.", "Wasser vom Dach.")
+free("Beurteile, ob der Anbau von Wasser intensiven Produkten wie Erdbeeren und Avocados in Trockenregionen für den Export sinnvoll ist. Nenne Argumente für beide Seiten.",
+     "Pro: Exporterlöse und Arbeitsplätze in der Region, Möglichkeit zur Entwicklung. Contra: Der Anbau verbraucht knappes Grundwasser, Absinken des Grundwasserspiegels, "
+     "Konkurrenz mit der Trinkwasserversorgung der Bevölkerung, Exportierung von virtuellem Wasser. Eine Bewertung kann zum Beispiel Bewässerungstechniken, Zertifikate und Anbaugrenzen verlangen.",
+     ["Argumente für den Anbau", "Argumente dagegen", "begründete Bewertung"])
+free("Erkläre am Beispiel des Nils, warum Wasser zwischen Staaten zu Konflikten führen kann, und nenne zwei Lösungsansätze.",
+     "Der Nil durchfließt mehrere Staaten, Ägypten ist stark vom Wasser abhängig, während Äthiopien als Oberlieger den Fluss für Strom nutzt. Bevölkerungswachstum und Klimawandel erhöhen den Bedarf. "
+     "Lösungsansätze sind verbindliche Abkommen über Wassermengen, gemeinsame Kommissionen, Datenaustausch, Effizienzsteigerung bei Bewässerung und Handel mit virtuellem Wasser.",
+     ["Ursachen des Konflikts", "zwei Lösungsansätze"])
+
+# Ergänzung Wasser
+mc("Welche Aussage über das Wasser der Erde ist richtig?", ["Die Wassermenge der Erde bleibt nahezu gleich, sie verändert nur Ort und Zustand im Wasserkreislauf.", "Wasser geht durch den Verbrauch verloren.", "Wasser entsteht neu in Städten.", "Wasser wird im Weltall gespeichert."], 0,
+   "Wasser verdunstet, regnet ab, fließt und versickert. Knappheit bedeutet daher regionale und zeitliche Verteilung, nicht Verlust.", "Kreislauf.")
+mc("Wie viel Prozent des Wassers der Erde sind Salzwasser?", ["etwa 97,5 %", "etwa 50 %", "etwa 75 %", "etwa 2,5 %"], 0,
+   "Nur etwa 2,5 % sind Süßwasser. Davon sind rund zwei Drittel Eis.", "Meere bedecken über 70 % der Erde.")
+tf("Ein Land mit viel Niederschlag hat immer ausreichend nutzbares Wasser, unabhängig von Verteilung und Qualität.", False,
+   "Wasserknappheit hängt auch von der Verteilung, Verschmutzung und Infrastruktur ab. Nutzbar ist nur sauberes, zugängliches Wasser.", "Quantität und Qualität.")
+short("Wie nennt man das Land, durch das der Nil zuletzt fließt, bevor er ins Mittelmeer mündet?", ["Ägypten", "Aegypten"], "Das Nildelta ist die fruchtbarste und am dichtesten besiedelte Region Ägyptens.", "Land der Pyramiden.")
+mc("Welche Folge hat das Austrocknen des Aralsees für die Region?", ["Salzstürme, Verlust der Fischerei und Gesundheitsprobleme", "mehr Fischfang", "mildere Winter", "mehr Niederschlag"], 0,
+   "Das trockene Seebett enthält Salze und Pestizide, die der Wind verweht. Das Klima wurde kontinentaler.", "Folgen des Aralsee-Syndroms.")
+calcs("Ein Haushalt verbraucht 125 Liter Wasser pro Person und Tag. Wie viele Kubikmeter sind das für eine Familie mit 4 Personen in einem Jahr (365 Tage)? Runde auf ganze Kubikmeter.", ["183", "183 m³", "182", "182 m³", "182,5", "182,5 m³"],
+      "125 · 4 = 500 l pro Tag. 500 · 365 = 182 500 l = 182,5 m³, also etwa 183 m³.", "Liter in m³ umrechnen, 1 m³ = 1 000 l.")
+mc("Welche Vorteile bietet das Wasser sparen in Haushalten?", ["geringere Kosten und weniger Belastung von Wasservorräten und Kläranlagen", "Der Wasserkreislauf würde unterbrochen.", "Es gäbe mehr Niederschläge.", "Die Meere würden steigen."], 0,
+   "Wassersparen ist vor allem in Regionen mit Knappheit wichtig. In Deutschland ist die Hauptaufgabe der sorgfältige Umgang und Schutz der Qualität.", "Weniger Aufwand und Kosten.")
+
+# ------------------------------------------------------------------ 11/12: Globalisierung und Wertschöpfungsketten
+topic("globalisierung")
+mc("Was versteht man unter wirtschaftlicher Globalisierung?", ["die weltweite Verflechtung von Handel, Produktion, Finanzen und Information", "die Verkleinerung von Märkten", "den Rückzug von Unternehmen in ein Land", "die Einführung einer Weltregierung"], 0,
+   "Sie wurde durch sinkende Transport- und Kommunikationskosten sowie durch Abbau von Handelshemmnissen beschleunigt.", "Netz aus Handelsbeziehungen.")
+multi("Welche Faktoren haben die Globalisierung beschleunigt?", ["Containerschifffahrt", "Internet und moderne Kommunikationstechnik", "Abbau von Zöllen und Handelsschranken", "Verbot des Welthandels"], [0, 1, 2],
+      "Der Seecontainer machte den Transport billig und standardisiert. Digitale Netze erlauben die Steuerung weltweiter Produktion.", "Technik und Politik.")
+mc("Was ist eine Wertschöpfungskette?", ["die Abfolge aller Stufen von der Rohstoffgewinnung bis zum Verkauf, auf denen ein Produkt Wert gewinnt", "eine Kette aus Edelmetall", "ein Zahlungssystem", "eine Lieferung per Bahn"], 0,
+   "Jede Stufe (Forschung, Rohstoffe, Fertigung, Vertrieb, Service) trägt zum Endwert bei. In einer globalisierten Wirtschaft liegen sie oft in verschiedenen Ländern.", "Stufen der Herstellung.")
+order("Bringe die Stufen der Wertschöpfungskette eines Smartphones in eine sinnvolle Reihenfolge.",
+      ["Entwicklung und Design", "Abbau der Rohstoffe", "Herstellung der Bauteile", "Endmontage", "Vertrieb und Verkauf"],
+      "Die Entwicklung (z. B. in den USA) steht am Anfang, die Montage findet häufig in Asien statt. Die Gewinne entstehen vor allem bei Entwicklung, Marke und Vertrieb.", "Von der Idee zum Kunden.")
+mc("Wo fällt in vielen Wertschöpfungsketten (z. B. Smartphone, Sportbekleidung) der höchste Gewinnanteil an?", ["bei Entwicklung, Design, Marke und Vertrieb", "bei der Endmontage", "beim Rohstoffabbau", "beim Transport"], 0,
+   "Die Montage erbringt wenig Wertschöpfung pro Stück. Die „Smile Curve“ zeigt, dass Anfang und Ende der Kette mehr Gewinn bringen.", "Wissen und Marke zählen.")
+tf("Bei der Herstellung einer Jeans können Baumwollanbau, Spinnerei, Färbung, Näherei und Verkauf in verschiedenen Ländern stattfinden.", True,
+   "Eine Jeans legt oft viele Tausend Kilometer zurück. Deshalb tragen viele Länder zur Produktion bei.", "Globale Kette.")
+match("Ordne den Fachbegriff der Erklärung zu.",
+      [["Outsourcing", "Auslagerung von Aufgaben an andere Unternehmen"], ["Offshoring", "Verlagerung von Produktion oder Dienstleistung ins Ausland"],
+       ["Reshoring", "Rückverlagerung von Produktion ins Heimatland"], ["Just-in-time", "Anlieferung von Teilen erst kurz vor dem Einbau"]],
+      "Alle vier Begriffe beschreiben Strategien in globalen Lieferketten.", "Hin oder zurück, innen oder außen?")
+mc("Was ist ein Transnationales Unternehmen (TNU)?", ["ein Konzern, der in mehreren Staaten Produktions- oder Vertriebsstandorte betreibt", "ein Unternehmen nur in einer Stadt", "ein staatlicher Betrieb", "ein Verein"], 0,
+   "TNU wie Volkswagen, Toyota oder Apple steuern Beschaffung, Produktion und Vertrieb weltweit. Manche haben höhere Umsätze als kleinere Staaten Bruttoinlandsprodukte.", "Über Grenzen hinweg.")
+mc("Was versteht man unter Standortfaktoren?", ["Bedingungen, die die Wahl eines Standortes für Unternehmen beeinflussen, etwa Lohnkosten, Infrastruktur und Fachkräfte", "den Namen eines Ortes", "Straßenschilder", "das Wetter am Standort"], 0,
+   "Man unterscheidet harte Faktoren (Kosten, Fläche, Verkehr) und weiche Faktoren (Lebensqualität, Image).", "Warum dort und nicht anderswo?")
+match("Ordne den Standortfaktor seiner Erklärung zu.",
+      [["Lohnkosten", "harter Faktor: Kosten für Arbeitskräfte"], ["Verkehrsanbindung", "harter Faktor: Nähe zu Autobahn, Hafen und Flughafen"],
+       ["Freizeitwert", "weicher Faktor: Kultur- und Naturangebot für Beschäftigte"], ["Image der Region", "weicher Faktor: Ansehen und Wahrnehmung"]],
+      "Harte Faktoren lassen sich in Zahlen messen, weiche beruhen auf Wahrnehmung.", "Messbar oder gefühlt?")
+mc("Warum verlagern Unternehmen Produktion in Länder wie Vietnam oder Bangladesch?", ["niedrigere Lohnkosten und geringere Auflagen", "höhere Löhne", "kürzere Transportwege nach Europa", "weniger Arbeitskräfte"], 0,
+   "Das führt zu Beschäftigung vor Ort, aber auch zu Problemen wie niedrigen Löhnen und Sicherheitsmängeln (Rana-Plaza-Einsturz 2013).", "Kosten sparen.")
+tf("Die Einsturzkatastrophe in einer Textilfabrik in Bangladesch 2013 (Rana Plaza) führte zu einer verstärkten Debatte über Arbeitsbedingungen in globalen Lieferketten.", True,
+   "Über 1 100 Menschen starben. Daraufhin entstanden Bündnisse für Gebäudesicherheit und Gesetze wie das Lieferkettensorgfaltspflichtengesetz.", "Textilindustrie in Südasien.")
+mc("Welche Aufgabe hat die Welthandelsorganisation (WTO)?", ["Sie verhandelt und überwacht Regeln für den internationalen Handel und schlichtet Streit.", "Sie druckt Geld.", "Sie führt Kriege.", "Sie betreibt Containerhäfen."], 0,
+   "Die WTO hat ihren Sitz in Genf und löste 1995 das GATT ab. Ziel ist der Abbau von Handelshemmnissen.", "Handelsregeln.")
+mc("Was ist ein Zoll?", ["eine Abgabe auf eingeführte (oder ausgeführte) Waren", "eine Steuer auf Einkommen", "eine Lizenz", "ein Zahlungsmittel"], 0,
+   "Zölle verteuern Importe und schützen heimische Produzenten. Freihandelszonen senken oder streichen sie.", "Grenze und Gebühr.")
+match("Ordne die Wirtschaftsgemeinschaft ihrer Region zu.",
+      [["EU", "Europa"], ["USMCA", "Nordamerika (USA, Mexiko, Kanada)"], ["ASEAN", "Südostasien"], ["Mercosur", "Südamerika"]],
+      "Regionale Handelsbündnisse senken Zölle zwischen den Mitgliedern und fördern den Handel.", "Region der Mitgliedsstaaten.")
+mc("Wofür steht die Abkürzung „Terms of Trade“?", ["das Verhältnis von Export- zu Importpreisen eines Landes", "die Allgemeinen Geschäftsbedingungen", "die Anzahl der Handelsschiffe", "das Alter von Verträgen"], 0,
+   "Steigen die Importpreise stärker als die Exportpreise, verschlechtern sich die Terms of Trade. Das trifft häufig Rohstoffexporteure.", "Preisverhältnis.")
+calcs("Der Exportpreisindex eines Landes beträgt 90, der Importpreisindex 120. Wie groß ist der Terms-of-Trade-Index (Exportpreisindex : Importpreisindex · 100)?", ["75", "75 %"],
+      "90 : 120 · 100 = 75. Das Land muss also für gleiche Importe mehr Exportgüter einsetzen.", "Teile 90 durch 120.")
+tf("Sinkende Terms of Trade bedeuten, dass ein Land für dieselbe Importmenge mehr Exportgüter hergeben muss.", True,
+   "Das belastet besonders Staaten, die vor allem Rohstoffe exportieren und Fertigwaren importieren.", "Export wird relativ billiger.")
+mc("Was ist eine Sonderwirtschaftszone?", ["ein Gebiet mit besonderen Regeln, z. B. geringeren Steuern, um ausländische Firmen anzulocken", "ein Naturschutzgebiet", "ein Militärgebiet", "ein Park"], 0,
+   "Shenzhen in China wurde ab 1980 als Sonderwirtschaftszone zum Vorreiter. Es ist heute eine Millionenstadt der Hightech-Industrie.", "Spezielle Regeln für Investoren.")
+mc("Was beschreibt ein Cluster in der Wirtschaft?", ["räumliche Konzentration miteinander verbundener Unternehmen und Einrichtungen einer Branche", "eine Bruchzahl", "eine Straße", "eine Schiffsroute"], 0,
+   "Beispiele sind Silicon Valley (IT), die Automobilregion Stuttgart oder der Chemiepark Leuna. Nähe fördert Wissensaustausch und Zulieferer.", "Ballung einer Branche.")
+mc("Welche Vorteile haben Unternehmen durch Clusterbildung?", ["kurze Wege zu Zulieferern, Fachkräften und Forschung sowie Wissensaustausch", "höhere Mieten ohne Nutzen", "sinkende Innovation", "größere Entfernungen"], 0,
+   "Nachteile können hohe Kosten und starke Abhängigkeit von einer Branche sein.", "Netzwerke.")
+mc("Welcher der folgenden Hafen gehört zu den größten Containerhäfen der Welt?", ["Shanghai", "Kiel", "Lübeck", "Rostock"], 0,
+   "Die meisten der größten Containerhäfen liegen in Ostasien. In Europa sind Rotterdam, Antwerpen und Hamburg die wichtigsten.", "Chinesische Metropole.")
+mc("Welche Wirkung hatte die Blockade des Suezkanals durch das Containerschiff „Ever Given“ im März 2021?", ["Lieferketten wurden gestört, weil der Kanal eine wichtige Schiffsroute zwischen Asien und Europa ist.", "Der Welthandel kam dauerhaft zum Erliegen.", "Es hatte keinerlei Folgen.", "Der Kanal wurde zugeschüttet."], 0,
+   "Rund 12 % des Welthandels laufen über den Kanal. Die Blockade dauerte etwa sechs Tage und zeigte die Verletzlichkeit globaler Lieferketten.", "Engstelle im Welthandel.")
+mc("Welche Folge hat die Verlagerung von Industriearbeitsplätzen aus Industrieländern in Niedriglohnländer häufig?", ["Deindustrialisierung in den Herkunftsregionen", "mehr Industrie in den Herkunftsregionen", "keine Änderungen", "sinkende Importe"], 0,
+   "Das betrifft alte Industrieregionen wie das Ruhrgebiet oder die Rust Belt in den USA. Sie müssen sich neu ausrichten.", "De = Abbau.")
+match("Ordne die Wirtschaftssektoren dem Beispiel zu.",
+      [["Primärer Sektor", "Landwirtschaft und Bergbau"], ["Sekundärer Sektor", "Automobilbau und Maschinenbau"], ["Tertiärer Sektor", "Handel, Banken und Verwaltung"], ["Quartärer Sektor", "Forschung, Information und Wissensdienste"]],
+      "Mit steigender Entwicklung verschiebt sich die Beschäftigung vom Primär- über den Sekundär- zum Tertiärsektor.", "Von der Natur zum Wissen.")
+tf("In Industrieländern arbeiten heute die meisten Erwerbstätigen im tertiären Sektor.", True,
+   "In Deutschland sind es rund 70 % der Beschäftigten. Das nennt man Tertiärisierung.", "Dienstleistungen.")
+mc("Welche Aussage über Fair-Trade-Produkte ist richtig?", ["Sie sollen Erzeugern in Entwicklungsländern stabile Mindestpreise und bessere Arbeitsbedingungen sichern.", "Sie sind immer billiger.", "Sie werden nur in Europa angebaut.", "Sie sind kostenlos."], 0,
+   "Beispiele sind Kaffee, Kakao und Bananen. Das Siegel schafft Orientierung, wird aber teils auch kritisch gesehen.", "Fairer Handel.")
+calcs("Ein Schokoriegel kostet im Laden 1,00 €. Der Kakaobauer erhält davon etwa 6 %. Wie viel Cent erhält der Bauer?", ["6", "6 Cent", "6 ct"],
+      "6 % von 100 Cent sind 6 Cent. Auf den übrigen Stufen der Kette bleiben Verarbeitung, Handel und Steuern.", "Prozent von 100 Cent.")
+calcs("Ein T-Shirt wird im Laden für 20 € verkauft. Davon bleiben 0,60 € bei der Näherin in Bangladesch. Wie viel Prozent sind das?", ["3", "3 %", "3 Prozent", "3%"],
+      "0,60 : 20 = 0,03, also 3 %. Der größere Teil entfällt auf Material, Handel, Marke und Steuern.", "Teil durch Ganzes.")
+mc("Was ist das Lieferkettensorgfaltspflichtengesetz?", ["ein Gesetz, das große Unternehmen verpflichtet, Menschenrechte und Umweltstandards in ihren Lieferketten zu beachten", "ein Gesetz über Lieferzeiten der Post", "ein Gesetz zur Führerscheinprüfung", "ein Gesetz über Zinsen"], 0,
+   "In Deutschland gilt es seit 2023 für große Unternehmen, auf EU-Ebene gibt es ähnliche Regeln. Die Reichweite wird politisch diskutiert.", "Verantwortung für die ganze Kette.")
+tf("Alle Menschen und Länder profitieren gleichermaßen von der Globalisierung.", False,
+   "Es gibt Gewinner (z. B. Exportnationen, Verbraucher mit billigen Waren) und Verlierer (z. B. Beschäftigte in verlagerten Branchen, Rohstoffländer ohne Weiterverarbeitung).", "Ungleiche Verteilung.")
+mc("Welche Länder gelten als typische Rohstoffexporteure mit schwacher Weiterverarbeitung?", ["viele Länder Afrikas und Lateinamerikas", "Schweiz", "Südkorea", "Japan"], 0,
+   "Sie exportieren häufig unverarbeitete Rohstoffe, den größeren Teil der Wertschöpfung erzielen jedoch Verarbeiter in Industrieländern. Das Ziel „Wertschöpfung im Land halten“ ist Teil von Entwicklungsstrategien.", "Rohstoffe statt Fertigwaren.")
+mc("Wie wird der Anteil der Wertschöpfung eines Unternehmens berechnet?", ["Umsatz minus Vorleistungen", "Umsatz plus Vorleistungen", "Umsatz geteilt durch Mitarbeiterzahl", "Umsatz minus Steuer"], 0,
+   "Vorleistungen sind Waren und Dienstleistungen, die das Unternehmen von anderen Betrieben bezieht. Die Summe aller Wertschöpfungen eines Landes ergibt das BIP.", "Was kommt neu hinzu?")
+calcs("Ein Betrieb verkauft Waren für 800 000 € und bezieht Vorleistungen für 500 000 €. Wie hoch ist die Wertschöpfung?", ["300000", "300 000", "300000 €", "300 000 €", "300000 Euro", "300 000 Euro"],
+      "800 000 − 500 000 = 300 000 €.", "Umsatz minus Vorleistungen.")
+cloze("Wenn ein Unternehmen Produktion ins Ausland verlagert, nennt man das ___. Kehrt die Produktion ins Heimatland zurück, spricht man von ___.",
+      [["Offshoring", "Auslagerung", "Verlagerung"], ["Reshoring", "Rückverlagerung", "Backshoring"]],
+      "Seit Corona und den Lieferkettenstörungen überlegen manche Firmen, wieder näher am Absatzmarkt zu produzieren.", "Hin und zurück.")
+mc("Was bedeutet Diversifizierung in der Wirtschaft?", ["die Verteilung auf mehrere Produkte, Märkte oder Lieferanten", "die Beschränkung auf ein Produkt", "den Abbau aller Fabriken", "die Rückkehr zum Tauschhandel"], 0,
+   "Wer breit aufgestellt ist, wird weniger leicht durch Preisschwankungen oder Lieferausfälle getroffen.", "Nicht alle Eier in einen Korb.")
+mc("Welche Rolle spielt Deutschland im Welthandel?", ["Es gehört zu den größten Exportnationen, besonders bei Maschinen, Fahrzeugen und chemischen Erzeugnissen.", "Es exportiert fast nichts.", "Es ist der größte Rohstoffexporteur.", "Es betreibt keinen Außenhandel."], 0,
+   "Rund jeder vierte Arbeitsplatz hängt vom Export ab. Das macht die Wirtschaft aber auch abhängig von der weltweiten Konjunktur.", "Exportstark durch Industrie.")
+mc("Was bedeutet Protektionismus im Welthandel?", ["Schutz der heimischen Wirtschaft durch Zölle, Quoten oder Subventionen", "Freier Handel ohne Zölle", "Abbau von Verkehrswegen", "die Gründung von Banken"], 0,
+   "Die Folge können Handelskonflikte sein, bei denen sich Staaten gegenseitig mit Zöllen belegen.", "Schutz.")
+mc("Was ist eine Subvention?", ["eine staatliche finanzielle Unterstützung für Unternehmen oder Branchen", "eine Steuer", "ein Kredit ohne Zinsen von der Bank", "eine Strafe"], 0,
+   "Beispiele sind Agrarsubventionen der EU. Sie können Märkte verzerren, wenn subventionierte Waren billig exportiert werden.", "Geld vom Staat.")
+tf("Subventionierte Agrarexporte der Industrieländer können lokale Bauern in Entwicklungsländern unter Preisdruck setzen.", True,
+   "Billige Importe verdrängen lokale Produkte, daher steht diese Praxis in der Kritik.", "Preisdruck durch Importe.")
+mc("Wie lässt sich der Begriff „Glokalisierung“ erklären?", ["Globale Trends verbinden sich mit lokalen Besonderheiten, etwa wenn eine Fast-Food-Kette regionale Gerichte anbietet.", "Alle Regionen werden gleich.", "Lokale Kultur verschwindet vollständig.", "Weltweite Zölle fallen weg."], 0,
+   "Globalisierung führt nicht nur zu Vereinheitlichung. Oft entstehen Mischformen, die globale und lokale Elemente verbinden.", "global + lokal.")
+free("Verfolge die Wertschöpfungskette eines von dir gewählten Produkts (z. B. Jeans, Schokolade oder Smartphone) und beschreibe mindestens vier Stufen und deren Standorte.",
+     "Beispiel Jeans: Baumwollanbau in Indien oder den USA, Spinnen und Weben in China, Nähen in Bangladesch, Veredelung in der Türkei, Transport per Containerschiff, Vertrieb und Marketing in Europa. "
+     "Die Standorte werden nach Lohnkosten, Rohstoffvorkommen und Verkehrsanbindung gewählt. Den größten Gewinn behalten Marke und Handel.",
+     ["mindestens vier Stufen", "Standorte benannt", "Begründung der Standortwahl"])
+free("Beurteile die Aussage: „Globalisierung bringt nur Vorteile.“",
+     "Vorteile: günstigere Waren, Arbeitsplätze in Schwellenländern, Technologietransfer, größere Auswahl. Nachteile: Arbeitsplatzverluste in Industrieregionen, schlechte Arbeitsbedingungen, "
+     "Umweltbelastung durch Transporte, Abhängigkeiten in Lieferketten und ungleiche Gewinnverteilung. Die Aussage trifft daher nicht zu. Entscheidend sind faire Regeln und Nachhaltigkeit.",
+     ["Vorteile", "Nachteile", "begründetes Urteil"])
+
+# Ergänzung Globalisierung
+mc("Wer erfand 1956 den standardisierten Seecontainer für den Transport und revolutionierte damit den Welthandel?", ["Malcom McLean", "Henry Ford", "Carl Benz", "Rudolf Diesel"], 0,
+   "Der US-Unternehmer verschiffte erstmals Lastwagenanhänger und später genormte Container. Das senkte die Kosten für Umladen drastisch.", "US-Spediteur.")
+short("Wie nennt man die Spezialisierung von Ländern auf bestimmte Produkte oder Produktionsschritte im Welthandel (…-teilung)?", ["Arbeitsteilung", "internationale Arbeitsteilung", "globale Arbeitsteilung"],
+      "Länder spezialisieren sich auf das, was sie günstig oder gut können. Das nennt man internationale Arbeitsteilung.", "Das gesuchte Wort endet auf -teilung.")
+tf("Ein Container fasst in der Regel standardisierte Maße, was den Umschlag zwischen Schiff, Bahn und Lkw vereinfacht.", True,
+   "Beim 20-Fuß-Container (TEU) handelt es sich um die Standardeinheit der Containerschifffahrt.", "Normung.")
+mc("Welche Region ist nach Zahlen der „Fabrik der Welt“?", ["China", "Brasilien", "Kanada", "Südafrika"], 0,
+   "China erzeugt einen großen Teil der Industrieproduktion der Welt, von Elektronik bis Textilien. Das Land bezieht Rohstoffe aus aller Welt.", "Größte Industrienation Asiens.")
+mc("Welche Aussage zu Billigflaggen (Flags of Convenience) in der Seeschifffahrt stimmt?", ["Reedereien registrieren Schiffe in Staaten mit niedrigen Steuern und geringeren Auflagen.", "Alle Schiffe fahren unter der Flagge ihres Heimatlandes.", "Es gibt keine Registrierung.", "Sie sind für Kriegsschiffe vorgeschrieben."], 0,
+   "Länder wie Panama, Liberia und die Marshallinseln haben große Flotten. Kritik betrifft Sicherheits- und Sozialstandards.", "Flagge kaufen.")
+cloze("Der Welthandel wird von den ___ geregelt, deren Sitz in ___ liegt.", [["WTO", "Welthandelsorganisation"], ["Genf"]],
+      "Das GATT von 1947 war der Vorläufer. Die WTO entstand 1995.", "Städte der Schweiz.")
+
+# ------------------------------------------------------------------ 11/12: Strukturwandel, Energiewirtschaft und EU
+topic("strukturwandel")
+mc("Was versteht man unter Strukturwandel in der Wirtschaft?", ["die langfristige Veränderung der Bedeutung von Wirtschaftszweigen und Beschäftigungsstruktur", "den Umbau eines Hauses", "einen Wechsel der Regierung", "eine kurzfristige Konjunkturschwankung"], 0,
+   "Beispiele sind der Rückgang von Landwirtschaft und Industrie und der Anstieg der Dienstleistungen. Er verläuft über Jahrzehnte.", "Langfristiger Umbau.")
+mc("Welche Entwicklung der Wirtschaftssektoren ist typisch für Industriestaaten seit etwa 1970?", ["Der Anteil des Dienstleistungssektors an Beschäftigung und Wertschöpfung wächst.", "Die Landwirtschaft wird zum größten Sektor.", "Der Industriesektor beschäftigt immer mehr Menschen.", "Alle Sektoren bleiben gleich groß."], 0,
+   "Das nennt man Tertiärisierung. Gründe sind höhere Produktivität in der Industrie, steigende Einkommen und neue Dienstleistungen.", "Tertiärisierung.")
+match("Ordne den Fachbegriff des Strukturwandels der Erklärung zu.",
+      [["Tertiärisierung", "wachsende Bedeutung der Dienstleistungen"], ["Deindustrialisierung", "Rückgang der Industrie"], ["Transformation", "grundlegender Umbau von Wirtschaft und Gesellschaft, etwa von Plan- zur Marktwirtschaft"],
+       ["Diversifizierung", "Verbreiterung der wirtschaftlichen Basis auf mehrere Branchen"]],
+      "Die Begriffe beschreiben unterschiedliche Aspekte des Wandels der Wirtschaftsstruktur.", "Vom Rückgang bis zur Vielfalt.")
+mc("Welche Aufgabe hatte die Treuhandanstalt ab 1990 in der DDR bzw. den neuen Bundesländern?", ["Sie sollte die volkseigenen Betriebe privatisieren oder abwickeln.", "Sie baute Autobahnen.", "Sie verteilte Lebensmittel.", "Sie prüfte Schulen."], 0,
+   "Bis 1994 wurden mehrere Tausend Unternehmen verkauft oder stillgelegt. Viele Arbeitsplätze gingen dabei verloren, was bis heute diskutiert wird.", "Treuhand = Verwalterin.")
+tf("Nach der Wiedervereinigung 1990 brach die Industriebeschäftigung in den neuen Bundesländern stark ein.", True,
+   "Viele Betriebe waren nicht wettbewerbsfähig, östliche Märkte brachen weg und die Währungsunion machte DDR-Produkte teuer. Die Arbeitslosigkeit stieg stark.", "Transformationsschock.")
+mc("Welche Folgen hatte der wirtschaftliche Umbruch nach 1990 für viele ostdeutsche Regionen?", ["hohe Arbeitslosigkeit und Abwanderung, besonders junger und gut qualifizierter Menschen", "kein Wandel", "mehr Zuzug als Wegzug", "ein Anstieg der Industriebeschäftigung"], 0,
+   "Seit den 2010er-Jahren hat sich die Lage verbessert, regionale Unterschiede bleiben jedoch bestehen.", "Wirtschaftliche Probleme führten zum Wegzug.")
+match("Ordne das Thüringer Unternehmen seiner Branche zu.",
+      [["Carl Zeiss Jena", "Optik und Feinmechanik"], ["Opel Eisenach", "Automobilbau"], ["Wismut (Ronneburg)", "Uranbergbau (heute Sanierung)"], ["CATL Arnstadt", "Batteriezellen für Elektroautos"]],
+      "Thüringen hat eine breite Industrie mit Schwerpunkten in Optik, Maschinenbau und Automobilzulieferung.", "Jena, Eisenach, Arnstadt.")
+mc("Was ist die Wismut?", ["ein ehemaliges Uranbergbauunternehmen in Sachsen und Thüringen, dessen Hinterlassenschaften saniert werden", "ein Automobilwerk", "ein Fluss", "ein Gebirge"], 0,
+   "Das Unternehmen förderte bis 1990 Uran für die Sowjetunion. Die Sanierung der Altlasten kostete Milliarden Euro.", "Bergbau im Osten.")
+mc("Welche Maßnahme sollte ab 1995 den „Aufbau Ost“ finanziell absichern?", ["der Solidarpakt mit Transferzahlungen und der Solidaritätszuschlag", "ein Zoll an der Landesgrenze", "ein Verbot des Gewerbes", "ein Einwanderungsstopp"], 0,
+   "Der Solidarpakt II lief bis 2019. Er unterstützte Infrastruktur und Wirtschaft in den neuen Ländern.", "Solidarität.")
+mc("Was kennzeichnet das Ruhrgebiet im Strukturwandel?", ["Die Montanindustrie (Kohle, Stahl) ging zurück, Dienstleistung, Hochschulen und Kultur gewannen an Bedeutung.", "Es wurde ausschließlich zum Agrarraum.", "Es blieb unverändert Industrieregion.", "Es wurde unbewohnt."], 0,
+   "Die letzte Zeche schloss 2018. Industriekultur wie die Zeche Zollverein (UNESCO-Welterbe) wird touristisch genutzt.", "Von der Montan- zur Wissensregion.")
+multi("Welche Elemente kennzeichnen ein erfolgreiches Strukturwandelkonzept?", ["Ansiedlung neuer Branchen und Förderung von Hochschulen und Forschung", "Umschulung und Qualifizierung von Beschäftigten", "Ausbau der Verkehrs- und Digitalinfrastruktur", "Verbot jeder Neuansiedlung"], [0, 1, 2],
+      "Strukturwandel gelingt, wenn neue Beschäftigung und Perspektiven entstehen, nicht nur Ersatz.", "Neue Perspektiven schaffen.")
+mc("Wie lautet das Ziel der Energiewende in Deutschland?", ["Umbau der Energieversorgung von fossilen und nuklearen Energieträgern auf erneuerbare Energien und höhere Effizienz", "Umbau von Wind auf Kohle", "Steigerung des Energieverbrauchs", "ausschließliche Nutzung von Kernenergie"], 0,
+   "Beschlossen wurden Atomausstieg (letzte Kernkraftwerke im April 2023 abgeschaltet) und stufenweiser Kohleausstieg bis spätestens 2038.", "Von fossil zu erneuerbar.")
+tf("Seit 2023 sind in Deutschland keine Kernkraftwerke mehr zur Stromerzeugung in Betrieb.", True,
+   "Die letzten drei Anlagen (Isar 2, Emsland, Neckarwestheim 2) wurden im April 2023 abgeschaltet.", "Atomausstieg.")
+calcs("Deutschland erzeugte in einem Jahr 500 TWh Strom, davon 250 TWh aus erneuerbaren Energien. Wie groß ist der Anteil der Erneuerbaren in Prozent?", ["50", "50 %", "50 Prozent", "50%"],
+      "250 : 500 = 0,5, also 50 %.", "Teil durch Ganzes.")
+mc("Warum ist der Ausbau der Stromnetze (z. B. SuedLink) für die Energiewende wichtig?", ["Der Windstrom wird vor allem im Norden erzeugt, der große Verbrauch liegt im Süden.", "Der Süden erzeugt zu viel Windstrom.", "Es gibt zu viele Leitungen.", "Strom lässt sich nicht transportieren."], 0,
+   "Hochspannungs-Gleichstrom-Leitungen sollen Strom verlustarm über weite Strecken leiten. Der Netzausbau ist wegen Kosten und Akzeptanz umstritten.", "Erzeugung und Verbrauch liegen weit auseinander.")
+mc("Was bezeichnet das „energiepolitische Zieldreieck“?", ["Versorgungssicherheit, Wirtschaftlichkeit und Umweltverträglichkeit", "Kohle, Öl und Gas", "Norden, Süden und Osten", "Strom, Wärme und Verkehr"], 0,
+   "Die drei Ziele stehen teils in Konflikt: Billig, sicher und klimafreundlich zugleich ist schwer erreichbar.", "Drei Ziele.")
+multi("Welche Probleme bringt der Ausbau von Windkraftanlagen mit sich?", ["Eingriffe in Landschaftsbild und Lebensräume", "Akzeptanzkonflikte vor Ort", "schwankende Stromerzeugung", "Windkraftanlagen liefern unabhängig vom Wetter immer gleich viel Strom"], [0, 1, 2],
+      "Wind- und Solarstrom hängen vom Wetter ab, daher braucht man Speicher, Netze und flexible Kraftwerke.", "Vor- und Nachteile.")
+mc("Was ist eine Möglichkeit, überschüssigen Ökostrom zu speichern?", ["Umwandlung in Wasserstoff oder Speicherung in Pumpspeicherkraftwerken und Batterien", "Verbrennen in Kohlekraftwerken", "Aufbewahren in Eimern", "Abgeben ins Meer"], 0,
+   "Speicher sind zentral, um Schwankungen auszugleichen. Wasserstoff kann auch Industrie und Verkehr dekarbonisieren.", "Speicher als Puffer.")
+mc("Was ist die Lausitz im Kontext des Strukturwandels?", ["eine Braunkohleregion, in der bis 2038 die Kohleverstromung endet", "ein Skigebiet", "ein Fluss", "eine Weinbauregion"], 0,
+   "Bund und Länder fördern mit Milliarden Euro die Entwicklung neuer Branchen und Forschungseinrichtungen.", "Brandenburg und Sachsen.")
+mc("Aus wie vielen Mitgliedstaaten besteht die Europäische Union (seit dem Austritt des Vereinigten Königreichs 2020)?", ["27", "28", "15", "40"], 0,
+   "Die Union entstand aus der Montanunion von 1951 und den Römischen Verträgen von 1957. 2004 erfolgte die große Osterweiterung.", "Eine Zahl zwischen 25 und 30.")
+multi("Welche „Grundfreiheiten“ garantiert der EU-Binnenmarkt?", ["freier Warenverkehr", "freier Personenverkehr", "freier Dienstleistungs- und Kapitalverkehr", "freie Wahl der Steuersätze durch Unternehmen"], [0, 1, 2],
+      "Der Binnenmarkt besteht seit 1993. Dadurch entfallen Zölle und viele Grenzkontrollen innerhalb der EU.", "Waren, Personen, Dienstleistungen, Kapital.")
+mc("Wofür steht die Abkürzung GAP in der EU?", ["Gemeinsame Agrarpolitik", "Gemeinsame Außenpolitik", "Gesetz für Arbeitsplätze", "Grenzabkommen Paris"], 0,
+   "Die GAP macht einen großen Teil des EU-Haushalts aus. Sie stützt Einkommen und fördert Umwelt- und Klimaleistungen.", "Landwirtschaft.")
+tf("Die EU zahlt Landwirten Direktzahlungen, die sich überwiegend nach der bewirtschafteten Fläche richten.", True,
+   "Kritiker bemängeln, dass große Betriebe besonders profitieren. Seit Reformen sind Umweltauflagen stärker gekoppelt.", "Hektarbezogene Zahlungen.")
+mc("Welche Kritik wird an der EU-Agrarförderung häufig geäußert?", ["Sie begünstigt Großbetriebe und kann Überproduktion und Umweltprobleme fördern.", "Sie ist zu gering, deshalb gibt es keine Landwirte mehr.", "Sie betrifft nur Fischerei.", "Sie wird nur an Städte gezahlt."], 0,
+   "Beispiele für frühere Überproduktion waren „Butterberg“ und „Milchsee“. Die Milchquote galt von 1984 bis 2015.", "Mengen, Größe, Umwelt.")
+mc("Welches Ziel hat die Kohäsionspolitik der EU?", ["Wirtschaftliche und soziale Unterschiede zwischen Regionen verringern", "Zölle erhöhen", "Armeen vereinen", "Sprachen vereinheitlichen"], 0,
+   "Strukturfonds wie der EFRE fördern vor allem Regionen mit geringerer Wirtschaftskraft, auch in Thüringen.", "Zusammenhalt.")
+mc("Wie nennt man das wirtschaftsstarke Kerngebiet Europas zwischen Südengland und Norditalien, das auf Karten bananenförmig erscheint?", ["Blaue Banane", "Gelbe Birne", "Grüner Gürtel", "Roter Halbmond"], 0,
+   "Hier konzentrieren sich Bevölkerung, Industrie und Dienstleistungen. Randregionen im Osten und Süden haben geringere Wirtschaftskraft.", "Farbe und Obst.")
+mc("Was versteht man unter einem Zentrum-Peripherie-Gefälle in der EU?", ["Unterschiede in Wirtschaftskraft und Einkommen zwischen Kernräumen und Randregionen", "Unterschiede im Wetter", "Unterschiede im Alphabet", "Unterschiede der Flaggen"], 0,
+   "Förderprogramme sollen das Gefälle verringern, es besteht jedoch fort.", "Mitte gegen Rand.")
+mc("Welche gemeinsame Währung nutzen die meisten Mitgliedstaaten der EU?", ["Euro", "Pfund", "Dollar", "Franken"], 0,
+   "Der Euro wurde 1999 als Buchgeld und 2002 als Bargeld eingeführt. Der Euroraum ist seitdem auf über 20 Staaten gewachsen, zuletzt kamen Kroatien (2023) und Bulgarien (2026) hinzu.", "Münzen und Scheine seit 2002.")
+mc("Welcher Trend prägt aktuell den Einzelhandel in Deutschland?", ["Der Onlinehandel wächst, stationäre Geschäfte in Innenstädten geraten unter Druck.", "Der Onlinehandel verschwindet.", "Es gibt nur noch Wochenmärkte.", "Alle Läden werden größer."], 0,
+   "Viele Innenstädte reagieren mit Erlebnisangeboten, Gastronomie und Mischnutzung.", "Internet gegen Laden.")
+match("Ordne den Begriff aus dem Einzelhandel der Erklärung zu.",
+      [["Erlebniseinkauf", "Einkaufen als Freizeitaktivität mit Atmosphäre und Angeboten"], ["Filialisierung", "Ausbreitung großer Ketten mit vielen Standorten"],
+       ["Entankerung", "Wegfall großer Magnetbetriebe, die Kunden in ein Zentrum ziehen"], ["Einkaufszentrum auf der „grünen Wiese“", "großer Handelsstandort am Stadtrand mit Parkplätzen"]],
+      "Diese Entwicklungen verändern Stadtzentren, Verkehr und Versorgung.", "Alle betreffen den Handelsstandort.")
+mc("Welche Folge haben Einkaufszentren auf der „grünen Wiese“ für Innenstädte oft?", ["Kaufkraft wird abgezogen, es drohen Leerstand und Verlust an Vielfalt.", "Die Innenstadt wächst stets.", "Es entstehen weniger Autofahrten.", "Es gibt weniger Parkplätze."], 0,
+   "Planer versuchen mit Einzelhandelskonzepten, großflächigen Handel auf zentrale Lagen zu lenken.", "Kunden wandern ab.")
+tf("Online-Shopping vermeidet immer Verkehr und Emissionen im Vergleich zum Einkauf im Laden.", False,
+   "Es kommt auf Lieferwege, Retouren und Verpackung an. Zusätzlicher Lieferverkehr in Städten kann die Belastung erhöhen.", "Kommt auf die Umstände an.")
+mc("Was ist ein Beispiel für Thüringens wirtschaftliche Stärken heute?", ["Automobilzulieferer, Maschinenbau, Optik und Photonik", "Erdölförderung", "Schiffbau", "Tiefseefischerei"], 0,
+   "Jena ist ein Zentrum für Optik und Photonik, Eisenach und Arnstadt für Automobil und Batterien.", "Industrie mit Hightech.")
+mc("Welche Stadt gilt als Zentrum von Optik und Photonik in Thüringen?", ["Jena", "Suhl", "Nordhausen", "Altenburg"], 0,
+   "Hier haben Zeiss, Schott und Jenoptik ihren Ursprung. Die Universität und Forschungsinstitute arbeiten eng mit den Betrieben zusammen.", "Saalestadt mit Universität.")
+cloze("Der EU-Binnenmarkt besteht seit ___. Die Europäische Union hat heute ___ Mitgliedstaaten.", [["1993"], ["27"]],
+      "Der Vertrag von Maastricht (1992/93) schuf die EU in ihrer heutigen Form.", "Jahr und Anzahl.")
+mc("Wie wirkt sich die Alterung der Bevölkerung auf die Wirtschaft aus?", ["Fachkräfte werden knapper und die Nachfrage nach Gesundheitsdienstleistungen wächst.", "Es gibt mehr Fachkräfte.", "Die Nachfrage nach Pflege sinkt.", "Unternehmen werden größer."], 0,
+   "Das verändert Branchen und Regionen. Besonders betroffen sind ländliche Räume mit starker Abwanderung.", "Demografie und Wirtschaft.")
+mc("Welche Aussage zu Subventionen im Strukturwandel ist richtig?", ["Sie können den Wandel abfedern, aber auch Anpassung verzögern, wenn sie zu lange gezahlt werden.", "Sie sind immer sinnvoll.", "Sie sind immer schädlich.", "Sie gibt es nur in der EU."], 0,
+   "Beispiele sind die jahrzehntelange Förderung der Steinkohle in Deutschland. Diskutiert wird, wie lange Hilfen gerechtfertigt sind.", "Hilfe und Verzögerung.")
+tf("Die Braunkohleverstromung in Deutschland soll nach dem Kohleausstiegsgesetz spätestens 2038 beendet sein.", True,
+   "Dieser Zeitpunkt wurde 2020 festgelegt. Politisch wird teils ein früherer Ausstieg angestrebt.", "Kohlekommission.")
+short("Wie nennt man den Austritt eines Landes aus der EU, wie 2020 beim Vereinigten Königreich?", ["Brexit"], "Der Begriff setzt sich aus „Britain“ und „Exit“ zusammen.", "Englisches Kunstwort.")
+mc("Welche Staaten traten 2004 der EU bei (Osterweiterung, Auswahl)?", ["Polen, Tschechien, Ungarn und die baltischen Staaten", "Norwegen und Island", "Türkei und Albanien", "Schweiz und Liechtenstein"], 0,
+   "Zehn Staaten kamen 2004 hinzu. Das verschob das Zentrum der EU nach Osten und erweiterte den Binnenmarkt.", "Osteuropa.")
+free("Beschreibe zwei Ursachen und zwei Folgen des wirtschaftlichen Umbruchs in Ostdeutschland nach 1990 und nenne eine Maßnahme zur Bewältigung.",
+     "Ursachen: Umstellung von Plan- auf Marktwirtschaft, Währungsunion, Wegbrechen der Ostmärkte, geringe Wettbewerbsfähigkeit der Betriebe, Privatisierung durch die Treuhand. "
+     "Folgen: Deindustrialisierung, hohe Arbeitslosigkeit, Abwanderung. Maßnahmen: Solidarpakt, Infrastrukturausbau, Ansiedlung neuer Unternehmen, Förderung von Forschung und Hochschulen.",
+     ["zwei Ursachen", "zwei Folgen", "eine Maßnahme"])
+free("Diskutiere ein Zielkonflikt der Energiewende, etwa zwischen Klimaschutz, Preis und Versorgungssicherheit, und nimm begründet Stellung.",
+     "Beispiel Kohleausstieg: Klimaschutz verlangt einen frühen Ausstieg, doch Arbeitsplätze in den Regionen, Strompreise und die Versorgungssicherheit bei Dunkelflaute sprechen für einen langsameren Weg. "
+     "Eine begründete Position kann etwa lauten, dass der Ausstieg mit Ausbau von Netzen und Speichern und sozial gestützten Übergängen verbunden werden muss. Wichtig sind sachliche Argumente für beide Seiten.",
+     ["Konflikt erläutert", "Argumente beider Seiten", "begründete Stellungnahme"])
+
+# Ergänzung Strukturwandel
+mc("Welcher Wirtschaftszweig hat in Thüringen nach 1990 stark an Bedeutung verloren?", ["Kali-Bergbau und Teile der Großindustrie", "Tourismus", "Bildung", "Gesundheitswesen"], 0,
+   "Der Kalibergbau in Nordthüringen (z. B. Bischofferode) wurde größtenteils stillgelegt. Das führte zu Protesten und Hungerstreiks 1993.", "Salzbergbau.")
+tf("Die Zahl der Beschäftigten in der Landwirtschaft ist in Deutschland seit 1950 stark gesunken, obwohl die Erträge je Hektar gestiegen sind.", True,
+   "Der Einsatz von Maschinen, Dünger und Züchtung hat die Produktivität stark erhöht. Heute arbeiten nur etwa 1 bis 2 % der Erwerbstätigen in der Landwirtschaft.", "Produktivität statt Arbeitskräfte.")
+calcs("In einer Region sinkt die Zahl der Industriearbeitsplätze von 40 000 auf 30 000. Um wie viel Prozent ist sie gesunken?", ["25", "25 %", "25 Prozent", "25%"],
+      "Der Rückgang beträgt 10 000. 10 000 : 40 000 = 0,25, also 25 %.", "Veränderung durch Ausgangswert.")
+short("Wie nennt man die staatliche Förderung zur Angleichung der Lebensverhältnisse zwischen West- und Ostdeutschland nach 1990 kurz („Aufbau …“)?", ["Aufbau Ost"], "Der Begriff bezeichnet die Förderung der neuen Länder durch Bund und EU.", "Himmelsrichtung.")
+mc("Welche Eigenschaft hat Wasserstoff, der mit Strom aus erneuerbaren Energien erzeugt wird („grüner Wasserstoff“)?", ["Er verursacht bei der Erzeugung und Nutzung kaum CO₂-Emissionen.", "Er entsteht nur aus Kohle.", "Er enthält Kohlenstoff.", "Er ist radioaktiv."], 0,
+   "Er wird per Elektrolyse aus Wasser gewonnen. Er kann Industrie, Schwerlastverkehr und Speicherung unterstützen, die Herstellung ist jedoch energieintensiv.", "Farbe grün = erneuerbarer Strom.")
+mc("Welche erneuerbare Energiequelle liefert in Deutschland seit etwa 2015 den größten Anteil des Stroms?", ["Windkraft", "Geothermie", "Wasserkraft", "Gezeitenkraft"], 0,
+   "Windkraft liefert mehr Strom als Photovoltaik, Biomasse oder Wasserkraft. Gezeitenkraft wird in Deutschland nicht genutzt.", "Onshore und Offshore.")
+mc("Was bedeutet Dunkelflaute?", ["Zeitraum mit wenig Wind und wenig Sonne, in dem Wind- und Solarstrom kaum Strom liefern", "ein Sturm im Dunkeln", "ein Stromausfall", "ein Seegang in der Nordsee"], 0,
+   "Solche Phasen im Winter erfordern Speicher, Netze, Importe und flexible Kraftwerke.", "Kein Wind, kein Licht.")
+
+# @@NEU
+
 
 def main(out):
-    pack = {"subject": "geografie", "version": 1, "title": "Geografie Klasse 5 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "geografie", "version": 1, "title": "Geografie Klasse 5 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Geografie Gymnasium Thüringen 2012; Karten: Natural Earth (gemeinfrei)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:

@@ -182,6 +182,93 @@
    "ferre",
    "fieri",
    "nolle"
+  ],
+  "qkonj": [
+   "konjunktiv",
+   "irrealis",
+   "potentialis",
+   "optativ",
+   "hortativ",
+   "finalsatz",
+   "konsekutiv",
+   "indirekte frage"
+  ],
+  "qcons": [
+   "zeitenfolge",
+   "consecutio",
+   "oratio",
+   "obliqua",
+   "indirekte rede",
+   "gleichzeitig",
+   "vorzeitig",
+   "nachzeitig"
+  ],
+  "qnd": [
+   "gerundium",
+   "gerundivum",
+   "nd-form",
+   "partizip",
+   "ablativus",
+   "absolutus",
+   "participium",
+   "coniunctum",
+   "infinitiv futur"
+  ],
+  "qformen": [
+   "deponens",
+   "deponentien",
+   "anomala",
+   "pronomen",
+   "komparation",
+   "steigerung",
+   "komparativ",
+   "superlativ",
+   "velle",
+   "ferre"
+  ],
+  "qstil": [
+   "stilmittel",
+   "rhetorik",
+   "metrik",
+   "hexameter",
+   "distichon",
+   "pentameter",
+   "anapher",
+   "chiasmus",
+   "alliteration"
+  ],
+  "qautoren": [
+   "caesar",
+   "cicero",
+   "catull",
+   "seneca",
+   "martial",
+   "phaedrus",
+   "plinius",
+   "nepos",
+   "lektuere"
+  ],
+  "qkultur": [
+   "republik",
+   "kaiserzeit",
+   "spaetantike",
+   "etrusk",
+   "mythologie",
+   "topografie",
+   "imperium",
+   "senat",
+   "provinz",
+   "gesellschaft"
+  ],
+  "qethik": [
+   "christentum",
+   "vulgata",
+   "augustinus",
+   "fremdwort",
+   "lehnwort",
+   "fortleben",
+   "wortschatz",
+   "etymologie"
   ]
  }
 }

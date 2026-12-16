@@ -1686,9 +1686,1006 @@ mc("Welche Form ist der Superlativ von „similis“ (ähnlich)?", ["simillimus"
 tf("„Citius, altius, fortius“ sind Komparative von Adverbien.", True, "Richtig: schneller, höher, stärker – das olympische Motto.", "-ius")
 
 
+# ================================================================== Klasse 11/12 (Qualifikationsphase)
+# Lehrplan Abschnitt 5.2: alle Konjugationen (Tempora, Modi, Diathesen), ausgewählte verba anomala und Deponentien,
+# Partizip Präsens Aktiv, PFA und Infinitiv Futur, ablativus absolutus, Komparation, Funktionen des Konjunktivs,
+# nd-Formen; Text und Literatur (Autorenvorschläge), Kultur, Sprachreflexion.
+TOPICS += [
+    {"id": "qkonj", "name": "Konjunktiv im Haupt- und Nebensatz", "grade": "11/12"},
+]
+
+topic("qkonj")
+mc("„Pacem petamus!“ Welche Funktion hat der Konjunktiv?", ["Hortativ (Aufforderung an die 1. Person Plural)", "Prohibitiv", "Deliberativ",
+                                                              "Irrealis der Gegenwart"], 0,
+   "Konjunktiv Präsens, 1. Person Plural, als Aufforderung: „Lasst uns um Frieden bitten!“ (Hortativ, eine Form des Iussivs).", "1. Person Plural")
+mc("„Ne hoc feceris!“ Was bedeutet der Satz?", ["Tu das nicht!", "Hättest du das doch nicht getan!", "Soll ich das nicht tun?",
+                                                "Du hast das nicht getan."], 0,
+   "ne + Konjunktiv Perfekt (2. Person) ist die klassische Form des Verbots (Prohibitiv).", "ne + Konjunktiv Perfekt")
+mc("„Utinam veniat!“ Welche Funktion hat der Konjunktiv?", ["erfüllbarer Wunsch (Optativ der Gegenwart)", "Hortativ", "Deliberativ",
+                                                              "Potentialis der Vergangenheit"], 0,
+   "utinam + Konjunktiv Präsens drückt einen erfüllbaren Wunsch aus: „Möge er doch kommen!“", "utinam")
+mc("„Utinam adesses!“ Was bedeutet der Satz?", ["Wärst du doch hier! (unerfüllbarer Wunsch der Gegenwart)", "Mögest du kommen!",
+                                                "Du warst hier.", "Sei doch hier!"], 0,
+   "utinam + Konjunktiv Imperfekt = nicht erfüllbarer Wunsch in der Gegenwart.", "Imperfekt = Gegenwart")
+mc("„Utinam ne venisset!“ Was bedeutet der Satz?", ["Wäre er doch nicht gekommen!", "Er soll nicht kommen!", "Er möge nicht kommen!",
+                                                    "Kommt er etwa nicht?"], 0,
+   "utinam + Konjunktiv Plusquamperfekt = nicht erfüllbarer Wunsch in der Vergangenheit.", "Plusquamperfekt = Vergangenheit")
+mc("„Quid faciam?“ Welche Funktion hat der Konjunktiv?", ["Deliberativ (Frage der Überlegung)", "Hortativ", "Optativ", "Irrealis"], 0,
+   "Der Deliberativ steht in Überlegungsfragen: „Was soll ich tun?“", "Was soll ich …?")
+short("Übersetze: „Quo eamus?“", ["Wohin sollen wir gehen", "Wohin wollen wir gehen"],
+      "eamus ist Konjunktiv Präsens von ire; in der Frage ein Deliberativ: „Wohin sollen wir gehen?“", "ire")
+mc("„Dixerit aliquis …“ Was bedeutet der Konjunktiv Perfekt hier?", ["Jemand könnte sagen … (Potentialis der Gegenwart)",
+                                                                     "Jemand hat gesagt …", "Jemand soll sagen …", "Hätte jemand doch gesagt …"], 0,
+   "Der Konjunktiv Perfekt (oder Präsens) kann eine Möglichkeit in der Gegenwart ausdrücken (Potentialis). Er wird oft mit „könnte“ übersetzt.", "Möglichkeit")
+mc("„Diceres eum insanire.“ Was bedeutet der Satz am besten?", ["Man hätte meinen können, dass er verrückt ist.", "Du sagst, dass er verrückt ist.",
+                                                              "Sage doch, er sei verrückt!", "Sollst du sagen, er sei verrückt?"], 0,
+   "Der Konjunktiv Imperfekt in der 2. Person (generell „man“) bezeichnet in der Vergangenheit eine Möglichkeit (Potentialis der Vergangenheit).", "Imperfekt, 2. Person generell")
+match("Ordne die Konjunktivfunktion dem Beispiel zu.",
+      [["Hortativ: „Vivamus atque amemus.“", "Lasst uns leben und lieben."], ["Prohibitiv: „Ne timueris!“", "Fürchte dich nicht!"],
+       ["Optativ: „Utinam sis felix!“", "Mögest du glücklich sein!"], ["Deliberativ: „Quid agam?“", "Was soll ich tun?"]],
+      "Hortativ (1. Pl.), Prohibitiv (ne + Konj. Perf.), Optativ (utinam), Deliberativ (Frage). Der Satz „Vivamus, mea Lesbia, atque amemus“ stammt von Catull (carmen 5).", "Funktion und Übersetzung zusammen")
+mc("„Si venisses, laetus fuissem.“ Welcher Fall liegt vor?", ["Irrealis der Vergangenheit", "Irrealis der Gegenwart", "Realis", "Potentialis der Gegenwart"], 0,
+   "Konjunktiv Plusquamperfekt in beiden Teilen: „Wenn du gekommen wärst, hätte ich mich gefreut.“", "Plusquamperfekt")
+mc("„Si adesses, gauderem.“ Wie wird der Satz übersetzt?", ["Wenn du da wärst, würde ich mich freuen.", "Wenn du da gewesen wärst, hätte ich mich gefreut.",
+                                                           "Wenn du da bist, freue ich mich.", "Wenn du da sein wirst, werde ich mich freuen."], 0,
+   "Konjunktiv Imperfekt in beiden Teilen = Irrealis der Gegenwart.", "Imperfekt = Gegenwart")
+tf("Der Irrealis der Gegenwart steht in beiden Satzteilen im Konjunktiv Imperfekt.", True,
+   "Richtig: si adesses, gauderem. Der Irrealis der Vergangenheit dagegen steht im Konjunktiv Plusquamperfekt.", "Imperfekt")
+tf("Der Irrealis der Vergangenheit steht im Konjunktiv Perfekt.", False,
+   "Falsch. Er steht im Konjunktiv Plusquamperfekt: si venisses, laetus fuissem.", "Plusquamperfekt")
+cloze("Ergänze das bekannte Sprichwort (Boethius zugeschrieben): Si tacuisses, philosophus ___.", [["mansisses"]],
+      "Irrealis der Vergangenheit: „Wenn du geschwiegen hättest, wärst du ein Philosoph geblieben.“ mansisses = Konjunktiv Plusquamperfekt von manere.",
+      "manere, 2. Sg. Plusquamperfekt", exact=True)
+mc("Welche Form passt: „Si hoc scirem, tibi ___.“ (Irrealis der Gegenwart: dann würde ich es dir sagen)", ["dicerem", "dixissem", "dicam", "dixi"], 0,
+   "Der Irrealis der Gegenwart verlangt den Konjunktiv Imperfekt: dicerem.", "Imperfekt")
+short("Übersetze: „Si pecuniam haberem, libros emerem.“", ["Wenn ich Geld hätte, würde ich Bücher kaufen", "Wenn ich Geld hätte, würde ich Bücher erwerben"],
+      "Irrealis der Gegenwart: beide Verben im Konjunktiv Imperfekt (haberem, emerem).", "Imperfekt")
+short("Übersetze: „Si tacuisses, nemo te audivisset.“", ["Wenn du geschwiegen hättest, hätte dich niemand gehört"],
+      "Irrealis der Vergangenheit: Konjunktiv Plusquamperfekt in beiden Teilen.", "Plusquamperfekt")
+mc("„Venio, ut te videam.“ Was drückt der ut-Satz aus?", ["Zweck (final): um dich zu sehen", "Folge (konsekutiv): so dass ich dich sehe",
+                                                          "Vergleich: wie ich dich sehe", "Zeit: sobald ich dich sehe"], 0,
+   "ut + Konjunktiv nach einem Verb der Bewegung nennt den Zweck: „Ich komme, um dich zu sehen.“", "Zweck")
+mc("„Fugit, ne capiatur.“ Wie wird der Nebensatz übersetzt?", ["damit er nicht gefangen wird", "dass er gefangen wird", "weil er nicht gefangen wird",
+                                                              "obwohl er gefangen wird"], 0,
+   "ne + Konjunktiv ist der verneinte Finalsatz: „Er flieht, um nicht gefangen zu werden.“", "ne = damit nicht")
+mc("„Tam fessus erat, ut dormiret.“ Was drückt der ut-Satz aus?", ["Folge (konsekutiv): so dass er schlief", "Zweck: damit er schläft",
+                                                                  "Vergleich: wie er schlief", "Grund: weil er schlief"], 0,
+   "Das Signalwort tam („so“) im Hauptsatz weist auf einen konsekutiven ut-Satz hin („so dass“).", "tam, ita, tantus, adeo")
+mc("Woran erkennt man meist einen konsekutiven ut-Satz?", ["an Signalwörtern wie tam, ita, tantus, adeo im Hauptsatz",
+                                                          "an dem Wort ne", "an einem Partizip im Ablativ", "an einem Verb im Imperativ"], 0,
+   "Finalsätze haben kein Signalwort im Hauptsatz; Konsekutivsätze werden durch tam, ita, tantus, sic, adeo angekündigt.", "Signalwörter")
+mc("„Tantus timor erat, ut nemo loqueretur.“ Wie übersetzt man am besten?", ["Die Angst war so groß, dass niemand sprach.",
+                                                                          "Die Angst war groß, damit niemand sprach.", "Wenn die Angst groß war, sprach niemand.",
+                                                                          "Weil die Angst groß war, sprach niemand."], 0,
+   "tantus … ut + Konjunktiv = „so groß … dass“. Verneint wird mit ut nemo, ut nihil, ut numquam, nicht mit ne.", "so groß … dass")
+mc("Wie wird ein verneinter Konsekutivsatz eingeleitet?", ["ut non (ut nemo, ut nihil …)", "ne", "quod non", "si non"], 0,
+   "Verneinter Zweck: ne. Verneinte Folge: ut non, ut nemo, ut nihil, ut numquam.", "ne ist für den Zweck")
+mc("„Cum Caesar Rhenum transisset, Germani fugerunt.“ Wie wird cum hier übersetzt?", ["als (temporal, vorzeitig)", "weil", "obwohl", "wenn immer"], 0,
+   "Cum historicum / temporale + Konjunktiv Plusquamperfekt: „Als Caesar den Rhein überschritten hatte, flohen die Germanen.“", "Plusquamperfekt = vorzeitig")
+mc("„Cum Cornelia hoc sciret, tamen tacuit.“ Wie wird cum hier übersetzt?", ["obwohl (konzessiv)", "als", "weil", "nachdem"], 0,
+   "Das tamen im Hauptsatz verrät den konzessiven Sinn: „Obwohl Cornelia das wusste, schwieg sie dennoch.“", "tamen")
+mc("„Cum nihil sciat, tamen loquitur.“ Wie wird der Satz richtig übersetzt?", ["Obwohl er nichts weiß, redet er dennoch.", "Als er nichts wusste, redete er.",
+                                                                        "Weil er nichts weiß, redet er.", "Wenn er nichts weiß, redet er."], 0,
+   "Der Konjunktiv im cum-Satz und das tamen zeigen: konzessiv.", "tamen")
+mc("Welche Konjunktion steht bei einem Gegensatz mit dem Konjunktiv?", ["quamvis", "quamquam", "postquam", "dum"], 0,
+   "quamvis (wie auch immer, obwohl) steht in der Regel mit Konjunktiv, quamquam mit Indikativ.", "quamvis + Konjunktiv")
+mc("Welche Aussage über quamquam ist richtig?", ["Es steht mit dem Indikativ.", "Es steht immer mit dem Konjunktiv Imperfekt.",
+                                                "Es leitet einen Finalsatz ein.", "Es heißt „sobald“."], 0,
+   "quamquam = obwohl, mit Indikativ. quamvis = wie sehr auch, mit Konjunktiv.", "quamquam + Indikativ")
+tf("„Cum“ mit Indikativ kann „immer wenn“ (cum iterativum) bedeuten.", True,
+   "Richtig: cum iterativum + Indikativ = „(jedes Mal) wenn“. Mit Konjunktiv ist cum meist erzählend (als), kausal (da) oder konzessiv (obwohl).", "Indikativ")
+mc("„Rogo, quis venerit.“ Wie wird der Satz übersetzt?", ["Ich frage, wer gekommen ist.", "Ich frage, wer kommen wird.", "Ich frage: Wer kommt?", "Ich fragte, wer gekommen war."], 0,
+   "Indirekte Frage: Konjunktiv. venerit (Perfekt) nach Hauptsatz im Präsens = vorzeitig.", "Konjunktiv Perfekt = vorzeitig")
+short("Übersetze: „Nescio, quid facias.“", ["Ich weiß nicht, was du tust", "Ich weiß nicht, was du machst"],
+      "Indirekte Frage mit Konjunktiv Präsens (gleichzeitig). Im Deutschen steht meist der Indikativ.", "Konjunktiv der indirekten Frage")
+mc("Welche Funktion hat der Relativsatz in „Caesar legatos misit, qui pacem peterent.“?", ["final (um … zu bitten)", "konsekutiv", "konzessiv", "rein beschreibend"], 0,
+   "Ein Relativsatz mit Konjunktiv kann einen Zweck nennen: „Caesar schickte Gesandte, die um Frieden bitten sollten.“", "Zweck")
+mc("„Non dubito, quin Marcus verum dicat.“ Wie wird quin übersetzt?", ["dass", "warum nicht", "ob nicht", "obwohl"], 0,
+   "Nach verneintem dubitare steht quin + Konjunktiv: „Ich zweifle nicht daran, dass Marcus die Wahrheit sagt.“", "non dubito quin")
+mc("„Timeo, ne hostes veniant.“ Wie wird der Satz übersetzt?", ["Ich fürchte, dass die Feinde kommen.", "Ich fürchte, dass die Feinde nicht kommen.",
+                                                               "Ich fürchte die Feinde nicht.", "Ich fürchte, weil die Feinde kommen."], 0,
+   "Bei Verben des Fürchtens ist ne = „dass“ (Befürchtung, dass etwas eintritt), ut = „dass nicht“.", "ne = dass")
+mc("„Timeo, ut amicus veniat.“ Was bedeutet das?", ["Ich fürchte, dass der Freund nicht kommt.", "Ich fürchte, dass der Freund kommt.",
+                                                  "Ich komme, um den Freund zu fürchten.", "Ich fürchte, damit der Freund kommt."], 0,
+   "Nach Verben des Fürchtens steht ut für „dass nicht“, ne für „dass“ – das ist umgekehrt zum Deutschen.", "ut = dass nicht")
+mc("„Peto, ut maneas.“ Wie wird der ut-Satz übersetzt?", ["dass du bleibst", "damit du nicht bleibst", "obwohl du bleibst", "wie du bleibst"], 0,
+   "Nach Verben des Bittens, Befehlens und Strebens steht ut + Konjunktiv als Objektsatz: „Ich bitte (dich), dass du bleibst.“", "Bitten + ut")
+mc("„Fit, ut errem.“ Was bedeutet der Satz?", ["Es kommt vor, dass ich mich irre.", "Er wird, damit ich mich irre.", "Ich irre mich, damit es geschieht.", "Es ist, wie ich mich irre."], 0,
+   "fit, accidit, evenit + ut + Konjunktiv bezeichnen ein Geschehen: „Es kommt vor / geschieht, dass …“", "fit ut")
+tf("Nach postquam steht im Lateinischen in der Regel der Konjunktiv.", False,
+   "Falsch. postquam steht mit Indikativ (meist Perfekt): postquam venit = nachdem er gekommen war.", "postquam + Indikativ")
+mc("Welcher Modus steht nach „quod“ und „quia“ (weil), wenn der Grund als Tatsache genannt wird?", ["Indikativ", "Konjunktiv Imperfekt", "Imperativ", "Gerundivum"], 0,
+   "quod und quia stehen bei einem objektiven Grund mit Indikativ. Steht der Konjunktiv, wird der Grund als fremde Meinung wiedergegeben.", "Tatsache")
+mc("Welche Aussage über „priusquam“ ist richtig?", ["Es kann mit Indikativ oder Konjunktiv stehen.", "Es steht nie mit einem Verb.",
+                                                   "Es steht nur mit Gerundivum.", "Es heißt „nachdem“."], 0,
+   "antequam und priusquam („bevor“) stehen mit Indikativ bei einer Tatsache, mit Konjunktiv bei beabsichtigtem oder erwartetem Geschehen.", "bevor")
+form("Bilde den Konjunktiv Perfekt Aktiv, 3. Person Singular, von „laudare“.", ["laudaverit"],
+     "Perfektstamm laudav- + -erit.", "Perfektstamm + -erim, -eris, -erit")
+form("Bilde den Konjunktiv Plusquamperfekt Aktiv, 2. Person Plural, von „venire“.", ["venissetis"],
+     "Perfektstamm ven- + -isse- + -tis: venissetis. Der Konjunktiv Plusquamperfekt entspricht Perfektinfinitiv + Personalendung.", "venisse + Endung")
+form("Bilde den Konjunktiv Imperfekt, 1. Person Plural, von „esse“.", ["essemus"],
+     "Konjunktiv Imperfekt von esse: essem, esses, esset, essemus, essetis, essent.", "esse + Endung")
+form("Bilde den Konjunktiv Präsens Passiv, 3. Person Singular, von „monere“.", ["moneatur"],
+     "Konjunktiv Präsens Passiv der e-Konjugation: monear, monearis, moneatur … (mit -ea-).", "-ea- + -tur")
+form("Bilde den Konjunktiv Präsens, 2. Person Singular, von „velle“.", ["velis"],
+     "velle: velim, velis, velit, velimus, velitis, velint.", "-i-")
+form("Bilde den Konjunktiv Präsens, 3. Person Singular, von „fieri“.", ["fiat"],
+     "fieri: fiam, fias, fiat, … „Fiat lux“ (Vulgata) = Es werde Licht.", "fiat lux")
+form("Bilde den Konjunktiv Imperfekt, 3. Person Singular, von „posse“.", ["posset"],
+     "posse: possem, posses, posset, possemus, possetis, possent.", "pos- + esse")
+form("Bilde den Konjunktiv Plusquamperfekt Passiv, 3. Person Plural, von „capere“ (Maskulinum).", ["capti essent"],
+     "Partizip Perfekt Passiv + Konjunktiv Imperfekt von esse: capti essent.", "PPP + essent")
+free("Erkläre den Unterschied zwischen Irrealis der Gegenwart und Irrealis der Vergangenheit und gib je einen Beispielsatz mit Übersetzung an.",
+     "Irrealis der Gegenwart: Konjunktiv Imperfekt in beiden Satzteilen, z. B. „Si adesses, gauderem.“ = Wenn du da wärst, würde ich mich freuen. "
+     "Irrealis der Vergangenheit: Konjunktiv Plusquamperfekt in beiden Teilen, z. B. „Si adfuisses, gavisus essem.“ = Wenn du da gewesen wärst, hätte ich mich gefreut.",
+     ["Konjunktiv Imperfekt für die Gegenwart", "Konjunktiv Plusquamperfekt für die Vergangenheit", "zwei passende Beispielsätze", "sinnvolle Übersetzungen"])
+free("Übersetze den Satz und bestimme die Funktion jedes Konjunktivs: „Cum Cornelia, quae sapiens esset, tacuisset, amici non intellexerunt, quid cogitaret.“",
+     "Als Cornelia, die weise war, geschwiegen hatte, verstanden die Freunde nicht, was sie dachte. Cum + Konjunktiv Plusquamperfekt: temporal-erzählend (als); "
+     "esset im Relativsatz: Begründung bzw. Charakterisierung; cogitaret: indirekte Frage.",
+     ["richtige Übersetzung", "cum-Satz als temporal bestimmt", "indirekte Frage erkannt", "Relativsatz mit Konjunktiv erklärt"])
+
+
+TOPICS += [
+    {"id": "qcons", "name": "Consecutio temporum und Oratio obliqua", "grade": "11/12"},
+]
+
+topic("qcons")
+match("Ordne die Konjunktivform dem Zeitverhältnis nach Haupttempus zu.",
+      [["Konjunktiv Präsens (facias)", "gleichzeitig"], ["Konjunktiv Perfekt (feceris)", "vorzeitig"],
+       ["Konjunktiv Futur-Umschreibung (facturus sis)", "nachzeitig"]],
+      "Nach Haupttempus (Präsens, Futur, Perfekt mit „habe“) steht im abhängigen Konjunktivsatz: Präsens = gleichzeitig, Perfekt = vorzeitig, -urus sit/sim = nachzeitig.", "Haupttempus")
+match("Ordne die Konjunktivform dem Zeitverhältnis nach Nebentempus zu.",
+      [["Konjunktiv Imperfekt (faceres)", "gleichzeitig"], ["Konjunktiv Plusquamperfekt (fecisses)", "vorzeitig"],
+       ["-urus essem (facturus esses)", "nachzeitig"]],
+      "Nach Nebentempus (Imperfekt, Perfekt als Erzählzeit, Plusquamperfekt) steht Konjunktiv Imperfekt = gleichzeitig, Plusquamperfekt = vorzeitig, -urus essem = nachzeitig.", "Nebentempus")
+mc("Welche Tempora des Hauptsatzes gelten als Haupttempora?", ["Präsens, Futur I und II, Perfekt mit „habe“ (Resultativ)", "Imperfekt und Plusquamperfekt",
+                                                               "nur das Futur", "Perfekt als Erzählzeit und Imperfekt"], 0,
+   "Haupttempora beziehen sich auf die Gegenwart oder Zukunft. Imperfekt, Plusquamperfekt und das erzählende Perfekt sind Nebentempora.", "Gegenwart oder Zukunft")
+mc("„Rogat, quid faciam.“ Welcher Zeitbezug liegt im Nebensatz vor?", ["gleichzeitig: „Er fragt, was ich tue.“", "vorzeitig: „Er fragt, was ich getan habe.“",
+                                                                      "nachzeitig: „Er fragt, was ich tun werde.“", "irreal: „Er fragt, was ich tun würde.“"], 0,
+   "Haupttempus Präsens + Konjunktiv Präsens = Gleichzeitigkeit.", "Präsens + Präsens")
+mc("„Rogat, quid fecerim.“ Wie übersetzt man?", ["Er fragt, was ich getan habe.", "Er fragt, was ich tue.", "Er fragt, was ich tun werde.", "Er fragte, was ich getan hatte."], 0,
+   "Haupttempus + Konjunktiv Perfekt = Vorzeitigkeit.", "Perfekt = vorzeitig")
+mc("„Rogavit, quid facerem.“ Wie übersetzt man?", ["Er fragte, was ich tue (täte).", "Er fragte, was ich getan hatte.", "Er fragt, was ich getan habe.", "Er fragte, was ich tun würde."], 0,
+   "Nebentempus + Konjunktiv Imperfekt = Gleichzeitigkeit; im Deutschen genügt Indikativ oder Konjunktiv I/II.", "Imperfekt = gleichzeitig")
+mc("„Rogavit, quid fecissem.“ Wie übersetzt man?", ["Er fragte, was ich getan hatte.", "Er fragte, was ich tat.", "Er fragte, was ich tun würde.", "Er fragt, was ich getan habe."], 0,
+   "Nebentempus + Konjunktiv Plusquamperfekt = Vorzeitigkeit.", "Plusquamperfekt = vorzeitig")
+short("Übersetze: „Rogat, quid facturus sim.“", ["Er fragt, was ich tun werde", "Er fragt, was ich tun will", "Er fragt, was ich zu tun beabsichtige"],
+      "Der Konjunktiv der Futur-Umschreibung (facturus sim) drückt die Nachzeitigkeit aus.", "-urus sim")
+short("Übersetze: „Rogavit, quid facturus essem.“", ["Er fragte, was ich tun würde", "Er fragte, was ich tun werde", "Er fragte, was ich tun wollte"],
+      "Nach Nebentempus steht für die Nachzeitigkeit -urus essem.", "-urus essem")
+cloze("Ergänze nach Nebentempus (vorzeitig): „Scivi, quis hoc ___ (facere).“", [["fecisset"]],
+      "Vorzeitigkeit nach Nebentempus: Konjunktiv Plusquamperfekt. Scivi, quis hoc fecisset = Ich wusste, wer das getan hatte.", "Plusquamperfekt", exact=True)
+cloze("Ergänze nach Haupttempus (gleichzeitig): „Quaero, cur amici non ___ (venire).“", [["veniant"]],
+      "Gleichzeitigkeit nach Haupttempus: Konjunktiv Präsens. Quaero, cur amici non veniant.", "Präsens", exact=True)
+cloze("Ergänze nach Haupttempus (nachzeitig): „Nescio, quis ___ ___ (venire, 3. Sg. m.).“", [["venturus"], ["sit"]],
+      "Nachzeitigkeit: Partizip Futur Aktiv + Konjunktiv Präsens von esse: venturus sit.", "-urus + sit", exact=True)
+form("Bilde die Konjunktiv-Umschreibung für die Nachzeitigkeit nach Nebentempus, 1. Person Singular maskulin, von „laudare“.", ["laudaturus essem"],
+     "Partizip Futur Aktiv + Konjunktiv Imperfekt von esse: laudaturus essem.", "-urus essem")
+form("Bilde den Konjunktiv Perfekt Passiv, 3. Person Singular maskulin, von „laudare“.", ["laudatus sit"],
+     "PPP + Konjunktiv Präsens von esse: laudatus sit.", "PPP + sit")
+mc("Was gilt für das Perfekt als Erzählzeit (z. B. „venit“ = er kam) bei der Zeitenfolge?", ["Es zählt als Nebentempus.", "Es zählt als Haupttempus.",
+                                                                                         "Es verlangt immer den Konjunktiv Perfekt.", "Es hat keinen Einfluss."], 0,
+   "Das historische Perfekt (er kam) verhält sich wie ein Nebentempus. Das Resultativperfekt (er ist gekommen und ist jetzt da) wie ein Haupttempus.", "erzählend")
+mc("„Scio, quid dixeris.“ Wie lautet die Übersetzung?", ["Ich weiß, was du gesagt hast.", "Ich weiß, was du sagst.", "Ich wusste, was du gesagt hattest.", "Ich weiß, was du sagen wirst."], 0,
+   "Haupttempus + Konjunktiv Perfekt: vorzeitig.", "Perfekt = vorzeitig")
+tf("Nach einem Nebentempus im Hauptsatz steht im abhängigen Konjunktivsatz niemals der Konjunktiv Präsens.", True,
+   "Richtig als Grundregel: Nach Nebentempus folgen Imperfekt und Plusquamperfekt. Nur wenige Ausnahmen (z. B. allgemeingültige Aussagen) gibt es.", "Zeitenfolge")
+tf("Die Zeitenfolge gilt im Lateinischen auch für finale und konsekutive Nebensätze mit Konjunktiv.", True,
+   "Richtig: Venit, ut videat. – Venit, ut videret (nach Nebentempus). Zweck-, Folge- und Fragesätze richten sich nach dem Tempus des Hauptsatzes.", "Zeitenfolge")
+mc("„Legatos misit, ut pacem peterent.“ Warum steht peterent im Konjunktiv Imperfekt?", ["Das Prädikat misit ist ein Nebentempus (erzählendes Perfekt).",
+                                                                                           "Weil ut immer Imperfekt verlangt.", "Weil der Satz irreal ist.", "Weil legatos Akkusativ ist."], 0,
+   "Nach dem erzählenden Perfekt (Nebentempus) steht im Nebensatz Konjunktiv Imperfekt bei Gleichzeitigkeit.", "misit = Nebentempus")
+mc("Welche Konstruktion steht in der Oratio obliqua für eine Aussage der Oratio recta?", ["AcI", "Konjunktiv im Hauptsatz", "Gerundivum", "ut-Satz"], 0,
+   "Aussagesätze der Oratio recta werden in der Oratio obliqua zum AcI: „Venio.“ wird zu „Dixit se venire.“", "dicere + AcI")
+mc("„Imperavit, ut venirent.“ Welche Aufforderung stand ursprünglich in der direkten Rede?", ["„Venite!“", "„Venietis.“", "„Venerunt.“", "„Veniamus?“"], 0,
+   "Befehle werden in der Oratio obliqua durch Konjunktiv (oft mit ut/ne oder ohne) wiedergegeben: Imperativ „Venite!“ → venirent.", "Imperativ")
+mc("Wie steht der Hauptsatz einer direkten Frage („Quid vultis?“) in der Oratio obliqua?", ["im Konjunktiv (quid vellent?)", "im AcI", "im Gerundivum", "im Indikativ Futur"], 0,
+   "Echte Fragen stehen in der Oratio obliqua im Konjunktiv: „Quid vellent?“ = Was sie wollten?", "Konjunktiv")
+mc("Wie werden rhetorische Fragen in der Oratio obliqua meist wiedergegeben?", ["als AcI", "als Konjunktiv", "als Imperativ", "gar nicht"], 0,
+   "Rhetorische Fragen sind inhaltlich Aussagen und stehen deshalb als AcI: „Quis dubitat?“ → „neminem dubitare“.", "Aussage in Frageform")
+mc("Welches Reflexivum nutzt man in der Oratio obliqua für die 1. Person der direkten Rede („ich“)?", ["se", "me", "eum", "ipse"], 0,
+   "Die 1. und 2. Person der direkten Rede werden in der indirekten Rede zur 3. Person. Bezieht sie sich auf das Subjekt des Hauptsatzes, steht se/suus.", "Rückbezug auf das Subjekt")
+mc("„Dixit se amicos suos visurum esse.“ Worauf bezieht sich „suos“?", ["auf das Subjekt „er“", "auf die Freunde", "auf eine dritte Person", "auf den Sprecher des Textes"], 0,
+   "suus bezieht sich als direktes Reflexivum auf das Subjekt: Er sagte, er werde seine (eigenen) Freunde besuchen.", "suus = zurück zum Subjekt")
+mc("Wie wird „eius“ im Gegensatz zu „suus“ verwendet?", ["eius = von ihm/ihr (nicht reflexiv)", "eius = sein eigener", "eius = von uns", "eius = von dir"], 0,
+   "eius, eorum verweisen auf eine andere Person als das Subjekt, suus auf das Subjekt selbst.", "andere Person")
+tf("In der Oratio obliqua stehen Nebensätze im Indikativ.", False,
+   "Falsch. Nebensätze in der Oratio obliqua stehen im Konjunktiv, auch wenn sie in der direkten Rede im Indikativ standen.", "Konjunktiv")
+mc("Welcher Satz zeigt einen Nebensatz in der Oratio obliqua?", ["Dixit se, quod vellet, facturum esse.", "Dixit se venire.", "Venit, ut videat.", "Venimus, quia vidimus."], 0,
+   "Hier steht der Nebensatz (quod vellet) im Konjunktiv, abhängig vom AcI: Er sagte, er werde tun, was er wolle.", "Nebensatz mit Konjunktiv")
+order("Bringe die Schritte der Umformung von der Oratio recta zur Oratio obliqua in eine sinnvolle Reihenfolge.",
+      ["Verbum dicendi bestimmen", "Aussagesätze in den AcI setzen", "Fragen und Befehle in den Konjunktiv setzen",
+       "Personalpronomen auf die 3. Person umstellen", "Nebensätze in den Konjunktiv setzen"],
+      "Zuerst das Verbum dicendi, dann AcI, dann Konjunktiv für Fragen/Befehle, dann Personen und Nebensätze.", "Einleitung zuerst")
+short("Wie lautet die Oratio obliqua zu „Veniam.“ (Caesar sagt: Ich werde kommen) mit dixit? Schreibe den AcI mit „se“ ab (Infinitiv Futur).",
+      ["se venturum esse", "Se venturum esse"],
+      "Aussage der 1. Person Futur wird zu se + Infinitiv Futur: Dixit se venturum esse.", "venturum esse", )
+short("Übersetze: „Dixit se nihil timere.“", ["Er sagte, er fürchte nichts", "Er sagte, dass er nichts fürchte", "Er sagte, er fürchte sich vor nichts", "Er sagte, dass er nichts fürchtet"],
+      "AcI mit se als Akkusativsubjekt und Infinitiv Präsens (gleichzeitig).", "se = er selbst")
+short("Übersetze: „Respondit se hostes non timuisse.“", ["Er antwortete, er habe die Feinde nicht gefürchtet", "Er antwortete, dass er die Feinde nicht gefürchtet habe",
+                                                       "Er antwortete, er habe die Feinde nicht gefürchtet.", "Er antwortete, dass er die Feinde nicht gefürchtet hat"],
+      "AcI mit Infinitiv Perfekt = vorzeitig. se bezieht sich auf das Subjekt von respondit.", "Infinitiv Perfekt")
+short("Übersetze: „Quaesivit, ubi esset.“", ["Er fragte, wo er sei", "Er fragte, wo er war", "Er fragte, wo er ist", "Er fragte, wo er wäre", "Er fragte, wo sie sei", "Er fragte, wo sie war"],
+      "Indirekte Frage mit Konjunktiv Imperfekt, gleichzeitig. Im Deutschen Indikativ oder Konjunktiv I.", "Imperfekt")
+mc("Welche Funktion hat der Konjunktiv in „Quaero, num veniat.“?", ["indirekte Frage (Entscheidungsfrage mit num: „ob“)", "Wunsch", "Befehl", "Folge"], 0,
+   "num leitet in der indirekten Frage „ob“ ein. Auch -ne und an können „ob“ bedeuten.", "ob")
+mc("„Rogavit, num amicus venisset.“ Welche Übersetzung ist richtig?", ["Er fragte, ob der Freund gekommen war.", "Er fragte, ob der Freund kommen werde.", "Er fragt, ob der Freund gekommen ist.",
+                                                                       "Er fragte, wenn der Freund käme."], 0,
+   "num = ob; Konjunktiv Plusquamperfekt nach Nebentempus = vorzeitig.", "num = ob")
+mc("Welche Konjunktion leitet eine Doppelfrage („ob … oder ob“) ein?", ["utrum … an", "ut … ne", "cum … tum … non", "quod … quia"], 0,
+   "utrum … an bzw. -ne … an: „ob … oder“. Beide Fragen stehen im Konjunktiv.", "ob … oder")
+mc("Wann kann der Konjunktiv des Nebensatzes in der Zeitenfolge ausnahmsweise vom Schema abweichen?", ["Bei allgemeingültigen Aussagen oder wenn der Nebensatz in die Gegenwart reicht.",
+                                                                                                         "Nie.", "Bei jedem Perfekt.", "Nur bei Fragen."], 0,
+   "Aussagen, die auch jetzt noch gelten, stehen oft im Konjunktiv Präsens trotz Nebentempus (z. B. Sokrates docebat, virtutem esse scientiam).", "Gültigkeit bis jetzt")
+mc("Welches ist ein Beispiel für einen Nebensatz, der nicht zum Konjunktiv der Zeitenfolge gehört?", ["Postquam venit, laetus erat.", "Rogavit, quid faceret.", "Venit, ut videret.", "Tam fessus erat, ut dormiret."], 0,
+   "Nach postquam steht der Indikativ; die Zeitenfolge der Konjunktivsätze gilt dort nicht.", "postquam")
+mc("„Credo eum venturum esse.“ Wie lautet die Übersetzung?", ["Ich glaube, dass er kommen wird.", "Ich glaube, dass er gekommen ist.", "Ich glaube, dass er kommt.", "Ich glaubte, dass er kommen werde."], 0,
+   "Infinitiv Futur (PFA + esse) = nachzeitig zum Hauptsatz.", "venturum esse")
+tf("Die Futur-Umschreibung -urus sim/essem kann auch im Hauptsatz stehen, z. B. „venturus sum“ = ich will kommen.", True,
+   "Richtig. -urus sum + Indikativ heißt „ich bin im Begriff zu …“ oder „ich werde …“.", "-urus sum")
+cloze("Setze die richtige Form ein: „Cum Caesar domum rediisset, senatus eum ___ (laudare).“", [["laudavit"]],
+      "Der Hauptsatz steht im erzählenden Perfekt: laudavit. Der cum-Satz hat den Konjunktiv Plusquamperfekt (rediisset).", "Perfekt", exact=True)
+cloze("Setze die richtige Form ein: „Nescio, ubi ___ (esse, 3. Sg., gleichzeitig).“", [["sit"]],
+      "Indirekte Frage nach Haupttempus, Gleichzeitigkeit: Konjunktiv Präsens von esse = sit.", "Präsens", exact=True)
+cloze("Ergänze: „Epistulam scripsit, ne amicus ___ (timere, Konj. Imperfekt, 3. Sg.).“", [["timeret"]],
+      "Finalsatz nach Nebentempus (scripsit): Konjunktiv Imperfekt = timeret.", "Imperfekt", exact=True)
+mc("Welche Form drückt nach Haupttempus die Nachzeitigkeit in einer indirekten Frage aus?", ["venturus sit", "veniat", "venerit", "venisset"], 0,
+   "Nachzeitigkeit: Partizip Futur Aktiv + Konjunktiv Präsens von esse (nach Haupttempus).", "-urus + sit")
+tf("Der Konjunktiv Plusquamperfekt kann nach einem Haupttempus die Vorzeitigkeit in einer indirekten Frage ausdrücken.", False,
+   "Falsch. Nach Haupttempus steht für die Vorzeitigkeit der Konjunktiv Perfekt (Scio, quid fecerit). Das Plusquamperfekt folgt auf Nebentempora.", "Perfekt")
+short("Übersetze: „Scio, quid facturus sis.“", ["Ich weiß, was du tun wirst", "Ich weiß, was du tun willst", "Ich weiß, was du zu tun beabsichtigst"],
+      "facturus sis: Konjunktiv der Futur-Umschreibung nach Haupttempus = nachzeitig.", "-urus sis")
+mc("„Narravit, quae vidisset.“ Wie übersetzt man?", ["Er erzählte, was er gesehen hatte.", "Er erzählt, was er gesehen hat.", "Er erzählte, was er sehen würde.", "Er erzählte, was er sah."], 0,
+   "Indirekte Frage (quae = was), Konjunktiv Plusquamperfekt nach Nebentempus: vorzeitig.", "Plusquamperfekt")
+form("Bilde den Konjunktiv Plusquamperfekt Aktiv, 3. Person Singular, von „facere“.", ["fecisset"],
+     "Perfektstamm fec- + -isset: fecisset.", "Perfektstamm + isset")
+match("Ordne die direkte Rede der indirekten Rede zu (Verbum dicendi im Nebentempus).",
+      [["„Venio.“", "Dixit se venire."], ["„Venite!“", "Imperavit, ut venirent."], ["„Quid vis?“", "Rogavit, quid vellet."], ["„Quis dubitat?“", "Dixit neminem dubitare."]],
+      "Aussage → AcI, Befehl → Konjunktiv, echte Frage → Konjunktiv, rhetorische Frage → AcI.", "Aussage, Befehl, Frage")
+free("Wandle die direkte Rede in die indirekte Rede um: Caesar sagt: „Ich komme mit meinen Soldaten, weil ihr uns Hilfe schuldet.“ (Verbum dicendi: dixit)",
+     "Dixit se cum militibus suis venire, quod illi sibi auxilium deberent. Hauptsatz: AcI (se … venire), suis (Reflexiv), Nebensatz im Konjunktiv (deberent) nach Nebentempus.",
+     ["AcI im Hauptsatz", "Reflexivpronomen se/suus", "Konjunktiv im Nebensatz", "Zeitenfolge beachtet"])
+free("Erkläre mit einem Beispiel, wie die Zeitenfolge (consecutio temporum) bei Vorzeitigkeit nach Haupt- und Nebentempus funktioniert.",
+     "Nach Haupttempus steht der Konjunktiv Perfekt (Rogat, quid fecerim), nach Nebentempus der Konjunktiv Plusquamperfekt (Rogavit, quid fecissem). "
+     "Gleichzeitigkeit: Präsens bzw. Imperfekt; Nachzeitigkeit: -urus sim bzw. -urus essem.",
+     ["Unterscheidung Haupt-/Nebentempus", "Konjunktiv Perfekt vs. Plusquamperfekt", "Beispielsatz", "verständliche Erklärung"])
+
+
+TOPICS += [
+    {"id": "qnd", "name": "Partizipialkonstruktionen, Infinitiv Futur und nd-Formen", "grade": "11/12"},
+]
+
+topic("qnd")
+form("Bilde das Partizip Präsens Aktiv (Nominativ Singular) von „audire“.", ["audiens"],
+     "PPA: Stamm + -ns, bei i-Konjugation -iens: audiens, audientis.", "-iens")
+form("Bilde den Genitiv Singular des Partizips Präsens Aktiv von „laudare“.", ["laudantis"],
+     "PPA wird wie ein Adjektiv der 3. Deklination (einendig) dekliniert: laudans, laudantis.", "-ntis")
+form("Bilde den Genitiv Singular des Partizips Präsens Aktiv von „ire“.", ["euntis"],
+     "ire: iens, euntis (im Nominativ i-, sonst eunt-).", "eunt-")
+form("Bilde das Partizip Futur Aktiv (Nominativ Singular maskulin) von „venire“.", ["venturus"],
+     "PFA: Stamm des PPP + -urus: venturus, -a, -um (von ventum).", "-urus")
+form("Bilde den Infinitiv Futur Aktiv von „laudare“.", ["laudaturum esse"],
+     "Infinitiv Futur Aktiv: PFA im Akkusativ + esse: laudaturum esse.", "-urum esse")
+form("Bilde den Infinitiv Futur Passiv von „amare“.", ["amatum iri"],
+     "Infinitiv Futur Passiv: Supinum auf -um + iri: amatum iri.", "Supinum + iri")
+form("Bilde den Infinitiv Perfekt Passiv von „capere“ (Maskulinum Singular).", ["captum esse"],
+     "Infinitiv Perfekt Passiv: PPP im Akkusativ + esse: captum esse.", "PPP + esse")
+form("Bilde das Partizip Perfekt Passiv (Nominativ Singular maskulin) von „ducere“.", ["ductus"],
+     "dux, duco, duxi, ductum: PPP ductus, -a, -um.", "vierte Stammform")
+mc("Welches Zeitverhältnis drückt das Partizip Präsens Aktiv zum Prädikat aus?", ["Gleichzeitigkeit", "Vorzeitigkeit", "Nachzeitigkeit", "gar keines"], 0,
+   "Das PPA bezeichnet das gleichzeitige Geschehen: milites cantantes = Soldaten, die singen / während sie singen.", "gleichzeitig")
+mc("Welches Zeitverhältnis drückt das PPP in einem Participium coniunctum meist aus?", ["Vorzeitigkeit", "Gleichzeitigkeit", "Nachzeitigkeit", "Möglichkeit"], 0,
+   "Das PPP ist vorzeitig: milites victi = die besiegten Soldaten / nachdem sie besiegt worden waren.", "vorzeitig")
+mc("Welches Zeitverhältnis drückt das PFA aus?", ["Nachzeitigkeit", "Vorzeitigkeit", "Gleichzeitigkeit", "Irrealität"], 0,
+   "PFA = im Begriff zu, beabsichtigend, künftig: Caesar profecturus = Caesar, der aufbrechen will.", "nachzeitig")
+mc("„Caesar milites ex castris exeuntes vidit.“ Welche Funktion hat „exeuntes“?", ["Participium coniunctum (PPA, gleichzeitig)", "Ablativus absolutus", "Gerundivum", "Infinitiv"], 0,
+   "exeuntes ist PPA und bezieht sich als Participium coniunctum auf das Akkusativobjekt milites: „Caesar sah die Soldaten das Lager verlassen.“", "Bezugswort im Satz")
+mc("Woran erkennt man einen Ablativus absolutus?", ["Ein Partizip und ein Substantiv im Ablativ, das nicht Satzglied des Hauptsatzes ist.",
+                                                   "Ein Verb im Konjunktiv mit ut.", "Ein Gerundivum mit esse.", "Ein Infinitiv mit Akkusativ."], 0,
+   "Der Abl. abs. besteht aus einem Bezugswort im Ablativ und einem Partizip (oder Adjektiv/Substantiv) im Ablativ; das Bezugswort ist sonst im Satz nicht vertreten.", "satzwertig")
+mc("„Hostibus victis Caesar in Galliam rediit.“ Wie wird der Ablativus absolutus am besten übersetzt?", ["Nachdem die Feinde besiegt worden waren, kehrte Caesar nach Gallien zurück.",
+                                                                                                  "Während die Feinde siegten, kehrte Caesar zurück.", "Obwohl die Feinde siegen, kehrte Caesar zurück.",
+                                                                                                  "Damit die Feinde besiegt werden, kehrte Caesar zurück."], 0,
+   "PPP im Abl. abs. = vorzeitig, hier temporal: „Nachdem die Feinde besiegt waren …“", "PPP = vorzeitig")
+mc("„Sole oriente profecti sumus.“ Wie wird der Ablativus absolutus am besten übersetzt?", ["Bei Sonnenaufgang (als die Sonne aufging) brachen wir auf.",
+                                                                                          "Nachdem die Sonne aufgegangen war, werden wir aufbrechen.", "Weil die Sonne nicht aufging, brachen wir auf.",
+                                                                                          "Obwohl die Sonne aufging, brachen wir nicht auf."], 0,
+   "PPA im Abl. abs. = gleichzeitig: „Als die Sonne aufging, …“", "PPA = gleichzeitig")
+mc("„Marco duce hostes victi sunt.“ Wie wird der nominale Ablativus absolutus übersetzt?", ["Unter der Führung von Marcus wurden die Feinde besiegt.", "Marcus führte die Feinde.",
+                                                                                        "Die Feinde besiegten den Führer Marcus.", "Marcus, der Führer, besiegt die Feinde."], 0,
+   "Der nominale Abl. abs. enthält kein Partizip, sondern ein Substantiv oder Adjektiv als Prädikat: Marco duce = unter Marcus als Führer.", "dux = Führer")
+mc("„Cicerone consule coniuratio patefacta est.“ Wie wird der Ablativus absolutus übersetzt?", ["Unter dem Konsulat Ciceros (als Cicero Konsul war) wurde die Verschwörung aufgedeckt.",
+                                                                                              "Weil Cicero die Verschwörung aufdeckte, wurde er Konsul.", "Obwohl Cicero Konsul war, …",
+                                                                                              "Die Verschwörung deckte den Konsul Cicero auf."], 0,
+   "Nominaler Abl. abs. mit consule: temporale Angabe „unter dem Konsulat“, Cicero war 63 v. Chr. Konsul (Catilinarische Verschwörung).", "Zeitangabe")
+mc("„Hostibus armis positis se dediderunt.“ In welchem Sinn ist der Abl. abs. wahrscheinlich gemeint?", ["modal/temporal: indem sie die Waffen niederlegten bzw. nachdem sie …",
+                                                                                                       "konzessiv: obwohl sie die Waffen niederlegten", "final: um die Waffen niederzulegen",
+                                                                                                       "konditional: wenn sie die Waffen niederlegen würden"], 0,
+   "Der Abl. abs. kann temporal, kausal, konzessiv, konditional oder modal übersetzt werden. Entscheidend ist der Sinn des Textes.", "Sinn prüfen")
+mc("„Nobis invitis ille discessit.“ Was bedeutet der Ablativus absolutus?", ["gegen unseren Willen", "mit unserer Hilfe", "weil wir eingeladen waren", "obwohl wir ihn riefen"], 0,
+   "invitus = unwillig; me invito = gegen meinen Willen; vgl. Abl. abs. mit Pronomen.", "invitus")
+tf("Im Ablativus absolutus darf das Bezugswort zugleich Subjekt des Hauptsatzes sein.", False,
+   "Falsch. Ist das Bezugswort im Hauptsatz vertreten, wird ein Participium coniunctum verwendet („Caesar, hostibus victis, rediit“ ist ein Abl. abs.; „Caesar hostes victos vidit“ enthält ein Pc).", "Bezugswort")
+mc("Welche Konstruktion passt: „Ich sah Mia, die nach Hause ging.“", ["Miam domum euntem vidi (Pc)", "Mia domum eunte vidi (Abl. abs.)", "Miam domum eundum vidi (Gerundivum)", "Miae domum euntis vidi"], 0,
+   "Mia ist Objekt des Hauptsatzes: Das Partizip richtet sich im Kasus nach dem Bezugswort (Pc, Akkusativ).", "Bezugswort Objekt")
+mc("„Dicitur Romulus urbem condidisse.“ Was ist das für eine Konstruktion?", ["NcI (Nominativ mit Infinitiv)", "AcI", "Abl. abs.", "Gerundium"], 0,
+   "Bei dicitur, videtur, putatur, traditur steht der NcI: „Man sagt, Romulus habe die Stadt gegründet.“ oder „Romulus soll …“", "Passiv von dicere")
+mc("Wie lautet der Gerundivum-Ausdruck für „Karthago muss zerstört werden“?", ["Carthago delenda est.", "Carthago delens est.", "Carthago deletura est.", "Carthago deleri est."], 0,
+   "Gerundivum + esse = Notwendigkeit (passivisch): Carthago delenda est (Cato, nach Plutarch und Florus).", "Cato")
+mc("Wie wird „Epistola mihi scribenda est.“ übersetzt?", ["Ich muss den Brief schreiben.", "Ich schreibe den Brief gerade.", "Der Brief ist geschrieben worden.", "Der Brief schreibt mich."], 0,
+   "Gerundivum + esse + Dativ der Person (Dativus auctoris): „Der Brief muss von mir geschrieben werden.“", "Dativus auctoris")
+short("Übersetze: „Nunc est bibendum.“ (Horaz, Carmina I,37)", ["Jetzt muss getrunken werden", "Jetzt muss man trinken", "Jetzt ist zu trinken", "Jetzt ist zu trinken."],
+      "Gerundivum im unpersönlichen Gebrauch: bibendum est = man muss trinken.", "bibendum est")
+short("Übersetze: „Hic liber legendus est.“", ["Dieses Buch muss gelesen werden", "Dieses Buch ist zu lesen", "Dieses Buch sollte gelesen werden"],
+      "legendus est = muss gelesen werden. Das Gerundivum gleicht sich in KNG an liber an.", "KNG")
+short("Übersetze: „Ad urbem condendam Romulus montem Palatium elegit.“", ["Zur Gründung der Stadt wählte Romulus den Palatin", "Um die Stadt zu gründen, wählte Romulus den Palatin",
+                                                                          "Zur Gründung der Stadt wählte Romulus den Palatinischen Hügel", "Um die Stadt zu gründen, wählte Romulus den Palatinischen Hügel"],
+      "ad + Gerundivum in Attraktion: ad urbem condendam = zur Gründung der Stadt / um die Stadt zu gründen.", "ad + Akk. + Gerundivum")
+mc("Welche Funktion hat „legendi“ in „studium legendi“?", ["Gerundium im Genitiv (Eifer beim Lesen)", "Gerundivum im Genitiv", "PPA im Genitiv", "Infinitiv"], 0,
+   "Das Gerundium ist ein Verbalsubstantiv (neutral, nur Singular, ohne Nominativ). studium legendi = Eifer zu lesen.", "Substantiv")
+tf("Das Gerundium hat keinen Nominativ; dafür steht der Infinitiv.", True,
+   "Richtig: legere ist utile (Nom. = Infinitiv), legendi (Gen.), legendo (Dat./Abl.), ad legendum (Akk.).", "Infinitiv als Nominativ")
+form("Bilde den Ablativ des Gerundiums von „scribere“ (durch Schreiben).", ["scribendo"],
+     "Gerundium: scribendi (Gen.), scribendo (Dat./Abl.), scribendum (Akk. nach Präposition).", "-ndo")
+form("Bilde den Akkusativ des Gerundiums von „audire“ (zum Hören; ad ___).", ["audiendum"],
+     "i-Konjugation: -iendum. ad audiendum = zum Hören.", "-iendum")
+form("Bilde das Gerundivum im Nominativ Singular maskulin von „laudare“.", ["laudandus"],
+     "Gerundivum: Präsensstamm + -ndus, -nda, -ndum: laudandus.", "-ndus")
+form("Bilde das Gerundivum im Nominativ Singular neutrum von „agere“.", ["agendum"],
+     "e-Konjugation (konsonantisch): -endus, -a, -um: agendum.", "-endum")
+mc("Was ist der Unterschied zwischen Gerundium und Gerundivum?", ["Das Gerundium ist ein Substantiv, das Gerundivum ein Adjektiv (passivisch).", "Das Gerundium ist passivisch, das Gerundivum aktivisch.",
+                                                                  "Es gibt keinen Unterschied.", "Das Gerundivum hat keinen Nominativ."], 0,
+   "Gerundium: Verbalsubstantiv (aktiv), Gerundivum: Verbaladjektiv mit passivischer Bedeutung; es richtet sich in KNG nach dem Bezugswort.", "Substantiv / Adjektiv")
+mc("„Consilium urbis delendae“ bedeutet …", ["der Plan, die Stadt zu zerstören", "der Plan der zerstörenden Stadt", "der Plan einer zerstörten Stadt", "der Plan, dass die Stadt zerstört wurde"], 0,
+   "Gerundivum in Attraktion: urbis delendae (Gen. Fem.) = „die Stadt zu zerstören“. Die wörtliche Deutung „der zu zerstörenden Stadt“ ist möglich.", "Gerundivum im Genitiv")
+mc("„Pacis petendae causa legatos misit.“ Wie wird das übersetzt?", ["Um Frieden zu erbitten, schickte er Gesandte.", "Wegen der Bitte des Friedens schickte er Gesandte.",
+                                                                    "Er schickte Gesandte, die den Frieden zerstörten.", "Er schickte Gesandte, weil er Frieden erbat."], 0,
+   "causa / gratia + Genitiv des Gerundiums oder Gerundivums drückt den Zweck aus.", "causa = um zu")
+mc("Welche Konstruktion nutzt man, um Zweck mit nd-Form auszudrücken?", ["ad + Akkusativ oder Genitiv + causa", "cum + Ablativ", "dum + Indikativ", "quamquam + Konjunktiv"], 0,
+   "Zweck: ad legendum / ad libros legendos oder legendi causa / librorum legendorum causa.", "ad / causa")
+mc("Welcher Ausdruck bedeutet „zum Lesen der Bücher“ (mit Gerundivum)?", ["ad libros legendos", "ad librorum legendi", "ad legendum libri", "legendi libros ad"], 0,
+   "Gerundivum in Attraktion: ad libros legendos (Akkusativ Plural, KNG).", "Attraktion")
+mc("Wie nennt man das Phänomen, dass bei transitiven Verben statt des Gerundiums + Objekt Gerundivum + Substantiv gebraucht wird?", ["Gerundivattraktion", "Participium coniunctum", "Attraktion des Relativs", "Prolepse"], 0,
+   "Statt „legendi libros“ steht „librorum legendorum“ (Gerundivattraktion).", "Attraktion")
+mc("„Ars bene vivendi“ ist …", ["die Kunst, gut zu leben", "die Kunst des gut Lebenden", "das gut gelebte Leben", "die Kunst, gut gelebt zu werden"], 0,
+   "bene vivendi ist Gerundium im Genitiv, abhängig von ars.", "Gerundium")
+mc("„Hoc dicens abiit.“ Wie wird das Participium coniunctum am besten übersetzt?", ["Indem er das sagte, ging er weg.", "Nachdem er das sagte, ging er weg.", "Weil er das sagen musste, ging er weg.", "Um das zu sagen, ging er weg."], 0,
+   "PPA = gleichzeitig, modal: „Während/indem er das sagte, …“ (Pc, Bezugswort ist das Subjekt).", "dicens = indem er sagte")
+mc("„Caesar, hostibus victis, in Galliam rediit.“ Ist das ein Pc oder ein Abl. abs.?", ["Abl. abs.; hostibus ist im Hauptsatz sonst nicht vertreten.", "Pc; hostibus ist Objekt.",
+                                                                                      "Gerundivum.", "Dativus auctoris."], 0,
+   "Das Bezugswort hostibus steht im Ablativ und ist im Hauptsatz nicht Satzglied: also Ablativus absolutus.", "Bezugswort")
+short("Übersetze: „Caesar, Alesiam obsidens, auxilium exspectavit.“", ["Caesar erwartete Hilfe, während er Alesia belagerte", "Caesar erwartete, während er Alesia belagerte, Hilfe",
+                                                                       "Caesar erwartete Hilfe, indem er Alesia belagerte", "Während Caesar Alesia belagerte, erwartete er Hilfe"],
+      "Pc im PPA: obsidens bezieht sich auf das Subjekt Caesar und ist gleichzeitig.", "Pc")
+short("Übersetze: „Marco absente nihil factum est.“", ["Als Marcus abwesend war, wurde nichts getan", "Während Marcus abwesend war, geschah nichts", "In Marcus' Abwesenheit wurde nichts getan",
+                                                      "In Abwesenheit des Marcus wurde nichts getan", "Weil Marcus abwesend war, wurde nichts getan"],
+      "Abl. abs. mit absens: „in Abwesenheit des Marcus“ oder temporal/kausal.", "absens")
+tf("Ein Gerundivum kann auch ohne esse als Attribut („Dinge, die getan werden müssen“) verwendet werden.", True,
+   "Richtig: res gerendae = Dinge, die getan werden müssen. Mit esse drückt es die Notwendigkeit/Verpflichtung als Prädikat aus.", "res gerendae")
+mc("Was unterscheidet „res gestae“ von „res gerendae“?", ["res gestae = Taten, die getan wurden (PPP); res gerendae = Dinge, die getan werden müssen (Gerundivum)",
+                                                                                      "beide bedeuten dasselbe", "res gestae = künftige Taten", "res gerendae = vergangene Taten"], 0,
+   "PPP gestus = getan (vorzeitig); Gerundivum gerendus = zu tun, notwendig. Res gestae Divi Augusti = Tatenbericht des Augustus.", "Vergangenheit vs. Notwendigkeit")
+cloze("Ergänze die richtige nd-Form: „Mia studium ___ (legere, Genitiv Gerundium) habet.“", [["legendi"]],
+      "Gerundium im Genitiv, abhängig von studium: legendi.", "Genitiv", exact=True)
+cloze("Ergänze die richtige nd-Form: „Libri ___ (legere, Gerundivum Nom. Pl. m.) sunt.“", [["legendi"]],
+      "Gerundivum + sunt: Die Bücher müssen gelesen werden. libri legendi (Nom. Pl. m.).", "KNG", exact=True)
+cloze("Ergänze die Konstruktion: „Hostes arma ___ (ponere, PPP Abl. Pl. n.), pacem petiverunt.“ (Abl. abs.)", [["positis"]],
+      "armis positis = nachdem die Waffen niedergelegt worden waren (PPP, Abl. Pl. n.).", "PPP", exact=True)
+order("Ordne die Schritte beim Übersetzen eines Ablativus absolutus.",
+      ["Partizip und Bezugswort im Ablativ erkennen", "prüfen, ob das Bezugswort im Hauptsatz fehlt", "Zeitverhältnis des Partizips bestimmen",
+       "Sinnrichtung wählen (temporal, kausal, konzessiv, modal)", "als Nebensatz oder Präpositionalausdruck übersetzen"],
+      "Erkennen, absolut? Zeitverhältnis, Sinnrichtung, Übersetzung.", "Erkennen vor Übersetzen")
+free("Übersetze und erkläre: „Mia, libro lecto, de Romanis multa didicit.“ Handelt es sich um ein Participium coniunctum oder einen Ablativus absolutus? Begründe.",
+     "Nachdem das Buch gelesen worden war (Nachdem Mia das Buch gelesen hatte), lernte Mia vieles über die Römer. libro lecto ist ein Abl. abs., "
+     "denn libro ist im Hauptsatz nicht Satzglied; das PPP lecto ist vorzeitig.",
+     ["Abl. abs. erkannt", "Begründung (Bezugswort nicht im Hauptsatz)", "Vorzeitigkeit des PPP", "sinnvolle Übersetzung"])
+free("Erkläre den Unterschied zwischen Participium coniunctum und Ablativus absolutus an je einem eigenen Beispielsatz.",
+     "Pc: Das Partizip bezieht sich auf ein Satzglied, z. B. „Caesar milites exeuntes vidit.“ Abl. abs.: Bezugswort steht nur im Ablativ, z. B. „Hostibus victis Caesar rediit.“ "
+     "Der Abl. abs. ist ein satzwertiger Ausdruck; das Bezugswort kommt im Hauptsatz nicht vor.",
+     ["Pc bezieht sich auf ein Satzglied", "Abl. abs. ist unabhängig vom Hauptsatz", "zwei korrekte Beispielsätze"])
+
+
+TOPICS += [
+    {"id": "qformen", "name": "Deponentien, verba anomala, Pronomina und Komparation", "grade": "11/12"},
+]
+
+topic("qformen")
+match("Ordne dem Deponens die Bedeutung zu.",
+      [["loqui (loquor)", "sprechen"], ["sequi (sequor)", "folgen"], ["conari (conor)", "versuchen"], ["proficisci (proficiscor)", "aufbrechen"],
+       ["pati (patior)", "erleiden, zulassen"]],
+      "Deponentien haben passive Formen, aber aktive Bedeutung.", "passive Form, aktive Bedeutung")
+match("Ordne die Stammformen dem Deponens zu.",
+      [["hortor, hortari, hortatus sum", "ermahnen"], ["morior, mori, mortuus sum", "sterben"], ["utor, uti, usus sum", "benutzen"], ["nascor, nasci, natus sum", "geboren werden"]],
+      "Das Perfekt wird mit dem PPP und sum gebildet, bedeutet aber aktiv (z. B. hortatus sum = ich habe ermahnt).", "PPP + sum")
+mc("Wie wird „Marcus amicos hortatus est.“ übersetzt?", ["Marcus hat seine Freunde ermahnt.", "Marcus wurde von den Freunden ermahnt.", "Marcus wird die Freunde ermahnen.", "Marcus ermahnte sich selbst."], 0,
+   "hortatus est ist Perfekt eines Deponens: passive Form, aktive Bedeutung.", "Deponens")
+mc("„Mia amicam secuta est.“ Wie wird das Perfekt übersetzt?", ["Mia ist ihrer Freundin gefolgt.", "Mia wurde von der Freundin verfolgt.", "Mia folgt der Freundin.", "Mia wird der Freundin folgen."], 0,
+   "sequi ist Deponens; secuta est (Fem.) = ist gefolgt.", "Deponens")
+mc("Welcher Kasus steht nach „uti“ (benutzen)?", ["Ablativ", "Akkusativ", "Genitiv", "Dativ"], 0,
+   "utor, fruor, fungor, vescor und potior verlangen den Ablativ: Marcus gladio utitur.", "Ablativ")
+mc("Welche Deponentien verlangen den Ablativ?", ["uti, frui, fungi, vesci, potiri", "loqui, sequi, pati", "hortari, conari, mirari", "nasci, mori, proficisci"], 0,
+   "Merkvers: utor, fruor, fungor, potior, vescor + Ablativ.", "utor, fruor, fungor, potior, vescor")
+mc("Welches Verb ist ein Semideponens?", ["audere (audeo, ausus sum)", "loqui", "sequi", "uti"], 0,
+   "Semideponentien haben im Präsensstamm aktive, im Perfekt passive Formen mit aktiver Bedeutung: audeo, ausus sum; gaudeo, gavisus sum; soleo, solitus sum; fido, fisus sum.", "Perfekt passiv")
+tf("Das Perfekt von „sequi“ lautet „sequi sum“.", False,
+   "Falsch. Das Perfekt wird aus dem PPP und sum gebildet: secutus sum (ich bin gefolgt).", "PPP + sum")
+form("Bilde die 3. Person Plural Präsens von „sequi“.", ["sequuntur"],
+     "sequor, sequeris, sequitur, sequimur, sequimini, sequuntur.", "wie regere (Passiv)")
+form("Bilde die 3. Person Singular Imperfekt von „loqui“.", ["loquebatur"],
+     "loquebar, loquebaris, loquebatur …", "-ebatur")
+form("Bilde die 1. Person Singular Futur von „hortari“.", ["hortabor"],
+     "a-Konjugation: hortabor, hortaberis, hortabitur …", "-bor")
+form("Bilde die 3. Person Singular Perfekt von „conari“ (Maskulinum).", ["conatus est"],
+     "PPP + est: conatus est.", "PPP + sum")
+form("Bilde den Imperativ Singular von „sequi“.", ["sequere"],
+     "Imperativ der Deponentien: sequere (Sg.), sequimini (Pl.).", "-re")
+form("Bilde den Infinitiv Perfekt von „sequi“ (Maskulinum Singular, Akkusativ).", ["secutum esse"],
+     "Infinitiv Perfekt des Deponens: PPP + esse: secutum esse.", "PPP + esse")
+form("Bilde das Partizip Perfekt (Nominativ Singular maskulin) von „loqui“.", ["locutus"],
+     "loquor, loqui, locutus sum. Das Partizip Perfekt der Deponentien hat aktive Bedeutung: „(nachdem er) gesprochen (hatte)“.", "dritte Stammform")
+form("Bilde die 3. Person Singular Konjunktiv Imperfekt von „uti“.", ["uteretur"],
+     "Konjunktiv Imperfekt: Infinitiv + Endung: uteretur.", "Infinitiv + -tur")
+form("Bilde das Partizip Präsens Aktiv (Nominativ Singular) von „sequi“.", ["sequens"],
+     "Deponentien haben ein PPA mit aktiver Bedeutung: sequens, sequentis.", "-ens")
+form("Bilde die 3. Person Plural Imperfekt von „ire“.", ["ibant"],
+     "ire: ibam, ibas, ibat, ibamus, ibatis, ibant.", "-ib-")
+form("Bilde die 3. Person Singular Futur von „ire“.", ["ibit"],
+     "ire: ibo, ibis, ibit, ibimus, ibitis, ibunt.", "-bo")
+form("Bilde die 3. Person Singular Perfekt von „velle“.", ["voluit"],
+     "velle: volo, velle, volui.", "volui")
+form("Bilde den Imperativ Plural von „nolle“ (verneinter Befehl: „Habt keine Angst!“, nolite timere).", ["nolite"],
+     "noli (Sg.), nolite (Pl.) + Infinitiv bilden das Verbot.", "noli-")
+form("Bilde die 3. Person Singular Imperfekt von „ferre“.", ["ferebat"],
+     "ferre: ferebam, ferebas, ferebat … (regelmäßig im Imperfekt).", "-ebat")
+form("Bilde die 3. Person Singular Perfekt von „fieri“ (Maskulinum).", ["factus est"],
+     "fieri: fio, fieri, factus sum.", "factus sum")
+form("Bilde die 1. Person Plural Präsens von „posse“.", ["possumus"],
+     "posse: possum, potes, potest, possumus, potestis, possunt.", "pot- + sum")
+mc("Welche Form ist „fit“?", ["3. Person Singular Präsens von fieri (er wird, es geschieht)", "3. Person Singular Präsens von facere", "Infinitiv von fieri",
+                              "3. Person Singular Perfekt von ferre"], 0,
+   "fieri ist Passiv zu facere im Präsens-, Imperfekt- und Futurstamm: fit = es geschieht, es wird gemacht.", "fieri")
+mc("Was bedeutet „volumus“?", ["wir wollen", "wir wollen lieber", "wir wollen nicht", "wir fliegen"], 0,
+   "velle: volo, vis, vult, volumus, vultis, volunt.", "velle")
+mc("Was bedeutet „nolumus“?", ["wir wollen nicht", "wir wollen", "wir wollen lieber", "wir können nicht"], 0,
+   "nolle = non velle: nolo, non vis, non vult, nolumus, non vultis, nolunt.", "non velle")
+mc("Welche Bedeutung hat „fertur“ in „Fertur Romulus urbem condidisse.“?", ["Man sagt, Romulus habe die Stadt gegründet.", "Romulus trägt die Stadt.", "Romulus wird die Stadt bringen.", "Romulus ist getragen worden."], 0,
+   "fertur (+ NcI) = man erzählt, es heißt. Passiv von ferre: ferre, ferri.", "NcI")
+mc("Welches Stammformenpaar stimmt für „ire“?", ["eo, ire, ii (ivi), itum", "eo, ire, eui, etum", "eo, esse, fui", "eo, eri, itus sum"], 0,
+   "ire: eo, ire, ii (selten ivi), itum. Komposita: abire, exire, redire, transire.", "Perfekt ii")
+mc("Wie lautet der Imperativ Singular von „ire“?", ["i", "ite", "ito", "ei"], 0,
+   "ire: i (Sg.), ite (Pl.). Bekannt: „Ite, missa est.“", "i")
+mc("Wie lautet der Genitiv Singular von „ille“?", ["illius", "illi", "illis", "illorum"], 0,
+   "Pronomen: Genitiv Singular auf -ius für alle Geschlechter (illius, huius, eius, ipsius, ...).", "-ius")
+mc("Wie lautet der Dativ Singular von „hic, haec, hoc“?", ["huic", "hui", "huius", "hunc"], 0,
+   "hic: huius (Gen.), huic (Dat.), hunc/hanc/hoc (Akk.).", "huic")
+form("Bilde den Genitiv Singular von „ipse“.", ["ipsius"],
+     "ipse, ipsa, ipsum: Genitiv ipsius, Dativ ipsi.", "-ius")
+form("Bilde den Nominativ Singular feminin von „idem“ (dieselbe).", ["eadem"],
+     "idem, eadem, idem.", "eadem")
+form("Bilde den Genitiv Singular von „qui, quae, quod“.", ["cuius"],
+     "qui: cuius (Gen.), cui (Dat.), quem/quam/quod (Akk.), quo/qua/quo (Abl.).", "cuius")
+mc("Was bedeutet „quidam“?", ["ein gewisser, irgendein (bestimmter)", "jeder", "niemand", "keiner von beiden"], 0,
+   "quidam, quaedam, quoddam = ein gewisser. aliquis = irgendeiner. quisque = jeder. uterque = jeder von beiden.", "ein gewisser")
+mc("Was bedeutet „quisque“?", ["jeder (einzelne)", "irgendeiner", "niemand", "keiner von beiden"], 0,
+   "quisque steht oft beim Superlativ („optimus quisque = gerade die Besten“) oder mit Reflexivum (suum cuique).", "suum cuique")
+mc("Welches Pronomen steht in „si ___ venerit“ (wenn jemand kommt)?", ["quis", "aliquis", "quidam", "quisque"], 0,
+   "Nach si, nisi, ne, num steht quis statt aliquis: „Si quis venerit …“ (Wenn jemand kommt …).", "nach si")
+mc("Welche Form passt: „Ne ___ hoc audiat!“ (damit niemand das hört)", ["quis", "aliquis", "nemo", "quidam"], 0,
+   "Auch nach ne steht quis: ne quis = damit niemand.", "ne quis")
+mc("Wie lautet der Genitiv Singular von „nemo“?", ["nullius", "nemonis", "neminis", "nemini"], 0,
+   "nemo hat keinen eigenen Genitiv; man verwendet nullius (Gen.), nemini (Dat.), neminem (Akk.), nullo (Abl.).", "nullius")
+form("Bilde den Komparativ (Nominativ Singular maskulin) von „dulcis“.", ["dulcior"],
+     "Komparativ: Stamm + -ior: dulcior, dulcius (n.).", "-ior")
+form("Bilde den Superlativ (Nominativ Singular maskulin) von „facilis“.", ["facillimus"],
+     "facilis, difficilis, similis, dissimilis, gracilis, humilis bilden den Superlativ auf -limus.", "-illimus")
+form("Bilde den Superlativ (Nominativ Singular maskulin) von „miser“.", ["miserrimus"],
+     "Adjektive auf -er bilden den Superlativ mit -rimus: miserrimus, pulcherrimus, acerrimus.", "-rimus")
+form("Bilde den Superlativ (Nominativ Singular maskulin) von „bonus“.", ["optimus"],
+     "bonus – melior – optimus; malus – peior – pessimus; magnus – maior – maximus; parvus – minor – minimus.", "unregelmäßig")
+form("Bilde den Genitiv Singular von „melior“.", ["melioris"],
+     "Komparative werden nach der 3. Deklination dekliniert: melior, melioris.", "-oris")
+form("Bilde das Adverb im Superlativ von „fortis“.", ["fortissime"],
+     "fortiter – fortius – fortissime. Adverb im Superlativ endet auf -e.", "-e")
+mc("Wie lautet der Komparativ des Adverbs „male“?", ["peius", "pessime", "peior", "malius"], 0,
+   "male – peius – pessime.", "male-peius")
+mc("Welche Bedeutung hat „plus“ im Komparativ von „multus“ (Neutrum Singular)?", ["mehr", "am meisten", "viel", "weniger"], 0,
+   "multus – plus (Neutr.) – plurimus. plus steht meist mit dem Genitiv: plus pecuniae = mehr Geld.", "plus + Genitiv")
+tf("„Quam“ + Superlativ bedeutet „so … wie möglich“.", True,
+   "quam celerrime = so schnell wie möglich; quam plurimi = möglichst viele.", "quam + Superlativ")
+cloze("Ergänze die Steigerung: magnus – ___ – maximus; parvus – minor – ___.", [["maior"], ["minimus"]],
+      "Unregelmäßige Steigerung: magnus – maior – maximus; parvus – minor – minimus.", "Komparativ, Superlativ", exact=True)
+free("Erkläre, warum „loqui“ ein Deponens heißt und worauf man beim Übersetzen des Perfekts achten muss. Bilde ein Beispiel mit „hortari“.",
+     "Deponentien haben passive Formen, aber aktive Bedeutung (sie haben das Passiv „abgelegt“, lat. deponere). Das Perfekt wird mit dem PPP und sum gebildet und aktiv übersetzt: "
+     "„Marcus amicos hortatus est“ = Marcus hat seine Freunde ermahnt (nicht: wurde ermahnt).",
+     ["passive Form, aktive Bedeutung", "Perfekt = PPP + sum, aktive Übersetzung", "korrekter Beispielsatz"])
+free("Übersetze: „Quisque suo modo, sed omnes uno consensu laudaverunt, quod amicus, qui paucis verbis usus erat, tamen multa dixerat.“ Erkläre dabei quisque und den Kasus nach usus erat.",
+     "Jeder auf seine Weise, aber alle lobten einmütig, dass der Freund, der nur wenige Worte gebraucht hatte, dennoch vieles gesagt hatte. quisque = jeder (einzelne); "
+     "usus erat steht von uti + Ablativ (paucis verbis).",
+     ["Übersetzung sinnvoll", "quisque erklärt", "Ablativ nach uti erkannt", "Plusquamperfekt eines Deponens richtig übersetzt"])
+
+
+TOPICS += [
+    {"id": "qstil", "name": "Stilmittel, Rhetorik und Metrik", "grade": "11/12"},
+]
+
+topic("qstil")
+match("Ordne dem Stilmittel das passende Beispiel zu.",
+      [["Alliteration", "Fortes fortuna adiuvat. (Terenz)"], ["Asyndeton und Trikolon", "Veni, vidi, vici. (Caesar, nach Sueton)"],
+       ["Anapher", "O tempora, o mores! (Cicero)"], ["Rhetorische Frage", "Quo usque tandem abutere, Catilina, patientia nostra? (Cicero)"]],
+      "Alliteration: gleicher Anlaut (f). Asyndeton: Aufzählung ohne Konjunktion; Trikolon: dreigliedrig. Anapher: Wiederholung am Satzanfang (o … o …). Rhetorische Frage: Frage ohne Antwortabsicht.", "Anlaut, Wiederholung, Frage")
+match("Ordne den Fachbegriff der Definition zu.",
+      [["Polysyndeton", "Verbindung mit gehäuftem „et … et … et“"], ["Asyndeton", "Aufzählung ohne Konjunktion"], ["Chiasmus", "Überkreuzstellung (A B B A)"],
+       ["Parallelismus", "gleiche Satzgliedfolge (A B A B)"], ["Hyperbaton", "Trennung zusammengehöriger Wörter"]],
+      "Wichtige Begriffe der Stilistik; die Struktur lässt sich oft mit Buchstaben darstellen (A B B A).", "Struktur")
+mc("Welches Stilmittel liegt in „Pacem amamus, timemus bellum.“ vor?", ["Chiasmus", "Parallelismus", "Anapher", "Hendiadyoin"], 0,
+   "Objekt (pacem) – Verb (amamus) – Verb (timemus) – Objekt (bellum): A B B A, also Überkreuzstellung.", "A B B A")
+mc("Welches Stilmittel liegt in „Ars longa, vita brevis.“ vor?", ["Parallelismus (und Antithese longa/brevis)", "Chiasmus", "Hyperbaton", "Ellipse"], 0,
+   "ars longa / vita brevis: Substantiv + Adjektiv in gleicher Reihenfolge, inhaltlich ein Gegensatz.", "A B A B")
+mc("Welches Stilmittel liegt in „Veni, vidi, vici.“ vor?", ["Asyndeton und Trikolon", "Polysyndeton", "Chiasmus", "Hyperbel"], 0,
+   "Drei Glieder ohne Konjunktion: Trikolon + Asyndeton. Zusätzlich Alliteration auf v-.", "drei Glieder")
+mc("Welches Stilmittel liegt in „Fortes fortuna adiuvat.“ vor?", ["Alliteration", "Chiasmus", "Polysyndeton", "Oxymoron"], 0,
+   "Zwei Wörter mit gleichem Anlaut (f): Alliteration.", "Anlaut")
+mc("Welches Stilmittel liegt in „O tempora, o mores!“ vor?", ["Anapher mit Exclamatio (Ausruf)", "Chiasmus", "Litotes", "Hyperbaton"], 0,
+   "o wird am Anfang beider Teile wiederholt: Anapher; zugleich ein Ausruf (Exclamatio). Cicero, Catilinarische Rede 1,2.", "Wiederholung am Anfang")
+mc("Welches Stilmittel liegt in „Magno me metu liberabis.“ (Cicero) vor?", ["Hyperbaton (magno … metu)", "Anapher", "Asyndeton", "Hendiadyoin"], 0,
+   "Adjektiv und Substantiv (magno … metu) werden durch me getrennt; das hebt „großer Furcht“ hervor.", "getrennte Wörter")
+mc("Welches Stilmittel liegt in „concordia discors“ (Horaz) vor?", ["Oxymoron", "Pleonasmus", "Alliteration", "Parallelismus"], 0,
+   "Zwei sich widersprechende Begriffe: „zwieträchtige Eintracht“. Auch festina lente (Eile mit Weile) ist ein Oxymoron.", "Widerspruch")
+mc("Welches Stilmittel liegt in „Non vitae, sed scholae discimus“ (Seneca, kritisch gemeint) vor?", ["Antithese", "Euphemismus", "Anapher", "Klimax"], 0,
+   "non … sed: Gegenüberstellung von Gegensätzen (vitae/scholae). Seneca beklagt damit, dass der Unterricht dem Leben nicht dient.", "non … sed")
+mc("Welches Stilmittel liegt in „Marcus leo in proelio fuit.“ vor?", ["Metapher", "Vergleich", "Hyperbel", "Ironie"], 0,
+   "Marcus wird mit einem Löwen gleichgesetzt (ohne „wie“): Metapher. Mit ut oder velut wäre es ein Vergleich.", "ohne „wie“")
+mc("Welches Stilmittel liegt in „Milies te monui.“ (Ich habe dich tausendmal ermahnt) vor?", ["Hyperbel", "Litotes", "Euphemismus", "Antithese"], 0,
+   "Starke Übertreibung zur Betonung: Hyperbel.", "Übertreibung")
+mc("Welches Stilmittel liegt in „non sine periculo“ (nicht ohne Gefahr) vor?", ["Litotes", "Hyperbel", "Anapher", "Parallelismus"], 0,
+   "Litotes: Bejahung durch Verneinung des Gegenteils (non sine periculo = mit großer Gefahr).", "Verneinung")
+mc("Welches Stilmittel liegt in „Fama volat.“ (Fama personifiziert) vor?", ["Personifikation", "Hendiadyoin", "Asyndeton", "Chiasmus"], 0,
+   "Ein Abstraktum (Gerücht) handelt wie ein Lebewesen: Personifikation (Vergil, Aeneis 4).", "Abstraktum lebendig")
+mc("Welches Stilmittel liegt in „Vivere desiit.“ (statt „mortuus est“) vor?", ["Euphemismus", "Hyperbel", "Ironie", "Litotes"], 0,
+   "Euphemismus: Beschönigung (er hat aufgehört zu leben statt er ist gestorben).", "Beschönigung")
+mc("Welches Stilmittel liegt in „quadrupedante putrem sonitu quatit ungula campum“ (Vergil, Aen. 8,596) in erster Linie vor?", ["Klangmalerei (Onomatopoesie)", "Chiasmus", "Anapher", "Oxymoron"], 0,
+   "Der Rhythmus und die Lautfolge des Verses ahmen den Hufschlag nach.", "Hufschlag")
+mc("Was beschreibt eine Klimax?", ["Steigerung von Glied zu Glied", "Wiederholung am Satzanfang", "Auslassung eines Satzgliedes", "Gegensatz zweier Begriffe"], 0,
+   "Klimax: Aufzählung mit Steigerung, z. B. „Primum Romani, deinde Italici, tum omnes populi“.", "Steigerung")
+mc("Was beschreibt ein Hendiadyoin?", ["Ein Begriff wird durch zwei beigeordnete Wörter ausgedrückt (z. B. „vis et impetus“).", "Eine Aussage wird verneint.", "Zwei Wörter werden vertauscht.", "Ein Wort wird weggelassen."], 0,
+   "Hendiadyoin = „eins durch zwei“: z. B. pateris libamus et auro = mit Schalen und Gold, gemeint: mit goldenen Schalen.", "eins durch zwei")
+mc("Was ist eine Ellipse?", ["Auslassung eines leicht ergänzbaren Satzgliedes", "Wiederholung eines Wortes", "Umstellung der Wortfolge", "Aufzählung in drei Gliedern"], 0,
+   "z. B. „Ubi bene, ibi patria.“ (ergänze: est). Das Verb esse fehlt oft.", "Auslassung")
+mc("Was ist eine Apostrophe?", ["Anrede einer abwesenden Person oder einer Sache", "Hinzufügung eines Zusatzes", "Auslassung einer Silbe", "Verdopplung eines Konsonanten"], 0,
+   "Apostrophe: Hinwendung an Abwesende, Götter oder Abstraktes: „O Fortuna!“", "Anrede")
+mc("Was ist ein Trikolon?", ["Dreigliedrige Reihung", "Dreifache Verneinung", "Dreifache Alliteration", "Dreifache Frage"], 0,
+   "Trikolon: drei gleichgebaute Glieder, oft mit Steigerung (Trikolon crescens).", "drei")
+mc("Welche Wirkung hat ein Asyndeton meist?", ["Schnelligkeit und Dynamik", "Ruhe und Gelassenheit", "Ironie", "Gelehrsamkeit"], 0,
+   "Fehlende Verbindungswörter lassen das Geschehen rasch und knapp erscheinen: veni, vidi, vici.", "Tempo")
+mc("Welche Wirkung hat ein Polysyndeton meist?", ["Fülle, Feierlichkeit, Nachdruck", "Knappheit", "Spott", "Verneinung"], 0,
+   "Häufung von et/que/atque verstärkt die Vielzahl und verlangsamt den Redefluss.", "viele „und“")
+tf("Eine Metapher wird im Lateinischen immer durch „velut“ oder „ut“ gekennzeichnet.", False,
+   "Falsch. Das ist beim Vergleich der Fall. Eine Metapher steht ohne Vergleichswort: „Marcus leo est.“", "Vergleich vs. Metapher")
+tf("Der Chiasmus ist die Überkreuzstellung zusammengehöriger Satzglieder (A B B A).", True,
+   "Richtig: nach dem griechischen Buchstaben Chi (X) benannt.", "X")
+short("Wie heißt das Stilmittel der Wiederholung desselben Wortes am Satzanfang aufeinanderfolgender Sätze oder Glieder?", ["Anapher"],
+      "Anapher: z. B. O tempora, o mores! oder „Nihil … nihil … nihil“.", "ana- = zurück, hinauf")
+short("Wie heißt das Stilmittel der Aufzählung ohne Konjunktion („veni, vidi, vici“)?", ["Asyndeton"],
+      "Asyndeton = unverbunden.", "a- = ohne")
+short("Wie heißt das Stilmittel der Frage ohne Antwortabsicht („Quis dubitat?“)?", ["rhetorische Frage", "Rhetorische Frage"],
+      "Die Antwort ist schon klar (hier: niemand).", "keine Antwort erwartet")
+mc("Wozu setzt Cicero in seinen Reden häufig Stilmittel ein?", ["um die Zuhörer zu überzeugen und emotional zu beeinflussen", "um den Text zu verschlüsseln", "um Zeilen zu füllen", "um Fehler zu vermeiden"], 0,
+   "Rhetorische Mittel (ars rhetorica) dienen docere, delectare, movere: belehren, erfreuen, bewegen.", "docere, delectare, movere")
+mc("Wie viele Hebungen hat ein daktylischer Hexameter?", ["sechs", "fünf", "vier", "zwölf"], 0,
+   "Hexameter: sechs Versfüße (Daktylen oder Spondeen), der fünfte meist Daktylus, der sechste zweisilbig.", "hexa = sechs")
+mc("Welche Versfüße können im Hexameter vorkommen?", ["Daktylus (– u u) und Spondeus (– –)", "Jambus (u –) und Trochäus (– u)", "nur Daktylus", "Anapäst (u u –)"], 0,
+   "Der Hexameter besteht aus Daktylen und Spondeen; der fünfte Fuß ist meist ein Daktylus, der sechste ein Spondeus oder Trochäus.", "– u u / – –")
+mc("Welches Epos ist im Hexameter verfasst?", ["Vergils Aeneis", "Caesars Bellum Gallicum", "Ciceros Catilinarische Reden", "Plinius' Briefe"], 0,
+   "Vergil, Ovid (Metamorphosen), Lukrez und Horaz (Satiren) nutzen den Hexameter. Caesar, Cicero und Plinius schreiben Prosa.", "Epos")
+mc("Aus welchen Versen besteht ein elegisches Distichon?", ["Hexameter und Pentameter", "zwei Hexametern", "Hendekasyllaben", "Senaren"], 0,
+   "Distichon = Zweizeiler aus Hexameter und Pentameter; typisch für Elegie und Epigramm (Ovid, Martial, Catull).", "Hexameter + Pentameter")
+mc("Welche Besonderheit hat der Pentameter?", ["feste Zäsur in der Mitte, zwei gleich lange Hälften", "sechs gleichförmige Daktylen", "elf Silben", "keine Zäsur"], 0,
+   "Der Pentameter besteht aus zwei Hälften zu je 2½ Füßen mit fester Mittelzäsur.", "Mittelzäsur")
+mc("Welches Metrum verwendet Catull oft in seinen Gedichten (z. B. carmen 5)?", ["Hendekasyllabus", "Hexameter", "Senar", "Pentameter allein"], 0,
+   "Hendekasyllabus (Elfsilbler) für Catulls Kleinformen, z. B. „Vivamus, mea Lesbia, atque amemus“.", "Elfsilbler")
+mc("Ist die erste Silbe von „arma“ lang oder kurz?", ["lang durch Position (zwei Konsonanten, r und m)", "kurz", "lang von Natur", "unbestimmt"], 0,
+   "Ein kurzer Vokal vor zwei oder mehr Konsonanten wird in der Metrik als lang gemessen (Positionslänge).", "Vokal vor zwei Konsonanten")
+mc("Wie wird ein Diphthong (ae, oe, au) in der Metrik gemessen?", ["lang", "kurz", "wie ein Konsonant", "gar nicht"], 0,
+   "Diphthonge sind von Natur aus lang.", "ae, au, oe")
+mc("Was ist eine Elision?", ["Ausfall eines auslautenden Vokals (oder Vokal + m) vor Vokal im folgenden Wort", "Verlängerung einer Silbe", "Pause im Vers", "Wiederholung einer Silbe"], 0,
+   "Beispiel: monstr(um) horrendum wird als monstr’ horrendum gemessen.", "Auslaut vor Vokal")
+mc("Was ist eine Zäsur?", ["Wortende innerhalb eines Versfußes", "Wortende am Versfußende", "Ende des Verses", "Silbenverlängerung"], 0,
+   "Zäsur: Einschnitt im Vers durch Wortende mitten im Fuß. Beim Hexameter ist die Penthemimeres (nach der 5. Halbsilbe) am häufigsten.", "mitten im Fuß")
+mc("Was bezeichnet ein Enjambement?", ["Satzfortsetzung über das Versende hinaus", "Wiederholung eines Verses", "Verkürzung eines Verses", "Reim"], 0,
+   "Enjambement: Der Satz läuft in den nächsten Vers weiter; der Inhalt wird so betont oder gedehnt.", "Zeilensprung")
+mc("Welches Stilmittel und welche Konstruktion zeigt „Odi et amo. Quare id faciam, fortasse requiris?“ (Catull 85)?", ["Antithese (odi – amo) und indirekte Frage (quare id faciam)", "Chiasmus und Gerundivum", "Anapher und Abl. abs.", "Litotes und AcI"], 0,
+   "odi/amo = Gegensatz (Antithese). faciam steht im Konjunktiv der Frage: „Du fragst vielleicht, warum ich das tue.“", "Gegensatz und Konjunktiv")
+cloze("Ergänze die Fachbegriffe: Der Satz „Veni, vidi, vici“ enthält ein ___ (Aufzählung ohne Konjunktion) und ein ___ (Dreierreihe).", [["Asyndeton"], ["Trikolon"]],
+      "Asyndeton = ohne Verbindung; Trikolon = dreigliedrig.", "a- ohne; tri- drei", exact=True)
+cloze("Ergänze: Der Vers besteht aus sechs Füßen und heißt ___; der Zweizeiler aus Hexameter und Pentameter heißt ___.", [["Hexameter"], ["Distichon"]],
+      "Hexameter: sechs Füße; Distichon (elegisches Distichon): Hexameter + Pentameter.", "hexa; di-", exact=True)
+mc("Ein Sprecher sagt nach einem offensichtlichen Fehlschlag: „Praeclarum consilium!“ Welches Stilmittel liegt vor?", ["Ironie", "Euphemismus", "Litotes", "Klimax"], 0,
+   "Ironie: Das Gemeinte ist das Gegenteil des Gesagten („Was für ein glänzender Plan!“ = ein schlechter Plan).", "Gegenteil gemeint")
+mc("Was ist ein Pleonasmus?", ["überflüssige oder verstärkende Häufung gleichbedeutender Wörter", "Auslassung eines Wortes", "Gegensatz zweier Wörter", "Wiederholung am Satzende"], 0,
+   "z. B. „ut ita dicam“ oder „sua sponte ipse“: Das Gemeinte wird doppelt betont.", "Überfluss")
+tf("Eine Elision kommt in der lateinischen Dichtung nur innerhalb eines Wortes vor.", False,
+   "Falsch. Eine Elision entsteht zwischen zwei Wörtern: Auslautender Vokal (oder Vokal + m) fällt vor einem Vokal oder h aus.", "zwischen Wörtern")
+short("Wie heißt das Stilmittel der Übertreibung („Milies te monui“)?", ["Hyperbel"],
+      "Hyperbel: starke Übertreibung zur Betonung.", "hyper = über")
+order("Ordne die Schritte einer Verscanalyse (Hexameter).",
+      ["Elisionen markieren", "Silbenlängen bestimmen (Natur- und Positionslänge)", "Versfüße abgrenzen", "Zäsur(en) einzeichnen", "Besonderheiten (Stilmittel, Enjambement) deuten"],
+      "Reihenfolge: Elisionen, Quantitäten, Füße, Zäsuren, Deutung.", "Elision zuerst")
+free("Nenne drei Stilmittel aus der lateinischen Literatur mit je einem lateinischen oder deutschen Beispiel und beschreibe deren Wirkung.",
+     "Z. B. Anapher („O tempora, o mores!“ – Nachdruck), Asyndeton („Veni, vidi, vici“ – Tempo), Antithese („Odi et amo“ – innerer Widerspruch), Alliteration, Chiasmus, Hyperbaton. "
+     "Jeweils mit kurzer Wirkung: betonen, beschleunigen, Gegensatz verdeutlichen.",
+     ["drei Stilmittel richtig benannt", "passende Beispiele", "Wirkung erklärt"])
+free("Analysiere den Satz „Fortes fortuna adiuvat“ (Terenz) hinsichtlich Wortstellung und Klang. Was soll damit ausgesagt werden?",
+     "Das Objekt (fortes) steht vorn, das Subjekt (fortuna) folgt; beide beginnen mit f (Alliteration). Aussage: Das Glück hilft den Mutigen; der Satz klingt eingängig und sprichwörtlich.",
+     ["Wortstellung erkannt (Objekt vor Subjekt)", "Alliteration genannt", "Aussage erklärt"])
+
+
+TOPICS += [
+    {"id": "qautoren", "name": "Autoren, Gattungen und Texterschließung", "grade": "11/12"},
+]
+
+topic("qautoren")
+match("Ordne dem Autor das bekannte Werk zu.",
+      [["Caesar", "Commentarii de bello Gallico"], ["Cicero", "Catilinarische Reden"], ["Ovid", "Metamorphosen"], ["Seneca", "Epistulae morales ad Lucilium"],
+       ["Plinius der Jüngere", "Briefe (u. a. über den Vesuvausbruch)"]],
+      "Caesar schrieb über den Gallischen Krieg, Cicero hielt 63 v. Chr. Reden gegen Catilina, Ovid erzählt Verwandlungsmythen, Seneca schrieb Briefe an Lucilius, Plinius berichtet vom Ausbruch des Vesuv (79 n. Chr.).", "Werk zum Autor")
+match("Ordne dem Autor die Gattung zu.",
+      [["Phaedrus", "Fabel"], ["Martial", "Epigramm"], ["Catull", "Lyrik (Liebes- und Spottgedichte)"], ["Nepos", "Biografie"], ["Cicero", "Rede und Philosophie"]],
+      "Phaedrus dichtet Fabeln in Senaren, Martial pointierte Epigramme, Catull persönliche Lyrik, Nepos schreibt Lebensbeschreibungen großer Männer, Cicero ist Redner und Philosoph.", "Gattung")
+match("Ordne die Gattung der Beschreibung zu.",
+      [["Epos", "langes Erzählgedicht im Hexameter"], ["Epigramm", "kurzes pointiertes Gedicht"], ["Fabel", "kurze Tiererzählung mit Lehre"], ["Historiografie", "Darstellung der Geschichte"],
+       ["Satire", "spöttische Zeitkritik"]],
+      "Gattungen unterscheiden sich in Form, Umfang und Absicht.", "Merkmale")
+mc("Welche Aussage über Caesars Bellum Gallicum trifft zu?", ["Es ist ein Bericht in Prosa, in dem Caesar in der dritten Person von seinen Feldzügen erzählt.", "Es ist ein Epos in Hexametern.",
+                                                              "Es ist eine Sammlung von Fabeln.", "Es ist eine Gedichtsammlung über die Liebe."], 0,
+   "Caesar schreibt in der dritten Person („Caesar … fecit“), sachlich wirkend. Dahinter steht Rechtfertigung und politische Selbstdarstellung.", "dritte Person")
+short("Übersetze den Anfang: „Gallia est omnis divisa in partes tres.“ (Caesar, Bellum Gallicum 1,1)", ["Gallien ist insgesamt in drei Teile geteilt", "Ganz Gallien ist in drei Teile geteilt",
+                                                                                                    "Gallien in seiner Gesamtheit ist in drei Teile geteilt"],
+      "omnis ist hier Teil des Subjekts: Gallia omnis = ganz Gallien. divisa est = ist geteilt (Zustandspassiv).", "omnis")
+short("Übersetze: „Quo usque tandem abutere, Catilina, patientia nostra?“ (Cicero, Cat. 1,1)", ["Wie lange noch, Catilina, wirst du unsere Geduld missbrauchen",
+                                                                                              "Wie lange noch willst du, Catilina, unsere Geduld missbrauchen",
+                                                                                              "Wie lange noch, Catilina, willst du unsere Geduld missbrauchen",
+                                                                                              "Wie lange noch wirst du, Catilina, unsere Geduld missbrauchen"],
+      "abutere ist 2. Person Singular von abuti (Deponens, verlangt den Ablativ: patientia nostra).", "abuti + Ablativ")
+mc("Was ist die Besonderheit der Catilinarischen Reden?", ["Cicero warnt als Konsul vor einer Verschwörung (63 v. Chr.).", "Cicero verteidigt Catilina.", "Sie schildern den Gallischen Krieg.", "Sie sind Gedichte über die Liebe."], 0,
+   "Als Konsul deckt Cicero die Umsturzpläne des Catilina auf. Die erste Rede hielt er im Senat.", "63 v. Chr.")
+mc("Wie ist eine antike Gerichtsrede klassisch gegliedert?", ["exordium – narratio – argumentatio – peroratio", "peroratio – exordium – narratio", "narratio – exordium – argumentatio", "argumentatio – exordium – narratio – peroratio"], 0,
+   "Einleitung (exordium), Sachverhalt (narratio), Beweisführung (argumentatio), Schluss (peroratio).", "Einleitung bis Schluss")
+order("Ordne die Teile einer klassischen Rede.", ["exordium (Einleitung)", "narratio (Sachverhaltsdarstellung)", "argumentatio (Beweisführung)", "peroratio (Schluss)"],
+      "Die Reihenfolge wurde in der antiken Rhetorik schulmäßig gelehrt und von Cicero genutzt.", "Einleitung bis Schluss")
+mc("Welche Aufgabe verfolgt der Redner nach antiker Auffassung?", ["docere, delectare, movere (belehren, erfreuen, bewegen)", "nur belehren", "nur unterhalten", "nur verurteilen"], 0,
+   "Cicero nennt als officia oratoris: probare, delectare, flectere / docere, delectare, movere.", "drei Aufgaben")
+mc("Welche Aussage über Catull stimmt?", ["Er schreibt persönliche Gedichte, u. a. über seine Geliebte „Lesbia“.", "Er schreibt Geschichtswerke.", "Er verfasst Reden im Senat.", "Er schreibt Fabeln in Prosa."], 0,
+   "Catull (ca. 84–54 v. Chr.) dichtet in verschiedenen Metren, besonders im Hendekasyllabus, über Liebe, Freundschaft und Spott.", "Lesbia")
+short("Übersetze: „Odi et amo.“ (Catull, carmen 85)", ["Ich hasse und ich liebe", "Ich hasse und liebe"],
+      "odi = ich hasse; amo = ich liebe. Das berühmte Distichon beschreibt widerstreitende Gefühle.", "odi, amo")
+mc("Welche Aussage über Martial ist richtig?", ["Er schreibt kurze pointierte Epigramme, oft mit Spott über Menschen.", "Er schreibt Epen über Rom.", "Er hält Gerichtsreden.", "Er verfasst nur Tragödien."], 0,
+   "Martials Epigramme (ca. 86–102 n. Chr.) leben von einer Pointe am Ende.", "Pointe")
+short("Übersetze: „Non est vivere, sed valere vita est.“ (Martial 6,70)", ["Leben bedeutet nicht nur leben, sondern gesund sein", "Nicht Leben ist Leben, sondern Gesundsein",
+                                                                          "Leben ist nicht nur leben, sondern gesund sein", "Leben ist nicht nur Atmen, sondern Gesundsein"],
+      "vivere und valere stehen im Gegensatz: Leben heißt nicht nur am Leben sein, sondern gesund sein.", "valere = gesund sein")
+mc("Was ist über Nepos bekannt?", ["Er schrieb Biografien berühmter Männer (De viris illustribus), z. B. über Hannibal und Miltiades.", "Er verfasste Metamorphosen.", "Er dichtete Elegien.", "Er schrieb Tragödien."], 0,
+   "Cornelius Nepos (ca. 100–24 v. Chr.) gilt als Schulautor mit einfacher Sprache.", "Lebensbeschreibungen")
+mc("Welche Aussage über Ovids „Metamorphosen“ stimmt?", ["Sie erzählen in Hexametern Verwandlungsmythen von der Weltentstehung bis zur Gegenwart des Dichters.", "Sie sind ein Geschichtswerk in Prosa.",
+                                                         "Sie sind Reden gegen Verres.", "Sie sind Fabeln."], 0,
+   "15 Bücher, etwa 250 Mythen; eine zentrale Quelle für antike Mythologie (u. a. Pyramus und Thisbe, Daphne, Narziss).", "Verwandlung")
+mc("Wohin wurde Ovid im Jahr 8 n. Chr. verbannt?", ["nach Tomis am Schwarzen Meer", "nach Alexandria", "nach Karthago", "nach Athen"], 0,
+   "Augustus verbannte Ovid wegen eines „Gedichts und eines Fehlers“ (carmen et error); im Exil entstanden Tristia und Epistulae ex Ponto.", "Schwarzes Meer")
+short("Übersetze: „Tempus edax rerum.“ (Ovid, Metamorphosen 15,234)", ["Die Zeit, die alles verzehrt", "Die Zeit, die alles zernagt", "Die Zeit, die Dinge verzehrende", "Die alles verzehrende Zeit",
+                                                                       "Die Zeit, Verzehrerin der Dinge"],
+      "edax = gefräßig; rerum Genitiv Plural: „die Zeit, die alles verzehrt“.", "edax")
+mc("Was ist typisch für Phaedrus?", ["Er überträgt Fabeln im Stil Äsops in Verse (Senare).", "Er schreibt Gerichtsreden.", "Er verfasst Geschichtswerke über Rom.", "Er schreibt Liebeselegien."], 0,
+   "Phaedrus (ca. 15 v.–50 n. Chr.) war ein freigelassener Sklave; seine Fabeln kritisieren oft Macht und Willkür.", "Äsop")
+short("Übersetze: „Superior stabat lupus, longeque inferior agnus.“ (Phaedrus 1,1)", ["Weiter oben stand der Wolf und weit unterhalb das Lamm", "Der Wolf stand weiter oben und das Lamm weit unterhalb",
+                                                                                     "Weiter oben stand der Wolf, und weit weiter unten das Lamm", "Oben stand der Wolf, weit unterhalb das Lamm"],
+      "superior/inferior sind Komparative als Prädikativ: „weiter oben/weiter unten“.", "superior, inferior")
+mc("Was verbindet der Briefwechsel zwischen Plinius dem Jüngeren und Kaiser Trajan?", ["Plinius fragt als Statthalter nach Rat, u. a. zum Umgang mit Christen.", "Plinius beschreibt den Gallischen Krieg.",
+                                                                                      "Plinius erzählt Fabeln.", "Plinius bittet um Mythen."], 0,
+   "Im 10. Buch der Briefe fragt Plinius als Statthalter von Bithynien den Kaiser Trajan um Rat. Berühmt sind die Briefe über die Christen und den Vesuvausbruch.", "Statthalter")
+mc("Was beschreibt Plinius in seinen Briefen an Tacitus?", ["den Ausbruch des Vesuv im Jahr 79 n. Chr.", "die Schlacht bei Actium", "den Brand Roms unter Nero", "die Gründung Roms"], 0,
+   "Plinius der Jüngere schildert als Augenzeuge den Vesuvausbruch und den Tod seines Onkels, Plinius des Älteren.", "Augenzeuge")
+mc("Welche Aussage über Seneca ist richtig?", ["Er war Stoiker, Erzieher Neros und schrieb Briefe, Abhandlungen und Tragödien.", "Er war Dichter von Fabeln.", "Er war Feldherr in Gallien.", "Er war Bürgermeister von Pompeji."], 0,
+   "Seneca (ca. 4 v.–65 n. Chr.) wurde von Nero zum Selbstmord gezwungen.", "Stoiker")
+short("Übersetze: „Omnia aliena sunt, tempus tantum nostrum est.“ (Seneca, Epistulae morales 1,3)", ["Alles ist fremd, nur die Zeit gehört uns", "Alles ist fremd, allein die Zeit ist unser", "Alles gehört anderen, nur die Zeit gehört uns",
+                                                                                                    "Alles ist fremd, nur die Zeit ist unser"],
+      "tempus nostrum est: die Zeit ist unser (gehört uns); aliena = fremd, nicht unser.", "aliena = fremd")
+mc("Welche Textsorte ist „Epistulae morales ad Lucilium“?", ["philosophische Briefe an einen Freund", "Reden an das Volk", "Fabeln", "Epigramme"], 0,
+   "124 Briefe, in denen Seneca stoische Ethik am praktischen Beispiel erklärt.", "Briefe")
+mc("Worum geht es in „Utopia“ (1516), einem Werk der neulateinischen Literatur?", ["Thomas Morus beschreibt eine erfundene Insel mit idealem Staatsleben.", "Ein Bericht Caesars über Britannien.", "Ein Gedicht Catulls.", "Eine Rede Ciceros."], 0,
+   "Der Titel kommt aus dem Griechischen („Nirgendort“); das Werk gab der literarischen Gattung der Utopie den Namen.", "Nirgendort")
+mc("Was sind die „Carmina Burana“?", ["Mittelalterliche Lieder- und Gedichtsammlung (Handschrift aus Benediktbeuern)", "Eine Rede Ciceros", "Ein Epos Vergils", "Ein Geschichtswerk"], 0,
+   "Die Sammlung (13. Jh.) enthält u. a. Liebes-, Trink- und Spottlieder; Carl Orff vertonte Teile 1937 („O Fortuna“).", "Handschrift")
+mc("Aus welcher Epoche stammt Erasmus von Rotterdam?", ["aus dem Humanismus (16. Jh.), er schrieb meist lateinisch", "aus der Spätantike", "aus der Zeit Caesars", "aus der Kaiserzeit"], 0,
+   "Erasmus (ca. 1466–1536) schrieb u. a. „Lob der Torheit“ (Encomium Moriae). Lateinisch war damals die gemeinsame Gelehrtensprache Europas.", "Humanismus")
+mc("Welche Rolle spielte Latein in der Wissenschaft der Neuzeit?", ["Es war lange die gemeinsame Sprache der Gelehrten (z. B. Newtons „Principia“).", "Es wurde nie benutzt.", "Es galt nur in der Kirche.", "Es wurde durch Griechisch ersetzt."], 0,
+   "Bis ins 18. Jahrhundert wurden viele wissenschaftliche Werke lateinisch verfasst; Linnés Systematik nutzt bis heute lateinische Namen.", "Gelehrtensprache")
+tf("Cicero und Caesar waren Zeitgenossen.", True,
+   "Richtig. Cicero (106–43 v. Chr.) und Caesar (100–44 v. Chr.) lebten zur gleichen Zeit; beide starben in den Wirren der späten Republik.", "1. Jh. v. Chr.")
+tf("Ovid lebte vor Cicero.", False,
+   "Falsch. Cicero lebte etwa 106–43 v. Chr., Ovid etwa 43 v.–17 n. Chr.", "Cicero zuerst")
+order("Ordne die Autoren nach ihrer Lebenszeit (Geburtsjahr, früh nach spät).", ["Cicero", "Catull", "Ovid", "Seneca", "Martial", "Plinius der Jüngere"],
+      "Cicero (106 v.), Catull (ca. 84 v.), Ovid (43 v.), Seneca (ca. 4 v.), Martial (ca. 40 n.), Plinius (61/62 n.).", "Republik vor Kaiserzeit")
+mc("Aus welcher Epoche stammt Plinius der Jüngere?", ["Kaiserzeit um 100 n. Chr.", "späte Republik", "Mittelalter", "Zeit der Könige"], 0,
+   "Plinius (61/62–ca. 113 n. Chr.) war Politiker unter Domitian, Nerva und Trajan.", "Kaiserzeit")
+mc("Was bedeutet „Rezeption“ in Bezug auf antike Literatur?", ["Die Aufnahme und Weiterverarbeitung antiker Themen und Motive in späterer Kunst, Literatur und Musik.", "Das Auswendiglernen von Texten.",
+                                                              "Das Abschreiben von Texten.", "Das Übersetzen in die Muttersprache."], 0,
+   "Beispiel: Ovids Pyramus und Thisbe taucht in Shakespeares „Sommernachtstraum“ als Theater im Theater auf.", "Weiterwirken")
+mc("Was versteht man unter Texterschließung?", ["Planvolles Erfassen von Aufbau, Wortarten, Satzstruktur und Inhalt vor dem Übersetzen", "Das schnelle Auswendiglernen", "Nur das Nachschlagen aller Vokabeln",
+                                                "Das Streichen schwieriger Sätze"], 0,
+   "Textsignale wie Konjunktionen, Pronomina, Tempuswechsel und Satzzeichen helfen, den Text vorab zu gliedern.", "Aufbau und Signale")
+mc("Welches Signal kann auf einen Sinnabschnitt hinweisen?", ["Tempuswechsel oder neues Subjekt", "ein Komma", "ein einzelnes Verb", "ein Adjektiv"], 0,
+   "Bei der Texterschließung achtet man auf Tempus, Subjektwechsel, Zeit- und Ortsangaben und Konnektoren (deinde, tum, sed).", "Wechsel")
+mc("Welche Aufgabe hat die Interpretation eines Textes?", ["Inhalt, Aufbau, Gestaltung und Wirkung zu deuten", "nur zu übersetzen", "nur Vokabeln zu bestimmen", "nur Formen zu bilden"], 0,
+   "Interpretation geht über die Übersetzung hinaus: Intention, Aufbau, Stilmittel und Wirkung werden untersucht.", "Deutung")
+tf("In der antiken Rhetorik gehört die Anrede „iudices“ zur Einleitung (exordium) einer Gerichtsrede.", True,
+   "Richtig: Der Redner gewinnt zu Beginn das Wohlwollen der Zuhörer (captatio benevolentiae).", "Wohlwollen")
+mc("Welcher Autor schrieb über die Verschwörung des Catilina als Geschichtswerk?", ["Sallust", "Martial", "Phaedrus", "Plinius"], 0,
+   "Sallust verfasste die „Coniuratio Catilinae“; Cicero die Reden dazu. Geschichte und Rede ergänzen sich.", "Historiker")
+mc("Wie nennt man die Gattung der Briefe als Literatur?", ["Epistolografie", "Epigrammatik", "Tragödie", "Elegie"], 0,
+   "Briefe (epistulae) von Cicero, Seneca und Plinius sind literarisch gestaltet und wichtige Quellen.", "epistula")
+mc("Wer schrieb das Geschichtswerk „Ab urbe condita“?", ["Livius", "Tacitus", "Ovid", "Seneca"], 0,
+   "Titus Livius (59 v.–17 n. Chr.) erzählt die römische Geschichte von der Gründung der Stadt bis in seine Zeit. Tacitus schrieb Annalen und Historien.", "Gründung der Stadt")
+short("Übersetze den Grundsatz des Tacitus: „sine ira et studio“ (Annalen 1,1)", ["ohne Zorn und Eifer", "ohne Zorn und Voreingenommenheit", "ohne Hass und Vorliebe", "ohne Zorn und Parteilichkeit"],
+      "Tacitus will unparteiisch schreiben: ohne Zorn (ira) und ohne Parteinahme (studium).", "ira, studium")
+short("Übersetze: „Homo sum, humani nihil a me alienum puto.“ (Terenz)", ["Ich bin ein Mensch, nichts Menschliches halte ich für mir fremd", "Ich bin ein Mensch; nichts Menschliches ist mir fremd",
+                                                                          "Ich bin ein Mensch, ich halte nichts Menschliches für mir fremd"],
+      "Terenz (Komödie „Heauton timorumenos“): alienum puto = ich halte für fremd; nihil humani = nichts Menschliches.", "alienus = fremd")
+mc("Was bedeutet Horaz’ Wendung „carpe diem“ (Carmina 1,11)?", ["Nutze den Tag!", "Zähle die Tage!", "Fürchte den Tag!", "Der Tag ist verloren."], 0,
+   "carpere = pflücken, nutzen. Horaz ermahnt zur sinnvollen Nutzung der Gegenwart.", "carpere = pflücken")
+tf("Vergils Aeneis ist ein Epos in zwölf Büchern, das die Herkunft Roms von Aeneas ableitet.", True,
+   "Richtig. Das Epos entstand in augusteischer Zeit und erzählt von Aeneas’ Flucht aus Troja und der Ankunft in Latium.", "Hexameter")
+cloze("Ergänze die Autorennamen: Der Redner und Konsul des Jahres 63 v. Chr. heißt ___, die Fabeln im Stil Äsops stammen von ___.", [["Cicero"], ["Phaedrus"]],
+      "Cicero war Konsul 63 v. Chr.; Phaedrus übertrug Fabeln ins Lateinische.", "Redner / Fabeldichter", exact=True)
+cloze("Ergänze: Das Werk „Metamorphosen“ stammt von ___; das Geschichtswerk über Gallien von ___.", [["Ovid"], ["Caesar"]],
+      "Ovid: Metamorphosen; Caesar: Commentarii de bello Gallico.", "Verwandlungen / Krieg", exact=True)
+free("Wähle einen römischen Autor aus (z. B. Cicero, Ovid, Seneca) und beschreibe in 3–4 Sätzen Lebenszeit, Gattung und ein bekanntes Werk.",
+     "Z. B. Ovid (43 v.–17 n. Chr.): Dichter der Augusteischen Zeit; schrieb Elegien und das Hexameter-Epos „Metamorphosen“ (Verwandlungsmythen); wurde 8 n. Chr. nach Tomis verbannt.",
+     ["Lebenszeit genannt", "Gattung passend", "Werk korrekt", "verständlich formuliert"])
+free("Erkläre mit einem Beispiel, wie die Rezeption eines antiken Stoffes in Literatur, Kunst oder Musik aussehen kann.",
+     "Z. B. Ovids Pyramus-und-Thisbe-Geschichte wird in Shakespeares „Sommernachtstraum“ als Theaterstück der Handwerker aufgegriffen; oder die Carmina Burana in Carl Orffs Vertonung (1937).",
+     ["antiker Stoff benannt", "spätere Bearbeitung benannt", "Zusammenhang erklärt"])
+
+
+TOPICS += [
+    {"id": "qkultur", "name": "Rom: Gesellschaft, Politik, Religion, Mythologie und Topografie", "grade": "11/12"},
+]
+
+topic("qkultur")
+order("Ordne die Ereignisse der römischen Geschichte zeitlich.",
+      ["Gründung Roms (nach der Überlieferung 753 v. Chr.)", "Beginn der Republik (509 v. Chr.)", "Schlacht bei Cannae (216 v. Chr.)", "Zerstörung Karthagos (146 v. Chr.)",
+       "Überschreiten des Rubikon durch Caesar (49 v. Chr.)", "Schlacht bei Actium (31 v. Chr.)", "Ende des Weströmischen Reiches (476 n. Chr.)"],
+      "Die Daten gliedern die römische Geschichte in Königszeit, Republik, Kaiserzeit und Spätantike.", "Königszeit, Republik, Kaiserzeit")
+match("Ordne die Epoche dem Zeitraum zu.",
+      [["Königszeit", "753–509 v. Chr. (traditionell)"], ["Republik", "509–27 v. Chr."], ["Prinzipat (frühe Kaiserzeit)", "27 v. Chr. bis ca. 284 n. Chr."], ["Spätantike", "ca. 284 bis 476 n. Chr. und darüber hinaus"]],
+      "Grobe Gliederung; die Übergänge werden in der Forschung unterschiedlich gesetzt. Die Königszeit gilt traditionell als legendär.", "Epochen")
+match("Ordne dem römischen Amt die Aufgabe zu.",
+      [["Konsul", "zwei Oberbeamte für ein Jahr, Heer und Politik"], ["Prätor", "Rechtsprechung und Vertretung der Konsuln"], ["Volkstribun", "Schutz der Plebejer, Vetorecht"],
+       ["Zensor", "Schätzung der Bürger, Aufsicht über die Sitten"], ["Quästor", "Finanzverwaltung"]],
+      "Der cursus honorum ordnete die Ämter: Quästur – Ädilität – Prätur – Konsulat; Zensor und Volkstribun lagen etwas außerhalb dieser Folge.", "Ämter")
+match("Ordne die griechischen und römischen Götter einander zu.",
+      [["Zeus", "Iuppiter"], ["Athene", "Minerva"], ["Aphrodite", "Venus"], ["Ares", "Mars"], ["Hermes", "Mercurius"]],
+      "Die Römer setzten ihre Götter mit den griechischen gleich (interpretatio Romana).", "Iuppiter, Minerva …")
+match("Ordne die römische Bezeichnung dem heutigen Ort zu.",
+      [["Mediolanum", "Mailand"], ["Lutetia", "Paris"], ["Colonia Agrippina", "Köln"], ["Augusta Treverorum", "Trier"], ["Londinium", "London"], ["Vindobona", "Wien"]],
+      "Viele europäische Städte sind römische Gründungen oder bauten auf römischen Lagern auf.", "Latinisierte Namen")
+match("Ordne den Fluss der lateinischen Bezeichnung zu.",
+      [["Rhein", "Rhenus"], ["Donau", "Danuvius"], ["Tiber", "Tiberis"], ["Elbe", "Albis"], ["Mosel", "Mosella"]],
+      "Rhein und Donau bildeten lange die Nordgrenze des Reiches.", "Flüsse")
+mc("Welche Epoche beginnt mit der Vertreibung des letzten etruskischen Königs Tarquinius Superbus?", ["die Republik (509 v. Chr.)", "die Kaiserzeit", "die Spätantike", "die Königszeit"], 0,
+   "Nach der Überlieferung wurde 509 v. Chr. die Königsherrschaft beendet. Aus den Königen wurden zwei jährlich gewählte Konsuln.", "509 v. Chr.")
+mc("Was versteht man unter „cursus honorum“?", ["die festgelegte Ämterlaufbahn in der römischen Republik", "eine Straße in Rom", "ein Gebet", "eine Rechtssammlung"], 0,
+   "Die Karriere führte von der Quästur über Ädilität und Prätur zum Konsulat. Dabei waren Mindestalter und Zwischenfristen vorgeschrieben.", "Ämterlaufbahn")
+mc("Wie lange amtierte ein römischer Konsul normalerweise?", ["ein Jahr", "lebenslang", "fünf Jahre", "sechs Monate"], 0,
+   "Zwei Konsuln wurden jährlich gewählt; das Annuitäts- und Kollegialprinzip sollte Machtkonzentration verhindern.", "jährlich, zwei")
+mc("Was bedeutet das Vetorecht der Volkstribunen?", ["Sie konnten Beschlüsse und Amtshandlungen von Magistraten verhindern.", "Sie konnten Gesetze allein beschließen.", "Sie konnten Kriege erklären.", "Sie leiteten den Senat."], 0,
+   "veto = ich verbiete. Die Volkstribunen schützten die Plebejer vor Willkür.", "veto = ich verbiete")
+mc("Welche Besonderheit hat das Amt des Diktators in der Republik?", ["befristet auf höchstens sechs Monate bei Gefahr", "lebenslang", "gewählt vom Volk für fünf Jahre", "ausschließlich für Priester"], 0,
+   "Der dictator wurde in Notlagen ernannt, Caesar ließ sich später zum dictator perpetuo erklären.", "Notlage")
+mc("Was beschreibt das Patronat in Rom?", ["das Verhältnis zwischen einem einflussreichen patronus und seinen clientes mit gegenseitigen Pflichten", "die Herrschaft über Sklaven", "ein Priesteramt",
+                                           "das Wahlrecht von Frauen"], 0,
+   "Der Klient besuchte den Patron zur Morgenbegrüßung (salutatio), der Patron half mit Schutz, Rat und Geld.", "salutatio")
+mc("Was bedeutet „pater familias“?", ["Familienoberhaupt mit umfassender Rechtsgewalt (patria potestas)", "Vater im christlichen Sinn", "Priester", "ein Magistrat"], 0,
+   "Der pater familias verfügte über Besitz und Personen der Familie; Frauen standen unter Vormundschaft, hatten aber im Haus Einfluss.", "patria potestas")
+mc("Welche Werte gehörten zum römischen mos maiorum?", ["pietas, fides, virtus, gravitas, dignitas", "Spott und Spiel", "nur Reichtum", "Gleichheit aller Menschen"], 0,
+   "Der mos maiorum war die Sitte der Vorfahren und Maßstab für Verhalten: pietas (Pflichtgefühl), fides (Treue), virtus (Tüchtigkeit).", "Sitte der Vorfahren")
+mc("Welche Rolle spielten Sklaven in der römischen Gesellschaft?", ["Sie arbeiteten in Haushalt, Landwirtschaft, Bergbau und Verwaltung und hatten kaum Rechte.", "Sie hatten volles Bürgerrecht.", "Sie wurden nie freigelassen.",
+                                                                   "Sie bildeten den Senat."], 0,
+   "Sklaven waren Eigentum ihres Herrn; Freilassung (manumissio) war möglich. Freigelassene (liberti) blieben ihrem Patron verbunden.", "Eigentum")
+mc("Welche Aussage über Frauen in der römischen Republik stimmt?", ["Sie hatten kein Wahlrecht und keine Ämter, konnten aber im Haus und durch Vermögen Einfluss haben.", "Sie durften Konsul werden.",
+                                                                   "Sie hatten das Wahlrecht.", "Sie waren Sklavinnen."], 0,
+   "Politisch waren Frauen ausgeschlossen. Eine matrona genoss jedoch gesellschaftliches Ansehen.", "kein Wahlrecht")
+mc("Was ist die „Constitutio Antoniniana“ (212 n. Chr.)?", ["Edikt, das fast allen freien Reichsbewohnern das römische Bürgerrecht verlieh", "ein Gesetz gegen die Christen", "Beginn der Republik", "ein Friedensvertrag mit Karthago"], 0,
+   "Kaiser Caracalla dehnte das Bürgerrecht aus (u. a. aus steuerlichen Gründen).", "Caracalla")
+mc("Wer gewann die Schlacht bei Zama (202 v. Chr.)?", ["Scipio über Hannibal", "Hannibal über Scipio", "Caesar über Pompeius", "Octavian über Antonius"], 0,
+   "Mit dem Sieg bei Zama entschied Scipio den Zweiten Punischen Krieg. 146 v. Chr. wurde Karthago zerstört.", "Zweiter Punischer Krieg")
+mc("Was geschah an den Iden des März 44 v. Chr.?", ["Caesar wurde ermordet.", "Caesar überschritt den Rubikon.", "Augustus wurde Kaiser.", "Karthago wurde zerstört."], 0,
+   "Verschwörer um Brutus und Cassius töteten Caesar im Senat.", "15. März")
+mc("Was bedeutet „Prinzipat“?", ["Herrschaftsform des Augustus: faktische Alleinherrschaft unter Beibehaltung republikanischer Formen", "eine Reiterei", "die Zeit der Könige", "ein Gesetz"], 0,
+   "Augustus (27 v. Chr.) nannte sich princeps („erster Bürger“) und bewahrte Senat und Ämter formell.", "princeps")
+mc("Was bedeutet der Begriff „Pax Romana“?", ["Friedenszeit im Reich, bes. unter Augustus und seinen Nachfolgern", "ein römischer Gott", "ein Vertrag mit Parthern", "ein Triumph"], 0,
+   "Nach dem Ende der Bürgerkriege herrschte lange innerer Friede (Pax Augusta), gesichert durch Heer und Verwaltung.", "Friede")
+mc("Wann hatte das Römische Reich unter Kaiser Trajan seine größte Ausdehnung?", ["117 n. Chr.", "44 v. Chr.", "476 n. Chr.", "27 v. Chr."], 0,
+   "Unter Trajan wurden u. a. Dakien und Teile des Partherreichs erobert.", "Anfang 2. Jh.")
+mc("Wofür stand der Limes?", ["die befestigte Grenze des Römischen Reiches (z. B. in Germanien)", "eine Straße nach Rom", "ein Gesetz", "eine Götterstatue"], 0,
+   "Der obergermanisch-raetische Limes ist UNESCO-Welterbe und verlief von Rhein bis Donau.", "Grenzwall")
+mc("Was bedeutet „interpretatio Romana“?", ["Gleichsetzung fremder Götter mit römischen Göttern", "Übersetzung lateinischer Texte", "Auslegung von Gesetzen", "Deutung von Vogelflug"], 0,
+   "Die Römer setzten z. B. Zeus mit Iuppiter gleich und fremde Götter mit eigenen.", "Götter gleichsetzen")
+mc("Was erbten die Römer von den Etruskern?", ["u. a. Fasces, Toga, Gladiatorenspiele, Eingeweideschau und Technik des Gewölbebaus", "die lateinische Sprache", "den Namen Roms", "Kriegselefanten"], 0,
+   "Die Römer übernahmen von den Etruskern Rituale, Herrschaftszeichen (fasces) und Bauformen; das Alphabet gelangte über die Etrusker aus griechischen Kolonien.", "Etrusker")
+mc("Was bedeutet Horaz’ Satz: „Graecia capta ferum victorem cepit“?", ["Das eroberte Griechenland eroberte den wilden Sieger (kulturell).", "Griechenland wurde vollständig zerstört.", "Rom besiegte Griechenland ohne Folgen.",
+                                                                       "Der Sieger vertrieb die Griechen."], 0,
+   "Horaz (Epistulae 2,1,156) betont den Einfluss der griechischen Kultur auf Rom, obwohl Rom Griechenland militärisch unterwarf.", "cepit = eroberte")
+mc("Welche Aufgabe hatten die Vestalinnen?", ["Sie hüteten das heilige Feuer der Göttin Vesta.", "Sie leiteten den Senat.", "Sie führten Gerichtsprozesse.", "Sie befehligten Legionen."], 0,
+   "Das Feuer im Vestatempel durfte nie erlöschen; die Vestalinnen standen unter besonderem Schutz.", "Feuer")
+mc("Was ist ein Augur?", ["Priester, der Vogelzeichen deutet", "Soldat", "Sklave", "Richter"], 0,
+   "Auguren prüften Vogelflug und andere Zeichen, ob die Götter ein Vorhaben billigten.", "Vogelschau")
+mc("Was bedeutet das Prinzip „do ut des“ in der römischen Religion?", ["Ich gebe, damit du gibst: Opfer und Gelübde als Gegenleistung für göttliche Hilfe.", "Ich nehme, damit du gibst.",
+                                                                       "Nur Glaube zählt.", "Götter erwarten nichts."], 0,
+   "Die römische Religion war stark auf richtige Ausübung (cultus) und Gegenseitigkeit angelegt.", "Gegenseitigkeit")
+mc("Wer war der Pontifex Maximus?", ["Oberster Priester Roms, später meist der Kaiser", "Befehlshaber der Flotte", "Konsul", "Zensor"], 0,
+   "Caesar und später die Kaiser bekleideten dieses Amt. Der Titel „Pontifex Maximus“ lebt heute beim Papst fort.", "oberster Priester")
+mc("Warum wurden Christen im Römischen Reich zeitweise verfolgt?", ["Sie verweigerten oft die Teilnahme am Staats- und Kaiserkult und galten als Gefahr für die Ordnung.", "Sie bauten keine Häuser.",
+                                                                    "Sie sprachen kein Latein.", "Sie waren nur Sklaven."], 0,
+   "Verfolgungen gab es unter Nero (64 n. Chr.), Decius und Diokletian; in Plinius’ Brief an Trajan wird das Vorgehen gegen Christen beschrieben.", "Kaiserkult")
+mc("Was bewirkte das Edikt von Mailand (313 n. Chr.)?", ["Religionsfreiheit für Christen im Reich unter Konstantin und Licinius", "Ende des Westreiches", "Beginn der Republik", "Verbot aller Religionen"], 0,
+   "Konstantin förderte das Christentum; 380 wurde es unter Theodosius Staatsreligion.", "313")
+mc("In welchem Jahr wurde das Christentum Staatsreligion im Reich?", ["380 n. Chr. unter Theodosius", "313 n. Chr.", "64 n. Chr.", "27 v. Chr."], 0,
+   "Das Edikt von Thessaloniki machte das nicänische Christentum zur Staatsreligion.", "Theodosius")
+mc("Wie nannten die Römer das Mittelmeer?", ["mare nostrum (unser Meer)", "mare clausum", "mare mortuum", "mare album"], 0,
+   "Nach der Eroberung der Küstenländer war das Mittelmeer ein römisches Binnenmeer.", "nostrum")
+mc("Welche Provinz entspricht ungefähr dem heutigen Frankreich?", ["Gallia", "Hispania", "Britannia", "Aegyptus"], 0,
+   "Gallien wurde von Caesar im Gallischen Krieg (58–51 v. Chr.) erobert.", "Gallien")
+mc("Welche Provinz entspricht dem Gebiet des heutigen Ägypten?", ["Aegyptus", "Mauretania", "Syria", "Dacia"], 0,
+   "Ägypten wurde nach Actium (31 v. Chr.) römisch und war wichtig als Kornkammer.", "Nil")
+mc("Wo liegt die römische Provinz Dacia ungefähr?", ["im Gebiet des heutigen Rumänien", "in Spanien", "in Ägypten", "in Britannien"], 0,
+   "Trajan eroberte Dakien in zwei Kriegen (101–106 n. Chr.).", "Trajan")
+mc("Wer war Aeneas nach der römischen Überlieferung?", ["Ein Trojaner, der nach dem Fall Trojas nach Italien kam und Vorfahr der Römer wurde.", "Ein griechischer Gott", "Ein Etruskerkönig", "Ein Konsul"], 0,
+   "Vergil verbindet die Gründung Roms mit der Flucht des Aeneas, Sohn der Venus.", "Troja")
+mc("Wie heißt die Überlieferung zu Romulus und Remus?", ["Die Zwillinge wurden von einer Wölfin gesäugt; Romulus gründete Rom und tötete Remus.", "Sie waren Kaiser.", "Sie waren Götter.", "Sie waren Ägypter."], 0,
+   "Der Gründungsmythos erklärt die Gründung Roms 753 v. Chr. und den Namen der Stadt.", "Lupa")
+mc("Welche Aufgabe hat der Mythos nach antikem Verständnis?", ["Ursprung, Welt und Verhalten zu erklären und Identität zu stiften", "nur zu unterhalten", "Gesetze zu ersetzen", "Handel zu fördern"], 0,
+   "Mythen erklären Naturphänomene, rechtfertigen Herrschaft und bieten Orientierung (z. B. Aeneas als Ahnherr des iulischen Hauses).", "erklären")
+mc("Welche Aufgabe hatte Herkules in den zwölf Arbeiten?", ["Er musste für König Eurystheus zwölf schwere Aufgaben erfüllen.", "Er gründete Rom.", "Er war Kaiser.", "Er besiegte Hannibal."], 0,
+   "Zu den Aufgaben gehören der Nemeische Löwe, die Hydra, die Äpfel der Hesperiden und der Kerberos.", "zwölf")
+tf("„Panem et circenses“ beschreibt (Juvenal) die Forderung des Volkes nach Brot und Spielen.", True,
+   "Richtig. Juvenal (Satire 10,81) kritisiert, dass das Volk politisch passiv wurde, solange Getreide und Spiele gesichert waren.", "Brot und Spiele")
+short("Übersetze: „Senatus Populusque Romanus“ (SPQR)", ["Der Senat und das römische Volk", "Senat und römisches Volk"],
+      "Formel für den römischen Staat: SPQR; sie steht noch heute auf Kanaldeckeln in Rom.", "Senat und Volk")
+short("Übersetze: „Pecunia non olet.“ (nach Sueton über Kaiser Vespasian)", ["Geld stinkt nicht", "Geld riecht nicht", "Das Geld stinkt nicht"],
+      "Vespasian soll damit die Steuer auf öffentliche Latrinen verteidigt haben.", "olere = riechen")
+short("Übersetze: „Si vis pacem, para bellum.“", ["Wenn du Frieden willst, bereite den Krieg vor", "Wenn du den Frieden willst, bereite den Krieg vor",
+                                                  "Wenn du Frieden willst, rüste zum Krieg", "Wenn du Frieden willst, sei auf den Krieg vorbereitet"],
+      "Sprichwort nach Vegetius (spätantike Militärschrift): Abschreckung durch Rüstung.", "parare")
+cloze("Ergänze: Die römische Hauptstadt liegt am Fluss ___; die Nordgrenze bildeten Rhein und ___.", [["Tiber"], ["Donau"]],
+      "Rom liegt am Tiber (Tiberis); Rhein (Rhenus) und Donau (Danuvius) bildeten die Nordgrenze des Imperiums.", "Flüsse", exact=True)
+mc("Welches Bauwerk wurde im Jahr 80 n. Chr. unter Titus eröffnet?", ["das Amphitheatrum Flavium (Kolosseum)", "das Pantheon", "der Circus Maximus", "die Via Appia"], 0,
+   "Das Kolosseum wurde unter den flavischen Kaisern Vespasian und Titus gebaut; hier fanden Gladiatorenkämpfe und Tierhetzen statt.", "flavische Kaiser")
+tf("Die Via Appia, eine der ersten großen Römerstraßen, wurde 312 v. Chr. begonnen.", True,
+   "Richtig: Appius Claudius Caecus ließ die Straße von Rom nach Süditalien anlegen („regina viarum“). Straßen dienten Heer, Verwaltung und Handel.", "regina viarum")
+free("Beschreibe in vier bis fünf Sätzen, wie in der römischen Republik Macht verteilt und kontrolliert wurde (Ämter, Senat, Volk).",
+     "Zwei Konsuln leiteten Staat und Heer für ein Jahr; weitere Magistrate (Prätoren, Quästoren, Ädilen) übernahmen Aufgaben. Der Senat beriet und kontrollierte Finanzen und Außenpolitik. "
+     "Die Volksversammlungen wählten Beamte und beschlossen Gesetze; Volkstribunen schützten die Plebejer mit dem Vetorecht. Annuität und Kollegialität begrenzten Macht.",
+     ["Ämter genannt", "Senat und Volk erklärt", "Kontrolle der Macht erklärt", "sachlich und verständlich formuliert"])
+free("Vergleiche Republik und Prinzipat: Nenne zwei Gemeinsamkeiten und zwei Unterschiede der Herrschaftsform.",
+     "Gemeinsamkeiten: Senat und Ämter bestehen weiter; römisches Recht. Unterschiede: Im Prinzipat hat der princeps die faktische Macht (Heer, Provinzen), nicht mehr die jährlichen Konsuln; "
+     "Entscheidungen fallen zunehmend am Kaiserhof.",
+     ["zwei Gemeinsamkeiten", "zwei Unterschiede", "Begriff princeps richtig verwendet"])
+
+
+TOPICS += [
+    {"id": "qethik", "name": "Stoa, Christentum, Fortleben der Antike und Wortschatz", "grade": "11/12"},
+]
+
+topic("qethik")
+mc("Welches Ziel verfolgt die stoische Ethik vor allem?", ["ein tugendhaftes Leben in Übereinstimmung mit der Natur und Gelassenheit gegenüber äußeren Umständen", "möglichst viel Besitz und Ansehen",
+                                                         "ein Leben ohne Pflichten", "Gehorsam gegenüber jedem Herrscher"], 0,
+   "Die Stoiker verstehen Tugend (virtus) als das höchste Gut. Wer sein Urteil über Dinge ändert, die er nicht beeinflussen kann, erreicht innere Ruhe (tranquillitas animi).", "virtus")
+mc("Wer gründete die Stoa?", ["Zenon von Kition (um 300 v. Chr.)", "Platon", "Cicero", "Augustinus"], 0,
+   "Die Schule trägt ihren Namen nach der Stoa poikile (bunten Säulenhalle) in Athen.", "Athen")
+mc("Welche römischen Denker werden zur Stoa gerechnet?", ["Seneca und Kaiser Mark Aurel (griechisch schreibend)", "Caesar und Cicero ausschließlich", "Catull und Martial", "Livius und Tacitus"], 0,
+   "Seneca schrieb lateinisch, Mark Aurel griechisch (Selbstbetrachtungen). Epiktet war Sklave und lehrte ebenfalls Stoa.", "Seneca")
+mc("Wie unterscheidet die Stoa, was man beeinflussen kann?", ["Eigene Urteile und Handlungen liegen in unserer Hand, Besitz und Ansehen nicht.", "Alles liegt in unserer Hand.", "Nichts liegt in unserer Hand.",
+                                                              "Nur die Götter können etwas bewirken."], 0,
+   "Epiktet: Unterscheide, was bei uns liegt (Urteile, Wünsche, Handlungen) und was nicht (Gesundheit, Besitz, Ruf).", "Epiktet")
+mc("Was bedeutet das stoische Ideal der „tranquillitas animi“?", ["Seelenruhe", "Reichtum", "Ruhm", "Furchtlosigkeit im Krieg"], 0,
+   "tranquillitas animi = Gemütsruhe; sie entsteht durch Beherrschung der Affekte (Zorn, Gier, Furcht).", "Ruhe")
+short("Übersetze: „Ira furor brevis est.“ (Horaz, Epistulae 1,2,62)", ["Der Zorn ist ein kurzer Wahnsinn", "Zorn ist ein kurzer Wahnsinn", "Zorn ist kurze Raserei", "Der Zorn ist eine kurze Raserei"],
+      "Ein Satz, der in der stoischen Tradition oft zitiert wird: Affekte trüben die Vernunft.", "furor = Wahnsinn")
+short("Übersetze: „Non exiguum temporis habemus, sed multum perdidimus.“ (Seneca, De brevitate vitae 1,3)", ["Wir haben nicht wenig Zeit, sondern wir haben viel verloren", "Wir haben nicht wenig Zeit, sondern viel davon verschwendet",
+                                                                                                           "Wir haben nicht wenig Zeit, aber wir haben viel davon vergeudet", "Wir haben nicht wenig Zeit, sondern viel haben wir verloren"],
+      "Seneca meint: Das Leben ist nicht kurz, sondern wir vergeuden viel Zeit.", "perdere = verlieren, vergeuden")
+mc("Was bedeutet „memento mori“?", ["Bedenke, dass du sterben wirst.", "Erinnere dich an das Gesetz.", "Ich erinnere mich an die Toten.", "Sterbe nicht!"], 0,
+   "Der Gedanke an die Vergänglichkeit (nicht von Seneca allein) prägt Stoa und Christentum.", "mori = sterben")
+mc("Welche Aussage über Mark Aurel stimmt?", ["Er war römischer Kaiser und Stoiker.", "Er war Dichter von Epigrammen.", "Er war Redner in der Republik.", "Er war ein Kirchenvater."], 0,
+   "Mark Aurel (161–180 n. Chr.) schrieb seine „Selbstbetrachtungen“ auf Griechisch.", "Kaiser")
+mc("Welche Bedeutung hat die Vulgata?", ["Die lateinische Bibelübersetzung des Hieronymus (um 400 n. Chr.)", "Eine Rede Ciceros", "Ein Epos Vergils", "Ein Gesetzbuch"], 0,
+   "Vulgata („die allgemein verbreitete“) war Jahrhunderte lang die maßgebliche Bibel im Westen. Hieronymus übersetzte aus dem Hebräischen und Griechischen.", "Hieronymus")
+short("Übersetze: „In principio erat Verbum.“ (Johannesevangelium 1,1, Vulgata)", ["Am Anfang war das Wort", "Im Anfang war das Wort"],
+      "principium = Anfang; verbum = Wort (im Griechischen „logos“).", "principium")
+short("Übersetze: „Diliges proximum tuum sicut te ipsum.“ (Matthäus 22,39, Vulgata)", ["Du sollst deinen Nächsten lieben wie dich selbst", "Du wirst deinen Nächsten lieben wie dich selbst",
+                                                                                      "Du sollst deinen Nächsten lieben wie dich selber", "Liebe deinen Nächsten wie dich selbst"],
+      "diliges: Futur in der Funktion eines Gebots; proximus = der Nächste.", "diligere = lieben")
+short("Übersetze: „Pater noster, qui es in caelis.“ (Vaterunser)", ["Vater unser, der du bist im Himmel", "Unser Vater, der du im Himmel bist", "Vater unser im Himmel", "Unser Vater im Himmel"],
+      "caelis = Ablativ Plural von caelum (Himmel); qui es: Relativsatz zu pater.", "caelum")
+mc("Wer war Augustinus (354–430 n. Chr.)?", ["Kirchenvater und Bischof von Hippo, Verfasser der „Confessiones“", "römischer Kaiser", "Dichter von Epigrammen", "Redner der Republik"], 0,
+   "Seine „Bekenntnisse“ gelten als erste Autobiografie des Abendlandes; „De civitate Dei“ deutet die Geschichte christlich.", "Confessiones")
+mc("Worin unterscheidet sich die Ethik des Christentums am stärksten von der stoischen Ethik?", ["Sie betont Nächstenliebe, Gnade und Erlösung durch Gott.", "Sie fordert ausschließlich Vernunft.", "Sie lehnt Tugenden ab.", "Sie verlangt Besitz."], 0,
+   "Beide Lehren sehen Tugenden und Selbstbeherrschung; im Christentum steht aber die Liebe zu Gott und den Mitmenschen, in der Stoa die vernunftgemäße Lebensführung im Zentrum.", "Liebe und Gnade")
+mc("Welche Gemeinsamkeit haben Stoa und Christentum in antiker Sicht?", ["Beide betonen den Wert jedes Menschen und ein sittliches Leben.", "Beide fordern Opfer für Götter.", "Beide lehnen Ethik ab.", "Beide sind Staatsreligionen der Republik."], 0,
+   "Beide haben universalistische Züge (alle Menschen sind gleichwertig bzw. gleichberechtigt vor Gott) und verlangen Selbstbeherrschung.", "Menschenwürde")
+mc("Welche Sprache sprach man in der mittelalterlichen Kirche und an den Universitäten?", ["Latein", "Griechisch", "Etruskisch", "Altfranzösisch"], 0,
+   "Latein blieb Kirchen- und Gelehrtensprache bis in die Neuzeit.", "Gelehrtensprache")
+mc("Aus welcher lateinischen Wendung stammt „Fiat lux“?", ["Genesis 1,3 (Vulgata): Es werde Licht", "Caesars Gallischer Krieg", "Ciceros Reden", "Vergils Aeneis"], 0,
+   "fiat = Konjunktiv (Optativ/Iussiv) von fieri: „Es geschehe/werde Licht.“", "fieri")
+match("Ordne die Fremdwörter dem lateinischen Ursprung zu.",
+      [["Student", "studere (sich bemühen)"], ["Aquädukt", "aqua + ducere"], ["Kommunikation", "communicare (teilen)"], ["Tradition", "tradere (übergeben)"], ["Produkt", "producere (hervorbringen)"]],
+      "Viele Fremdwörter lassen sich aus lateinischen Verben und Nomina erschließen.", "Verbstamm")
+match("Ordne das lateinische Lehnwort dem deutschen Wort zu.",
+      [["murus", "Mauer"], ["vinum", "Wein"], ["strata", "Straße"], ["fenestra", "Fenster"], ["caseus", "Käse"]],
+      "Diese Wörter kamen in römischer Zeit ins Germanische (Lehnwörter, heute kaum noch als fremd erkennbar).", "Lehnwörter")
+match("Ordne den juristischen Begriff der Bedeutung zu.",
+      [["de facto", "tatsächlich"], ["de iure", "rechtlich"], ["in dubio pro reo", "im Zweifel für den Angeklagten"], ["status quo", "gegenwärtiger Zustand"],
+       ["pro forma", "der Form halber"]],
+      "Rechtssprache und Alltag sind voller lateinischer Wendungen.", "Fachbegriffe")
+match("Ordne den Monat dem römischen Ursprung zu.",
+      [["Januar", "Ianus, Gott der Türen"], ["März", "Mars, Kriegsgott"], ["Juli", "Gaius Iulius Caesar"], ["August", "Kaiser Augustus"]],
+      "Die Namen gehen auf Götter und Kaiser zurück; Juli und August wurden zu Ehren Caesars und Augustus benannt.", "Kalender")
+match("Ordne den lateinischen Begriff der Bedeutung zu.",
+      [["virtus", "Tüchtigkeit, Tapferkeit, Tugend"], ["pietas", "Pflichtgefühl gegenüber Göttern, Eltern und Vaterland"], ["fides", "Treue, Vertrauen, Zuverlässigkeit"],
+       ["gravitas", "Würde, Ernst"], ["dignitas", "Ansehen, Würde, Rang"]],
+      "Diese Werte gehören zum Selbstbild der römischen Oberschicht.", "Werte")
+form("Wie heißt „Freiheit“ auf Latein?", ["libertas"], "libertas, libertatis f. Davon: liberal, Liberalismus, Liberalität.", "lib-")
+form("Wie heißt „Vernunft“ auf Latein?", ["ratio"], "ratio, rationis f. = Vernunft, Berechnung, Grund. Davon: rational, Ration.", "rat-")
+form("Wie heißt „Gesetz“ auf Latein?", ["lex"], "lex, legis f. = Gesetz. Davon: legal, legitim, Legislative.", "leg-")
+form("Wie heißt „Recht“ (als Rechtsordnung) auf Latein?", ["ius"], "ius, iuris n. = Recht. Davon: Jurist, Jura, Justiz.", "iu-")
+form("Wie heißt „Freundschaft“ auf Latein?", ["amicitia"], "amicitia, -ae f. Davon: amikal.", "amicus")
+form("Wie heißt „Gerechtigkeit“ auf Latein?", ["iustitia"], "iustitia, -ae f. Davon: Justiz.", "iustus")
+form("Wie heißt „Zeit“ auf Latein?", ["tempus"], "tempus, temporis n. = Zeit. Davon: Tempo, temporär, Tempus.", "temp-")
+form("Wie heißt „Staat“ (wörtlich „öffentliche Sache“) auf Latein? (zwei Wörter)", ["res publica"], "res publica: Davon Republik.", "res + publicus")
+mc("Welche Bedeutung hat das Wort „res“ im Satz „Res publica in periculo est.“?", ["Sache (res publica = Staat)", "Rest", "Königreich", "Stadt"], 0,
+   "res bedeutet meist Sache, Ding, Angelegenheit; res publica = Staat.", "res publica")
+mc("Welche Bedeutungen kann „ratio“ haben?", ["Vernunft, Berechnung, Grund, Methode", "nur Reichtum", "nur Rache", "nur Rede"], 0,
+   "Die Übersetzung hängt vom Kontext ab; Fremdwörter: rational, Ration.", "Kontext")
+mc("Was bedeutet „otium“ im Unterschied zu „negotium“?", ["otium = Freizeit, Muße; negotium = Geschäft, Arbeit", "otium = Arbeit; negotium = Ruhe", "beides = Krieg", "beides = Reichtum"], 0,
+   "negotium = nec + otium (Nicht-Muße). Römische Oberschicht schätzte das otium cum dignitate (Muße mit Würde).", "otium")
+mc("Wie lautet die Grundbedeutung von „auctoritas“?", ["Ansehen, Einfluss, Geltungskraft", "Gesetz", "Reichtum", "Anführer"], 0,
+   "auctoritas beruht auf persönlichem Ansehen, nicht auf Zwang; daher: Autorität.", "Ansehen")
+mc("Welche Bedeutung hat das Präfix „ex-“?", ["aus, heraus", "in, hinein", "unter", "gegen"], 0,
+   "ex-: exire (herausgehen), excludere (ausschließen), exportare. Dazu das Präfix in-: hinein, ad-: hin.", "heraus")
+mc("Wie lautet die Bedeutung von „-tio“ als Wortbildungssuffix?", ["Handlung, Vorgang (z. B. actio = Handlung)", "Eigenschaft (z. B. libertas)", "Täter (z. B. actor)", "Ort"], 0,
+   "-tio bildet Substantive aus Verben: actio, lectio, ratio; -tor: Täter (actor, lector); -tas: Eigenschaft (libertas, civitas).", "-tio")
+mc("Von welchem lateinischen Wort stammt „Lektion“ ab?", ["legere (lesen)", "ludere (spielen)", "laudare (loben)", "locare (setzen)"], 0,
+   "lectio = das Lesen, später Unterrichtsstunde; legere: auch Lektüre, Legende, Kollege.", "legere")
+mc("Von welchem lateinischen Wort stammt „Akteur“ ab?", ["agere (handeln)", "audire (hören)", "amare (lieben)", "ambulare (gehen)"], 0,
+   "actor = Handelnder; auch Aktion, Agent, Agentur.", "agere")
+tf("Das deutsche Wort „Fenster“ kommt vom lateinischen „fenestra“.", True,
+   "Richtig. Es gehört zu den ältesten Lehnwörtern aus dem Lateinischen; auch Mauer (murus) und Straße (strata).", "fenestra")
+tf("Alle europäischen Sprachen leiten sich unmittelbar aus dem Lateinischen ab.", False,
+   "Falsch. Nur die romanischen Sprachen (Französisch, Spanisch, Italienisch, Portugiesisch, Rumänisch u. a.) stammen vom Lateinischen ab; Deutsch ist germanisch, hat aber viele lateinische Lehnwörter.", "romanische Sprachen")
+cloze("Ergänze: Die romanischen Sprachen wie ___ und Spanisch entwickelten sich aus dem gesprochenen ___ (Vulgärlatein).", [["Französisch", "Italienisch", "Portugiesisch", "Rumänisch"], ["Latein"]],
+      "Aus dem Vulgärlatein der römischen Provinzen entstanden Französisch, Italienisch, Spanisch, Portugiesisch, Rumänisch.", "Provinzen")
+cloze("Ergänze das lateinische Sprichwort: „Mens sana in corpore ___.“ (Juvenal 10,356)", [["sano"]],
+      "„Ein gesunder Geist in einem gesunden Körper.“ sano = Ablativ Singular n. von sanus.", "gesund", exact=True)
+mc("Welche Bedeutung hat der Ausdruck „Mens sana in corpore sano“ ursprünglich bei Juvenal?", ["Man solle darum beten, einen gesunden Geist in einem gesunden Körper zu haben.", "Nur der Körper zählt.", "Nur der Geist zählt.", "Krankheit ist Strafe."], 0,
+   "Juvenal schreibt (Satire 10), man solle die Götter um das Wichtigste bitten: „orandum est, ut sit mens sana in corpore sano.“", "orandum est")
+tf("Mark Aurel verfasste seine „Selbstbetrachtungen“ auf Latein.", False,
+   "Falsch. Er schrieb auf Griechisch, der Sprache der Philosophie im Osten des Reiches.", "Griechisch")
+mc("Von welchem Namen leiten sich die Titel „Kaiser“ und „Zar“ ab?", ["Caesar", "Augustus", "Romulus", "Pompeius"], 0,
+   "Aus dem Beinamen Caesar wurde ein Herrschertitel; ebenso Kaiser (deutsch) und Zar (slawisch).", "Iulius Caesar")
+form("Wie heißt „Tod“ auf Latein?", ["mors"], "mors, mortis f. Davon: Mortalität, mortal, Mord (verwandt).", "mort-")
+free("Erkläre mit eigenen Worten drei Fremdwörter, die aus dem Lateinischen stammen, und nenne jeweils das lateinische Ausgangswort.",
+     "Z. B. Kommunikation (communicare = teilen, mitteilen), Tradition (tradere = übergeben), Produkt (producere = hervorbringen). "
+     "Jeweils kurze Erklärung der heutigen Bedeutung und Verbindung zum lateinischen Verb.",
+     ["drei Fremdwörter korrekt", "lateinisches Wort genannt", "Zusammenhang erklärt"])
+free("Wähle eine stoische Lebensregel (z. B. Affekte beherrschen oder Zeit sinnvoll nutzen) und beschreibe in drei bis vier Sätzen, wie sie heute im Alltag hilfreich sein kann.",
+     "Z. B. Zeit sinnvoll nutzen (Seneca: Wir haben nicht wenig Zeit, sondern verschwenden viel): Prioritäten setzen, Ablenkung begrenzen, Wichtiges planen. "
+     "Wichtig sind eine klare Regel, eine Begründung und ein alltagsnahes Beispiel.",
+     ["Regel richtig wiedergegeben", "alltagsnahes Beispiel", "eigene Begründung"])
+
+
 def main(out):
-    pack = {"subject": "latein", "version": 1, "title": "Latein Klasse 5 bis 10 (Gymnasium Thüringen)",
-            "source": "Lehrplan Latein Gymnasium Thüringen, Erprobungsfassung (Stand 04.11.2026), Klassenstufen 7/8 und 9; "
+    pack = {"subject": "latein", "version": 1, "title": "Latein Klasse 5 bis 12 (Gymnasium Thüringen)",
+            "source": "Lehrplan Latein Gymnasium Thüringen, Erprobungsfassung (Stand 04.11.2026), Klassenstufen 7/8, 9 und Qualifikationsphase 11/12; "
                       "Wiederholung aus Klasse 5/6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
