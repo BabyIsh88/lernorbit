@@ -107,6 +107,11 @@ TOPICS = [
     {"id": "wortschatz", "name": "Grundwortschatz, Fremd- und Lehnwörter", "grade": "7/8"},
     {"id": "geschichte", "name": "Rom: Republik, Kaiserzeit und Imperium", "grade": "7/8"},
     {"id": "alltag", "name": "Römischer Alltag, Religion und Mythen", "grade": "7/8"},
+    {"id": "konjunktiv", "name": "Konjunktiv: Formen und Funktionen", "grade": "9"},
+    {"id": "deponentien", "name": "Deponentien und Semideponentien", "grade": "9/10"},
+    {"id": "ablativus", "name": "Ablativus absolutus, Partizip und Infinitiv Futur", "grade": "9/10"},
+    {"id": "ndformen", "name": "nd-Formen: Gerundium und Gerundivum", "grade": "9"},
+    {"id": "komparation", "name": "Steigerung und verba anomala (velle, nolle, malle, ferre, fieri, ire)", "grade": "9"},
 ]
 
 CASES = ["Nominativ Singular", "Genitiv Singular", "Dativ Singular", "Akkusativ Singular", "Ablativ Singular",
@@ -1235,9 +1240,455 @@ free("Vergleiche den Alltag eines römischen Kindes mit deinem eigenen Alltag. N
      ["zwei Gemeinsamkeiten", "zwei Unterschiede", "Wissen über römischen Alltag", "verständlich formuliert"])
 
 
+# ================================================================== Klasse 9/10 (ab 0.1.50)
+# Lehrplan Abschnitt 2.3/2.4: Deponentien und Semideponentien, nd-Formen, Komparation, verba anomala,
+# ablativus absolutus, Konjunktiv (Formen und Funktionen), Partizip und Infinitiv Futur, Übergangs- und
+# Originallektüre mit Rhetorik und Metrik, Kultur (griechische und etruskische Wurzeln, Christentum).
+
+def vtask(lex, de, label, ans, explain, hint=""):
+    form(f"Bilde von „{lex}“ ({de}) {label}.", [ans], explain, hint)
+
+
+topic("konjunktiv")
+KONJ = [  # Infinitiv, Deutsch, Konj. Präsens (6), Konj. Imperfekt (6), Perfektstamm
+    ("laudare", "loben", "laudem laudes laudet laudemus laudetis laudent", "lauda", "laudav"),
+    ("monere", "mahnen", "moneam moneas moneat moneamus moneatis moneant", "mone", "monu"),
+    ("regere", "lenken", "regam regas regat regamus regatis regant", "rege", "rex"),
+    ("audire", "hören", "audiam audias audiat audiamus audiatis audiant", "audi", "audiv"),
+    ("esse", "sein", "sim sis sit simus sitis sint", "es", "fu"),
+]
+END_IMPF = ["rem", "res", "ret", "remus", "retis", "rent"]
+END_PF = ["erim", "eris", "erit", "erimus", "eritis", "erint"]
+END_PQ = ["issem", "isses", "isset", "issemus", "issetis", "issent"]
+for i, (inf, de, praes, istem, pstem) in enumerate(KONJ):
+    pr = praes.split()
+    impf = [("es" if inf == "esse" else istem) + ("sem sses sset ssemus ssetis ssent".split()[k] if inf == "esse" else END_IMPF[k])
+            for k in range(6)]
+    p1, p2 = i % 6, (i + 3) % 6
+    vtask(inf, de, f"die {PERS[p1]} Konjunktiv Präsens", pr[p1],
+          f"Konjunktiv Präsens von {inf}: {', '.join(pr)}.",
+          "a-Konjugation: -e-; sonst meist -a-" if inf != "esse" else "esse: sim, sis, sit …")
+    vtask(inf, de, f"die {PERS[p2]} Konjunktiv Imperfekt", impf[p2],
+          f"Konjunktiv Imperfekt = Infinitiv Präsens + Personalendung: {', '.join(impf)}.", "Infinitiv + -m, -s, -t …")
+    p3 = (i + 2) % 6
+    vtask(inf, de, f"die {PERS[p3]} Konjunktiv Perfekt", pstem + END_PF[p3],
+          f"Konjunktiv Perfekt = Perfektstamm {pstem}- + -erim, -eris, -erit, -erimus, -eritis, -erint.", "Perfektstamm + -erim …")
+    p4 = (i + 4) % 6
+    vtask(inf, de, f"die {PERS[p4]} Konjunktiv Plusquamperfekt", pstem + END_PQ[p4],
+          f"Konjunktiv Plusquamperfekt = Perfektstamm {pstem}- + -issem, -isses, -isset, -issemus, -issetis, -issent.",
+          "Perfektstamm + -issem …")
+mc("Welche Form ist Konjunktiv Präsens von „vocare“?", ["vocet", "vocat", "vocabit", "vocavit"], 0,
+   "In der a-Konjugation zeigt -e- den Konjunktiv Präsens an: vocem, voces, vocet.", "a-Konjugation: -e- statt -a-")
+mc("Welche Form ist Konjunktiv Präsens von „mittere“?", ["mittat", "mittit", "mittet", "misit"], 0,
+   "Konsonantische Konjugation: Konjunktiv Präsens mit -a-: mittam, mittas, mittat. „mittet“ ist Futur.", "Achtung: -e- ist hier Futur")
+mc("Woran erkennt man den Konjunktiv Imperfekt?", ["Infinitiv Präsens + Personalendung", "Perfektstamm + -issem",
+                                                   "Präsensstamm + -ba-", "Präsensstamm + -e- oder -a-"], 0,
+   "Beispiel: laudare + -t = laudaret. -issem gehört zum Plusquamperfekt, -ba- zum Indikativ Imperfekt.", "laudare-t")
+match("Ordne die Form ihrem Modus und Tempus zu.", [["laudet", "Konjunktiv Präsens"], ["laudaret", "Konjunktiv Imperfekt"],
+                                                     ["laudaverit", "Konjunktiv Perfekt"], ["laudavisset", "Konjunktiv Plusquamperfekt"]],
+      "Präsens: -e-; Imperfekt: Infinitiv + Endung; Perfekt: -eri-; Plusquamperfekt: -isse-.", "Kennzeichen -e-, -re-, -eri-, -isse-")
+mc("„Utinam pater veniat!“ Wie übersetzt man den Konjunktiv hier?", ["Hoffentlich kommt der Vater!", "Der Vater kam.",
+                                                                     "Der Vater wird kommen.", "Komm, Vater!"], 0,
+   "utinam + Konjunktiv Präsens = erfüllbarer Wunsch (Optativ): „Hoffentlich …“ oder „Möge …“.", "utinam = wenn doch")
+mc("„Utinam pater adesset!“ Was drückt der Satz aus?", ["einen unerfüllbaren Wunsch in der Gegenwart", "einen erfüllbaren Wunsch",
+                                                        "einen Befehl", "eine Tatsache in der Vergangenheit"], 0,
+   "utinam + Konjunktiv Imperfekt = unerfüllbarer Wunsch der Gegenwart: „Wenn doch der Vater da wäre!“", "Imperfekt = irreal Gegenwart")
+mc("„Si me audires, felix esses.“ Wie lautet die beste Übersetzung?", ["Wenn du auf mich hörtest, wärst du glücklich.",
+                                                                     "Wenn du auf mich hörst, bist du glücklich.",
+                                                                     "Wenn du auf mich gehört hättest, wärst du glücklich gewesen.",
+                                                                     "Du hörst mich, weil du glücklich bist."], 0,
+   "si + Konjunktiv Imperfekt = Irrealis der Gegenwart: „Wenn …, würde/wäre …“.", "Imperfekt → Gegenwart, irreal")
+mc("„Si me audivisses, felix fuisses.“ Welche Art von Bedingungssatz ist das?", ["Irrealis der Vergangenheit", "Irrealis der Gegenwart",
+                                                                                 "Realis", "Potentialis"], 0,
+   "Konjunktiv Plusquamperfekt im si-Satz = Irrealis der Vergangenheit: „Wenn du gehört hättest, wärst du glücklich gewesen.“",
+   "Plusquamperfekt → Vergangenheit")
+mc("„Laboremus!“ Wie übersetzt man diesen Hauptsatz?", ["Lasst uns arbeiten!", "Wir arbeiteten.", "Wir haben gearbeitet.",
+                                                        "Wir werden gearbeitet."], 0,
+   "Konjunktiv Präsens in der 1. Person Plural = Aufforderung (Hortativ): „Lasst uns …!“", "Hortativ")
+mc("„Ne desperaveris!“ Was bedeutet der Satz?", ["Verzweifle nicht!", "Du hast nicht verzweifelt.", "Damit du nicht verzweifelst.",
+                                                 "Du wirst verzweifeln."], 0,
+   "ne + Konjunktiv Perfekt (2. Person) = verneinter Befehl (Prohibitiv).", "Prohibitiv")
+mc("„Magister imperat, ut discipuli taceant.“ Was bedeutet „ut“ hier?", ["dass", "wie", "als", "obwohl"], 0,
+   "Nach Verben des Befehlens leitet ut + Konjunktiv einen Begehrsatz ein: „…, dass die Schüler schweigen.“", "Begehrsatz")
+mc("„Laborat, ut pecuniam paret.“ Welche Funktion hat der ut-Satz?", ["Zweck (final): damit", "Folge (konsekutiv): sodass",
+                                                                      "Zeit: als", "Vergleich: wie"], 0,
+   "ut + Konjunktiv nach einem Handlungsverb ohne Vorankündigung = Finalsatz: „Er arbeitet, um Geld zu beschaffen / damit er …“.",
+   "Wozu arbeitet er?")
+mc("„Tam fortis erat, ut nemo eum vinceret.“ Welche Funktion hat der ut-Satz?", ["Folge (konsekutiv)", "Zweck (final)",
+                                                                                  "Bedingung", "Einräumung"], 0,
+   "Vorankündigung tam (so) + ut + Konjunktiv = Konsekutivsatz: „…, dass/sodass ihn niemand besiegte.“", "tam … ut")
+mc("„Cum Caesar venisset, hostes fugerunt.“ Wie übersetzt man „cum“ mit Konjunktiv Plusquamperfekt?", ["als / nachdem", "weil nie",
+                                                                                                         "obwohl nie", "wie"], 0,
+   "cum historicum: cum + Konjunktiv Plusquamperfekt = vorzeitig: „Als/Nachdem Caesar gekommen war, flohen die Feinde.“",
+   "cum historicum")
+mc("„Cum aegrotus esset, domi mansit.“ Welche Sinnrichtung passt am besten?", ["kausal: da/weil", "temporal: sobald",
+                                                                              "final: damit", "konzessiv: obwohl"], 0,
+   "cum causale: „Da er krank war, blieb er zu Hause.“ Der Zusammenhang entscheidet über die Sinnrichtung.", "Warum blieb er zu Hause?")
+mc("„Rogo, quid facias.“ Warum steht „facias“ im Konjunktiv?", ["Es ist eine indirekte Frage.", "Es ist ein Wunsch.",
+                                                               "Es ist ein Befehl.", "Es ist ein Irrealis."], 0,
+   "Indirekte Fragesätze stehen im Lateinischen immer im Konjunktiv: „Ich frage, was du tust.“", "abhängige Frage")
+mc("„Timeo, ne veniat.“ Was bedeutet der Satz?", ["Ich fürchte, dass er kommt.", "Ich fürchte, dass er nicht kommt.",
+                                                  "Ich fürchte ihn nicht.", "Er kommt nicht, weil ich mich fürchte."], 0,
+   "Nach Verben des Fürchtens heißt ne „dass“: timeo, ne = ich fürchte, dass.", "ne nach timere")
+tf("Im Lateinischen steht die indirekte Frage im Indikativ.", False,
+   "Falsch. Indirekte Fragen stehen im Konjunktiv, z. B. nescio, ubi sit (ich weiß nicht, wo er ist).", "abhängige Frage")
+tf("„laudet“ kann Konjunktiv Präsens sein, „regat“ ebenfalls.", True,
+   "Richtig. a-Konjugation: -e- (laudet), konsonantische Konjugation: -a- (regat).", "Kennvokale")
+cloze("Konjunktiv Imperfekt von esse: ___ (ich wäre), ___ (wir wären).", [["essem"], ["essemus"]],
+      "esse: essem, esses, esset, essemus, essetis, essent.", "Infinitiv esse + -m", exact=True)
+order("Bringe die Personen des Konjunktiv Präsens von „monere“ in die richtige Reihenfolge (ich … sie).",
+      ["moneam", "moneas", "moneat", "moneamus", "moneatis", "moneant"],
+      "e-Konjugation: Präsensstamm mone- + -a- + Personalendung.", "-am, -as, -at …")
+match("Ordne die Konjunktion ihrer Bedeutung zu.", [["ut (mit Konj.)", "damit / dass / sodass"], ["ne (mit Konj.)", "damit nicht / dass nicht"],
+                                                    ["cum (mit Konj.)", "als / da / obwohl"], ["utinam", "wenn doch"]],
+      "Diese Wörter leiten typischerweise Sätze mit Konjunktiv ein.", "Konjunktiv-Signalwörter")
+short("Übersetze: „Nescio, ubi Marcus sit.“", ["Ich weiß nicht, wo Marcus ist", "ich weiß nicht wo Marcus ist", "Ich weiß nicht, wo Marcus sei"],
+      "Indirekte Frage: Im Deutschen meist mit Indikativ übersetzt.", "nescire = nicht wissen")
+mc("Welche Form ist KEIN Konjunktiv?", ["amabat", "amet", "amaret", "amavisset"], 0,
+   "amabat ist Indikativ Imperfekt (-ba-). Die anderen sind Konjunktiv Präsens, Imperfekt und Plusquamperfekt.", "-ba- ist Indikativ")
+mc("Welche Zeitstufe hat „cum + Konjunktiv Imperfekt“ im Verhältnis zum Hauptsatz (Vergangenheit)?", ["gleichzeitig", "vorzeitig",
+                                                                                                       "nachzeitig", "zeitlos"], 0,
+   "Consecutio temporum: Konjunktiv Imperfekt = gleichzeitig, Konjunktiv Plusquamperfekt = vorzeitig zur Vergangenheit.", "consecutio temporum")
+free("Erkläre an einem selbst gewählten lateinischen Beispielsatz, wie sich ein Finalsatz von einem Konsekutivsatz unterscheidet.",
+     "Finalsatz (Zweck): Venit, ut amicum videat – Er kommt, um den Freund zu sehen. Konsekutivsatz (Folge) mit Vorankündigung: "
+     "Tam celeriter cucurrit, ut omnes vinceret – Er lief so schnell, dass er alle besiegte. Verneinung: final ne, konsekutiv ut non.",
+     ["Beispiel für beide Satzarten", "Zweck vs. Folge erklärt", "Signalwörter (tam, ita) oder Verneinung genannt", "richtige Übersetzung"])
+
+mc("„Si tacuisses, philosophus mansisses.“ Welcher Bedingungssatz liegt vor?", ["Irrealis der Vergangenheit", "Realis", "Irrealis der Gegenwart", "Finalsatz"], 0,
+   "Konjunktiv Plusquamperfekt: „Wenn du geschwiegen hättest, wärst du ein Philosoph geblieben.“ (nach Boethius)", "Plusquamperfekt")
+form("Bilde die 3. Person Plural Konjunktiv Präsens von „esse“.", ["sint"], "esse: sim, sis, sit, simus, sitis, sint.", "sim, sis …")
+
+topic("deponentien")
+DEP = [  # Lexikonform, Deutsch, 3. Sg. Präs., 3. Pl. Präs., Infinitiv, Perfekt 3. Sg. m.
+    ("hortari, hortor", "ermahnen", "hortatur", "hortantur", "hortari", "hortatus est"),
+    ("conari, conor", "versuchen", "conatur", "conantur", "conari", "conatus est"),
+    ("vereri, vereor", "fürchten", "veretur", "verentur", "vereri", "veritus est"),
+    ("loqui, loquor", "sprechen", "loquitur", "loquuntur", "loqui", "locutus est"),
+    ("sequi, sequor", "folgen", "sequitur", "sequuntur", "sequi", "secutus est"),
+    ("proficisci, proficiscor", "aufbrechen", "proficiscitur", "proficiscuntur", "proficisci", "profectus est"),
+    ("pati, patior", "erleiden, zulassen", "patitur", "patiuntur", "pati", "passus est"),
+    ("mentiri, mentior", "lügen", "mentitur", "mentiuntur", "mentiri", "mentitus est"),
+]
+for lex, de, s3, p3, inf, pf in DEP:
+    form(f"Deponens „{lex}“ ({de}): Bilde die 3. Person Singular Präsens.", [s3],
+         f"Deponentien haben passive Formen, aber aktive Bedeutung: {s3} = er/sie spricht aktiv übersetzt ({de}).", "passive Endung -tur")
+    form(f"Deponens „{lex}“ ({de}): Bilde die 3. Person Plural Präsens.", [p3],
+         f"Passive Endung -ntur: {p3}. Übersetzung aktiv: sie {de.split(',')[0]}.", "-ntur")
+    short(f"Übersetze das Deponens „{pf}“ (von {lex.split(',')[0]}, {de.split(',')[0]}).",
+          {"hortatus est": ["er hat ermahnt", "er ermahnte"], "conatus est": ["er hat versucht", "er versuchte"],
+           "veritus est": ["er hat gefürchtet", "er fürchtete"], "locutus est": ["er hat gesprochen", "er sprach"],
+           "secutus est": ["er ist gefolgt", "er folgte"], "profectus est": ["er ist aufgebrochen", "er brach auf"],
+           "passus est": ["er hat erlitten", "er erlitt", "er hat zugelassen", "er ließ zu"],
+           "mentitus est": ["er hat gelogen", "er log"]}[pf],
+          "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung.", "aktiv übersetzen!")
+mc("Was ist ein Deponens?", ["ein Verb mit passiven Formen und aktiver Bedeutung", "ein Verb ohne Perfekt",
+                             "ein Verb, das nur im Passiv übersetzt wird", "ein unregelmäßiges Substantiv"], 0,
+   "deponere = ablegen: Das Verb hat seine aktiven Formen „abgelegt“, bedeutet aber aktiv. Beispiel: loquitur = er spricht.", "Formen vs. Bedeutung")
+mc("Wie übersetzt man „Marcus amicum hortatur“?", ["Marcus ermahnt den Freund.", "Marcus wird vom Freund ermahnt.",
+                                                   "Der Freund ermahnt Marcus.", "Marcus wurde ermahnt."], 0,
+   "hortari ist Deponens: passive Form, aktive Bedeutung.", "Deponens = aktiv übersetzen")
+mc("Was ist ein Semideponens?", ["ein Verb, das nur im Perfektstamm passive Formen mit aktiver Bedeutung hat",
+                                 "ein Verb, das nur im Präsens passiv ist", "ein halbes Substantiv", "ein Verb ohne Infinitiv"], 0,
+   "Beispiele: audere, audeo, ausus sum (wagen); gaudere, gaudeo, gavisus sum (sich freuen); confidere, confisus sum (vertrauen).",
+   "semi = halb")
+match("Ordne das Semideponens seiner Bedeutung zu.", [["audere, ausus sum", "wagen"], ["gaudere, gavisus sum", "sich freuen"],
+                                                       ["confidere, confisus sum", "vertrauen"], ["solere, solitus sum", "gewohnt sein, pflegen"]],
+      "Im Präsensstamm aktiv, im Perfektstamm passive Formen – Bedeutung immer aktiv.", "Semideponentien")
+mc("Wie übersetzt man „gavisus est“?", ["er hat sich gefreut", "er wurde gefreut", "er wird sich freuen", "er freut sich"], 0,
+   "gaudere ist Semideponens: Perfekt gavisus est = er hat sich gefreut.", "Perfekt, aktiv")
+mc("Welche Form ist ein Partizip Perfekt eines Deponens mit aktiver Bedeutung?", ["locutus (der gesprochen hat)", "laudatus (gelobt)",
+                                                                                   "missus (geschickt)", "captus (gefangen)"], 0,
+   "PPP von Deponentien ist aktiv und vorzeitig: locutus = nachdem er gesprochen hatte.", "Deponens!")
+tf("„sequitur“ heißt „er wird verfolgt“.", False,
+   "Falsch. sequi ist Deponens: sequitur = er folgt.", "Deponens")
+tf("Der Infinitiv Präsens von „loqui“ endet auf -i, weil es ein Deponens der konsonantischen Konjugation ist.", True,
+   "Richtig. Konsonantische Deponentien haben den Infinitiv auf -i (loqui, sequi), die anderen auf -ri (hortari, vereri, mentiri).", "-i oder -ri")
+cloze("Ergänze die Übersetzung: „Milites duci secuti sunt.“ = Die Soldaten ___ dem Anführer ___.", [["sind"], ["gefolgt"]],
+      "secuti sunt ist Perfekt des Deponens sequi: sie sind gefolgt.", "Perfekt, aktiv")
+short("Übersetze: „Caesar cum militibus profectus est.“", ["Caesar ist mit den Soldaten aufgebrochen", "Caesar brach mit den Soldaten auf"],
+      "proficisci = aufbrechen (Deponens). Perfekt: profectus est.", "proficisci = aufbrechen")
+mc("Welches Verb ist KEIN Deponens?", ["laudare", "hortari", "loqui", "vereri"], 0,
+   "laudare (loben) hat aktive Formen. Die anderen haben passive Formen mit aktiver Bedeutung.", "Infinitiv auf -ri/-i?")
+match("Ordne die Deponens-Form ihrer Übersetzung zu.", [["loquimur", "wir sprechen"], ["sequebantur", "sie folgten"],
+                                                         ["hortabor", "ich werde ermahnen"], ["conatus sum", "ich habe versucht"]],
+      "Passive Endungen, aktive Bedeutung: -mur (wir), -ntur (sie), -bor (Futur ich), PPP + sum (Perfekt).", "Endungen beachten")
+mc("„Hostes urbem aggressi sunt.“ Was bedeutet „aggredi“?", ["angreifen", "verlassen", "bauen", "loben"], 0,
+   "aggredi, aggredior, aggressus sum = angreifen (Deponens).", "ad-gredi: herangehen")
+mc("„Mortem non veremur.“ Wie übersetzt man das?", ["Wir fürchten den Tod nicht.", "Wir werden vom Tod nicht gefürchtet.",
+                                                      "Der Tod fürchtet uns nicht.", "Wir fürchteten den Tod nicht."], 0,
+   "vereri = fürchten (Deponens), veremur = wir fürchten.", "-mur = wir")
+mc("„Utor libro.“ In welchem Kasus steht das Objekt bei „uti“ (benutzen)?", ["Ablativ", "Akkusativ", "Dativ", "Genitiv"], 0,
+   "uti, frui, fungi, potiri, vesci stehen mit Ablativ: libro uti = ein Buch benutzen.", "Merkvers: utor, fruor …")
+order("Bringe die Stammformen von „loqui“ in die richtige Reihenfolge.", ["loquor", "loqui", "locutus sum"],
+      "1. Person Präsens, Infinitiv, Perfekt.", "Präsens – Infinitiv – Perfekt")
+free("Erkläre einer Mitschülerin, warum „hortatus“ nicht „ermahnt worden“ heißt, und gib eine richtige Übersetzung von „Pater filium hortatus discessit.“",
+     "hortari ist ein Deponens: passive Formen, aktive Bedeutung. Das Partizip hortatus ist deshalb aktiv und vorzeitig: "
+     "„Nachdem der Vater den Sohn ermahnt hatte, ging er weg.“ / „Der Vater ermahnte den Sohn und ging weg.“",
+     ["Deponens erklärt", "PPP aktiv und vorzeitig", "korrekte Übersetzung", "verständlich"])
+
+for q, a, ex in [("Übersetze: „Pueri magistrum imitantur.“", ["Die Jungen ahmen den Lehrer nach", "Die Kinder ahmen den Lehrer nach"], "imitari = nachahmen (Deponens)."),
+                 ("Übersetze: „Nemo nascitur sapiens.“", ["Niemand wird weise geboren", "Keiner wird weise geboren"], "nasci = geboren werden (Deponens mit deutschem Passiv)."),
+                 ("Übersetze: „Multa experti sumus.“", ["Wir haben vieles erfahren", "Wir haben viel erfahren", "Wir erfuhren vieles"], "experiri = erfahren, versuchen; Perfekt experti sumus.")]:
+    short(q, a, ex, "Deponens: aktiv übersetzen")
+mc("Welche Form gehört NICHT zu „loqui“?", ["locavit", "loquitur", "locuti sunt", "loquens"], 0,
+   "locavit gehört zu locare (stellen). loqui bildet loquitur, locuti sunt, loquens.", "Stammformen")
+mc("Welche Bedeutung hat „mori“?", ["sterben", "bleiben", "warten", "spielen"], 0, "mori, morior, mortuus sum = sterben (Deponens).", "mortuus")
+mc("Welche Bedeutung hat „oriri“?", ["sich erheben, entstehen", "beten", "reden", "fliehen"], 0,
+   "oriri, orior, ortus sum = sich erheben, entstehen; sol oriens = die aufgehende Sonne (Orient).", "Orient")
+tf("Deponentien haben ein aktives Partizip Präsens, z. B. „loquens“ (sprechend).", True,
+   "Richtig. PPA, PFA, Gerundium und Gerundivum werden mit aktiven Formen gebildet.", "loquens")
+
+topic("ablativus")
+mc("Woraus besteht ein ablativus absolutus?", ["Substantiv/Pronomen im Ablativ + Partizip im Ablativ", "Akkusativ + Infinitiv",
+                                               "Nominativ + Partizip im Nominativ", "Dativ + Gerundium"], 0,
+   "Beispiel: urbe capta = nachdem die Stadt erobert worden war. Der Ausdruck ist grammatisch vom Satz „losgelöst“ (absolutus).", "Ablativ + Partizip")
+AA = [
+    ("Urbe capta milites praedam fecerunt.", ["Nachdem die Stadt erobert worden war, machten die Soldaten Beute",
+                                              "Nach der Eroberung der Stadt machten die Soldaten Beute"],
+     "urbe capta: PPP = vorzeitig, passiv."),
+    ("Sole oriente pueri surrexerunt.", ["Während die Sonne aufging, standen die Jungen auf", "Bei Sonnenaufgang standen die Jungen auf",
+                                         "Als die Sonne aufging, standen die Jungen auf"], "sole oriente: PPA = gleichzeitig."),
+    ("Hostibus victis Caesar Romam rediit.", ["Nachdem die Feinde besiegt worden waren, kehrte Caesar nach Rom zurück",
+                                             "Nach dem Sieg über die Feinde kehrte Caesar nach Rom zurück"], "hostibus victis: PPP = vorzeitig."),
+    ("Cicerone consule coniuratio patefacta est.", ["Unter dem Konsulat Ciceros wurde die Verschwörung aufgedeckt",
+                                                    "Als Cicero Konsul war, wurde die Verschwörung aufgedeckt"],
+     "Nominaler ablativus absolutus: Substantiv + Substantiv, das Partizip „seiend“ fehlt."),
+    ("Signo dato milites impetum fecerunt.", ["Nachdem das Zeichen gegeben worden war, griffen die Soldaten an",
+                                              "Auf das Zeichen hin griffen die Soldaten an"], "signo dato: PPP = vorzeitig."),
+    ("Me invito frater abiit.", ["Gegen meinen Willen ging der Bruder weg", "Obwohl ich nicht wollte, ging der Bruder weg"],
+     "Nominaler ablativus absolutus: me invito = gegen meinen Willen."),
+]
+for s, ans, ex in AA:
+    short(f"Übersetze: „{s}“", ans, f"{ex} Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen.", "Ablativ + Partizip suchen")
+for s, sol, wrong in [("Urbe capta", "vorzeitig", "gleichzeitig"), ("Sole oriente", "gleichzeitig", "vorzeitig"),
+                      ("Duce adveniente", "gleichzeitig", "vorzeitig"), ("Litteris acceptis", "vorzeitig", "gleichzeitig")]:
+    mc(f"Welches Zeitverhältnis drückt „{s}“ aus?", [sol, wrong, "nachzeitig"], 0,
+       "PPA (-ns, -ntis) = gleichzeitig, PPP (-tus, -sus) = vorzeitig.", "Partizip bestimmen")
+mc("Welche Sinnrichtung passt zu „Hostibus appropinquantibus cives fugerunt“?", ["temporal oder kausal: als/weil die Feinde sich näherten",
+                                                                                  "konzessiv: obwohl die Feinde sich näherten",
+                                                                                  "final: damit sich die Feinde näherten",
+                                                                                  "konditional: falls die Feinde …"], 0,
+   "Der Zusammenhang entscheidet: Die Bürger fliehen, weil/als die Feinde näherkommen.", "Warum fliehen sie?")
+mc("„Multis hominibus adiuvantibus opus perfectum non est.“ Welche Sinnrichtung passt?", ["konzessiv: obwohl", "kausal: weil",
+                                                                                           "temporal: nachdem", "final: damit"], 0,
+   "Obwohl viele halfen, wurde das Werk nicht fertig – das „non“ zeigt den Gegensatz.", "Gegensatz?")
+tf("Im ablativus absolutus darf das Bezugswort zugleich Subjekt oder Objekt des Hauptsatzes sein.", False,
+   "Falsch. Der Ablativus absolutus ist vom Hauptsatz unabhängig. Bezieht sich das Partizip auf ein Satzglied, liegt ein Participium coniunctum vor.",
+   "absolutus = losgelöst")
+match("Ordne den nominalen ablativus absolutus seiner Übersetzung zu.", [["Augusto imperatore", "unter Kaiser Augustus"],
+                                                                         ["me duce", "unter meiner Führung"],
+                                                                         ["patre vivo", "zu Lebzeiten des Vaters"],
+                                                                         ["Caesare consule", "im Konsulatsjahr Caesars"]],
+      "Beim nominalen Abl. abs. fehlt das Partizip „seiend“; man übersetzt frei mit „unter, bei, zu …“.", "„seiend“ ergänzen")
+mc("Wie lautet das Partizip Futur Aktiv (PFA) von „venire“?", ["venturus", "veniens", "ventus", "veniendus"], 0,
+   "PFA = Stamm des PPP + -urus: ventum → venturus (einer, der kommen wird).", "-urus")
+mc("Was bedeutet „moriturus“?", ["einer, der sterben wird", "gestorben", "sterbend", "einer, der getötet wurde"], 0,
+   "PFA drückt Nachzeitigkeit oder Absicht aus: Ave, Caesar, morituri te salutant.", "-urus = nachzeitig")
+mc("Wie lautet der Infinitiv Futur Aktiv von „laudare“?", ["laudaturum esse", "laudavisse", "laudari", "laudare"], 0,
+   "Infinitiv Futur Aktiv = PFA + esse: laudaturum (-am, -os …) esse. Im AcI zeigt er Nachzeitigkeit.", "PFA + esse")
+mc("„Dicit se venturum esse.“ Was bedeutet der Satz?", ["Er sagt, dass er kommen werde.", "Er sagt, dass er gekommen sei.",
+                                                         "Er sagt, dass er komme.", "Er sagt, dass er gerufen worden sei."], 0,
+   "AcI mit Infinitiv Futur = nachzeitig: „…, dass er kommen werde“.", "Infinitiv Futur")
+match("Ordne den Infinitiv seinem Zeitverhältnis im AcI zu.", [["laudare", "gleichzeitig (Präsens aktiv)"],
+                                                                ["laudavisse", "vorzeitig (Perfekt aktiv)"],
+                                                                ["laudaturum esse", "nachzeitig (Futur aktiv)"],
+                                                                ["laudatum esse", "vorzeitig (Perfekt passiv)"]],
+      "Infinitiv Präsens = gleichzeitig, Perfekt = vorzeitig, Futur = nachzeitig.", "Zeitverhältnisse")
+mc("„Credo te verum dixisse.“ Welches Zeitverhältnis liegt vor?", ["vorzeitig", "gleichzeitig", "nachzeitig", "keines"], 0,
+   "dixisse ist Infinitiv Perfekt: „Ich glaube, dass du die Wahrheit gesagt hast.“", "Infinitiv Perfekt")
+cloze("Ergänze: PPA = ___zeitig, PPP = ___zeitig, PFA = ___zeitig.", [["gleich"], ["vor"], ["nach"]],
+      "Partizip Präsens Aktiv, Perfekt Passiv, Futur Aktiv.", "Zeitverhältnisse der Partizipien")
+mc("„Caesar copias in castris retinuit, hostibus nondum visis.“ Wie übersetzt man den Ablativ hier am besten?",
+   ["weil die Feinde noch nicht gesehen worden waren", "als die Feinde gesehen wurden", "damit die Feinde nicht gesehen würden",
+    "obwohl man die Feinde sah"], 0,
+   "PPP = vorzeitig, nondum = noch nicht; kausale Sinnrichtung passt.", "nondum = noch nicht")
+short("Übersetze mit Präpositionalausdruck: „Pace facta“", ["nach dem Friedensschluss", "nach Abschluss des Friedens", "nach Friedensschluss"],
+      "pace facta = nachdem Frieden geschlossen worden war → nach dem Friedensschluss.", "Substantivierung")
+short("Übersetze mit Präpositionalausdruck: „Caesare duce“", ["unter Caesars Führung", "unter der Führung Caesars", "unter Führung Caesars"],
+      "Nominaler Ablativus absolutus: dux = Anführer.", "dux = Anführer")
+mc("Was ist der Unterschied zwischen „urbem captam“ und „urbe capta“?", ["Akkusativ-Pc (Teil des Satzes) gegenüber Abl. abs. (losgelöst)",
+                                                                        "Es gibt keinen Unterschied.", "Das eine ist Futur, das andere Perfekt.",
+                                                                        "Das eine ist Deponens."], 0,
+   "urbem captam diripuerunt = sie plünderten die eroberte Stadt (Pc, Objekt). urbe capta … = nach der Eroberung der Stadt (Abl. abs.).",
+   "Kasus des Bezugsworts")
+tf("„Dux militibus hortatis …“ kann ein ablativus absolutus sein, wenn „hortatis“ ein normales PPP wäre; da hortari ein Deponens ist, wäre es aktiv.", True,
+   "Richtig. Deponentien bilden kaum Abl. abs. mit passivem Sinn; das Partizip ist aktiv („nachdem er ermahnt hatte“).", "Deponens")
+order("Bringe die Schritte beim Übersetzen eines Abl. abs. in eine sinnvolle Reihenfolge.",
+      ["Ablativ und Partizip finden", "Partizip bestimmen (Zeitverhältnis)", "wörtlich als Nebensatz übersetzen",
+       "passende Sinnrichtung wählen", "freier oder mit Präposition übersetzen"],
+      "So geht man sicher von der Form zur guten deutschen Übersetzung.", "erst finden, dann bestimmen")
+free("Übersetze „Romanis victoribus Galli pacem petiverunt“ auf zwei Arten (Nebensatz und Präpositionalausdruck) und begründe die Sinnrichtung.",
+     "Nebensatz: „Weil/Nachdem die Römer Sieger waren, baten die Gallier um Frieden.“ Präposition: „Nach dem Sieg der Römer baten die Gallier um Frieden.“ "
+     "Nominaler Abl. abs.; kausal/temporal, da die Bitte um Frieden aus dem Sieg folgt.",
+     ["nominalen Abl. abs. erkannt", "zwei Übersetzungen", "Sinnrichtung begründet", "korrektes Deutsch"])
+
+for q, a, ex in [("Übersetze: „Pompeio mortuo Caesar dominus erat.“", ["Nach dem Tod des Pompeius war Caesar Herr", "Nachdem Pompeius gestorben war, war Caesar der Herr", "Nach dem Tod des Pompeius war Caesar der Herr"], "Pompeio mortuo: Deponens-PPP, vorzeitig."),
+                 ("Übersetze: „Clamore audito milites arma ceperunt.“", ["Als man den Lärm gehört hatte, griffen die Soldaten zu den Waffen", "Nachdem das Geschrei gehört worden war, ergriffen die Soldaten die Waffen", "Als sie das Geschrei gehört hatten, ergriffen die Soldaten die Waffen"], "clamore audito: PPP, vorzeitig."),
+                 ("Übersetze: „Nave parata nautae navigaverunt.“", ["Nachdem das Schiff vorbereitet worden war, segelten die Seeleute", "Als das Schiff bereit war, segelten die Seeleute los", "Nachdem das Schiff vorbereitet worden war, segelten die Seeleute los"], "nave parata: PPP, vorzeitig.")]:
+    short(q, a, ex, "Ablativ + Partizip")
+for frm, inf in [("laudaturus", "laudare"), ("moniturus", "monere"), ("scripturus", "scribere"), ("auditurus", "audire"), ("futurus", "esse")]:
+    form(f"Bilde das Partizip Futur Aktiv (Nom. Sg. m.) von „{inf}“.", [frm],
+         f"PFA: {frm} (einer, der … wird). esse bildet futurus – daher Futur.", "-urus")
+for a, b in [("Urbe capta", "ablativus absolutus"), ("urbem captam", "Participium coniunctum (Akkusativ)"), ("urbem capere", "Infinitiv"),
+             ("ad urbem capiendam", "Gerundivum")]:
+    mc(f"Was liegt bei „{a}“ vor?", [b] + [x for x in ["ablativus absolutus", "Participium coniunctum (Akkusativ)", "Infinitiv", "Gerundivum"] if x != b], 0,
+       "Abl. abs.: Ablativ + Partizip losgelöst; Pc: Partizip passt zu Satzglied; Gerundivum: -nd- mit Bezugswort.", "Kasus und Endung")
+short("Übersetze: „Rege mortuo filius regnum accepit.“", ["Nach dem Tod des Königs übernahm der Sohn die Herrschaft", "Nachdem der König gestorben war, übernahm der Sohn die Herrschaft", "Nach dem Tod des Königs erhielt der Sohn das Königreich", "Nachdem der König gestorben war, erhielt der Sohn das Königreich"],
+      "rege mortuo: Deponens-PPP mortuus, vorzeitig.", "mori = sterben")
+tf("„Caesare vivo“ ist ein ablativus absolutus.", True, "Richtig: nominal bzw. mit Adjektiv: „zu Lebzeiten Caesars“.", "Ablativ + Adjektiv")
+tf("PFA und Infinitiv Futur gibt es nur im Aktiv, nicht bei Deponentien.", False,
+   "Falsch. Auch Deponentien bilden PFA: locuturus (einer, der sprechen wird).", "locuturus")
+mc("„Gladiatores pugnaturi Caesarem salutaverunt.“ Was drückt „pugnaturi“ aus?", ["Absicht/Nachzeitigkeit: im Begriff zu kämpfen", "Vorzeitigkeit", "Gleichzeitigkeit", "Befehl"], 0,
+   "PFA: die Gladiatoren, die kämpfen wollten / im Begriff waren zu kämpfen.", "-urus")
+mc("„Speramus vos venturos esse.“ Was bedeutet das?", ["Wir hoffen, dass ihr kommen werdet.", "Wir hoffen, dass ihr gekommen seid.", "Wir hoffen zu kommen.", "Wir kommen."], 0,
+   "sperare + AcI mit Infinitiv Futur.", "Infinitiv Futur")
+mc("Was bedeutet „non dubito, quin“ + Konjunktiv?", ["ich zweifle nicht, dass", "ich weiß nicht, ob", "ich fürchte, dass", "obwohl"], 0,
+   "non dubito, quin verum dicas = Ich zweifle nicht, dass du die Wahrheit sagst.", "quin")
+cloze("Ergänze: Ablativus absolutus mit PPA übersetzt man meist mit „___“ oder „während“, mit PPP meist mit „___“.", [["als", "während", "weil"], ["nachdem", "als"]],
+      "PPA = gleichzeitig (als, während), PPP = vorzeitig (nachdem).", "Zeitverhältnis")
+
+topic("ndformen")
+mc("Was ist ein Gerundium?", ["ein substantivierter Infinitiv (z. B. ars scribendi = die Kunst des Schreibens)",
+                              "ein Partizip Futur", "ein Konjunktiv", "ein Imperativ"], 0,
+   "Das Gerundium dekliniert den Infinitiv: Genitiv scribendi, Dativ scribendo, ad scribendum, Ablativ scribendo.", "nd-Form als Substantiv")
+GER = [("scribere", "schreiben", "scribendi", "scribendo", "ad scribendum"), ("legere", "lesen", "legendi", "legendo", "ad legendum"),
+       ("discere", "lernen", "discendi", "discendo", "ad discendum"), ("pugnare", "kämpfen", "pugnandi", "pugnando", "ad pugnandum"),
+       ("videre", "sehen", "videndi", "videndo", "ad videndum"), ("audire", "hören", "audiendi", "audiendo", "ad audiendum")]
+for inf, de, g, ab, ad in GER:
+    form(f"Bilde den Genitiv des Gerundiums von „{inf}“ ({de}).", [g],
+         f"Gerundium: Präsensstamm + -nd- + Endung: {g} (des {de.capitalize()}s).", "-ndi")
+    form(f"Bilde den Ablativ des Gerundiums von „{inf}“ ({de}), z. B. „durch das {de.capitalize()}“.", [ab],
+         f"Ablativ: {ab} = durch das {de.capitalize()}. „{ad}“ = zum {de.capitalize()}.", "-ndo")
+mc("„Discimus legendo.“ Wie übersetzt man das?", ["Wir lernen durch das Lesen.", "Wir lernen, um zu lesen.",
+                                                    "Wir müssen lesen.", "Wir lesen beim Lernen."], 0,
+   "Ablativ des Gerundiums = Mittel: durch Lesen.", "Ablativus instrumentalis")
+mc("„Cupidus discendi“ bedeutet …", ["begierig zu lernen / lernbegierig", "gezwungen zu lernen", "durch Lernen", "beim Lernen"], 0,
+   "cupidus + Genitiv; discendi ist Genitiv des Gerundiums.", "Genitiv nach cupidus")
+mc("„Ad pacem petendam legati venerunt.“ Welche nd-Form liegt vor?", ["Gerundivum (attributiv)", "Gerundium", "PPA", "Infinitiv"], 0,
+   "petendam richtet sich nach pacem (Akk. Sg. f.) – also Gerundivum: „um den Frieden zu erbitten“.", "Kongruenz mit Substantiv")
+mc("„Carthago delenda est.“ Wie übersetzt man das prädikative Gerundivum?", ["Karthago muss zerstört werden.", "Karthago ist zerstört.",
+                                                                              "Karthago wird zerstören.", "Karthago zerstört."], 0,
+   "Gerundivum + esse = Notwendigkeit: „muss … werden“. Ein bekannter Ausspruch Catos des Älteren.", "Gerundivum + esse")
+mc("„Mihi laborandum est.“ Was bedeutet das?", ["Ich muss arbeiten.", "Ich arbeite gern.", "Ich habe gearbeitet.", "Man arbeitet für mich."], 0,
+   "Unpersönliches Gerundivum + Dativ des Urhebers (dativus auctoris): Ich muss arbeiten.", "Dativ = wer muss?")
+match("Ordne die Form richtig zu.", [["ars scribendi", "Gerundium (Genitiv)"], ["libri legendi", "Gerundivum (attributiv)"],
+                                     ["Liber legendus est.", "Gerundivum (prädikativ, Notwendigkeit)"], ["legens", "Partizip Präsens Aktiv"]],
+      "Gerundium = Substantiv ohne Bezugswort; Gerundivum = Adjektiv, das sich nach einem Bezugswort richtet.", "Bezugswort?")
+short("Übersetze: „Haec epistula tibi scribenda est.“", ["Dieser Brief muss von dir geschrieben werden", "Du musst diesen Brief schreiben"],
+      "Gerundivum + esse = Notwendigkeit; tibi = dativus auctoris.", "Wer muss?")
+short("Übersetze: „Tempus legendi non habeo.“", ["Ich habe keine Zeit zum Lesen", "Ich habe keine Zeit zu lesen"],
+      "legendi = Genitiv des Gerundiums, abhängig von tempus.", "Genitiv des Gerundiums")
+tf("Ein Gerundivum richtet sich in Kasus, Numerus und Genus nach seinem Bezugswort.", True,
+   "Richtig. Es ist ein Verbaladjektiv: libros legendos, epistulam scribendam.", "Adjektiv")
+tf("„Ars amandi“ heißt „die geliebte Kunst“.", False,
+   "Falsch. amandi ist Genitiv des Gerundiums: „die Kunst des Liebens“ – so heißt ein Werk Ovids.", "Gerundium")
+cloze("Ergänze: „Ad urbem ___ (zum Verteidigen der Stadt) milites convenerunt.“", [["defendendam"]],
+      "Gerundivum: urbem defendendam (Akk. Sg. f.) = um die Stadt zu verteidigen.", "Bezugswort urbem", exact=True)
+mc("Welche Form ist ein Gerundivum im Akkusativ Plural maskulin?", ["laudandos", "laudandum", "laudandi", "laudantes"], 0,
+   "laudandus, -a, -um → Akkusativ Plural maskulin laudandos.", "o-Deklination")
+mc("Woran erkennt man nd-Formen?", ["am Kennzeichen -nd- (bei i-/kons. Konjugation -end-)", "am -ba-", "am -isse-", "am -urus"], 0,
+   "laudandum, monendum, regendum, audiendum.", "-nd-")
+mc("„Hominum causa“ und „pugnandi causa“: Was bedeutet causa mit Genitiv?", ["wegen / um … zu", "mit", "gegen", "ohne"], 0,
+   "causa (nachgestellt) + Genitiv = wegen: pugnandi causa = um zu kämpfen, des Kämpfens wegen.", "causa nachgestellt")
+order("Bringe die Kasus des Gerundiums von „legere“ in die Reihenfolge Genitiv – Dativ – Akkusativ (mit ad) – Ablativ.",
+      ["legendi", "legendo (Dativ)", "ad legendum", "legendo (Ablativ)"], "Das Gerundium hat keinen Nominativ; dafür steht der Infinitiv.", "kein Nominativ")
+free("Erkläre den Unterschied zwischen Gerundium und Gerundivum an „cupidus videndi“ und „cupidus urbis videndae“.",
+     "cupidus videndi: Gerundium, substantivierter Infinitiv ohne Bezugswort (begierig zu sehen). cupidus urbis videndae: Gerundivum, "
+     "richtet sich nach urbis (Gen. Sg. f.) – begierig, die Stadt zu sehen. Gleiche Bedeutung, Gerundivum ersetzt Gerundium mit Objekt.",
+     ["Gerundium erkannt", "Gerundivum mit Bezugswort", "Übersetzungen", "Unterschied klar"])
+
+for inf, de, g in [("legere", "lesen", "legendus"), ("defendere", "verteidigen", "defendendus"), ("laudare", "loben", "laudandus"),
+                   ("audire", "hören", "audiendus"), ("monere", "mahnen", "monendus")]:
+    form(f"Bilde das Gerundivum (Nom. Sg. m.) von „{inf}“ ({de}).", [g],
+         f"Gerundivum: Präsensstamm + -nd- + -us, -a, -um: {g} (einer, der {de.split(',')[0]} werden muss).", "-ndus")
+for q, a, ex in [("Übersetze: „Libri legendi sunt.“", ["Die Bücher müssen gelesen werden", "Man muss die Bücher lesen"], "Gerundivum + esse."),
+                 ("Übersetze: „Nobis pugnandum est.“", ["Wir müssen kämpfen"], "unpersönliches Gerundivum + dativus auctoris."),
+                 ("Übersetze: „Venimus ad te salutandum.“", ["Wir sind gekommen, um dich zu begrüßen", "Wir kamen, um dich zu begrüßen"], "ad + Gerundivum = Zweck."),
+                 ("Übersetze: „In legendo multa didici.“", ["Beim Lesen habe ich viel gelernt", "Beim Lesen lernte ich vieles", "Beim Lesen habe ich vieles gelernt"], "in + Ablativ des Gerundiums = beim.")]:
+    short(q, a, ex, "nd-Form bestimmen")
+mc("„Consilium urbis capiendae“ bedeutet …", ["der Plan, die Stadt einzunehmen", "die eingenommene Stadt", "die Stadt nimmt einen Plan", "der Plan der Stadt"], 0,
+   "Gerundivum im Genitiv: urbis capiendae.", "Gerundivum attributiv")
+mc("Wie heißt der Dativ, der beim Gerundivum + esse die handelnde Person nennt?", ["dativus auctoris", "dativus finalis", "dativus possessivus", "dativus commodi"], 0,
+   "Mihi legendum est = Ich muss lesen (wörtlich: Von mir muss gelesen werden).", "auctor = Urheber")
+tf("„Agenda“ (Tagesordnung) ist eigentlich ein lateinisches Gerundivum.", True, "Richtig: agenda = Dinge, die getan werden müssen.", "agere")
+tf("„Memorandum“ bedeutet wörtlich „etwas, an das man sich erinnern muss“.", True, "Richtig: Gerundivum von memorare.", "Gerundivum")
+mc("Welcher Name ist ein Gerundivum?", ["Amanda (die geliebt werden muss)", "Julia", "Claudia", "Marcus"], 0,
+   "Amanda kommt von amare: „die Liebenswerte“.", "-nd-")
+match("Ordne das Fremdwort dem Gerundivum zu.", [["Agenda", "agere"], ["Referendum", "referre"], ["Dividende", "dividere"], ["Addendum", "addere"]],
+      "Viele Fremdwörter stammen von Gerundiven.", "-nd-")
+order("Ordne die Übersetzungsschritte bei „Haec verba memoria tenenda sunt.“", ["Prädikat suchen: tenenda sunt", "Gerundivum + esse erkennen = müssen",
+                                                                               "Subjekt: haec verba", "übersetzen: Diese Wörter müssen im Gedächtnis behalten werden"],
+      "Erst Prädikat, dann Konstruktion, dann Satzglieder.", "Prädikat zuerst")
+mc("„Natura non facit saltus.“ – Was bedeutet „facit“ hier?", ["macht", "wird gemacht", "hat gemacht", "soll machen"], 0,
+   "facere, facio, feci, factum = machen; die Natur macht keine Sprünge.", "Präsens aktiv")
+mc("„Docendo discimus.“ Was bedeutet das?", ["Durch Lehren lernen wir.", "Wir lernen, um zu lehren.", "Wir müssen lehren.", "Wir haben gelehrt."], 0,
+   "docendo = Ablativ des Gerundiums (Mittel). Spruch nach Seneca.", "Ablativ des Gerundiums")
+cloze("„Sapere aude!“ – Ergänze die Übersetzung: ___ es, dich deines eigenen ___ zu bedienen!", [["Wage"], ["Verstandes"]],
+      "Horaz; Kant machte den Satz zum Wahlspruch der Aufklärung.", "audere = wagen")
+
+topic("komparation")
+COMP = [("longus", "lang", "longior", "longissimus"), ("fortis", "tapfer", "fortior", "fortissimus"),
+        ("felix", "glücklich", "felicior", "felicissimus"), ("pulcher", "schön", "pulchrior", "pulcherrimus"),
+        ("facilis", "leicht", "facilior", "facillimus"), ("altus", "hoch", "altior", "altissimus")]
+for pos, de, kp, sp in COMP:
+    form(f"Bilde den Komparativ (Nom. Sg. m.) von „{pos}“ ({de}).", [kp], f"Komparativ: Stamm + -ior: {kp}. Superlativ: {sp}.", "-ior")
+    form(f"Bilde den Superlativ (Nom. Sg. m.) von „{pos}“ ({de}).", [sp],
+         f"Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: {sp}.", "-issimus / -errimus / -illimus")
+match("Ordne die unregelmäßige Steigerung zu.", [["bonus – melior", "optimus"], ["malus – peior", "pessimus"],
+                                                  ["magnus – maior", "maximus"], ["parvus – minor", "minimus"]],
+      "Diese Adjektive steigern unregelmäßig (Fremdwörter: Optimist, Pessimist, Maximum, Minimum).", "Fremdwörter helfen")
+mc("Wie lautet das Adverb im Positiv zu „celer“ (schnell)?", ["celeriter", "celere", "celerius", "celerrime"], 0,
+   "Adjektive der 3. Deklination bilden das Adverb meist mit -iter: celeriter. Komparativ celerius, Superlativ celerrime.", "-iter")
+mc("„Marcus maior est quam Quintus.“ Was bedeutet das?", ["Marcus ist größer/älter als Quintus.", "Marcus ist der größte.",
+                                                          "Marcus ist sehr groß.", "Marcus ist so groß wie Quintus."], 0,
+   "Komparativ + quam = Vergleich: „größer als“.", "quam = als")
+mc("„Marcus maior Quinto est.“ In welchem Kasus steht Quinto?", ["Ablativ (ablativus comparationis)", "Dativ", "Genitiv", "Akkusativ"], 0,
+   "Statt quam kann der Vergleichsablativ stehen: maior Quinto = größer als Quintus.", "Vergleichsablativ")
+mc("Was kann „altissimus“ bedeuten?", ["der höchste oder sehr hoch", "höher", "zu hoch", "ziemlich hoch"], 0,
+   "Der Superlativ steht auch als Elativ: sehr hoch.", "Elativ")
+mc("Was kann der Komparativ ohne Vergleich bedeuten, z. B. „senior“?", ["ziemlich alt / zu alt", "der älteste", "sehr jung", "gleich alt"], 0,
+   "Absoluter Komparativ: ziemlich, allzu. Senior = der Ältere, auch ein „ziemlich Alter“.", "absoluter Komparativ")
+cloze("Ergänze die Adverbien: bene – ___ – optime; male – peius – ___.", [["melius"], ["pessime"]],
+      "Adverb-Steigerung: bene, melius, optime; male, peius, pessime.", "zum Adjektiv bonus/malus", exact=True)
+tf("„multi“ (viele) steigert zu „plures – plurimi“.", True, "Richtig. Daher kommt das Wort Plural.", "plus")
+mc("„Quam celerrime“ bedeutet …", ["so schnell wie möglich", "schneller als", "sehr langsam", "wie schnell?"], 0,
+   "quam + Superlativ = möglichst: quam celerrime = so schnell wie möglich.", "quam + Superlativ")
+
+ANOM = [("velle", "wollen", "volo vis vult volumus vultis volunt"), ("nolle", "nicht wollen", "nolo non vis non vult nolumus non vultis nolunt"),
+        ("ferre", "tragen, bringen", "fero fers fert ferimus fertis ferunt"), ("ire", "gehen", "eo is it imus itis eunt")]
+for inf, de, frm in ANOM:
+    f = frm.split() if inf != "nolle" else ["nolo", "non vis", "non vult", "nolumus", "non vultis", "nolunt"]
+    for p in (0, 2, 4, 5):
+        form(f"Bilde von „{inf}“ ({de}) die {PERS[p]} Präsens Indikativ.", [f[p]],
+             f"{inf} ist unregelmäßig (verbum anomalum): {', '.join(f)}.", "Formen auswendig lernen")
+match("Ordne die Stammformen dem Verb zu.", [["fero, ferre, tuli, latum", "tragen, bringen"], ["volo, velle, volui", "wollen"],
+                                             ["malo, malle, malui", "lieber wollen"], ["fio, fieri, factus sum", "werden, geschehen"]],
+      "Verba anomala haben besondere Stammformen; ferre ist besonders unregelmäßig.", "tuli, latum")
+mc("„Quid fit?“ Was bedeutet das?", ["Was geschieht?", "Was machst du?", "Wer ist da?", "Wohin gehst du?"], 0,
+   "fieri = werden, geschehen; es dient auch als Passiv zu facere.", "fieri")
+mc("Welche Form ist Passiv Präsens von „ferre“ (3. Sg.)?", ["fertur", "fert", "feretur", "latus est"], 0,
+   "fertur = er wird getragen; auch „man sagt, er …“ (fertur + NcI).", "-tur")
+mc("„Noli me tangere!“ Was bedeutet das?", ["Berühre mich nicht!", "Ich will dich berühren.", "Er berührt mich nicht.",
+                                            "Du hast mich nicht berührt."], 0,
+   "noli/nolite + Infinitiv = verneinter Befehl. Der Satz stammt aus der lateinischen Bibel (Vulgata, Johannes 20,17).", "noli + Infinitiv")
+mc("Was bedeutet „malle“?", ["lieber wollen", "schlecht sein", "nicht wollen", "müssen"], 0,
+   "malle = magis velle (lieber wollen): malo pacem quam bellum.", "magis velle")
+short("Übersetze: „Pacem quam bellum malumus.“", ["Wir wollen lieber Frieden als Krieg", "Wir wollen den Frieden lieber als den Krieg"],
+      "malumus = wir wollen lieber; quam = als.", "malle")
+tf("„tulit“ ist eine Form von „ferre“.", True, "Richtig. Stammformen: fero, ferre, tuli, latum. tulit = er trug / hat getragen.", "tuli")
+cloze("Ergänze die Komposita von ferre: af-ferre = herbei___; ef-ferre = hinaus___.", [["bringen", "tragen"], ["tragen", "bringen"]],
+      "Viele Komposita: afferre, efferre, conferre, referre, offerre.", "ad + ferre, ex + ferre")
+mc("Welche Bedeutung hat „referre“?", ["zurückbringen; berichten", "verlieren", "hassen", "schlafen"], 0,
+   "re-ferre = zurückbringen, berichten. Daher: Referat.", "Referat")
+
+mc("Welche Form ist der Superlativ von „similis“ (ähnlich)?", ["simillimus", "similissimus", "similior", "simile"], 0,
+   "Adjektive wie facilis, difficilis, similis bilden den Superlativ auf -illimus.", "-illimus")
+tf("„Citius, altius, fortius“ sind Komparative von Adverbien.", True, "Richtig: schneller, höher, stärker – das olympische Motto.", "-ius")
+
+
 def main(out):
-    pack = {"subject": "latein", "version": 1, "title": "Latein Klasse 7/8 (Gymnasium Thüringen)",
-            "source": "Lehrplan Latein Gymnasium Thüringen, Erprobungsfassung (Stand 04.11.2026), Klassenstufen 7/8; "
+    pack = {"subject": "latein", "version": 1, "title": "Latein Klasse 5 bis 10 (Gymnasium Thüringen)",
+            "source": "Lehrplan Latein Gymnasium Thüringen, Erprobungsfassung (Stand 04.11.2026), Klassenstufen 7/8 und 9; "
                       "Wiederholung aus Klasse 5/6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:

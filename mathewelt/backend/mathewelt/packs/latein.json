@@ -1,8 +1,8 @@
 {
  "subject": "latein",
  "version": 1,
- "title": "Latein Klasse 7/8 (Gymnasium Thüringen)",
- "source": "Lehrplan Latein Gymnasium Thüringen, Erprobungsfassung (Stand 04.11.2026), Klassenstufen 7/8; Wiederholung aus Klasse 5/6",
+ "title": "Latein Klasse 5 bis 10 (Gymnasium Thüringen)",
+ "source": "Lehrplan Latein Gymnasium Thüringen, Erprobungsfassung (Stand 04.11.2026), Klassenstufen 7/8 und 9; Wiederholung aus Klasse 5/6",
  "topics": [
   {
    "id": "dekl56",
@@ -65,6 +65,31 @@
    "id": "alltag",
    "name": "Römischer Alltag, Religion und Mythen",
    "grade": "7/8"
+  },
+  {
+   "id": "konjunktiv",
+   "name": "Konjunktiv: Formen und Funktionen",
+   "grade": "9"
+  },
+  {
+   "id": "deponentien",
+   "name": "Deponentien und Semideponentien",
+   "grade": "9/10"
+  },
+  {
+   "id": "ablativus",
+   "name": "Ablativus absolutus, Partizip und Infinitiv Futur",
+   "grade": "9/10"
+  },
+  {
+   "id": "ndformen",
+   "name": "nd-Formen: Gerundium und Gerundivum",
+   "grade": "9"
+  },
+  {
+   "id": "komparation",
+   "name": "Steigerung und verba anomala (velle, nolle, malle, ferre, fieri, ire)",
+   "grade": "9"
   }
  ],
  "tasks": [
@@ -8982,6 +9007,3368 @@
     "Wissen über römischen Alltag",
     "verständlich formuliert"
    ]
+  },
+  {
+   "id": "lat-konjunktiv-01",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „laudare“ (loben) die 1. Person Singular Konjunktiv Präsens.",
+   "answers": [
+    "laudem",
+    "Laudem"
+   ],
+   "exact": true,
+   "hint": "a-Konjugation: -e-; sonst meist -a-",
+   "explain": "Konjunktiv Präsens von laudare: laudem, laudes, laudet, laudemus, laudetis, laudent."
+  },
+  {
+   "id": "lat-konjunktiv-02",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „laudare“ (loben) die 1. Person Plural Konjunktiv Imperfekt.",
+   "answers": [
+    "laudaremus",
+    "Laudaremus"
+   ],
+   "exact": true,
+   "hint": "Infinitiv + -m, -s, -t …",
+   "explain": "Konjunktiv Imperfekt = Infinitiv Präsens + Personalendung: laudarem, laudares, laudaret, laudaremus, laudaretis, laudarent."
+  },
+  {
+   "id": "lat-konjunktiv-03",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „laudare“ (loben) die 3. Person Singular Konjunktiv Perfekt.",
+   "answers": [
+    "laudaverit",
+    "Laudaverit"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -erim …",
+   "explain": "Konjunktiv Perfekt = Perfektstamm laudav- + -erim, -eris, -erit, -erimus, -eritis, -erint."
+  },
+  {
+   "id": "lat-konjunktiv-04",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „laudare“ (loben) die 2. Person Plural Konjunktiv Plusquamperfekt.",
+   "answers": [
+    "laudavissetis",
+    "Laudavissetis"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -issem …",
+   "explain": "Konjunktiv Plusquamperfekt = Perfektstamm laudav- + -issem, -isses, -isset, -issemus, -issetis, -issent."
+  },
+  {
+   "id": "lat-konjunktiv-05",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „monere“ (mahnen) die 2. Person Singular Konjunktiv Präsens.",
+   "answers": [
+    "moneas",
+    "Moneas"
+   ],
+   "exact": true,
+   "hint": "a-Konjugation: -e-; sonst meist -a-",
+   "explain": "Konjunktiv Präsens von monere: moneam, moneas, moneat, moneamus, moneatis, moneant."
+  },
+  {
+   "id": "lat-konjunktiv-06",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „monere“ (mahnen) die 2. Person Plural Konjunktiv Imperfekt.",
+   "answers": [
+    "moneretis",
+    "Moneretis"
+   ],
+   "exact": true,
+   "hint": "Infinitiv + -m, -s, -t …",
+   "explain": "Konjunktiv Imperfekt = Infinitiv Präsens + Personalendung: monerem, moneres, moneret, moneremus, moneretis, monerent."
+  },
+  {
+   "id": "lat-konjunktiv-07",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „monere“ (mahnen) die 1. Person Plural Konjunktiv Perfekt.",
+   "answers": [
+    "monuerimus",
+    "Monuerimus"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -erim …",
+   "explain": "Konjunktiv Perfekt = Perfektstamm monu- + -erim, -eris, -erit, -erimus, -eritis, -erint."
+  },
+  {
+   "id": "lat-konjunktiv-08",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „monere“ (mahnen) die 3. Person Plural Konjunktiv Plusquamperfekt.",
+   "answers": [
+    "monuissent",
+    "Monuissent"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -issem …",
+   "explain": "Konjunktiv Plusquamperfekt = Perfektstamm monu- + -issem, -isses, -isset, -issemus, -issetis, -issent."
+  },
+  {
+   "id": "lat-konjunktiv-09",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „regere“ (lenken) die 3. Person Singular Konjunktiv Präsens.",
+   "answers": [
+    "regat",
+    "Regat"
+   ],
+   "exact": true,
+   "hint": "a-Konjugation: -e-; sonst meist -a-",
+   "explain": "Konjunktiv Präsens von regere: regam, regas, regat, regamus, regatis, regant."
+  },
+  {
+   "id": "lat-konjunktiv-10",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „regere“ (lenken) die 3. Person Plural Konjunktiv Imperfekt.",
+   "answers": [
+    "regerent",
+    "Regerent"
+   ],
+   "exact": true,
+   "hint": "Infinitiv + -m, -s, -t …",
+   "explain": "Konjunktiv Imperfekt = Infinitiv Präsens + Personalendung: regerem, regeres, regeret, regeremus, regeretis, regerent."
+  },
+  {
+   "id": "lat-konjunktiv-11",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „regere“ (lenken) die 2. Person Plural Konjunktiv Perfekt.",
+   "answers": [
+    "rexeritis",
+    "Rexeritis"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -erim …",
+   "explain": "Konjunktiv Perfekt = Perfektstamm rex- + -erim, -eris, -erit, -erimus, -eritis, -erint."
+  },
+  {
+   "id": "lat-konjunktiv-12",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „regere“ (lenken) die 1. Person Singular Konjunktiv Plusquamperfekt.",
+   "answers": [
+    "rexissem",
+    "Rexissem"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -issem …",
+   "explain": "Konjunktiv Plusquamperfekt = Perfektstamm rex- + -issem, -isses, -isset, -issemus, -issetis, -issent."
+  },
+  {
+   "id": "lat-konjunktiv-13",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „audire“ (hören) die 1. Person Plural Konjunktiv Präsens.",
+   "answers": [
+    "audiamus",
+    "Audiamus"
+   ],
+   "exact": true,
+   "hint": "a-Konjugation: -e-; sonst meist -a-",
+   "explain": "Konjunktiv Präsens von audire: audiam, audias, audiat, audiamus, audiatis, audiant."
+  },
+  {
+   "id": "lat-konjunktiv-14",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „audire“ (hören) die 1. Person Singular Konjunktiv Imperfekt.",
+   "answers": [
+    "audirem",
+    "Audirem"
+   ],
+   "exact": true,
+   "hint": "Infinitiv + -m, -s, -t …",
+   "explain": "Konjunktiv Imperfekt = Infinitiv Präsens + Personalendung: audirem, audires, audiret, audiremus, audiretis, audirent."
+  },
+  {
+   "id": "lat-konjunktiv-15",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „audire“ (hören) die 3. Person Plural Konjunktiv Perfekt.",
+   "answers": [
+    "audiverint",
+    "Audiverint"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -erim …",
+   "explain": "Konjunktiv Perfekt = Perfektstamm audiv- + -erim, -eris, -erit, -erimus, -eritis, -erint."
+  },
+  {
+   "id": "lat-konjunktiv-16",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „audire“ (hören) die 2. Person Singular Konjunktiv Plusquamperfekt.",
+   "answers": [
+    "audivisses",
+    "Audivisses"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -issem …",
+   "explain": "Konjunktiv Plusquamperfekt = Perfektstamm audiv- + -issem, -isses, -isset, -issemus, -issetis, -issent."
+  },
+  {
+   "id": "lat-konjunktiv-17",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „esse“ (sein) die 2. Person Plural Konjunktiv Präsens.",
+   "answers": [
+    "sitis",
+    "Sitis"
+   ],
+   "exact": true,
+   "hint": "esse: sim, sis, sit …",
+   "explain": "Konjunktiv Präsens von esse: sim, sis, sit, simus, sitis, sint."
+  },
+  {
+   "id": "lat-konjunktiv-18",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „esse“ (sein) die 2. Person Singular Konjunktiv Imperfekt.",
+   "answers": [
+    "essses",
+    "Essses"
+   ],
+   "exact": true,
+   "hint": "Infinitiv + -m, -s, -t …",
+   "explain": "Konjunktiv Imperfekt = Infinitiv Präsens + Personalendung: essem, essses, essset, esssemus, esssetis, esssent."
+  },
+  {
+   "id": "lat-konjunktiv-19",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „esse“ (sein) die 1. Person Singular Konjunktiv Perfekt.",
+   "answers": [
+    "fuerim",
+    "Fuerim"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -erim …",
+   "explain": "Konjunktiv Perfekt = Perfektstamm fu- + -erim, -eris, -erit, -erimus, -eritis, -erint."
+  },
+  {
+   "id": "lat-konjunktiv-20",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde von „esse“ (sein) die 3. Person Singular Konjunktiv Plusquamperfekt.",
+   "answers": [
+    "fuisset",
+    "Fuisset"
+   ],
+   "exact": true,
+   "hint": "Perfektstamm + -issem …",
+   "explain": "Konjunktiv Plusquamperfekt = Perfektstamm fu- + -issem, -isses, -isset, -issemus, -issetis, -issent."
+  },
+  {
+   "id": "lat-konjunktiv-21",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welche Form ist Konjunktiv Präsens von „vocare“?",
+   "options": [
+    "vocet",
+    "vocat",
+    "vocabit",
+    "vocavit"
+   ],
+   "answer": 0,
+   "hint": "a-Konjugation: -e- statt -a-",
+   "explain": "In der a-Konjugation zeigt -e- den Konjunktiv Präsens an: vocem, voces, vocet."
+  },
+  {
+   "id": "lat-konjunktiv-22",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welche Form ist Konjunktiv Präsens von „mittere“?",
+   "options": [
+    "mittat",
+    "mittit",
+    "mittet",
+    "misit"
+   ],
+   "answer": 0,
+   "hint": "Achtung: -e- ist hier Futur",
+   "explain": "Konsonantische Konjugation: Konjunktiv Präsens mit -a-: mittam, mittas, mittat. „mittet“ ist Futur."
+  },
+  {
+   "id": "lat-konjunktiv-23",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Woran erkennt man den Konjunktiv Imperfekt?",
+   "options": [
+    "Infinitiv Präsens + Personalendung",
+    "Perfektstamm + -issem",
+    "Präsensstamm + -ba-",
+    "Präsensstamm + -e- oder -a-"
+   ],
+   "answer": 0,
+   "hint": "laudare-t",
+   "explain": "Beispiel: laudare + -t = laudaret. -issem gehört zum Plusquamperfekt, -ba- zum Indikativ Imperfekt."
+  },
+  {
+   "id": "lat-konjunktiv-24",
+   "topic": "konjunktiv",
+   "format": "match",
+   "q": "Ordne die Form ihrem Modus und Tempus zu.",
+   "pairs": [
+    [
+     "laudet",
+     "Konjunktiv Präsens"
+    ],
+    [
+     "laudaret",
+     "Konjunktiv Imperfekt"
+    ],
+    [
+     "laudaverit",
+     "Konjunktiv Perfekt"
+    ],
+    [
+     "laudavisset",
+     "Konjunktiv Plusquamperfekt"
+    ]
+   ],
+   "hint": "Kennzeichen -e-, -re-, -eri-, -isse-",
+   "explain": "Präsens: -e-; Imperfekt: Infinitiv + Endung; Perfekt: -eri-; Plusquamperfekt: -isse-."
+  },
+  {
+   "id": "lat-konjunktiv-25",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Utinam pater veniat!“ Wie übersetzt man den Konjunktiv hier?",
+   "options": [
+    "Hoffentlich kommt der Vater!",
+    "Der Vater kam.",
+    "Der Vater wird kommen.",
+    "Komm, Vater!"
+   ],
+   "answer": 0,
+   "hint": "utinam = wenn doch",
+   "explain": "utinam + Konjunktiv Präsens = erfüllbarer Wunsch (Optativ): „Hoffentlich …“ oder „Möge …“."
+  },
+  {
+   "id": "lat-konjunktiv-26",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Utinam pater adesset!“ Was drückt der Satz aus?",
+   "options": [
+    "einen unerfüllbaren Wunsch in der Gegenwart",
+    "einen erfüllbaren Wunsch",
+    "einen Befehl",
+    "eine Tatsache in der Vergangenheit"
+   ],
+   "answer": 0,
+   "hint": "Imperfekt = irreal Gegenwart",
+   "explain": "utinam + Konjunktiv Imperfekt = unerfüllbarer Wunsch der Gegenwart: „Wenn doch der Vater da wäre!“"
+  },
+  {
+   "id": "lat-konjunktiv-27",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Si me audires, felix esses.“ Wie lautet die beste Übersetzung?",
+   "options": [
+    "Wenn du auf mich hörtest, wärst du glücklich.",
+    "Wenn du auf mich hörst, bist du glücklich.",
+    "Wenn du auf mich gehört hättest, wärst du glücklich gewesen.",
+    "Du hörst mich, weil du glücklich bist."
+   ],
+   "answer": 0,
+   "hint": "Imperfekt → Gegenwart, irreal",
+   "explain": "si + Konjunktiv Imperfekt = Irrealis der Gegenwart: „Wenn …, würde/wäre …“."
+  },
+  {
+   "id": "lat-konjunktiv-28",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Si me audivisses, felix fuisses.“ Welche Art von Bedingungssatz ist das?",
+   "options": [
+    "Irrealis der Vergangenheit",
+    "Irrealis der Gegenwart",
+    "Realis",
+    "Potentialis"
+   ],
+   "answer": 0,
+   "hint": "Plusquamperfekt → Vergangenheit",
+   "explain": "Konjunktiv Plusquamperfekt im si-Satz = Irrealis der Vergangenheit: „Wenn du gehört hättest, wärst du glücklich gewesen.“"
+  },
+  {
+   "id": "lat-konjunktiv-29",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Laboremus!“ Wie übersetzt man diesen Hauptsatz?",
+   "options": [
+    "Lasst uns arbeiten!",
+    "Wir arbeiteten.",
+    "Wir haben gearbeitet.",
+    "Wir werden gearbeitet."
+   ],
+   "answer": 0,
+   "hint": "Hortativ",
+   "explain": "Konjunktiv Präsens in der 1. Person Plural = Aufforderung (Hortativ): „Lasst uns …!“"
+  },
+  {
+   "id": "lat-konjunktiv-30",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Ne desperaveris!“ Was bedeutet der Satz?",
+   "options": [
+    "Verzweifle nicht!",
+    "Du hast nicht verzweifelt.",
+    "Damit du nicht verzweifelst.",
+    "Du wirst verzweifeln."
+   ],
+   "answer": 0,
+   "hint": "Prohibitiv",
+   "explain": "ne + Konjunktiv Perfekt (2. Person) = verneinter Befehl (Prohibitiv)."
+  },
+  {
+   "id": "lat-konjunktiv-31",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Magister imperat, ut discipuli taceant.“ Was bedeutet „ut“ hier?",
+   "options": [
+    "dass",
+    "wie",
+    "als",
+    "obwohl"
+   ],
+   "answer": 0,
+   "hint": "Begehrsatz",
+   "explain": "Nach Verben des Befehlens leitet ut + Konjunktiv einen Begehrsatz ein: „…, dass die Schüler schweigen.“"
+  },
+  {
+   "id": "lat-konjunktiv-32",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Laborat, ut pecuniam paret.“ Welche Funktion hat der ut-Satz?",
+   "options": [
+    "Zweck (final): damit",
+    "Folge (konsekutiv): sodass",
+    "Zeit: als",
+    "Vergleich: wie"
+   ],
+   "answer": 0,
+   "hint": "Wozu arbeitet er?",
+   "explain": "ut + Konjunktiv nach einem Handlungsverb ohne Vorankündigung = Finalsatz: „Er arbeitet, um Geld zu beschaffen / damit er …“."
+  },
+  {
+   "id": "lat-konjunktiv-33",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Tam fortis erat, ut nemo eum vinceret.“ Welche Funktion hat der ut-Satz?",
+   "options": [
+    "Folge (konsekutiv)",
+    "Zweck (final)",
+    "Bedingung",
+    "Einräumung"
+   ],
+   "answer": 0,
+   "hint": "tam … ut",
+   "explain": "Vorankündigung tam (so) + ut + Konjunktiv = Konsekutivsatz: „…, dass/sodass ihn niemand besiegte.“"
+  },
+  {
+   "id": "lat-konjunktiv-34",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Cum Caesar venisset, hostes fugerunt.“ Wie übersetzt man „cum“ mit Konjunktiv Plusquamperfekt?",
+   "options": [
+    "als / nachdem",
+    "weil nie",
+    "obwohl nie",
+    "wie"
+   ],
+   "answer": 0,
+   "hint": "cum historicum",
+   "explain": "cum historicum: cum + Konjunktiv Plusquamperfekt = vorzeitig: „Als/Nachdem Caesar gekommen war, flohen die Feinde.“"
+  },
+  {
+   "id": "lat-konjunktiv-35",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Cum aegrotus esset, domi mansit.“ Welche Sinnrichtung passt am besten?",
+   "options": [
+    "kausal: da/weil",
+    "temporal: sobald",
+    "final: damit",
+    "konzessiv: obwohl"
+   ],
+   "answer": 0,
+   "hint": "Warum blieb er zu Hause?",
+   "explain": "cum causale: „Da er krank war, blieb er zu Hause.“ Der Zusammenhang entscheidet über die Sinnrichtung."
+  },
+  {
+   "id": "lat-konjunktiv-36",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Rogo, quid facias.“ Warum steht „facias“ im Konjunktiv?",
+   "options": [
+    "Es ist eine indirekte Frage.",
+    "Es ist ein Wunsch.",
+    "Es ist ein Befehl.",
+    "Es ist ein Irrealis."
+   ],
+   "answer": 0,
+   "hint": "abhängige Frage",
+   "explain": "Indirekte Fragesätze stehen im Lateinischen immer im Konjunktiv: „Ich frage, was du tust.“"
+  },
+  {
+   "id": "lat-konjunktiv-37",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Timeo, ne veniat.“ Was bedeutet der Satz?",
+   "options": [
+    "Ich fürchte, dass er kommt.",
+    "Ich fürchte, dass er nicht kommt.",
+    "Ich fürchte ihn nicht.",
+    "Er kommt nicht, weil ich mich fürchte."
+   ],
+   "answer": 0,
+   "hint": "ne nach timere",
+   "explain": "Nach Verben des Fürchtens heißt ne „dass“: timeo, ne = ich fürchte, dass."
+  },
+  {
+   "id": "lat-konjunktiv-38",
+   "topic": "konjunktiv",
+   "format": "tf",
+   "q": "Im Lateinischen steht die indirekte Frage im Indikativ.",
+   "answer": false,
+   "hint": "abhängige Frage",
+   "explain": "Falsch. Indirekte Fragen stehen im Konjunktiv, z. B. nescio, ubi sit (ich weiß nicht, wo er ist)."
+  },
+  {
+   "id": "lat-konjunktiv-39",
+   "topic": "konjunktiv",
+   "format": "tf",
+   "q": "„laudet“ kann Konjunktiv Präsens sein, „regat“ ebenfalls.",
+   "answer": true,
+   "hint": "Kennvokale",
+   "explain": "Richtig. a-Konjugation: -e- (laudet), konsonantische Konjugation: -a- (regat)."
+  },
+  {
+   "id": "lat-konjunktiv-40",
+   "topic": "konjunktiv",
+   "format": "cloze",
+   "q": "Konjunktiv Imperfekt von esse: ___ (ich wäre), ___ (wir wären).",
+   "gaps": [
+    [
+     "essem",
+     "Essem"
+    ],
+    [
+     "essemus",
+     "Essemus"
+    ]
+   ],
+   "exact": true,
+   "hint": "Infinitiv esse + -m",
+   "explain": "esse: essem, esses, esset, essemus, essetis, essent."
+  },
+  {
+   "id": "lat-konjunktiv-41",
+   "topic": "konjunktiv",
+   "format": "order",
+   "q": "Bringe die Personen des Konjunktiv Präsens von „monere“ in die richtige Reihenfolge (ich … sie).",
+   "items": [
+    "moneam",
+    "moneas",
+    "moneat",
+    "moneamus",
+    "moneatis",
+    "moneant"
+   ],
+   "hint": "-am, -as, -at …",
+   "explain": "e-Konjugation: Präsensstamm mone- + -a- + Personalendung."
+  },
+  {
+   "id": "lat-konjunktiv-42",
+   "topic": "konjunktiv",
+   "format": "match",
+   "q": "Ordne die Konjunktion ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "ut (mit Konj.)",
+     "damit / dass / sodass"
+    ],
+    [
+     "ne (mit Konj.)",
+     "damit nicht / dass nicht"
+    ],
+    [
+     "cum (mit Konj.)",
+     "als / da / obwohl"
+    ],
+    [
+     "utinam",
+     "wenn doch"
+    ]
+   ],
+   "hint": "Konjunktiv-Signalwörter",
+   "explain": "Diese Wörter leiten typischerweise Sätze mit Konjunktiv ein."
+  },
+  {
+   "id": "lat-konjunktiv-43",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Übersetze: „Nescio, ubi Marcus sit.“",
+   "answers": [
+    "Ich weiß nicht, wo Marcus ist",
+    "ich weiß nicht wo Marcus ist",
+    "Ich weiß nicht, wo Marcus sei"
+   ],
+   "hint": "nescire = nicht wissen",
+   "explain": "Indirekte Frage: Im Deutschen meist mit Indikativ übersetzt."
+  },
+  {
+   "id": "lat-konjunktiv-44",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welche Form ist KEIN Konjunktiv?",
+   "options": [
+    "amabat",
+    "amet",
+    "amaret",
+    "amavisset"
+   ],
+   "answer": 0,
+   "hint": "-ba- ist Indikativ",
+   "explain": "amabat ist Indikativ Imperfekt (-ba-). Die anderen sind Konjunktiv Präsens, Imperfekt und Plusquamperfekt."
+  },
+  {
+   "id": "lat-konjunktiv-45",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "Welche Zeitstufe hat „cum + Konjunktiv Imperfekt“ im Verhältnis zum Hauptsatz (Vergangenheit)?",
+   "options": [
+    "gleichzeitig",
+    "vorzeitig",
+    "nachzeitig",
+    "zeitlos"
+   ],
+   "answer": 0,
+   "hint": "consecutio temporum",
+   "explain": "Consecutio temporum: Konjunktiv Imperfekt = gleichzeitig, Konjunktiv Plusquamperfekt = vorzeitig zur Vergangenheit."
+  },
+  {
+   "id": "lat-konjunktiv-46",
+   "topic": "konjunktiv",
+   "format": "free",
+   "q": "Erkläre an einem selbst gewählten lateinischen Beispielsatz, wie sich ein Finalsatz von einem Konsekutivsatz unterscheidet.",
+   "model": "Finalsatz (Zweck): Venit, ut amicum videat – Er kommt, um den Freund zu sehen. Konsekutivsatz (Folge) mit Vorankündigung: Tam celeriter cucurrit, ut omnes vinceret – Er lief so schnell, dass er alle besiegte. Verneinung: final ne, konsekutiv ut non.",
+   "criteria": [
+    "Beispiel für beide Satzarten",
+    "Zweck vs. Folge erklärt",
+    "Signalwörter (tam, ita) oder Verneinung genannt",
+    "richtige Übersetzung"
+   ]
+  },
+  {
+   "id": "lat-konjunktiv-47",
+   "topic": "konjunktiv",
+   "format": "mc",
+   "q": "„Si tacuisses, philosophus mansisses.“ Welcher Bedingungssatz liegt vor?",
+   "options": [
+    "Irrealis der Vergangenheit",
+    "Realis",
+    "Irrealis der Gegenwart",
+    "Finalsatz"
+   ],
+   "answer": 0,
+   "hint": "Plusquamperfekt",
+   "explain": "Konjunktiv Plusquamperfekt: „Wenn du geschwiegen hättest, wärst du ein Philosoph geblieben.“ (nach Boethius)"
+  },
+  {
+   "id": "lat-konjunktiv-48",
+   "topic": "konjunktiv",
+   "format": "short",
+   "q": "Bilde die 3. Person Plural Konjunktiv Präsens von „esse“.",
+   "answers": [
+    "sint",
+    "Sint"
+   ],
+   "exact": true,
+   "hint": "sim, sis …",
+   "explain": "esse: sim, sis, sit, simus, sitis, sint."
+  },
+  {
+   "id": "lat-deponentien-01",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „hortari, hortor“ (ermahnen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "hortatur",
+    "Hortatur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: hortatur = er/sie spricht aktiv übersetzt (ermahnen)."
+  },
+  {
+   "id": "lat-deponentien-02",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „hortari, hortor“ (ermahnen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "hortantur",
+    "Hortantur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: hortantur. Übersetzung aktiv: sie ermahnen."
+  },
+  {
+   "id": "lat-deponentien-03",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „hortatus est“ (von hortari, ermahnen).",
+   "answers": [
+    "er hat ermahnt",
+    "er ermahnte"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-04",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „conari, conor“ (versuchen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "conatur",
+    "Conatur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: conatur = er/sie spricht aktiv übersetzt (versuchen)."
+  },
+  {
+   "id": "lat-deponentien-05",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „conari, conor“ (versuchen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "conantur",
+    "Conantur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: conantur. Übersetzung aktiv: sie versuchen."
+  },
+  {
+   "id": "lat-deponentien-06",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „conatus est“ (von conari, versuchen).",
+   "answers": [
+    "er hat versucht",
+    "er versuchte"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-07",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „vereri, vereor“ (fürchten): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "veretur",
+    "Veretur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: veretur = er/sie spricht aktiv übersetzt (fürchten)."
+  },
+  {
+   "id": "lat-deponentien-08",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „vereri, vereor“ (fürchten): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "verentur",
+    "Verentur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: verentur. Übersetzung aktiv: sie fürchten."
+  },
+  {
+   "id": "lat-deponentien-09",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „veritus est“ (von vereri, fürchten).",
+   "answers": [
+    "er hat gefürchtet",
+    "er fürchtete"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-10",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „loqui, loquor“ (sprechen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "loquitur",
+    "Loquitur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: loquitur = er/sie spricht aktiv übersetzt (sprechen)."
+  },
+  {
+   "id": "lat-deponentien-11",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „loqui, loquor“ (sprechen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "loquuntur",
+    "Loquuntur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: loquuntur. Übersetzung aktiv: sie sprechen."
+  },
+  {
+   "id": "lat-deponentien-12",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „locutus est“ (von loqui, sprechen).",
+   "answers": [
+    "er hat gesprochen",
+    "er sprach"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-13",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „sequi, sequor“ (folgen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "sequitur",
+    "Sequitur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: sequitur = er/sie spricht aktiv übersetzt (folgen)."
+  },
+  {
+   "id": "lat-deponentien-14",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „sequi, sequor“ (folgen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "sequuntur",
+    "Sequuntur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: sequuntur. Übersetzung aktiv: sie folgen."
+  },
+  {
+   "id": "lat-deponentien-15",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „secutus est“ (von sequi, folgen).",
+   "answers": [
+    "er ist gefolgt",
+    "er folgte"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-16",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „proficisci, proficiscor“ (aufbrechen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "proficiscitur",
+    "Proficiscitur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: proficiscitur = er/sie spricht aktiv übersetzt (aufbrechen)."
+  },
+  {
+   "id": "lat-deponentien-17",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „proficisci, proficiscor“ (aufbrechen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "proficiscuntur",
+    "Proficiscuntur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: proficiscuntur. Übersetzung aktiv: sie aufbrechen."
+  },
+  {
+   "id": "lat-deponentien-18",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „profectus est“ (von proficisci, aufbrechen).",
+   "answers": [
+    "er ist aufgebrochen",
+    "er brach auf"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-19",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „pati, patior“ (erleiden, zulassen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "patitur",
+    "Patitur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: patitur = er/sie spricht aktiv übersetzt (erleiden, zulassen)."
+  },
+  {
+   "id": "lat-deponentien-20",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „pati, patior“ (erleiden, zulassen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "patiuntur",
+    "Patiuntur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: patiuntur. Übersetzung aktiv: sie erleiden."
+  },
+  {
+   "id": "lat-deponentien-21",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „passus est“ (von pati, erleiden).",
+   "answers": [
+    "er hat erlitten",
+    "er erlitt",
+    "er hat zugelassen",
+    "er ließ zu"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-22",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „mentiri, mentior“ (lügen): Bilde die 3. Person Singular Präsens.",
+   "answers": [
+    "mentitur",
+    "Mentitur"
+   ],
+   "exact": true,
+   "hint": "passive Endung -tur",
+   "explain": "Deponentien haben passive Formen, aber aktive Bedeutung: mentitur = er/sie spricht aktiv übersetzt (lügen)."
+  },
+  {
+   "id": "lat-deponentien-23",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Deponens „mentiri, mentior“ (lügen): Bilde die 3. Person Plural Präsens.",
+   "answers": [
+    "mentiuntur",
+    "Mentiuntur"
+   ],
+   "exact": true,
+   "hint": "-ntur",
+   "explain": "Passive Endung -ntur: mentiuntur. Übersetzung aktiv: sie lügen."
+  },
+  {
+   "id": "lat-deponentien-24",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze das Deponens „mentitus est“ (von mentiri, lügen).",
+   "answers": [
+    "er hat gelogen",
+    "er log"
+   ],
+   "hint": "aktiv übersetzen!",
+   "explain": "Perfekt der Deponentien: PPP + esse, aber aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-25",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Was ist ein Deponens?",
+   "options": [
+    "ein Verb mit passiven Formen und aktiver Bedeutung",
+    "ein Verb ohne Perfekt",
+    "ein Verb, das nur im Passiv übersetzt wird",
+    "ein unregelmäßiges Substantiv"
+   ],
+   "answer": 0,
+   "hint": "Formen vs. Bedeutung",
+   "explain": "deponere = ablegen: Das Verb hat seine aktiven Formen „abgelegt“, bedeutet aber aktiv. Beispiel: loquitur = er spricht."
+  },
+  {
+   "id": "lat-deponentien-26",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Wie übersetzt man „Marcus amicum hortatur“?",
+   "options": [
+    "Marcus ermahnt den Freund.",
+    "Marcus wird vom Freund ermahnt.",
+    "Der Freund ermahnt Marcus.",
+    "Marcus wurde ermahnt."
+   ],
+   "answer": 0,
+   "hint": "Deponens = aktiv übersetzen",
+   "explain": "hortari ist Deponens: passive Form, aktive Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-27",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Was ist ein Semideponens?",
+   "options": [
+    "ein Verb, das nur im Perfektstamm passive Formen mit aktiver Bedeutung hat",
+    "ein Verb, das nur im Präsens passiv ist",
+    "ein halbes Substantiv",
+    "ein Verb ohne Infinitiv"
+   ],
+   "answer": 0,
+   "hint": "semi = halb",
+   "explain": "Beispiele: audere, audeo, ausus sum (wagen); gaudere, gaudeo, gavisus sum (sich freuen); confidere, confisus sum (vertrauen)."
+  },
+  {
+   "id": "lat-deponentien-28",
+   "topic": "deponentien",
+   "format": "match",
+   "q": "Ordne das Semideponens seiner Bedeutung zu.",
+   "pairs": [
+    [
+     "audere, ausus sum",
+     "wagen"
+    ],
+    [
+     "gaudere, gavisus sum",
+     "sich freuen"
+    ],
+    [
+     "confidere, confisus sum",
+     "vertrauen"
+    ],
+    [
+     "solere, solitus sum",
+     "gewohnt sein, pflegen"
+    ]
+   ],
+   "hint": "Semideponentien",
+   "explain": "Im Präsensstamm aktiv, im Perfektstamm passive Formen – Bedeutung immer aktiv."
+  },
+  {
+   "id": "lat-deponentien-29",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Wie übersetzt man „gavisus est“?",
+   "options": [
+    "er hat sich gefreut",
+    "er wurde gefreut",
+    "er wird sich freuen",
+    "er freut sich"
+   ],
+   "answer": 0,
+   "hint": "Perfekt, aktiv",
+   "explain": "gaudere ist Semideponens: Perfekt gavisus est = er hat sich gefreut."
+  },
+  {
+   "id": "lat-deponentien-30",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Welche Form ist ein Partizip Perfekt eines Deponens mit aktiver Bedeutung?",
+   "options": [
+    "locutus (der gesprochen hat)",
+    "laudatus (gelobt)",
+    "missus (geschickt)",
+    "captus (gefangen)"
+   ],
+   "answer": 0,
+   "hint": "Deponens!",
+   "explain": "PPP von Deponentien ist aktiv und vorzeitig: locutus = nachdem er gesprochen hatte."
+  },
+  {
+   "id": "lat-deponentien-31",
+   "topic": "deponentien",
+   "format": "tf",
+   "q": "„sequitur“ heißt „er wird verfolgt“.",
+   "answer": false,
+   "hint": "Deponens",
+   "explain": "Falsch. sequi ist Deponens: sequitur = er folgt."
+  },
+  {
+   "id": "lat-deponentien-32",
+   "topic": "deponentien",
+   "format": "tf",
+   "q": "Der Infinitiv Präsens von „loqui“ endet auf -i, weil es ein Deponens der konsonantischen Konjugation ist.",
+   "answer": true,
+   "hint": "-i oder -ri",
+   "explain": "Richtig. Konsonantische Deponentien haben den Infinitiv auf -i (loqui, sequi), die anderen auf -ri (hortari, vereri, mentiri)."
+  },
+  {
+   "id": "lat-deponentien-33",
+   "topic": "deponentien",
+   "format": "cloze",
+   "q": "Ergänze die Übersetzung: „Milites duci secuti sunt.“ = Die Soldaten ___ dem Anführer ___.",
+   "gaps": [
+    [
+     "sind"
+    ],
+    [
+     "gefolgt"
+    ]
+   ],
+   "hint": "Perfekt, aktiv",
+   "explain": "secuti sunt ist Perfekt des Deponens sequi: sie sind gefolgt."
+  },
+  {
+   "id": "lat-deponentien-34",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze: „Caesar cum militibus profectus est.“",
+   "answers": [
+    "Caesar ist mit den Soldaten aufgebrochen",
+    "Caesar brach mit den Soldaten auf"
+   ],
+   "hint": "proficisci = aufbrechen",
+   "explain": "proficisci = aufbrechen (Deponens). Perfekt: profectus est."
+  },
+  {
+   "id": "lat-deponentien-35",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Welches Verb ist KEIN Deponens?",
+   "options": [
+    "laudare",
+    "hortari",
+    "loqui",
+    "vereri"
+   ],
+   "answer": 0,
+   "hint": "Infinitiv auf -ri/-i?",
+   "explain": "laudare (loben) hat aktive Formen. Die anderen haben passive Formen mit aktiver Bedeutung."
+  },
+  {
+   "id": "lat-deponentien-36",
+   "topic": "deponentien",
+   "format": "match",
+   "q": "Ordne die Deponens-Form ihrer Übersetzung zu.",
+   "pairs": [
+    [
+     "loquimur",
+     "wir sprechen"
+    ],
+    [
+     "sequebantur",
+     "sie folgten"
+    ],
+    [
+     "hortabor",
+     "ich werde ermahnen"
+    ],
+    [
+     "conatus sum",
+     "ich habe versucht"
+    ]
+   ],
+   "hint": "Endungen beachten",
+   "explain": "Passive Endungen, aktive Bedeutung: -mur (wir), -ntur (sie), -bor (Futur ich), PPP + sum (Perfekt)."
+  },
+  {
+   "id": "lat-deponentien-37",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "„Hostes urbem aggressi sunt.“ Was bedeutet „aggredi“?",
+   "options": [
+    "angreifen",
+    "verlassen",
+    "bauen",
+    "loben"
+   ],
+   "answer": 0,
+   "hint": "ad-gredi: herangehen",
+   "explain": "aggredi, aggredior, aggressus sum = angreifen (Deponens)."
+  },
+  {
+   "id": "lat-deponentien-38",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "„Mortem non veremur.“ Wie übersetzt man das?",
+   "options": [
+    "Wir fürchten den Tod nicht.",
+    "Wir werden vom Tod nicht gefürchtet.",
+    "Der Tod fürchtet uns nicht.",
+    "Wir fürchteten den Tod nicht."
+   ],
+   "answer": 0,
+   "hint": "-mur = wir",
+   "explain": "vereri = fürchten (Deponens), veremur = wir fürchten."
+  },
+  {
+   "id": "lat-deponentien-39",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "„Utor libro.“ In welchem Kasus steht das Objekt bei „uti“ (benutzen)?",
+   "options": [
+    "Ablativ",
+    "Akkusativ",
+    "Dativ",
+    "Genitiv"
+   ],
+   "answer": 0,
+   "hint": "Merkvers: utor, fruor …",
+   "explain": "uti, frui, fungi, potiri, vesci stehen mit Ablativ: libro uti = ein Buch benutzen."
+  },
+  {
+   "id": "lat-deponentien-40",
+   "topic": "deponentien",
+   "format": "order",
+   "q": "Bringe die Stammformen von „loqui“ in die richtige Reihenfolge.",
+   "items": [
+    "loquor",
+    "loqui",
+    "locutus sum"
+   ],
+   "hint": "Präsens – Infinitiv – Perfekt",
+   "explain": "1. Person Präsens, Infinitiv, Perfekt."
+  },
+  {
+   "id": "lat-deponentien-41",
+   "topic": "deponentien",
+   "format": "free",
+   "q": "Erkläre einer Mitschülerin, warum „hortatus“ nicht „ermahnt worden“ heißt, und gib eine richtige Übersetzung von „Pater filium hortatus discessit.“",
+   "model": "hortari ist ein Deponens: passive Formen, aktive Bedeutung. Das Partizip hortatus ist deshalb aktiv und vorzeitig: „Nachdem der Vater den Sohn ermahnt hatte, ging er weg.“ / „Der Vater ermahnte den Sohn und ging weg.“",
+   "criteria": [
+    "Deponens erklärt",
+    "PPP aktiv und vorzeitig",
+    "korrekte Übersetzung",
+    "verständlich"
+   ]
+  },
+  {
+   "id": "lat-deponentien-42",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze: „Pueri magistrum imitantur.“",
+   "answers": [
+    "Die Jungen ahmen den Lehrer nach",
+    "Die Kinder ahmen den Lehrer nach"
+   ],
+   "hint": "Deponens: aktiv übersetzen",
+   "explain": "imitari = nachahmen (Deponens)."
+  },
+  {
+   "id": "lat-deponentien-43",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze: „Nemo nascitur sapiens.“",
+   "answers": [
+    "Niemand wird weise geboren",
+    "Keiner wird weise geboren"
+   ],
+   "hint": "Deponens: aktiv übersetzen",
+   "explain": "nasci = geboren werden (Deponens mit deutschem Passiv)."
+  },
+  {
+   "id": "lat-deponentien-44",
+   "topic": "deponentien",
+   "format": "short",
+   "q": "Übersetze: „Multa experti sumus.“",
+   "answers": [
+    "Wir haben vieles erfahren",
+    "Wir haben viel erfahren",
+    "Wir erfuhren vieles"
+   ],
+   "hint": "Deponens: aktiv übersetzen",
+   "explain": "experiri = erfahren, versuchen; Perfekt experti sumus."
+  },
+  {
+   "id": "lat-deponentien-45",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Welche Form gehört NICHT zu „loqui“?",
+   "options": [
+    "locavit",
+    "loquitur",
+    "locuti sunt",
+    "loquens"
+   ],
+   "answer": 0,
+   "hint": "Stammformen",
+   "explain": "locavit gehört zu locare (stellen). loqui bildet loquitur, locuti sunt, loquens."
+  },
+  {
+   "id": "lat-deponentien-46",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Welche Bedeutung hat „mori“?",
+   "options": [
+    "sterben",
+    "bleiben",
+    "warten",
+    "spielen"
+   ],
+   "answer": 0,
+   "hint": "mortuus",
+   "explain": "mori, morior, mortuus sum = sterben (Deponens)."
+  },
+  {
+   "id": "lat-deponentien-47",
+   "topic": "deponentien",
+   "format": "mc",
+   "q": "Welche Bedeutung hat „oriri“?",
+   "options": [
+    "sich erheben, entstehen",
+    "beten",
+    "reden",
+    "fliehen"
+   ],
+   "answer": 0,
+   "hint": "Orient",
+   "explain": "oriri, orior, ortus sum = sich erheben, entstehen; sol oriens = die aufgehende Sonne (Orient)."
+  },
+  {
+   "id": "lat-deponentien-48",
+   "topic": "deponentien",
+   "format": "tf",
+   "q": "Deponentien haben ein aktives Partizip Präsens, z. B. „loquens“ (sprechend).",
+   "answer": true,
+   "hint": "loquens",
+   "explain": "Richtig. PPA, PFA, Gerundium und Gerundivum werden mit aktiven Formen gebildet."
+  },
+  {
+   "id": "lat-ablativus-01",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Woraus besteht ein ablativus absolutus?",
+   "options": [
+    "Substantiv/Pronomen im Ablativ + Partizip im Ablativ",
+    "Akkusativ + Infinitiv",
+    "Nominativ + Partizip im Nominativ",
+    "Dativ + Gerundium"
+   ],
+   "answer": 0,
+   "hint": "Ablativ + Partizip",
+   "explain": "Beispiel: urbe capta = nachdem die Stadt erobert worden war. Der Ausdruck ist grammatisch vom Satz „losgelöst“ (absolutus)."
+  },
+  {
+   "id": "lat-ablativus-02",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Urbe capta milites praedam fecerunt.“",
+   "answers": [
+    "Nachdem die Stadt erobert worden war, machten die Soldaten Beute",
+    "Nach der Eroberung der Stadt machten die Soldaten Beute"
+   ],
+   "hint": "Ablativ + Partizip suchen",
+   "explain": "urbe capta: PPP = vorzeitig, passiv. Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen."
+  },
+  {
+   "id": "lat-ablativus-03",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Sole oriente pueri surrexerunt.“",
+   "answers": [
+    "Während die Sonne aufging, standen die Jungen auf",
+    "Bei Sonnenaufgang standen die Jungen auf",
+    "Als die Sonne aufging, standen die Jungen auf"
+   ],
+   "hint": "Ablativ + Partizip suchen",
+   "explain": "sole oriente: PPA = gleichzeitig. Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen."
+  },
+  {
+   "id": "lat-ablativus-04",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Hostibus victis Caesar Romam rediit.“",
+   "answers": [
+    "Nachdem die Feinde besiegt worden waren, kehrte Caesar nach Rom zurück",
+    "Nach dem Sieg über die Feinde kehrte Caesar nach Rom zurück"
+   ],
+   "hint": "Ablativ + Partizip suchen",
+   "explain": "hostibus victis: PPP = vorzeitig. Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen."
+  },
+  {
+   "id": "lat-ablativus-05",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Cicerone consule coniuratio patefacta est.“",
+   "answers": [
+    "Unter dem Konsulat Ciceros wurde die Verschwörung aufgedeckt",
+    "Als Cicero Konsul war, wurde die Verschwörung aufgedeckt"
+   ],
+   "hint": "Ablativ + Partizip suchen",
+   "explain": "Nominaler ablativus absolutus: Substantiv + Substantiv, das Partizip „seiend“ fehlt. Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen."
+  },
+  {
+   "id": "lat-ablativus-06",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Signo dato milites impetum fecerunt.“",
+   "answers": [
+    "Nachdem das Zeichen gegeben worden war, griffen die Soldaten an",
+    "Auf das Zeichen hin griffen die Soldaten an"
+   ],
+   "hint": "Ablativ + Partizip suchen",
+   "explain": "signo dato: PPP = vorzeitig. Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen."
+  },
+  {
+   "id": "lat-ablativus-07",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Me invito frater abiit.“",
+   "answers": [
+    "Gegen meinen Willen ging der Bruder weg",
+    "Obwohl ich nicht wollte, ging der Bruder weg"
+   ],
+   "hint": "Ablativ + Partizip suchen",
+   "explain": "Nominaler ablativus absolutus: me invito = gegen meinen Willen. Man kann mit Nebensatz oder mit Präpositionalausdruck übersetzen."
+  },
+  {
+   "id": "lat-ablativus-08",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Welches Zeitverhältnis drückt „Urbe capta“ aus?",
+   "options": [
+    "vorzeitig",
+    "gleichzeitig",
+    "nachzeitig"
+   ],
+   "answer": 0,
+   "hint": "Partizip bestimmen",
+   "explain": "PPA (-ns, -ntis) = gleichzeitig, PPP (-tus, -sus) = vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-09",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Welches Zeitverhältnis drückt „Sole oriente“ aus?",
+   "options": [
+    "gleichzeitig",
+    "vorzeitig",
+    "nachzeitig"
+   ],
+   "answer": 0,
+   "hint": "Partizip bestimmen",
+   "explain": "PPA (-ns, -ntis) = gleichzeitig, PPP (-tus, -sus) = vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-10",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Welches Zeitverhältnis drückt „Duce adveniente“ aus?",
+   "options": [
+    "gleichzeitig",
+    "vorzeitig",
+    "nachzeitig"
+   ],
+   "answer": 0,
+   "hint": "Partizip bestimmen",
+   "explain": "PPA (-ns, -ntis) = gleichzeitig, PPP (-tus, -sus) = vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-11",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Welches Zeitverhältnis drückt „Litteris acceptis“ aus?",
+   "options": [
+    "vorzeitig",
+    "gleichzeitig",
+    "nachzeitig"
+   ],
+   "answer": 0,
+   "hint": "Partizip bestimmen",
+   "explain": "PPA (-ns, -ntis) = gleichzeitig, PPP (-tus, -sus) = vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-12",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Welche Sinnrichtung passt zu „Hostibus appropinquantibus cives fugerunt“?",
+   "options": [
+    "temporal oder kausal: als/weil die Feinde sich näherten",
+    "konzessiv: obwohl die Feinde sich näherten",
+    "final: damit sich die Feinde näherten",
+    "konditional: falls die Feinde …"
+   ],
+   "answer": 0,
+   "hint": "Warum fliehen sie?",
+   "explain": "Der Zusammenhang entscheidet: Die Bürger fliehen, weil/als die Feinde näherkommen."
+  },
+  {
+   "id": "lat-ablativus-13",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "„Multis hominibus adiuvantibus opus perfectum non est.“ Welche Sinnrichtung passt?",
+   "options": [
+    "konzessiv: obwohl",
+    "kausal: weil",
+    "temporal: nachdem",
+    "final: damit"
+   ],
+   "answer": 0,
+   "hint": "Gegensatz?",
+   "explain": "Obwohl viele halfen, wurde das Werk nicht fertig – das „non“ zeigt den Gegensatz."
+  },
+  {
+   "id": "lat-ablativus-14",
+   "topic": "ablativus",
+   "format": "tf",
+   "q": "Im ablativus absolutus darf das Bezugswort zugleich Subjekt oder Objekt des Hauptsatzes sein.",
+   "answer": false,
+   "hint": "absolutus = losgelöst",
+   "explain": "Falsch. Der Ablativus absolutus ist vom Hauptsatz unabhängig. Bezieht sich das Partizip auf ein Satzglied, liegt ein Participium coniunctum vor."
+  },
+  {
+   "id": "lat-ablativus-15",
+   "topic": "ablativus",
+   "format": "match",
+   "q": "Ordne den nominalen ablativus absolutus seiner Übersetzung zu.",
+   "pairs": [
+    [
+     "Augusto imperatore",
+     "unter Kaiser Augustus"
+    ],
+    [
+     "me duce",
+     "unter meiner Führung"
+    ],
+    [
+     "patre vivo",
+     "zu Lebzeiten des Vaters"
+    ],
+    [
+     "Caesare consule",
+     "im Konsulatsjahr Caesars"
+    ]
+   ],
+   "hint": "„seiend“ ergänzen",
+   "explain": "Beim nominalen Abl. abs. fehlt das Partizip „seiend“; man übersetzt frei mit „unter, bei, zu …“."
+  },
+  {
+   "id": "lat-ablativus-16",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Wie lautet das Partizip Futur Aktiv (PFA) von „venire“?",
+   "options": [
+    "venturus",
+    "veniens",
+    "ventus",
+    "veniendus"
+   ],
+   "answer": 0,
+   "hint": "-urus",
+   "explain": "PFA = Stamm des PPP + -urus: ventum → venturus (einer, der kommen wird)."
+  },
+  {
+   "id": "lat-ablativus-17",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was bedeutet „moriturus“?",
+   "options": [
+    "einer, der sterben wird",
+    "gestorben",
+    "sterbend",
+    "einer, der getötet wurde"
+   ],
+   "answer": 0,
+   "hint": "-urus = nachzeitig",
+   "explain": "PFA drückt Nachzeitigkeit oder Absicht aus: Ave, Caesar, morituri te salutant."
+  },
+  {
+   "id": "lat-ablativus-18",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Wie lautet der Infinitiv Futur Aktiv von „laudare“?",
+   "options": [
+    "laudaturum esse",
+    "laudavisse",
+    "laudari",
+    "laudare"
+   ],
+   "answer": 0,
+   "hint": "PFA + esse",
+   "explain": "Infinitiv Futur Aktiv = PFA + esse: laudaturum (-am, -os …) esse. Im AcI zeigt er Nachzeitigkeit."
+  },
+  {
+   "id": "lat-ablativus-19",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "„Dicit se venturum esse.“ Was bedeutet der Satz?",
+   "options": [
+    "Er sagt, dass er kommen werde.",
+    "Er sagt, dass er gekommen sei.",
+    "Er sagt, dass er komme.",
+    "Er sagt, dass er gerufen worden sei."
+   ],
+   "answer": 0,
+   "hint": "Infinitiv Futur",
+   "explain": "AcI mit Infinitiv Futur = nachzeitig: „…, dass er kommen werde“."
+  },
+  {
+   "id": "lat-ablativus-20",
+   "topic": "ablativus",
+   "format": "match",
+   "q": "Ordne den Infinitiv seinem Zeitverhältnis im AcI zu.",
+   "pairs": [
+    [
+     "laudare",
+     "gleichzeitig (Präsens aktiv)"
+    ],
+    [
+     "laudavisse",
+     "vorzeitig (Perfekt aktiv)"
+    ],
+    [
+     "laudaturum esse",
+     "nachzeitig (Futur aktiv)"
+    ],
+    [
+     "laudatum esse",
+     "vorzeitig (Perfekt passiv)"
+    ]
+   ],
+   "hint": "Zeitverhältnisse",
+   "explain": "Infinitiv Präsens = gleichzeitig, Perfekt = vorzeitig, Futur = nachzeitig."
+  },
+  {
+   "id": "lat-ablativus-21",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "„Credo te verum dixisse.“ Welches Zeitverhältnis liegt vor?",
+   "options": [
+    "vorzeitig",
+    "gleichzeitig",
+    "nachzeitig",
+    "keines"
+   ],
+   "answer": 0,
+   "hint": "Infinitiv Perfekt",
+   "explain": "dixisse ist Infinitiv Perfekt: „Ich glaube, dass du die Wahrheit gesagt hast.“"
+  },
+  {
+   "id": "lat-ablativus-22",
+   "topic": "ablativus",
+   "format": "cloze",
+   "q": "Ergänze: PPA = ___zeitig, PPP = ___zeitig, PFA = ___zeitig.",
+   "gaps": [
+    [
+     "gleich"
+    ],
+    [
+     "vor"
+    ],
+    [
+     "nach"
+    ]
+   ],
+   "hint": "Zeitverhältnisse der Partizipien",
+   "explain": "Partizip Präsens Aktiv, Perfekt Passiv, Futur Aktiv."
+  },
+  {
+   "id": "lat-ablativus-23",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "„Caesar copias in castris retinuit, hostibus nondum visis.“ Wie übersetzt man den Ablativ hier am besten?",
+   "options": [
+    "weil die Feinde noch nicht gesehen worden waren",
+    "als die Feinde gesehen wurden",
+    "damit die Feinde nicht gesehen würden",
+    "obwohl man die Feinde sah"
+   ],
+   "answer": 0,
+   "hint": "nondum = noch nicht",
+   "explain": "PPP = vorzeitig, nondum = noch nicht; kausale Sinnrichtung passt."
+  },
+  {
+   "id": "lat-ablativus-24",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze mit Präpositionalausdruck: „Pace facta“",
+   "answers": [
+    "nach dem Friedensschluss",
+    "nach Abschluss des Friedens",
+    "nach Friedensschluss"
+   ],
+   "hint": "Substantivierung",
+   "explain": "pace facta = nachdem Frieden geschlossen worden war → nach dem Friedensschluss."
+  },
+  {
+   "id": "lat-ablativus-25",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze mit Präpositionalausdruck: „Caesare duce“",
+   "answers": [
+    "unter Caesars Führung",
+    "unter der Führung Caesars",
+    "unter Führung Caesars"
+   ],
+   "hint": "dux = Anführer",
+   "explain": "Nominaler Ablativus absolutus: dux = Anführer."
+  },
+  {
+   "id": "lat-ablativus-26",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen „urbem captam“ und „urbe capta“?",
+   "options": [
+    "Akkusativ-Pc (Teil des Satzes) gegenüber Abl. abs. (losgelöst)",
+    "Es gibt keinen Unterschied.",
+    "Das eine ist Futur, das andere Perfekt.",
+    "Das eine ist Deponens."
+   ],
+   "answer": 0,
+   "hint": "Kasus des Bezugsworts",
+   "explain": "urbem captam diripuerunt = sie plünderten die eroberte Stadt (Pc, Objekt). urbe capta … = nach der Eroberung der Stadt (Abl. abs.)."
+  },
+  {
+   "id": "lat-ablativus-27",
+   "topic": "ablativus",
+   "format": "tf",
+   "q": "„Dux militibus hortatis …“ kann ein ablativus absolutus sein, wenn „hortatis“ ein normales PPP wäre; da hortari ein Deponens ist, wäre es aktiv.",
+   "answer": true,
+   "hint": "Deponens",
+   "explain": "Richtig. Deponentien bilden kaum Abl. abs. mit passivem Sinn; das Partizip ist aktiv („nachdem er ermahnt hatte“)."
+  },
+  {
+   "id": "lat-ablativus-28",
+   "topic": "ablativus",
+   "format": "order",
+   "q": "Bringe die Schritte beim Übersetzen eines Abl. abs. in eine sinnvolle Reihenfolge.",
+   "items": [
+    "Ablativ und Partizip finden",
+    "Partizip bestimmen (Zeitverhältnis)",
+    "wörtlich als Nebensatz übersetzen",
+    "passende Sinnrichtung wählen",
+    "freier oder mit Präposition übersetzen"
+   ],
+   "hint": "erst finden, dann bestimmen",
+   "explain": "So geht man sicher von der Form zur guten deutschen Übersetzung."
+  },
+  {
+   "id": "lat-ablativus-29",
+   "topic": "ablativus",
+   "format": "free",
+   "q": "Übersetze „Romanis victoribus Galli pacem petiverunt“ auf zwei Arten (Nebensatz und Präpositionalausdruck) und begründe die Sinnrichtung.",
+   "model": "Nebensatz: „Weil/Nachdem die Römer Sieger waren, baten die Gallier um Frieden.“ Präposition: „Nach dem Sieg der Römer baten die Gallier um Frieden.“ Nominaler Abl. abs.; kausal/temporal, da die Bitte um Frieden aus dem Sieg folgt.",
+   "criteria": [
+    "nominalen Abl. abs. erkannt",
+    "zwei Übersetzungen",
+    "Sinnrichtung begründet",
+    "korrektes Deutsch"
+   ]
+  },
+  {
+   "id": "lat-ablativus-30",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Pompeio mortuo Caesar dominus erat.“",
+   "answers": [
+    "Nach dem Tod des Pompeius war Caesar Herr",
+    "Nachdem Pompeius gestorben war, war Caesar der Herr",
+    "Nach dem Tod des Pompeius war Caesar der Herr"
+   ],
+   "hint": "Ablativ + Partizip",
+   "explain": "Pompeio mortuo: Deponens-PPP, vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-31",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Clamore audito milites arma ceperunt.“",
+   "answers": [
+    "Als man den Lärm gehört hatte, griffen die Soldaten zu den Waffen",
+    "Nachdem das Geschrei gehört worden war, ergriffen die Soldaten die Waffen",
+    "Als sie das Geschrei gehört hatten, ergriffen die Soldaten die Waffen"
+   ],
+   "hint": "Ablativ + Partizip",
+   "explain": "clamore audito: PPP, vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-32",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Nave parata nautae navigaverunt.“",
+   "answers": [
+    "Nachdem das Schiff vorbereitet worden war, segelten die Seeleute",
+    "Als das Schiff bereit war, segelten die Seeleute los",
+    "Nachdem das Schiff vorbereitet worden war, segelten die Seeleute los"
+   ],
+   "hint": "Ablativ + Partizip",
+   "explain": "nave parata: PPP, vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-33",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Bilde das Partizip Futur Aktiv (Nom. Sg. m.) von „laudare“.",
+   "answers": [
+    "laudaturus",
+    "Laudaturus"
+   ],
+   "exact": true,
+   "hint": "-urus",
+   "explain": "PFA: laudaturus (einer, der … wird). esse bildet futurus – daher Futur."
+  },
+  {
+   "id": "lat-ablativus-34",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Bilde das Partizip Futur Aktiv (Nom. Sg. m.) von „monere“.",
+   "answers": [
+    "moniturus",
+    "Moniturus"
+   ],
+   "exact": true,
+   "hint": "-urus",
+   "explain": "PFA: moniturus (einer, der … wird). esse bildet futurus – daher Futur."
+  },
+  {
+   "id": "lat-ablativus-35",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Bilde das Partizip Futur Aktiv (Nom. Sg. m.) von „scribere“.",
+   "answers": [
+    "scripturus",
+    "Scripturus"
+   ],
+   "exact": true,
+   "hint": "-urus",
+   "explain": "PFA: scripturus (einer, der … wird). esse bildet futurus – daher Futur."
+  },
+  {
+   "id": "lat-ablativus-36",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Bilde das Partizip Futur Aktiv (Nom. Sg. m.) von „audire“.",
+   "answers": [
+    "auditurus",
+    "Auditurus"
+   ],
+   "exact": true,
+   "hint": "-urus",
+   "explain": "PFA: auditurus (einer, der … wird). esse bildet futurus – daher Futur."
+  },
+  {
+   "id": "lat-ablativus-37",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Bilde das Partizip Futur Aktiv (Nom. Sg. m.) von „esse“.",
+   "answers": [
+    "futurus",
+    "Futurus"
+   ],
+   "exact": true,
+   "hint": "-urus",
+   "explain": "PFA: futurus (einer, der … wird). esse bildet futurus – daher Futur."
+  },
+  {
+   "id": "lat-ablativus-38",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was liegt bei „Urbe capta“ vor?",
+   "options": [
+    "ablativus absolutus",
+    "Participium coniunctum (Akkusativ)",
+    "Infinitiv",
+    "Gerundivum"
+   ],
+   "answer": 0,
+   "hint": "Kasus und Endung",
+   "explain": "Abl. abs.: Ablativ + Partizip losgelöst; Pc: Partizip passt zu Satzglied; Gerundivum: -nd- mit Bezugswort."
+  },
+  {
+   "id": "lat-ablativus-39",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was liegt bei „urbem captam“ vor?",
+   "options": [
+    "Participium coniunctum (Akkusativ)",
+    "ablativus absolutus",
+    "Infinitiv",
+    "Gerundivum"
+   ],
+   "answer": 0,
+   "hint": "Kasus und Endung",
+   "explain": "Abl. abs.: Ablativ + Partizip losgelöst; Pc: Partizip passt zu Satzglied; Gerundivum: -nd- mit Bezugswort."
+  },
+  {
+   "id": "lat-ablativus-40",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was liegt bei „urbem capere“ vor?",
+   "options": [
+    "Infinitiv",
+    "ablativus absolutus",
+    "Participium coniunctum (Akkusativ)",
+    "Gerundivum"
+   ],
+   "answer": 0,
+   "hint": "Kasus und Endung",
+   "explain": "Abl. abs.: Ablativ + Partizip losgelöst; Pc: Partizip passt zu Satzglied; Gerundivum: -nd- mit Bezugswort."
+  },
+  {
+   "id": "lat-ablativus-41",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was liegt bei „ad urbem capiendam“ vor?",
+   "options": [
+    "Gerundivum",
+    "ablativus absolutus",
+    "Participium coniunctum (Akkusativ)",
+    "Infinitiv"
+   ],
+   "answer": 0,
+   "hint": "Kasus und Endung",
+   "explain": "Abl. abs.: Ablativ + Partizip losgelöst; Pc: Partizip passt zu Satzglied; Gerundivum: -nd- mit Bezugswort."
+  },
+  {
+   "id": "lat-ablativus-42",
+   "topic": "ablativus",
+   "format": "short",
+   "q": "Übersetze: „Rege mortuo filius regnum accepit.“",
+   "answers": [
+    "Nach dem Tod des Königs übernahm der Sohn die Herrschaft",
+    "Nachdem der König gestorben war, übernahm der Sohn die Herrschaft",
+    "Nach dem Tod des Königs erhielt der Sohn das Königreich",
+    "Nachdem der König gestorben war, erhielt der Sohn das Königreich"
+   ],
+   "hint": "mori = sterben",
+   "explain": "rege mortuo: Deponens-PPP mortuus, vorzeitig."
+  },
+  {
+   "id": "lat-ablativus-43",
+   "topic": "ablativus",
+   "format": "tf",
+   "q": "„Caesare vivo“ ist ein ablativus absolutus.",
+   "answer": true,
+   "hint": "Ablativ + Adjektiv",
+   "explain": "Richtig: nominal bzw. mit Adjektiv: „zu Lebzeiten Caesars“."
+  },
+  {
+   "id": "lat-ablativus-44",
+   "topic": "ablativus",
+   "format": "tf",
+   "q": "PFA und Infinitiv Futur gibt es nur im Aktiv, nicht bei Deponentien.",
+   "answer": false,
+   "hint": "locuturus",
+   "explain": "Falsch. Auch Deponentien bilden PFA: locuturus (einer, der sprechen wird)."
+  },
+  {
+   "id": "lat-ablativus-45",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "„Gladiatores pugnaturi Caesarem salutaverunt.“ Was drückt „pugnaturi“ aus?",
+   "options": [
+    "Absicht/Nachzeitigkeit: im Begriff zu kämpfen",
+    "Vorzeitigkeit",
+    "Gleichzeitigkeit",
+    "Befehl"
+   ],
+   "answer": 0,
+   "hint": "-urus",
+   "explain": "PFA: die Gladiatoren, die kämpfen wollten / im Begriff waren zu kämpfen."
+  },
+  {
+   "id": "lat-ablativus-46",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "„Speramus vos venturos esse.“ Was bedeutet das?",
+   "options": [
+    "Wir hoffen, dass ihr kommen werdet.",
+    "Wir hoffen, dass ihr gekommen seid.",
+    "Wir hoffen zu kommen.",
+    "Wir kommen."
+   ],
+   "answer": 0,
+   "hint": "Infinitiv Futur",
+   "explain": "sperare + AcI mit Infinitiv Futur."
+  },
+  {
+   "id": "lat-ablativus-47",
+   "topic": "ablativus",
+   "format": "mc",
+   "q": "Was bedeutet „non dubito, quin“ + Konjunktiv?",
+   "options": [
+    "ich zweifle nicht, dass",
+    "ich weiß nicht, ob",
+    "ich fürchte, dass",
+    "obwohl"
+   ],
+   "answer": 0,
+   "hint": "quin",
+   "explain": "non dubito, quin verum dicas = Ich zweifle nicht, dass du die Wahrheit sagst."
+  },
+  {
+   "id": "lat-ablativus-48",
+   "topic": "ablativus",
+   "format": "cloze",
+   "q": "Ergänze: Ablativus absolutus mit PPA übersetzt man meist mit „___“ oder „während“, mit PPP meist mit „___“.",
+   "gaps": [
+    [
+     "als",
+     "während",
+     "weil"
+    ],
+    [
+     "nachdem",
+     "als"
+    ]
+   ],
+   "hint": "Zeitverhältnis",
+   "explain": "PPA = gleichzeitig (als, während), PPP = vorzeitig (nachdem)."
+  },
+  {
+   "id": "lat-ndformen-01",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "Was ist ein Gerundium?",
+   "options": [
+    "ein substantivierter Infinitiv (z. B. ars scribendi = die Kunst des Schreibens)",
+    "ein Partizip Futur",
+    "ein Konjunktiv",
+    "ein Imperativ"
+   ],
+   "answer": 0,
+   "hint": "nd-Form als Substantiv",
+   "explain": "Das Gerundium dekliniert den Infinitiv: Genitiv scribendi, Dativ scribendo, ad scribendum, Ablativ scribendo."
+  },
+  {
+   "id": "lat-ndformen-02",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Genitiv des Gerundiums von „scribere“ (schreiben).",
+   "answers": [
+    "scribendi",
+    "Scribendi"
+   ],
+   "exact": true,
+   "hint": "-ndi",
+   "explain": "Gerundium: Präsensstamm + -nd- + Endung: scribendi (des Schreibens)."
+  },
+  {
+   "id": "lat-ndformen-03",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Ablativ des Gerundiums von „scribere“ (schreiben), z. B. „durch das Schreiben“.",
+   "answers": [
+    "scribendo",
+    "Scribendo"
+   ],
+   "exact": true,
+   "hint": "-ndo",
+   "explain": "Ablativ: scribendo = durch das Schreiben. „ad scribendum“ = zum Schreiben."
+  },
+  {
+   "id": "lat-ndformen-04",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Genitiv des Gerundiums von „legere“ (lesen).",
+   "answers": [
+    "legendi",
+    "Legendi"
+   ],
+   "exact": true,
+   "hint": "-ndi",
+   "explain": "Gerundium: Präsensstamm + -nd- + Endung: legendi (des Lesens)."
+  },
+  {
+   "id": "lat-ndformen-05",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Ablativ des Gerundiums von „legere“ (lesen), z. B. „durch das Lesen“.",
+   "answers": [
+    "legendo",
+    "Legendo"
+   ],
+   "exact": true,
+   "hint": "-ndo",
+   "explain": "Ablativ: legendo = durch das Lesen. „ad legendum“ = zum Lesen."
+  },
+  {
+   "id": "lat-ndformen-06",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Genitiv des Gerundiums von „discere“ (lernen).",
+   "answers": [
+    "discendi",
+    "Discendi"
+   ],
+   "exact": true,
+   "hint": "-ndi",
+   "explain": "Gerundium: Präsensstamm + -nd- + Endung: discendi (des Lernens)."
+  },
+  {
+   "id": "lat-ndformen-07",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Ablativ des Gerundiums von „discere“ (lernen), z. B. „durch das Lernen“.",
+   "answers": [
+    "discendo",
+    "Discendo"
+   ],
+   "exact": true,
+   "hint": "-ndo",
+   "explain": "Ablativ: discendo = durch das Lernen. „ad discendum“ = zum Lernen."
+  },
+  {
+   "id": "lat-ndformen-08",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Genitiv des Gerundiums von „pugnare“ (kämpfen).",
+   "answers": [
+    "pugnandi",
+    "Pugnandi"
+   ],
+   "exact": true,
+   "hint": "-ndi",
+   "explain": "Gerundium: Präsensstamm + -nd- + Endung: pugnandi (des Kämpfens)."
+  },
+  {
+   "id": "lat-ndformen-09",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Ablativ des Gerundiums von „pugnare“ (kämpfen), z. B. „durch das Kämpfen“.",
+   "answers": [
+    "pugnando",
+    "Pugnando"
+   ],
+   "exact": true,
+   "hint": "-ndo",
+   "explain": "Ablativ: pugnando = durch das Kämpfen. „ad pugnandum“ = zum Kämpfen."
+  },
+  {
+   "id": "lat-ndformen-10",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Genitiv des Gerundiums von „videre“ (sehen).",
+   "answers": [
+    "videndi",
+    "Videndi"
+   ],
+   "exact": true,
+   "hint": "-ndi",
+   "explain": "Gerundium: Präsensstamm + -nd- + Endung: videndi (des Sehens)."
+  },
+  {
+   "id": "lat-ndformen-11",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Ablativ des Gerundiums von „videre“ (sehen), z. B. „durch das Sehen“.",
+   "answers": [
+    "videndo",
+    "Videndo"
+   ],
+   "exact": true,
+   "hint": "-ndo",
+   "explain": "Ablativ: videndo = durch das Sehen. „ad videndum“ = zum Sehen."
+  },
+  {
+   "id": "lat-ndformen-12",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Genitiv des Gerundiums von „audire“ (hören).",
+   "answers": [
+    "audiendi",
+    "Audiendi"
+   ],
+   "exact": true,
+   "hint": "-ndi",
+   "explain": "Gerundium: Präsensstamm + -nd- + Endung: audiendi (des Hörens)."
+  },
+  {
+   "id": "lat-ndformen-13",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde den Ablativ des Gerundiums von „audire“ (hören), z. B. „durch das Hören“.",
+   "answers": [
+    "audiendo",
+    "Audiendo"
+   ],
+   "exact": true,
+   "hint": "-ndo",
+   "explain": "Ablativ: audiendo = durch das Hören. „ad audiendum“ = zum Hören."
+  },
+  {
+   "id": "lat-ndformen-14",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Discimus legendo.“ Wie übersetzt man das?",
+   "options": [
+    "Wir lernen durch das Lesen.",
+    "Wir lernen, um zu lesen.",
+    "Wir müssen lesen.",
+    "Wir lesen beim Lernen."
+   ],
+   "answer": 0,
+   "hint": "Ablativus instrumentalis",
+   "explain": "Ablativ des Gerundiums = Mittel: durch Lesen."
+  },
+  {
+   "id": "lat-ndformen-15",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Cupidus discendi“ bedeutet …",
+   "options": [
+    "begierig zu lernen / lernbegierig",
+    "gezwungen zu lernen",
+    "durch Lernen",
+    "beim Lernen"
+   ],
+   "answer": 0,
+   "hint": "Genitiv nach cupidus",
+   "explain": "cupidus + Genitiv; discendi ist Genitiv des Gerundiums."
+  },
+  {
+   "id": "lat-ndformen-16",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Ad pacem petendam legati venerunt.“ Welche nd-Form liegt vor?",
+   "options": [
+    "Gerundivum (attributiv)",
+    "Gerundium",
+    "PPA",
+    "Infinitiv"
+   ],
+   "answer": 0,
+   "hint": "Kongruenz mit Substantiv",
+   "explain": "petendam richtet sich nach pacem (Akk. Sg. f.) – also Gerundivum: „um den Frieden zu erbitten“."
+  },
+  {
+   "id": "lat-ndformen-17",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Carthago delenda est.“ Wie übersetzt man das prädikative Gerundivum?",
+   "options": [
+    "Karthago muss zerstört werden.",
+    "Karthago ist zerstört.",
+    "Karthago wird zerstören.",
+    "Karthago zerstört."
+   ],
+   "answer": 0,
+   "hint": "Gerundivum + esse",
+   "explain": "Gerundivum + esse = Notwendigkeit: „muss … werden“. Ein bekannter Ausspruch Catos des Älteren."
+  },
+  {
+   "id": "lat-ndformen-18",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Mihi laborandum est.“ Was bedeutet das?",
+   "options": [
+    "Ich muss arbeiten.",
+    "Ich arbeite gern.",
+    "Ich habe gearbeitet.",
+    "Man arbeitet für mich."
+   ],
+   "answer": 0,
+   "hint": "Dativ = wer muss?",
+   "explain": "Unpersönliches Gerundivum + Dativ des Urhebers (dativus auctoris): Ich muss arbeiten."
+  },
+  {
+   "id": "lat-ndformen-19",
+   "topic": "ndformen",
+   "format": "match",
+   "q": "Ordne die Form richtig zu.",
+   "pairs": [
+    [
+     "ars scribendi",
+     "Gerundium (Genitiv)"
+    ],
+    [
+     "libri legendi",
+     "Gerundivum (attributiv)"
+    ],
+    [
+     "Liber legendus est.",
+     "Gerundivum (prädikativ, Notwendigkeit)"
+    ],
+    [
+     "legens",
+     "Partizip Präsens Aktiv"
+    ]
+   ],
+   "hint": "Bezugswort?",
+   "explain": "Gerundium = Substantiv ohne Bezugswort; Gerundivum = Adjektiv, das sich nach einem Bezugswort richtet."
+  },
+  {
+   "id": "lat-ndformen-20",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Übersetze: „Haec epistula tibi scribenda est.“",
+   "answers": [
+    "Dieser Brief muss von dir geschrieben werden",
+    "Du musst diesen Brief schreiben"
+   ],
+   "hint": "Wer muss?",
+   "explain": "Gerundivum + esse = Notwendigkeit; tibi = dativus auctoris."
+  },
+  {
+   "id": "lat-ndformen-21",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Übersetze: „Tempus legendi non habeo.“",
+   "answers": [
+    "Ich habe keine Zeit zum Lesen",
+    "Ich habe keine Zeit zu lesen"
+   ],
+   "hint": "Genitiv des Gerundiums",
+   "explain": "legendi = Genitiv des Gerundiums, abhängig von tempus."
+  },
+  {
+   "id": "lat-ndformen-22",
+   "topic": "ndformen",
+   "format": "tf",
+   "q": "Ein Gerundivum richtet sich in Kasus, Numerus und Genus nach seinem Bezugswort.",
+   "answer": true,
+   "hint": "Adjektiv",
+   "explain": "Richtig. Es ist ein Verbaladjektiv: libros legendos, epistulam scribendam."
+  },
+  {
+   "id": "lat-ndformen-23",
+   "topic": "ndformen",
+   "format": "tf",
+   "q": "„Ars amandi“ heißt „die geliebte Kunst“.",
+   "answer": false,
+   "hint": "Gerundium",
+   "explain": "Falsch. amandi ist Genitiv des Gerundiums: „die Kunst des Liebens“ – so heißt ein Werk Ovids."
+  },
+  {
+   "id": "lat-ndformen-24",
+   "topic": "ndformen",
+   "format": "cloze",
+   "q": "Ergänze: „Ad urbem ___ (zum Verteidigen der Stadt) milites convenerunt.“",
+   "gaps": [
+    [
+     "defendendam",
+     "Defendendam"
+    ]
+   ],
+   "exact": true,
+   "hint": "Bezugswort urbem",
+   "explain": "Gerundivum: urbem defendendam (Akk. Sg. f.) = um die Stadt zu verteidigen."
+  },
+  {
+   "id": "lat-ndformen-25",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "Welche Form ist ein Gerundivum im Akkusativ Plural maskulin?",
+   "options": [
+    "laudandos",
+    "laudandum",
+    "laudandi",
+    "laudantes"
+   ],
+   "answer": 0,
+   "hint": "o-Deklination",
+   "explain": "laudandus, -a, -um → Akkusativ Plural maskulin laudandos."
+  },
+  {
+   "id": "lat-ndformen-26",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "Woran erkennt man nd-Formen?",
+   "options": [
+    "am Kennzeichen -nd- (bei i-/kons. Konjugation -end-)",
+    "am -ba-",
+    "am -isse-",
+    "am -urus"
+   ],
+   "answer": 0,
+   "hint": "-nd-",
+   "explain": "laudandum, monendum, regendum, audiendum."
+  },
+  {
+   "id": "lat-ndformen-27",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Hominum causa“ und „pugnandi causa“: Was bedeutet causa mit Genitiv?",
+   "options": [
+    "wegen / um … zu",
+    "mit",
+    "gegen",
+    "ohne"
+   ],
+   "answer": 0,
+   "hint": "causa nachgestellt",
+   "explain": "causa (nachgestellt) + Genitiv = wegen: pugnandi causa = um zu kämpfen, des Kämpfens wegen."
+  },
+  {
+   "id": "lat-ndformen-28",
+   "topic": "ndformen",
+   "format": "order",
+   "q": "Bringe die Kasus des Gerundiums von „legere“ in die Reihenfolge Genitiv – Dativ – Akkusativ (mit ad) – Ablativ.",
+   "items": [
+    "legendi",
+    "legendo (Dativ)",
+    "ad legendum",
+    "legendo (Ablativ)"
+   ],
+   "hint": "kein Nominativ",
+   "explain": "Das Gerundium hat keinen Nominativ; dafür steht der Infinitiv."
+  },
+  {
+   "id": "lat-ndformen-29",
+   "topic": "ndformen",
+   "format": "free",
+   "q": "Erkläre den Unterschied zwischen Gerundium und Gerundivum an „cupidus videndi“ und „cupidus urbis videndae“.",
+   "model": "cupidus videndi: Gerundium, substantivierter Infinitiv ohne Bezugswort (begierig zu sehen). cupidus urbis videndae: Gerundivum, richtet sich nach urbis (Gen. Sg. f.) – begierig, die Stadt zu sehen. Gleiche Bedeutung, Gerundivum ersetzt Gerundium mit Objekt.",
+   "criteria": [
+    "Gerundium erkannt",
+    "Gerundivum mit Bezugswort",
+    "Übersetzungen",
+    "Unterschied klar"
+   ]
+  },
+  {
+   "id": "lat-ndformen-30",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde das Gerundivum (Nom. Sg. m.) von „legere“ (lesen).",
+   "answers": [
+    "legendus",
+    "Legendus"
+   ],
+   "exact": true,
+   "hint": "-ndus",
+   "explain": "Gerundivum: Präsensstamm + -nd- + -us, -a, -um: legendus (einer, der lesen werden muss)."
+  },
+  {
+   "id": "lat-ndformen-31",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde das Gerundivum (Nom. Sg. m.) von „defendere“ (verteidigen).",
+   "answers": [
+    "defendendus",
+    "Defendendus"
+   ],
+   "exact": true,
+   "hint": "-ndus",
+   "explain": "Gerundivum: Präsensstamm + -nd- + -us, -a, -um: defendendus (einer, der verteidigen werden muss)."
+  },
+  {
+   "id": "lat-ndformen-32",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde das Gerundivum (Nom. Sg. m.) von „laudare“ (loben).",
+   "answers": [
+    "laudandus",
+    "Laudandus"
+   ],
+   "exact": true,
+   "hint": "-ndus",
+   "explain": "Gerundivum: Präsensstamm + -nd- + -us, -a, -um: laudandus (einer, der loben werden muss)."
+  },
+  {
+   "id": "lat-ndformen-33",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde das Gerundivum (Nom. Sg. m.) von „audire“ (hören).",
+   "answers": [
+    "audiendus",
+    "Audiendus"
+   ],
+   "exact": true,
+   "hint": "-ndus",
+   "explain": "Gerundivum: Präsensstamm + -nd- + -us, -a, -um: audiendus (einer, der hören werden muss)."
+  },
+  {
+   "id": "lat-ndformen-34",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Bilde das Gerundivum (Nom. Sg. m.) von „monere“ (mahnen).",
+   "answers": [
+    "monendus",
+    "Monendus"
+   ],
+   "exact": true,
+   "hint": "-ndus",
+   "explain": "Gerundivum: Präsensstamm + -nd- + -us, -a, -um: monendus (einer, der mahnen werden muss)."
+  },
+  {
+   "id": "lat-ndformen-35",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Übersetze: „Libri legendi sunt.“",
+   "answers": [
+    "Die Bücher müssen gelesen werden",
+    "Man muss die Bücher lesen"
+   ],
+   "hint": "nd-Form bestimmen",
+   "explain": "Gerundivum + esse."
+  },
+  {
+   "id": "lat-ndformen-36",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Übersetze: „Nobis pugnandum est.“",
+   "answers": [
+    "Wir müssen kämpfen"
+   ],
+   "hint": "nd-Form bestimmen",
+   "explain": "unpersönliches Gerundivum + dativus auctoris."
+  },
+  {
+   "id": "lat-ndformen-37",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Übersetze: „Venimus ad te salutandum.“",
+   "answers": [
+    "Wir sind gekommen, um dich zu begrüßen",
+    "Wir kamen, um dich zu begrüßen"
+   ],
+   "hint": "nd-Form bestimmen",
+   "explain": "ad + Gerundivum = Zweck."
+  },
+  {
+   "id": "lat-ndformen-38",
+   "topic": "ndformen",
+   "format": "short",
+   "q": "Übersetze: „In legendo multa didici.“",
+   "answers": [
+    "Beim Lesen habe ich viel gelernt",
+    "Beim Lesen lernte ich vieles",
+    "Beim Lesen habe ich vieles gelernt"
+   ],
+   "hint": "nd-Form bestimmen",
+   "explain": "in + Ablativ des Gerundiums = beim."
+  },
+  {
+   "id": "lat-ndformen-39",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Consilium urbis capiendae“ bedeutet …",
+   "options": [
+    "der Plan, die Stadt einzunehmen",
+    "die eingenommene Stadt",
+    "die Stadt nimmt einen Plan",
+    "der Plan der Stadt"
+   ],
+   "answer": 0,
+   "hint": "Gerundivum attributiv",
+   "explain": "Gerundivum im Genitiv: urbis capiendae."
+  },
+  {
+   "id": "lat-ndformen-40",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "Wie heißt der Dativ, der beim Gerundivum + esse die handelnde Person nennt?",
+   "options": [
+    "dativus auctoris",
+    "dativus finalis",
+    "dativus possessivus",
+    "dativus commodi"
+   ],
+   "answer": 0,
+   "hint": "auctor = Urheber",
+   "explain": "Mihi legendum est = Ich muss lesen (wörtlich: Von mir muss gelesen werden)."
+  },
+  {
+   "id": "lat-ndformen-41",
+   "topic": "ndformen",
+   "format": "tf",
+   "q": "„Agenda“ (Tagesordnung) ist eigentlich ein lateinisches Gerundivum.",
+   "answer": true,
+   "hint": "agere",
+   "explain": "Richtig: agenda = Dinge, die getan werden müssen."
+  },
+  {
+   "id": "lat-ndformen-42",
+   "topic": "ndformen",
+   "format": "tf",
+   "q": "„Memorandum“ bedeutet wörtlich „etwas, an das man sich erinnern muss“.",
+   "answer": true,
+   "hint": "Gerundivum",
+   "explain": "Richtig: Gerundivum von memorare."
+  },
+  {
+   "id": "lat-ndformen-43",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "Welcher Name ist ein Gerundivum?",
+   "options": [
+    "Amanda (die geliebt werden muss)",
+    "Julia",
+    "Claudia",
+    "Marcus"
+   ],
+   "answer": 0,
+   "hint": "-nd-",
+   "explain": "Amanda kommt von amare: „die Liebenswerte“."
+  },
+  {
+   "id": "lat-ndformen-44",
+   "topic": "ndformen",
+   "format": "match",
+   "q": "Ordne das Fremdwort dem Gerundivum zu.",
+   "pairs": [
+    [
+     "Agenda",
+     "agere"
+    ],
+    [
+     "Referendum",
+     "referre"
+    ],
+    [
+     "Dividende",
+     "dividere"
+    ],
+    [
+     "Addendum",
+     "addere"
+    ]
+   ],
+   "hint": "-nd-",
+   "explain": "Viele Fremdwörter stammen von Gerundiven."
+  },
+  {
+   "id": "lat-ndformen-45",
+   "topic": "ndformen",
+   "format": "order",
+   "q": "Ordne die Übersetzungsschritte bei „Haec verba memoria tenenda sunt.“",
+   "items": [
+    "Prädikat suchen: tenenda sunt",
+    "Gerundivum + esse erkennen = müssen",
+    "Subjekt: haec verba",
+    "übersetzen: Diese Wörter müssen im Gedächtnis behalten werden"
+   ],
+   "hint": "Prädikat zuerst",
+   "explain": "Erst Prädikat, dann Konstruktion, dann Satzglieder."
+  },
+  {
+   "id": "lat-ndformen-46",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Natura non facit saltus.“ – Was bedeutet „facit“ hier?",
+   "options": [
+    "macht",
+    "wird gemacht",
+    "hat gemacht",
+    "soll machen"
+   ],
+   "answer": 0,
+   "hint": "Präsens aktiv",
+   "explain": "facere, facio, feci, factum = machen; die Natur macht keine Sprünge."
+  },
+  {
+   "id": "lat-ndformen-47",
+   "topic": "ndformen",
+   "format": "mc",
+   "q": "„Docendo discimus.“ Was bedeutet das?",
+   "options": [
+    "Durch Lehren lernen wir.",
+    "Wir lernen, um zu lehren.",
+    "Wir müssen lehren.",
+    "Wir haben gelehrt."
+   ],
+   "answer": 0,
+   "hint": "Ablativ des Gerundiums",
+   "explain": "docendo = Ablativ des Gerundiums (Mittel). Spruch nach Seneca."
+  },
+  {
+   "id": "lat-ndformen-48",
+   "topic": "ndformen",
+   "format": "cloze",
+   "q": "„Sapere aude!“ – Ergänze die Übersetzung: ___ es, dich deines eigenen ___ zu bedienen!",
+   "gaps": [
+    [
+     "Wage"
+    ],
+    [
+     "Verstandes"
+    ]
+   ],
+   "hint": "audere = wagen",
+   "explain": "Horaz; Kant machte den Satz zum Wahlspruch der Aufklärung."
+  },
+  {
+   "id": "lat-komparation-01",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Komparativ (Nom. Sg. m.) von „longus“ (lang).",
+   "answers": [
+    "longior",
+    "Longior"
+   ],
+   "exact": true,
+   "hint": "-ior",
+   "explain": "Komparativ: Stamm + -ior: longior. Superlativ: longissimus."
+  },
+  {
+   "id": "lat-komparation-02",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Superlativ (Nom. Sg. m.) von „longus“ (lang).",
+   "answers": [
+    "longissimus",
+    "Longissimus"
+   ],
+   "exact": true,
+   "hint": "-issimus / -errimus / -illimus",
+   "explain": "Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: longissimus."
+  },
+  {
+   "id": "lat-komparation-03",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Komparativ (Nom. Sg. m.) von „fortis“ (tapfer).",
+   "answers": [
+    "fortior",
+    "Fortior"
+   ],
+   "exact": true,
+   "hint": "-ior",
+   "explain": "Komparativ: Stamm + -ior: fortior. Superlativ: fortissimus."
+  },
+  {
+   "id": "lat-komparation-04",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Superlativ (Nom. Sg. m.) von „fortis“ (tapfer).",
+   "answers": [
+    "fortissimus",
+    "Fortissimus"
+   ],
+   "exact": true,
+   "hint": "-issimus / -errimus / -illimus",
+   "explain": "Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: fortissimus."
+  },
+  {
+   "id": "lat-komparation-05",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Komparativ (Nom. Sg. m.) von „felix“ (glücklich).",
+   "answers": [
+    "felicior",
+    "Felicior"
+   ],
+   "exact": true,
+   "hint": "-ior",
+   "explain": "Komparativ: Stamm + -ior: felicior. Superlativ: felicissimus."
+  },
+  {
+   "id": "lat-komparation-06",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Superlativ (Nom. Sg. m.) von „felix“ (glücklich).",
+   "answers": [
+    "felicissimus",
+    "Felicissimus"
+   ],
+   "exact": true,
+   "hint": "-issimus / -errimus / -illimus",
+   "explain": "Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: felicissimus."
+  },
+  {
+   "id": "lat-komparation-07",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Komparativ (Nom. Sg. m.) von „pulcher“ (schön).",
+   "answers": [
+    "pulchrior",
+    "Pulchrior"
+   ],
+   "exact": true,
+   "hint": "-ior",
+   "explain": "Komparativ: Stamm + -ior: pulchrior. Superlativ: pulcherrimus."
+  },
+  {
+   "id": "lat-komparation-08",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Superlativ (Nom. Sg. m.) von „pulcher“ (schön).",
+   "answers": [
+    "pulcherrimus",
+    "Pulcherrimus"
+   ],
+   "exact": true,
+   "hint": "-issimus / -errimus / -illimus",
+   "explain": "Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: pulcherrimus."
+  },
+  {
+   "id": "lat-komparation-09",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Komparativ (Nom. Sg. m.) von „facilis“ (leicht).",
+   "answers": [
+    "facilior",
+    "Facilior"
+   ],
+   "exact": true,
+   "hint": "-ior",
+   "explain": "Komparativ: Stamm + -ior: facilior. Superlativ: facillimus."
+  },
+  {
+   "id": "lat-komparation-10",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Superlativ (Nom. Sg. m.) von „facilis“ (leicht).",
+   "answers": [
+    "facillimus",
+    "Facillimus"
+   ],
+   "exact": true,
+   "hint": "-issimus / -errimus / -illimus",
+   "explain": "Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: facillimus."
+  },
+  {
+   "id": "lat-komparation-11",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Komparativ (Nom. Sg. m.) von „altus“ (hoch).",
+   "answers": [
+    "altior",
+    "Altior"
+   ],
+   "exact": true,
+   "hint": "-ior",
+   "explain": "Komparativ: Stamm + -ior: altior. Superlativ: altissimus."
+  },
+  {
+   "id": "lat-komparation-12",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde den Superlativ (Nom. Sg. m.) von „altus“ (hoch).",
+   "answers": [
+    "altissimus",
+    "Altissimus"
+   ],
+   "exact": true,
+   "hint": "-issimus / -errimus / -illimus",
+   "explain": "Superlativ meist -issimus; auf -er: -errimus; facilis/similis …: -illimus. Hier: altissimus."
+  },
+  {
+   "id": "lat-komparation-13",
+   "topic": "komparation",
+   "format": "match",
+   "q": "Ordne die unregelmäßige Steigerung zu.",
+   "pairs": [
+    [
+     "bonus – melior",
+     "optimus"
+    ],
+    [
+     "malus – peior",
+     "pessimus"
+    ],
+    [
+     "magnus – maior",
+     "maximus"
+    ],
+    [
+     "parvus – minor",
+     "minimus"
+    ]
+   ],
+   "hint": "Fremdwörter helfen",
+   "explain": "Diese Adjektive steigern unregelmäßig (Fremdwörter: Optimist, Pessimist, Maximum, Minimum)."
+  },
+  {
+   "id": "lat-komparation-14",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Wie lautet das Adverb im Positiv zu „celer“ (schnell)?",
+   "options": [
+    "celeriter",
+    "celere",
+    "celerius",
+    "celerrime"
+   ],
+   "answer": 0,
+   "hint": "-iter",
+   "explain": "Adjektive der 3. Deklination bilden das Adverb meist mit -iter: celeriter. Komparativ celerius, Superlativ celerrime."
+  },
+  {
+   "id": "lat-komparation-15",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "„Marcus maior est quam Quintus.“ Was bedeutet das?",
+   "options": [
+    "Marcus ist größer/älter als Quintus.",
+    "Marcus ist der größte.",
+    "Marcus ist sehr groß.",
+    "Marcus ist so groß wie Quintus."
+   ],
+   "answer": 0,
+   "hint": "quam = als",
+   "explain": "Komparativ + quam = Vergleich: „größer als“."
+  },
+  {
+   "id": "lat-komparation-16",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "„Marcus maior Quinto est.“ In welchem Kasus steht Quinto?",
+   "options": [
+    "Ablativ (ablativus comparationis)",
+    "Dativ",
+    "Genitiv",
+    "Akkusativ"
+   ],
+   "answer": 0,
+   "hint": "Vergleichsablativ",
+   "explain": "Statt quam kann der Vergleichsablativ stehen: maior Quinto = größer als Quintus."
+  },
+  {
+   "id": "lat-komparation-17",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Was kann „altissimus“ bedeuten?",
+   "options": [
+    "der höchste oder sehr hoch",
+    "höher",
+    "zu hoch",
+    "ziemlich hoch"
+   ],
+   "answer": 0,
+   "hint": "Elativ",
+   "explain": "Der Superlativ steht auch als Elativ: sehr hoch."
+  },
+  {
+   "id": "lat-komparation-18",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Was kann der Komparativ ohne Vergleich bedeuten, z. B. „senior“?",
+   "options": [
+    "ziemlich alt / zu alt",
+    "der älteste",
+    "sehr jung",
+    "gleich alt"
+   ],
+   "answer": 0,
+   "hint": "absoluter Komparativ",
+   "explain": "Absoluter Komparativ: ziemlich, allzu. Senior = der Ältere, auch ein „ziemlich Alter“."
+  },
+  {
+   "id": "lat-komparation-19",
+   "topic": "komparation",
+   "format": "cloze",
+   "q": "Ergänze die Adverbien: bene – ___ – optime; male – peius – ___.",
+   "gaps": [
+    [
+     "melius",
+     "Melius"
+    ],
+    [
+     "pessime",
+     "Pessime"
+    ]
+   ],
+   "exact": true,
+   "hint": "zum Adjektiv bonus/malus",
+   "explain": "Adverb-Steigerung: bene, melius, optime; male, peius, pessime."
+  },
+  {
+   "id": "lat-komparation-20",
+   "topic": "komparation",
+   "format": "tf",
+   "q": "„multi“ (viele) steigert zu „plures – plurimi“.",
+   "answer": true,
+   "hint": "plus",
+   "explain": "Richtig. Daher kommt das Wort Plural."
+  },
+  {
+   "id": "lat-komparation-21",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "„Quam celerrime“ bedeutet …",
+   "options": [
+    "so schnell wie möglich",
+    "schneller als",
+    "sehr langsam",
+    "wie schnell?"
+   ],
+   "answer": 0,
+   "hint": "quam + Superlativ",
+   "explain": "quam + Superlativ = möglichst: quam celerrime = so schnell wie möglich."
+  },
+  {
+   "id": "lat-komparation-22",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „velle“ (wollen) die 1. Person Singular Präsens Indikativ.",
+   "answers": [
+    "volo",
+    "Volo"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "velle ist unregelmäßig (verbum anomalum): volo, vis, vult, volumus, vultis, volunt."
+  },
+  {
+   "id": "lat-komparation-23",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „velle“ (wollen) die 3. Person Singular Präsens Indikativ.",
+   "answers": [
+    "vult",
+    "Vult"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "velle ist unregelmäßig (verbum anomalum): volo, vis, vult, volumus, vultis, volunt."
+  },
+  {
+   "id": "lat-komparation-24",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „velle“ (wollen) die 2. Person Plural Präsens Indikativ.",
+   "answers": [
+    "vultis",
+    "Vultis"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "velle ist unregelmäßig (verbum anomalum): volo, vis, vult, volumus, vultis, volunt."
+  },
+  {
+   "id": "lat-komparation-25",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „velle“ (wollen) die 3. Person Plural Präsens Indikativ.",
+   "answers": [
+    "volunt",
+    "Volunt"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "velle ist unregelmäßig (verbum anomalum): volo, vis, vult, volumus, vultis, volunt."
+  },
+  {
+   "id": "lat-komparation-26",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „nolle“ (nicht wollen) die 1. Person Singular Präsens Indikativ.",
+   "answers": [
+    "nolo",
+    "Nolo"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "nolle ist unregelmäßig (verbum anomalum): nolo, non vis, non vult, nolumus, non vultis, nolunt."
+  },
+  {
+   "id": "lat-komparation-27",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „nolle“ (nicht wollen) die 3. Person Singular Präsens Indikativ.",
+   "answers": [
+    "non vult",
+    "Non vult"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "nolle ist unregelmäßig (verbum anomalum): nolo, non vis, non vult, nolumus, non vultis, nolunt."
+  },
+  {
+   "id": "lat-komparation-28",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „nolle“ (nicht wollen) die 2. Person Plural Präsens Indikativ.",
+   "answers": [
+    "non vultis",
+    "Non vultis"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "nolle ist unregelmäßig (verbum anomalum): nolo, non vis, non vult, nolumus, non vultis, nolunt."
+  },
+  {
+   "id": "lat-komparation-29",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „nolle“ (nicht wollen) die 3. Person Plural Präsens Indikativ.",
+   "answers": [
+    "nolunt",
+    "Nolunt"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "nolle ist unregelmäßig (verbum anomalum): nolo, non vis, non vult, nolumus, non vultis, nolunt."
+  },
+  {
+   "id": "lat-komparation-30",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ferre“ (tragen, bringen) die 1. Person Singular Präsens Indikativ.",
+   "answers": [
+    "fero",
+    "Fero"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ferre ist unregelmäßig (verbum anomalum): fero, fers, fert, ferimus, fertis, ferunt."
+  },
+  {
+   "id": "lat-komparation-31",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ferre“ (tragen, bringen) die 3. Person Singular Präsens Indikativ.",
+   "answers": [
+    "fert",
+    "Fert"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ferre ist unregelmäßig (verbum anomalum): fero, fers, fert, ferimus, fertis, ferunt."
+  },
+  {
+   "id": "lat-komparation-32",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ferre“ (tragen, bringen) die 2. Person Plural Präsens Indikativ.",
+   "answers": [
+    "fertis",
+    "Fertis"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ferre ist unregelmäßig (verbum anomalum): fero, fers, fert, ferimus, fertis, ferunt."
+  },
+  {
+   "id": "lat-komparation-33",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ferre“ (tragen, bringen) die 3. Person Plural Präsens Indikativ.",
+   "answers": [
+    "ferunt",
+    "Ferunt"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ferre ist unregelmäßig (verbum anomalum): fero, fers, fert, ferimus, fertis, ferunt."
+  },
+  {
+   "id": "lat-komparation-34",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ire“ (gehen) die 1. Person Singular Präsens Indikativ.",
+   "answers": [
+    "eo",
+    "Eo"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ire ist unregelmäßig (verbum anomalum): eo, is, it, imus, itis, eunt."
+  },
+  {
+   "id": "lat-komparation-35",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ire“ (gehen) die 3. Person Singular Präsens Indikativ.",
+   "answers": [
+    "it",
+    "It"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ire ist unregelmäßig (verbum anomalum): eo, is, it, imus, itis, eunt."
+  },
+  {
+   "id": "lat-komparation-36",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ire“ (gehen) die 2. Person Plural Präsens Indikativ.",
+   "answers": [
+    "itis",
+    "Itis"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ire ist unregelmäßig (verbum anomalum): eo, is, it, imus, itis, eunt."
+  },
+  {
+   "id": "lat-komparation-37",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Bilde von „ire“ (gehen) die 3. Person Plural Präsens Indikativ.",
+   "answers": [
+    "eunt",
+    "Eunt"
+   ],
+   "exact": true,
+   "hint": "Formen auswendig lernen",
+   "explain": "ire ist unregelmäßig (verbum anomalum): eo, is, it, imus, itis, eunt."
+  },
+  {
+   "id": "lat-komparation-38",
+   "topic": "komparation",
+   "format": "match",
+   "q": "Ordne die Stammformen dem Verb zu.",
+   "pairs": [
+    [
+     "fero, ferre, tuli, latum",
+     "tragen, bringen"
+    ],
+    [
+     "volo, velle, volui",
+     "wollen"
+    ],
+    [
+     "malo, malle, malui",
+     "lieber wollen"
+    ],
+    [
+     "fio, fieri, factus sum",
+     "werden, geschehen"
+    ]
+   ],
+   "hint": "tuli, latum",
+   "explain": "Verba anomala haben besondere Stammformen; ferre ist besonders unregelmäßig."
+  },
+  {
+   "id": "lat-komparation-39",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "„Quid fit?“ Was bedeutet das?",
+   "options": [
+    "Was geschieht?",
+    "Was machst du?",
+    "Wer ist da?",
+    "Wohin gehst du?"
+   ],
+   "answer": 0,
+   "hint": "fieri",
+   "explain": "fieri = werden, geschehen; es dient auch als Passiv zu facere."
+  },
+  {
+   "id": "lat-komparation-40",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Welche Form ist Passiv Präsens von „ferre“ (3. Sg.)?",
+   "options": [
+    "fertur",
+    "fert",
+    "feretur",
+    "latus est"
+   ],
+   "answer": 0,
+   "hint": "-tur",
+   "explain": "fertur = er wird getragen; auch „man sagt, er …“ (fertur + NcI)."
+  },
+  {
+   "id": "lat-komparation-41",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "„Noli me tangere!“ Was bedeutet das?",
+   "options": [
+    "Berühre mich nicht!",
+    "Ich will dich berühren.",
+    "Er berührt mich nicht.",
+    "Du hast mich nicht berührt."
+   ],
+   "answer": 0,
+   "hint": "noli + Infinitiv",
+   "explain": "noli/nolite + Infinitiv = verneinter Befehl. Der Satz stammt aus der lateinischen Bibel (Vulgata, Johannes 20,17)."
+  },
+  {
+   "id": "lat-komparation-42",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Was bedeutet „malle“?",
+   "options": [
+    "lieber wollen",
+    "schlecht sein",
+    "nicht wollen",
+    "müssen"
+   ],
+   "answer": 0,
+   "hint": "magis velle",
+   "explain": "malle = magis velle (lieber wollen): malo pacem quam bellum."
+  },
+  {
+   "id": "lat-komparation-43",
+   "topic": "komparation",
+   "format": "short",
+   "q": "Übersetze: „Pacem quam bellum malumus.“",
+   "answers": [
+    "Wir wollen lieber Frieden als Krieg",
+    "Wir wollen den Frieden lieber als den Krieg"
+   ],
+   "hint": "malle",
+   "explain": "malumus = wir wollen lieber; quam = als."
+  },
+  {
+   "id": "lat-komparation-44",
+   "topic": "komparation",
+   "format": "tf",
+   "q": "„tulit“ ist eine Form von „ferre“.",
+   "answer": true,
+   "hint": "tuli",
+   "explain": "Richtig. Stammformen: fero, ferre, tuli, latum. tulit = er trug / hat getragen."
+  },
+  {
+   "id": "lat-komparation-45",
+   "topic": "komparation",
+   "format": "cloze",
+   "q": "Ergänze die Komposita von ferre: af-ferre = herbei___; ef-ferre = hinaus___.",
+   "gaps": [
+    [
+     "bringen",
+     "tragen"
+    ],
+    [
+     "tragen",
+     "bringen"
+    ]
+   ],
+   "hint": "ad + ferre, ex + ferre",
+   "explain": "Viele Komposita: afferre, efferre, conferre, referre, offerre."
+  },
+  {
+   "id": "lat-komparation-46",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Welche Bedeutung hat „referre“?",
+   "options": [
+    "zurückbringen; berichten",
+    "verlieren",
+    "hassen",
+    "schlafen"
+   ],
+   "answer": 0,
+   "hint": "Referat",
+   "explain": "re-ferre = zurückbringen, berichten. Daher: Referat."
+  },
+  {
+   "id": "lat-komparation-47",
+   "topic": "komparation",
+   "format": "mc",
+   "q": "Welche Form ist der Superlativ von „similis“ (ähnlich)?",
+   "options": [
+    "simillimus",
+    "similissimus",
+    "similior",
+    "simile"
+   ],
+   "answer": 0,
+   "hint": "-illimus",
+   "explain": "Adjektive wie facilis, difficilis, similis bilden den Superlativ auf -illimus."
+  },
+  {
+   "id": "lat-komparation-48",
+   "topic": "komparation",
+   "format": "tf",
+   "q": "„Citius, altius, fortius“ sind Komparative von Adverbien.",
+   "answer": true,
+   "hint": "-ius",
+   "explain": "Richtig: schneller, höher, stärker – das olympische Motto."
   }
  ]
 }
