@@ -1,0 +1,111 @@
+{
+ "subject_words": [],
+ "keywords": {
+  "usa_naturraum": [
+   "usa",
+   "nordamerika",
+   "rocky",
+   "appalach",
+   "mississippi",
+   "tornado",
+   "hurrikan",
+   "plains",
+   "naturgefahr",
+   "kordilleren"
+  ],
+  "amerika_bevoelkerung": [
+   "push",
+   "pull",
+   "migration",
+   "urbanisierung",
+   "verstaedterung",
+   "megastadt",
+   "favela",
+   "hispanic",
+   "segregation",
+   "lateinamerika"
+  ],
+  "amerika_wirtschaft": [
+   "bruttoinlandsprodukt",
+   "bip",
+   "bruttonationaleinkommen",
+   "export",
+   "import",
+   "handelsbilanz",
+   "sunbelt",
+   "belt",
+   "wirtschaftssektor",
+   "brasilien"
+  ],
+  "ressourcen_konflikte": [
+   "sibirien",
+   "zentralasien",
+   "australien",
+   "ressource",
+   "aborigine",
+   "ethnie",
+   "identitaet",
+   "konflikt",
+   "kasachstan",
+   "permafrost"
+  ],
+  "aralsee": [
+   "aral",
+   "syndrom",
+   "darja",
+   "baumwoll",
+   "bewaesserung",
+   "wassernutzung",
+   "virtuell",
+   "versalz"
+  ],
+  "boden": [
+   "bodenbild",
+   "bodentyp",
+   "bodenart",
+   "bodenprofil",
+   "podsol",
+   "schwarzerde",
+   "humus",
+   "humifizierung",
+   "mineralisierung",
+   "loess"
+  ],
+  "wetter": [
+   "wetter",
+   "luftdruck",
+   "isobare",
+   "hochdruck",
+   "tiefdruck",
+   "kaltfront",
+   "warmfront",
+   "foehn",
+   "luftmasse",
+   "gewitter"
+  ],
+  "landschaft": [
+   "kulturlandschaft",
+   "naturlandschaft",
+   "landschaftspflege",
+   "geooekosystem",
+   "nationalpark",
+   "biosphaere",
+   "naturschutz",
+   "hainich",
+   "talsperre",
+   "landnutzung"
+  ],
+  "demografie": [
+   "demograf",
+   "demograph",
+   "ueberalterung",
+   "alterung",
+   "bevoelkerungspyramide",
+   "raumplanung",
+   "raumordnung",
+   "flaechennutzungsplan",
+   "pendler",
+   "gebietsreform"
+  ]
+ }
+}

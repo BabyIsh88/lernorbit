@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/geografie.json (Geografie Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/geografie.json (Geografie Gymnasium Thüringen, Klasse 5 bis 10).
 
 Aufruf: python tools/gen_geografie.py mathewelt/backend/mathewelt/packs/geografie.json
 
@@ -114,6 +114,15 @@ TOPICS = [
     {"id": "formung", "name": "Eis, Wasser und Wind formen die Erde", "grade": "7/8"},
     {"id": "regionen", "name": "Afrika, Lateinamerika und Asien auf der Karte", "grade": "7/8"},
     {"id": "nachhaltigkeit", "name": "Nachhaltigkeit, Wald und Klimaschutz", "grade": "7/8"},
+    {"id": "usa_naturraum", "name": "USA: Naturraum und Naturgefahren", "grade": "9/10"},
+    {"id": "amerika_bevoelkerung", "name": "Amerika: Bevölkerung, Migration und Städte", "grade": "9/10"},
+    {"id": "amerika_wirtschaft", "name": "Amerika: Wirtschaft und Handel (BIP, BNE, Export, Import)", "grade": "9/10"},
+    {"id": "ressourcen_konflikte", "name": "Nord- und Zentralasien, Australien: Ressourcen und Konflikte", "grade": "9/10"},
+    {"id": "aralsee", "name": "Aralsee-Syndrom und Wassernutzung", "grade": "9/10"},
+    {"id": "boden", "name": "Böden: Bodenbildung und Bodentypen", "grade": "9/10"},
+    {"id": "wetter", "name": "Wetter und Wetterkarten", "grade": "9/10"},
+    {"id": "landschaft", "name": "Landschaft, Geoökosysteme und Naturschutz in Thüringen", "grade": "9/10"},
+    {"id": "demografie", "name": "Demografischer Wandel, Raumplanung und Mobilität", "grade": "9/10"},
 ]
 
 # ------------------------------------------------------------------ Kontinente und Ozeane
@@ -1182,8 +1191,1368 @@ free("Beschreibe in 2 bis 3 Sätzen, was deine Familie beim Weihnachtsbaum nachh
      ["regional oder Bio genannt", "Verwertung nach Weihnachten oder Topfbaum genannt"])
 
 
+# ================================================================== Klassenstufe 9/10 (Lehrplan 2012, Kap. 2.3)
+
+
+def calcs(q, answers, explain, hint=""):
+    """Rechenaufgabe mit mehreren erlaubten Schreibweisen (z. B. „4 000“ und „4000“), ohne Tippfehler-Toleranz."""
+    add("short", q, explain, hint, answers=answers, strict=True)
+
+# ------------------------------------------------------------------ 9/10: USA – Naturraum und Naturgefahren
+topic("usa_naturraum")
+mc("Welches Gebirge zieht sich im Westen der USA von Nord nach Süd?", ["Rocky Mountains", "Appalachen", "Ural", "Anden"], 0,
+   "Die Rocky Mountains gehören zu den Kordilleren, die sich an der ganzen Westseite Amerikas entlangziehen.",
+   "Es ist ein junges Hochgebirge im Westen.")
+mc("Welches Gebirge liegt im Osten der USA?", ["Appalachen", "Rocky Mountains", "Sierra Nevada", "Kaskadengebirge"], 0,
+   "Die Appalachen sind ein altes, stark abgetragenes Mittelgebirge. Ihre Gipfel sind kaum über 2000 m hoch.",
+   "Es ist ein altes Mittelgebirge nahe der Atlantikküste.")
+order("Ordne die Großlandschaften der USA von West nach Ost.",
+      ["Küstengebirge am Pazifik", "Rocky Mountains", "Great Plains", "Zentrales Tiefland am Mississippi", "Appalachen",
+       "Atlantische Küstenebene"],
+      "Im Westen liegen die jungen Kordilleren, in der Mitte weite Ebenen und im Osten das alte Gebirge der Appalachen und die Küstenebene.",
+      "Beginne am Pazifik und denke an die Kordilleren.")
+tf("Die großen Gebirge der USA verlaufen vor allem von Norden nach Süden.", True,
+   "Richtig. Rocky Mountains und Appalachen verlaufen meridional (Nord–Süd). Dazwischen liegen offene Ebenen.",
+   "Schau auf eine physische Karte Nordamerikas.")
+mc("Welcher Fluss bildet mit seinen Nebenflüssen das größte Flusssystem Nordamerikas?", ["Mississippi", "Colorado", "Hudson", "Rio Grande"], 0,
+   "Mississippi und Missouri entwässern fast die ganze Mitte der USA und münden bei New Orleans in den Golf von Mexiko.",
+   "Der Name kommt aus einer Sprache der Ureinwohner und bedeutet „großer Fluss“.")
+mc("In welches Meer mündet der Mississippi?", ["Golf von Mexiko", "Pazifischer Ozean", "Hudsonbucht", "Karibisches Meer"], 0,
+   "Der Mississippi bildet bei New Orleans ein großes Delta im Golf von Mexiko.", "Das Meer liegt südlich der USA.")
+short("Wie heißen die fünf großen Seen an der Grenze zwischen den USA und Kanada zusammen? (deutscher Name)",
+      ["Große Seen", "die Großen Seen", "Great Lakes"],
+      "Die Großen Seen (Oberer See, Michigansee, Huronsee, Eriesee, Ontariosee) entstanden in der Eiszeit durch Gletscher.",
+      "Englisch: Great Lakes.")
+mc("Wie sind die Großen Seen entstanden?", ["Eiszeitliche Gletscher haben die Becken ausgeschürft.", "durch einen Meteoriteneinschlag",
+   "durch Vulkanausbrüche", "Menschen haben sie gebaut."], 0,
+   "Riesige Gletscher schürften in der Eiszeit tiefe Becken aus, die sich danach mit Schmelzwasser füllten.",
+   "Denke an die Eiszeit, die auch Norddeutschland geformt hat.")
+mc("Welcher Fluss hat den Grand Canyon geschaffen?", ["Colorado", "Mississippi", "Ohio", "Missouri"], 0,
+   "Der Colorado hat sich über Millionen Jahre bis zu etwa 1800 m tief in das Hochland eingeschnitten.",
+   "Ein Bundesstaat hat den gleichen Namen.")
+match("Ordne jeder Landschaft der USA ihr Merkmal zu.",
+      [["Great Plains", "weite, trockene Grasebenen östlich der Rocky Mountains"],
+       ["Death Valley", "heißester und trockenster Ort Nordamerikas"],
+       ["Florida", "subtropische Halbinsel mit Sümpfen (Everglades)"],
+       ["Alaska", "Bundesstaat im hohen Norden mit Dauerfrostboden"]],
+      "Die USA reichen von der Arktis (Alaska) bis in die Subtropen (Florida) und sind deshalb naturräumlich sehr vielfältig.")
+mc("Wie groß sind die USA ungefähr?", ["etwa 9,8 Millionen km²", "etwa 357 000 km²", "etwa 1 Million km²", "etwa 50 Millionen km²"], 0,
+   "Die USA sind etwa 27-mal so groß wie Deutschland (rund 357 000 km²).", "Sie gehören zu den vier größten Staaten der Erde.")
+calcs("Die USA sind rund 9 800 000 km² groß, Deutschland rund 357 000 km². Wie oft passt Deutschland ungefähr in die USA? Runde auf eine ganze Zahl.",
+      ["27", "27-mal", "27 mal", "27-fach", "etwa 27", "ungefähr 27"], "9 800 000 : 357 000 ≈ 27,45. Gerundet passt Deutschland etwa 27-mal in die USA.", "Teile die Fläche der USA durch die Fläche Deutschlands.")
+mc("In welcher Klimazone liegt der größte Teil der USA?", ["gemäßigte Zone", "Tropen", "Polarzone", "nur Subtropen"], 0,
+   "Der größte Teil liegt in der gemäßigten Zone. Florida und der Süden sind subtropisch, Alaska reicht bis in die Polarzone.",
+   "Die USA liegen ungefähr zwischen 25° N und 49° N (ohne Alaska und Hawaii).")
+tf("Weil keine Gebirge von West nach Ost verlaufen, kann kalte Polarluft weit nach Süden und warme Golfluft weit nach Norden strömen.", True,
+   "Richtig. Die Nord-Süd-Gebirge bilden keine Barriere. Deshalb gibt es starke Wetterwechsel, Kälteeinbrüche (Northers) und Tornados.",
+   "Vergleiche mit Europa: Dort liegen die Alpen quer.")
+mc("Wie heißen kalte Luftmassen, die im Winter aus dem Norden bis weit in den Süden der USA vorstoßen?", ["Northers (Blizzards im Norden)",
+   "Passate", "Monsune", "Föhn"], 0,
+   "Northers bringen plötzlichen Frost bis nach Texas und Florida und schaden dort Zitrusplantagen.",
+   "Der Name sagt, woher sie kommen.")
+mc("Wo entstehen in den USA die meisten Tornados?", ["in den Great Plains (Tornado Alley)", "an der Pazifikküste", "in Alaska",
+   "in den Rocky Mountains"], 0,
+   "In der „Tornado Alley“ von Texas bis Nebraska treffen kalte, trockene Luft aus Norden und feuchtwarme Luft vom Golf von Mexiko aufeinander.")
+mc("Was ist ein Tornado?", ["ein kleiner, sehr heftiger Wirbelsturm über Land", "ein tropischer Wirbelsturm über dem Meer",
+   "eine Flutwelle", "ein Erdbeben"], 0,
+   "Tornados haben nur einen Durchmesser von Metern bis wenigen hundert Metern, erreichen aber Windgeschwindigkeiten über 400 km/h.",
+   "Er sieht aus wie ein Rüssel, der aus einer Gewitterwolke kommt.")
+mc("Was ist ein Hurrikan?", ["ein tropischer Wirbelsturm im Atlantik und Ostpazifik", "ein Tornado in der Wüste",
+   "ein kalter Wind aus Kanada", "ein Sandsturm"], 0,
+   "Hurrikane entstehen über warmem Meerwasser und können Hunderte Kilometer Durchmesser haben.",
+   "Im Westpazifik heißt derselbe Sturm Taifun.")
+multi("Welche Bedingungen braucht ein Hurrikan, um zu entstehen?", ["Meerwasser von mindestens etwa 26 °C", "viel feuchte Luft",
+      "Abstand zum Äquator (Corioliskraft)", "Eis auf dem Meer", "ein Gebirge über dem Meer"], [0, 1, 2],
+      "Über warmem Meer verdunstet viel Wasser. Kondensiert es, wird Wärme frei, die den Sturm antreibt. Am Äquator selbst fehlt die Drehung.")
+mc("In welchen Monaten ist die Hurrikansaison im Atlantik?", ["Juni bis November", "Dezember bis Februar", "nur im April", "das ganze Jahr gleich"], 0,
+   "Am Ende des Sommers ist das Meer am wärmsten. Die meisten Hurrikane gibt es von August bis Oktober.",
+   "Das Meer muss sich erst aufwärmen.")
+tf("Ein Hurrikan verliert über Land schnell an Kraft.", True,
+   "Richtig. Über Land fehlt der Nachschub an warmem, feuchtem Meerwasser. Starker Regen kann aber noch weit im Landesinneren Überschwemmungen auslösen.")
+multi("Welche Gefahren bringt ein Hurrikan für die Küste?", ["Sturmflut", "Starkregen und Überschwemmungen", "Orkanböen",
+      "Erdbeben", "Vulkanausbrüche"], [0, 1, 2],
+      "Die Sturmflut drückt Meerwasser an Land. Dazu kommen extreme Winde und große Regenmengen.")
+mc("Welche Stadt wurde 2005 durch Hurrikan Katrina stark überflutet?", ["New Orleans", "Chicago", "Denver", "Seattle"], 0,
+   "New Orleans liegt teilweise unter dem Meeresspiegel. Dämme brachen, und große Teile der Stadt standen unter Wasser.",
+   "Die Stadt liegt am Mississippi-Delta.")
+mc("Welche Plattengrenze verläuft durch Kalifornien?", ["San-Andreas-Verwerfung", "Mittelatlantischer Rücken", "Ostafrikanischer Graben",
+   "Himalaya"], 0,
+   "Pazifische und Nordamerikanische Platte gleiten hier aneinander vorbei. Deshalb gibt es in San Francisco und Los Angeles Erdbeben.",
+   "Du kennst sie aus Klasse 7/8 als Beispiel für eine Transformstörung.")
+mc("Was liegt unter dem Yellowstone-Nationalpark?", ["ein Hotspot mit großer Magmakammer (Supervulkan)", "ein unterirdisches Meer",
+   "ein Gletscher", "ein Kohleflöz"], 0,
+   "Der Hotspot erhitzt das Grundwasser. Deshalb gibt es dort viele Geysire, zum Beispiel den Old Faithful.",
+   "Woher kommt die Wärme für Geysire?")
+mc("Was war der „Dust Bowl“ in den 1930er-Jahren?", ["Staubstürme in den Great Plains nach Dürre und Umpflügen der Prärie",
+   "ein Football-Turnier", "ein Vulkanausbruch", "eine Hochwasserkatastrophe am Mississippi"], 0,
+   "Die Grasnarbe der Prärie war umgepflügt worden. In der Dürre trug der Wind den trockenen Boden fort. Viele Farmer mussten fortziehen.",
+   "Dust heißt Staub.")
+multi("Wie schützen Farmer in den Great Plains heute ihren Boden vor Winderosion?", ["Windschutzstreifen aus Bäumen",
+      "Streifenanbau (Strip Farming)", "Pflügen ohne Wenden oder Direktsaat", "den Boden im Herbst nackt liegen lassen"], [0, 1, 2],
+      "Hecken, wechselnde Streifen und eine bedeckte Bodenoberfläche bremsen den Wind.")
+mc("Was ist die Prärie?", ["natürliches Grasland in der Mitte Nordamerikas", "ein Regenwald", "ein Hochgebirge", "eine Eiswüste"], 0,
+   "Die Prärie war früher Lebensraum großer Bisonherden. Heute wird sie fast ganz als Acker- und Weideland genutzt.")
+mc("Warum wird es in den Great Plains nach Westen hin trockener?", ["Die Rocky Mountains halten feuchte Luft vom Pazifik ab.",
+   "Weil dort mehr Menschen leben.", "Weil es dort höher ist als im Himalaya.", "Wegen des Golfstroms."], 0,
+   "Im Regenschatten (Lee) der Rocky Mountains fällt wenig Niederschlag. Nach Osten bringt Luft vom Golf von Mexiko mehr Regen.",
+   "Denke an Luv und Lee.")
+short("Wie heißt die Seite eines Gebirges, die vom Wind abgewandt und deshalb oft trocken ist?", ["Lee", "Leeseite", "Regenschatten"],
+      "Auf der Luvseite steigt die Luft auf und regnet sich ab. Auf der Leeseite sinkt sie ab und ist trocken.",
+      "Das Gegenteil heißt Luv.")
+cloze("Die Seite eines Gebirges, die dem Wind zugewandt ist, heißt ___. Dort fällt viel Regen. Die abgewandte Seite heißt ___.",
+      [["Luv", "Luvseite"], ["Lee", "Leeseite"]],
+      "Luv und Lee erklären, warum es westlich der Sierra Nevada feucht und östlich davon trocken ist.")
+mc("Woher bekommt Kalifornien einen großen Teil seines Wassers für die Landwirtschaft?",
+   ["aus Flüssen, Stauseen und Grundwasser, oft über lange Kanäle", "aus Gletschern in Alaska", "aus dem Pazifik ohne Aufbereitung",
+    "aus Regen im Sommer"], 0,
+   "Im Central Valley regnet es im Sommer kaum. Bewässert wird mit Wasser aus der Sierra Nevada und dem Colorado sowie mit Grundwasser.")
+tf("Im Süden Kaliforniens herrscht Mittelmeerklima mit trockenen Sommern und milden, feuchteren Wintern.", True,
+   "Richtig. Los Angeles hat ein ähnliches Klima wie Südspanien.")
+mc("Welche Folge hat die starke Grundwasserentnahme in den Great Plains (Ogallala-Aquifer)?", ["Der Grundwasserspiegel sinkt.",
+   "Es entstehen neue Seen.", "Die Böden werden nasser.", "Das Klima wird feuchter."], 0,
+   "Das Grundwasser wird schneller abgepumpt, als es sich neu bildet. In manchen Gebieten wird es knapp.",
+   "Kreisberegnung braucht sehr viel Wasser.")
+mc("Woran erkennt man auf Luftbildern der Great Plains die Kreisberegnung (Center Pivot)?", ["an kreisrunden grünen Feldern",
+   "an langen Kanälen", "an Reisterrassen", "an Gewächshäusern"], 0,
+   "Ein langer Arm mit Düsen dreht sich um einen Brunnen in der Mitte. So entstehen kreisrunde Felder.", "Pivot heißt Drehpunkt.")
+match("Ordne jedes Naturereignis dem Gebiet der USA zu, in dem es besonders häufig ist.",
+      [["Hurrikan", "Golfküste und Florida"], ["Tornado", "Great Plains"], ["Erdbeben", "Kalifornien"],
+       ["Blizzard", "Norden und Mittlerer Westen im Winter"]],
+      "Die Lage zwischen Pazifik, Atlantik und Golf von Mexiko sowie die Nord-Süd-Gebirge erklären diese Gefahren.")
+mc("Welche Stadt liegt am Michigansee?", ["Chicago", "Houston", "Phoenix", "Miami"], 0,
+   "Chicago ist die drittgrößte Stadt der USA und ein wichtiger Verkehrsknoten im Mittleren Westen.", "Die Stadt heißt auch „Windy City“.")
+mc("In welchem Bundesstaat liegt der Grand Canyon?", ["Arizona", "Florida", "Texas", "Maine"], 0,
+   "Arizona liegt im trockenen Südwesten der USA.")
+tf("Die USA grenzen nur an zwei Nachbarstaaten: Kanada und Mexiko.", True,
+   "Richtig. Kanada liegt im Norden, Mexiko im Süden. Alaska grenzt ebenfalls an Kanada.")
+image("Tippe auf Mexiko, den südlichen Nachbarn der USA.", "karte_suedamerika", "mx",
+      "Mexiko grenzt mit über 3000 km Grenze an die USA. Ein Teil der Grenze verläuft am Rio Grande.")
+mc("Welcher Fluss bildet einen Teil der Grenze zwischen den USA und Mexiko?", ["Rio Grande", "Mississippi", "St.-Lorenz-Strom", "Amazonas"], 0,
+   "Der Rio Grande fließt zwischen Texas und Mexiko in den Golf von Mexiko.")
+cloze("Tornados entstehen in den Great Plains, wenn kalte, trockene Luft aus dem ___ auf feuchtwarme Luft vom Golf von ___ trifft.",
+      [["Norden", "Nord", "Norden Kanadas", "Kanada"], ["Mexiko"]],
+      "Weil keine Gebirge quer liegen, können diese Luftmassen ungehindert aufeinandertreffen.")
+mc("Mit welcher Skala stuft man die Stärke von Tornados ein?", ["Fujita-Skala (EF-Skala)", "Richterskala", "Celsius-Skala", "Mercalli-Skala"], 0,
+   "Die (Enhanced) Fujita-Skala reicht von EF0 bis EF5 und richtet sich nach den Schäden.",
+   "Benannt nach einem japanisch-amerikanischen Forscher.")
+mc("Mit welcher Skala stuft man Hurrikane ein?", ["Saffir-Simpson-Skala (Kategorie 1 bis 5)", "Richterskala", "Beaufort-Skala bis 30",
+   "Fujita-Skala"], 0,
+   "Kategorie 5 bedeutet Windgeschwindigkeiten über etwa 250 km/h.")
+multi("Wie schützen sich Menschen in Tornado-Gebieten?", ["Schutzkeller (Storm Cellar)", "Warnsirenen und Warn-Apps",
+      "in fensterlosen Innenräumen im Erdgeschoss Schutz suchen", "sich im Auto unter eine Brücke stellen"], [0, 1, 2],
+      "Unter Brücken ist es gefährlich, weil der Wind dort noch stärker sein kann.")
+tf("Der Mississippi tritt häufig über die Ufer. Deshalb hat man lange Deiche (Levees) gebaut.", True,
+   "Richtig. Deiche schützen Städte und Felder, verhindern aber auch, dass die Aue bei Hochwasser Wasser aufnimmt.",
+   "Auch an Elbe und Oder gibt es Deiche.")
+mc("Was ist ein Nationalpark wie der Yellowstone?", ["ein großes Schutzgebiet, in dem die Natur weitgehend sich selbst überlassen bleibt",
+   "ein Freizeitpark", "ein Industriegebiet", "ein Militärgelände"], 0,
+   "Yellowstone wurde 1872 als erster Nationalpark der Welt gegründet.", "In Thüringen gibt es einen im Hainich.")
+mc("Welche Vegetation prägte ursprünglich den Osten der USA?", ["Laub- und Mischwald", "Wüste", "Tundra", "tropischer Regenwald"], 0,
+   "Im feuchten Osten wuchs Wald, in der Mitte Gras (Prärie), im trockenen Südwesten Wüsten- und Halbwüstenvegetation.",
+   "Der Osten hat ein ähnliches Klima wie Mitteleuropa.")
+short("Wie heißt das junge Faltengebirge, das sich auf dem ganzen Doppelkontinent Amerika im Westen entlangzieht (Oberbegriff)?",
+      ["Kordilleren", "die Kordilleren", "Kordillere"],
+      "Zu den Kordilleren gehören die Rocky Mountains in Nordamerika und die Anden in Südamerika.",
+      "Das Wort beginnt mit K.")
+free("Erkläre, warum in den Great Plains so viele Tornados entstehen. Nutze die Lage der Gebirge.",
+     "Die Gebirge der USA verlaufen von Nord nach Süd. Dazwischen liegen offene Ebenen. Kalte, trockene Luft aus dem Norden und feuchtwarme Luft "
+     "vom Golf von Mexiko treffen ungehindert aufeinander. Die warme Luft steigt rasch auf, es bilden sich Gewitterwolken, und in ihnen können Tornados entstehen.",
+     ["Nord-Süd-Gebirge, keine Barriere", "Zusammentreffen kalter und feuchtwarmer Luft"])
+# ------------------------------------------------------------------ 9/10: Amerika – Bevölkerung, Migration und Städte
+topic("amerika_bevoelkerung")
+mc("Was sind Push-Faktoren?", ["Gründe, die Menschen aus ihrer Heimat wegdrängen", "Gründe, die Menschen an einen neuen Ort ziehen",
+   "Verkehrsmittel für Auswanderer", "Grenzkontrollen"], 0,
+   "Push heißt drücken oder schieben. Beispiele: Armut, Arbeitslosigkeit, Gewalt, Dürre.", "Push = schieben.")
+mc("Was sind Pull-Faktoren?", ["Gründe, die Menschen an einen neuen Ort ziehen", "Gründe, die Menschen wegdrängen",
+   "Gesetze gegen Einwanderung", "Steuern im Herkunftsland"], 0,
+   "Pull heißt ziehen. Beispiele: Arbeitsplätze, höhere Löhne, Sicherheit, Bildung, Familie am Zielort.", "Pull = ziehen.")
+match("Ordne zu: Push- oder Pull-Faktor? (aus Sicht einer Familie, die von Mexiko in die USA zieht)",
+      [["hohe Arbeitslosigkeit im Heimatdorf", "Push-Faktor"], ["höhere Löhne in Kalifornien", "Pull-Faktor"]],
+      "Was am Herkunftsort schlecht ist, drängt weg (Push). Was am Zielort lockt, zieht an (Pull).",
+      "Frage dich: Liegt der Grund im Herkunftsland oder im Zielland?")
+multi("Welche davon sind Pull-Faktoren für Einwanderer in die USA?", ["Arbeitsplätze", "höhere Löhne", "Verwandte, die schon dort leben",
+      "Dürre im Heimatland", "Gewalt im Heimatort"], [0, 1, 2],
+      "Dürre und Gewalt im Heimatland sind Push-Faktoren. Arbeit, Lohn und Familie am Zielort ziehen an.",
+      "Pull-Faktoren liegen am Zielort.")
+multi("Welche davon sind Push-Faktoren?", ["Armut", "Bandenkriminalität", "Missernten", "gute Schulen am Zielort"], [0, 1, 2],
+      "Gute Schulen am Zielort sind ein Pull-Faktor.", "Push-Faktoren liegen im Herkunftsgebiet.")
+tf("Die USA sind ein klassisches Einwanderungsland.", True,
+   "Richtig. Seit Jahrhunderten kamen Menschen aus Europa, Afrika (unfreiwillig als Versklavte), Asien und Lateinamerika. Fast alle Amerikaner haben Vorfahren, die eingewandert sind.",
+   "Wer lebte dort vor der Ankunft der Europäer?")
+mc("Wer lebte in Nordamerika, bevor Europäer kamen?", ["indigene Völker (Native Americans)", "niemand", "nur Europäer", "Australier"], 0,
+   "Indigene Völker lebten dort seit Jahrtausenden. Viele wurden vertrieben oder starben an eingeschleppten Krankheiten.")
+mc("Wie viele Menschen leben ungefähr in den USA (Mitte der 2020er-Jahre)?", ["rund 340 Millionen", "rund 84 Millionen", "rund 1,4 Milliarden",
+   "rund 34 Millionen"], 0,
+   "Die USA sind nach Indien und China das Land mit den drittmeisten Einwohnern.", "Etwa viermal so viele wie in Deutschland.")
+mc("Aus welcher Region stammt heute die größte Einwanderergruppe in den USA?", ["Lateinamerika, vor allem Mexiko", "Australien",
+   "Skandinavien", "Antarktis"], 0,
+   "Menschen mit Wurzeln in Lateinamerika (Hispanics oder Latinos) sind die größte Minderheit, rund ein Fünftel der Bevölkerung.",
+   "Denke an das Nachbarland im Süden.")
+short("Wie nennt man in den USA Menschen mit Wurzeln in spanischsprachigen Ländern Lateinamerikas? (ein Begriff genügt)",
+      ["Hispanics", "Hispanic", "Latinos", "Latino", "Latinas", "Latinx", "Latinos und Latinas"],
+      "Beide Begriffe sind üblich. In Kalifornien, Texas und Florida leben besonders viele Hispanics.",
+      "Der Begriff kommt von Hispania, dem lateinischen Namen Spaniens.")
+mc("Was bedeutet „soziokulturelle Vielfalt“ in den USA?", ["Menschen verschiedener Herkunft, Sprachen, Religionen und Lebensweisen leben zusammen.",
+   "Alle Menschen sprechen nur eine Sprache.", "Es gibt nur eine Religion.", "Alle wohnen auf dem Land."], 0,
+   "Früher sprach man vom „Schmelztiegel“ (Melting Pot), heute eher von einer „Salatschüssel“: Gruppen behalten Teile ihrer Kultur.")
+match("Ordne die Bilder für die Gesellschaft der USA ihrer Bedeutung zu.",
+      [["Melting Pot (Schmelztiegel)", "Einwanderer verschmelzen zu einer gemeinsamen Kultur"],
+       ["Salad Bowl (Salatschüssel)", "Gruppen leben zusammen und behalten ihre eigenen Kulturen"]],
+      "Beide Bilder beschreiben die Vielfalt. Die Salatschüssel betont, dass Unterschiede erhalten bleiben.")
+mc("Was versteht man unter Urbanisierung (Verstädterung)?", ["Der Anteil der Stadtbevölkerung an der Gesamtbevölkerung wächst.",
+   "Städte werden abgerissen.", "Menschen ziehen aufs Land.", "Bauern bekommen mehr Land."], 0,
+   "Urbanisierung meint das Wachstum der Städte und die Ausbreitung städtischer Lebensweisen.", "Lateinisch urbs = Stadt.")
+mc("Was ist Suburbanisierung?", ["Menschen und Betriebe ziehen aus der Kernstadt ins Umland.", "Menschen ziehen in die Innenstadt.",
+   "Dörfer werden zu Wäldern.", "Ein Land wird unabhängig."], 0,
+   "In den USA entstanden riesige Vororte (Suburbs) mit Einfamilienhäusern. Das Auto machte das möglich.", "Sub = unter, vor; Suburb = Vorort.")
+cloze("Ziehen Menschen aus der Kernstadt ins Umland, spricht man von ___. Wächst der Anteil der Stadtbewohner im ganzen Land, spricht man von ___.",
+      [["Suburbanisierung"], ["Urbanisierung", "Verstädterung"]],
+      "Beide Begriffe gehören zur Stadtentwicklung und stehen im Lehrplan.")
+multi("Warum zogen viele Familien in den USA in die Suburbs?", ["Wunsch nach eigenem Haus mit Garten", "günstigeres Bauland",
+      "Auto und Autobahnen machten Pendeln leicht", "weil es in den Vororten keine Straßen gab"], [0, 1, 2],
+      "Ab den 1950er-Jahren förderten Autobahnen, Kredite und billiges Land das Wohnen im Grünen.")
+multi("Welche Probleme bringt starke Suburbanisierung?", ["hoher Flächenverbrauch (Zersiedelung)", "viel Autoverkehr und lange Pendelwege",
+      "Innenstädte verlieren Steuerzahler", "weniger Autos auf den Straßen"], [0, 1, 2],
+      "Man nennt das ausufernde Wachstum der Vororte auch Urban Sprawl.")
+short("Wie heißt der englische Begriff für das ungeplante Ausufern von Städten ins Umland? (zwei Wörter)", ["Urban Sprawl", "Sprawl"],
+      "Urban Sprawl beschreibt endlose Vorstädte mit geringer Dichte, die nur mit dem Auto erreichbar sind.", "Sprawl = sich ausbreiten.")
+mc("Was ist eine Gated Community?", ["ein abgeschlossenes Wohngebiet mit Zaun und Wachdienst", "ein Gefängnis", "ein Freizeitpark",
+   "ein Bahnhof"], 0,
+   "Gated Communities sind ein Zeichen von Segregation: Wohlhabende schotten sich ab.", "Gate heißt Tor.")
+mc("Was bedeutet Segregation in einer Stadt?", ["räumliche Trennung von Bevölkerungsgruppen in verschiedene Viertel",
+   "Zusammenlegen von Städten", "Bau von U-Bahnen", "Mülltrennung"], 0,
+   "Gruppen mit unterschiedlichem Einkommen oder unterschiedlicher Herkunft wohnen getrennt voneinander.")
+mc("Ab welcher Einwohnerzahl spricht man meist von einer Megastadt?", ["ab 10 Millionen Einwohnern", "ab 100 000 Einwohnern",
+   "ab 1 Million Einwohnern", "ab 100 Millionen Einwohnern"], 0,
+   "Megastädte in Amerika sind zum Beispiel New York, Mexiko-Stadt, São Paulo, Buenos Aires und Los Angeles.")
+multi("Welche Städte Amerikas sind Megastädte (mit Umland über 10 Millionen Einwohner)?", ["Mexiko-Stadt", "São Paulo", "New York",
+      "Denver", "Montevideo"], [0, 1, 2],
+      "Denver und Montevideo haben jeweils deutlich weniger als 10 Millionen Einwohner.")
+mc("Welche ist die größte Stadt der USA?", ["New York", "Washington", "Chicago", "Houston"], 0,
+   "New York hat in der Kernstadt rund 8 Millionen, mit Umland rund 20 Millionen Einwohner. Hauptstadt ist aber Washington, D.C.",
+   "Sie liegt an der Ostküste und ist nicht die Hauptstadt.")
+tf("Washington, D.C. ist die größte Stadt der USA.", False,
+   "Falsch. Washington ist die Hauptstadt. Die größte Stadt ist New York.")
+mc("Was bedeutet Verstädterungsgrad?", ["Anteil der Bevölkerung, der in Städten lebt, in Prozent", "Zahl der Städte eines Landes",
+   "Höhe der Hochhäuser", "Fläche einer Stadt"], 0,
+   "In den USA leben über 80 % der Menschen in Städten, in Brasilien fast 90 %.", "Es ist ein Anteil.")
+calc("In einem Land leben 50 Millionen Menschen, davon 40 Millionen in Städten. Wie hoch ist der Verstädterungsgrad in Prozent?", "80 %",
+     "40 : 50 = 0,8 = 80 %.", "Stadtbevölkerung geteilt durch Gesamtbevölkerung, mal 100.")
+calc("Ein Land hat 200 Millionen Einwohner und einen Verstädterungsgrad von 85 %. Wie viele Millionen Menschen leben in Städten?",
+     "170 Millionen", "200 · 0,85 = 170 Millionen.", "85 % von 200.")
+mc("Wie heißen informelle Siedlungen am Rand oder an den Hängen brasilianischer Großstädte?", ["Favelas", "Suburbs", "Downtowns", "Pueblos"], 0,
+   "Favelas entstanden oft ohne Genehmigung. Heute haben viele Strom und Wasser, aber es fehlt an Sicherheit, Platz und Abwasserentsorgung.",
+   "Bekannt aus Rio de Janeiro.")
+multi("Warum ziehen viele Menschen in Lateinamerika vom Land in die großen Städte (Landflucht)?", ["Hoffnung auf Arbeit",
+      "bessere Schulen und Krankenhäuser", "Land auf dem Dorf reicht nicht für alle", "weil es in Städten keine Mieten gibt"], [0, 1, 2],
+      "Die Städte versprechen Arbeit und Versorgung. Auf dem Land fehlen Land, Einkommen und Dienstleistungen.")
+mc("Was ist Landflucht?", ["Menschen ziehen vom Land in die Stadt.", "Menschen ziehen aus der Stadt aufs Land.",
+   "Landwirte verlassen ihre Felder für den Urlaub.", "Das Land wird vom Meer überflutet."], 0,
+   "Landflucht ist eine Form der Binnenwanderung und treibt die Verstädterung an.")
+tf("In Lateinamerika leben anteilig mehr Menschen in Städten als in Afrika.", True,
+   "Richtig. Lateinamerika ist mit rund 80 % Stadtbevölkerung eine der am stärksten verstädterten Regionen der Welt.",
+   "Lateinamerika gilt als „Kontinent der Städte“.")
+image("Tippe auf Brasilien, das Land mit der Megastadt São Paulo.", "karte_suedamerika", "br",
+      "São Paulo ist mit Umland die größte Stadt Südamerikas (über 20 Millionen Einwohner).")
+image("Tippe auf das Land, aus dem die meisten Hispanics in den USA stammen.", "karte_suedamerika", "mx",
+      "Mexiko ist der südliche Nachbar der USA. Viele Familien in Kalifornien und Texas haben mexikanische Wurzeln.")
+mc("Was beschreibt die „Hispanisierung“ des Südwestens der USA?", ["Der Anteil spanischsprachiger Menschen wächst, Spanisch wird Alltagssprache.",
+   "Der Südwesten wird zu Spanien.", "Alle Menschen ziehen weg.", "Es wird nur noch Englisch gesprochen."], 0,
+   "In Teilen von Texas und Kalifornien ist Spanisch im Alltag, in Läden und Medien weit verbreitet.")
+mc("Wie heißt die Grenzregion, in der in Mexiko viele Fabriken für den Export in die USA stehen?", ["Maquiladora-Industrie an der Grenze",
+   "Silicon Valley", "Corn Belt", "Manufacturing Belt"], 0,
+   "In Maquiladoras werden Teile zollgünstig zusammengebaut und in die USA geliefert. Sie bieten Arbeit, zahlen aber niedrige Löhne.")
+mc("Was sind Rücküberweisungen (Remittances)?", ["Geld, das Migranten an ihre Familien im Heimatland schicken", "Steuern für Einwanderer",
+   "Rückflüge in die Heimat", "Zölle auf Waren"], 0,
+   "Für Länder wie Mexiko, Guatemala oder Honduras sind diese Überweisungen eine wichtige Einnahmequelle.")
+order("Bring die typischen Phasen der Stadtentwicklung in Industrieländern in die Reihenfolge.",
+      ["Urbanisierung: die Kernstadt wächst stark", "Suburbanisierung: das Umland wächst, die Kernstadt verliert",
+       "Desurbanisierung: die ganze Stadtregion verliert Einwohner", "Reurbanisierung: die Kernstadt gewinnt wieder Einwohner"],
+      "Dieses Modell der Stadtentwicklung beschreibt viele Städte in den USA und in Europa.",
+      "Re heißt wieder.")
+mc("Was ist Reurbanisierung?", ["Menschen ziehen wieder verstärkt in die Kernstadt.", "Eine Stadt wird ganz neu gebaut.",
+   "Städte werden zu Dörfern.", "Menschen ziehen ins Ausland."], 0,
+   "Junge Berufstätige und Studierende ziehen heute oft zurück in die Innenstädte, zum Beispiel nach Brooklyn in New York.", "Re = wieder.")
+mc("Was ist Gentrifizierung?", ["Ein Stadtviertel wird aufgewertet, Mieten steigen und ärmere Bewohner werden verdrängt.",
+   "Ein Viertel verfällt.", "Ein Viertel wird abgerissen und zu Park.", "Ein Dorf wird eingemeindet."], 0,
+   "Zuerst ziehen Studierende und Künstler zu, dann Wohlhabende. Die alten Bewohner können sich die Mieten oft nicht mehr leisten.")
+mc("Was ist der Central Business District (CBD) einer US-Stadt?", ["die Innenstadt mit Hochhäusern, Banken und Büros",
+   "ein Vorort mit Einfamilienhäusern", "ein Industriegebiet am Hafen", "ein Nationalpark"], 0,
+   "Im CBD (Downtown) sind die Grundstücke am teuersten. Deshalb wird in die Höhe gebaut.", "Business heißt Geschäft.")
+match("Ordne die Teile einer typischen US-amerikanischen Großstadt ihren Merkmalen zu.",
+      [["Downtown (CBD)", "Wolkenkratzer, Büros, Banken"], ["Suburbs", "Einfamilienhäuser, Einkaufszentren an der Autobahn"],
+       ["Edge City", "neues Büro- und Einkaufszentrum weit draußen am Stadtrand"]],
+      "Viele Arbeitsplätze sind den Bewohnern in die Vororte gefolgt. So entstanden neue Zentren am Rand: Edge Cities.")
+tf("Viele US-amerikanische Städte haben einen schachbrettartigen Grundriss.", True,
+   "Richtig. Straßen kreuzen sich im rechten Winkel. Das Grundmuster wurde bei der Landvermessung im 19. Jahrhundert festgelegt.",
+   "Denke an Manhattan mit seinen nummerierten Straßen.")
+mc("Welche Region der USA hat in den letzten Jahrzehnten besonders viele Einwohner gewonnen?", ["der Sun Belt im Süden und Südwesten",
+   "Alaska", "der Nordosten um Boston", "die Great Plains"], 0,
+   "Warmes Klima, neue Industrien und günstigeres Bauland ließen Staaten wie Texas, Florida und Arizona stark wachsen.", "Sun = Sonne.")
+calcs("Eine Stadt hat 1000 Tausend Einwohner (also 1 Million). Sie wächst um 3 % im Jahr. Wie viele Tausend Einwohner hat sie nach einem Jahr?",
+      ["1030 Tausend", "1030000", "1030000 Einwohner"], "1000 Tausend · 1,03 = 1030 Tausend, also 1 030 000 Einwohner.", "3 % von 1000 sind 30.")
+calcs("In einem Jahr ziehen 12 Tausend Menschen in eine Stadt, 8 Tausend ziehen weg. Wie groß ist der Wanderungssaldo in Tausend?",
+      ["4 Tausend", "+4 Tausend", "plus 4 Tausend"],
+     "12 − 8 = +4 Tausend (4 000 Menschen). Der Saldo ist positiv: Die Stadt gewinnt durch Wanderung Einwohner.", "Zuzüge minus Fortzüge.")
+mc("Was beschreibt der Begriff „Binnenmigration“?", ["Wanderung innerhalb eines Landes", "Wanderung über Kontinente",
+   "Urlaub im Inland", "Schifffahrt auf Flüssen"], 0,
+   "Ein Beispiel ist der Umzug aus dem Mittleren Westen nach Texas oder vom Land in die Stadt.", "Binnen = innen.")
+mc("Welche Sprache wird in Brasilien gesprochen?", ["Portugiesisch", "Spanisch", "Englisch", "Französisch"], 0,
+   "Brasilien war eine Kolonie Portugals. Fast alle anderen Länder Südamerikas sprechen Spanisch.",
+   "Brasilien ist eine Ausnahme in Südamerika.")
+cloze("Arbeitslosigkeit im Heimatland ist ein ___-Faktor, gute Löhne im Zielland sind ein ___-Faktor.",
+      [["Push"], ["Pull"]], "Push-Faktoren drängen weg, Pull-Faktoren ziehen an.")
+free("Mia sagt: „Ohne Pull-Faktoren gäbe es keine Migration.“ Nimm Stellung mit einem Beispiel für Push- und Pull-Faktoren.",
+     "Migration entsteht meist aus beidem: Push-Faktoren wie Armut, Gewalt oder Dürre drängen weg, Pull-Faktoren wie Arbeit, Sicherheit oder "
+     "Familie am Zielort ziehen an. Bei Flucht vor Krieg sind Push-Faktoren so stark, dass Menschen auch ohne attraktives Ziel gehen. Mias Aussage stimmt also nicht ganz.",
+     ["Push- und Pull-Faktor mit Beispiel", "begründete Stellungnahme (z. B. Flucht trotz fehlender Pull-Faktoren)"])
+# ------------------------------------------------------------------ 9/10: Amerika – Wirtschaft
+topic("amerika_wirtschaft")
+mc("Was gibt das Bruttoinlandsprodukt (BIP) an?", ["den Wert aller Waren und Dienstleistungen, die in einem Jahr in einem Land erzeugt werden",
+   "die Zahl der Einwohner", "das Geld, das der Staat ausgibt", "den Wert aller Importe"], 0,
+   "Das BIP misst die Wirtschaftsleistung innerhalb der Landesgrenzen, egal wem die Betriebe gehören.", "Inland = innerhalb des Landes.")
+mc("Was gibt das Bruttonationaleinkommen (BNE) an?", ["alle Einkommen, die die Bewohner eines Landes im In- und Ausland in einem Jahr erzielen",
+   "nur die Einkommen von Beamten", "den Wert aller Exporte", "die Schulden eines Landes"], 0,
+   "Beim BNE zählt, wer das Einkommen erhält (Inländer), nicht wo es erwirtschaftet wird. Früher hieß es Bruttosozialprodukt.",
+   "National = auf die Bewohner bezogen.")
+match("Ordne jedem Begriff seine Bedeutung zu.",
+      [["Export", "Ausfuhr von Waren und Dienstleistungen ins Ausland"], ["Import", "Einfuhr von Waren und Dienstleistungen aus dem Ausland"],
+       ["BIP", "Wirtschaftsleistung innerhalb der Landesgrenzen"], ["BNE", "Einkommen aller Bewohner im In- und Ausland"]],
+      "Diese vier Begriffe nennt der Lehrplan für Klasse 10 ausdrücklich.", "Ex = hinaus, Im = hinein.")
+cloze("Waren, die ein Land ins Ausland verkauft, heißen ___. Waren, die es aus dem Ausland kauft, heißen ___.",
+      [["Export", "Exporte", "Ausfuhr", "Ausfuhren"], ["Import", "Importe", "Einfuhr", "Einfuhren"]],
+      "Der Unterschied zwischen beiden ist der Saldo der Handelsbilanz.", "Ex = hinaus, Im = hinein.")
+mc("Was bedeutet ein Handelsbilanzdefizit?", ["Ein Land importiert mehr Waren, als es exportiert.", "Ein Land exportiert mehr, als es importiert.",
+   "Ein Land handelt gar nicht.", "Ein Land hat keine Schulden."], 0,
+   "Die USA haben seit Jahrzehnten ein Handelsbilanzdefizit. Deutschland hat meist einen Überschuss.", "Defizit = Fehlbetrag.")
+calcs("Ein Land exportiert Waren für 120 Milliarden US-Dollar und importiert Waren für 150 Milliarden US-Dollar. Wie groß ist der Saldo der Handelsbilanz in Milliarden US-Dollar?",
+      ["-30", "-30 Mrd", "-30 Milliarden", "minus 30", "minus 30 Milliarden"],
+      "Export − Import = 120 − 150 = −30 Milliarden US-Dollar. Das ist ein Defizit.", "Export minus Import. Achte auf das Vorzeichen.")
+calcs("Ein Land exportiert für 1600 Milliarden Euro und importiert für 1400 Milliarden Euro. Wie groß ist der Handelsbilanzsaldo in Milliarden Euro?",
+      ["200", "+200", "200 Mrd", "+200 Mrd", "200 Milliarden", "plus 200"],
+      "1600 − 1400 = +200 Milliarden Euro. Das ist ein Überschuss, ähnlich wie bei Deutschland.", "Export minus Import.")
+calcs("Ein Land hat ein BIP von 400 Milliarden US-Dollar und 20 Millionen Einwohner. Wie hoch ist das BIP pro Kopf in Tausend US-Dollar?",
+      ["20 Tausend", "20000", "20000 US-Dollar", "20000 Dollar"], "400 000 Millionen : 20 Millionen = 20 000 US-Dollar, also 20 Tausend US-Dollar pro Kopf.",
+     "Teile das BIP durch die Einwohnerzahl. 400 Milliarden = 400 000 Millionen.")
+mc("Warum vergleicht man Länder besser mit dem BIP pro Kopf als mit dem gesamten BIP?", ["Weil große Länder sonst automatisch vorn liegen.",
+   "Weil das BIP pro Kopf immer größer ist.", "Weil man so die Fläche berücksichtigt.", "Weil es einfacher zu schreiben ist."], 0,
+   "Indien hat ein großes BIP, aber sehr viele Einwohner. Pro Kopf ist das Einkommen viel kleiner als in den USA.", "Vergleiche ein Land mit 10 und eins mit 1000 Millionen Einwohnern.")
+tf("Das BIP pro Kopf zeigt, wie gleichmäßig das Einkommen in einem Land verteilt ist.", False,
+   "Falsch. Es ist ein Durchschnitt. Auch bei hohem BIP pro Kopf können viele Menschen arm und wenige sehr reich sein.",
+   "Ein Durchschnitt sagt nichts über die Verteilung.")
+mc("Welches Land hat (gemessen am BIP in US-Dollar) die größte Volkswirtschaft der Welt?", ["USA", "Brasilien", "Mexiko", "Kanada"], 0,
+   "Die USA erwirtschaften rund ein Viertel der weltweiten Wirtschaftsleistung. Danach folgt China.", "Es ist das Land mit Silicon Valley und Wall Street.")
+match("Ordne die Wirtschaftssektoren zu.",
+      [["primärer Sektor", "Landwirtschaft, Forstwirtschaft, Fischerei, Bergbau"], ["sekundärer Sektor", "Industrie und Handwerk"],
+       ["tertiärer Sektor", "Dienstleistungen wie Handel, Banken, Tourismus, Bildung"]],
+      "Je weiter entwickelt ein Land ist, desto mehr Menschen arbeiten meist im tertiären Sektor.", "Primär = zuerst: Rohstoffe gewinnen.")
+mc("In welchem Sektor arbeiten in den USA die meisten Beschäftigten?", ["tertiärer Sektor (Dienstleistungen)", "primärer Sektor",
+   "sekundärer Sektor", "Es gibt keine Sektoren."], 0,
+   "In den USA arbeiten rund vier von fünf Beschäftigten im Dienstleistungssektor, nur etwa 1 bis 2 % in der Landwirtschaft.", "Handel, Banken, Gesundheit, Bildung …")
+mc("Wie heißt das alte Industriegebiet im Nordosten der USA um die Großen Seen, dessen Fabriken teilweise verfallen sind?",
+   ["Rust Belt", "Sun Belt", "Corn Belt", "Silicon Valley"], 0,
+   "Früher hieß es Manufacturing Belt. Als Stahl- und Autoindustrie schrumpften, rosteten viele Werke: Rust Belt (Rostgürtel).",
+   "Rust heißt Rost.")
+mc("Welche Stadt war das Zentrum der US-Autoindustrie?", ["Detroit", "Miami", "Las Vegas", "San Diego"], 0,
+   "Detroit („Motor City“) verlor mit dem Niedergang der Autoindustrie viele Einwohner und musste 2013 Insolvenz anmelden.", "Man nennt sie auch „Motor City“.")
+mc("Welche Region im Süden und Südwesten der USA hat seit den 1970er-Jahren stark an Wirtschaft und Bevölkerung gewonnen?",
+   ["Sun Belt", "Rust Belt", "Manufacturing Belt", "Snow Belt"], 0,
+   "Warmes Klima, niedrige Steuern, günstiges Land, Öl, Luft- und Raumfahrt sowie Hightech zogen Betriebe in den Sun Belt.", "Sun = Sonne.")
+multi("Welche Standortfaktoren begünstigten den Aufstieg des Sun Belt?", ["warmes Klima (Freizeitwert)", "günstiges Bauland und niedrigere Löhne",
+      "Erdöl und Erdgas in Texas", "lange, schneereiche Winter"], [0, 1, 2],
+      "Klimaanlagen machten das heiße Klima erträglich. Öl, Raumfahrt und neue Industrien folgten.", "Was macht den Süden für Firmen und Menschen attraktiv?")
+mc("Was ist das Silicon Valley?", ["ein Zentrum der Computer- und Internetindustrie südlich von San Francisco",
+   "ein Bergbaugebiet für Silizium", "ein Weinanbaugebiet in Frankreich", "ein Tal mit Gletschern"], 0,
+   "Hier sitzen viele große Technologiefirmen. Nähe zu Universitäten wie Stanford und viel Risikokapital waren wichtig.",
+   "Silizium (englisch silicon) ist der Grundstoff von Computerchips.")
+multi("Warum entstand das Silicon Valley gerade dort?", ["Nähe zu forschungsstarken Universitäten", "gut ausgebildete Fachkräfte",
+      "Kapital von Investoren", "große Kohlevorkommen"], [0, 1, 2],
+      "Für Hightech zählen weiche Standortfaktoren und Wissen mehr als Rohstoffe.", "Für Computer braucht man vor allem Wissen.")
+match("Ordne die Agrargebiete (Belts) der USA ihrem Hauptprodukt zu.",
+      [["Corn Belt", "Mais und Sojabohnen"], ["Wheat Belt", "Weizen"], ["Cotton Belt", "Baumwolle"], ["Dairy Belt", "Milchwirtschaft"]],
+      "Die Belts folgen Klima und Boden. Heute ist die Landwirtschaft vielfältiger, die Namen werden aber noch benutzt.",
+      "Corn = Mais, Wheat = Weizen, Cotton = Baumwolle, Dairy = Milch.")
+mc("Was ist Agrobusiness?", ["Landwirtschaft als großes Unternehmen, verbunden mit Saatgut, Verarbeitung und Handel",
+   "ein kleiner Familienbetrieb", "Gärtnern auf dem Balkon", "Landwirtschaft ohne Maschinen"], 0,
+   "Konzerne kontrollieren oft die ganze Kette vom Saatgut über den Anbau bis zum Supermarkt.", "Business = Geschäft, Agro = Landwirtschaft.")
+mc("Was ist ein Feedlot?", ["eine Mastanlage, in der Tausende Rinder auf engem Raum gemästet werden", "eine Weide in den Bergen",
+   "ein Getreidesilo", "ein Fischteich"], 0,
+   "Feedlots erzeugen billiges Fleisch, brauchen aber viel Futter und Wasser und belasten Böden und Gewässer mit Gülle.", "Feed = füttern.")
+tf("Die USA gehören zu den größten Exporteuren von Agrarprodukten wie Mais und Sojabohnen.", True,
+   "Richtig. Die USA erzeugen große Überschüsse und verkaufen sie in alle Welt.")
+mc("Welches Land ist der größte Exporteur von Sojabohnen?", ["Brasilien", "Deutschland", "Kanada", "Chile"], 0,
+   "Brasilien baut vor allem im Cerrado und am Rand Amazoniens Soja an, meist als Tierfutter für den Export.", "Das Land ist auch der größte Kaffeeproduzent.")
+multi("Welche Güter gehören zu den wichtigsten Exporten Brasiliens?", ["Sojabohnen", "Eisenerz", "Erdöl", "Kaffee", "Flugzeuge aus Island"],
+      [0, 1, 2, 3], "Brasilien exportiert vor allem Rohstoffe und Agrarprodukte. Es hat aber auch Industrie, etwa den Flugzeugbauer Embraer.", "Brasilien hat viel Ackerland und Bodenschätze.")
+mc("Welches Land ist der größte Kaffeeproduzent der Welt?", ["Brasilien", "USA", "Deutschland", "Argentinien"], 0,
+   "Brasilien erzeugt rund ein Drittel des Kaffees der Welt.", "Das Land ist der größte Staat Südamerikas.")
+mc("Warum gilt eine starke Abhängigkeit vom Export weniger Rohstoffe als Risiko?", ["Fallen die Weltmarktpreise, sinken die Einnahmen stark.",
+   "Rohstoffe werden nie gebraucht.", "Rohstoffe kann man nicht transportieren.", "Weil Rohstoffe immer teurer werden."], 0,
+   "Länder, die fast nur Öl oder Kupfer verkaufen, geraten bei Preisstürzen schnell in Krisen.", "Was passiert, wenn der Preis des einzigen Exportguts fällt?")
+mc("Welches Land ist der größte Kupferproduzent der Welt?", ["Chile", "Mexiko", "Kuba", "Uruguay"], 0,
+   "Kupfer ist Chiles wichtigstes Exportgut. Es wird oft in riesigen Tagebauen in der Atacama-Wüste abgebaut.", "Das Land ist sehr lang und schmal.")
+mc("In welchen drei Ländern Südamerikas liegen große Lithiumvorkommen (Lithium-Dreieck)?", ["Chile, Argentinien und Bolivien",
+   "Brasilien, Peru und Kolumbien", "Mexiko, Kuba und Panama", "Uruguay, Paraguay und Ecuador"], 0,
+   "Lithium wird für Akkus gebraucht. Gewonnen wird es oft aus Salzseen, was dort viel Wasser verbraucht.", "Alle drei liegen in den Anden.")
+image("Tippe auf Chile, den größten Kupferproduzenten der Welt.", "karte_suedamerika", "cl",
+      "Chile ist ein sehr langes, schmales Land an der Westküste Südamerikas zwischen Anden und Pazifik.", "Das Land liegt an der Westküste zwischen Anden und Pazifik.")
+mc("Welches Abkommen regelt seit 2020 den Handel zwischen den USA, Mexiko und Kanada?", ["USMCA (Nachfolger der NAFTA)", "Mercosur",
+   "Europäische Union", "ASEAN"], 0,
+   "Die NAFTA von 1994 wurde 2020 durch das USMCA ersetzt. Zölle zwischen den drei Ländern sind weitgehend abgeschafft.", "Die Buchstaben stehen für die drei Länder.")
+mc("Was ist der Mercosur?", ["ein gemeinsamer Markt mehrerer Länder Südamerikas, z. B. Brasilien und Argentinien", "eine Fluggesellschaft",
+   "ein Fluss in Brasilien", "ein Abkommen der USA mit Kanada"], 0,
+   "Der Mercosur (Gemeinsamer Markt des Südens) wurde 1991 gegründet, unter anderem von Brasilien, Argentinien, Uruguay und Paraguay.")
+mc("Warum verlagern Firmen aus den USA Produktion nach Mexiko?", ["niedrigere Lohnkosten und Nähe zum US-Markt",
+   "weil es in Mexiko schneit", "weil es in den USA keine Straßen gibt", "weil Mexiko keine Gesetze hat"], 0,
+   "Teile werden in Mexiko montiert und zollfrei in die USA zurückgeliefert.", "Denke an Löhne und Entfernung.")
+mc("Welcher Kanal verbindet Atlantik und Pazifik und ist für den Welthandel sehr wichtig?", ["Panamakanal", "Suezkanal", "Nord-Ostsee-Kanal",
+   "Mittellandkanal"], 0,
+   "Der Panamakanal (eröffnet 1914) erspart Schiffen den langen Weg um Südamerika. Bei Dürre muss der Verkehr eingeschränkt werden.",
+   "Er liegt in Mittelamerika.")
+image("Tippe auf Panama, das Land mit dem Kanal zwischen Atlantik und Pazifik.", "karte_suedamerika", "pa",
+      "Panama liegt an der schmalsten Stelle Mittelamerikas, zwischen Costa Rica und Kolumbien.", "Es liegt zwischen Costa Rica und Kolumbien.")
+tf("Ein hohes BIP bedeutet automatisch, dass es der Umwelt eines Landes gut geht.", False,
+   "Falsch. Das BIP misst nur Wirtschaftsleistung. Umweltschäden oder unbezahlte Arbeit kommen darin nicht vor.", "Was misst das BIP und was nicht?")
+mc("Was misst der Human Development Index (HDI) zusätzlich zum Einkommen?", ["Lebenserwartung und Bildung", "nur die Exporte",
+   "die Größe der Armee", "die Fläche des Landes"], 0,
+   "Der HDI der Vereinten Nationen verbindet Einkommen, Gesundheit (Lebenserwartung) und Bildung (Schuljahre).", "Development = Entwicklung.")
+mc("Welche Region Brasiliens ist am stärksten industrialisiert?", ["der Südosten um São Paulo", "Amazonien im Norden", "der trockene Nordosten",
+   "die Pantanal-Sümpfe"], 0,
+   "Um São Paulo, Rio de Janeiro und Belo Horizonte konzentrieren sich Industrie, Banken und Einkommen.", "Dort liegt die größte Stadt Brasiliens.")
+tf("In Brasilien sind die Einkommensunterschiede zwischen Arm und Reich sehr groß.", True,
+   "Richtig. Brasilien gehört zu den Ländern mit der ungleichsten Einkommensverteilung. Das zeigt sich etwa im Gegensatz von Favelas und reichen Vierteln.")
+mc("Was ist eine Freihandelszone?", ["ein Gebiet, in dem zwischen den Mitgliedsländern keine Zölle erhoben werden", "ein Duty-free-Laden am Flughafen",
+   "ein Gebiet ohne Handel", "ein Naturschutzgebiet"], 0, "Beispiele sind der Raum des USMCA in Nordamerika und der Mercosur in Südamerika.", "Frei = ohne Zölle.")
+mc("Was ist ein Zoll?", ["eine Abgabe auf Waren, die über eine Grenze gebracht werden", "eine Längeneinheit für Straßen",
+   "eine Steuer auf Einkommen", "ein Exportverbot"], 0,
+   "Zölle verteuern Importe. Sie sollen die eigene Wirtschaft schützen, machen Waren für Verbraucher aber teurer.",
+   "Es gibt auch die Längeneinheit Zoll, hier ist aber der Handel gemeint.")
+order("Ordne die Schritte einer Wertschöpfungskette bei Kaffee in die richtige Reihenfolge.",
+      ["Ernte der Kaffeekirschen in Brasilien", "Trocknen und Schälen", "Transport per Schiff nach Europa", "Rösten in Deutschland",
+       "Verkauf im Supermarkt"],
+      "Der größte Teil des Endpreises entsteht meist erst im Importland bei Röstung, Marke und Handel.",
+      "Beginne auf der Plantage.")
+mc("Warum verdienen Rohstoffländer oft wenig an ihren Produkten?", ["Die Weiterverarbeitung mit dem höchsten Gewinn findet oft im Ausland statt.",
+   "Rohstoffe sind immer kostenlos.", "Sie verkaufen nichts.", "Sie haben keine Häfen."], 0,
+   "Wer nur Rohkaffee oder Erz verkauft, erhält einen kleinen Teil der Wertschöpfung. Deshalb versuchen viele Länder, selbst zu verarbeiten.", "Wo entsteht der meiste Wert: beim Rohstoff oder beim Endprodukt?")
+mc("Welcher Sektor wächst, wenn sich ein Land von der Industrie- zur Dienstleistungsgesellschaft entwickelt?", ["tertiärer Sektor",
+   "primärer Sektor", "sekundärer Sektor", "keiner"], 0,
+   "Das beschreibt die Drei-Sektoren-Hypothese (nach Fourastié): erst Landwirtschaft, dann Industrie, dann Dienstleistungen.", "Dienstleistungen gehören zu welchem Sektor?")
+calc("In einem Land arbeiten 2 Millionen Menschen in der Landwirtschaft, 8 Millionen in der Industrie und 30 Millionen in Dienstleistungen. "
+     "Wie viel Prozent arbeiten im tertiären Sektor?", "75 %", "Gesamt 40 Millionen. 30 : 40 = 0,75 = 75 %.",
+     "Rechne zuerst alle Beschäftigten zusammen.")
+cloze("Arbeiten in einem Land 75 % der Menschen in Dienstleistungen, ist der ___ Sektor der größte. Landwirtschaft gehört zum ___ Sektor.",
+      [["tertiäre", "tertiär", "dritte"], ["primären", "primär", "ersten"]],
+      "Primär = Rohstoffe, sekundär = Industrie, tertiär = Dienstleistungen.", "Primär = Rohstoffe, sekundär = Industrie, tertiär = Dienstleistungen.")
+mc("Was ist ein Global Player?", ["ein Unternehmen, das weltweit produziert und verkauft", "ein Fußballspieler im Ausland",
+   "ein Computerspiel", "eine Weltkarte"], 0,
+   "Viele große US-Konzerne, etwa aus der Technologie- und Getränkebranche, sind auf allen Kontinenten tätig.", "Global = weltweit.")
+short("Wie heißt die Abgabe, die ein Staat auf eingeführte Waren erhebt?", ["Zoll", "Zölle", "Einfuhrzoll", "Importzoll"],
+      "Zölle machen Importe teurer und schützen heimische Hersteller vor Konkurrenz.", "Vier Buchstaben.")
+free("Vergleiche den Rust Belt und den Sun Belt der USA: Nenne je ein Merkmal und einen Grund für ihre unterschiedliche Entwicklung.",
+     "Der Rust Belt im Nordosten war das alte Zentrum der Schwerindustrie (Stahl, Autos). Durch Konkurrenz aus dem Ausland und veraltete Werke "
+     "gingen viele Arbeitsplätze verloren. Der Sun Belt im Süden wuchs durch warmes Klima, günstiges Land, Öl und neue Branchen wie Luftfahrt und Hightech.",
+     ["Merkmal Rust Belt (alte Industrie, Niedergang)", "Merkmal Sun Belt (Wachstum) mit Grund"])
+# ------------------------------------------------------------------ 9/10: Nord- und Zentralasien, Australien – Ressourcen und Konflikte
+topic("ressourcen_konflikte")
+mc("Welches ist das flächengrößte Land der Erde?", ["Russland", "Kanada", "China", "Australien"], 0,
+   "Russland ist rund 17 Millionen km² groß, fast doppelt so groß wie die USA. Der größte Teil, Sibirien, liegt in Asien.",
+   "Es reicht von der Ostsee bis zum Pazifik.")
+mc("Wie heißt der riesige asiatische Teil Russlands östlich des Urals?", ["Sibirien", "Kasachstan", "Mongolei", "Kaukasus"], 0,
+   "Sibirien reicht vom Ural bis zum Pazifik. Dort leben nur wenige Menschen, aber es gibt riesige Rohstoffvorkommen.", "Der Name beginnt mit S.")
+multi("Welche Rohstoffe werden in Sibirien in großen Mengen gewonnen?", ["Erdöl", "Erdgas", "Nickel und andere Metalle", "Diamanten",
+      "Kakao"], [0, 1, 2, 3],
+      "Westsibirien ist eines der größten Erdöl- und Erdgasgebiete der Welt. In Norilsk wird Nickel, in Jakutien werden Diamanten gewonnen.",
+      "Kakao wächst nur in den Tropen.")
+mc("Was erschwert den Abbau von Rohstoffen in Sibirien besonders?", ["Dauerfrostboden, extreme Kälte und große Entfernungen",
+   "tropische Hitze", "zu viele Einwohner", "fehlende Rohstoffe"], 0,
+   "Straßen, Pipelines und Häuser müssen auf gefrorenem Boden gebaut werden. Arbeitskräfte und Material müssen über Tausende Kilometer kommen.",
+   "Denke an das Klimadiagramm von Jakutsk.")
+mc("Warum stehen viele Häuser in Sibirien auf Stelzen oder Pfählen?", ["Damit die Wärme des Hauses den Dauerfrostboden nicht auftaut.",
+   "wegen Hochwasser durch Ebbe und Flut", "damit Bären nicht hineinkommen", "weil es dort Erdbeben gibt"], 0,
+   "Taut der Boden unter einem Haus, wird er matschig und das Haus sackt ab. Luft unter dem Haus hält den Boden gefroren.", "Was passiert, wenn ein warmes Haus direkt auf gefrorenem Boden steht?")
+tf("Wenn der Dauerfrostboden durch den Klimawandel auftaut, können Häuser, Straßen und Pipelines beschädigt werden.", True,
+   "Richtig. Außerdem wird beim Auftauen Methan und CO₂ frei, was den Klimawandel weiter verstärkt.",
+   "Was passiert mit gefrorenem Boden, wenn er auftaut?")
+mc("Welche Bahnstrecke verbindet Moskau mit Wladiwostok am Pazifik?", ["Transsibirische Eisenbahn", "Orient-Express", "Baikal-Amur-Magistrale nach Berlin",
+   "Seidenstraße"], 0,
+   "Die Transsib ist rund 9300 km lang, die längste durchgehende Bahnstrecke der Welt. Eine Fahrt dauert etwa eine Woche.",
+   "Trans = hindurch, durch Sibirien.")
+mc("Welcher See in Sibirien ist der tiefste und älteste See der Erde?", ["Baikalsee", "Aralsee", "Kaspisches Meer", "Ladogasee"], 0,
+   "Der Baikalsee ist über 1600 m tief und rund 25 Millionen Jahre alt. Er enthält etwa ein Fünftel des flüssigen Süßwassers an der Erdoberfläche.", "Er liegt im Süden Sibiriens nahe Irkutsk.")
+mc("Welche Vegetationszone bedeckt große Teile Sibiriens?", ["Taiga (borealer Nadelwald)", "tropischer Regenwald", "Savanne", "Hartlaubwald"], 0,
+   "Die Taiga ist der größte Waldgürtel der Erde. Holz ist eine wichtige Ressource Russlands.", "Es ist ein Nadelwald.")
+mc("Welche Stadt in Nordsibirien ist für Nickelabbau und starke Luftverschmutzung bekannt?", ["Norilsk", "Sankt Petersburg", "Sotschi", "Kaliningrad"], 0,
+   "Norilsk liegt nördlich des Polarkreises. Die Hütten stoßen viel Schwefeldioxid aus, rings um die Stadt sind Wälder abgestorben.", "Die Stadt liegt nördlich des Polarkreises.")
+mc("Welches ist das größte Binnenland der Erde (ohne Zugang zum offenen Meer)?", ["Kasachstan", "Mongolei", "Schweiz", "Bolivien"], 0,
+   "Kasachstan ist über 2,7 Millionen km² groß. Es liegt am Kaspischen Meer, das aber keinen Zugang zum Ozean hat.",
+   "Es liegt in Zentralasien südlich von Russland.")
+match("Ordne die Länder Zentralasiens einem typischen Merkmal zu.",
+      [["Kasachstan", "größtes Binnenland der Erde, viel Erdöl und Uran"], ["Usbekistan", "Baumwollanbau mit Bewässerung am Amu Darja"],
+       ["Turkmenistan", "große Erdgasvorkommen, viel Wüste (Karakum)"], ["Kirgisistan", "Hochgebirgsland im Tian Shan"]],
+      "Alle fünf zentralasiatischen Staaten (mit Tadschikistan) waren bis 1991 Teil der Sowjetunion.", "Usbekistan liegt am Amu Darja.")
+mc("Welches Gewässer ist der flächengrößte See der Erde?", ["Kaspisches Meer", "Baikalsee", "Bodensee", "Aralsee"], 0,
+   "Das Kaspische Meer ist ein abflussloser Salzsee. Unter ihm und an seinen Ufern lagern Erdöl und Erdgas.",
+   "Er heißt zwar Meer, ist aber ein See.")
+mc("Worum geht es oft bei Wasserkonflikten in Zentralasien?", ["Oberlieger wollen Wasser im Winter für Strom, Unterlieger brauchen es im Sommer für die Felder.",
+   "Alle Länder haben zu viel Wasser.", "Um Fischrechte im Pazifik.", "Um Schnee für Skigebiete."], 0,
+   "Kirgisistan und Tadschikistan liegen im Gebirge am Oberlauf, Usbekistan und Kasachstan am Unterlauf mit großen Bewässerungsflächen.",
+   "Oberlieger = Staat am Oberlauf eines Flusses.")
+cloze("Ein Staat am Oberlauf eines Flusses heißt ___, ein Staat am Unterlauf heißt ___.",
+      [["Oberlieger", "Oberanlieger"], ["Unterlieger", "Unteranlieger"]],
+      "Der Oberlieger kann durch Staudämme bestimmen, wie viel Wasser beim Unterlieger ankommt. Das führt oft zu Konflikten.", "Ober- und Unterlauf eines Flusses.")
+mc("Was ist eine Ethnie?", ["eine Gruppe mit gemeinsamer Sprache, Kultur, Geschichte und einem Zusammengehörigkeitsgefühl",
+   "ein Staat mit Grenzen", "eine Religion", "eine Stadt"], 0,
+   "In vielen Staaten leben mehrere Ethnien. In Russland gibt es zum Beispiel über 100 Volksgruppen.", "Griechisch éthnos = Volk.")
+mc("Was versteht man unter „raumbezogener Identität“?", ["das Gefühl, mit einem Ort oder einer Region verbunden zu sein (Heimatgefühl)",
+   "der Personalausweis", "die Postleitzahl", "die Größe eines Landes"], 0,
+   "Menschen fühlen sich zum Beispiel als Thüringer, Erfurter oder Europäer. Bei indigenen Völkern ist das Land oft Teil ihrer Kultur und Religion.", "Denke an das Wort Heimat.")
+mc("Was ist ein Konflikt im geografischen Sinn?", ["ein Gegensatz von Interessen verschiedener Gruppen, oft um Raum oder Ressourcen",
+   "ein Unwetter", "eine Landkarte", "ein Erdbeben"], 0,
+   "Konflikte können friedlich gelöst werden, z. B. durch Verhandlungen oder Verträge.")
+order("Bring die Schritte einer Konfliktanalyse in eine sinnvolle Reihenfolge.",
+      ["Konfliktgegenstand benennen", "beteiligte Akteure und ihre Interessen ermitteln", "Ursachen und Hintergründe klären",
+       "Lösungsmöglichkeiten entwickeln und bewerten"],
+      "Erst wenn klar ist, worum es geht und wer was will, kann man Lösungen sinnvoll bewerten.",
+      "Beginne mit der Frage: Worum geht es?")
+mc("Wie viele Menschen leben ungefähr in Australien?", ["rund 27 Millionen", "rund 270 Millionen", "rund 2,7 Millionen", "rund 1 Milliarde"], 0,
+   "Australien ist etwa 21-mal so groß wie Deutschland, hat aber nur ein Drittel seiner Einwohner.", "Weniger als Deutschland.")
+mc("Wo leben die meisten Menschen in Australien?", ["in Städten an der Küste, vor allem im Südosten", "im Outback", "in der Mitte am Uluru",
+   "auf dem Great Barrier Reef"], 0,
+   "Sydney, Melbourne und Brisbane liegen an der feuchteren Ostküste. Das trockene Innere (Outback) ist fast menschenleer.", "Im Inneren ist es sehr trocken.")
+mc("Wie heißt die Hauptstadt Australiens?", ["Canberra", "Sydney", "Melbourne", "Perth"], 0,
+   "Canberra wurde als Kompromiss zwischen Sydney und Melbourne geplant und gebaut.", "Es ist nicht die größte Stadt.")
+mc("Wie nennt man das trockene, dünn besiedelte Innere Australiens?", ["Outback", "Downtown", "Prärie", "Tundra"], 0,
+   "Das Outback besteht aus Wüsten, Halbwüsten und Trockensavannen. Australien ist der trockenste bewohnte Kontinent.", "Back = hinten, out = draußen.")
+mc("Was ist das Great Artesian Basin?", ["ein riesiges Grundwasserbecken, aus dem Wasser durch eigenen Druck nach oben steigt",
+   "ein Korallenriff", "ein Gebirge", "eine Bucht bei Sydney"], 0,
+   "Artesisches Wasser steigt in Brunnen von selbst auf. Es ermöglicht im trockenen Inland Viehzucht.",
+   "Artesisch heißt: Das Wasser steht unter Druck.")
+multi("Welche Bodenschätze baut Australien in großen Mengen ab?", ["Eisenerz", "Kohle", "Bauxit", "Lithium", "Kaffee"], [0, 1, 2, 3],
+      "Australien ist einer der größten Rohstoffexporteure der Welt. Kaffee ist kein Bodenschatz.", "Kaffee ist kein Bodenschatz.")
+mc("Welches Land ist der wichtigste Abnehmer australischer Rohstoffe wie Eisenerz?", ["China", "Island", "Portugal", "Chile"], 0,
+   "Chinas Stahlindustrie braucht riesige Mengen Eisenerz, vor allem aus Westaustralien (Pilbara).", "Das Land hat die größte Stahlproduktion der Welt.")
+mc("Was bedeutet „Fly-in-fly-out“ im australischen Bergbau?", ["Arbeitskräfte fliegen für mehrere Wochen zur Mine und dann wieder nach Hause.",
+   "Erz wird mit Flugzeugen exportiert.", "Minen werden aus der Luft gesprengt.", "Touristen fliegen über die Minen."], 0,
+   "Die Minen liegen weit von den Städten entfernt. Statt neuer Städte gibt es Wohncamps, in denen die Arbeiter schichtweise leben.", "Fly = fliegen.")
+mc("Wer sind die Aborigines?", ["Ureinwohner Australiens, die seit mindestens 50 000 Jahren dort leben", "Einwanderer aus England",
+   "Bergleute aus China", "Touristen"], 0,
+   "Aborigines und Torres-Strait-Insulaner sind die indigene Bevölkerung Australiens. Heute machen sie nur wenige Prozent der Bevölkerung aus.",
+   "Lateinisch ab origine = von Anfang an.")
+mc("Was ist der Uluru für die Aborigines der Region (Anangu)?", ["ein heiliger Ort", "ein Bergwerk", "ein Hafen", "eine Hauptstadt"], 0,
+   "Seit 2019 ist das Besteigen des Uluru verboten, aus Respekt vor seiner Bedeutung für die Anangu.", "Klettern auf den Berg ist seit 2019 verboten.")
+tf("Australien galt nach der Besiedlung durch Briten lange rechtlich als „Niemandsland“ (terra nullius), obwohl dort Menschen lebten.", True,
+   "Richtig. Erst 1992 entschied das Oberste Gericht im Fall Mabo, dass Ureinwohner Rechte an ihrem Land haben können.")
+mc("Worum geht es bei Landrechtskonflikten zwischen Bergbaufirmen und Aborigines?", ["Rohstoffe liegen oft unter Land, das für Aborigines heilig oder Lebensgrundlage ist.",
+   "Um die Höhe von Hochhäusern in Sydney.", "Um Fischfang im Atlantik.", "Um Fußballstadien."], 0,
+   "2020 wurden bei einer Minenerweiterung jahrtausendealte Felsunterkünfte in der Juukan-Schlucht gesprengt. Das löste große Empörung aus.", "Wo liegen die Rohstoffe?")
+mc("Was bedroht das Great Barrier Reef besonders?", ["Korallenbleiche durch zu warmes Meerwasser", "zu viel Schnee", "Vulkanausbrüche",
+   "zu kaltes Wasser im Sommer"], 0,
+   "Bei zu warmem Wasser stoßen Korallen die Algen ab, die ihnen Farbe und Nahrung geben. Das Riff ist das größte der Welt.",
+   "Denke an den Klimawandel.")
+mc("Welches Gebirge liegt an der Ostküste Australiens und hält feuchte Luft vom Pazifik ab?", ["Great Dividing Range", "Ural", "Rocky Mountains",
+   "Atlas"], 0, "Östlich davon ist es feucht (Luv), westlich trocken (Lee). Deshalb leben die meisten Menschen an der Ostküste.", "Divide = teilen. Das Gebirge trennt Küste und Inland.")
+mc("Wo wird in Australien besonders um Wasser gestritten?", ["im Murray-Darling-Becken zwischen Bewässerungslandwirtschaft und Natur",
+   "am Südpol", "auf Tasmanien um Schnee", "in Sydney um Meerwasser"], 0,
+   "Bauern, Städte und Feuchtgebiete brauchen das Wasser der Flüsse. In Dürrejahren reicht es nicht für alle.", "Es ist das größte Flusssystem Australiens.")
+tf("Australien liegt auf der Südhalbkugel. Deshalb ist dort im Dezember Sommer.", True,
+   "Richtig. Weihnachten feiert man in Australien oft bei über 30 °C.", "Denke an die Jahreszeiten auf der Südhalbkugel.")
+short("Wie heißt der gefrorene Boden, der in Sibirien auch im Sommer in der Tiefe nicht auftaut?",
+      ["Dauerfrostboden", "Permafrost", "Permafrostboden"],
+      "Im Sommer taut nur eine dünne Schicht oben auf. Darunter bleibt der Boden das ganze Jahr gefroren.", "Er ist „dauernd“ gefroren.")
+short("Wie heißt der heilige Berg der Anangu in der Mitte Australiens?", ["Uluru", "Ayers Rock"],
+      "Der Uluru (englisch früher Ayers Rock) ist ein Inselberg aus Sandstein, der rot leuchtet.", "Der Name beginnt mit U.")
+image("Tippe auf China, den größten Abnehmer australischer Rohstoffe.", "karte_suedostasien", "cn",
+      "China ist das Land mit der größten Stahlproduktion der Welt und braucht dafür viel Eisenerz und Kohle.", "Es ist das Land mit der größten Stahlproduktion.")
+match("Ordne den Rohstoff dem Gebiet zu, in dem er in großen Mengen gewonnen wird.",
+      [["Erdgas", "Jamal-Halbinsel in Westsibirien"], ["Eisenerz", "Pilbara in Westaustralien"], ["Diamanten", "Jakutien in Ostsibirien"],
+       ["Uran", "Kasachstan"]],
+      "Russland, Kasachstan und Australien gehören zu den wichtigsten Rohstofflieferanten der Welt.")
+multi("Welche Probleme kann Rohstoffabbau in entlegenen Gebieten verursachen?", ["Zerstörung von Natur und Landschaft",
+      "Verschmutzung von Boden, Wasser und Luft", "Konflikte mit indigenen Bewohnern", "Abkühlung des Weltklimas"], [0, 1, 2],
+      "Abbau bringt Geld und Arbeitsplätze, aber auch ökologische und soziale Folgen. Man muss beides abwägen.", "Denke an Natur, Umwelt und Menschen.")
+mc("Wie nennt man das Potenzial einer Region an nutzbaren Rohstoffen, Wasser, Boden und Energie?", ["Ressourcenpotenzial",
+   "Bevölkerungspyramide", "Klimadiagramm", "Maßstab"], 0,
+   "Der Lehrplan verlangt, das Ressourcenpotenzial einzuschätzen und die Eingriffe ökonomisch und ökologisch zu bewerten.")
+cloze("Wenn eine Bergbaufirma Arbeitsplätze schafft, ist das ein ___ Vorteil. Wenn dabei Wälder zerstört werden, ist das ein ___ Nachteil.",
+      [["ökonomischer", "wirtschaftlicher", "ökonomisch"], ["ökologischer", "ökologisch"]],
+      "Ökonomisch = wirtschaftlich, ökologisch = die Umwelt betreffend. Gute Bewertungen betrachten beide Seiten und auch soziale Folgen.", "Ökonomisch = wirtschaftlich, ökologisch = die Umwelt betreffend.")
+tf("Die meisten Menschen in Sibirien leben entlang der Transsibirischen Eisenbahn im Süden.", True,
+   "Richtig. Im Süden ist das Klima etwas milder, und die Bahn verbindet die Städte wie Nowosibirsk und Irkutsk.")
+mc("Welches Tier wurde in Australien eingeschleppt und wurde zur Plage?", ["Kaninchen", "Känguru", "Koala", "Schnabeltier"], 0,
+   "Im 19. Jahrhundert wurden Kaninchen ausgesetzt. Ohne natürliche Feinde vermehrten sie sich explosionsartig und fraßen Weideland kahl.",
+   "Die anderen drei Tiere sind in Australien heimisch.")
+mc("Was sind die Kasachische Steppe und die Karakum in Zentralasien?", ["Steppe ist Grasland, die Karakum ist eine Wüste.",
+   "Beides sind Gebirge.", "Beides sind Seen.", "Beides sind Regenwälder."], 0,
+   "Zentralasien liegt weit vom Meer entfernt. Das kontinentale, trockene Klima lässt nur Steppen, Halbwüsten und Wüsten zu.", "Kum heißt Sand.")
+calcs("Australien ist rund 7 700 000 km² groß und hat rund 27 Millionen Einwohner. Wie viele Einwohner leben dort durchschnittlich auf einem km²? Runde auf eine Stelle nach dem Komma.",
+      ["3,5", "3,5 Einwohner je km²", "3,5 Einwohner pro km²", "3,5 Einwohner/km²", "3,5 EW/km²", "3,5 Einwohner"], "27 000 000 : 7 700 000 ≈ 3,5 Einwohner je km². In Deutschland sind es rund 235.",
+     "Bevölkerungsdichte = Einwohner geteilt durch Fläche.")
+mc("Was sagt die Bevölkerungsdichte aus?", ["wie viele Menschen im Durchschnitt auf einem Quadratkilometer leben", "wie alt die Menschen sind",
+   "wie viele Kinder geboren werden", "wie groß die Städte sind"], 0,
+   "Sie ist ein Durchschnitt. In Australien leben auf manchen Küstenflächen sehr viele, im Outback fast keine Menschen.",
+   "Einwohner pro Fläche.")
+tf("Russland liegt teils in Europa und teils in Asien.", True,
+   "Richtig. Die Grenze bildet vor allem das Uralgebirge. Die meisten Russen leben im europäischen Teil.", "Denke an den Ural.")
+mc("Warum ist Erdgas aus Sibirien für viele Länder wichtig, aber umstritten?", ["Es ist ein großer Energielieferant, macht Abnehmer aber abhängig.",
+   "Es ist erneuerbar.", "Es setzt beim Verbrennen kein CO₂ frei.", "Es wird nur in Sibirien verbraucht."], 0,
+   "Abhängigkeit von wenigen Lieferländern kann wirtschaftlich und politisch riskant sein. Deshalb streben viele Länder nach breiter gestreuten Bezugsquellen und erneuerbaren Energien.",
+   "Erdgas ist ein fossiler Energieträger.")
+free("Bewerte den Eisenerzabbau in Westaustralien aus ökonomischer, ökologischer und sozialer Sicht. Nenne je einen Gesichtspunkt.",
+     "Ökonomisch bringt er Australien hohe Exporteinnahmen und gut bezahlte Arbeitsplätze. Ökologisch zerstören riesige Tagebaue Landschaft "
+     "und Lebensräume und verbrauchen viel Wasser. Sozial kann er heilige Stätten der Aborigines bedrohen. Fly-in-fly-out-Arbeit belastet Familien.",
+     ["ökonomischer Gesichtspunkt", "ökologischer und sozialer Gesichtspunkt"])
+# ------------------------------------------------------------------ 9/10: Aralsee-Syndrom und Wassernutzung
+topic("aralsee")
+mc("Wo liegt der Aralsee?", ["in Zentralasien zwischen Kasachstan und Usbekistan", "in Sibirien am Polarkreis", "in Australien", "in Südamerika"], 0,
+   "Der Aralsee liegt in einem abflusslosen Becken in den Wüsten Zentralasiens. Der Norden gehört zu Kasachstan, der Süden zu Usbekistan.",
+   "Er liegt östlich des Kaspischen Meeres.")
+mc("Welche zwei Flüsse speisen den Aralsee?", ["Amu Darja und Syr Darja", "Wolga und Ural", "Ob und Jenissei", "Euphrat und Tigris"], 0,
+   "Beide Flüsse kommen aus den Hochgebirgen Pamir und Tian Shan und werden von Schnee- und Gletscherschmelze gespeist.",
+   "Beide Namen enden auf „Darja“ (Fluss).")
+tf("Der Aralsee hat keinen Abfluss zum Meer.", True,
+   "Richtig. Er ist ein Endsee. Sein Wasserstand hängt nur davon ab, wie viel zufließt und wie viel verdunstet.",
+   "Wohin kann das Wasser in einer Wüste ohne Abfluss nur verschwinden?")
+mc("Welchen Rang hatte der Aralsee um 1960 unter den größten Seen der Erde (nach Fläche)?", ["etwa Platz 4", "Platz 1", "Platz 50", "Platz 100"], 0,
+   "Mit rund 68 000 km² war er fast so groß wie Bayern. Heute ist nur noch ein kleiner Teil davon übrig.")
+mc("Was war die Hauptursache für das Austrocknen des Aralsees?", ["Den Zuflüssen wurde für die Bewässerung von Baumwollfeldern viel Wasser entnommen.",
+   "Ein Erdbeben hat den See auslaufen lassen.", "Der Meeresspiegel ist gesunken.", "Es hat mehr geregnet."], 0,
+   "Ab etwa 1960 baute die Sowjetunion riesige Bewässerungsflächen für Baumwolle und Reis. Kaum noch Wasser erreichte den See.",
+   "Welche Pflanze nannte man dort „weißes Gold“?")
+short("Welche Nutzpflanze wurde am Amu Darja und Syr Darja vor allem angebaut und als „weißes Gold“ bezeichnet?", ["Baumwolle"],
+      "Baumwolle braucht in der Wüste sehr viel Bewässerungswasser.", "Daraus macht man T-Shirts und Jeans.")
+mc("Wie heißt der lange Kanal, der Wasser vom Amu Darja nach Turkmenistan ableitet?", ["Karakum-Kanal", "Panamakanal", "Suezkanal",
+   "Mittellandkanal"], 0,
+   "Der Karakum-Kanal ist über 1000 km lang und weitgehend unbefestigt. Viel Wasser versickert oder verdunstet unterwegs.",
+   "Er ist nach der Wüste benannt, durch die er fließt.")
+multi("Warum geht in den Bewässerungskanälen am Aralsee viel Wasser verloren?", ["Die Kanäle sind oft nicht abgedichtet, Wasser versickert.",
+      "In der Hitze verdunstet viel Wasser.", "Es wird oft mit Überflutung statt sparsam bewässert.", "Die Fische trinken das Wasser."], [0, 1, 2],
+      "Nur ein Teil des entnommenen Wassers erreicht die Pflanzen. Moderne Techniken könnten viel Wasser sparen.", "Denke an Hitze und Boden.")
+mc("Was geschah mit dem Salzgehalt des Restsees?", ["Er stieg stark an.", "Er sank auf null.", "Er blieb gleich.", "Der See wurde zu Süßwasser."], 0,
+   "Wenn Wasser verdunstet, bleibt das Salz zurück. Im Südteil ist das Wasser heute salziger als das Meer.", "Was bleibt zurück, wenn Wasser verdunstet?")
+mc("Welche Folge hatte das Austrocknen für die Fischerei?", ["Die meisten Fischarten starben aus, die Fischerei brach zusammen.",
+   "Es gab viel mehr Fische.", "Man fing nur noch Wale.", "Die Fischerei wurde wichtiger."], 0,
+   "Früher lebten Zehntausende Menschen vom Fischfang. Die Häfen liegen heute weit vom Wasser entfernt.", "Fische brauchen Wasser mit wenig Salz.")
+mc("Wofür ist der ehemalige Hafenort Muynak (Moʻynoq) in Usbekistan bekannt?", ["für einen Schiffsfriedhof in der Wüste",
+   "für Skigebiete", "für einen Tiefseehafen", "für Regenwald"], 0,
+   "Verrostete Fischerboote liegen dort im Sand, viele Kilometer vom heutigen Ufer entfernt.", "Schiffe liegen dort auf dem Trockenen.")
+multi("Welche Folgen hat das Austrocknen für die Gesundheit der Menschen in der Region?", ["Atemwegserkrankungen durch Salz- und Staubstürme",
+      "belastetes Trinkwasser", "Krankheiten durch Rückstände von Pflanzenschutzmitteln im Staub", "bessere Luft durch mehr Wind"], [0, 1, 2],
+      "Vom trockenen Seeboden weht der Wind Salz, Staub und Pestizidreste. Besonders betroffen ist die Region Karakalpakstan.", "Was weht vom trockenen Seeboden herüber?")
+mc("Wie hat sich das Klima rund um den Aralsee verändert?", ["Es ist kontinentaler geworden: heißere Sommer, kältere Winter.",
+   "Es ist tropisch geworden.", "Es regnet jetzt jeden Tag.", "Es hat sich nichts verändert."], 0,
+   "Der große See hatte die Temperaturen ausgeglichen wie ein kleines Meer. Diese Wirkung ist weitgehend verloren.",
+   "Denke an See- und Landklima.")
+short("Wie heißt die neue Wüste, die auf dem ausgetrockneten Seeboden des Aralsees entstanden ist?", ["Aralkum", "Aralkum-Wüste"],
+      "Aralkum heißt etwa „Aral-Sand“. Sie gilt als jüngste Wüste der Erde.", "Vergleiche mit Karakum und Kysylkum.")
+mc("Was bewirkte der Kok-Aral-Damm (fertig 2005)?", ["Der nördliche Teil des Sees (Kleiner Aral) füllt sich wieder, die Fischerei erholt sich.",
+   "Der ganze See trocknete sofort aus.", "Der See wurde zum Meer.", "Er leitet Wasser nach China."], 0,
+   "Kasachstan baute mit Unterstützung der Weltbank einen Damm. Das Wasser des Syr Darja bleibt jetzt im Kleinen Aral. Der Südteil profitiert davon aber nicht.",
+   "Kok-Aral liegt im kasachischen Norden.")
+tf("Der Kok-Aral-Damm hat den ganzen Aralsee gerettet.", False,
+   "Falsch. Er stabilisiert nur den nördlichen Kleinen Aral. Der südliche Große Aral schrumpft weiter, sein Ostbecken war 2014 völlig trocken.", "Der Damm liegt im Norden.")
+mc("Was ist ein Syndrom in der Geografie?", ["ein typisches Muster von Umweltproblemen, die durch menschliches Handeln entstehen und sich gegenseitig verstärken",
+   "eine Krankheit von Pflanzen", "ein Klimadiagramm", "eine Landkarte"], 0,
+   "Der Begriff kommt aus der Medizin: ein Krankheitsbild mit mehreren Symptomen. Hier sind es „Krankheitsbilder der Erde“.",
+   "Denke an die Medizin.")
+mc("Wofür steht das „Aralsee-Syndrom“ allgemein?", ["Umweltschäden durch große, geplante Eingriffe in die Natur, z. B. Staudämme und Bewässerungsprojekte",
+   "Übernutzung von Weideland durch arme Bauern", "ungeplantes Wachstum von Städten", "Massentourismus an Küsten"], 0,
+   "Großprojekte werden von oben geplant. Ihre Nebenwirkungen auf Natur und Menschen wurden oft nicht bedacht.", "Großprojekte, die von oben geplant werden.")
+match("Ordne jedes Syndrom seinem typischen Kernproblem zu.",
+      [["Aralsee-Syndrom", "Umweltschäden durch Großprojekte wie Staudämme und Bewässerung"],
+       ["Sahel-Syndrom", "Übernutzung von Böden durch arme Bevölkerung in Trockengebieten"],
+       ["Favela-Syndrom", "ungeregelte Verstädterung mit Elendsvierteln"],
+       ["Dust-Bowl-Syndrom", "industrielle Landwirtschaft, die Böden zerstört"]],
+      "Syndrome sind nach typischen Beispielregionen benannt, treten aber weltweit auf.",
+      "Denke an die Namen: Sahelzone, Favelas, Dust Bowl in den USA.")
+mc("Was zeigt ein Syndromgeflecht (Beziehungsgeflecht)?", ["Ursachen und Folgen als Pfeile zwischen den Bereichen von Natur und Gesellschaft",
+   "nur eine Karte mit Ländern", "nur Klimawerte", "die Bevölkerungspyramide"], 0,
+   "Pfeile verbinden zum Beispiel „Bewässerung“, „Wasserstand“, „Salzgehalt“ und „Fischerei“. So werden Wechselwirkungen sichtbar.", "Ein Geflecht besteht aus vielen Verbindungen.")
+order("Bring die Wirkungskette am Aralsee in die richtige Reihenfolge.",
+      ["Wasser wird für Baumwollfelder aus den Flüssen entnommen", "weniger Wasser fließt in den See", "der Seespiegel sinkt und der Salzgehalt steigt",
+       "Fische sterben, die Fischerei bricht zusammen"],
+      "Ein Eingriff löst eine Kette von Folgen aus. Das ist typisch für ein Syndrom.", "Beginne bei der Ursache auf den Feldern.")
+order("Bring eine zweite Wirkungskette in die richtige Reihenfolge.",
+      ["Der Seeboden fällt trocken", "Salz und Pestizidreste liegen offen", "Stürme tragen Staub über das Land",
+       "Böden versalzen und Menschen erkranken"],
+      "Der Staub kann Hunderte Kilometer weit getragen werden und belastet Felder und Gesundheit.", "Beginne mit dem trockenen Seeboden.")
+mc("Warum versalzen viele Bewässerungsfelder am Amu Darja?", ["In der Hitze verdunstet das Wasser, die gelösten Salze bleiben im Boden.",
+   "Man düngt mit Meersalz.", "Es regnet Salzwasser.", "Die Felder liegen unter dem Meer."], 0,
+   "Ohne ausreichende Entwässerung steigt Grundwasser auf, verdunstet und hinterlässt Salzkrusten. Die Erträge sinken.")
+multi("Welche Maßnahmen könnten den Wasserverbrauch in der Region senken?", ["Tröpfchenbewässerung", "Kanäle abdichten",
+      "weniger wasserintensive Pflanzen anbauen", "noch mehr Baumwolle in der Wüste anbauen"], [0, 1, 2],
+      "Tröpfchenbewässerung bringt das Wasser direkt an die Wurzeln und spart viel Wasser.", "Weniger Verlust und weniger Bedarf.")
+mc("Was ist Tröpfchenbewässerung?", ["Wasser wird über Schläuche tropfenweise direkt an die Pflanzenwurzeln gebracht.",
+   "Man wartet auf Regen.", "Felder werden komplett überflutet.", "Man sprüht Wasser in die Luft."], 0,
+   "So verdunstet und versickert viel weniger Wasser als bei der Überflutung ganzer Felder.", "Der Name verrät die Methode.")
+mc("Warum ist eine Lösung für den Aralsee nur gemeinsam möglich?", ["Die Flüsse fließen durch mehrere Staaten, die alle Wasser nutzen.",
+   "Weil der See in Europa liegt.", "Weil nur ein Land Wasser braucht.", "Weil es keine Grenzen gibt."], 0,
+   "Amu Darja und Syr Darja durchfließen Tadschikistan, Kirgisistan, Afghanistan (am Oberlauf), Turkmenistan, Usbekistan und Kasachstan.",
+   "Denke an Ober- und Unterlieger.")
+tf("Die Baumwolle vom Aralsee wurde auch für Kleidung exportiert. Verbraucher in anderen Ländern nutzen also indirekt Wasser aus der Region.", True,
+   "Richtig. Das nennt man virtuelles Wasser: Das Wasser, das zur Herstellung verbraucht wurde, steckt unsichtbar im Produkt.")
+mc("Was versteht man unter virtuellem Wasser?", ["das Wasser, das zur Herstellung eines Produktes verbraucht wurde", "Wasser in Computerspielen",
+   "Grundwasser unter Wüsten", "Wasser in Wolken"], 0,
+   "Für ein Baumwoll-T-Shirt werden je nach Anbaugebiet rund 2000 bis 3000 Liter Wasser veranschlagt.", "Virtuell = nicht sichtbar.")
+calcs("Für ein Baumwoll-T-Shirt werden etwa 2,5 Tausend Liter Wasser veranschlagt. Wie viele Tausend Liter sind das für 4 T-Shirts?",
+      ["10 Tausend", "10 Tausend Liter", "10000", "10000 Liter", "10000 l"],
+     "4 · 2,5 Tausend Liter = 10 Tausend Liter, also 10 000 Liter.", "Multipliziere.")
+calcs("Ein Kanal leitet 100 Kubikmeter Wasser pro Sekunde ab. 40 % davon versickern oder verdunsten unterwegs. Wie viele Kubikmeter pro Sekunde kommen auf den Feldern an?",
+      ["60", "60 m³", "60 m³/s", "60 Kubikmeter"], "40 % von 100 sind 40. 100 − 40 = 60 m³ pro Sekunde.", "Ziehe den Verlust ab.")
+calcs("Ein See hatte eine Fläche von 60 Tausend km². Er ist um drei Viertel geschrumpft. Wie viele Tausend km² sind übrig?",
+      ["15 Tausend", "15 Tausend km²", "15000", "15000 km²"],
+     "Ein Viertel bleibt übrig: 60 : 4 = 15 Tausend km².", "Wenn drei Viertel weg sind, bleibt ein Viertel.")
+mc("Welche Pflanze wird auf dem trockenen Seeboden gepflanzt, um Staubstürme zu bremsen?", ["Saxaul, ein Wüstenstrauch", "Bananen",
+   "Reis", "Kaffee"], 0,
+   "Saxaul verträgt Trockenheit und Salz. Seine Wurzeln halten den Boden fest.", "Es muss eine sehr genügsame Wüstenpflanze sein.")
+mc("Welche Hochgebirge sind die „Wasserschlösser“ für den Aralsee?", ["Pamir und Tian Shan", "Alpen und Pyrenäen", "Anden und Rocky Mountains",
+   "Ural und Kaukasus"], 0,
+   "Schnee und Gletscher dieser Gebirge speisen Amu Darja und Syr Darja. Durch den Klimawandel schrumpfen die Gletscher.", "Die beiden Gebirge liegen in Tadschikistan und Kirgisistan.")
+mc("Welcher See ist ein weiteres Beispiel für einen stark geschrumpften See durch Wasserentnahme und Dürre?", ["Tschadsee in Afrika",
+   "Bodensee", "Baikalsee", "Genfer See"], 0,
+   "Auch der Tschadsee ist seit den 1960er-Jahren stark geschrumpft, durch Dürren und Bewässerung.", "Ein See in der Sahelzone.")
+cloze("Am Aralsee wurde Wasser aus den Flüssen ___ und ___ für die Bewässerung von Baumwolle entnommen.",
+      [["Amu Darja", "Amudarja", "Syr Darja", "Syrdarja"], ["Syr Darja", "Syrdarja", "Amu Darja", "Amudarja"]],
+      "Beide Flüsse zusammen brachten früher jedes Jahr große Mengen Wasser in den See.", "Beide enden auf „Darja“.")
+cloze("Verdunstet Wasser, bleibt das ___ zurück. Deshalb stieg der ___gehalt des Aralsees stark an.",
+      [["Salz", "Salze"], ["Salz"]], "Das Salz konzentriert sich im immer kleineren Restsee.")
+tf("Ein Syndrom beschreibt nur eine einzige Ursache und eine einzige Folge.", False,
+   "Falsch. Ein Syndrom besteht aus vielen Symptomen, die sich gegenseitig beeinflussen und oft verstärken.", "Denke an ein Geflecht.")
+mc("Welche Sphäre ist betroffen, wenn der Salzgehalt im Seewasser steigt?", ["Hydrosphäre", "Atmosphäre", "Lithosphäre", "Wirtschaft"], 0,
+   "Die Hydrosphäre ist die Wasserhülle der Erde. In einem Syndromgeflecht ordnet man Symptome solchen Sphären zu.", "Hydro = Wasser.")
+match("Ordne die Symptome am Aralsee der passenden Sphäre zu.",
+      [["Salzgehalt im See steigt", "Hydrosphäre"], ["Staubstürme nehmen zu", "Atmosphäre"], ["Böden versalzen", "Pedosphäre"],
+       ["Fischarten sterben aus", "Biosphäre"]],
+      "Pedo = Boden, Bio = Leben, Atmo = Dampf, Luft, Hydro = Wasser.", "Pedosphäre = Bodenhülle.")
+mc("Welche Folge hatte das Austrocknen für die Wirtschaft der Uferorte?", ["Arbeitslosigkeit und Abwanderung", "Wirtschaftsboom durch Fischerei",
+   "Mehr Schiffbau", "Neue Häfen"], 0,
+   "Ohne Fischfang und Fischverarbeitung verloren viele Menschen ihre Arbeit und zogen weg.")
+tf("Die Probleme am Aralsee waren schon früh absehbar, wurden aber zugunsten der Baumwollproduktion in Kauf genommen.", True,
+   "Richtig. Planer wussten, dass der See schrumpfen würde. Die Baumwolle war wirtschaftlich wichtiger. Das ist typisch für das Aralsee-Syndrom.")
+mc("Was bedeutet „Monokultur“ beim Baumwollanbau?", ["auf großen Flächen wird jahrelang nur eine Pflanze angebaut", "jedes Jahr eine andere Pflanze",
+   "Anbau im Wald", "Anbau nur für die eigene Familie"], 0,
+   "Monokulturen laugen den Boden aus und brauchen viel Dünger und Pflanzenschutzmittel.", "Mono = eins.")
+mc("Was ist ein Endsee?", ["ein See ohne Abfluss, aus dem Wasser nur verdunsten kann", "der letzte See eines Gebirges",
+   "ein See am Ende einer Straße", "ein zugefrorener See"], 0,
+   "Beispiele sind der Aralsee, das Kaspische Meer und das Tote Meer. Endseen sind meist salzig.", "End = Ende des Flusslaufs.")
+multi("Welche Interessen stehen beim Wasser in der Aralsee-Region gegeneinander?", ["Bewässerung für Landwirtschaft", "Wasserkraft in den Gebirgsländern",
+      "Erhalt des Sees und der Fischerei", "Schneeproduktion für Skigebiete in Europa"], [0, 1, 2],
+      "Unterschiedliche Nutzer und Staaten konkurrieren um dasselbe Flusswasser.", "Landwirtschaft, Energie, Natur …")
+mc("Was macht ein „Internationaler Fonds zur Rettung des Aralsees“?", ["Die Anrainerstaaten arbeiten zusammen und finanzieren Projekte gegen die Folgen.",
+   "Er kauft den See.", "Er baut einen neuen See in Europa.", "Er verbietet jede Landwirtschaft."], 0,
+   "Seit 1993 versuchen die zentralasiatischen Staaten, gemeinsam Lösungen zu finden. Die Umsetzung ist aber schwierig.")
+mc("Welche Staaten teilen sich heute das Ufer des Aralsees?", ["Kasachstan und Usbekistan", "Russland und China", "Iran und Irak",
+   "Mongolei und Kirgisistan"], 0,
+   "Der Kleine Aral im Norden liegt in Kasachstan, der Große Aral im Süden zum großen Teil in Usbekistan.", "Beide Ländernamen enden auf -stan.")
+tf("Seit dem Bau des Kok-Aral-Damms ist der Salzgehalt im Kleinen Aral wieder gesunken.", True,
+   "Richtig. Mehr Süßwasser vom Syr Darja verdünnt das Salz. Einige Fischarten sind zurückgekehrt.", "Mehr Zufluss bedeutet mehr Süßwasser.")
+mc("Welches Ziel hatte die Sowjetunion mit dem Ausbau der Bewässerung in Zentralasien?", ["unabhängig von Baumwollimporten zu werden und viel zu exportieren",
+   "den Aralsee zu vergrößern", "Tourismus zu fördern", "Wälder zu pflanzen"], 0,
+   "Die Planwirtschaft setzte feste Produktionsziele. Die Folgen für den See galten als hinnehmbar.", "Denke an das „weiße Gold“.")
+order("Ordne die Ereignisse am Aralsee zeitlich.", ["Ausbau der Bewässerung in den 1960er-Jahren", "Teilung in Kleinen und Großen Aral um 1987",
+      "Bau des Kok-Aral-Damms (fertig 2005)", "das Ostbecken des Großen Arals fällt ganz trocken (2014)"],
+      "Der See schrumpfte über Jahrzehnte. Erst spät begannen Rettungsmaßnahmen für den Nordteil.", "Beginne mit der Ursache.")
+free("Zeichne in Worten ein kleines Syndromgeflecht zum Aralsee: Nenne mindestens vier Elemente und beschreibe, wie sie verbunden sind.",
+     "Ausbau der Bewässerung → weniger Zufluss → Seespiegel sinkt → Salzgehalt steigt → Fische sterben → Fischerei bricht zusammen → Arbeitslosigkeit "
+     "und Abwanderung. Außerdem: Seespiegel sinkt → Seeboden fällt trocken → Staubstürme → Böden versalzen und Menschen erkranken.",
+     ["mindestens vier sinnvolle Elemente", "richtige Ursache-Folge-Verbindungen"])
+# ------------------------------------------------------------------ 9/10: Böden – Bodenbildung und Bodentypen
+topic("boden")
+mc("Was ist Boden im geografischen Sinn?", ["die oberste, belebte und verwitterte Schicht der Erdkruste", "nur das Gestein tief unter der Erde",
+   "die Luft über dem Acker", "das Wasser im Meer"], 0,
+   "Boden besteht aus Mineralen, Humus, Wasser, Luft und Lebewesen. Man nennt diese Hülle der Erde auch Pedosphäre.", "Pedosphäre = Bodenhülle.")
+multi("Woraus besteht ein Boden?", ["mineralische Teilchen aus verwittertem Gestein", "Humus", "Wasser und Luft in den Poren", "Bodenlebewesen",
+      "flüssiges Magma"], [0, 1, 2, 3],
+      "Ein guter Ackerboden besteht etwa zur Hälfte aus festen Stoffen und zur Hälfte aus Poren mit Wasser und Luft.", "Feste Teile und Poren.")
+match("Ordne die Arten der Verwitterung zu.",
+      [["physikalische Verwitterung", "Frost sprengt das Gestein auseinander"], ["chemische Verwitterung", "Regenwasser mit Kohlensäure löst Kalkstein"],
+       ["biologische Verwitterung", "Pflanzenwurzeln wachsen in Gesteinsspalten"]],
+      "Verwitterung ist der erste Schritt der Bodenbildung: Aus festem Gestein wird lockeres Material.",
+      "Physikalisch = mechanisch zerkleinern, chemisch = umwandeln oder lösen.")
+mc("Was ist Frostsprengung?", ["Wasser gefriert in Gesteinsritzen, dehnt sich aus und sprengt das Gestein", "Sprengung im Steinbruch",
+   "Schmelzen von Gletschern", "Lava kühlt ab"], 0,
+   "Eis hat etwa 9 % mehr Volumen als Wasser. Häufiger Wechsel von Frost und Tauen zerlegt Gestein besonders schnell.", "Eis braucht mehr Platz als Wasser.")
+multi("Welche Faktoren bestimmen, welcher Boden entsteht?", ["Ausgangsgestein", "Klima", "Relief (Hangneigung)", "Pflanzen und Tiere", "Zeit",
+      "die Postleitzahl"], [0, 1, 2, 3, 4],
+      "Auch Wasser und der Mensch beeinflussen die Bodenbildung. Zusammen heißen sie bodenbildende Faktoren.", "Gestein, Wetter über lange Zeit, Lebewesen …")
+mc("Was ist Humus?", ["abgestorbene und umgewandelte organische Substanz im Boden", "ein Gestein", "ein Dünger aus Plastik",
+   "Sand am Meeresstrand"], 0,
+   "Humus entsteht aus Laub, Wurzeln und toten Tieren. Er färbt den Boden dunkel, speichert Wasser und Nährstoffe.", "Er macht Boden dunkel.")
+mc("Was versteht man unter Humifizierung?", ["den Aufbau von Humusstoffen aus abgestorbenem Pflanzenmaterial",
+   "den vollständigen Abbau zu Mineralstoffen", "das Austrocknen des Bodens", "die Bildung von Gestein"], 0,
+   "Bei der Humifizierung entstehen dunkle, beständige Huminstoffe. Sie bleiben lange im Boden.", "Humifizierung = Humus bilden.")
+mc("Was versteht man unter Mineralisierung?", ["den vollständigen Abbau organischer Stoffe zu Wasser, CO₂ und Mineralstoffen",
+   "den Aufbau von Humus", "das Entstehen von Gestein aus Magma", "das Düngen mit Mist"], 0,
+   "Bodenlebewesen zersetzen tote Pflanzen. Dabei werden Nährstoffe frei, die Pflanzen wieder aufnehmen können.", "Mineral = anorganischer Stoff.")
+cloze("Werden abgestorbene Pflanzenreste zu dauerhaften Huminstoffen umgebaut, nennt man das ___. Werden sie ganz zu Wasser, CO₂ und Nährsalzen abgebaut, nennt man das ___.",
+      [["Humifizierung", "Humifikation"], ["Mineralisierung", "Mineralisation"]],
+      "Beide Vorgänge laufen gleichzeitig ab. Wärme und Feuchtigkeit beschleunigen vor allem die Mineralisierung.",
+      "Humus aufbauen oder zu Mineralstoffen abbauen?")
+multi("Welche Bodenlebewesen helfen bei der Zersetzung?", ["Regenwürmer", "Bakterien", "Pilze", "Asseln", "Forellen"], [0, 1, 2, 3],
+      "In einer Handvoll Boden leben mehr Lebewesen als Menschen auf der Erde. Die Gesamtheit der Bodenlebewesen heißt Edaphon.", "Forellen leben im Wasser.")
+tf("Regenwürmer lockern den Boden und mischen Humus und Mineralboden.", True,
+   "Richtig. Ihre Gänge belüften den Boden, und ihr Kot ist besonders fruchtbar.")
+mc("Was ist der Unterschied zwischen Bodenart und Bodentyp?", ["Die Bodenart beschreibt die Korngröße, der Bodentyp die typische Abfolge der Horizonte.",
+   "Es gibt keinen Unterschied.", "Die Bodenart beschreibt die Farbe, der Bodentyp das Gewicht.", "Der Bodentyp misst die Temperatur."], 0,
+   "Bodenart: Sand, Schluff, Ton, Lehm. Bodentyp: zum Beispiel Podsol, Braunerde oder Schwarzerde.", "Korngröße oder Profil?")
+order("Ordne die Korngrößen von grob nach fein.", ["Kies", "Sand", "Schluff", "Ton"],
+      "Sand ist 2 bis 0,063 mm groß, Schluff 0,063 bis 0,002 mm, Ton feiner als 0,002 mm.", "Ton ist so fein, dass man die Körner nicht sieht.")
+match("Ordne die Bodenart dem Ergebnis der Fingerprobe zu.",
+      [["Sand", "rau und körnig, lässt sich nicht formen"], ["Schluff", "mehlig und samtig, haftet in den Fingerrillen"],
+       ["Ton", "klebrig, gut formbar, glänzende Schnittfläche"]],
+      "Mit der Fingerprobe bestimmt man im Gelände schnell die Bodenart.", "Ton nutzt man zum Töpfern.")
+mc("Was ist Lehm?", ["ein Gemisch aus Sand, Schluff und Ton", "reiner Sand", "reiner Kalk", "verwittertes Holz"], 0,
+   "Lehmböden speichern Wasser und Nährstoffe gut und sind trotzdem durchlüftet. Sie sind oft gute Ackerböden.", "Ein Gemisch aus Korngrößen.")
+tf("Sandböden speichern Wasser schlechter als Tonböden.", True,
+   "Richtig. Zwischen den großen Sandkörnern versickert Wasser schnell. Ton hält Wasser in winzigen Poren fest.",
+   "Denke an den Sandkasten nach dem Regen.")
+mc("Wie nennt man die Schichten eines Bodenprofils?", ["Horizonte", "Etagen", "Stockwerke", "Jahresringe"], 0,
+   "Bodenhorizonte unterscheiden sich in Farbe, Korngröße und Humusgehalt. Man kürzt sie mit Buchstaben ab.", "Wie die Linie, an der Himmel und Erde sich treffen.")
+order("Ordne die Hauptbodenhorizonte von oben nach unten.", ["O: Auflage aus Streu", "A: humoser Oberboden", "B: Unterboden",
+      "C: Ausgangsgestein"],
+      "Die Buchstaben folgen dem Alphabet von oben nach unten (mit O für die organische Auflage obendrauf).", "Es geht fast alphabetisch.")
+mc("Was ist ein Podsol?", ["ein nährstoffarmer Boden mit hellem Bleichhorizont unter Nadelwald", "ein schwarzer, sehr fruchtbarer Steppenboden",
+   "ein roter Wüstenboden", "ein Boden aus Vulkanasche"], 0,
+   "Podsol kommt aus dem Russischen und bedeutet etwa „Ascheboden“, wegen des aschgrauen Horizonts.", "Russisch zola = Asche.")
+multi("Unter welchen Bedingungen entsteht ein Podsol?", ["kühl-feuchtes Klima", "saure Nadelstreu oder Heide", "sandiges, nährstoffarmes Ausgangsgestein",
+      "heißes, trockenes Steppenklima"], [0, 1, 2],
+      "Viel Niederschlag und Säuren aus der Streu waschen Eisen, Aluminium und Humus aus dem Oberboden nach unten.", "Denke an die Taiga.")
+mc("Warum ist der Ae-Horizont (Bleichhorizont) eines Podsols hell?", ["Eisen, Aluminium und Humus wurden nach unten ausgewaschen.",
+   "Er besteht aus Schnee.", "Er wurde gebleicht wie Wäsche.", "Er ist mit Kalk bemalt."], 0,
+   "Zurück bleibt fast nur heller Quarzsand. Darunter reichern sich die ausgewaschenen Stoffe an (dunkler, rostbrauner B-Horizont).",
+   "Was fehlt im Horizont?")
+short("Wie heißt der Vorgang, bei dem Säuren Stoffe aus dem Oberboden in tiefere Schichten verlagern und ein Bleichhorizont entsteht?",
+      ["Podsolierung", "Auswaschung", "Verlagerung"],
+      "Podsolierung ist der typische bodenbildende Prozess in der Taiga.", "Der Name kommt vom Bodentyp.")
+mc("In welcher Vegetationszone sind Podsole besonders verbreitet?", ["Taiga (borealer Nadelwald)", "Savanne", "tropischer Regenwald", "Wüste"], 0,
+   "In der Taiga ist es kühl und feucht, die Nadelstreu ist sauer und wird nur langsam zersetzt.", "Kühl, feucht, Nadelbäume.")
+mc("Was ist eine Schwarzerde (Tschernosem)?", ["ein sehr fruchtbarer Boden mit mächtigem, dunklem Humushorizont", "ein Boden aus Kohle",
+   "ein ausgewaschener Nadelwaldboden", "ein Boden aus Vulkanasche"], 0,
+   "Der dunkle A-Horizont kann über einen Meter dick sein. Schwarzerden gehören zu den besten Ackerböden der Welt.", "Tschernosem kommt aus dem Russischen: schwarze Erde.")
+multi("Welche Bedingungen führen zur Bildung von Schwarzerde?", ["Steppenklima mit kalten Wintern und trockenen Sommern",
+      "Grasvegetation mit viel Wurzelmasse", "Löss als Ausgangsgestein", "Wühltiere, die den Boden durchmischen", "ganzjährig nasses Tropenklima"],
+      [0, 1, 2, 3],
+      "In Kälte und Trockenheit wird das organische Material nur langsam abgebaut. So reichert sich viel Humus an.", "Denke an die Steppe.")
+mc("Warum reichert sich in der Steppe so viel Humus an?", ["Im kalten Winter und im trockenen Sommer zersetzen Bodenlebewesen das Material nur langsam.",
+   "Es regnet das ganze Jahr sehr viel.", "Bauern streuen schwarze Farbe.", "Es wächst gar nichts."], 0,
+   "Die Gräser liefern viel organisches Material. Weil der Abbau gebremst ist, überwiegt die Humifizierung.", "Wann arbeiten Bodenlebewesen langsam?")
+mc("Wo gibt es in Europa große Schwarzerdegebiete?", ["in der Ukraine und im Süden Russlands", "in Norwegen", "auf Island", "in den Alpen"], 0,
+   "Die Ukraine gilt wegen ihrer Schwarzerden als „Kornkammer Europas“.", "Die „Kornkammer Europas“.")
+tf("Auch im Thüringer Becken und in der Magdeburger Börde gibt es Schwarzerden auf Löss.", True,
+   "Richtig. Sie entstanden nach der letzten Kaltzeit, als dort ein trockenes, steppenartiges Klima herrschte.")
+mc("Was ist Löss?", ["feiner, vom Wind in den Kaltzeiten abgelagerter Staub", "ein Gestein aus Lava", "ein Sumpf",
+   "ein Gletscher"], 0,
+   "Der Wind wehte feinen Staub aus den vegetationsarmen Gletschervorfeldern heraus. Löss besteht vor allem aus Schluff und ist sehr fruchtbar.",
+   "Denke an Eiszeit und Wind.")
+mc("Welcher Bodentyp ist in Deutschland am weitesten verbreitet?", ["Braunerde", "Podsol", "Schwarzerde", "Laterit"], 0,
+   "Braunerden entstehen unter Laub- und Mischwald im gemäßigten Klima. Eisenverbindungen färben den B-Horizont braun (Verbraunung).", "Der Name nennt eine Farbe.")
+match("Ordne den Bodentyp der Vegetationszone zu, in der er typisch ist.",
+      [["Podsol", "Taiga"], ["Schwarzerde", "Steppe"], ["Braunerde", "sommergrüner Laub- und Mischwald"],
+       ["rote, nährstoffarme Tropenböden (Ferralsole)", "tropischer Regenwald"]],
+      "Böden spiegeln Klima und Vegetation wider. Man spricht von Bodenzonen.", "Podsol und Taiga kommen beide aus dem Norden.")
+mc("Warum sind Böden im tropischen Regenwald trotz üppiger Vegetation meist nährstoffarm?", ["Sie sind sehr alt und tief verwittert, und Regen wäscht Nährstoffe aus.",
+   "Dort wachsen keine Pflanzen.", "Es ist zu kalt für Bodenlebewesen.", "Sie bestehen aus Eis."], 0,
+   "In Hitze und Feuchtigkeit wird Laub sehr schnell mineralisiert. Die Nährstoffe stecken in den Pflanzen, kaum im Boden.", "Hitze und viel Regen.")
+mc("Was gibt die Ackerzahl (Bodenzahl) an?", ["wie fruchtbar ein Boden ist, auf einer Skala bis etwa 100", "wie viele Äcker ein Bauer hat",
+   "die Tiefe des Grundwassers", "die Zahl der Regenwürmer"], 0,
+   "Die besten Schwarzerden in der Magdeburger Börde erreichen Werte bis 100. Sandböden liegen oft unter 30.", "Je höher, desto besser.")
+mc("Was ist Bodenerosion?", ["Abtragung von Boden durch Wasser oder Wind", "Entstehung von neuem Boden", "Düngen des Bodens",
+   "Bewässerung eines Feldes"], 0,
+   "Besonders gefährdet sind Hänge ohne Pflanzendecke und große, kahle Felder.", "Erodere = abnagen.")
+multi("Wie kann man Bodenerosion auf Äckern verringern?", ["Hecken und Windschutzstreifen", "Pflügen quer zum Hang", "Zwischenfrüchte, damit der Boden bedeckt ist",
+      "große, kahle Felder im Winter"], [0, 1, 2],
+      "Ein bedeckter Boden und gebremster Wind oder Abfluss schützen die fruchtbare Krume.")
+mc("Was ist Bodenversiegelung?", ["Der Boden wird mit Asphalt, Beton oder Gebäuden bedeckt.", "Der Boden wird gedüngt.",
+   "Ein Feld wird gepflügt.", "Ein Boden friert im Winter."], 0,
+   "Versiegelter Boden kann kein Wasser aufnehmen und keine Pflanzen tragen. Das erhöht die Hochwassergefahr.", "Versiegelt = abgedichtet.")
+tf("In Deutschland werden jeden Tag mehrere Dutzend Hektar Fläche neu für Siedlungen und Verkehr genutzt.", True,
+   "Richtig. Zurzeit sind es ungefähr 50 Hektar am Tag. Ziel der Bundesregierung ist, diesen Flächenverbrauch auf unter 30 Hektar zu senken.")
+mc("Was ist Bodenverdichtung?", ["Schwere Maschinen pressen den Boden zusammen, sodass Luft und Wasser schlechter eindringen.",
+   "Der Boden wird lockerer.", "Ein Boden wird zu Gestein.", "Regenwürmer graben Gänge."], 0,
+   "Verdichtete Böden vernässen leicht und Pflanzenwurzeln wachsen schlechter.", "Schwere Traktoren fahren darüber.")
+tf("Boden ist eine Ressource, die sich sehr schnell erneuert.", False,
+   "Falsch. Bis 1 cm Boden entsteht, vergehen in Mitteleuropa oft 100 Jahre und mehr. Zerstörter Boden ist für Menschen praktisch verloren.", "Wie lange dauert es, bis 1 cm Boden entsteht?")
+calc("Auf einem Acker werden in einem Jahr 2 mm Boden abgetragen. Wie viele Zentimeter sind das in 50 Jahren?", "10 cm",
+     "50 · 2 mm = 100 mm = 10 cm. Neu bilden würde sich in dieser Zeit weniger als 1 cm.", "Rechne erst in mm, dann um.")
+calc("Ein Bodenprofil ist 120 cm tief. Der humose A-Horizont macht ein Viertel davon aus. Wie dick ist er?", "30 cm",
+     "120 cm : 4 = 30 cm. Bei Schwarzerden kann der A-Horizont noch viel mächtiger sein.", "Ein Viertel = durch 4.")
+mc("Welche Farbe hat der Oberboden einer Schwarzerde?", ["schwarz bis dunkelbraun", "weiß", "rot", "gelb"], 0,
+   "Die dunkle Farbe kommt vom hohen Humusgehalt.", "Der Name sagt es.")
+mc("Wie heißen mit Erde verfüllte Gänge von Wühltieren, die man in Schwarzerdeprofilen sieht?", ["Krotowinen", "Dolinen", "Moränen", "Dünen"], 0,
+   "Hamster und Ziesel graben Gänge, die später mit Material aus anderen Horizonten gefüllt werden. Das mischt den Boden (Bioturbation).",
+   "Das Wort kommt aus dem Russischen und bedeutet Maulwurfsgang.")
+mc("Welche Eigenschaft macht einen Boden besonders fruchtbar?", ["viel Humus, gute Wasserspeicherung und viele Nährstoffe", "möglichst viel grober Kies",
+   "sehr saurer pH-Wert", "möglichst wenig Bodenlebewesen"], 0,
+   "Fruchtbare Böden speichern Wasser und Nährstoffe, sind gut durchlüftet und reich an Bodenleben.", "Was braucht eine Pflanze aus dem Boden?")
+cloze("Ein Podsol entsteht vor allem unter ___wald im kühl-feuchten Klima. Eine Schwarzerde entsteht in der ___ auf Löss.",
+      [["Nadel"], ["Steppe", "Grassteppe", "Waldsteppe"]],
+      "Klima und Vegetation bestimmen, welcher Bodentyp entsteht.", "Taiga und Steppe.")
+short("Wie heißt der Fachbegriff für die Bodenhülle der Erde?", ["Pedosphäre"],
+      "Die Pedosphäre ist dort, wo Gesteinshülle, Wasserhülle, Lufthülle und Lebewesen zusammentreffen.", "Griechisch pédon = Boden.")
+short("Wie heißt der feine Staub aus den Kaltzeiten, auf dem besonders fruchtbare Böden entstehen?", ["Löss", "Löß", "Loess"],
+      "Löss bedeckt in Deutschland vor allem die Börden am Rand der Mittelgebirge.", "Vier Buchstaben, mit ö.")
+mc("Wie verändert saurer Regen oder saure Nadelstreu den Boden?", ["Er versauert, Nährstoffe werden ausgewaschen.", "Er wird fruchtbarer.",
+   "Er wird zu Kalkstein.", "Er wird wärmer."], 0,
+   "In sauren Böden werden Nährstoffe wie Calcium und Magnesium ausgewaschen. Förster kalken deshalb manchmal Waldböden.",
+   "Säure löst Stoffe.")
+tf("Ein Boden mit viel Humus speichert mehr Wasser als ein humusarmer Boden gleicher Bodenart.", True,
+   "Richtig. Humus wirkt wie ein Schwamm und kann ein Vielfaches seines Gewichts an Wasser halten.", "Denke an einen Schwamm.")
+free("Vergleiche Podsol und Schwarzerde: Nenne je zwei Merkmale und erkläre, warum die Schwarzerde fruchtbarer ist.",
+     "Der Podsol hat einen dünnen Humushorizont, darunter einen hellen, ausgewaschenen Bleichhorizont. Er ist sauer und nährstoffarm. "
+     "Die Schwarzerde hat einen sehr mächtigen, dunklen Humushorizont auf Löss. Weil im Steppenklima Humus angereichert und nicht ausgewaschen wird, "
+     "speichert sie viele Nährstoffe und Wasser.",
+     ["je zwei richtige Merkmale", "Begründung über Humus, Nährstoffe oder Klima"])
+# ------------------------------------------------------------------ 9/10: Wetter und Wetterkarten
+topic("wetter")
+multi("Welche sind Wetterelemente, die eine Wetterstation misst?", ["Lufttemperatur", "Luftdruck", "Wind (Richtung und Stärke)",
+      "Niederschlag", "Einwohnerzahl"], [0, 1, 2, 3],
+      "Dazu kommen Luftfeuchtigkeit, Bewölkung und Sonnenscheindauer.", "Was kann man mit Messgeräten in der Luft messen?")
+match("Ordne jedem Messgerät das Wetterelement zu.",
+      [["Thermometer", "Temperatur"], ["Barometer", "Luftdruck"], ["Anemometer (Windmesser)", "Windgeschwindigkeit"],
+       ["Niederschlagsmesser", "Regenmenge"], ["Hygrometer", "Luftfeuchtigkeit"]],
+      "Moderne Wetterstationen messen alles automatisch und senden die Werte an den Deutschen Wetterdienst.", "Baros = Schwere, Druck.")
+mc("In welcher Einheit gibt man den Luftdruck an?", ["Hektopascal (hPa)", "Grad Celsius", "Millimeter", "Kilometer pro Stunde"], 0,
+   "Der mittlere Luftdruck auf Meereshöhe beträgt etwa 1013 hPa.")
+mc("Wie hoch ist der mittlere Luftdruck auf Meereshöhe ungefähr?", ["1013 hPa", "100 hPa", "500 hPa", "5000 hPa"], 0,
+   "Werte deutlich darüber bedeuten meist Hochdruck, Werte darunter Tiefdruck.")
+mc("Was sind Isobaren auf einer Wetterkarte?", ["Linien gleichen Luftdrucks", "Linien gleicher Temperatur", "Ländergrenzen", "Flüsse"], 0,
+   "Liegen die Isobaren dicht beieinander, ändert sich der Druck auf kurzer Strecke stark: Es ist windig oder stürmisch.",
+   "Griechisch isos = gleich, baros = Schwere.")
+tf("Je enger die Isobaren auf der Wetterkarte liegen, desto stärker weht der Wind.", True,
+   "Richtig. Großer Druckunterschied auf kurzer Strecke bedeutet starken Wind.", "Denke an ein steiles Gefälle.")
+mc("Wohin weht der Wind grundsätzlich?", ["vom Hochdruckgebiet zum Tiefdruckgebiet", "vom Tief zum Hoch", "immer von Westen nach Osten",
+   "immer zum Äquator"], 0,
+   "Die Luft strömt vom höheren zum tieferen Druck, um den Unterschied auszugleichen. Die Erddrehung lenkt sie dabei ab.",
+   "Wie bei einem Luftballon, aus dem Luft entweicht.")
+mc("Welches Wetter bringt ein Hochdruckgebiet meist?", ["wenig Wolken, trocken, im Sommer warm, im Winter oft kalt", "Dauerregen und Sturm",
+   "Gewitter jeden Tag", "Schneesturm im Sommer"], 0,
+   "Im Hoch sinkt Luft ab und erwärmt sich. Wolken lösen sich auf.", "Absinkende Luft trocknet ab.")
+mc("Was passiert mit der Luft in einem Tiefdruckgebiet?", ["Sie steigt auf, kühlt ab, Wolken und Niederschlag entstehen.", "Sie sinkt ab und wird trocken.",
+   "Sie bleibt still stehen.", "Sie friert sofort."], 0,
+   "Beim Aufsteigen kühlt Luft ab. Der Wasserdampf kondensiert zu Wolken, und es regnet.")
+match("Ordne die Merkmale zu.",
+      [["Hochdruckgebiet", "absinkende Luft, Wolkenauflösung"], ["Tiefdruckgebiet", "aufsteigende Luft, Wolken und Niederschlag"]],
+      "Auf Wetterkarten steht H für Hoch und T für Tief (englisch L für Low).")
+mc("In welche Richtung dreht sich die Luft um ein Tiefdruckgebiet auf der Nordhalbkugel?", ["gegen den Uhrzeigersinn", "im Uhrzeigersinn",
+   "gar nicht", "immer nach Süden"], 0,
+   "Die Corioliskraft lenkt die einströmende Luft nach rechts ab. So entsteht ein Wirbel gegen den Uhrzeigersinn. Um ein Hoch dreht sich die Luft im Uhrzeigersinn.",
+   "Auf Satellitenbildern sieht man die Wolkenspirale.")
+mc("Woher kommen die meisten Tiefdruckgebiete, die Deutschland erreichen?", ["vom Atlantik im Westen", "aus der Sahara", "aus Sibirien",
+   "vom Mittelmeer im Süden"], 0,
+   "Deutschland liegt in der Westwindzone. Tiefs ziehen meist von West nach Ost über Europa.")
+mc("Wie heißt das Kartenzeichen für eine Warmfront?", ["Linie mit Halbkreisen (rot)", "Linie mit Dreiecken (blau)", "gestrichelte grüne Linie",
+   "ein Stern"], 0, "Die Halbkreise zeigen in Zugrichtung der Front.", "Warm = rund und rot.")
+mc("Wie heißt das Kartenzeichen für eine Kaltfront?", ["Linie mit Dreiecken (blau)", "Linie mit Halbkreisen (rot)", "Linie mit Kreuzen",
+   "ein Kreis mit Punkt"], 0, "Die Dreiecke („Zacken“) zeigen in Zugrichtung.", "Kalt = spitz und blau.")
+mc("Wie heißt eine Front, bei der die Kaltfront die Warmfront eingeholt hat?", ["Okklusion", "Isobare", "Inversion", "Passat"], 0,
+   "Auf der Wetterkarte zeichnet man sie mit abwechselnden Halbkreisen und Dreiecken, oft violett.", "Lateinisch occludere = verschließen.")
+match("Ordne das Wetter der Front zu.",
+      [["Warmfront", "lang anhaltender, gleichmäßiger Landregen"], ["Kaltfront", "kurze, heftige Schauer und Gewitter, danach kühler"],
+       ["Warmsektor", "milde Temperaturen, oft aufgelockert"]],
+      "Warme Luft gleitet langsam auf kalte Luft auf. Kalte Luft schiebt sich dagegen keilartig unter die warme und hebt sie rasch an.")
+order("Bring das Wetter beim Durchzug eines Tiefs in Mitteleuropa in die richtige Reihenfolge.",
+      ["Federwolken (Cirren) kündigen das Tief an", "Landregen an der Warmfront", "mildes Wetter im Warmsektor",
+       "Schauer und Böen an der Kaltfront", "kühle, klare Luft mit Schauern auf der Rückseite"],
+      "So zieht ein typisches Westwindtief über uns hinweg. Erfahrene Beobachter erkennen es schon an hohen Schleierwolken.",
+      "Zuerst kommt die Warmfront.")
+tf("Nach dem Durchzug einer Kaltfront wird es meist kühler.", True,
+   "Richtig. Hinter der Kaltfront strömt kühlere Luft ein. Oft wird es danach klarer.")
+mc("Was ist eine Luftmasse?", ["ein großer Luftkörper mit ähnlicher Temperatur und Feuchte", "die Masse eines Luftballons",
+   "Wind in einer Stadt", "eine Wolke"], 0,
+   "Luftmassen werden nach Herkunft benannt, zum Beispiel maritime Polarluft oder kontinentale Subtropikluft.")
+match("Ordne die Luftmasse dem typischen Wetter in Deutschland zu.",
+      [["maritime Polarluft (vom Nordatlantik)", "kühl, feucht, Schauer"], ["kontinentale Polarluft (aus Osteuropa im Winter)", "sehr kalt und trocken"],
+       ["Subtropikluft (aus Süden)", "heiß, im Sommer oft Gewitter"]],
+      "Maritim = vom Meer, also feucht. Kontinental = vom Land, also trocken.", "maritim = Meer, kontinental = Land.")
+mc("Was bedeutet „Westwetterlage“ für Deutschland?", ["wechselhaftes Wetter mit Wolken und Regen, im Winter mild", "lang anhaltend trocken und heiß",
+   "strenger Frost", "Sandstürme"], 0,
+   "Westwind bringt feuchte, im Winter milde Luft vom Atlantik.")
+mc("Was ist Föhn?", ["ein warmer, trockener Fallwind auf der Leeseite eines Gebirges", "ein kalter Wind vom Meer", "ein Wirbelsturm",
+   "ein Gerät im Bad"], 0,
+   "Föhn gibt es zum Beispiel nördlich der Alpen in Bayern. Er bringt oft klare Fernsicht und warme Temperaturen.", "Luv und Lee.")
+mc("Warum ist Föhnluft auf der Leeseite wärmer als auf der Luvseite in gleicher Höhe?", ["Beim Aufstieg kühlt feuchte Luft langsamer ab, als sie beim Abstieg trocken wieder erwärmt.",
+   "Die Sonne scheint nur auf der Leeseite.", "Auf der Leeseite gibt es Vulkane.", "Die Luft wird von Städten geheizt."], 0,
+   "Beim Aufstieg kondensiert Wasserdampf, dabei wird Wärme frei (etwa 0,5 °C Abkühlung je 100 m). Beim Abstieg erwärmt sich die trockene Luft um 1 °C je 100 m.")
+calcs("Trockene Luft sinkt an einem Berghang von 2000 m auf 500 m ab. Sie erwärmt sich um 1 °C je 100 m. Um wie viel Grad wird sie wärmer?", ["15 °C", "15°C", "15 Grad", "15 Grad Celsius"],
+     "1500 m Höhenunterschied, also 15 · 1 °C = 15 °C.", "Höhenunterschied durch 100.")
+calcs("Feuchte Luft hat am Fuß eines Gebirges in 500 m Höhe 12 °C. Sie steigt bis 2500 m auf und kühlt dabei um 0,5 °C je 100 m ab. Wie warm ist sie oben?", ["2 °C", "2°C", "2 Grad", "2 Grad Celsius"],
+     "2000 m Aufstieg: 20 · 0,5 °C = 10 °C Abkühlung. 12 °C − 10 °C = 2 °C.", "Rechne den Höhenunterschied in Hundertern.")
+calcs("Föhn: Luft hat auf einem Gebirgskamm in 2500 m Höhe noch 2 °C. Sie sinkt auf der Leeseite trocken bis 500 m ab und erwärmt sich um 1 °C je 100 m. Wie warm ist sie unten?",
+     ["22 °C", "22°C", "22 Grad", "22 Grad Celsius"], "2000 m Abstieg: 20 · 1 °C = 20 °C. 2 °C + 20 °C = 22 °C. Kam sie auf der Luvseite mit 12 °C in 500 m Höhe an, ist sie jetzt 10 °C wärmer: Föhneffekt.",
+     "Trockene Luft erwärmt sich schneller.")
+calcs("Am Fuß eines Berges (200 m) sind es 18 °C. Wie warm ist es ungefähr auf dem Gipfel in 1200 m Höhe, wenn die Temperatur um 0,6 °C je 100 m abnimmt?",
+     ["12 °C", "12°C", "12 Grad", "12 Grad Celsius"], "1000 m Höhenunterschied: 10 · 0,6 °C = 6 °C. 18 °C − 6 °C = 12 °C.", "Mittlere Abnahme: 0,6 °C je 100 m.")
+mc("Welche Wolke bringt Gewitter, Hagel und Starkregen?", ["Cumulonimbus (Gewitterwolke)", "Cirrus (Federwolke)", "Stratus (Schichtwolke) ohne Regen",
+   "Nebel"], 0,
+   "Cumulonimbus-Wolken können über 10 km hoch werden. Oben breiten sie sich oft wie ein Amboss aus.", "Nimbus heißt Regenwolke.")
+match("Ordne die Wolkenart ihrem Aussehen zu.",
+      [["Cirrus", "hohe, feine Federwolken aus Eiskristallen"], ["Cumulus", "Haufenwolken wie Watte"], ["Stratus", "graue, gleichmäßige Schichtwolke"]],
+      "Die lateinischen Namen beschreiben die Form: cirrus = Locke, cumulus = Haufen, stratus = ausgebreitet.")
+multi("Was braucht ein Gewitter zur Entstehung?", ["feuchte Luft", "warme Luft in Bodennähe, die rasch aufsteigt", "eine labile Schichtung (oben deutlich kälter)",
+      "absinkende Luft im Hoch"], [0, 1, 2],
+      "Im Sommer heizt die Sonne den Boden auf. Die warme, feuchte Luft steigt schnell auf und bildet hohe Gewitterwolken.")
+tf("Bei einem Gewitter kann man die Entfernung schätzen: Sekunden zwischen Blitz und Donner geteilt durch drei ergibt etwa die Entfernung in Kilometern.", True,
+   "Richtig. Schall legt etwa 340 m pro Sekunde zurück, also rund 1 km in 3 Sekunden.", "Licht ist fast sofort da, Schall braucht länger.")
+calcs("Zwischen Blitz und Donner zählt Ben 9 Sekunden. Wie viele Kilometer ist das Gewitter ungefähr entfernt?", ["3 km", "3 Kilometer"],
+     "9 : 3 = 3 km.", "Teile durch 3.")
+mc("Was ist eine Inversionswetterlage?", ["Oben ist die Luft wärmer als unten, Schadstoffe und Nebel bleiben am Boden.", "Es ist überall gleich warm.",
+   "Es regnet von unten nach oben.", "Der Wind dreht sich um."], 0,
+   "Normalerweise wird es nach oben kälter. Bei Inversion ist es umgekehrt. In Tälern und Kesseln (z. B. Stuttgart) kann dann Smog entstehen.",
+   "Lateinisch inversio = Umkehrung.")
+mc("Welche Skala gibt die Windstärke von 0 (Windstille) bis 12 (Orkan) an?", ["Beaufort-Skala", "Richterskala", "Celsius-Skala", "Saffir-Simpson-Skala"], 0,
+   "Sie wurde ursprünglich für die Seefahrt entwickelt.", "Benannt nach einem britischen Admiral.")
+mc("Was gibt die relative Luftfeuchtigkeit an?", ["wie viel Prozent der maximal möglichen Wasserdampfmenge die Luft enthält", "wie viel es geregnet hat",
+   "wie kalt die Luft ist", "wie schnell der Wind weht"], 0,
+   "Bei 100 % ist die Luft gesättigt. Kühlt sie weiter ab, kondensiert Wasser: Es bilden sich Nebel, Tau oder Wolken.")
+tf("Warme Luft kann mehr Wasserdampf aufnehmen als kalte Luft.", True,
+   "Richtig. Deshalb bilden sich Wolken, wenn feuchte Luft aufsteigt und abkühlt.", "Denke an beschlagene Scheiben im Winter.")
+mc("Wie heißt der Punkt, an dem abkühlende Luft gesättigt ist und Wasserdampf zu kondensieren beginnt?", ["Taupunkt", "Gefrierpunkt", "Siedepunkt",
+   "Nullpunkt"], 0, "Unterhalb des Taupunkts entstehen Tau, Nebel oder Wolken.", "Morgens findest du ihn als Tropfen auf dem Gras.")
+mc("Was ist der Unterschied zwischen Wetter und Witterung?", ["Wetter ist der Zustand in einem kurzen Moment, Witterung der Verlauf über einige Tage oder Wochen.",
+   "Es gibt keinen.", "Witterung ist das Klima über 30 Jahre.", "Wetter dauert genau ein Jahr."], 0,
+   "Wetter = jetzt, Witterung = mehrere Tage bis eine Jahreszeit, Klima = Durchschnitt über mindestens 30 Jahre.")
+order("Ordne von der kürzesten zur längsten Zeitspanne.", ["Wetter", "Witterung", "Klima"],
+      "Das Klima beschreibt den langjährigen Durchschnitt, meist über 30 Jahre.")
+cloze("Auf einer deutschen Wetterkarte steht ___ für ein Hochdruckgebiet und ___ für ein Tiefdruckgebiet.", [["H"], ["T"]],
+      "Auf englischsprachigen Karten steht L (Low) für Tief.", "Die Anfangsbuchstaben von Hoch und Tief.")
+cloze("Linien gleichen Luftdrucks heißen ___. Der Wind weht vom ___ zum Tief.", [["Isobaren", "Isobare"], ["Hoch", "Hochdruckgebiet"]],
+      "Je dichter die Isobaren, desto stärker der Wind.", "Iso = gleich.")
+mc("Woran erkennt man auf einer Wetterkarte ein kräftiges Sturmtief?", ["an vielen eng liegenden Isobaren mit sehr niedrigem Kerndruck",
+   "an einem großen H", "an weit auseinanderliegenden Isobaren", "an der Farbe Grün"], 0,
+   "Ein Kerndruck unter etwa 970 hPa und dicht gedrängte Isobaren deuten auf Sturm hin.")
+mc("Auf einer Wetterkarte liegt über Skandinavien ein Hoch und über Südeuropa ein Tief. Woher weht der Wind ungefähr in Deutschland?",
+   ["aus Osten bis Nordosten", "aus Westen", "aus Süden", "es ist windstill"], 0,
+   "Um das Hoch weht der Wind im Uhrzeigersinn, um das Tief gegen den Uhrzeigersinn. Dazwischen strömt Luft aus Osten. Im Winter bringt das oft Kälte.",
+   "Zeichne die Drehrichtungen ein.")
+mc("Welche Wetterlage bringt im Winter in Deutschland oft strengen Frost?", ["ein Hoch über Russland und Skandinavien mit Ostwind", "ein Tief über Irland",
+   "eine Westwetterlage", "ein Hurrikan"], 0,
+   "Ostwind führt sehr kalte, trockene Festlandsluft aus Osteuropa heran.")
+mc("Was bedeutet „Schafskälte“ im Juni?", ["ein häufiger Kälterückfall durch kühle Meeresluft aus Nordwesten", "Schafe frieren im Winter",
+   "der kälteste Tag des Jahres", "Frost im Hochsommer jedes Jahr"], 0,
+   "Solche wiederkehrenden Witterungsabschnitte heißen Singularitäten. Die Schafskälte trifft oft frisch geschorene Schafe.")
+multi("Welche Wetterextreme können in Thüringen vorkommen?", ["Starkregen und Hochwasser", "Hitze und Dürre im Sommer", "Sturm, z. B. bei Orkantiefs",
+      "Hurrikane"], [0, 1, 2],
+      "Hurrikane entstehen nur über warmen tropischen Meeren. Ihre Reste können als normale Sturmtiefs Europa erreichen.")
+mc("Was ist ein Unwetter-Warnsystem wie das des Deutschen Wetterdienstes?", ["Es warnt per App und Medien vor Sturm, Gewitter, Glätte oder Hitze.",
+   "Es verhindert Unwetter.", "Es macht das Wetter.", "Es misst nur Erdbeben."], 0,
+   "Warnungen geben Menschen Zeit, sich zu schützen. Es gibt verschiedene Warnstufen.")
+short("Wie heißt die Linie auf der Wetterkarte, an der kalte Luft warme Luft verdrängt?", ["Kaltfront"],
+      "Kaltfronten ziehen meist schneller als Warmfronten und bringen kräftige Schauer.", "Es ist eine Front.")
+free("Erkläre mithilfe von Luv und Lee, warum es in Garmisch bei Föhn warm und klar, auf der Südseite der Alpen aber regnerisch sein kann.",
+     "Bei Südwind steigt feuchte Luft an der Alpensüdseite (Luv) auf, kühlt ab und regnet sich ab. Beim Aufstieg kühlt sie nur langsam ab, weil "
+     "Kondensation Wärme freisetzt. Auf der Nordseite (Lee) sinkt die nun trockene Luft ab und erwärmt sich schnell (1 °C je 100 m). So kommt sie in Garmisch warm und klar an.",
+     ["Luv: Aufstieg, Abkühlung, Niederschlag", "Lee: Absinken, Erwärmung, trocken und warm"])
+# ------------------------------------------------------------------ 9/10: Landschaft, Geoökosysteme und Naturschutz in Thüringen
+topic("landschaft")
+mc("Was ist eine Naturlandschaft?", ["eine Landschaft, die vom Menschen nicht oder kaum verändert wurde", "ein Stadtpark", "ein Acker",
+   "eine Landschaft mit vielen Straßen"], 0,
+   "In Mitteleuropa gibt es fast keine echte Naturlandschaft mehr. Ohne den Menschen wäre Deutschland größtenteils mit Buchenwald bedeckt.",
+   "Natur ohne Mensch.")
+mc("Was ist eine Kulturlandschaft?", ["eine vom Menschen geprägte und genutzte Landschaft", "eine Landschaft nur mit Theatern",
+   "eine Landschaft ohne Menschen", "eine Wüste"], 0,
+   "Felder, Wiesen, Forste, Dörfer und Straßen prägen die Kulturlandschaft. Kultur kommt von lateinisch colere = bebauen, pflegen.", "Lateinisch colere = bebauen.")
+tf("Die meisten Wälder in Thüringen sind Kulturlandschaft, weil sie vom Menschen gepflanzt und bewirtschaftet werden.", True,
+   "Richtig. Viele Fichtenforste wurden gepflanzt. Echter Urwald existiert praktisch nicht mehr.", "Wer hat die Fichten gepflanzt?")
+order("Ordne die Phasen des Landnutzungswandels in Mitteleuropa zeitlich.",
+      ["erste Ackerbauern roden Wald (Jungsteinzeit)", "große Rodungen und neue Dörfer im Mittelalter",
+       "Industrialisierung: Städte, Bahnen und Fabriken wachsen", "Großflächige, maschinelle Landwirtschaft im 20. Jahrhundert",
+       "Flächenverbrauch durch Siedlungen, Verkehr und Energieanlagen heute"],
+      "Die Landschaft hat sich über Jahrtausende immer wieder stark verändert.", "Beginne in der Steinzeit.")
+mc("Worauf weisen Ortsnamen wie Stadtroda oder Wernigerode hin?", ["auf Rodung von Wald bei der Gründung des Ortes", "auf rote Häuser",
+   "auf einen Fluss namens Roda", "auf Bergbau"], 0,
+   "Endungen wie -roda, -rode oder -reuth zeigen, dass dort im Mittelalter Wald gerodet wurde.", "Roden = Bäume fällen und Wurzeln entfernen.")
+mc("Was veränderte die Kollektivierung der Landwirtschaft in der DDR (LPG) im Landschaftsbild?", ["Es entstanden sehr große Felder, viele Hecken und Feldraine verschwanden.",
+   "Es entstanden viele kleine Gärten.", "Alle Felder wurden zu Wald.", "Es gab keine Felder mehr."], 0,
+   "Für große Maschinen wurden kleine Felder zu riesigen Schlägen zusammengelegt. Das prägt die Agrarlandschaft Thüringens bis heute.",
+   "LPG = Landwirtschaftliche Produktionsgenossenschaft.")
+mc("Was ist ein Geoökosystem?", ["das Zusammenwirken von Gestein, Relief, Klima, Wasser, Boden, Pflanzen und Tieren in einem Raum",
+   "ein einzelner Baum", "eine Landkarte", "ein Industriegebiet"], 0,
+   "Ändert sich ein Faktor, wirkt sich das auf die anderen aus. Deshalb spricht man von einem Wirkungsgefüge.", "Geo = Erde, Öko = Haushalt.")
+multi("Welche Geofaktoren gehören zu einem Geoökosystem?", ["Gestein", "Klima", "Wasser", "Boden", "Vegetation", "Fußballvereine"],
+      [0, 1, 2, 3, 4], "Alle natürlichen Faktoren eines Raumes beeinflussen sich gegenseitig.", "Natürliche Faktoren eines Raumes.")
+mc("Was bedeutet Landschaftspflege?", ["Maßnahmen, die wertvolle Kulturlandschaften erhalten, z. B. Mähen, Beweiden und Hecken pflegen",
+   "Müll in der Landschaft verteilen", "alle Wiesen bebauen", "Wälder abholzen"], 0,
+   "Viele artenreiche Lebensräume, etwa Bergwiesen und Trockenrasen, gibt es nur, weil Menschen sie traditionell nutzen.", "Pflege = sich kümmern.")
+mc("Warum verbuschen Kalk-Trockenrasen, wenn sie nicht mehr beweidet werden?", ["Ohne Schafe oder Ziegen wachsen Sträucher und Bäume auf.",
+   "Weil es zu viel Schnee gibt.", "Weil die Sonne nicht mehr scheint.", "Weil dort gebaut wird."], 0,
+   "Wanderschäfer halten in Thüringen viele Trockenrasen offen, zum Beispiel an den Hängen des Saaletals. Dort wachsen seltene Orchideen.",
+   "Was frisst junge Sträucher?")
+mc("Was ist eine Streuobstwiese?", ["eine Wiese mit hochstämmigen, verstreut stehenden Obstbäumen", "eine Plantage mit niedrigen Apfelbäumen in Reihen",
+   "ein Wald aus Fichten", "eine Wiese ohne Bäume"], 0,
+   "Streuobstwiesen gehören zu den artenreichsten Lebensräumen Mitteleuropas. Sie brauchen Pflege: Schnitt, Mahd oder Beweidung.", "Die Bäume stehen „verstreut“.")
+match("Ordne die Schutzgebietskategorie ihrem Hauptziel zu.",
+      [["Nationalpark", "Natur sich selbst überlassen (Natur Natur sein lassen)"], ["Biosphärenreservat", "Modellregion für das Zusammenleben von Mensch und Natur"],
+       ["Naturpark", "Erholung und Tourismus in schöner Landschaft fördern"], ["Naturschutzgebiet", "einzelne seltene Lebensräume und Arten streng schützen"]],
+      "Die Kategorien unterscheiden sich darin, wie stark der Mensch die Fläche nutzen darf.", "Bio = Leben, Sphäre = Bereich.")
+mc("Welcher dieser Nationalparks ist der einzige in Thüringen?", ["Hainich", "Harz", "Sächsische Schweiz", "Eifel"], 0,
+   "Der Nationalpark Hainich wurde 1997 gegründet. Er schützt einen der größten zusammenhängenden Laubwälder Deutschlands.",
+   "Er liegt zwischen Eisenach und Mühlhausen.")
+tf("Die alten Buchenwälder des Hainich gehören zum UNESCO-Weltnaturerbe.", True,
+   "Richtig. Seit 2011 gehören sie zum Welterbe „Alte Buchenwälder und Buchenurwälder der Karpaten und anderer Regionen Europas“.")
+mc("Welches Biosphärenreservat liegt im Grenzgebiet von Thüringen, Hessen und Bayern?", ["Rhön", "Spreewald", "Schorfheide-Chorin", "Wattenmeer"], 0,
+   "Die Rhön heißt auch „Land der offenen Fernen“. Ihre Bergwiesen werden durch Beweidung, z. B. mit Rhönschafen, offen gehalten.", "Das „Land der offenen Fernen“.")
+mc("Welches Biosphärenreservat liegt im Thüringer Wald und gehört zu den ältesten in Deutschland?", ["Biosphärenreservat Thüringer Wald (früher Vessertal)",
+   "Biosphärenreservat Elbe", "Biosphärenreservat Bliesgau", "Biosphärenreservat Pfälzerwald"], 0,
+   "Das Vessertal wurde 1979 anerkannt und 2018 zum Biosphärenreservat Thüringer Wald vergrößert.", "Es ist nach einem kleinen Tal benannt.")
+order("Ordne die Zonen eines Biosphärenreservats von der am strengsten bis zur am wenigsten streng geschützten.",
+      ["Kernzone", "Pflegezone", "Entwicklungszone"],
+      "In der Kernzone darf sich die Natur frei entwickeln. In der Pflegezone wird die Kulturlandschaft gepflegt. In der Entwicklungszone leben und wirtschaften Menschen nachhaltig.",
+      "Kern = innen.")
+mc("Was ist das Grüne Band?", ["ein Biotopverbund entlang der ehemaligen innerdeutschen Grenze", "ein Radweg aus grünem Asphalt",
+   "ein Fluss in Bayern", "eine Autobahn"], 0,
+   "Im früheren Grenzstreifen konnte sich die Natur Jahrzehnte ungestört entwickeln. In Thüringen ist das Grüne Band seit 2018 Nationales Naturmonument.",
+   "Denke an die deutsche Teilung bis 1990.")
+tf("Ein Nationalpark und ein Naturpark sind dasselbe.", False,
+   "Falsch. Im Nationalpark steht der Schutz natürlicher Abläufe im Vordergrund. Ein Naturpark ist eine Kulturlandschaft, in der Erholung und Tourismus gefördert werden.", "Was ist wichtiger: Natur pur oder Erholung?")
+multi("Welche Naturparks liegen (ganz oder teilweise) in Thüringen?", ["Naturpark Thüringer Wald", "Naturpark Kyffhäuser", "Naturpark Eichsfeld-Hainich-Werratal",
+      "Naturpark Bayerischer Wald"], [0, 1, 2],
+      "Thüringen hat mehrere Naturparks. Der Bayerische Wald ist ein Nationalpark in Bayern.", "Der Bayerische Wald liegt nicht in Thüringen.")
+mc("Welcher Eingriff in den Naturraum Thüringens dient vor allem der Trinkwasserversorgung?", ["die Talsperre Leibis-Lichte", "die Wartburg",
+   "der Erfurter Dom", "die Saale-Unstrut-Weinstraße"], 0,
+   "Die Talsperre an der Lichte im Thüringer Schiefergebirge versorgt große Teile Ostthüringens mit Trinkwasser. Für den Bau wurde ein Tal geflutet.", "Eine Talsperre im Schiefergebirge.")
+mc("Welche Talsperren-Kette an der Saale dient Hochwasserschutz, Stromerzeugung und Freizeit?", ["Saalekaskade mit Bleiloch- und Hohenwartetalsperre",
+   "Rheinfall", "Elbtalaue", "Müritz"], 0,
+   "Die Bleilochtalsperre gehört zu den Talsperren mit dem größten Stauinhalt in Deutschland.", "Kaskade = Stufenfolge.")
+mc("Was ist ein Pumpspeicherwerk wie in Goldisthal?", ["Es pumpt bei Stromüberschuss Wasser nach oben und erzeugt bei Bedarf Strom, wenn es herabfließt.",
+   "Es pumpt Trinkwasser in Häuser.", "Es fördert Erdöl.", "Es reinigt Abwasser."], 0,
+   "Pumpspeicherwerke speichern Energie. Goldisthal im Thüringer Schiefergebirge ist eines der größten in Deutschland.",
+   "Es ist eine riesige Batterie aus Wasser.")
+multi("Welche Auswirkungen kann der Bau einer Talsperre auf das Geoökosystem haben?", ["Ein Tal mit Lebensräumen wird überflutet.",
+      "Fische können flussaufwärts schlechter wandern.", "Der Fluss unterhalb führt weniger Geröll und Hochwasser.", "Das Gestein wird zu Gold."],
+      [0, 1, 2], "Talsperren nützen dem Menschen (Trinkwasser, Hochwasserschutz, Strom), verändern aber das ganze Flusssystem.", "Was passiert mit dem Tal und dem Fluss?")
+mc("Welche Neubaustrecke führt seit 2017 mit vielen Tunneln und Brücken durch den Thüringer Wald?", ["ICE-Strecke Erfurt–Nürnberg",
+   "Transsibirische Eisenbahn", "Rennsteigbahn nach Paris", "A1 nach Hamburg"], 0,
+   "Große Verkehrsprojekte verkürzen Reisezeiten, zerschneiden aber auch Landschaft und Lebensräume.", "Sie verbindet Thüringen mit Franken.")
+mc("Welches Umweltproblem verursacht der Kalibergbau im Werratal?", ["Salzabwässer gelangen in die Werra und große Abraumhalden entstehen.",
+   "Die Werra wird zu warm.", "Es entsteht ein Vulkan.", "Es regnet weniger."], 0,
+   "Bei der Gewinnung von Kalidünger fallen salzhaltige Reststoffe an. Der Salzgehalt der Werra ist deshalb stellenweise sehr hoch.", "Kali ist ein Salz.")
+mc("Was ist eine Ausgleichsmaßnahme?", ["Wer Natur durch einen Bau beeinträchtigt, muss an anderer Stelle Natur aufwerten, z. B. Hecken pflanzen.",
+   "ein Fußballspiel", "eine Steuer auf Autos", "ein Bauverbot für alle"], 0,
+   "Das regelt die Eingriffs- und Ausgleichsregelung im Naturschutzrecht.", "Was ausgleichen?")
+mc("Wozu dient eine Umweltverträglichkeitsprüfung vor großen Bauprojekten?", ["Sie untersucht vorher, welche Folgen das Projekt für Mensch und Umwelt hat.",
+   "Sie misst das Wetter.", "Sie zählt die Einwohner.", "Sie legt Eintrittspreise fest."], 0,
+   "Die Ergebnisse fließen in die Entscheidung ein, ob und wie gebaut wird.", "Verträglich = nicht schädlich.")
+multi("Welche Argumente werden in Thüringen in der Diskussion um Windräder im Wald oft genannt?", ["Klimaschutz durch erneuerbaren Strom",
+      "Eingriff in Wald und Landschaftsbild", "Schutz von Vögeln und Fledermäusen", "Windräder machen den Wald zur Wüste"], [0, 1, 2],
+      "Bei solchen Konflikten muss man Vor- und Nachteile abwägen. Die letzte Aussage ist übertrieben und falsch.", "Denke an Klima, Landschaft und Tiere.")
+mc("Welches Gebirge liegt im Norden Thüringens und ist für seine Karsterscheinungen und das Kyffhäuserdenkmal bekannt?", ["Kyffhäuser",
+   "Rhön", "Erzgebirge", "Schwäbische Alb"], 0,
+   "Im Kyffhäuser und am Südharz gibt es Gipskarst mit Höhlen, Erdfällen und seltenen Pflanzen.", "Dort steht ein großes Kaiserdenkmal.")
+match("Ordne die Thüringer Landschaft ihrem Merkmal zu.",
+      [["Thüringer Becken", "fruchtbares, trockenes Ackerland auf Löss"], ["Thüringer Wald", "Mittelgebirge mit Rennsteig und viel Wald"],
+       ["Saaletal bei Jena", "Muschelkalkhänge mit Trockenrasen"], ["Hainich", "großer, alter Buchenwald"]],
+      "Thüringen ist naturräumlich sehr vielfältig. Das prägt Landwirtschaft, Tourismus und Naturschutz.")
+mc("Welcher Gesteinstyp prägt die steilen Hänge im mittleren Saaletal bei Jena?", ["Muschelkalk", "Granit", "Basalt", "Marmor"], 0,
+   "Der Muschelkalk entstand in einem flachen Meer. Auf seinen sonnigen, trockenen Hängen wachsen Orchideen und Trockenrasen.",
+   "Er enthält oft Fossilien von Meerestieren.")
+tf("Wenn eine Bergwiese nicht mehr gemäht wird, wächst dort nach einigen Jahrzehnten Wald.", True,
+   "Richtig. Das nennt man Sukzession. Ohne Pflege verschwinden die typischen Wiesenpflanzen.", "Was wäre die natürliche Vegetation?")
+mc("Was bedeutet Sukzession?", ["die natürliche Abfolge von Pflanzengesellschaften, z. B. von Wiese über Gebüsch zu Wald", "die Ernte im Herbst",
+   "das Mähen einer Wiese", "der Bau einer Straße"], 0,
+   "Auf einer brachliegenden Fläche wachsen erst Kräuter, dann Sträucher und schließlich Bäume.", "Lateinisch succedere = nachfolgen.")
+mc("Was ist eine Kartierung?", ["das genaue Erfassen und Eintragen von Merkmalen im Gelände in eine Karte", "das Kaufen einer Karte",
+   "ein Kartenspiel", "das Falten einer Wanderkarte"], 0,
+   "Bei einer Nutzungskartierung trägt man zum Beispiel ein, welche Flächen Acker, Wiese, Wald oder bebaut sind.", "Karte + Gelände.")
+order("Bring die Schritte einer Nutzungskartierung in eine sinnvolle Reihenfolge.",
+      ["Untersuchungsgebiet und Frage festlegen", "Legende mit Farben und Zeichen entwerfen", "im Gelände beobachten und eintragen",
+       "Karte reinzeichnen und auswerten"],
+      "Eine gute Kartierung beginnt mit einer klaren Frage und einer Legende.", "Was brauchst du, bevor du losgehst?")
+mc("Warum gelten Hecken in der Agrarlandschaft als wertvoll?", ["Sie bremsen Wind, schützen vor Erosion und bieten Tieren Lebensraum.",
+   "Sie stehen den Maschinen im Weg.", "Sie verbrauchen den Dünger.", "Sie machen Felder größer."], 0,
+   "Hecken verbinden Lebensräume (Biotopverbund) und beherbergen Vögel, Insekten und Kleinsäuger.", "Wind, Boden, Tiere.")
+mc("Was ist ein Biotopverbund?", ["ein Netz aus Lebensräumen, damit Tiere und Pflanzen zwischen ihnen wandern können", "ein Verein für Biologie",
+   "eine Bioladen-Kette", "ein Zoo"], 0,
+   "Hecken, Waldstreifen, Gewässer oder das Grüne Band verbinden isolierte Lebensräume.", "Verbund = Verbindung.")
+cloze("Eine vom Menschen kaum veränderte Landschaft heißt ___landschaft. Eine vom Menschen geprägte Landschaft heißt ___landschaft.",
+      [["Natur"], ["Kultur"]], "In Mitteleuropa überwiegt die Kulturlandschaft.")
+cloze("Im ___ steht der Prozessschutz im Vordergrund. Im ___ sollen Mensch und Natur modellhaft nachhaltig zusammenleben.",
+      [["Nationalpark"], ["Biosphärenreservat"]], "Der Hainich ist ein Nationalpark, die Rhön ein Biosphärenreservat.",
+      "Hainich oder Rhön?")
+short("Wie heißt der Nationalpark in Thüringen?", ["Hainich", "Nationalpark Hainich"],
+      "Der Hainich liegt im Westen Thüringens. Bekannt ist dort der Baumkronenpfad.", "Er beginnt mit H.")
+short("Wie nennt man den langen Biotopverbund auf dem früheren Grenzstreifen zwischen Ost- und Westdeutschland?", ["Grünes Band", "das Grüne Band"],
+      "Das Grüne Band ist rund 1400 km lang, ein großer Teil davon liegt an der Grenze Thüringens.", "Eine Farbe und ein Streifen.")
+mc("Warum ist der Hainich nach 1990 Nationalpark geworden?", ["Er war jahrzehntelang militärisches Sperrgebiet, der Wald konnte sich weitgehend ungestört entwickeln.",
+   "Dort wurde Gold gefunden.", "Er war ein Freizeitpark.", "Dort gab es keine Bäume."], 0,
+   "Als Truppenübungsplatz wurde ein großer Teil nicht forstwirtschaftlich genutzt. So blieb ein naturnaher Buchenwald erhalten.", "Wer nutzte das Gebiet vor 1990?")
+tf("Landschaftspflege kann Arbeitsplätze schaffen, zum Beispiel für Schäfer und Landschaftspflegeverbände.", True,
+   "Richtig. Naturschutz und regionale Wirtschaft können sich ergänzen, etwa durch Vermarktung von Lammfleisch aus der Rhön.")
+mc("Wie heißt die Höhle im Kyffhäuser, die durch Auslaugung von Gips entstanden ist?", ["Barbarossahöhle", "Saalfelder Feengrotten",
+   "Tropfsteinhöhle in Kenia", "Eisriesenwelt"], 0,
+   "Wasser löst Gips und Anhydrit. So entstehen Höhlen und Erdfälle. Die Saalfelder Feengrotten sind dagegen ein ehemaliges Bergwerk.",
+   "Benannt nach einem Kaiser der Sage.")
+tf("In der Kernzone eines Biosphärenreservats darf intensiv Landwirtschaft betrieben werden.", False,
+   "Falsch. Die Kernzone bleibt der Natur überlassen. Landwirtschaft findet in Pflege- und Entwicklungszone statt.", "Kern = streng geschützt.")
+mc("Welche Nutzung prägt die Agrarlandschaft im Thüringer Becken heute besonders?", ["großflächiger Ackerbau mit Getreide und Raps",
+   "Reisanbau", "Weinbau auf der ganzen Fläche", "Kakaoplantagen"], 0,
+   "Fruchtbare Lössböden und große Schläge machen das Becken zu einer intensiv genutzten Agrarlandschaft.", "Denke an Löss und Schwarzerde.")
+multi("Welche Folgen hat der hohe Flächenverbrauch durch neue Gewerbegebiete am Rand von Städten?", ["Verlust fruchtbarer Ackerböden",
+      "mehr versiegelte Fläche und schnellerer Wasserabfluss", "Zerschneidung von Lebensräumen", "mehr Grundwasserneubildung"], [0, 1, 2],
+      "Versiegelte Flächen lassen kaum Regen versickern. Deshalb sinkt die Grundwasserneubildung eher.", "Was passiert mit Regen auf Asphalt?")
+free("Analysiere einen Eingriff in den Naturraum Thüringens (z. B. Talsperre, ICE-Strecke oder Windpark): Nenne den Nutzen und zwei Folgen für das Geoökosystem.",
+     "Beispiel Talsperre Leibis-Lichte: Nutzen ist die sichere Trinkwasserversorgung für Ostthüringen. Folgen: Ein Tal mit Wald und Wiesen wurde überflutet, "
+     "und die Lichte ist für wandernde Fische unterbrochen. Unterhalb ändern sich Wasserführung und Temperatur des Flusses.",
+     ["Eingriff und Nutzen benannt", "zwei sinnvolle Folgen für Natur oder Geofaktoren"])
+# ------------------------------------------------------------------ 9/10: Demografischer Wandel, Raumplanung und Mobilität
+topic("demografie")
+mc("Was versteht man unter demografischem Wandel?", ["die Veränderung von Größe und Altersaufbau einer Bevölkerung",
+   "den Wechsel der Regierung", "die Veränderung des Wetters", "den Umbau von Straßen"], 0,
+   "In Deutschland bedeutet das vor allem: weniger Geburten, mehr ältere Menschen und mehr Zuwanderung. Kurz: „weniger, älter, bunter“.",
+   "Demos = Volk, graphein = beschreiben.")
+multi("Welche Merkmale kennzeichnen den demografischen Wandel in Deutschland?", ["niedrige Geburtenzahlen", "steigende Lebenserwartung",
+      "wachsender Anteil älterer Menschen", "Zuwanderung aus dem Ausland", "sehr viele Kinder pro Frau"], [0, 1, 2, 3],
+      "Frauen in Deutschland bekommen im Durchschnitt nur knapp 1,4 Kinder. Für eine stabile Bevölkerung ohne Zuwanderung wären etwa 2,1 nötig.", "Kurz: weniger, älter, bunter.")
+mc("Wie viele Kinder müsste eine Frau im Durchschnitt bekommen, damit eine Bevölkerung ohne Zuwanderung gleich groß bleibt?",
+   ["etwa 2,1", "etwa 1,0", "etwa 4,5", "etwa 0,5"], 0,
+   "Zwei Kinder ersetzen die Eltern. Das Zehntel gleicht aus, dass manche Kinder sterben, bevor sie selbst Eltern werden. Das nennt man Bestandserhaltungsniveau.",
+   "Zwei Eltern brauchen zwei Nachfolger, plus ein kleiner Zuschlag.")
+mc("Welche Form hat die Bevölkerungspyramide Deutschlands heute?", ["Urnenform: schmaler Fuß, breite Mitte", "Pyramidenform: breiter Fuß, schmale Spitze",
+   "Glockenform", "ein Rechteck"], 0,
+   "Wenige Kinder unten, viele Menschen im Alter von 50 bis 65 Jahren (geburtenstarke Jahrgänge der 1960er-Jahre) in der Mitte.",
+   "Wie viele Kinder werden geboren?")
+image("Tippe auf das Diagramm, das eine schrumpfende und alternde Bevölkerung zeigt.", "bevoelkerung_formen", "c",
+      "Die Urnenform hat unten weniger Menschen als in der Mitte. Ohne Zuwanderung schrumpft die Bevölkerung.", "Schau auf den Fuß des Diagramms.")
+mc("Was bedeutet Überalterung?", ["Der Anteil älterer Menschen an der Bevölkerung wächst stark, der Anteil junger sinkt.",
+   "Alle Menschen werden über 100 Jahre alt.", "Häuser werden zu alt.", "Es gibt zu viele Kinder."], 0,
+   "Überalterung ist ein Begriff aus dem Lehrplan. Fachlich spricht man auch von Alterung der Bevölkerung.", "Der Anteil der Älteren …")
+order("Bring die Phasen des Modells des demografischen Übergangs in die richtige Reihenfolge.",
+      ["hohe Geburten- und hohe Sterberate, kaum Wachstum", "Sterberate sinkt, Geburtenrate bleibt hoch: starkes Wachstum",
+       "Geburtenrate sinkt deutlich, Wachstum lässt nach", "niedrige Geburten- und Sterberate, kaum Wachstum",
+       "Sterberate höher als Geburtenrate: Bevölkerung schrumpft"],
+      "Das Modell beschreibt, wie sich Bevölkerungen mit der wirtschaftlichen Entwicklung verändern. Deutschland ist in der letzten Phase.",
+      "Zuerst sinkt die Sterberate, erst später die Geburtenrate.")
+mc("Warum sinkt im demografischen Übergang zuerst die Sterberate?", ["bessere Ernährung, Hygiene und Medizin", "weil weniger Kinder geboren werden",
+   "wegen Kriegen", "weil Menschen auswandern"], 0,
+   "Sauberes Wasser, Impfungen und genug Essen senken vor allem die Kindersterblichkeit.", "Medizin und Hygiene wirken schneller als Gewohnheiten.")
+multi("Warum bekommen Frauen in Industrieländern meist weniger Kinder?", ["Kinder sind nicht mehr Altersvorsorge der Eltern",
+      "längere Ausbildung und Berufstätigkeit", "Verhütungsmittel sind verfügbar", "es gibt keine Krankenhäuser"], [0, 1, 2],
+      "Die Rente ersetzt Kinder als Altersvorsorge. Ausbildung, Beruf und Familienplanung verschieben und verringern die Geburten.", "Denke an Rente, Beruf und Verhütung.")
+cloze("Die Differenz aus Geburten und Sterbefällen heißt natürliche ___. Die Differenz aus Zuzügen und Fortzügen heißt ___saldo.",
+      [["Bevölkerungsbewegung", "Bevölkerungsentwicklung", "Bevölkerungsbilanz"], ["Wanderungs", "Migrations"]],
+      "Beide zusammen ergeben die Veränderung der Bevölkerungszahl.", "Zuzüge minus Fortzüge.")
+calcs("In einer Stadt werden in einem Jahr 900 Kinder geboren, und 1300 Menschen sterben. Wie groß ist die natürliche Bevölkerungsbewegung?",
+      ["-400", "-400 Menschen", "-400 Einwohner", "-400 Personen", "minus 400"],
+      "900 − 1300 = −400. Es sterben mehr Menschen, als geboren werden: Die Bevölkerung schrumpft natürlicherweise.", "Geburten minus Sterbefälle.")
+calcs("Eine Gemeinde hat 300 Geburten und 450 Sterbefälle. Es ziehen 800 Menschen zu und 500 weg. Um wie viele Einwohner verändert sich die Bevölkerung?",
+      ["150", "+150", "plus 150", "150 Einwohner", "+150 Einwohner", "150 Menschen", "150 Personen"],
+      "Natürlich: 300 − 450 = −150. Wanderung: 800 − 500 = +300. Zusammen: −150 + 300 = +150 Einwohner.",
+      "Rechne natürliche Bevölkerungsbewegung und Wanderungssaldo getrennt und addiere.")
+calcs("Eine Stadt hat 200 Tausend Einwohner. Im Jahr werden 1800 Kinder geboren. Wie hoch ist die Geburtenrate in Promille (Geburten je 1000 Einwohner)?",
+      ["9 ‰", "9‰", "9 Promille"], "1800 : 200 = 9 Geburten je 1000 Einwohner, also 9 ‰.", "Teile die Geburten durch die Einwohnerzahl in Tausend.")
+mc("Wie viele Menschen leben ungefähr in Thüringen?", ["rund 2,1 Millionen", "rund 21 Millionen", "rund 210 000", "rund 8 Millionen"], 0,
+   "1990 waren es noch über 2,6 Millionen. Abwanderung und wenige Geburten haben die Zahl sinken lassen.", "Weniger als in Berlin.")
+tf("Thüringen hat seit 1990 Einwohner verloren.", True,
+   "Richtig. Nach 1990 zogen viele junge Menschen in den Westen. Es wurden wenige Kinder geboren. Seit einigen Jahren gleicht Zuwanderung einen Teil aus.", "Viele junge Menschen zogen nach 1990 in den Westen.")
+mc("Welche Thüringer Städte wachsen eher, während viele ländliche Gemeinden schrumpfen?", ["Erfurt und Jena", "fast alle Dörfer im Thüringer Wald",
+   "nur Orte ohne Bahnanschluss", "keine"], 0,
+   "Universitäten, Arbeitsplätze und Angebote ziehen junge Menschen in die Städte. Das verstärkt den Gegensatz von Stadt und Land.", "Beide sind Universitätsstädte.")
+multi("Welche Folgen hat Schrumpfung für ländliche Räume?", ["Schulen und Arztpraxen schließen", "Wohnungen und Häuser stehen leer",
+      "Busse fahren seltener", "die Mieten in den Dörfern steigen stark"], [0, 1, 2],
+      "Wenn weniger Menschen da sind, lohnen sich viele Angebote nicht mehr. Das macht das Leben dort weniger attraktiv: ein Teufelskreis.", "Weniger Menschen, weniger Angebote.")
+multi("Welche Folgen hat die Alterung der Bevölkerung für ganz Deutschland?", ["mehr Bedarf an Pflege und Gesundheitsversorgung",
+      "Fachkräftemangel in vielen Berufen", "weniger Beitragszahler pro Rentner", "mehr Kinder in den Schulen"], [0, 1, 2],
+      "Die Rentenversicherung beruht auf dem Generationenvertrag: Die Arbeitenden zahlen die Renten der Älteren.", "Mehr Rentner, weniger Erwerbstätige.")
+mc("Was ist der Generationenvertrag?", ["Die heute Erwerbstätigen bezahlen mit ihren Beiträgen die Renten der heutigen Rentner.",
+   "Ein Vertrag beim Hauskauf.", "Großeltern vererben ihr Geld.", "Kinder müssen Miete zahlen."], 0,
+   "Wenn es immer mehr Rentner und weniger Erwerbstätige gibt, gerät dieses System unter Druck.", "Generationen = Jung und Alt.")
+mc("Was gibt der Altenquotient an?", ["wie viele Menschen ab 65 Jahren auf 100 Menschen im Erwerbsalter kommen", "das Durchschnittsalter",
+   "die Zahl der Altenheime", "die Lebenserwartung von Männern"], 0,
+   "Ein steigender Altenquotient zeigt, dass immer weniger Erwerbstätige für immer mehr Ältere aufkommen.", "Alte im Verhältnis zu Erwerbsfähigen.")
+calc("In einer Gemeinde leben 3000 Menschen im Erwerbsalter (20 bis 64 Jahre) und 1200 Menschen ab 65 Jahren. Wie hoch ist der Altenquotient (Ältere je 100 Erwerbsfähige)?",
+     "40", "1200 : 3000 · 100 = 40. Auf 100 Menschen im Erwerbsalter kommen 40 Ältere.", "Ältere geteilt durch Erwerbsfähige, mal 100.")
+multi("Welche Maßnahmen können dem Fachkräftemangel entgegenwirken?", ["Zuwanderung von Fachkräften", "bessere Kinderbetreuung, damit Eltern arbeiten können",
+      "Aus- und Weiterbildung", "Schulen schließen"], [0, 1, 2],
+      "Mehrere Maßnahmen werden kombiniert, weil keine allein ausreicht.", "Mehr Menschen, die arbeiten können.")
+mc("Was ist Raumordnung?", ["die übergeordnete Planung, wie Flächen in einem Land genutzt und entwickelt werden sollen", "das Aufräumen eines Zimmers",
+   "die Sitzordnung in einer Schule", "die Reihenfolge von Ländern im Atlas"], 0,
+   "Ziel ist, gleichwertige Lebensverhältnisse in allen Teilräumen zu schaffen und Nutzungen sinnvoll zu verteilen.", "Raum + Ordnung.")
+order("Ordne die Planungsebenen von der größten zur kleinsten.",
+      ["Raumordnung des Bundes", "Landesentwicklungsprogramm des Landes", "Regionalplan", "Flächennutzungsplan der Gemeinde",
+       "Bebauungsplan für ein Baugebiet"],
+      "Jede Ebene muss die Vorgaben der höheren Ebene beachten (Gegenstromprinzip: Die unteren Ebenen wirken aber auch nach oben mit).",
+      "Von ganz Deutschland bis zu einem einzelnen Wohngebiet.")
+mc("Was legt ein Flächennutzungsplan fest?", ["für das ganze Gemeindegebiet, welche Flächen künftig wofür genutzt werden sollen",
+   "die genaue Höhe jedes einzelnen Hauses", "die Steuern der Gemeinde", "die Fahrpläne der Busse"], 0,
+   "Der Flächennutzungsplan ist ein vorbereitender Plan: Er zeigt z. B. Wohnbauflächen, Gewerbe, Grünflächen und Landwirtschaft.",
+   "Er betrifft die ganze Gemeinde.")
+match("Ordne die Pläne ihrem Merkmal zu.",
+      [["Flächennutzungsplan", "vorbereitender Plan für das ganze Gemeindegebiet"], ["Bebauungsplan", "verbindliche Regeln für ein einzelnes Baugebiet"],
+       ["Landesentwicklungsprogramm", "Ziele für die Entwicklung des ganzen Bundeslandes"]],
+      "Flächennutzungs- und Bebauungsplan heißen zusammen Bauleitplanung.", "Ganze Gemeinde, einzelnes Baugebiet, ganzes Land.")
+multi("Wie können sich Bürgerinnen und Bürger an der Planung beteiligen?", ["Pläne einsehen, wenn sie öffentlich ausgelegt werden",
+      "Stellungnahmen und Einwände einreichen", "an Bürgerversammlungen teilnehmen", "Pläne heimlich ändern"], [0, 1, 2],
+      "Bürgerbeteiligung ist bei der Bauleitplanung gesetzlich vorgeschrieben.", "Öffentlich = für alle zugänglich.")
+mc("Was ist eine Gebietsreform?", ["eine Neugliederung von Gemeinden oder Landkreisen, z. B. durch Zusammenschluss",
+   "eine neue Landkarte im Atlas", "ein Umzug in ein anderes Land", "eine neue Schulreform"], 0,
+   "Größere Einheiten sollen die Verwaltung leistungsfähiger machen. In Thüringen haben sich seit 2018 viele Gemeinden zusammengeschlossen.", "Gebiete werden neu geordnet.")
+mc("Welches Argument wird oft für Gemeindezusammenschlüsse genannt?", ["Die Verwaltung wird leistungsfähiger und kostengünstiger.",
+   "Die Orte werden schöner.", "Es regnet weniger.", "Es werden mehr Kinder geboren."], 0,
+   "Gegenargumente sind oft weitere Wege zum Amt und die Sorge um die Identität des eigenen Dorfes.", "Größere Einheiten.")
+mc("Welches Gegenargument nennen Bürger häufig gegen Gemeindezusammenschlüsse?", ["Verlust von Eigenständigkeit und Ortsidentität",
+   "zu kurze Wege zur Verwaltung", "zu viele Arbeitsplätze", "zu niedrige Einwohnerzahl der neuen Gemeinde"], 0,
+   "Hier zeigt sich raumbezogene Identität: Viele fühlen sich ihrem Dorf stark verbunden.", "Denke an raumbezogene Identität.")
+mc("Was ist ein Oberzentrum im System der zentralen Orte?", ["eine Stadt mit hochspezialisierten Angeboten wie Universität, Theater und Fachkliniken",
+   "ein Dorf mit Bäcker", "ein Gewerbegebiet", "ein Bahnhof"], 0,
+   "In Thüringen sind zum Beispiel Erfurt, Jena und Gera Oberzentren. Sie versorgen auch das Umland.", "Die höchste Stufe der zentralen Orte.")
+match("Ordne den zentralen Ort einem typischen Angebot zu.",
+      [["Grundzentrum", "Grundschule, Hausarzt, Supermarkt"], ["Mittelzentrum", "Gymnasium, Krankenhaus, Kaufhaus"],
+       ["Oberzentrum", "Universität, Theater, Spezialklinik"]],
+      "Das Modell der zentralen Orte geht auf Walter Christaller (1933) zurück und wird in der Raumplanung bis heute genutzt.",
+      "Je seltener ein Angebot gebraucht wird, desto höher die Stufe.")
+mc("Was ist ein Pendler?", ["jemand, der regelmäßig zwischen Wohnort und Arbeits- oder Schulort hin- und herfährt", "jemand, der umzieht",
+   "ein Tourist", "ein Busfahrer"], 0,
+   "Pendeln ist eine Form räumlicher Mobilität ohne Wohnortwechsel.", "Denke an ein Uhrpendel.")
+cloze("Wer in einen Ort zur Arbeit hineinfährt, ist dort ___pendler. Wer den Ort zur Arbeit verlässt, ist ___pendler.",
+      [["Ein"], ["Aus"]], "Der Pendlersaldo ist Einpendler minus Auspendler.", "Hinein oder hinaus?")
+calcs("In eine Stadt pendeln täglich 60 Tausend Menschen ein, 20 Tausend pendeln aus. Wie groß ist der Pendlersaldo in Tausend?",
+      ["40 Tausend", "+40 Tausend", "40", "+40", "40000", "plus 40 Tausend"],
+      "60 − 20 = +40 Tausend. Ein positiver Pendlersaldo zeigt, dass die Stadt viele Arbeitsplätze für das Umland bietet.", "Einpendler minus Auspendler.")
+tf("Eine Stadt mit positivem Pendlersaldo hat mehr Einpendler als Auspendler.", True,
+   "Richtig. Das ist typisch für Arbeitsmarktzentren wie Erfurt oder Jena.", "Positiv = mehr hinein als hinaus.")
+match("Ordne die Formen räumlicher Mobilität zu.",
+      [["Pendeln", "täglich zur Arbeit fahren, ohne umzuziehen"], ["Binnenwanderung", "Umzug von Thüringen nach Bayern"],
+       ["internationale Migration", "Umzug aus einem anderen Staat nach Deutschland"]],
+      "Bei Wanderung wird der Wohnsitz gewechselt, beim Pendeln nicht.", "Wohnsitz wechseln oder nicht?")
+multi("Welche Gründe können jemanden dazu bringen, lieber zu pendeln statt umzuziehen?", ["eigenes Haus am Wohnort", "Familie und Freunde im Ort",
+      "der Partner arbeitet am Wohnort", "es gibt am Wohnort keinerlei Straßen"], [0, 1, 2],
+      "Individuelle Erwägungen wie Bindungen, Kosten und Lebensqualität bestimmen die Entscheidung.", "Was hält Menschen an ihrem Wohnort?")
+mc("Welche Nachteile hat langes Pendeln?", ["Zeitverlust, Kosten, Stress und mehr Verkehr", "mehr Freizeit", "weniger CO₂", "kürzere Wege"], 0,
+   "Homeoffice kann Pendeln verringern, ist aber nicht in allen Berufen möglich.", "Zeit, Geld, Umwelt.")
+mc("Was ist mit „gleichwertigen Lebensverhältnissen“ als Ziel der Raumordnung gemeint?", ["Menschen sollen in Stadt und Land vergleichbar gute Chancen und Versorgung haben.",
+   "Alle Orte sollen genau gleich aussehen.", "Alle müssen in Städten wohnen.", "Alle verdienen gleich viel."], 0,
+   "Das heißt nicht „gleich“, sondern „gleichwertig“: Schule, Arzt, Internet und Arbeit sollen überall erreichbar sein.", "Gleichwertig heißt nicht gleich.")
+multi("Wie können schrumpfende Dörfer die Versorgung sichern?", ["Bürgerbus oder Rufbus", "mobile Arztpraxis oder Telemedizin",
+      "Dorfladen, der von Bürgern betrieben wird", "alle Straßen schließen"], [0, 1, 2],
+      "Solche Ideen entstehen oft durch das Engagement der Bewohner selbst.", "Mobil und gemeinschaftlich.")
+mc("Was versteht man unter Stadtumbau mit Rückbau, wie in manchen ostdeutschen Städten nach 2000?", ["leerstehende Wohnblöcke werden abgerissen oder verkleinert",
+   "neue Hochhäuser werden gebaut", "Straßen werden verbreitert", "Dörfer werden eingemeindet"], 0,
+   "Wegen Abwanderung standen viele Plattenbauwohnungen leer. Durch Rückbau wurden Wohnungsmarkt und Stadtbild stabilisiert.", "Rückbau = abreißen oder verkleinern.")
+mc("Wie hoch ist die Lebenserwartung neugeborener Mädchen in Deutschland ungefähr?", ["etwa 83 Jahre", "etwa 60 Jahre", "etwa 100 Jahre",
+   "etwa 45 Jahre"], 0, "Bei Jungen sind es etwa 78 Jahre. Um 1900 lag die Lebenserwartung noch unter 50 Jahren.", "Über 80.")
+tf("Die Bevölkerung Deutschlands ist in den letzten Jahren vor allem durch Zuwanderung gewachsen.", True,
+   "Richtig. Es sterben jedes Jahr mehr Menschen, als geboren werden. Ohne Zuwanderung würde die Bevölkerung schrumpfen.", "Es sterben mehr Menschen, als geboren werden.")
+mc("Woran erkennt man in einer Bevölkerungspyramide die geburtenstarken Jahrgänge („Babyboomer“)?", ["an einer deutlichen Ausbuchtung bei den heute 55- bis 65-Jährigen",
+   "an einer Einkerbung bei den Kindern", "an der Spitze", "gar nicht"], 0,
+   "In den 1960er-Jahren wurden in Deutschland besonders viele Kinder geboren. Diese Jahrgänge gehen jetzt in Rente.", "Sie wurden um 1960 geboren.")
+mc("Was sagt eine Einkerbung in der Bevölkerungspyramide oft aus?", ["In diesen Jahren wurden besonders wenige Kinder geboren, z. B. in Kriegs- oder Krisenzeiten.",
+   "Diese Menschen sind besonders groß.", "Diese Jahrgänge sind alle ausgewandert.", "Es ist ein Druckfehler."], 0,
+   "Die Pyramide ist wie ein Geschichtsbuch: Kriege, Geburtenknicke und Babybooms sind darin sichtbar.", "Kriege und Krisen.")
+short("Wie nennt man den Plan, der für das ganze Gemeindegebiet die künftige Nutzung der Flächen darstellt?", ["Flächennutzungsplan", "FNP"],
+      "Er wird vom Gemeinderat beschlossen und ist Grundlage für Bebauungspläne.", "Fläche + Nutzung + Plan.")
+mc("Was ist Suburbanisierung im Umland von Erfurt oder Jena?", ["Familien ziehen aus der Stadt in neue Wohngebiete der Umlandgemeinden.",
+   "Menschen ziehen aus Dörfern ins Ausland.", "Die Städte werden abgerissen.", "Firmen ziehen in die Innenstadt."], 0,
+   "Viele Umlandgemeinden großer Städte wachsen, während entferntere Dörfer schrumpfen. Die neuen Bewohner pendeln dann oft in die Stadt.",
+   "Sub = vor, Urbs = Stadt.")
+tf("Ein Grundzentrum versorgt sein Umland mit Gütern des täglichen Bedarfs, ein Oberzentrum mit seltener gebrauchten, spezialisierten Angeboten.", True,
+   "Richtig. Für eine Spezialklinik fährt man weiter als für den Supermarkt.", "Wie oft brauchst du eine Universität, wie oft einen Supermarkt?")
+free("Jonas wohnt in einem kleinen Dorf in Ostthüringen. Seine Schule soll schließen. Nenne zwei Ursachen aus dem demografischen Wandel und schlage eine Maßnahme vor.",
+     "Im Dorf werden weniger Kinder geboren, und junge Familien ziehen in Städte wie Jena oder Erfurt. Deshalb gibt es zu wenige Schüler. "
+     "Eine Maßnahme wäre eine gemeinsame Schule mehrerer Dörfer mit gutem Schulbus oder eine Zuzugsförderung für Familien (Bauland, Kita).",
+     ["zwei Ursachen (Geburten, Abwanderung, Alterung)", "eine sinnvolle Maßnahme"])
+
+
 def main(out):
-    pack = {"subject": "geografie", "version": 1, "title": "Geografie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "geografie", "version": 1, "title": "Geografie Klasse 5 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Geografie Gymnasium Thüringen 2012; Karten: Natural Earth (gemeinfrei)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:

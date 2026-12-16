@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/biologie.json (Biologie Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/biologie.json (Biologie Gymnasium Thüringen, Klasse 7 bis 10).
 
 Aufruf: python tools/gen_biologie.py mathewelt/backend/mathewelt/packs/biologie.json
 """
@@ -35,12 +35,13 @@ def tf(q, answer, explain, hint=""):
     add("tf", q, explain, hint, answer=answer)
 
 
-def short(q, answers, explain, hint=""):
-    add("short", q, explain, hint, answers=answers)
+def short(q, answers, explain, hint="", exact=False):
+    """exact=True: Groß-/Kleinschreibung zählt, keine Tippfehler-Toleranz (z. B. Basenfolgen, Fachbegriffe)."""
+    add("short", q, explain, hint, answers=answers, **({"exact": True} if exact else {}))
 
 
-def cloze(q, gaps, explain, hint=""):
-    add("cloze", q, explain, hint, gaps=gaps)
+def cloze(q, gaps, explain, hint="", exact=False):
+    add("cloze", q, explain, hint, gaps=gaps, **({"exact": True} if exact else {}))
 
 
 def match(q, pairs, explain, hint=""):
@@ -974,8 +975,1814 @@ free("Erkläre am Beispiel einer Katze drei Kennzeichen des Lebens.",
      ["drei Kennzeichen genannt", "zu jedem ein passendes Beispiel an der Katze"])
 
 
+# ================================================================== Klassenstufe 9 und 10 (Lehrplan 2026)
+def hints(tid, d):
+    """Ergänzt Tipps für Aufgaben eines Themas (Schlüssel: laufende Nummer)."""
+    for t in T:
+        if t["topic"] == tid and int(t["id"].rsplit("-", 1)[1]) in d:
+            t["hint"] = d[int(t["id"].rsplit("-", 1)[1])]
+
+
+TOPICS.append({"id": "pflanze_transport", "name": "Sprosspflanze: Bau und Stofftransport", "grade": "9"})
+
+# ------------------------------------------------------------------ Kl. 9: Sprosspflanze und Stofftransport
+topic("pflanze_transport")
+match("Ordne jedem Organ der Sprosspflanze seine Hauptaufgabe zu.",
+      [["Wurzel", "Verankerung im Boden, Aufnahme von Wasser und Mineralsalzen"],
+       ["Sprossachse", "Stütze und Transport von Stoffen zwischen Wurzel und Blättern"],
+       ["Laubblatt", "Fotosynthese und Gasaustausch"],
+       ["Blüte", "geschlechtliche Fortpflanzung"]],
+      "Wurzel, Sprossachse und Laubblatt sind die Grundorgane der Sprosspflanze. Die Blüte ist ein umgewandelter Spross für die Fortpflanzung.")
+mc("Welche drei Grundorgane hat jede Sprosspflanze?", ["Wurzel, Sprossachse und Laubblatt", "Wurzel, Blüte und Frucht",
+   "Stängel, Samen und Frucht", "Blatt, Blüte und Knospe"], 0,
+   "Wurzel, Sprossachse und Laubblatt bilden den Grundbauplan. Blüten, Früchte und Samen kommen bei Samenpflanzen hinzu.")
+mc("Wo nimmt eine Sprosspflanze den größten Teil ihres Wassers auf?", ["über die Wurzelhaare", "über die Spaltöffnungen der Blätter",
+   "über die Blüten", "über die Rinde des Stammes"], 0,
+   "Die feinen Wurzelhaare vergrößern die Oberfläche der Wurzel enorm. Über sie gelangen Wasser und Mineralsalz-Ionen in die Pflanze.",
+   "Denk an die feinsten Teile der Wurzel.")
+tf("Wurzelhaare vergrößern die Oberfläche der Wurzel und damit die Aufnahmefläche für Wasser.", True,
+   "Richtig. Eine einzige Roggenpflanze kann Milliarden Wurzelhaare bilden. Große Oberfläche heißt: viel Wasser kann aufgenommen werden.")
+mc("Was versteht man unter Diffusion?", ["die selbstständige Verteilung von Teilchen bis zum Konzentrationsausgleich",
+   "den Transport von Wasser nur durch Pumpen", "das Verdunsten von Wasser an den Blättern", "das Aufsteigen von Wasser in einem Haarröhrchen"], 0,
+   "Teilchen bewegen sich ständig ungeordnet. Dadurch wandern sie insgesamt vom Ort hoher zum Ort niedriger Konzentration, bis sie gleichmäßig verteilt sind.",
+   "Denk an einen Tropfen Tinte in einem Glas Wasser.")
+mc("Was ist Osmose?", ["die Diffusion von Wasser durch eine selektiv permeable (halbdurchlässige) Membran",
+   "die Aufnahme fester Nahrung durch die Zelle", "das Verdunsten von Wasser aus den Spaltöffnungen", "der Transport von Zucker im Phloem"], 0,
+   "Bei der Osmose wandert Wasser durch eine Membran, die für Wasser durchlässig ist, für gelöste Stoffe aber kaum. Es strömt zur Seite mit der höheren Konzentration gelöster Teilchen.")
+mc("Eine Pflanzenzelle liegt in reinem Wasser. Was passiert?", ["Wasser strömt in die Zelle, die Vakuole wird prall.",
+   "Wasser strömt aus der Zelle, die Zelle schrumpft.", "Nichts, Wasser kann die Zellmembran nicht passieren.", "Die Zellwand löst sich auf."], 0,
+   "Im Zellsaft sind viele Stoffe gelöst. Deshalb strömt Wasser durch Osmose hinein. Die feste Zellwand verhindert, dass die Zelle platzt.",
+   "Wo ist die Konzentration gelöster Teilchen höher?")
+mc("Rotkohlzellen werden in eine konzentrierte Salzlösung gelegt. Was beobachtet man unter dem Mikroskop?",
+   ["Der Zellinhalt schrumpft und löst sich von der Zellwand ab.", "Die Zellen platzen.", "Die Zellen werden grün.",
+    "Die Zellwände lösen sich auf."], 0,
+   "Wasser strömt durch Osmose aus der Vakuole in die Salzlösung. Der Protoplast schrumpft und löst sich von der Zellwand. Das nennt man Plasmolyse.")
+short("Wie nennt man das Ablösen des Zellinhalts von der Zellwand, wenn eine Pflanzenzelle in einer konzentrierten Lösung Wasser verliert?",
+      ["Plasmolyse"],
+      "Bei der Plasmolyse gibt die Vakuole Wasser ab und der Protoplast zieht sich von der Zellwand zurück. In reinem Wasser kehrt sich der Vorgang um (Deplasmolyse).")
+tf("Salzt man Gurkenscheiben, werden sie nach einiger Zeit schlaff und es sammelt sich Wasser auf dem Teller.", True,
+   "Richtig. Das Salz außen erzeugt eine hohe Konzentration. Durch Osmose strömt Wasser aus den Gurkenzellen heraus.")
+tf("Die Zellwand verhindert, dass eine Pflanzenzelle in reinem Wasser platzt.", True,
+   "Richtig. Die feste Zellwand hält dem Innendruck (Turgor) stand. Tierzellen ohne Zellwand, zum Beispiel rote Blutzellen, können in reinem Wasser platzen.")
+short("Wie nennt man den Innendruck, den die mit Wasser gefüllte Vakuole gegen die Zellwand ausübt?", ["Turgor", "Turgordruck"],
+      "Der Turgor macht krautige Pflanzen fest. Fehlt Wasser, sinkt der Turgor und die Pflanze welkt.")
+mc("Warum welkt eine Topfpflanze, wenn man sie lange nicht gießt?", ["Die Zellen verlieren Wasser, der Turgor sinkt.",
+   "Die Zellwände werden dicker.", "Die Chloroplasten wandern in die Wurzel.", "Die Pflanze bildet zu viel Zucker."], 0,
+   "Ohne Wasser erschlaffen die Vakuolen. Der Druck auf die Zellwände nimmt ab und Blätter und Stängel hängen herunter.")
+mc("Was beschreibt die Kapillarität?", ["das Aufsteigen von Wasser in sehr engen Röhren", "das Verdunsten von Wasser an der Blattoberfläche",
+   "die Diffusion von Gasen", "das Absinken von Zucker in die Wurzel"], 0,
+   "In sehr dünnen Röhren steigt Wasser von selbst ein Stück nach oben, weil es an den Wänden haftet. Das hilft beim Wassertransport in den Gefäßen.",
+   "Denk an ein Stück Würfelzucker, das man in Kaffee tunkt.")
+mc("Welcher Vorgang ist die wichtigste Antriebskraft dafür, dass Wasser in einem hohen Baum bis in die Krone steigt?",
+   ["der Transpirationssog", "die Schwerkraft", "die Fotosynthese in den Wurzeln", "die Kapillarität allein"], 0,
+   "Verdunstet an den Blättern Wasser, wird Wasser aus den Leitungsbahnen nachgezogen. Weil die Wassermoleküle zusammenhalten, entsteht eine durchgehende Wassersäule, die von oben gezogen wird.")
+short("Wie heißt die Abgabe von Wasserdampf über die Spaltöffnungen der Blätter?", ["Transpiration"],
+      "Bei der Transpiration verdunstet Wasser aus dem Blatt. Sie erzeugt den Sog, der Wasser von der Wurzel nach oben zieht, und kühlt das Blatt.")
+order("Bring den Weg des Wassers durch die Pflanze in die richtige Reihenfolge.",
+      ["Wurzelhaare nehmen Wasser aus dem Boden auf", "Wasser gelangt durch die Wurzelrinde in die Leitungsbahnen",
+       "Wasser steigt in den Gefäßen der Sprossachse nach oben", "Wasser erreicht die Zellen des Blattes",
+       "Wasser verdunstet über die Spaltöffnungen"],
+      "Boden, Wurzelhaar, Wurzelrinde, Leitungsbahnen in Wurzel und Spross, Blatt und schließlich Abgabe als Wasserdampf.")
+match("Ordne die Transportvorgänge ihrer Beschreibung zu.",
+      [["Diffusion", "Teilchen verteilen sich selbstständig gleichmäßig"],
+       ["Osmose", "Wasser wandert durch eine halbdurchlässige Membran"],
+       ["Kapillarität", "Wasser steigt in engen Röhren auf"],
+       ["Transpirationssog", "Verdunstung an den Blättern zieht Wasser nach"]],
+      "Diese vier Vorgänge wirken beim Wassertransport in der Pflanze zusammen.")
+mc("In welchen Leitungsbahnen wird vor allem Wasser mit Mineralsalzen von der Wurzel nach oben transportiert?",
+   ["im Xylem (Gefäße, Holzteil)", "im Phloem (Siebröhren, Bastteil)", "in den Spaltöffnungen", "in der Epidermis"], 0,
+   "Das Xylem leitet Wasser und Mineralsalze nach oben. Im Phloem werden in den Siebröhren gelöste Zucker in alle Richtungen transportiert.")
+mc("Wo werden die bei der Fotosynthese gebildeten Zucker in der Pflanze transportiert?", ["im Phloem (Siebröhren)", "im Xylem (Gefäße)",
+   "in den Wurzelhaaren", "in den Interzellularen"], 0,
+   "Zucker wandert gelöst in den Siebröhren des Phloems vom Blatt zu Wurzeln, Früchten und Speicherorganen.")
+cloze("Wasser und Mineralsalze steigen im ___ nach oben, gelöste Zucker werden im ___ transportiert.",
+      [["Xylem", "Holzteil", "Gefäßteil"], ["Phloem", "Bastteil", "Siebteil", "Siebröhren"]],
+      "Xylem und Phloem liegen gemeinsam in den Leitbündeln. Xylem: Wasser nach oben. Phloem: Zucker zu den Orten des Verbrauchs.")
+tf("Pflanzen nehmen Mineralsalze vor allem in Form gelöster Ionen mit dem Wasser auf.", True,
+   "Richtig. Mineralsalze wie Nitrat, Phosphat oder Kalium liegen im Bodenwasser gelöst als Ionen vor und werden über die Wurzel aufgenommen.")
+order("Ordne die Schichten eines Laubblattquerschnitts von oben nach unten.",
+      ["obere Epidermis", "Palisadengewebe", "Schwammgewebe", "untere Epidermis mit Spaltöffnungen"],
+      "Oben schützt die Epidermis mit Wachsschicht, darunter liegt das chloroplastenreiche Palisadengewebe, dann das lockere Schwammgewebe, unten die Epidermis mit den meisten Spaltöffnungen.",
+      "Die Spaltöffnungen liegen bei den meisten Laubblättern unten.")
+mc("In welchem Gewebe des Laubblattes findet die meiste Fotosynthese statt?", ["im Palisadengewebe", "in der oberen Epidermis",
+   "im Schwammgewebe", "in der Cuticula"], 0,
+   "Die Zellen des Palisadengewebes sind lang gestreckt, dicht gepackt und enthalten besonders viele Chloroplasten.")
+mc("Welche Aufgabe haben die großen Lufträume (Interzellularen) im Schwammgewebe?", ["Sie ermöglichen den Gasaustausch im Blatt.",
+   "Sie speichern Stärke.", "Sie transportieren Zucker.", "Sie schützen vor Fraß."], 0,
+   "Über die Interzellularen verteilen sich Kohlenstoffdioxid, Sauerstoff und Wasserdampf im Blatt. Sie sind mit den Spaltöffnungen verbunden.")
+mc("Wozu dient die wachsartige Schicht (Cuticula) auf der Blattoberseite?", ["Sie schützt vor Wasserverlust.", "Sie betreibt Fotosynthese.",
+   "Sie nimmt Kohlenstoffdioxid auf.", "Sie leitet Wasser zur Wurzel."], 0,
+   "Die Cuticula ist fast wasserundurchlässig. So verdunstet über die Blattfläche nur wenig Wasser.")
+short("Wie heißen die verschließbaren Öffnungen in der Blattunterseite, über die der Gasaustausch stattfindet?",
+      ["Spaltöffnungen", "Spaltöffnung", "Stomata", "Stoma"],
+      "Jede Spaltöffnung wird von zwei Schließzellen gebildet. Sie regeln die Aufnahme von CO₂ und die Abgabe von Wasserdampf und Sauerstoff.")
+mc("Wodurch wird eine Spaltöffnung geöffnet und geschlossen?", ["durch zwei bohnenförmige Schließzellen", "durch Muskeln im Blatt",
+   "durch die Leitbündel", "durch Wind"], 0,
+   "Nehmen die Schließzellen Wasser auf, krümmen sie sich und der Spalt öffnet sich. Verlieren sie Wasser, schließt er sich.")
+tf("Bei großer Hitze und Trockenheit schließen viele Pflanzen ihre Spaltöffnungen.", True,
+   "Richtig. So verlieren sie weniger Wasser. Allerdings nehmen sie dann auch weniger Kohlenstoffdioxid auf und die Fotosynthese wird gebremst.")
+tf("Die meisten Spaltöffnungen eines Laubblattes liegen auf der Blattoberseite.", False,
+   "Falsch. Bei den meisten Laubblättern liegen sie auf der Unterseite. Dort ist es schattiger und es verdunstet weniger Wasser.")
+multi("Welche Stoffe gelangen durch die Spaltöffnungen in das Blatt oder aus ihm heraus?",
+      ["Kohlenstoffdioxid", "Sauerstoff", "Wasserdampf", "Stärke", "Mineralsalze"], [0, 1, 2],
+      "Über die Spaltöffnungen werden Gase ausgetauscht: CO₂ hinein, Sauerstoff und Wasserdampf hinaus. Stärke und Mineralsalze sind keine Gase.")
+mc("Welche Aufgabe haben die Leitbündel (Blattadern) im Blatt?", ["Sie versorgen das Blatt mit Wasser und leiten Zucker ab.",
+   "Sie betreiben die meiste Fotosynthese.", "Sie bilden die Spaltöffnungen.", "Sie speichern Luft."], 0,
+   "In den Blattadern liegen Xylem und Phloem. Außerdem stützen sie das Blatt wie ein Gerüst.")
+match("Ordne jedem Teil des Laubblattes seine Funktion zu.",
+      [["obere Epidermis", "Schutz, lässt Licht hindurch"], ["Palisadengewebe", "Hauptort der Fotosynthese"],
+       ["Schwammgewebe", "Gasverteilung in den Interzellularen"], ["Schließzellen", "regeln die Spaltöffnung"],
+       ["Leitbündel", "Transport von Wasser und Zucker"]],
+      "Der Bau des Laubblattes ist ein Beispiel für das Prinzip Struktur und Funktion.")
+tf("Die Zellen der Epidermis enthalten bei den meisten Pflanzen keine Chloroplasten, die Schließzellen dagegen schon.", True,
+   "Richtig. Die Epidermis ist durchsichtig, damit Licht ins Blattinnere gelangt. Schließzellen besitzen dagegen Chloroplasten.")
+mc("Warum ist ein Laubblatt meist flach und breit gebaut?", ["Große Oberfläche fängt viel Licht ein.", "Damit es leichter abfällt.",
+   "Damit es mehr Wasser speichert.", "Damit Insekten darauf landen können."], 0,
+   "Eine große, dünne Fläche fängt viel Licht ein und hat kurze Wege für den Gasaustausch. Das ist ein Beispiel für Struktur und Funktion.")
+cloze("Wasser gelangt durch ___ in die Wurzelzellen. Die Verdunstung an den Blättern heißt ___.",
+      [["Osmose"], ["Transpiration"]],
+      "Osmose bringt Wasser in die Wurzel, die Transpiration erzeugt den Sog für den Transport nach oben.")
+cloze("Eine Spaltöffnung wird von zwei ___ gebildet. Der Zwischenraum zwischen den Zellen im Schwammgewebe heißt ___.",
+      [["Schließzellen", "Schliesszellen"], ["Interzellulare", "Interzellularen", "Interzellularraum", "Zellzwischenraum", "Zellzwischenräume"]],
+      "Schließzellen öffnen und schließen den Spalt. Über die Interzellularen verteilen sich die Gase im Blatt.")
+cloze("Der Wasserdruck in der Vakuole gegen die Zellwand heißt ___. Verliert die Zelle in Salzlösung Wasser, kommt es zur ___.",
+      [["Turgor"], ["Plasmolyse"]],
+      "Turgor sorgt für Festigkeit. Bei der Plasmolyse löst sich der Zellinhalt von der Zellwand.")
+mc("Ein Stängel weißer Tulpen wird in Wasser mit blauer Tinte gestellt. Nach einem Tag sind die Blüten bläulich. Was zeigt der Versuch?",
+   ["Wasser wird in Leitungsbahnen bis in die Blüte transportiert.", "Die Blüte betreibt Fotosynthese.",
+    "Die Tinte wird von der Pflanze hergestellt.", "Tulpen haben keine Leitungsbahnen."], 0,
+   "Die Farbe wandert mit dem Wasser im Xylem nach oben. Schneidet man den Stängel quer, sieht man die gefärbten Leitbündel.")
+mc("Lea stülpt eine Plastiktüte über eine Topfpflanze und stellt sie in die Sonne. Nach einigen Stunden ist die Tüte innen beschlagen. Was zeigt das?",
+   ["Die Pflanze gibt Wasserdampf ab (Transpiration).", "Die Pflanze nimmt Wasser aus der Luft auf.", "Die Erde ist zu trocken.",
+    "Die Pflanze bildet Stärke."], 0,
+   "Der Wasserdampf aus den Spaltöffnungen kondensiert an der kühleren Tüte zu Tröpfchen.")
+multi("Welche Bedingungen erhöhen die Transpiration einer Pflanze?", ["hohe Temperatur", "Wind", "trockene Luft",
+      "hohe Luftfeuchtigkeit", "geschlossene Spaltöffnungen"], [0, 1, 2],
+      "Wärme, Wind und trockene Luft fördern die Verdunstung. Feuchte Luft und geschlossene Spaltöffnungen verringern sie.")
+tf("Bei hoher Luftfeuchtigkeit transpiriert eine Pflanze stärker als bei trockener Luft.", False,
+   "Falsch. Je feuchter die Luft, desto geringer ist der Unterschied zum Blattinneren und desto weniger Wasser verdunstet.")
+mc("Welchen Nutzen hat die Transpiration für die Pflanze außer dem Wassertransport?", ["Sie kühlt die Blätter.",
+   "Sie erzeugt Zucker.", "Sie lockt Bestäuber an.", "Sie färbt die Blätter grün."], 0,
+   "Verdunstendes Wasser entzieht dem Blatt Wärme, ähnlich wie Schwitzen beim Menschen.")
+multi("Welche Stoffe nimmt eine Landpflanze über die Wurzel auf?", ["Wasser", "Mineralsalze (z. B. Nitrat)", "Kohlenstoffdioxid aus der Luft",
+      "Glucose aus dem Boden"], [0, 1],
+      "Über die Wurzel kommen Wasser und gelöste Mineralsalze hinein. CO₂ nimmt die Pflanze über die Spaltöffnungen auf, Glucose stellt sie selbst her.")
+mc("Welcher Mineralstoff wird zum Aufbau von Eiweißen (Proteinen) besonders gebraucht?", ["Stickstoff (als Nitrat)", "Natrium",
+   "Chlor", "Silicium"], 0,
+   "Proteine enthalten Stickstoff. Fehlt Nitrat im Boden, wachsen Pflanzen schlecht und ihre Blätter werden gelblich. Deshalb enthalten Dünger viel Stickstoff.")
+tf("Magnesium wird zum Aufbau des Chlorophylls gebraucht.", True,
+   "Richtig. Im Zentrum des Chlorophyllmoleküls sitzt ein Magnesium-Ion. Bei Magnesiummangel werden die Blätter gelb.")
+order("Ordne die Vorgänge bei einer Plasmolyse in der richtigen Reihenfolge.",
+      ["Zelle wird in konzentrierte Salzlösung gelegt", "Wasser strömt durch Osmose aus der Vakuole",
+       "Vakuole schrumpft", "Zellinhalt löst sich von der Zellwand"],
+      "Je mehr Wasser die Zelle verliert, desto stärker schrumpft die Vakuole, bis sich der Protoplast von der Zellwand ablöst.")
+short("Wie heißt die äußerste Zellschicht eines Laubblattes?", ["Epidermis", "Oberhaut"],
+      "Die Epidermis ist das Abschlussgewebe. Sie ist meist einschichtig und von der Cuticula überzogen.")
+mc("Jonas schneidet frische Blumen schräg an und stellt sie sofort ins Wasser. Warum ist das sinnvoll?",
+   ["Die Leitungsbahnen bleiben offen und die Schnittfläche ist größer.", "Damit die Blumen schneller blühen.",
+    "Damit die Spaltöffnungen schließen.", "Damit sich keine Chloroplasten bilden."], 0,
+   "Gelangt Luft in die Gefäße, kann die Wassersäule abreißen. Ein frischer, schräger Schnitt öffnet viele Gefäße.")
+match("Ordne die Begriffe zu: Wo findet man sie?",
+      [["Wurzelhaare", "Wurzel"], ["Palisadengewebe", "Laubblatt"], ["Jahresringe", "Holz der Sprossachse eines Baumes"],
+       ["Narbe", "Blüte"]],
+      "Jedes Organ hat typische Gewebe und Strukturen, die zu seiner Funktion passen.")
+free("Erkläre, wie Wasser aus dem Boden bis in die Blätter eines Baumes gelangt. Verwende mindestens drei Fachbegriffe.",
+     "Die Wurzelhaare nehmen Wasser aus dem Boden durch Osmose auf. Über die Wurzelrinde gelangt es in das Xylem der Leitbündel. "
+     "An den Blättern verdunstet Wasser über die Spaltöffnungen (Transpiration). Dadurch entsteht ein Sog, der die zusammenhängende "
+     "Wassersäule in den Gefäßen nach oben zieht. Die Kapillarität in den engen Gefäßen unterstützt das.",
+     ["Aufnahme über Wurzelhaare/Osmose", "Transport im Xylem/Leitungsbahnen", "Transpirationssog erklärt", "mindestens drei Fachbegriffe"])
+free("Erläutere am Bau des Laubblattes das Prinzip „Struktur und Funktion“ an zwei Beispielen.",
+     "Das Palisadengewebe besteht aus dicht gepackten Zellen mit vielen Chloroplasten direkt unter der lichtdurchlässigen Epidermis, "
+     "so wird viel Licht für die Fotosynthese genutzt. Das Schwammgewebe hat große Interzellularen, die mit den Spaltöffnungen "
+     "verbunden sind, so können Gase gut ausgetauscht werden. Die Cuticula schützt vor Wasserverlust.",
+     ["zwei Strukturen genannt", "jeweils passende Funktion erklärt"])
+
+
+hints("pflanze_transport", {
+    1: "Überlege, wo die Pflanze Licht einfängt und wo sie Wasser findet.",
+    2: "Die Blüte gehört nicht zum Grundbauplan.",
+    6: "Es geht um Wasser und eine besondere Membran.",
+    8: "Wohin strömt Wasser bei Osmose: zur höheren oder zur niedrigeren Salzkonzentration?",
+    9: "Das Wort beginnt mit „Plasmo…“.",
+    10: "Salz außen, Zellsaft innen: Wohin strömt das Wasser?",
+    12: "Ein Fachwort mit fünf Buchstaben, es beginnt mit T.",
+    13: "Denk an den Druck in der Vakuole.",
+    15: "Die Kraft wirkt von oben, nicht von unten.",
+    17: "Start ist der Boden, Ende die Luft.",
+    19: "Holzteil oder Bastteil?",
+    21: "Holzteil und Bastteil haben auch griechische Namen.",
+    24: "Diese Zellen stehen dicht wie Zaunlatten.",
+    27: "Sie bestehen aus zwei Schließzellen.",
+    29: "Was ist für die Pflanze bei Hitze die größte Gefahr?",
+    30: "Auf welcher Seite ist es kühler und schattiger?",
+    33: "Gehe den Blattquerschnitt von oben nach unten durch.",
+    36: "Erst Wasseraufnahme, dann Wasserabgabe.",
+    39: "Woher kommt die Farbe in der Blüte?",
+    40: "Woher stammt das Wasser an der Innenseite der Tüte?",
+    41: "Denk daran, wann Wäsche am schnellsten trocknet.",
+    42: "Wann trocknet Wäsche schneller: bei feuchter oder trockener Luft?",
+    44: "Gase nimmt die Pflanze über die Blätter auf.",
+    45: "Dieses Element steckt in jeder Aminosäure.",
+    47: "Am Anfang steht die Salzlösung.",
+    49: "Luft in den Gefäßen ist schlecht für den Wassertransport.",
+})
+
+
+# ------------------------------------------------------------------ Kl. 9: Fotosynthese
+TOPICS.append({"id": "fotosynthese", "name": "Fotosynthese", "grade": "9"})
+topic("fotosynthese")
+mc("In welchem Zellorganell findet die Fotosynthese statt?", ["im Chloroplasten", "im Mitochondrium", "im Zellkern", "in der Vakuole"], 0,
+   "Chloroplasten enthalten den grünen Farbstoff Chlorophyll, der Lichtenergie einfängt.", "Das Organell ist grün.")
+mc("Welche Ausgangsstoffe braucht eine Pflanze für die Fotosynthese?", ["Kohlenstoffdioxid und Wasser", "Sauerstoff und Glucose",
+   "Stärke und Sauerstoff", "Stickstoff und Wasser"], 0,
+   "Aus Kohlenstoffdioxid aus der Luft und Wasser aus dem Boden baut die Pflanze mithilfe von Lichtenergie Glucose auf.",
+   "Ein Stoff kommt aus der Luft, einer aus dem Boden.")
+mc("Welche Produkte entstehen bei der Fotosynthese?", ["Glucose und Sauerstoff", "Kohlenstoffdioxid und Wasser",
+   "Stärke und Kohlenstoffdioxid", "Alkohol und Kohlenstoffdioxid"], 0,
+   "Glucose (Traubenzucker) ist das Hauptprodukt, Sauerstoff entsteht als Nebenprodukt und wird abgegeben.", "Was atmen wir ein?")
+cloze("Wortgleichung der Fotosynthese: Kohlenstoffdioxid + ___ → ___ + Sauerstoff (mit Lichtenergie und Chlorophyll).",
+      [["Wasser"], ["Glucose", "Traubenzucker", "Glukose"]],
+      "Kohlenstoffdioxid + Wasser → Glucose + Sauerstoff. Lichtenergie und Chlorophyll sind dafür nötig.",
+      "Der fehlende Ausgangsstoff kommt aus dem Boden.")
+cloze("Summengleichung: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + ___ O₂. Wie viele Sauerstoffmoleküle entstehen? Und wie heißt der Stoff C₆H₁₂O₆? ___",
+      [["6", "sechs"], ["Glucose", "Traubenzucker", "Glukose"]],
+      "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Links und rechts stehen je 6 C-, 12 H- und 18 O-Atome.",
+      "Zähle die Sauerstoffatome auf beiden Seiten.")
+short("Wie viele Moleküle Kohlenstoffdioxid braucht die Pflanze, um ein Molekül Glucose (C₆H₁₂O₆) herzustellen?", ["6", "sechs"],
+      "Jedes CO₂ liefert ein Kohlenstoffatom. Glucose hat sechs Kohlenstoffatome, also braucht man 6 CO₂.",
+      "Zähle die C-Atome in der Glucose.")
+short("Wie heißt der grüne Farbstoff, der bei der Fotosynthese das Licht absorbiert?", ["Chlorophyll", "Blattgrün", "Chlorophyl"],
+      "Chlorophyll (Blattgrün) sitzt in den Chloroplasten. Es absorbiert vor allem rotes und blaues Licht.", "Das Wort steckt in „Chloroplast“.")
+mc("Welche Energieumwandlung findet bei der Fotosynthese statt?", ["Lichtenergie wird in chemische Energie umgewandelt.",
+   "Chemische Energie wird in Lichtenergie umgewandelt.", "Wärme wird in elektrische Energie umgewandelt.",
+   "Bewegungsenergie wird in Lichtenergie umgewandelt."], 0,
+   "Die Energie des Lichts wird in der Glucose als chemische Energie gespeichert. Pflanzen und Tiere können sie später nutzen.",
+   "Was geht hinein, was ist am Ende in der Glucose gespeichert?")
+tf("Bei der Fotosynthese werden aus anorganischen Stoffen organische Stoffe aufgebaut.", True,
+   "Richtig. CO₂ und Wasser sind anorganisch, Glucose ist ein organischer Stoff. Diesen Aufbau körpereigener Stoffe nennt man Assimilation.",
+   "Ist Glucose ein organischer Stoff?")
+tf("Der bei der Fotosynthese gebildete Sauerstoff stammt aus dem Kohlenstoffdioxid.", False,
+   "Falsch. Versuche mit markiertem Sauerstoff haben gezeigt: Der freigesetzte Sauerstoff stammt aus dem Wasser, das bei der Fotosynthese gespalten wird.",
+   "Welcher Ausgangsstoff wird mit Lichtenergie gespalten?")
+mc("Wie nennt man Lebewesen, die ihre organischen Stoffe selbst aus anorganischen Stoffen herstellen können?", ["autotroph", "heterotroph",
+   "parasitisch", "symbiotisch"], 0,
+   "Grüne Pflanzen sind autotroph (selbsternährend). Tiere, Pilze und die meisten Bakterien sind heterotroph, sie brauchen organische Nahrung.",
+   "„auto“ bedeutet selbst.")
+short("Wie heißt der Fachbegriff für den Aufbau körpereigener organischer Stoffe aus aufgenommenen Stoffen?", ["Assimilation", "assimilation", "die Assimilation"],
+      "Assimilation heißt Angleichung: Aufgenommene Stoffe werden in körpereigene Stoffe umgewandelt. Die Fotosynthese ist die wichtigste Form.",
+      "Das Gegenteil heißt Dissimilation.", exact=True)
+multi("Welche Stoffe kann eine Pflanze aus der Glucose der Fotosynthese herstellen?", ["Stärke", "Cellulose", "Fette",
+      "Eiweiße (zusammen mit Stickstoff aus Mineralsalzen)", "Kochsalz"], [0, 1, 2, 3],
+      "Glucose ist der Ausgangsstoff für viele Stoffe. Für Eiweiße braucht die Pflanze zusätzlich Stickstoff aus Nitrat-Ionen. Kochsalz ist ein anorganischer Stoff.",
+      "Ein Stoff ist anorganisch und kann nicht aus Glucose entstehen.")
+mc("In welcher Form speichern viele Pflanzen Glucose, zum Beispiel in Kartoffelknollen?", ["als Stärke", "als Cellulose", "als Chlorophyll",
+   "als Kohlenstoffdioxid"], 0,
+   "Viele Glucosemoleküle werden zu Stärke verknüpft. Stärke ist wasserunlöslich und eignet sich gut als Speicherstoff.",
+   "Diesen Stoff weist man mit Iod nach.")
+match("Ordne jedem Stoff aus der Glucose seine Bedeutung für die Pflanze zu.",
+      [["Stärke", "Speicherstoff in Knollen und Samen"], ["Cellulose", "Baustoff der Zellwand"],
+       ["Fette und Öle", "energiereicher Speicherstoff, z. B. in Sonnenblumenkernen"],
+       ["Proteine", "Struktur- und Funktionsproteine, z. B. Enzyme"]],
+      "Aus Glucose baut die Pflanze Speicherstoffe, Baustoffe und mit Mineralsalzen auch Proteine auf.",
+      "Wo steckt viel Öl? In welchen Teilen steckt Stärke?")
+match("Ordne jedem Nachweis das richtige Ergebnis zu.",
+      [["Stärke mit Iod-Kaliumiodid-Lösung", "Blauschwarzfärbung"], ["Glucose mit Fehling-Probe", "ziegelroter Niederschlag"],
+       ["Eiweiß mit Biuret-Probe", "Violettfärbung"], ["Fett mit Fettfleckprobe", "durchscheinender Fleck auf Papier"]],
+      "Das sind die Standardnachweise für Inhaltsstoffe von Pflanzen.", "Die Iodprobe kennst du vielleicht von der Kartoffel.")
+mc("Mia tropft Iod-Kaliumiodid-Lösung auf eine Kartoffelscheibe. Die Stelle färbt sich blauschwarz. Was weist sie nach?", ["Stärke",
+   "Glucose", "Eiweiß", "Fett"], 0,
+   "Iod-Kaliumiodid-Lösung färbt Stärke blauschwarz. Kartoffeln enthalten viel Stärke.", "Kartoffeln sind ein Speicherorgan.")
+mc("Ein Blatt einer Pflanze, die zwei Tage im Dunkeln stand, wird entfärbt und mit Iodlösung getestet. Es färbt sich nicht blau. Warum?",
+   ["Ohne Licht fand keine Fotosynthese statt, die Stärke wurde verbraucht.", "Iodlösung wirkt nur bei Tageslicht.",
+    "Im Dunkeln bildet das Blatt mehr Stärke.", "Das Blatt enthält zu viel Chlorophyll."], 0,
+   "Im Dunkeln bildet die Pflanze keine neue Glucose. Die gespeicherte Stärke wird für die Zellatmung abgebaut.", "Was braucht die Fotosynthese?")
+tf("Teilweise abgedeckte Blätter zeigen nach dem Iodtest nur an den belichteten Stellen Stärke.", True,
+   "Richtig. Nur wo Licht hinkam, lief Fotosynthese ab und es wurde Stärke gebildet. Der Versuch zeigt: Licht ist nötig.",
+   "Wo konnte Fotosynthese ablaufen?")
+mc("Ben beleuchtet einen Zweig der Wasserpest im Wasser und zählt die aufsteigenden Gasbläschen. Welches Gas steigt vor allem auf?",
+   ["Sauerstoff", "Kohlenstoffdioxid", "Stickstoff", "Wasserstoff"], 0,
+   "Die Wasserpest gibt bei der Fotosynthese Sauerstoff ab. Je mehr Bläschen pro Minute, desto stärker ist die Fotosynthese.",
+   "Welches Gas ist ein Produkt der Fotosynthese?")
+mc("Womit weist man Sauerstoff nach?", ["mit der Glimmspanprobe", "mit Kalkwasser", "mit Iodlösung", "mit der Fehling-Probe"], 0,
+   "Ein glimmender Holzspan flammt in reinem oder stark angereichertem Sauerstoff wieder auf.", "Ein Holzspan spielt eine Rolle.")
+mc("Die Wasserpest wird unterschiedlich weit von einer Lampe entfernt aufgestellt. Was beobachtet man, wenn die Lampe näher rückt?",
+   ["Es steigen mehr Gasbläschen auf.", "Es steigen weniger Gasbläschen auf.", "Die Bläschenzahl bleibt immer gleich.",
+    "Die Pflanze nimmt Sauerstoff auf."], 0,
+   "Näher an der Lampe ist die Lichtintensität höher. Bis zu einer Sättigung steigt dann die Fotosyntheserate.",
+   "Mehr Licht bedeutet …")
+mc("Wie verläuft die Fotosyntheserate, wenn man die Lichtintensität immer weiter erhöht (bei gleicher Temperatur und CO₂-Menge)?",
+   ["Sie steigt zuerst an und erreicht dann eine Sättigung.", "Sie steigt immer weiter gleichmäßig an.",
+    "Sie fällt von Anfang an ab.", "Sie bleibt von Anfang an konstant."], 0,
+   "Ab einer bestimmten Lichtintensität begrenzt ein anderer Faktor, zum Beispiel der CO₂-Gehalt. Die Kurve flacht ab (Sättigung).",
+   "Irgendwann begrenzt ein anderer Faktor.")
+mc("Wie verläuft die Fotosyntheserate in Abhängigkeit von der Temperatur?", ["Sie hat ein Optimum, darüber fällt sie stark ab.",
+   "Sie steigt mit der Temperatur unbegrenzt an.", "Sie ist von der Temperatur unabhängig.", "Sie ist bei 0 °C am höchsten."], 0,
+   "Die Fotosynthese wird von Enzymen gesteuert. Bis zum Optimum steigt die Rate, bei zu hoher Temperatur werden die Enzyme geschädigt.",
+   "Enzyme vertragen keine große Hitze.")
+tf("Bei sehr hohen Temperaturen, zum Beispiel 50 °C, ist die Fotosynthese der meisten heimischen Pflanzen am stärksten.", False,
+   "Falsch. Das Optimum liegt bei vielen heimischen Pflanzen etwa zwischen 20 und 30 °C. Bei großer Hitze werden die Enzyme geschädigt.",
+   "Denk an die Optimumkurve.")
+mc("Der Kohlenstoffdioxidgehalt der Luft liegt bei etwa 0,04 %. Was passiert mit der Fotosyntheserate, wenn man ihn bei viel Licht etwas erhöht?",
+   ["Sie steigt an.", "Sie sinkt auf null.", "Sie ändert sich nie.", "Die Pflanze stirbt sofort."], 0,
+   "Bei viel Licht ist CO₂ oft der begrenzende Faktor. Mehr CO₂ steigert dann die Fotosynthese, bis eine Sättigung erreicht ist.",
+   "CO₂ ist ein Ausgangsstoff.")
+multi("Welche Maßnahmen steigern im Gewächshaus den Ertrag durch eine höhere Fotosyntheserate?",
+      ["zusätzliche Beleuchtung", "Erhöhung des CO₂-Gehalts der Luft", "optimale Temperatur", "möglichst viel Sauerstoff einleiten",
+       "Pflanzen dauerhaft abdunkeln"], [0, 1, 2],
+      "Licht, CO₂ und Temperatur beeinflussen die Fotosynthese. Mehr Sauerstoff fördert sie nicht, Dunkelheit verhindert sie.",
+      "Welche Faktoren beeinflussen die Fotosynthese?")
+mc("Warum leiten manche Gärtner Kohlenstoffdioxid in ihr Gewächshaus?", ["Mehr CO₂ steigert die Fotosynthese und damit das Wachstum.",
+   "CO₂ vertreibt Schädlinge zuverlässig.", "CO₂ ersetzt das Gießen.", "CO₂ macht die Früchte süßer, ohne dass die Pflanze wächst."], 0,
+   "CO₂ ist ein Ausgangsstoff der Fotosynthese. Ist es der begrenzende Faktor, wachsen die Pflanzen mit mehr CO₂ besser.",
+   "Welcher Ausgangsstoff ist in der Luft knapp?")
+short("Wie nennt man den Faktor, der in einer Situation die Fotosyntheserate am stärksten begrenzt?",
+      ["begrenzender Faktor", "limitierender Faktor", "Minimumfaktor", "der begrenzende Faktor", "der limitierende Faktor"],
+      "Der Faktor, der am knappsten ist, bestimmt die Rate. Erhöht man einen anderen Faktor, ändert sich nichts.",
+      "Er begrenzt (limitiert) die Rate.")
+tf("Ist Licht der begrenzende Faktor, steigt die Fotosyntheserate nicht, wenn man nur den CO₂-Gehalt erhöht.", True,
+   "Richtig. Dann muss zuerst das Licht verstärkt werden. Erst der knappste Faktor bestimmt die Rate.",
+   "Welcher Faktor ist der knappste?")
+multi("Warum ist die Fotosynthese auch für Tiere und Menschen lebenswichtig?", ["Sie liefert den Sauerstoff zum Atmen.",
+      "Sie ist die Grundlage fast aller Nahrungsketten.", "Sie entzieht der Luft Kohlenstoffdioxid.", "Sie erzeugt Mineralsalze im Boden."],
+      [0, 1, 2],
+      "Pflanzen liefern Sauerstoff und Nahrung und binden CO₂. Mineralsalze entstehen bei der Zersetzung durch Destruenten.",
+      "Ein Punkt hat mit Destruenten zu tun.")
+tf("Nur die grünen Teile einer Pflanze können Fotosynthese betreiben.", True,
+   "Richtig. Fotosynthese braucht Chloroplasten mit Chlorophyll. Wurzeln oder weiße Blattteile panaschierter Blätter betreiben keine Fotosynthese.",
+   "Was brauchen Zellen für die Fotosynthese?")
+mc("Ein panaschiertes Blatt hat grüne und weiße Bereiche. Nach dem Iodtest werden nur die grünen Bereiche blauschwarz. Was zeigt das?",
+   ["Für die Fotosynthese ist Chlorophyll nötig.", "Weiße Bereiche speichern mehr Stärke.", "Iod färbt nur grüne Farbe.",
+    "Licht ist für die Fotosynthese nicht nötig."], 0,
+   "In den weißen Bereichen fehlt Chlorophyll. Dort wird keine Glucose und damit keine Stärke gebildet.", "Was fehlt in den weißen Bereichen?")
+order("Ordne die Schritte des Stärkenachweises in einem Laubblatt.",
+      ["Blatt kurz in kochendes Wasser tauchen", "Blatt in heißem Ethanol entfärben", "Blatt mit Wasser abspülen",
+       "Iod-Kaliumiodid-Lösung auftropfen", "Färbung beobachten"],
+      "Das Chlorophyll muss erst mit Ethanol entfernt werden, sonst sieht man die Blaufärbung nicht. Ethanol wird dabei im Wasserbad erhitzt, nie über offener Flamme.",
+      "Erst muss das Grün weg.")
+order("Ordne den Weg des Kohlenstoffs vom CO₂ bis in die Kartoffelknolle.",
+      ["CO₂ gelangt durch die Spaltöffnungen ins Blatt", "In den Chloroplasten entsteht Glucose",
+       "Glucose wird als gelöster Zucker im Phloem transportiert", "In der Knolle wird Stärke aufgebaut und gespeichert"],
+      "Kohlenstoff aus der Luft wird in der Fotosynthese gebunden, als Zucker transportiert und als Stärke gespeichert.",
+      "Start ist die Luft.")
+mc("Welche Lichtfarben nutzt Chlorophyll besonders gut für die Fotosynthese?", ["Rot und Blau", "Grün und Gelb", "nur Grün",
+   "nur Infrarot"], 0,
+   "Chlorophyll absorbiert vor allem rotes und blaues Licht. Grünes Licht wird stärker reflektiert, deshalb sehen Blätter grün aus.",
+   "Die Farbe, die wir sehen, wird zurückgeworfen.")
+tf("Blätter sehen grün aus, weil Chlorophyll grünes Licht besonders stark absorbiert.", False,
+   "Falsch. Grünes Licht wird weniger absorbiert und stärker reflektiert. Deshalb erscheinen Blätter grün.",
+   "Was wir sehen, gelangt in unser Auge.")
+mc("Was geschieht nachts mit einer Pflanze, wenn kein Licht vorhanden ist?", ["Sie betreibt nur Zellatmung und gibt CO₂ ab.",
+   "Sie betreibt nur Fotosynthese.", "Sie hat keinerlei Stoffwechsel.", "Sie gibt besonders viel Sauerstoff ab."], 0,
+   "Zellatmung läuft Tag und Nacht. Nachts fehlt das Licht für die Fotosynthese, die Pflanze nimmt dann Sauerstoff auf und gibt CO₂ ab.",
+   "Welcher Vorgang braucht kein Licht?")
+mc("Wer zeigte im 17. Jahrhundert mit einem Weidenbaum, dass die Masse der Pflanze kaum aus der Erde stammt?",
+   ["Jan Baptist van Helmont", "Gregor Mendel", "Charles Darwin", "Robert Hooke"], 0,
+   "Van Helmont pflanzte eine Weide in gewogene Erde. Nach fünf Jahren hatte die Weide stark zugenommen, die Erde kaum abgenommen. Er vermutete, das Wasser sei die Ursache. Heute wissen wir: Ein Großteil der Masse stammt aus dem CO₂ der Luft.",
+   "Mendel und Darwin waren später.")
+tf("Ein großer Teil der Trockenmasse eines Baumes stammt aus dem Kohlenstoffdioxid der Luft.", True,
+   "Richtig. Der Kohlenstoff im Holz wurde bei der Fotosynthese aus CO₂ gebunden.", "Woher stammt der Kohlenstoff der Glucose?")
+cloze("Fotosynthese findet in den ___ statt. Dabei wird ___energie in chemische Energie umgewandelt.",
+      [["Chloroplasten", "Chloroplasten der Blattzellen"], ["Licht"]],
+      "Chloroplasten fangen mit Chlorophyll Lichtenergie ein und speichern sie chemisch in der Glucose.", "Das Organell ist grün.")
+cloze("Grüne Pflanzen ernähren sich ___, Tiere ernähren sich ___.",
+      [["autotroph"], ["heterotroph"]],
+      "Autotrophe Lebewesen bauen organische Stoffe selbst auf. Heterotrophe müssen organische Stoffe mit der Nahrung aufnehmen.",
+      "auto = selbst, hetero = anders, fremd.")
+cloze("Mit Kalkwasser weist man ___ nach, mit der Glimmspanprobe ___.",
+      [["Kohlenstoffdioxid", "CO2", "CO₂", "Kohlendioxid"], ["Sauerstoff", "O2", "O₂"]],
+      "Kalkwasser trübt sich mit CO₂. Ein glimmender Span flammt in Sauerstoff auf.", "Zwei Gase spielen bei der Fotosynthese eine Rolle.")
+match("Ordne den Messergebnissen die passende Deutung zu.",
+      [["Mehr Bläschen bei stärkerem Licht", "Licht ist begrenzender Faktor"],
+       ["Keine Zunahme trotz mehr Licht", "Lichtsättigung erreicht"],
+       ["Weniger Bläschen bei 45 °C als bei 25 °C", "Enzyme werden durch Hitze geschädigt"],
+       ["Keine Bläschen im Dunkeln", "ohne Licht keine Fotosynthese"]],
+      "So deutet man Ergebnisse aus Versuchen mit der Wasserpest.", "Überlege, welcher Faktor jeweils verändert wurde.")
+mc("Lea untersucht, ob Licht die Fotosynthese beeinflusst. Welche Größe muss sie in ihrem Versuch verändern, während alle anderen gleich bleiben?",
+   ["die Lichtintensität", "die Temperatur und das Licht gleichzeitig", "die Pflanzenart", "die Wassermenge und das Licht gleichzeitig"], 0,
+   "In einem fairen Versuch verändert man nur einen Faktor. Alle anderen Bedingungen bleiben gleich, sonst weiß man nicht, was die Ursache ist.",
+   "Nur eine Variable wird verändert.")
+mc("Wozu braucht man bei einem Versuch einen Kontrollansatz?", ["Zum Vergleich, um zu zeigen, dass nur der untersuchte Faktor die Wirkung hat.",
+   "Damit man mehr Pflanzen hat.", "Weil man immer zwei Versuche macht.", "Um die Ergebnisse schöner aussehen zu lassen."], 0,
+   "Der Kontrollansatz unterscheidet sich nur im untersuchten Faktor. So lässt sich eine Ursache eindeutig belegen.",
+   "Man braucht etwas zum Vergleichen.")
+tf("Auch Algen und Cyanobakterien betreiben Fotosynthese.", True,
+   "Richtig. Algen in Meeren und Seen liefern sogar einen großen Teil des Sauerstoffs auf der Erde.", "Was ist im Meer grün?")
+short("Welches Gas ist ein Ausgangsstoff der Fotosynthese und wird zugleich als Treibhausgas bezeichnet?",
+      ["Kohlenstoffdioxid", "CO2", "CO₂", "Kohlendioxid"],
+      "Pflanzen binden CO₂. Wälder und Meere sind deshalb wichtig für das Klima.", "Es entsteht bei Verbrennung.")
+free("Werte aus: Bei 5 cm Abstand zur Lampe steigen 40 Bläschen pro Minute aus der Wasserpest auf, bei 20 cm nur 12. Erkläre das Ergebnis.",
+     "Je näher die Lampe, desto stärker ist die Beleuchtung. Bei mehr Licht läuft die Fotosynthese schneller ab, deshalb wird mehr Sauerstoff "
+     "gebildet und es steigen mehr Bläschen auf. Licht ist hier der begrenzende Faktor.",
+     ["Zusammenhang Abstand und Lichtintensität", "mehr Licht → mehr Fotosynthese → mehr Sauerstoff", "Bläschen = Sauerstoff"])
+free("Begründe zwei Maßnahmen, mit denen ein Gärtner im Winter den Ertrag von Tomaten im Gewächshaus steigern kann.",
+     "Zusätzliche Beleuchtung gleicht die kurzen Tage aus, so steigt die Fotosyntheserate. Heizen auf eine optimale Temperatur hält die Enzyme "
+     "im Optimum. Zusätzlich kann CO₂ eingeleitet werden, da es bei viel Licht oft begrenzend ist.",
+     ["zwei Maßnahmen", "jeweils Bezug zur Fotosynthese begründet"])
+
+
+
+# ------------------------------------------------------------------ Kl. 9: Zellatmung, Gärung und Pilze
+TOPICS.append({"id": "zellatmung_pilze", "name": "Zellatmung, Gärung und Pilze", "grade": "9"})
+topic("zellatmung_pilze")
+mc("In welchem Zellorganell läuft die Zellatmung hauptsächlich ab?", ["im Mitochondrium", "im Chloroplasten", "im Zellkern", "in der Vakuole"], 0,
+   "Mitochondrien werden oft als „Kraftwerke der Zelle“ bezeichnet. In ihnen wird Glucose mit Sauerstoff abgebaut.",
+   "Man nennt es das Kraftwerk der Zelle.")
+cloze("Wortgleichung der Zellatmung: Glucose + ___ → Kohlenstoffdioxid + ___ (Energie wird frei).",
+      [["Sauerstoff"], ["Wasser"]],
+      "Glucose + Sauerstoff → Kohlenstoffdioxid + Wasser. Die Energie wird in ATP gespeichert, ein Teil wird als Wärme frei.",
+      "Es ist die Umkehrung der Fotosynthese-Gleichung.")
+mc("Welche Summengleichung beschreibt die Zellatmung?", ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O", "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂",
+   "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂", "C₆H₁₂O₆ + 6 CO₂ → 6 O₂ + 6 H₂O"], 0,
+   "Bei der Zellatmung wird Glucose mit Sauerstoff vollständig zu CO₂ und Wasser abgebaut. Die zweite Gleichung ist die Fotosynthese, die dritte die alkoholische Gärung.",
+   "Glucose und Sauerstoff stehen links.")
+short("Wie heißt der universelle Energieträger der Zelle, in dem die Energie aus der Zellatmung gespeichert wird?",
+      ["ATP", "Adenosintriphosphat"],
+      "ATP (Adenosintriphosphat) liefert Energie für fast alle Vorgänge in der Zelle, zum Beispiel Muskelbewegung oder den Aufbau von Stoffen.",
+      "Eine Abkürzung aus drei Buchstaben.")
+mc("Welche Energieumwandlung findet bei der Zellatmung statt?", ["chemische Energie der Glucose → chemische Energie im ATP und Wärme",
+   "Lichtenergie → chemische Energie", "Wärme → Lichtenergie", "elektrische Energie → chemische Energie"], 0,
+   "Die in der Glucose gespeicherte Energie wird teilweise in ATP überführt. Der Rest wird als Wärme frei.",
+   "Licht spielt bei der Zellatmung keine Rolle.")
+tf("Auch Pflanzen betreiben Zellatmung, und zwar Tag und Nacht.", True,
+   "Richtig. Jede lebende Pflanzenzelle braucht Energie aus ATP. Am Tag überwiegt allerdings meist die Fotosynthese.",
+   "Brauchen Wurzelzellen Energie?")
+tf("Bei der Zellatmung wird Sauerstoff gebildet.", False,
+   "Falsch. Bei der Zellatmung wird Sauerstoff verbraucht. Gebildet werden Kohlenstoffdioxid und Wasser.", "Was atmen wir aus?")
+match("Vergleiche Fotosynthese und Zellatmung: Ordne zu.",
+      [["Ort der Fotosynthese", "Chloroplast"], ["Ort der Zellatmung", "Mitochondrium"],
+       ["Ausgangsstoffe der Zellatmung", "Glucose und Sauerstoff"], ["Ausgangsstoffe der Fotosynthese", "Kohlenstoffdioxid und Wasser"]],
+      "Die Zellatmung ist in ihrer Summengleichung die Umkehrung der Fotosynthese.", "Die Produkte des einen Vorgangs sind die Ausgangsstoffe des anderen.")
+mc("Wie wirkt sich eine niedrige Temperatur auf die Zellatmung von gelagertem Obst aus?", ["Sie verlangsamt die Zellatmung.",
+   "Sie beschleunigt die Zellatmung.", "Sie hat keinen Einfluss.", "Sie stoppt die Fotosynthese, aber nicht die Zellatmung."], 0,
+   "Die Zellatmung wird von Enzymen gesteuert, die bei Kälte langsamer arbeiten. So verliert das Obst weniger Zucker und bleibt länger frisch.",
+   "Warum legt man Obst in den Kühlschrank?")
+multi("Mit welchen Maßnahmen lagert man Äpfel möglichst verlustarm über den Winter?", ["niedrige Temperatur",
+      "wenig Sauerstoff in der Lagerluft", "erhöhter CO₂-Gehalt der Lagerluft", "Lagerung in warmer, sauerstoffreicher Luft",
+      "starke Beleuchtung"], [0, 1, 2],
+      "Kühle, sauerstoffarme Luft mit etwas mehr CO₂ bremst die Zellatmung. So bleiben Zucker und Aroma länger erhalten.",
+      "Was bremst die Zellatmung?")
+mc("Warum verlieren gelagerte Kartoffeln mit der Zeit an Masse?", ["Sie bauen bei der Zellatmung Stärke ab und geben Wasser ab.",
+   "Sie betreiben im Keller Fotosynthese.", "Bakterien fressen sie sofort auf.", "Sie nehmen Sauerstoff als Masse auf."], 0,
+   "Auch gelagerte Knollen leben. Sie veratmen gespeicherte Stärke zu CO₂ und Wasser und verdunsten Wasser.", "Knollen sind lebendig.")
+tf("Im Zellatmungsversuch lassen keimende Erbsen in einem geschlossenen Gefäß das Kalkwasser trüb werden.", True,
+   "Richtig. Keimende Samen betreiben starke Zellatmung und geben CO₂ ab. CO₂ trübt Kalkwasser.",
+   "Welches Gas trübt Kalkwasser?")
+mc("Wie lässt sich Kohlenstoffdioxid als Produkt der Zellatmung nachweisen?", ["Kalkwasser wird trüb.", "Iodlösung wird blau.",
+   "Ein Glimmspan flammt auf.", "Fehling-Lösung wird ziegelrot."], 0,
+   "CO₂ reagiert mit Kalkwasser zu Kalk, der als weiße Trübung ausfällt.", "Das Nachweismittel heißt wie ein Baustoff.")
+order("Ordne die Begriffe vom Aufbau zum Abbau: Was geschieht mit der Energie aus dem Sonnenlicht?",
+      ["Lichtenergie wird absorbiert", "Fotosynthese bildet Glucose", "Glucose wird gespeichert oder transportiert",
+       "Zellatmung baut Glucose ab", "ATP liefert Energie für Lebensvorgänge"],
+      "Die Energie des Sonnenlichts wird in der Glucose gespeichert und bei der Zellatmung als ATP nutzbar gemacht.",
+      "Am Anfang steht das Licht.")
+short("Wie heißt der Fachbegriff für den Abbau körpereigener organischer Stoffe zur Energiegewinnung?", ["Dissimilation", "dissimilation", "die Dissimilation"],
+      "Zur Dissimilation gehören Zellatmung und Gärung. Das Gegenteil ist die Assimilation.", "Das Gegenteil von Assimilation.", exact=True)
+match("Ordne die Vorgänge in das Begriffssystem ein.",
+      [["Fotosynthese", "Assimilation (autotroph)"], ["Zellatmung", "Dissimilation mit Sauerstoff"],
+       ["alkoholische Gärung", "Dissimilation ohne Sauerstoff"], ["Aufbau körpereigener Stoffe aus Nahrung bei Tieren", "Assimilation (heterotroph)"]],
+      "Assimilation baut Stoffe auf, Dissimilation baut sie ab. Pflanzen assimilieren autotroph, Tiere heterotroph.",
+      "Aufbau oder Abbau? Mit oder ohne Sauerstoff?")
+tf("Assimilation und Dissimilation hängen zusammen: Die bei der Assimilation gespeicherte Energie wird bei der Dissimilation genutzt.", True,
+   "Richtig. Ohne Assimilation gäbe es nichts abzubauen, ohne Dissimilation könnten Lebewesen die gespeicherte Energie nicht nutzen.",
+   "Aufbau speichert, Abbau …")
+mc("Was versteht man unter einer Gärung?", ["Abbau von Glucose ohne Sauerstoff mit geringer Energieausbeute",
+   "Abbau von Glucose mit Sauerstoff zu CO₂ und Wasser", "Aufbau von Glucose mit Licht", "Aufbau von Stärke im Dunkeln"], 0,
+   "Bei der Gärung wird Glucose ohne Sauerstoff nur unvollständig abgebaut. Es entstehen energiereiche Endprodukte wie Ethanol oder Milchsäure.",
+   "Gärung läuft ohne einen bestimmten Stoff ab.")
+mc("Welche Summengleichung beschreibt die alkoholische Gärung?", ["C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂", "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O",
+   "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "C₂H₅OH + O₂ → C₆H₁₂O₆"], 0,
+   "Ein Glucosemolekül wird zu zwei Molekülen Ethanol und zwei Molekülen CO₂ abgebaut. Sauerstoff wird nicht gebraucht.",
+   "Ethanol hat die Formel C₂H₅OH.")
+cloze("Bei der alkoholischen Gärung wird Glucose ohne Sauerstoff zu einem Alkohol, dem ___, und zu dem Gas ___ abgebaut.",
+      [["Ethanol", "Äthanol", "Ethylalkohol"], ["Kohlenstoffdioxid", "CO2", "CO₂", "Kohlendioxid"]],
+      "Die Produkte sind Ethanol (Trinkalkohol) und Kohlenstoffdioxid.",
+      "Ein Produkt lässt den Hefeteig aufgehen.")
+tf("Die Gärung liefert pro Glucosemolekül viel weniger nutzbare Energie als die Zellatmung.", True,
+   "Richtig. Im Ethanol steckt noch viel Energie. Bei der Zellatmung wird Glucose vollständig abgebaut und es entsteht viel mehr ATP.",
+   "Ethanol kann man noch verbrennen.")
+mc("Warum geht ein Hefeteig auf?", ["Hefezellen bilden bei der Gärung CO₂, das Bläschen im Teig bildet.", "Die Hefe bildet Sauerstoff.",
+   "Das Mehl quillt durch Wasser stark auf.", "Der Zucker verdampft."], 0,
+   "Das CO₂ wird im Teig festgehalten und lockert ihn. Beim Backen verdampft das wenige Ethanol.", "Welches Gas entsteht bei der Gärung?")
+mc("Warum stellt man Hefeteig zum Gehen an einen warmen Ort?", ["Die Enzyme der Hefe arbeiten bei Wärme schneller.",
+   "Damit die Hefe abstirbt.", "Damit das Wasser verdunstet.", "Wärme ersetzt den Zucker."], 0,
+   "Bei etwa 30 °C sind Hefen besonders aktiv. Zu große Hitze tötet sie jedoch.", "Temperatur beeinflusst Enzyme.")
+tf("Hefen können sowohl Zellatmung als auch alkoholische Gärung betreiben.", True,
+   "Richtig. Mit Sauerstoff betreiben Hefen Zellatmung, ohne Sauerstoff Gärung. Sie sind fakultativ anaerob.",
+   "Hängt vom Sauerstoff ab.")
+mc("Welche Gärung läuft in unseren Muskeln ab, wenn sie bei großer Anstrengung zu wenig Sauerstoff bekommen?",
+   ["Milchsäuregärung", "alkoholische Gärung", "Fotosynthese", "Essigsäuregärung"], 0,
+   "Bei Sauerstoffmangel bauen Muskelzellen Glucose zu Milchsäure (Lactat) ab. Das liefert schnell, aber wenig Energie.",
+   "Dieselbe Gärung macht Milch zu Joghurt.")
+match("Ordne jedem Lebensmittel die Gärung oder den Pilz zu, der bei der Herstellung hilft.",
+      [["Brot", "Bäckerhefe (alkoholische Gärung)"], ["Joghurt", "Milchsäurebakterien"], ["Bier", "Bierhefe"],
+       ["Blauschimmelkäse", "Schimmelpilz"]],
+      "Viele Lebensmittel entstehen mithilfe von Mikroorganismen und Pilzen.", "Bei Joghurt sind Bakterien beteiligt.")
+order("Ordne die Schritte eines Gärversuchs mit Hefe.",
+      ["Hefe in Zuckerlösung geben", "Gefäß luftdicht mit Gärröhrchen verschließen", "an einen warmen Ort stellen",
+       "aufsteigendes Gas in Kalkwasser leiten", "Trübung des Kalkwassers beobachten"],
+      "Das Gas aus der Gärung trübt Kalkwasser, es handelt sich also um CO₂.", "Erst ansetzen, dann verschließen, dann nachweisen.")
+mc("Wie ernähren sich Pilze?", ["heterotroph, sie nehmen organische Stoffe auf", "autotroph durch Fotosynthese",
+   "nur von Sonnenlicht", "nur von Mineralsalzen"], 0,
+   "Pilze haben kein Chlorophyll. Sie zersetzen totes Material, leben als Parasiten oder in Symbiose mit Pflanzen.", "Haben Pilze Chloroplasten?")
+multi("In welche Gruppen kann man Pilze einteilen?", ["Hutpilze", "Schimmelpilze", "Hefepilze", "Moospilze", "Farnpilze"], [0, 1, 2],
+      "Im Unterricht unterscheidet man Hutpilze wie den Champignon, Schimmelpilze wie den Pinselschimmel und Hefepilze wie die Bäckerhefe.",
+      "Zwei Begriffe sind erfunden.")
+mc("Woraus besteht der eigentliche Pilzkörper eines Hutpilzes, der im Boden wächst?", ["aus einem Geflecht feiner Pilzfäden (Myzel)",
+   "aus Wurzeln", "aus dem Hut und dem Stiel", "aus Blättern"], 0,
+   "Das Myzel aus feinen Fäden (Hyphen) durchzieht den Boden. Was wir sammeln, ist nur der Fruchtkörper.", "Was wir sammeln, ist nur ein kleiner Teil.")
+short("Wie heißen die einzelnen feinen Fäden, aus denen das Pilzgeflecht besteht?", ["Hyphen", "Hyphe", "Pilzfäden"],
+      "Viele Hyphen bilden zusammen das Myzel.", "Das Wort beginnt mit H.")
+short("Wie nennt man das Pilzgeflecht im Boden?", ["Myzel", "Mycel", "Pilzgeflecht"],
+      "Das Myzel kann riesig sein und über viele Jahre wachsen. Daraus wachsen die Fruchtkörper.", "Das Wort beginnt mit M.")
+mc("Wozu dient der Fruchtkörper eines Hutpilzes?", ["zur Bildung und Verbreitung von Sporen", "zur Fotosynthese",
+   "zur Wasseraufnahme aus dem Boden", "zur Speicherung von Stärke"], 0,
+   "An den Lamellen oder Röhren unter dem Hut entstehen Millionen Sporen. Sie werden vom Wind verbreitet.", "Pilze bilden keine Samen.")
+tf("Pilze vermehren sich mit Samen.", False,
+   "Falsch. Pilze vermehren sich vor allem über Sporen. Samen bilden nur Samenpflanzen.", "Was bildet der Fruchtkörper?")
+multi("Welche Merkmale hat eine Hefezelle?", ["Zellkern", "Zellwand", "Mitochondrien", "Vakuole", "Chloroplasten"], [0, 1, 2, 3],
+      "Hefezellen sind eukaryotische Zellen mit Zellkern, Zellwand, Mitochondrien und Vakuole. Chloroplasten fehlen, sie sind heterotroph.",
+      "Hefen können keine Fotosynthese betreiben.")
+mc("Woraus besteht die Zellwand der Pilze hauptsächlich?", ["aus Chitin", "aus Cellulose", "aus Kalk", "aus Knochen"], 0,
+   "Pilzzellwände bestehen vor allem aus Chitin, demselben Stoff wie das Außenskelett der Insekten. Pflanzenzellwände bestehen aus Cellulose.",
+   "Den Stoff kennst du von Insekten.")
+match("Vergleiche die Zellen: Was besitzt welche Zelle zusätzlich?",
+      [["Pflanzenzelle", "Zellwand aus Cellulose und Chloroplasten"], ["Hefezelle", "Zellwand aus Chitin, keine Chloroplasten"],
+       ["Tierzelle", "keine Zellwand"]],
+      "Pilzzellen ähneln in manchen Merkmalen Pflanzenzellen (Zellwand, Vakuole), in anderen Tierzellen (heterotroph, kein Chlorophyll).",
+      "Achte auf Zellwand und Chloroplasten.")
+mc("Wie vermehren sich Hefezellen meistens?", ["durch Sprossung (Knospung)", "durch Samen", "durch Fruchtkörper",
+   "durch Blüten"], 0,
+   "Bei der Sprossung bildet die Hefezelle eine Ausstülpung, die sich zu einer Tochterzelle entwickelt und abschnürt.",
+   "Eine kleine Knospe wächst aus der Zelle.")
+mc("Welches Medikament wurde 1928 von Alexander Fleming aus einem Schimmelpilz entdeckt?", ["Penicillin", "Insulin", "Aspirin",
+   "Vitamin C"], 0,
+   "Fleming bemerkte, dass um den Pinselschimmel (Penicillium) herum keine Bakterien wuchsen. Daraus entwickelte man das erste Antibiotikum.",
+   "Der Pilz heißt Penicillium.")
+tf("Verschimmeltes Brot kann man bedenkenlos essen, wenn man den sichtbaren Schimmel abschneidet.", False,
+   "Falsch. Das Myzel durchzieht das ganze Brot unsichtbar und kann Giftstoffe bilden. Verschimmeltes Brot gehört in den Müll.",
+   "Denk an das Myzel.")
+multi("Welche Bedeutung haben Pilze in der Natur und für den Menschen?", ["Sie zersetzen Laub und totes Holz.",
+      "Viele leben in Symbiose mit Baumwurzeln (Mykorrhiza).", "Sie werden zur Herstellung von Brot und Antibiotika genutzt.",
+      "Sie produzieren den meisten Sauerstoff der Erde."], [0, 1, 2],
+      "Pilze sind wichtige Destruenten, Symbiosepartner und Helfer in der Lebensmittel- und Arzneiherstellung. Sauerstoff produzieren sie nicht.",
+      "Pilze betreiben keine Fotosynthese.")
+short("Wie heißt die Lebensgemeinschaft zwischen Pilzen und Baumwurzeln, von der beide profitieren?", ["Mykorrhiza", "Mycorrhiza"],
+      "Der Pilz liefert dem Baum Wasser und Mineralsalze, der Baum gibt dem Pilz Zucker aus der Fotosynthese.",
+      "Das Wort bedeutet Pilzwurzel.")
+tf("Unbekannte Pilze aus dem Wald sollte man nur essen, wenn eine Fachperson sie sicher bestimmt hat.", True,
+   "Richtig. Manche Giftpilze wie der Grüne Knollenblätterpilz sehen essbaren Pilzen ähnlich und sind tödlich giftig.",
+   "Es gibt tödliche Verwechslungen.")
+mc("Welcher dieser Pilze ist ein gefährlicher Giftpilz?", ["Grüner Knollenblätterpilz", "Zuchtchampignon", "Pfifferling", "Steinpilz"], 0,
+   "Der Grüne Knollenblätterpilz verursacht die meisten tödlichen Pilzvergiftungen in Mitteleuropa.", "Er hat eine Knolle am Stiel.")
+cloze("Die Zellatmung findet in den ___ statt. Dabei entsteht der Energieträger ___.",
+      [["Mitochondrien", "Mitochondrium"], ["ATP", "Adenosintriphosphat"]],
+      "Mitochondrien bauen Glucose ab und speichern die Energie im ATP.", "Kraftwerke der Zelle, Energieträger mit drei Buchstaben.")
+cloze("Pilze sind ___, weil sie kein Chlorophyll besitzen. Sie verbreiten sich über ___.",
+      [["heterotroph"], ["Sporen"]],
+      "Ohne Chlorophyll keine Fotosynthese: Pilze sind auf organische Stoffe angewiesen. Sie vermehren sich über Sporen.",
+      "Sie brauchen fremde organische Stoffe.")
+mc("Eine Hefesuspension wird einmal mit und einmal ohne Sauerstoff gehalten. Wo vermehren sich die Hefen stärker?",
+   ["mit Sauerstoff, weil die Zellatmung mehr Energie liefert", "ohne Sauerstoff, weil die Gärung mehr Energie liefert",
+    "in beiden Ansätzen genau gleich", "in keinem der Ansätze"], 0,
+   "Mit Sauerstoff gewinnen Hefen über die Zellatmung viel mehr ATP und können schneller wachsen.", "Welcher Abbau liefert mehr Energie?")
+match("Ordne die Begriffe ihrer Erklärung zu.",
+      [["aerob", "mit Sauerstoff"], ["anaerob", "ohne Sauerstoff"], ["heterotroph", "ernährt sich von organischen Stoffen"],
+       ["autotroph", "stellt organische Stoffe selbst her"]],
+      "Diese Fachbegriffe beschreiben Stoffwechselwege.", "„an“ bedeutet nicht oder ohne.")
+order("Ordne die Stoffe nach ihrem Energiegehalt, vom energiereichsten zum energieärmsten.",
+      ["Glucose", "Ethanol", "Kohlenstoffdioxid"],
+      "Glucose enthält am meisten Energie. Ethanol enthält noch viel Energie (es brennt). CO₂ ist energiearm, es ist vollständig abgebaut.",
+      "Was brennt noch, was nicht?")
+free("Vergleiche Zellatmung und alkoholische Gärung in drei Punkten.",
+     "Zellatmung braucht Sauerstoff, Gärung nicht. Bei der Zellatmung entstehen CO₂ und Wasser, bei der Gärung Ethanol und CO₂. "
+     "Die Zellatmung liefert viel mehr nutzbare Energie (ATP), weil die Glucose vollständig abgebaut wird.",
+     ["Sauerstoff ja/nein", "Produkte richtig", "Energieausbeute verglichen"])
+free("Erkläre, warum man Äpfel in einem kühlen Lager mit wenig Sauerstoff lagert.",
+     "Kühle und Sauerstoffmangel verlangsamen die Zellatmung der Äpfel. So bauen sie weniger Zucker ab, verlieren weniger Masse und Geschmack "
+     "und bleiben länger frisch.",
+     ["Zellatmung genannt", "Wirkung von Temperatur bzw. Sauerstoff", "Folge: weniger Abbau, länger haltbar"])
+
+
+
+# ------------------------------------------------------------------ Kl. 9: Umweltfaktoren und Wechselbeziehungen
+TOPICS.append({"id": "umweltfaktoren", "name": "Umweltfaktoren und Wechselbeziehungen", "grade": "9"})
+topic("umweltfaktoren")
+mc("Was sind abiotische Umweltfaktoren?", ["Einflüsse der unbelebten Umwelt wie Licht, Temperatur und Wasser",
+   "Einflüsse anderer Lebewesen", "nur Fressfeinde", "nur Krankheitserreger"], 0,
+   "Abiotisch bedeutet „nicht lebend“. Dazu gehören Licht, Temperatur, Wasser, Wind, Boden und der pH-Wert.",
+   "„a“ bedeutet nicht, „bios“ Leben.")
+mc("Was sind biotische Umweltfaktoren?", ["Einflüsse, die von anderen Lebewesen ausgehen", "Temperatur und Licht",
+   "der Mineralsalzgehalt des Bodens", "Niederschlag und Wind"], 0,
+   "Biotische Faktoren sind zum Beispiel Fressfeinde, Beute, Parasiten, Konkurrenten und Symbiosepartner.", "„bios“ heißt Leben.")
+match("Ordne die Umweltfaktoren zu.",
+      [["Lichtintensität", "abiotisch"], ["Fressfeind", "biotisch"]],
+      "Licht gehört zur unbelebten Umwelt, ein Fressfeind ist ein Lebewesen.", "Ist es ein Lebewesen?")
+multi("Welche dieser Faktoren sind abiotisch?", ["Temperatur", "pH-Wert des Bodens", "Niederschlag", "Konkurrenz um Nahrung",
+      "Parasiten"], [0, 1, 2],
+      "Konkurrenz und Parasiten gehen von Lebewesen aus und sind biotisch.", "Zwei Faktoren hängen mit anderen Lebewesen zusammen.")
+multi("Welche dieser Faktoren sind biotisch?", ["Beutetiere", "Bestäuber", "Krankheitserreger", "Windstärke", "Bodenfeuchte"], [0, 1, 2],
+      "Windstärke und Bodenfeuchte gehören zur unbelebten Umwelt.", "Was davon lebt?")
+mc("Was beschreibt der Toleranzbereich einer Art für einen Umweltfaktor?", ["den Bereich, in dem die Art überleben kann",
+   "nur den Wert, bei dem sie am besten gedeiht", "den Bereich, in dem sie sicher stirbt", "die Anzahl ihrer Fressfeinde"], 0,
+   "Der Toleranzbereich reicht vom Minimum bis zum Maximum eines Faktors. Außerhalb davon kann die Art nicht überleben.",
+   "Zwischen Minimum und Maximum.")
+short("Wie heißt der Bereich eines Umweltfaktors, in dem ein Lebewesen am besten gedeiht?", ["Optimum", "das Optimum"],
+      "Im Optimum sind Wachstum und Fortpflanzung am besten. Zu den Rändern hin wird es ungünstiger (Pessimum).", "Lateinisch für das Beste.")
+order("Ordne die Begriffe einer Toleranzkurve von niedrigen zu hohen Temperaturen.",
+      ["Minimum", "Pessimum (kalt)", "Optimum", "Pessimum (warm)", "Maximum"],
+      "Zwischen Minimum und Maximum liegt der Toleranzbereich. In der Mitte liegt das Optimum, an den Rändern die Pessima.",
+      "Das Optimum liegt in der Mitte.")
+mc("Was versteht man unter der ökologischen Potenz einer Art?", ["ihre Fähigkeit, Schwankungen eines Umweltfaktors unter natürlichen Bedingungen (mit Konkurrenz) zu ertragen",
+   "die Zahl ihrer Nachkommen", "ihre Körpergröße", "ihre Stärke im Kampf"], 0,
+   "Die ökologische Potenz ist der Toleranzbereich unter natürlichen Bedingungen, also auch mit Konkurrenten. Er ist meist kleiner als im Labor.",
+   "Es geht um den Bereich in der Natur, nicht im Labor.")
+match("Ordne die Fachbegriffe ihrer Bedeutung zu.",
+      [["euryök", "großer Toleranzbereich"], ["stenök", "kleiner Toleranzbereich"], ["Zeigerorganismus", "zeigt bestimmte Umweltbedingungen an"]],
+      "Stenöke Arten sind gute Zeigerorganismen, weil sie nur unter ganz bestimmten Bedingungen vorkommen.",
+      "eury = breit, steno = eng.")
+tf("Stenöke Arten eignen sich gut als Zeigerorganismen (Bioindikatoren).", True,
+   "Richtig. Weil sie nur einen engen Toleranzbereich haben, zeigt ihr Vorkommen bestimmte Bedingungen an, zum Beispiel sauberes Wasser.",
+   "Wer verträgt nur wenig Schwankung?")
+mc("Die Brennnessel wächst vor allem auf stickstoffreichen Böden. Wofür ist sie deshalb ein Zeiger?", ["für stickstoffreichen Boden",
+   "für sehr trockenen Sandboden", "für salzhaltigen Boden", "für sauren Moorboden"], 0,
+   "Brennnesseln wachsen oft an Wegrändern, Misthaufen und gedüngten Flächen. Dort gibt es viel Stickstoff.", "Sie wachsen gern an Misthaufen.")
+mc("Welche Aussage über Licht- und Schattenblätter einer Buche ist richtig?", ["Lichtblätter sind dicker und haben ein mehrschichtiges Palisadengewebe.",
+   "Schattenblätter sind dicker als Lichtblätter.", "Lichtblätter haben keine Spaltöffnungen.", "Schattenblätter haben kein Chlorophyll."], 0,
+   "Lichtblätter an der sonnigen Außenseite der Krone sind kleiner und dicker. Schattenblätter im Inneren sind größer und dünner, um wenig Licht gut auszunutzen.",
+   "Viel Licht kann tief ins Blatt eindringen.")
+match("Ordne die Merkmale dem Licht- oder Schattenblatt zu.",
+      [["mehrschichtiges Palisadengewebe", "Lichtblatt"], ["große, dünne Blattfläche", "Schattenblatt"]],
+      "Beide Blatttypen wachsen am selben Baum. Sie zeigen die Angepasstheit an den Faktor Licht.", "Wo braucht das Blatt eine große Fläche?")
+tf("Licht- und Schattenblätter können am selben Baum vorkommen.", True,
+   "Richtig. Außen in der Krone bilden sich Lichtblätter, innen und unten Schattenblätter. Die Erbinformation ist dieselbe.",
+   "Denk an eine große Buchenkrone.")
+mc("Warum haben Schattenblätter eine größere Blattfläche als Lichtblätter?", ["Damit sie das wenige Licht möglichst gut einfangen.",
+   "Damit sie mehr Wasser verdunsten.", "Damit sie schneller abfallen.", "Weil sie mehr Palisadenschichten haben."], 0,
+   "Im Schatten ist Licht knapp. Eine große Fläche fängt mehr davon ein.", "Licht ist im Schatten knapp.")
+mc("Welche Angepasstheit zeigt ein Kaktus an trockene Standorte?", ["Blätter zu Dornen umgebildet und Wasserspeicher im Spross",
+   "besonders große, dünne Blätter", "keine Wurzeln", "Spaltöffnungen, die immer offen sind"], 0,
+   "Dornen verringern die verdunstende Oberfläche. Der dicke Spross speichert Wasser und betreibt Fotosynthese.", "Kakteen müssen Wasser sparen.")
+mc("Der Wüstenfuchs (Fennek) hat sehr große Ohren, der Polarfuchs kleine. Welche Erklärung passt?",
+   ["Große Ohren geben viel Wärme ab, kleine Ohren verringern den Wärmeverlust.", "Große Ohren schützen vor Sand.",
+    "Kleine Ohren hören besser im Schnee.", "Die Ohrgröße hat keine Bedeutung."], 0,
+   "Über die gut durchbluteten Ohren gibt der Fennek Wärme ab. Der Polarfuchs verliert mit kleinen Ohren wenig Wärme.",
+   "Ohren sind gut durchblutet.")
+mc("Was versteht man unter einer Räuber-Beute-Beziehung?", ["Ein Lebewesen frisst ein anderes und beeinflusst so dessen Bestand.",
+   "Zwei Arten helfen sich gegenseitig.", "Ein Lebewesen lebt auf einem anderen, ohne es zu töten.", "Zwei Arten konkurrieren um Licht."], 0,
+   "Beispiele: Luchs und Schneehase, Marienkäfer und Blattlaus. Die Bestände beider Arten beeinflussen sich gegenseitig.",
+   "Denk an Fuchs und Hase.")
+mc("Wie verändern sich typischerweise die Bestände von Räuber und Beute im Lauf der Zeit?",
+   ["Sie schwanken, wobei die Räuberkurve der Beutekurve zeitlich etwas folgt.", "Beide bleiben immer gleich groß.",
+    "Der Räuber nimmt immer zu, die Beute immer ab.", "Die Beute folgt der Räuberkurve mit Verzögerung."], 0,
+   "Gibt es viel Beute, vermehren sich die Räuber. Dann nimmt die Beute ab, später auch der Räuber. Die Kurven schwanken phasenverschoben.",
+   "Zuerst braucht der Räuber viel Futter.")
+order("Ordne die Phasen einer Räuber-Beute-Beziehung.",
+      ["Viele Beutetiere sind vorhanden", "Die Räuber finden viel Nahrung und vermehren sich",
+       "Die vielen Räuber fressen viele Beutetiere, die Beute nimmt ab", "Die Räuber finden wenig Nahrung und nehmen ab",
+       "Die Beute kann sich wieder erholen"],
+      "So entsteht ein Kreislauf mit schwankenden Beständen.", "Start: viel Beute.")
+tf("In der Natur wird die Zahl der Beutetiere nur durch den Räuber bestimmt.", False,
+   "Falsch. Auch Nahrungsangebot, Wetter, Krankheiten und andere Räuber wirken auf den Bestand ein. Das Räuber-Beute-Modell ist eine Vereinfachung.",
+   "Modelle vereinfachen.")
+mc("Was versteht man unter Symbiose?", ["ein Zusammenleben zweier Arten zum gegenseitigen Vorteil", "ein Lebewesen schadet einem anderen",
+   "zwei Arten kämpfen um Nahrung", "ein Räuber frisst seine Beute"], 0,
+   "Bei der Symbiose profitieren beide Partner. Beispiele: Flechten, Mykorrhiza, Knöllchenbakterien bei Hülsenfrüchtlern.",
+   "„sym“ heißt zusammen.")
+match("Ordne jedem Beispiel die Art der Wechselbeziehung zu.",
+      [["Flechte aus Pilz und Alge", "Symbiose"], ["Bandwurm im Darm", "Parasitismus"], ["Fuchs frisst Maus", "Räuber-Beute-Beziehung"],
+       ["zwei Buchen kämpfen um Licht", "Konkurrenz"]],
+      "Symbiose: beide profitieren. Parasitismus: einer profitiert, einer wird geschädigt. Räuber-Beute: einer frisst den anderen. Konkurrenz: beide nutzen dieselbe knappe Ressource.",
+      "Wer hat jeweils einen Vorteil?")
+mc("Was bekommt der Pilz in einer Flechte von der Alge?", ["organische Stoffe aus der Fotosynthese", "Wasser aus dem Boden",
+   "Schutz vor Licht", "Sporen"], 0,
+   "Die Alge betreibt Fotosynthese und versorgt den Pilz mit Zucker. Der Pilz gibt Halt, speichert Wasser und schützt vor Austrocknung.",
+   "Was kann nur die Alge?")
+mc("Welchen Vorteil haben Hülsenfrüchtler wie Erbse oder Klee von den Knöllchenbakterien an ihren Wurzeln?",
+   ["Die Bakterien binden Stickstoff aus der Luft und stellen ihn der Pflanze zur Verfügung.", "Die Bakterien betreiben Fotosynthese für die Pflanze.",
+    "Die Bakterien schützen die Pflanze vor Frost.", "Die Bakterien verbreiten die Samen."], 0,
+   "Knöllchenbakterien können Luftstickstoff binden. Die Pflanze liefert ihnen dafür Zucker. Deshalb wachsen Hülsenfrüchtler auch auf stickstoffarmen Böden.",
+   "Es geht um einen wichtigen Mineralstoff.")
+mc("Was versteht man unter Parasitismus?", ["Ein Lebewesen lebt auf Kosten eines anderen und schädigt es, meist ohne es sofort zu töten.",
+   "Zwei Lebewesen helfen sich gegenseitig.", "Ein Räuber tötet seine Beute sofort.", "Zwei Arten nutzen dieselbe Nahrung."], 0,
+   "Der Parasit entzieht seinem Wirt Nährstoffe. Stirbt der Wirt schnell, verliert der Parasit seine Lebensgrundlage.",
+   "Der Parasit braucht seinen Wirt lebend.")
+match("Ordne die Parasiten zu.",
+      [["Zecke", "Ektoparasit (außen am Wirt)"], ["Bandwurm", "Endoparasit (im Wirt)"], ["Mistel", "Halbparasit (betreibt selbst Fotosynthese)"]],
+      "Ektoparasiten leben außen, Endoparasiten im Körper. Die Mistel zapft Wasser und Mineralsalze an, betreibt aber selbst Fotosynthese.",
+      "ekto = außen, endo = innen.")
+short("Wie nennt man das Lebewesen, auf oder in dem ein Parasit lebt?", ["Wirt", "Wirtsorganismus", "der Wirt"],
+      "Der Wirt wird vom Parasiten geschädigt. Manche Parasiten wechseln im Lauf ihres Lebens den Wirt.", "Das Wort kennst du auch aus der Gastronomie.")
+tf("Die Mistel ist ein Halbparasit: Sie entzieht ihrem Wirtsbaum Wasser und Mineralsalze, betreibt aber selbst Fotosynthese.", True,
+   "Richtig. Ihre grünen Blätter enthalten Chlorophyll. Wasser und Mineralsalze holt sie sich aus den Leitungsbahnen des Baumes.",
+   "Misteln sind grün.")
+mc("Was versteht man unter Konkurrenz?", ["Lebewesen nutzen dieselbe knappe Ressource und behindern sich dabei gegenseitig.",
+   "Ein Lebewesen frisst ein anderes.", "Zwei Arten leben zum gegenseitigen Vorteil zusammen.", "Ein Lebewesen lebt in einem anderen."], 0,
+   "Konkurrenz entsteht um Nahrung, Licht, Wasser, Nistplätze oder Partner.", "Es geht um knappe Güter.")
+match("Ordne die Konkurrenzformen zu.",
+      [["intraspezifische Konkurrenz", "zwischen Individuen derselben Art"], ["interspezifische Konkurrenz", "zwischen Individuen verschiedener Arten"]],
+      "intra = innerhalb, inter = zwischen.", "intra = innerhalb.")
+tf("Zwei Arten mit genau denselben Ansprüchen können auf Dauer nicht im selben Lebensraum nebeneinander bestehen.", True,
+   "Richtig. Das ist das Konkurrenzausschlussprinzip. Eine Art wird die andere verdrängen, wenn sie sich nicht in ihren Ansprüchen unterscheiden.",
+   "Wer gewinnt den Wettbewerb?")
+mc("Wie können Arten mit ähnlichen Ansprüchen trotzdem im selben Lebensraum leben?", ["Sie nutzen verschiedene Nahrung, Zeiten oder Orte.",
+   "Sie kämpfen ständig miteinander.", "Sie werden zu einer Art.", "Das ist unmöglich."], 0,
+   "Zum Beispiel jagen Mäusebussard am Tag und Waldkauz in der Nacht. So wird Konkurrenz vermieden.", "Denk an Tag und Nacht.")
+short("Wie heißt die Gesamtheit aller Ansprüche einer Art an ihre Umwelt, also ihre „Rolle“ im Ökosystem?",
+      ["ökologische Nische", "Nische", "oekologische Nische", "die ökologische Nische"],
+      "Die ökologische Nische ist kein Ort, sondern die Gesamtheit der Beziehungen einer Art zu ihrer Umwelt.", "Es ist kein Ort, sondern eine Rolle.")
+cloze("Licht und Temperatur sind ___ Umweltfaktoren, Fressfeinde und Parasiten sind ___ Umweltfaktoren.",
+      [["abiotische", "abiotisch", "Abiotische", "Abiotisch"], ["biotische", "biotisch", "Biotische", "Biotisch"]],
+      "Abiotisch: unbelebte Umwelt. Biotisch: Einflüsse anderer Lebewesen.", "a = nicht.", exact=True)
+cloze("Im ___ gedeiht ein Lebewesen am besten. Außerhalb des ___ kann es nicht überleben.",
+      [["Optimum"], ["Toleranzbereichs", "Toleranzbereiches", "Toleranzbereich"]],
+      "Optimum: bester Bereich. Toleranzbereich: Bereich zwischen Minimum und Maximum, in dem Überleben möglich ist.",
+      "Das zweite Wort setzt sich aus Toleranz und Bereich zusammen.")
+cloze("Bei der ___ haben beide Partner einen Vorteil, beim ___ wird ein Partner geschädigt.",
+      [["Symbiose"], ["Parasitismus"]],
+      "Symbiose: Vorteil für beide. Parasitismus: Vorteil für den Parasiten, Schaden für den Wirt.", "Denk an Flechten und Zecken.")
+mc("Lea misst in einem Bach und findet viele Steinfliegenlarven. Diese sind sehr empfindlich gegenüber Sauerstoffmangel. Was schließt sie?",
+   ["Das Wasser ist vermutlich sauber und sauerstoffreich.", "Das Wasser ist stark verschmutzt.", "Im Bach gibt es keine Fische.",
+    "Das Wasser ist sehr warm."], 0,
+   "Steinfliegenlarven sind Zeigerorganismen für saubere, sauerstoffreiche Fließgewässer.", "Was brauchen empfindliche Arten?")
+mc("Eine Toleranzkurve für die Temperatur einer Forellenart ist sehr schmal. Wie bezeichnet man diese Art in Bezug auf die Temperatur?",
+   ["stenök", "euryök", "autotroph", "heterotroph"], 0,
+   "Eine schmale Kurve bedeutet einen kleinen Toleranzbereich. Solche Arten heißen stenök.", "steno = eng.")
+tf("Die Ansprüche einer Art an einen Umweltfaktor kann man in einem Diagramm als Toleranzkurve darstellen.", True,
+   "Richtig. Auf der x-Achse steht der Umweltfaktor, auf der y-Achse zum Beispiel die Aktivität oder Wachstumsrate.",
+   "Was steht auf den Achsen?")
+mc("Welche Beziehung besteht zwischen Biene und Apfelbaum?", ["Symbiose: Die Biene bekommt Nektar, der Baum wird bestäubt.",
+   "Parasitismus: Die Biene schädigt den Baum.", "Konkurrenz um Licht", "Räuber-Beute-Beziehung"], 0,
+   "Beide profitieren. Diese Form der Symbiose nennt man auch Bestäubungssymbiose.", "Wer hat welchen Vorteil?")
+multi("Welche Beispiele zeigen eine Angepasstheit an Kälte?", ["dickes Fell und Fettschicht beim Eisbären", "kleine Ohren beim Polarfuchs",
+      "Winterschlaf beim Igel", "große Ohren beim Fennek"], [0, 1, 2],
+      "Dickes Fell, kleine Körperanhänge und Winterschlaf helfen in der Kälte. Große Ohren helfen in der Hitze, Wärme abzugeben.",
+      "Ein Beispiel stammt aus der Wüste.")
+tf("Der Kuckuck legt seine Eier in fremde Nester und lässt die Jungen von anderen Vögeln aufziehen. Man nennt das Brutparasitismus.", True,
+   "Richtig. Die Wirtsvögel investieren ihre Energie in den Kuckuck statt in eigene Junge und werden so geschädigt.",
+   "Wer hat den Schaden?")
+mc("Marienkäfer fressen Blattläuse. Was passiert vermutlich, wenn in einem Garten alle Marienkäfer verschwinden?",
+   ["Die Blattläuse vermehren sich stark.", "Die Blattläuse sterben aus.", "Die Pflanzen wachsen besser.", "Nichts ändert sich."], 0,
+   "Fällt der Räuber weg, fehlt die Regulation. Deshalb setzt man Marienkäfer auch zur biologischen Schädlingsbekämpfung ein.",
+   "Der Räuber fehlt.")
+match("Ordne zu: Welcher Faktor ist hier wohl der begrenzende?",
+      [["Pflanzen am Waldboden im Sommer", "Licht"], ["Kakteen in der Wüste", "Wasser"], ["Pflanzen im Hochgebirge", "Temperatur"]],
+      "Der Faktor, der am weitesten vom Optimum entfernt ist, begrenzt das Wachstum am stärksten.", "Was ist jeweils knapp?")
+mc("Welche Aussage über Zecken als Parasiten ist richtig?", ["Sie saugen Blut und können Krankheitserreger wie Borrelien übertragen.",
+   "Sie betreiben Fotosynthese.", "Sie leben im Darm des Wirtes.", "Sie nützen dem Wirt."], 0,
+   "Zecken sind Ektoparasiten. Sie können Borreliose und FSME übertragen. Nach Waldspaziergängen sollte man sich absuchen.",
+   "Zecken sitzen außen auf der Haut.")
+free("Erkläre am Beispiel von Luchs und Schneehase, warum die Bestandskurven von Räuber und Beute schwanken.",
+     "Gibt es viele Schneehasen, finden die Luchse viel Nahrung und bekommen mehr Junge. Die vielen Luchse fressen viele Hasen, deshalb nimmt "
+     "der Hasenbestand ab. Danach finden die Luchse weniger Nahrung, ihr Bestand sinkt. Nun können sich die Hasen wieder vermehren. "
+     "Die Räuberkurve folgt der Beutekurve zeitlich verzögert.",
+     ["Zusammenhang Nahrungsangebot und Vermehrung der Räuber", "Rückgang der Beute durch Räuber", "zeitliche Verzögerung genannt"])
+free("Erläutere den Unterschied zwischen Symbiose und Parasitismus an je einem Beispiel.",
+     "Bei der Symbiose haben beide Partner einen Vorteil, zum Beispiel bei der Flechte: Die Alge liefert Zucker, der Pilz Wasser und Schutz. "
+     "Beim Parasitismus hat nur der Parasit einen Vorteil, der Wirt wird geschädigt, zum Beispiel saugt die Zecke Blut beim Menschen.",
+     ["Symbiose richtig erklärt mit Beispiel", "Parasitismus richtig erklärt mit Beispiel"])
+
+
+
+# ------------------------------------------------------------------ Kl. 9: Ökosystem
+TOPICS.append({"id": "oekosystem", "name": "Ökosysteme, Stoffkreislauf und Nachhaltigkeit", "grade": "9"})
+topic("oekosystem")
+mc("Wie ist ein Ökosystem definiert?", ["als Einheit aus Biotop und Biozönose", "als Gesamtheit aller Pflanzen eines Waldes",
+   "als Lebensraum ohne Lebewesen", "als Gruppe von Tieren einer Art"], 0,
+   "Ein Ökosystem besteht aus dem Lebensraum (Biotop) und der Lebensgemeinschaft (Biozönose) mit all ihren Wechselbeziehungen.",
+   "Es sind zwei Fachbegriffe, die mit „Bio“ beginnen.")
+match("Ordne die ökologischen Begriffe ihrer Bedeutung zu.",
+      [["Biotop", "Lebensraum mit seinen abiotischen Faktoren"], ["Biozönose", "Lebensgemeinschaft aller Organismen"],
+       ["Population", "alle Individuen einer Art in einem Gebiet"], ["Ökosystem", "Biotop und Biozönose mit ihren Wechselwirkungen"]],
+      "Diese Begriffe bauen aufeinander auf: Mehrere Populationen bilden eine Biozönose, Biozönose und Biotop ein Ökosystem.",
+      "„zönose“ bedeutet Gemeinschaft.")
+short("Wie nennt man alle Individuen einer Art, die zur gleichen Zeit im selben Gebiet leben und sich miteinander fortpflanzen können?",
+      ["Population", "die Population"],
+      "Zum Beispiel alle Rehe eines Waldgebietes bilden eine Population.", "Das Wort kennst du auch aus der Geografie (Bevölkerung).")
+tf("Ein Ökosystem ist ein offenes System, weil es Energie und Stoffe mit seiner Umgebung austauscht.", True,
+   "Richtig. Sonnenlicht kommt hinein, Wärme geht hinaus. Auch Wasser, Gase und Lebewesen wandern ein und aus.",
+   "Kommt das Sonnenlicht von innen oder außen?")
+order("Ordne die Schichten eines Laubwaldes von oben nach unten.",
+      ["Baumschicht", "Strauchschicht", "Krautschicht", "Moosschicht", "Wurzelschicht"],
+      "Die Stockwerke eines Waldes heißen Schichtung. Sie zeigt die räumliche Struktur des Ökosystems.",
+      "Ganz unten ist der Boden.")
+mc("Warum blühen viele Frühblüher wie Buschwindröschen und Scharbockskraut im Laubwald schon im März und April?",
+   ["Vor dem Laubaustrieb der Bäume erreicht noch viel Licht den Waldboden.", "Im Frühjahr gibt es die meisten Bestäuber im Wald.",
+    "Im Sommer ist es im Wald zu kalt.", "Die Bäume geben ihnen im Frühjahr Zucker ab."], 0,
+   "Sobald die Bäume Blätter haben, wird es am Boden dunkel. Frühblüher nutzen das Licht vorher und speichern Stoffe in Zwiebeln, Knollen oder Wurzelstöcken.",
+   "Was fehlt den Bäumen im März noch?")
+short("Wie nennt man die jahreszeitliche Abfolge von unterschiedlichen Erscheinungsbildern eines Ökosystems, z. B. Frühjahrsblüher im Wald?",
+      ["Aspektfolge", "Aspektwechsel", "Aspekte"],
+      "Die Aspektfolge zeigt die zeitliche Struktur eines Ökosystems: Frühjahrsaspekt, Sommeraspekt, Herbstaspekt und Winteraspekt.",
+      "Ein Fachwort mit „Aspekt“.")
+match("Ordne die Lebewesen ihrer Rolle im Ökosystem zu.",
+      [["Buche", "Produzent"], ["Reh", "Konsument 1. Ordnung (Pflanzenfresser)"], ["Luchs", "Konsument 2. Ordnung (Fleischfresser)"],
+       ["Regenwurm", "Destruent (Zersetzer)"]],
+      "Produzenten bauen organische Stoffe auf, Konsumenten fressen andere Lebewesen, Destruenten zersetzen tote organische Substanz.",
+      "Wer betreibt Fotosynthese, wer frisst Pflanzen, wer frisst Tiere?")
+mc("Welche Lebewesen sind in einem Ökosystem die Produzenten?", ["grüne Pflanzen und Algen", "Pflanzenfresser", "Fleischfresser",
+   "Bakterien und Pilze, die Laub zersetzen"], 0,
+   "Produzenten stellen durch Fotosynthese organische Stoffe her. Sie sind die Grundlage aller Nahrungsketten.", "Wer betreibt Fotosynthese?")
+mc("Welche Aufgabe haben Destruenten im Ökosystem?", ["Sie zersetzen abgestorbene Lebewesen zu Mineralsalzen, CO₂ und Wasser.",
+   "Sie betreiben Fotosynthese.", "Sie fressen lebende Pflanzen.", "Sie bestäuben Blüten."], 0,
+   "Destruenten wie Bakterien und Pilze schließen den Stoffkreislauf: Die Mineralsalze stehen den Pflanzen wieder zur Verfügung.",
+   "„destruere“ heißt zerstören, abbauen.")
+order("Bilde eine Nahrungskette im Wald.", ["Eichenblatt", "Raupe", "Kohlmeise", "Sperber"],
+      "Am Anfang einer Nahrungskette steht immer ein Produzent. Pfeile zeigen in Richtung „wird gefressen von“.",
+      "Ein Produzent steht am Anfang.")
+order("Ordne die Glieder einer Nahrungskette im See.", ["Alge", "Wasserfloh", "Stichling", "Hecht"],
+      "Algen sind die Produzenten im See, Wasserflöhe filtern sie, Stichlinge fressen Wasserflöhe, der Hecht frisst Stichlinge.",
+      "Im Wasser sind kleine Algen die Produzenten.")
+mc("Warum spricht man oft von einem Nahrungsnetz statt von einer Nahrungskette?", ["Die meisten Tiere fressen mehrere Arten und werden von mehreren Arten gefressen.",
+   "Weil Spinnen Netze bauen.", "Weil Nahrungsketten nur im Wasser vorkommen.", "Weil es keine Produzenten gibt."], 0,
+   "Nahrungsketten sind vereinfacht. In der Natur sind sie vielfach miteinander verknüpft.", "Ein Fuchs frisst nicht nur Mäuse.")
+mc("Wie viel der Energie einer Nahrungsstufe gelangt ungefähr in die nächste Stufe?", ["etwa 10 %", "etwa 90 %", "genau 50 %",
+   "100 %"], 0,
+   "Der größte Teil der Energie wird für Lebensvorgänge verbraucht und als Wärme abgegeben. Nur etwa ein Zehntel steht der nächsten Stufe zur Verfügung.",
+   "Es ist viel weniger als die Hälfte.")
+short("Von 10 000 kJ Energie in Pflanzen gelangen etwa 10 % in die Pflanzenfresser. Wie viel kJ erreichen davon wiederum die Fleischfresser (Konsumenten 2. Ordnung)?",
+      ["100", "100 kJ"],
+      "10 000 kJ · 0,1 = 1000 kJ bei den Pflanzenfressern. 1000 kJ · 0,1 = 100 kJ bei den Fleischfressern.",
+      "Zweimal ein Zehntel nehmen.")
+tf("Energie wird in einem Ökosystem im Kreislauf immer wieder verwendet.", False,
+   "Falsch. Stoffe werden im Kreislauf wiederverwertet, Energie dagegen fließt durch das Ökosystem und geht als Wärme verloren. Man spricht von Energiefluss.",
+   "Was geht als Wärme verloren?")
+tf("Stoffe wie Kohlenstoff und Stickstoff werden in einem Ökosystem im Kreislauf immer wieder genutzt.", True,
+   "Richtig. Produzenten bauen sie ein, Konsumenten nehmen sie auf, Destruenten setzen sie wieder frei.", "Destruenten schließen den Kreis.")
+mc("Warum gibt es in einem Ökosystem viel weniger Greifvögel als Mäuse?", ["Weil auf jeder Nahrungsstufe viel Energie verloren geht.",
+   "Weil Greifvögel sich nicht fortpflanzen.", "Weil Mäuse Fotosynthese betreiben.", "Weil Greifvögel Pflanzen fressen."], 0,
+   "Auf höheren Nahrungsstufen steht nur wenig Energie zur Verfügung. Deshalb können dort nur wenige Individuen leben.",
+   "Denk an die Energiepyramide.")
+order("Ordne den Kohlenstoffkreislauf in einem Wald.",
+      ["CO₂ in der Luft", "Fotosynthese der Bäume baut Glucose auf", "Rehe fressen Blätter", "Rehe atmen CO₂ aus oder sterben",
+       "Destruenten zersetzen tote Reste und setzen CO₂ frei"],
+      "Kohlenstoff wird von Produzenten gebunden, über Nahrungsketten weitergegeben und durch Atmung und Zersetzung wieder als CO₂ frei.",
+      "Start ist die Luft.")
+multi("Welche Vorgänge setzen Kohlenstoffdioxid in die Luft frei?", ["Zellatmung", "Zersetzung durch Destruenten",
+      "Verbrennung von Holz, Kohle und Erdöl", "Fotosynthese"], [0, 1, 2],
+      "Fotosynthese nimmt CO₂ auf. Atmung, Zersetzung und Verbrennung setzen es frei.", "Ein Vorgang bindet CO₂.")
+mc("Was versteht man unter der Selbstregulation eines Ökosystems?", ["Es kann Störungen in gewissen Grenzen ausgleichen und bleibt relativ stabil.",
+   "Es verändert sich nie.", "Es braucht ständig Eingriffe des Menschen.", "Es besteht nur aus einer Art."], 0,
+   "Zum Beispiel regulieren Räuber die Beute und umgekehrt. Die Stabilität ist aber nur relativ: Starke Störungen können das Gleichgewicht zerstören.",
+   "Es reguliert sich selbst.")
+tf("Ein artenreiches Ökosystem ist in der Regel stabiler als ein artenarmes.", True,
+   "Richtig. Fällt eine Art aus, können andere ihre Rolle übernehmen. Das Nahrungsnetz ist vielfältiger verknüpft.",
+   "Denk an ein Netz mit vielen Knoten.")
+mc("Warum ist eine Fichten-Monokultur anfälliger für Schädlinge wie den Borkenkäfer als ein Mischwald?",
+   ["Der Schädling findet überall seine Nahrung und es fehlen viele natürliche Gegenspieler.", "Fichten wachsen zu langsam.",
+    "In Monokulturen gibt es mehr Spechte.", "Monokulturen haben eine höhere Artenvielfalt."], 0,
+   "In einer Monokultur ist die Struktur- und Artenvielfalt gering. Ein Schädling kann sich ungehindert ausbreiten. Außerdem leiden Fichten bei Trockenheit stark.",
+   "Was frisst der Borkenkäfer und wo findet er es?")
+mc("Was ist eine Monokultur?", ["großflächiger Anbau nur einer Pflanzenart", "Anbau vieler Pflanzenarten gemischt",
+   "ein natürlicher Urwald", "ein Gartenteich"], 0,
+   "Monokulturen erleichtern Ernte und Bewirtschaftung, sind aber artenarm und anfällig.", "„mono“ heißt eins.")
+mc("Was versteht man unter Renaturierung?", ["die Rückführung eines vom Menschen veränderten Lebensraums in einen naturnahen Zustand",
+   "das Bebauen eines Flussufers", "das Fällen eines Waldes", "das Begradigen eines Baches"], 0,
+   "Zum Beispiel werden begradigte Bäche wieder in Kurven gelegt und Ufer bepflanzt. So entstehen neue Lebensräume und die Artenvielfalt steigt.",
+   "„Natur“ steckt im Wort.")
+tf("Wird ein begradigter Bach renaturiert, nimmt meist die Struktur- und Artenvielfalt zu.", True,
+   "Richtig. Kurven, unterschiedliche Strömungen, Kiesbänke und Ufergehölze schaffen viele neue Kleinlebensräume.",
+   "Mehr unterschiedliche Strukturen bedeuten …")
+mc("Was bedeutet das Prinzip der ökologischen Nachhaltigkeit?", ["Man nutzt natürliche Ressourcen nur so stark, wie sie sich erneuern können.",
+   "Man nutzt so viel wie möglich, solange es noch geht.", "Man verzichtet völlig auf jede Nutzung der Natur.", "Man baut nur Monokulturen an."], 0,
+   "Nachhaltig ist eine Nutzung, die auch künftigen Generationen intakte Ökosysteme und Ressourcen lässt.", "Denk an künftige Generationen.")
+mc("Aus welchem Bereich stammt der Begriff „Nachhaltigkeit“ ursprünglich?", ["aus der Forstwirtschaft", "aus der Raumfahrt",
+   "aus der Medizin", "aus dem Fußball"], 0,
+   "Hans Carl von Carlowitz forderte 1713, nur so viel Holz zu schlagen, wie nachwachsen kann.", "Es ging um Holz.")
+match("Vergleiche einen naturnahen Mischwald mit einer Fichten-Monokultur.",
+      [["naturnaher Mischwald", "hohe Artenvielfalt, stabiler, geringerer kurzfristiger Holzertrag"],
+       ["Fichten-Monokultur", "geringe Artenvielfalt, anfälliger, schneller und einfacher Holzertrag"]],
+      "Ökonomisch bringt die Monokultur oft schnellen Gewinn, ökologisch ist der Mischwald stabiler und wertvoller.",
+      "Ökologie und Ökonomie gegeneinander abwägen.")
+multi("Welche Maßnahmen tragen zu einer nachhaltigen Landwirtschaft bei?", ["Fruchtwechsel statt jedes Jahr dieselbe Pflanze",
+      "Hecken und Blühstreifen am Feldrand", "bedarfsgerechte Düngung", "möglichst große Felder ohne Randstreifen",
+      "regelmäßiges Pflügen von Feuchtwiesen"], [0, 1, 2],
+      "Fruchtwechsel, Strukturelemente und angepasste Düngung schonen Boden und Artenvielfalt.", "Was fördert die Vielfalt?")
+mc("Was kann passieren, wenn zu viel Dünger von Feldern in einen See gelangt?", ["Algen vermehren sich stark, später fehlt Sauerstoff im Wasser.",
+   "Das Wasser wird klarer.", "Die Fische wachsen schneller und gesünder.", "Der See trocknet aus."], 0,
+   "Das nennt man Eutrophierung. Sterben die vielen Algen ab, verbrauchen Destruenten bei der Zersetzung viel Sauerstoff. Fische können ersticken.",
+   "Dünger lässt auch Algen wachsen.")
+short("Wie nennt man die Überdüngung eines Gewässers mit Mineralsalzen?", ["Eutrophierung", "Eutrophie"],
+      "Bei der Eutrophierung gelangen zu viele Nährstoffe wie Nitrat und Phosphat ins Wasser.", "Das Wort beginnt mit Eu.")
+cloze("Pflanzen sind ___, Tiere sind ___ und Bakterien und Pilze, die tote Stoffe abbauen, sind ___.",
+      [["Produzenten"], ["Konsumenten"], ["Destruenten", "Zersetzer"]],
+      "Produzenten, Konsumenten und Destruenten bilden zusammen den Stoffkreislauf eines Ökosystems.", "Erzeuger, Verbraucher, Zersetzer.")
+cloze("Ein Ökosystem besteht aus dem Lebensraum, dem ___, und der Lebensgemeinschaft, der ___.",
+      [["Biotop"], ["Biozönose", "Biocoenose", "Biozoenose"]],
+      "Biotop und Biozönose bilden zusammen das Ökosystem.", "Beide Wörter beginnen mit „Bio“.")
+cloze("Stoffe bewegen sich im Ökosystem im ___, Energie dagegen bildet einen ___.",
+      [["Kreislauf", "Stoffkreislauf"], ["Energiefluss", "Fluss"]],
+      "Stoffe werden wiederverwertet, Energie geht als Wärme verloren und muss ständig durch Sonnenlicht nachgeliefert werden.",
+      "Kreis oder Fluss?")
+mc("Woher stammt letztlich die Energie für fast alle Ökosysteme der Erde?", ["von der Sonne", "aus dem Erdinneren",
+   "von den Destruenten", "aus dem Wind"], 0,
+   "Produzenten wandeln Sonnenlicht in chemische Energie um. Davon leben alle weiteren Nahrungsstufen.", "Was nutzen die Produzenten?")
+tf("Ohne Destruenten würden sich tote Pflanzen und Tiere anhäufen und den Pflanzen würden Mineralsalze fehlen.", True,
+   "Richtig. Destruenten machen aus toter Biomasse wieder Mineralsalze, die Pflanzen aufnehmen können.", "Wer recycelt im Wald?")
+mc("In einem Wald werden alle Füchse bejagt. Was ist eine mögliche Folge?", ["Die Zahl der Mäuse und Kaninchen kann stark zunehmen.",
+   "Die Bäume wachsen schneller.", "Es gibt weniger Mäuse.", "Es gibt keine Folgen."], 0,
+   "Füchse regulieren ihre Beutetiere. Fehlen sie, kann sich die Beute stark vermehren und zum Beispiel junge Bäume schädigen.",
+   "Der Räuber fehlt.")
+multi("Welche Bestandteile gehören zum Biotop eines Teiches?", ["Wassertemperatur", "Sauerstoffgehalt des Wassers", "Bodenschlamm",
+      "Teichfrösche", "Seerosen"], [0, 1, 2],
+      "Zum Biotop gehören die unbelebten Bestandteile. Frösche und Seerosen gehören zur Biozönose.", "Biotop = unbelebte Umwelt.")
+mc("Was ist eine Nahrungspyramide?", ["eine Darstellung, die zeigt, wie Biomasse oder Energie von Stufe zu Stufe abnehmen",
+   "eine Pyramide aus Lebensmitteln im Supermarkt", "eine Liste aller Tiere im Wald", "die Rangordnung in einem Wolfsrudel"], 0,
+   "Die breite Basis bilden die Produzenten, die Spitze die Endkonsumenten. Jede Stufe ist deutlich kleiner als die darunter.",
+   "Unten breit, oben schmal.")
+mc("Warum ist es aus Sicht des Energieflusses effizienter, Getreide direkt zu essen, als es an Rinder zu verfüttern und Fleisch zu essen?",
+   ["Bei jeder zusätzlichen Nahrungsstufe geht ein Großteil der Energie verloren.", "Rinder erzeugen Energie aus dem Nichts.",
+    "Getreide enthält keine Energie.", "Fleisch enthält mehr Energie als das Futter."], 0,
+   "Das Rind verbraucht den größten Teil der Futterenergie selbst. Nur etwa ein Zehntel steckt im Fleisch.", "Denk an die 10-%-Regel.")
+tf("Ein Acker ist ein Ökosystem, das ohne ständige Eingriffe des Menschen auf Dauer so nicht bestehen bleiben würde.", True,
+   "Richtig. Ohne Pflügen, Säen und Düngen würden sich andere Pflanzen ansiedeln, und langfristig entstünde bei uns meist ein Wald.",
+   "Was passiert mit einem Feld, das niemand mehr bewirtschaftet?")
+match("Ordne die Begriffe den Schichten eines Waldes zu.",
+      [["Rotbuche", "Baumschicht"], ["Haselstrauch", "Strauchschicht"], ["Buschwindröschen", "Krautschicht"], ["Widertonmoos", "Moosschicht"]],
+      "Jede Schicht hat eigene Bedingungen für Licht, Temperatur und Feuchtigkeit und eigene typische Arten.", "Wie hoch wird die Pflanze?")
+order("Ordne die Stufen einer Nahrungspyramide von unten nach oben.",
+      ["Produzenten", "Konsumenten 1. Ordnung", "Konsumenten 2. Ordnung", "Endkonsumenten"],
+      "Unten stehen die Produzenten mit der größten Biomasse, oben die wenigen Endkonsumenten.", "Unten ist die Basis.")
+free("Vergleiche einen naturnahen Laubmischwald und eine Fichten-Monokultur unter ökologischen und ökonomischen Gesichtspunkten.",
+     "Ökologisch ist der Mischwald artenreicher, besser strukturiert und stabiler gegenüber Schädlingen, Stürmen und Trockenheit. Die Monokultur "
+     "ist artenarm und anfällig. Ökonomisch liefert die Fichten-Monokultur schnell viel einheitliches Holz und ist leicht zu bewirtschaften. "
+     "Langfristig können Schäden durch Borkenkäfer oder Sturm aber hohe Kosten verursachen.",
+     ["ökologische Unterschiede (Artenvielfalt, Stabilität)", "ökonomische Unterschiede (Ertrag, Bewirtschaftung)", "abwägendes Fazit"])
+free("Erkläre, warum Destruenten für den Stoffkreislauf in einem Ökosystem unverzichtbar sind.",
+     "Destruenten wie Bakterien und Pilze zersetzen abgestorbene Pflanzen und Tiere sowie Ausscheidungen zu Mineralsalzen, Wasser und CO₂. "
+     "Diese Stoffe können Produzenten wieder aufnehmen. Ohne Destruenten würde der Kreislauf unterbrochen, tote Biomasse würde sich anhäufen "
+     "und den Pflanzen würden Mineralsalze fehlen.",
+     ["Zersetzung toter Biomasse", "Rückführung von Mineralsalzen zu den Produzenten", "Folgen ohne Destruenten"])
+
+
+more("oekosystem")
+mc("Ein Teich wird von Jahr zu Jahr flacher und verlandet allmählich. Wie nennt man eine solche gerichtete Veränderung eines Ökosystems über lange Zeit?",
+   ["Sukzession", "Aspektfolge", "Konkurrenz", "Schichtung"], 0,
+   "Bei der Sukzession lösen sich Lebensgemeinschaften nacheinander ab, zum Beispiel vom Teich über Sumpf und Bruchwald bis zum Wald.",
+   "Die Aspektfolge wiederholt sich jedes Jahr, diese Veränderung nicht.")
+tf("Ein abgestorbener Baumstamm im Wald ist ein wertvoller Lebensraum für Pilze, Käfer und Spechte.", True,
+   "Richtig. Totholz ist Nahrung und Wohnraum für viele Arten. In naturnahen Wäldern lässt man es deshalb liegen oder stehen.",
+   "Denk an Destruenten und Höhlenbrüter.")
+match("Ordne jedem Lebewesen im See seine Rolle zu.",
+      [["Seerose", "Produzent"], ["Wasserschnecke, die Algen abweidet", "Konsument 1. Ordnung"],
+       ["Hecht", "Endkonsument"], ["Bakterien im Bodenschlamm", "Destruent"]],
+      "Auch im See gibt es Produzenten, Konsumenten und Destruenten. Der Hecht steht an der Spitze der Nahrungskette.",
+      "Wer betreibt Fotosynthese, wer zersetzt?")
+
+
+
+# ------------------------------------------------------------------ Kl. 10: DNA, Chromosomen, Mitose und Meiose
+TOPICS.append({"id": "dna_zellteilung", "name": "DNA, Chromosomen, Mitose und Meiose", "grade": "10"})
+topic("dna_zellteilung")
+mc("Wo liegt bei Eukaryoten der größte Teil der Erbinformation?", ["im Zellkern", "in der Zellmembran", "in der Vakuole",
+   "in den Ribosomen"], 0,
+   "Bei Eukaryoten (Pflanzen, Tiere, Pilze) liegt die DNA vor allem im Zellkern. Ein kleiner Teil befindet sich auch in Mitochondrien und Chloroplasten.",
+   "Eukaryoten haben einen echten Kern.")
+short("Wofür steht die Abkürzung DNA?", ["Desoxyribonukleinsäure", "Desoxyribonucleinsäure", "deoxyribonucleic acid"],
+      "DNA kommt vom englischen deoxyribonucleic acid, auf Deutsch Desoxyribonukleinsäure (früher auch DNS).",
+      "Der Zucker heißt Desoxyribose.")
+mc("Aus welchen drei Bestandteilen ist ein DNA-Nukleotid aufgebaut?", ["Phosphat, Desoxyribose und eine organische Base",
+   "Aminosäure, Glucose und Phosphat", "Ribose, Fett und Base", "Protein, Zucker und Wasser"], 0,
+   "Jedes Nukleotid besteht aus einem Phosphatrest, dem Zucker Desoxyribose und einer der vier Basen A, T, G oder C.",
+   "Ein Zucker, eine Säuregruppe, eine Base.")
+multi("Welche vier Basen kommen in der DNA vor?", ["Adenin", "Thymin", "Guanin", "Cytosin", "Uracil"], [0, 1, 2, 3],
+      "Die DNA enthält A, T, G und C. Uracil kommt stattdessen in der RNA vor.", "Eine Base gibt es nur in der RNA.")
+match("Ordne jeder Base ihren komplementären Partner in der DNA zu.",
+      [["Adenin", "Thymin"], ["Guanin", "Cytosin"], ["Thymin", "Adenin"], ["Cytosin", "Guanin"]],
+      "In der DNA paaren sich immer A mit T und G mit C. Das nennt man komplementäre Basenpaarung.", "A–T und G–C.")
+short("Ein DNA-Strang hat die Basenfolge ATGCCA. Wie lautet die Basenfolge des komplementären Strangs?", ["TACGGT", "tacggt"],
+      "A paart mit T, T mit A, G mit C, C mit G: ATGCCA → TACGGT.", "Ersetze A durch T, G durch C und umgekehrt.", exact=True)
+short("Ergänze den komplementären DNA-Strang zu GGATTC.", ["CCTAAG", "cctaag"],
+      "G→C, G→C, A→T, T→A, T→A, C→G ergibt CCTAAG.", "Ersetze A durch T, G durch C und umgekehrt.", exact=True)
+mc("Welche Struktur hat das DNA-Molekül?", ["Doppelhelix", "Einzelstrang in Ringform", "Kugel", "gerade Kette ohne Windung"], 0,
+   "Zwei Stränge winden sich schraubenförmig umeinander, wie eine verdrehte Strickleiter. Die Sprossen sind die Basenpaare.",
+   "Denk an eine verdrehte Strickleiter.")
+mc("Wer veröffentlichte 1953 das Doppelhelix-Modell der DNA, unter anderem gestützt auf Röntgenaufnahmen von Rosalind Franklin?",
+   ["James Watson und Francis Crick", "Gregor Mendel und Charles Darwin", "Robert Hooke und Louis Pasteur", "Griffith und Avery"], 0,
+   "Watson und Crick entwickelten das Modell. Wichtige Daten lieferten die Röntgenbeugungsbilder von Rosalind Franklin und Maurice Wilkins.",
+   "Zwei Forscher aus Cambridge.")
+mc("Was zeigte Frederick Griffith 1928 mit Experimenten an Pneumokokken und Mäusen?", ["Ein Erbfaktor aus abgetöteten Bakterien kann harmlose Bakterien gefährlich machen.",
+   "DNA ist eine Doppelhelix.", "Viren bestehen aus Proteinen.", "Mäuse sind gegen Bakterien immun."], 0,
+   "Hitzegetötete gefährliche S-Bakterien zusammen mit lebenden harmlosen R-Bakterien töteten die Mäuse. Etwas wurde übertragen: Transformation.",
+   "Es ging um die Übertragung eines Merkmals.")
+mc("Was wiesen Oswald Avery und seine Kollegen 1944 nach?", ["Die DNA ist der Stoff, der bei der Transformation die Erbinformation überträgt.",
+   "Proteine sind die Träger der Erbinformation.", "Bakterien haben einen Zellkern.", "Erbinformation liegt in der Zellmembran."], 0,
+   "Avery zerstörte nacheinander Proteine, RNA und DNA. Nur wenn die DNA zerstört war, fand keine Transformation statt.",
+   "Er knüpfte an Griffith an.")
+mc("Welcher Ansatz in Griffiths Experiment lieferte das überraschende Ergebnis, dass die Maus starb?",
+   ["hitzegetötete S-Bakterien zusammen mit lebenden R-Bakterien", "nur hitzegetötete S-Bakterien", "nur lebende R-Bakterien",
+    "eine Kochsalzlösung ohne Bakterien"], 0,
+   "Weder tote S-Bakterien noch lebende R-Bakterien allein waren tödlich. Zusammen schon: Ein Erbfaktor aus den toten S-Bakterien hatte die R-Bakterien umgewandelt (Transformation).",
+   "Es war eine Kombination aus zwei harmlosen Ansätzen.")
+match("Vergleiche DNA und RNA.",
+      [["Zucker der DNA", "Desoxyribose"], ["Zucker der RNA", "Ribose"], ["Base nur in der DNA", "Thymin"], ["Base nur in der RNA", "Uracil"]],
+      "RNA ist meist einzelsträngig, enthält Ribose und statt Thymin die Base Uracil.", "U ersetzt T.")
+tf("RNA ist in der Regel einzelsträngig.", True,
+   "Richtig. DNA ist doppelsträngig, RNA meist einzelsträngig. Beispiele sind die mRNA und die tRNA.", "DNA ist die Doppelhelix.")
+mc("Was ist Chromatin?", ["die DNA zusammen mit Proteinen im Zellkern", "ein Farbstoff in Blättern", "ein Teil der Zellmembran",
+   "eine Form der RNA"], 0,
+   "Im Zellkern ist die DNA um Proteine gewickelt. Zwischen den Teilungen liegt sie aufgelockert vor (Arbeitsform), bei der Teilung stark verdichtet (Transportform).",
+   "Es lässt sich gut anfärben.")
+match("Ordne die Zustandsformen des Chromatins zu.",
+      [["Arbeitsform", "aufgelockert, Gene können abgelesen werden"], ["Transportform", "stark verdichtet, im Mikroskop als Chromosomen sichtbar"]],
+      "Während der Interphase ist das Chromatin entspiralisiert. Für die Teilung wird es stark kondensiert, damit es sicher verteilt werden kann.",
+      "Wann sieht man Chromosomen?")
+mc("Wie viele Chromosomen hat eine normale Körperzelle des Menschen?", ["46", "23", "48", "92"], 0,
+   "Menschliche Körperzellen enthalten 46 Chromosomen: 22 Paare Autosomen und ein Paar Gonosomen (XX oder XY).", "23 Paare.")
+mc("Wie viele Chromosomen enthält eine menschliche Ei- oder Spermienzelle?", ["23", "46", "22", "92"], 0,
+   "Keimzellen sind haploid. Bei der Befruchtung entsteht wieder ein diploider Chromosomensatz mit 46 Chromosomen.",
+   "Halb so viele wie in einer Körperzelle.")
+match("Ordne die Begriffe zum Chromosomensatz zu.",
+      [["diploid", "zwei Chromosomensätze (2n)"], ["haploid", "ein Chromosomensatz (n)"], ["Autosomen", "Chromosomen, die nicht das Geschlecht bestimmen"],
+       ["Gonosomen", "Geschlechtschromosomen X und Y"]],
+      "Körperzellen des Menschen sind diploid (2n = 46), Keimzellen haploid (n = 23).", "di = zwei.")
+short("Wie heißt die geordnete Darstellung aller Chromosomen einer Zelle nach Größe und Form?", ["Karyogramm", "Karyotyp"],
+      "Im Karyogramm werden die Chromosomen paarweise geordnet. So lassen sich zum Beispiel Trisomien erkennen.", "Es beginnt mit „Karyo“.")
+mc("Was sind homologe Chromosomen?", ["zwei Chromosomen mit gleicher Form und gleichen Genorten, eines von der Mutter und eines vom Vater",
+   "zwei identische Schwesterchromatiden", "die Geschlechtschromosomen X und Y", "Chromosomen ohne Gene"], 0,
+   "Homologe Chromosomen tragen dieselben Gene, können aber unterschiedliche Allele haben.", "Eines kommt von der Mutter, eines vom Vater.")
+mc("Welche Gonosomen hat ein Mann normalerweise?", ["XY", "XX", "YY", "nur X"], 0,
+   "Frauen haben in der Regel XX, Männer XY.", "Das Y-Chromosom gibt es nur bei einem Geschlecht.")
+mc("Was bedeutet „semikonservative Replikation“?", ["Jede neue DNA-Doppelhelix besteht aus einem alten und einem neuen Strang.",
+   "Beide alten Stränge bleiben zusammen, die neue DNA ist ganz neu.", "Die DNA wird nur zur Hälfte kopiert.", "Die DNA wird in RNA umgeschrieben."], 0,
+   "Die Doppelhelix wird getrennt, an jedem Einzelstrang wird ein komplementärer neuer Strang gebildet. semi = halb, konservativ = erhaltend.",
+   "semi = halb.")
+order("Ordne die Schritte der Replikation.",
+      ["Die Doppelhelix wird entwunden und die Basenpaare werden getrennt", "Freie Nukleotide lagern sich komplementär an die Einzelstränge an",
+       "Die DNA-Polymerase verknüpft die Nukleotide zu einem neuen Strang", "Zwei identische Doppelhelices liegen vor"],
+      "Jeder alte Strang dient als Vorlage für einen neuen Strang.", "Zuerst muss die DNA geöffnet werden.")
+tf("Bei der Replikation werden Fehler durch Kontroll- und Reparaturmechanismen meist erkannt und korrigiert.", True,
+   "Richtig. Enzyme überprüfen die neue DNA und reparieren falsche Basenpaarungen. So bleibt die Erbinformation weitgehend konstant.",
+   "Fehler wären Mutationen.")
+mc("Warum ist die Replikation vor jeder Zellteilung notwendig?", ["Damit beide Tochterzellen die vollständige Erbinformation erhalten.",
+   "Damit die Zelle mehr Energie hat.", "Damit die Zelle kleiner wird.", "Damit Proteine gebildet werden."], 0,
+   "Nach der Replikation besteht jedes Chromosom aus zwei identischen Chromatiden, die bei der Mitose auf die Tochterzellen verteilt werden.",
+   "Jede Tochterzelle braucht alles.")
+order("Ordne die Phasen der Mitose.", ["Prophase", "Metaphase", "Anaphase", "Telophase"],
+      "Merkhilfe: PMAT. Pro-, Meta-, Ana-, Telophase.", "Merkwort PMAT.")
+match("Ordne jeder Mitosephase das typische Geschehen zu.",
+      [["Prophase", "Chromosomen verdichten sich, Kernhülle löst sich auf"], ["Metaphase", "Chromosomen ordnen sich in der Äquatorialebene an"],
+       ["Anaphase", "Schwesterchromatiden werden zu den Polen gezogen"], ["Telophase", "Kernhüllen bilden sich neu, Zelle teilt sich"]],
+      "Die Spindelfasern sorgen dafür, dass jede Tochterzelle genau eine Chromatide jedes Chromosoms erhält.", "Meta = Mitte, Ana = auseinander.")
+mc("In welcher Phase der Mitose lassen sich Chromosomen im Mikroskop am besten zählen?", ["Metaphase", "Interphase", "Telophase",
+   "Anaphase"], 0,
+   "In der Metaphase sind die Chromosomen am stärksten verdichtet und liegen geordnet in einer Ebene.", "Die Chromosomen liegen in der Mitte.")
+mc("In welcher Phase des Zellzyklus wird die DNA verdoppelt?", ["in der Interphase (S-Phase)", "in der Metaphase", "in der Anaphase",
+   "in der Telophase"], 0,
+   "In der Synthesephase der Interphase wird die DNA repliziert. Danach besteht jedes Chromosom aus zwei Chromatiden.",
+   "S steht für Synthese.")
+tf("Bei der Mitose entstehen zwei genetisch identische Tochterzellen mit demselben Chromosomensatz wie die Mutterzelle.", True,
+   "Richtig. Aus einer diploiden Zelle entstehen zwei diploide Zellen mit gleicher Erbinformation. So wachsen wir und ersetzen Zellen.",
+   "Mitose dient dem Wachstum.")
+mc("Wozu dient die Mitose bei vielzelligen Lebewesen?", ["zu Wachstum, Regeneration und ungeschlechtlicher Vermehrung",
+   "zur Bildung von Ei- und Spermienzellen", "zur Halbierung des Chromosomensatzes", "zur Neukombination der Erbanlagen"], 0,
+   "Durch Mitose entstehen neue Körperzellen, zum Beispiel bei der Wundheilung oder in der Haut.", "Keimzellen entstehen anders.")
+mc("Welche Aufgabe hat die Meiose?", ["Bildung haploider, genetisch verschiedener Keimzellen", "Bildung identischer Körperzellen",
+   "Verdopplung der DNA", "Reparatur von Wunden"], 0,
+   "Die Meiose halbiert den Chromosomensatz und kombiniert die Erbanlagen neu. So bleibt die Chromosomenzahl über Generationen konstant.",
+   "Sie heißt auch Reduktionsteilung.")
+match("Vergleiche Mitose und Meiose.",
+      [["Anzahl der Tochterzellen bei der Mitose", "zwei"], ["Anzahl der Tochterzellen bei der Meiose", "vier"],
+       ["Chromosomensatz nach der Mitose", "diploid, wie die Mutterzelle"], ["Chromosomensatz nach der Meiose", "haploid"]],
+      "Mitose: eine Teilung, zwei identische diploide Zellen. Meiose: zwei Teilungen, vier verschiedene haploide Zellen.",
+      "Die Meiose hat zwei Teilungsschritte.")
+tf("Bei der ersten Reifeteilung der Meiose werden die homologen Chromosomen voneinander getrennt.", True,
+   "Richtig. In der Meiose I trennen sich die homologen Chromosomen (Reduktion), in der Meiose II die Schwesterchromatiden.",
+   "Die erste Teilung heißt Reduktionsteilung.")
+short("Wie heißt der Austausch von Abschnitten zwischen homologen Chromosomen während der Meiose?", ["Crossing-over", "Crossing over",
+      "Crossingover", "Crossover", "Cross-over"],
+      "Beim Crossing-over werden Stücke zwischen mütterlichem und väterlichem Chromosom getauscht. Das erhöht die genetische Vielfalt.",
+      "Ein englischer Fachbegriff.")
+mc("Wie viele verschiedene Kombinationen der Chromosomen sind beim Menschen allein durch zufällige Verteilung der 23 Chromosomenpaare in den Keimzellen möglich?",
+   ["2²³, also über 8 Millionen", "23", "46", "genau 1000"], 0,
+   "Jedes Paar wird zufällig verteilt: 2 hoch 23 ≈ 8,4 Millionen Möglichkeiten. Mit Crossing-over sind es noch viel mehr.",
+   "Für jedes Paar gibt es zwei Möglichkeiten.")
+tf("Geschwister (außer eineiigen Zwillingen) haben nie genau dieselbe Erbinformation, weil die Meiose die Erbanlagen neu kombiniert.", True,
+   "Richtig. Jede Keimzelle ist durch Zufallsverteilung und Crossing-over einzigartig.", "Jede Keimzelle ist ein Unikat.")
+cloze("In der DNA paart sich Adenin mit ___ und Guanin mit ___.",
+      [["Thymin", "T"], ["Cytosin", "C", "Zytosin"]],
+      "Komplementäre Basenpaarung: A–T und G–C.", "A–T, G–C.")
+cloze("Körperzellen des Menschen sind ___ und enthalten 46 Chromosomen. Keimzellen sind ___ und enthalten 23 Chromosomen.",
+      [["diploid"], ["haploid"]],
+      "Diploid: 2n. Haploid: n. Bei der Befruchtung entsteht aus zwei haploiden Keimzellen wieder eine diploide Zygote.", "di = zwei, haplo = einfach.")
+cloze("Die Verdopplung der DNA heißt ___. Die Kernteilung, bei der zwei identische Zellen entstehen, heißt ___.",
+      [["Replikation"], ["Mitose"]],
+      "Erst Replikation, dann Mitose. So bekommt jede Tochterzelle eine vollständige Kopie.", "Kopieren, dann teilen.")
+mc("Ein Chromosom in der Metaphase besteht aus zwei identischen Hälften. Wie heißen diese?", ["Schwesterchromatiden", "Homologe",
+   "Nukleotide", "Gonosomen"], 0,
+   "Nach der Replikation besteht jedes Chromosom aus zwei Schwesterchromatiden, die am Zentromer zusammenhängen.",
+   "Sie sind wie Geschwister gleich.")
+mc("Wo findet man die im Mikroskop gut sichtbaren Riesenchromosomen?", ["in den Speicheldrüsen von Zuckmückenlarven bzw. Fruchtfliegenlarven",
+   "in menschlichen Blutzellen", "in Zwiebelhautzellen", "in Bakterien"], 0,
+   "Riesenchromosomen entstehen, weil die DNA viele Male repliziert wird, ohne dass sich die Zelle teilt. Die Stränge bleiben nebeneinander liegen.",
+   "Es sind Insektenlarven.")
+mc("Wo kann man Mitosestadien in Pflanzen gut mikroskopieren?", ["in der Wurzelspitze, z. B. der Zwiebel", "in alten Blättern",
+   "in der Rinde eines Baumes", "im Pollen"], 0,
+   "In der Wurzelspitze teilen sich die Zellen besonders häufig. Deshalb findet man dort viele Mitosestadien.", "Wo wächst die Pflanze stark?")
+tf("Bakterien besitzen keinen Zellkern, ihre DNA liegt frei im Zellplasma.", True,
+   "Richtig. Bakterien sind Prokaryoten. Ihre ringförmige DNA liegt im Kernäquivalent ohne Kernhülle.", "Pro = vor, Karyon = Kern.")
+order("Ordne von klein nach groß.", ["Nukleotid", "Gen", "Chromosom", "Zellkern"],
+      "Nukleotide sind die Bausteine der DNA. Ein Gen ist ein DNA-Abschnitt. Ein Chromosom enthält viele Gene. Der Zellkern enthält alle Chromosomen.",
+      "Der Baustein ist am kleinsten.")
+free("Erläutere den Unterschied zwischen Mitose und Meiose und nenne jeweils ihre Bedeutung.",
+     "Bei der Mitose entstehen aus einer diploiden Zelle zwei genetisch identische diploide Tochterzellen. Sie dient dem Wachstum und der "
+     "Erneuerung von Zellen. Bei der Meiose entstehen in zwei Teilungen vier haploide, genetisch unterschiedliche Keimzellen. Sie halbiert "
+     "den Chromosomensatz und sorgt durch Rekombination für Vielfalt bei der geschlechtlichen Fortpflanzung.",
+     ["Anzahl und Chromosomensatz der Tochterzellen", "identisch vs. verschieden", "Bedeutung beider Teilungen"])
+free("Erkläre, warum man die Replikation semikonservativ nennt, und welche Rolle die komplementäre Basenpaarung dabei spielt.",
+     "Die beiden Stränge der DNA werden getrennt. An jedem alten Strang wird nach der Regel A–T und G–C ein neuer komplementärer Strang gebildet. "
+     "Jede neue Doppelhelix besteht also zur Hälfte aus einem alten und zur Hälfte aus einem neuen Strang (semikonservativ). Durch die Basenpaarung "
+     "sind beide Kopien identisch.",
+     ["ein alter und ein neuer Strang", "komplementäre Basenpaarung A–T, G–C", "identische Kopien"])
+
+
+
+# ------------------------------------------------------------------ Kl. 10: Mendelsche Regeln und Erbgänge
+TOPICS.append({"id": "mendel", "name": "Mendelsche Regeln und Erbgänge", "grade": "10"})
+topic("mendel")
+mc("Mit welchen Pflanzen führte Gregor Mendel seine berühmten Kreuzungsversuche durch?", ["mit Erbsen", "mit Tomaten", "mit Rosen",
+   "mit Weizen"], 0,
+   "Der Augustinermönch Gregor Mendel kreuzte im Klostergarten in Brünn viele Jahre lang Erbsenpflanzen und veröffentlichte 1866 seine Ergebnisse.",
+   "Eine Hülsenfrucht.")
+match("Ordne jedem Fachbegriff seine Bedeutung zu.",
+      [["Gen", "Abschnitt der DNA, der die Information für ein Merkmal trägt"], ["Allel", "eine Ausprägungsform eines Gens"],
+       ["Genotyp", "Gesamtheit der Erbanlagen eines Lebewesens"], ["Phänotyp", "Erscheinungsbild eines Lebewesens"]],
+      "Der Genotyp beschreibt die Allele, der Phänotyp das, was man sieht oder messen kann.", "Phäno = erscheinen.")
+match("Ordne die Fachbegriffe der Vererbungslehre ihrer Bedeutung zu.",
+      [["homozygot", "zwei gleiche Allele (reinerbig)"], ["heterozygot", "zwei verschiedene Allele (mischerbig)"],
+       ["dominant", "setzt sich in der Ausprägung durch"], ["rezessiv", "wird von einem anderen Allel überdeckt"]],
+      "Ein rezessives Merkmal zeigt sich nur, wenn das Lebewesen homozygot für das rezessive Allel ist.", "homo = gleich, hetero = verschieden.")
+mc("Wie lautet die 1. Mendelsche Regel (Uniformitätsregel)?", ["Kreuzt man zwei reinerbige Eltern, die sich in einem Merkmal unterscheiden, sind alle Nachkommen der F1 gleich.",
+   "In der F2 treten die Merkmale im Verhältnis 9:3:3:1 auf.", "Gene werden immer gekoppelt vererbt.", "Rezessive Merkmale gehen für immer verloren."], 0,
+   "Alle F1-Nachkommen sind uniform, also gleich, und heterozygot.", "Uniform heißt einheitlich.")
+mc("Wie lautet die 2. Mendelsche Regel (Spaltungsregel)?", ["Kreuzt man die F1 untereinander, spalten die Merkmale in der F2 in einem bestimmten Zahlenverhältnis auf.",
+   "Alle Nachkommen der F1 sind gleich.", "Merkmale werden unabhängig voneinander vererbt.", "Dominante Allele verschwinden in der F2."], 0,
+   "Bei dominant-rezessivem Erbgang zeigt die F2 das Verhältnis 3 : 1, bei intermediärem 1 : 2 : 1.", "Spalten heißt aufteilen.")
+mc("Wie lautet die 3. Mendelsche Regel (Unabhängigkeitsregel)?", ["Verschiedene Merkmale werden unabhängig voneinander vererbt und neu kombiniert.",
+   "Alle Merkmale werden immer zusammen vererbt.", "Nur dominante Merkmale werden vererbt.", "Die F1 ist immer uniform."], 0,
+   "Bei dihybriden Erbgängen entstehen neue Merkmalskombinationen. Das gilt für Gene auf verschiedenen Chromosomen.",
+   "Sie heißt auch Neukombinationsregel.")
+mc("Reinerbig gelbe Erbsen (GG) werden mit reinerbig grünen Erbsen (gg) gekreuzt. Gelb ist dominant. Wie sehen alle F1-Erbsen aus?",
+   ["alle gelb", "alle grün", "halb gelb, halb grün", "gelbgrün gemischt"], 0,
+   "Alle F1-Erbsen haben den Genotyp Gg. Weil Gelb dominant ist, sind sie alle gelb.", "Welches Allel setzt sich durch?")
+mc("Welchen Genotyp haben alle Nachkommen aus der Kreuzung GG × gg?", ["Gg", "GG", "gg", "teils GG, teils gg"], 0,
+   "Jedes Elternteil gibt ein Allel weiter: G von der einen, g von der anderen Pflanze. Alle Nachkommen sind Gg.",
+   "Jeder Elternteil gibt genau ein Allel.")
+short("In welchem Zahlenverhältnis spalten die Phänotypen in der F2 eines dominant-rezessiven monohybriden Erbgangs auf? (Form: x:y)",
+      ["3:1", "3 : 1", "3 zu 1", "drei zu eins"],
+      "Kreuzt man Gg × Gg, entstehen GG, Gg, Gg und gg. Drei sehen dominant aus, eine rezessiv: 3 : 1.", "Zeichne ein Kreuzungsquadrat für Gg × Gg.",
+      exact=True)
+mc("Welche Genotypen entstehen bei der Kreuzung Gg × Gg und in welchem Verhältnis?", ["GG : Gg : gg = 1 : 2 : 1", "GG : gg = 1 : 1",
+   "nur Gg", "GG : Gg : gg = 3 : 0 : 1"], 0,
+   "Im Kreuzungsquadrat ergibt sich einmal GG, zweimal Gg und einmal gg.", "Zeichne ein Quadrat mit vier Feldern.")
+short("Wie viel Prozent der Nachkommen aus Gg × Gg zeigen das rezessive Merkmal? (Nur die Zahl)", ["25", "25 %", "25%"],
+      "Nur gg zeigt das rezessive Merkmal, das ist eines von vier Feldern, also 25 %.", "Eines von vier Feldern.")
+tf("Eine Erbse mit gelbem Phänotyp kann sowohl den Genotyp GG als auch Gg haben.", True,
+   "Richtig. Weil Gelb dominant ist, sieht man einer gelben Erbse ihren Genotyp nicht an.", "Dominanz überdeckt.")
+mc("Wie kann man herausfinden, ob eine gelbe Erbse reinerbig (GG) oder mischerbig (Gg) ist?",
+   ["durch Rückkreuzung (Testkreuzung) mit einer reinerbig rezessiven Pflanze (gg)", "durch Kreuzung mit einer anderen gelben Pflanze GG",
+    "durch Anschauen der Farbe", "durch Wiegen der Erbse"], 0,
+   "Ist die Pflanze GG, sind alle Nachkommen gelb. Ist sie Gg, sind etwa die Hälfte gelb und die Hälfte grün.",
+   "Man kreuzt mit dem rezessiven Elternteil.")
+mc("Eine gelbe Erbse wird mit einer grünen (gg) gekreuzt. Die Hälfte der Nachkommen ist grün. Welchen Genotyp hatte die gelbe Erbse?",
+   ["Gg", "GG", "gg", "Das lässt sich nicht sagen."], 0,
+   "Nur wenn die gelbe Pflanze ein g-Allel weitergeben kann, entstehen grüne Nachkommen. Das Verhältnis 1 : 1 zeigt Gg an.",
+   "Woher stammt das zweite g der grünen Nachkommen?")
+mc("Was ist ein intermediärer Erbgang?", ["Heterozygote zeigen eine Mischform zwischen den beiden Elternmerkmalen.",
+   "Ein Allel überdeckt das andere vollständig.", "Beide Merkmale werden nebeneinander voll ausgeprägt.", "Das Merkmal wird nur bei Männern sichtbar."], 0,
+   "Beispiel Wunderblume: rot × weiß ergibt rosa Blüten in der F1.", "intermediär = dazwischenliegend.")
+mc("Rot blühende und weiß blühende Wunderblumen werden gekreuzt, die F1 blüht rosa. Wie spaltet die F2 auf?",
+   ["rot : rosa : weiß = 1 : 2 : 1", "rot : weiß = 3 : 1", "alle rosa", "rosa : weiß = 1 : 1"], 0,
+   "Beim intermediären Erbgang kann man jeden Genotyp am Phänotyp erkennen: RR rot, Rr rosa, rr weiß.", "Jeder Genotyp hat ein eigenes Aussehen.")
+tf("Beim intermediären Erbgang entspricht das Zahlenverhältnis der Phänotypen in der F2 dem der Genotypen.", True,
+   "Richtig. Weil Heterozygote eine eigene Mischform zeigen, gilt für Genotypen und Phänotypen 1 : 2 : 1.", "Kann man Rr von RR unterscheiden?")
+mc("Was ist ein kodominanter Erbgang?", ["Beide Allele werden im Heterozygoten nebeneinander vollständig ausgeprägt.",
+   "Ein Allel ist dominant, das andere rezessiv.", "Es entsteht eine Mischfarbe.", "Kein Allel wird ausgeprägt."], 0,
+   "Beispiel Blutgruppe AB: Sowohl Merkmal A als auch Merkmal B ist auf den roten Blutzellen vorhanden.", "ko = gemeinsam.")
+match("Ordne jedem Erbgang ein Beispiel zu.",
+      [["dominant-rezessiv", "Samenfarbe der Erbse (gelb über grün)"], ["intermediär", "Blütenfarbe der Wunderblume (rosa)"],
+       ["kodominant", "Blutgruppe AB"]],
+      "Je nach Wechselwirkung der Allele unterscheidet man diese drei Erbgänge.", "Mischfarbe oder beides nebeneinander?")
+multi("Welche Allele gibt es im AB0-Blutgruppensystem?", ["A", "B", "0", "AB", "Rh"], [0, 1, 2],
+      "Es gibt drei Allele: A, B und 0. AB ist kein eigenes Allel, sondern ein Genotyp. Rh gehört zu einem anderen Blutgruppensystem.",
+      "Drei Allele, ein Genotyp ist dabei.")
+match("Ordne jedem Genotyp die Blutgruppe zu.",
+      [["AA oder A0", "Blutgruppe A"], ["BB oder B0", "Blutgruppe B"], ["AB", "Blutgruppe AB"], ["00", "Blutgruppe 0"]],
+      "A und B sind dominant über 0 und kodominant zueinander.", "0 ist rezessiv.")
+mc("Die Mutter hat Blutgruppe 0, der Vater Blutgruppe AB. Welche Blutgruppen können die Kinder haben?", ["A oder B", "nur AB",
+   "0 oder AB", "A, B, AB oder 0"], 0,
+   "Die Mutter (00) gibt immer 0 weiter, der Vater A oder B. Mögliche Kinder: A0 (Blutgruppe A) oder B0 (Blutgruppe B).",
+   "Schreib die Genotypen der Eltern auf.")
+mc("Beide Eltern haben Blutgruppe A, ihr Kind hat Blutgruppe 0. Welche Genotypen haben die Eltern?", ["beide A0", "beide AA",
+   "AA und A0", "AB und 00"], 0,
+   "Das Kind (00) hat von jedem Elternteil ein 0-Allel bekommen. Also müssen beide Eltern A0 sein.", "Woher kommen die beiden 0-Allele?")
+tf("Zwei Eltern mit Blutgruppe 0 können ein Kind mit Blutgruppe A bekommen.", False,
+   "Falsch. Eltern mit Blutgruppe 0 haben beide den Genotyp 00 und können nur das Allel 0 weitergeben. Ihre Kinder haben Blutgruppe 0.",
+   "Welche Allele haben die Eltern?")
+mc("Mia hat Blutgruppe AB. Welche Blutgruppe kann ihr Vater auf keinen Fall haben?", ["0", "A", "B", "AB"], 0,
+   "Mia hat ein A- und ein B-Allel. Ein Elternteil mit Blutgruppe 0 (Genotyp 00) könnte weder A noch B weitergeben.",
+   "Welches Allel bekam sie vom Vater?")
+mc("Wie wird beim Menschen das Geschlecht bestimmt?", ["durch die Spermienzelle, die ein X- oder ein Y-Chromosom trägt",
+   "durch die Eizelle, die ein X- oder Y-Chromosom trägt", "durch die Temperatur in der Schwangerschaft", "durch die Ernährung der Mutter"], 0,
+   "Eizellen tragen immer ein X-Chromosom. Trägt das Spermium ein X, entsteht ein Mädchen (XX), trägt es ein Y, ein Junge (XY).",
+   "Eizellen haben immer X.")
+short("Wie groß ist die Wahrscheinlichkeit, dass ein Kind ein Junge wird? (in Prozent, nur die Zahl)", ["50", "50 %", "50%"],
+      "Je zur Hälfte tragen die Spermien ein X- oder ein Y-Chromosom. Deshalb liegt die Wahrscheinlichkeit bei etwa 50 %.",
+      "Ein Kreuzungsquadrat XX × XY hilft.")
+tf("Ein Paar hat schon drei Töchter. Die Wahrscheinlichkeit, dass das vierte Kind ein Junge wird, ist deshalb höher als 50 %.", False,
+   "Falsch. Jede Befruchtung ist ein neues, unabhängiges Zufallsereignis. Die Wahrscheinlichkeit bleibt bei etwa 50 %.",
+   "Hat der Zufall ein Gedächtnis?")
+mc("Was ist ein dihybrider Erbgang?", ["Ein Erbgang, bei dem zwei Merkmale gleichzeitig betrachtet werden.",
+   "Ein Erbgang mit zwei Generationen.", "Ein Erbgang zwischen zwei Arten.", "Ein Erbgang mit zwei Eltern."], 0,
+   "Mono = ein Merkmal, di = zwei Merkmale. Mendel betrachtete zum Beispiel Farbe und Form der Erbsen zugleich.", "di = zwei.")
+short("Welches Zahlenverhältnis der Phänotypen erhält man in der F2 eines dihybriden dominant-rezessiven Erbgangs? (Form: a:b:c:d)",
+      ["9:3:3:1", "9 : 3 : 3 : 1", "9 zu 3 zu 3 zu 1"],
+      "Von 16 Feldern im Kreuzungsquadrat zeigen 9 beide dominanten Merkmale, je 3 eine Mischkombination und 1 beide rezessiven Merkmale.",
+      "Das Kreuzungsquadrat hat 16 Felder.", exact=True)
+mc("Gelbe, runde Erbsen (GGRR) werden mit grünen, runzligen (ggrr) gekreuzt. Gelb und rund sind dominant. Welche Keimzellen bildet die F1 (GgRr)?",
+   ["GR, Gr, gR und gr", "nur GR", "Gg und Rr", "GG, Rr"], 0,
+   "Jede Keimzelle erhält ein Allel jedes Gens. Bei unabhängiger Vererbung entstehen vier Kombinationen zu gleichen Anteilen.",
+   "Jede Keimzelle enthält ein Farb- und ein Form-Allel.")
+mc("Wie viele der 16 F2-Nachkommen aus GgRr × GgRr sind grün und runzlig (ggrr)?", ["1", "3", "9", "4"], 0,
+   "Nur ein Feld im 16er-Quadrat hat den Genotyp ggrr.", "Beide Merkmale müssen rezessiv sein.")
+tf("In der F2 eines dihybriden Erbgangs können Merkmalskombinationen auftreten, die es bei den Eltern nicht gab.", True,
+   "Richtig. Zum Beispiel gelb-runzlig und grün-rund. Das zeigt die 3. Mendelsche Regel (Neukombination).", "Unabhängigkeitsregel.")
+order("Ordne die Arbeitsschritte zum Lösen einer Kreuzungsaufgabe.",
+      ["Allele mit Buchstaben festlegen", "Genotypen der Eltern aufschreiben", "mögliche Keimzellen bestimmen",
+       "Kreuzungsquadrat zeichnen", "Genotypen und Phänotypen der Nachkommen auszählen"],
+      "Mit diesem Vorgehen lassen sich alle Kreuzungsaufgaben sicher lösen.", "Am Ende wird gezählt.")
+order("Ordne die Generationen eines Kreuzungsversuchs.", ["Parentalgeneration (P)", "1. Tochtergeneration (F1)", "2. Tochtergeneration (F2)"],
+      "P steht für Eltern (parentes), F für Nachkommen (filii).", "P sind die Eltern.")
+cloze("Das sichtbare Erscheinungsbild heißt ___, die Gesamtheit der Erbanlagen heißt ___.",
+      [["Phänotyp", "Phaenotyp"], ["Genotyp"]],
+      "Phänotyp: Aussehen. Genotyp: Erbanlagen.", "Phäno = erscheinen.")
+cloze("Ein Lebewesen mit zwei gleichen Allelen ist ___, mit zwei verschiedenen Allelen ist es ___.",
+      [["homozygot", "reinerbig"], ["heterozygot", "mischerbig"]],
+      "Homozygot (reinerbig): AA oder aa. Heterozygot (mischerbig): Aa.", "homo = gleich.")
+cloze("Ein Allel, das sich durchsetzt, nennt man ___. Ein Allel, das überdeckt wird, nennt man ___.",
+      [["dominant"], ["rezessiv"]],
+      "Dominante Allele schreibt man mit Großbuchstaben, rezessive mit Kleinbuchstaben.", "Groß- und Kleinbuchstaben.")
+tf("Die Zahlenverhältnisse der Mendelschen Regeln gelten nur statistisch, also bei einer großen Zahl von Nachkommen.", True,
+   "Richtig. Bei wenigen Nachkommen kann das Ergebnis stark abweichen, so wie man beim Münzwurf nicht immer genau halb Kopf und halb Zahl erhält.",
+   "Denk an einen Münzwurf.")
+mc("Bei einer Kreuzung Gg × Gg entstehen nur vier Nachkommen, alle gelb. Was folgt daraus?", ["Das ist bei so wenigen Nachkommen durch Zufall möglich.",
+   "Die Mendelschen Regeln sind falsch.", "Gelb ist rezessiv.", "Die Eltern müssen GG gewesen sein."], 0,
+   "Die Wahrscheinlichkeit für jedes einzelne Kind ist 3/4 gelb. Bei nur vier Nachkommen ist „alle gelb“ ziemlich wahrscheinlich (etwa 32 %).",
+   "Statistik braucht große Zahlen.")
+mc("Warum wählte Mendel Erbsen für seine Versuche?", ["Sie sind leicht zu kreuzen, haben klar unterscheidbare Merkmale und viele Nachkommen.",
+   "Sie wachsen nur im Kloster.", "Sie haben nur ein einziges Chromosom.", "Sie vermehren sich ungeschlechtlich."], 0,
+   "Erbsen bestäuben sich selbst, lassen sich aber auch gezielt fremd bestäuben. Sie haben viele gut sichtbare Merkmale und eine kurze Generationsdauer.",
+   "Was braucht man für gute Statistik?")
+mc("Kaninchen: Schwarzes Fell (B) ist dominant über braunes (b). Zwei schwarze Kaninchen bekommen ein braunes Junges. Welche Genotypen haben die Eltern?",
+   ["beide Bb", "beide BB", "BB und bb", "BB und Bb"], 0,
+   "Das braune Junge ist bb und hat von jedem Elternteil ein b bekommen. Weil die Eltern schwarz sind, müssen sie Bb sein.",
+   "Woher kommen die beiden b?")
+short("Bb × bb: Wie viel Prozent der Nachkommen haben voraussichtlich braunes Fell (bb)? (Nur die Zahl)", ["50", "50 %", "50%"],
+      "Bb bildet Keimzellen mit B oder b, bb nur mit b. Es entstehen Bb und bb im Verhältnis 1 : 1, also 50 % braun.",
+      "Zeichne das Kreuzungsquadrat.")
+multi("Welche Aussagen über Allele sind richtig?", ["Ein diploider Organismus besitzt für jedes Gen (außer auf den Gonosomen) zwei Allele.",
+      "Allele liegen auf homologen Chromosomen am gleichen Genort.", "In eine Keimzelle gelangt von jedem Gen nur ein Allel.",
+      "Ein Gen hat immer genau zwei verschiedene Allele in einer Population."], [0, 1, 2],
+      "In einer Population können für ein Gen auch mehr als zwei Allele vorkommen, wie bei den Blutgruppen A, B und 0.",
+      "Denk an die Blutgruppen.")
+mc("Welche Schreibweise benutzt man bei einem dominant-rezessiven Erbgang für ein heterozygotes Lebewesen?", ["Aa", "AA", "aa", "A+A"], 0,
+   "Großbuchstabe für das dominante, Kleinbuchstabe für das rezessive Allel. Heterozygot bedeutet: ein Allel von jeder Sorte.",
+   "Zwei verschiedene Buchstaben.")
+mc("Was bedeutet es, wenn bei einem Merkmal Männer und Frauen gleich häufig betroffen sind und das Gen nicht auf X oder Y liegt?",
+   ["Es wird autosomal vererbt.", "Es wird gonosomal vererbt.", "Es wird nur von der Mutter vererbt.", "Es ist nicht erblich."], 0,
+   "Autosomale Gene liegen auf den Chromosomen 1 bis 22. Sie werden bei beiden Geschlechtern gleich vererbt.", "Auto-somen sind keine Gonosomen.")
+free("Erkläre mit einem Kreuzungsschema, warum zwei schwarze Meerschweinchen (Bb) braune Junge (bb) bekommen können. Schwarz ist dominant.",
+     "Beide Eltern sind Bb und bilden Keimzellen mit B oder b. Im Kreuzungsquadrat entstehen BB, Bb, Bb und bb. Ein Viertel der Nachkommen "
+     "erhält von beiden Eltern das b-Allel und ist braun. Schwarz : braun = 3 : 1.",
+     ["Keimzellen B und b", "Kreuzungsquadrat oder Aufzählung der Kombinationen", "bb ist braun, Anteil 1/4"])
+free("Ein Kind hat Blutgruppe 0, die Mutter Blutgruppe A. Kann der Vater Blutgruppe B haben? Begründe mit Genotypen.",
+     "Ja. Das Kind ist 00 und hat von jedem Elternteil ein 0-Allel bekommen. Die Mutter ist also A0. Der Vater kann Blutgruppe B haben, "
+     "wenn sein Genotyp B0 ist. Dann gibt er mit 50 % Wahrscheinlichkeit das 0-Allel weiter.",
+     ["Kind 00, Mutter A0", "Vater B0 möglich", "Begründung über die Allelweitergabe"])
+
+
+
+# ------------------------------------------------------------------ Kl. 10: Genetischer Code und Proteinbiosynthese
+TOPICS.append({"id": "proteinbiosynthese", "name": "Genetischer Code und Proteinbiosynthese", "grade": "10"})
+topic("proteinbiosynthese")
+order("Ordne den Weg vom Gen zum Merkmal.", ["Gen (DNA-Abschnitt)", "mRNA", "Protein (Aminosäurekette)", "Merkmal"],
+      "Die Information der DNA wird in mRNA umgeschrieben (Transkription) und in ein Protein übersetzt (Translation). Proteine prägen Merkmale aus.",
+      "Die DNA steht am Anfang.")
+match("Ordne die Schritte der Proteinbiosynthese zu.",
+      [["Transkription", "Umschreiben eines DNA-Abschnitts in mRNA"], ["Translation", "Übersetzen der mRNA in eine Aminosäurekette"]],
+      "Transkription heißt Umschreiben, Translation heißt Übersetzen.", "Denk an Transkript und Übersetzung.")
+mc("Wo findet bei Eukaryoten die Transkription statt?", ["im Zellkern", "an den Ribosomen im Zellplasma", "in den Mitochondrien",
+   "in der Zellmembran"], 0,
+   "Die DNA verlässt den Zellkern nicht. Deshalb wird dort eine mRNA-Abschrift hergestellt, die durch die Kernporen ins Zellplasma wandert.",
+   "Wo liegt die DNA?")
+mc("Wo findet die Translation statt?", ["an den Ribosomen", "im Zellkern", "in der Vakuole", "im Golgi-Apparat"], 0,
+   "Ribosomen lesen die mRNA ab und verknüpfen Aminosäuren zu einer Kette.", "Die „Proteinfabriken“ der Zelle.")
+short("Wofür steht das „m“ in mRNA?", ["messenger", "Messenger", "Boten", "boten", "Bote", "bote", "Boten-RNA", "messenger-RNA", "Messenger-RNA"],
+      "mRNA heißt messenger-RNA oder Boten-RNA. Sie überbringt die Information vom Zellkern zu den Ribosomen.", "Englisch für Bote.", exact=True)
+mc("Was ist ein Codon (Triplett)?", ["eine Folge von drei Basen auf der mRNA, die für eine Aminosäure steht",
+   "eine einzelne Base", "ein ganzes Gen", "ein Protein aus drei Aminosäuren"], 0,
+   "Je drei Basen bilden ein Codon. Jedes Codon codiert eine bestimmte Aminosäure oder ein Stoppsignal.", "Tri = drei.")
+short("Wie viele verschiedene Codons gibt es im genetischen Code?", ["64", "vierundsechzig"],
+      "Es gibt vier Basen und drei Positionen: 4 · 4 · 4 = 64 Codons.", "4 hoch 3.")
+mc("Wie viele verschiedene Aminosäuren werden beim Menschen standardmäßig in Proteine eingebaut?", ["20", "64", "4", "3"], 0,
+   "64 Codons stehen für nur 20 Aminosäuren und Stoppsignale. Deshalb codieren meist mehrere Codons dieselbe Aminosäure.", "Weniger als 64.")
+match("Ordne die Eigenschaften des genetischen Codes ihrer Bedeutung zu.",
+      [["universell", "gilt für fast alle Lebewesen"], ["eindeutig", "jedes Codon steht für genau eine Aminosäure"],
+       ["redundant (degeneriert)", "eine Aminosäure kann von mehreren Codons codiert werden"],
+       ["kommafrei", "Codons werden lückenlos hintereinander abgelesen"]],
+      "Diese Eigenschaften erklären zum Beispiel, warum Bakterien menschliches Insulin herstellen können (universell).", "Universal = überall gültig.")
+tf("Der genetische Code ist universell, das heißt, fast alle Lebewesen verwenden denselben Code.", True,
+   "Richtig. Deshalb können Bakterien nach Einbau eines menschlichen Gens menschliche Proteine herstellen.", "Denk an die Gentechnik.")
+tf("Ein Codon kann für zwei verschiedene Aminosäuren stehen.", False,
+   "Falsch. Der Code ist eindeutig: Jedes Codon codiert genau eine Aminosäure (oder ein Stoppsignal). Umgekehrt können aber mehrere Codons dieselbe Aminosäure codieren.",
+   "Eindeutig oder mehrdeutig?")
+short("Welches Codon ist das Startcodon der Translation? (mRNA, drei Buchstaben)", ["AUG", "aug"],
+      "AUG codiert die Aminosäure Methionin und markiert den Start der Translation.", "Es codiert Methionin.", exact=True)
+mc("Für welche Aminosäure steht das Startcodon AUG?", ["Methionin", "Glycin", "Alanin", "Lysin"], 0,
+   "Fast jedes neu gebildete Protein beginnt mit Methionin. Es wird später oft wieder abgespalten.", "Sie beginnt mit M.")
+multi("Welche Codons sind Stoppcodons?", ["UAA", "UAG", "UGA", "AUG", "UUU"], [0, 1, 2],
+      "UAA, UAG und UGA beenden die Translation. AUG ist das Startcodon, UUU codiert Phenylalanin.", "Alle drei beginnen mit U.")
+mc("Welche Base kommt in der mRNA anstelle von Thymin vor?", ["Uracil", "Adenin", "Guanin", "Cytosin"], 0,
+   "RNA enthält Uracil statt Thymin. Bei der Transkription paart sich deshalb Adenin der DNA mit Uracil der RNA.", "Ein U.")
+short("Der codogene DNA-Strang lautet TAC. Welches mRNA-Codon wird transkribiert?", ["AUG", "aug"],
+      "T → A, A → U, C → G. Aus TAC wird das Startcodon AUG.", "In der RNA steht U statt T.", exact=True)
+short("Der codogene DNA-Strang lautet AAA CCG. Wie lautet die mRNA?", ["UUUGGC", "UUU GGC", "uuuggc", "uuu ggc"],
+      "A → U, A → U, A → U, C → G, C → G, G → C ergibt UUU GGC.", "A wird zu U, nicht zu T.", exact=True)
+match("Bestimme mit der Codesonne die Aminosäure für jedes mRNA-Codon.",
+      [["UUU", "Phenylalanin"], ["GGC", "Glycin"], ["UGG", "Tryptophan"], ["AAA", "Lysin"]],
+      "Die Codesonne liest man von innen nach außen: erste Base innen, dritte Base außen.", "Von innen nach außen lesen.")
+mc("mRNA: AUG UUU GGC UAA. Welche Aminosäurekette entsteht?", ["Met – Phe – Gly", "Met – Phe – Gly – Stopp-Aminosäure",
+   "Phe – Gly – Met", "Met – Lys – Gly"], 0,
+   "AUG = Methionin, UUU = Phenylalanin, GGC = Glycin, UAA = Stopp. Das Stoppcodon codiert keine Aminosäure.", "UAA ist ein Stoppcodon.")
+mc("Wie liest man die Codesonne?", ["von innen nach außen, beginnend mit der ersten Base des Codons", "von außen nach innen",
+   "im Uhrzeigersinn außen herum", "nur den innersten Ring"], 0,
+   "Im innersten Ring steht die erste Base, im mittleren die zweite, im äußeren die dritte. Ganz außen steht die Aminosäure.",
+   "Die erste Base steht in der Mitte.")
+mc("Welche Aufgabe hat die tRNA?", ["Sie bringt passende Aminosäuren zum Ribosom.", "Sie trägt die Erbinformation aus dem Zellkern.",
+   "Sie bildet die Zellmembran.", "Sie verdoppelt die DNA."], 0,
+   "Jede tRNA trägt an einem Ende eine bestimmte Aminosäure und am anderen Ende ein Anticodon, das komplementär zum Codon der mRNA ist.",
+   "t = transfer.")
+short("Wie heißt die Basenfolge auf der tRNA, die sich komplementär an ein Codon der mRNA anlagert?", ["Anticodon", "Anti-Codon"],
+      "Das Anticodon passt wie ein Schlüssel zum Codon. So wird die richtige Aminosäure eingebaut.", "Das Gegenstück zum Codon.")
+short("Das mRNA-Codon lautet GCU. Wie lautet das passende Anticodon der tRNA?", ["CGA", "cga"],
+      "G paart mit C, C mit G, U mit A. Aus GCU wird das Anticodon CGA.", "U paart mit A.", exact=True)
+order("Ordne die Schritte der Proteinbiosynthese.",
+      ["Ein DNA-Abschnitt wird im Zellkern entwunden", "RNA-Polymerase bildet eine komplementäre mRNA", "Die mRNA wandert ins Zellplasma",
+       "Ein Ribosom bindet an die mRNA und beginnt am Startcodon", "tRNAs bringen Aminosäuren, die verknüpft werden",
+       "Am Stoppcodon löst sich die fertige Aminosäurekette"],
+      "Erst Transkription im Kern, dann Translation am Ribosom.", "Transkription vor Translation.")
+mc("Welches Enzym stellt bei der Transkription die mRNA her?", ["RNA-Polymerase", "DNA-Polymerase", "Amylase", "Pepsin"], 0,
+   "Die RNA-Polymerase liest den codogenen DNA-Strang ab und verknüpft passende RNA-Nukleotide.", "Sie stellt RNA her.")
+mc("Welche Bindung verknüpft Aminosäuren in einer Proteinkette?", ["Peptidbindung", "Wasserstoffbrücke zwischen Basen",
+   "Phosphatbindung", "Ionenbindung im Kochsalz"], 0,
+   "Am Ribosom werden Aminosäuren über Peptidbindungen verbunden. Viele Aminosäuren bilden ein Polypeptid.", "Daher kommt das Wort Polypeptid.")
+tf("Die Reihenfolge der Aminosäuren eines Proteins ist durch die Basenfolge seines Gens festgelegt.", True,
+   "Richtig. Je drei Basen bestimmen eine Aminosäure. Ändert sich die Basenfolge, kann sich auch das Protein ändern.", "Codon für Codon.")
+tf("Bei der Transkription wird die gesamte DNA einer Zelle auf einmal abgeschrieben.", False,
+   "Falsch. Es werden nur einzelne Gene abgeschrieben, und zwar dann, wenn ihr Protein gebraucht wird.", "Nur was gebraucht wird.")
+match("Ordne die Proteine ihrer Funktion zu.",
+      [["Keratin", "Strukturprotein in Haaren und Nägeln"], ["Hämoglobin", "Transport von Sauerstoff im Blut"],
+       ["Amylase", "Enzym, das Stärke spaltet"], ["Antikörper", "Abwehr von Krankheitserregern"], ["Insulin", "Hormon, senkt den Blutzuckerspiegel"]],
+      "Proteine sind vielseitig: als Baustoffe (Strukturproteine) und als Funktionsproteine (Enzyme, Transporter, Hormone, Abwehrstoffe).",
+      "Strukturprotein oder Funktionsprotein?")
+mc("Warum bestimmen Proteine Merkmale wie die Haarfarbe?", ["Enzyme (Proteine) steuern zum Beispiel die Bildung des Farbstoffs Melanin.",
+   "Haare bestehen aus DNA.", "Die mRNA färbt die Haare.", "Die Haarfarbe hängt nur von der Ernährung ab."], 0,
+   "Viele Merkmale entstehen durch Enzyme, die Stoffwechselwege steuern. Fehlt ein Enzym, kann zum Beispiel kein Melanin gebildet werden (Albinismus).",
+   "Enzyme sind Proteine.")
+mc("Menschen mit Albinismus bilden kein Melanin. Was ist häufig die Ursache?", ["Ein Gen für ein Enzym der Melaninbildung ist verändert.",
+   "Sie haben zu viel Sonne abbekommen.", "Sie haben keine Haare.", "Ihnen fehlen Chromosomen."], 0,
+   "Durch eine Mutation im Gen wird ein Enzym, die Tyrosinase, nicht funktionsfähig gebildet. Dadurch fehlt der Farbstoff in Haut, Haaren und Augen.",
+   "Gen → Enzym → Merkmal.")
+cloze("Bei der ___ wird ein DNA-Abschnitt in mRNA umgeschrieben, bei der ___ wird die mRNA in eine Aminosäurekette übersetzt.",
+      [["Transkription"], ["Translation"]],
+      "Transkription im Zellkern, Translation an den Ribosomen.", "Erst schreiben, dann übersetzen.")
+cloze("Drei aufeinanderfolgende Basen der mRNA bilden ein ___. Die passende Basenfolge der tRNA heißt ___.",
+      [["Codon", "Triplett", "Kodon"], ["Anticodon", "Anti-Codon", "Antikodon"]],
+      "Codon und Anticodon paaren sich komplementär am Ribosom.", "Das zweite ist das Gegenstück.")
+cloze("In der RNA ersetzt die Base ___ die Base Thymin. Der Zucker der RNA heißt ___.",
+      [["Uracil"], ["Ribose"]],
+      "RNA: Uracil und Ribose. DNA: Thymin und Desoxyribose.", "U und R.")
+mc("Wie viele Basen auf der mRNA braucht man mindestens, um eine Kette aus 100 Aminosäuren zu codieren (ohne Stoppcodon)?", ["300", "100", "64", "33"], 0,
+   "Jede Aminosäure wird durch drei Basen codiert: 100 · 3 = 300 Basen.", "Pro Aminosäure drei Basen.")
+short("Wie viele Aminosäuren codiert eine mRNA-Sequenz aus 30 Basen, wenn das letzte Codon ein Stoppcodon ist?", ["9", "neun"],
+      "30 Basen sind 10 Codons. Das letzte ist ein Stoppcodon und codiert keine Aminosäure, also 9 Aminosäuren.", "Erst durch drei teilen, dann Stopp abziehen.")
+tf("Mehrere Ribosomen können gleichzeitig dieselbe mRNA ablesen.", True,
+   "Richtig. So entstehen in kurzer Zeit viele gleiche Proteine. Mehrere Ribosomen an einer mRNA nennt man Polysom.", "Effizienz.")
+mc("Warum ist es sinnvoll, dass mehrere Codons für dieselbe Aminosäure stehen (Redundanz des Codes)?", ["Manche Basenaustausche verändern das Protein dann nicht.",
+   "Dadurch wird die DNA kürzer.", "So kann ein Codon mehrere Aminosäuren codieren.", "Es gibt dadurch mehr als 20 Aminosäuren."], 0,
+   "Ändert sich zum Beispiel die dritte Base eines Codons, entsteht oft noch dieselbe Aminosäure. Solche Mutationen bleiben stumm.",
+   "Denk an Mutationen.")
+mc("Was passiert, wenn durch eine Mutation mitten in einem Gen ein Stoppcodon entsteht?", ["Die Aminosäurekette bricht zu früh ab, das Protein ist meist funktionslos.",
+   "Das Protein wird länger.", "Es passiert nie etwas.", "Die mRNA wird doppelt so lang."], 0,
+   "Ein vorzeitiges Stoppcodon beendet die Translation. Das verkürzte Protein funktioniert meist nicht.", "Stopp heißt Ende.")
+tf("Die Translation beginnt immer am ersten Nukleotid der mRNA, egal welche Basenfolge dort steht.", False,
+   "Falsch. Die Translation beginnt am Startcodon AUG. Davor liegt ein nicht übersetzter Abschnitt.", "Es gibt ein Startsignal.")
+mc("Welcher Strang der DNA dient als Vorlage für die mRNA?", ["der codogene Strang", "beide Stränge gleichzeitig", "der Strang mit Uracil",
+   "der Strang mit Ribose"], 0,
+   "Nur einer der beiden DNA-Stränge, der codogene Strang, wird abgelesen. Die mRNA ist komplementär zu ihm.", "codogen = codetragend.")
+match("Ordne die Moleküle ihrer Rolle in der Proteinbiosynthese zu.",
+      [["DNA", "dauerhafter Speicher der Erbinformation"], ["mRNA", "Abschrift eines Gens als Bote"],
+       ["tRNA", "Transporter für Aminosäuren"], ["Ribosom", "Ort der Verknüpfung der Aminosäuren"]],
+      "Alle zusammen ermöglichen den Weg vom Gen zum Protein.", "m = Bote, t = Transport.")
+mc("Welche Aussage über die Proteinbiosynthese bei Bakterien ist richtig?", ["Transkription und Translation laufen gleichzeitig im Zellplasma ab.",
+   "Die Transkription findet im Zellkern statt.", "Bakterien bilden keine Proteine.", "Bakterien benutzen einen völlig anderen Code."], 0,
+   "Bakterien haben keinen Zellkern. Ribosomen können schon an die mRNA binden, während sie noch gebildet wird.", "Prokaryoten haben keinen Kern.")
+order("Ordne von der kleinsten zur größten Einheit.", ["Base", "Codon", "Gen", "Chromosom"],
+      "Drei Basen bilden ein Codon, viele Codons ein Gen, viele Gene liegen auf einem Chromosom.", "Drei Basen bilden …")
+multi("Welche Aussagen über Proteine sind richtig?", ["Sie bestehen aus Aminosäuren.", "Ihre Form bestimmt ihre Funktion.",
+      "Enzyme sind Proteine.", "Sie bestehen aus Nukleotiden."], [0, 1, 2],
+      "Proteine sind Ketten aus Aminosäuren, die sich zu einer bestimmten räumlichen Form falten. Nukleotide sind die Bausteine der Nukleinsäuren.",
+      "Nukleotide bilden DNA und RNA.")
+free("Beschreibe den Weg vom Gen zum Protein. Verwende die Begriffe Transkription, mRNA, Ribosom, tRNA und Translation.",
+     "Im Zellkern wird bei der Transkription ein Gen abgelesen und eine komplementäre mRNA gebildet. Die mRNA wandert ins Zellplasma zu einem "
+     "Ribosom. Bei der Translation liest das Ribosom die mRNA Codon für Codon ab. tRNAs bringen mit ihrem Anticodon die passenden Aminosäuren, "
+     "die zu einer Kette verknüpft werden. Am Stoppcodon löst sich das fertige Protein.",
+     ["Transkription im Zellkern", "Translation am Ribosom mit tRNA", "alle fünf Begriffe richtig verwendet"])
+free("Erkläre, warum Bakterien ein menschliches Gen ablesen und daraus ein menschliches Protein herstellen können.",
+     "Der genetische Code ist universell. Ein Codon steht bei Bakterien und Menschen für dieselbe Aminosäure. Deshalb übersetzen Bakterien das "
+     "menschliche Gen in dieselbe Aminosäurekette, zum Beispiel bei der Herstellung von Humaninsulin.",
+     ["Universalität des Codes genannt", "gleiche Codons → gleiche Aminosäuren", "Beispiel oder Anwendung"])
+
+
+more("proteinbiosynthese")
+mc("mRNA: AUG GCU AAA UGA. Welche Aminosäurekette entsteht?", ["Met – Ala – Lys", "Met – Ala – Lys – Trp", "Ala – Lys – Met",
+   "Met – Gly – Lys"], 0,
+   "AUG = Methionin, GCU = Alanin, AAA = Lysin, UGA = Stopp. Das Stoppcodon codiert keine Aminosäure.", "UGA ist ein Stoppcodon.")
+tf("Bei der Transkription paart sich die DNA-Base Adenin mit der RNA-Base Uracil.", True,
+   "Richtig. In der RNA gibt es kein Thymin. Deshalb steht dem Adenin im codogenen Strang ein Uracil in der mRNA gegenüber.",
+   "Welche Base ersetzt Thymin in der RNA?")
+
+
+
+# ------------------------------------------------------------------ Kl. 10: Mutationen, Humangenetik und Gentechnik
+TOPICS.append({"id": "humangenetik", "name": "Mutationen, Humangenetik und Gentechnik", "grade": "10"})
+topic("humangenetik")
+match("Ordne die Ursachen der Variabilität ihrer Beschreibung zu.",
+      [["Rekombination", "Neukombination von Allelen bei Meiose und Befruchtung"], ["Mutation", "dauerhafte Veränderung der Erbinformation"],
+       ["Modifikation", "umweltbedingte, nicht erbliche Veränderung des Phänotyps"]],
+      "Rekombination und Mutation verändern den Genotyp, Modifikationen nur den Phänotyp.", "Welche Veränderung ist nicht erblich?")
+mc("Was ist eine Modifikation?", ["eine durch die Umwelt bewirkte Veränderung des Phänotyps, die nicht vererbt wird",
+   "eine Veränderung der DNA", "eine Verdopplung von Chromosomen", "ein Fehler bei der Meiose"], 0,
+   "Beispiel: Ein Löwenzahn im Gebirge bleibt klein, im Tal wird er groß, obwohl die Pflanzen genetisch gleich sein können.",
+   "Der Genotyp bleibt gleich.")
+tf("Ein Bodybuilder, der durch Training große Muskeln bekommt, vererbt diese Muskeln an seine Kinder.", False,
+   "Falsch. Trainierte Muskeln sind eine Modifikation. Sie verändern nicht die Erbinformation in den Keimzellen.", "Modifikation oder Mutation?")
+mc("Welches Beispiel ist eine Modifikation?", ["Hortensien blühen auf saurem Boden blau, auf kalkhaltigem rosa.",
+   "Ein Kind hat durch eine zusätzliche Chromosomenkopie Trisomie 21.", "Ein Bakterium wird durch Mutation resistent.",
+   "Ein Kind erbt Blutgruppe A von der Mutter."], 0,
+   "Die Blütenfarbe der Hortensie hängt vom Boden ab. Die Pflanze ist genetisch dieselbe.", "Hier entscheidet die Umwelt.")
+match("Ordne die Mutationstypen ihrer Beschreibung zu.",
+      [["Genmutation", "Veränderung der Basenfolge eines einzelnen Gens"], ["Chromosomenmutation", "Veränderung der Struktur eines Chromosoms"],
+       ["Genommutation", "Veränderung der Anzahl der Chromosomen"]],
+      "Mutationen können einzelne Basen, Chromosomenabschnitte oder ganze Chromosomen betreffen.", "Gen < Chromosom < Genom.")
+multi("Welche Faktoren können Mutationen auslösen (Mutagene)?", ["UV-Strahlung", "Röntgenstrahlung", "bestimmte Chemikalien, z. B. im Tabakrauch",
+      "Mineralwasser", "Vitamin C"], [0, 1, 2],
+      "Energiereiche Strahlung und bestimmte Chemikalien schädigen die DNA. Mutationen können aber auch spontan durch Kopierfehler entstehen.",
+      "Was schützt man mit Sonnencreme?")
+tf("Mutationen in Körperzellen der Haut werden an die Kinder vererbt.", False,
+   "Falsch. Vererbt werden nur Mutationen in Keimzellen (Keimbahnmutationen). Mutationen in Körperzellen können aber zum Beispiel Hautkrebs auslösen.",
+   "Welche Zellen geben ihre DNA an Kinder weiter?")
+mc("Warum schützt man sich mit Sonnencreme und Kleidung vor starker UV-Strahlung?", ["UV-Strahlung kann Mutationen in Hautzellen auslösen und Hautkrebs fördern.",
+   "UV-Strahlung färbt die Haare.", "UV-Strahlung verursacht Modifikationen der Blutgruppe.", "UV-Strahlung ist völlig harmlos."], 0,
+   "UV-Strahlung schädigt die DNA. Werden die Schäden nicht repariert, können Hautzellen entarten.", "Mutagene Strahlung.")
+mc("Welche Folge hat eine Genmutation, bei der ein Basenaustausch dasselbe Codon-Ergebnis liefert, z. B. GGU → GGC (beide Glycin)?",
+   ["keine, die Aminosäure bleibt gleich (stumme Mutation)", "ein vorzeitiger Kettenabbruch", "eine ganz neue Proteinfunktion",
+    "Verlust eines Chromosoms"], 0,
+   "Weil der genetische Code redundant ist, bleiben manche Mutationen ohne Wirkung auf das Protein.", "Beide Codons codieren dieselbe Aminosäure.")
+mc("Was ist die Ursache der Sichelzellanämie?", ["eine Genmutation im Hämoglobin-Gen, die eine Aminosäure verändert",
+   "ein zusätzliches Chromosom 21", "ein Vitaminmangel", "eine Infektion mit Viren"], 0,
+   "Durch einen einzigen Basenaustausch wird an einer Stelle des Hämoglobins Valin statt Glutaminsäure eingebaut. Die roten Blutzellen verformen sich sichelförmig.",
+   "Es ist ein einziger Basenaustausch.")
+match("Ordne die Chromosomenmutationen ihrer Beschreibung zu.",
+      [["Deletion", "Verlust eines Chromosomenstücks"], ["Duplikation", "Verdopplung eines Chromosomenstücks"],
+       ["Inversion", "ein Stück wird umgedreht wieder eingebaut"], ["Translokation", "ein Stück wird an ein anderes Chromosom angelagert"]],
+      "Solche strukturellen Veränderungen können zu Krankheiten führen, zum Beispiel das Katzenschrei-Syndrom durch eine Deletion an Chromosom 5.",
+      "Deletion = löschen.")
+mc("Welche Mutation liegt bei Trisomie 21 vor?", ["eine Genommutation: Das Chromosom 21 liegt dreimal vor.",
+   "eine Genmutation in einer einzigen Base", "eine Modifikation durch Ernährung", "ein Verlust des Y-Chromosoms"], 0,
+   "Menschen mit Trisomie 21 (Down-Syndrom) haben 47 statt 46 Chromosomen. Das Chromosom 21 ist dreifach vorhanden.", "tri = drei.")
+mc("Wie entsteht Trisomie 21 meist?", ["Bei der Meiose trennen sich die Chromosomen 21 nicht, eine Keimzelle erhält zwei Chromosomen 21.",
+   "Durch Ansteckung während der Schwangerschaft.", "Durch zu viel UV-Strahlung beim Kind.", "Durch eine Modifikation nach der Geburt."], 0,
+   "Bei dieser Fehlverteilung (Non-Disjunction) entsteht eine Keimzelle mit 24 Chromosomen. Nach der Befruchtung hat die Zygote 47 Chromosomen.",
+   "Es passiert bei der Keimzellbildung.")
+short("Wie viele Chromosomen haben die Körperzellen eines Menschen mit Trisomie 21?", ["47", "siebenundvierzig"],
+      "46 + 1 zusätzliches Chromosom 21 = 47.", "Eins mehr als normal.")
+tf("Die Wahrscheinlichkeit für ein Kind mit Trisomie 21 steigt mit dem Alter der Mutter.", True,
+   "Richtig. Mit zunehmendem Alter der Eizellen steigt das Risiko einer Fehlverteilung bei der Meiose. Trisomie 21 tritt aber in jedem Alter spontan auf.",
+   "Eizellen sind so alt wie die Frau.")
+tf("Trisomie 21 ist eine ansteckende Krankheit.", False,
+   "Falsch. Trisomie 21 ist eine spontan entstehende Genommutation. Menschen mit Down-Syndrom können sehr unterschiedlich gefördert werden und ein selbstbestimmtes Leben führen.",
+   "Es ist eine Chromosomenveränderung.")
+match("Ordne die Erbkrankheiten ihrem Erbgang zu.",
+      [["Mukoviszidose", "autosomal-rezessiv"], ["Rot-Grün-Sehschwäche", "gonosomal (X-chromosomal) rezessiv"],
+       ["Chorea Huntington", "autosomal-dominant"]],
+      "Autosomale Erbgänge betreffen beide Geschlechter gleich, X-chromosomal-rezessive Erbgänge häufiger Männer.", "Wer ist häufiger betroffen?")
+mc("Warum sind Männer viel häufiger von der Rot-Grün-Sehschwäche betroffen als Frauen?", ["Männer haben nur ein X-Chromosom, ein rezessives Allel wirkt sich sofort aus.",
+   "Männer haben zwei X-Chromosomen.", "Das Gen liegt auf dem Y-Chromosom.", "Frauen können keine Farben unterscheiden."], 0,
+   "Frauen haben zwei X-Chromosomen. Ein gesundes Allel auf dem zweiten X kann das veränderte ausgleichen. Männer haben kein zweites X.",
+   "XY oder XX?")
+mc("Eine Frau ist Konduktorin (Überträgerin) für Hämophilie (XᴴXʰ), ihr Mann ist gesund (XᴴY). Wie groß ist die Wahrscheinlichkeit, dass ein Sohn erkrankt?",
+   ["50 %", "25 %", "0 %", "100 %"], 0,
+   "Söhne erhalten das Y vom Vater und eines der beiden X der Mutter. Mit 50 % Wahrscheinlichkeit ist es das Xʰ.", "Söhne erben ihr X von der Mutter.")
+tf("Ein Vater mit Rot-Grün-Sehschwäche kann diese nicht an seine Söhne vererben.", True,
+   "Richtig. Söhne bekommen vom Vater das Y-Chromosom. Das X mit dem veränderten Allel geht nur an die Töchter.", "Was bekommen Söhne vom Vater?")
+mc("Was ist die Ursache der Mukoviszidose?", ["ein verändertes Gen für einen Chloridkanal, dadurch entsteht zäher Schleim",
+   "ein zusätzliches Chromosom", "ein Vitaminmangel", "eine Infektion mit Bakterien bei der Geburt"], 0,
+   "Durch das veränderte CFTR-Gen wird zäher Schleim in Lunge und Verdauungsorganen gebildet. Die Krankheit wird autosomal-rezessiv vererbt.",
+   "Es ist ein Kanal in der Zellmembran betroffen.")
+multi("Welche Therapiemöglichkeiten gibt es bei Mukoviszidose?", ["Inhalationen und Atemtherapie", "Enzympräparate zur Verdauung",
+      "moderne Medikamente, die das veränderte Kanalprotein verbessern", "eine Brille"], [0, 1, 2],
+      "Mukoviszidose ist nicht heilbar, aber die Behandlung hat sich stark verbessert. Die Lebenserwartung ist deutlich gestiegen.",
+      "Welche Organe sind betroffen?")
+mc("Wie wird Phenylketonurie (PKU) behandelt?", ["durch eine eiweißarme, phenylalaninarme Diät von Geburt an", "durch eine Operation am Herzen",
+   "durch Antibiotika", "durch eine Brille"], 0,
+   "Bei PKU kann die Aminosäure Phenylalanin nicht abgebaut werden. Sie würde das Gehirn schädigen. Wird PKU beim Neugeborenenscreening erkannt, hilft eine Diät.",
+   "Der Stoff kommt mit der Nahrung.")
+mc("Bei PKU ist ein Enzym defekt. Welches Prinzip zeigt das?", ["Gen → Enzym → Merkmal", "Modifikation → Mutation", "Mitose → Meiose",
+   "Fotosynthese → Zellatmung"], 0,
+   "Das veränderte Gen führt zu einem funktionslosen Enzym. Dadurch ändert sich der Stoffwechsel und damit das Merkmal.", "Wie wirken Gene?")
+match("Ordne die Stammbaum-Symbole zu.",
+      [["Quadrat", "männlich"], ["Kreis", "weiblich"], ["ausgefülltes Symbol", "Merkmal ausgeprägt (betroffen)"],
+       ["waagerechte Linie zwischen zwei Symbolen", "Elternpaar"]],
+      "Mit diesen Symbolen lassen sich Familienstammbäume einheitlich darstellen.", "Quadrat und Kreis stehen für die Geschlechter.")
+mc("In einem Stammbaum haben zwei gesunde Eltern ein betroffenes Kind. Welcher Erbgang ist für das Merkmal sicher ausgeschlossen?",
+   ["dominanter Erbgang", "rezessiver Erbgang", "autosomaler Erbgang", "Es ist kein Erbgang ausgeschlossen."], 0,
+   "Bei dominantem Erbgang müsste mindestens ein Elternteil betroffen sein. Gesunde Eltern mit krankem Kind zeigen: Das Merkmal ist rezessiv, die Eltern sind Überträger.",
+   "Dominante Merkmale überspringen keine Generation.")
+mc("Ein betroffener Vater hat eine betroffene Tochter, die Mutter ist reinerbig gesund. Welcher der folgenden Erbgänge ist damit ausgeschlossen?",
+   ["X-chromosomal-rezessiv", "autosomal-dominant", "X-chromosomal-dominant", "keiner"], 0,
+   "Bei X-chromosomal-rezessivem Erbgang müsste die Tochter auch von der Mutter ein verändertes X erhalten haben. Die Mutter ist aber reinerbig gesund.",
+   "Die Tochter hat zwei X-Chromosomen.")
+tf("Bei einem autosomal-rezessiven Erbgang können betroffene Kinder gesunde Eltern haben.", True,
+   "Richtig. Beide Eltern sind dann heterozygote Überträger (Aa). Mit 25 % Wahrscheinlichkeit ist ein Kind aa.", "Die Eltern sind Aa.")
+short("Beide Eltern sind heterozygote Überträger der Mukoviszidose (Aa). Mit welcher Wahrscheinlichkeit ist ein Kind erkrankt? (in Prozent, nur Zahl)",
+      ["25", "25 %", "25%"],
+      "Aa × Aa ergibt AA, Aa, Aa, aa. Nur aa ist erkrankt, das ist ein Viertel.", "Kreuzungsquadrat zeichnen.")
+mc("Was versteht man unter Pränataldiagnostik?", ["Untersuchungen des ungeborenen Kindes während der Schwangerschaft",
+   "Untersuchungen direkt nach der Geburt", "die Behandlung von Erbkrankheiten im Alter", "die Untersuchung von Pflanzen"], 0,
+   "Prä = vor, natal = Geburt. Beispiele sind Ultraschall, Bluttests der Mutter oder die Fruchtwasseruntersuchung.", "prä = vor.")
+mc("Welche Methode der Pränataldiagnostik ist mit einem kleinen Risiko für eine Fehlgeburt verbunden?", ["Fruchtwasseruntersuchung (Amniozentese)",
+   "Ultraschall", "Blutdruckmessung der Mutter", "Wiegen der Mutter"], 0,
+   "Bei der Amniozentese wird mit einer Nadel Fruchtwasser entnommen. Daraus kann man ein Karyogramm erstellen. Der Eingriff birgt ein geringes Risiko.",
+   "Es ist ein Eingriff mit einer Nadel.")
+tf("Die Ergebnisse von Pränataldiagnostik können Eltern vor schwierige Entscheidungen stellen, deshalb gibt es dazu eine ärztliche Beratung.", True,
+   "Richtig. Ärztinnen und Ärzte sowie Beratungsstellen informieren über Methoden, Aussagekraft und mögliche Folgen. Die Entscheidung treffen die Eltern.",
+   "Es geht um Information und Beratung.")
+mc("Warum wird die Fruchtfliege Drosophila oft als Modellorganismus in der Genetik genutzt?", ["kurze Generationsdauer, viele Nachkommen, wenige Chromosomen, leicht zu halten",
+   "Sie hat 46 Chromosomen wie der Mensch.", "Sie lebt viele Jahre.", "Sie vermehrt sich nur ungeschlechtlich."], 0,
+   "Drosophila hat nur vier Chromosomenpaare und eine Generationszeit von etwa zwei Wochen. So lassen sich viele Generationen schnell untersuchen.",
+   "Was braucht man für schnelle Kreuzungsversuche?")
+mc("Wie wird Humaninsulin heute meist hergestellt?", ["von gentechnisch veränderten Bakterien oder Hefen, die das menschliche Insulin-Gen tragen",
+   "aus Zuckerrüben", "durch Fotosynthese", "aus Blutspenden"], 0,
+   "Das menschliche Insulin-Gen wird in Bakterien eingeschleust. Die Bakterien vermehren sich und bilden große Mengen Insulin für Menschen mit Diabetes.",
+   "Mikroorganismen als Fabriken.")
+order("Ordne die Schritte der gentechnischen Herstellung von Humaninsulin.",
+      ["Insulin-Gen wird aus menschlicher DNA gewonnen", "Ein Plasmid wird mit einem Restriktionsenzym aufgeschnitten",
+       "Das Gen wird mit Ligase in das Plasmid eingebaut", "Das Plasmid wird in Bakterien übertragen",
+       "Die Bakterien vermehren sich und bilden Insulin", "Insulin wird gereinigt"],
+      "Das ist das Grundprinzip des Gentransfers: Gen gewinnen, in einen Vektor einbauen, übertragen, vermehren.", "Erst schneiden, dann kleben.")
+match("Ordne die Werkzeuge der Gentechnik ihrer Aufgabe zu.",
+      [["Restriktionsenzym", "schneidet DNA an bestimmten Basenfolgen"], ["Ligase", "verknüpft DNA-Stücke miteinander"],
+       ["Plasmid", "kleiner DNA-Ring als Transportmittel (Vektor)"]],
+      "Diese „Genscheren“ und „Klebstoffe“ ermöglichen es, Gene gezielt zu übertragen.", "Schere, Kleber, Transporter.")
+short("Wie heißt der kleine, ringförmige DNA-Abschnitt in Bakterien, der in der Gentechnik als Transportmittel für Gene dient?",
+      ["Plasmid", "Plasmide", "Plasmid-Vektor"],
+      "Plasmide lassen sich aufschneiden, mit einem fremden Gen bestücken und in Bakterien übertragen.", "Es beginnt mit P.")
+mc("Was ist transgener Bt-Mais?", ["Mais mit einem Bakterien-Gen, das ein Gift gegen bestimmte Fraßinsekten bildet",
+   "Mais, der durch Kreuzung blauer wurde", "Mais, der ohne Wasser wächst", "Mais, der Fotosynthese im Dunkeln betreibt"], 0,
+   "Bt steht für das Bakterium Bacillus thuringiensis. Sein Gen für ein Eiweiß gegen den Maiszünsler wurde in Mais übertragen.",
+   "Bt ist der Name eines Bakteriums.")
+multi("Welche Argumente werden in der Diskussion über transgene Pflanzen häufig genannt?", ["möglicher Vorteil: weniger Insektizideinsatz",
+      "mögliches Risiko: Auswirkungen auf andere Insekten oder Auskreuzung", "möglicher Vorteil: höhere Erträge",
+      "Transgene Pflanzen enthalten keine DNA."], [0, 1, 2],
+      "Bei der Bewertung wägt man Chancen und Risiken ab. Alle Pflanzen enthalten DNA, auch transgene.", "Eine Aussage ist sachlich falsch.")
+tf("Bei der Bewertung gentechnischer Anwendungen sollte man wissenschaftliche Fakten, Chancen, Risiken und Werte unterscheiden.", True,
+   "Richtig. Eine sachliche Bewertung trennt, was man weiß, was man befürchtet oder erhofft und welche Werte einem wichtig sind.",
+   "Fakten und Meinungen trennen.")
+cloze("Eine erbliche Veränderung der DNA heißt ___, eine nicht erbliche, umweltbedingte Veränderung des Phänotyps heißt ___.",
+      [["Mutation"], ["Modifikation"]],
+      "Mutationen betreffen den Genotyp, Modifikationen nur den Phänotyp.", "Beide beginnen mit M.")
+cloze("Bei Trisomie 21 liegt das Chromosom ___ dreimal vor. Es handelt sich um eine ___mutation.",
+      [["21", "einundzwanzig"], ["Genom"]],
+      "Trisomie 21 ist eine Genommutation, weil sich die Anzahl der Chromosomen ändert.", "Die Zahl steckt im Namen.")
+cloze("Frauen, die ein verändertes Allel für Hämophilie auf einem X-Chromosom tragen, aber gesund sind, nennt man ___.",
+      [["Konduktorinnen", "Konduktorin", "Überträgerinnen", "Überträgerin"]],
+      "Konduktorinnen können das Allel an ihre Kinder weitergeben. Söhne erkranken dann mit 50 % Wahrscheinlichkeit.", "Überträgerin.")
+mc("Welche Chromosomen-Kombination liegt beim Klinefelter-Syndrom vor?", ["XXY", "X0", "XYY", "XX"], 0,
+   "Beim Klinefelter-Syndrom liegt ein zusätzliches X-Chromosom bei Männern vor (47, XXY). Es ist eine Genommutation der Gonosomen.",
+   "Ein X zu viel bei Männern.")
+mc("Welche Chromosomen-Kombination liegt beim Turner-Syndrom vor?", ["X0 (nur ein X-Chromosom)", "XXY", "XXX", "XY"], 0,
+   "Beim Turner-Syndrom fehlt ein Gonosom, betroffene Frauen haben nur ein X-Chromosom (45, X0).", "Ein Gonosom fehlt.")
+free("Erkläre, warum die Rot-Grün-Sehschwäche bei Männern häufiger vorkommt als bei Frauen.",
+     "Das Gen liegt auf dem X-Chromosom und das veränderte Allel ist rezessiv. Männer haben nur ein X-Chromosom, deshalb zeigt sich ein "
+     "verändertes Allel bei ihnen immer. Frauen haben zwei X-Chromosomen. Sie sind nur betroffen, wenn beide X das veränderte Allel tragen.",
+     ["Gen auf dem X-Chromosom", "rezessiv", "Männer XY, Frauen XX richtig begründet"])
+free("Nenne je ein Argument für und gegen den Anbau von transgenem Bt-Mais und bilde dir ein begründetes Urteil.",
+     "Dafür: Der Mais schützt sich selbst gegen den Maiszünsler, dadurch kann weniger Insektizid gespritzt werden. Dagegen: Das Bt-Gift könnte "
+     "auch andere Insekten schädigen, und Schädlinge können resistent werden. Urteil: zum Beispiel Anbau nur mit Begleitforschung und Regeln, "
+     "da Chancen und Risiken abgewogen werden müssen.",
+     ["ein sachliches Pro-Argument", "ein sachliches Contra-Argument", "begründetes eigenes Urteil"])
+
+
+more("humangenetik")
+order("Ordne die Mutationstypen nach der Größe des betroffenen Erbguts, vom kleinsten zum größten.",
+      ["Genmutation (einzelne Base)", "Chromosomenmutation (Chromosomenabschnitt)", "Genommutation (ganzes Chromosom oder Chromosomensatz)"],
+      "Genmutationen betreffen einzelne Basen, Chromosomenmutationen größere Abschnitte, Genommutationen die Zahl der Chromosomen.",
+      "Gen, Chromosom, Genom.")
+mc("Ein Gärtner zieht aus einem Löwenzahn zwei Hälften der Wurzel. Eine wächst im Tal, eine im Gebirge. Die Gebirgspflanze bleibt klein. Was zeigt der Versuch?",
+   ["Gleiche Erbanlagen können je nach Umwelt unterschiedliche Phänotypen hervorbringen.", "Im Gebirge entstehen Mutationen.",
+    "Die Pflanzen haben verschiedene Genotypen.", "Kleinwuchs wird an die Nachkommen vererbt."], 0,
+   "Beide Hälften sind genetisch gleich. Die Unterschiede sind Modifikationen, die durch Temperatur, Licht und Boden entstehen.",
+   "Die Pflanzen stammen von derselben Wurzel.")
+
+
+
+# ------------------------------------------------------------------ Kl. 10: Evolution
+TOPICS.append({"id": "evolution", "name": "Evolution und Evolution des Menschen", "grade": "10"})
+topic("evolution")
+multi("Welche Evolutionsfaktoren nennt die Synthetische Evolutionstheorie?", ["Mutation", "Rekombination", "Selektion", "Gendrift",
+      "Isolation", "Modifikation"], [0, 1, 2, 3, 4],
+      "Mutation, Rekombination, Selektion, Gendrift und Isolation verändern den Genpool einer Population. Modifikationen sind nicht erblich und daher kein Evolutionsfaktor.",
+      "Ein Begriff ist nicht erblich.")
+match("Ordne jedem Evolutionsfaktor seine Wirkung zu.",
+      [["Mutation", "erzeugt neue Allele"], ["Rekombination", "mischt vorhandene Allele neu"], ["Selektion", "begünstigt besser angepasste Individuen"],
+       ["Gendrift", "zufällige Veränderung der Allelhäufigkeit in kleinen Populationen"], ["Isolation", "unterbricht den Genfluss zwischen Populationen"]],
+      "Mutation und Rekombination schaffen Vielfalt, Selektion und Gendrift verändern die Häufigkeiten, Isolation trennt Genpools.",
+      "Welcher Faktor wirkt zufällig?")
+mc("Was versteht man unter dem Genpool einer Population?", ["die Gesamtheit aller Allele aller Individuen einer Population",
+   "alle Gene eines einzelnen Individuums", "ein Schwimmbad für Forschung", "die Chromosomen einer Keimzelle"], 0,
+   "Evolution bedeutet aus Sicht der Synthetischen Theorie: Die Häufigkeit von Allelen im Genpool verändert sich über Generationen.",
+   "Pool = Gesamtheit, Vorrat.")
+mc("Welche Definition entspricht dem populationsgenetischen Artbegriff?", ["Eine Art ist eine Fortpflanzungsgemeinschaft, deren Mitglieder fruchtbare Nachkommen zeugen können.",
+   "Eine Art umfasst alle Tiere, die gleich aussehen.", "Eine Art besteht aus allen Tieren eines Lebensraums.", "Eine Art sind alle Tiere mit gleicher Nahrung."], 0,
+   "Entscheidend ist, ob sich Individuen unter natürlichen Bedingungen miteinander fortpflanzen und fruchtbare Nachkommen haben können.",
+   "Es geht um Fortpflanzung.")
+tf("Pferd und Esel gehören zu verschiedenen Arten, obwohl sie gemeinsam Nachkommen (Maultiere) zeugen können.", True,
+   "Richtig. Maultiere sind fast immer unfruchtbar. Nach dem populationsgenetischen Artbegriff sind Pferd und Esel deshalb verschiedene Arten.",
+   "Sind Maultiere fruchtbar?")
+mc("Was versteht man unter Selektion?", ["Individuen mit vorteilhaften Merkmalen überleben häufiger und haben mehr Nachkommen.",
+   "Alle Individuen haben immer gleich viele Nachkommen.", "Lebewesen verändern sich gezielt, weil sie es brauchen.", "Neue Allele entstehen durch Strahlung."], 0,
+   "Durch Selektion werden vorteilhafte Allele über Generationen häufiger. Entscheidend ist der Fortpflanzungserfolg.",
+   "Selektion = Auslese.")
+mc("Warum werden Bakterien gegen Antibiotika resistent?", ["Durch zufällige Mutationen sind einige resistent, sie überleben die Behandlung und vermehren sich.",
+   "Die Bakterien lernen, das Antibiotikum zu vertragen.", "Das Antibiotikum verwandelt die Bakterien gezielt.", "Resistenz entsteht durch Modifikation."], 0,
+   "Das Antibiotikum wirkt als Selektionsfaktor: Empfindliche Bakterien sterben, resistente bleiben übrig. Deshalb Antibiotika nur nach ärztlicher Verordnung und vollständig einnehmen.",
+   "Mutation und Selektion.")
+tf("Lebewesen verändern sich in der Evolution gezielt, weil sie ein Merkmal brauchen.", False,
+   "Falsch. Mutationen entstehen zufällig und ungerichtet. Erst die Selektion begünstigt die Varianten, die zufällig besser angepasst sind.",
+   "Sind Mutationen gerichtet?")
+mc("Wie erklärte Lamarck den langen Hals der Giraffe?", ["Durch ständiges Strecken wurde der Hals länger und diese Veränderung wurde vererbt.",
+   "Giraffen mit zufällig längeren Hälsen hatten mehr Nachkommen.", "Durch Gendrift.", "Durch eine einzelne Mutation in einem Jahr."], 0,
+   "Lamarck nahm eine Vererbung erworbener Eigenschaften an. Diese Annahme gilt heute als widerlegt.", "Lamarck dachte an Gebrauch.")
+mc("Wie erklärt die Theorie Darwins den langen Hals der Giraffe?", ["Unter den Vorfahren gab es Variation. Tiere mit längerem Hals erreichten mehr Futter und hatten mehr Nachkommen.",
+   "Die Tiere streckten ihren Hals so lange, bis er länger wurde.", "Gott gab ihnen lange Hälse.", "Der Hals wuchs durch gutes Futter."], 0,
+   "Darwin erklärte Evolution durch Variabilität, Überproduktion von Nachkommen und natürliche Auslese.", "Variation und Auslese.")
+mc("In welchem Jahr veröffentlichte Charles Darwin sein Hauptwerk „Über die Entstehung der Arten“?", ["1859", "1759", "1953", "1905"], 0,
+   "Darwin veröffentlichte 1859 seine Theorie der Evolution durch natürliche Selektion. Er stützte sich unter anderem auf Beobachtungen seiner Weltreise mit der Beagle.",
+   "Mitte des 19. Jahrhunderts.")
+order("Ordne die Grundgedanken von Darwins Selektionstheorie.",
+      ["Lebewesen erzeugen mehr Nachkommen, als überleben können", "Die Nachkommen unterscheiden sich in ihren Merkmalen (Variabilität)",
+       "Es kommt zum Konkurrenzkampf um Ressourcen", "Besser angepasste Individuen überleben häufiger und pflanzen sich fort",
+       "Ihre Merkmale werden in der Population häufiger"],
+      "Überproduktion, Variabilität, Konkurrenz und Selektion führen über viele Generationen zu Angepasstheit.", "Am Ende steht die Veränderung der Population.")
+mc("Was versteht man unter Gendrift?", ["zufällige Veränderung von Allelhäufigkeiten, besonders in kleinen Populationen",
+   "gezielte Auslese durch Fressfeinde", "das Wandern von Genen zwischen Chromosomen", "die Entstehung neuer Allele durch Strahlung"], 0,
+   "Zum Beispiel überleben nach einer Naturkatastrophe zufällig nur wenige Individuen (Flaschenhalseffekt) oder wenige besiedeln eine Insel (Gründereffekt).",
+   "Drift = Treiben, zufällig.")
+match("Ordne die Beispiele zu.",
+      [["Wenige Vögel besiedeln eine neue Insel.", "Gründereffekt (Gendrift)"], ["Ein Sturm tötet zufällig 90 % einer kleinen Population.", "Flaschenhalseffekt (Gendrift)"],
+       ["Dunkle Birkenspanner werden auf rußigen Stämmen seltener gefressen.", "Selektion"]],
+      "Bei Gendrift entscheidet der Zufall, bei Selektion die Angepasstheit.", "Zufall oder Vorteil?")
+mc("Welche Rolle spielt die Isolation bei der Artbildung?", ["Sie verhindert den Genaustausch, sodass sich getrennte Populationen unabhängig verändern.",
+   "Sie erzeugt neue Allele.", "Sie verhindert Mutationen.", "Sie macht alle Individuen gleich."], 0,
+   "Ohne Genfluss können sich die Genpools zweier Populationen so weit auseinanderentwickeln, dass neue Arten entstehen.",
+   "Kein Austausch mehr.")
+order("Ordne die Schritte der Artbildung durch geografische Isolation.",
+      ["Eine Population wird durch ein Gebirge, Meer oder Fluss getrennt", "Es findet kein Genaustausch mehr statt",
+       "Mutation, Selektion und Gendrift verändern die Genpools unterschiedlich", "Es entsteht eine Fortpflanzungsbarriere",
+       "Zwei getrennte Arten sind entstanden"],
+      "So entstanden zum Beispiel die verschiedenen Darwinfinken auf den Galapagosinseln.", "Zuerst kommt die Trennung.")
+mc("Was zeigen die Darwinfinken auf den Galapagosinseln?", ["Aus einer Stammart entstanden durch Anpassung an verschiedene Nahrung viele Arten mit unterschiedlichen Schnäbeln.",
+   "Alle Finken sind gleich geblieben.", "Finken verändern ihren Schnabel durch Training.", "Vögel können nicht evolvieren."], 0,
+   "Diese Auffächerung in viele Arten nennt man adaptive Radiation.", "Achte auf die Schnäbel.")
+mc("Was sind Fossilien?", ["Überreste oder Spuren von Lebewesen aus früheren Erdzeitaltern", "heute lebende seltene Tiere",
+   "künstlich hergestellte Modelle", "Kristalle im Gestein"], 0,
+   "Versteinerungen, Abdrücke oder in Bernstein eingeschlossene Insekten zeigen, wie Lebewesen früher aussahen.", "Versteinerungen.")
+tf("In tieferen Gesteinsschichten findet man in der Regel ältere Fossilien als in höheren Schichten.", True,
+   "Richtig. Gesteinsschichten lagern sich nacheinander ab. Ungestörte untere Schichten sind älter.", "Was liegt unten in einem Stapel Zeitungen?")
+mc("Warum ist der Urvogel Archaeopteryx eine Mosaikform (Brückentier)?", ["Er hat Merkmale von Reptilien (Zähne, Schwanzwirbelsäule) und Vögeln (Federn).",
+   "Er ist halb Fisch, halb Säugetier.", "Er ist der Vorfahre aller Säugetiere.", "Er lebt heute noch."], 0,
+   "Mosaikformen vereinen Merkmale zweier Tiergruppen und belegen deren Verwandtschaft.", "Federn und Zähne.")
+mc("Was sind homologe Organe?", ["Organe mit gleichem Grundbauplan aufgrund gemeinsamer Abstammung, auch wenn sie verschiedene Funktionen haben",
+   "Organe mit gleicher Funktion, aber verschiedenem Bauplan", "Organe, die nur bei Pflanzen vorkommen", "Organe, die durch Modifikation entstehen"], 0,
+   "Beispiel: Der Arm des Menschen, der Flügel einer Fledermaus und die Flosse eines Wals haben dieselben Knochen.", "Gleiche Herkunft.")
+mc("Was sind konvergente (analoge) Organe?", ["Organe mit ähnlicher Funktion und Form, die unabhängig voneinander entstanden sind",
+   "Organe mit gleichem Bauplan aus gemeinsamer Abstammung", "Organe ohne Funktion", "Organe, die nur Säugetiere haben"], 0,
+   "Beispiel: Die Flügel von Vögeln und Insekten dienen dem Fliegen, sind aber völlig verschieden gebaut. Sie zeigen ähnliche Anpassung, keine nahe Verwandtschaft.",
+   "Gleiche Funktion, andere Herkunft.")
+match("Ordne die Beispiele zu: Homologie oder Konvergenz?",
+      [["Vorderbein der Katze und Flügel der Fledermaus", "Homologie"], ["Flügel des Vogels und Flügel der Biene", "Konvergenz"]],
+      "Homologie zeigt Verwandtschaft, Konvergenz nur ähnliche Anpassung an ähnliche Lebensweise.", "Gleiche Knochen oder nur gleiche Funktion?")
+tf("Die stromlinienförmige Körperform von Hai und Delfin ist ein Beispiel für Konvergenz.", True,
+   "Richtig. Hai (Fisch) und Delfin (Säugetier) sind nicht näher verwandt. Ihre ähnliche Form ist eine Anpassung an das schnelle Schwimmen.",
+   "Fisch und Säugetier.")
+mc("Was versteht man unter Archäogenetik?", ["die Untersuchung von DNA aus fossilen Funden und den Vergleich mit heutigen Lebewesen",
+   "das Ausgraben von Tempeln", "die Züchtung neuer Pflanzensorten", "die Untersuchung von Steinen"], 0,
+   "Aus Knochen von Neandertalern konnte DNA gewonnen werden. Der Vergleich zeigt zum Beispiel, dass viele heutige Menschen einen kleinen Anteil Neandertaler-DNA tragen.",
+   "Archäo = alt.")
+tf("Viele heute lebende Menschen außerhalb Afrikas tragen einen kleinen Anteil Neandertaler-DNA in ihrem Erbgut.", True,
+   "Richtig. Das zeigen Untersuchungen alter DNA. Svante Pääbo erhielt dafür 2022 den Nobelpreis für Physiologie oder Medizin.",
+   "Es gab Kontakte zwischen den Gruppen.")
+mc("Welche heute lebende Art ist mit dem Menschen am nächsten verwandt?", ["Schimpanse (und Bonobo)", "Gorilla", "Orang-Utan", "Makake"], 0,
+   "Mensch und Schimpanse hatten vor etwa 6 bis 7 Millionen Jahren gemeinsame Vorfahren. Sie stimmen in rund 98 % ihrer DNA-Sequenz überein.",
+   "Der Mensch stammt nicht vom Schimpansen ab, aber …")
+tf("Der Mensch stammt vom heutigen Schimpansen ab.", False,
+   "Falsch. Mensch und Schimpanse haben gemeinsame Vorfahren. Beide Linien haben sich seit der Trennung eigenständig weiterentwickelt.",
+   "Gemeinsame Vorfahren sind etwas anderes.")
+mc("Was zeigt ein Kladogramm?", ["die Verwandtschaftsbeziehungen von Arten in Form einer Verzweigung", "den Körperbau eines Tieres",
+   "die Nahrungskette eines Waldes", "den Chromosomensatz einer Zelle"], 0,
+   "Jede Verzweigung steht für einen gemeinsamen Vorfahren. Je später sich zwei Linien trennen, desto näher sind sie verwandt.",
+   "Klados = Zweig.")
+order("Ordne die Hominiden nach der Zeit ihres ersten Auftretens, vom ältesten zum jüngsten.",
+      ["Australopithecus afarensis („Lucy“)", "Homo erectus", "Homo neanderthalensis", "Homo sapiens"],
+      "Australopithecus lebte vor über 3 Millionen Jahren, Homo erectus ab knapp 2 Millionen Jahren, Neandertaler und Homo sapiens erst in den letzten Hunderttausenden Jahren.",
+      "Lucy ist am ältesten.")
+multi("Welche Merkmale kennzeichnen die Menschwerdung (Hominisation)?", ["aufrechter Gang", "Vergrößerung des Gehirns", "Werkzeugherstellung",
+      "Sprache und Kultur", "Rückbildung des Daumens"], [0, 1, 2, 3],
+      "Der Daumen wurde nicht zurückgebildet, sondern er ist beim Menschen besonders gut gegenüberstellbar (Präzisionsgriff).",
+      "Der Mensch hat einen besonders beweglichen Daumen.")
+mc("Wo entstand der moderne Mensch (Homo sapiens) nach heutigem Wissensstand?", ["in Afrika", "in Europa", "in Australien", "in Südamerika"], 0,
+   "Die ältesten Funde von Homo sapiens stammen aus Afrika und sind etwa 300 000 Jahre alt. Von dort breitete er sich über die Welt aus (Out-of-Africa).",
+   "Out of …")
+tf("Neue Fossilfunde und DNA-Analysen können das Bild von der Evolution des Menschen verändern.", True,
+   "Richtig. Wissenschaftliche Erkenntnisse sind vorläufig. Neue Funde haben zum Beispiel das Alter von Homo sapiens weiter zurückdatiert.",
+   "Wissenschaft ist vorläufig.")
+mc("Was versteht man unter kultureller Evolution?", ["die Weitergabe von Wissen, Fähigkeiten und Traditionen durch Lernen und Lehren",
+   "die Vererbung von Merkmalen über die DNA", "die Veränderung der Chromosomenzahl", "die Entstehung neuer Arten durch Isolation"], 0,
+   "Kulturelle Evolution läuft viel schneller als biologische Evolution, zum Beispiel bei Feuernutzung, Ackerbau, Schrift oder Technik.",
+   "Lernen statt Vererben.")
+mc("Welche Erkenntnis hält die Jenaer Erklärung (2019) aus Sicht der Biologie fest?", ["Es gibt beim Menschen keine biologisch begründbaren „Rassen“.",
+   "Menschen lassen sich in klar getrennte Rassen einteilen.", "Die Hautfarbe bestimmt die Intelligenz.", "Menschen haben je nach Herkunft unterschiedlich viele Chromosomen."], 0,
+   "Die genetischen Unterschiede innerhalb einer Gruppe sind meist größer als zwischen Gruppen. Merkmale wie die Hautfarbe ändern sich fließend und betreffen nur wenige Gene.",
+   "Was sagen genetische Daten?")
+tf("Die genetische Vielfalt innerhalb einer Bevölkerungsgruppe ist meist größer als die Unterschiede zwischen verschiedenen Gruppen.", True,
+   "Richtig. Deshalb lassen sich Menschen biologisch nicht sinnvoll in „Rassen“ einteilen. Alle heutigen Menschen gehören zur Art Homo sapiens.",
+   "Vergleiche innerhalb und zwischen Gruppen.")
+mc("Wie lässt sich die helle Hautfarbe vieler Menschen in nördlichen Breiten evolutionsbiologisch erklären?",
+   ["Bei wenig Sonnenlicht ist helle Haut vorteilhaft für die Bildung von Vitamin D.", "Menschen im Norden waschen sich häufiger.",
+    "Kälte bleicht die Haut dauerhaft.", "Helle Haut schützt besser vor UV-Strahlung."], 0,
+   "Die Hautfarbe ist eine Anpassung an die UV-Strahlung: Dunkle Haut schützt in sonnigen Regionen, helle Haut ermöglicht bei wenig Licht genug Vitamin-D-Bildung.",
+   "Vitamin D braucht UV-Licht.")
+cloze("Nach der Synthetischen Evolutionstheorie verändert sich in der Evolution die Häufigkeit von ___ im ___ einer Population.",
+      [["Allelen", "Allele", "Genen"], ["Genpool"]],
+      "Evolution ist die Veränderung des Genpools über Generationen.", "Ein Wort enthält „Pool“.")
+cloze("Organe mit gleichem Grundbauplan aufgrund gemeinsamer Abstammung heißen ___, ähnliche Organe ohne nahe Verwandtschaft heißen ___.",
+      [["homolog", "homologe Organe", "homologe"], ["analog", "konvergent", "analoge Organe", "analoge", "konvergente"]],
+      "Homologie belegt Verwandtschaft, Analogie (Konvergenz) zeigt ähnliche Anpassung.", "homo = gleich.")
+cloze("Fossile Lebewesen mit Merkmalen zweier Tiergruppen nennt man ___. Ein bekanntes Beispiel ist der Urvogel ___.",
+      [["Mosaikformen", "Brückentiere", "Mosaikform", "Brückentier", "Übergangsformen"], ["Archaeopteryx", "Archäopteryx"]],
+      "Archaeopteryx zeigt Merkmale von Reptilien und Vögeln.", "Der Urvogel lebte im Jura.")
+mc("Welche Aussage beschreibt Angepasstheit richtig?", ["Sie ist das Ergebnis eines langen Evolutionsprozesses, nicht die Absicht eines Lebewesens.",
+   "Ein Lebewesen passt sich absichtlich innerhalb seines Lebens genetisch an.", "Angepasstheit entsteht durch Modifikation und wird vererbt.",
+   "Angepasstheit ist bei allen Arten gleich."], 0,
+   "Man spricht in der Biologie lieber von Angepasstheit als von Anpassung, um zu betonen: Es ist ein Ergebnis der Evolution.",
+   "Ergebnis, nicht Absicht.")
+mc("Was ist die sexuelle Selektion?", ["Auslese durch die Partnerwahl, z. B. bevorzugen Weibchen Männchen mit auffälligen Merkmalen",
+   "Auslese durch Fressfeinde", "Auslese durch Kälte", "zufällige Veränderung der Allelhäufigkeit"], 0,
+   "Das prächtige Rad des Pfaus ist ein Beispiel. Es lockt Weibchen an, auch wenn es Fressfeinde anzieht.", "Denk an den Pfau.")
+tf("Mutationen sind für die Evolution wichtig, weil sie neue Allele und damit neue Variabilität schaffen.", True,
+   "Richtig. Ohne Mutationen gäbe es keine neuen Allele, auf die die Selektion wirken könnte.", "Woher kommen neue Allele?")
+mc("Birkenspanner kommen in einer hellen und einer dunklen Form vor. In der Industriezeit wurden die dunklen auf rußgeschwärzten Bäumen häufiger. Was erklärt das?",
+   ["Selektion durch Vögel: Die jeweils besser getarnte Form wurde seltener gefressen.", "Der Ruß färbte die Falter dunkel.",
+    "Die Falter wollten sich anpassen.", "Gendrift durch einen Sturm."], 0,
+   "Auf dunklen Stämmen waren dunkle Falter besser getarnt. Nach der Luftreinhaltung wurden die hellen Falter wieder häufiger.",
+   "Wer frisst Falter?")
+free("Erkläre mit der Synthetischen Evolutionstheorie, wie aus einer Vogelart auf dem Festland zwei Arten auf verschiedenen Inseln entstehen können.",
+     "Einige Vögel gelangen auf eine Insel und sind dann geografisch isoliert, es findet kein Genfluss mehr statt. Auf Insel und Festland entstehen "
+     "unterschiedliche Mutationen, Rekombination und Gendrift wirken, und durch unterschiedliche Umweltbedingungen werden andere Merkmale selektiert. "
+     "Über viele Generationen werden die Genpools so verschieden, dass sich die Vögel nicht mehr miteinander fortpflanzen können. Zwei Arten sind entstanden.",
+     ["Isolation", "Mutation/Rekombination/Gendrift/Selektion", "Fortpflanzungsbarriere als Kriterium für neue Art"])
+free("Erläutere den Unterschied zwischen Homologie und Konvergenz an je einem Beispiel.",
+     "Homologe Organe haben denselben Grundbauplan, weil sie von einem gemeinsamen Vorfahren stammen, zum Beispiel die Vordergliedmaßen von Mensch, "
+     "Fledermaus und Wal. Konvergente Organe sehen ähnlich aus oder haben dieselbe Funktion, sind aber unabhängig entstanden, zum Beispiel die Flügel "
+     "von Vogel und Schmetterling.",
+     ["Homologie richtig mit Beispiel", "Konvergenz richtig mit Beispiel"])
+
+
+more("evolution")
+short("Wie heißt der englische Naturforscher, der 1859 die Theorie der Evolution durch natürliche Selektion veröffentlichte? (Nachname)",
+      ["Darwin", "Charles Darwin"],
+      "Charles Darwin begründete mit seinem Buch über die Entstehung der Arten die moderne Abstammungslehre. Alfred Russel Wallace kam unabhängig zu ähnlichen Ideen.",
+      "Er reiste mit der Beagle zu den Galapagosinseln.")
+short("Wie heißt die Gesamtheit aller Allele einer Population mit einem Fachbegriff?", ["Genpool", "Gen-Pool", "der Genpool"],
+      "Evolution verändert die Allelhäufigkeiten im Genpool.", "Ein englisches Wort für Becken steckt darin.")
+short("Wie nennt man versteinerte Überreste oder Spuren von Lebewesen aus der Vorzeit?", ["Fossilien", "Fossil", "Fossile", "Versteinerungen"],
+      "Fossilien sind wichtige Belege für die Evolution. Sie zeigen, wie sich Lebewesen über lange Zeiträume verändert haben.",
+      "Vom lateinischen fossilis = ausgegraben.")
+
+
+
 def main(out):
-    pack = {"subject": "biologie", "version": 2, "title": "Biologie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "biologie", "version": 2, "title": "Biologie Klasse 7 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

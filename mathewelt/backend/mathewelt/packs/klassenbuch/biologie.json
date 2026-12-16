@@ -1,0 +1,119 @@
+{
+ "subject_words": [],
+ "keywords": {
+  "pflanze_transport": [
+   "osmose",
+   "diffusion",
+   "transpiration",
+   "kapillar",
+   "wassertransport",
+   "stofftransport",
+   "spaltoeffnung",
+   "laubblatt",
+   "plasmolyse",
+   "sprosspflanze"
+  ],
+  "fotosynthese": [
+   "fotosynth",
+   "photosynth",
+   "chlorophyll",
+   "chloroplast",
+   "lichtintensit",
+   "gewaechshaus",
+   "staerkenachweis",
+   "assimilation"
+  ],
+  "zellatmung_pilze": [
+   "zellatmung",
+   "gaerung",
+   "hefe",
+   "pilz",
+   "mitochondri",
+   "dissimilation",
+   "schimmel",
+   "atp"
+  ],
+  "umweltfaktoren": [
+   "umweltfaktor",
+   "abiotisch",
+   "biotisch",
+   "toleranz",
+   "raeuber",
+   "symbiose",
+   "parasit",
+   "konkurrenz",
+   "schattenblatt",
+   "lichtblatt"
+  ],
+  "oekosystem": [
+   "oekosystem",
+   "nahrungskette",
+   "nahrungsnetz",
+   "produzent",
+   "konsument",
+   "destruent",
+   "stoffkreislauf",
+   "energiefluss",
+   "nachhaltig",
+   "monokultur"
+  ],
+  "dna_zellteilung": [
+   "dna",
+   "replikation",
+   "mitose",
+   "meiose",
+   "chromosom",
+   "karyogramm",
+   "zellzyklus",
+   "nukleotid",
+   "zellteilung"
+  ],
+  "mendel": [
+   "mendel",
+   "erbgang",
+   "kreuzung",
+   "blutgruppe",
+   "dominant",
+   "rezessiv",
+   "intermediaer",
+   "kodominant",
+   "allel",
+   "hybrid"
+  ],
+  "proteinbiosynthese": [
+   "proteinbiosynth",
+   "transkription",
+   "translation",
+   "codesonne",
+   "codon",
+   "mrna",
+   "trna",
+   "ribosom",
+   "genetisch"
+  ],
+  "humangenetik": [
+   "mutation",
+   "humangenetik",
+   "stammbaum",
+   "erbkrank",
+   "trisomie",
+   "gentechnik",
+   "modifikation",
+   "praenatal",
+   "transgen",
+   "insulin"
+  ],
+  "evolution": [
+   "evolution",
+   "selektion",
+   "darwin",
+   "artbildung",
+   "fossil",
+   "homolog",
+   "hominid",
+   "gendrift",
+   "abstammung",
+   "menschwerdung"
+  ]
+ }
+}
