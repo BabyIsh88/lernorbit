@@ -135,6 +135,83 @@
    "primaerschluessel",
    "abfrage",
    "kardinalitaet"
+  ],
+  "texte9": [
+   "formatvorlage",
+   "inhaltsverzeichnis",
+   "fussnote",
+   "quellenverzeichnis",
+   "textverarbeitung",
+   "dokumentvorlage",
+   "plagiat",
+   "zitat",
+   "textmarke"
+  ],
+  "meinung9": [
+   "filterblase",
+   "echokammer",
+   "personalisier",
+   "profiling",
+   "algorithmus",
+   "deepfake",
+   "meinungsbildung",
+   "teilhabe",
+   "plattform"
+  ],
+  "desinfo9": [
+   "desinformation",
+   "falschmeldung",
+   "hatespeech",
+   "hassrede",
+   "cybermobbing",
+   "netiquette",
+   "quellenpruef",
+   "faktencheck",
+   "propaganda"
+  ],
+  "spiele10": [
+   "computerspiel",
+   "spielwelt",
+   "lootbox",
+   "streak",
+   "pay to win",
+   "gamification",
+   "jugendmedienschutz",
+   "mobile game",
+   "scratch"
+  ],
+  "netz10": [
+   "netzwerk",
+   "router",
+   "ip-adresse",
+   "client",
+   "server",
+   "paket",
+   "routing",
+   "protokoll",
+   "domain"
+  ],
+  "netzsicher10": [
+   "firewall",
+   "verschluessel",
+   "phishing",
+   "https",
+   "malware",
+   "passwort",
+   "netzsperre",
+   "sicherheit"
+  ],
+  "bigdata10": [
+   "big data",
+   "sensordaten",
+   "crawling",
+   "tracking",
+   "metadaten",
+   "mittelwert",
+   "median",
+   "datenanalyse",
+   "visualisier",
+   "string"
   ]
  }
 }

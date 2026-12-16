@@ -114,6 +114,89 @@
    "gendrift",
    "abstammung",
    "menschwerdung"
+  ],
+  "q_membran": [
+   "biomembran",
+   "membran",
+   "osmose",
+   "diffusion",
+   "zellmembran",
+   "plasmolyse",
+   "stofftransport",
+   "cytologie",
+   "prokaryot",
+   "eukaryot"
+  ],
+  "q_enzyme": [
+   "enzym",
+   "katalase",
+   "substrat",
+   "hemmung",
+   "inhibitor",
+   "aktivierungsenergie",
+   "biokatalysator"
+  ],
+  "q_foto": [
+   "fotosynthese",
+   "photosynthese",
+   "chlorophyll",
+   "calvin",
+   "lichtreaktion",
+   "dunkelreaktion",
+   "chloroplast",
+   "thylakoid"
+  ],
+  "q_atmung": [
+   "zellatmung",
+   "glykolyse",
+   "gaerung",
+   "citratzyklus",
+   "atmungskette",
+   "mitochondri",
+   "stoffwechsel"
+  ],
+  "q_neuro": [
+   "neuron",
+   "nervenzelle",
+   "aktionspotenzial",
+   "aktionspotential",
+   "ruhepotenzial",
+   "ruhepotential",
+   "synapse",
+   "neurobiologie",
+   "erregung"
+  ],
+  "q_oeko": [
+   "oekologie",
+   "toleranz",
+   "sukzession",
+   "sukzession",
+   "raeuber",
+   "kohlenstoffkreislauf",
+   "stickstoffkreislauf",
+   "nahrungsnetz",
+   "biodiversitaet"
+  ],
+  "q_molgen": [
+   "molekulargenetik",
+   "replikation",
+   "transkription",
+   "translation",
+   "proteinbiosynthese",
+   "genregulation",
+   "epigenetik",
+   "gentechnik",
+   "mutation"
+  ],
+  "q_immun": [
+   "immun",
+   "antikoerper",
+   "antigen",
+   "impfung",
+   "allergie",
+   "abwehr",
+   "antibiotika",
+   "lymphozyt"
   ]
  }
 }

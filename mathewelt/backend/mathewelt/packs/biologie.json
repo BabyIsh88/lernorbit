@@ -1,7 +1,7 @@
 {
  "subject": "biologie",
  "version": 2,
- "title": "Biologie Klasse 7 bis 10 (Gymnasium Thüringen)",
+ "title": "Biologie Klasse 7 bis 12 (Gymnasium Thüringen)",
  "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27",
  "topics": [
   {
@@ -115,6 +115,46 @@
    "id": "evolution",
    "name": "Evolution und Evolution des Menschen",
    "grade": "10"
+  },
+  {
+   "id": "q_membran",
+   "name": "Cytologie: Zelle, Biomembran und Stofftransport",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_enzyme",
+   "name": "Enzymatik",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_foto",
+   "name": "Fotosynthese: Licht- und Dunkelreaktion",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_atmung",
+   "name": "Zellatmung, Gärungen und Stoffwechsel",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_neuro",
+   "name": "Neurobiologie: Neuron, Potenziale und Synapse",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_oeko",
+   "name": "Ökologie: Populationen, Stoffkreisläufe und Sukzession",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_molgen",
+   "name": "Molekulargenetik, Genregulation und Gentechnik",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_immun",
+   "name": "Immunbiologie",
+   "grade": "11/12"
   }
  ],
  "tasks": [
@@ -11918,6 +11958,5852 @@
    ],
    "hint": "Vom lateinischen fossilis = ausgegraben.",
    "explain": "Fossilien sind wichtige Belege für die Evolution. Sie zeigen, wie sich Lebewesen über lange Zeiträume verändert haben."
+  },
+  {
+   "id": "bio-q_membran-01",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welches Merkmal unterscheidet eine Prokaryotenzelle (Procyte) grundlegend von einer Eukaryotenzelle (Eucyte)?",
+   "options": [
+    "Sie besitzt keinen von einer Hülle umgebenen Zellkern.",
+    "Sie besitzt keine Zellmembran.",
+    "Sie besitzt keine Ribosomen.",
+    "Sie besitzt keine DNA."
+   ],
+   "answer": 0,
+   "hint": "Der Name Eukaryot bedeutet „mit echtem Kern“.",
+   "explain": "Bei Procyten liegt die DNA frei im Cytoplasma (Kernäquivalent, Nucleoid). Zellmembran, Ribosomen und DNA haben beide Zelltypen."
+  },
+  {
+   "id": "bio-q_membran-02",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welche Aussage zur Größe stimmt in der Regel?",
+   "options": [
+    "Eucyten sind meist deutlich größer als Procyten.",
+    "Procyten sind meist deutlich größer als Eucyten.",
+    "Beide Zelltypen sind etwa gleich groß.",
+    "Procyten sind immer mit bloßem Auge sichtbar."
+   ],
+   "answer": 0,
+   "hint": "Denke an Bakterien und Zellen deines Körpers im Vergleich.",
+   "explain": "Procyten messen meist 1 bis 5 µm, Eucyten oft 10 bis 100 µm."
+  },
+  {
+   "id": "bio-q_membran-03",
+   "topic": "q_membran",
+   "format": "multi",
+   "q": "Welche Strukturen kommen in typischen Eucyten, aber NICHT in Bakterienzellen vor?",
+   "options": [
+    "Mitochondrien",
+    "Endoplasmatisches Reticulum",
+    "Golgi-Apparat",
+    "Ribosomen",
+    "Zellmembran",
+    "Plasmid"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Membranumhüllte Organellen (Kompartimente) sind typisch für Eucyten. Ribosomen und Zellmembran haben auch Bakterien, Plasmide gibt es vor allem bei Bakterien."
+  },
+  {
+   "id": "bio-q_membran-04",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was versteht man unter Kompartimentierung der Eucyte?",
+   "options": [
+    "die Aufteilung der Zelle in membranumgrenzte Reaktionsräume",
+    "die Teilung der Zelle in zwei Tochterzellen",
+    "die Aufnahme von Stoffen durch Vesikel",
+    "das Wachstum der Zellwand"
+   ],
+   "answer": 0,
+   "explain": "Durch Membranen entstehen getrennte Räume mit eigenem Milieu, in denen unterschiedliche Reaktionen gleichzeitig ablaufen können, ohne sich zu stören."
+  },
+  {
+   "id": "bio-q_membran-05",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "Die Kompartimentierung ermöglicht es, dass in einer Zelle gleichzeitig Reaktionen mit gegensätzlichen Milieubedingungen ablaufen.",
+   "answer": true,
+   "explain": "Richtig. Zum Beispiel arbeiten Lysosomen im sauren Milieu, während das Cytoplasma etwa neutral ist."
+  },
+  {
+   "id": "bio-q_membran-06",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welches Modell beschreibt den Aufbau der Biomembran?",
+   "options": [
+    "Flüssig-Mosaik-Modell",
+    "Schlüssel-Schloss-Modell",
+    "Doppelhelix-Modell",
+    "Gleitfilament-Modell"
+   ],
+   "answer": 0,
+   "explain": "Im Flüssig-Mosaik-Modell schwimmen Proteine wie ein Mosaik in der beweglichen Lipiddoppelschicht."
+  },
+  {
+   "id": "bio-q_membran-07",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Wie sind die Phospholipide in der Biomembran angeordnet?",
+   "options": [
+    "als Doppelschicht, Köpfe nach außen, Schwänze nach innen",
+    "als Doppelschicht, Köpfe nach innen, Schwänze nach außen",
+    "als einfache Schicht mit allen Köpfen nach außen",
+    "ungeordnet im Cytoplasma verteilt"
+   ],
+   "answer": 0,
+   "hint": "Hydrophil = wasserliebend.",
+   "explain": "Die hydrophilen Köpfe zeigen zum wässrigen Milieu, die hydrophoben Fettsäureschwänze liegen im Membraninneren."
+  },
+  {
+   "id": "bio-q_membran-08",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welche Eigenschaft hat der Kopf eines Phospholipids?",
+   "options": [
+    "hydrophil (wasserlöslich)",
+    "hydrophob (wasserabweisend)",
+    "lipophil (fettlöslich)",
+    "unpolar"
+   ],
+   "answer": 0,
+   "explain": "Der Phosphatrest mit Glycerin ist polar und wechselwirkt mit Wasser, die Fettsäureschwänze sind unpolar."
+  },
+  {
+   "id": "bio-q_membran-09",
+   "topic": "q_membran",
+   "format": "cloze",
+   "q": "Phospholipide haben einen ___ Kopf und zwei ___ Fettsäureschwänze.",
+   "gaps": [
+    [
+     "hydrophilen",
+     "hydrophil",
+     "polaren",
+     "wasserliebenden"
+    ],
+    [
+     "hydrophoben",
+     "hydrophob",
+     "unpolaren",
+     "wasserabweisenden"
+    ]
+   ],
+   "explain": "Diese Doppelnatur (amphiphil) ist die Grundlage der Lipiddoppelschicht."
+  },
+  {
+   "id": "bio-q_membran-10",
+   "topic": "q_membran",
+   "format": "multi",
+   "q": "Welche Bestandteile findet man in der Biomembran?",
+   "options": [
+    "Phospholipide",
+    "Membranproteine",
+    "Cholesterin (bei Tieren)",
+    "Glykoproteine",
+    "Cellulosefasern",
+    "DNA-Doppelhelix"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Cellulose bildet die Zellwand außerhalb der Membran, DNA liegt im Kern oder Nucleoid."
+  },
+  {
+   "id": "bio-q_membran-11",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welche Aufgabe haben Kanal- und Carrierproteine in der Membran?",
+   "options": [
+    "Sie ermöglichen den Durchtritt bestimmter Stoffe.",
+    "Sie speichern Erbinformation.",
+    "Sie bilden Energie aus Licht.",
+    "Sie bauen Proteine zusammen."
+   ],
+   "answer": 0,
+   "explain": "Transportproteine machen die Membran selektiv permeabel: Nur bestimmte Teilchen kommen hindurch."
+  },
+  {
+   "id": "bio-q_membran-12",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was bedeutet „selektiv permeabel“ für die Biomembran?",
+   "options": [
+    "Sie lässt manche Stoffe leichter durch als andere.",
+    "Sie lässt alle Stoffe ungehindert durch.",
+    "Sie lässt keinerlei Stoffe durch.",
+    "Sie lässt nur Wasser durch."
+   ],
+   "answer": 0,
+   "explain": "Kleine unpolare Moleküle und Wasser passieren leicht, große oder geladene Teilchen brauchen Transportproteine."
+  },
+  {
+   "id": "bio-q_membran-13",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "Geladene Ionen wie Na⁺ können die Lipiddoppelschicht ohne Transportprotein leicht durchdringen.",
+   "answer": false,
+   "explain": "Falsch. Das unpolare Membraninnere ist für Ionen eine Barriere, sie brauchen Kanäle oder Pumpen."
+  },
+  {
+   "id": "bio-q_membran-14",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was ist Diffusion?",
+   "options": [
+    "die selbstständige Teilchenbewegung vom Ort höherer zum Ort niedrigerer Konzentration",
+    "der Transport gegen ein Konzentrationsgefälle unter ATP-Verbrauch",
+    "die Aufnahme fester Partikel durch Einstülpung",
+    "die Teilung des Zellkerns"
+   ],
+   "answer": 0,
+   "explain": "Diffusion beruht auf der ungerichteten Wärmebewegung der Teilchen und führt zum Konzentrationsausgleich. Sie benötigt keine Energie von der Zelle."
+  },
+  {
+   "id": "bio-q_membran-15",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was versteht man unter Osmose?",
+   "options": [
+    "Diffusion von Wasser durch eine selektiv permeable Membran",
+    "Diffusion von Gasen in die Luft",
+    "aktiver Ionentransport mit ATP",
+    "Auflösung der Zellwand"
+   ],
+   "answer": 0,
+   "explain": "Wasser strömt durch die Membran in Richtung der höher konzentrierten Lösung, wenn gelöste Teilchen die Membran nicht passieren können."
+  },
+  {
+   "id": "bio-q_membran-16",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Eine Zelle liegt in einer Lösung, deren Teilchenkonzentration höher ist als im Zellinneren. Wie nennt man diese Außenlösung?",
+   "options": [
+    "hypertonisch",
+    "hypotonisch",
+    "isotonisch",
+    "osmoneutral"
+   ],
+   "answer": 0,
+   "hint": "hyper = über, hypo = unter.",
+   "explain": "Hypertonisch: mehr gelöste Teilchen als in der Zelle. Wasser verlässt die Zelle."
+  },
+  {
+   "id": "bio-q_membran-17",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was passiert mit einer tierischen Zelle (z. B. rotem Blutkörperchen) in destilliertem Wasser?",
+   "options": [
+    "Sie nimmt Wasser auf, schwillt an und kann platzen.",
+    "Sie schrumpft.",
+    "Sie bleibt unverändert.",
+    "Sie bildet eine Zellwand."
+   ],
+   "answer": 0,
+   "explain": "Destilliertes Wasser ist hypotonisch gegenüber der Zelle. Wasser strömt hinein. Ohne Zellwand platzt die Zelle (Hämolyse)."
+  },
+  {
+   "id": "bio-q_membran-18",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was ist Plasmolyse?",
+   "options": [
+    "Das Ablösen des Protoplasten von der Zellwand bei Wasserverlust der Pflanzenzelle",
+    "Das Aufplatzen einer tierischen Zelle",
+    "Die Aufnahme von Wasser durch Wurzelhaare",
+    "Die Neubildung der Zellwand"
+   ],
+   "answer": 0,
+   "explain": "In hypertonischer Lösung verliert die Vakuole Wasser, der Protoplast schrumpft und löst sich von der Zellwand."
+  },
+  {
+   "id": "bio-q_membran-19",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Wie nennt man die Rückkehr einer plasmolysierten Pflanzenzelle in den Normalzustand nach Zugabe von Wasser?",
+   "options": [
+    "Deplasmolyse",
+    "Hämolyse",
+    "Endocytose",
+    "Turgorverlust"
+   ],
+   "answer": 0,
+   "explain": "Durch Wasseraufnahme dehnt sich der Protoplast wieder aus und legt sich an die Zellwand."
+  },
+  {
+   "id": "bio-q_membran-20",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welche Rolle hat der Turgor in Pflanzenzellen?",
+   "options": [
+    "Der Druck des Protoplasten gegen die Zellwand stabilisiert krautige Pflanzenteile.",
+    "Er bildet ATP.",
+    "Er transportiert Zucker in Vesikeln.",
+    "Er bestimmt die Zellkernteilung."
+   ],
+   "answer": 0,
+   "explain": "Bei ausreichend Wasser ist die Zelle prall (turgeszent). Welken entsteht bei Turgorverlust."
+  },
+  {
+   "id": "bio-q_membran-21",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "In einer isotonischen Lösung kommt es netto zu keiner Wasserbewegung in oder aus der Zelle.",
+   "answer": true,
+   "explain": "Richtig. Gleich viele Wasserteilchen strömen in beide Richtungen (dynamisches Gleichgewicht)."
+  },
+  {
+   "id": "bio-q_membran-22",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Wodurch unterscheiden sich einfache und erleichterte Diffusion?",
+   "options": [
+    "Bei der erleichterten Diffusion helfen Kanal- oder Carrierproteine, beide laufen ohne ATP ab.",
+    "Erleichterte Diffusion braucht ATP.",
+    "Einfache Diffusion läuft gegen das Konzentrationsgefälle.",
+    "Es gibt keinen Unterschied."
+   ],
+   "answer": 0,
+   "explain": "Beide Formen folgen dem Konzentrationsgefälle. Bei der erleichterten Diffusion passieren Teilchen (z. B. Glucose, Ionen) über Proteine."
+  },
+  {
+   "id": "bio-q_membran-23",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was kennzeichnet aktiven Transport?",
+   "options": [
+    "Transport gegen das Konzentrationsgefälle unter Energieverbrauch",
+    "Transport mit dem Konzentrationsgefälle ohne Energie",
+    "Transport nur von Wasser",
+    "Transport ausschließlich in Vesikeln"
+   ],
+   "answer": 0,
+   "explain": "Für den Transport gegen das Gefälle wird meist ATP gespalten."
+  },
+  {
+   "id": "bio-q_membran-24",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welche Funktion hat die Natrium-Kalium-Pumpe?",
+   "options": [
+    "Sie transportiert Na⁺ aus der Zelle und K⁺ in die Zelle unter ATP-Verbrauch.",
+    "Sie transportiert Na⁺ in die Zelle und K⁺ heraus ohne Energie.",
+    "Sie pumpt Wasser durch die Membran.",
+    "Sie baut ATP auf."
+   ],
+   "answer": 0,
+   "explain": "Pro Zyklus werden 3 Na⁺ nach außen und 2 K⁺ nach innen befördert. So entsteht ein Ionengefälle (wichtig für das Ruhepotenzial)."
+  },
+  {
+   "id": "bio-q_membran-25",
+   "topic": "q_membran",
+   "format": "cloze",
+   "q": "Die Na-K-Pumpe befördert ___ Natrium-Ionen nach außen und ___ Kalium-Ionen nach innen.",
+   "gaps": [
+    [
+     "3",
+     "drei"
+    ],
+    [
+     "2",
+     "zwei"
+    ]
+   ],
+   "explain": "3 Na⁺ nach außen, 2 K⁺ nach innen: Dabei wird ein ATP gespalten."
+  },
+  {
+   "id": "bio-q_membran-26",
+   "topic": "q_membran",
+   "format": "match",
+   "q": "Ordne die Transportart ihrer Eigenschaft zu.",
+   "pairs": [
+    [
+     "Einfache Diffusion",
+     "ohne Protein, mit dem Gefälle"
+    ],
+    [
+     "Erleichterte Diffusion",
+     "über Kanal oder Carrier, mit dem Gefälle"
+    ],
+    [
+     "Primär aktiver Transport",
+     "Pumpe spaltet ATP direkt, gegen das Gefälle"
+    ],
+    [
+     "Sekundär aktiver Transport",
+     "nutzt das Gefälle eines anderen Stoffes als Antrieb"
+    ]
+   ],
+   "explain": "Beim sekundär aktiven Transport (Symport/Antiport) wird der Antrieb indirekt durch ein zuvor aufgebautes Ionengefälle geliefert."
+  },
+  {
+   "id": "bio-q_membran-27",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Wie wird bei einem sekundär aktiven Transport (z. B. Glucose-Na⁺-Symport) die Energie bereitgestellt?",
+   "options": [
+    "durch das Natrium-Gefälle, das zuvor von einer ATP-verbrauchenden Pumpe aufgebaut wurde",
+    "direkt durch Spaltung von ATP am Transporter",
+    "durch Licht",
+    "durch die Zellwand"
+   ],
+   "answer": 0,
+   "explain": "Na⁺ strömt mit dem Gefälle in die Zelle und zieht Glucose mit. Das Gefälle hat die Na-K-Pumpe aufgebaut."
+  },
+  {
+   "id": "bio-q_membran-28",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was ist Endocytose?",
+   "options": [
+    "Aufnahme von Stoffen durch Einstülpung der Membran und Abschnürung eines Vesikels",
+    "Abgabe von Stoffen durch Verschmelzen von Vesikeln mit der Membran",
+    "Diffusion durch Kanäle",
+    "Pumpen von Ionen"
+   ],
+   "answer": 0,
+   "explain": "Endocytose bringt große Teilchen oder Flüssigkeitströpfchen (Phagocytose, Pinocytose) in die Zelle."
+  },
+  {
+   "id": "bio-q_membran-29",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Was ist Exocytose?",
+   "options": [
+    "Vesikel verschmelzen mit der Zellmembran und geben ihren Inhalt nach außen ab.",
+    "Die Zelle nimmt Partikel auf.",
+    "Die Zelle teilt sich.",
+    "Ionen werden durch Kanäle geschleust."
+   ],
+   "answer": 0,
+   "explain": "So setzen Zellen z. B. Hormone, Verdauungsenzyme oder Neurotransmitter frei."
+  },
+  {
+   "id": "bio-q_membran-30",
+   "topic": "q_membran",
+   "format": "match",
+   "q": "Ordne den Begriff dem Vorgang zu.",
+   "pairs": [
+    [
+     "Phagocytose",
+     "Aufnahme fester Partikel"
+    ],
+    [
+     "Pinocytose",
+     "Aufnahme von Flüssigkeitströpfchen"
+    ],
+    [
+     "Exocytose",
+     "Abgabe von Stoffen aus Vesikeln"
+    ],
+    [
+     "Osmose",
+     "Wasserdiffusion durch eine Membran"
+    ]
+   ],
+   "explain": "Phagocytose („Zellfressen“), Pinocytose („Zelltrinken“) und Exocytose sind vesikelvermittelter Transport, Osmose ist Diffusion von Wasser."
+  },
+  {
+   "id": "bio-q_membran-31",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Wie kommt der Membranfluss zustande?",
+   "options": [
+    "Membranstücke werden über Vesikel zwischen ER, Golgi-Apparat und Zellmembran ständig weitergegeben.",
+    "Die Zellmembran wird bei jeder Mitose neu gebildet.",
+    "Lipide diffundieren durch die Kernporen.",
+    "Die Zellwand liefert Membranmaterial."
+   ],
+   "answer": 0,
+   "explain": "Einstülpung (Endocytose) und Verschmelzung (Exocytose) halten die Fläche der Zellmembran im Gleichgewicht."
+  },
+  {
+   "id": "bio-q_membran-32",
+   "topic": "q_membran",
+   "format": "order",
+   "q": "Bringe die Schritte der Endocytose in die richtige Reihenfolge.",
+   "items": [
+    "Teilchen bindet an die Zelloberfläche",
+    "Die Membran stülpt sich ein",
+    "Ein Vesikel wird abgeschnürt",
+    "Das Vesikel wandert ins Cytoplasma"
+   ],
+   "explain": "Die Membran umschließt das Teilchen, das als Vesikel in die Zelle gelangt."
+  },
+  {
+   "id": "bio-q_membran-33",
+   "topic": "q_membran",
+   "format": "order",
+   "q": "Ordne die Vorgänge nach dem Zugeben konzentrierter Salzlösung zu einer Zwiebelzelle.",
+   "items": [
+    "Außenlösung ist hypertonisch",
+    "Wasser verlässt die Vakuole",
+    "Der Protoplast schrumpft",
+    "Er löst sich von der Zellwand (Plasmolyse)"
+   ],
+   "explain": "Die Zellwand ist starr, deshalb löst sich der schrumpfende Protoplast von ihr."
+  },
+  {
+   "id": "bio-q_membran-34",
+   "topic": "q_membran",
+   "format": "short",
+   "q": "Wie heißt der Vorgang, bei dem sich der Protoplast einer Pflanzenzelle in hypertonischer Lösung von der Zellwand löst?",
+   "answers": [
+    "Plasmolyse"
+   ],
+   "hint": "Eine Silbe des Wortes bedeutet „Auflösen“ (-lyse).",
+   "explain": "Plasmolyse. Zurück in Wasser tritt Deplasmolyse ein."
+  },
+  {
+   "id": "bio-q_membran-35",
+   "topic": "q_membran",
+   "format": "short",
+   "q": "Welches Molekül liefert der Na-K-Pumpe die Energie? (Abkürzung)",
+   "answers": [
+    "ATP",
+    "Adenosintriphosphat"
+   ],
+   "explain": "ATP wird in ADP und Phosphat gespalten, die frei werdende Energie treibt die Pumpe an."
+  },
+  {
+   "id": "bio-q_membran-36",
+   "topic": "q_membran",
+   "format": "short",
+   "q": "Wie nennt man die Lösung, die dieselbe Teilchenkonzentration hat wie das Zellinnere?",
+   "answers": [
+    "isotonisch",
+    "isoton",
+    "isotone Lösung"
+   ],
+   "explain": "In einer isotonischen Lösung bleibt das Zellvolumen konstant (z. B. 0,9 % NaCl für Blutzellen)."
+  },
+  {
+   "id": "bio-q_membran-37",
+   "topic": "q_membran",
+   "format": "short",
+   "q": "Welches Modell beschreibt Proteine, die in einer beweglichen Lipidschicht „schwimmen“? (Name des Modells)",
+   "answers": [
+    "Flüssig-Mosaik-Modell",
+    "Fluid-Mosaic-Modell",
+    "Flüssig-Mosaik",
+    "Fluessig-Mosaik-Modell"
+   ],
+   "explain": "Singer und Nicolson stellten das Modell 1972 vor."
+  },
+  {
+   "id": "bio-q_membran-38",
+   "topic": "q_membran",
+   "format": "short",
+   "q": "Wie heißt die Membran, die die Vakuole der Pflanzenzelle umgibt? (ein Wort)",
+   "answers": [
+    "Tonoplast"
+   ],
+   "hint": "Beginnt mit „Tono“.",
+   "explain": "Der Tonoplast umhüllt die Vakuole und regelt den Stoffaustausch mit dem Cytoplasma."
+  },
+  {
+   "id": "bio-q_membran-39",
+   "topic": "q_membran",
+   "format": "cloze",
+   "q": "Wasser bewegt sich bei der ___ durch eine ___ Membran in Richtung der höher konzentrierten Lösung.",
+   "gaps": [
+    [
+     "Osmose"
+    ],
+    [
+     "selektiv permeable",
+     "semipermeable",
+     "selektiv durchlässige",
+     "halbdurchlässige",
+     "teildurchlässige"
+    ]
+   ],
+   "explain": "Wasser folgt dem Konzentrationsgefälle des Wassers, also strömt es dahin, wo mehr gelöste Teilchen sind."
+  },
+  {
+   "id": "bio-q_membran-40",
+   "topic": "q_membran",
+   "format": "cloze",
+   "q": "Eine Pflanzenzelle in hypotonischer Lösung wird ___, die Zellwand verhindert das ___.",
+   "gaps": [
+    [
+     "turgeszent",
+     "prall",
+     "straff"
+    ],
+    [
+     "Platzen",
+     "Zerplatzen",
+     "Aufplatzen"
+    ]
+   ],
+   "explain": "Der Wanddruck hält dem Innendruck stand, deshalb platzen Pflanzenzellen nicht."
+  },
+  {
+   "id": "bio-q_membran-41",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "Plasmolyse kann auch bei tierischen Zellen auftreten, weil sie eine Zellwand haben.",
+   "answer": false,
+   "explain": "Falsch. Tierische Zellen haben keine Zellwand, es gibt dort keinen Protoplasten, der sich ablösen könnte."
+  },
+  {
+   "id": "bio-q_membran-42",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "Aktiver Transport kann Stoffe entgegen einem Konzentrationsgefälle anreichern.",
+   "answer": true,
+   "explain": "Richtig. Dafür ist Energie (meist ATP) nötig."
+  },
+  {
+   "id": "bio-q_membran-43",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "Die Biomembran ist starr und unbeweglich.",
+   "answer": false,
+   "explain": "Falsch. Lipide und viele Proteine können sich seitlich bewegen, die Membran ist flüssig-beweglich."
+  },
+  {
+   "id": "bio-q_membran-44",
+   "topic": "q_membran",
+   "format": "tf",
+   "q": "Cholesterin in tierischen Membranen beeinflusst deren Fließfähigkeit.",
+   "answer": true,
+   "explain": "Richtig. Es macht die Membran bei Wärme etwas fester und verhindert bei Kälte starkes Erstarren."
+  },
+  {
+   "id": "bio-q_membran-45",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Worauf beruht die Fähigkeit der Membran, Zellen voneinander und vom Außenmilieu abzugrenzen?",
+   "options": [
+    "auf der Lipiddoppelschicht mit hydrophobem Inneren",
+    "auf der Cellulose",
+    "auf dem Zellkern",
+    "auf den Ribosomen"
+   ],
+   "answer": 0,
+   "explain": "Das hydrophobe Innere ist eine Barriere für wasserlösliche und geladene Stoffe."
+  },
+  {
+   "id": "bio-q_membran-46",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welche Rolle spielen Glykoproteine auf der Zelloberfläche?",
+   "options": [
+    "Sie wirken bei der Erkennung von Zellen und beim Signalempfang mit.",
+    "Sie speichern Energie.",
+    "Sie bauen Fette ab.",
+    "Sie bilden die Zellwand."
+   ],
+   "answer": 0,
+   "explain": "Zuckerketten an Proteinen dienen als Erkennungsmerkmale, z. B. beim Immunsystem oder bei Blutgruppen."
+  },
+  {
+   "id": "bio-q_membran-47",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welcher Nachweis passt zum Nachweis von Stärke in Pflanzenzellen?",
+   "options": [
+    "Lugolsche Lösung (blauschwarz)",
+    "Fehling-Lösung (blau zu rot)",
+    "Biuret-Reagenz (violett)",
+    "Sudan-III (rot, Fett)"
+   ],
+   "answer": 0,
+   "explain": "Iod-Kaliumiodid-Lösung (Lugol) färbt Stärke blauschwarz. Fehling zeigt reduzierende Zucker (z. B. Glucose), Biuret Proteine."
+  },
+  {
+   "id": "bio-q_membran-48",
+   "topic": "q_membran",
+   "format": "mc",
+   "q": "Welcher Nachweis zeigt Proteine?",
+   "options": [
+    "Biuret-Reaktion (violett)",
+    "Lugolsche Lösung",
+    "Fehling-Probe",
+    "Kalkwasser-Probe"
+   ],
+   "answer": 0,
+   "explain": "Mit Kupfer(II)-Ionen in alkalischer Lösung färben Peptidbindungen violett."
+  },
+  {
+   "id": "bio-q_membran-49",
+   "topic": "q_membran",
+   "format": "free",
+   "q": "Erkläre, warum Pflanzen bei Düngung mit zu viel Salz „verbrennen“ (welken), obwohl der Boden feucht ist.",
+   "model": "Zu viel Salz im Boden macht die Bodenlösung hypertonisch gegenüber den Wurzelzellen. Wasser strömt durch Osmose aus den Zellen in den Boden, die Zellen verlieren Turgor und es kann zur Plasmolyse kommen. Die Pflanze welkt, obwohl Wasser vorhanden ist.",
+   "criteria": [
+    "Bodenlösung hypertonisch",
+    "Osmose: Wasser fließt aus der Zelle",
+    "Turgorverlust/Plasmolyse"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_membran-50",
+   "topic": "q_membran",
+   "format": "free",
+   "q": "Vergleiche Procyte und Eucyte in einer kleinen Tabelle oder in Stichpunkten (mindestens drei Merkmale).",
+   "model": "Procyte: kein Zellkern (Nucleoid), keine membranumhüllten Organellen, kleine 70S-Ribosomen, meist 1 bis 5 µm, ringförmige DNA. Eucyte: Zellkern mit Kernhülle, Organellen wie Mitochondrien/ER/Golgi, 80S-Ribosomen, meist 10 bis 100 µm, lineare Chromosomen.",
+   "criteria": [
+    "Kern/Nucleoid",
+    "Organellen/Kompartimente",
+    "Größe oder Ribosomen oder DNA-Form"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_enzyme-01",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was sind Enzyme?",
+   "options": [
+    "Biokatalysatoren, meist Proteine, die chemische Reaktionen beschleunigen",
+    "Speicherstoffe der Zelle",
+    "Bausteine der Zellwand",
+    "Hormone, die Gene ablesen"
+   ],
+   "answer": 0,
+   "explain": "Enzyme senken die Aktivierungsenergie und gehen unverändert aus der Reaktion hervor."
+  },
+  {
+   "id": "bio-q_enzyme-02",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie wirkt ein Enzym auf die Aktivierungsenergie einer Reaktion?",
+   "options": [
+    "Es senkt sie.",
+    "Es erhöht sie.",
+    "Es verändert sie nicht.",
+    "Es macht sie negativ."
+   ],
+   "answer": 0,
+   "explain": "Durch die Senkung der Aktivierungsenergie läuft die Reaktion bei Körpertemperatur schnell genug ab."
+  },
+  {
+   "id": "bio-q_enzyme-03",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Ein Enzym verschiebt die Lage des chemischen Gleichgewichts einer Reaktion.",
+   "answer": false,
+   "explain": "Falsch. Es beschleunigt nur die Einstellung des Gleichgewichts, Hin- und Rückreaktion werden gleichermaßen beschleunigt."
+  },
+  {
+   "id": "bio-q_enzyme-04",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Ein Enzym wird bei der Katalyse verbraucht.",
+   "answer": false,
+   "explain": "Falsch. Es liegt nach der Reaktion unverändert vor und kann erneut arbeiten."
+  },
+  {
+   "id": "bio-q_enzyme-05",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie nennt man den Stoff, der von einem Enzym umgesetzt wird?",
+   "options": [
+    "Substrat",
+    "Produkt",
+    "Coenzym",
+    "Inhibitor"
+   ],
+   "answer": 0,
+   "explain": "Das Enzym bindet das Substrat im aktiven Zentrum und wandelt es in Produkte um."
+  },
+  {
+   "id": "bio-q_enzyme-06",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was ist das aktive Zentrum?",
+   "options": [
+    "die Region des Enzyms, an der das Substrat gebunden und umgesetzt wird",
+    "der Zellkern",
+    "das Produkt der Reaktion",
+    "die Zellmembran"
+   ],
+   "answer": 0,
+   "explain": "Im aktiven Zentrum bestimmen wenige Aminosäuren die Bindung und Umsetzung des Substrats."
+  },
+  {
+   "id": "bio-q_enzyme-07",
+   "topic": "q_enzyme",
+   "format": "cloze",
+   "q": "Der Eiweißanteil eines zusammengesetzten Enzyms heißt ___, der nicht proteinhafte Helfer heißt ___.",
+   "gaps": [
+    [
+     "Apoenzym",
+     "Apoprotein"
+    ],
+    [
+     "Cofaktor",
+     "Coenzym",
+     "Co-Faktor",
+     "Cofaktoren"
+    ]
+   ],
+   "explain": "Apoenzym und Cofaktor bilden zusammen das aktive Holoenzym. Organische Cofaktoren nennt man Coenzyme (z. B. NAD⁺), anorganische sind oft Metall-Ionen."
+  },
+  {
+   "id": "bio-q_enzyme-08",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie heißt das vollständige, aktive Enzym aus Apoenzym und Cofaktor?",
+   "options": [
+    "Holoenzym",
+    "Isoenzym",
+    "Proenzym",
+    "Substratenzym"
+   ],
+   "answer": 0,
+   "explain": "Holo = ganz, vollständig."
+  },
+  {
+   "id": "bio-q_enzyme-09",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was versteht man unter Substratspezifität?",
+   "options": [
+    "Ein Enzym setzt nur ein bestimmtes Substrat (oder eine Substratgruppe) um.",
+    "Ein Enzym wirkt bei jedem Stoff.",
+    "Ein Substrat kann nur einmal verwendet werden.",
+    "Ein Enzym besteht nur aus einem Substrat."
+   ],
+   "answer": 0,
+   "explain": "Die räumliche Struktur des aktiven Zentrums passt nur zu bestimmten Substraten."
+  },
+  {
+   "id": "bio-q_enzyme-10",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was versteht man unter Wirkungs- bzw. Reaktionsspezifität?",
+   "options": [
+    "Ein Enzym katalysiert nur eine bestimmte Reaktionsart.",
+    "Ein Enzym wirkt bei jeder Temperatur.",
+    "Ein Enzym wirkt nur in Pflanzen.",
+    "Ein Enzym wird nur einmal gebildet."
+   ],
+   "answer": 0,
+   "explain": "Z. B. spaltet Katalase Wasserstoffperoxid, aber sie hydrolysiert keine Stärke."
+  },
+  {
+   "id": "bio-q_enzyme-11",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Welches Modell erklärt die Passung von Substrat und aktivem Zentrum durch starre, komplementäre Formen?",
+   "options": [
+    "Schlüssel-Schloss-Prinzip",
+    "Induced-fit-Modell",
+    "Flüssig-Mosaik-Modell",
+    "Z-Schema"
+   ],
+   "answer": 0,
+   "explain": "Emil Fischer verglich Enzym und Substrat mit Schloss und Schlüssel."
+  },
+  {
+   "id": "bio-q_enzyme-12",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was besagt das Induced-fit-Modell?",
+   "options": [
+    "Das aktive Zentrum passt sich beim Binden des Substrats in seiner Form an.",
+    "Das Substrat verändert das Enzym dauerhaft.",
+    "Das Enzym ist vollkommen starr.",
+    "Substrat und Produkt sehen gleich aus."
+   ],
+   "answer": 0,
+   "explain": "Nach Koshland wird die Passform durch Bindung „induziert“, das erklärt die Wirkung auf Substratgruppen."
+  },
+  {
+   "id": "bio-q_enzyme-13",
+   "topic": "q_enzyme",
+   "format": "order",
+   "q": "Bringe den Ablauf einer enzymatischen Reaktion in die richtige Reihenfolge.",
+   "items": [
+    "Substrat bindet an das aktive Zentrum (Enzym-Substrat-Komplex)",
+    "Die Aktivierungsenergie wird gesenkt, das Substrat wird umgesetzt",
+    "Enzym-Produkt-Komplex bildet sich",
+    "Das Produkt löst sich, das Enzym liegt unverändert vor"
+   ],
+   "explain": "Das freie Enzym kann sofort ein weiteres Substratmolekül binden."
+  },
+  {
+   "id": "bio-q_enzyme-14",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was geschieht mit einem Enzym bei sehr hoher Temperatur (z. B. 80 °C)?",
+   "options": [
+    "Es wird denaturiert und verliert seine Wirkung.",
+    "Es arbeitet noch schneller.",
+    "Es wird zum Substrat.",
+    "Es bildet mehr aktive Zentren."
+   ],
+   "answer": 0,
+   "explain": "Hohe Temperaturen zerstören die räumliche Struktur (Tertiärstruktur) des Proteins, das aktive Zentrum passt nicht mehr."
+  },
+  {
+   "id": "bio-q_enzyme-15",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie wirkt sich eine Temperaturerhöhung von 10 °C unterhalb des Optimums in etwa auf die Reaktionsgeschwindigkeit aus?",
+   "options": [
+    "Sie steigt etwa auf das Doppelte bis Dreifache (RGT-Regel).",
+    "Sie sinkt auf die Hälfte.",
+    "Sie bleibt gleich.",
+    "Sie wird null."
+   ],
+   "answer": 0,
+   "explain": "RGT-Regel: Teilchen bewegen sich schneller und stoßen häufiger zusammen, deshalb steigt die Geschwindigkeit. Erst über dem Optimum überwiegt die Denaturierung."
+  },
+  {
+   "id": "bio-q_enzyme-16",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Welche Kurve zeigt die Abhängigkeit der Enzymaktivität von der Temperatur typischerweise?",
+   "options": [
+    "eine Optimumkurve mit steilem Abfall nach dem Maximum",
+    "eine Gerade, die immer weiter ansteigt",
+    "eine waagerechte Linie",
+    "eine Kurve, die bei null Grad am höchsten ist"
+   ],
+   "answer": 0,
+   "explain": "Zuerst steigt die Aktivität, am Optimum (beim Menschen ca. 37 °C) ist sie maximal, dann sinkt sie durch Denaturierung."
+  },
+  {
+   "id": "bio-q_enzyme-17",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Bei tiefen Temperaturen werden Enzyme denaturiert und dauerhaft zerstört.",
+   "answer": false,
+   "explain": "Falsch. Kälte verlangsamt nur die Bewegung der Teilchen. Die Enzymstruktur bleibt erhalten, die Aktivität steigt beim Erwärmen wieder an."
+  },
+  {
+   "id": "bio-q_enzyme-18",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Pepsin arbeitet im Magen bei etwa pH 2, Trypsin im Dünndarm bei etwa pH 8. Was folgt daraus?",
+   "options": [
+    "Jedes Enzym hat sein eigenes pH-Optimum.",
+    "Alle Enzyme haben pH 7 als Optimum.",
+    "Der pH-Wert beeinflusst Enzyme nicht.",
+    "Enzyme arbeiten nur im Sauren."
+   ],
+   "answer": 0,
+   "explain": "Der pH-Wert verändert die Ladungen der Aminosäurereste im Enzym und damit seine Struktur."
+  },
+  {
+   "id": "bio-q_enzyme-19",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie wirkt ein pH-Wert weit abseits des Optimums auf ein Enzym?",
+   "options": [
+    "Ladungen im Enzym ändern sich, die Struktur und das aktive Zentrum werden gestört.",
+    "Das Substrat wird zum Enzym.",
+    "Die Aktivierungsenergie steigt auf null.",
+    "Die Produkte werden zu Substraten."
+   ],
+   "answer": 0,
+   "explain": "Ionenbindungen und Wasserstoffbrücken, die die Tertiärstruktur halten, werden gestört."
+  },
+  {
+   "id": "bio-q_enzyme-20",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie verändert sich die Reaktionsgeschwindigkeit bei steigender Substratkonzentration (Enzymmenge konstant)?",
+   "options": [
+    "Sie steigt zunächst an und erreicht dann einen Sättigungswert.",
+    "Sie steigt immer linear weiter.",
+    "Sie sinkt sofort.",
+    "Sie bleibt immer gleich."
+   ],
+   "answer": 0,
+   "explain": "Bei hoher Substratkonzentration sind alle aktiven Zentren besetzt (Sättigung), mehr Substrat bringt keine weitere Beschleunigung."
+  },
+  {
+   "id": "bio-q_enzyme-21",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was kann man im Sättigungsbereich tun, um die Reaktionsgeschwindigkeit weiter zu erhöhen?",
+   "options": [
+    "die Enzymkonzentration erhöhen",
+    "noch mehr Substrat zugeben",
+    "die Lösung verdünnen",
+    "einen Inhibitor zugeben"
+   ],
+   "answer": 0,
+   "explain": "Im Sättigungsbereich ist die Enzymmenge der begrenzende Faktor."
+  },
+  {
+   "id": "bio-q_enzyme-22",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Bei Enzymmangel und Substratüberschuss hängt die Reaktionsgeschwindigkeit von der Enzymmenge ab.",
+   "answer": true,
+   "explain": "Richtig, die aktiven Zentren sind alle besetzt. Mehr Enzym heißt mehr aktive Zentren."
+  },
+  {
+   "id": "bio-q_enzyme-23",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie wirken Schwermetall-Ionen wie Hg²⁺ oder Pb²⁺ auf Enzyme?",
+   "options": [
+    "Sie binden z. B. an SH-Gruppen, verändern die Struktur und hemmen oder zerstören die Enzymwirkung.",
+    "Sie sind Cofaktoren aller Enzyme.",
+    "Sie senken die Aktivierungsenergie.",
+    "Sie haben keinen Einfluss."
+   ],
+   "answer": 0,
+   "explain": "Schwermetalle reagieren mit Schwefelgruppen der Aminosäuren (Cystein) und lösen Disulfidbrücken oder blockieren das aktive Zentrum. Das ist die Ursache ihrer Giftigkeit."
+  },
+  {
+   "id": "bio-q_enzyme-24",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was ist die kompetitive Hemmung?",
+   "options": [
+    "Ein Hemmstoff ähnelt dem Substrat und konkurriert um das aktive Zentrum.",
+    "Ein Hemmstoff bindet an eine andere Stelle und verformt das Enzym.",
+    "Das Enzym wird durch Hitze zerstört.",
+    "Das Produkt wird verbraucht."
+   ],
+   "answer": 0,
+   "explain": "Der kompetitive Hemmstoff blockiert das aktive Zentrum, aber er wird nicht umgesetzt. Mehr Substrat kann die Hemmung zurückdrängen."
+  },
+  {
+   "id": "bio-q_enzyme-25",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie lässt sich eine kompetitive Hemmung verringern?",
+   "options": [
+    "durch Erhöhung der Substratkonzentration",
+    "durch Erhöhung der Temperatur auf 90 °C",
+    "durch Zugabe von mehr Inhibitor",
+    "durch Zugabe von Säure"
+   ],
+   "answer": 0,
+   "explain": "Bei hoher Substratkonzentration konkurriert das Substrat erfolgreich mit dem Hemmstoff um das aktive Zentrum."
+  },
+  {
+   "id": "bio-q_enzyme-26",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was ist die allosterische Regulation?",
+   "options": [
+    "Ein Effektor bindet außerhalb des aktiven Zentrums und verändert dessen Form (Hemmung oder Aktivierung).",
+    "Ein Hemmstoff blockiert das aktive Zentrum direkt.",
+    "Das Substrat wird zum Produkt.",
+    "Das Enzym wird von Ribosomen gebildet."
+   ],
+   "answer": 0,
+   "explain": "Das allosterische Zentrum ist eine zweite Bindestelle. Die Bindung des Effektors ändert die Konformation des Enzyms."
+  },
+  {
+   "id": "bio-q_enzyme-27",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wie wirkt sich eine hohe Substratkonzentration auf die allosterische Hemmung aus?",
+   "options": [
+    "Sie kann sie nicht aufheben, da der Hemmstoff nicht um das aktive Zentrum konkurriert.",
+    "Sie hebt sie vollständig auf.",
+    "Sie verdoppelt sie.",
+    "Sie macht das Enzym zum Substrat."
+   ],
+   "answer": 0,
+   "explain": "Das ist der Unterschied zur kompetitiven Hemmung."
+  },
+  {
+   "id": "bio-q_enzyme-28",
+   "topic": "q_enzyme",
+   "format": "cloze",
+   "q": "Bei der ___ Hemmung bindet der Hemmstoff im aktiven Zentrum, bei der ___ Regulation an eine andere Stelle des Enzyms.",
+   "gaps": [
+    [
+     "kompetitiven",
+     "kompetitive"
+    ],
+    [
+     "allosterischen",
+     "allosterische"
+    ]
+   ],
+   "explain": "Beide Mechanismen regeln die Enzymaktivität, unterscheiden sich aber in der Bindestelle."
+  },
+  {
+   "id": "bio-q_enzyme-29",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Was ist Feedbackhemmung (Endprodukthemmung)?",
+   "options": [
+    "Das Endprodukt einer Synthesekette hemmt das erste Enzym der Kette.",
+    "Das Substrat hemmt das letzte Enzym.",
+    "Das Enzym wird von der Zellwand gehemmt.",
+    "Das Substrat verlässt die Zelle."
+   ],
+   "answer": 0,
+   "explain": "So wird nicht mehr Produkt gebildet als die Zelle braucht. Die Hemmung ist meist allosterisch und reversibel."
+  },
+  {
+   "id": "bio-q_enzyme-30",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Welchen Vorteil hat die Feedbackhemmung für die Zelle?",
+   "options": [
+    "Sie vermeidet Überproduktion und Verschwendung von Ausgangsstoffen.",
+    "Sie erhöht die Temperatur.",
+    "Sie vermehrt die Enzyme.",
+    "Sie baut die Zellwand ab."
+   ],
+   "answer": 0,
+   "explain": "Das Endprodukt wirkt als Regelgröße im Sinne einer negativen Rückkopplung."
+  },
+  {
+   "id": "bio-q_enzyme-31",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Bei der Feedbackhemmung wird meist das erste Enzym einer Stoffwechselkette gehemmt.",
+   "answer": true,
+   "explain": "Richtig. So werden keine unnötigen Zwischenprodukte angehäuft."
+  },
+  {
+   "id": "bio-q_enzyme-32",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wofür ist die Katalase wichtig?",
+   "options": [
+    "Sie spaltet das Zellgift Wasserstoffperoxid in Wasser und Sauerstoff.",
+    "Sie baut Stärke zu Maltose ab.",
+    "Sie spaltet Eiweiße im Magen.",
+    "Sie bildet ATP."
+   ],
+   "answer": 0,
+   "explain": "2 H₂O₂ → 2 H₂O + O₂. Der Sauerstoff zeigt sich als Schäumen bei Kartoffel oder Leber."
+  },
+  {
+   "id": "bio-q_enzyme-33",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Du gibst frische Kartoffelstückchen in Wasserstoffperoxid und es schäumt. Welches Gas entsteht, das du mit der Glimmspanprobe nachweisen kannst?",
+   "options": [
+    "Sauerstoff",
+    "Kohlenstoffdioxid",
+    "Wasserstoff",
+    "Stickstoff"
+   ],
+   "answer": 0,
+   "explain": "Katalase setzt Sauerstoff frei, ein glimmender Span flammt auf."
+  },
+  {
+   "id": "bio-q_enzyme-34",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Du gibst gekochte Kartoffelstückchen in Wasserstoffperoxid und es schäumt nicht. Wie erklärst du das?",
+   "options": [
+    "Die Katalase wurde durch Kochen denaturiert.",
+    "Die Katalase ist durch Kochen aktiver geworden.",
+    "Gekochte Kartoffeln enthalten keinen Zucker.",
+    "Wasserstoffperoxid wird gekocht nicht zersetzt."
+   ],
+   "answer": 0,
+   "explain": "Durch Hitze verliert das Enzym die Struktur seines aktiven Zentrums."
+  },
+  {
+   "id": "bio-q_enzyme-35",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Welches Enzym spaltet Stärke im Mund zu Maltose?",
+   "options": [
+    "Amylase",
+    "Lipase",
+    "Pepsin",
+    "Katalase"
+   ],
+   "answer": 0,
+   "explain": "Die Speichelamylase beginnt bereits im Mund den Stärkeabbau."
+  },
+  {
+   "id": "bio-q_enzyme-36",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Wozu dienen Proteasen in Waschmitteln?",
+   "options": [
+    "Sie spalten Eiweißflecken wie Blut oder Ei.",
+    "Sie lösen Fett.",
+    "Sie bleichen Farbstoffe.",
+    "Sie lösen Kalk."
+   ],
+   "answer": 0,
+   "explain": "Enzyme erlauben ein Waschen bei niedriger Temperatur und sparen Energie. Lipasen spalten Fette, Amylasen Stärke."
+  },
+  {
+   "id": "bio-q_enzyme-37",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Welches Enzym wird in der Lebensmittelherstellung zur Käseherstellung genutzt?",
+   "options": [
+    "Labenzym (Chymosin), das Milcheiweiß gerinnen lässt",
+    "Katalase",
+    "Amylase aus Speichel",
+    "DNA-Polymerase"
+   ],
+   "answer": 0,
+   "explain": "Chymosin spaltet Caseine der Milch, die Milch dickt ein."
+  },
+  {
+   "id": "bio-q_enzyme-38",
+   "topic": "q_enzyme",
+   "format": "match",
+   "q": "Ordne dem Enzym seine Wirkung zu.",
+   "pairs": [
+    [
+     "Amylase",
+     "spaltet Stärke"
+    ],
+    [
+     "Lipase",
+     "spaltet Fette"
+    ],
+    [
+     "Protease",
+     "spaltet Proteine"
+    ],
+    [
+     "Katalase",
+     "spaltet Wasserstoffperoxid"
+    ]
+   ],
+   "explain": "Der Name eines Enzyms nennt oft das Substrat plus Endung -ase."
+  },
+  {
+   "id": "bio-q_enzyme-39",
+   "topic": "q_enzyme",
+   "format": "match",
+   "q": "Ordne die Begriffe der Beschreibung zu.",
+   "pairs": [
+    [
+     "Substrat",
+     "Stoff, der umgesetzt wird"
+    ],
+    [
+     "Produkt",
+     "Stoff, der entsteht"
+    ],
+    [
+     "Aktives Zentrum",
+     "Bindestelle für das Substrat"
+    ],
+    [
+     "Inhibitor",
+     "Stoff, der die Enzymaktivität verringert"
+    ]
+   ],
+   "explain": "Diese Begriffe sind Grundlage jeder Enzymaufgabe."
+  },
+  {
+   "id": "bio-q_enzyme-40",
+   "topic": "q_enzyme",
+   "format": "short",
+   "q": "Wie nennt man das Zerstören der räumlichen Struktur eines Proteins durch Hitze oder Säure?",
+   "answers": [
+    "Denaturierung",
+    "Denaturieren",
+    "Denaturation"
+   ],
+   "hint": "Das Wort beginnt mit „De-“.",
+   "explain": "Bei der Denaturierung bleibt die Primärstruktur erhalten, höhere Strukturebenen gehen verloren."
+  },
+  {
+   "id": "bio-q_enzyme-41",
+   "topic": "q_enzyme",
+   "format": "short",
+   "q": "Wie nennt man Stoffe, die die Aktivität eines Enzyms herabsetzen?",
+   "answers": [
+    "Inhibitoren",
+    "Inhibitor",
+    "Hemmstoffe",
+    "Hemmstoff"
+   ],
+   "explain": "Inhibitoren wirken kompetitiv, allosterisch oder durch Schädigung der Struktur."
+  },
+  {
+   "id": "bio-q_enzyme-42",
+   "topic": "q_enzyme",
+   "format": "short",
+   "q": "Wie heißt das Enzym, das Wasserstoffperoxid zersetzt?",
+   "answers": [
+    "Katalase",
+    "Catalase"
+   ],
+   "explain": "Katalase ist in fast allen Zellen vorhanden, besonders in Peroxisomen."
+  },
+  {
+   "id": "bio-q_enzyme-43",
+   "topic": "q_enzyme",
+   "format": "short",
+   "q": "Wie nennt man organische Cofaktoren, die Gruppen oder Elektronen übertragen (z. B. NAD⁺)?",
+   "answers": [
+    "Coenzyme",
+    "Coenzym",
+    "Cosubstrate"
+   ],
+   "explain": "Viele Coenzyme leiten sich von Vitaminen ab."
+  },
+  {
+   "id": "bio-q_enzyme-44",
+   "topic": "q_enzyme",
+   "format": "short",
+   "q": "Welcher Forscher stellte das Schlüssel-Schloss-Prinzip auf? (Nachname)",
+   "answers": [
+    "Fischer",
+    "Emil Fischer"
+   ],
+   "explain": "Emil Fischer formulierte es 1894."
+  },
+  {
+   "id": "bio-q_enzyme-45",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Die Enzymaktivität hängt nur von der Temperatur ab.",
+   "answer": false,
+   "explain": "Falsch. Auch pH-Wert, Substrat- und Enzymkonzentration, Inhibitoren und Cofaktoren beeinflussen sie."
+  },
+  {
+   "id": "bio-q_enzyme-46",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Enzyme sind spezifisch, weil das aktive Zentrum eine bestimmte räumliche Struktur hat.",
+   "answer": true,
+   "explain": "Richtig. Struktur bestimmt Funktion."
+  },
+  {
+   "id": "bio-q_enzyme-47",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "Welche Aussage zu Enzymen im Experiment stimmt?",
+   "options": [
+    "Eine Kontrolle ohne Enzym zeigt, dass die Reaktion ohne das Enzym viel langsamer abläuft.",
+    "Eine Kontrolle ist bei Enzymversuchen überflüssig.",
+    "Enzyme liefern bei jedem Versuch gleiche Ergebnisse unabhängig von der Temperatur.",
+    "Zur Kontrolle gibt man immer Säure dazu."
+   ],
+   "answer": 0,
+   "explain": "Kontrollversuche zeigen, dass die beobachtete Wirkung auf das Enzym zurückgeht."
+  },
+  {
+   "id": "bio-q_enzyme-48",
+   "topic": "q_enzyme",
+   "format": "mc",
+   "q": "In einem Versuch steigt die Enzymaktivität bis 40 °C, fällt zwischen 45 und 60 °C auf null und steigt nach Abkühlen nicht wieder. Was zeigt das?",
+   "options": [
+    "Die Denaturierung ist irreversibel.",
+    "Das Enzym ist bei Kälte zerstört.",
+    "Das Enzym wirkt nur bei 60 °C.",
+    "Das Substrat ist verbraucht."
+   ],
+   "answer": 0,
+   "explain": "Nach der Denaturierung kehrt die Struktur nicht zurück, die Aktivität bleibt verloren."
+  },
+  {
+   "id": "bio-q_enzyme-49",
+   "topic": "q_enzyme",
+   "format": "tf",
+   "q": "Die Entwicklung enzymbasierter Waschmittel hilft, Energie zu sparen, weil bei niedrigeren Temperaturen gewaschen werden kann.",
+   "answer": true,
+   "explain": "Richtig. Enzyme arbeiten bei 30 bis 40 °C effektiv."
+  },
+  {
+   "id": "bio-q_enzyme-50",
+   "topic": "q_enzyme",
+   "format": "free",
+   "q": "Erkläre, warum eine kompetitive Hemmung bei hoher Substratkonzentration schwächer wird, eine allosterische aber nicht.",
+   "model": "Beim kompetitiven Hemmstoff konkurrieren Hemmstoff und Substrat um das aktive Zentrum. Bei viel Substrat besetzt das Substrat das aktive Zentrum häufiger, die Hemmung nimmt ab. Beim allosterischen Hemmstoff bindet der Effektor an eine andere Stelle und verformt das aktive Zentrum, dort konkurriert er nicht mit dem Substrat. Mehr Substrat hebt die Hemmung nicht auf.",
+   "criteria": [
+    "Konkurrenz um das aktive Zentrum",
+    "allosterisch: andere Bindestelle",
+    "Substratmenge wirkt nur bei kompetitiver Hemmung"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_enzyme-51",
+   "topic": "q_enzyme",
+   "format": "free",
+   "q": "Beschreibe die Regulation einer Synthesekette durch Feedbackhemmung und begründe den Nutzen.",
+   "model": "Das Endprodukt der Kette bindet allosterisch an das erste Enzym und hemmt es. Sinkt die Menge des Endprodukts, löst es sich, das Enzym wird wieder aktiv. So bleibt die Menge des Endprodukts bedarfsgerecht und die Zelle spart Stoffe und Energie.",
+   "criteria": [
+    "Endprodukt hemmt erstes Enzym",
+    "allosterisch/reversibel",
+    "Nutzen: bedarfsgerecht, spart Ressourcen"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_foto-01",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie lautet die Summengleichung der Fotosynthese?",
+   "options": [
+    "6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O",
+    "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O",
+    "6 CO₂ + 6 O₂ → C₆H₁₂O₆ + 6 H₂O",
+    "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂"
+   ],
+   "answer": 0,
+   "hint": "Fotosynthese ist der Gegenspieler der Zellatmung.",
+   "explain": "Aus Kohlenstoffdioxid und Wasser entstehen mit Lichtenergie Glucose und Sauerstoff. Die Gleichung mit 12 H₂O zeigt, dass 6 Wassermoleküle neu entstehen; gekürzt ergibt sich 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂."
+  },
+  {
+   "id": "bio-q_foto-02",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "In welchem Zellorganell läuft die Fotosynthese ab?",
+   "options": [
+    "Chloroplast",
+    "Mitochondrium",
+    "Zellkern",
+    "Golgi-Apparat"
+   ],
+   "answer": 0,
+   "explain": "Chloroplasten enthalten Thylakoide mit Chlorophyll und das Stroma."
+  },
+  {
+   "id": "bio-q_foto-03",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wo laufen die lichtabhängigen Reaktionen (Primärreaktion) ab?",
+   "options": [
+    "an den Thylakoidmembranen",
+    "im Stroma",
+    "im Cytoplasma",
+    "im Zellkern"
+   ],
+   "answer": 0,
+   "explain": "In der Thylakoidmembran liegen Fotosysteme, Elektronentransportkette und ATP-Synthase."
+  },
+  {
+   "id": "bio-q_foto-04",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wo läuft der Calvin-Zyklus (Sekundärreaktion) ab?",
+   "options": [
+    "im Stroma des Chloroplasten",
+    "in der Thylakoidmembran",
+    "im Mitochondrium",
+    "in der Vakuole"
+   ],
+   "answer": 0,
+   "explain": "Das Stroma enthält die Enzyme des Calvin-Zyklus."
+  },
+  {
+   "id": "bio-q_foto-05",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welche Produkte der lichtabhängigen Reaktion werden im Calvin-Zyklus gebraucht?",
+   "options": [
+    "ATP und NADPH + H⁺",
+    "Glucose und Sauerstoff",
+    "CO₂ und Wasser",
+    "ADP und NADP⁺"
+   ],
+   "answer": 0,
+   "explain": "ATP liefert Energie, NADPH + H⁺ liefert Wasserstoff als Reduktionsmittel."
+  },
+  {
+   "id": "bio-q_foto-06",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Woher stammt der bei der Fotosynthese freigesetzte Sauerstoff?",
+   "options": [
+    "aus der Spaltung (Fotolyse) von Wasser",
+    "aus dem Kohlenstoffdioxid",
+    "aus der Glucose",
+    "aus der Luft im Stroma"
+   ],
+   "answer": 0,
+   "explain": "Mit Tracer-Methoden (Wasser mit ¹⁸O) wurde gezeigt, dass der Sauerstoff aus dem Wasser stammt."
+  },
+  {
+   "id": "bio-q_foto-07",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie hat man gezeigt, dass der Sauerstoff aus dem Wasser stammt?",
+   "options": [
+    "Mit markiertem Wasser (H₂¹⁸O) erschien das schwere Isotop im Sauerstoff.",
+    "Durch Wiegen der Pflanze.",
+    "Durch Messen der Temperatur.",
+    "Mit Kalkwasser."
+   ],
+   "answer": 0,
+   "explain": "Tracer-Methode: Radioaktive oder schwere Isotope machen den Weg von Atomen sichtbar."
+  },
+  {
+   "id": "bio-q_foto-08",
+   "topic": "q_foto",
+   "format": "cloze",
+   "q": "Bei der Fotolyse wird ___ gespalten, dabei entstehen ___, Protonen und Elektronen.",
+   "gaps": [
+    [
+     "Wasser",
+     "H₂O",
+     "H2O"
+    ],
+    [
+     "Sauerstoff",
+     "O₂",
+     "O2"
+    ]
+   ],
+   "explain": "2 H₂O → O₂ + 4 H⁺ + 4 e⁻. Die Elektronen füllen das Fotosystem II auf."
+  },
+  {
+   "id": "bio-q_foto-09",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welche Pigmente gehören zu den Fotosynthesepigmenten?",
+   "options": [
+    "Chlorophylle und Carotinoide",
+    "Melanin und Hämoglobin",
+    "Insulin und Glucagon",
+    "Cellulose und Lignin"
+   ],
+   "answer": 0,
+   "explain": "Chlorophyll a und b absorbieren vor allem blaues und rotes Licht, Carotinoide blaues bis grünes Licht."
+  },
+  {
+   "id": "bio-q_foto-10",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Warum erscheinen Laubblätter grün?",
+   "options": [
+    "Chlorophyll absorbiert vor allem blaues und rotes Licht, grünes wird stark reflektiert.",
+    "Chlorophyll absorbiert nur grünes Licht.",
+    "Grünes Licht wird in Zucker umgewandelt.",
+    "Blätter strahlen selbst grünes Licht aus."
+   ],
+   "answer": 0,
+   "explain": "Das Absorptionsspektrum des Chlorophylls hat Maxima im blauvioletten und roten Bereich, im grünen Bereich nur ein Minimum."
+  },
+  {
+   "id": "bio-q_foto-11",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was gibt das Wirkungsspektrum der Fotosynthese an?",
+   "options": [
+    "die Fotosyntheserate in Abhängigkeit von der Wellenlänge des Lichts",
+    "die Lichtabsorption eines einzelnen Pigments",
+    "die Temperatur der Blätter",
+    "die CO₂-Konzentration der Luft"
+   ],
+   "answer": 0,
+   "explain": "Das Wirkungsspektrum folgt weitgehend den Absorptionsspektren der Pigmente."
+  },
+  {
+   "id": "bio-q_foto-12",
+   "topic": "q_foto",
+   "format": "tf",
+   "q": "Das Wirkungsspektrum der Fotosynthese entspricht ungefähr der Summe der Absorptionsspektren der Fotosynthesepigmente.",
+   "answer": true,
+   "explain": "Richtig. Nur absorbiertes Licht kann Fotosynthese antreiben."
+  },
+  {
+   "id": "bio-q_foto-13",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie lassen sich Fotosynthesepigmente aus einem Blattextrakt trennen?",
+   "options": [
+    "durch Chromatografie",
+    "durch Zentrifugation bei 100 °C",
+    "durch Filtration mit Papier allein",
+    "durch Kalkwasser"
+   ],
+   "answer": 0,
+   "explain": "Bei der Chromatografie wandern die Pigmente je nach Löslichkeit und Haftung unterschiedlich weit mit dem Laufmittel."
+  },
+  {
+   "id": "bio-q_foto-14",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Bei der Papierchromatografie von Blattfarbstoffen wandern die Carotine am weitesten. Was folgt daraus?",
+   "options": [
+    "Sie lösen sich am besten im unpolaren Laufmittel und haften am schwächsten am Papier.",
+    "Sie sind am schwersten.",
+    "Sie enthalten kein Magnesium.",
+    "Sie sind am polarsten."
+   ],
+   "answer": 0,
+   "explain": "Unpolare Stoffe wandern im unpolaren Laufmittel weit, polare Stoffe werden vom Papier festgehalten."
+  },
+  {
+   "id": "bio-q_foto-15",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welches Zentralatom besitzt das Chlorophyll-Molekül?",
+   "options": [
+    "Magnesium",
+    "Eisen",
+    "Kupfer",
+    "Zink"
+   ],
+   "answer": 0,
+   "explain": "Chlorophyll enthält Mg²⁺ in einem Porphyrinring. Das Hämoglobin enthält Eisen."
+  },
+  {
+   "id": "bio-q_foto-16",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was ist die Aufgabe des Lichtsammelkomplexes (Antennenkomplex)?",
+   "options": [
+    "Er fängt Lichtenergie ein und leitet sie an das Reaktionszentrum weiter.",
+    "Er spaltet Glucose.",
+    "Er bildet CO₂.",
+    "Er speichert Stärke."
+   ],
+   "answer": 0,
+   "explain": "Viele Pigmentmoleküle absorbieren Licht und geben die Anregungsenergie an das Chlorophyll im Reaktionszentrum weiter."
+  },
+  {
+   "id": "bio-q_foto-17",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie viele Fotosysteme sind an der nichtzyklischen Elektronenübertragung beteiligt?",
+   "options": [
+    "zwei (Fotosystem II und I)",
+    "eines",
+    "drei",
+    "vier"
+   ],
+   "answer": 0,
+   "explain": "Der Elektronenfluss verläuft von Wasser über PS II und PS I zu NADP⁺ (Z-Schema)."
+  },
+  {
+   "id": "bio-q_foto-18",
+   "topic": "q_foto",
+   "format": "order",
+   "q": "Ordne den Weg der Elektronen bei der nichtzyklischen Lichtreaktion.",
+   "items": [
+    "Wasser (Fotolyse)",
+    "Fotosystem II",
+    "Elektronentransportkette",
+    "Fotosystem I",
+    "NADP⁺"
+   ],
+   "explain": "Die Elektronen aus dem Wasser werden mithilfe von Licht zweimal angehoben und reduzieren schließlich NADP⁺ zu NADPH + H⁺."
+  },
+  {
+   "id": "bio-q_foto-19",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was geschieht im Z-Schema mit der Energie der Elektronen?",
+   "options": [
+    "Sie werden durch Licht in PS II und PS I auf ein höheres Energieniveau gehoben und geben dazwischen Energie ab.",
+    "Sie verlieren ständig Energie, ohne Licht.",
+    "Sie werden zu Sauerstoff.",
+    "Sie bleiben auf gleichem Niveau."
+   ],
+   "answer": 0,
+   "explain": "Die Energie, die zwischen PS II und PS I frei wird, treibt Protonen ins Thylakoidinnere."
+  },
+  {
+   "id": "bio-q_foto-20",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie entsteht ATP bei der Fotosynthese (Fotophosphorylierung)?",
+   "options": [
+    "Ein Protonengradient über der Thylakoidmembran treibt die ATP-Synthase an (Chemiosmose).",
+    "Durch Substratkettenphosphorylierung im Stroma.",
+    "Durch Gärung im Cytoplasma.",
+    "Durch Zerfall von Glucose."
+   ],
+   "answer": 0,
+   "explain": "Protonen sammeln sich im Thylakoidinnenraum und fließen durch die ATP-Synthase zurück ins Stroma, dabei wird ADP + Pi zu ATP."
+  },
+  {
+   "id": "bio-q_foto-21",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wo ist die Protonenkonzentration im Licht höher?",
+   "options": [
+    "im Thylakoidinnenraum",
+    "im Stroma",
+    "im Cytoplasma",
+    "in der Zellwand"
+   ],
+   "answer": 0,
+   "explain": "Die Fotolyse und der Protonentransport füllen den Innenraum mit H⁺."
+  },
+  {
+   "id": "bio-q_foto-22",
+   "topic": "q_foto",
+   "format": "tf",
+   "q": "Die ATP-Synthase nutzt den Protonengradienten, um ATP zu bilden.",
+   "answer": true,
+   "explain": "Richtig. Das ist das Prinzip der Chemiosmose nach Mitchell."
+  },
+  {
+   "id": "bio-q_foto-23",
+   "topic": "q_foto",
+   "format": "cloze",
+   "q": "Im Calvin-Zyklus laufen drei Phasen ab: ___ von CO₂, ___ und Regeneration des CO₂-Akzeptors.",
+   "gaps": [
+    [
+     "Fixierung",
+     "Carboxylierung",
+     "CO2-Fixierung"
+    ],
+    [
+     "Reduktion"
+    ]
+   ],
+   "explain": "Die Fixierung bindet CO₂ an Ribulose-1,5-bisphosphat (RuBP), die Reduktion nutzt ATP und NADPH."
+  },
+  {
+   "id": "bio-q_foto-24",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welches Enzym fixiert CO₂ im Calvin-Zyklus?",
+   "options": [
+    "RubisCO",
+    "ATP-Synthase",
+    "Katalase",
+    "Amylase"
+   ],
+   "answer": 0,
+   "explain": "RubisCO (Ribulose-1,5-bisphosphat-Carboxylase/Oxygenase) ist das häufigste Enzym der Erde."
+  },
+  {
+   "id": "bio-q_foto-25",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welches Molekül ist der CO₂-Akzeptor im Calvin-Zyklus?",
+   "options": [
+    "Ribulose-1,5-bisphosphat (RuBP)",
+    "Glucose",
+    "Pyruvat",
+    "Acetyl-CoA"
+   ],
+   "answer": 0,
+   "explain": "RuBP hat fünf C-Atome und nimmt ein CO₂ auf."
+  },
+  {
+   "id": "bio-q_foto-26",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie viele C-Atome hat das erste stabile Produkt der CO₂-Fixierung bei C3-Pflanzen?",
+   "options": [
+    "3-Phosphoglycerat (drei C-Atome)",
+    "Oxalacetat (vier C-Atome)",
+    "Glucose (sechs C-Atome)",
+    "Ethanol (zwei C-Atome)"
+   ],
+   "answer": 0,
+   "explain": "Das C₆-Zwischenprodukt zerfällt sofort in zwei Moleküle 3-Phosphoglycerat. Daher der Name C3-Pflanze."
+  },
+  {
+   "id": "bio-q_foto-27",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was geschieht bei der Reduktionsphase des Calvin-Zyklus?",
+   "options": [
+    "3-Phosphoglycerat wird mit ATP und NADPH zu Glycerinaldehyd-3-phosphat reduziert.",
+    "Wasser wird gespalten.",
+    "CO₂ wird freigesetzt.",
+    "Stärke wird abgebaut."
+   ],
+   "answer": 0,
+   "explain": "Das Triosephosphat ist die Vorstufe von Glucose, Stärke und anderen Stoffen."
+  },
+  {
+   "id": "bio-q_foto-28",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was geschieht mit dem Großteil des gebildeten Triosephosphats?",
+   "options": [
+    "Es wird zur Regeneration des CO₂-Akzeptors genutzt, ein kleiner Teil wird zu Glucose und anderen Stoffen.",
+    "Es wird komplett zu Glucose.",
+    "Es verlässt die Pflanze als Gas.",
+    "Es wird verbrannt."
+   ],
+   "answer": 0,
+   "explain": "Von sechs gebildeten Triosephosphaten werden fünf zur Regeneration von drei RuBP gebraucht, eines ist der Netto-Gewinn."
+  },
+  {
+   "id": "bio-q_foto-29",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie viele CO₂ müssen im Calvin-Zyklus mindestens fixiert werden, damit ein Glucosemolekül entstehen kann?",
+   "options": [
+    "sechs",
+    "eins",
+    "drei",
+    "zwölf"
+   ],
+   "answer": 0,
+   "explain": "Glucose hat sechs C-Atome, jedes stammt aus einem CO₂."
+  },
+  {
+   "id": "bio-q_foto-30",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welche Aussage zu Primär- und Sekundärreaktion stimmt?",
+   "options": [
+    "Die Sekundärreaktion benötigt ATP und NADPH aus der Primärreaktion und kann nicht dauerhaft ohne Licht laufen.",
+    "Die Sekundärreaktion läuft in der Thylakoidmembran ab.",
+    "Die Primärreaktion braucht CO₂.",
+    "Beide laufen im Zellkern."
+   ],
+   "answer": 0,
+   "explain": "Nur kurz, solange ATP und NADPH vorrätig sind, läuft der Calvin-Zyklus im Dunkeln weiter. Er ist also indirekt vom Licht abhängig."
+  },
+  {
+   "id": "bio-q_foto-31",
+   "topic": "q_foto",
+   "format": "tf",
+   "q": "Der Begriff „Dunkelreaktion“ bedeutet, dass der Calvin-Zyklus nachts besonders aktiv ist.",
+   "answer": false,
+   "explain": "Falsch. Der Calvin-Zyklus braucht ATP und NADPH aus der Lichtreaktion und läuft daher vor allem bei Licht."
+  },
+  {
+   "id": "bio-q_foto-32",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie wirkt sich steigende Lichtintensität auf die Fotosyntheserate aus?",
+   "options": [
+    "Sie steigt zunächst an und erreicht dann einen Sättigungswert.",
+    "Sie steigt immer linear weiter.",
+    "Sie sinkt sofort.",
+    "Sie ist unabhängig vom Licht."
+   ],
+   "answer": 0,
+   "explain": "Bei hoher Lichtintensität begrenzen andere Faktoren wie CO₂, Temperatur oder Enzyme (Minimumgesetz, Faktor im Minimum)."
+  },
+  {
+   "id": "bio-q_foto-33",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Bei Zunahme des Lichts steigt die Fotosyntheserate nicht mehr, obwohl sehr viel Licht vorhanden ist. Was kann der begrenzende Faktor sein?",
+   "options": [
+    "die CO₂-Konzentration oder die Temperatur",
+    "die Menge an Sauerstoff in der Luft",
+    "die Zellwand",
+    "der Zellkern"
+   ],
+   "answer": 0,
+   "explain": "Der Faktor im Minimum begrenzt die Rate."
+  },
+  {
+   "id": "bio-q_foto-34",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Wie verläuft die Kurve der Fotosyntheserate in Abhängigkeit von der Temperatur?",
+   "options": [
+    "Optimumkurve: Anstieg bis zum Optimum, danach Abfall durch Denaturierung der Enzyme",
+    "gerade ansteigend",
+    "waagerecht",
+    "fallend ab 0 °C"
+   ],
+   "answer": 0,
+   "explain": "Enzyme des Calvin-Zyklus bestimmen den Temperaturverlauf."
+  },
+  {
+   "id": "bio-q_foto-35",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was versteht man unter dem Kompensationspunkt?",
+   "options": [
+    "die Lichtintensität, bei der Fotosynthese und Zellatmung im Gaswechsel ausgeglichen sind",
+    "den höchsten Wert der Fotosynthese",
+    "den Temperaturwert, bei dem Enzyme zerstört sind",
+    "die CO₂-Aufnahme im Dunkeln"
+   ],
+   "answer": 0,
+   "explain": "Am Kompensationspunkt nimmt die Pflanze netto kein CO₂ auf und gibt keines ab."
+  },
+  {
+   "id": "bio-q_foto-36",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was bedeutet in einer Gaswechsel-Kurve eine CO₂-Abgabe im Dunkeln?",
+   "options": [
+    "Zellatmung läuft weiter, Fotosynthese ist nicht möglich.",
+    "Fotosynthese läuft schneller.",
+    "Die Pflanze ist tot.",
+    "CO₂ wird im Dunkeln fixiert."
+   ],
+   "answer": 0,
+   "explain": "Im Dunkeln liefert nur die Zellatmung CO₂."
+  },
+  {
+   "id": "bio-q_foto-37",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was ist ein Merkmal von C4-Pflanzen wie Mais oder Zuckerrohr?",
+   "options": [
+    "Die CO₂-Fixierung erfolgt zunächst in Mesophyllzellen in ein C4-Molekül, das CO₂ wird zu den Leitbündelscheidenzellen transportiert.",
+    "Sie betreiben nur Fotosynthese in der Nacht.",
+    "Sie haben keine Chloroplasten.",
+    "Sie fixieren CO₂ nur mit RubisCO im Mesophyll."
+   ],
+   "answer": 0,
+   "explain": "PEP-Carboxylase fixiert CO₂ in Oxalacetat (C₄) und konzentriert es für die RubisCO."
+  },
+  {
+   "id": "bio-q_foto-38",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Welchen Vorteil haben C4-Pflanzen bei Hitze und Trockenheit?",
+   "options": [
+    "Sie haben geringere Verluste durch Fotorespiration und nutzen CO₂ auch bei teilweise geschlossenen Spaltöffnungen effizient.",
+    "Sie brauchen kein Licht.",
+    "Sie benötigen keine Enzyme.",
+    "Sie wachsen nur im Wasser."
+   ],
+   "answer": 0,
+   "explain": "PEP-Carboxylase bindet CO₂ auch bei niedriger Konzentration. In den Bündelscheidenzellen ist CO₂ stark angereichert."
+  },
+  {
+   "id": "bio-q_foto-39",
+   "topic": "q_foto",
+   "format": "mc",
+   "q": "Was geschieht bei der Fotorespiration?",
+   "options": [
+    "RubisCO bindet O₂ statt CO₂, es entstehen Verluste an Energie und Kohlenstoff.",
+    "Die Pflanze atmet nachts.",
+    "Wasser wird gespalten.",
+    "Glucose wird zu Ethanol."
+   ],
+   "answer": 0,
+   "explain": "Bei hohen Temperaturen und geschlossenen Spaltöffnungen steigt der O₂-Anteil im Blatt, RubisCO oxygeniert RuBP."
+  },
+  {
+   "id": "bio-q_foto-40",
+   "topic": "q_foto",
+   "format": "match",
+   "q": "Ordne den Ort dem Teilprozess der Fotosynthese zu.",
+   "pairs": [
+    [
+     "Thylakoidmembran",
+     "Fotolyse und ATP-Bildung"
+    ],
+    [
+     "Stroma",
+     "Calvin-Zyklus"
+    ],
+    [
+     "Spaltöffnung",
+     "Gasaustausch (CO₂ und O₂)"
+    ],
+    [
+     "Palisadengewebe",
+     "Gewebe mit besonders vielen Chloroplasten"
+    ]
+   ],
+   "explain": "Im Blatt sind Gewebe und Organellen auf die Fotosynthese spezialisiert."
+  },
+  {
+   "id": "bio-q_foto-41",
+   "topic": "q_foto",
+   "format": "match",
+   "q": "Ordne dem Begriff den Inhalt zu.",
+   "pairs": [
+    [
+     "PS II",
+     "spaltet Wasser, liefert Elektronen"
+    ],
+    [
+     "PS I",
+     "reduziert NADP⁺ zu NADPH"
+    ],
+    [
+     "ATP-Synthase",
+     "bildet ATP durch Protonenfluss"
+    ],
+    [
+     "RubisCO",
+     "fixiert CO₂ an RuBP"
+    ]
+   ],
+   "explain": "PS II steht im Z-Schema am Anfang, PS I danach."
+  },
+  {
+   "id": "bio-q_foto-42",
+   "topic": "q_foto",
+   "format": "order",
+   "q": "Bringe die Phasen des Calvin-Zyklus in die richtige Reihenfolge.",
+   "items": [
+    "Fixierung von CO₂ an RuBP",
+    "Bildung von 3-Phosphoglycerat",
+    "Reduktion zu Triosephosphat (ATP und NADPH werden verbraucht)",
+    "Regeneration von RuBP"
+   ],
+   "explain": "Danach beginnt der Zyklus von vorn."
+  },
+  {
+   "id": "bio-q_foto-43",
+   "topic": "q_foto",
+   "format": "short",
+   "q": "Wie heißt das Enzym, das im Calvin-Zyklus CO₂ bindet? (Kurzname)",
+   "answers": [
+    "RubisCO",
+    "Rubisco",
+    "RuBisCO"
+   ],
+   "explain": "Der Kurzname leitet sich vom englischen Namen ab."
+  },
+  {
+   "id": "bio-q_foto-44",
+   "topic": "q_foto",
+   "format": "short",
+   "q": "Wie heißt der grüne Hauptfarbstoff der Pflanzen?",
+   "answers": [
+    "Chlorophyll",
+    "Blattgrün"
+   ],
+   "explain": "Chlorophyll a ist an der Umwandlung von Lichtenergie beteiligt."
+  },
+  {
+   "id": "bio-q_foto-45",
+   "topic": "q_foto",
+   "format": "short",
+   "q": "Wie heißt der Stoff, der im Calvin-Zyklus CO₂ aufnimmt? (Abkürzung)",
+   "answers": [
+    "RuBP",
+    "Ribulose-1,5-bisphosphat",
+    "Ribulosebisphosphat"
+   ],
+   "explain": "Ribulose-1,5-bisphosphat wird im Zyklus regeneriert."
+  },
+  {
+   "id": "bio-q_foto-46",
+   "topic": "q_foto",
+   "format": "short",
+   "q": "Wie nennt man Lebewesen, die aus anorganischen Stoffen und Lichtenergie organische Stoffe aufbauen?",
+   "answers": [
+    "Fotoautotroph",
+    "fotoautotrophe Lebewesen",
+    "photoautotroph",
+    "Fotoautotrophe",
+    "Photoautotrophe"
+   ],
+   "explain": "Autotroph = sich selbst ernährend, foto = mit Licht."
+  },
+  {
+   "id": "bio-q_foto-47",
+   "topic": "q_foto",
+   "format": "tf",
+   "q": "Fotosynthese findet nur in Pflanzen statt.",
+   "answer": false,
+   "explain": "Falsch. Auch Algen und Cyanobakterien betreiben Fotosynthese."
+  },
+  {
+   "id": "bio-q_foto-48",
+   "topic": "q_foto",
+   "format": "tf",
+   "q": "Die bei der Fotosynthese in der Glucose gespeicherte Energie stammt letztlich vom Sonnenlicht.",
+   "answer": true,
+   "explain": "Richtig. Lichtenergie wird in chemische Energie umgewandelt."
+  },
+  {
+   "id": "bio-q_foto-49",
+   "topic": "q_foto",
+   "format": "tf",
+   "q": "Die Lichtreaktion der Fotosynthese benötigt CO₂.",
+   "answer": false,
+   "explain": "Falsch. CO₂ wird erst im Calvin-Zyklus verbraucht."
+  },
+  {
+   "id": "bio-q_foto-50",
+   "topic": "q_foto",
+   "format": "free",
+   "q": "Erkläre, warum das Wirkungsspektrum der Fotosynthese und das Absorptionsspektrum von Chlorophyll a nicht genau deckungsgleich sind.",
+   "model": "Neben Chlorophyll a absorbieren weitere Pigmente (Chlorophyll b, Carotinoide) und leiten Energie an das Reaktionszentrum weiter. Dadurch trägt auch Licht zur Fotosynthese bei, das Chlorophyll a allein schwach absorbiert, das Wirkungsspektrum ist breiter.",
+   "criteria": [
+    "Hilfspigmente nennen",
+    "Energieweiterleitung",
+    "Wirkungsspektrum breiter"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_foto-51",
+   "topic": "q_foto",
+   "format": "free",
+   "q": "Vergleiche C3- und C4-Pflanzen hinsichtlich der CO₂-Fixierung und ihres Verhaltens bei Hitze.",
+   "model": "C3: CO₂ wird direkt durch RubisCO im Calvin-Zyklus fixiert, bei Hitze und geschlossenen Spaltöffnungen nimmt die Fotorespiration zu. C4: erste Fixierung durch PEP-Carboxylase im Mesophyll, CO₂ wird in die Leitbündelscheide transportiert und dort angereichert, die Fotorespiration ist gering und die Effizienz bei Hitze und Trockenheit höher.",
+   "criteria": [
+    "C3: RubisCO direkt",
+    "C4: PEP-Carboxylase und räumliche Trennung",
+    "Vorteil C4 bei Hitze"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_atmung-01",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie lautet die Summengleichung der aeroben Zellatmung?",
+   "options": [
+    "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + Energie",
+    "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂",
+    "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂",
+    "C₆H₁₂O₆ → 2 C₃H₆O₃"
+   ],
+   "answer": 0,
+   "explain": "Glucose wird mit Sauerstoff vollständig zu CO₂ und Wasser abgebaut. Ein Teil der Energie wird in ATP gespeichert."
+  },
+  {
+   "id": "bio-q_atmung-02",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wo läuft die Glykolyse ab?",
+   "options": [
+    "im Cytoplasma",
+    "in der Matrix des Mitochondriums",
+    "an der inneren Mitochondrienmembran",
+    "im Zellkern"
+   ],
+   "answer": 0,
+   "explain": "Die Glykolyse braucht keinen Sauerstoff und findet im Cytosol statt."
+  },
+  {
+   "id": "bio-q_atmung-03",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wo findet der Citratzyklus (Tricarbonsäurezyklus) statt?",
+   "options": [
+    "in der Mitochondrienmatrix",
+    "im Cytoplasma",
+    "im Chloroplasten",
+    "in der Zellwand"
+   ],
+   "answer": 0,
+   "explain": "Die Enzyme des Citratzyklus liegen in der Matrix des Mitochondriums."
+  },
+  {
+   "id": "bio-q_atmung-04",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wo liegt die Atmungskette?",
+   "options": [
+    "in der inneren Mitochondrienmembran",
+    "in der äußeren Mitochondrienmembran",
+    "im Cytoplasma",
+    "im Stroma des Chloroplasten"
+   ],
+   "answer": 0,
+   "explain": "Die innere Membran ist durch Cristae vergrößert und trägt Elektronenüberträger und ATP-Synthase."
+  },
+  {
+   "id": "bio-q_atmung-05",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Aufgabe haben die Cristae des Mitochondriums?",
+   "options": [
+    "Sie vergrößern die innere Membranfläche für die Atmungskette.",
+    "Sie speichern DNA.",
+    "Sie bilden Zellwand.",
+    "Sie spalten Wasser."
+   ],
+   "answer": 0,
+   "explain": "Mehr Fläche heißt mehr Atmungsketten und ATP-Synthasen."
+  },
+  {
+   "id": "bio-q_atmung-06",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Produkte entstehen bei der Glykolyse aus einem Molekül Glucose?",
+   "options": [
+    "2 Pyruvat, netto 2 ATP und 2 NADH + H⁺",
+    "2 Ethanol und 2 CO₂",
+    "6 CO₂ und 6 H₂O",
+    "38 ATP"
+   ],
+   "answer": 0,
+   "explain": "Verbraucht werden 2 ATP, gebildet werden 4 ATP, netto 2 ATP. Pyruvat hat drei C-Atome."
+  },
+  {
+   "id": "bio-q_atmung-07",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Die Glykolyse benötigt molekularen Sauerstoff.",
+   "answer": false,
+   "explain": "Falsch. Sie läuft ohne Sauerstoff ab und ist auch Teil der Gärungen."
+  },
+  {
+   "id": "bio-q_atmung-08",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Was geschieht bei der oxidativen Decarboxylierung?",
+   "options": [
+    "Pyruvat wird unter CO₂-Abspaltung und NADH-Bildung zu Acetyl-CoA.",
+    "Glucose wird zu Pyruvat.",
+    "Acetyl-CoA wird zu Ethanol.",
+    "ATP wird zu ADP."
+   ],
+   "answer": 0,
+   "explain": "Ein C-Atom wird als CO₂ abgespalten, übrig bleibt die Acetylgruppe, die an Coenzym A gebunden wird."
+  },
+  {
+   "id": "bio-q_atmung-09",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie viele CO₂ entstehen insgesamt beim Abbau eines Glucosemoleküls in der aeroben Zellatmung?",
+   "options": [
+    "6",
+    "2",
+    "4",
+    "12"
+   ],
+   "answer": 0,
+   "explain": "2 CO₂ bei der oxidativen Decarboxylierung, 4 CO₂ im Citratzyklus."
+  },
+  {
+   "id": "bio-q_atmung-10",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wo wird in der Zellatmung der Sauerstoff verbraucht?",
+   "options": [
+    "am Ende der Atmungskette als Elektronenakzeptor, es entsteht Wasser",
+    "in der Glykolyse",
+    "im Citratzyklus als Substrat",
+    "bei der Gärung"
+   ],
+   "answer": 0,
+   "explain": "O₂ nimmt Elektronen und Protonen auf: ½ O₂ + 2 H⁺ + 2 e⁻ → H₂O."
+  },
+  {
+   "id": "bio-q_atmung-11",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Funktion haben NAD⁺ und FAD in der Zellatmung?",
+   "options": [
+    "Sie nehmen Wasserstoff (Elektronen und Protonen) auf und übertragen ihn zur Atmungskette.",
+    "Sie bauen Glucose auf.",
+    "Sie spalten ATP.",
+    "Sie bilden Sauerstoff."
+   ],
+   "answer": 0,
+   "explain": "NAD⁺ wird zu NADH + H⁺ reduziert, FAD zu FADH₂."
+  },
+  {
+   "id": "bio-q_atmung-12",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "NADH + H⁺ gibt seine Elektronen an die Atmungskette ab und wird dabei zu NAD⁺ oxidiert.",
+   "answer": true,
+   "explain": "Richtig. So steht NAD⁺ wieder für den Abbau zur Verfügung."
+  },
+  {
+   "id": "bio-q_atmung-13",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie entsteht in der Atmungskette ATP?",
+   "options": [
+    "Elektronentransport baut einen Protonengradienten auf, die ATP-Synthase nutzt ihn (Chemiosmose).",
+    "Durch Spaltung von Glucose in der Matrix.",
+    "Durch Gärung.",
+    "Durch direkte Reaktion von O₂ mit ADP."
+   ],
+   "answer": 0,
+   "explain": "Protonen werden in den Intermembranraum gepumpt und fließen durch die ATP-Synthase zurück in die Matrix."
+  },
+  {
+   "id": "bio-q_atmung-14",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wo ist bei der Atmungskette die Protonenkonzentration höher?",
+   "options": [
+    "im Intermembranraum",
+    "in der Matrix",
+    "im Cytoplasma",
+    "im Zellkern"
+   ],
+   "answer": 0,
+   "explain": "Die Protonen werden von der Matrix in den Intermembranraum gepumpt."
+  },
+  {
+   "id": "bio-q_atmung-15",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Gemeinsamkeit haben ATP-Bildung in Chloroplasten und Mitochondrien?",
+   "options": [
+    "Beide nutzen einen Protonengradienten und eine ATP-Synthase.",
+    "Beide brauchen Licht.",
+    "Beide spalten Wasser.",
+    "Beide benötigen Gärung."
+   ],
+   "answer": 0,
+   "explain": "Chemiosmose ist ein universelles Prinzip der ATP-Bildung."
+  },
+  {
+   "id": "bio-q_atmung-16",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie viel ATP liefert die vollständige Oxidation eines Glucosemoleküls in der Zellatmung nach heutigen Berechnungen ungefähr?",
+   "options": [
+    "etwa 30 bis 32 ATP",
+    "2 ATP",
+    "etwa 100 ATP",
+    "ein einziges ATP"
+   ],
+   "answer": 0,
+   "explain": "Ältere Lehrbücher nennen 36 bis 38 ATP. Die Zahl hängt vom Transport der Elektronen in die Mitochondrien und dem H⁺/ATP-Verhältnis ab."
+  },
+  {
+   "id": "bio-q_atmung-17",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie viel ATP gewinnt man bei der Gärung pro Glucose netto?",
+   "options": [
+    "2 ATP",
+    "30 ATP",
+    "0 ATP",
+    "6 ATP"
+   ],
+   "answer": 0,
+   "explain": "Es entsteht ATP nur in der Glykolyse."
+  },
+  {
+   "id": "bio-q_atmung-18",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die Gärung für die Zelle?",
+   "options": [
+    "Sie regeneriert NAD⁺, damit die Glykolyse weiterlaufen kann.",
+    "Sie bildet Sauerstoff.",
+    "Sie bildet viel ATP.",
+    "Sie baut Fette auf."
+   ],
+   "answer": 0,
+   "explain": "NADH + H⁺ gibt seinen Wasserstoff an Pyruvat bzw. Acetaldehyd ab, NAD⁺ steht wieder zur Verfügung."
+  },
+  {
+   "id": "bio-q_atmung-19",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Endprodukte hat die alkoholische Gärung?",
+   "options": [
+    "Ethanol und CO₂",
+    "Milchsäure",
+    "CO₂ und Wasser",
+    "Essigsäure und Sauerstoff"
+   ],
+   "answer": 0,
+   "explain": "Hefen bilden aus Pyruvat über Acetaldehyd Ethanol und CO₂."
+  },
+  {
+   "id": "bio-q_atmung-20",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welches Endprodukt hat die Milchsäuregärung?",
+   "options": [
+    "Lactat (Milchsäure)",
+    "Ethanol",
+    "Kohlenstoffdioxid",
+    "Glucose"
+   ],
+   "answer": 0,
+   "explain": "Pyruvat wird mit NADH + H⁺ zu Lactat reduziert, es entsteht kein CO₂."
+  },
+  {
+   "id": "bio-q_atmung-21",
+   "topic": "q_atmung",
+   "format": "cloze",
+   "q": "Bei der Milchsäuregärung entsteht aus ___ mit Hilfe von NADH + H⁺ das Produkt ___.",
+   "gaps": [
+    [
+     "Pyruvat",
+     "Brenztraubensäure"
+    ],
+    [
+     "Lactat",
+     "Milchsäure"
+    ]
+   ],
+   "explain": "Die Gärung dient der NAD⁺-Regeneration."
+  },
+  {
+   "id": "bio-q_atmung-22",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wo kommt Milchsäuregärung in der Natur vor?",
+   "options": [
+    "in Muskelzellen bei Sauerstoffmangel und in Milchsäurebakterien",
+    "nur in Pilzen",
+    "nur in Pflanzen",
+    "in Chloroplasten"
+   ],
+   "answer": 0,
+   "explain": "Auch beim Joghurt und Sauerkraut sind Milchsäurebakterien beteiligt."
+  },
+  {
+   "id": "bio-q_atmung-23",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Bei der alkoholischen Gärung entsteht neben Ethanol auch Kohlenstoffdioxid.",
+   "answer": true,
+   "explain": "Richtig. Das CO₂ lässt den Teig aufgehen bzw. perlt im Gärröhrchen."
+  },
+  {
+   "id": "bio-q_atmung-24",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie lässt sich CO₂ im Gärversuch nachweisen?",
+   "options": [
+    "mit Kalkwasser, das sich trübt",
+    "mit Iod-Kaliumiodid-Lösung",
+    "mit Glimmspan",
+    "mit Fehling-Lösung"
+   ],
+   "answer": 0,
+   "explain": "CO₂ + Ca(OH)₂ → CaCO₃ (weißer Niederschlag) + H₂O."
+  },
+  {
+   "id": "bio-q_atmung-25",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Warum ist die Energieausbeute der Gärung geringer als die der Zellatmung?",
+   "options": [
+    "Glucose wird nur unvollständig abgebaut, die Endprodukte enthalten noch viel Energie.",
+    "Bei der Gärung wird zu viel Wasser gebildet.",
+    "Gärung läuft nur bei Kälte.",
+    "Hefe hat keine Enzyme."
+   ],
+   "answer": 0,
+   "explain": "Ethanol und Lactat sind noch energiereich, bei der Zellatmung wird bis zu CO₂ und H₂O oxidiert."
+  },
+  {
+   "id": "bio-q_atmung-26",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Hefe wird mit Traubenzucker in ein Gärröhrchen gegeben. Wird Sauerstoff zugeführt, sinkt die Ethanolbildung. Was erklärt das?",
+   "options": [
+    "Hefe wechselt bei Sauerstoff zur Zellatmung, die mehr ATP liefert.",
+    "Hefe stirbt bei Sauerstoff sofort.",
+    "Sauerstoff zerstört Zucker.",
+    "Ethanol reagiert mit Sauerstoff zu Glucose."
+   ],
+   "answer": 0,
+   "explain": "Hefe ist fakultativ anaerob."
+  },
+  {
+   "id": "bio-q_atmung-27",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Was versteht man unter fakultativ anaeroben Organismen?",
+   "options": [
+    "Sie können mit und ohne Sauerstoff Energie gewinnen.",
+    "Sie leben nur ohne Sauerstoff.",
+    "Sie brauchen immer Sauerstoff.",
+    "Sie betreiben nur Fotosynthese."
+   ],
+   "answer": 0,
+   "explain": "Hefe ist ein Beispiel."
+  },
+  {
+   "id": "bio-q_atmung-28",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Die Zellatmung läuft in Pflanzenzellen nur nachts ab.",
+   "answer": false,
+   "explain": "Falsch. Pflanzen atmen ständig, tagsüber wird das gebildete CO₂ oft für die Fotosynthese genutzt."
+  },
+  {
+   "id": "bio-q_atmung-29",
+   "topic": "q_atmung",
+   "format": "match",
+   "q": "Ordne den Abschnitt der Zellatmung seinem Ort zu.",
+   "pairs": [
+    [
+     "Glykolyse",
+     "Cytoplasma"
+    ],
+    [
+     "Citratzyklus",
+     "Mitochondrienmatrix"
+    ],
+    [
+     "Atmungskette",
+     "innere Mitochondrienmembran"
+    ],
+    [
+     "Zellatmung insgesamt",
+     "Cytoplasma und Mitochondrium"
+    ]
+   ],
+   "explain": "Aerobe Dissimilation verteilt sich auf Cytoplasma und Mitochondrium."
+  },
+  {
+   "id": "bio-q_atmung-30",
+   "topic": "q_atmung",
+   "format": "match",
+   "q": "Ordne Prozess und Hauptprodukt zu.",
+   "pairs": [
+    [
+     "Alkoholische Gärung",
+     "Ethanol und CO₂"
+    ],
+    [
+     "Milchsäuregärung",
+     "Lactat"
+    ],
+    [
+     "Zellatmung",
+     "CO₂ und H₂O"
+    ],
+    [
+     "Fotosynthese",
+     "Glucose und O₂"
+    ]
+   ],
+   "explain": "Fotosynthese ist assimilatorisch, die anderen drei Prozesse sind dissimilatorisch."
+  },
+  {
+   "id": "bio-q_atmung-31",
+   "topic": "q_atmung",
+   "format": "order",
+   "q": "Bringe die Teilschritte der Zellatmung in die richtige Reihenfolge.",
+   "items": [
+    "Glykolyse",
+    "Oxidative Decarboxylierung",
+    "Citratzyklus",
+    "Atmungskette"
+   ],
+   "explain": "Glucose → Pyruvat → Acetyl-CoA → CO₂ und Reduktionsäquivalente → ATP und H₂O."
+  },
+  {
+   "id": "bio-q_atmung-32",
+   "topic": "q_atmung",
+   "format": "order",
+   "q": "Ordne den Weg der Wasserstoffatome (Elektronen) bei der Zellatmung.",
+   "items": [
+    "Substrate (z. B. Glucose, Pyruvat)",
+    "NAD⁺ wird zu NADH + H⁺",
+    "Atmungskette",
+    "Sauerstoff wird zu Wasser reduziert"
+   ],
+   "explain": "Die Elektronen werden stufenweise auf O₂ übertragen."
+  },
+  {
+   "id": "bio-q_atmung-33",
+   "topic": "q_atmung",
+   "format": "short",
+   "q": "Wie heißt das Endprodukt der Glykolyse mit drei C-Atomen?",
+   "answers": [
+    "Pyruvat",
+    "Brenztraubensäure"
+   ],
+   "explain": "Pyruvat ist der Ausgangspunkt für Zellatmung und Gärung."
+  },
+  {
+   "id": "bio-q_atmung-34",
+   "topic": "q_atmung",
+   "format": "short",
+   "q": "Wie heißt das Coenzym, das den aktivierten Essigsäurerest in den Citratzyklus bringt? (Kurzname mit CoA)",
+   "answers": [
+    "Acetyl-CoA",
+    "Acetyl CoA",
+    "Acetyl-Coenzym A",
+    "Acetylcoenzym A",
+    "Acetyl-Coenzym-A"
+   ],
+   "explain": "Acetyl-CoA ist der zentrale Zwischenstoff des Stoffwechsels."
+  },
+  {
+   "id": "bio-q_atmung-35",
+   "topic": "q_atmung",
+   "format": "short",
+   "q": "Wie nennt man den Abbau energiereicher organischer Stoffe zur Energiegewinnung allgemein? (Begriff mit D)",
+   "answers": [
+    "Dissimilation",
+    "dissimilatorischer Stoffwechsel",
+    "Katabolismus"
+   ],
+   "explain": "Assimilation = Aufbau, Dissimilation = Abbau."
+  },
+  {
+   "id": "bio-q_atmung-36",
+   "topic": "q_atmung",
+   "format": "short",
+   "q": "Wie nennt man den Aufbau körpereigener Stoffe aus aufgenommenen Stoffen? (Begriff mit A)",
+   "answers": [
+    "Assimilation",
+    "Anabolismus"
+   ],
+   "explain": "Assimilation braucht Energie."
+  },
+  {
+   "id": "bio-q_atmung-37",
+   "topic": "q_atmung",
+   "format": "short",
+   "q": "Wie heißt das Enzym, das den Protonenfluss in ATP-Bildung umsetzt?",
+   "answers": [
+    "ATP-Synthase",
+    "ATP-Synthetase",
+    "ATPase",
+    "ATP Synthase"
+   ],
+   "explain": "Es arbeitet wie ein winziger Rotor."
+  },
+  {
+   "id": "bio-q_atmung-38",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Autotrophe Lebewesen bauen organische Stoffe aus anorganischen Stoffen auf.",
+   "answer": true,
+   "explain": "Richtig. Das Gegenstück sind heterotrophe Lebewesen, die organische Stoffe aufnehmen müssen."
+  },
+  {
+   "id": "bio-q_atmung-39",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Die Zellatmung ist ein Prozess, bei dem Energie freigesetzt wird (exergonisch).",
+   "answer": true,
+   "explain": "Richtig. Die Energie wird teils in ATP gespeichert, der Rest als Wärme abgegeben."
+  },
+  {
+   "id": "bio-q_atmung-40",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Bei Sauerstoffmangel steigt in Muskelzellen die Milchsäuregärung.",
+   "answer": true,
+   "explain": "Richtig. Dadurch kann die Glykolyse weiterlaufen."
+  },
+  {
+   "id": "bio-q_atmung-41",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Rolle hat ATP in der Zelle?",
+   "options": [
+    "Es ist der universelle Energieüberträger.",
+    "Es speichert Erbinformation.",
+    "Es ist ein Enzym.",
+    "Es bildet Zellwand."
+   ],
+   "answer": 0,
+   "explain": "Die Spaltung von ATP zu ADP + Pᵢ liefert Energie für Arbeit, Transport und Synthesen."
+  },
+  {
+   "id": "bio-q_atmung-42",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Was geschieht bei der Hydrolyse von ATP?",
+   "options": [
+    "ATP wird zu ADP und Phosphat gespalten, Energie wird frei.",
+    "ADP wird zu ATP aufgebaut, Energie wird gespeichert.",
+    "Glucose wird zu Pyruvat.",
+    "Wasser wird gespalten."
+   ],
+   "answer": 0,
+   "explain": "Die Reaktion ist exergonisch und treibt endergone Prozesse an (Kopplung)."
+  },
+  {
+   "id": "bio-q_atmung-43",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Aussage zu Assimilation und Dissimilation ist richtig?",
+   "options": [
+    "Produkte der Fotosynthese sind Edukte der Zellatmung und umgekehrt.",
+    "Beide laufen nur in Tieren ab.",
+    "Beide sind identisch.",
+    "Sie haben keine Beziehung zueinander."
+   ],
+   "answer": 0,
+   "explain": "Stoffkreisläufe verbinden Assimilation und Dissimilation, der Energiefluss geht jedoch nur in eine Richtung."
+  },
+  {
+   "id": "bio-q_atmung-44",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Bedeutung hat Acetyl-CoA im Stoffwechsel?",
+   "options": [
+    "Es ist Zwischenprodukt beim Abbau und Aufbau von Kohlenhydraten, Fetten und teilweise Aminosäuren.",
+    "Es speichert nur Erbinformation.",
+    "Es ist ein Enzym.",
+    "Es wird nur bei der Gärung gebildet."
+   ],
+   "answer": 0,
+   "explain": "Fettsäuren werden zu Acetyl-CoA abgebaut und aus Acetyl-CoA aufgebaut."
+  },
+  {
+   "id": "bio-q_atmung-45",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Fette liefern pro Gramm mehr Energie als Kohlenhydrate. Warum?",
+   "options": [
+    "Fette sind stärker reduziert (enthalten mehr Wasserstoff, weniger Sauerstoff).",
+    "Fette enthalten mehr Wasser.",
+    "Fette enthalten mehr Sauerstoff.",
+    "Fette sind kleiner."
+   ],
+   "answer": 0,
+   "explain": "Je mehr C–H-Bindungen oxidiert werden können, desto mehr Energie wird frei."
+  },
+  {
+   "id": "bio-q_atmung-46",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Lebewesen gewinnen Energie durch Chemosynthese, z. B. nitrifizierende Bakterien?",
+   "options": [
+    "Sie nutzen die Energie aus der Oxidation anorganischer Stoffe wie Ammonium zur Assimilation von CO₂.",
+    "Sie nutzen Licht.",
+    "Sie bauen Stärke mit Chlorophyll auf.",
+    "Sie fressen Pflanzen."
+   ],
+   "answer": 0,
+   "explain": "Nitrifizierende Bakterien oxidieren NH₄⁺ zu Nitrit bzw. Nitrat."
+  },
+  {
+   "id": "bio-q_atmung-47",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Welche Beobachtung zeigt, dass keimende Erbsen Zellatmung betreiben?",
+   "options": [
+    "Es wird O₂ verbraucht, CO₂ und Wärme entstehen.",
+    "Es wird nur Licht abgegeben.",
+    "Es wird Stärke ausgeschieden.",
+    "Es wird nur Wasser aufgenommen."
+   ],
+   "answer": 0,
+   "explain": "Das lässt sich mit Kalkwasser (CO₂) und einem Thermometer zeigen."
+  },
+  {
+   "id": "bio-q_atmung-48",
+   "topic": "q_atmung",
+   "format": "mc",
+   "q": "Wie kann man experimentell zeigen, dass die Zellatmung von der Temperatur abhängt?",
+   "options": [
+    "Man misst bei verschiedenen Temperaturen den CO₂-Ausstoß oder O₂-Verbrauch.",
+    "Man misst die Zellwanddicke.",
+    "Man misst die Chlorophyllmenge.",
+    "Man zählt Zellkerne."
+   ],
+   "answer": 0,
+   "explain": "Auch die Atmung folgt einer Optimumkurve, weil Enzyme beteiligt sind."
+  },
+  {
+   "id": "bio-q_atmung-49",
+   "topic": "q_atmung",
+   "format": "tf",
+   "q": "Bei Sauerstoffmangel kann die Atmungskette weiterarbeiten, weil Sauerstoff dafür nicht gebraucht wird.",
+   "answer": false,
+   "explain": "Falsch. Ohne O₂ als letzten Elektronenakzeptor stockt die Atmungskette."
+  },
+  {
+   "id": "bio-q_atmung-50",
+   "topic": "q_atmung",
+   "format": "free",
+   "q": "Erkläre, warum die Zellatmung deutlich mehr ATP liefert als die Gärung, obwohl beide mit der Glykolyse beginnen.",
+   "model": "Bei Gärung bleibt das Pyruvat bzw. ein Folgeprodukt (Ethanol, Lactat) energiereich. Es wird nur in der Glykolyse ATP gebildet (netto 2). Bei der Zellatmung wird Pyruvat vollständig zu CO₂ oxidiert, dabei entstehen viele NADH + H⁺ und FADH₂. Deren Elektronen treiben die Atmungskette an, die einen Protonengradienten für die ATP-Synthase liefert. Dadurch entstehen etwa 30 ATP je Glucose.",
+   "criteria": [
+    "Gärung: unvollständiger Abbau, nur 2 ATP",
+    "Zellatmung: vollständige Oxidation",
+    "Atmungskette und Protonengradient"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_atmung-51",
+   "topic": "q_atmung",
+   "format": "free",
+   "q": "Beschreibe, wie Fotosynthese und Zellatmung zusammenhängen (Stoffe und Energie).",
+   "model": "Fotosynthese baut aus CO₂ und H₂O mit Lichtenergie Glucose und O₂ auf. Zellatmung baut Glucose mit O₂ zu CO₂ und H₂O ab und setzt Energie (ATP) frei. Die Stoffe laufen im Kreislauf, die Energie jedoch nicht: Lichtenergie wird letztlich als Wärme abgegeben.",
+   "criteria": [
+    "Stoffkreislauf",
+    "Energie fließt einseitig"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_neuro-01",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Aus welchen Hauptteilen besteht ein typisches Neuron?",
+   "options": [
+    "Zellkörper (Soma), Dendriten und Axon (Neurit)",
+    "Zellwand, Vakuole und Chloroplasten",
+    "Kern, Zentriolen und Zilien",
+    "nur aus Axonen"
+   ],
+   "answer": 0,
+   "explain": "Dendriten nehmen Signale auf, das Axon leitet sie weiter, im Soma liegen Zellkern und Stoffwechsel."
+  },
+  {
+   "id": "bio-q_neuro-02",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welche Aufgabe haben Dendriten?",
+   "options": [
+    "Aufnahme von Erregung anderer Zellen",
+    "Weiterleitung über große Strecken",
+    "Bildung von Myelin",
+    "Speicherung von Fett"
+   ],
+   "answer": 0,
+   "explain": "Dendriten bilden viele verzweigte Fortsätze mit großer Oberfläche."
+  },
+  {
+   "id": "bio-q_neuro-03",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie nennt man die Stelle, an der das Axon vom Soma abgeht und die Erregung (Aktionspotenziale) ausgelöst wird?",
+   "options": [
+    "Axonhügel",
+    "Ranvier-Schnürring",
+    "Endknöpfchen",
+    "Synapsenspalt"
+   ],
+   "answer": 0,
+   "explain": "Am Axonhügel werden die Potenziale verrechnet, bei Erreichen des Schwellenwerts entsteht ein Aktionspotenzial."
+  },
+  {
+   "id": "bio-q_neuro-04",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welche Zellen bilden im peripheren Nervensystem die Myelinscheide?",
+   "options": [
+    "Schwann-Zellen",
+    "Blutzellen",
+    "Muskelzellen",
+    "Drüsenzellen"
+   ],
+   "answer": 0,
+   "explain": "Im Zentralnervensystem übernehmen Oligodendrocyten diese Aufgabe."
+  },
+  {
+   "id": "bio-q_neuro-05",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was ist ein Ruhepotenzial?",
+   "options": [
+    "eine Spannung über der Membran einer nicht erregten Nervenzelle (innen negativ)",
+    "eine Spannung nur während der Erregung",
+    "ein Hormon",
+    "ein Neurotransmitter"
+   ],
+   "answer": 0,
+   "explain": "Beim Neuron liegt sie bei etwa −70 mV."
+  },
+  {
+   "id": "bio-q_neuro-06",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie groß ist das Ruhepotenzial einer Nervenzelle typischerweise?",
+   "options": [
+    "etwa −70 mV",
+    "etwa +70 mV",
+    "etwa 0 mV",
+    "etwa −700 mV"
+   ],
+   "answer": 0,
+   "explain": "Die Innenseite der Membran ist gegenüber außen negativ geladen."
+  },
+  {
+   "id": "bio-q_neuro-07",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie kommt das Ruhepotenzial hauptsächlich zustande?",
+   "options": [
+    "Die Membran ist für K⁺ durchlässig (Kaliumkanäle), K⁺ strömt aus der Zelle, organische Anionen bleiben zurück.",
+    "Natrium strömt frei in die Zelle.",
+    "Durch ATP-Spaltung im Axon.",
+    "Durch Wasseraufnahme."
+   ],
+   "answer": 0,
+   "explain": "Das chemische Gefälle treibt K⁺ nach außen, die entstehende Ladung zieht K⁺ zurück: Ein Gleichgewicht stellt sich ein."
+  },
+  {
+   "id": "bio-q_neuro-08",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die Na-K-Pumpe für das Ruhepotenzial?",
+   "options": [
+    "Sie erhält die Ionenkonzentrationsunterschiede aufrecht.",
+    "Sie öffnet Natriumkanäle.",
+    "Sie bildet Transmitter.",
+    "Sie baut Myelin."
+   ],
+   "answer": 0,
+   "explain": "Ohne Pumpe würden sich Ionenunterschiede langsam ausgleichen."
+  },
+  {
+   "id": "bio-q_neuro-09",
+   "topic": "q_neuro",
+   "format": "cloze",
+   "q": "Im Ruhezustand befinden sich innerhalb der Zelle viel ___ und außerhalb viel ___.",
+   "gaps": [
+    [
+     "Kalium",
+     "K⁺",
+     "Kaliumionen",
+     "Kalium-Ionen"
+    ],
+    [
+     "Natrium",
+     "Na⁺",
+     "Natriumionen",
+     "Natrium-Ionen"
+    ]
+   ],
+   "explain": "Die Na-K-Pumpe und die Durchlässigkeit der Membran erzeugen diese Verteilung."
+  },
+  {
+   "id": "bio-q_neuro-10",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Beim Ruhepotenzial ist die Innenseite der Axonmembran gegenüber der Außenseite negativ geladen.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "bio-q_neuro-11",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie wird das Membranpotenzial einer Nervenzelle gemessen?",
+   "options": [
+    "mit Mikroelektroden und einem Oszilloskop oder Spannungsmessgerät",
+    "mit einer Waage",
+    "mit Kalkwasser",
+    "mit einem Lichtmikroskop allein"
+   ],
+   "answer": 0,
+   "explain": "Eine Elektrode steckt im Axon, die andere liegt außen (Bezugselektrode)."
+  },
+  {
+   "id": "bio-q_neuro-12",
+   "topic": "q_neuro",
+   "format": "order",
+   "q": "Bringe die Phasen eines Aktionspotenzials in die richtige Reihenfolge.",
+   "items": [
+    "Ruhepotenzial",
+    "Depolarisation",
+    "Repolarisation",
+    "Hyperpolarisation",
+    "Ruhepotenzial wird wieder erreicht"
+   ],
+   "explain": "Nach der Hyperpolarisation (Nachpotenzial) stellt die Na-K-Pumpe die Ausgangsverteilung wieder her."
+  },
+  {
+   "id": "bio-q_neuro-13",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was geschieht bei der Depolarisation?",
+   "options": [
+    "Spannungsgesteuerte Na⁺-Kanäle öffnen, Na⁺ strömt in die Zelle.",
+    "K⁺-Kanäle bleiben offen, Na⁺ strömt heraus.",
+    "Die Zelle nimmt Cl⁻ auf.",
+    "Die Na-K-Pumpe stoppt."
+   ],
+   "answer": 0,
+   "explain": "Das Membranpotenzial steigt bis in den positiven Bereich (Overshoot, etwa +30 mV)."
+  },
+  {
+   "id": "bio-q_neuro-14",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was geschieht bei der Repolarisation?",
+   "options": [
+    "Na⁺-Kanäle schließen (inaktiviert), K⁺-Kanäle öffnen, K⁺ strömt aus.",
+    "Na⁺ strömt weiter ein.",
+    "Ca²⁺ strömt aus.",
+    "Es wird ATP gebildet."
+   ],
+   "answer": 0,
+   "explain": "Dadurch wird das Innere wieder negativ."
+  },
+  {
+   "id": "bio-q_neuro-15",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Warum kommt es nach dem Aktionspotenzial zur Hyperpolarisation?",
+   "options": [
+    "Die K⁺-Kanäle bleiben kurz länger geöffnet, mehr K⁺ strömt aus.",
+    "Na⁺-Kanäle bleiben offen.",
+    "Die Na-K-Pumpe fällt aus.",
+    "Wasser strömt in die Zelle."
+   ],
+   "answer": 0,
+   "explain": "Das Potenzial liegt kurz unter dem Ruhepotenzial."
+  },
+  {
+   "id": "bio-q_neuro-16",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was bedeutet das Alles-oder-Nichts-Gesetz bei Aktionspotenzialen?",
+   "options": [
+    "Ein Aktionspotenzial entsteht nur beim Erreichen des Schwellenwertes und hat dann immer dieselbe Größe.",
+    "Je stärker der Reiz, desto größer die Amplitude.",
+    "Es entsteht immer ein Aktionspotenzial.",
+    "Es entsteht nie ein Aktionspotenzial."
+   ],
+   "answer": 0,
+   "explain": "Die Reizstärke wird über die Frequenz der Aktionspotenziale codiert."
+  },
+  {
+   "id": "bio-q_neuro-17",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie wird die Stärke eines Reizes im Nervensystem codiert?",
+   "options": [
+    "durch die Frequenz der Aktionspotenziale",
+    "durch die Amplitude der Aktionspotenziale",
+    "durch die Länge des Axons",
+    "durch die Zahl der Dendriten"
+   ],
+   "answer": 0,
+   "explain": "Stärkerer Reiz bedeutet mehr Aktionspotenziale pro Zeit."
+  },
+  {
+   "id": "bio-q_neuro-18",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was versteht man unter der Refraktärzeit?",
+   "options": [
+    "Eine kurze Zeit nach einem Aktionspotenzial, in der kein oder nur ein stärkerer Reiz ein neues Aktionspotenzial auslöst.",
+    "Die Zeit der Depolarisation.",
+    "Die Dauer des Ruhepotenzials.",
+    "Die Zeit bis zur Transmitterfreisetzung."
+   ],
+   "answer": 0,
+   "explain": "Die Na⁺-Kanäle sind inaktiviert. Die Refraktärzeit sorgt für die Richtung der Erregungsleitung."
+  },
+  {
+   "id": "bio-q_neuro-19",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Die Refraktärzeit verhindert, dass sich die Erregung am Axon rückwärts ausbreitet.",
+   "answer": true,
+   "explain": "Richtig, hinter dem Aktionspotenzial sind die Na⁺-Kanäle noch inaktiviert."
+  },
+  {
+   "id": "bio-q_neuro-20",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie breitet sich eine Erregung an einem marklosen Axon aus?",
+   "options": [
+    "kontinuierlich: Lokalströme depolarisieren die Nachbarbereiche bis zum Schwellenwert",
+    "sprunghaft",
+    "durch Diffusion von Transmittern",
+    "durch Muskelzug"
+   ],
+   "answer": 0,
+   "explain": "Das Aktionspotenzial wandert Stück für Stück entlang des Axons."
+  },
+  {
+   "id": "bio-q_neuro-21",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie breitet sich die Erregung an einem markhaltigen Axon aus?",
+   "options": [
+    "saltatorisch, von Schnürring zu Schnürring",
+    "kontinuierlich entlang der ganzen Membran",
+    "gar nicht",
+    "nur in den Dendriten"
+   ],
+   "answer": 0,
+   "explain": "Nur an den Ranvier-Schnürringen sind Ionenkanäle, die Myelinhülle isoliert den Rest."
+  },
+  {
+   "id": "bio-q_neuro-22",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welchen Vorteil hat die saltatorische Erregungsleitung?",
+   "options": [
+    "höhere Leitungsgeschwindigkeit und geringerer Energieaufwand",
+    "größere Amplitude",
+    "kein Ionenfluss nötig",
+    "mehr Transmitter"
+   ],
+   "answer": 0,
+   "explain": "Es sind weniger Ionenverschiebungen und weniger ATP für die Na-K-Pumpe nötig."
+  },
+  {
+   "id": "bio-q_neuro-23",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Von welchen Faktoren hängt die Leitungsgeschwindigkeit eines Axons ab?",
+   "options": [
+    "Axondurchmesser und Myelinisierung",
+    "Farbe des Axons",
+    "Zahl der Zellkerne",
+    "Alter der Person"
+   ],
+   "answer": 0,
+   "explain": "Dicke und myelinisierte Axone leiten schneller."
+  },
+  {
+   "id": "bio-q_neuro-24",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Bei der Multiplen Sklerose wird die Myelinscheide geschädigt, wodurch die Erregungsleitung gestört ist.",
+   "answer": true,
+   "explain": "Richtig. Das Immunsystem greift dabei Myelin an."
+  },
+  {
+   "id": "bio-q_neuro-25",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie heißt die Kontaktstelle zwischen zwei Nervenzellen?",
+   "options": [
+    "Synapse",
+    "Axonhügel",
+    "Ranvier-Schnürring",
+    "Dendrit"
+   ],
+   "answer": 0,
+   "explain": "Bei der chemischen Synapse wird das Signal durch einen Transmitter übertragen."
+  },
+  {
+   "id": "bio-q_neuro-26",
+   "topic": "q_neuro",
+   "format": "order",
+   "q": "Bringe den Ablauf der Erregungsübertragung an einer erregenden chemischen Synapse in die richtige Reihenfolge.",
+   "items": [
+    "Aktionspotenzial erreicht das Endknöpfchen",
+    "Ca²⁺-Kanäle öffnen, Ca²⁺ strömt ein",
+    "Vesikel verschmelzen mit der präsynaptischen Membran, Transmitter wird freigesetzt",
+    "Transmitter bindet an Rezeptoren der postsynaptischen Membran",
+    "Na⁺-Kanäle öffnen, es entsteht ein EPSP"
+   ],
+   "explain": "Ca²⁺ ist das Signal zur Exocytose der Vesikel."
+  },
+  {
+   "id": "bio-q_neuro-27",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welche Aufgabe hat Ca²⁺ in der präsynaptischen Endigung?",
+   "options": [
+    "Es löst die Verschmelzung der Vesikel mit der Membran aus.",
+    "Es bindet an den Rezeptor.",
+    "Es spaltet den Transmitter.",
+    "Es bildet Myelin."
+   ],
+   "answer": 0,
+   "explain": "Ohne Ca²⁺ gibt es keine Transmitterfreisetzung."
+  },
+  {
+   "id": "bio-q_neuro-28",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welche Funktion hat die Acetylcholinesterase?",
+   "options": [
+    "Sie spaltet Acetylcholin im synaptischen Spalt und beendet so das Signal.",
+    "Sie bildet Acetylcholin.",
+    "Sie öffnet Natriumkanäle.",
+    "Sie baut Myelin ab."
+   ],
+   "answer": 0,
+   "explain": "Das gespaltene Cholin wird zum Teil wieder aufgenommen."
+  },
+  {
+   "id": "bio-q_neuro-29",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was ist ein EPSP?",
+   "options": [
+    "erregendes postsynaptisches Potenzial (Depolarisation)",
+    "hemmendes Potenzial",
+    "ein Aktionspotenzial",
+    "das Ruhepotenzial"
+   ],
+   "answer": 0,
+   "explain": "Es ist ein graduiertes Potenzial, dessen Größe von der Transmittermenge abhängt."
+  },
+  {
+   "id": "bio-q_neuro-30",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was ist ein IPSP und wodurch entsteht es?",
+   "options": [
+    "hemmendes postsynaptisches Potenzial, z. B. durch Öffnung von Cl⁻- oder K⁺-Kanälen (Hyperpolarisation)",
+    "erregendes Potenzial",
+    "ein Aktionspotenzial",
+    "eine Ruhepause"
+   ],
+   "answer": 0,
+   "explain": "Das IPSP verringert die Wahrscheinlichkeit eines Aktionspotenzials im Postneuron."
+  },
+  {
+   "id": "bio-q_neuro-31",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Wie wird bei der räumlichen Summation die Erregung verrechnet?",
+   "options": [
+    "EPSPs und IPSPs mehrerer Synapsen gleichzeitig addieren sich am Axonhügel.",
+    "Ein Neuron sendet nacheinander Signale.",
+    "Das Axon teilt sich.",
+    "Transmitter werden gespeichert."
+   ],
+   "answer": 0,
+   "explain": "Erreicht die Summe den Schwellenwert, entsteht ein Aktionspotenzial."
+  },
+  {
+   "id": "bio-q_neuro-32",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was versteht man unter zeitlicher Summation?",
+   "options": [
+    "Schnell aufeinander folgende EPSPs einer Synapse addieren sich.",
+    "Mehrere Synapsen feuern gleichzeitig.",
+    "Das Aktionspotenzial wird länger.",
+    "Die Refraktärzeit entfällt."
+   ],
+   "answer": 0,
+   "explain": "Ist die Folge schnell genug, bauen sich die Potenziale auf."
+  },
+  {
+   "id": "bio-q_neuro-33",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Bei einer chemischen Synapse ist die Erregungsübertragung nur in eine Richtung möglich.",
+   "answer": true,
+   "explain": "Richtig. Transmitter wird nur präsynaptisch freigesetzt, Rezeptoren sitzen nur postsynaptisch."
+  },
+  {
+   "id": "bio-q_neuro-34",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Was ist die neuromuskuläre Synapse (motorische Endplatte)?",
+   "options": [
+    "Synapse zwischen einem Motoneuron und einer Muskelfaser, Transmitter ist Acetylcholin",
+    "Synapse zwischen zwei Sinneszellen",
+    "Synapse im Auge",
+    "Kontakt zweier Muskeln"
+   ],
+   "answer": 0,
+   "explain": "Ein Aktionspotenzial der Motoneuronen löst in der Muskelfaser Kontraktion aus."
+  },
+  {
+   "id": "bio-q_neuro-35",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Curare hemmt die Wirkung von Acetylcholin an der Endplatte, weil es die Rezeptoren blockiert. Was folgt?",
+   "options": [
+    "Die Muskulatur wird gelähmt.",
+    "Die Muskulatur verkrampft dauerhaft.",
+    "Die Herzfrequenz wird erhöht.",
+    "Nichts passiert."
+   ],
+   "answer": 0,
+   "explain": "Curare konkurriert mit Acetylcholin um den Rezeptor, es löst aber kein EPSP aus."
+  },
+  {
+   "id": "bio-q_neuro-36",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Botulinumtoxin verhindert die Freisetzung von Acetylcholin. Welche Folge hat das?",
+   "options": [
+    "schlaffe Lähmung der Muskeln",
+    "Muskelkrämpfe",
+    "erhöhte Erregbarkeit",
+    "Fieber"
+   ],
+   "answer": 0,
+   "explain": "Botulinum ist ein starkes Nervengift, in kleinen Dosen wird es medizinisch genutzt."
+  },
+  {
+   "id": "bio-q_neuro-37",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Nervengifte wie E 605 hemmen die Acetylcholinesterase. Welche Folge hat das?",
+   "options": [
+    "Acetylcholin bleibt im Spalt, die Muskeln sind dauererregt (Krämpfe).",
+    "Acetylcholin wird schneller abgebaut.",
+    "Die Muskeln erschlaffen sofort.",
+    "Es wird mehr Myelin gebildet."
+   ],
+   "answer": 0,
+   "explain": "Dauererregung führt zu Krämpfen und zum Tod durch Atemlähmung."
+  },
+  {
+   "id": "bio-q_neuro-38",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Welche Wirkung haben viele Drogen (z. B. Cocain) auf die Synapse?",
+   "options": [
+    "Sie verändern Freisetzung, Wiederaufnahme oder Abbau von Transmittern.",
+    "Sie vermehren Zellkerne.",
+    "Sie lösen Zellwände auf.",
+    "Sie verändern das Erbgut sofort."
+   ],
+   "answer": 0,
+   "explain": "Cocain blockiert die Wiederaufnahme von Dopamin, der Transmitter bleibt länger wirksam."
+  },
+  {
+   "id": "bio-q_neuro-39",
+   "topic": "q_neuro",
+   "format": "mc",
+   "q": "Nikotin bindet an bestimmte Acetylcholin-Rezeptoren. Wie nennt man solche Stoffe, die einen Rezeptor aktivieren?",
+   "options": [
+    "Agonisten",
+    "Antagonisten",
+    "Inhibitoren",
+    "Hormone"
+   ],
+   "answer": 0,
+   "explain": "Antagonisten blockieren Rezeptoren (z. B. Curare)."
+  },
+  {
+   "id": "bio-q_neuro-40",
+   "topic": "q_neuro",
+   "format": "match",
+   "q": "Ordne dem Begriff die Aufgabe zu.",
+   "pairs": [
+    [
+     "Axon",
+     "leitet Erregung vom Zellkörper weg"
+    ],
+    [
+     "Dendrit",
+     "nimmt Erregung auf"
+    ],
+    [
+     "Myelinscheide",
+     "isoliert das Axon"
+    ],
+    [
+     "Synaptischer Spalt",
+     "Raum zwischen prä- und postsynaptischer Membran"
+    ]
+   ],
+   "explain": "Der Bau des Neurons passt zu seiner Funktion."
+  },
+  {
+   "id": "bio-q_neuro-41",
+   "topic": "q_neuro",
+   "format": "match",
+   "q": "Ordne dem Ion seine Rolle im Aktionspotenzial zu.",
+   "pairs": [
+    [
+     "Na⁺-Einstrom",
+     "Depolarisation"
+    ],
+    [
+     "K⁺-Ausstrom",
+     "Repolarisation"
+    ],
+    [
+     "Ca²⁺-Einstrom (Endknöpfchen)",
+     "Transmitterfreisetzung"
+    ],
+    [
+     "Na-K-Pumpe",
+     "Wiederherstellung der Ionenverteilung"
+    ]
+   ],
+   "explain": "Die Ionenströme erklären den Verlauf der Potenzialkurve."
+  },
+  {
+   "id": "bio-q_neuro-42",
+   "topic": "q_neuro",
+   "format": "match",
+   "q": "Ordne dem Teil des Nervensystems die Aufgabe zu.",
+   "pairs": [
+    [
+     "Sympathicus",
+     "Leistungssteigerung, z. B. Pulsbeschleunigung"
+    ],
+    [
+     "Parasympathicus",
+     "Ruhe und Verdauung"
+    ],
+    [
+     "ZNS",
+     "Gehirn und Rückenmark"
+    ],
+    [
+     "Peripheres Nervensystem",
+     "Nerven außerhalb von Gehirn und Rückenmark"
+    ]
+   ],
+   "explain": "Sympathicus und Parasympathicus bilden das vegetative (autonome) Nervensystem."
+  },
+  {
+   "id": "bio-q_neuro-43",
+   "topic": "q_neuro",
+   "format": "short",
+   "q": "Wie heißt der Fachbegriff für die Umkehr der Membranspannung von negativ zu positiv während des Aktionspotenzials? (ein Begriff)",
+   "answers": [
+    "Depolarisation",
+    "Overshoot"
+   ],
+   "explain": "Bei der Depolarisation steigt das Potenzial von −70 mV in positive Werte."
+  },
+  {
+   "id": "bio-q_neuro-44",
+   "topic": "q_neuro",
+   "format": "short",
+   "q": "Wie nennt man die Einschnürungen zwischen den Myelinhüllen am Axon?",
+   "answers": [
+    "Ranvier-Schnürringe",
+    "Schnürringe",
+    "Ranvier'sche Schnürringe",
+    "Ranvierscher Schnürring",
+    "Ranvier-Schnürring"
+   ],
+   "explain": "An diesen Stellen springt die Erregung."
+  },
+  {
+   "id": "bio-q_neuro-45",
+   "topic": "q_neuro",
+   "format": "short",
+   "q": "Wie heißt der klassische Transmitter an der motorischen Endplatte?",
+   "answers": [
+    "Acetylcholin",
+    "ACh"
+   ],
+   "explain": "Er wird von der Acetylcholinesterase abgebaut."
+  },
+  {
+   "id": "bio-q_neuro-46",
+   "topic": "q_neuro",
+   "format": "short",
+   "q": "Wie heißen die Fortsätze einer Nervenzelle, die Erregung aufnehmen?",
+   "answers": [
+    "Dendriten",
+    "Dendrit"
+   ],
+   "explain": "Dendron = Baum, wegen der Verzweigung."
+  },
+  {
+   "id": "bio-q_neuro-47",
+   "topic": "q_neuro",
+   "format": "short",
+   "q": "Wie nennt man das Teil des vegetativen Nervensystems, das den Körper auf Leistung und Stress einstellt?",
+   "answers": [
+    "Sympathicus",
+    "Sympathikus"
+   ],
+   "explain": "Sein Gegenspieler ist der Parasympathicus."
+  },
+  {
+   "id": "bio-q_neuro-48",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Ein stärkerer Reiz erzeugt ein größeres Aktionspotenzial.",
+   "answer": false,
+   "explain": "Falsch. Die Amplitude bleibt gleich, nur die Frequenz steigt."
+  },
+  {
+   "id": "bio-q_neuro-49",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Hemmende Synapsen können das Auslösen eines Aktionspotenzials im Postneuron unwahrscheinlicher machen.",
+   "answer": true,
+   "explain": "Richtig, über IPSPs wird die Summe unter den Schwellenwert gedrückt."
+  },
+  {
+   "id": "bio-q_neuro-50",
+   "topic": "q_neuro",
+   "format": "tf",
+   "q": "Der Transmitter überquert den synaptischen Spalt durch Diffusion.",
+   "answer": true,
+   "explain": "Richtig. Der Spalt ist nur etwa 20 nm breit."
+  },
+  {
+   "id": "bio-q_neuro-51",
+   "topic": "q_neuro",
+   "format": "free",
+   "q": "Erkläre, wie ein Aktionspotenzial entsteht. Gehe auf die Rolle der Na⁺- und K⁺-Kanäle ein.",
+   "model": "Ein überschwelliger Reiz öffnet spannungsgesteuerte Na⁺-Kanäle, Na⁺ strömt ein, das Innere wird positiv (Depolarisation). Dann schließen die Na⁺-Kanäle (Inaktivierung) und K⁺-Kanäle öffnen verzögert, K⁺ strömt aus (Repolarisation). Wegen der noch geöffneten K⁺-Kanäle kommt es zur Hyperpolarisation, danach stellt die Na-K-Pumpe die Verteilung wieder her.",
+   "criteria": [
+    "Na⁺-Einstrom und Depolarisation",
+    "K⁺-Ausstrom und Repolarisation",
+    "Schwellenwert/Pumpe"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_neuro-52",
+   "topic": "q_neuro",
+   "format": "free",
+   "q": "Vergleiche kontinuierliche und saltatorische Erregungsleitung.",
+   "model": "Kontinuierlich: markloses Axon, Aktionspotenzial entlang der ganzen Membran, langsam und energieaufwändig. Saltatorisch: markhaltiges Axon, nur an den Ranvier-Schnürringen entstehen Aktionspotenziale, die Erregung springt zwischen den Schnürringen, schneller und sparsamer.",
+   "criteria": [
+    "kontinuierlich markloses Axon",
+    "saltatorisch Schnürringe",
+    "Geschwindigkeit/Energie"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_oeko-01",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was beschreibt die ökologische Potenz einer Art?",
+   "options": [
+    "die Fähigkeit, Schwankungen eines Umweltfaktors zu ertragen",
+    "die Zahl der Nachkommen",
+    "die Größe des Reviers",
+    "die Fressgeschwindigkeit"
+   ],
+   "answer": 0,
+   "explain": "Die Potenz zeigt sich in der Toleranzkurve: Optimum, Pessimum, Toleranzbereich."
+  },
+  {
+   "id": "bio-q_oeko-02",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Bereiche zeigt eine Toleranzkurve?",
+   "options": [
+    "Optimum, Pessimum und Toleranzgrenzen (Minimum und Maximum)",
+    "nur das Optimum",
+    "nur Minimum und Maximum",
+    "Vorkommen und Fehlen von Arten gleichzeitig"
+   ],
+   "answer": 0,
+   "explain": "Außerhalb der Toleranzgrenzen ist kein Überleben möglich, im Pessimum nur kurzzeitig."
+  },
+  {
+   "id": "bio-q_oeko-03",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was bedeutet der Begriff stenök?",
+   "options": [
+    "Die Art hat eine geringe ökologische Potenz (enger Toleranzbereich).",
+    "Die Art hat einen weiten Toleranzbereich.",
+    "Die Art lebt im Wasser.",
+    "Die Art ist ausgestorben."
+   ],
+   "answer": 0,
+   "explain": "Euryök = weite Potenz, stenök = enge Potenz."
+  },
+  {
+   "id": "bio-q_oeko-04",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Art ist für einen Umweltfaktor eurytherm?",
+   "options": [
+    "eine Art, die große Temperaturschwankungen verträgt",
+    "eine Art, die nur bei kalten Temperaturen lebt",
+    "eine Art, die nur im Wasser lebt",
+    "eine Art ohne Stoffwechsel"
+   ],
+   "answer": 0,
+   "explain": "Eurytherm (viele Temperaturen) im Gegensatz zu stenotherm."
+  },
+  {
+   "id": "bio-q_oeko-05",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was versteht man unter der Präferenz einer Art?",
+   "options": [
+    "Bevorzugter Aufenthaltsbereich bzw. Vorzugsbereich eines Umweltfaktors",
+    "Der Toleranzbereich",
+    "Das Minimum",
+    "Das Maximum der Population"
+   ],
+   "answer": 0,
+   "explain": "Die Präferenz kann man im Wahlversuch (z. B. Temperaturorgel) messen."
+  },
+  {
+   "id": "bio-q_oeko-06",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was beschreibt die ökologische Nische einer Art?",
+   "options": [
+    "die Gesamtheit aller Umweltbeziehungen und Ansprüche der Art",
+    "nur ihren Wohnort",
+    "nur ihre Nahrung",
+    "nur ihr Revier"
+   ],
+   "answer": 0,
+   "explain": "Der Begriff beschreibt die Rolle der Art im Ökosystem, nicht nur den Ort (Biotop)."
+  },
+  {
+   "id": "bio-q_oeko-07",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Zwei Arten besetzen dieselbe Nische. Was geschieht nach dem Konkurrenzausschlussprinzip auf Dauer?",
+   "options": [
+    "Eine Art verdrängt die andere oder sie spalten die Nische auf.",
+    "Beide wachsen unbegrenzt.",
+    "Beide sterben aus.",
+    "Keine Veränderung."
+   ],
+   "answer": 0,
+   "explain": "Gause zeigte das mit Pantoffeltierchen. Ökologische Einnischung ermöglicht Koexistenz."
+  },
+  {
+   "id": "bio-q_oeko-08",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was versteht man unter interspezifischer Konkurrenz?",
+   "options": [
+    "Konkurrenz zwischen Individuen verschiedener Arten",
+    "Konkurrenz zwischen Individuen derselben Art",
+    "Zusammenarbeit zweier Arten",
+    "Kampf um ein Weibchen"
+   ],
+   "answer": 0,
+   "explain": "Konkurrenz innerhalb einer Art heißt intraspezifisch."
+  },
+  {
+   "id": "bio-q_oeko-09",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was versteht man unter einer Symbiose?",
+   "options": [
+    "enges Zusammenleben zweier Arten zum gegenseitigen Nutzen",
+    "Beziehung, in der ein Partner geschädigt wird",
+    "Fressbeziehung",
+    "Konkurrenz um Licht"
+   ],
+   "answer": 0,
+   "explain": "Beispiele: Mykorrhiza (Pilz und Baum), Flechten, Knöllchenbakterien an Hülsenfrüchten."
+  },
+  {
+   "id": "bio-q_oeko-10",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was ist ein Beispiel für Parasitismus?",
+   "options": [
+    "Bandwurm im Darm eines Menschen",
+    "Mykorrhiza",
+    "Flechten",
+    "Bestäubung durch Bienen"
+   ],
+   "answer": 0,
+   "explain": "Der Parasit nutzt den Wirt und schädigt ihn, tötet ihn aber meist nicht sofort."
+  },
+  {
+   "id": "bio-q_oeko-11",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie lautet die erste Lotka-Volterra-Regel?",
+   "options": [
+    "Population von Räuber und Beute schwanken periodisch, die Maxima des Räubers sind zeitlich verschoben.",
+    "Räuber sterben immer aus.",
+    "Beute nimmt immer zu.",
+    "Beide bleiben konstant."
+   ],
+   "answer": 0,
+   "explain": "Auf das Maximum der Beute folgt zeitversetzt das Maximum der Räuber."
+  },
+  {
+   "id": "bio-q_oeko-12",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie lautet die zweite Lotka-Volterra-Regel (Konstanz der Mittelwerte)?",
+   "options": [
+    "Die Mittelwerte der Populationsgrößen bleiben langfristig konstant.",
+    "Die Populationen wachsen unbegrenzt.",
+    "Die Räuber sterben aus.",
+    "Die Beute vermehrt sich nicht."
+   ],
+   "answer": 0,
+   "explain": "Trotz der Schwankungen bleiben die Durchschnittswerte über viele Perioden gleich."
+  },
+  {
+   "id": "bio-q_oeko-13",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie lautet die dritte Lotka-Volterra-Regel (Störung der Mittelwerte)?",
+   "options": [
+    "Werden Räuber und Beute gleichermaßen dezimiert, erholt sich zuerst die Beute, danach der Räuber.",
+    "Der Räuber erholt sich zuerst.",
+    "Beide erholen sich gleichzeitig.",
+    "Nur der Räuber erholt sich."
+   ],
+   "answer": 0,
+   "explain": "Nach einer Dezimierung (z. B. durch ein Insektizid) steigt die Beutepopulation schneller an."
+  },
+  {
+   "id": "bio-q_oeko-14",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Aussage gilt für das Räuber-Beute-System bei Ausfall des Räubers?",
+   "options": [
+    "Die Beutepopulation kann stark wachsen und dann durch Nahrungsmangel einbrechen.",
+    "Die Beutepopulation sinkt sofort.",
+    "Es ändert sich nichts.",
+    "Die Beute wird zum Räuber."
+   ],
+   "answer": 0,
+   "explain": "Dichteabhängige Faktoren (Nahrung, Krankheit) begrenzen dann die Population."
+  },
+  {
+   "id": "bio-q_oeko-15",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was sind dichteabhängige Faktoren?",
+   "options": [
+    "Faktoren, deren Wirkung mit der Populationsdichte zunimmt, z. B. Nahrungskonkurrenz und Parasiten",
+    "Faktoren wie Frost, die unabhängig von der Dichte wirken",
+    "Faktoren nur im Wasser",
+    "Faktoren, die nur Pflanzen betreffen"
+   ],
+   "answer": 0,
+   "explain": "Dichteunabhängig sind z. B. Frost oder Überschwemmung."
+  },
+  {
+   "id": "bio-q_oeko-16",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie sieht das Wachstum einer Population bei unbegrenzten Ressourcen aus?",
+   "options": [
+    "exponentiell",
+    "linear",
+    "periodisch",
+    "konstant"
+   ],
+   "answer": 0,
+   "explain": "Bei begrenzten Ressourcen entsteht eine logistische Kurve (Sättigungswert K, Kapazitätsgrenze)."
+  },
+  {
+   "id": "bio-q_oeko-17",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie nennt man die maximale Populationsgröße, die ein Lebensraum dauerhaft tragen kann?",
+   "options": [
+    "Umweltkapazität (Kapazitätsgrenze, K)",
+    "Toleranzbereich",
+    "Biomasse",
+    "Potenz"
+   ],
+   "answer": 0,
+   "explain": "Bei der Annäherung an K wird das Wachstum langsamer, die Kurve wird S-förmig."
+  },
+  {
+   "id": "bio-q_oeko-18",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie nennt man die vertikale Gliederung des Waldes in Schichten?",
+   "options": [
+    "Stratifikation",
+    "Sukzession",
+    "Aspektfolge",
+    "Kolonisation"
+   ],
+   "answer": 0,
+   "explain": "Moos-, Kraut-, Strauch- und Baumschicht."
+  },
+  {
+   "id": "bio-q_oeko-19",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was versteht man unter einer Aspektfolge?",
+   "options": [
+    "jahreszeitlich wechselndes Erscheinungsbild (z. B. Frühblüher, Sommer, Herbst) einer Lebensgemeinschaft",
+    "die Sukzession über Jahrhunderte",
+    "die Nahrungskette",
+    "die Fruchtfolge im Ackerbau"
+   ],
+   "answer": 0,
+   "explain": "Frühblüher wie Buschwindröschen nutzen das Licht vor dem Laubaustrieb der Bäume."
+  },
+  {
+   "id": "bio-q_oeko-20",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie nennt man die zeitliche Abfolge von Lebensgemeinschaften an einem Standort?",
+   "options": [
+    "Sukzession",
+    "Stratifikation",
+    "Symbiose",
+    "Konkurrenz"
+   ],
+   "answer": 0,
+   "explain": "Sukzession führt von Pionieren zum Klimax- bzw. Schlusswald."
+  },
+  {
+   "id": "bio-q_oeko-21",
+   "topic": "q_oeko",
+   "format": "order",
+   "q": "Bringe die Stadien einer Primärsukzession auf Fels in die richtige Reihenfolge.",
+   "items": [
+    "Pionierorganismen (Flechten, Moose)",
+    "Gräser und Kräuter",
+    "Sträucher",
+    "Pionierbäume (z. B. Birke)",
+    "Schlusswald (z. B. Buchenwald)"
+   ],
+   "explain": "Mit der Zeit verändern die Lebewesen den Boden und das Mikroklima und ermöglichen neue Arten."
+  },
+  {
+   "id": "bio-q_oeko-22",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was unterscheidet Primär- und Sekundärsukzession?",
+   "options": [
+    "Primär: Besiedlung von Neuland ohne Boden; sekundär: Besiedlung nach Störung auf vorhandenem Boden.",
+    "Primär ist schneller.",
+    "Sekundär beginnt auf Fels.",
+    "Kein Unterschied."
+   ],
+   "answer": 0,
+   "explain": "Beispiele: Gletscherrückzug (primär), Brandfläche oder Brache (sekundär)."
+  },
+  {
+   "id": "bio-q_oeko-23",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wodurch ist ein Klimaxstadium gekennzeichnet?",
+   "options": [
+    "relativ stabiles Endstadium, das sich im Gleichgewicht mit dem Klima befindet",
+    "Pionierstadium",
+    "Zerstörung",
+    "ein Gewässer"
+   ],
+   "answer": 0,
+   "explain": "Die Artenzusammensetzung ändert sich dann kaum noch."
+  },
+  {
+   "id": "bio-q_oeko-24",
+   "topic": "q_oeko",
+   "format": "tf",
+   "q": "Pionierarten sind meist konkurrenzschwach, aber anspruchslos und besiedeln neue Flächen als erste.",
+   "answer": true,
+   "explain": "Richtig. Pionierarten schaffen Bedingungen für nachfolgende Arten."
+  },
+  {
+   "id": "bio-q_oeko-25",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Nahrungsbeziehung entspricht der Reihe Gras → Heuschrecke → Frosch → Storch?",
+   "options": [
+    "Nahrungskette mit Produzent, Primär-, Sekundär- und Tertiärkonsument",
+    "Symbiose",
+    "Stoffkreislauf",
+    "Sukzession"
+   ],
+   "answer": 0,
+   "explain": "Gras ist Produzent, die anderen sind Konsumenten verschiedener Ordnung."
+  },
+  {
+   "id": "bio-q_oeko-26",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Aufgabe haben Destruenten im Ökosystem?",
+   "options": [
+    "Sie bauen organische Reste zu anorganischen Stoffen ab (Mineralisierung).",
+    "Sie betreiben Fotosynthese.",
+    "Sie fressen Produzenten.",
+    "Sie sind nur Parasiten."
+   ],
+   "answer": 0,
+   "explain": "Bakterien und Pilze schließen den Stoffkreislauf."
+  },
+  {
+   "id": "bio-q_oeko-27",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie viel der aufgenommenen Energie gelangt etwa in die nächste Trophieebene?",
+   "options": [
+    "etwa 10 %",
+    "etwa 90 %",
+    "100 %",
+    "etwa 50 %"
+   ],
+   "answer": 0,
+   "explain": "Der größte Teil wird in der Zellatmung als Wärme abgegeben (Zehn-Prozent-Regel)."
+  },
+  {
+   "id": "bio-q_oeko-28",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Warum gibt es in der Regel nur 4 bis 5 Trophieebenen?",
+   "options": [
+    "Die verfügbare Energie nimmt von Stufe zu Stufe stark ab.",
+    "Es gibt keine Konsumenten mehr.",
+    "Es fehlt Sauerstoff.",
+    "Die Sonne scheint nicht."
+   ],
+   "answer": 0,
+   "explain": "Auf höheren Ebenen reicht die Energie für größere Populationen nicht aus."
+  },
+  {
+   "id": "bio-q_oeko-29",
+   "topic": "q_oeko",
+   "format": "tf",
+   "q": "In einem Ökosystem fließt die Energie im Kreislauf, die Stoffe fließen einseitig.",
+   "answer": false,
+   "explain": "Falsch. Stoffe zirkulieren, die Energie fließt einseitig (Sonne → Wärme)."
+  },
+  {
+   "id": "bio-q_oeko-30",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welcher Vorgang entzieht der Atmosphäre Kohlenstoffdioxid?",
+   "options": [
+    "Fotosynthese",
+    "Zellatmung",
+    "Verbrennung fossiler Brennstoffe",
+    "Vulkanismus"
+   ],
+   "answer": 0,
+   "explain": "Fotosynthese bindet Kohlenstoff in organischen Verbindungen."
+  },
+  {
+   "id": "bio-q_oeko-31",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Vorgänge setzen CO₂ in die Atmosphäre frei?",
+   "options": [
+    "Zellatmung, Verbrennung und Zersetzung",
+    "nur Fotosynthese",
+    "nur Verwitterung",
+    "keiner"
+   ],
+   "answer": 0,
+   "explain": "Dazu zählt auch die Verbrennung fossiler Energieträger durch den Menschen."
+  },
+  {
+   "id": "bio-q_oeko-32",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was sind Kohlenstoffsenken?",
+   "options": [
+    "Speicher, die mehr CO₂ aufnehmen als abgeben, z. B. Wälder, Moore, Ozeane",
+    "Quellen für CO₂",
+    "Orte ohne Kohlenstoff",
+    "Vulkane"
+   ],
+   "answer": 0,
+   "explain": "Moore und Wälder speichern Kohlenstoff in Biomasse und Torf."
+  },
+  {
+   "id": "bio-q_oeko-33",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was bewirkt der anthropogene Treibhauseffekt?",
+   "options": [
+    "Zusätzliche Treibhausgase verstärken die Rückstrahlung der Wärme und erwärmen die Erde.",
+    "Er kühlt die Erde.",
+    "Er verhindert Sonneneinstrahlung.",
+    "Er erhöht den Sauerstoffgehalt."
+   ],
+   "answer": 0,
+   "explain": "Die zusätzlichen Emissionen von CO₂ und CH₄ erhöhen die Durchschnittstemperatur."
+  },
+  {
+   "id": "bio-q_oeko-34",
+   "topic": "q_oeko",
+   "format": "multi",
+   "q": "Welche Gase tragen zum Treibhauseffekt bei?",
+   "options": [
+    "Kohlenstoffdioxid",
+    "Methan",
+    "Distickstoffoxid (Lachgas)",
+    "Wasserdampf",
+    "Argon",
+    "Stickstoff (N₂)"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "N₂ und Argon sind keine Treibhausgase, sie absorbieren kaum Infrarotstrahlung."
+  },
+  {
+   "id": "bio-q_oeko-35",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Bakterien wandeln in Knöllchen von Hülsenfrüchten Luftstickstoff in verwertbare Form um?",
+   "options": [
+    "Knöllchenbakterien (Rhizobien)",
+    "Milchsäurebakterien",
+    "Cyanobakterien allein",
+    "Darmbakterien"
+   ],
+   "answer": 0,
+   "explain": "Luftstickstoff wird zu Ammonium fixiert, die Pflanze liefert Zucker."
+  },
+  {
+   "id": "bio-q_oeko-36",
+   "topic": "q_oeko",
+   "format": "order",
+   "q": "Bringe die Schritte des Stickstoffkreislaufs in eine sinnvolle Reihenfolge, beginnend mit dem Abbau von Proteinen.",
+   "items": [
+    "Ammonifikation (Proteine zu Ammonium)",
+    "Nitrifikation zu Nitrit",
+    "Nitrifikation zu Nitrat",
+    "Aufnahme des Nitrats durch Pflanzen",
+    "Denitrifikation zu N₂"
+   ],
+   "explain": "Nitrifizierende Bakterien oxidieren Ammonium über Nitrit zu Nitrat (Chemosynthese). Unter Sauerstoffmangel setzen Denitrifikanten N₂ frei."
+  },
+  {
+   "id": "bio-q_oeko-37",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Wie nennt man die Umwandlung von Nitrat zu molekularem Stickstoff durch Bakterien?",
+   "options": [
+    "Denitrifikation",
+    "Nitrifikation",
+    "Ammonifikation",
+    "Stickstofffixierung"
+   ],
+   "answer": 0,
+   "explain": "Sie findet bei Sauerstoffmangel im Boden statt."
+  },
+  {
+   "id": "bio-q_oeko-38",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was ist eine Folge von Überdüngung mit Nitrat und Phosphat in Seen?",
+   "options": [
+    "Eutrophierung mit Algenblüten und Sauerstoffmangel in der Tiefe",
+    "Der See wird klarer.",
+    "Mehr Sauerstoff am Seegrund.",
+    "Weniger Algen."
+   ],
+   "answer": 0,
+   "explain": "Abgestorbene Algen werden unter Sauerstoffverbrauch abgebaut."
+  },
+  {
+   "id": "bio-q_oeko-39",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was bedeutet Biodiversität?",
+   "options": [
+    "Vielfalt der Arten, der genetischen Variabilität und der Lebensräume",
+    "nur die Zahl der Individuen",
+    "nur die Vielfalt der Pflanzen",
+    "die Größe eines Waldes"
+   ],
+   "answer": 0,
+   "explain": "Man unterscheidet genetische, Arten- und Ökosystemvielfalt."
+  },
+  {
+   "id": "bio-q_oeko-40",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Warum ist eine hohe Artenvielfalt für die Stabilität eines Ökosystems günstig?",
+   "options": [
+    "Der Ausfall einer Art kann eher durch andere ausgeglichen werden.",
+    "Weil dann weniger Energie fließt.",
+    "Weil es dann keine Konkurrenz gibt.",
+    "Weil es dann keine Nahrungsketten gibt."
+   ],
+   "answer": 0,
+   "explain": "Redundanz erhöht die Resilienz."
+  },
+  {
+   "id": "bio-q_oeko-41",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was bedeutet Renaturierung?",
+   "options": [
+    "Wiederherstellung naturnaher Zustände, z. B. eines begradigten Flusses oder eines Moores",
+    "Neubau einer Stadt",
+    "Anlegen von Monokulturen",
+    "Düngung von Feldern"
+   ],
+   "answer": 0,
+   "explain": "Renaturierung fördert Biodiversität und Hochwasserschutz."
+  },
+  {
+   "id": "bio-q_oeko-42",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was versteht man unter dem ökologischen Fußabdruck?",
+   "options": [
+    "die Fläche, die nötig ist, um den Ressourcenbedarf und die Abfälle eines Menschen oder einer Gruppe dauerhaft zu tragen",
+    "die Größe eines Schuhs",
+    "die Zahl der Haustiere",
+    "der Wasserverbrauch allein"
+   ],
+   "answer": 0,
+   "explain": "Er wird in globalen Hektar angegeben und macht den Verbrauch vergleichbar."
+  },
+  {
+   "id": "bio-q_oeko-43",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Was kennzeichnet urbane Ökosysteme?",
+   "options": [
+    "hoher Anteil versiegelter Flächen, Wärmeinsel-Effekt und viele gebietsfremde Arten",
+    "keine Lebewesen",
+    "reine Naturlandschaften",
+    "sie sind Meere"
+   ],
+   "answer": 0,
+   "explain": "Städte können aber auch artenreich sein (Parks, Brachen)."
+  },
+  {
+   "id": "bio-q_oeko-44",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Warum wird für den Erhalt mancher offener Landschaften (z. B. Magerrasen) Beweidung oder Mahd benötigt?",
+   "options": [
+    "Sonst würden Sträucher und Wald (Sukzession) die Fläche besiedeln und lichtliebende Arten verdrängen.",
+    "Sonst würde der Boden verdunsten.",
+    "Sonst würde Wasser fehlen.",
+    "Sonst würden sie versteinern."
+   ],
+   "answer": 0,
+   "explain": "Viele artenreiche Kulturlandschaften sind durch Nutzung entstanden und müssen gepflegt werden."
+  },
+  {
+   "id": "bio-q_oeko-45",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Methode erfasst die Siedlungsdichte der Pflanzen auf einer Wiese quantitativ?",
+   "options": [
+    "Zählen in Probeflächen (Quadratmethode)",
+    "Messen der Temperatur",
+    "Messen der pH-Werte",
+    "Fotografieren der Wiese von Weitem"
+   ],
+   "answer": 0,
+   "explain": "Die Hochrechnung der Probefläche auf die Gesamtfläche liefert die Abundanz."
+  },
+  {
+   "id": "bio-q_oeko-46",
+   "topic": "q_oeko",
+   "format": "mc",
+   "q": "Welche Messgrößen gehören zu den abiotischen Faktoren bei einer Gewässeruntersuchung?",
+   "options": [
+    "pH-Wert, Sauerstoffgehalt und Temperatur",
+    "Zahl der Fische",
+    "Zahl der Algenarten",
+    "Konkurrenz und Parasitismus"
+   ],
+   "answer": 0,
+   "explain": "Biotische Faktoren sind Wechselwirkungen zwischen Lebewesen."
+  },
+  {
+   "id": "bio-q_oeko-47",
+   "topic": "q_oeko",
+   "format": "match",
+   "q": "Ordne den Begriff der passenden Beschreibung zu.",
+   "pairs": [
+    [
+     "Produzent",
+     "baut organische Stoffe aus anorganischen auf"
+    ],
+    [
+     "Konsument",
+     "ernährt sich von organischen Stoffen anderer Lebewesen"
+    ],
+    [
+     "Destruent",
+     "zersetzt organische Reste zu anorganischen Stoffen"
+    ],
+    [
+     "Pionierart",
+     "Erstbesiedler einer neuen Fläche"
+    ]
+   ],
+   "explain": "Diese Rollen bilden zusammen die Stoffkreisläufe."
+  },
+  {
+   "id": "bio-q_oeko-48",
+   "topic": "q_oeko",
+   "format": "match",
+   "q": "Ordne die Beziehung dem Beispiel zu.",
+   "pairs": [
+    [
+     "Symbiose",
+     "Mykorrhiza an Waldbäumen"
+    ],
+    [
+     "Parasitismus",
+     "Zecke am Hund"
+    ],
+    [
+     "Räuber-Beute",
+     "Luchs und Schneehase"
+    ],
+    [
+     "Konkurrenz",
+     "zwei Pflanzenarten um Licht"
+    ]
+   ],
+   "explain": "Wechselbeziehungen unterscheiden sich in Nutzen und Schaden für die Partner."
+  },
+  {
+   "id": "bio-q_oeko-49",
+   "topic": "q_oeko",
+   "format": "short",
+   "q": "Wie nennt man Pflanzen oder Tiere, die einen Faktor nur in engen Grenzen tolerieren? (Adjektiv)",
+   "answers": [
+    "stenök",
+    "stenoek",
+    "stenöke"
+   ],
+   "explain": "Stenök bedeutet geringe ökologische Potenz."
+  },
+  {
+   "id": "bio-q_oeko-50",
+   "topic": "q_oeko",
+   "format": "short",
+   "q": "Wie heißt die Anreicherung von Nährstoffen in Gewässern mit Algenwachstum?",
+   "answers": [
+    "Eutrophierung",
+    "Eutrophisierung"
+   ],
+   "explain": "Ursache sind oft Phosphat und Nitrat aus Düngern und Abwasser."
+  },
+  {
+   "id": "bio-q_oeko-51",
+   "topic": "q_oeko",
+   "format": "short",
+   "q": "Wie nennt man die Besiedlung einer neuen Fläche und die Abfolge der Pflanzengesellschaften? (Begriff mit S)",
+   "answers": [
+    "Sukzession"
+   ],
+   "explain": "Sukzession endet im Klimaxstadium."
+  },
+  {
+   "id": "bio-q_oeko-52",
+   "topic": "q_oeko",
+   "format": "short",
+   "q": "Wie heißt die Umwandlung von Ammonium in Nitrat durch Bakterien? (Begriff mit N)",
+   "answers": [
+    "Nitrifikation",
+    "Nitrifizierung"
+   ],
+   "explain": "Zuerst Nitritbildner, dann Nitratbildner."
+  },
+  {
+   "id": "bio-q_oeko-53",
+   "topic": "q_oeko",
+   "format": "short",
+   "q": "Wie nennt man Lebewesen, die organische Stoffe zu anorganischen abbauen? (Begriff mit D)",
+   "answers": [
+    "Destruenten",
+    "Destruent",
+    "Zersetzer",
+    "Reduzenten"
+   ],
+   "explain": "Pilze und Bakterien sind typische Destruenten."
+  },
+  {
+   "id": "bio-q_oeko-54",
+   "topic": "q_oeko",
+   "format": "tf",
+   "q": "Die ökologische Nische umfasst nur den Ort, an dem eine Art lebt.",
+   "answer": false,
+   "explain": "Falsch. Der Ort ist das Biotop. Die Nische umfasst alle Umweltansprüche und die Rolle der Art."
+  },
+  {
+   "id": "bio-q_oeko-55",
+   "topic": "q_oeko",
+   "format": "tf",
+   "q": "Intraspezifische Konkurrenz findet zwischen Individuen derselben Art statt.",
+   "answer": true,
+   "explain": "Richtig. Sie reguliert häufig die Populationsgröße."
+  },
+  {
+   "id": "bio-q_oeko-56",
+   "topic": "q_oeko",
+   "format": "tf",
+   "q": "Die Zehn-Prozent-Regel besagt, dass etwa 10 % der Energie einer Stufe auf die nächste Stufe übergehen.",
+   "answer": true,
+   "explain": "Richtig, als grobe Faustregel."
+  },
+  {
+   "id": "bio-q_oeko-57",
+   "topic": "q_oeko",
+   "format": "free",
+   "q": "Erkläre mit Lotka-Volterra, warum bei Luchs und Schneehase die Populationsgrößen periodisch schwanken.",
+   "model": "Mit vielen Hasen finden Luchse reichlich Nahrung und vermehren sich. Wenn die Luchse zahlreich sind, sinkt die Hasenpopulation. Dann fehlt den Luchsen Nahrung, sie nehmen ab. Danach kann die Hasenpopulation wieder steigen. Die Maxima des Räubers sind gegenüber der Beute zeitverzögert.",
+   "criteria": [
+    "Beute steigt, Räuber folgt",
+    "Räuber senkt Beute",
+    "zeitliche Verschiebung, periodisch"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_oeko-58",
+   "topic": "q_oeko",
+   "format": "free",
+   "q": "Erkläre, wie die Kohlenstoffdioxid-Konzentration der Atmosphäre durch Landwirtschaft und Energieerzeugung beeinflusst wird und nenne eine Gegenmaßnahme.",
+   "model": "Die Verbrennung fossiler Brennstoffe und die Rodung von Wäldern setzen CO₂ frei und verringern die Senken, die Konzentration steigt und verstärkt den Treibhauseffekt. Gegenmaßnahmen sind z. B. erneuerbare Energien, Wiederaufforstung, Moorschutz oder Energiesparen.",
+   "criteria": [
+    "Quellen nennen",
+    "Senken/Verstärkung des Treibhauseffekts",
+    "eine sinnvolle Maßnahme"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_molgen-01",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Aus welchen Bausteinen besteht ein Nucleotid der DNA?",
+   "options": [
+    "Desoxyribose, Phosphatrest und eine organische Base",
+    "Ribose, Phosphatrest und Base",
+    "Aminosäure und Phosphat",
+    "Glycerin und drei Fettsäuren"
+   ],
+   "answer": 0,
+   "explain": "Die vier Basen der DNA sind Adenin, Thymin, Guanin und Cytosin."
+  },
+  {
+   "id": "bio-q_molgen-02",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Basenpaare bilden sich in der DNA?",
+   "options": [
+    "A–T und G–C",
+    "A–G und T–C",
+    "A–C und G–T",
+    "A–U und G–C"
+   ],
+   "answer": 0,
+   "explain": "A und T sind durch zwei, G und C durch drei Wasserstoffbrücken verbunden."
+  },
+  {
+   "id": "bio-q_molgen-03",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Base ersetzt Thymin in der RNA?",
+   "options": [
+    "Uracil",
+    "Adenin",
+    "Guanin",
+    "Cytosin"
+   ],
+   "answer": 0,
+   "explain": "RNA enthält Ribose und Uracil."
+  },
+  {
+   "id": "bio-q_molgen-04",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie sind die beiden Stränge der DNA-Doppelhelix angeordnet?",
+   "options": [
+    "antiparallel",
+    "parallel",
+    "gekreuzt",
+    "ringförmig verknotet"
+   ],
+   "answer": 0,
+   "explain": "Ein Strang läuft von 5' nach 3', der Gegenstrang von 3' nach 5'."
+  },
+  {
+   "id": "bio-q_molgen-05",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Bindungen halten die beiden DNA-Stränge zusammen?",
+   "options": [
+    "Wasserstoffbrücken zwischen den Basen",
+    "Peptidbindungen",
+    "Ionenbindungen zwischen Zuckern",
+    "Disulfidbrücken"
+   ],
+   "answer": 0,
+   "explain": "Die Wasserstoffbrücken sind schwach genug, damit der Doppelstrang bei Replikation und Transkription geöffnet werden kann."
+  },
+  {
+   "id": "bio-q_molgen-06",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "In einem DNA-Strang sind 20 % der Basen Adenin. Welchen Anteil hat Guanin im Doppelstrang?",
+   "options": [
+    "30 %",
+    "20 %",
+    "40 %",
+    "60 %"
+   ],
+   "answer": 0,
+   "explain": "A = T = 20 %, zusammen 40 %. Die restlichen 60 % teilen sich G und C: je 30 % (Chargaff-Regeln)."
+  },
+  {
+   "id": "bio-q_molgen-07",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was bedeutet semikonservative Replikation?",
+   "options": [
+    "Jeder neue DNA-Doppelstrang besteht aus einem alten und einem neu synthetisierten Strang.",
+    "Der alte Doppelstrang bleibt vollständig erhalten.",
+    "Beide Stränge sind neu.",
+    "Die DNA wird zerstört."
+   ],
+   "answer": 0,
+   "explain": "Das haben Meselson und Stahl 1958 mit Stickstoffisotopen gezeigt."
+  },
+  {
+   "id": "bio-q_molgen-08",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die DNA-Polymerase?",
+   "options": [
+    "Sie verknüpft Nucleotide am Matrizenstrang zu einem neuen Strang (5'→3').",
+    "Sie öffnet die Doppelhelix.",
+    "Sie bildet Proteine.",
+    "Sie spaltet DNA im Lysosom."
+   ],
+   "answer": 0,
+   "explain": "Die Polymerase braucht einen Primer mit freiem 3'-Ende."
+  },
+  {
+   "id": "bio-q_molgen-09",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Funktion hat die Helicase bei der Replikation?",
+   "options": [
+    "Sie entwindet die DNA und trennt die Stränge.",
+    "Sie verbindet Okazaki-Fragmente.",
+    "Sie bildet Primer.",
+    "Sie baut RNA ab."
+   ],
+   "answer": 0,
+   "explain": "Dadurch entsteht die Replikationsgabel."
+  },
+  {
+   "id": "bio-q_molgen-10",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die DNA-Ligase?",
+   "options": [
+    "Sie verknüpft Okazaki-Fragmente zu einem durchgehenden Strang.",
+    "Sie öffnet die Helix.",
+    "Sie bildet Aminosäuren.",
+    "Sie transkribiert Gene."
+   ],
+   "answer": 0,
+   "explain": "Am Folgestrang wird die DNA in Stücken synthetisiert."
+  },
+  {
+   "id": "bio-q_molgen-11",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Warum entstehen am Folgestrang Okazaki-Fragmente?",
+   "options": [
+    "Weil die Polymerase nur in 5'→3'-Richtung arbeitet, der Folgestrang aber entgegen der Öffnungsrichtung synthetisiert wird.",
+    "Weil dort keine Polymerase wirkt.",
+    "Weil dort RNA-Moleküle vorliegen.",
+    "Weil die DNA dort beschädigt ist."
+   ],
+   "answer": 0,
+   "explain": "Der Leitstrang wird kontinuierlich, der Folgestrang diskontinuierlich gebildet."
+  },
+  {
+   "id": "bio-q_molgen-12",
+   "topic": "q_molgen",
+   "format": "order",
+   "q": "Bringe die Schritte der Replikation in die richtige Reihenfolge.",
+   "items": [
+    "Helicase öffnet die Doppelhelix",
+    "Primer lagert sich an",
+    "DNA-Polymerase verlängert den Strang",
+    "Ligase verknüpft die Fragmente"
+   ],
+   "explain": "Am Ende liegen zwei identische DNA-Moleküle vor."
+  },
+  {
+   "id": "bio-q_molgen-13",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was ist die Transkription?",
+   "options": [
+    "Synthese von mRNA nach der Vorlage eines DNA-Abschnitts",
+    "Synthese von Proteinen am Ribosom",
+    "Verdopplung der DNA",
+    "Zellteilung"
+   ],
+   "answer": 0,
+   "explain": "Die RNA-Polymerase liest den Matrizenstrang ab. Das Ergebnis ist eine RNA mit der Sequenz des Codestrangs, aber U statt T."
+  },
+  {
+   "id": "bio-q_molgen-14",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wo findet bei Eukaryoten die Transkription statt?",
+   "options": [
+    "im Zellkern",
+    "im Ribosom",
+    "im Golgi-Apparat",
+    "im Mitochondrium (nur dort)"
+   ],
+   "answer": 0,
+   "explain": "Bei Eukaryoten sind Transkription (Kern) und Translation (Cytoplasma) räumlich getrennt."
+  },
+  {
+   "id": "bio-q_molgen-15",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Basenfolge hat die mRNA, die vom DNA-Matrizenstrang 3'-TACGGT-5' transkribiert wird?",
+   "options": [
+    "5'-AUGCCA-3'",
+    "5'-ATGCCA-3'",
+    "5'-UACGGU-3'",
+    "5'-TACGGT-3'"
+   ],
+   "answer": 0,
+   "explain": "Komplementär zum Matrizenstrang: T→A, A→U, C→G, G→C, G→C, T→A. Ergebnis 5'-AUGCCA-3'."
+  },
+  {
+   "id": "bio-q_molgen-16",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was geschieht beim Spleißen der Prä-mRNA?",
+   "options": [
+    "Introns werden entfernt, Exons verknüpft.",
+    "Exons werden entfernt.",
+    "Die DNA wird verdoppelt.",
+    "Aminosäuren werden verknüpft."
+   ],
+   "answer": 0,
+   "explain": "Nur die Exons enthalten die codierende Information für das Protein."
+  },
+  {
+   "id": "bio-q_molgen-17",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Merkmale hat der genetische Code?",
+   "options": [
+    "Triplettcode, universell, degeneriert, kommafrei",
+    "Duplettcode, artspezifisch",
+    "Quadruplettcode",
+    "ein Codon pro Base"
+   ],
+   "answer": 0,
+   "explain": "Drei Basen codieren eine Aminosäure, mehrere Codons können dieselbe Aminosäure codieren."
+  },
+  {
+   "id": "bio-q_molgen-18",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was bedeutet „degeneriert“ beim genetischen Code?",
+   "options": [
+    "Mehrere Codons können für dieselbe Aminosäure stehen.",
+    "Der Code ist fehlerhaft.",
+    "Der Code ist bei jeder Art anders.",
+    "Ein Codon codiert mehrere Aminosäuren."
+   ],
+   "answer": 0,
+   "explain": "64 Codons stehen für nur 20 Aminosäuren und Stoppsignale."
+  },
+  {
+   "id": "bio-q_molgen-19",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie viele mögliche Codons gibt es bei vier Basen und Tripletts?",
+   "options": [
+    "64",
+    "20",
+    "12",
+    "16"
+   ],
+   "answer": 0,
+   "explain": "4³ = 64."
+  },
+  {
+   "id": "bio-q_molgen-20",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welches Codon ist das Startcodon der Translation?",
+   "options": [
+    "AUG (Methionin)",
+    "UAA",
+    "UGA",
+    "GGG"
+   ],
+   "answer": 0,
+   "explain": "UAA, UAG und UGA sind Stoppcodons."
+  },
+  {
+   "id": "bio-q_molgen-21",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Aufgabe haben tRNA-Moleküle?",
+   "options": [
+    "Sie bringen Aminosäuren zum Ribosom und lesen mit dem Anticodon das Codon ab.",
+    "Sie bilden die Ribosomen.",
+    "Sie speichern Erbinformation.",
+    "Sie spalten DNA."
+   ],
+   "answer": 0,
+   "explain": "Jede tRNA trägt am einen Ende eine bestimmte Aminosäure und am anderen das Anticodon."
+  },
+  {
+   "id": "bio-q_molgen-22",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welches Anticodon gehört zum mRNA-Codon 5'-GCU-3'?",
+   "options": [
+    "3'-CGA-5'",
+    "3'-GCU-5'",
+    "3'-ATC-5'",
+    "3'-UCG-5'"
+   ],
+   "answer": 0,
+   "explain": "Antiparallel komplementär: G–C, C–G, U–A."
+  },
+  {
+   "id": "bio-q_molgen-23",
+   "topic": "q_molgen",
+   "format": "order",
+   "q": "Bringe die Schritte der Translation in die richtige Reihenfolge.",
+   "items": [
+    "mRNA bindet an die kleine Ribosomenuntereinheit",
+    "Initiation am Startcodon AUG",
+    "Elongation: Aminosäuren werden verknüpft",
+    "Stoppcodon, Termination",
+    "Freisetzung der Polypeptidkette"
+   ],
+   "explain": "Das Ribosom wandert in 5'→3'-Richtung über die mRNA."
+  },
+  {
+   "id": "bio-q_molgen-24",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Aminosäuresequenz wird von der mRNA 5'-AUG UUU GGG UAA-3' codiert? (AUG = Met, UUU = Phe, GGG = Gly, UAA = Stopp)",
+   "options": [
+    "Met–Phe–Gly",
+    "Met–Phe–Gly–Stopp",
+    "Phe–Gly",
+    "Met–Gly–Phe"
+   ],
+   "answer": 0,
+   "explain": "Das Stoppcodon codiert keine Aminosäure."
+  },
+  {
+   "id": "bio-q_molgen-25",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wo laufen bei Prokaryoten Transkription und Translation ab?",
+   "options": [
+    "beide im Cytoplasma, teilweise gleichzeitig",
+    "Transkription im Kern, Translation im ER",
+    "beide im Mitochondrium",
+    "beide in Lysosomen"
+   ],
+   "answer": 0,
+   "explain": "Da kein Kern vorhanden ist, kann ein Ribosom schon an der entstehenden mRNA arbeiten."
+  },
+  {
+   "id": "bio-q_molgen-26",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was ist eine Punktmutation?",
+   "options": [
+    "Austausch, Verlust oder Einfügen einzelner Basen",
+    "Verlust eines ganzen Chromosoms",
+    "Verdopplung des Chromosomensatzes",
+    "Übergang von DNA in RNA"
+   ],
+   "answer": 0,
+   "explain": "Man unterscheidet Substitution, Deletion und Insertion."
+  },
+  {
+   "id": "bio-q_molgen-27",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Mutation führt zu einer Verschiebung des Leserasters?",
+   "options": [
+    "Insertion oder Deletion einer Base",
+    "Substitution gegen ein synonymes Codon",
+    "Substitution der dritten Base eines Codons",
+    "Keine der genannten"
+   ],
+   "answer": 0,
+   "explain": "Nach der Rasterverschiebung ändern sich alle nachfolgenden Codons."
+  },
+  {
+   "id": "bio-q_molgen-28",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Warum bleibt eine Substitution der dritten Base eines Codons häufig ohne Folge?",
+   "options": [
+    "Wegen der Degeneration des Codes wird dieselbe Aminosäure codiert (stille Mutation).",
+    "Weil die DNA geflickt wird.",
+    "Weil die dritte Base nicht gelesen wird.",
+    "Weil mRNA nicht gebildet wird."
+   ],
+   "answer": 0,
+   "explain": "Beispiel: GGU und GGC codieren beide Glycin."
+  },
+  {
+   "id": "bio-q_molgen-29",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was ist eine Nonsense-Mutation?",
+   "options": [
+    "Ein Basenaustausch erzeugt ein Stoppcodon, die Polypeptidkette bricht ab.",
+    "Ein Basenaustausch ändert die Aminosäure.",
+    "Eine Base fällt weg.",
+    "Zwei Chromosomen verschmelzen."
+   ],
+   "answer": 0,
+   "explain": "Das Protein ist meist verkürzt und funktionslos."
+  },
+  {
+   "id": "bio-q_molgen-30",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Mutation ist die Ursache der Sichelzellanämie?",
+   "options": [
+    "Substitution einer Base im β-Globin-Gen (Glutaminsäure → Valin)",
+    "Trisomie 21",
+    "Verlust des X-Chromosoms",
+    "Verdopplung des Genoms"
+   ],
+   "answer": 0,
+   "explain": "Das veränderte Hämoglobin verformt Erythrocyten."
+  },
+  {
+   "id": "bio-q_molgen-31",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Aufgabe haben Transkriptionsfaktoren?",
+   "options": [
+    "Sie binden an DNA-Abschnitte und steuern die Transkription von Genen.",
+    "Sie spalten Proteine.",
+    "Sie bilden Ribosomen.",
+    "Sie verknüpfen Aminosäuren."
+   ],
+   "answer": 0,
+   "explain": "Sie wirken als Aktivatoren oder Repressoren."
+  },
+  {
+   "id": "bio-q_molgen-32",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was versteht man unter Epigenetik?",
+   "options": [
+    "Veränderungen der Genaktivität ohne Veränderung der DNA-Sequenz, z. B. durch DNA-Methylierung und Histonmodifikation",
+    "Veränderungen der Basenfolge",
+    "Chromosomenmutationen",
+    "Gentransfer zwischen Arten"
+   ],
+   "answer": 0,
+   "explain": "Epigenetische Markierungen können Gene stilllegen und teilweise weitergegeben werden."
+  },
+  {
+   "id": "bio-q_molgen-33",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie wirkt die DNA-Methylierung in Promotorbereichen meist?",
+   "options": [
+    "Sie verringert die Transkription (Gen wird abgeschaltet).",
+    "Sie erhöht die Transkription immer.",
+    "Sie verändert die Aminosäurefolge.",
+    "Sie verdoppelt die DNA."
+   ],
+   "answer": 0,
+   "explain": "Methylgruppen an Cytosin hemmen die Bindung von Transkriptionsfaktoren."
+  },
+  {
+   "id": "bio-q_molgen-34",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was bewirkt die RNA-Interferenz?",
+   "options": [
+    "Kleine RNA-Moleküle binden an mRNA und verhindern deren Translation bzw. führen zum Abbau.",
+    "DNA wird verdoppelt.",
+    "Ribosomen werden gebildet.",
+    "Proteine werden aktiviert."
+   ],
+   "answer": 0,
+   "explain": "So lässt sich die Genaktivität nach der Transkription steuern."
+  },
+  {
+   "id": "bio-q_molgen-35",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie lässt sich das Auftreten einer rezessiv-autosomal vererbten Krankheit in einem Stammbaum erkennen?",
+   "options": [
+    "Gesunde Eltern bekommen ein krankes Kind.",
+    "Jedes betroffene Kind hat mindestens einen kranken Elternteil.",
+    "Es sind nur Männer betroffen.",
+    "Alle Kinder erkranken."
+   ],
+   "answer": 0,
+   "explain": "Die Eltern sind heterozygote Anlageträger."
+  },
+  {
+   "id": "bio-q_molgen-36",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie sieht ein typischer Stammbaum einer dominant-autosomalen Krankheit aus?",
+   "options": [
+    "Jedes betroffene Kind hat mindestens einen betroffenen Elternteil.",
+    "Gesunde Eltern bekommen kranke Kinder.",
+    "Nur Töchter sind betroffen.",
+    "Die Krankheit überspringt immer eine Generation."
+   ],
+   "answer": 0,
+   "explain": "Dominante Allele zeigen sich im Phänotyp bereits heterozygot."
+  },
+  {
+   "id": "bio-q_molgen-37",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Ein gesundes Elternpaar hat eine kranke Tochter. Was folgt für die Vererbung?",
+   "options": [
+    "autosomal-rezessiv",
+    "autosomal-dominant",
+    "gonosomal-dominant",
+    "mitochondrial"
+   ],
+   "answer": 0,
+   "explain": "Bei X-chromosomal-rezessiv wäre das nur möglich, wenn der Vater betroffen wäre."
+  },
+  {
+   "id": "bio-q_molgen-38",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was ist die PCR?",
+   "options": [
+    "ein Verfahren zur Vervielfältigung eines DNA-Abschnitts",
+    "ein Verfahren zur Trennung von Proteinen",
+    "eine Methode zur Zellteilung",
+    "ein Mikroskopieverfahren"
+   ],
+   "answer": 0,
+   "explain": "Polymerase-Kettenreaktion: wiederholte Zyklen aus Denaturierung, Primer-Anlagerung und Verlängerung."
+  },
+  {
+   "id": "bio-q_molgen-39",
+   "topic": "q_molgen",
+   "format": "order",
+   "q": "Bringe die Schritte eines PCR-Zyklus in die richtige Reihenfolge.",
+   "items": [
+    "Denaturierung der DNA (etwa 95 °C)",
+    "Primer-Anlagerung (Annealing)",
+    "Verlängerung durch hitzestabile Polymerase (Elongation)"
+   ],
+   "explain": "Der Zyklus wird 25- bis 35-mal wiederholt, die DNA-Menge verdoppelt sich theoretisch in jedem Zyklus."
+  },
+  {
+   "id": "bio-q_molgen-40",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Warum nutzt man bei der PCR eine hitzestabile Polymerase (z. B. Taq-Polymerase)?",
+   "options": [
+    "Sie übersteht die hohen Temperaturen der Denaturierung.",
+    "Sie braucht kein Substrat.",
+    "Sie arbeitet nur bei 0 °C.",
+    "Sie spaltet DNA."
+   ],
+   "answer": 0,
+   "explain": "Die Taq-Polymerase stammt aus Thermus aquaticus."
+  },
+  {
+   "id": "bio-q_molgen-41",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie viele DNA-Kopien entstehen theoretisch nach 5 PCR-Zyklen aus einem Molekül?",
+   "options": [
+    "32",
+    "10",
+    "25",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "2⁵ = 32."
+  },
+  {
+   "id": "bio-q_molgen-42",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wie trennt die Gelelektrophorese DNA-Fragmente?",
+   "options": [
+    "nach Größe: Kleine Fragmente wandern im elektrischen Feld schneller zum Pluspol.",
+    "nach Farbe",
+    "nach Dichte",
+    "nach Basenfolge"
+   ],
+   "answer": 0,
+   "explain": "DNA ist wegen der Phosphatgruppen negativ geladen."
+  },
+  {
+   "id": "bio-q_molgen-43",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Zu welchem Pol wandert DNA bei der Gelelektrophorese?",
+   "options": [
+    "zum Pluspol (Anode)",
+    "zum Minuspol (Kathode)",
+    "nirgends hin",
+    "zu beiden gleichzeitig"
+   ],
+   "answer": 0,
+   "explain": "DNA ist insgesamt negativ geladen."
+  },
+  {
+   "id": "bio-q_molgen-44",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Wofür werden Restriktionsenzyme in der Gentechnik genutzt?",
+   "options": [
+    "Sie schneiden DNA an bestimmten Basenfolgen.",
+    "Sie bilden Proteine.",
+    "Sie vermehren Bakterien.",
+    "Sie bauen Zellwände ab."
+   ],
+   "answer": 0,
+   "explain": "Sie erzeugen oft „klebrige Enden“, an denen sich Fremd-DNA einfügen lässt."
+  },
+  {
+   "id": "bio-q_molgen-45",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Rolle spielen Plasmide in der Gentechnik?",
+   "options": [
+    "Sie dienen als Vektoren, um Fremd-DNA in Bakterien zu bringen.",
+    "Sie sind Enzyme.",
+    "Sie sind Zellorganellen der Pflanzen.",
+    "Sie sind Proteine."
+   ],
+   "answer": 0,
+   "explain": "Plasmide sind kleine ringförmige DNA-Moleküle in Bakterien."
+  },
+  {
+   "id": "bio-q_molgen-46",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welches Enzym verbindet DNA-Fragmente mit klebrigen Enden in rekombinante Plasmide?",
+   "options": [
+    "DNA-Ligase",
+    "Helicase",
+    "Katalase",
+    "RubisCO"
+   ],
+   "answer": 0,
+   "explain": "Das Enzym bildet die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat."
+  },
+  {
+   "id": "bio-q_molgen-47",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was ist ein Beispiel für die Nutzung gentechnisch veränderter Bakterien in der Medizin?",
+   "options": [
+    "Herstellung von Humaninsulin",
+    "Herstellung von Fotosynthese-Pigmenten",
+    "Bau von Zellwänden",
+    "Fütterung von Fischen"
+   ],
+   "answer": 0,
+   "explain": "Das menschliche Insulin-Gen wird in Bakterien oder Hefen exprimiert."
+  },
+  {
+   "id": "bio-q_molgen-48",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was beschreibt der horizontale Gentransfer?",
+   "options": [
+    "Übertragung von Genen zwischen Individuen, die nicht in Eltern-Kind-Beziehung stehen, z. B. von Plasmiden bei Bakterien",
+    "Vererbung von Eltern auf Kinder",
+    "Mutation von Genen",
+    "Meiose"
+   ],
+   "answer": 0,
+   "explain": "So verbreiten sich z. B. Antibiotikaresistenzen."
+  },
+  {
+   "id": "bio-q_molgen-49",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Was kennzeichnet Krebszellen?",
+   "options": [
+    "unkontrollierte Teilung und oft Verlust der Zelldifferenzierung",
+    "Verlust des Zellkerns",
+    "feste Zellwand",
+    "ausschließlich Zellatmung"
+   ],
+   "answer": 0,
+   "explain": "Sie entziehen sich der Kontrolle des Zellzyklus."
+  },
+  {
+   "id": "bio-q_molgen-50",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Rolle spielen Onkogene?",
+   "options": [
+    "Ihre Aktivierung fördert die Zellteilung und kann Krebs begünstigen.",
+    "Sie verhindern die Zellteilung.",
+    "Sie reparieren DNA.",
+    "Sie sind Proteine der Zellwand."
+   ],
+   "answer": 0,
+   "explain": "Aus Proto-Onkogenen werden durch Mutation Onkogene."
+  },
+  {
+   "id": "bio-q_molgen-51",
+   "topic": "q_molgen",
+   "format": "mc",
+   "q": "Welche Rolle spielen Tumorsuppressorgene (Anti-Onkogene)?",
+   "options": [
+    "Sie bremsen den Zellzyklus oder lösen bei DNA-Schäden den Zelltod aus.",
+    "Sie fördern die Teilung.",
+    "Sie vermehren Zellen.",
+    "Sie stellen Ribosomen her."
+   ],
+   "answer": 0,
+   "explain": "Beispiel: p53. Fällt es aus, steigt das Krebsrisiko."
+  },
+  {
+   "id": "bio-q_molgen-52",
+   "topic": "q_molgen",
+   "format": "match",
+   "q": "Ordne Enzym und Aufgabe zu.",
+   "pairs": [
+    [
+     "Helicase",
+     "öffnet die Doppelhelix"
+    ],
+    [
+     "DNA-Polymerase",
+     "baut den neuen Strang auf"
+    ],
+    [
+     "Ligase",
+     "verbindet Fragmente"
+    ],
+    [
+     "Restriktionsenzym",
+     "schneidet DNA an Erkennungsstellen"
+    ]
+   ],
+   "explain": "Diese Enzyme findet man bei Replikation und in der Gentechnik."
+  },
+  {
+   "id": "bio-q_molgen-53",
+   "topic": "q_molgen",
+   "format": "match",
+   "q": "Ordne dem Begriff die Beschreibung zu.",
+   "pairs": [
+    [
+     "Codon",
+     "Basentriplett der mRNA"
+    ],
+    [
+     "Anticodon",
+     "Basentriplett der tRNA"
+    ],
+    [
+     "Exon",
+     "codierender Abschnitt eines Gens"
+    ],
+    [
+     "Intron",
+     "nicht codierender Abschnitt, wird herausgeschnitten"
+    ]
+   ],
+   "explain": "Introns werden beim Spleißen entfernt."
+  },
+  {
+   "id": "bio-q_molgen-54",
+   "topic": "q_molgen",
+   "format": "short",
+   "q": "Wie nennt man die Übersetzung der mRNA-Basenfolge in eine Aminosäurekette?",
+   "answers": [
+    "Translation"
+   ],
+   "explain": "Sie findet an den Ribosomen statt."
+  },
+  {
+   "id": "bio-q_molgen-55",
+   "topic": "q_molgen",
+   "format": "short",
+   "q": "Wie heißt das Enzym, das bei der Transkription die RNA aufbaut?",
+   "answers": [
+    "RNA-Polymerase",
+    "RNA Polymerase"
+   ],
+   "explain": "Es bindet am Promotor."
+  },
+  {
+   "id": "bio-q_molgen-56",
+   "topic": "q_molgen",
+   "format": "short",
+   "q": "Wie viele Basen bilden ein Codon?",
+   "answers": [
+    "3",
+    "drei"
+   ],
+   "explain": "Ein Basentriplett codiert eine Aminosäure."
+  },
+  {
+   "id": "bio-q_molgen-57",
+   "topic": "q_molgen",
+   "format": "short",
+   "q": "Wie heißt der Vorgang, bei dem sich das Leseraster durch Verlust oder Zugewinn einer Base verschiebt? (Begriff mit R)",
+   "answers": [
+    "Rasterschubmutation",
+    "Rastermutation",
+    "Rasterverschiebung",
+    "Leserasterverschiebung",
+    "Frameshift-Mutation"
+   ],
+   "explain": "Alle nachfolgenden Codons verändern sich."
+  },
+  {
+   "id": "bio-q_molgen-58",
+   "topic": "q_molgen",
+   "format": "short",
+   "q": "Wie heißt das Verfahren zur Vervielfältigung von DNA in der Abkürzung?",
+   "answers": [
+    "PCR"
+   ],
+   "explain": "Polymerase Chain Reaction."
+  },
+  {
+   "id": "bio-q_molgen-59",
+   "topic": "q_molgen",
+   "format": "tf",
+   "q": "Die DNA-Replikation läuft in der S-Phase des Zellzyklus ab.",
+   "answer": true,
+   "explain": "Richtig. Danach folgt die G2-Phase und die Mitose."
+  },
+  {
+   "id": "bio-q_molgen-60",
+   "topic": "q_molgen",
+   "format": "tf",
+   "q": "Introns werden zu Proteinen translatiert.",
+   "answer": false,
+   "explain": "Falsch. Introns werden als Teil der Prä-mRNA gebildet, aber vor der Translation entfernt."
+  },
+  {
+   "id": "bio-q_molgen-61",
+   "topic": "q_molgen",
+   "format": "tf",
+   "q": "Epigenetische Veränderungen ändern die Basenfolge der DNA.",
+   "answer": false,
+   "explain": "Falsch. Sie verändern die Zugänglichkeit und Aktivität von Genen, nicht die Basenfolge."
+  },
+  {
+   "id": "bio-q_molgen-62",
+   "topic": "q_molgen",
+   "format": "tf",
+   "q": "Jede Körperzelle eines Menschen besitzt dieselbe DNA, aber nicht jedes Gen ist in jeder Zelle aktiv.",
+   "answer": true,
+   "explain": "Richtig. Die Genregulation führt zur Zelldifferenzierung."
+  },
+  {
+   "id": "bio-q_molgen-63",
+   "topic": "q_molgen",
+   "format": "free",
+   "q": "Erkläre, warum man aus einer Basensubstitution nicht immer auf eine Veränderung des Proteins schließen kann.",
+   "model": "Der genetische Code ist degeneriert: Mehrere Codons codieren dieselbe Aminosäure. Wird eine Base so ausgetauscht, dass das neue Codon dieselbe Aminosäure codiert (stille Mutation), bleibt das Protein gleich. Auch ein Austausch in einem Intron oder eine unwichtige Aminosäure im Protein kann ohne Wirkung bleiben.",
+   "criteria": [
+    "Degeneration des Codes",
+    "stille Mutation",
+    "Wirkung hängt von der Position ab"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_molgen-64",
+   "topic": "q_molgen",
+   "format": "free",
+   "q": "Beschreibe in Schritten, wie ein Bakterium durch Gentechnik Humaninsulin herstellen kann.",
+   "model": "Das Insulin-Gen wird isoliert (z. B. als cDNA), mit einem Restriktionsenzym zusammen mit einem Plasmid geschnitten, mit Ligase eingefügt (rekombinantes Plasmid), in Bakterien eingebracht und diese werden vermehrt. Die Bakterien exprimieren das Gen, das Insulin wird gereinigt.",
+   "criteria": [
+    "Gen isolieren und schneiden",
+    "rekombinantes Plasmid",
+    "Bakterien vermehren, Insulin gewinnen"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_immun-01",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was gehört zur unspezifischen Abwehr?",
+   "options": [
+    "Haut, Schleimhäute, Fresszellen und Entzündung",
+    "Antikörper gegen ein bestimmtes Antigen",
+    "T-Killerzellen gegen ein bestimmtes Virus",
+    "Gedächtniszellen"
+   ],
+   "answer": 0,
+   "explain": "Die unspezifische Abwehr wirkt gegen viele Erreger sofort, ohne Anpassung an einen bestimmten Erreger."
+  },
+  {
+   "id": "bio-q_immun-02",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Aufgabe haben Fresszellen (Makrophagen)?",
+   "options": [
+    "Sie nehmen Erreger durch Phagocytose auf und bauen sie ab.",
+    "Sie bilden Antikörper.",
+    "Sie transportieren Sauerstoff.",
+    "Sie bilden Blutgerinnsel."
+   ],
+   "answer": 0,
+   "explain": "Makrophagen präsentieren Bruchstücke des Erregers auch auf ihrer Oberfläche (Antigenpräsentation)."
+  },
+  {
+   "id": "bio-q_immun-03",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist ein Antigen?",
+   "options": [
+    "ein Molekül, das vom Immunsystem als fremd erkannt wird und eine Immunantwort auslösen kann",
+    "ein Antikörper",
+    "ein Hormon",
+    "ein Enzym"
+   ],
+   "answer": 0,
+   "explain": "Antigene sind oft Proteine oder Zucker auf der Oberfläche von Erregern."
+  },
+  {
+   "id": "bio-q_immun-04",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist ein Antikörper?",
+   "options": [
+    "ein Protein, das spezifisch ein Antigen bindet",
+    "ein Zucker der Zellwand",
+    "ein Fettmolekül",
+    "eine Bakterienzelle"
+   ],
+   "answer": 0,
+   "explain": "Antikörper haben die Form eines Y mit zwei Antigenbindungsstellen."
+  },
+  {
+   "id": "bio-q_immun-05",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Zellen bilden Antikörper?",
+   "options": [
+    "Plasmazellen (aus B-Lymphocyten)",
+    "T-Killerzellen",
+    "Erythrocyten",
+    "Thrombocyten"
+   ],
+   "answer": 0,
+   "explain": "Nach Aktivierung teilen sich B-Zellen und reifen zu Plasmazellen."
+  },
+  {
+   "id": "bio-q_immun-06",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Aufgabe haben T-Helferzellen?",
+   "options": [
+    "Sie aktivieren B-Zellen und T-Killerzellen durch Botenstoffe.",
+    "Sie bilden Antikörper.",
+    "Sie transportieren Sauerstoff.",
+    "Sie phagocytieren selbst Bakterien."
+   ],
+   "answer": 0,
+   "explain": "Sie steuern die Immunantwort und verknüpfen humorale und zelluläre Abwehr."
+  },
+  {
+   "id": "bio-q_immun-07",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Aufgabe haben T-Killerzellen (cytotoxische T-Zellen)?",
+   "options": [
+    "Sie töten virusinfizierte Zellen und Tumorzellen.",
+    "Sie bilden Antikörper.",
+    "Sie bilden Gedächtnisstoffe.",
+    "Sie phagocytieren Staub."
+   ],
+   "answer": 0,
+   "explain": "Sie erkennen das Antigen auf MHC-I-Molekülen und lösen den Zelltod aus."
+  },
+  {
+   "id": "bio-q_immun-08",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist die humorale Immunantwort?",
+   "options": [
+    "Abwehr durch Antikörper in Körperflüssigkeiten",
+    "Abwehr durch Killerzellen",
+    "Abwehr durch die Haut",
+    "Fieber"
+   ],
+   "answer": 0,
+   "explain": "Humor = Flüssigkeit. Die zelluläre Antwort wird dagegen durch T-Zellen getragen."
+  },
+  {
+   "id": "bio-q_immun-09",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Funktion haben Gedächtniszellen?",
+   "options": [
+    "Bei erneutem Kontakt mit demselben Antigen sorgen sie für eine schnelle und starke Immunantwort.",
+    "Sie speichern Erbgut.",
+    "Sie bilden Erythrocyten.",
+    "Sie transportieren Hormone."
+   ],
+   "answer": 0,
+   "explain": "Das ist die Grundlage der Immunität und der Impfung."
+  },
+  {
+   "id": "bio-q_immun-10",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wie unterscheidet sich die Sekundärantwort von der Primärantwort?",
+   "options": [
+    "Sie setzt schneller und stärker ein.",
+    "Sie ist langsamer.",
+    "Sie ist schwächer.",
+    "Sie tritt nicht auf."
+   ],
+   "answer": 0,
+   "explain": "Gedächtniszellen sind bereits vorhanden."
+  },
+  {
+   "id": "bio-q_immun-11",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wie kommt die Vielfalt der Antikörper zustande?",
+   "options": [
+    "Durch Neukombination von Genabschnitten und Mutation in B-Zellen entstehen Millionen verschiedener Antikörper.",
+    "Jeder Mensch besitzt nur einen Antikörper.",
+    "Antikörper werden von Bakterien gebildet.",
+    "Sie entstehen im Magen."
+   ],
+   "answer": 0,
+   "explain": "Jede B-Zelle trägt nur einen Antikörpertyp."
+  },
+  {
+   "id": "bio-q_immun-12",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was besagt die klonale Selektion?",
+   "options": [
+    "Das Antigen aktiviert nur die B-Zelle mit passendem Rezeptor, diese vermehrt sich zu einem Klon.",
+    "Alle B-Zellen werden aktiviert.",
+    "Antikörper verändern das Antigen.",
+    "T-Zellen werden zu B-Zellen."
+   ],
+   "answer": 0,
+   "explain": "Der Klon enthält Plasmazellen und Gedächtniszellen."
+  },
+  {
+   "id": "bio-q_immun-13",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was geschieht bei einer aktiven Immunisierung (Schutzimpfung)?",
+   "options": [
+    "Abgeschwächte oder inaktivierte Erreger bzw. deren Antigene regen die eigene Antikörperbildung an.",
+    "Fertige Antikörper werden gespritzt.",
+    "Antibiotika werden gegeben.",
+    "Blut wird gespendet."
+   ],
+   "answer": 0,
+   "explain": "Es entstehen Gedächtniszellen, der Schutz hält lange an."
+  },
+  {
+   "id": "bio-q_immun-14",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was geschieht bei einer passiven Immunisierung?",
+   "options": [
+    "Fertige Antikörper werden zugeführt, der Schutz setzt sofort ein, hält aber nur kurz.",
+    "Der Körper bildet Gedächtniszellen.",
+    "Es werden Erreger gegeben.",
+    "Es werden Hormone gegeben."
+   ],
+   "answer": 0,
+   "explain": "Beispiel: Tetanus-Immunglobulin nach Verletzung ohne Impfschutz."
+  },
+  {
+   "id": "bio-q_immun-15",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welcher Vorteil hat die passive gegenüber der aktiven Immunisierung?",
+   "options": [
+    "Der Schutz beginnt sofort.",
+    "Der Schutz hält jahrelang.",
+    "Es entstehen Gedächtniszellen.",
+    "Es gibt keinen Vorteil."
+   ],
+   "answer": 0,
+   "explain": "Die Antikörper werden aber abgebaut, ein Langzeitschutz entsteht nicht."
+  },
+  {
+   "id": "bio-q_immun-16",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welcher Nachteil entsteht bei einer passiven Immunisierung?",
+   "options": [
+    "Es bilden sich keine Gedächtniszellen, der Schutz ist nur kurzzeitig.",
+    "Der Schutz beginnt erst nach Wochen.",
+    "Der Körper wird dauerhaft verändert.",
+    "Sie verursacht die Krankheit."
+   ],
+   "answer": 0,
+   "explain": "Fremde Antikörper werden mit der Zeit abgebaut."
+  },
+  {
+   "id": "bio-q_immun-17",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wie wirkt ein mRNA-Impfstoff prinzipiell?",
+   "options": [
+    "Die mRNA enthält die Bauanleitung für ein Antigen, Körperzellen bilden es kurzzeitig, das Immunsystem reagiert darauf.",
+    "Die mRNA wird in das Erbgut des Zellkerns eingebaut.",
+    "Sie enthält fertige Antikörper.",
+    "Sie enthält lebende Viren."
+   ],
+   "answer": 0,
+   "explain": "mRNA wird im Cytoplasma translatiert und nach kurzer Zeit abgebaut, sie gelangt nicht in den Zellkern."
+  },
+  {
+   "id": "bio-q_immun-18",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Aussage zur mRNA-Impfung ist richtig?",
+   "options": [
+    "Die mRNA wird nicht in die DNA der Zellkerne eingebaut und ist nach kurzer Zeit abgebaut.",
+    "Die mRNA verändert dauerhaft das Erbgut.",
+    "Die mRNA vermehrt sich im Körper unbegrenzt.",
+    "Die mRNA ist ein Antikörper."
+   ],
+   "answer": 0,
+   "explain": "Dafür fehlt der mRNA die Reverse Transkriptase, und sie kommt nicht in den Kern."
+  },
+  {
+   "id": "bio-q_immun-19",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wogegen wirken Antibiotika?",
+   "options": [
+    "Bakterien",
+    "Viren",
+    "Pilzsporen allein",
+    "Allergene"
+   ],
+   "answer": 0,
+   "explain": "Gegen Viren sind Antibiotika wirkungslos, weil Viren keinen eigenen Stoffwechsel haben."
+  },
+  {
+   "id": "bio-q_immun-20",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welcher Mechanismus gehört zu Penicillin?",
+   "options": [
+    "Hemmung der Zellwandsynthese bei Bakterien",
+    "Hemmung der Fotosynthese",
+    "Hemmung der Meiose",
+    "Zerstörung von Viren"
+   ],
+   "answer": 0,
+   "explain": "Bakterienzellen platzen osmotisch, wenn die Zellwand nicht gebildet wird. Menschliche Zellen besitzen keine Zellwand."
+  },
+  {
+   "id": "bio-q_immun-21",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wieso schadet ein Antibiotikum, das bakterielle Ribosomen hemmt, menschlichen Zellen kaum?",
+   "options": [
+    "Bakterielle 70S-Ribosomen unterscheiden sich von den 80S-Ribosomen der Eucyten.",
+    "Es wirkt nicht im Körper.",
+    "Menschliche Zellen haben keine Ribosomen.",
+    "Es wirkt nur auf Viren."
+   ],
+   "answer": 0,
+   "explain": "Selektive Toxizität: Das Mittel greift Strukturen an, die nur Bakterien besitzen."
+  },
+  {
+   "id": "bio-q_immun-22",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wie entstehen Antibiotikaresistenzen?",
+   "options": [
+    "Durch zufällige Mutationen; unter Antibiotikaeinsatz werden resistente Bakterien selektiert und vermehren sich.",
+    "Durch Gewöhnung der Bakterien.",
+    "Durch Absicht der Bakterien.",
+    "Durch Kälte."
+   ],
+   "answer": 0,
+   "explain": "Das ist Evolution in Echtzeit. Resistenzgene können durch Plasmide weitergegeben werden."
+  },
+  {
+   "id": "bio-q_immun-23",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Warum sollte man ein verordnetes Antibiotikum nicht zu früh absetzen?",
+   "options": [
+    "Überlebende Bakterien können resistent werden und sich wieder vermehren.",
+    "Es würde süchtig machen.",
+    "Es würde Viren schaden.",
+    "Es würde das Erbgut verändern."
+   ],
+   "answer": 0,
+   "explain": "Eine zu kurze Behandlung fördert die Selektion resistenter Keime."
+  },
+  {
+   "id": "bio-q_immun-24",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist eine Allergie?",
+   "options": [
+    "eine Überempfindlichkeitsreaktion des Immunsystems gegen eigentlich harmlose Stoffe (Allergene)",
+    "eine Infektion durch Viren",
+    "eine Erbkrankheit",
+    "ein Mangel an Antikörpern"
+   ],
+   "answer": 0,
+   "explain": "Bei der Sofortreaktion bilden sich IgE-Antikörper, die Mastzellen aktivieren."
+  },
+  {
+   "id": "bio-q_immun-25",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Substanz wird bei der allergischen Sofortreaktion von Mastzellen freigesetzt?",
+   "options": [
+    "Histamin",
+    "Insulin",
+    "Adrenalin",
+    "Cholesterin"
+   ],
+   "answer": 0,
+   "explain": "Histamin erweitert Blutgefäße und löst Juckreiz, Schwellung und Schnupfen aus."
+  },
+  {
+   "id": "bio-q_immun-26",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist ein anaphylaktischer Schock?",
+   "options": [
+    "eine lebensbedrohliche allergische Reaktion des ganzen Körpers",
+    "eine Impfreaktion",
+    "eine Infektion",
+    "ein Insektenstich"
+   ],
+   "answer": 0,
+   "explain": "Er erfordert sofortige ärztliche Hilfe (z. B. Adrenalin)."
+  },
+  {
+   "id": "bio-q_immun-27",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist eine Autoimmunerkrankung?",
+   "options": [
+    "Das Immunsystem greift körpereigene Strukturen an.",
+    "Das Immunsystem fehlt.",
+    "Eine Infektion durch Bakterien.",
+    "Eine Allergie gegen Pollen."
+   ],
+   "answer": 0,
+   "explain": "Beispiele: Typ-1-Diabetes, Multiple Sklerose."
+  },
+  {
+   "id": "bio-q_immun-28",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Zellen befällt das HI-Virus vorwiegend?",
+   "options": [
+    "T-Helferzellen",
+    "Erythrocyten",
+    "Muskelzellen",
+    "Nervenzellen"
+   ],
+   "answer": 0,
+   "explain": "Durch den Verlust der T-Helferzellen bricht die Immunabwehr zusammen (AIDS)."
+  },
+  {
+   "id": "bio-q_immun-29",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Warum ist HIV schwer mit Impfstoffen zu bekämpfen?",
+   "options": [
+    "Das Virus verändert durch hohe Mutationsrate ständig seine Antigene.",
+    "Es hat keine Antigene.",
+    "Es lebt nur im Darm.",
+    "Es wird nicht vom Immunsystem erkannt."
+   ],
+   "answer": 0,
+   "explain": "Das Enzym Reverse Transkriptase arbeitet fehleranfällig."
+  },
+  {
+   "id": "bio-q_immun-30",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Warum werden Transplantationspatienten mit Immunsuppressiva behandelt?",
+   "options": [
+    "Sie verhindern, dass das Immunsystem das fremde Organ abstößt.",
+    "Sie stärken das Immunsystem.",
+    "Sie töten Bakterien.",
+    "Sie verändern die Blutgruppe."
+   ],
+   "answer": 0,
+   "explain": "Fremde MHC-Moleküle werden von T-Zellen erkannt und führen zur Abstoßung."
+  },
+  {
+   "id": "bio-q_immun-31",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Folge hat die Immunsuppression für den Patienten?",
+   "options": [
+    "erhöhte Infektionsanfälligkeit",
+    "erhöhte Antikörperbildung",
+    "Resistenz gegen alle Krankheiten",
+    "dauerhafte Immunität"
+   ],
+   "answer": 0,
+   "explain": "Deshalb werden Medikamente und Infektionsschutz sorgfältig abgewogen."
+  },
+  {
+   "id": "bio-q_immun-32",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Was ist die Aufgabe der MHC-Moleküle?",
+   "options": [
+    "Sie präsentieren Bruchstücke von Proteinen auf der Zelloberfläche für T-Zellen.",
+    "Sie transportieren Sauerstoff.",
+    "Sie bilden Zellwand.",
+    "Sie sind Hormone."
+   ],
+   "answer": 0,
+   "explain": "MHC = Haupthistokompatibilitätskomplex. Sie unterscheiden sich von Mensch zu Mensch."
+  },
+  {
+   "id": "bio-q_immun-33",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Wirkung hat Fieber bei einer Infektion?",
+   "options": [
+    "Es verbessert die Abwehrleistung und hemmt oft das Wachstum von Erregern.",
+    "Es schwächt das Immunsystem immer.",
+    "Es tötet alle Viren sofort.",
+    "Es hat keine Wirkung."
+   ],
+   "answer": 0,
+   "explain": "Moderates Fieber kann Teil der unspezifischen Abwehr sein."
+  },
+  {
+   "id": "bio-q_immun-34",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Welche Beobachtung deutet bei einer Wunde auf eine Entzündungsreaktion hin?",
+   "options": [
+    "Rötung, Schwellung, Wärme und Schmerz",
+    "Blässe und Kälte",
+    "Taubheit",
+    "Blaue Fingernägel"
+   ],
+   "answer": 0,
+   "explain": "Die Gefäße erweitern sich, Abwehrzellen wandern ins Gewebe."
+  },
+  {
+   "id": "bio-q_immun-35",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Wie unterscheidet sich die Blutgruppe A von der Blutgruppe 0 in Bezug auf Antikörper im Serum?",
+   "options": [
+    "A hat Anti-B-Antikörper, 0 hat Anti-A und Anti-B.",
+    "A hat Anti-A.",
+    "0 hat keine Antikörper.",
+    "Beide haben keine."
+   ],
+   "answer": 0,
+   "explain": "Menschen bilden Antikörper gegen die Blutgruppenmerkmale, die sie selbst nicht tragen."
+  },
+  {
+   "id": "bio-q_immun-36",
+   "topic": "q_immun",
+   "format": "mc",
+   "q": "Warum gilt Blutgruppe 0 negativ als Universalspender für Erythrocytenkonzentrate?",
+   "options": [
+    "Die Erythrocyten tragen weder A- noch B-Antigene noch Rhesusfaktor D.",
+    "Das Plasma enthält keine Antikörper.",
+    "Die Zellen haben keinen Zellkern.",
+    "Es ist die häufigste Blutgruppe."
+   ],
+   "answer": 0,
+   "explain": "Ohne diese Antigene gibt es keine Agglutination bei den Empfängern."
+  },
+  {
+   "id": "bio-q_immun-37",
+   "topic": "q_immun",
+   "format": "match",
+   "q": "Ordne die Zelle ihrer Aufgabe zu.",
+   "pairs": [
+    [
+     "Makrophage",
+     "frisst Erreger und präsentiert Antigene"
+    ],
+    [
+     "B-Zelle",
+     "wird zur Plasmazelle, bildet Antikörper"
+    ],
+    [
+     "T-Helferzelle",
+     "koordiniert die Immunantwort"
+    ],
+    [
+     "T-Killerzelle",
+     "tötet infizierte Zellen"
+    ]
+   ],
+   "explain": "Diese Zellen arbeiten bei der spezifischen Abwehr zusammen."
+  },
+  {
+   "id": "bio-q_immun-38",
+   "topic": "q_immun",
+   "format": "match",
+   "q": "Ordne Begriff und Beschreibung zu.",
+   "pairs": [
+    [
+     "Aktive Immunisierung",
+     "Impfung mit Antigenen"
+    ],
+    [
+     "Passive Immunisierung",
+     "Gabe fertiger Antikörper"
+    ],
+    [
+     "Allergie",
+     "Überreaktion auf harmlose Stoffe"
+    ],
+    [
+     "Autoimmunerkrankung",
+     "Angriff auf körpereigenes Gewebe"
+    ]
+   ],
+   "explain": "Die Begriffe unterscheiden sich in Ursache und Verlauf."
+  },
+  {
+   "id": "bio-q_immun-39",
+   "topic": "q_immun",
+   "format": "order",
+   "q": "Bringe die Schritte der humoralen Immunantwort in eine sinnvolle Reihenfolge.",
+   "items": [
+    "Makrophage nimmt Erreger auf und präsentiert Antigen",
+    "T-Helferzelle erkennt das Antigen und wird aktiviert",
+    "passende B-Zelle wird aktiviert und vermehrt sich",
+    "Plasmazellen bilden Antikörper",
+    "Gedächtniszellen bleiben zurück"
+   ],
+   "explain": "Die Gedächtniszellen ermöglichen die schnelle Sekundärantwort."
+  },
+  {
+   "id": "bio-q_immun-40",
+   "topic": "q_immun",
+   "format": "order",
+   "q": "Ordne den Weg bei einer Impfung gegen Tetanus (aktive Impfung) bis zum Schutz.",
+   "items": [
+    "Injektion des inaktivierten Toxins",
+    "Antigenpräsentation und Aktivierung von T- und B-Zellen",
+    "Bildung von Antikörpern und Gedächtniszellen",
+    "Schnelle Antikörperbildung bei späterer Infektion"
+   ],
+   "explain": "Ohne Erreger-Kontakt entsteht dennoch ein Gedächtnis."
+  },
+  {
+   "id": "bio-q_immun-41",
+   "topic": "q_immun",
+   "format": "short",
+   "q": "Wie nennt man den Eintritt von Fresszellen in ein Gewebe und die Aufnahme von Erregern? (Begriff mit P)",
+   "answers": [
+    "Phagocytose",
+    "Phagozytose"
+   ],
+   "explain": "Phago = fressen, cyt = Zelle."
+  },
+  {
+   "id": "bio-q_immun-42",
+   "topic": "q_immun",
+   "format": "short",
+   "q": "Wie heißen die Zellen, die nach Aktivierung Antikörper bilden?",
+   "answers": [
+    "Plasmazellen",
+    "Plasmazelle"
+   ],
+   "explain": "Sie entstehen aus B-Lymphocyten."
+  },
+  {
+   "id": "bio-q_immun-43",
+   "topic": "q_immun",
+   "format": "short",
+   "q": "Wie nennt man ein Antigen, das eine Allergie auslöst?",
+   "answers": [
+    "Allergen",
+    "Allergene"
+   ],
+   "explain": "Beispiele: Pollen, Hausstaubmilbenkot."
+  },
+  {
+   "id": "bio-q_immun-44",
+   "topic": "q_immun",
+   "format": "short",
+   "q": "Welches Organ gilt als Bildungsort der T-Lymphocyten (Reifung)? (ein Wort)",
+   "answers": [
+    "Thymus",
+    "Thymusdrüse",
+    "Bries"
+   ],
+   "explain": "Das T in T-Zelle steht für Thymus."
+  },
+  {
+   "id": "bio-q_immun-45",
+   "topic": "q_immun",
+   "format": "short",
+   "q": "Wie heißt die Hauptantikörperklasse im Blut mit Y-Form? (Abkürzung)",
+   "answers": [
+    "IgG",
+    "Immunglobulin G"
+   ],
+   "explain": "IgG ist die häufigste Antikörperklasse im Blut."
+  },
+  {
+   "id": "bio-q_immun-46",
+   "topic": "q_immun",
+   "format": "tf",
+   "q": "Antibiotika helfen bei Virusinfektionen wie Grippe.",
+   "answer": false,
+   "explain": "Falsch. Antibiotika wirken nur gegen Bakterien."
+  },
+  {
+   "id": "bio-q_immun-47",
+   "topic": "q_immun",
+   "format": "tf",
+   "q": "Jede B-Zelle bildet nur eine Sorte Antikörper.",
+   "answer": true,
+   "explain": "Richtig. Das Antigen wählt die passende B-Zelle aus (klonale Selektion)."
+  },
+  {
+   "id": "bio-q_immun-48",
+   "topic": "q_immun",
+   "format": "tf",
+   "q": "Gedächtniszellen sind der Grund, warum man manche Kinderkrankheiten nur einmal bekommt.",
+   "answer": true,
+   "explain": "Richtig. Sie reagieren bei erneutem Kontakt schneller."
+  },
+  {
+   "id": "bio-q_immun-49",
+   "topic": "q_immun",
+   "format": "tf",
+   "q": "Bei einer passiven Immunisierung entstehen Gedächtniszellen.",
+   "answer": false,
+   "explain": "Falsch. Es werden fertige Antikörper übertragen, das Immunsystem lernt nichts."
+  },
+  {
+   "id": "bio-q_immun-50",
+   "topic": "q_immun",
+   "format": "tf",
+   "q": "Die unspezifische Abwehr richtet sich nur gegen einen einzigen Erreger.",
+   "answer": false,
+   "explain": "Falsch. Sie wirkt gegen viele Erreger, wie Haut, Magensäure oder Fresszellen."
+  },
+  {
+   "id": "bio-q_immun-51",
+   "topic": "q_immun",
+   "format": "free",
+   "q": "Erkläre, warum bei der zweiten Infektion mit demselben Erreger die Krankheit oft nicht mehr ausbricht.",
+   "model": "Bei der ersten Infektion werden spezifische B- und T-Zellen aktiviert und vermehren sich. Neben Plasmazellen entstehen Gedächtniszellen, die lange im Körper bleiben. Bei erneutem Kontakt erkennen sie das Antigen sofort und bilden schneller und in größerer Menge Antikörper, der Erreger wird abgewehrt, bevor die Krankheit ausbricht.",
+   "criteria": [
+    "Gedächtniszellen",
+    "schnellere und stärkere Sekundärantwort",
+    "Antikörper"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-q_immun-52",
+   "topic": "q_immun",
+   "format": "free",
+   "q": "Erkläre den Unterschied zwischen aktiver und passiver Immunisierung und nenne je ein Anwendungsbeispiel.",
+   "model": "Aktiv: Antigene werden verabreicht, der Körper bildet selbst Antikörper und Gedächtniszellen (z. B. Masernimpfung), langer Schutz. Passiv: fertige Antikörper werden gegeben (z. B. Tetanus-Immunglobulin nach Verletzung), sofortiger, aber kurzer Schutz ohne Gedächtnis.",
+   "criteria": [
+    "aktiv richtig mit Beispiel",
+    "passiv richtig mit Beispiel",
+    "Unterschied Gedächtnis/Dauer"
+   ],
+   "explain": ""
   }
  ]
 }

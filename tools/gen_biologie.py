@@ -2780,9 +2780,990 @@ short("Wie nennt man versteinerte Überreste oder Spuren von Lebewesen aus der V
       "Vom lateinischen fossilis = ausgegraben.")
 
 
+# ================================================================== Qualifikationsphase (Kl. 11/12)
+TOPICS.append({"id": "q_membran", "name": "Cytologie: Zelle, Biomembran und Stofftransport", "grade": "11/12"})
+topic("q_membran")
+mc("Welches Merkmal unterscheidet eine Prokaryotenzelle (Procyte) grundlegend von einer Eukaryotenzelle (Eucyte)?",
+   ["Sie besitzt keinen von einer Hülle umgebenen Zellkern.", "Sie besitzt keine Zellmembran.", "Sie besitzt keine Ribosomen.", "Sie besitzt keine DNA."], 0,
+   "Bei Procyten liegt die DNA frei im Cytoplasma (Kernäquivalent, Nucleoid). Zellmembran, Ribosomen und DNA haben beide Zelltypen.",
+   "Der Name Eukaryot bedeutet „mit echtem Kern“.")
+mc("Welche Aussage zur Größe stimmt in der Regel?",
+   ["Eucyten sind meist deutlich größer als Procyten.", "Procyten sind meist deutlich größer als Eucyten.", "Beide Zelltypen sind etwa gleich groß.", "Procyten sind immer mit bloßem Auge sichtbar."], 0,
+   "Procyten messen meist 1 bis 5 µm, Eucyten oft 10 bis 100 µm.", "Denke an Bakterien und Zellen deines Körpers im Vergleich.")
+multi("Welche Strukturen kommen in typischen Eucyten, aber NICHT in Bakterienzellen vor?",
+      ["Mitochondrien", "Endoplasmatisches Reticulum", "Golgi-Apparat", "Ribosomen", "Zellmembran", "Plasmid"], [0, 1, 2],
+      "Membranumhüllte Organellen (Kompartimente) sind typisch für Eucyten. Ribosomen und Zellmembran haben auch Bakterien, Plasmide gibt es vor allem bei Bakterien.")
+mc("Was versteht man unter Kompartimentierung der Eucyte?",
+   ["die Aufteilung der Zelle in membranumgrenzte Reaktionsräume", "die Teilung der Zelle in zwei Tochterzellen", "die Aufnahme von Stoffen durch Vesikel", "das Wachstum der Zellwand"], 0,
+   "Durch Membranen entstehen getrennte Räume mit eigenem Milieu, in denen unterschiedliche Reaktionen gleichzeitig ablaufen können, ohne sich zu stören.")
+tf("Die Kompartimentierung ermöglicht es, dass in einer Zelle gleichzeitig Reaktionen mit gegensätzlichen Milieubedingungen ablaufen.", True,
+   "Richtig. Zum Beispiel arbeiten Lysosomen im sauren Milieu, während das Cytoplasma etwa neutral ist.")
+mc("Welches Modell beschreibt den Aufbau der Biomembran?",
+   ["Flüssig-Mosaik-Modell", "Schlüssel-Schloss-Modell", "Doppelhelix-Modell", "Gleitfilament-Modell"], 0,
+   "Im Flüssig-Mosaik-Modell schwimmen Proteine wie ein Mosaik in der beweglichen Lipiddoppelschicht.")
+mc("Wie sind die Phospholipide in der Biomembran angeordnet?",
+   ["als Doppelschicht, Köpfe nach außen, Schwänze nach innen", "als Doppelschicht, Köpfe nach innen, Schwänze nach außen", "als einfache Schicht mit allen Köpfen nach außen", "ungeordnet im Cytoplasma verteilt"], 0,
+   "Die hydrophilen Köpfe zeigen zum wässrigen Milieu, die hydrophoben Fettsäureschwänze liegen im Membraninneren.",
+   "Hydrophil = wasserliebend.")
+mc("Welche Eigenschaft hat der Kopf eines Phospholipids?",
+   ["hydrophil (wasserlöslich)", "hydrophob (wasserabweisend)", "lipophil (fettlöslich)", "unpolar"], 0,
+   "Der Phosphatrest mit Glycerin ist polar und wechselwirkt mit Wasser, die Fettsäureschwänze sind unpolar.")
+cloze("Phospholipide haben einen ___ Kopf und zwei ___ Fettsäureschwänze.",
+      [["hydrophilen", "hydrophil", "polaren", "wasserliebenden"], ["hydrophoben", "hydrophob", "unpolaren", "wasserabweisenden"]],
+      "Diese Doppelnatur (amphiphil) ist die Grundlage der Lipiddoppelschicht.")
+multi("Welche Bestandteile findet man in der Biomembran?",
+      ["Phospholipide", "Membranproteine", "Cholesterin (bei Tieren)", "Glykoproteine", "Cellulosefasern", "DNA-Doppelhelix"], [0, 1, 2, 3],
+      "Cellulose bildet die Zellwand außerhalb der Membran, DNA liegt im Kern oder Nucleoid.")
+mc("Welche Aufgabe haben Kanal- und Carrierproteine in der Membran?",
+   ["Sie ermöglichen den Durchtritt bestimmter Stoffe.", "Sie speichern Erbinformation.", "Sie bilden Energie aus Licht.", "Sie bauen Proteine zusammen."], 0,
+   "Transportproteine machen die Membran selektiv permeabel: Nur bestimmte Teilchen kommen hindurch.")
+mc("Was bedeutet „selektiv permeabel“ für die Biomembran?",
+   ["Sie lässt manche Stoffe leichter durch als andere.", "Sie lässt alle Stoffe ungehindert durch.", "Sie lässt keinerlei Stoffe durch.", "Sie lässt nur Wasser durch."], 0,
+   "Kleine unpolare Moleküle und Wasser passieren leicht, große oder geladene Teilchen brauchen Transportproteine.")
+tf("Geladene Ionen wie Na⁺ können die Lipiddoppelschicht ohne Transportprotein leicht durchdringen.", False,
+   "Falsch. Das unpolare Membraninnere ist für Ionen eine Barriere, sie brauchen Kanäle oder Pumpen.")
+mc("Was ist Diffusion?",
+   ["die selbstständige Teilchenbewegung vom Ort höherer zum Ort niedrigerer Konzentration", "der Transport gegen ein Konzentrationsgefälle unter ATP-Verbrauch", "die Aufnahme fester Partikel durch Einstülpung", "die Teilung des Zellkerns"], 0,
+   "Diffusion beruht auf der ungerichteten Wärmebewegung der Teilchen und führt zum Konzentrationsausgleich. Sie benötigt keine Energie von der Zelle.")
+mc("Was versteht man unter Osmose?",
+   ["Diffusion von Wasser durch eine selektiv permeable Membran", "Diffusion von Gasen in die Luft", "aktiver Ionentransport mit ATP", "Auflösung der Zellwand"], 0,
+   "Wasser strömt durch die Membran in Richtung der höher konzentrierten Lösung, wenn gelöste Teilchen die Membran nicht passieren können.")
+mc("Eine Zelle liegt in einer Lösung, deren Teilchenkonzentration höher ist als im Zellinneren. Wie nennt man diese Außenlösung?",
+   ["hypertonisch", "hypotonisch", "isotonisch", "osmoneutral"], 0,
+   "Hypertonisch: mehr gelöste Teilchen als in der Zelle. Wasser verlässt die Zelle.", "hyper = über, hypo = unter.")
+mc("Was passiert mit einer tierischen Zelle (z. B. rotem Blutkörperchen) in destilliertem Wasser?",
+   ["Sie nimmt Wasser auf, schwillt an und kann platzen.", "Sie schrumpft.", "Sie bleibt unverändert.", "Sie bildet eine Zellwand."], 0,
+   "Destilliertes Wasser ist hypotonisch gegenüber der Zelle. Wasser strömt hinein. Ohne Zellwand platzt die Zelle (Hämolyse).")
+mc("Was ist Plasmolyse?",
+   ["Das Ablösen des Protoplasten von der Zellwand bei Wasserverlust der Pflanzenzelle", "Das Aufplatzen einer tierischen Zelle", "Die Aufnahme von Wasser durch Wurzelhaare", "Die Neubildung der Zellwand"], 0,
+   "In hypertonischer Lösung verliert die Vakuole Wasser, der Protoplast schrumpft und löst sich von der Zellwand.")
+mc("Wie nennt man die Rückkehr einer plasmolysierten Pflanzenzelle in den Normalzustand nach Zugabe von Wasser?",
+   ["Deplasmolyse", "Hämolyse", "Endocytose", "Turgorverlust"], 0,
+   "Durch Wasseraufnahme dehnt sich der Protoplast wieder aus und legt sich an die Zellwand.")
+mc("Welche Rolle hat der Turgor in Pflanzenzellen?",
+   ["Der Druck des Protoplasten gegen die Zellwand stabilisiert krautige Pflanzenteile.", "Er bildet ATP.", "Er transportiert Zucker in Vesikeln.", "Er bestimmt die Zellkernteilung."], 0,
+   "Bei ausreichend Wasser ist die Zelle prall (turgeszent). Welken entsteht bei Turgorverlust.")
+tf("In einer isotonischen Lösung kommt es netto zu keiner Wasserbewegung in oder aus der Zelle.", True,
+   "Richtig. Gleich viele Wasserteilchen strömen in beide Richtungen (dynamisches Gleichgewicht).")
+mc("Wodurch unterscheiden sich einfache und erleichterte Diffusion?",
+   ["Bei der erleichterten Diffusion helfen Kanal- oder Carrierproteine, beide laufen ohne ATP ab.", "Erleichterte Diffusion braucht ATP.", "Einfache Diffusion läuft gegen das Konzentrationsgefälle.", "Es gibt keinen Unterschied."], 0,
+   "Beide Formen folgen dem Konzentrationsgefälle. Bei der erleichterten Diffusion passieren Teilchen (z. B. Glucose, Ionen) über Proteine.")
+mc("Was kennzeichnet aktiven Transport?",
+   ["Transport gegen das Konzentrationsgefälle unter Energieverbrauch", "Transport mit dem Konzentrationsgefälle ohne Energie", "Transport nur von Wasser", "Transport ausschließlich in Vesikeln"], 0,
+   "Für den Transport gegen das Gefälle wird meist ATP gespalten.")
+mc("Welche Funktion hat die Natrium-Kalium-Pumpe?",
+   ["Sie transportiert Na⁺ aus der Zelle und K⁺ in die Zelle unter ATP-Verbrauch.", "Sie transportiert Na⁺ in die Zelle und K⁺ heraus ohne Energie.", "Sie pumpt Wasser durch die Membran.", "Sie baut ATP auf."], 0,
+   "Pro Zyklus werden 3 Na⁺ nach außen und 2 K⁺ nach innen befördert. So entsteht ein Ionengefälle (wichtig für das Ruhepotenzial).")
+cloze("Die Na-K-Pumpe befördert ___ Natrium-Ionen nach außen und ___ Kalium-Ionen nach innen.",
+      [["3", "drei"], ["2", "zwei"]],
+      "3 Na⁺ nach außen, 2 K⁺ nach innen: Dabei wird ein ATP gespalten.")
+match("Ordne die Transportart ihrer Eigenschaft zu.",
+      [["Einfache Diffusion", "ohne Protein, mit dem Gefälle"], ["Erleichterte Diffusion", "über Kanal oder Carrier, mit dem Gefälle"],
+       ["Primär aktiver Transport", "Pumpe spaltet ATP direkt, gegen das Gefälle"], ["Sekundär aktiver Transport", "nutzt das Gefälle eines anderen Stoffes als Antrieb"]],
+      "Beim sekundär aktiven Transport (Symport/Antiport) wird der Antrieb indirekt durch ein zuvor aufgebautes Ionengefälle geliefert.")
+mc("Wie wird bei einem sekundär aktiven Transport (z. B. Glucose-Na⁺-Symport) die Energie bereitgestellt?",
+   ["durch das Natrium-Gefälle, das zuvor von einer ATP-verbrauchenden Pumpe aufgebaut wurde", "direkt durch Spaltung von ATP am Transporter", "durch Licht", "durch die Zellwand"], 0,
+   "Na⁺ strömt mit dem Gefälle in die Zelle und zieht Glucose mit. Das Gefälle hat die Na-K-Pumpe aufgebaut.")
+mc("Was ist Endocytose?",
+   ["Aufnahme von Stoffen durch Einstülpung der Membran und Abschnürung eines Vesikels", "Abgabe von Stoffen durch Verschmelzen von Vesikeln mit der Membran", "Diffusion durch Kanäle", "Pumpen von Ionen"], 0,
+   "Endocytose bringt große Teilchen oder Flüssigkeitströpfchen (Phagocytose, Pinocytose) in die Zelle.")
+mc("Was ist Exocytose?",
+   ["Vesikel verschmelzen mit der Zellmembran und geben ihren Inhalt nach außen ab.", "Die Zelle nimmt Partikel auf.", "Die Zelle teilt sich.", "Ionen werden durch Kanäle geschleust."], 0,
+   "So setzen Zellen z. B. Hormone, Verdauungsenzyme oder Neurotransmitter frei.")
+match("Ordne den Begriff dem Vorgang zu.",
+      [["Phagocytose", "Aufnahme fester Partikel"], ["Pinocytose", "Aufnahme von Flüssigkeitströpfchen"], ["Exocytose", "Abgabe von Stoffen aus Vesikeln"],
+       ["Osmose", "Wasserdiffusion durch eine Membran"]],
+      "Phagocytose („Zellfressen“), Pinocytose („Zelltrinken“) und Exocytose sind vesikelvermittelter Transport, Osmose ist Diffusion von Wasser.")
+mc("Wie kommt der Membranfluss zustande?",
+   ["Membranstücke werden über Vesikel zwischen ER, Golgi-Apparat und Zellmembran ständig weitergegeben.", "Die Zellmembran wird bei jeder Mitose neu gebildet.", "Lipide diffundieren durch die Kernporen.", "Die Zellwand liefert Membranmaterial."], 0,
+   "Einstülpung (Endocytose) und Verschmelzung (Exocytose) halten die Fläche der Zellmembran im Gleichgewicht.")
+order("Bringe die Schritte der Endocytose in die richtige Reihenfolge.",
+      ["Teilchen bindet an die Zelloberfläche", "Die Membran stülpt sich ein", "Ein Vesikel wird abgeschnürt", "Das Vesikel wandert ins Cytoplasma"],
+      "Die Membran umschließt das Teilchen, das als Vesikel in die Zelle gelangt.")
+order("Ordne die Vorgänge nach dem Zugeben konzentrierter Salzlösung zu einer Zwiebelzelle.",
+      ["Außenlösung ist hypertonisch", "Wasser verlässt die Vakuole", "Der Protoplast schrumpft", "Er löst sich von der Zellwand (Plasmolyse)"],
+      "Die Zellwand ist starr, deshalb löst sich der schrumpfende Protoplast von ihr.")
+short("Wie heißt der Vorgang, bei dem sich der Protoplast einer Pflanzenzelle in hypertonischer Lösung von der Zellwand löst?",
+      ["Plasmolyse"], "Plasmolyse. Zurück in Wasser tritt Deplasmolyse ein.", "Eine Silbe des Wortes bedeutet „Auflösen“ (-lyse).")
+short("Welches Molekül liefert der Na-K-Pumpe die Energie? (Abkürzung)", ["ATP", "Adenosintriphosphat"],
+      "ATP wird in ADP und Phosphat gespalten, die frei werdende Energie treibt die Pumpe an.")
+short("Wie nennt man die Lösung, die dieselbe Teilchenkonzentration hat wie das Zellinnere?", ["isotonisch", "isoton", "isotone Lösung"],
+      "In einer isotonischen Lösung bleibt das Zellvolumen konstant (z. B. 0,9 % NaCl für Blutzellen).")
+short("Welches Modell beschreibt Proteine, die in einer beweglichen Lipidschicht „schwimmen“? (Name des Modells)",
+      ["Flüssig-Mosaik-Modell", "Fluid-Mosaic-Modell", "Flüssig-Mosaik", "Fluessig-Mosaik-Modell"],
+      "Singer und Nicolson stellten das Modell 1972 vor.")
+short("Wie heißt die Membran, die die Vakuole der Pflanzenzelle umgibt? (ein Wort)", ["Tonoplast"],
+      "Der Tonoplast umhüllt die Vakuole und regelt den Stoffaustausch mit dem Cytoplasma.", "Beginnt mit „Tono“.", exact=False)
+cloze("Wasser bewegt sich bei der ___ durch eine ___ Membran in Richtung der höher konzentrierten Lösung.",
+      [["Osmose"], ["selektiv permeable", "semipermeable", "selektiv durchlässige", "halbdurchlässige", "teildurchlässige"]],
+      "Wasser folgt dem Konzentrationsgefälle des Wassers, also strömt es dahin, wo mehr gelöste Teilchen sind.")
+cloze("Eine Pflanzenzelle in hypotonischer Lösung wird ___, die Zellwand verhindert das ___.",
+      [["turgeszent", "prall", "straff"], ["Platzen", "Zerplatzen", "Aufplatzen"]],
+      "Der Wanddruck hält dem Innendruck stand, deshalb platzen Pflanzenzellen nicht.")
+tf("Plasmolyse kann auch bei tierischen Zellen auftreten, weil sie eine Zellwand haben.", False,
+   "Falsch. Tierische Zellen haben keine Zellwand, es gibt dort keinen Protoplasten, der sich ablösen könnte.")
+tf("Aktiver Transport kann Stoffe entgegen einem Konzentrationsgefälle anreichern.", True,
+   "Richtig. Dafür ist Energie (meist ATP) nötig.")
+tf("Die Biomembran ist starr und unbeweglich.", False,
+   "Falsch. Lipide und viele Proteine können sich seitlich bewegen, die Membran ist flüssig-beweglich.")
+tf("Cholesterin in tierischen Membranen beeinflusst deren Fließfähigkeit.", True,
+   "Richtig. Es macht die Membran bei Wärme etwas fester und verhindert bei Kälte starkes Erstarren.")
+mc("Worauf beruht die Fähigkeit der Membran, Zellen voneinander und vom Außenmilieu abzugrenzen?",
+   ["auf der Lipiddoppelschicht mit hydrophobem Inneren", "auf der Cellulose", "auf dem Zellkern", "auf den Ribosomen"], 0,
+   "Das hydrophobe Innere ist eine Barriere für wasserlösliche und geladene Stoffe.")
+mc("Welche Rolle spielen Glykoproteine auf der Zelloberfläche?",
+   ["Sie wirken bei der Erkennung von Zellen und beim Signalempfang mit.", "Sie speichern Energie.", "Sie bauen Fette ab.", "Sie bilden die Zellwand."], 0,
+   "Zuckerketten an Proteinen dienen als Erkennungsmerkmale, z. B. beim Immunsystem oder bei Blutgruppen.")
+mc("Welcher Nachweis passt zum Nachweis von Stärke in Pflanzenzellen?",
+   ["Lugolsche Lösung (blauschwarz)", "Fehling-Lösung (blau zu rot)", "Biuret-Reagenz (violett)", "Sudan-III (rot, Fett)"], 0,
+   "Iod-Kaliumiodid-Lösung (Lugol) färbt Stärke blauschwarz. Fehling zeigt reduzierende Zucker (z. B. Glucose), Biuret Proteine.")
+mc("Welcher Nachweis zeigt Proteine?",
+   ["Biuret-Reaktion (violett)", "Lugolsche Lösung", "Fehling-Probe", "Kalkwasser-Probe"], 0,
+   "Mit Kupfer(II)-Ionen in alkalischer Lösung färben Peptidbindungen violett.")
+free("Erkläre, warum Pflanzen bei Düngung mit zu viel Salz „verbrennen“ (welken), obwohl der Boden feucht ist.",
+     "Zu viel Salz im Boden macht die Bodenlösung hypertonisch gegenüber den Wurzelzellen. Wasser strömt durch Osmose aus den Zellen in den Boden, die Zellen verlieren Turgor und es kann zur Plasmolyse kommen. Die Pflanze welkt, obwohl Wasser vorhanden ist.",
+     ["Bodenlösung hypertonisch", "Osmose: Wasser fließt aus der Zelle", "Turgorverlust/Plasmolyse"])
+free("Vergleiche Procyte und Eucyte in einer kleinen Tabelle oder in Stichpunkten (mindestens drei Merkmale).",
+     "Procyte: kein Zellkern (Nucleoid), keine membranumhüllten Organellen, kleine 70S-Ribosomen, meist 1 bis 5 µm, ringförmige DNA. Eucyte: Zellkern mit Kernhülle, Organellen wie Mitochondrien/ER/Golgi, 80S-Ribosomen, meist 10 bis 100 µm, lineare Chromosomen.",
+     ["Kern/Nucleoid", "Organellen/Kompartimente", "Größe oder Ribosomen oder DNA-Form"])
+
+
+TOPICS.append({"id": "q_enzyme", "name": "Enzymatik", "grade": "11/12"})
+topic("q_enzyme")
+mc("Was sind Enzyme?",
+   ["Biokatalysatoren, meist Proteine, die chemische Reaktionen beschleunigen", "Speicherstoffe der Zelle", "Bausteine der Zellwand", "Hormone, die Gene ablesen"], 0,
+   "Enzyme senken die Aktivierungsenergie und gehen unverändert aus der Reaktion hervor.")
+mc("Wie wirkt ein Enzym auf die Aktivierungsenergie einer Reaktion?",
+   ["Es senkt sie.", "Es erhöht sie.", "Es verändert sie nicht.", "Es macht sie negativ."], 0,
+   "Durch die Senkung der Aktivierungsenergie läuft die Reaktion bei Körpertemperatur schnell genug ab.")
+tf("Ein Enzym verschiebt die Lage des chemischen Gleichgewichts einer Reaktion.", False,
+   "Falsch. Es beschleunigt nur die Einstellung des Gleichgewichts, Hin- und Rückreaktion werden gleichermaßen beschleunigt.")
+tf("Ein Enzym wird bei der Katalyse verbraucht.", False,
+   "Falsch. Es liegt nach der Reaktion unverändert vor und kann erneut arbeiten.")
+mc("Wie nennt man den Stoff, der von einem Enzym umgesetzt wird?",
+   ["Substrat", "Produkt", "Coenzym", "Inhibitor"], 0, "Das Enzym bindet das Substrat im aktiven Zentrum und wandelt es in Produkte um.")
+mc("Was ist das aktive Zentrum?",
+   ["die Region des Enzyms, an der das Substrat gebunden und umgesetzt wird", "der Zellkern", "das Produkt der Reaktion", "die Zellmembran"], 0,
+   "Im aktiven Zentrum bestimmen wenige Aminosäuren die Bindung und Umsetzung des Substrats.")
+cloze("Der Eiweißanteil eines zusammengesetzten Enzyms heißt ___, der nicht proteinhafte Helfer heißt ___.",
+      [["Apoenzym", "Apoprotein"], ["Cofaktor", "Coenzym", "Co-Faktor", "Cofaktoren"]],
+      "Apoenzym und Cofaktor bilden zusammen das aktive Holoenzym. Organische Cofaktoren nennt man Coenzyme (z. B. NAD⁺), anorganische sind oft Metall-Ionen.")
+mc("Wie heißt das vollständige, aktive Enzym aus Apoenzym und Cofaktor?",
+   ["Holoenzym", "Isoenzym", "Proenzym", "Substratenzym"], 0, "Holo = ganz, vollständig.")
+mc("Was versteht man unter Substratspezifität?",
+   ["Ein Enzym setzt nur ein bestimmtes Substrat (oder eine Substratgruppe) um.", "Ein Enzym wirkt bei jedem Stoff.", "Ein Substrat kann nur einmal verwendet werden.", "Ein Enzym besteht nur aus einem Substrat."], 0,
+   "Die räumliche Struktur des aktiven Zentrums passt nur zu bestimmten Substraten.")
+mc("Was versteht man unter Wirkungs- bzw. Reaktionsspezifität?",
+   ["Ein Enzym katalysiert nur eine bestimmte Reaktionsart.", "Ein Enzym wirkt bei jeder Temperatur.", "Ein Enzym wirkt nur in Pflanzen.", "Ein Enzym wird nur einmal gebildet."], 0,
+   "Z. B. spaltet Katalase Wasserstoffperoxid, aber sie hydrolysiert keine Stärke.")
+mc("Welches Modell erklärt die Passung von Substrat und aktivem Zentrum durch starre, komplementäre Formen?",
+   ["Schlüssel-Schloss-Prinzip", "Induced-fit-Modell", "Flüssig-Mosaik-Modell", "Z-Schema"], 0,
+   "Emil Fischer verglich Enzym und Substrat mit Schloss und Schlüssel.")
+mc("Was besagt das Induced-fit-Modell?",
+   ["Das aktive Zentrum passt sich beim Binden des Substrats in seiner Form an.", "Das Substrat verändert das Enzym dauerhaft.", "Das Enzym ist vollkommen starr.", "Substrat und Produkt sehen gleich aus."], 0,
+   "Nach Koshland wird die Passform durch Bindung „induziert“, das erklärt die Wirkung auf Substratgruppen.")
+order("Bringe den Ablauf einer enzymatischen Reaktion in die richtige Reihenfolge.",
+      ["Substrat bindet an das aktive Zentrum (Enzym-Substrat-Komplex)", "Die Aktivierungsenergie wird gesenkt, das Substrat wird umgesetzt", "Enzym-Produkt-Komplex bildet sich", "Das Produkt löst sich, das Enzym liegt unverändert vor"],
+      "Das freie Enzym kann sofort ein weiteres Substratmolekül binden.")
+mc("Was geschieht mit einem Enzym bei sehr hoher Temperatur (z. B. 80 °C)?",
+   ["Es wird denaturiert und verliert seine Wirkung.", "Es arbeitet noch schneller.", "Es wird zum Substrat.", "Es bildet mehr aktive Zentren."], 0,
+   "Hohe Temperaturen zerstören die räumliche Struktur (Tertiärstruktur) des Proteins, das aktive Zentrum passt nicht mehr.")
+mc("Wie wirkt sich eine Temperaturerhöhung von 10 °C unterhalb des Optimums in etwa auf die Reaktionsgeschwindigkeit aus?",
+   ["Sie steigt etwa auf das Doppelte bis Dreifache (RGT-Regel).", "Sie sinkt auf die Hälfte.", "Sie bleibt gleich.", "Sie wird null."], 0,
+   "RGT-Regel: Teilchen bewegen sich schneller und stoßen häufiger zusammen, deshalb steigt die Geschwindigkeit. Erst über dem Optimum überwiegt die Denaturierung.")
+mc("Welche Kurve zeigt die Abhängigkeit der Enzymaktivität von der Temperatur typischerweise?",
+   ["eine Optimumkurve mit steilem Abfall nach dem Maximum", "eine Gerade, die immer weiter ansteigt", "eine waagerechte Linie", "eine Kurve, die bei null Grad am höchsten ist"], 0,
+   "Zuerst steigt die Aktivität, am Optimum (beim Menschen ca. 37 °C) ist sie maximal, dann sinkt sie durch Denaturierung.")
+tf("Bei tiefen Temperaturen werden Enzyme denaturiert und dauerhaft zerstört.", False,
+   "Falsch. Kälte verlangsamt nur die Bewegung der Teilchen. Die Enzymstruktur bleibt erhalten, die Aktivität steigt beim Erwärmen wieder an.")
+mc("Pepsin arbeitet im Magen bei etwa pH 2, Trypsin im Dünndarm bei etwa pH 8. Was folgt daraus?",
+   ["Jedes Enzym hat sein eigenes pH-Optimum.", "Alle Enzyme haben pH 7 als Optimum.", "Der pH-Wert beeinflusst Enzyme nicht.", "Enzyme arbeiten nur im Sauren."], 0,
+   "Der pH-Wert verändert die Ladungen der Aminosäurereste im Enzym und damit seine Struktur.")
+mc("Wie wirkt ein pH-Wert weit abseits des Optimums auf ein Enzym?",
+   ["Ladungen im Enzym ändern sich, die Struktur und das aktive Zentrum werden gestört.", "Das Substrat wird zum Enzym.", "Die Aktivierungsenergie steigt auf null.", "Die Produkte werden zu Substraten."], 0,
+   "Ionenbindungen und Wasserstoffbrücken, die die Tertiärstruktur halten, werden gestört.")
+mc("Wie verändert sich die Reaktionsgeschwindigkeit bei steigender Substratkonzentration (Enzymmenge konstant)?",
+   ["Sie steigt zunächst an und erreicht dann einen Sättigungswert.", "Sie steigt immer linear weiter.", "Sie sinkt sofort.", "Sie bleibt immer gleich."], 0,
+   "Bei hoher Substratkonzentration sind alle aktiven Zentren besetzt (Sättigung), mehr Substrat bringt keine weitere Beschleunigung.")
+mc("Was kann man im Sättigungsbereich tun, um die Reaktionsgeschwindigkeit weiter zu erhöhen?",
+   ["die Enzymkonzentration erhöhen", "noch mehr Substrat zugeben", "die Lösung verdünnen", "einen Inhibitor zugeben"], 0,
+   "Im Sättigungsbereich ist die Enzymmenge der begrenzende Faktor.")
+tf("Bei Enzymmangel und Substratüberschuss hängt die Reaktionsgeschwindigkeit von der Enzymmenge ab.", True,
+   "Richtig, die aktiven Zentren sind alle besetzt. Mehr Enzym heißt mehr aktive Zentren.")
+mc("Wie wirken Schwermetall-Ionen wie Hg²⁺ oder Pb²⁺ auf Enzyme?",
+   ["Sie binden z. B. an SH-Gruppen, verändern die Struktur und hemmen oder zerstören die Enzymwirkung.", "Sie sind Cofaktoren aller Enzyme.", "Sie senken die Aktivierungsenergie.", "Sie haben keinen Einfluss."], 0,
+   "Schwermetalle reagieren mit Schwefelgruppen der Aminosäuren (Cystein) und lösen Disulfidbrücken oder blockieren das aktive Zentrum. Das ist die Ursache ihrer Giftigkeit.")
+mc("Was ist die kompetitive Hemmung?",
+   ["Ein Hemmstoff ähnelt dem Substrat und konkurriert um das aktive Zentrum.", "Ein Hemmstoff bindet an eine andere Stelle und verformt das Enzym.", "Das Enzym wird durch Hitze zerstört.", "Das Produkt wird verbraucht."], 0,
+   "Der kompetitive Hemmstoff blockiert das aktive Zentrum, aber er wird nicht umgesetzt. Mehr Substrat kann die Hemmung zurückdrängen.")
+mc("Wie lässt sich eine kompetitive Hemmung verringern?",
+   ["durch Erhöhung der Substratkonzentration", "durch Erhöhung der Temperatur auf 90 °C", "durch Zugabe von mehr Inhibitor", "durch Zugabe von Säure"], 0,
+   "Bei hoher Substratkonzentration konkurriert das Substrat erfolgreich mit dem Hemmstoff um das aktive Zentrum.")
+mc("Was ist die allosterische Regulation?",
+   ["Ein Effektor bindet außerhalb des aktiven Zentrums und verändert dessen Form (Hemmung oder Aktivierung).", "Ein Hemmstoff blockiert das aktive Zentrum direkt.", "Das Substrat wird zum Produkt.", "Das Enzym wird von Ribosomen gebildet."], 0,
+   "Das allosterische Zentrum ist eine zweite Bindestelle. Die Bindung des Effektors ändert die Konformation des Enzyms.")
+mc("Wie wirkt sich eine hohe Substratkonzentration auf die allosterische Hemmung aus?",
+   ["Sie kann sie nicht aufheben, da der Hemmstoff nicht um das aktive Zentrum konkurriert.", "Sie hebt sie vollständig auf.", "Sie verdoppelt sie.", "Sie macht das Enzym zum Substrat."], 0,
+   "Das ist der Unterschied zur kompetitiven Hemmung.")
+cloze("Bei der ___ Hemmung bindet der Hemmstoff im aktiven Zentrum, bei der ___ Regulation an eine andere Stelle des Enzyms.",
+      [["kompetitiven", "kompetitive"], ["allosterischen", "allosterische"]],
+      "Beide Mechanismen regeln die Enzymaktivität, unterscheiden sich aber in der Bindestelle.")
+mc("Was ist Feedbackhemmung (Endprodukthemmung)?",
+   ["Das Endprodukt einer Synthesekette hemmt das erste Enzym der Kette.", "Das Substrat hemmt das letzte Enzym.", "Das Enzym wird von der Zellwand gehemmt.", "Das Substrat verlässt die Zelle."], 0,
+   "So wird nicht mehr Produkt gebildet als die Zelle braucht. Die Hemmung ist meist allosterisch und reversibel.")
+mc("Welchen Vorteil hat die Feedbackhemmung für die Zelle?",
+   ["Sie vermeidet Überproduktion und Verschwendung von Ausgangsstoffen.", "Sie erhöht die Temperatur.", "Sie vermehrt die Enzyme.", "Sie baut die Zellwand ab."], 0,
+   "Das Endprodukt wirkt als Regelgröße im Sinne einer negativen Rückkopplung.")
+tf("Bei der Feedbackhemmung wird meist das erste Enzym einer Stoffwechselkette gehemmt.", True,
+   "Richtig. So werden keine unnötigen Zwischenprodukte angehäuft.")
+mc("Wofür ist die Katalase wichtig?",
+   ["Sie spaltet das Zellgift Wasserstoffperoxid in Wasser und Sauerstoff.", "Sie baut Stärke zu Maltose ab.", "Sie spaltet Eiweiße im Magen.", "Sie bildet ATP."], 0,
+   "2 H₂O₂ → 2 H₂O + O₂. Der Sauerstoff zeigt sich als Schäumen bei Kartoffel oder Leber.")
+mc("Du gibst frische Kartoffelstückchen in Wasserstoffperoxid und es schäumt. Welches Gas entsteht, das du mit der Glimmspanprobe nachweisen kannst?",
+   ["Sauerstoff", "Kohlenstoffdioxid", "Wasserstoff", "Stickstoff"], 0,
+   "Katalase setzt Sauerstoff frei, ein glimmender Span flammt auf.")
+mc("Du gibst gekochte Kartoffelstückchen in Wasserstoffperoxid und es schäumt nicht. Wie erklärst du das?",
+   ["Die Katalase wurde durch Kochen denaturiert.", "Die Katalase ist durch Kochen aktiver geworden.", "Gekochte Kartoffeln enthalten keinen Zucker.", "Wasserstoffperoxid wird gekocht nicht zersetzt."], 0,
+   "Durch Hitze verliert das Enzym die Struktur seines aktiven Zentrums.")
+mc("Welches Enzym spaltet Stärke im Mund zu Maltose?",
+   ["Amylase", "Lipase", "Pepsin", "Katalase"], 0, "Die Speichelamylase beginnt bereits im Mund den Stärkeabbau.")
+mc("Wozu dienen Proteasen in Waschmitteln?",
+   ["Sie spalten Eiweißflecken wie Blut oder Ei.", "Sie lösen Fett.", "Sie bleichen Farbstoffe.", "Sie lösen Kalk."], 0,
+   "Enzyme erlauben ein Waschen bei niedriger Temperatur und sparen Energie. Lipasen spalten Fette, Amylasen Stärke.")
+mc("Welches Enzym wird in der Lebensmittelherstellung zur Käseherstellung genutzt?",
+   ["Labenzym (Chymosin), das Milcheiweiß gerinnen lässt", "Katalase", "Amylase aus Speichel", "DNA-Polymerase"], 0,
+   "Chymosin spaltet Caseine der Milch, die Milch dickt ein.")
+match("Ordne dem Enzym seine Wirkung zu.",
+      [["Amylase", "spaltet Stärke"], ["Lipase", "spaltet Fette"], ["Protease", "spaltet Proteine"], ["Katalase", "spaltet Wasserstoffperoxid"]],
+      "Der Name eines Enzyms nennt oft das Substrat plus Endung -ase.")
+match("Ordne die Begriffe der Beschreibung zu.",
+      [["Substrat", "Stoff, der umgesetzt wird"], ["Produkt", "Stoff, der entsteht"], ["Aktives Zentrum", "Bindestelle für das Substrat"], ["Inhibitor", "Stoff, der die Enzymaktivität verringert"]],
+      "Diese Begriffe sind Grundlage jeder Enzymaufgabe.")
+short("Wie nennt man das Zerstören der räumlichen Struktur eines Proteins durch Hitze oder Säure?", ["Denaturierung", "Denaturieren", "Denaturation"],
+      "Bei der Denaturierung bleibt die Primärstruktur erhalten, höhere Strukturebenen gehen verloren.", "Das Wort beginnt mit „De-“.")
+short("Wie nennt man Stoffe, die die Aktivität eines Enzyms herabsetzen?", ["Inhibitoren", "Inhibitor", "Hemmstoffe", "Hemmstoff"],
+      "Inhibitoren wirken kompetitiv, allosterisch oder durch Schädigung der Struktur.")
+short("Wie heißt das Enzym, das Wasserstoffperoxid zersetzt?", ["Katalase", "Catalase"],
+      "Katalase ist in fast allen Zellen vorhanden, besonders in Peroxisomen.")
+short("Wie nennt man organische Cofaktoren, die Gruppen oder Elektronen übertragen (z. B. NAD⁺)?", ["Coenzyme", "Coenzym", "Cosubstrate"],
+      "Viele Coenzyme leiten sich von Vitaminen ab.")
+short("Welcher Forscher stellte das Schlüssel-Schloss-Prinzip auf? (Nachname)", ["Fischer", "Emil Fischer"],
+      "Emil Fischer formulierte es 1894.", exact=False)
+tf("Die Enzymaktivität hängt nur von der Temperatur ab.", False,
+   "Falsch. Auch pH-Wert, Substrat- und Enzymkonzentration, Inhibitoren und Cofaktoren beeinflussen sie.")
+tf("Enzyme sind spezifisch, weil das aktive Zentrum eine bestimmte räumliche Struktur hat.", True,
+   "Richtig. Struktur bestimmt Funktion.")
+mc("Welche Aussage zu Enzymen im Experiment stimmt?",
+   ["Eine Kontrolle ohne Enzym zeigt, dass die Reaktion ohne das Enzym viel langsamer abläuft.", "Eine Kontrolle ist bei Enzymversuchen überflüssig.", "Enzyme liefern bei jedem Versuch gleiche Ergebnisse unabhängig von der Temperatur.", "Zur Kontrolle gibt man immer Säure dazu."], 0,
+   "Kontrollversuche zeigen, dass die beobachtete Wirkung auf das Enzym zurückgeht.")
+mc("In einem Versuch steigt die Enzymaktivität bis 40 °C, fällt zwischen 45 und 60 °C auf null und steigt nach Abkühlen nicht wieder. Was zeigt das?",
+   ["Die Denaturierung ist irreversibel.", "Das Enzym ist bei Kälte zerstört.", "Das Enzym wirkt nur bei 60 °C.", "Das Substrat ist verbraucht."], 0,
+   "Nach der Denaturierung kehrt die Struktur nicht zurück, die Aktivität bleibt verloren.")
+tf("Die Entwicklung enzymbasierter Waschmittel hilft, Energie zu sparen, weil bei niedrigeren Temperaturen gewaschen werden kann.", True,
+   "Richtig. Enzyme arbeiten bei 30 bis 40 °C effektiv.")
+free("Erkläre, warum eine kompetitive Hemmung bei hoher Substratkonzentration schwächer wird, eine allosterische aber nicht.",
+     "Beim kompetitiven Hemmstoff konkurrieren Hemmstoff und Substrat um das aktive Zentrum. Bei viel Substrat besetzt das Substrat das aktive Zentrum häufiger, die Hemmung nimmt ab. Beim allosterischen Hemmstoff bindet der Effektor an eine andere Stelle und verformt das aktive Zentrum, dort konkurriert er nicht mit dem Substrat. Mehr Substrat hebt die Hemmung nicht auf.",
+     ["Konkurrenz um das aktive Zentrum", "allosterisch: andere Bindestelle", "Substratmenge wirkt nur bei kompetitiver Hemmung"])
+free("Beschreibe die Regulation einer Synthesekette durch Feedbackhemmung und begründe den Nutzen.",
+     "Das Endprodukt der Kette bindet allosterisch an das erste Enzym und hemmt es. Sinkt die Menge des Endprodukts, löst es sich, das Enzym wird wieder aktiv. So bleibt die Menge des Endprodukts bedarfsgerecht und die Zelle spart Stoffe und Energie.",
+     ["Endprodukt hemmt erstes Enzym", "allosterisch/reversibel", "Nutzen: bedarfsgerecht, spart Ressourcen"])
+
+
+TOPICS.append({"id": "q_foto", "name": "Fotosynthese: Licht- und Dunkelreaktion", "grade": "11/12"})
+topic("q_foto")
+mc("Wie lautet die Summengleichung der Fotosynthese?",
+   ["6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O", "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O", "6 CO₂ + 6 O₂ → C₆H₁₂O₆ + 6 H₂O", "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂"], 0,
+   "Aus Kohlenstoffdioxid und Wasser entstehen mit Lichtenergie Glucose und Sauerstoff. Die Gleichung mit 12 H₂O zeigt, dass 6 Wassermoleküle neu entstehen; gekürzt ergibt sich 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.",
+   "Fotosynthese ist der Gegenspieler der Zellatmung.")
+mc("In welchem Zellorganell läuft die Fotosynthese ab?",
+   ["Chloroplast", "Mitochondrium", "Zellkern", "Golgi-Apparat"], 0, "Chloroplasten enthalten Thylakoide mit Chlorophyll und das Stroma.")
+mc("Wo laufen die lichtabhängigen Reaktionen (Primärreaktion) ab?",
+   ["an den Thylakoidmembranen", "im Stroma", "im Cytoplasma", "im Zellkern"], 0, "In der Thylakoidmembran liegen Fotosysteme, Elektronentransportkette und ATP-Synthase.")
+mc("Wo läuft der Calvin-Zyklus (Sekundärreaktion) ab?",
+   ["im Stroma des Chloroplasten", "in der Thylakoidmembran", "im Mitochondrium", "in der Vakuole"], 0, "Das Stroma enthält die Enzyme des Calvin-Zyklus.")
+mc("Welche Produkte der lichtabhängigen Reaktion werden im Calvin-Zyklus gebraucht?",
+   ["ATP und NADPH + H⁺", "Glucose und Sauerstoff", "CO₂ und Wasser", "ADP und NADP⁺"], 0,
+   "ATP liefert Energie, NADPH + H⁺ liefert Wasserstoff als Reduktionsmittel.")
+mc("Woher stammt der bei der Fotosynthese freigesetzte Sauerstoff?",
+   ["aus der Spaltung (Fotolyse) von Wasser", "aus dem Kohlenstoffdioxid", "aus der Glucose", "aus der Luft im Stroma"], 0,
+   "Mit Tracer-Methoden (Wasser mit ¹⁸O) wurde gezeigt, dass der Sauerstoff aus dem Wasser stammt.")
+mc("Wie hat man gezeigt, dass der Sauerstoff aus dem Wasser stammt?",
+   ["Mit markiertem Wasser (H₂¹⁸O) erschien das schwere Isotop im Sauerstoff.", "Durch Wiegen der Pflanze.", "Durch Messen der Temperatur.", "Mit Kalkwasser."], 0,
+   "Tracer-Methode: Radioaktive oder schwere Isotope machen den Weg von Atomen sichtbar.")
+cloze("Bei der Fotolyse wird ___ gespalten, dabei entstehen ___, Protonen und Elektronen.",
+      [["Wasser", "H₂O", "H2O"], ["Sauerstoff", "O₂", "O2"]],
+      "2 H₂O → O₂ + 4 H⁺ + 4 e⁻. Die Elektronen füllen das Fotosystem II auf.")
+mc("Welche Pigmente gehören zu den Fotosynthesepigmenten?",
+   ["Chlorophylle und Carotinoide", "Melanin und Hämoglobin", "Insulin und Glucagon", "Cellulose und Lignin"], 0,
+   "Chlorophyll a und b absorbieren vor allem blaues und rotes Licht, Carotinoide blaues bis grünes Licht.")
+mc("Warum erscheinen Laubblätter grün?",
+   ["Chlorophyll absorbiert vor allem blaues und rotes Licht, grünes wird stark reflektiert.", "Chlorophyll absorbiert nur grünes Licht.", "Grünes Licht wird in Zucker umgewandelt.", "Blätter strahlen selbst grünes Licht aus."], 0,
+   "Das Absorptionsspektrum des Chlorophylls hat Maxima im blauvioletten und roten Bereich, im grünen Bereich nur ein Minimum.")
+mc("Was gibt das Wirkungsspektrum der Fotosynthese an?",
+   ["die Fotosyntheserate in Abhängigkeit von der Wellenlänge des Lichts", "die Lichtabsorption eines einzelnen Pigments", "die Temperatur der Blätter", "die CO₂-Konzentration der Luft"], 0,
+   "Das Wirkungsspektrum folgt weitgehend den Absorptionsspektren der Pigmente.")
+tf("Das Wirkungsspektrum der Fotosynthese entspricht ungefähr der Summe der Absorptionsspektren der Fotosynthesepigmente.", True,
+   "Richtig. Nur absorbiertes Licht kann Fotosynthese antreiben.")
+mc("Wie lassen sich Fotosynthesepigmente aus einem Blattextrakt trennen?",
+   ["durch Chromatografie", "durch Zentrifugation bei 100 °C", "durch Filtration mit Papier allein", "durch Kalkwasser"], 0,
+   "Bei der Chromatografie wandern die Pigmente je nach Löslichkeit und Haftung unterschiedlich weit mit dem Laufmittel.")
+mc("Bei der Papierchromatografie von Blattfarbstoffen wandern die Carotine am weitesten. Was folgt daraus?",
+   ["Sie lösen sich am besten im unpolaren Laufmittel und haften am schwächsten am Papier.", "Sie sind am schwersten.", "Sie enthalten kein Magnesium.", "Sie sind am polarsten."], 0,
+   "Unpolare Stoffe wandern im unpolaren Laufmittel weit, polare Stoffe werden vom Papier festgehalten.")
+mc("Welches Zentralatom besitzt das Chlorophyll-Molekül?",
+   ["Magnesium", "Eisen", "Kupfer", "Zink"], 0, "Chlorophyll enthält Mg²⁺ in einem Porphyrinring. Das Hämoglobin enthält Eisen.")
+mc("Was ist die Aufgabe des Lichtsammelkomplexes (Antennenkomplex)?",
+   ["Er fängt Lichtenergie ein und leitet sie an das Reaktionszentrum weiter.", "Er spaltet Glucose.", "Er bildet CO₂.", "Er speichert Stärke."], 0,
+   "Viele Pigmentmoleküle absorbieren Licht und geben die Anregungsenergie an das Chlorophyll im Reaktionszentrum weiter.")
+mc("Wie viele Fotosysteme sind an der nichtzyklischen Elektronenübertragung beteiligt?",
+   ["zwei (Fotosystem II und I)", "eines", "drei", "vier"], 0, "Der Elektronenfluss verläuft von Wasser über PS II und PS I zu NADP⁺ (Z-Schema).")
+order("Ordne den Weg der Elektronen bei der nichtzyklischen Lichtreaktion.",
+      ["Wasser (Fotolyse)", "Fotosystem II", "Elektronentransportkette", "Fotosystem I", "NADP⁺"],
+      "Die Elektronen aus dem Wasser werden mithilfe von Licht zweimal angehoben und reduzieren schließlich NADP⁺ zu NADPH + H⁺.")
+mc("Was geschieht im Z-Schema mit der Energie der Elektronen?",
+   ["Sie werden durch Licht in PS II und PS I auf ein höheres Energieniveau gehoben und geben dazwischen Energie ab.", "Sie verlieren ständig Energie, ohne Licht.", "Sie werden zu Sauerstoff.", "Sie bleiben auf gleichem Niveau."], 0,
+   "Die Energie, die zwischen PS II und PS I frei wird, treibt Protonen ins Thylakoidinnere.")
+mc("Wie entsteht ATP bei der Fotosynthese (Fotophosphorylierung)?",
+   ["Ein Protonengradient über der Thylakoidmembran treibt die ATP-Synthase an (Chemiosmose).", "Durch Substratkettenphosphorylierung im Stroma.", "Durch Gärung im Cytoplasma.", "Durch Zerfall von Glucose."], 0,
+   "Protonen sammeln sich im Thylakoidinnenraum und fließen durch die ATP-Synthase zurück ins Stroma, dabei wird ADP + Pi zu ATP.")
+mc("Wo ist die Protonenkonzentration im Licht höher?",
+   ["im Thylakoidinnenraum", "im Stroma", "im Cytoplasma", "in der Zellwand"], 0, "Die Fotolyse und der Protonentransport füllen den Innenraum mit H⁺.")
+tf("Die ATP-Synthase nutzt den Protonengradienten, um ATP zu bilden.", True, "Richtig. Das ist das Prinzip der Chemiosmose nach Mitchell.")
+cloze("Im Calvin-Zyklus laufen drei Phasen ab: ___ von CO₂, ___ und Regeneration des CO₂-Akzeptors.",
+      [["Fixierung", "Carboxylierung", "CO2-Fixierung"], ["Reduktion"]],
+      "Die Fixierung bindet CO₂ an Ribulose-1,5-bisphosphat (RuBP), die Reduktion nutzt ATP und NADPH.")
+mc("Welches Enzym fixiert CO₂ im Calvin-Zyklus?",
+   ["RubisCO", "ATP-Synthase", "Katalase", "Amylase"], 0, "RubisCO (Ribulose-1,5-bisphosphat-Carboxylase/Oxygenase) ist das häufigste Enzym der Erde.")
+mc("Welches Molekül ist der CO₂-Akzeptor im Calvin-Zyklus?",
+   ["Ribulose-1,5-bisphosphat (RuBP)", "Glucose", "Pyruvat", "Acetyl-CoA"], 0, "RuBP hat fünf C-Atome und nimmt ein CO₂ auf.")
+mc("Wie viele C-Atome hat das erste stabile Produkt der CO₂-Fixierung bei C3-Pflanzen?",
+   ["3-Phosphoglycerat (drei C-Atome)", "Oxalacetat (vier C-Atome)", "Glucose (sechs C-Atome)", "Ethanol (zwei C-Atome)"], 0, "Das C₆-Zwischenprodukt zerfällt sofort in zwei Moleküle 3-Phosphoglycerat. Daher der Name C3-Pflanze.")
+mc("Was geschieht bei der Reduktionsphase des Calvin-Zyklus?",
+   ["3-Phosphoglycerat wird mit ATP und NADPH zu Glycerinaldehyd-3-phosphat reduziert.", "Wasser wird gespalten.", "CO₂ wird freigesetzt.", "Stärke wird abgebaut."], 0,
+   "Das Triosephosphat ist die Vorstufe von Glucose, Stärke und anderen Stoffen.")
+mc("Was geschieht mit dem Großteil des gebildeten Triosephosphats?",
+   ["Es wird zur Regeneration des CO₂-Akzeptors genutzt, ein kleiner Teil wird zu Glucose und anderen Stoffen.", "Es wird komplett zu Glucose.", "Es verlässt die Pflanze als Gas.", "Es wird verbrannt."], 0,
+   "Von sechs gebildeten Triosephosphaten werden fünf zur Regeneration von drei RuBP gebraucht, eines ist der Netto-Gewinn.")
+mc("Wie viele CO₂ müssen im Calvin-Zyklus mindestens fixiert werden, damit ein Glucosemolekül entstehen kann?",
+   ["sechs", "eins", "drei", "zwölf"], 0, "Glucose hat sechs C-Atome, jedes stammt aus einem CO₂.")
+mc("Welche Aussage zu Primär- und Sekundärreaktion stimmt?",
+   ["Die Sekundärreaktion benötigt ATP und NADPH aus der Primärreaktion und kann nicht dauerhaft ohne Licht laufen.", "Die Sekundärreaktion läuft in der Thylakoidmembran ab.", "Die Primärreaktion braucht CO₂.", "Beide laufen im Zellkern."], 0,
+   "Nur kurz, solange ATP und NADPH vorrätig sind, läuft der Calvin-Zyklus im Dunkeln weiter. Er ist also indirekt vom Licht abhängig.")
+tf("Der Begriff „Dunkelreaktion“ bedeutet, dass der Calvin-Zyklus nachts besonders aktiv ist.", False,
+   "Falsch. Der Calvin-Zyklus braucht ATP und NADPH aus der Lichtreaktion und läuft daher vor allem bei Licht.")
+mc("Wie wirkt sich steigende Lichtintensität auf die Fotosyntheserate aus?",
+   ["Sie steigt zunächst an und erreicht dann einen Sättigungswert.", "Sie steigt immer linear weiter.", "Sie sinkt sofort.", "Sie ist unabhängig vom Licht."], 0,
+   "Bei hoher Lichtintensität begrenzen andere Faktoren wie CO₂, Temperatur oder Enzyme (Minimumgesetz, Faktor im Minimum).")
+mc("Bei Zunahme des Lichts steigt die Fotosyntheserate nicht mehr, obwohl sehr viel Licht vorhanden ist. Was kann der begrenzende Faktor sein?",
+   ["die CO₂-Konzentration oder die Temperatur", "die Menge an Sauerstoff in der Luft", "die Zellwand", "der Zellkern"], 0,
+   "Der Faktor im Minimum begrenzt die Rate.")
+mc("Wie verläuft die Kurve der Fotosyntheserate in Abhängigkeit von der Temperatur?",
+   ["Optimumkurve: Anstieg bis zum Optimum, danach Abfall durch Denaturierung der Enzyme", "gerade ansteigend", "waagerecht", "fallend ab 0 °C"], 0, "Enzyme des Calvin-Zyklus bestimmen den Temperaturverlauf.")
+mc("Was versteht man unter dem Kompensationspunkt?",
+   ["die Lichtintensität, bei der Fotosynthese und Zellatmung im Gaswechsel ausgeglichen sind", "den höchsten Wert der Fotosynthese", "den Temperaturwert, bei dem Enzyme zerstört sind", "die CO₂-Aufnahme im Dunkeln"], 0,
+   "Am Kompensationspunkt nimmt die Pflanze netto kein CO₂ auf und gibt keines ab.")
+mc("Was bedeutet in einer Gaswechsel-Kurve eine CO₂-Abgabe im Dunkeln?",
+   ["Zellatmung läuft weiter, Fotosynthese ist nicht möglich.", "Fotosynthese läuft schneller.", "Die Pflanze ist tot.", "CO₂ wird im Dunkeln fixiert."], 0,
+   "Im Dunkeln liefert nur die Zellatmung CO₂.")
+mc("Was ist ein Merkmal von C4-Pflanzen wie Mais oder Zuckerrohr?",
+   ["Die CO₂-Fixierung erfolgt zunächst in Mesophyllzellen in ein C4-Molekül, das CO₂ wird zu den Leitbündelscheidenzellen transportiert.", "Sie betreiben nur Fotosynthese in der Nacht.", "Sie haben keine Chloroplasten.", "Sie fixieren CO₂ nur mit RubisCO im Mesophyll."], 0,
+   "PEP-Carboxylase fixiert CO₂ in Oxalacetat (C₄) und konzentriert es für die RubisCO.")
+mc("Welchen Vorteil haben C4-Pflanzen bei Hitze und Trockenheit?",
+   ["Sie haben geringere Verluste durch Fotorespiration und nutzen CO₂ auch bei teilweise geschlossenen Spaltöffnungen effizient.", "Sie brauchen kein Licht.", "Sie benötigen keine Enzyme.", "Sie wachsen nur im Wasser."], 0,
+   "PEP-Carboxylase bindet CO₂ auch bei niedriger Konzentration. In den Bündelscheidenzellen ist CO₂ stark angereichert.")
+mc("Was geschieht bei der Fotorespiration?",
+   ["RubisCO bindet O₂ statt CO₂, es entstehen Verluste an Energie und Kohlenstoff.", "Die Pflanze atmet nachts.", "Wasser wird gespalten.", "Glucose wird zu Ethanol."], 0,
+   "Bei hohen Temperaturen und geschlossenen Spaltöffnungen steigt der O₂-Anteil im Blatt, RubisCO oxygeniert RuBP.")
+match("Ordne den Ort dem Teilprozess der Fotosynthese zu.",
+      [["Thylakoidmembran", "Fotolyse und ATP-Bildung"], ["Stroma", "Calvin-Zyklus"], ["Spaltöffnung", "Gasaustausch (CO₂ und O₂)"], ["Palisadengewebe", "Gewebe mit besonders vielen Chloroplasten"]],
+      "Im Blatt sind Gewebe und Organellen auf die Fotosynthese spezialisiert.")
+match("Ordne dem Begriff den Inhalt zu.",
+      [["PS II", "spaltet Wasser, liefert Elektronen"], ["PS I", "reduziert NADP⁺ zu NADPH"], ["ATP-Synthase", "bildet ATP durch Protonenfluss"], ["RubisCO", "fixiert CO₂ an RuBP"]],
+      "PS II steht im Z-Schema am Anfang, PS I danach.")
+order("Bringe die Phasen des Calvin-Zyklus in die richtige Reihenfolge.",
+      ["Fixierung von CO₂ an RuBP", "Bildung von 3-Phosphoglycerat", "Reduktion zu Triosephosphat (ATP und NADPH werden verbraucht)", "Regeneration von RuBP"],
+      "Danach beginnt der Zyklus von vorn.")
+short("Wie heißt das Enzym, das im Calvin-Zyklus CO₂ bindet? (Kurzname)", ["RubisCO", "Rubisco", "RuBisCO"], "Der Kurzname leitet sich vom englischen Namen ab.")
+short("Wie heißt der grüne Hauptfarbstoff der Pflanzen?", ["Chlorophyll", "Blattgrün"], "Chlorophyll a ist an der Umwandlung von Lichtenergie beteiligt.")
+short("Wie heißt der Stoff, der im Calvin-Zyklus CO₂ aufnimmt? (Abkürzung)", ["RuBP", "Ribulose-1,5-bisphosphat", "Ribulosebisphosphat"], "Ribulose-1,5-bisphosphat wird im Zyklus regeneriert.")
+short("Wie nennt man Lebewesen, die aus anorganischen Stoffen und Lichtenergie organische Stoffe aufbauen?", ["Fotoautotroph", "fotoautotrophe Lebewesen", "photoautotroph", "Fotoautotrophe", "Photoautotrophe"], "Autotroph = sich selbst ernährend, foto = mit Licht.")
+tf("Fotosynthese findet nur in Pflanzen statt.", False, "Falsch. Auch Algen und Cyanobakterien betreiben Fotosynthese.")
+tf("Die bei der Fotosynthese in der Glucose gespeicherte Energie stammt letztlich vom Sonnenlicht.", True, "Richtig. Lichtenergie wird in chemische Energie umgewandelt.")
+tf("Die Lichtreaktion der Fotosynthese benötigt CO₂.", False, "Falsch. CO₂ wird erst im Calvin-Zyklus verbraucht.")
+free("Erkläre, warum das Wirkungsspektrum der Fotosynthese und das Absorptionsspektrum von Chlorophyll a nicht genau deckungsgleich sind.",
+     "Neben Chlorophyll a absorbieren weitere Pigmente (Chlorophyll b, Carotinoide) und leiten Energie an das Reaktionszentrum weiter. Dadurch trägt auch Licht zur Fotosynthese bei, das Chlorophyll a allein schwach absorbiert, das Wirkungsspektrum ist breiter.",
+     ["Hilfspigmente nennen", "Energieweiterleitung", "Wirkungsspektrum breiter"])
+free("Vergleiche C3- und C4-Pflanzen hinsichtlich der CO₂-Fixierung und ihres Verhaltens bei Hitze.",
+     "C3: CO₂ wird direkt durch RubisCO im Calvin-Zyklus fixiert, bei Hitze und geschlossenen Spaltöffnungen nimmt die Fotorespiration zu. C4: erste Fixierung durch PEP-Carboxylase im Mesophyll, CO₂ wird in die Leitbündelscheide transportiert und dort angereichert, die Fotorespiration ist gering und die Effizienz bei Hitze und Trockenheit höher.",
+     ["C3: RubisCO direkt", "C4: PEP-Carboxylase und räumliche Trennung", "Vorteil C4 bei Hitze"])
+
+
+TOPICS.append({"id": "q_atmung", "name": "Zellatmung, Gärungen und Stoffwechsel", "grade": "11/12"})
+topic("q_atmung")
+mc("Wie lautet die Summengleichung der aeroben Zellatmung?",
+   ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + Energie", "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂", "C₆H₁₂O₆ → 2 C₃H₆O₃"], 0,
+   "Glucose wird mit Sauerstoff vollständig zu CO₂ und Wasser abgebaut. Ein Teil der Energie wird in ATP gespeichert.")
+mc("Wo läuft die Glykolyse ab?",
+   ["im Cytoplasma", "in der Matrix des Mitochondriums", "an der inneren Mitochondrienmembran", "im Zellkern"], 0, "Die Glykolyse braucht keinen Sauerstoff und findet im Cytosol statt.")
+mc("Wo findet der Citratzyklus (Tricarbonsäurezyklus) statt?",
+   ["in der Mitochondrienmatrix", "im Cytoplasma", "im Chloroplasten", "in der Zellwand"], 0, "Die Enzyme des Citratzyklus liegen in der Matrix des Mitochondriums.")
+mc("Wo liegt die Atmungskette?",
+   ["in der inneren Mitochondrienmembran", "in der äußeren Mitochondrienmembran", "im Cytoplasma", "im Stroma des Chloroplasten"], 0, "Die innere Membran ist durch Cristae vergrößert und trägt Elektronenüberträger und ATP-Synthase.")
+mc("Welche Aufgabe haben die Cristae des Mitochondriums?",
+   ["Sie vergrößern die innere Membranfläche für die Atmungskette.", "Sie speichern DNA.", "Sie bilden Zellwand.", "Sie spalten Wasser."], 0, "Mehr Fläche heißt mehr Atmungsketten und ATP-Synthasen.")
+mc("Welche Produkte entstehen bei der Glykolyse aus einem Molekül Glucose?",
+   ["2 Pyruvat, netto 2 ATP und 2 NADH + H⁺", "2 Ethanol und 2 CO₂", "6 CO₂ und 6 H₂O", "38 ATP"], 0,
+   "Verbraucht werden 2 ATP, gebildet werden 4 ATP, netto 2 ATP. Pyruvat hat drei C-Atome.")
+tf("Die Glykolyse benötigt molekularen Sauerstoff.", False, "Falsch. Sie läuft ohne Sauerstoff ab und ist auch Teil der Gärungen.")
+mc("Was geschieht bei der oxidativen Decarboxylierung?",
+   ["Pyruvat wird unter CO₂-Abspaltung und NADH-Bildung zu Acetyl-CoA.", "Glucose wird zu Pyruvat.", "Acetyl-CoA wird zu Ethanol.", "ATP wird zu ADP."], 0,
+   "Ein C-Atom wird als CO₂ abgespalten, übrig bleibt die Acetylgruppe, die an Coenzym A gebunden wird.")
+mc("Wie viele CO₂ entstehen insgesamt beim Abbau eines Glucosemoleküls in der aeroben Zellatmung?",
+   ["6", "2", "4", "12"], 0, "2 CO₂ bei der oxidativen Decarboxylierung, 4 CO₂ im Citratzyklus.")
+mc("Wo wird in der Zellatmung der Sauerstoff verbraucht?",
+   ["am Ende der Atmungskette als Elektronenakzeptor, es entsteht Wasser", "in der Glykolyse", "im Citratzyklus als Substrat", "bei der Gärung"], 0,
+   "O₂ nimmt Elektronen und Protonen auf: ½ O₂ + 2 H⁺ + 2 e⁻ → H₂O.")
+mc("Welche Funktion haben NAD⁺ und FAD in der Zellatmung?",
+   ["Sie nehmen Wasserstoff (Elektronen und Protonen) auf und übertragen ihn zur Atmungskette.", "Sie bauen Glucose auf.", "Sie spalten ATP.", "Sie bilden Sauerstoff."], 0,
+   "NAD⁺ wird zu NADH + H⁺ reduziert, FAD zu FADH₂.")
+tf("NADH + H⁺ gibt seine Elektronen an die Atmungskette ab und wird dabei zu NAD⁺ oxidiert.", True, "Richtig. So steht NAD⁺ wieder für den Abbau zur Verfügung.")
+mc("Wie entsteht in der Atmungskette ATP?",
+   ["Elektronentransport baut einen Protonengradienten auf, die ATP-Synthase nutzt ihn (Chemiosmose).", "Durch Spaltung von Glucose in der Matrix.", "Durch Gärung.", "Durch direkte Reaktion von O₂ mit ADP."], 0,
+   "Protonen werden in den Intermembranraum gepumpt und fließen durch die ATP-Synthase zurück in die Matrix.")
+mc("Wo ist bei der Atmungskette die Protonenkonzentration höher?",
+   ["im Intermembranraum", "in der Matrix", "im Cytoplasma", "im Zellkern"], 0, "Die Protonen werden von der Matrix in den Intermembranraum gepumpt.")
+mc("Welche Gemeinsamkeit haben ATP-Bildung in Chloroplasten und Mitochondrien?",
+   ["Beide nutzen einen Protonengradienten und eine ATP-Synthase.", "Beide brauchen Licht.", "Beide spalten Wasser.", "Beide benötigen Gärung."], 0, "Chemiosmose ist ein universelles Prinzip der ATP-Bildung.")
+mc("Wie viel ATP liefert die vollständige Oxidation eines Glucosemoleküls in der Zellatmung nach heutigen Berechnungen ungefähr?",
+   ["etwa 30 bis 32 ATP", "2 ATP", "etwa 100 ATP", "ein einziges ATP"], 0,
+   "Ältere Lehrbücher nennen 36 bis 38 ATP. Die Zahl hängt vom Transport der Elektronen in die Mitochondrien und dem H⁺/ATP-Verhältnis ab.")
+mc("Wie viel ATP gewinnt man bei der Gärung pro Glucose netto?",
+   ["2 ATP", "30 ATP", "0 ATP", "6 ATP"], 0, "Es entsteht ATP nur in der Glykolyse.")
+mc("Welche Aufgabe hat die Gärung für die Zelle?",
+   ["Sie regeneriert NAD⁺, damit die Glykolyse weiterlaufen kann.", "Sie bildet Sauerstoff.", "Sie bildet viel ATP.", "Sie baut Fette auf."], 0,
+   "NADH + H⁺ gibt seinen Wasserstoff an Pyruvat bzw. Acetaldehyd ab, NAD⁺ steht wieder zur Verfügung.")
+mc("Welche Endprodukte hat die alkoholische Gärung?",
+   ["Ethanol und CO₂", "Milchsäure", "CO₂ und Wasser", "Essigsäure und Sauerstoff"], 0, "Hefen bilden aus Pyruvat über Acetaldehyd Ethanol und CO₂.")
+mc("Welches Endprodukt hat die Milchsäuregärung?",
+   ["Lactat (Milchsäure)", "Ethanol", "Kohlenstoffdioxid", "Glucose"], 0, "Pyruvat wird mit NADH + H⁺ zu Lactat reduziert, es entsteht kein CO₂.")
+cloze("Bei der Milchsäuregärung entsteht aus ___ mit Hilfe von NADH + H⁺ das Produkt ___.",
+      [["Pyruvat", "Brenztraubensäure"], ["Lactat", "Milchsäure"]], "Die Gärung dient der NAD⁺-Regeneration.")
+mc("Wo kommt Milchsäuregärung in der Natur vor?",
+   ["in Muskelzellen bei Sauerstoffmangel und in Milchsäurebakterien", "nur in Pilzen", "nur in Pflanzen", "in Chloroplasten"], 0, "Auch beim Joghurt und Sauerkraut sind Milchsäurebakterien beteiligt.")
+tf("Bei der alkoholischen Gärung entsteht neben Ethanol auch Kohlenstoffdioxid.", True, "Richtig. Das CO₂ lässt den Teig aufgehen bzw. perlt im Gärröhrchen.")
+mc("Wie lässt sich CO₂ im Gärversuch nachweisen?",
+   ["mit Kalkwasser, das sich trübt", "mit Iod-Kaliumiodid-Lösung", "mit Glimmspan", "mit Fehling-Lösung"], 0, "CO₂ + Ca(OH)₂ → CaCO₃ (weißer Niederschlag) + H₂O.")
+mc("Warum ist die Energieausbeute der Gärung geringer als die der Zellatmung?",
+   ["Glucose wird nur unvollständig abgebaut, die Endprodukte enthalten noch viel Energie.", "Bei der Gärung wird zu viel Wasser gebildet.", "Gärung läuft nur bei Kälte.", "Hefe hat keine Enzyme."], 0, "Ethanol und Lactat sind noch energiereich, bei der Zellatmung wird bis zu CO₂ und H₂O oxidiert.")
+mc("Hefe wird mit Traubenzucker in ein Gärröhrchen gegeben. Wird Sauerstoff zugeführt, sinkt die Ethanolbildung. Was erklärt das?",
+   ["Hefe wechselt bei Sauerstoff zur Zellatmung, die mehr ATP liefert.", "Hefe stirbt bei Sauerstoff sofort.", "Sauerstoff zerstört Zucker.", "Ethanol reagiert mit Sauerstoff zu Glucose."], 0, "Hefe ist fakultativ anaerob.")
+mc("Was versteht man unter fakultativ anaeroben Organismen?",
+   ["Sie können mit und ohne Sauerstoff Energie gewinnen.", "Sie leben nur ohne Sauerstoff.", "Sie brauchen immer Sauerstoff.", "Sie betreiben nur Fotosynthese."], 0, "Hefe ist ein Beispiel.")
+tf("Die Zellatmung läuft in Pflanzenzellen nur nachts ab.", False, "Falsch. Pflanzen atmen ständig, tagsüber wird das gebildete CO₂ oft für die Fotosynthese genutzt.")
+match("Ordne den Abschnitt der Zellatmung seinem Ort zu.",
+      [["Glykolyse", "Cytoplasma"], ["Citratzyklus", "Mitochondrienmatrix"], ["Atmungskette", "innere Mitochondrienmembran"], ["Zellatmung insgesamt", "Cytoplasma und Mitochondrium"]],
+      "Aerobe Dissimilation verteilt sich auf Cytoplasma und Mitochondrium.")
+match("Ordne Prozess und Hauptprodukt zu.",
+      [["Alkoholische Gärung", "Ethanol und CO₂"], ["Milchsäuregärung", "Lactat"], ["Zellatmung", "CO₂ und H₂O"], ["Fotosynthese", "Glucose und O₂"]],
+      "Fotosynthese ist assimilatorisch, die anderen drei Prozesse sind dissimilatorisch.")
+order("Bringe die Teilschritte der Zellatmung in die richtige Reihenfolge.",
+      ["Glykolyse", "Oxidative Decarboxylierung", "Citratzyklus", "Atmungskette"],
+      "Glucose → Pyruvat → Acetyl-CoA → CO₂ und Reduktionsäquivalente → ATP und H₂O.")
+order("Ordne den Weg der Wasserstoffatome (Elektronen) bei der Zellatmung.",
+      ["Substrate (z. B. Glucose, Pyruvat)", "NAD⁺ wird zu NADH + H⁺", "Atmungskette", "Sauerstoff wird zu Wasser reduziert"],
+      "Die Elektronen werden stufenweise auf O₂ übertragen.")
+short("Wie heißt das Endprodukt der Glykolyse mit drei C-Atomen?", ["Pyruvat", "Brenztraubensäure"], "Pyruvat ist der Ausgangspunkt für Zellatmung und Gärung.")
+short("Wie heißt das Coenzym, das den aktivierten Essigsäurerest in den Citratzyklus bringt? (Kurzname mit CoA)", ["Acetyl-CoA", "Acetyl CoA", "Acetyl-Coenzym A", "Acetylcoenzym A", "Acetyl-Coenzym-A"], "Acetyl-CoA ist der zentrale Zwischenstoff des Stoffwechsels.")
+short("Wie nennt man den Abbau energiereicher organischer Stoffe zur Energiegewinnung allgemein? (Begriff mit D)", ["Dissimilation", "dissimilatorischer Stoffwechsel", "Katabolismus"], "Assimilation = Aufbau, Dissimilation = Abbau.")
+short("Wie nennt man den Aufbau körpereigener Stoffe aus aufgenommenen Stoffen? (Begriff mit A)", ["Assimilation", "Anabolismus"], "Assimilation braucht Energie.")
+short("Wie heißt das Enzym, das den Protonenfluss in ATP-Bildung umsetzt?", ["ATP-Synthase", "ATP-Synthetase", "ATPase", "ATP Synthase"], "Es arbeitet wie ein winziger Rotor.")
+tf("Autotrophe Lebewesen bauen organische Stoffe aus anorganischen Stoffen auf.", True, "Richtig. Das Gegenstück sind heterotrophe Lebewesen, die organische Stoffe aufnehmen müssen.")
+tf("Die Zellatmung ist ein Prozess, bei dem Energie freigesetzt wird (exergonisch).", True, "Richtig. Die Energie wird teils in ATP gespeichert, der Rest als Wärme abgegeben.")
+tf("Bei Sauerstoffmangel steigt in Muskelzellen die Milchsäuregärung.", True, "Richtig. Dadurch kann die Glykolyse weiterlaufen.")
+mc("Welche Rolle hat ATP in der Zelle?",
+   ["Es ist der universelle Energieüberträger.", "Es speichert Erbinformation.", "Es ist ein Enzym.", "Es bildet Zellwand."], 0, "Die Spaltung von ATP zu ADP + Pᵢ liefert Energie für Arbeit, Transport und Synthesen.")
+mc("Was geschieht bei der Hydrolyse von ATP?",
+   ["ATP wird zu ADP und Phosphat gespalten, Energie wird frei.", "ADP wird zu ATP aufgebaut, Energie wird gespeichert.", "Glucose wird zu Pyruvat.", "Wasser wird gespalten."], 0, "Die Reaktion ist exergonisch und treibt endergone Prozesse an (Kopplung).")
+mc("Welche Aussage zu Assimilation und Dissimilation ist richtig?",
+   ["Produkte der Fotosynthese sind Edukte der Zellatmung und umgekehrt.", "Beide laufen nur in Tieren ab.", "Beide sind identisch.", "Sie haben keine Beziehung zueinander."], 0, "Stoffkreisläufe verbinden Assimilation und Dissimilation, der Energiefluss geht jedoch nur in eine Richtung.")
+mc("Welche Bedeutung hat Acetyl-CoA im Stoffwechsel?",
+   ["Es ist Zwischenprodukt beim Abbau und Aufbau von Kohlenhydraten, Fetten und teilweise Aminosäuren.", "Es speichert nur Erbinformation.", "Es ist ein Enzym.", "Es wird nur bei der Gärung gebildet."], 0, "Fettsäuren werden zu Acetyl-CoA abgebaut und aus Acetyl-CoA aufgebaut.")
+mc("Fette liefern pro Gramm mehr Energie als Kohlenhydrate. Warum?",
+   ["Fette sind stärker reduziert (enthalten mehr Wasserstoff, weniger Sauerstoff).", "Fette enthalten mehr Wasser.", "Fette enthalten mehr Sauerstoff.", "Fette sind kleiner."], 0, "Je mehr C–H-Bindungen oxidiert werden können, desto mehr Energie wird frei.")
+mc("Welche Lebewesen gewinnen Energie durch Chemosynthese, z. B. nitrifizierende Bakterien?",
+   ["Sie nutzen die Energie aus der Oxidation anorganischer Stoffe wie Ammonium zur Assimilation von CO₂.", "Sie nutzen Licht.", "Sie bauen Stärke mit Chlorophyll auf.", "Sie fressen Pflanzen."], 0, "Nitrifizierende Bakterien oxidieren NH₄⁺ zu Nitrit bzw. Nitrat.")
+mc("Welche Beobachtung zeigt, dass keimende Erbsen Zellatmung betreiben?",
+   ["Es wird O₂ verbraucht, CO₂ und Wärme entstehen.", "Es wird nur Licht abgegeben.", "Es wird Stärke ausgeschieden.", "Es wird nur Wasser aufgenommen."], 0, "Das lässt sich mit Kalkwasser (CO₂) und einem Thermometer zeigen.")
+mc("Wie kann man experimentell zeigen, dass die Zellatmung von der Temperatur abhängt?",
+   ["Man misst bei verschiedenen Temperaturen den CO₂-Ausstoß oder O₂-Verbrauch.", "Man misst die Zellwanddicke.", "Man misst die Chlorophyllmenge.", "Man zählt Zellkerne."], 0, "Auch die Atmung folgt einer Optimumkurve, weil Enzyme beteiligt sind.")
+tf("Bei Sauerstoffmangel kann die Atmungskette weiterarbeiten, weil Sauerstoff dafür nicht gebraucht wird.", False, "Falsch. Ohne O₂ als letzten Elektronenakzeptor stockt die Atmungskette.")
+free("Erkläre, warum die Zellatmung deutlich mehr ATP liefert als die Gärung, obwohl beide mit der Glykolyse beginnen.",
+     "Bei Gärung bleibt das Pyruvat bzw. ein Folgeprodukt (Ethanol, Lactat) energiereich. Es wird nur in der Glykolyse ATP gebildet (netto 2). Bei der Zellatmung wird Pyruvat vollständig zu CO₂ oxidiert, dabei entstehen viele NADH + H⁺ und FADH₂. Deren Elektronen treiben die Atmungskette an, die einen Protonengradienten für die ATP-Synthase liefert. Dadurch entstehen etwa 30 ATP je Glucose.",
+     ["Gärung: unvollständiger Abbau, nur 2 ATP", "Zellatmung: vollständige Oxidation", "Atmungskette und Protonengradient"])
+free("Beschreibe, wie Fotosynthese und Zellatmung zusammenhängen (Stoffe und Energie).",
+     "Fotosynthese baut aus CO₂ und H₂O mit Lichtenergie Glucose und O₂ auf. Zellatmung baut Glucose mit O₂ zu CO₂ und H₂O ab und setzt Energie (ATP) frei. Die Stoffe laufen im Kreislauf, die Energie jedoch nicht: Lichtenergie wird letztlich als Wärme abgegeben.",
+     ["Stoffkreislauf", "Energie fließt einseitig"])
+
+
+TOPICS.append({"id": "q_neuro", "name": "Neurobiologie: Neuron, Potenziale und Synapse", "grade": "11/12"})
+topic("q_neuro")
+mc("Aus welchen Hauptteilen besteht ein typisches Neuron?",
+   ["Zellkörper (Soma), Dendriten und Axon (Neurit)", "Zellwand, Vakuole und Chloroplasten", "Kern, Zentriolen und Zilien", "nur aus Axonen"], 0,
+   "Dendriten nehmen Signale auf, das Axon leitet sie weiter, im Soma liegen Zellkern und Stoffwechsel.")
+mc("Welche Aufgabe haben Dendriten?",
+   ["Aufnahme von Erregung anderer Zellen", "Weiterleitung über große Strecken", "Bildung von Myelin", "Speicherung von Fett"], 0, "Dendriten bilden viele verzweigte Fortsätze mit großer Oberfläche.")
+mc("Wie nennt man die Stelle, an der das Axon vom Soma abgeht und die Erregung (Aktionspotenziale) ausgelöst wird?",
+   ["Axonhügel", "Ranvier-Schnürring", "Endknöpfchen", "Synapsenspalt"], 0, "Am Axonhügel werden die Potenziale verrechnet, bei Erreichen des Schwellenwerts entsteht ein Aktionspotenzial.")
+mc("Welche Zellen bilden im peripheren Nervensystem die Myelinscheide?",
+   ["Schwann-Zellen", "Blutzellen", "Muskelzellen", "Drüsenzellen"], 0, "Im Zentralnervensystem übernehmen Oligodendrocyten diese Aufgabe.")
+mc("Was ist ein Ruhepotenzial?",
+   ["eine Spannung über der Membran einer nicht erregten Nervenzelle (innen negativ)", "eine Spannung nur während der Erregung", "ein Hormon", "ein Neurotransmitter"], 0, "Beim Neuron liegt sie bei etwa −70 mV.")
+mc("Wie groß ist das Ruhepotenzial einer Nervenzelle typischerweise?",
+   ["etwa −70 mV", "etwa +70 mV", "etwa 0 mV", "etwa −700 mV"], 0, "Die Innenseite der Membran ist gegenüber außen negativ geladen.")
+mc("Wie kommt das Ruhepotenzial hauptsächlich zustande?",
+   ["Die Membran ist für K⁺ durchlässig (Kaliumkanäle), K⁺ strömt aus der Zelle, organische Anionen bleiben zurück.", "Natrium strömt frei in die Zelle.", "Durch ATP-Spaltung im Axon.", "Durch Wasseraufnahme."], 0,
+   "Das chemische Gefälle treibt K⁺ nach außen, die entstehende Ladung zieht K⁺ zurück: Ein Gleichgewicht stellt sich ein.")
+mc("Welche Aufgabe hat die Na-K-Pumpe für das Ruhepotenzial?",
+   ["Sie erhält die Ionenkonzentrationsunterschiede aufrecht.", "Sie öffnet Natriumkanäle.", "Sie bildet Transmitter.", "Sie baut Myelin."], 0, "Ohne Pumpe würden sich Ionenunterschiede langsam ausgleichen.")
+cloze("Im Ruhezustand befinden sich innerhalb der Zelle viel ___ und außerhalb viel ___.",
+      [["Kalium", "K⁺", "Kaliumionen", "Kalium-Ionen"], ["Natrium", "Na⁺", "Natriumionen", "Natrium-Ionen"]],
+      "Die Na-K-Pumpe und die Durchlässigkeit der Membran erzeugen diese Verteilung.")
+tf("Beim Ruhepotenzial ist die Innenseite der Axonmembran gegenüber der Außenseite negativ geladen.", True, "Richtig.")
+mc("Wie wird das Membranpotenzial einer Nervenzelle gemessen?",
+   ["mit Mikroelektroden und einem Oszilloskop oder Spannungsmessgerät", "mit einer Waage", "mit Kalkwasser", "mit einem Lichtmikroskop allein"], 0, "Eine Elektrode steckt im Axon, die andere liegt außen (Bezugselektrode).")
+order("Bringe die Phasen eines Aktionspotenzials in die richtige Reihenfolge.",
+      ["Ruhepotenzial", "Depolarisation", "Repolarisation", "Hyperpolarisation", "Ruhepotenzial wird wieder erreicht"],
+      "Nach der Hyperpolarisation (Nachpotenzial) stellt die Na-K-Pumpe die Ausgangsverteilung wieder her.")
+mc("Was geschieht bei der Depolarisation?",
+   ["Spannungsgesteuerte Na⁺-Kanäle öffnen, Na⁺ strömt in die Zelle.", "K⁺-Kanäle bleiben offen, Na⁺ strömt heraus.", "Die Zelle nimmt Cl⁻ auf.", "Die Na-K-Pumpe stoppt."], 0, "Das Membranpotenzial steigt bis in den positiven Bereich (Overshoot, etwa +30 mV).")
+mc("Was geschieht bei der Repolarisation?",
+   ["Na⁺-Kanäle schließen (inaktiviert), K⁺-Kanäle öffnen, K⁺ strömt aus.", "Na⁺ strömt weiter ein.", "Ca²⁺ strömt aus.", "Es wird ATP gebildet."], 0, "Dadurch wird das Innere wieder negativ.")
+mc("Warum kommt es nach dem Aktionspotenzial zur Hyperpolarisation?",
+   ["Die K⁺-Kanäle bleiben kurz länger geöffnet, mehr K⁺ strömt aus.", "Na⁺-Kanäle bleiben offen.", "Die Na-K-Pumpe fällt aus.", "Wasser strömt in die Zelle."], 0, "Das Potenzial liegt kurz unter dem Ruhepotenzial.")
+mc("Was bedeutet das Alles-oder-Nichts-Gesetz bei Aktionspotenzialen?",
+   ["Ein Aktionspotenzial entsteht nur beim Erreichen des Schwellenwertes und hat dann immer dieselbe Größe.", "Je stärker der Reiz, desto größer die Amplitude.", "Es entsteht immer ein Aktionspotenzial.", "Es entsteht nie ein Aktionspotenzial."], 0, "Die Reizstärke wird über die Frequenz der Aktionspotenziale codiert.")
+mc("Wie wird die Stärke eines Reizes im Nervensystem codiert?",
+   ["durch die Frequenz der Aktionspotenziale", "durch die Amplitude der Aktionspotenziale", "durch die Länge des Axons", "durch die Zahl der Dendriten"], 0, "Stärkerer Reiz bedeutet mehr Aktionspotenziale pro Zeit.")
+mc("Was versteht man unter der Refraktärzeit?",
+   ["Eine kurze Zeit nach einem Aktionspotenzial, in der kein oder nur ein stärkerer Reiz ein neues Aktionspotenzial auslöst.", "Die Zeit der Depolarisation.", "Die Dauer des Ruhepotenzials.", "Die Zeit bis zur Transmitterfreisetzung."], 0, "Die Na⁺-Kanäle sind inaktiviert. Die Refraktärzeit sorgt für die Richtung der Erregungsleitung.")
+tf("Die Refraktärzeit verhindert, dass sich die Erregung am Axon rückwärts ausbreitet.", True, "Richtig, hinter dem Aktionspotenzial sind die Na⁺-Kanäle noch inaktiviert.")
+mc("Wie breitet sich eine Erregung an einem marklosen Axon aus?",
+   ["kontinuierlich: Lokalströme depolarisieren die Nachbarbereiche bis zum Schwellenwert", "sprunghaft", "durch Diffusion von Transmittern", "durch Muskelzug"], 0, "Das Aktionspotenzial wandert Stück für Stück entlang des Axons.")
+mc("Wie breitet sich die Erregung an einem markhaltigen Axon aus?",
+   ["saltatorisch, von Schnürring zu Schnürring", "kontinuierlich entlang der ganzen Membran", "gar nicht", "nur in den Dendriten"], 0, "Nur an den Ranvier-Schnürringen sind Ionenkanäle, die Myelinhülle isoliert den Rest.")
+mc("Welchen Vorteil hat die saltatorische Erregungsleitung?",
+   ["höhere Leitungsgeschwindigkeit und geringerer Energieaufwand", "größere Amplitude", "kein Ionenfluss nötig", "mehr Transmitter"], 0, "Es sind weniger Ionenverschiebungen und weniger ATP für die Na-K-Pumpe nötig.")
+mc("Von welchen Faktoren hängt die Leitungsgeschwindigkeit eines Axons ab?",
+   ["Axondurchmesser und Myelinisierung", "Farbe des Axons", "Zahl der Zellkerne", "Alter der Person"], 0, "Dicke und myelinisierte Axone leiten schneller.")
+tf("Bei der Multiplen Sklerose wird die Myelinscheide geschädigt, wodurch die Erregungsleitung gestört ist.", True, "Richtig. Das Immunsystem greift dabei Myelin an.")
+mc("Wie heißt die Kontaktstelle zwischen zwei Nervenzellen?",
+   ["Synapse", "Axonhügel", "Ranvier-Schnürring", "Dendrit"], 0, "Bei der chemischen Synapse wird das Signal durch einen Transmitter übertragen.")
+order("Bringe den Ablauf der Erregungsübertragung an einer erregenden chemischen Synapse in die richtige Reihenfolge.",
+      ["Aktionspotenzial erreicht das Endknöpfchen", "Ca²⁺-Kanäle öffnen, Ca²⁺ strömt ein", "Vesikel verschmelzen mit der präsynaptischen Membran, Transmitter wird freigesetzt", "Transmitter bindet an Rezeptoren der postsynaptischen Membran", "Na⁺-Kanäle öffnen, es entsteht ein EPSP"],
+      "Ca²⁺ ist das Signal zur Exocytose der Vesikel.")
+mc("Welche Aufgabe hat Ca²⁺ in der präsynaptischen Endigung?",
+   ["Es löst die Verschmelzung der Vesikel mit der Membran aus.", "Es bindet an den Rezeptor.", "Es spaltet den Transmitter.", "Es bildet Myelin."], 0, "Ohne Ca²⁺ gibt es keine Transmitterfreisetzung.")
+mc("Welche Funktion hat die Acetylcholinesterase?",
+   ["Sie spaltet Acetylcholin im synaptischen Spalt und beendet so das Signal.", "Sie bildet Acetylcholin.", "Sie öffnet Natriumkanäle.", "Sie baut Myelin ab."], 0, "Das gespaltene Cholin wird zum Teil wieder aufgenommen.")
+mc("Was ist ein EPSP?",
+   ["erregendes postsynaptisches Potenzial (Depolarisation)", "hemmendes Potenzial", "ein Aktionspotenzial", "das Ruhepotenzial"], 0, "Es ist ein graduiertes Potenzial, dessen Größe von der Transmittermenge abhängt.")
+mc("Was ist ein IPSP und wodurch entsteht es?",
+   ["hemmendes postsynaptisches Potenzial, z. B. durch Öffnung von Cl⁻- oder K⁺-Kanälen (Hyperpolarisation)", "erregendes Potenzial", "ein Aktionspotenzial", "eine Ruhepause"], 0, "Das IPSP verringert die Wahrscheinlichkeit eines Aktionspotenzials im Postneuron.")
+mc("Wie wird bei der räumlichen Summation die Erregung verrechnet?",
+   ["EPSPs und IPSPs mehrerer Synapsen gleichzeitig addieren sich am Axonhügel.", "Ein Neuron sendet nacheinander Signale.", "Das Axon teilt sich.", "Transmitter werden gespeichert."], 0, "Erreicht die Summe den Schwellenwert, entsteht ein Aktionspotenzial.")
+mc("Was versteht man unter zeitlicher Summation?",
+   ["Schnell aufeinander folgende EPSPs einer Synapse addieren sich.", "Mehrere Synapsen feuern gleichzeitig.", "Das Aktionspotenzial wird länger.", "Die Refraktärzeit entfällt."], 0, "Ist die Folge schnell genug, bauen sich die Potenziale auf.")
+tf("Bei einer chemischen Synapse ist die Erregungsübertragung nur in eine Richtung möglich.", True, "Richtig. Transmitter wird nur präsynaptisch freigesetzt, Rezeptoren sitzen nur postsynaptisch.")
+mc("Was ist die neuromuskuläre Synapse (motorische Endplatte)?",
+   ["Synapse zwischen einem Motoneuron und einer Muskelfaser, Transmitter ist Acetylcholin", "Synapse zwischen zwei Sinneszellen", "Synapse im Auge", "Kontakt zweier Muskeln"], 0, "Ein Aktionspotenzial der Motoneuronen löst in der Muskelfaser Kontraktion aus.")
+mc("Curare hemmt die Wirkung von Acetylcholin an der Endplatte, weil es die Rezeptoren blockiert. Was folgt?",
+   ["Die Muskulatur wird gelähmt.", "Die Muskulatur verkrampft dauerhaft.", "Die Herzfrequenz wird erhöht.", "Nichts passiert."], 0, "Curare konkurriert mit Acetylcholin um den Rezeptor, es löst aber kein EPSP aus.")
+mc("Botulinumtoxin verhindert die Freisetzung von Acetylcholin. Welche Folge hat das?",
+   ["schlaffe Lähmung der Muskeln", "Muskelkrämpfe", "erhöhte Erregbarkeit", "Fieber"], 0, "Botulinum ist ein starkes Nervengift, in kleinen Dosen wird es medizinisch genutzt.")
+mc("Nervengifte wie E 605 hemmen die Acetylcholinesterase. Welche Folge hat das?",
+   ["Acetylcholin bleibt im Spalt, die Muskeln sind dauererregt (Krämpfe).", "Acetylcholin wird schneller abgebaut.", "Die Muskeln erschlaffen sofort.", "Es wird mehr Myelin gebildet."], 0, "Dauererregung führt zu Krämpfen und zum Tod durch Atemlähmung.")
+mc("Welche Wirkung haben viele Drogen (z. B. Cocain) auf die Synapse?",
+   ["Sie verändern Freisetzung, Wiederaufnahme oder Abbau von Transmittern.", "Sie vermehren Zellkerne.", "Sie lösen Zellwände auf.", "Sie verändern das Erbgut sofort."], 0, "Cocain blockiert die Wiederaufnahme von Dopamin, der Transmitter bleibt länger wirksam.")
+mc("Nikotin bindet an bestimmte Acetylcholin-Rezeptoren. Wie nennt man solche Stoffe, die einen Rezeptor aktivieren?",
+   ["Agonisten", "Antagonisten", "Inhibitoren", "Hormone"], 0, "Antagonisten blockieren Rezeptoren (z. B. Curare).")
+match("Ordne dem Begriff die Aufgabe zu.",
+      [["Axon", "leitet Erregung vom Zellkörper weg"], ["Dendrit", "nimmt Erregung auf"], ["Myelinscheide", "isoliert das Axon"], ["Synaptischer Spalt", "Raum zwischen prä- und postsynaptischer Membran"]],
+      "Der Bau des Neurons passt zu seiner Funktion.")
+match("Ordne dem Ion seine Rolle im Aktionspotenzial zu.",
+      [["Na⁺-Einstrom", "Depolarisation"], ["K⁺-Ausstrom", "Repolarisation"], ["Ca²⁺-Einstrom (Endknöpfchen)", "Transmitterfreisetzung"], ["Na-K-Pumpe", "Wiederherstellung der Ionenverteilung"]],
+      "Die Ionenströme erklären den Verlauf der Potenzialkurve.")
+match("Ordne dem Teil des Nervensystems die Aufgabe zu.",
+      [["Sympathicus", "Leistungssteigerung, z. B. Pulsbeschleunigung"], ["Parasympathicus", "Ruhe und Verdauung"], ["ZNS", "Gehirn und Rückenmark"], ["Peripheres Nervensystem", "Nerven außerhalb von Gehirn und Rückenmark"]],
+      "Sympathicus und Parasympathicus bilden das vegetative (autonome) Nervensystem.")
+short("Wie heißt der Fachbegriff für die Umkehr der Membranspannung von negativ zu positiv während des Aktionspotenzials? (ein Begriff)", ["Depolarisation", "Overshoot"], "Bei der Depolarisation steigt das Potenzial von −70 mV in positive Werte.")
+short("Wie nennt man die Einschnürungen zwischen den Myelinhüllen am Axon?", ["Ranvier-Schnürringe", "Schnürringe", "Ranvier'sche Schnürringe", "Ranvierscher Schnürring", "Ranvier-Schnürring"], "An diesen Stellen springt die Erregung.")
+short("Wie heißt der klassische Transmitter an der motorischen Endplatte?", ["Acetylcholin", "ACh"], "Er wird von der Acetylcholinesterase abgebaut.")
+short("Wie heißen die Fortsätze einer Nervenzelle, die Erregung aufnehmen?", ["Dendriten", "Dendrit"], "Dendron = Baum, wegen der Verzweigung.")
+short("Wie nennt man das Teil des vegetativen Nervensystems, das den Körper auf Leistung und Stress einstellt?", ["Sympathicus", "Sympathikus"], "Sein Gegenspieler ist der Parasympathicus.")
+tf("Ein stärkerer Reiz erzeugt ein größeres Aktionspotenzial.", False, "Falsch. Die Amplitude bleibt gleich, nur die Frequenz steigt.")
+tf("Hemmende Synapsen können das Auslösen eines Aktionspotenzials im Postneuron unwahrscheinlicher machen.", True, "Richtig, über IPSPs wird die Summe unter den Schwellenwert gedrückt.")
+tf("Der Transmitter überquert den synaptischen Spalt durch Diffusion.", True, "Richtig. Der Spalt ist nur etwa 20 nm breit.")
+free("Erkläre, wie ein Aktionspotenzial entsteht. Gehe auf die Rolle der Na⁺- und K⁺-Kanäle ein.",
+     "Ein überschwelliger Reiz öffnet spannungsgesteuerte Na⁺-Kanäle, Na⁺ strömt ein, das Innere wird positiv (Depolarisation). Dann schließen die Na⁺-Kanäle (Inaktivierung) und K⁺-Kanäle öffnen verzögert, K⁺ strömt aus (Repolarisation). Wegen der noch geöffneten K⁺-Kanäle kommt es zur Hyperpolarisation, danach stellt die Na-K-Pumpe die Verteilung wieder her.",
+     ["Na⁺-Einstrom und Depolarisation", "K⁺-Ausstrom und Repolarisation", "Schwellenwert/Pumpe"])
+free("Vergleiche kontinuierliche und saltatorische Erregungsleitung.",
+     "Kontinuierlich: markloses Axon, Aktionspotenzial entlang der ganzen Membran, langsam und energieaufwändig. Saltatorisch: markhaltiges Axon, nur an den Ranvier-Schnürringen entstehen Aktionspotenziale, die Erregung springt zwischen den Schnürringen, schneller und sparsamer.",
+     ["kontinuierlich markloses Axon", "saltatorisch Schnürringe", "Geschwindigkeit/Energie"])
+
+
+TOPICS.append({"id": "q_oeko", "name": "Ökologie: Populationen, Stoffkreisläufe und Sukzession", "grade": "11/12"})
+topic("q_oeko")
+mc("Was beschreibt die ökologische Potenz einer Art?",
+   ["die Fähigkeit, Schwankungen eines Umweltfaktors zu ertragen", "die Zahl der Nachkommen", "die Größe des Reviers", "die Fressgeschwindigkeit"], 0, "Die Potenz zeigt sich in der Toleranzkurve: Optimum, Pessimum, Toleranzbereich.")
+mc("Welche Bereiche zeigt eine Toleranzkurve?",
+   ["Optimum, Pessimum und Toleranzgrenzen (Minimum und Maximum)", "nur das Optimum", "nur Minimum und Maximum", "Vorkommen und Fehlen von Arten gleichzeitig"], 0, "Außerhalb der Toleranzgrenzen ist kein Überleben möglich, im Pessimum nur kurzzeitig.")
+mc("Was bedeutet der Begriff stenök?",
+   ["Die Art hat eine geringe ökologische Potenz (enger Toleranzbereich).", "Die Art hat einen weiten Toleranzbereich.", "Die Art lebt im Wasser.", "Die Art ist ausgestorben."], 0, "Euryök = weite Potenz, stenök = enge Potenz.")
+mc("Welche Art ist für einen Umweltfaktor eurytherm?",
+   ["eine Art, die große Temperaturschwankungen verträgt", "eine Art, die nur bei kalten Temperaturen lebt", "eine Art, die nur im Wasser lebt", "eine Art ohne Stoffwechsel"], 0, "Eurytherm (viele Temperaturen) im Gegensatz zu stenotherm.")
+mc("Was versteht man unter der Präferenz einer Art?",
+   ["Bevorzugter Aufenthaltsbereich bzw. Vorzugsbereich eines Umweltfaktors", "Der Toleranzbereich", "Das Minimum", "Das Maximum der Population"], 0, "Die Präferenz kann man im Wahlversuch (z. B. Temperaturorgel) messen.")
+mc("Was beschreibt die ökologische Nische einer Art?",
+   ["die Gesamtheit aller Umweltbeziehungen und Ansprüche der Art", "nur ihren Wohnort", "nur ihre Nahrung", "nur ihr Revier"], 0, "Der Begriff beschreibt die Rolle der Art im Ökosystem, nicht nur den Ort (Biotop).")
+mc("Zwei Arten besetzen dieselbe Nische. Was geschieht nach dem Konkurrenzausschlussprinzip auf Dauer?",
+   ["Eine Art verdrängt die andere oder sie spalten die Nische auf.", "Beide wachsen unbegrenzt.", "Beide sterben aus.", "Keine Veränderung."], 0, "Gause zeigte das mit Pantoffeltierchen. Ökologische Einnischung ermöglicht Koexistenz.")
+mc("Was versteht man unter interspezifischer Konkurrenz?",
+   ["Konkurrenz zwischen Individuen verschiedener Arten", "Konkurrenz zwischen Individuen derselben Art", "Zusammenarbeit zweier Arten", "Kampf um ein Weibchen"], 0, "Konkurrenz innerhalb einer Art heißt intraspezifisch.")
+mc("Was versteht man unter einer Symbiose?",
+   ["enges Zusammenleben zweier Arten zum gegenseitigen Nutzen", "Beziehung, in der ein Partner geschädigt wird", "Fressbeziehung", "Konkurrenz um Licht"], 0, "Beispiele: Mykorrhiza (Pilz und Baum), Flechten, Knöllchenbakterien an Hülsenfrüchten.")
+mc("Was ist ein Beispiel für Parasitismus?",
+   ["Bandwurm im Darm eines Menschen", "Mykorrhiza", "Flechten", "Bestäubung durch Bienen"], 0, "Der Parasit nutzt den Wirt und schädigt ihn, tötet ihn aber meist nicht sofort.")
+mc("Wie lautet die erste Lotka-Volterra-Regel?",
+   ["Population von Räuber und Beute schwanken periodisch, die Maxima des Räubers sind zeitlich verschoben.", "Räuber sterben immer aus.", "Beute nimmt immer zu.", "Beide bleiben konstant."], 0, "Auf das Maximum der Beute folgt zeitversetzt das Maximum der Räuber.")
+mc("Wie lautet die zweite Lotka-Volterra-Regel (Konstanz der Mittelwerte)?",
+   ["Die Mittelwerte der Populationsgrößen bleiben langfristig konstant.", "Die Populationen wachsen unbegrenzt.", "Die Räuber sterben aus.", "Die Beute vermehrt sich nicht."], 0, "Trotz der Schwankungen bleiben die Durchschnittswerte über viele Perioden gleich.")
+mc("Wie lautet die dritte Lotka-Volterra-Regel (Störung der Mittelwerte)?",
+   ["Werden Räuber und Beute gleichermaßen dezimiert, erholt sich zuerst die Beute, danach der Räuber.", "Der Räuber erholt sich zuerst.", "Beide erholen sich gleichzeitig.", "Nur der Räuber erholt sich."], 0, "Nach einer Dezimierung (z. B. durch ein Insektizid) steigt die Beutepopulation schneller an.")
+mc("Welche Aussage gilt für das Räuber-Beute-System bei Ausfall des Räubers?",
+   ["Die Beutepopulation kann stark wachsen und dann durch Nahrungsmangel einbrechen.", "Die Beutepopulation sinkt sofort.", "Es ändert sich nichts.", "Die Beute wird zum Räuber."], 0, "Dichteabhängige Faktoren (Nahrung, Krankheit) begrenzen dann die Population.")
+mc("Was sind dichteabhängige Faktoren?",
+   ["Faktoren, deren Wirkung mit der Populationsdichte zunimmt, z. B. Nahrungskonkurrenz und Parasiten", "Faktoren wie Frost, die unabhängig von der Dichte wirken", "Faktoren nur im Wasser", "Faktoren, die nur Pflanzen betreffen"], 0, "Dichteunabhängig sind z. B. Frost oder Überschwemmung.")
+mc("Wie sieht das Wachstum einer Population bei unbegrenzten Ressourcen aus?",
+   ["exponentiell", "linear", "periodisch", "konstant"], 0, "Bei begrenzten Ressourcen entsteht eine logistische Kurve (Sättigungswert K, Kapazitätsgrenze).")
+mc("Wie nennt man die maximale Populationsgröße, die ein Lebensraum dauerhaft tragen kann?",
+   ["Umweltkapazität (Kapazitätsgrenze, K)", "Toleranzbereich", "Biomasse", "Potenz"], 0, "Bei der Annäherung an K wird das Wachstum langsamer, die Kurve wird S-förmig.")
+mc("Wie nennt man die vertikale Gliederung des Waldes in Schichten?",
+   ["Stratifikation", "Sukzession", "Aspektfolge", "Kolonisation"], 0, "Moos-, Kraut-, Strauch- und Baumschicht.")
+mc("Was versteht man unter einer Aspektfolge?",
+   ["jahreszeitlich wechselndes Erscheinungsbild (z. B. Frühblüher, Sommer, Herbst) einer Lebensgemeinschaft", "die Sukzession über Jahrhunderte", "die Nahrungskette", "die Fruchtfolge im Ackerbau"], 0, "Frühblüher wie Buschwindröschen nutzen das Licht vor dem Laubaustrieb der Bäume.")
+mc("Wie nennt man die zeitliche Abfolge von Lebensgemeinschaften an einem Standort?",
+   ["Sukzession", "Stratifikation", "Symbiose", "Konkurrenz"], 0, "Sukzession führt von Pionieren zum Klimax- bzw. Schlusswald.")
+order("Bringe die Stadien einer Primärsukzession auf Fels in die richtige Reihenfolge.",
+      ["Pionierorganismen (Flechten, Moose)", "Gräser und Kräuter", "Sträucher", "Pionierbäume (z. B. Birke)", "Schlusswald (z. B. Buchenwald)"],
+      "Mit der Zeit verändern die Lebewesen den Boden und das Mikroklima und ermöglichen neue Arten.")
+mc("Was unterscheidet Primär- und Sekundärsukzession?",
+   ["Primär: Besiedlung von Neuland ohne Boden; sekundär: Besiedlung nach Störung auf vorhandenem Boden.", "Primär ist schneller.", "Sekundär beginnt auf Fels.", "Kein Unterschied."], 0, "Beispiele: Gletscherrückzug (primär), Brandfläche oder Brache (sekundär).")
+mc("Wodurch ist ein Klimaxstadium gekennzeichnet?",
+   ["relativ stabiles Endstadium, das sich im Gleichgewicht mit dem Klima befindet", "Pionierstadium", "Zerstörung", "ein Gewässer"], 0, "Die Artenzusammensetzung ändert sich dann kaum noch.")
+tf("Pionierarten sind meist konkurrenzschwach, aber anspruchslos und besiedeln neue Flächen als erste.", True, "Richtig. Pionierarten schaffen Bedingungen für nachfolgende Arten.")
+mc("Welche Nahrungsbeziehung entspricht der Reihe Gras → Heuschrecke → Frosch → Storch?",
+   ["Nahrungskette mit Produzent, Primär-, Sekundär- und Tertiärkonsument", "Symbiose", "Stoffkreislauf", "Sukzession"], 0, "Gras ist Produzent, die anderen sind Konsumenten verschiedener Ordnung.")
+mc("Welche Aufgabe haben Destruenten im Ökosystem?",
+   ["Sie bauen organische Reste zu anorganischen Stoffen ab (Mineralisierung).", "Sie betreiben Fotosynthese.", "Sie fressen Produzenten.", "Sie sind nur Parasiten."], 0, "Bakterien und Pilze schließen den Stoffkreislauf.")
+mc("Wie viel der aufgenommenen Energie gelangt etwa in die nächste Trophieebene?",
+   ["etwa 10 %", "etwa 90 %", "100 %", "etwa 50 %"], 0, "Der größte Teil wird in der Zellatmung als Wärme abgegeben (Zehn-Prozent-Regel).")
+mc("Warum gibt es in der Regel nur 4 bis 5 Trophieebenen?",
+   ["Die verfügbare Energie nimmt von Stufe zu Stufe stark ab.", "Es gibt keine Konsumenten mehr.", "Es fehlt Sauerstoff.", "Die Sonne scheint nicht."], 0, "Auf höheren Ebenen reicht die Energie für größere Populationen nicht aus.")
+tf("In einem Ökosystem fließt die Energie im Kreislauf, die Stoffe fließen einseitig.", False, "Falsch. Stoffe zirkulieren, die Energie fließt einseitig (Sonne → Wärme).")
+mc("Welcher Vorgang entzieht der Atmosphäre Kohlenstoffdioxid?",
+   ["Fotosynthese", "Zellatmung", "Verbrennung fossiler Brennstoffe", "Vulkanismus"], 0, "Fotosynthese bindet Kohlenstoff in organischen Verbindungen.")
+mc("Welche Vorgänge setzen CO₂ in die Atmosphäre frei?",
+   ["Zellatmung, Verbrennung und Zersetzung", "nur Fotosynthese", "nur Verwitterung", "keiner"], 0, "Dazu zählt auch die Verbrennung fossiler Energieträger durch den Menschen.")
+mc("Was sind Kohlenstoffsenken?",
+   ["Speicher, die mehr CO₂ aufnehmen als abgeben, z. B. Wälder, Moore, Ozeane", "Quellen für CO₂", "Orte ohne Kohlenstoff", "Vulkane"], 0, "Moore und Wälder speichern Kohlenstoff in Biomasse und Torf.")
+mc("Was bewirkt der anthropogene Treibhauseffekt?",
+   ["Zusätzliche Treibhausgase verstärken die Rückstrahlung der Wärme und erwärmen die Erde.", "Er kühlt die Erde.", "Er verhindert Sonneneinstrahlung.", "Er erhöht den Sauerstoffgehalt."], 0, "Die zusätzlichen Emissionen von CO₂ und CH₄ erhöhen die Durchschnittstemperatur.")
+multi("Welche Gase tragen zum Treibhauseffekt bei?",
+      ["Kohlenstoffdioxid", "Methan", "Distickstoffoxid (Lachgas)", "Wasserdampf", "Argon", "Stickstoff (N₂)"], [0, 1, 2, 3], "N₂ und Argon sind keine Treibhausgase, sie absorbieren kaum Infrarotstrahlung.")
+mc("Welche Bakterien wandeln in Knöllchen von Hülsenfrüchten Luftstickstoff in verwertbare Form um?",
+   ["Knöllchenbakterien (Rhizobien)", "Milchsäurebakterien", "Cyanobakterien allein", "Darmbakterien"], 0, "Luftstickstoff wird zu Ammonium fixiert, die Pflanze liefert Zucker.")
+order("Bringe die Schritte des Stickstoffkreislaufs in eine sinnvolle Reihenfolge, beginnend mit dem Abbau von Proteinen.",
+      ["Ammonifikation (Proteine zu Ammonium)", "Nitrifikation zu Nitrit", "Nitrifikation zu Nitrat", "Aufnahme des Nitrats durch Pflanzen", "Denitrifikation zu N₂"],
+      "Nitrifizierende Bakterien oxidieren Ammonium über Nitrit zu Nitrat (Chemosynthese). Unter Sauerstoffmangel setzen Denitrifikanten N₂ frei.")
+mc("Wie nennt man die Umwandlung von Nitrat zu molekularem Stickstoff durch Bakterien?",
+   ["Denitrifikation", "Nitrifikation", "Ammonifikation", "Stickstofffixierung"], 0, "Sie findet bei Sauerstoffmangel im Boden statt.")
+mc("Was ist eine Folge von Überdüngung mit Nitrat und Phosphat in Seen?",
+   ["Eutrophierung mit Algenblüten und Sauerstoffmangel in der Tiefe", "Der See wird klarer.", "Mehr Sauerstoff am Seegrund.", "Weniger Algen."], 0, "Abgestorbene Algen werden unter Sauerstoffverbrauch abgebaut.")
+mc("Was bedeutet Biodiversität?",
+   ["Vielfalt der Arten, der genetischen Variabilität und der Lebensräume", "nur die Zahl der Individuen", "nur die Vielfalt der Pflanzen", "die Größe eines Waldes"], 0, "Man unterscheidet genetische, Arten- und Ökosystemvielfalt.")
+mc("Warum ist eine hohe Artenvielfalt für die Stabilität eines Ökosystems günstig?",
+   ["Der Ausfall einer Art kann eher durch andere ausgeglichen werden.", "Weil dann weniger Energie fließt.", "Weil es dann keine Konkurrenz gibt.", "Weil es dann keine Nahrungsketten gibt."], 0, "Redundanz erhöht die Resilienz.")
+mc("Was bedeutet Renaturierung?",
+   ["Wiederherstellung naturnaher Zustände, z. B. eines begradigten Flusses oder eines Moores", "Neubau einer Stadt", "Anlegen von Monokulturen", "Düngung von Feldern"], 0, "Renaturierung fördert Biodiversität und Hochwasserschutz.")
+mc("Was versteht man unter dem ökologischen Fußabdruck?",
+   ["die Fläche, die nötig ist, um den Ressourcenbedarf und die Abfälle eines Menschen oder einer Gruppe dauerhaft zu tragen", "die Größe eines Schuhs", "die Zahl der Haustiere", "der Wasserverbrauch allein"], 0, "Er wird in globalen Hektar angegeben und macht den Verbrauch vergleichbar.")
+mc("Was kennzeichnet urbane Ökosysteme?",
+   ["hoher Anteil versiegelter Flächen, Wärmeinsel-Effekt und viele gebietsfremde Arten", "keine Lebewesen", "reine Naturlandschaften", "sie sind Meere"], 0, "Städte können aber auch artenreich sein (Parks, Brachen).")
+mc("Warum wird für den Erhalt mancher offener Landschaften (z. B. Magerrasen) Beweidung oder Mahd benötigt?",
+   ["Sonst würden Sträucher und Wald (Sukzession) die Fläche besiedeln und lichtliebende Arten verdrängen.", "Sonst würde der Boden verdunsten.", "Sonst würde Wasser fehlen.", "Sonst würden sie versteinern."], 0, "Viele artenreiche Kulturlandschaften sind durch Nutzung entstanden und müssen gepflegt werden.")
+mc("Welche Methode erfasst die Siedlungsdichte der Pflanzen auf einer Wiese quantitativ?",
+   ["Zählen in Probeflächen (Quadratmethode)", "Messen der Temperatur", "Messen der pH-Werte", "Fotografieren der Wiese von Weitem"], 0, "Die Hochrechnung der Probefläche auf die Gesamtfläche liefert die Abundanz.")
+mc("Welche Messgrößen gehören zu den abiotischen Faktoren bei einer Gewässeruntersuchung?",
+   ["pH-Wert, Sauerstoffgehalt und Temperatur", "Zahl der Fische", "Zahl der Algenarten", "Konkurrenz und Parasitismus"], 0, "Biotische Faktoren sind Wechselwirkungen zwischen Lebewesen.")
+match("Ordne den Begriff der passenden Beschreibung zu.",
+      [["Produzent", "baut organische Stoffe aus anorganischen auf"], ["Konsument", "ernährt sich von organischen Stoffen anderer Lebewesen"], ["Destruent", "zersetzt organische Reste zu anorganischen Stoffen"], ["Pionierart", "Erstbesiedler einer neuen Fläche"]],
+      "Diese Rollen bilden zusammen die Stoffkreisläufe.")
+match("Ordne die Beziehung dem Beispiel zu.",
+      [["Symbiose", "Mykorrhiza an Waldbäumen"], ["Parasitismus", "Zecke am Hund"], ["Räuber-Beute", "Luchs und Schneehase"], ["Konkurrenz", "zwei Pflanzenarten um Licht"]],
+      "Wechselbeziehungen unterscheiden sich in Nutzen und Schaden für die Partner.")
+short("Wie nennt man Pflanzen oder Tiere, die einen Faktor nur in engen Grenzen tolerieren? (Adjektiv)", ["stenök", "stenoek", "stenöke"], "Stenök bedeutet geringe ökologische Potenz.")
+short("Wie heißt die Anreicherung von Nährstoffen in Gewässern mit Algenwachstum?", ["Eutrophierung", "Eutrophisierung"], "Ursache sind oft Phosphat und Nitrat aus Düngern und Abwasser.")
+short("Wie nennt man die Besiedlung einer neuen Fläche und die Abfolge der Pflanzengesellschaften? (Begriff mit S)", ["Sukzession"], "Sukzession endet im Klimaxstadium.")
+short("Wie heißt die Umwandlung von Ammonium in Nitrat durch Bakterien? (Begriff mit N)", ["Nitrifikation", "Nitrifizierung"], "Zuerst Nitritbildner, dann Nitratbildner.")
+short("Wie nennt man Lebewesen, die organische Stoffe zu anorganischen abbauen? (Begriff mit D)", ["Destruenten", "Destruent", "Zersetzer", "Reduzenten"], "Pilze und Bakterien sind typische Destruenten.")
+tf("Die ökologische Nische umfasst nur den Ort, an dem eine Art lebt.", False, "Falsch. Der Ort ist das Biotop. Die Nische umfasst alle Umweltansprüche und die Rolle der Art.")
+tf("Intraspezifische Konkurrenz findet zwischen Individuen derselben Art statt.", True, "Richtig. Sie reguliert häufig die Populationsgröße.")
+tf("Die Zehn-Prozent-Regel besagt, dass etwa 10 % der Energie einer Stufe auf die nächste Stufe übergehen.", True, "Richtig, als grobe Faustregel.")
+free("Erkläre mit Lotka-Volterra, warum bei Luchs und Schneehase die Populationsgrößen periodisch schwanken.",
+     "Mit vielen Hasen finden Luchse reichlich Nahrung und vermehren sich. Wenn die Luchse zahlreich sind, sinkt die Hasenpopulation. Dann fehlt den Luchsen Nahrung, sie nehmen ab. Danach kann die Hasenpopulation wieder steigen. Die Maxima des Räubers sind gegenüber der Beute zeitverzögert.",
+     ["Beute steigt, Räuber folgt", "Räuber senkt Beute", "zeitliche Verschiebung, periodisch"])
+free("Erkläre, wie die Kohlenstoffdioxid-Konzentration der Atmosphäre durch Landwirtschaft und Energieerzeugung beeinflusst wird und nenne eine Gegenmaßnahme.",
+     "Die Verbrennung fossiler Brennstoffe und die Rodung von Wäldern setzen CO₂ frei und verringern die Senken, die Konzentration steigt und verstärkt den Treibhauseffekt. Gegenmaßnahmen sind z. B. erneuerbare Energien, Wiederaufforstung, Moorschutz oder Energiesparen.",
+     ["Quellen nennen", "Senken/Verstärkung des Treibhauseffekts", "eine sinnvolle Maßnahme"])
+
+
+TOPICS.append({"id": "q_molgen", "name": "Molekulargenetik, Genregulation und Gentechnik", "grade": "11/12"})
+topic("q_molgen")
+mc("Aus welchen Bausteinen besteht ein Nucleotid der DNA?",
+   ["Desoxyribose, Phosphatrest und eine organische Base", "Ribose, Phosphatrest und Base", "Aminosäure und Phosphat", "Glycerin und drei Fettsäuren"], 0, "Die vier Basen der DNA sind Adenin, Thymin, Guanin und Cytosin.")
+mc("Welche Basenpaare bilden sich in der DNA?",
+   ["A–T und G–C", "A–G und T–C", "A–C und G–T", "A–U und G–C"], 0, "A und T sind durch zwei, G und C durch drei Wasserstoffbrücken verbunden.")
+mc("Welche Base ersetzt Thymin in der RNA?",
+   ["Uracil", "Adenin", "Guanin", "Cytosin"], 0, "RNA enthält Ribose und Uracil.")
+mc("Wie sind die beiden Stränge der DNA-Doppelhelix angeordnet?",
+   ["antiparallel", "parallel", "gekreuzt", "ringförmig verknotet"], 0, "Ein Strang läuft von 5' nach 3', der Gegenstrang von 3' nach 5'.")
+mc("Welche Bindungen halten die beiden DNA-Stränge zusammen?",
+   ["Wasserstoffbrücken zwischen den Basen", "Peptidbindungen", "Ionenbindungen zwischen Zuckern", "Disulfidbrücken"], 0, "Die Wasserstoffbrücken sind schwach genug, damit der Doppelstrang bei Replikation und Transkription geöffnet werden kann.")
+mc("In einem DNA-Strang sind 20 % der Basen Adenin. Welchen Anteil hat Guanin im Doppelstrang?",
+   ["30 %", "20 %", "40 %", "60 %"], 0, "A = T = 20 %, zusammen 40 %. Die restlichen 60 % teilen sich G und C: je 30 % (Chargaff-Regeln).")
+mc("Was bedeutet semikonservative Replikation?",
+   ["Jeder neue DNA-Doppelstrang besteht aus einem alten und einem neu synthetisierten Strang.", "Der alte Doppelstrang bleibt vollständig erhalten.", "Beide Stränge sind neu.", "Die DNA wird zerstört."], 0, "Das haben Meselson und Stahl 1958 mit Stickstoffisotopen gezeigt.")
+mc("Welche Aufgabe hat die DNA-Polymerase?",
+   ["Sie verknüpft Nucleotide am Matrizenstrang zu einem neuen Strang (5'→3').", "Sie öffnet die Doppelhelix.", "Sie bildet Proteine.", "Sie spaltet DNA im Lysosom."], 0, "Die Polymerase braucht einen Primer mit freiem 3'-Ende.")
+mc("Welche Funktion hat die Helicase bei der Replikation?",
+   ["Sie entwindet die DNA und trennt die Stränge.", "Sie verbindet Okazaki-Fragmente.", "Sie bildet Primer.", "Sie baut RNA ab."], 0, "Dadurch entsteht die Replikationsgabel.")
+mc("Welche Aufgabe hat die DNA-Ligase?",
+   ["Sie verknüpft Okazaki-Fragmente zu einem durchgehenden Strang.", "Sie öffnet die Helix.", "Sie bildet Aminosäuren.", "Sie transkribiert Gene."], 0, "Am Folgestrang wird die DNA in Stücken synthetisiert.")
+mc("Warum entstehen am Folgestrang Okazaki-Fragmente?",
+   ["Weil die Polymerase nur in 5'→3'-Richtung arbeitet, der Folgestrang aber entgegen der Öffnungsrichtung synthetisiert wird.", "Weil dort keine Polymerase wirkt.", "Weil dort RNA-Moleküle vorliegen.", "Weil die DNA dort beschädigt ist."], 0, "Der Leitstrang wird kontinuierlich, der Folgestrang diskontinuierlich gebildet.")
+order("Bringe die Schritte der Replikation in die richtige Reihenfolge.",
+      ["Helicase öffnet die Doppelhelix", "Primer lagert sich an", "DNA-Polymerase verlängert den Strang", "Ligase verknüpft die Fragmente"],
+      "Am Ende liegen zwei identische DNA-Moleküle vor.")
+mc("Was ist die Transkription?",
+   ["Synthese von mRNA nach der Vorlage eines DNA-Abschnitts", "Synthese von Proteinen am Ribosom", "Verdopplung der DNA", "Zellteilung"], 0, "Die RNA-Polymerase liest den Matrizenstrang ab. Das Ergebnis ist eine RNA mit der Sequenz des Codestrangs, aber U statt T.")
+mc("Wo findet bei Eukaryoten die Transkription statt?",
+   ["im Zellkern", "im Ribosom", "im Golgi-Apparat", "im Mitochondrium (nur dort)"], 0, "Bei Eukaryoten sind Transkription (Kern) und Translation (Cytoplasma) räumlich getrennt.")
+mc("Welche Basenfolge hat die mRNA, die vom DNA-Matrizenstrang 3'-TACGGT-5' transkribiert wird?",
+   ["5'-AUGCCA-3'", "5'-ATGCCA-3'", "5'-UACGGU-3'", "5'-TACGGT-3'"], 0, "Komplementär zum Matrizenstrang: T→A, A→U, C→G, G→C, G→C, T→A. Ergebnis 5'-AUGCCA-3'.")
+mc("Was geschieht beim Spleißen der Prä-mRNA?",
+   ["Introns werden entfernt, Exons verknüpft.", "Exons werden entfernt.", "Die DNA wird verdoppelt.", "Aminosäuren werden verknüpft."], 0, "Nur die Exons enthalten die codierende Information für das Protein.")
+mc("Welche Merkmale hat der genetische Code?",
+   ["Triplettcode, universell, degeneriert, kommafrei", "Duplettcode, artspezifisch", "Quadruplettcode", "ein Codon pro Base"], 0, "Drei Basen codieren eine Aminosäure, mehrere Codons können dieselbe Aminosäure codieren.")
+mc("Was bedeutet „degeneriert“ beim genetischen Code?",
+   ["Mehrere Codons können für dieselbe Aminosäure stehen.", "Der Code ist fehlerhaft.", "Der Code ist bei jeder Art anders.", "Ein Codon codiert mehrere Aminosäuren."], 0, "64 Codons stehen für nur 20 Aminosäuren und Stoppsignale.")
+mc("Wie viele mögliche Codons gibt es bei vier Basen und Tripletts?",
+   ["64", "20", "12", "16"], 0, "4³ = 64.")
+mc("Welches Codon ist das Startcodon der Translation?",
+   ["AUG (Methionin)", "UAA", "UGA", "GGG"], 0, "UAA, UAG und UGA sind Stoppcodons.")
+mc("Welche Aufgabe haben tRNA-Moleküle?",
+   ["Sie bringen Aminosäuren zum Ribosom und lesen mit dem Anticodon das Codon ab.", "Sie bilden die Ribosomen.", "Sie speichern Erbinformation.", "Sie spalten DNA."], 0, "Jede tRNA trägt am einen Ende eine bestimmte Aminosäure und am anderen das Anticodon.")
+mc("Welches Anticodon gehört zum mRNA-Codon 5'-GCU-3'?",
+   ["3'-CGA-5'", "3'-GCU-5'", "3'-ATC-5'", "3'-UCG-5'"], 0, "Antiparallel komplementär: G–C, C–G, U–A.")
+order("Bringe die Schritte der Translation in die richtige Reihenfolge.",
+      ["mRNA bindet an die kleine Ribosomenuntereinheit", "Initiation am Startcodon AUG", "Elongation: Aminosäuren werden verknüpft", "Stoppcodon, Termination", "Freisetzung der Polypeptidkette"],
+      "Das Ribosom wandert in 5'→3'-Richtung über die mRNA.")
+mc("Welche Aminosäuresequenz wird von der mRNA 5'-AUG UUU GGG UAA-3' codiert? (AUG = Met, UUU = Phe, GGG = Gly, UAA = Stopp)",
+   ["Met–Phe–Gly", "Met–Phe–Gly–Stopp", "Phe–Gly", "Met–Gly–Phe"], 0, "Das Stoppcodon codiert keine Aminosäure.")
+mc("Wo laufen bei Prokaryoten Transkription und Translation ab?",
+   ["beide im Cytoplasma, teilweise gleichzeitig", "Transkription im Kern, Translation im ER", "beide im Mitochondrium", "beide in Lysosomen"], 0, "Da kein Kern vorhanden ist, kann ein Ribosom schon an der entstehenden mRNA arbeiten.")
+mc("Was ist eine Punktmutation?",
+   ["Austausch, Verlust oder Einfügen einzelner Basen", "Verlust eines ganzen Chromosoms", "Verdopplung des Chromosomensatzes", "Übergang von DNA in RNA"], 0, "Man unterscheidet Substitution, Deletion und Insertion.")
+mc("Welche Mutation führt zu einer Verschiebung des Leserasters?",
+   ["Insertion oder Deletion einer Base", "Substitution gegen ein synonymes Codon", "Substitution der dritten Base eines Codons", "Keine der genannten"], 0, "Nach der Rasterverschiebung ändern sich alle nachfolgenden Codons.")
+mc("Warum bleibt eine Substitution der dritten Base eines Codons häufig ohne Folge?",
+   ["Wegen der Degeneration des Codes wird dieselbe Aminosäure codiert (stille Mutation).", "Weil die DNA geflickt wird.", "Weil die dritte Base nicht gelesen wird.", "Weil mRNA nicht gebildet wird."], 0, "Beispiel: GGU und GGC codieren beide Glycin.")
+mc("Was ist eine Nonsense-Mutation?",
+   ["Ein Basenaustausch erzeugt ein Stoppcodon, die Polypeptidkette bricht ab.", "Ein Basenaustausch ändert die Aminosäure.", "Eine Base fällt weg.", "Zwei Chromosomen verschmelzen."], 0, "Das Protein ist meist verkürzt und funktionslos.")
+mc("Welche Mutation ist die Ursache der Sichelzellanämie?",
+   ["Substitution einer Base im β-Globin-Gen (Glutaminsäure → Valin)", "Trisomie 21", "Verlust des X-Chromosoms", "Verdopplung des Genoms"], 0, "Das veränderte Hämoglobin verformt Erythrocyten.")
+mc("Welche Aufgabe haben Transkriptionsfaktoren?",
+   ["Sie binden an DNA-Abschnitte und steuern die Transkription von Genen.", "Sie spalten Proteine.", "Sie bilden Ribosomen.", "Sie verknüpfen Aminosäuren."], 0, "Sie wirken als Aktivatoren oder Repressoren.")
+mc("Was versteht man unter Epigenetik?",
+   ["Veränderungen der Genaktivität ohne Veränderung der DNA-Sequenz, z. B. durch DNA-Methylierung und Histonmodifikation", "Veränderungen der Basenfolge", "Chromosomenmutationen", "Gentransfer zwischen Arten"], 0, "Epigenetische Markierungen können Gene stilllegen und teilweise weitergegeben werden.")
+mc("Wie wirkt die DNA-Methylierung in Promotorbereichen meist?",
+   ["Sie verringert die Transkription (Gen wird abgeschaltet).", "Sie erhöht die Transkription immer.", "Sie verändert die Aminosäurefolge.", "Sie verdoppelt die DNA."], 0, "Methylgruppen an Cytosin hemmen die Bindung von Transkriptionsfaktoren.")
+mc("Was bewirkt die RNA-Interferenz?",
+   ["Kleine RNA-Moleküle binden an mRNA und verhindern deren Translation bzw. führen zum Abbau.", "DNA wird verdoppelt.", "Ribosomen werden gebildet.", "Proteine werden aktiviert."], 0, "So lässt sich die Genaktivität nach der Transkription steuern.")
+mc("Wie lässt sich das Auftreten einer rezessiv-autosomal vererbten Krankheit in einem Stammbaum erkennen?",
+   ["Gesunde Eltern bekommen ein krankes Kind.", "Jedes betroffene Kind hat mindestens einen kranken Elternteil.", "Es sind nur Männer betroffen.", "Alle Kinder erkranken."], 0, "Die Eltern sind heterozygote Anlageträger.")
+mc("Wie sieht ein typischer Stammbaum einer dominant-autosomalen Krankheit aus?",
+   ["Jedes betroffene Kind hat mindestens einen betroffenen Elternteil.", "Gesunde Eltern bekommen kranke Kinder.", "Nur Töchter sind betroffen.", "Die Krankheit überspringt immer eine Generation."], 0, "Dominante Allele zeigen sich im Phänotyp bereits heterozygot.")
+mc("Ein gesundes Elternpaar hat eine kranke Tochter. Was folgt für die Vererbung?",
+   ["autosomal-rezessiv", "autosomal-dominant", "gonosomal-dominant", "mitochondrial"], 0, "Bei X-chromosomal-rezessiv wäre das nur möglich, wenn der Vater betroffen wäre.")
+mc("Was ist die PCR?",
+   ["ein Verfahren zur Vervielfältigung eines DNA-Abschnitts", "ein Verfahren zur Trennung von Proteinen", "eine Methode zur Zellteilung", "ein Mikroskopieverfahren"], 0, "Polymerase-Kettenreaktion: wiederholte Zyklen aus Denaturierung, Primer-Anlagerung und Verlängerung.")
+order("Bringe die Schritte eines PCR-Zyklus in die richtige Reihenfolge.",
+      ["Denaturierung der DNA (etwa 95 °C)", "Primer-Anlagerung (Annealing)", "Verlängerung durch hitzestabile Polymerase (Elongation)"],
+      "Der Zyklus wird 25- bis 35-mal wiederholt, die DNA-Menge verdoppelt sich theoretisch in jedem Zyklus.")
+mc("Warum nutzt man bei der PCR eine hitzestabile Polymerase (z. B. Taq-Polymerase)?",
+   ["Sie übersteht die hohen Temperaturen der Denaturierung.", "Sie braucht kein Substrat.", "Sie arbeitet nur bei 0 °C.", "Sie spaltet DNA."], 0, "Die Taq-Polymerase stammt aus Thermus aquaticus.")
+mc("Wie viele DNA-Kopien entstehen theoretisch nach 5 PCR-Zyklen aus einem Molekül?",
+   ["32", "10", "25", "5"], 0, "2⁵ = 32.")
+mc("Wie trennt die Gelelektrophorese DNA-Fragmente?",
+   ["nach Größe: Kleine Fragmente wandern im elektrischen Feld schneller zum Pluspol.", "nach Farbe", "nach Dichte", "nach Basenfolge"], 0, "DNA ist wegen der Phosphatgruppen negativ geladen.")
+mc("Zu welchem Pol wandert DNA bei der Gelelektrophorese?",
+   ["zum Pluspol (Anode)", "zum Minuspol (Kathode)", "nirgends hin", "zu beiden gleichzeitig"], 0, "DNA ist insgesamt negativ geladen.")
+mc("Wofür werden Restriktionsenzyme in der Gentechnik genutzt?",
+   ["Sie schneiden DNA an bestimmten Basenfolgen.", "Sie bilden Proteine.", "Sie vermehren Bakterien.", "Sie bauen Zellwände ab."], 0, "Sie erzeugen oft „klebrige Enden“, an denen sich Fremd-DNA einfügen lässt.")
+mc("Welche Rolle spielen Plasmide in der Gentechnik?",
+   ["Sie dienen als Vektoren, um Fremd-DNA in Bakterien zu bringen.", "Sie sind Enzyme.", "Sie sind Zellorganellen der Pflanzen.", "Sie sind Proteine."], 0, "Plasmide sind kleine ringförmige DNA-Moleküle in Bakterien.")
+mc("Welches Enzym verbindet DNA-Fragmente mit klebrigen Enden in rekombinante Plasmide?",
+   ["DNA-Ligase", "Helicase", "Katalase", "RubisCO"], 0, "Das Enzym bildet die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat.")
+mc("Was ist ein Beispiel für die Nutzung gentechnisch veränderter Bakterien in der Medizin?",
+   ["Herstellung von Humaninsulin", "Herstellung von Fotosynthese-Pigmenten", "Bau von Zellwänden", "Fütterung von Fischen"], 0, "Das menschliche Insulin-Gen wird in Bakterien oder Hefen exprimiert.")
+mc("Was beschreibt der horizontale Gentransfer?",
+   ["Übertragung von Genen zwischen Individuen, die nicht in Eltern-Kind-Beziehung stehen, z. B. von Plasmiden bei Bakterien", "Vererbung von Eltern auf Kinder", "Mutation von Genen", "Meiose"], 0, "So verbreiten sich z. B. Antibiotikaresistenzen.")
+mc("Was kennzeichnet Krebszellen?",
+   ["unkontrollierte Teilung und oft Verlust der Zelldifferenzierung", "Verlust des Zellkerns", "feste Zellwand", "ausschließlich Zellatmung"], 0, "Sie entziehen sich der Kontrolle des Zellzyklus.")
+mc("Welche Rolle spielen Onkogene?",
+   ["Ihre Aktivierung fördert die Zellteilung und kann Krebs begünstigen.", "Sie verhindern die Zellteilung.", "Sie reparieren DNA.", "Sie sind Proteine der Zellwand."], 0, "Aus Proto-Onkogenen werden durch Mutation Onkogene.")
+mc("Welche Rolle spielen Tumorsuppressorgene (Anti-Onkogene)?",
+   ["Sie bremsen den Zellzyklus oder lösen bei DNA-Schäden den Zelltod aus.", "Sie fördern die Teilung.", "Sie vermehren Zellen.", "Sie stellen Ribosomen her."], 0, "Beispiel: p53. Fällt es aus, steigt das Krebsrisiko.")
+match("Ordne Enzym und Aufgabe zu.",
+      [["Helicase", "öffnet die Doppelhelix"], ["DNA-Polymerase", "baut den neuen Strang auf"], ["Ligase", "verbindet Fragmente"], ["Restriktionsenzym", "schneidet DNA an Erkennungsstellen"]],
+      "Diese Enzyme findet man bei Replikation und in der Gentechnik.")
+match("Ordne dem Begriff die Beschreibung zu.",
+      [["Codon", "Basentriplett der mRNA"], ["Anticodon", "Basentriplett der tRNA"], ["Exon", "codierender Abschnitt eines Gens"], ["Intron", "nicht codierender Abschnitt, wird herausgeschnitten"]],
+      "Introns werden beim Spleißen entfernt.")
+short("Wie nennt man die Übersetzung der mRNA-Basenfolge in eine Aminosäurekette?", ["Translation"], "Sie findet an den Ribosomen statt.", exact=False)
+short("Wie heißt das Enzym, das bei der Transkription die RNA aufbaut?", ["RNA-Polymerase", "RNA Polymerase"], "Es bindet am Promotor.")
+short("Wie viele Basen bilden ein Codon?", ["3", "drei"], "Ein Basentriplett codiert eine Aminosäure.")
+short("Wie heißt der Vorgang, bei dem sich das Leseraster durch Verlust oder Zugewinn einer Base verschiebt? (Begriff mit R)", ["Rasterschubmutation", "Rastermutation", "Rasterverschiebung", "Leserasterverschiebung", "Frameshift-Mutation"], "Alle nachfolgenden Codons verändern sich.")
+short("Wie heißt das Verfahren zur Vervielfältigung von DNA in der Abkürzung?", ["PCR"], "Polymerase Chain Reaction.")
+tf("Die DNA-Replikation läuft in der S-Phase des Zellzyklus ab.", True, "Richtig. Danach folgt die G2-Phase und die Mitose.")
+tf("Introns werden zu Proteinen translatiert.", False, "Falsch. Introns werden als Teil der Prä-mRNA gebildet, aber vor der Translation entfernt.")
+tf("Epigenetische Veränderungen ändern die Basenfolge der DNA.", False, "Falsch. Sie verändern die Zugänglichkeit und Aktivität von Genen, nicht die Basenfolge.")
+tf("Jede Körperzelle eines Menschen besitzt dieselbe DNA, aber nicht jedes Gen ist in jeder Zelle aktiv.", True, "Richtig. Die Genregulation führt zur Zelldifferenzierung.")
+free("Erkläre, warum man aus einer Basensubstitution nicht immer auf eine Veränderung des Proteins schließen kann.",
+     "Der genetische Code ist degeneriert: Mehrere Codons codieren dieselbe Aminosäure. Wird eine Base so ausgetauscht, dass das neue Codon dieselbe Aminosäure codiert (stille Mutation), bleibt das Protein gleich. Auch ein Austausch in einem Intron oder eine unwichtige Aminosäure im Protein kann ohne Wirkung bleiben.",
+     ["Degeneration des Codes", "stille Mutation", "Wirkung hängt von der Position ab"])
+free("Beschreibe in Schritten, wie ein Bakterium durch Gentechnik Humaninsulin herstellen kann.",
+     "Das Insulin-Gen wird isoliert (z. B. als cDNA), mit einem Restriktionsenzym zusammen mit einem Plasmid geschnitten, mit Ligase eingefügt (rekombinantes Plasmid), in Bakterien eingebracht und diese werden vermehrt. Die Bakterien exprimieren das Gen, das Insulin wird gereinigt.",
+     ["Gen isolieren und schneiden", "rekombinantes Plasmid", "Bakterien vermehren, Insulin gewinnen"])
+
+
+TOPICS.append({"id": "q_immun", "name": "Immunbiologie", "grade": "11/12"})
+topic("q_immun")
+mc("Was gehört zur unspezifischen Abwehr?",
+   ["Haut, Schleimhäute, Fresszellen und Entzündung", "Antikörper gegen ein bestimmtes Antigen", "T-Killerzellen gegen ein bestimmtes Virus", "Gedächtniszellen"], 0, "Die unspezifische Abwehr wirkt gegen viele Erreger sofort, ohne Anpassung an einen bestimmten Erreger.")
+mc("Welche Aufgabe haben Fresszellen (Makrophagen)?",
+   ["Sie nehmen Erreger durch Phagocytose auf und bauen sie ab.", "Sie bilden Antikörper.", "Sie transportieren Sauerstoff.", "Sie bilden Blutgerinnsel."], 0, "Makrophagen präsentieren Bruchstücke des Erregers auch auf ihrer Oberfläche (Antigenpräsentation).")
+mc("Was ist ein Antigen?",
+   ["ein Molekül, das vom Immunsystem als fremd erkannt wird und eine Immunantwort auslösen kann", "ein Antikörper", "ein Hormon", "ein Enzym"], 0, "Antigene sind oft Proteine oder Zucker auf der Oberfläche von Erregern.")
+mc("Was ist ein Antikörper?",
+   ["ein Protein, das spezifisch ein Antigen bindet", "ein Zucker der Zellwand", "ein Fettmolekül", "eine Bakterienzelle"], 0, "Antikörper haben die Form eines Y mit zwei Antigenbindungsstellen.")
+mc("Welche Zellen bilden Antikörper?",
+   ["Plasmazellen (aus B-Lymphocyten)", "T-Killerzellen", "Erythrocyten", "Thrombocyten"], 0, "Nach Aktivierung teilen sich B-Zellen und reifen zu Plasmazellen.")
+mc("Welche Aufgabe haben T-Helferzellen?",
+   ["Sie aktivieren B-Zellen und T-Killerzellen durch Botenstoffe.", "Sie bilden Antikörper.", "Sie transportieren Sauerstoff.", "Sie phagocytieren selbst Bakterien."], 0, "Sie steuern die Immunantwort und verknüpfen humorale und zelluläre Abwehr.")
+mc("Welche Aufgabe haben T-Killerzellen (cytotoxische T-Zellen)?",
+   ["Sie töten virusinfizierte Zellen und Tumorzellen.", "Sie bilden Antikörper.", "Sie bilden Gedächtnisstoffe.", "Sie phagocytieren Staub."], 0, "Sie erkennen das Antigen auf MHC-I-Molekülen und lösen den Zelltod aus.")
+mc("Was ist die humorale Immunantwort?",
+   ["Abwehr durch Antikörper in Körperflüssigkeiten", "Abwehr durch Killerzellen", "Abwehr durch die Haut", "Fieber"], 0, "Humor = Flüssigkeit. Die zelluläre Antwort wird dagegen durch T-Zellen getragen.")
+mc("Welche Funktion haben Gedächtniszellen?",
+   ["Bei erneutem Kontakt mit demselben Antigen sorgen sie für eine schnelle und starke Immunantwort.", "Sie speichern Erbgut.", "Sie bilden Erythrocyten.", "Sie transportieren Hormone."], 0, "Das ist die Grundlage der Immunität und der Impfung.")
+mc("Wie unterscheidet sich die Sekundärantwort von der Primärantwort?",
+   ["Sie setzt schneller und stärker ein.", "Sie ist langsamer.", "Sie ist schwächer.", "Sie tritt nicht auf."], 0, "Gedächtniszellen sind bereits vorhanden.")
+mc("Wie kommt die Vielfalt der Antikörper zustande?",
+   ["Durch Neukombination von Genabschnitten und Mutation in B-Zellen entstehen Millionen verschiedener Antikörper.", "Jeder Mensch besitzt nur einen Antikörper.", "Antikörper werden von Bakterien gebildet.", "Sie entstehen im Magen."], 0, "Jede B-Zelle trägt nur einen Antikörpertyp.")
+mc("Was besagt die klonale Selektion?",
+   ["Das Antigen aktiviert nur die B-Zelle mit passendem Rezeptor, diese vermehrt sich zu einem Klon.", "Alle B-Zellen werden aktiviert.", "Antikörper verändern das Antigen.", "T-Zellen werden zu B-Zellen."], 0, "Der Klon enthält Plasmazellen und Gedächtniszellen.")
+mc("Was geschieht bei einer aktiven Immunisierung (Schutzimpfung)?",
+   ["Abgeschwächte oder inaktivierte Erreger bzw. deren Antigene regen die eigene Antikörperbildung an.", "Fertige Antikörper werden gespritzt.", "Antibiotika werden gegeben.", "Blut wird gespendet."], 0, "Es entstehen Gedächtniszellen, der Schutz hält lange an.")
+mc("Was geschieht bei einer passiven Immunisierung?",
+   ["Fertige Antikörper werden zugeführt, der Schutz setzt sofort ein, hält aber nur kurz.", "Der Körper bildet Gedächtniszellen.", "Es werden Erreger gegeben.", "Es werden Hormone gegeben."], 0, "Beispiel: Tetanus-Immunglobulin nach Verletzung ohne Impfschutz.")
+mc("Welcher Vorteil hat die passive gegenüber der aktiven Immunisierung?",
+   ["Der Schutz beginnt sofort.", "Der Schutz hält jahrelang.", "Es entstehen Gedächtniszellen.", "Es gibt keinen Vorteil."], 0, "Die Antikörper werden aber abgebaut, ein Langzeitschutz entsteht nicht.")
+mc("Welcher Nachteil entsteht bei einer passiven Immunisierung?",
+   ["Es bilden sich keine Gedächtniszellen, der Schutz ist nur kurzzeitig.", "Der Schutz beginnt erst nach Wochen.", "Der Körper wird dauerhaft verändert.", "Sie verursacht die Krankheit."], 0, "Fremde Antikörper werden mit der Zeit abgebaut.")
+mc("Wie wirkt ein mRNA-Impfstoff prinzipiell?",
+   ["Die mRNA enthält die Bauanleitung für ein Antigen, Körperzellen bilden es kurzzeitig, das Immunsystem reagiert darauf.", "Die mRNA wird in das Erbgut des Zellkerns eingebaut.", "Sie enthält fertige Antikörper.", "Sie enthält lebende Viren."], 0, "mRNA wird im Cytoplasma translatiert und nach kurzer Zeit abgebaut, sie gelangt nicht in den Zellkern.")
+mc("Welche Aussage zur mRNA-Impfung ist richtig?",
+   ["Die mRNA wird nicht in die DNA der Zellkerne eingebaut und ist nach kurzer Zeit abgebaut.", "Die mRNA verändert dauerhaft das Erbgut.", "Die mRNA vermehrt sich im Körper unbegrenzt.", "Die mRNA ist ein Antikörper."], 0, "Dafür fehlt der mRNA die Reverse Transkriptase, und sie kommt nicht in den Kern.")
+mc("Wogegen wirken Antibiotika?",
+   ["Bakterien", "Viren", "Pilzsporen allein", "Allergene"], 0, "Gegen Viren sind Antibiotika wirkungslos, weil Viren keinen eigenen Stoffwechsel haben.")
+mc("Welcher Mechanismus gehört zu Penicillin?",
+   ["Hemmung der Zellwandsynthese bei Bakterien", "Hemmung der Fotosynthese", "Hemmung der Meiose", "Zerstörung von Viren"], 0, "Bakterienzellen platzen osmotisch, wenn die Zellwand nicht gebildet wird. Menschliche Zellen besitzen keine Zellwand.")
+mc("Wieso schadet ein Antibiotikum, das bakterielle Ribosomen hemmt, menschlichen Zellen kaum?",
+   ["Bakterielle 70S-Ribosomen unterscheiden sich von den 80S-Ribosomen der Eucyten.", "Es wirkt nicht im Körper.", "Menschliche Zellen haben keine Ribosomen.", "Es wirkt nur auf Viren."], 0, "Selektive Toxizität: Das Mittel greift Strukturen an, die nur Bakterien besitzen.")
+mc("Wie entstehen Antibiotikaresistenzen?",
+   ["Durch zufällige Mutationen; unter Antibiotikaeinsatz werden resistente Bakterien selektiert und vermehren sich.", "Durch Gewöhnung der Bakterien.", "Durch Absicht der Bakterien.", "Durch Kälte."], 0, "Das ist Evolution in Echtzeit. Resistenzgene können durch Plasmide weitergegeben werden.")
+mc("Warum sollte man ein verordnetes Antibiotikum nicht zu früh absetzen?",
+   ["Überlebende Bakterien können resistent werden und sich wieder vermehren.", "Es würde süchtig machen.", "Es würde Viren schaden.", "Es würde das Erbgut verändern."], 0, "Eine zu kurze Behandlung fördert die Selektion resistenter Keime.")
+mc("Was ist eine Allergie?",
+   ["eine Überempfindlichkeitsreaktion des Immunsystems gegen eigentlich harmlose Stoffe (Allergene)", "eine Infektion durch Viren", "eine Erbkrankheit", "ein Mangel an Antikörpern"], 0, "Bei der Sofortreaktion bilden sich IgE-Antikörper, die Mastzellen aktivieren.")
+mc("Welche Substanz wird bei der allergischen Sofortreaktion von Mastzellen freigesetzt?",
+   ["Histamin", "Insulin", "Adrenalin", "Cholesterin"], 0, "Histamin erweitert Blutgefäße und löst Juckreiz, Schwellung und Schnupfen aus.")
+mc("Was ist ein anaphylaktischer Schock?",
+   ["eine lebensbedrohliche allergische Reaktion des ganzen Körpers", "eine Impfreaktion", "eine Infektion", "ein Insektenstich"], 0, "Er erfordert sofortige ärztliche Hilfe (z. B. Adrenalin).")
+mc("Was ist eine Autoimmunerkrankung?",
+   ["Das Immunsystem greift körpereigene Strukturen an.", "Das Immunsystem fehlt.", "Eine Infektion durch Bakterien.", "Eine Allergie gegen Pollen."], 0, "Beispiele: Typ-1-Diabetes, Multiple Sklerose.")
+mc("Welche Zellen befällt das HI-Virus vorwiegend?",
+   ["T-Helferzellen", "Erythrocyten", "Muskelzellen", "Nervenzellen"], 0, "Durch den Verlust der T-Helferzellen bricht die Immunabwehr zusammen (AIDS).")
+mc("Warum ist HIV schwer mit Impfstoffen zu bekämpfen?",
+   ["Das Virus verändert durch hohe Mutationsrate ständig seine Antigene.", "Es hat keine Antigene.", "Es lebt nur im Darm.", "Es wird nicht vom Immunsystem erkannt."], 0, "Das Enzym Reverse Transkriptase arbeitet fehleranfällig.")
+mc("Warum werden Transplantationspatienten mit Immunsuppressiva behandelt?",
+   ["Sie verhindern, dass das Immunsystem das fremde Organ abstößt.", "Sie stärken das Immunsystem.", "Sie töten Bakterien.", "Sie verändern die Blutgruppe."], 0, "Fremde MHC-Moleküle werden von T-Zellen erkannt und führen zur Abstoßung.")
+mc("Welche Folge hat die Immunsuppression für den Patienten?",
+   ["erhöhte Infektionsanfälligkeit", "erhöhte Antikörperbildung", "Resistenz gegen alle Krankheiten", "dauerhafte Immunität"], 0, "Deshalb werden Medikamente und Infektionsschutz sorgfältig abgewogen.")
+mc("Was ist die Aufgabe der MHC-Moleküle?",
+   ["Sie präsentieren Bruchstücke von Proteinen auf der Zelloberfläche für T-Zellen.", "Sie transportieren Sauerstoff.", "Sie bilden Zellwand.", "Sie sind Hormone."], 0, "MHC = Haupthistokompatibilitätskomplex. Sie unterscheiden sich von Mensch zu Mensch.")
+mc("Welche Wirkung hat Fieber bei einer Infektion?",
+   ["Es verbessert die Abwehrleistung und hemmt oft das Wachstum von Erregern.", "Es schwächt das Immunsystem immer.", "Es tötet alle Viren sofort.", "Es hat keine Wirkung."], 0, "Moderates Fieber kann Teil der unspezifischen Abwehr sein.")
+mc("Welche Beobachtung deutet bei einer Wunde auf eine Entzündungsreaktion hin?",
+   ["Rötung, Schwellung, Wärme und Schmerz", "Blässe und Kälte", "Taubheit", "Blaue Fingernägel"], 0, "Die Gefäße erweitern sich, Abwehrzellen wandern ins Gewebe.")
+mc("Wie unterscheidet sich die Blutgruppe A von der Blutgruppe 0 in Bezug auf Antikörper im Serum?",
+   ["A hat Anti-B-Antikörper, 0 hat Anti-A und Anti-B.", "A hat Anti-A.", "0 hat keine Antikörper.", "Beide haben keine."], 0, "Menschen bilden Antikörper gegen die Blutgruppenmerkmale, die sie selbst nicht tragen.")
+mc("Warum gilt Blutgruppe 0 negativ als Universalspender für Erythrocytenkonzentrate?",
+   ["Die Erythrocyten tragen weder A- noch B-Antigene noch Rhesusfaktor D.", "Das Plasma enthält keine Antikörper.", "Die Zellen haben keinen Zellkern.", "Es ist die häufigste Blutgruppe."], 0, "Ohne diese Antigene gibt es keine Agglutination bei den Empfängern.")
+match("Ordne die Zelle ihrer Aufgabe zu.",
+      [["Makrophage", "frisst Erreger und präsentiert Antigene"], ["B-Zelle", "wird zur Plasmazelle, bildet Antikörper"], ["T-Helferzelle", "koordiniert die Immunantwort"], ["T-Killerzelle", "tötet infizierte Zellen"]],
+      "Diese Zellen arbeiten bei der spezifischen Abwehr zusammen.")
+match("Ordne Begriff und Beschreibung zu.",
+      [["Aktive Immunisierung", "Impfung mit Antigenen"], ["Passive Immunisierung", "Gabe fertiger Antikörper"], ["Allergie", "Überreaktion auf harmlose Stoffe"], ["Autoimmunerkrankung", "Angriff auf körpereigenes Gewebe"]],
+      "Die Begriffe unterscheiden sich in Ursache und Verlauf.")
+order("Bringe die Schritte der humoralen Immunantwort in eine sinnvolle Reihenfolge.",
+      ["Makrophage nimmt Erreger auf und präsentiert Antigen", "T-Helferzelle erkennt das Antigen und wird aktiviert", "passende B-Zelle wird aktiviert und vermehrt sich", "Plasmazellen bilden Antikörper", "Gedächtniszellen bleiben zurück"],
+      "Die Gedächtniszellen ermöglichen die schnelle Sekundärantwort.")
+order("Ordne den Weg bei einer Impfung gegen Tetanus (aktive Impfung) bis zum Schutz.",
+      ["Injektion des inaktivierten Toxins", "Antigenpräsentation und Aktivierung von T- und B-Zellen", "Bildung von Antikörpern und Gedächtniszellen", "Schnelle Antikörperbildung bei späterer Infektion"],
+      "Ohne Erreger-Kontakt entsteht dennoch ein Gedächtnis.")
+short("Wie nennt man den Eintritt von Fresszellen in ein Gewebe und die Aufnahme von Erregern? (Begriff mit P)", ["Phagocytose", "Phagozytose"], "Phago = fressen, cyt = Zelle.")
+short("Wie heißen die Zellen, die nach Aktivierung Antikörper bilden?", ["Plasmazellen", "Plasmazelle"], "Sie entstehen aus B-Lymphocyten.")
+short("Wie nennt man ein Antigen, das eine Allergie auslöst?", ["Allergen", "Allergene"], "Beispiele: Pollen, Hausstaubmilbenkot.")
+short("Welches Organ gilt als Bildungsort der T-Lymphocyten (Reifung)? (ein Wort)", ["Thymus", "Thymusdrüse", "Bries"], "Das T in T-Zelle steht für Thymus.")
+short("Wie heißt die Hauptantikörperklasse im Blut mit Y-Form? (Abkürzung)", ["IgG", "Immunglobulin G"], "IgG ist die häufigste Antikörperklasse im Blut.")
+tf("Antibiotika helfen bei Virusinfektionen wie Grippe.", False, "Falsch. Antibiotika wirken nur gegen Bakterien.")
+tf("Jede B-Zelle bildet nur eine Sorte Antikörper.", True, "Richtig. Das Antigen wählt die passende B-Zelle aus (klonale Selektion).")
+tf("Gedächtniszellen sind der Grund, warum man manche Kinderkrankheiten nur einmal bekommt.", True, "Richtig. Sie reagieren bei erneutem Kontakt schneller.")
+tf("Bei einer passiven Immunisierung entstehen Gedächtniszellen.", False, "Falsch. Es werden fertige Antikörper übertragen, das Immunsystem lernt nichts.")
+tf("Die unspezifische Abwehr richtet sich nur gegen einen einzigen Erreger.", False, "Falsch. Sie wirkt gegen viele Erreger, wie Haut, Magensäure oder Fresszellen.")
+free("Erkläre, warum bei der zweiten Infektion mit demselben Erreger die Krankheit oft nicht mehr ausbricht.",
+     "Bei der ersten Infektion werden spezifische B- und T-Zellen aktiviert und vermehren sich. Neben Plasmazellen entstehen Gedächtniszellen, die lange im Körper bleiben. Bei erneutem Kontakt erkennen sie das Antigen sofort und bilden schneller und in größerer Menge Antikörper, der Erreger wird abgewehrt, bevor die Krankheit ausbricht.",
+     ["Gedächtniszellen", "schnellere und stärkere Sekundärantwort", "Antikörper"])
+free("Erkläre den Unterschied zwischen aktiver und passiver Immunisierung und nenne je ein Anwendungsbeispiel.",
+     "Aktiv: Antigene werden verabreicht, der Körper bildet selbst Antikörper und Gedächtniszellen (z. B. Masernimpfung), langer Schutz. Passiv: fertige Antikörper werden gegeben (z. B. Tetanus-Immunglobulin nach Verletzung), sofortiger, aber kurzer Schutz ohne Gedächtnis.",
+     ["aktiv richtig mit Beispiel", "passiv richtig mit Beispiel", "Unterschied Gedächtnis/Dauer"])
+
+
 
 def main(out):
-    pack = {"subject": "biologie", "version": 2, "title": "Biologie Klasse 7 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "biologie", "version": 2, "title": "Biologie Klasse 7 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Biologie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)
