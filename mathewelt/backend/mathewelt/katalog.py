@@ -189,12 +189,15 @@ def _lev(a: str, b: str, limit: int) -> int:
     return prev[-1]
 
 
+_THOUSANDS = re.compile(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))")
 _NUM = re.compile(r"(-?\d+(?:[.,]\d+)?)(.*)", re.S)  # Text vorher strippen; ohne verschachtelte \s* (CodeQL)
 
 
 def _num_unit(text: str):
     """Zahl mit optionaler Einheit: „2,5 m/s“ → (2.5, "m/s"). Sonst None."""
-    m = _NUM.fullmatch(str(text or "").replace("−", "-").strip())
+    t = str(text or "").replace("−", "-").strip()
+    t = _THOUSANDS.sub("", t)   # 0.1.50: „3 200“ = 3200 (Leerzeichen als Tausendertrenner)
+    m = _NUM.fullmatch(t)
     if not m:
         return None
     unit = m.group(2).strip().lower().replace(" ", "").replace("³", "3").replace("²", "2").rstrip(".")

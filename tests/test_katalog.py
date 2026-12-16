@@ -345,3 +345,10 @@ def test_api_katalog_und_rechte(client):
     r = client.post(f"/api/child/fach/task/{t['id']}/answer", headers=HK, json={"answer": None})
     assert r.status_code in (200, 400)
     assert client.get("/api/child/fach/mathe", headers=HK).status_code == 404
+
+
+def test_tausendertrenner_leerzeichen():
+    from mathewelt.katalog import text_matches
+    assert text_matches("3 200 Mrd. €", ["3200 Mrd. €"])[0]
+    assert text_matches("1 000 000", ["1000000"])[0]
+    assert not text_matches("1 2", ["12"])[0]
