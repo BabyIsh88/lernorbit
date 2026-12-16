@@ -241,6 +241,97 @@
    "selbstbeschraenk",
    "generationen",
    "inklusion"
+  ],
+  "erkenntnis": [
+   "erkenntnis",
+   "descartes",
+   "rationalismus",
+   "empirismus",
+   "wahrnehmung",
+   "skeptizismus",
+   "popper",
+   "hoehlengleichnis"
+  ],
+  "argumentation": [
+   "argument",
+   "argumentation",
+   "fehlschluss",
+   "logik",
+   "wahrheit",
+   "pseudowissenschaft",
+   "quellenkritik",
+   "manipulation",
+   "these"
+  ],
+  "freiheit": [
+   "freiheit",
+   "willensfreiheit",
+   "determinismus",
+   "determination",
+   "autonomie",
+   "verantwortung",
+   "bieri",
+   "hirnforschung",
+   "libet"
+  ],
+  "demokratie": [
+   "demokratie",
+   "gerechtigkeit",
+   "gewaltenteilung",
+   "weber",
+   "gesinnungsethik",
+   "verantwortungsethik",
+   "rawls",
+   "toleranz",
+   "zivilcourage",
+   "partizipation"
+  ],
+  "oekonomie": [
+   "oekonomie",
+   "wirtschaftsethik",
+   "nachhaltigkeit",
+   "marktwirtschaft",
+   "konsum",
+   "fairer",
+   "handel",
+   "jonas",
+   "wissenschaftsethik",
+   "klimaschutz"
+  ],
+  "religionsphilo": [
+   "religion",
+   "transzendenz",
+   "gottesbeweis",
+   "theodizee",
+   "feuerbach",
+   "atheismus",
+   "agnostizismus",
+   "glaube",
+   "toleranz",
+   "aufklaerung"
+  ],
+  "anthropologie": [
+   "anthropologie",
+   "menschenbild",
+   "mensch",
+   "maengelwesen",
+   "plessner",
+   "gehlen",
+   "sozialisation",
+   "eudaimonia",
+   "gelungenes"
+  ],
+  "biotechnik": [
+   "bioethik",
+   "gentechnik",
+   "crispr",
+   "enhancement",
+   "kuenstliche",
+   "intelligenz",
+   "medizinethik",
+   "datenschutz",
+   "algorithmus",
+   "technikethik"
   ]
  }
 }

@@ -168,6 +168,15 @@ TOPICS = [
     {"id": "medias", "name": "Medien, soziale Netzwerke und KI: Meinung äußern und argumentieren", "grade": "9/10"},
     {"id": "histoire", "name": "Geschichte und Gegenwart: Revolution, Résistance, Dekolonisation, Deutschland und Frankreich in Europa",
      "grade": "9/10"},
+    {"id": "modes_vie", "name": "Modes de vie en transformation: Beziehungen, Engagement, Wohnen, Weltbild; subjonctif, gérondif, Passiv", "grade": "11/12"},
+    {"id": "valeurs", "name": "Valeurs: Menschenrechte, Laizität, Migration und Integration; subjonctif nach Meinungsausdrücken", "grade": "11/12"},
+    {"id": "franco_allemand", "name": "La France et l'Allemagne au cœur de l'Europe: Versöhnung, Einigung, Persönlichkeiten", "grade": "11/12"},
+    {"id": "francophonie", "name": "La France et la francophonie: Regionen, Frankophonie, koloniales Erbe, politisches System", "grade": "11/12"},
+    {"id": "individu", "name": "L'individu dans la société: Traditionen, Kunst, Musik, Literatur und Sport; si-Sätze Typ III", "grade": "11/12"},
+    {"id": "travail", "name": "Le monde du travail: Berufsorientierung, Bewerbung, Arbeitsmarkt, Arbeitsbedingungen; conditionnel und si-Sätze", "grade": "11/12"},
+    {"id": "medias_num", "name": "Les médias: Rolle der Medien, Desinformation, Datenschutz, KI und soziale Netzwerke", "grade": "11/12"},
+    {"id": "mondialisation", "name": "Les enjeux de la mondialisation: Klimawandel, Nachhaltigkeit, Umwelt und Globalisierung", "grade": "11/12"},
+    # @@TOP@@
 ]
 
 # ------------------------------------------------------------------ Grundlagen (Klasse 6)
@@ -1827,6 +1836,717 @@ free("Stell auf Französisch eine Persönlichkeit oder ein Ereignis aus der fran
      "Elle a reçu deux prix Nobel. Pour moi, c'est une femme très courageuse.",
      ["Daten und Orte richtig", "Vergangenheitszeiten richtig (passé composé / imparfait)", "eine eigene Bewertung", "verständliche Sätze"])
 
+# ------------------------------------------------------------------ Modes de vie en transformation (Kl. 11/12)
+topic("modes_vie")
+vocab([
+    ("l'engagement", "das Engagement", ["der Einsatz"]), ("le bénévolat", "das Ehrenamt", ["die ehrenamtliche Arbeit"]),
+    ("la colocation", "die Wohngemeinschaft", ["die WG"]), ("le loyer", "die Miete", []),
+    ("la solitude", "die Einsamkeit", []), ("l'amitié", "die Freundschaft", []),
+    ("le fossé des générations", "der Generationenkonflikt", ["die Generationenkluft"]),
+    ("s'épanouir", "sich entfalten", ["aufblühen"]), ("l'estime de soi", "das Selbstwertgefühl", ["das Selbstbewusstsein"]),
+    ("le mode de vie", "die Lebensweise", ["der Lebensstil"]), ("la vision du monde", "das Weltbild", ["die Weltsicht"]),
+    ("le logement", "die Wohnung", ["die Unterkunft", "das Wohnen"]), ("le voisinage", "die Nachbarschaft", []),
+    ("l'adolescence", "die Jugend", ["die Pubertät"]), ("le couple", "das Paar", ["die Partnerschaft"]),
+    ("la parentalité", "die Elternschaft", []), ("se confier", "sich anvertrauen", []),
+    ("l'entraide", "die gegenseitige Hilfe", ["die Hilfsbereitschaft", "die Nachbarschaftshilfe"]),
+    ("la quête de soi", "die Selbstfindung", ["die Suche nach sich selbst"]), ("vivre seul", "allein leben", ["alleine leben"]),
+], tip="Wortschatz Lebensweisen: Lerne die Wörter in kleinen Sätzen, z. B. „Elle s'épanouit dans son travail.“")
+TEXTV = ("Léa, 17 ans, habite en colocation avec deux amies depuis septembre. « Au début, je voulais surtout être indépendante, "
+         "raconte-t-elle. Mais j'ai vite compris que vivre ensemble demande des compromis. » Chaque semaine, les trois jeunes femmes "
+         "se retrouvent pour cuisiner, et le samedi, Léa fait du bénévolat dans une association qui aide des collégiens à faire "
+         "leurs devoirs. « Cela me donne le sentiment d'être utile », dit-elle.")
+mc("Pourquoi Léa a-t-elle choisi la colocation ?", ["Elle voulait être indépendante.", "Elle ne supportait plus ses parents.",
+                                                  "Elle cherchait un loyer plus cher.", "Elle voulait vivre seule."], 0,
+   "Im Text steht: « Au début, je voulais surtout être indépendante. »", text=TEXTV)
+mc("Was hat Léa schnell gelernt?", ["Zusammenleben erfordert Kompromisse.", "Eine WG ist immer billiger.",
+                                    "Allein leben ist einfacher.", "Freundschaften sind nicht wichtig."], 0,
+   "« vivre ensemble demande des compromis ».", text=TEXTV)
+tf("Léa arbeitet samstags ehrenamtlich in einem Verein.", True, "« le samedi, Léa fait du bénévolat dans une association ».", text=TEXTV)
+tf("Die Wohngemeinschaft besteht aus vier Personen.", False,
+   "Im Text wohnt Léa mit zwei Freundinnen zusammen, also zu dritt.", text=TEXTV)
+short("Warum engagiert sich Léa? Antworte auf Deutsch in einem Satz.", ["Sie hat das Gefühl, nützlich zu sein.",
+      "Sie möchte nützlich sein", "Es gibt ihr das Gefühl, nützlich zu sein", "Sie fühlt sich nützlich"],
+      "« Cela me donne le sentiment d'être utile. »", "être utile", text=TEXTV)
+cloze("Ergänze: Léa ___ en colocation depuis septembre. (habiter, Präsens)", [["habite"]],
+      "Mit „depuis“ steht im Französischen das Präsens, wenn die Handlung noch andauert.", "depuis + Präsens")
+cloze("Ergänze mit dem subjonctif: Il est important que les jeunes ___ des responsabilités. (prendre)", [["prennent"]],
+      "Nach „il est important que“ steht der subjonctif. prendre → que ils prennent.", "Stamm von ils prennent")
+cloze("Ergänze den subjonctif: Je veux que mes amis ___ à l'heure. (être: ils …)", [["soient"]],
+      "vouloir que + subjonctif; être → qu'ils soient.", "être ist unregelmäßig")
+mc("Welcher Satz ist richtig?", ["Il faut que nous allions plus souvent voir nos grands-parents.",
+                                 "Il faut que nous allons plus souvent voir nos grands-parents.",
+                                 "Il faut que nous irons plus souvent voir nos grands-parents.",
+                                 "Il faut que nous aller plus souvent voir nos grands-parents."], 0,
+   "Nach il faut que steht der subjonctif: aller → que nous allions.")
+mc("Welche Konstruktion drückt Gleichzeitigkeit aus („während er sprach“)?", ["en parlant (gérondif)", "parlé", "pour parler",
+                                                                          "après parler"], 0,
+   "Das gérondif (en + participe présent) zeigt, dass zwei Handlungen gleichzeitig ablaufen: Il écoute de la musique en travaillant.")
+fr("Bilde das gérondif von „faire“ (en …).", ["en faisant"], "faisant ist das participe présent (Stamm von nous faisons + -ant).",
+   "nous faisons", strict=True)
+fr("Bilde das gérondif von „finir“ (en …).", ["en finissant"], "Stamm nous finissons + -ant: finissant.", "nous finissons", strict=True)
+cloze("Ergänze das gérondif: Elle se détend ___ de la musique. (écouter)", [["en écoutant"]],
+      "en + écout-ant = en écoutant.", "en + -ant")
+mc("Welcher Satz ist ein Passiv?", ["Les jeunes sont aidés par des bénévoles.", "Les jeunes aident des bénévoles.",
+                                    "Les jeunes se sont aidés.", "Les jeunes vont aider des bénévoles."], 0,
+   "Passiv = être + participe passé (+ par …). Das Partizip richtet sich nach dem Subjekt.")
+cloze("Ergänze das Passiv: Cette association ___ par des étudiants. (fonder, Passé composé: sie wurde gegründet)", [["a été fondée"]],
+      "être im passé composé (a été) + participe passé, das sich an association (feminin) anpasst: fondée.",
+      "a été + Partizip")
+mc("Was bedeutet „Ma colocataire m'a donné un coup de main.“?", ["Meine Mitbewohnerin hat mir geholfen.",
+                                                                  "Meine Mitbewohnerin hat mich geschlagen.",
+                                                                  "Meine Mitbewohnerin hat mir die Hand gegeben.",
+                                                                  "Meine Mitbewohnerin ist ausgezogen."], 0,
+   "donner un coup de main ist eine feste Wendung für „helfen“.")
+match("Ordne die Beziehungen zu.", [["les grands-parents", "die Großeltern"], ["un ami d'enfance", "ein Jugendfreund"],
+                                    ["un voisin", "ein Nachbar"], ["un colocataire", "ein Mitbewohner"],
+                                    ["un conjoint", "ein Ehepartner"]], "Beziehungswortschatz für Texte über Generationen und Freunde.")
+match("Ordne die Redewendung ihrer Bedeutung zu.", [["avoir le cafard", "niedergeschlagen sein"],
+                                                    ["se sentir à l'aise", "sich wohlfühlen"],
+                                                    ["tomber amoureux", "sich verlieben"],
+                                                    ["perdre le fil", "den Faden verlieren"],
+                                                    ["prendre son envol", "flügge werden"]],
+      "Idiomatische Wendungen kann man nicht Wort für Wort übersetzen.")
+order("Ordne die Sätze zu einer kurzen Argumentation über das Leben in der WG.",
+      ["D'abord, la colocation permet de partager le loyer.", "Ensuite, on n'est jamais seul à la maison.",
+       "Cependant, il faut accepter les habitudes des autres.", "En conclusion, la colocation convient à ceux qui aiment la vie en groupe."],
+      "Einleitung/erstes Argument – weiteres Argument – Gegenargument – Schluss.")
+mc("Welches Wort passt zu einem Gegensatz? „Il vit seul, ___ il ne se sent pas isolé.“", ["pourtant", "donc", "parce que", "ainsi"], 0,
+   "pourtant (dennoch) drückt einen unerwarteten Gegensatz aus. donc/ainsi folgern, parce que begründet.")
+cloze("Ergänze die Konzession: ___ elle soit très jeune, elle vit déjà seule. (obwohl, mit subjonctif)", [["Bien que"]],
+      "bien que + subjonctif. Vor einem Vokal oder stummen h wird es zu „bien qu'“, vor „elle“ bleibt es „bien que“.", "obwohl")
+tf("Nach „bien que“ steht der indicatif.", False, "Nach bien que steht immer der subjonctif: bien que + subjonctif.")
+tf("„Quête de soi“ meint die Suche nach der eigenen Identität.", True, "quête = Suche; soi = sich selbst.")
+mc("Wie sagt man höflich, dass man eine andere Meinung hat?", ["Je ne suis pas tout à fait d'accord avec toi.", "Tu as tort !",
+                                                               "C'est nul, ce que tu dis.", "Tais-toi."], 0,
+   "Höfliche Distanz: Je ne suis pas tout à fait d'accord / Je vois les choses autrement.")
+fr("Übersetze: Viele Jugendliche engagieren sich ehrenamtlich.",
+   ["Beaucoup de jeunes s'engagent comme bénévoles.", "Beaucoup de jeunes s'engagent bénévolement.",
+    "Beaucoup d'adolescents s'engagent comme bénévoles.", "Beaucoup de jeunes font du bénévolat."],
+   "s'engager = sich engagieren; bénévole = ehrenamtlich; beaucoup de ohne Artikel.", "beaucoup de + Nomen")
+free("Beschreibe in 5–6 Sätzen, wie du dir deine Wohnsituation in zehn Jahren vorstellst. Begründe deine Wahl.",
+     "Dans dix ans, j'aimerais habiter dans une grande ville, peut-être en colocation avec des amis. Je pense que c'est plus "
+     "agréable, car on partage les frais et on ne se sent pas seul. Bien que ce soit parfois fatigant, j'apprécie la vie en groupe. "
+     "Pourtant, j'espère aussi avoir un coin à moi pour me reposer. En conclusion, je veux un mode de vie qui me permette de "
+     "m'épanouir.",
+     ["Einleitung und Schluss", "mindestens zwei Argumente", "ein Konnektor (cependant, pourtant, car …)",
+      "ein subjonctif oder ein gérondif", "verständliche Sätze"])
+
+# ------------------------------------------------------------------ Valeurs (Kl. 11/12)
+topic("valeurs")
+vocab([
+    ("la liberté d'expression", "die Meinungsfreiheit", ["die Redefreiheit"]), ("la solidarité", "die Solidarität", []),
+    ("la laïcité", "der Laizismus", ["die Laizität", "die Trennung von Kirche und Staat"]),
+    ("l'immigré", "der Einwanderer", ["der Immigrant", "die Einwanderin"]), ("le réfugié", "der Flüchtling", ["der Geflüchtete"]),
+    ("l'intégration", "die Integration", []), ("la discrimination", "die Diskriminierung", []),
+    ("l'égalité des chances", "die Chancengleichheit", []), ("le préjugé", "das Vorurteil", []),
+    ("la tolérance", "die Toleranz", []), ("le droit de vote", "das Wahlrecht", []),
+    ("la dignité", "die Würde", []), ("l'asile", "das Asyl", []), ("la croyance", "der Glaube", ["die Überzeugung"]),
+    ("le devoir", "die Pflicht", []), ("l'accueil", "die Aufnahme", ["der Empfang"]),
+    ("le racisme", "der Rassismus", []), ("l'engagement citoyen", "das bürgerschaftliche Engagement", ["das Bürgerengagement"]),
+    ("vivre ensemble", "zusammenleben", []), ("s'intégrer", "sich integrieren", ["sich eingliedern"]),
+], tip="Wortschatz Werte: Viele Begriffe kennst du aus Ethik oder Politik, lerne die französischen Entsprechungen mit Genus.")
+DEVISE = ("La devise de la République française est « Liberté, Égalité, Fraternité ». Elle figure sur les bâtiments publics. "
+          "L'article 1 de la Constitution de 1958 précise que la France est une République indivisible, laïque, démocratique et sociale.")
+mc("Wie lautet die Devise der französischen Republik?", ["Liberté, Égalité, Fraternité", "Dieu et mon droit", "Liberté, Unité, Justice",
+                                                       "Travail, Famille, Patrie"], 0,
+   "Die Devise stammt aus der Revolutionszeit und steht heute in der Verfassung.", text=DEVISE)
+tf("Nach dem Text steht die Devise auch an öffentlichen Gebäuden.", True,
+   "« Elle figure sur les bâtiments publics. » (figurer sur = stehen auf)", text=DEVISE)
+mc("Was bedeutet „indivisible“?", ["unteilbar", "unsichtbar", "unbesiegbar", "unveränderlich"], 0,
+   "divisible/indivisible gehört zu diviser = teilen.", text=DEVISE)
+mc("Was bedeutet „la laïcité“ in Frankreich?", ["Der Staat ist religiös neutral und garantiert die Religionsfreiheit.",
+                                                 "Religion ist verboten.", "Eine Religion ist Staatsreligion.",
+                                                 "Nur Katholiken dürfen Lehrer werden."], 0,
+   "Laïcité beruht auf dem Gesetz von 1905: Trennung von Kirche und Staat, Gewissens- und Religionsfreiheit.")
+tf("In Frankreich sind religiöse Zeichen für Schülerinnen und Schüler an öffentlichen Schulen durch ein Gesetz von 2004 eingeschränkt.", True,
+   "Richtig: Gesetz von 2004 zu auffälligen religiösen Zeichen in öffentlichen Schulen. Man kann darüber lebhaft diskutieren.")
+mc("Wer wirkte als französischer Jurist an der Allgemeinen Erklärung der Menschenrechte von 1948 mit?",
+   ["René Cassin", "Napoléon Bonaparte", "Victor Hugo", "Louis Pasteur"], 0,
+   "René Cassin gehörte zu den Autoren der Allgemeinen Erklärung der Menschenrechte von 1948 und erhielt 1968 den Friedensnobelpreis.")
+match("Ordne den Wert seiner Definition zu.", [["la liberté", "Man darf frei handeln, solange man andere nicht schädigt"],
+                                                ["l'égalité", "Alle haben dieselben Rechte"],
+                                                ["la fraternité", "Zusammenhalt und Solidarität"],
+                                                ["la tolérance", "Andere Meinungen respektieren"],
+                                                ["la justice", "Gleiche Regeln, gerechte Entscheidungen"]],
+      "Die Werte der Republik sind im Unterricht oft Thema von Diskussionen.")
+cloze("Ergänze mit dem subjonctif: Il faut que chacun ___ les opinions des autres. (respecter)", [["respecte"]],
+      "Subjonctif der -er-Verben: que je/il respecte (wie Indikativ), aber que nous respections.", "subjonctif")
+cloze("Ergänze: Je suis content qu'il ___ le droit de vote. (avoir: il …)", [["ait"]],
+      "Nach Gefühlsausdrücken wie être content que steht der subjonctif; avoir → qu'il ait.", "avoir ist unregelmäßig")
+cloze("Ergänze: Il est nécessaire que les écoles ___ ouvertes à tous. (être: elles …)", [["soient"]],
+      "il est nécessaire que + subjonctif: elles soient.", "être")
+mc("Welcher Satz ist richtig?", ["Je pense que la tolérance est importante.", "Je pense que la tolérance soit importante.",
+                                 "Je pense que la tolérance serait importante.", "Je pense que la tolérance sera important."], 0,
+   "Nach „je pense que“ im bejahten Satz steht der indicatif. Bei „je ne pense pas que“ folgt der subjonctif.")
+mc("Welcher Satz ist richtig?", ["Je ne pense pas que ce soit juste.", "Je ne pense pas que c'est juste.",
+                                 "Je ne pense pas que ce sera juste.", "Je ne pense pas que ce serait juste."], 0,
+   "Verneintes „penser que“ verlangt den subjonctif: que ce soit juste.")
+tf("Nach „il est évident que“ steht der subjonctif.", False,
+   "Nach Ausdrücken der Gewissheit (il est évident que, il est certain que) steht der indicatif.")
+mc("Welche Struktur drückt eine Bedingung mit Möglichkeit aus („wenn ich Zeit hätte, würde ich helfen“)?",
+   ["Si j'avais le temps, j'aiderais.", "Si j'aurais le temps, j'aiderais.", "Si j'ai eu le temps, j'aiderais.", "Si j'aurai le temps, j'aidais."], 0,
+   "si + imparfait → conditionnel présent. Nach „si“ steht nie conditionnel.")
+TEXTM = ("En 2015, des milliers de personnes ont fui la guerre et sont arrivées en Europe. Dans plusieurs villes, des habitants ont "
+         "offert des repas, des vêtements ou des cours de langue. D'autres craignaient que l'accueil soit trop difficile. "
+         "Le débat sur la migration oppose souvent la solidarité aux inquiétudes économiques, mais beaucoup pensent "
+         "qu'une intégration réussie profite à toute la société.")
+mc("Welche Haltung zeigen viele Bewohnerinnen und Bewohner nach dem Text?", ["Sie helfen mit Essen, Kleidung und Sprachkursen.",
+                                                                              "Sie verlassen die Städte.", "Sie lehnen jede Hilfe ab.",
+                                                                              "Sie sind nicht informiert."], 0,
+   "Der Text nennt Mahlzeiten, Kleidung und Sprachkurse.", text=TEXTM)
+tf("Im Text haben alle Menschen die Aufnahme der Geflüchteten begrüßt.", False,
+   "„D'autres craignaient que l'accueil soit trop difficile“ zeigt, dass es auch Sorgen gab.", text=TEXTM)
+short("Was bedeutet „craindre“ im Text? Antworte auf Deutsch.", ["fürchten", "befürchten", "Angst haben"],
+      "craindre que + subjonctif = fürchten, dass …", text=TEXTM)
+cloze("Ergänze den subjonctif: D'autres craignaient que l'accueil ___ trop difficile. (être)", [["soit"]],
+      "Nach craindre que steht der subjonctif; être → qu'il/elle soit.", "être", text=TEXTM)
+mc("Welche Aussage fasst den letzten Satz am besten zusammen?", ["Eine gelungene Integration nutzt der ganzen Gesellschaft.",
+                                                                  "Migration ist immer ein Problem.",
+                                                                  "Die Wirtschaft leidet unter Integration.",
+                                                                  "Integration ist nicht möglich."], 0,
+   "« une intégration réussie profite à toute la société ».", text=TEXTM)
+match("Ordne die Begriffe zu.", [["un demandeur d'asile", "ein Asylbewerber"], ["la naturalisation", "die Einbürgerung"],
+                                 ["un titre de séjour", "eine Aufenthaltserlaubnis"], ["un sans-papiers", "ein Mensch ohne Papiere"],
+                                 ["la double nationalité", "die doppelte Staatsbürgerschaft"]],
+      "Wichtige Begriffe aus dem Themenfeld Migration und Integration.")
+mc("Was ist ein „préjugé“?", ["ein Urteil ohne genaue Kenntnis", "ein Gerichtsurteil", "eine Stellungnahme des Präsidenten", "ein Gesetz"], 0,
+   "pré-jugé = vorgefasstes Urteil, z. B. über eine Gruppe.")
+multi("Welche Formulierungen drücken eine Meinung aus?", ["À mon avis,", "Selon moi,", "Il est prouvé que", "Je trouve que"], [0, 1, 3],
+      "À mon avis, selon moi und je trouve que sind persönlich. „Il est prouvé que“ stellt eine Tatsache dar.")
+fr("Übersetze: Jeder hat das Recht auf Würde.", ["Chacun a droit à la dignité.", "Tout le monde a droit à la dignité.",
+                                                "Chacun a le droit à la dignité.", "Chacun a le droit d'avoir de la dignité."],
+   "avoir droit à + Nomen = ein Recht auf etwas haben.", "avoir droit à")
+fr("Übersetze: Es ist wichtig, dass alle gleich behandelt werden.", ["Il est important que tous soient traités de la même manière.",
+                                                                  "Il est important que tous soient traités de la même façon.",
+                                                                  "Il est important que tout le monde soit traité de la même manière.",
+                                                                  "Il est important que tout le monde soit traité de la même façon.",
+                                                                  "Il est important que tous soient traités également."],
+   "Subjonctif Passiv: que tous soient traités. tout le monde steht im Singular (soit traité).", "subjonctif + Passiv")
+order("Ordne die Sätze zu einem kurzen Plädoyer für Toleranz.",
+      ["Dans une société plurielle, les opinions diffèrent.", "Pourtant, chacun doit respecter la dignité de l'autre.",
+       "C'est pourquoi la tolérance est indispensable.", "Il faut donc que nous apprenions à dialoguer."],
+      "Ausgangslage – Gegensatz – Folgerung – Appell.")
+free("Sollte die Schule Schülerinnen und Schüler zu bürgerschaftlichem Engagement verpflichten? Nimm in 6–8 Sätzen Stellung.",
+     "À mon avis, l'école devrait proposer le bénévolat, mais ne pas l'imposer. D'une part, un engagement social aide à comprendre la "
+     "solidarité. D'autre part, une obligation risque de décourager les jeunes. Bien que le temps libre soit limité, beaucoup de "
+     "lycéens aimeraient aider. Il faut donc que l'école organise des projets volontaires. En conclusion, je suis pour un engagement libre.",
+     ["klare Position", "zwei Argumente und ein Gegenargument", "Konnektoren", "ein subjonctif", "Schlusssatz"])
+
+# ------------------------------------------------------------------ La France et l'Allemagne au cœur de l'Europe (Kl. 11/12)
+topic("franco_allemand")
+vocab([
+    ("la réconciliation", "die Versöhnung", []), ("le jumelage", "die Städtepartnerschaft", ["die Partnerschaft"]),
+    ("l'échange scolaire", "der Schüleraustausch", []), ("le traité", "der Vertrag", []),
+    ("le couple franco-allemand", "das deutsch-französische Tandem", ["das deutsch-französische Paar"]),
+    ("la construction européenne", "der europäische Einigungsprozess", ["die europäische Einigung"]),
+    ("la monnaie unique", "die gemeinsame Währung", ["die Einheitswährung"]), ("le Parlement européen", "das Europäische Parlament", []),
+    ("l'élargissement", "die Erweiterung", []), ("le marché commun", "der gemeinsame Markt", ["der Binnenmarkt"]),
+    ("la frontière", "die Grenze", []), ("la mémoire", "die Erinnerung", ["das Gedächtnis"]),
+    ("l'identité nationale", "die nationale Identität", []), ("le chancelier", "der Bundeskanzler", ["der Kanzler"]),
+    ("le Bundestag", "der Bundestag", []), ("la coopération", "die Zusammenarbeit", ["die Kooperation"]),
+    ("la chute du Mur", "der Mauerfall", ["der Fall der Mauer"]), ("l'amitié franco-allemande", "die deutsch-französische Freundschaft", []),
+    ("l'ennemi héréditaire", "der Erbfeind", []), ("l'État membre", "der Mitgliedstaat", ["das Mitgliedsland"]),
+], tip="Wortschatz Europa: Viele Wörter sind aus dem Lateinischen verwandt, achte auf das Genus.")
+mc("Wann wurde der Élysée-Vertrag unterzeichnet?", ["1963", "1945", "1957", "1990"], 0,
+   "Konrad Adenauer und Charles de Gaulle unterzeichneten ihn am 22. Januar 1963 in Paris.")
+mc("Welche zwei Politiker unterzeichneten den Élysée-Vertrag?", ["Adenauer und de Gaulle", "Kohl und Mitterrand", "Merkel und Sarkozy", "Brandt und Pompidou"], 0,
+   "Der Vertrag regelt regelmäßige Konsultationen und die Jugendarbeit (DFJW).")
+mc("Welche Erklärung gilt als Gründungsmoment der europäischen Einigung (9. Mai 1950)?", ["die Schuman-Erklärung", "der Vertrag von Maastricht",
+                                                                                            "die Charta der Vereinten Nationen", "der Code civil"], 0,
+   "Robert Schuman schlug vor, die Kohle- und Stahlproduktion unter eine gemeinsame Behörde zu stellen. So sollte Krieg zwischen Frankreich und Deutschland „materiell unmöglich“ werden.")
+order("Ordne diese Schritte der europäischen Integration zeitlich.", ["Schuman-Erklärung", "Römische Verträge", "Élysée-Vertrag",
+                                                                      "Vertrag von Maastricht"],
+      "1950 – 1957 – 1963 – 1992.")
+mc("Welcher Vertrag von 1992 schuf die Europäische Union und bereitete den Euro vor?", ["der Vertrag von Maastricht", "der Vertrag von Versailles",
+                                                                                      "der Vertrag von Rom", "der Vertrag von Aachen"], 0,
+   "Der Vertrag von Maastricht trat 1993 in Kraft.")
+tf("Der Euro wurde als Bargeld 2002 in Deutschland und Frankreich eingeführt.", True,
+   "Richtig. Die gemeinsame Währung wurde 1999 als Buchgeld und 2002 als Bargeld eingeführt.")
+mc("Was geschah am 9. November 1989?", ["Der Mauerfall in Berlin", "Der Élysée-Vertrag", "Die Einführung des Euro", "Der Beitritt Frankreichs zur EU"], 0,
+   "La chute du Mur de Berlin führte zur deutschen Einheit am 3. Oktober 1990.")
+tf("Frankreich und Deutschland sind beide Gründungsmitglieder der Europäischen Wirtschaftsgemeinschaft.", True,
+   "Richtig. 1957 gründeten Frankreich, die BR Deutschland, Italien, Belgien, die Niederlande und Luxemburg die EWG.")
+mc("Welches Ereignis von 1984 gilt als Symbol der Versöhnung?", ["Mitterrand und Kohl halten sich in Verdun an der Hand",
+                                                                  "Der Bau der Berliner Mauer",
+                                                                  "Die Gründung der NATO",
+                                                                  "Die Eröffnung des Eurotunnels"], 0,
+   "Verdun war 1916 Schauplatz einer der längsten Schlachten des Ersten Weltkriegs.")
+tf("Deutsche und Franzosen sprechen heute von „l'ennemi héréditaire“, wenn sie ihre Beziehung beschreiben.", False,
+   "Der Begriff beschrieb früher das Verhältnis; heute spricht man von Freundschaft und Partnerschaft.")
+match("Ordne die Institutionen zu.", [["le DFJW / l'OFAJ", "Jugendwerk für Austausch"], ["Arte", "gemeinsamer Kultursender"],
+                                      ["le Conseil des ministres franco-allemand", "regelmäßiges Regierungstreffen"],
+                                      ["l'Université franco-allemande", "gemeinsame Hochschulabschlüsse"],
+                                      ["la brigade franco-allemande", "gemeinsamer Truppenverband"]],
+      "Deutschland und Frankreich arbeiten in vielen Bereichen institutionell zusammen.")
+TEXTR = ("Chaque année, des milliers d'élèves participent à un échange scolaire entre l'Allemagne et la France. Jonas, 16 ans, a passé "
+         "trois mois à Lyon. « J'ai d'abord eu du mal à comprendre les repas du soir, qui commencent très tard », raconte-t-il. "
+         "Mais après quelques semaines, il a découvert qu'on pouvait parler de tout à table. Avant de rentrer, il a dit à sa famille "
+         "d'accueil : « Je reviendrai l'été prochain ! »")
+mc("Wie lange war Jonas in Lyon?", ["drei Monate", "drei Wochen", "ein Jahr", "ein Wochenende"], 0, "« trois mois à Lyon ».", text=TEXTR)
+mc("Was fiel Jonas zuerst schwer?", ["Die späten Abendessen zu verstehen.", "Die Sprache der Lehrer.", "Das Wetter.", "Die Schulbücher."], 0,
+   "« J'ai d'abord eu du mal à comprendre les repas du soir, qui commencent très tard ».", text=TEXTR)
+tf("Jonas wollte nie wieder nach Frankreich zurückkehren.", False, "Er sagt: « Je reviendrai l'été prochain ! »", text=TEXTR)
+short("Was entdeckte Jonas nach einigen Wochen am Esstisch? Antworte auf Deutsch.", ["Dass man über alles sprechen konnte",
+      "Man konnte über alles reden", "Man kann am Tisch über alles sprechen", "Dass man über alles reden kann"],
+      "« il a découvert qu'on pouvait parler de tout à table ».", text=TEXTR)
+cloze("Ergänze das futur simple: Je ___ l'été prochain. (revenir)", [["reviendrai"]], "revenir hat den unregelmäßigen Stamm reviend-: je reviendrai.",
+      "wie venir")
+cloze("Ergänze das passé composé: Jonas ___ trois mois à Lyon. (passer)", [["a passé"]], "Das passé composé von passer mit Zeitangabe wird mit avoir gebildet.", "avoir")
+mc("Welcher Satz im Passiv ist richtig?", ["L'échange est organisé par le lycée.", "L'échange organise par le lycée.",
+                                           "L'échange est organiser par le lycée.", "L'échange a organisé le lycée."], 0,
+   "être + participe passé: est organisé, mit par + Urheber.")
+cloze("Ergänze das Passiv: Le traité ___ en 1963. (signer, passé composé Passiv)", [["a été signé"]],
+      "Passiv im passé composé: a été + participe passé (signé, maskulin wegen le traité).", "a été + Partizip")
+mc("Welche Konstruktion verwendet man, um zwei gleichzeitige Handlungen zu verbinden?", ["le gérondif (en + -ant)", "le futur simple", "le plus-que-parfait", "l'impératif"], 0,
+   "Jonas apprend le français en vivant en France.")
+fr("Bilde das gérondif von „vivre“ (en …).", ["en vivant"], "nous vivons → vivant.", "nous vivons", strict=True)
+fr("Bilde das gérondif von „prendre“ (en …).", ["en prenant"], "nous prenons → prenant.", "nous prenons", strict=True)
+cloze("Ergänze mit dem Relativpronomen dont: C'est un projet ___ les deux pays sont fiers. (stolz sein auf: être fier de)", [["dont"]],
+      "être fier de + Nomen → dont: le projet dont les deux pays sont fiers.", "de + Nomen")
+cloze("Ergänze mit lequel: Le pays dans ___ il a séjourné s'appelle la France. (dans + Relativpronomen, maskulin Sg.)", [["lequel"]],
+      "Nach Präpositionen (dans, avec, pour …) steht bei Sachen lequel/laquelle/lesquels/lesquelles.", "pays = maskulin")
+mc("Wie sagt man: „Ich freue mich, dass wir zusammenarbeiten.“", ["Je me réjouis que nous coopérions.", "Je me réjouis que nous coopérons.",
+                                                                   "Je me réjouis que nous coopérerons.", "Je me réjouis que nous coopérerions."], 0,
+   "Gefühle (se réjouir que) verlangen den subjonctif: que nous coopérions.")
+multi("Welche Aussagen über die deutsch-französischen Beziehungen sind richtig?", ["Sie begannen nach 1945 mit der Versöhnung.",
+                                                                                  "Der Élysée-Vertrag stärkte den Jugendaustausch.",
+                                                                                  "Beide Länder gehören zur Eurozone.",
+                                                                                  "Frankreich ist kein EU-Mitglied."], [0, 1, 2],
+      "Frankreich ist Gründungsmitglied der EU. Alle anderen Aussagen stimmen.")
+mc("Welcher Unterschied gilt politisch? Frankreich hat ein ... System.", ["semi-präsidentielles", "rein parlamentarisches", "monarchisches", "rätedemokratisches"], 0,
+   "Der französische Präsident wird direkt gewählt und hat starke Befugnisse; Deutschland hat ein parlamentarisches System mit Bundeskanzler.")
+tf("In Deutschland wird die Bundeskanzlerin bzw. der Bundeskanzler vom Bundestag gewählt.", True,
+   "Richtig. In Frankreich wird der Präsident hingegen direkt vom Volk gewählt.")
+fr("Übersetze: Die Zusammenarbeit zwischen Deutschland und Frankreich ist wichtig für Europa.",
+   ["La coopération entre l'Allemagne et la France est importante pour l'Europe.",
+    "La coopération entre la France et l'Allemagne est importante pour l'Europe.",
+    "La coopération entre l'Allemagne et la France est essentielle pour l'Europe.",
+    "La coopération entre la France et l'Allemagne est essentielle pour l'Europe."],
+   "coopération ist feminin: importante. Länder mit Artikel.", "feminin")
+match("Ordne die Persönlichkeiten zu.", [["Robert Schuman", "französischer Außenminister, Initiator der Montanunion"],
+                                         ["Konrad Adenauer", "erster Bundeskanzler der BRD"],
+                                         ["Charles de Gaulle", "Gründer der Fünften Republik"],
+                                         ["Jean Monnet", "Mitgestalter der europäischen Einigung"],
+                                         ["Simone Veil", "erste Präsidentin des direkt gewählten Europäischen Parlaments"]],
+      "Ein paar bedeutende Persönlichkeiten der europäischen Geschichte.")
+mc("Welche Stadt ist Sitz des Europäischen Parlaments (offizieller Sitz)?", ["Straßburg", "Paris", "Berlin", "Genf"], 0,
+   "Das Parlament tagt in Straßburg (Strasbourg), Ausschüsse arbeiten in Brüssel.")
+tf("Straßburg liegt direkt an der Grenze zu Deutschland.", True,
+   "Richtig. Die Stadt liegt am Rhein; Kehl auf deutscher Seite ist über die Rheinbrücke erreichbar.")
+free("Beschreibe in 5–6 Sätzen, warum die deutsch-französische Freundschaft für Europa wichtig ist.",
+     "L'amitié franco-allemande est importante parce que les deux pays sont des moteurs de l'Europe. Après deux guerres mondiales, "
+     "la réconciliation a permis la paix. Grâce aux échanges scolaires, les jeunes se connaissent mieux. Bien que les deux pays "
+     "aient parfois des opinions différentes, ils cherchent toujours des compromis. À mon avis, cette coopération doit continuer.",
+     ["Einleitung", "zwei historische oder aktuelle Argumente", "ein subjonctif oder Konnektor", "eigene Meinung", "verständliche Sätze"])
+
+# ------------------------------------------------------------------ La France et la francophonie (Kl. 11/12)
+topic("francophonie")
+vocab([
+    ("la francophonie", "die Frankophonie", []), ("la colonisation", "die Kolonisierung", ["die Kolonialisierung"]),
+    ("l'héritage colonial", "das koloniale Erbe", []), ("l'indépendance", "die Unabhängigkeit", []),
+    ("la province", "die Provinz", []), ("la région", "die Region", []), ("le département", "das Département", ["der Verwaltungsbezirk"]),
+    ("la préfecture", "die Präfektur", []), ("le Siècle des lumières", "das Zeitalter der Aufklärung", ["die Aufklärung"]),
+    ("la république", "die Republik", []), ("le président de la République", "der Staatspräsident", ["der französische Präsident"]),
+    ("l'Assemblée nationale", "die Nationalversammlung", []), ("le Sénat", "der Senat", []),
+    ("les élections", "die Wahlen", []), ("le suffrage universel", "das allgemeine Wahlrecht", []),
+    ("l'outre-mer", "die Überseegebiete", ["Übersee"]), ("la langue officielle", "die Amtssprache", []),
+    ("la diversité linguistique", "die Sprachenvielfalt", ["die sprachliche Vielfalt"]), ("le Maghreb", "der Maghreb", []),
+    ("l'Afrique subsaharienne", "Subsahara-Afrika", ["das subsaharische Afrika"]),
+], tip="Wortschatz Frankophonie: Lerne die Begriffe mit Beispielen aus Ländern, die du kennst.")
+mc("Welche Hauptstadt hat Senegal?", ["Dakar", "Abidjan", "Tunis", "Kinshasa"], 0, "Dakar ist die Hauptstadt des Senegal; Abidjan ist die größte Stadt der Elfenbeinküste.")
+mc("In welchem dieser Länder ist Französisch eine Amtssprache?", ["Kanada", "Marokko als alleinige Amtssprache", "Brasilien", "Indien als einzige Amtssprache"], 0,
+   "In Kanada sind Englisch und Französisch Amtssprachen auf Bundesebene; Québec ist französischsprachig.")
+mc("Welche Provinz Kanadas ist überwiegend französischsprachig?", ["Québec", "Alberta", "Ontario", "Manitoba"], 0, "In Québec ist Französisch die einzige Amtssprache der Provinz.")
+mc("Welche Organisation vereint französischsprachige Länder und Regionen?", ["l'Organisation internationale de la Francophonie (OIF)", "die NATO",
+                                                                            "der Europarat", "die OPEC"], 0,
+   "Die OIF fördert Sprache, Kultur und Zusammenarbeit der Mitgliedsstaaten.")
+tf("Französisch wird nur in Europa gesprochen.", False, "Die meisten Französischsprachigen leben heute in Afrika.")
+match("Ordne das Land seiner Hauptstadt zu.", [["la Côte d'Ivoire", "Yamoussoukro"], ["le Sénégal", "Dakar"], ["le Maroc", "Rabat"],
+                                               ["le Québec", "la ville de Québec"], ["la Belgique", "Bruxelles"]],
+      "Hauptstadt der Elfenbeinküste: politisch Yamoussoukro, wirtschaftlich Abidjan.")
+match("Ordne die französischen Regionen den Städten zu.", [["la Bretagne", "Rennes"], ["la Provence", "Marseille"],
+                                                          ["l'Alsace", "Strasbourg"], ["l'Occitanie", "Toulouse"], ["la Normandie", "Rouen"]],
+      "Frankreich ist in Regionen gegliedert, die teils eigene Sprachen und Traditionen haben.")
+mc("Wie viele Regionen hat das französische Festland (Métropole) seit 2016?", ["13", "27", "9", "50"], 0,
+   "Zusammenschlüsse haben die Zahl von 22 auf 13 verringert. Dazu kommen die Überseegebiete.")
+tf("Paris ist nicht nur Hauptstadt, sondern auch politisches und kulturelles Zentrum Frankreichs.", True,
+   "Frankreichs Zentralismus wird auch als „Paris et le désert français“ diskutiert. Heute wird die Rolle der Regionen gestärkt.")
+mc("Was bezeichnet man mit „la province“ in der Alltagssprache?", ["alles außerhalb von Paris", "nur die Küste", "die Überseegebiete",
+                                                                  "Nordfrankreich allein"], 0,
+   "Im Gegensatz zu Paris spricht man von „la province“ und „les provinciaux“.")
+TEXTK = ("Pendant la colonisation, la France a dirigé de nombreux territoires en Afrique, en Asie et dans les Caraïbes. Après 1945, "
+         "des mouvements pour l'indépendance se sont développés. La plupart des colonies africaines sont devenues indépendantes en 1960. "
+         "Aujourd'hui, le français reste une langue officielle dans plusieurs de ces pays, où il coexiste avec les langues locales. "
+         "Certains politiques et historiens demandent que la France reconnaisse mieux son passé colonial.")
+mc("Was geschah laut Text nach 1945?", ["Unabhängigkeitsbewegungen entstanden.", "Neue Kolonien wurden gegründet.",
+                                       "Das Französische wurde verboten.", "Alle Kolonien blieben französisch."], 0,
+   "« des mouvements pour l'indépendance se sont développés ».", text=TEXTK)
+tf("Im Text steht, dass Französisch heute in allen ehemaligen Kolonien Amtssprache ist.", False,
+   "Text: « dans plusieurs de ces pays » – nicht in allen.", text=TEXTK)
+short("Welche Forderung nennen manche Politiker und Historiker laut Text? Antworte auf Deutsch.", ["Frankreich soll seine koloniale Vergangenheit besser anerkennen",
+      "Frankreich soll sein koloniales Erbe besser anerkennen", "Dass Frankreich seine Kolonialvergangenheit besser anerkennt"],
+      "« demandent que la France reconnaisse mieux son passé colonial » (subjonctif nach demander que).", text=TEXTK)
+cloze("Ergänze den subjonctif: Certains demandent que la France ___ son passé colonial. (reconnaître)", [["reconnaisse"]],
+      "reconnaître → que la France reconnaisse (Stamm nach ils reconnaissent).", "demander que + subjonctif", text=TEXTK)
+mc("Welche Zeitform steht in „Après 1945, les mouvements se sont développés“?", ["passé composé", "imparfait", "futur simple", "plus-que-parfait"], 0,
+   "se sont développés: passé composé eines reflexiven Verbs mit être.", text=TEXTK)
+cloze("Ergänze das Partizip: Ces pays ___ indépendants en 1960. (devenir, passé composé)", [["sont devenus"]],
+      "devenir wird mit être konjugiert; das Partizip passt sich dem Subjekt an: devenus.", "être + devenu(s)")
+mc("Was bedeutet „la décolonisation“?", ["Prozess, in dem ehemalige Kolonien unabhängig wurden", "Gründung neuer Kolonien",
+                                         "Teilung einer Stadt", "Handel mit Kolonialwaren"], 0,
+   "Die Dekolonisation fand vor allem zwischen 1945 und den 1970er Jahren statt.")
+mc("Welcher Krieg endete 1962 mit der Unabhängigkeit eines nordafrikanischen Landes von Frankreich?", ["la guerre d'Algérie", "la guerre de Cent Ans",
+                                                                                                    "la guerre de Crimée", "la guerre de Sécession"], 0,
+   "Der Algerienkrieg 1954–1962 forderte viele Opfer und prägt bis heute die Erinnerungskultur beider Länder.")
+tf("Die Insel Réunion im Indischen Ozean gehört als Überseedepartement zu Frankreich.", True,
+   "Richtig. Wie Martinique, Guadeloupe, Guyane und Mayotte ist sie Teil der Republik und der EU-Region „äußerste Randgebiete“.")
+multi("Welche dieser Länder haben Französisch als (eine) Amtssprache?", ["Belgien", "die Schweiz", "Luxemburg", "Portugal", "Japan"], [0, 1, 2],
+      "In Belgien, der Schweiz und Luxemburg gehört Französisch zu den Amtssprachen.")
+mc("Welche Aufgabe hat der französische Präsident laut Verfassung der Fünften Republik?", ["Er ist direkt gewähltes Staatsoberhaupt mit großer Macht.",
+                                                                                          "Er hat keine Befugnisse.",
+                                                                                          "Er wird vom König ernannt.", "Er wird von den Gerichten gewählt."], 0,
+   "Der Präsident wird für fünf Jahre vom Volk gewählt, ernennt den Premierminister und leitet die Außen- und Verteidigungspolitik.")
+mc("Welche Kammern bilden das französische Parlament?", ["l'Assemblée nationale et le Sénat", "le Bundestag et le Bundesrat",
+                                                        "le Conseil d'État et le Parlement européen", "la Cour de cassation et le Sénat"], 0,
+   "Die Nationalversammlung wird direkt gewählt, der Senat indirekt.")
+tf("Die Aufklärung (le Siècle des lumières) prägte die Ideen der Französischen Revolution.", True,
+   "Denker wie Voltaire, Montesquieu und Rousseau forderten Freiheit, Gewaltenteilung und Volkssouveränität.")
+match("Ordne die Aufklärer ihren Ideen zu.", [["Voltaire", "Kampf gegen Intoleranz"], ["Montesquieu", "Gewaltenteilung"],
+                                              ["Rousseau", "Gesellschaftsvertrag"], ["Diderot", "Herausgeber der Encyclopédie"],
+                                              ["Olympe de Gouges", "Rechte der Frau"]],
+      "Aufklärer kritisierten Willkür und forderten Vernunft und Gleichheit.")
+cloze("Ergänze mit dem Passiv: Le français ___ par des millions de personnes en Afrique. (parler, Präsens Passiv)", [["est parlé"]],
+      "Passiv Präsens: être + participe passé. Singular le français → est parlé.", "est + Partizip")
+cloze("Ergänze mit dem Passiv im imparfait: Autrefois, ces langues ___ à l'école. (interdire, Plural feminin)", [["étaient interdites"]],
+      "imparfait Passiv: étaient + participe passé, feminin Plural.", "étaient + interdites")
+fr("Übersetze: Die Regionen haben eigene Traditionen und Sprachen.", ["Les régions ont leurs propres traditions et langues.",
+                                                                     "Les régions ont leurs propres traditions et leurs propres langues.",
+                                                                     "Les régions ont des traditions et des langues propres."],
+   "leurs propres = ihre eigenen. Plural von langue: langues.", "leurs propres")
+fr("Übersetze: Paris ist die Hauptstadt Frankreichs.", ["Paris est la capitale de la France."], "capitale ist feminin: la capitale de la France.", "capitale")
+mc("Welche Aussage über Mehrsprachigkeit in Afrika ist richtig?", ["Französisch existiert neben vielen Nationalsprachen.", "Es gibt nur eine Sprache.",
+                                                                  "Französisch ersetzt alle anderen Sprachen.", "Es wird nur Französisch gelehrt."], 0,
+   "In vielen Ländern wie dem Senegal sprechen die Menschen Wolof, Pulaar und weitere Sprachen neben dem Französischen.")
+free("Welche Rolle sollte das Französische in ehemaligen Kolonien deiner Meinung nach spielen? Schreib 5–6 Sätze.",
+     "À mon avis, le français peut être utile dans les pays francophones parce qu'il facilite la communication entre régions et avec "
+     "l'étranger. Cependant, il ne faut pas oublier les langues locales. Bien qu'il soit pratique, le français ne doit pas remplacer ces langues. "
+     "Il est donc important que l'école enseigne les deux. En conclusion, je plaide pour le plurilinguisme.",
+     ["klare Position", "Pro und Contra", "Konnektoren", "ein subjonctif", "respektvoller Ton"])
+
+# ------------------------------------------------------------------ L'individu dans la société (Kl. 11/12)
+topic("individu")
+vocab([
+    ("la tradition", "die Tradition", []), ("la tendance", "der Trend", ["die Tendenz"]), ("le tableau", "das Gemälde", ["das Bild"]),
+    ("le peintre", "der Maler", ["die Malerin"]), ("l'impressionnisme", "der Impressionismus", []),
+    ("le surréalisme", "der Surrealismus", []), ("l'avant-garde", "die Avantgarde", []),
+    ("le chanteur", "der Sänger", ["die Sängerin"]), ("le concert", "das Konzert", []),
+    ("le roman", "der Roman", []), ("l'écrivain", "der Schriftsteller", ["die Schriftstellerin", "der Autor"]),
+    ("l'exposition", "die Ausstellung", []), ("le sportif", "der Sportler", ["die Sportlerin"]),
+    ("l'entraînement", "das Training", []), ("l'équipe", "die Mannschaft", ["das Team"]),
+    ("la société multiculturelle", "die multikulturelle Gesellschaft", []), ("la valeur", "der Wert", []),
+    ("l'identité", "die Identität", []), ("le patrimoine", "das Kulturerbe", ["das Erbe"]), ("le spectateur", "der Zuschauer", ["die Zuschauerin"]),
+], tip="Wortschatz Kultur und Gesellschaft: Lerne ihn zusammen mit Beispielen aus Kunst, Musik und Sport.")
+mc("Welche Künstlergruppe ist mit Claude Monet verbunden?", ["der Impressionismus", "der Surrealismus", "der Barock", "der Expressionismus"], 0,
+   "Monets Bild „Impression, soleil levant“ (1872) gab der Bewegung ihren Namen.")
+mc("Welche Bewegung verbindet man mit André Breton (Manifeste du surréalisme, 1924)?", ["der Surrealismus", "der Impressionismus", "der Realismus", "der Klassizismus"], 0,
+   "Der Surrealismus will Traum und Unbewusstes künstlerisch ausdrücken.")
+match("Ordne die Künstler ihrem Werk oder ihrer Kunstform zu.", [["Claude Monet", "Seerosenbilder"], ["Victor Hugo", "Les Misérables"],
+                                                                  ["Édith Piaf", "Chansonsängerin"], ["Auguste Rodin", "Bildhauer („Der Denker“)"],
+                                                                  ["Zinédine Zidane", "Fußballspieler, Weltmeister 1998"]],
+      "Bedeutende Persönlichkeiten aus Kunst, Musik und Sport.")
+mc("Was ist ein „chanson“?", ["ein französisches Lied", "ein Tanz", "ein Gedicht", "ein Gemälde"], 0, "Chansons erzählen oft Geschichten und haben eine lange Tradition in Frankreich.")
+tf("Das Museum du Louvre in Paris zeigt unter anderem die Mona Lisa.", True, "Das Gemälde Leonardo da Vincis ist eines der bekanntesten der Welt.")
+mc("Was ist die „Tour de France“?", ["ein großes Radrennen", "eine Tanzaufführung", "eine Reiseagentur", "ein Roman"], 0,
+   "Das Radrennen findet seit 1903 jedes Jahr im Sommer statt.")
+tf("Die Tour de France endet traditionell auf den Champs-Élysées in Paris.", True, "Sie endet seit den 1970er Jahren dort.")
+TEXTA = ("Nina, 18 ans, joue du violon dans un orchestre de jeunes et suit un entraînement de natation trois fois par semaine. "
+         "« Ce n'est pas toujours facile de tout concilier, admet-elle, mais le sport me donne de l'énergie et la musique me calme. » "
+         "Ses parents l'encouragent, même s'ils auraient préféré qu'elle choisisse une seule activité. Pour elle, l'important "
+         "n'est pas de gagner, mais de progresser.")
+mc("Welche Aktivitäten übt Nina aus?", ["Geige und Schwimmen", "Klavier und Fußball", "Gesang und Tennis", "Malerei und Judo"], 0,
+   "« joue du violon … entraînement de natation ».", text=TEXTA)
+mc("Wie wirken Sport und Musik auf Nina?", ["Sport gibt ihr Energie, Musik beruhigt sie.", "Beides stresst sie.",
+                                            "Sport beruhigt sie, Musik gibt ihr Energie.", "Beides langweilt sie."], 0,
+   "« le sport me donne de l'énergie et la musique me calme ».", text=TEXTA)
+tf("Ninas Eltern verbieten ihr eine der Aktivitäten.", False,
+   "Sie ermutigen sie; sie hätten nur lieber, dass sie eine Aktivität wählt.", text=TEXTA)
+cloze("Ergänze den subjonctif: Ses parents auraient préféré qu'elle ___ une seule activité. (choisir)", [["choisisse"]],
+      "Nach préférer que steht der subjonctif; choisir → qu'elle choisisse.", "Stamm choisiss-", text=TEXTA)
+mc("Welche Form ist das conditionnel passé von „préférer“ (ils)?", ["ils auraient préféré", "ils préféreraient", "ils avaient préféré", "ils ont préféré"], 0,
+   "conditionnel passé = conditionnel von avoir/être + participe passé. Es drückt Wünsche aus, die nicht erfüllt wurden.", text=TEXTA)
+short("Was ist für Nina wichtiger als zu gewinnen? Antworte auf Deutsch.", ["Fortschritte zu machen", "besser zu werden", "Sich zu verbessern", "Zu lernen und besser zu werden"],
+      "« l'important n'est pas de gagner, mais de progresser ».", text=TEXTA)
+cloze("Ergänze: Ses parents l'___ . (encourager, Präsens, Plural)", [["encouragent"]], "ils/elles encouragent; die Endung -ent ist stumm.", "-ent", text=TEXTA)
+cloze("Ergänze das conditionnel passé: Si j'avais eu plus de temps, j'___ au concert. (aller)", [["serais allé", "serais allée"]],
+      "Nach „si + plus-que-parfait“ folgt das conditionnel passé: aller → je serais allé(e).", "Typ III")
+mc("Welche Konstruktion ist ein si-Satz vom Typ III (Irreales der Vergangenheit)?", ["Si elle avait répété, elle aurait gagné.", "Si elle répète, elle gagnera.",
+                                                                                 "Si elle répétait, elle gagnerait.", "Si elle répétera, elle gagne."], 0,
+   "Typ III: si + plus-que-parfait → conditionnel passé.")
+cloze("Ergänze: Si elle ___ plus souvent, elle aurait gagné la compétition. (s'entraîner, plus-que-parfait)", [["s'était entraînée", "s’était entraînée"]],
+      "Reflexive Verben bilden das plus-que-parfait mit être; das Partizip passt sich an: s'était entraînée.", "Typ III")
+mc("Welche Tradition feiert Frankreich am 14. Juillet?", ["den Nationalfeiertag", "das Neujahr", "die Befreiung von Paris", "das Ende des Schuljahrs"], 0,
+   "Am 14. Juli wird der Sturm auf die Bastille 1789 und das Föderationsfest 1790 gefeiert.")
+tf("In Frankreich ist die Chandeleur (2. Februar) bekannt für Crêpes.", True, "Man isst Crêpes am Chandeleur, es ist ein Brauch mit christlichem Ursprung.")
+mc("Wie nennt man eine Gesellschaft, in der Menschen verschiedener Herkunft zusammenleben?", ["une société multiculturelle", "une société monolingue", "une société isolée", "une société privée"], 0,
+   "multi = viele, culturel = kulturell.")
+multi("Welche Werte nennt der Lehrplan im Zusammenhang mit der Gesellschaft?", ["la démocratie", "la liberté", "la solidarité", "la dictature"], [0, 1, 2],
+      "Demokratie, Freiheit und Solidarität werden dort genannt.")
+fr("Übersetze: Die Musik hilft mir, mich zu entspannen.", ["La musique m'aide à me détendre.", "La musique m'aide à me relaxer."],
+   "aider quelqu'un à + Infinitiv; me detendre mit reflexivem Pronomen.", "aider à")
+fr("Übersetze: Ich habe das Bild gestern im Museum gesehen.", ["J'ai vu le tableau hier au musée.", "J'ai vu ce tableau hier au musée.",
+                                                              "Hier, j'ai vu le tableau au musée.", "Hier, j'ai vu ce tableau au musée."],
+   "voir → passé composé mit avoir: j'ai vu.", "voir")
+order("Ordne die Etappen einer Bildbeschreibung.",
+      ["Sur ce tableau, on voit un paysage au bord de l'eau.", "Au premier plan, il y a des barques.",
+       "À l'arrière-plan, le soleil se lève.", "Cette œuvre crée une atmosphère calme."],
+      "Einleitung – Vordergrund – Hintergrund – Wirkung.")
+cloze("Ergänze mit lequel: Le tableau devant ___ nous nous arrêtons est de Monet. (maskulin Sg.)", [["lequel"]],
+      "devant + Relativpronomen: lequel (le tableau = maskulin).", "maskulin")
+cloze("Ergänze mit dont: L'artiste ___ je parle est célèbre. (parler de)", [["dont"]], "parler de qqn → dont: l'artiste dont je parle.", "de")
+mc("Welche Aussage über Kunstströmungen ist richtig?", ["Der Impressionismus kam im 19. Jahrhundert auf.", "Der Surrealismus entstand im 15. Jahrhundert.",
+                                                        "Der Impressionismus ist eine Musikrichtung des 21. Jahrhunderts.", "Der Expressionismus kommt aus China."], 0,
+   "Impressionismus: ab ca. 1870; Surrealismus: ab 1924; Expressionismus: ab 1905 vor allem in Deutschland.")
+free("Stelle in 5–6 Sätzen einen Künstler, eine Musikerin oder einen Sportler vor, den du bewunderst, und begründe deine Wahl.",
+     "J'admire Zinédine Zidane parce qu'il a gagné la Coupe du monde en 1998. Il est un exemple de travail et de calme. Bien qu'il "
+     "soit très célèbre, il reste modeste. À mon avis, il montre que le talent seul ne suffit pas, il faut aussi s'entraîner. "
+     "C'est pourquoi je l'admire.",
+     ["Person genannt und vorgestellt", "mindestens zwei Gründe", "eine Konstruktion mit Konnektor", "eigene Meinung", "verständliche Sätze"])
+
+# ------------------------------------------------------------------ Le monde du travail (Kl. 11/12)
+topic("travail")
+vocab([
+    ("l'orientation professionnelle", "die Berufsorientierung", ["die Berufsberatung"]), ("le métier", "der Beruf", []),
+    ("le stage", "das Praktikum", []), ("l'apprentissage", "die Ausbildung", ["die Lehre"]),
+    ("la candidature", "die Bewerbung", []), ("la lettre de motivation", "das Bewerbungsschreiben", ["das Motivationsschreiben", "der Motivationsbrief"]),
+    ("le curriculum vitae", "der Lebenslauf", []), ("l'entretien d'embauche", "das Vorstellungsgespräch", ["das Bewerbungsgespräch"]),
+    ("le chômage", "die Arbeitslosigkeit", []), ("l'emploi", "die Stelle", ["der Arbeitsplatz", "die Beschäftigung"]),
+    ("le salaire", "das Gehalt", ["der Lohn"]), ("le contrat à durée indéterminée", "der unbefristete Arbeitsvertrag", ["der unbefristete Vertrag"]),
+    ("le télétravail", "die Telearbeit", ["das Homeoffice", "das mobile Arbeiten"]), ("l'entreprise", "das Unternehmen", ["die Firma"]),
+    ("le syndicat", "die Gewerkschaft", []), ("la grève", "der Streik", []),
+    ("les conditions de travail", "die Arbeitsbedingungen", []), ("la retraite", "der Ruhestand", ["die Rente"]),
+    ("le marché du travail", "der Arbeitsmarkt", []), ("l'innovation", "die Innovation", ["die Neuerung"]),
+], tip="Wortschatz Arbeitswelt: Lerne Kollokationen wie „postuler à un emploi“ und „chercher un stage“.")
+CV = ("Objet : candidature pour un stage de deux semaines\nMadame, Monsieur,\nActuellement élève en première, je souhaiterais "
+      "découvrir le métier d'infirmière dans votre clinique. Je m'intéresse beaucoup aux sciences et je suis très motivée. "
+      "Je suis à votre disposition pour un entretien et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.")
+mc("Worum bewirbt sich die Absenderin?", ["um ein zweiwöchiges Praktikum", "um eine feste Stelle", "um ein Stipendium", "um einen Studienplatz"], 0,
+   "« candidature pour un stage de deux semaines ».", text=CV)
+mc("Welche Textsorte ist das?", ["ein formelles Bewerbungsschreiben", "eine E-Mail an Freunde", "ein Zeitungsartikel", "ein Dialog"], 0,
+   "Man erkennt die Anrede „Madame, Monsieur“ und die förmliche Schlussformel.", text=CV)
+tf("Die Absenderin interessiert sich für Naturwissenschaften.", True, "« Je m'intéresse beaucoup aux sciences ».", text=CV)
+mc("Welche Schlussformel gehört in einen förmlichen Brief?", ["Veuillez agréer, Madame, Monsieur, mes salutations distinguées.",
+                                                              "Bisous !", "À plus !", "Salut et à bientôt !"], 0,
+   "Förmliche Briefe enden mit „Veuillez agréer … mes salutations distinguées“ oder „Cordialement“.")
+mc("Welche Anrede ist korrekt, wenn du den Namen der Person nicht kennst?", ["Madame, Monsieur,", "Salut,", "Chère Léa,", "Hello,"], 0,
+   "Förmliche Anrede ohne Namen: Madame, Monsieur.")
+cloze("Ergänze mit dem conditionnel de politesse: Je ___ découvrir le métier d'infirmière. (souhaiter)", [["souhaiterais"]],
+      "Das conditionnel présent drückt in formellen Briefen höflich einen Wunsch aus.", "-ais")
+cloze("Ergänze: Je serais heureuse que vous ___ à ma candidature. (répondre)", [["répondiez"]],
+      "Nach être heureux que steht der subjonctif; répondre → que vous répondiez.", "vous répondiez")
+mc("Welche Formulierung wirkt in einem Bewerbungsgespräch angemessen?", ["Je serais ravi de rejoindre votre équipe.", "Je veux ce poste, c'est tout.",
+                                                                         "Peu importe.", "Je ne sais pas ce que vous faites."], 0,
+   "Höflich, motiviert, mit conditionnel.")
+match("Ordne die Berufe zu.", [["un infirmier", "ein Krankenpfleger"], ["un ingénieur", "ein Ingenieur"], ["un avocat", "ein Rechtsanwalt"],
+                                ["un boulanger", "ein Bäcker"], ["une institutrice", "eine Grundschullehrerin"]],
+      "Viele Berufsbezeichnungen haben eine feminine Form: -ier/-ière, -eur/-euse, -teur/-trice.")
+match("Ordne die Begriffe der Bedeutung zu.", [["le CDD", "befristeter Arbeitsvertrag"], ["le CDI", "unbefristeter Arbeitsvertrag"],
+                                              ["le SMIC", "gesetzlicher Mindestlohn in Frankreich"], ["le Pôle emploi", "frühere Arbeitsagentur (heute France Travail)"],
+                                              ["les congés payés", "bezahlter Urlaub"]],
+      "Abkürzungen der französischen Arbeitswelt: CDD (contrat à durée déterminée), CDI (… indéterminée).")
+mc("Wie viele Stunden beträgt die gesetzliche Wochenarbeitszeit in Frankreich?", ["35 Stunden", "48 Stunden", "40 Stunden", "30 Stunden"], 0,
+   "Seit 2000 gilt die 35-Stunden-Woche; Überstunden sind erlaubt und werden besser bezahlt.")
+tf("In Frankreich dürfen Arbeitnehmer streiken.", True, "Das Streikrecht ist in der Verfassung verankert.")
+TEXTT = ("Depuis la crise sanitaire, le télétravail est devenu courant. Selon une étude, plus de la moitié des salariés souhaitent "
+         "travailler à distance au moins un jour par semaine. Les avantages sont nombreux : moins de trajets, plus de flexibilité. "
+         "Toutefois, certains employés disent se sentir isolés, et il est parfois difficile de séparer vie privée et vie professionnelle.")
+mc("Welchen Vorteil nennt der Text?", ["weniger Wege und mehr Flexibilität", "höheres Gehalt", "längere Arbeitszeit", "mehr Reisen"], 0,
+   "« moins de trajets, plus de flexibilité ».", text=TEXTT)
+mc("Welchen Nachteil nennt der Text?", ["Manche fühlen sich isoliert.", "Das Internet ist zu langsam.", "Die Firmen verlieren Geld.", "Es gibt keine Nachteile."], 0,
+   "« certains employés disent se sentir isolés ».", text=TEXTT)
+tf("Laut Text will nur eine kleine Minderheit der Beschäftigten im Homeoffice arbeiten.", False,
+   "« plus de la moitié des salariés » = mehr als die Hälfte.", text=TEXTT)
+short("Was bedeutet „toutefois“? Antworte auf Deutsch.", ["jedoch", "allerdings", "dennoch", "trotzdem"], "toutefois ist ein Konnektor des Gegensatzes.", text=TEXTT)
+cloze("Ergänze mit dem Relativpronomen: Voilà le métier ___ je rêve. (rêver de)", [["dont"]], "rêver de qqch → dont: le métier dont je rêve.", "rêver de")
+cloze("Ergänze das futur simple: Dans dix ans, nous ___ tous plus à distance. (travailler)", [["travaillerons"]],
+      "futur simple = Infinitiv + Endungen: nous travaillerons.", "-erons")
+cloze("Ergänze: Si tu postules maintenant, tu ___ peut-être le poste. (obtenir, futur simple)", [["obtiendras"]],
+      "Typ I: si + Präsens → futur simple. obtenir → tu obtiendras.", "wie tenir")
+mc("Welcher Satz ist ein Typ-II-Satz?", ["Si j'avais plus d'expérience, je postulerais.", "Si j'ai plus d'expérience, je postulerai.",
+                                          "Si j'avais eu plus d'expérience, j'aurais postulé.", "Si j'aurais plus d'expérience, je postulerais."], 0,
+   "Typ II: si + imparfait → conditionnel présent.")
+fr("Bilde das gérondif von „travailler“ (en …).", ["en travaillant"], "Stamm travaill- + -ant.", "nous travaillons", strict=True)
+cloze("Ergänze das gérondif: Il apprend beaucoup ___ . (travailler dans une équipe: en …)", [["en travaillant"]], "Das gérondif zeigt die Art und Weise: Er lernt viel, indem er arbeitet.",
+      "en + -ant")
+fr("Übersetze: Ich möchte nach dem Abitur ein Studium beginnen.", ["Je voudrais commencer des études après le bac.", "Je voudrais commencer des études après le baccalauréat.",
+                                                                  "Je voudrais faire des études après le bac.", "J'aimerais faire des études après le bac.",
+                                                                  "J'aimerais commencer des études après le bac."],
+   "bac = baccalauréat; des études (Plural). conditionnel für Wünsche.", "études")
+fr("Übersetze: Er hat sich um ein Praktikum beworben.", ["Il a postulé à un stage.", "Il a posé sa candidature pour un stage.", "Il a postulé pour un stage."],
+   "postuler à/pour = sich bewerben; faire acte de candidature.", "postuler")
+mc("Welche Aussage über die berufliche Zukunft ist ein Argument für lebenslanges Lernen?", ["Berufe verändern sich durch neue Techniken.",
+                                                                                         "Man lernt nur bis zum 20. Lebensjahr.",
+                                                                                         "Technik hat keinen Einfluss.", "Berufe bleiben immer gleich."], 0,
+   "Digitalisierung und künstliche Intelligenz verändern Berufsbilder.")
+free("Beschreibe in 6–8 Sätzen deinen Wunschberuf und erkläre, warum er zu dir passt.",
+     "Plus tard, j'aimerais devenir médecin. Je m'intéresse beaucoup à la biologie et j'aime aider les autres. Pour réaliser mon rêve, "
+     "il faut que je fasse de longues études. Bien que ce soit difficile, je suis motivé. En faisant un stage à l'hôpital, "
+     "je pourrai mieux voir si ce métier me convient. En conclusion, c'est un métier exigeant, mais passionnant.",
+     ["Berufswunsch genannt", "Begründung", "subjonctif oder gérondif", "Konnektoren", "verständliche Sätze"])
+
+# ------------------------------------------------------------------ Les médias (Kl. 11/12)
+topic("medias_num")
+vocab([
+    ("les médias", "die Medien", []), ("la presse", "die Presse", []), ("le journaliste", "der Journalist", ["die Journalistin"]),
+    ("la chaîne de télévision", "der Fernsehsender", ["der Sender"]), ("l'article", "der Artikel", []),
+    ("la désinformation", "die Desinformation", ["die Falschinformation"]), ("l'objectivité", "die Objektivität", []),
+    ("l'indépendance", "die Unabhängigkeit", []), ("la liberté de la presse", "die Pressefreiheit", []),
+    ("la publicité", "die Werbung", []), ("les données personnelles", "die persönlichen Daten", ["die personenbezogenen Daten"]),
+    ("la protection des données", "der Datenschutz", []), ("l'algorithme", "der Algorithmus", []),
+    ("l'intelligence artificielle", "die künstliche Intelligenz", ["die KI"]), ("le réseau social", "das soziale Netzwerk", []),
+    ("l'abonné", "der Abonnent", ["die Abonnentin"]), ("le droit à l'image", "das Recht am eigenen Bild", []),
+    ("le harcèlement en ligne", "das Cybermobbing", ["die Belästigung im Internet", "das Mobbing im Internet"]),
+    ("la source", "die Quelle", []), ("vérifier", "überprüfen", ["prüfen", "kontrollieren"]),
+], tip="Wortschatz Medien: Viele Fachbegriffe ähneln dem Englischen, achte auf Genus und Schreibung.")
+MED = ("Selon un sondage, les jeunes de 15 à 24 ans passent plus de trois heures par jour sur les réseaux sociaux. Beaucoup s'informent "
+       "surtout par de courtes vidéos. Les experts mettent en garde : les algorithmes montrent souvent les contenus qui ressemblent à "
+       "ce que l'on a déjà vu, ce qui peut enfermer les utilisateurs dans une « bulle ». Il est donc important que chacun compare "
+       "plusieurs sources avant de croire une information.")
+mc("Wie viel Zeit verbringen die Jugendlichen laut Umfrage täglich in sozialen Netzwerken?", ["mehr als drei Stunden", "weniger als eine Stunde", "genau eine Stunde", "den ganzen Tag"], 0,
+   "« plus de trois heures par jour ».", text=MED)
+mc("Woher beziehen viele junge Leute Informationen?", ["aus kurzen Videos", "aus Büchern", "aus dem Radio", "aus Lexika"], 0, "« s'informent surtout par de courtes vidéos ».", text=MED)
+mc("Welche Gefahr nennen die Fachleute?", ["Algorithmen können Nutzer in einer „Blase“ einschließen.", "Algorithmen löschen alle Videos.",
+                                           "Es gibt keine Gefahren.", "Netzwerke sind verboten."], 0,
+   "« enfermer les utilisateurs dans une bulle ».", text=MED)
+tf("Der Text empfiehlt, mehrere Quellen zu vergleichen.", True, "« il est important que chacun compare plusieurs sources ».", text=MED)
+cloze("Ergänze den subjonctif: Il est important que chacun ___ plusieurs sources. (comparer)", [["compare"]],
+      "il est important que + subjonctif; bei -er-Verben ist que il compare identisch mit dem Indikativ.", "subjonctif", text=MED)
+cloze("Ergänze die Präposition: Les experts mettent ___ garde les utilisateurs. (warnen: mettre … garde)", [["en"]], "mettre en garde = warnen.", "feste Wendung", text=MED)
+short("Was bedeutet „enfermer“? Antworte auf Deutsch.", ["einschließen", "einsperren", "gefangen halten"], "enfermer = einsperren, einschließen.", text=MED)
+mc("Was bedeutet „Les médias doivent respecter la vie privée.“?", ["Medien müssen die Privatsphäre respektieren.", "Medien dürfen alles veröffentlichen.",
+                                                                    "Medien sind privat.", "Medien gehören dem Staat."], 0,
+   "la vie privée = Privatsphäre.")
+multi("Welche Aussagen gehören zur Verantwortung der Medien?", ["Fakten prüfen", "Quellen nennen", "Persönlichkeitsrechte achten", "Gerüchte erfinden"], [0, 1, 2],
+      "Seriöse Medien arbeiten mit überprüften Fakten und achten Persönlichkeitsrechte.")
+match("Ordne die Medienarten zu.", [["la presse écrite", "Zeitungen und Zeitschriften"], ["la radio", "Hörfunk"], ["la télévision", "Fernsehen"],
+                                    ["le podcast", "digitale Audiosendung"], ["le blog", "Online-Tagebuch"]],
+      "Bekannte Medienarten und ihre Bedeutung.")
+match("Ordne die französischen Medien zu.", [["Le Monde", "überregionale Tageszeitung"], ["France Inter", "öffentlich-rechtlicher Radiosender"],
+                                            ["TV5 Monde", "internationaler frankophoner Fernsehsender"], ["Arte", "deutsch-französischer Kultursender"],
+                                            ["RFI", "internationaler Radiosender"]],
+      "Medien aus der französischsprachigen Welt.")
+tf("Reporter ohne Grenzen (RSF) setzt sich für die Pressefreiheit ein.", True, "RSF wurde 1985 in Frankreich gegründet.")
+mc("Welcher Grundsatz schützt in Frankreich die Meinungsfreiheit?", ["die Erklärung der Menschen- und Bürgerrechte von 1789", "der Code Napoléon allein",
+                                                                      "das Gesetz von 1905 über die Trennung von Kirche und Staat",
+                                                                      "die Verfassung von 1791 allein"], 0,
+   "Artikel 11 der Erklärung von 1789 nennt die freie Mitteilung von Gedanken und Meinungen als eines der kostbarsten Rechte.")
+mc("Welche Aussage über Datenschutz in der EU ist richtig?", ["Die DSGVO (RGPD) schützt persönliche Daten.", "Daten dürfen unbegrenzt gespeichert werden.",
+                                                               "Es gibt keinen Datenschutz.", "Nur Frankreich hat Datenschutz."], 0,
+   "RGPD = Règlement général sur la protection des données (DSGVO).")
+cloze("Ergänze das Pronomen y/en: Tu as vérifié l'information ? Oui, je ___ ai vérifiée. (la)", [["l'"]], "Das direkte Objektpronomen la wird vor Vokal zu l'; das Partizip passt sich an: vérifiée.", "Objektpronomen")
+cloze("Ergänze das Passiv: Cet article ___ par un journaliste. (écrire, Präsens Passiv)", [["est écrit"]], "Passiv Präsens: est + écrit (Partizip von écrire).", "être + écrit")
+cloze("Ergänze das Passiv im Plural: Ces vidéos ___ par des millions de personnes. (regarder, Präsens Passiv)", [["sont regardées"]],
+      "Passiv: être + participe passé; das Partizip richtet sich nach videos (feminin Plural): regardées.", "feminin Plural")
+mc("Welcher Satz verwendet das participe présent richtig?", ["Les jeunes, utilisant les réseaux, s'informent vite.", "Les jeunes utilisants les réseaux s'informent vite.",
+                                                             "Les jeunes utilisé les réseaux s'informent vite.", "Les jeunes en utilisé les réseaux s'informent vite."], 0,
+   "Das participe présent ist unveränderlich (utilisant) und ersetzt oft einen Relativsatz.")
+mc("Welche Struktur ersetzt „Comme il utilise les réseaux, …“?", ["Utilisant les réseaux, …", "Utilisé les réseaux, …", "Pour utiliser les réseaux, …", "Après utiliser les réseaux, …"], 0,
+   "Das participe présent kann einen Grund oder eine Gleichzeitigkeit ausdrücken.")
+fr("Bilde das participe présent von „savoir“.", ["sachant"], "savoir ist unregelmäßig: sachant (nicht savant).", "unregelmäßig", strict=True)
+fr("Bilde das participe présent von „avoir“.", ["ayant"], "avoir → ayant; être → étant; savoir → sachant.", "unregelmäßig", strict=True)
+fr("Übersetze: Man sollte Informationen überprüfen, bevor man sie teilt.", ["Il faut vérifier les informations avant de les partager.",
+                                                                          "On devrait vérifier les informations avant de les partager.",
+                                                                          "Il faudrait vérifier les informations avant de les partager."],
+   "avant de + Infinitiv; das Pronomen les steht vor dem Infinitiv.", "avant de + Infinitiv")
+fr("Übersetze: Die Werbung beeinflusst unsere Kaufentscheidungen.", ["La publicité influence nos décisions d'achat.", "La publicité influence nos choix d'achat."],
+   "influencer qqch / influer sur qqch; décision d'achat = Kaufentscheidung.", "influencer")
+mc("Wie nennt man Informationen, die absichtlich falsch verbreitet werden?", ["la désinformation", "l'information", "la formation", "la communication"], 0,
+   "Désinformation = gezielt falsche Informationen. Misinformation (mésinformation) kann auch unabsichtlich sein.")
+mc("Welche Frage hilft zu prüfen, ob eine Quelle seriös ist?", ["Qui a publié cette information et quand ?", "Combien de personnes l'ont aimée ?",
+                                                                 "Est-ce que la photo est jolie ?", "Combien de mots contient-elle ?"], 0,
+   "Herausgeber, Datum und weitere Quellen sind Prüfkriterien.")
+free("Soziale Netzwerke: Chancen oder Risiken? Nimm in 6–8 Sätzen Stellung.",
+     "Les réseaux sociaux offrent beaucoup de chances : on reste en contact avec ses amis et on découvre de nouvelles idées. "
+     "Cependant, les algorithmes peuvent enfermer les utilisateurs dans une bulle, et le harcèlement en ligne est un vrai problème. "
+     "À mon avis, il faut que les jeunes apprennent à vérifier les sources. Bien que les réseaux soient pratiques, ils ne doivent pas "
+     "remplacer le contact réel. En conclusion, les risques sont réels, mais on peut les réduire avec de l'éducation aux médias.",
+     ["Position", "Pro und Contra", "Konnektoren und subjonctif", "eigene Meinung", "Schluss"])
+
+# ------------------------------------------------------------------ Les enjeux de la mondialisation (Kl. 11/12)
+topic("mondialisation")
+vocab([
+    ("la mondialisation", "die Globalisierung", []), ("le changement climatique", "der Klimawandel", []),
+    ("le réchauffement climatique", "die Erderwärmung", ["die globale Erwärmung"]), ("le développement durable", "die nachhaltige Entwicklung", ["die Nachhaltigkeit"]),
+    ("les énergies renouvelables", "die erneuerbaren Energien", []), ("les gaz à effet de serre", "die Treibhausgase", []),
+    ("la biodiversité", "die Artenvielfalt", ["die Biodiversität"]), ("la déforestation", "die Abholzung", ["die Entwaldung"]),
+    ("la montée du niveau de la mer", "der Anstieg des Meeresspiegels", []), ("la sécheresse", "die Dürre", ["die Trockenheit"]),
+    ("la consommation", "der Konsum", ["der Verbrauch"]), ("le commerce équitable", "der faire Handel", ["der Fairtrade-Handel"]),
+    ("la délocalisation", "die Verlagerung ins Ausland", ["die Auslagerung"]), ("l'empreinte carbone", "der CO2-Fußabdruck", ["der ökologische Fußabdruck"]),
+    ("le recyclage", "das Recycling", ["die Wiederverwertung"]), ("l'organisation non gouvernementale", "die Nichtregierungsorganisation", ["die NGO"]),
+    ("la pollution", "die Verschmutzung", ["die Umweltverschmutzung"]), ("l'accord de Paris", "das Pariser Abkommen", ["das Klimaabkommen von Paris"]),
+    ("la transition écologique", "die ökologische Wende", ["der ökologische Wandel"]), ("la sensibilisation", "die Sensibilisierung", ["die Aufklärung"]),
+], tip="Wortschatz Umwelt: Lerne die Wörter in Gruppen zu Ursachen, Folgen und Lösungen.")
+CLIM = ("Le changement climatique se manifeste par des étés plus chauds, des tempêtes plus fréquentes et la fonte des glaciers. "
+        "En 2015, 195 pays ont adopté l'accord de Paris afin de limiter le réchauffement à bien moins de deux degrés. "
+        "Pour y arriver, il faut que les pays réduisent leurs émissions de gaz à effet de serre. Les scientifiques affirment "
+        "que chacun peut contribuer, par exemple en évitant l'avion pour de courts trajets.")
+mc("Was ist das Ziel des Pariser Abkommens?", ["die Erderwärmung begrenzen", "den Handel erhöhen", "Atomwaffen verbieten", "Flughäfen bauen"], 0,
+   "« limiter le réchauffement à bien moins de deux degrés ».", text=CLIM)
+mc("Welche Folge des Klimawandels wird genannt?", ["das Abschmelzen der Gletscher", "kältere Sommer", "weniger Stürme", "mehr Schnee im Sommer"], 0,
+   "« la fonte des glaciers ».", text=CLIM)
+tf("Laut Text können auch einzelne Personen etwas beitragen.", True, "« chacun peut contribuer ».", text=CLIM)
+cloze("Ergänze den subjonctif: Il faut que les pays ___ leurs émissions. (réduire)", [["réduisent"]], "réduire → que ils réduisent.", "subjonctif von réduire", text=CLIM)
+cloze("Ergänze das gérondif: On peut contribuer ___ l'avion pour de courts trajets. (éviter: en …)", [["en évitant"]], "Das gérondif drückt die Art und Weise aus.", "en + -ant", text=CLIM)
+short("Was bedeutet „afin de“? Antworte auf Deutsch.", ["um zu", "damit", "um … zu"], "afin de + Infinitiv = um … zu.", text=CLIM)
+mc("Welche Ausdrucksweise passt zu einem Ziel? „... il faut des mesures concrètes.“", ["Pour que le climat reste stable,", "Bien que le climat reste stable,", "Parce que le climat reste stable,", "Dès que le climat reste stable,"], 0,
+   "pour que + subjonctif drückt einen Zweck aus.")
+cloze("Ergänze den subjonctif: Nous recyclons afin que la planète ___ propre. (rester)", [["reste"]], "afin que + subjonctif; rester → qu'elle reste.", "afin que + subjonctif")
+mc("Welcher Satz ist richtig?", ["Bien que les énergies renouvelables soient chères, elles se développent.", "Bien que les énergies renouvelables sont chères, elles se développent.",
+                                 "Bien que les énergies renouvelables seront chères, elles se développent.", "Bien que les énergies renouvelables étaient chères, elles se développent."], 0,
+   "bien que + subjonctif présent: soient.")
+match("Ordne Ursache und Folge zu.", [["la déforestation", "Verlust der Artenvielfalt"], ["les gaz à effet de serre", "Erderwärmung"],
+                                      ["la pollution de l'eau", "Gefährdung der Gesundheit"], ["la surconsommation", "mehr Abfall"],
+                                      ["la sécheresse", "Ernteausfälle"]],
+      "Viele Umweltprobleme hängen zusammen.")
+match("Ordne die Maßnahmen zu.", [["recycler", "Abfall wiederverwerten"], ["économiser l'énergie", "weniger Strom verbrauchen"],
+                                 ["prendre le train", "umweltfreundlich reisen"], ["acheter local", "regionale Produkte kaufen"],
+                                 ["planter des arbres", "CO2 binden"]],
+      "Kleine Maßnahmen im Alltag.")
+tf("Frankreich erzeugt einen großen Teil seines Stroms mit Kernenergie.", True,
+   "Richtig, rund 60–70 Prozent. Die Rolle der Atomkraft wird in der Gesellschaft kontrovers diskutiert.")
+tf("Der Klimagipfel von 2015, der das Abkommen von Paris beschloss, fand in Paris statt.", True, "Es war die COP21 im Dezember 2015.")
+mc("Was ist „le commerce équitable“?", ["ein Handel mit fairen Preisen für Erzeuger", "ein Handel nur mit Luxusgütern", "ein Schwarzmarkt", "ein Handel ohne Regeln"], 0,
+   "Fairer Handel will Erzeugern faire Preise und bessere Bedingungen garantieren.")
+mc("Welche Gruppe von Ländern ist besonders vom Anstieg des Meeresspiegels bedroht?", ["kleine Inselstaaten", "Binnenländer in den Alpen", "Wüstenstädte", "Polarstationen"], 0,
+   "Inselstaaten im Pazifik und im Indischen Ozean sind stark gefährdet.")
+mc("Wofür steht „le développement durable“?", ["wirtschaftliche, soziale und ökologische Ziele gleichzeitig", "schnelles Wachstum um jeden Preis",
+                                               "nur Umweltschutz ohne Wirtschaft", "reiner Konsum"], 0,
+   "Nachhaltigkeit verbindet Wirtschaft, Soziales und Umwelt.")
+mc("Welche Aussage über die Globalisierung ist richtig?", ["Sie verbindet Länder wirtschaftlich und kulturell.", "Sie betrifft nur Banken.",
+                                                           "Sie verbietet den Handel.", "Sie endet an den Grenzen Europas."], 0,
+   "Globalisierung = weltweite Verflechtung von Handel, Kommunikation, Kultur.")
+cloze("Ergänze mit dem Relativpronomen dont: C'est un problème ___ on parle beaucoup. (parler de)", [["dont"]], "parler de qqch → dont.", "de")
+cloze("Ergänze mit lequel/laquelle: La région dans ___ il habite souffre de sécheresse. (feminin Sg.)", [["laquelle"]], "dans + laquelle bei feminin Singular.", "région = feminin")
+fr("Übersetze: Ich habe weniger Fleisch gegessen, damit ich die Umwelt schütze.", ["J'ai mangé moins de viande pour que je protège l'environnement.",
+                                                                              "J'ai mangé moins de viande afin de protéger l'environnement.",
+                                                                              "J'ai mangé moins de viande pour protéger l'environnement.",
+                                                                              "J'ai mangé moins de viande afin que je protège l'environnement."],
+   "Bei gleichem Subjekt steht pour/afin de + Infinitiv; bei verschiedenen Subjekten pour que + subjonctif.", "pour + Infinitiv")
+fr("Übersetze: Die Abholzung ist eine große Gefahr für die Artenvielfalt.", ["La déforestation est un grand danger pour la biodiversité.",
+                                                                           "La déforestation est une grande menace pour la biodiversité.",
+                                                                           "La déforestation est un danger important pour la biodiversité."],
+   "danger ist maskulin: un grand danger; menace ist feminin: une grande menace.", "Genus")
+order("Ordne die Sätze zu einer Argumentation.", ["Le climat change à cause des activités humaines.", "Les conséquences sont déjà visibles dans le monde entier.",
+                                                   "C'est pourquoi il faut agir rapidement.", "Chacun peut contribuer à protéger la planète."],
+      "Ursache – Folgen – Handlungsbedarf – Appell.")
+mc("Welche Zeitform steht in „Si nous n'agissons pas, la situation empirera.“?", ["futur simple", "imparfait", "conditionnel", "passé composé"], 0,
+   "si + Präsens → futur simple (Typ I): empirera.")
+cloze("Ergänze das conditionnel: Si tous les pays coopéraient, la situation ___ meilleure. (être)", [["serait"]], "Typ II: si + imparfait → conditionnel présent.", "Typ II")
+free("Was sollte deine Schule für den Umweltschutz tun? Formuliere in 6–8 Sätzen mindestens drei konkrete Vorschläge.",
+     "À mon avis, notre école devrait faire plus pour l'environnement. D'abord, il faut que nous recyclions mieux nos déchets. "
+     "Ensuite, on pourrait installer des panneaux solaires sur le toit. De plus, afin de réduire la consommation d'énergie, on pourrait éteindre les lumières dans les salles vides. "
+     "Bien que cela coûte de l'argent, ces mesures aideraient aussi à économiser à long terme.",
+     ["drei konkrete Vorschläge", "Konnektoren", "ein subjonctif oder conditionnel", "Begründung", "verständliche Sätze"])
+
 # @@NEU@@
 
 
@@ -1841,9 +2561,9 @@ def main(out):
     qs = [json.dumps({k: v for k, v in t.items() if k not in ("id", "explain", "hint")}, sort_keys=True) for t in T]
     dup = {q for q in qs if qs.count(q) > 1}
     assert not dup, dup
-    pack = {"subject": "franzoesisch", "version": 1, "title": "Französisch Klasse 6 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "franzoesisch", "version": 1, "title": "Französisch Klasse 6 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Französisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; "
-                      "Klassenstufen 7/8, 9 und 10; Wiederholung aus Klasse 6",
+                      "Klassenstufen 7/8, 9, 10 und Qualifikationsphase 11/12; Wiederholung aus Klasse 6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

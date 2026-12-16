@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/ethik.json (Ethik, Gymnasium Thüringen, Klasse 5 bis 10).
+"""Erzeugt mathewelt/backend/mathewelt/packs/ethik.json (Ethik, Gymnasium Thüringen, Klasse 5 bis 12).
 
 Aufruf: python tools/gen_ethik.py mathewelt/backend/mathewelt/packs/ethik.json
 
@@ -7,7 +7,9 @@ Grundlage ist der Lehrplan Ethik für den Erwerb der allgemeinen Hochschulreife 
 aus Abschnitt 2.1 (Klassenstufen 5/6) stehen als Wiederholung dabei. Abschnitt 2.3 (Klassenstufen 9/10; der Lehrplan
 beschreibt die Ziele am Ende von Klasse 10) ist in zehn Themen aufgeteilt: Zeit (Ich), Tod, Glücksethiken,
 Menschenbilder, Pflicht- und Nutzenethik (Ich und Wir), Hinduismus und Buddhismus, chinesisches Denken, Menschenwürde
-(Wir und die Anderen), Wahrheitssuche und Gerechtigkeit in der einen Welt (Die Welt und ich).
+(Wir und die Anderen), Wahrheitssuche und Gerechtigkeit in der einen Welt (Die Welt und ich). Abschnitt 4 (Qualifikationsphase, Klassenstufen 11/12) ist in acht Themen zu den
+vier Kantischen Fragen aufgeteilt (Erkenntnis, Argumentation, Freiheit, Demokratie, Ökonomie, Religionsphilosophie,
+Anthropologie, Bio- und Technikethik).
 
 Wissen und Begriffe werden mit mc/match/cloze/short abgefragt. Meinungsfragen gibt es nur als free (höchstens zwei je
 Thema). Sie werden nicht als richtig oder falsch bewertet, sondern danach, ob die Meinung gut begründet ist.
@@ -3598,13 +3600,834 @@ free("Welchen Beitrag zu mehr Gerechtigkeit in der einen Welt kannst du selbst l
      "tragen oder gebraucht kaufen, weil das Ressourcen spart, die auch anderen Menschen und künftigen Generationen zustehen.",
      ["Zwei Möglichkeiten sind genannt.", "Die Wirkung wird begründet.", "Ein Bezug zur globalen Gerechtigkeit ist erkennbar."])
 
+# ------------------------------------------------------------------ Erkenntnistheorie (11/12)
+TOPICS.append({"id": "erkenntnis", "name": "Was kann ich wissen? Erkenntnistheorie", "grade": "11/12"})
+topic("erkenntnis")
+mc("Womit beschäftigt sich die Erkenntnistheorie?", ["mit der Frage, was und wie wir erkennen können und wo die Grenzen des Wissens liegen", "mit der Frage, wie man richtig handelt", "mit der Entstehung des Universums", "mit der Gestaltung von Kunstwerken"], 0,
+   "Die Erkenntnistheorie fragt nach Quellen, Möglichkeiten und Grenzen menschlichen Wissens. Sie gehört zur Frage „Was kann ich wissen?“ von Kant.", "Es geht um Wissen, nicht um Handeln.")
+short("Wie lautet die erste der vier Fragen Kants, mit der sich die Erkenntnistheorie beschäftigt?", ["Was kann ich wissen?", "Was kann ich wissen"],
+      "Kant fasste die Philosophie in vier Fragen: Was kann ich wissen? Was soll ich tun? Was darf ich hoffen? Was ist der Mensch?", "Die vier Fragen beginnen mit „Was ...“.")
+mc("Welche Auffassung vertritt der Rationalismus?", ["Die Vernunft ist die wichtigste Quelle sicherer Erkenntnis.", "Nur Sinneserfahrung führt zu Wissen.", "Wissen ist grundsätzlich unmöglich.", "Wahr ist, was nützlich ist."], 0,
+   "Rationalisten wie Descartes halten das Denken für verlässlicher als die Sinne, weil uns die Sinne täuschen können.", "ratio = Vernunft")
+mc("Welche Auffassung vertritt der Empirismus?", ["Alle Erkenntnis stammt letztlich aus der Erfahrung.", "Die Vernunft kennt angeborene Wahrheiten.", "Die Welt ist nur ein Traum.", "Wissen kommt allein von Autoritäten."], 0,
+   "Empiristen wie Locke und Hume gehen davon aus, dass der Geist zu Beginn wie ein unbeschriebenes Blatt ist und alles aus Erfahrung lernt.", "empeiria = Erfahrung")
+match("Ordne die Denker ihrer Richtung zu.", [["René Descartes", "Rationalismus"], ["John Locke", "Empirismus"], ["David Hume", "Skeptischer Empirismus"], ["Immanuel Kant", "Kritische Philosophie"]],
+      "Kant versuchte, Rationalismus und Empirismus zu verbinden.", "Kant steht dazwischen.")
+cloze("Descartes zweifelte an allem, was bezweifelt werden kann. Nur eines blieb sicher: ___ ergo ___.", [["Cogito", "Ich denke"], ["sum", "ich bin"]],
+      "Der Satz „Ich denke, also bin ich“ (cogito, ergo sum) war für Descartes der feste Punkt, auf dem er sein Wissen aufbauen wollte.", "Der berühmteste Satz von Descartes.")
+mc("Was versteht Descartes unter dem „methodischen Zweifel“?", ["Er zweifelt bewusst an allem, um das wirklich Sichere zu finden.", "Er glaubt grundsätzlich nichts.", "Er zweifelt nur an der Religion.", "Er misstraut nur anderen Menschen."], 0,
+   "Der Zweifel ist bei Descartes kein Ziel, sondern ein Werkzeug: Was auch dem stärksten Zweifel standhält, ist sicher.", "Zweifel als Methode, nicht als Endpunkt.")
+mc("Welches Gedankenexperiment nutzt Descartes, um die Sinne in Frage zu stellen?", ["den „täuschenden Geist“ (genius malignus)", "den Schleier des Nichtwissens", "das Gefangenendilemma", "das Trolley-Problem"], 0,
+   "Descartes stellt sich einen mächtigen Geist vor, der ihn ständig täuscht. Selbst dann müsste er existieren, um getäuscht zu werden.", "Ein böser Geist.")
+tf("Nach Descartes kann ich sicher sein, dass ich existiere, solange ich denke.", True,
+   "Richtig. Selbst wenn alles andere Täuschung wäre, bliebe die Tatsache, dass ich zweifle und damit denke.", "Wer zweifelt, denkt.")
+mc("Wie nennt man eine Erkenntnis, die unabhängig von Erfahrung allein durch Denken gewonnen wird?", ["a priori", "a posteriori", "intuitiv", "empirisch"], 0,
+   "A priori heißt „von vornherein“: Der Satz „2 + 3 = 5“ braucht keine Messung. A posteriori („im Nachhinein“) ist Erkenntnis aus Erfahrung.", "priori = früher")
+mc("Welche Aussage ist ein Beispiel für Erkenntnis a posteriori?", ["Der Teich vor der Schule ist heute zugefroren.", "Alle Junggesellen sind unverheiratet.", "Ein Dreieck hat drei Ecken.", "7 + 5 = 12"], 0,
+   "Dass der Teich zugefroren ist, muss man beobachten. Die anderen drei Sätze sind durch Denken und Definition sicher.", "Was musst du nachschauen?")
+match("Ordne die Fachbegriffe der Erkenntnistheorie zu.", [["a priori", "unabhängig von Erfahrung"], ["a posteriori", "aus Erfahrung gewonnen"], ["analytisches Urteil", "das Prädikat steckt schon im Subjekt"], ["synthetisches Urteil", "es kommt neue Information hinzu"]],
+      "Kant unterscheidet Urteile nach Herkunft (a priori/a posteriori) und nach Inhalt (analytisch/synthetisch).", "analytisch = auflösen, synthetisch = zusammensetzen")
+mc("Welches Urteil ist analytisch?", ["Alle Junggesellen sind unverheiratet.", "Das Wasser im See hat 18 Grad.", "Jonas ist größer als Lea.", "Die Sonne scheint heute."], 0,
+   "Im Begriff „Junggeselle“ ist „unverheiratet“ bereits enthalten. Man erfährt nichts Neues über die Welt.", "Steckt das Prädikat schon im Wort?")
+mc("Was meint Kant mit seinem Satz „Gedanken ohne Inhalt sind leer, Anschauungen ohne Begriffe sind blind“?", ["Erkenntnis braucht sowohl Sinneserfahrung als auch Verstandesbegriffe.", "Nur Denken zählt.", "Nur Sehen zählt.", "Begriffe sind überflüssig."], 0,
+   "Für Kant entsteht Erkenntnis erst, wenn Sinneseindrücke (Anschauung) durch den Verstand mit Begriffen geordnet werden.", "Beides ist nötig.")
+mc("Was ist mit dem „Ding an sich“ bei Kant gemeint?", ["die Dinge, wie sie unabhängig von unserer Wahrnehmung sind", "ein besonders schönes Ding", "ein Gegenstand im Museum", "die Summe aller Erfahrungen"], 0,
+   "Nach Kant erkennen wir nur Erscheinungen, also die Dinge, wie sie uns durch unsere Sinne und unser Denken erscheinen, nicht wie sie an sich sind.", "Erscheinung und Ding an sich unterscheiden.")
+cloze("Nach Kant erkennen wir die Welt nur, wie sie uns ___ , nicht wie sie an sich ist. Die Formen der Anschauung sind ___ und Zeit.", [["erscheint"], ["Raum"]],
+      "Raum und Zeit sind für Kant keine Dinge in der Welt, sondern Formen, in denen unser Geist Erfahrungen ordnet.", "Zwei Grundformen unserer Anschauung.")
+mc("Was versteht man unter Skeptizismus?", ["die Haltung, die Möglichkeit sicheren Wissens anzuzweifeln", "den Glauben an eine höhere Macht", "die Überzeugung, alles sei messbar", "die Ablehnung jeder Moral"], 0,
+   "Skeptiker prüfen Behauptungen kritisch. Ein radikaler Skeptiker hält sicheres Wissen für unmöglich, ein methodischer nutzt den Zweifel zur Prüfung.", "skeptesthai = prüfen, untersuchen")
+mc("Wie erklärt David Hume den Satz „Ursache und Wirkung“?", ["Wir beobachten nur, dass auf A immer B folgt, und gewöhnen uns daran, eine notwendige Verbindung zu erwarten.", "Er hält die Kausalität für beweisbar.", "Er hält sie für ein Gesetz Gottes.", "Er leugnet, dass sich Dinge ändern."], 0,
+   "Nach Hume sehen wir Ursachen nie direkt, sondern nur regelmäßige Abfolgen. Dass die Sonne morgen aufgeht, beruht auf Gewohnheit, nicht auf Beweis.", "Gewohnheit statt Beweis.")
+short("Wie nennt man das Problem, dass aus vielen einzelnen Beobachtungen nie sicher auf ein allgemeines Gesetz geschlossen werden kann?", ["Induktionsproblem", "das Induktionsproblem", "Problem der Induktion"],
+      "Auch wenn man tausend weiße Schwäne sieht, folgt daraus nicht sicher, dass alle Schwäne weiß sind. Dieses Problem beschrieb Hume.", "Schluss vom Einzelnen auf das Allgemeine.")
+mc("Welches Beispiel passt zur Induktion?", ["Aus vielen beobachteten weißen Schwänen wird gefolgert: Alle Schwäne sind weiß.", "Aus „Alle Menschen sind sterblich“ und „Mia ist ein Mensch“ folgt „Mia ist sterblich“.", "Man rät einfach.", "Man liest es in einem Buch."], 0,
+   "Induktion schließt vom Besonderen auf das Allgemeine. Der zweite Schluss ist eine Deduktion (vom Allgemeinen auf das Besondere).", "Vom Einzelfall zur Regel.")
+mc("Was kennzeichnet einen deduktiven Schluss?", ["Wenn die Prämissen wahr sind, ist die Folgerung zwingend wahr.", "Er beruht nur auf Wahrscheinlichkeit.", "Er geht vom Einzelfall zur Regel.", "Er ist immer falsch."], 0,
+   "Ein gültiger deduktiver Schluss erweitert allerdings kein Wissen über das hinaus, was schon in den Prämissen steckt.", "de-ducere = herleiten")
+mc("Welche These vertritt Karl Popper zur Naturwissenschaft?", ["Theorien lassen sich nicht endgültig beweisen, aber durch Beobachtungen widerlegen (falsifizieren).", "Theorien sind bewiesen, sobald sie oft bestätigt wurden.", "Wissenschaft braucht keine Beobachtung.", "Alle Theorien sind gleich gut."], 0,
+   "Poppers Kritischer Rationalismus: Gute Theorien sind so formuliert, dass sie scheitern könnten. Bewährt ist eine Theorie, die strengen Prüfungen standhält.", "Widerlegen statt beweisen.")
+short("Wie heißt das Prüfverfahren, bei dem man versucht, eine Theorie durch Gegenbeispiele zu widerlegen?", ["Falsifikation", "Falsifizierung", "Falsifizieren", "falsifizieren"],
+      "Ein einziges schwarzes Schwan-Exemplar falsifiziert die Aussage „Alle Schwäne sind weiß“.", "Das Gegenteil von verifizieren.")
+tf("Nach Popper kann man eine allgemeine Theorie durch endlich viele Bestätigungen endgültig beweisen.", False,
+   "Falsch. Nach Popper kann man Theorien nur vorläufig bewähren, aber nie endgültig beweisen. Eine einzige Gegenbeobachtung kann sie widerlegen.", "Denke an den schwarzen Schwan.")
+mc("Welche Aussage ist falsifizierbar?", ["Wasser kocht auf Meereshöhe bei 100 Grad Celsius.", "Irgendwo im Universum gibt es unsichtbare Wesen, die man nie nachweisen kann.", "Es gibt Schicksal.", "Alles ist so, wie es sein soll."], 0,
+   "Falsifizierbar ist nur, was durch Beobachtung widerlegt werden könnte. Bei den anderen Aussagen wäre nie ein widerlegendes Ergebnis denkbar.", "Könnte man sie testen und widerlegen?")
+mc("Was bedeutet der Begriff „Konstruktivismus“ in der Erkenntnistheorie?", ["Wirklichkeit, wie wir sie erleben, wird vom erkennenden Subjekt aktiv mitgestaltet.", "Man baut Häuser nach Plan.", "Es gibt nur objektive Fakten.", "Erkenntnis ist angeboren."], 0,
+   "Konstruktivisten betonen, dass Wahrnehmung kein Abbild ist, sondern vom Gehirn aufgebaut wird. Das schließt nicht aus, dass es eine Außenwelt gibt.", "Wahrnehmung ist ein aktiver Vorgang.")
+mc("Welches Phänomen zeigt, dass Wahrnehmung nicht einfach ein Abbild der Wirklichkeit ist?", ["optische Täuschungen", "der Sonnenaufgang", "Hunger", "Müdigkeit"], 0,
+   "Bei Kippbildern oder der Müller-Lyer-Täuschung sehen wir etwas, das objektiv nicht so ist. Das Gehirn interpretiert Reize.", "Zwei gleich lange Linien wirken verschieden lang.")
+mc("Welches Bild entwirft Platon im Höhlengleichnis, um Erkenntnis zu erklären?", ["Gefangene halten Schatten an der Wand für die Wirklichkeit, bis einer die Welt draußen sieht.", "Eine Familie wohnt in einer Berghöhle.", "Eine Reise zum Mond.", "Ein Streit um Besitz."], 0,
+   "Platon will zeigen, dass Menschen im Alltag oft nur Abbilder erkennen und der Weg zur wahren Erkenntnis ein Aufstieg durch Lernen und Denken ist.", "Schatten an der Wand.")
+mc("Wofür steht im Höhlengleichnis das Sonnenlicht draußen?", ["für die Idee des Guten, die höchste Erkenntnis", "für die Gefahr", "für das Fernsehen", "für das Vergessen"], 0,
+   "Die Sonne steht bei Platon für die Idee des Guten, die alles andere erst erkennbar macht.", "Höchste Erkenntnis.")
+order("Ordne den Weg des Gefangenen im Höhlengleichnis.", ["Gefangene sehen nur Schatten an der Wand", "einer wird befreit und sieht das Feuer", "er tritt hinaus ans Sonnenlicht", "er kehrt zurück und will den anderen davon erzählen"],
+      "Platon beschreibt den Aufstieg als mühsamen Prozess. Wer zurückkehrt, wird von den anderen oft nicht verstanden.", "Beginne mit der Fesselung.")
+mc("Welche Position vertritt der Realismus in der Erkenntnistheorie?", ["Es gibt eine vom Betrachter unabhängige Wirklichkeit, die wir zumindest teilweise erkennen können.", "Nur Gedanken existieren.", "Alles ist Meinung.", "Es gibt keine Wahrheit."], 0,
+   "Realisten gehen davon aus, dass die Welt auch dann existiert, wenn niemand sie wahrnimmt. Das Gegenstück ist z. B. der Idealismus.", "Real = wirklich.")
+match("Ordne die Position der Kernaussage zu.", [["Realismus", "Die Welt existiert unabhängig von unserem Geist."], ["Idealismus", "Wirklichkeit ist wesentlich geistig oder vom Geist geprägt."], ["Skeptizismus", "Sicheres Wissen ist fraglich."], ["Pragmatismus", "Wahr ist, was sich in der Praxis bewährt."]],
+      "Jede Position beantwortet die Frage nach dem Verhältnis von Geist und Wirklichkeit anders.", "Vier Haltungen zu Wirklichkeit und Wahrheit.")
+mc("Wer sagte: „Ich weiß, dass ich nichts weiß“ (nach Platons Darstellung)?", ["Sokrates", "Aristoteles", "Kant", "Nietzsche"], 0,
+   "Sokrates meinte damit, dass er sich seiner Unwissenheit bewusst ist. Das gilt als Beginn des philosophischen Fragens.", "Der Lehrer Platons.")
+tf("Wenn man eine Allaussage („Alle X sind Y“) prüft: Ein einziges Gegenbeispiel genügt, um sie zu widerlegen.", True,
+   "Richtig. Allaussagen lassen sich durch einen Gegenfall widerlegen, aber nie durch noch so viele Bestätigungen endgültig beweisen.", "Ein schwarzer Schwan genügt.")
+cloze("Das Gehirn ___ Reize aus der Umwelt und erzeugt daraus ein Bild der Welt. Dieses Bild nennt man ___ .", [["verarbeitet", "interpretiert"], ["Wahrnehmung"]],
+      "Wahrnehmung ist kein Foto der Wirklichkeit, sondern eine Leistung des Gehirns auf Grundlage von Sinnesreizen.", "Sinneseindrücke werden verarbeitet.")
+mc("Wie nennt man die Haltung, ein Urteil bewusst zurückzuhalten, solange die Gründe nicht ausreichen?", ["Urteilsenthaltung (Epoché)", "Voreingenommenheit", "Gewohnheit", "Intuition"], 0,
+   "Die antiken Skeptiker empfahlen, bei unklarer Lage kein Urteil zu fällen und so zu innerer Ruhe zu finden.", "Zurückhalten.")
+mc("Was ist ein Beispiel für einen Zirkelschluss?", ["„Die Zeitung hat recht, denn sie schreibt, dass sie immer recht hat.“", "„Es regnet, also ist die Straße nass.“", "„Alle Vögel haben Federn, Pinguine sind Vögel, also haben sie Federn.“", "„Ich habe Hunger, also esse ich.“"], 0,
+   "Beim Zirkelschluss wird das, was bewiesen werden soll, schon vorausgesetzt.", "Die Behauptung begründet sich selbst.")
+mc("Was ist mit „Intersubjektivität“ gemeint?", ["Aussagen, die von mehreren Personen unabhängig nachprüfbar sind", "ein sehr persönliches Gefühl", "eine Lüge", "ein Geheimnis"], 0,
+   "Wissenschaftliche Ergebnisse sollen nachprüfbar sein, nicht nur für eine Person gelten. Das macht sie belastbarer als bloße Meinung.", "Von mehreren überprüfbar.")
+tf("Ein Wissensanspruch gilt in der Philosophie klassisch als begründet, wenn er wahr, geglaubt und gut begründet ist.", True,
+   "Richtig. Diese Definition von Wissen als „wahre, gerechtfertigte Überzeugung“ geht auf Platon zurück und wird bis heute diskutiert.", "Drei Bedingungen.")
+short("Welcher Philosoph schrieb die „Kritik der reinen Vernunft“?", ["Immanuel Kant", "Kant"],
+      "Die „Kritik der reinen Vernunft“ (1781) ist Kants Hauptwerk der Erkenntnistheorie. Er untersucht darin Möglichkeiten und Grenzen der Vernunft.", "Aufklärer aus Königsberg.")
+short("Wie nennt Kant die Epoche, in der Menschen den Mut haben sollen, sich ihres eigenen Verstandes zu bedienen?", ["Aufklärung", "die Aufklärung"],
+      "Kant schrieb 1784: „Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit.“", "Sapere aude!")
+mc("Was bedeutet „Sapere aude!“, das Motto der Aufklärung?", ["Wage zu wissen! Habe Mut, dich deines eigenen Verstandes zu bedienen.", "Glaube und gehorche!", "Schweige und lerne!", "Folge der Mehrheit!"], 0,
+   "Kant übernahm den lateinischen Spruch als Wahlspruch der Aufklärung.", "Wage zu wissen.")
+mc("Warum ist die Aussage „Ich habe es selbst gesehen“ als Beweis nicht immer ausreichend?", ["Wahrnehmung und Erinnerung können täuschen.", "Weil Sehen verboten ist.", "Weil nur Messgeräte sehen können.", "Weil alle Menschen lügen."], 0,
+   "Augenzeugen irren sich häufiger, als man denkt. Deshalb prüft man Aussagen möglichst mit mehreren Quellen und Methoden.", "Auch Zeugen können sich irren.")
+multi("Welche Quellen von Erkenntnis nennt die Erkenntnistheorie?", ["Sinneswahrnehmung", "Vernunft und logisches Denken", "Zeugnis anderer (Überlieferung)", "Zufälliges Raten", "Würfeln"], [0, 1, 2],
+      "Wahrnehmung, Vernunft und das Zeugnis anderer sind klassische Wissensquellen. Raten und Würfeln begründen kein Wissen.", "Drei sind seriöse Quellen.")
+multi("Welche Aussagen gehören zur Erkenntnistheorie Kants?", ["Wir erkennen Erscheinungen, nicht Dinge an sich.", "Raum und Zeit sind Formen unserer Anschauung.", "Erkenntnis braucht Anschauung und Begriffe.", "Erkenntnis ist nur durch Zufall möglich.", "Es gibt keine Erfahrung."], [0, 1, 2],
+      "Kant nennt seine Philosophie kritisch, weil er die Grenzen der Vernunft untersucht.", "Drei sind kantisch.")
+order("Ordne die Schritte des naturwissenschaftlichen Erkenntnisweges nach Popper.", ["ein Problem oder eine Frage stellen", "eine Hypothese aufstellen", "eine überprüfbare Folgerung ableiten und testen", "die Hypothese beibehalten oder verwerfen"],
+      "Popper beschreibt Wissenschaft als Kreislauf aus Vermutung und Widerlegungsversuch.", "Am Anfang steht ein Problem.")
+free("Nenne ein Beispiel aus deinem Alltag, bei dem du dich auf deine Wahrnehmung verlassen hast und getäuscht wurdest. Was folgt daraus für den Umgang mit eigenen Eindrücken?",
+     "Ich war sicher, auf dem Bahnsteig meinen Zug gesehen zu haben, doch es war ein anderer. Daraus folgt für mich: Eindrücke sind wichtig, aber ich sollte sie bei wichtigen Entscheidungen noch einmal prüfen, z. B. mit einem Blick auf die Anzeige.",
+     ["Ein konkretes Beispiel wird genannt.", "Es wird erklärt, warum die Wahrnehmung täuschen kann.", "Eine Folgerung für das eigene Verhalten wird gezogen."])
+free("Descartes meint, wir sollten alles bezweifeln, um sicheres Wissen zu finden. Ist ein solcher Zweifel im Alltag sinnvoll? Begründe deine Meinung.",
+     "Ich halte methodischen Zweifel für sinnvoll, wenn es um wichtige Aussagen geht, etwa bei Nachrichten im Netz. Im Alltag kann man aber nicht alles bezweifeln, sonst käme man nicht zum Handeln. Man sollte also gezielt zweifeln.",
+     ["Eine Position ist erkennbar.", "Die Begründung bezieht sich auf Descartes oder auf Beispiele.", "Vor- und Nachteile des Zweifels werden bedacht."])
+
+# ------------------------------------------------------------------ Wahrheit, Argumentation, Wissenschaft (11/12)
+TOPICS.append({"id": "argumentation", "name": "Wahrheit, Argumentation und Wissenschaftskritik", "grade": "11/12"})
+topic("argumentation")
+mc("Woraus besteht ein Argument mindestens?", ["aus einer Behauptung (These) und mindestens einer Begründung (Prämisse)", "nur aus einer lauten Behauptung", "aus einem Gefühl", "aus einer Frage"], 0,
+   "Ein Argument stützt eine Behauptung durch Gründe. Eine bloße Behauptung ohne Begründung ist noch kein Argument.", "These und Gründe.")
+cloze("Eine ___ ist die Aussage, die man begründen will. Die ___ sind die Gründe, aus denen sie folgen soll.", [["These", "Behauptung", "Konklusion"], ["Prämissen", "Argumente", "Begründungen"]],
+      "Bei Argumentationsanalysen unterscheidet man die Konklusion (Schlussfolgerung) von den Prämissen (Voraussetzungen).", "Gründe nennt man auch Prämissen.")
+short("Wie nennt man die Aussage, die aus den Prämissen eines Arguments folgen soll?", ["Konklusion", "die Konklusion", "Schlussfolgerung", "Folgerung"],
+      "In „Alle Menschen sind sterblich. Mia ist ein Mensch. Also ist Mia sterblich.“ ist der letzte Satz die Konklusion.", "Das Ergebnis des Schlusses.")
+mc("Ein Argument ist logisch gültig (valide), wenn ...", ["die Konklusion zwingend folgt, falls alle Prämissen wahr sind", "die Konklusion wahr ist", "viele Menschen zustimmen", "es kurz ist"], 0,
+   "Gültigkeit betrifft nur die Form des Schlusses. Ein gültiger Schluss mit falscher Prämisse führt trotzdem nicht zu einer sicher wahren Konklusion.", "Es geht um die Form des Schlusses.")
+mc("Wann ist ein Argument „stichhaltig“ (sound)?", ["wenn es gültig ist und alle Prämissen wahr sind", "wenn es spannend klingt", "wenn es von einer Autorität stammt", "wenn es in einem Buch steht"], 0,
+   "Stichhaltig ist ein Argument, wenn Form und Inhalt stimmen: gültiger Schluss und wahre Prämissen.", "Zwei Bedingungen.")
+mc("Welcher Schluss ist gültig?", ["Alle Vögel haben Federn. Spatzen sind Vögel. Also haben Spatzen Federn.", "Manche Vögel fliegen. Pinguine sind Vögel. Also fliegen Pinguine.", "Es regnet. Also ist heute Montag.", "Jonas ist nett. Also sind alle nett."], 0,
+   "Nur der erste Schluss folgt zwingend aus den Prämissen. Die anderen ziehen unzulässige Folgerungen.", "Allaussage plus Einzelfall.")
+mc("Was ist ein Ad-hominem-Argument?", ["Man greift die Person statt ihres Arguments an.", "Man nennt eine Statistik.", "Man stellt eine Frage.", "Man gibt ein Beispiel."], 0,
+   "„Das kann nicht stimmen, du bist doch selbst unsportlich“ sagt nichts darüber, ob die Aussage stimmt.", "ad hominem = gegen den Menschen")
+mc("Welcher Satz ist ein Strohmann-Argument?", ["Man verzerrt die Position des anderen und widerlegt dann die verzerrte Version.", "Man baut ein Haus aus Stroh.", "Man stimmt zu.", "Man nennt Quellen."], 0,
+   "Beim Strohmann wird eine schwache Version der gegnerischen Meinung aufgebaut, die leicht umzustoßen ist.", "Eine Puppe, die man leicht umwirft.")
+mc("Was ist ein Fehlschluss des „falschen Dilemmas“?", ["Es werden nur zwei Möglichkeiten genannt, obwohl es weitere gibt.", "Es gibt keine Möglichkeit.", "Man hat drei Optionen.", "Man trifft keine Entscheidung."], 0,
+   "„Entweder du bist für mich oder gegen mich“ blendet Zwischenpositionen aus.", "Entweder-oder, obwohl mehr möglich ist.")
+mc("Was ist ein Autoritätsargument?", ["Eine Aussage gilt als wahr, nur weil eine bekannte Person sie vertritt.", "Eine Aussage wird durch Experiment geprüft.", "Eine Aussage wird verneint.", "Eine Aussage wird wiederholt."], 0,
+   "Experten können Hinweise liefern, aber auch sie müssen ihre Behauptungen begründen können. „Es steht in der Zeitung“ ist kein Beweis.", "Jemand Bekanntes sagt es.")
+match("Ordne den Fehlschluss seiner Beschreibung zu.", [["Ad hominem", "Die Person wird angegriffen statt ihrer Aussage."], ["Strohmann", "Die Gegenposition wird verzerrt dargestellt."], ["Falsches Dilemma", "Es werden nur zwei Optionen genannt."], ["Zirkelschluss", "Die Behauptung wird mit sich selbst begründet."]],
+      "Fehlschlüsse klingen oft überzeugend, sind aber logisch fehlerhaft. Wer sie erkennt, kann sich besser schützen.", "Vier typische Denkfehler.")
+mc("Welche Aussage ist ein „Schluss von der Mehrheit“?", ["„Das stimmt, weil alle es glauben.“", "„Das stimmt, weil ich es gemessen habe.“", "„Das stimmt, weil es logisch folgt.“", "„Das stimmt, weil es sich widerspruchsfrei ableiten lässt.“"], 0,
+   "Dass viele etwas glauben, macht es nicht wahr. Früher glaubten die meisten, die Erde sei eine Scheibe.", "Viele sagen es, also stimmt es?")
+mc("Warum ist „Korrelation ist nicht Kausalität“ ein wichtiger Grundsatz?", ["Zwei Dinge können zusammen auftreten, ohne dass eines das andere verursacht.", "Weil Statistik immer falsch ist.", "Weil Ursachen nicht existieren.", "Weil Zahlen nichts bedeuten."], 0,
+   "Beispiel: Im Sommer steigen Eisverkäufe und Badeunfälle, doch das Eis verursacht keine Unfälle; beide hängen mit der Hitze zusammen.", "Eis und Badeunfälle im Sommer.")
+tf("Wenn zwei Ereignisse oft gemeinsam auftreten, ist das eine immer die Ursache des anderen.", False,
+   "Falsch. Es kann einen dritten Faktor geben oder reiner Zufall sein.", "Denke an das Eis und die Badeunfälle.")
+mc("Was bedeutet der Begriff „Verifikation“?", ["Bestätigung der Wahrheit einer Aussage durch Prüfung", "Widerlegung", "Verbot", "Erfindung"], 0,
+   "Verifizieren heißt „wahr machen“. Poppers Falsifikation ist das Gegenstück: widerlegen.", "veritas = Wahrheit")
+mc("Welche Wahrheitstheorie besagt, dass eine Aussage wahr ist, wenn sie mit den Tatsachen übereinstimmt?", ["Korrespondenztheorie", "Kohärenztheorie", "Konsenstheorie", "Pragmatische Theorie"], 0,
+   "„Es regnet“ ist wahr, wenn es tatsächlich regnet. Dieser Gedanke geht auf Aristoteles zurück.", "Korrespondenz = Entsprechung.")
+mc("Was besagt die Kohärenztheorie der Wahrheit?", ["Eine Aussage ist wahr, wenn sie widerspruchsfrei zu anderen als wahr geltenden Aussagen passt.", "Wahr ist, was alle sagen.", "Wahr ist, was nützt.", "Wahr ist, was man fühlt."], 0,
+   "Kohärenz heißt Zusammenhang: Ein Netz von Aussagen muss in sich stimmig sein.", "Stimmigkeit im Ganzen.")
+mc("Was besagt die Konsenstheorie der Wahrheit (Habermas)?", ["Wahr ist, worauf sich vernünftige Gesprächspartner unter fairen Bedingungen einigen würden.", "Wahr ist, was der Lehrer sagt.", "Wahr ist, was man sieht.", "Wahr ist, was man gerne hört."], 0,
+   "Konsens heißt Übereinstimmung. Entscheidend sind faire Bedingungen: Alle dürfen sprechen, niemand wird gezwungen.", "Einigung unter fairen Bedingungen.")
+match("Ordne die Wahrheitstheorie dem Kerngedanken zu.", [["Korrespondenztheorie", "Aussage und Tatsache stimmen überein"], ["Kohärenztheorie", "Aussage passt widerspruchsfrei ins System"], ["Konsenstheorie", "Einigung unter fairen Bedingungen"], ["Pragmatische Theorie", "Aussage bewährt sich in der Praxis"]],
+      "Jede Theorie betont einen anderen Aspekt von Wahrheit.", "Vier Antworten auf „Was ist Wahrheit?“")
+mc("Was ist ein typisches Merkmal der Pseudowissenschaft?", ["Sie ist nicht überprüfbar und weicht Kritik aus.", "Sie nutzt Experimente.", "Sie veröffentlicht Daten.", "Sie lässt Kritik zu."], 0,
+   "Pseudowissenschaften wirken wissenschaftlich, erfüllen aber deren Standards nicht, z. B. Überprüfbarkeit und Offenheit für Widerlegung.", "Nicht prüfbar, nicht widerlegbar.")
+mc("Was ist ein Beispiel für Pseudowissenschaft?", ["Astrologie, die aus Sternbildern Charakter und Zukunft vorhersagt", "Astronomie", "Physik", "Medizin"], 0,
+   "Studien zeigen, dass Horoskope Vorhersagen nicht besser treffen als Zufall. Astronomie dagegen erforscht Himmelskörper mit Messungen.", "Sternzeichen und Schicksal.")
+mc("Was ist der Barnum-Effekt?", ["Man hält vage, allgemeine Aussagen für treffend auf die eigene Person.", "Man hört schlecht.", "Man sieht doppelt.", "Man vergisst Namen."], 0,
+   "„Du bist manchmal unsicher, aber oft stark“ passt auf fast jeden. Horoskope nutzen das aus.", "Passt auf jeden.")
+mc("Was versteht man unter Bestätigungsfehler (Confirmation Bias)?", ["Man beachtet vor allem Informationen, die die eigene Meinung bestätigen.", "Man bestätigt Verträge.", "Man lernt sehr schnell.", "Man misstraut allem."], 0,
+   "Das Phänomen erschwert unvoreingenommenes Urteilen, im Alltag wie in der Wissenschaft.", "Man sucht, was man schon glaubt.")
+tf("Wissenschaftliche Theorien sind beliebig und deshalb nicht besser als persönliche Meinungen.", False,
+   "Falsch. Wissenschaftliche Aussagen werden überprüft, veröffentlicht und von anderen kritisiert. Das macht sie belastbarer als bloße Meinungen, auch wenn sie nicht endgültig sind.", "Prüfung macht den Unterschied.")
+mc("Was bedeutet „Peer-Review“ in der Wissenschaft?", ["Fachleute prüfen eine Veröffentlichung, bevor sie erscheint.", "Ein Freundesbesuch.", "Eine Umfrage.", "Ein Abschreiben."], 0,
+   "Peer-Review sichert Qualität, kann aber Fehler nicht völlig ausschließen.", "peer = Gleichgestellter.")
+mc("Welche Aussage über Verschwörungserzählungen trifft zu?", ["Sie erklären Ereignisse mit geheimen Plänen Mächtiger und sind meist nicht widerlegbar.", "Sie sind meist gut belegt.", "Sie sind immer wissenschaftlich.", "Sie bieten offene Prüfmöglichkeiten."], 0,
+   "Jede Gegenevidenz wird als Teil der Verschwörung gedeutet. Damit kann die Behauptung nie scheitern und ist nicht falsifizierbar.", "Immer „alles gehört dazu“.")
+mc("Woran erkennt man seriöse Informationsquellen eher?", ["Autor und Quelle sind genannt, Aussagen sind belegt und überprüfbar.", "Sie sind anonym und emotional.", "Sie haben viele Ausrufezeichen.", "Sie wurden oft geteilt."], 0,
+   "Quellenkritik fragt: Wer sagt das? Mit welcher Absicht? Wie ist es belegt? Gibt es andere Quellen?", "Wer, was, woher?")
+order("Ordne die Schritte der Quellenprüfung.", ["Herkunft und Autor der Information klären", "prüfen, welche Belege genannt werden", "die Information mit unabhängigen Quellen vergleichen", "eine begründete Einschätzung treffen"],
+      "Erst wenn Quelle, Belege und Vergleich geklärt sind, ist ein Urteil sinnvoll.", "Beginne mit dem Absender.")
+mc("Was beschreibt eine „Filterblase“ im Internet?", ["Nutzer sehen vor allem Inhalte, die zu ihren bisherigen Interessen und Meinungen passen.", "Ein Wasserfilter.", "Ein Sicherheitsprogramm.", "Ein Fehler im Computer."], 0,
+   "Algorithmen zeigen häufig, was gut ankommt. Dadurch geraten andere Sichtweisen leicht aus dem Blick.", "Algorithmus und Interessen.")
+mc("Was ist mit „Manipulation“ gemeint?", ["Beeinflussung von Menschen, ohne dass sie es merken oder durchschauen können", "ehrliche Überzeugung durch Argumente", "ein Spiel", "Streit"], 0,
+   "Überzeugen setzt auf Gründe, die der andere prüfen kann. Manipulieren nutzt Täuschung, Druck oder Gefühle, um Prüfung zu umgehen.", "Verdeckte Beeinflussung.")
+mc("Welcher Satz zeigt den Zusammenhang von Sprache und Denken?", ["Wer für eine Sache keine Wörter hat, kann sie nur schwer klar denken und mitteilen.", "Sprache hat mit Denken nichts zu tun.", "Denken ist nur mit Bildern möglich.", "Man denkt ohne Sprache am besten."], 0,
+   "Die Frage, wie stark Sprache das Denken prägt, wird in Philosophie und Sprachwissenschaft diskutiert (Sapir-Whorf-Hypothese).", "Wörter und Gedanken hängen zusammen.")
+mc("Wer schrieb: „Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt“?", ["Ludwig Wittgenstein", "Immanuel Kant", "Karl Popper", "Sokrates"], 0,
+   "Der Satz steht im „Tractatus logico-philosophicus“ (1921). Er weist darauf hin, dass wir die Welt mit Sprache beschreiben und begreifen.", "Philosoph der Sprache.")
+mc("Was ist ein Euphemismus?", ["eine beschönigende Umschreibung für etwas Unangenehmes", "ein Fachwort", "eine Beleidigung", "ein Reim"], 0,
+   "Beispiel: „Freisetzung“ statt „Entlassung“. Solche Wörter können die Wahrnehmung der Sache verändern.", "schön reden")
+mc("Warum ist die Wortwahl in Nachrichten ethisch bedeutsam?", ["Sie prägt, wie Ereignisse und Menschen wahrgenommen und bewertet werden.", "Sie hat keine Wirkung.", "Sie ist rein zufällig.", "Sie betrifft nur die Rechtschreibung."], 0,
+   "Wörter wie „Flut“ oder „Zuzug“ rufen unterschiedliche Bilder hervor. Wer darauf achtet, erkennt Wertungen in scheinbar neutralen Texten.", "Wörter lenken Gedanken.")
+mc("Was kennzeichnet einen Fakt im Unterschied zu einer Meinung?", ["Ein Fakt lässt sich grundsätzlich überprüfen.", "Ein Fakt ist beliebt.", "Ein Fakt ist laut.", "Ein Fakt ist immer angenehm."], 0,
+   "„Thüringen liegt in Deutschland“ ist überprüfbar. „Thüringen ist das schönste Bundesland“ ist eine Wertung.", "Prüfbar oder nicht?")
+multi("Welche Aussagen sind Tatsachenbehauptungen (überprüfbar)?", ["Die Erfurter Domstufen haben 70 Stufen.", "Wasser gefriert bei 0 Grad Celsius.", "Der Mount Everest ist höher als die Zugspitze.", "Das Erfurter Brötchen schmeckt am besten.", "Mathe ist langweilig."], [0, 1, 2],
+      "Die letzten beiden sind Geschmacks- und Werturteile. Sie lassen sich nicht als wahr oder falsch nachweisen.", "Was kann man nachmessen?")
+multi("Welche Aussagen sind Fehlschlüsse?", ["Alle machen das, also ist es richtig.", "Er ist jung, also hat er unrecht.", "Entweder Sie sind für uns oder gegen uns.", "Wasser besteht aus Wasserstoff und Sauerstoff.", "Wenn alle Menschen sterblich sind und Mia ein Mensch ist, ist Mia sterblich."], [0, 1, 2],
+      "Die letzten beiden Sätze sind wahr bzw. logisch gültig.", "Drei Denkfehler.")
+tf("Ein Argument kann logisch gültig sein, obwohl seine Prämissen falsch sind.", True,
+   "Richtig. „Alle Katzen können fliegen. Mia ist eine Katze. Also kann Mia fliegen.“ ist formal gültig, aber nicht stichhaltig.", "Form und Inhalt trennen.")
+tf("Eine Aussage wird dadurch wahr, dass man sie oft wiederholt.", False,
+   "Falsch. Wiederholung erzeugt nur Vertrautheit (Wahrheitseffekt), nicht Wahrheit.", "Vertraut heißt nicht wahr.")
+short("Wie nennt man die Kunst und Lehre des richtigen Schließens?", ["Logik", "die Logik"],
+      "Die Logik untersucht, wann aus gegebenen Aussagen andere zwingend folgen. Begründet wurde sie von Aristoteles.", "Wissenschaft vom gültigen Schließen.")
+short("Wie heißt der Fehlschluss, bei dem eine Aussage als wahr gilt, weil man sie nicht widerlegen konnte?", ["Argument aus Unwissenheit", "Argumentum ad ignorantiam", "Fehlschluss aus Unwissenheit"],
+      "Dass etwas nicht widerlegt wurde, beweist es nicht. Wer etwas behauptet, muss es begründen.", "Nicht widerlegt heißt nicht bewiesen.")
+cloze("Sokrates benutzte die ___ Methode: Er stellte gezielte Fragen, um Widersprüche in Behauptungen aufzudecken. Man nennt sie auch ___ .", [["sokratische", "dialogische"], ["Mäeutik", "Hebammenkunst", "Maeutik"]],
+      "Sokrates verglich sich mit einer Hebamme, die anderen hilft, Gedanken zur Welt zu bringen.", "Hebammenkunst.")
+mc("Wie lautet die Grundidee der Toulmin-Struktur eines Arguments?", ["Behauptung, Begründung und Belege werden durch eine Regel verbunden.", "Es zählt nur die lauteste Stimme.", "Man nennt nur Beispiele.", "Man vermeidet Begründungen."], 0,
+   "Stephen Toulmin beschrieb Alltagsargumente mit Behauptung, Daten, Schlussregel und Stützung. Damit lassen sich Argumente genauer prüfen.", "Eine Brücke zwischen Beleg und Behauptung.")
+mc("Was ist ein Gegenargument?", ["Ein Grund, der gegen eine Behauptung spricht", "Eine Wiederholung", "Eine Frage", "Ein Beispiel für Zustimmung"], 0,
+   "Gute Argumentation nimmt mögliche Gegenargumente ernst und geht auf sie ein.", "Es spricht dagegen.")
+mc("Wie nennt man das Entkräften eines Gegenarguments in einer Erörterung?", ["Widerlegung (Refutation)", "Zustimmung", "Wiederholung", "Zitat"], 0,
+   "In einer dialektischen Erörterung nennt man erst Gegenargumente, dann widerlegt oder relativiert man sie und kommt zu einem eigenen Urteil.", "Man nimmt dem Gegenargument das Gewicht.")
+mc("Welche Haltung ist für eine faire Diskussion wichtig?", ["Dem anderen zuhören und seine Position richtig wiedergeben, bevor man widerspricht", "Immer den letzten Satz haben", "Laut werden", "Das Thema wechseln"], 0,
+   "Das „Prinzip der Fairness“ (oder principle of charity) verlangt, die stärkste Version der Gegenposition zu betrachten.", "Erst verstehen, dann kritisieren.")
+free("Wähle einen Satz, der dir in Werbung oder Social Media begegnet ist, und prüfe ihn auf Argument, Beleg und mögliche Fehlschlüsse.",
+     "Der Satz „9 von 10 Experten empfehlen dieses Produkt“ klingt überzeugend. Es fehlt aber die Angabe, wer befragt wurde und wie viele. Es könnte ein Autoritätsargument sein. Ich würde nach der Studie suchen, bevor ich es glaube.",
+     ["Ein konkreter Satz wird genannt.", "Argument, Beleg und möglicher Fehlschluss werden geprüft.", "Eine begründete Einschätzung wird gegeben."], meinung=False)
+free("Wie gehst du vor, wenn eine Behauptung im Netz sehr überzeugend klingt, du aber unsicher bist, ob sie stimmt? Beschreibe drei Schritte.",
+     "Erstens schaue ich, wer die Aussage veröffentlicht hat. Zweitens suche ich andere unabhängige Quellen, die dasselbe sagen. Drittens prüfe ich, ob Belege oder Studien genannt sind. Wenn ich nichts finde, teile ich die Aussage nicht weiter.",
+     ["Drei Schritte sind genannt.", "Die Schritte sind sinnvoll begründet.", "Quellenkritik wird erkennbar."], meinung=False)
+
+# ------------------------------------------------------------------ Freiheit und Determination (11/12)
+TOPICS.append({"id": "freiheit", "name": "Was soll ich tun? Freiheit und Determination", "grade": "11/12"})
+topic("freiheit")
+mc("Was ist mit „Determinismus“ gemeint?", ["die Auffassung, dass alle Ereignisse, auch Handlungen, durch vorhergehende Ursachen festgelegt sind", "die Überzeugung, dass der Mensch völlig frei ist", "die Lehre vom Zufall", "die Ablehnung jeder Wissenschaft"], 0,
+   "Deterministen halten die Zukunft für festgelegt, wenn alle Bedingungen und Naturgesetze bekannt sind.", "determinare = festlegen")
+mc("Was ist mit „Indeterminismus“ gemeint?", ["die Auffassung, dass nicht alles durch Ursachen festgelegt ist und es echte Offenheit gibt", "der Glaube an Schicksal", "die Ablehnung der Logik", "die Lehre von Kausalität"], 0,
+   "Der Indeterminismus lässt Raum für Zufall oder freie Entscheidungen. Der Zufall allein macht eine Handlung aber noch nicht frei.", "Das Gegenteil von Determinismus.")
+match("Ordne die Positionen im Streit um die Willensfreiheit zu.", [["Harter Determinismus", "Alles ist festgelegt, daher gibt es keine Willensfreiheit."], ["Libertarismus", "Der Mensch ist frei, weil er nicht vollständig determiniert ist."], ["Kompatibilismus", "Freiheit und Determinismus lassen sich vereinbaren."], ["Fatalismus", "Das Schicksal steht fest, egal was man tut."]],
+      "Der Streit um die Willensfreiheit ist eines der ältesten Probleme der Philosophie.", "Vier Haltungen zur Freiheit.")
+mc("Worin unterscheiden sich Handlungsfreiheit und Willensfreiheit?", ["Handlungsfreiheit: tun können, was man will. Willensfreiheit: auch anders wollen können.", "Es gibt keinen Unterschied.", "Handlungsfreiheit meint nur Sport.", "Willensfreiheit meint nur Wünsche."], 0,
+   "Wer eingesperrt ist, hat keine Handlungsfreiheit. Ob jemand auch anders hätte wollen können, ist die Frage der Willensfreiheit.", "Tun können vs. wollen können.")
+mc("Welches Beispiel zeigt fehlende Handlungsfreiheit?", ["Jonas darf wegen einer gebrochenen Hand nicht Klavier spielen.", "Lea entscheidet sich für Tee statt Kaffee.", "Mia mag Mathe.", "Ben hat Lust auf Kino."], 0,
+   "Hier hindert ein äußeres Hindernis die Handlung, obwohl der Wille da ist.", "Wille da, Handlung unmöglich.")
+tf("Nach Kant ist der Mensch frei, weil er sich selbst Gesetze geben kann (Autonomie).", True,
+   "Richtig. Autonomie bedeutet „Selbstgesetzgebung“: Wer vernünftig handelt, folgt Gesetzen, die er selbst als gültig erkennt, nicht bloßen Neigungen.", "autos = selbst, nomos = Gesetz")
+short("Wie nennt Kant die Selbstbestimmung des Willens durch die Vernunft?", ["Autonomie", "die Autonomie", "Autonomie des Willens"],
+      "Das Gegenstück ist die Heteronomie, bei der der Wille von äußeren oder inneren Antrieben bestimmt wird.", "Selbstgesetzgebung.")
+short("Wie nennt Kant das Gegenteil von Autonomie, wenn der Wille durch Neigungen oder äußeren Druck bestimmt wird?", ["Heteronomie", "die Heteronomie", "Fremdbestimmung"],
+      "Heteronomie heißt „Fremdgesetzgebung“. Nach Kant ist moralisches Handeln nur autonom möglich.", "hetero = fremd.")
+mc("Wie verbindet Kant Freiheit und Naturkausalität?", ["Als Naturwesen sind wir Ursachen unterworfen, als Vernunftwesen können wir uns selbst Gesetze geben.", "Er hält Freiheit für unmöglich.", "Er hält Naturgesetze für falsch.", "Er sagt, Gott bestimmt alles."], 0,
+   "Kant unterscheidet zwei Standpunkte: Erscheinungswelt (Kausalität) und Vernunft (Freiheit). Freiheit ist für ihn Voraussetzung der Moral.", "Zwei Perspektiven.")
+mc("Wie argumentiert der harte Determinismus gegen moralische Verantwortung?", ["Wenn alles festgelegt ist, hätte niemand anders handeln können; also kann man ihn nicht verantwortlich machen.", "Verantwortung ist immer sinnvoll.", "Strafen sind nutzlos.", "Es gibt keine Gesetze."], 0,
+   "Das Argument verknüpft Verantwortung mit der Fähigkeit, auch anders handeln zu können. Kompatibilisten bestreiten diese Verbindung.", "Hätte man anders handeln können?")
+mc("Wie argumentieren Kompatibilisten?", ["Frei ist, wer ohne äußeren Zwang nach eigenen Gründen und Wünschen handelt, auch wenn alles verursacht ist.", "Determinismus ist falsch.", "Es gibt keine Freiheit.", "Alle Menschen sind gleich."], 0,
+   "Für Kompatibilisten (z. B. Hume) kommt es nicht auf Ursachenlosigkeit an, sondern darauf, dass die Handlung aus dem eigenen Willen entspringt.", "Freiheit trotz Ursachen.")
+mc("Wer vertritt in „Das Handwerk der Freiheit“ die Auffassung, dass Willensfreiheit in der Aneignung des eigenen Willens besteht?", ["Peter Bieri", "Platon", "Sokrates", "Albert Camus"], 0,
+   "Bieri beschreibt Freiheit als Fähigkeit, den eigenen Willen zu verstehen, zu prüfen und zu gestalten. Er ist damit Kompatibilist.", "Schweizer Philosoph und Schriftsteller.")
+mc("Welche Frage stellt Bieri als Kern der Willensfreiheit?", ["Wie kann ich meinen Willen verstehen und prägen, statt ihn bloß zu erleiden?", "Wie werde ich reich?", "Wer hat Schuld?", "Wie spare ich Zeit?"], 0,
+   "Frei ist nach Bieri ein Wille, der von Urteilen und Gründen getragen wird, die man sich zu eigen gemacht hat.", "Aneignung des eigenen Willens.")
+mc("Was untersuchte der Neurophysiologe Benjamin Libet in den 1980er-Jahren?", ["den Zeitpunkt zwischen Bereitschaftspotenzial im Gehirn und bewusstem Handlungsentschluss", "die Größe des Gehirns", "Träume", "Gedächtnis"], 0,
+   "Libet fand, dass das Gehirn schon etwa eine halbe Sekunde vor der Handlung aktiv wird, die Probanden die Entscheidung aber erst kurz davor bewusst erleben.", "Experimente mit Handbewegungen und Uhr.")
+mc("Welche Folgerung ziehen manche Hirnforscher aus Libets Experiment?", ["Der freie Wille sei eine Illusion, weil das Gehirn vor dem bewussten Entschluss aktiv wird.", "Menschen sind immer frei.", "Das Gehirn ist unwichtig.", "Gefühle sind überflüssig."], 0,
+   "Diese Deutung ist umstritten: Die Versuche betrafen einfache, belanglose Bewegungen. Philosophen kritisieren, dass daraus nicht folgt, dass komplexe Entscheidungen determiniert sind.", "Bereitschaftspotenzial vor dem Entschluss.")
+mc("Warum ist die Deutung von Libets Experiment umstritten?", ["Es ging um einfache Bewegungen und der Zusammenhang von Gehirnaktivität und Entscheidung ist unklar.", "Es gab keine Teilnehmer.", "Die Ergebnisse waren geheim.", "Es wurde nie wiederholt."], 0,
+   "Aus einer Vorbereitungsaktivität im Gehirn folgt nicht ohne Weiteres, dass die bewusste Entscheidung keine Rolle spielt.", "Einfache Bewegungen sind keine Lebensentscheidungen.")
+tf("Wenn das Gehirn eine Entscheidung vorbereitet, folgt daraus zwingend, dass der Mensch nicht frei ist.", False,
+   "Falsch. Dass Entscheidungen im Gehirn entstehen, ist selbstverständlich. Ob das Freiheit ausschließt, hängt vom Freiheitsbegriff ab.", "Entscheiden geschieht im Gehirn, aber wer entscheidet?")
+mc("Was besagt der Existenzialismus Sartres über die Freiheit?", ["Der Mensch ist zur Freiheit verurteilt: Er muss wählen und trägt die Verantwortung dafür.", "Der Mensch hat ein festes Wesen.", "Gott legt alles fest.", "Entscheidungen sind unwichtig."], 0,
+   "Sartre sagt: „Die Existenz geht der Essenz voraus“, d. h., der Mensch macht sich erst durch seine Entscheidungen zu dem, was er ist.", "Wählen müssen.")
+cloze("Sartre meint: Der Mensch ist zur ___ verurteilt und muss selbst ___ , wer er sein will.", [["Freiheit"], ["wählen", "entscheiden", "bestimmen"]],
+      "Auch wer nicht wählt, hat sich nach Sartre für etwas entschieden.", "Man kann sich nicht nicht entscheiden.")
+mc("Was ist mit „Schuldfähigkeit“ im Strafrecht gemeint?", ["Die Fähigkeit, das Unrecht einer Tat einzusehen und nach dieser Einsicht zu handeln", "Die Fähigkeit, Geld zu verdienen", "Die Fähigkeit, sich zu erinnern", "Die Fähigkeit, Gesetze zu machen"], 0,
+   "Kinder unter 14 Jahren gelten in Deutschland als schuldunfähig. Auch schwere psychische Störungen können die Schuldfähigkeit ausschließen.", "Einsicht und Steuerung.")
+mc("Welche Frage verbindet den Streit um die Willensfreiheit mit dem Strafrecht?", ["Kann man Menschen für Handlungen verantwortlich machen, wenn der Wille determiniert ist?", "Wie viel Strafe kostet ein Prozess?", "Wer schreibt Gesetze?", "Wie lange dauert ein Verfahren?"], 0,
+   "Die Praxis des Strafens setzt voraus, dass Menschen für Handlungen verantwortlich gemacht werden können.", "Verantwortung und Schuld.")
+mc("Welche Aussage über Zufall und Freiheit ist richtig?", ["Zufall allein macht Handlungen nicht frei, denn ein Zufall ist nicht von mir gewählt.", "Zufall macht immer frei.", "Freiheit ist nur Zufall.", "Zufall gibt es nicht."], 0,
+   "Wenn eine Entscheidung rein zufällig wäre, wäre sie nicht meine Entscheidung. Deshalb hilft der Indeterminismus allein nicht weiter.", "Zufall ist keine Selbstbestimmung.")
+mc("Welches Beispiel zeigt eine unfreie Handlung durch inneren Zwang?", ["Eine Person kann einem starken Suchtdrang nicht widerstehen.", "Mia wählt ein Buch aus.", "Jonas trainiert.", "Lea lernt für eine Prüfung."], 0,
+   "Bei Sucht oder Zwangsstörungen ist die Fähigkeit eingeschränkt, den eigenen Willen zu steuern.", "Nicht äußerer, sondern innerer Zwang.")
+tf("Freiheit bedeutet nur, zu tun, was man gerade will.", False,
+   "Falsch. Philosophen unterscheiden zwischen bloßem Wollen und reflektierter Freiheit: Frei ist, wer seine Wünsche prüfen und sich zu ihnen verhalten kann.", "Wünsche prüfen können.")
+match("Ordne die Freiheitsbegriffe zu.", [["negative Freiheit", "Freiheit von äußeren Hindernissen und Zwang"], ["positive Freiheit", "Freiheit, sein Leben selbst zu gestalten"], ["Handlungsfreiheit", "tun können, was man will"], ["Willensfreiheit", "anders wollen und entscheiden können"]],
+      "Isaiah Berlin unterschied „Freiheit von“ (negativ) und „Freiheit zu“ (positiv).", "Von und zu.")
+mc("Was ist ein typisches Beispiel für „negative Freiheit“?", ["Niemand verbietet Jonas, seine Meinung zu sagen.", "Mia entwickelt einen Lebensplan.", "Lea lernt Sprachen.", "Ben spart auf ein Ziel."], 0,
+   "Negative Freiheit meint die Abwesenheit von Zwang und Hindernissen, z. B. durch Grundrechte wie Meinungs- und Pressefreiheit.", "Freiheit von Einmischung.")
+mc("Wo liegt für John Stuart Mill die Grenze der Freiheit des Einzelnen?", ["bei der Schädigung anderer", "beim Geschmack", "bei der Moral der Mehrheit", "bei der Tradition"], 0,
+   "Mills „Schadensprinzip“: Die Freiheit eines Menschen darf nur eingeschränkt werden, um Schaden von anderen abzuwenden.", "Mills Schadensprinzip.")
+cloze("Nach Mills ___ darf die Freiheit des Einzelnen nur eingeschränkt werden, um ___ für andere zu verhindern.", [["Schadensprinzip", "Harm principle"], ["Schaden"]],
+      "Mill schrieb 1859 „Über die Freiheit“. Das Werk ist gemeinfrei.", "Hängt mit dem Utilitarismus zusammen.")
+mc("Warum ist Freiheit nach Kant die Voraussetzung für Verantwortung?", ["Nur wer sich frei entscheiden kann, kann für sein Handeln zur Rechenschaft gezogen werden.", "Weil Freiheit Spaß macht.", "Weil Gesetze es verlangen.", "Weil Verantwortung nur Pflicht ist."], 0,
+   "„Sollen impliziert Können“: Wenn jemand nicht anders handeln konnte, ist das Sollen sinnlos.", "Sollen setzt Können voraus.")
+short("Wie lautet der lateinische Satz, der besagt: Wer etwas soll, muss es auch können?", ["Ultra posse nemo obligatur", "Sollen impliziert Können", "Sollen setzt Können voraus", "ultra posse nemo obligatur"],
+      "Gemeint ist: Eine moralische Forderung ergibt nur Sinn, wenn man ihr nachkommen kann.", "Sollen und Können.")
+mc("Welche Freiheit ist durch die Menschenrechte besonders geschützt?", ["Gewissens-, Meinungs- und Religionsfreiheit", "Freiheit, andere zu verletzen", "Freiheit von allen Pflichten", "Freiheit von jeder Strafe"], 0,
+   "Diese Freiheitsrechte schützen den persönlichen Bereich vor staatlichem Zwang. Sie gelten im Grundgesetz (Art. 4 und 5).", "Grundgesetz Art. 4 und 5.")
+mc("Welcher Zusammenhang besteht zwischen Freiheit und Pluralismus in einer Demokratie?", ["Weil Menschen frei sind, vertreten sie verschiedene Meinungen und Lebensentwürfe, und das wird geschützt.", "Pluralismus schränkt Freiheit ein.", "Pluralismus bedeutet Einheitsmeinung.", "Beides hat nichts miteinander zu tun."], 0,
+   "Pluralismus (Vielfalt) ist Ausdruck von Freiheit. Zugleich braucht er Regeln, damit Vielfalt friedlich bleibt.", "Vielfalt braucht Freiheit.")
+mc("Welches Dilemma entsteht beim Thema „Freiheit versus Sicherheit“?", ["Mehr Überwachung kann Sicherheit erhöhen, schränkt aber Privatsphäre und Freiheit ein.", "Mehr Schlaf macht fitter.", "Mehr Geld macht reicher.", "Mehr Lernen bringt bessere Noten."], 0,
+   "Wie weit der Staat Freiheitsrechte zum Schutz der Sicherheit einschränken darf, wird in Demokratien immer wieder abgewogen.", "Abwägung zweier Werte.")
+mc("Was bedeutet der Satz „Meine Freiheit endet dort, wo die Freiheit des anderen beginnt“?", ["Freiheit hat Grenzen an den Rechten anderer.", "Man darf alles.", "Freiheit ist wertlos.", "Der Stärkere bestimmt."], 0,
+   "Der Satz wird oft mit Kants Rechtsprinzip in Verbindung gebracht: Freiheit eines jeden mit der Freiheit aller vereinbar.", "Grenzen im Zusammenleben.")
+mc("Was bedeutet „Selbstbestimmung“?", ["Die Fähigkeit, das eigene Leben nach eigenen Überzeugungen und Zielen zu gestalten", "Allein leben", "Egoismus", "Gehorsam"], 0,
+   "Selbstbestimmung ist die Grundlage von Verantwortung: Wer entscheidet, muss die Folgen tragen.", "Eigene Entscheidungen treffen.")
+multi("Welche Aussagen gehören zum Kompatibilismus?", ["Auch ein verursachter Wille kann frei sein.", "Freiheit heißt, nach eigenen Gründen handeln zu können.", "Moralische Verantwortung bleibt möglich.", "Es gibt keinen Zusammenhang zwischen Wille und Handlung.", "Der Mensch ist ein Roboter."], [0, 1, 2],
+      "Kompatibilisten verbinden Naturgesetze und Freiheit, indem sie Freiheit als Selbstbestimmung deuten.", "Drei Aussagen passen.")
+multi("Welche Beispiele zeigen eingeschränkte Freiheit?", ["Gefängnisaufenthalt", "Zwang durch Drohung", "Starker Suchtdruck", "Eine Wahl zwischen Tee und Kaffee", "Ein Urlaubsziel auswählen"], [0, 1, 2],
+      "Äußerer und innerer Zwang schränken Freiheit ein. Normale Wahlmöglichkeiten sind Zeichen von Freiheit.", "Zwang außen und innen.")
+order("Ordne die Schritte einer verantworteten Entscheidung.", ["Handlungsmöglichkeiten sammeln", "Folgen und betroffene Personen bedenken", "Werte und Gründe abwägen", "entscheiden und für die Folgen einstehen"],
+      "Wer frei entscheidet, trägt auch Verantwortung. Dazu gehört, vorher nachzudenken und hinterher zu den Folgen zu stehen.", "Erst die Optionen.")
+mc("Wer sagte: „Der Mensch ist frei geboren, und überall liegt er in Ketten“?", ["Jean-Jacques Rousseau", "René Descartes", "Platon", "Karl Marx"], 0,
+   "Der Satz steht am Anfang von Rousseaus „Gesellschaftsvertrag“ (1762). Er fragt, wie Freiheit in einer Gesellschaft möglich ist.", "Philosoph der Aufklärung aus Genf.")
+mc("Welche Aussage passt zu Spinoza?", ["Menschen halten sich für frei, weil sie ihre Wünsche kennen, aber die Ursachen nicht.", "Der Mensch hat einen völlig freien Willen.", "Zufall bestimmt alles.", "Wunder sind alltäglich."], 0,
+   "Spinoza vertrat einen strengen Determinismus. Für ihn bedeutet Freiheit, die Notwendigkeit zu verstehen.", "Niederländischer Philosoph des 17. Jahrhunderts.")
+tf("Nach Kant kann ein Mensch frei sein, obwohl er sich von seinen Neigungen leiten lässt.", False,
+   "Falsch. Nach Kant ist man nur frei, wenn man sich selbst vernünftige Gesetze gibt. Wer nur Neigungen folgt, ist von ihnen abhängig.", "Autonomie statt Neigung.")
+tf("Zur Freiheit gehört nach Bieri auch, zu verstehen, warum man etwas will.", True,
+   "Richtig. Wer seine Wünsche versteht und prüft, kann sie sich aneignen oder ablehnen.", "Wille wird verstanden.")
+short("Wie nennt man die Idee, dass das Schicksal eines Menschen unabänderlich festliegt?", ["Fatalismus", "der Fatalismus", "Schicksalsglaube"],
+      "Fatalisten meinen, dass alles so kommt, wie es kommen muss, egal was man tut. Das ist nicht dasselbe wie wissenschaftlicher Determinismus.", "fatum = Schicksal")
+free("Hast du schon einmal erlebt, dass du etwas wolltest, ohne genau zu wissen, warum? Was sagt das über Freiheit und Selbstbestimmung?",
+     "Ich wollte unbedingt auf eine Party, obwohl ich wusste, dass ich am nächsten Tag früh raus muss. Später merkte ich, dass ich dazugehören wollte. Das zeigt: Ich bin freier, wenn ich meine Motive kenne, weil ich dann bewusst entscheiden kann.",
+     ["Ein Beispiel wird genannt.", "Der Bezug zu Freiheit oder Selbstbestimmung ist erkennbar.", "Die Antwort ist begründet."])
+free("Sollte ein Mensch, dessen Tat teilweise durch seine Lebensumstände mitbestimmt war, weniger streng bestraft werden? Begründe deine Position.",
+     "Ich finde, Umstände wie Armut oder Gewalt in der Kindheit sollten bei der Strafe berücksichtigt werden, weil sie die Entscheidungsfreiheit einschränken können. Trotzdem muss man Verantwortung tragen, sonst würden Opfer nicht ernst genommen.",
+     ["Eine Position ist erkennbar.", "Die Antwort bezieht sich auf Freiheit und Verantwortung.", "Gegenargumente werden bedacht."])
+
+mc("Wie nennt man die Fähigkeit, sich von eigenen Wünschen zu distanzieren und zu fragen, ob man sie wirklich haben will?", ["Reflexion (Stellungnahme zu den eigenen Wünschen)", "Gehorsam", "Zufall", "Nachahmung"], 0,
+   "Der Philosoph Harry Frankfurt sprach von Wünschen zweiter Stufe: Frei ist, wer seine Wünsche bejahen oder ablehnen kann.", "Wünsche über Wünsche.")
+mc("Welche Aussage über Verantwortung ist richtig?", ["Wer frei entscheidet, kann für die Folgen seines Handelns zur Rechenschaft gezogen werden.", "Verantwortung gibt es nur für Erwachsene mit Beruf.", "Verantwortung ist reine Gefühlssache.", "Wer sich nicht entscheidet, ist nie verantwortlich."], 0,
+   "Auch Unterlassen kann Verantwortung begründen, etwa wenn jemand bei einem Notfall nicht hilft.", "Freiheit und Folgen gehören zusammen.")
+tf("Ein Mensch ist nach Sartre auch dann verantwortlich, wenn er sich nicht entscheiden will.", True,
+   "Richtig. Nicht zu wählen ist selbst eine Wahl. Sartre sagt, der Mensch kann der Freiheit nicht entkommen.", "Auch Nichtstun ist eine Entscheidung.")
+
+# ------------------------------------------------------------------ Verantwortung, Gerechtigkeit, Demokratie (11/12)
+TOPICS.append({"id": "demokratie", "name": "Verantwortung, Gerechtigkeit und Demokratie", "grade": "11/12"})
+topic("demokratie")
+mc("Wer entwickelte die Unterscheidung von Gesinnungsethik und Verantwortungsethik?", ["Max Weber", "Aristoteles", "John Rawls", "Epikur"], 0,
+   "Max Weber hielt 1919 den Vortrag „Politik als Beruf“. Darin beschreibt er zwei Haltungen, nach denen man politisch handeln kann.", "Soziologe aus Erfurt (geboren) und Heidelberg.")
+mc("Was kennzeichnet nach Weber die Gesinnungsethik?", ["Der Wert einer Handlung liegt in der Absicht, unabhängig von den Folgen.", "Der Wert einer Handlung liegt allein in den Folgen.", "Es zählt, was die Mehrheit will.", "Es zählt, was Spaß macht."], 0,
+   "Wer gesinnungsethisch handelt, fragt: Handle ich nach meinen Prinzipien? Die Folgen werden dem Willen Gottes oder der Welt überlassen.", "Gesinnung = innere Haltung.")
+mc("Was kennzeichnet nach Weber die Verantwortungsethik?", ["Man berücksichtigt die vorhersehbaren Folgen des eigenen Handelns und steht für sie ein.", "Man handelt nur nach Gefühl.", "Man folgt blind Befehlen.", "Man ignoriert die Folgen."], 0,
+   "Verantwortungsethiker fragen: Was wird mein Handeln bewirken? Wer trägt die Folgen?", "Folgen im Blick.")
+match("Ordne die Aussage der Ethik zu.", [["„Ich handle nach meinem Prinzip, was auch geschieht.“", "Gesinnungsethik"], ["„Ich überlege genau, was meine Entscheidung bewirkt.“", "Verantwortungsethik"], ["„Das Gesetz der Vernunft gilt immer.“", "Pflichtethik (Kant)"], ["„Das größte Glück der meisten zählt.“", "Utilitarismus"]],
+      "Weber betont, dass beide Haltungen sich ergänzen können: Verantwortungsethik braucht auch Überzeugungen.", "Prinzip oder Folgen?")
+tf("Max Weber hielt Gesinnungsethik und Verantwortungsethik für absolute Gegensätze, die sich nie verbinden lassen.", False,
+   "Falsch. Weber betont, dass sie sich ergänzen: Der politisch Handelnde braucht Leidenschaft, Verantwortungsgefühl und Augenmaß.", "Weber nennt es „Ergänzung“.")
+mc("Welche drei Eigenschaften nennt Weber als wichtig für Politiker?", ["Leidenschaft, Verantwortungsgefühl und Augenmaß", "Reichtum, Macht und Ruhm", "Geduld, Schweigen und Gehorsam", "Fleiß, Ordnung und Pünktlichkeit"], 0,
+   "Augenmaß heißt, die Wirklichkeit nüchtern wahrzunehmen und Abstand zu den Dingen zu halten.", "Drei Wörter mit L, V, A.")
+mc("Welche Staatsform ist in Artikel 20 des Grundgesetzes als Grundsatz festgelegt?", ["Demokratie (alle Staatsgewalt geht vom Volke aus)", "Monarchie", "Diktatur", "Anarchie"], 0,
+   "Art. 20 GG: Die Bundesrepublik ist ein demokratischer und sozialer Bundesstaat. Alle Staatsgewalt geht vom Volke aus.", "Volksherrschaft.")
+mc("Was bedeutet der Begriff „Demokratie“ wörtlich?", ["Herrschaft des Volkes", "Herrschaft der Besten", "Herrschaft eines Einzelnen", "Herrschaft der Reichen"], 0,
+   "Das griechische Wort setzt sich aus demos (Volk) und kratein (herrschen) zusammen.", "demos = Volk")
+mc("Was bedeutet „Gewaltenteilung“?", ["Gesetzgebung, Regierung und Rechtsprechung liegen bei verschiedenen Organen.", "Gewalt wird erlaubt.", "Gewalt wird geteilt wie ein Kuchen.", "Das Volk hat keine Macht."], 0,
+   "Gewaltenteilung (Montesquieu) verhindert, dass eine Stelle zu viel Macht hat: Legislative, Exekutive, Judikative.", "Drei Gewalten.")
+match("Ordne die Gewalt dem Organ in Deutschland zu.", [["Legislative (Gesetzgebung)", "Bundestag und Bundesrat"], ["Exekutive (Ausführung)", "Regierung und Verwaltung"], ["Judikative (Rechtsprechung)", "Gerichte"], ["Kontrolle der Verfassung", "Bundesverfassungsgericht"]],
+      "Auf Landesebene entsprechen diesen Organen z. B. der Thüringer Landtag, die Landesregierung und die Landesgerichte.", "Drei Gewalten plus Verfassungsgericht.")
+mc("Welcher Philosoph der Aufklärung entwickelte die Lehre von der Gewaltenteilung?", ["Montesquieu", "Platon", "Descartes", "Epikur"], 0,
+   "Montesquieu schrieb 1748 „Vom Geist der Gesetze“ und forderte die Trennung der drei Gewalten.", "Franzose, 18. Jahrhundert.")
+mc("Was beschreibt der Gesellschaftsvertrag?", ["Menschen verzichten auf einen Teil ihrer Freiheit, um dafür Schutz und Ordnung durch den Staat zu erhalten.", "Einen Vertrag über Arbeit.", "Ein Mietverhältnis.", "Einen Vertrag mit Gott."], 0,
+   "Der Gedanke findet sich bei Hobbes, Locke und Rousseau, mit unterschiedlichen Folgerungen.", "Staat als Vereinbarung der Bürger.")
+match("Ordne die Denker ihrem Gedanken zu.", [["Thomas Hobbes", "Ohne Staat herrscht Krieg aller gegen alle."], ["John Locke", "Der Staat schützt Leben, Freiheit und Eigentum."], ["Jean-Jacques Rousseau", "Der Volkswille (volonté générale) bildet die Grundlage."], ["Immanuel Kant", "Ein Rechtsstaat muss Freiheit für alle sichern."]],
+      "Alle vier gehören zur Tradition der Vertragstheorie und haben Demokratie und Rechtsstaat beeinflusst.", "Vier Vertragstheoretiker.")
+cloze("Thomas Hobbes beschrieb den Zustand ohne Staat als „Krieg ___ gegen ___“. Deshalb brauche man einen starken Staat.", [["aller"], ["alle"]],
+      "Hobbes schrieb den „Leviathan“ (1651) unter dem Eindruck der englischen Bürgerkriege.", "Latein: bellum omnium contra omnes.")
+mc("Welche Aussage beschreibt den Unterschied zwischen direkter und repräsentativer Demokratie?", ["Bei der direkten Demokratie stimmt das Volk selbst über Sachfragen ab, bei der repräsentativen wählt es Vertreter.", "Es gibt keinen Unterschied.", "Direkte Demokratie ist eine Diktatur.", "Repräsentative Demokratie kennt keine Wahlen."], 0,
+   "Deutschland ist überwiegend repräsentativ, kennt aber auf Landes- und Kommunalebene auch Volksentscheide und Bürgerbegehren.", "Wer entscheidet: Volk oder Vertreter?")
+mc("Warum gehört der Schutz von Minderheiten zu einer funktionierenden Demokratie?", ["Weil die Mehrheit nicht alles beschließen darf, was Grundrechte Einzelner verletzt.", "Weil Minderheiten immer recht haben.", "Weil Mehrheiten nichts entscheiden.", "Weil Wahlen überflüssig sind."], 0,
+   "Demokratie ist mehr als Mehrheitsherrschaft: Grundrechte gelten auch gegen den Willen einer Mehrheit.", "Grundrechte begrenzen die Mehrheit.")
+mc("Welche Bedingung ist für eine lebendige Demokratie unverzichtbar?", ["Meinungsfreiheit und freie Presse", "ein einziger Sender", "Zensur", "Verbot der Opposition"], 0,
+   "Nur wenn Menschen sich frei informieren und äußern können, ist eine freie Meinungsbildung möglich.", "Informationsfreiheit.")
+tf("In einer Demokratie hat jede Bürgerin und jeder Bürger Rechte, aber auch Pflichten.", True,
+   "Richtig. Rechte wie Wahlrecht und Meinungsfreiheit gehen mit Pflichten wie Steuerpflicht oder der Achtung der Rechte anderer einher.", "Rechte und Pflichten.")
+mc("Welche Möglichkeit der Mitbestimmung gibt es in Thüringer Gemeinden?", ["Bürgerbegehren und Bürgerentscheid", "Kein Mitspracherecht", "Eine Tafel", "Nur Spenden"], 0,
+   "Bürgerinnen und Bürger können über Unterschriftensammlungen Sachfragen vor Ort zur Abstimmung bringen.", "Unterschriften sammeln und abstimmen.")
+mc("Wie nennt man Pflichten, die sich aus Gesetzen und Verfassung ergeben, im Unterschied zu moralischen Pflichten?", ["rechtliche Pflichten", "Gewohnheiten", "Wünsche", "Neigungen"], 0,
+   "Rechtliche Pflichten können durchgesetzt werden. Moralische Pflichten beruhen auf Gewissen und Überzeugung.", "Durch Gesetze festgelegt.")
+mc("Wie lässt sich „Respekt“ im ethischen Sinn beschreiben?", ["Anerkennung anderer als Personen mit gleichem Wert, auch bei Meinungsverschiedenheit", "Zustimmung zu allem", "Angst vor Stärkeren", "Gehorsam"], 0,
+   "Respekt bedeutet nicht, jede Meinung zu teilen. Er heißt, den Menschen und seine Rechte zu achten.", "Achtung, nicht Zustimmung.")
+mc("Welchen Grundsatz nennt Rawls als Gerechtigkeitsprinzip?", ["Gleiche Grundfreiheiten für alle; Ungleichheiten nur, wenn sie auch den Schlechtestgestellten nützen", "Wer mehr leistet, bekommt alles", "Alle haben gleich viel Geld", "Der Stärkere gewinnt"], 0,
+   "Rawls' „Differenzprinzip“ erlaubt Ungleichheiten nur, wenn sie zum Vorteil der am schlechtesten Gestellten sind und alle faire Chancen haben.", "Fairness als Gerechtigkeit.")
+match("Ordne die Verteilungsprinzipien zu.", [["Leistungsgerechtigkeit", "Wer mehr leistet, erhält mehr."], ["Bedarfsgerechtigkeit", "Wer mehr braucht, erhält mehr."], ["Gleichheitsprinzip", "Alle erhalten gleich viel."], ["Chancengerechtigkeit", "Alle haben gleiche Startbedingungen."]],
+      "Welches Prinzip gerecht ist, hängt vom Zusammenhang ab. Oft werden mehrere verbunden.", "Vier Maßstäbe der Gerechtigkeit.")
+mc("Was ist ein Beispiel für Chancengerechtigkeit im Bildungssystem?", ["Kostenlose Förderangebote für Kinder, deren Familien wenig Geld haben", "Höhere Gebühren für alle", "Auswahl nach Herkunft", "Keine Förderung"], 0,
+   "Chancengerechtigkeit will verhindern, dass Herkunft über den Bildungsweg entscheidet.", "Gleiche Startbedingungen.")
+mc("Welche Schrift Kants beschäftigt sich mit Bedingungen für dauerhaften Frieden?", ["Zum ewigen Frieden (1795)", "Kritik der Urteilskraft", "Grundlegung zur Metaphysik der Sitten", "Was ist Aufklärung?"], 0,
+   "Kant entwirft Bedingungen für einen dauerhaften Frieden: Republikanische Verfassungen, ein Bund freier Staaten und ein Weltbürgerrecht.", "Entwurf in Form eines Friedensvertrags.")
+cloze("Nach Kants Schrift „Zum ___ Frieden“ sollen Staaten eine ___ Verfassung haben und einen Bund freier Staaten bilden.", [["ewigen"], ["republikanische", "republikanisch", "republikanischen"]],
+      "Kants Idee wirkte auf den Völkerbund und die Vereinten Nationen. Die Schrift ist gemeinfrei.", "Frieden für immer.")
+mc("Welche Forderung gehört zu Kants Friedensschrift?", ["Stehende Heere sollen mit der Zeit ganz aufhören.", "Jeder Staat soll viele Waffen haben.", "Kriege sind nützlich.", "Es braucht keine Gesetze."], 0,
+   "Kant sah in dauerhaft aufgerüsteten Heeren eine Ursache für Kriege.", "Abrüstung.")
+mc("Welche Organisation verwirklicht heute ansatzweise Kants Idee eines Staatenbundes für den Frieden?", ["Die Vereinten Nationen (UNO)", "Eine Fußballliga", "Ein Chor", "Eine Bank"], 0,
+   "Die UNO wurde 1945 gegründet, um Frieden und Menschenrechte zu sichern.", "Sitz in New York.")
+mc("Wie nennt man die Beteiligung von Bürgern an politischen Entscheidungen außerhalb von Wahlen?", ["politische Partizipation", "Privatleben", "Steuererklärung", "Zensur"], 0,
+   "Beispiele sind Demonstrationen, Petitionen, Mitarbeit in Parteien oder Vereinen und Bürgerforen.", "Teilhabe.")
+mc("Welche Aussage über Zivilcourage ist richtig?", ["Sie bedeutet, mutig für andere und für Werte einzutreten, auch wenn es persönliche Nachteile bringen kann.", "Sie bedeutet, wegzusehen.", "Sie bedeutet, nur zu schimpfen.", "Sie ist verboten."], 0,
+   "Zivilcourage ist eine Form von Verantwortung: Man greift ein, ohne sich selbst unnötig in Gefahr zu bringen, z. B. Hilfe holen.", "Mut im Alltag.")
+mc("Wie sollte man sich bei Gewalt in der Öffentlichkeit am besten verhalten?", ["Hilfe rufen, andere ansprechen, das Opfer unterstützen und sich nicht selbst gefährden", "Wegschauen", "Mitmachen", "Filmen ohne Hilfe"], 0,
+   "Die Polizei-Empfehlung lautet: Ruhig bleiben, andere direkt ansprechen, Notruf 110 wählen, sich Merkmale der Täter merken.", "Notruf 110.")
+tf("Ein „Mitläufer“ ist nur der, der selbst Gewalt ausübt.", False,
+   "Falsch. Mitläufer unterstützen ein Unrecht durch Schweigen oder Wegsehen. Hannah Arendt untersuchte, wie gewöhnliche Menschen Unrecht mittragen.", "Nicht nur Täter tragen Verantwortung.")
+mc("Was meinte Hannah Arendt mit der „Banalität des Bösen“?", ["Schlimme Taten können von gewöhnlichen Menschen begangen werden, die gedankenlos Befehle ausführen.", "Das Böse ist harmlos.", "Das Böse ist selten.", "Böse Menschen sind immer dumm."], 0,
+   "Arendt beobachtete 1961 den Prozess gegen den Nationalsozialisten Adolf Eichmann und beschrieb, wie fehlendes eigenständiges Denken Unrecht ermöglicht.", "Gedankenlosigkeit als Gefahr.")
+mc("Was ist ein Beispiel für „kollektive Verantwortung“?", ["Eine Gesellschaft trägt gemeinsam Verantwortung für den Umgang mit Klimawandel oder Geschichte.", "Ein Kind räumt sein Zimmer auf.", "Eine Person zahlt Miete.", "Ein Freund borgt Geld."], 0,
+   "Manche Aufgaben können nur gemeinsam gelöst werden. Die Frage ist, wie die Verantwortung verteilt wird.", "Verantwortung vieler.")
+mc("Welche Haltung beschreibt Toleranz richtig?", ["Andere Meinungen und Lebensweisen aushalten, die man selbst nicht teilt, solange sie die Rechte anderer achten", "Allem zustimmen", "Alles verbieten", "Gleichgültig sein"], 0,
+   "tolerare = ertragen. Toleranz hat Grenzen: Sie endet, wo die Menschenwürde und Rechte anderer verletzt werden.", "Aushalten, nicht gutheißen.")
+mc("Welches Beispiel zeigt die Grenzen der Toleranz?", ["Hetze gegen Menschen aufgrund ihrer Herkunft", "Ein anderer Musikgeschmack", "Eine andere Meinung zur Schulpolitik", "Ein anderes Hobby"], 0,
+   "Nach dem „Toleranzparadox“ (Popper) darf eine tolerante Gesellschaft Intoleranz nicht unbegrenzt dulden, sonst zerstört sie sich selbst.", "Intoleranz gegen Menschen.")
+tf("Nach dem Toleranzparadox von Karl Popper muss eine tolerante Gesellschaft auch Angriffe auf ihre Freiheit dulden.", False,
+   "Falsch. Popper meint, dass Toleranz Grenzen haben muss, wenn sie sich nicht selbst abschaffen soll.", "Toleranz ist kein Freibrief.")
+mc("Warum ist Bildung für die Demokratie wichtig?", ["Sie befähigt Menschen zu eigenem Urteil, zur Teilhabe und zur Kritik.", "Sie ersetzt Wahlen.", "Sie ist überflüssig.", "Sie schafft Gehorsam."], 0,
+   "Kant verband Aufklärung mit Mündigkeit. Mündige Bürger können begründete Urteile fällen.", "Mündigkeit.")
+mc("Welcher Wert steht im Mittelpunkt des Grundgesetzes (Art. 1)?", ["Die Würde des Menschen", "Das Eigentum", "Die Nation", "Die Mehrheit"], 0,
+   "Art. 1 Abs. 1 GG: „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“", "Artikel 1.")
+mc("Was bedeutet der Begriff „Rechtsstaat“?", ["Der Staat ist selbst an Gesetze gebunden und schützt die Rechte der Bürger.", "Der Staat steht über dem Recht.", "Nur rechts gilt.", "Es gibt keine Gerichte."], 0,
+   "Zum Rechtsstaat gehören Grundrechte, Gewaltenteilung, unabhängige Gerichte und Rechtsschutz gegen den Staat.", "Staat unter dem Gesetz.")
+multi("Welche Merkmale gehören zu einer Demokratie?", ["freie und geheime Wahlen", "Meinungs- und Pressefreiheit", "Gewaltenteilung", "Verbot der Opposition", "Zensur"], [0, 1, 2],
+      "Das Verbot der Opposition und Zensur sind Kennzeichen autoritärer Systeme.", "Drei Merkmale.")
+multi("Welche Beispiele zeigen politische Partizipation?", ["an einer Wahl teilnehmen", "eine Petition unterschreiben", "in einer Jugendvertretung mitarbeiten", "Wahlen boykottieren und nie darüber reden", "Streit auf der Straße anfangen"], [0, 1, 2],
+      "Partizipation bedeutet Teilhabe an Entscheidungen auf legalem, friedlichem Weg.", "Drei legale Wege.")
+order("Ordne den Weg eines Gesetzes in Deutschland (vereinfacht).", ["Gesetzentwurf wird eingebracht", "Bundestag berät und beschließt", "Bundesrat wirkt mit", "Bundespräsident unterzeichnet, Gesetz wird verkündet"],
+      "Je nach Gesetz hat der Bundesrat ein Zustimmungs- oder Einspruchsrecht.", "Am Anfang steht der Entwurf.")
+short("Wie nennt man die Abstimmung, bei der alle Wahlberechtigten direkt über eine Sachfrage entscheiden?", ["Volksentscheid", "der Volksentscheid", "Referendum", "Volksabstimmung"],
+      "Auf Bundesebene sind Volksentscheide im Grundgesetz kaum vorgesehen, in den Ländern und Gemeinden dagegen schon.", "Das Volk entscheidet selbst.")
+short("Wie nennt man die Regel, dass alle Wahlberechtigten gleiches Stimmgewicht haben („one person, one vote“)?", ["Gleichheit der Wahl", "gleiche Wahl", "Wahlgleichheit"],
+      "Zu den Wahlrechtsgrundsätzen gehören: allgemein, unmittelbar, frei, gleich und geheim.", "Eine Stimme für jede Person.")
+short("Wie heißt das Gericht, das über die Einhaltung des Grundgesetzes wacht?", ["Bundesverfassungsgericht", "das Bundesverfassungsgericht", "BVerfG"],
+      "Es sitzt in Karlsruhe und kann Gesetze für verfassungswidrig erklären.", "Sitz in Karlsruhe.")
+free("Ab welchem Alter sollten junge Menschen bei Wahlen mitentscheiden dürfen? Begründe deine Meinung mit mindestens zwei Argumenten.",
+     "Ich finde, Wählen ab 16 ist sinnvoll, weil Jugendliche von Entscheidungen über Schule und Klima lange betroffen sind. Außerdem kann man früh Verantwortung lernen. Dagegen spricht, dass manche noch wenig Erfahrung haben, doch das gilt auch für viele Ältere.",
+     ["Eine Position ist erkennbar.", "Es gibt mindestens zwei Argumente.", "Ein Gegenargument wird beachtet."])
+free("Max Weber unterscheidet Gesinnungs- und Verantwortungsethik. Welche Haltung ist dir im Alltag näher? Begründe an einem Beispiel.",
+     "Mir liegt die Verantwortungsethik näher. Wenn ich einer Freundin die Wahrheit sage, überlege ich, wie sie sich dabei fühlt und welche Folgen es hat. Prinzipien sind wichtig, aber ich möchte auch sehen, was meine Entscheidung bewirkt.",
+     ["Eine Haltung wird gewählt.", "Ein Beispiel wird genannt.", "Der Bezug zu Weber ist erkennbar."])
+
+# ------------------------------------------------------------------ Ökonomie, Wissenschaft, Nachhaltigkeit (11/12)
+TOPICS.append({"id": "oekonomie", "name": "Ökonomie, Wissenschaft und Nachhaltigkeit", "grade": "11/12"})
+topic("oekonomie")
+mc("Was versteht man unter Wirtschaftsethik?", ["die Frage, nach welchen moralischen Maßstäben Unternehmen und Märkte handeln sollen", "eine Anleitung zum Reichwerden", "die Lehre vom Geld", "eine Steuerberatung"], 0,
+   "Wirtschaftsethik fragt, wie Gewinnstreben, Verantwortung und Gerechtigkeit zusammenpassen.", "Moral und Markt.")
+mc("Welches Ziel verfolgt die Soziale Marktwirtschaft in Deutschland?", ["freier Wettbewerb verbunden mit sozialem Ausgleich", "reine Planwirtschaft", "Abschaffung des Eigentums", "Verzicht auf Steuern"], 0,
+   "Die Idee stammt von Alfred Müller-Armack und Ludwig Erhard: Der Markt soll leistungsfähig sein, der Staat soll Schwächere absichern.", "Wettbewerb und Sozialstaat.")
+mc("Was beschreibt der Begriff „Corporate Social Responsibility“ (CSR)?", ["die gesellschaftliche Verantwortung von Unternehmen", "ein Marketinginstrument ohne Bedeutung", "eine Steuerart", "eine Sportart"], 0,
+   "Unternehmen übernehmen Verantwortung für Mitarbeiter, Umwelt und Gesellschaft über das Gesetz hinaus. Das kann auch Imagepflege sein, wenn Taten fehlen.", "Unternehmen und Verantwortung.")
+tf("Adam Smith sah im Eigeninteresse der Menschen immer nur Schaden für die Gesellschaft.", False,
+   "Falsch. Smith meinte, dass durch Wettbewerb Eigeninteresse oft zum Nutzen aller beitragen kann („unsichtbare Hand“). Er forderte aber auch Moral und Regeln.", "Bekanntes Bild: unsichtbare Hand.")
+mc("Was meint die „unsichtbare Hand“ bei Adam Smith?", ["Wenn jeder seinen Vorteil sucht, kann daraus durch den Markt ein Nutzen für alle entstehen.", "Ein Dieb im Dunkeln.", "Der Staat greift ein.", "Ein Zaubertrick."], 0,
+   "Smith schrieb „Der Wohlstand der Nationen“ (1776). Das Bild ist umstritten und wird heute auch kritisch gesehen.", "Markt lenkt das Eigeninteresse.")
+mc("Welcher Konflikt ist typisch für Ökonomie und Moral?", ["Gewinnmaximierung gegenüber fairen Löhnen und Umweltschutz", "Sport gegen Musik", "Schule gegen Freizeit", "Kunst gegen Wissenschaft"], 0,
+   "Unternehmen stehen oft zwischen dem Ziel, Kosten zu senken, und dem Anspruch, Menschen und Umwelt zu schützen.", "Profit und Verantwortung.")
+match("Ordne den Begriff der Erklärung zu.", [["Fairer Handel", "Erzeuger bekommen Preise, von denen sie leben können"], ["Lieferkette", "Weg eines Produkts vom Rohstoff bis zum Käufer"], ["Lieferkettengesetz", "Unternehmen sollen Menschenrechte bei Zulieferern achten"], ["Verbraucherverantwortung", "Kaufentscheidungen haben Folgen für Menschen und Umwelt"]],
+      "In Deutschland verpflichtet das Lieferkettensorgfaltspflichtengesetz große Unternehmen seit 2023, auf Menschenrechte und Umwelt in ihren Lieferketten zu achten.", "Vier Begriffe zu Handel und Verantwortung.")
+mc("Welche Aussage über Verbraucherverantwortung trifft zu?", ["Kaufentscheidungen können Arbeitsbedingungen und Umwelt beeinflussen, die Verantwortung liegt aber nicht allein bei Verbrauchern.", "Verbraucher haben keinen Einfluss.", "Nur Unternehmen sind verantwortlich.", "Nur der Staat ist verantwortlich."], 0,
+   "Politik, Unternehmen und Verbraucher tragen gemeinsam Verantwortung. Das nennt man geteilte Verantwortung.", "Mehrere Ebenen.")
+mc("Wie definiert der Brundtland-Bericht (1987) nachhaltige Entwicklung?", ["Entwicklung, die die Bedürfnisse der Gegenwart befriedigt, ohne künftigen Generationen die Möglichkeit zu nehmen, ihre Bedürfnisse zu befriedigen", "Wachstum um jeden Preis", "Verzicht auf alle Technik", "Rückkehr zur Steinzeit"], 0,
+   "Der Bericht der UN-Kommission unter Gro Harlem Brundtland machte den Begriff weltbekannt.", "Zukunft nicht verbauen.")
+cloze("Nachhaltigkeit hat drei Säulen: ___ , Ökonomie und ___ .", [["Ökologie", "Umwelt"], ["Soziales", "Gesellschaft"]],
+      "Nachhaltig ist, was Umwelt, Wirtschaft und soziale Gerechtigkeit zugleich im Blick hat.", "Umwelt, Wirtschaft, ...")
+short("Ergänze den Grundgedanken, aus dem der Begriff „Nachhaltigkeit“ in der Forstwirtschaft des 18. Jahrhunderts entstand: Man darf nur so viel Holz schlagen, wie ...", ["nachwächst", "nachwachsen kann", "wieder nachwächst"],
+      "Hans Carl von Carlowitz schrieb 1713 über „nachhaltende Nutzung“ des Waldes. Das ist die Wurzel des heutigen Begriffs.", "Kein Raubbau.")
+mc("Welche Organisation verabschiedete 2015 die 17 Ziele für nachhaltige Entwicklung (SDGs)?", ["Die Vereinten Nationen", "Die Olympischen Spiele", "Die FIFA", "Der Bundestag"], 0,
+   "Die Agenda 2030 enthält u. a. Ziele zu Armut, Bildung, Klimaschutz und Gerechtigkeit.", "Agenda 2030.")
+mc("Was ist ein Beispiel für ein SDG?", ["Keine Armut", "Mehr Süßigkeiten", "Schnelleres Internet nur für Reiche", "Weniger Ferien"], 0,
+   "SDG 1 lautet „Keine Armut“. Weitere Ziele sind u. a. Gesundheit, hochwertige Bildung, Geschlechtergleichheit und Klimaschutz.", "Erstes von 17 Zielen.")
+mc("Was bedeutet der „ökologische Fußabdruck“?", ["Ein Maß dafür, wie viel Fläche und Ressourcen ein Mensch oder eine Gruppe für den eigenen Lebensstil braucht", "Ein Abdruck im Schlamm", "Die Größe eines Schuhs", "Ein Naturschutzgebiet"], 0,
+   "Wenn alle Menschen so leben würden wie in Deutschland, wären mehrere Erden nötig.", "Ressourcen pro Person.")
+mc("Wer entwickelte die „Ethik der Verantwortung“ für die technologische Zivilisation?", ["Hans Jonas", "Aristoteles", "Epikur", "Max Weber"], 0,
+   "Hans Jonas schrieb 1979 „Das Prinzip Verantwortung“: Die Macht der Technik verlangt eine neue Ethik, die auch künftige Generationen und die Natur einbezieht.", "Philosoph, schrieb über die technische Zivilisation.")
+mc("Wie lautet der „ökologische Imperativ“ von Hans Jonas?", ["Handle so, dass die Wirkungen deiner Handlung verträglich sind mit der Permanenz echten menschlichen Lebens auf Erden.", "Handle so, dass dein Gewinn maximal ist.", "Handle so, dass du gefällst.", "Handle so, dass es niemand merkt."], 0,
+   "Jonas wandelt Kants Imperativ ab: Maßstab ist, dass menschliches Leben auf der Erde auch künftig möglich bleibt.", "Anknüpfung an Kant.")
+tf("Nach Hans Jonas tragen wir nur Verantwortung für Menschen, die jetzt leben.", False,
+   "Falsch. Jonas fordert Verantwortung auch für künftige Generationen und die Natur, weil unser Handeln weit in die Zukunft wirkt.", "Zukunftsethik.")
+mc("Was bedeutet „Generationengerechtigkeit“?", ["Die heutige Generation soll künftigen Generationen keine unfairen Lasten hinterlassen.", "Alle sind gleich alt.", "Rente ab 18.", "Kinder entscheiden alles."], 0,
+   "Das Bundesverfassungsgericht entschied 2021, dass das Klimaschutzgesetz die Freiheitsrechte künftiger Generationen nicht unverhältnismäßig belasten darf.", "Fairness über die Zeit.")
+mc("Was ist ein „Rebound-Effekt“?", ["Effizienzgewinne werden durch höheren Verbrauch teilweise oder ganz aufgezehrt.", "Ein Rückschlag im Sport.", "Ein Preisrückgang.", "Ein Schulabschluss."], 0,
+   "Beispiel: Sparsame Lampen führen dazu, dass man mehr Lampen länger brennen lässt.", "Mehr Effizienz, mehr Verbrauch.")
+mc("Welches Beispiel zeigt „nachhaltigen Konsum“?", ["Reparieren, gebraucht kaufen und Produkte lange nutzen", "Jedes Jahr ein neues Handy", "Einwegverpackungen horten", "Lebensmittel wegwerfen"], 0,
+   "Nachhaltiger Konsum bedeutet, Ressourcen zu schonen und Müll zu vermeiden.", "Weniger kaufen, länger nutzen.")
+mc("Was beschreibt der Begriff „Kreislaufwirtschaft“?", ["Produkte und Rohstoffe werden möglichst lange genutzt, repariert und wiederverwertet.", "Eine Fahrradtour.", "Ein Geldkreislauf.", "Eine Mode."], 0,
+   "Das Gegenmodell ist die „Wegwerfwirtschaft“: herstellen, benutzen, entsorgen.", "Recyceln und Weiternutzen.")
+mc("Was ist mit „Wachstumskritik“ gemeint?", ["die Frage, ob unbegrenztes Wirtschaftswachstum auf einem begrenzten Planeten möglich und wünschenswert ist", "die Kritik an Pflanzen", "die Kritik an Größe", "die Kritik an Preisen"], 0,
+   "Befürworter von „Degrowth“ oder „Postwachstum“ verlangen andere Wohlstandsmaße. Gegner betonen, dass Wachstum Armut bekämpft.", "Grenzen des Wachstums.")
+mc("Wie heißt der Bericht des Club of Rome von 1972, der auf Grenzen des Wachstums hinwies?", ["Die Grenzen des Wachstums", "Der Wohlstand der Nationen", "Das Kapital", "Die Zukunft ist jetzt"], 0,
+   "Der Bericht warnte, dass bei ungebremstem Wachstum Rohstoffe und Umwelt an Grenzen stoßen.", "Titel nennt Grenzen.")
+mc("Welche Frage stellt die „Wissenschaftsethik“?", ["Welche Forschung ist moralisch vertretbar und wer trägt Verantwortung für ihre Folgen?", "Wie viel kostet ein Labor?", "Welche Note bekommt ein Student?", "Welche Zeitschrift ist beliebt?"], 0,
+   "Forschende stehen vor Fragen wie Tierversuche, Gentechnik oder künstliche Intelligenz.", "Forschung und Verantwortung.")
+mc("Welche Position vertritt die These „Wissenschaft ist wertfrei“?", ["Wissenschaftliche Aussagen beschreiben, wie die Welt ist, und enthalten keine Werturteile.", "Wissenschaft ist immer gut.", "Wissenschaft bestimmt, was moralisch ist.", "Wissenschaft ist nie wahr."], 0,
+   "Max Weber forderte Werturteilsfreiheit für wissenschaftliche Aussagen. Kritiker sagen: Auch Auswahl und Anwendung von Forschung sind wertgebunden.", "Weber und die Werturteilsfreiheit.")
+mc("Welches Beispiel zeigt ein Dilemma zwischen Wissenschaft und Wirtschaft?", ["Ein Unternehmen finanziert Forschung und möchte Ergebnisse geheim halten, die seinem Produkt schaden.", "Ein Schüler schreibt ein Referat.", "Eine Bibliothek wird renoviert.", "Eine Uni feiert ein Fest."], 0,
+   "Wenn Geldgeber Einfluss auf Ergebnisse nehmen, gerät die Unabhängigkeit der Forschung in Gefahr.", "Wer bezahlt, bestimmt?")
+mc("Was ist ein „Interessenkonflikt“ in der Forschung?", ["Wenn persönliche oder finanzielle Interessen die Unabhängigkeit der Arbeit gefährden können", "Ein Streit unter Freunden", "Ein Fehler beim Messen", "Ein Preisnachlass"], 0,
+   "Forschende müssen mögliche Interessenkonflikte offenlegen, damit andere Ergebnisse besser einschätzen können.", "Offenlegung ist wichtig.")
+mc("Warum ist Transparenz bei Forschungsdaten wichtig?", ["Andere können Ergebnisse überprüfen und Fehler oder Fälschungen erkennen.", "Damit niemand sie kopiert.", "Damit sie geheim bleiben.", "Weil es lustig ist."], 0,
+   "Nachprüfbarkeit ist ein Kern der Wissenschaft. Datenfälschung ist Wissenschaftsbetrug.", "Prüfbarkeit.")
+mc("Was ist ein „Dual-Use“-Problem?", ["Forschung kann sowohl nützlich als auch missbräuchlich verwendet werden.", "Ein Gerät mit zwei Steckern.", "Zwei Lehrer in einem Raum.", "Eine Doppelstunde."], 0,
+   "Beispiele: Chemikalien, die Medikament oder Waffe sein können, oder Software für Gesichtserkennung.", "Zwei mögliche Verwendungen.")
+mc("Welches Beispiel ist ein Dual-Use-Gut?", ["Ein Verfahren zur Veränderung von Viren, das für Impfstoffe, aber auch für Waffen genutzt werden könnte", "Ein Bleistift", "Ein Sportplatz", "Ein Kochbuch"], 0,
+   "Bei solchen Technologien müssen Nutzen und Risiken abgewogen und Regeln gefunden werden.", "Nutzen und Missbrauch.")
+mc("Was beschreibt das Vorsorgeprinzip?", ["Bei möglichen schweren Schäden soll man handeln, auch wenn die Wissenschaft noch nicht sicher ist.", "Man darf nie forschen.", "Man wartet, bis alle Beweise vorliegen.", "Man ignoriert Risiken."], 0,
+   "Das Vorsorgeprinzip ist Grundlage von Umwelt- und Gesundheitsrecht, z. B. bei der Zulassung neuer Stoffe.", "Lieber vorbeugen.")
+mc("Was beschreibt das Verursacherprinzip im Umweltrecht?", ["Wer Umweltschäden verursacht, trägt die Kosten für Vermeidung und Beseitigung.", "Der Staat zahlt immer.", "Nur die Opfer zahlen.", "Niemand zahlt."], 0,
+   "So sollen Umweltkosten nicht auf die Allgemeinheit abgewälzt werden.", "Wer verursacht, zahlt.")
+mc("Welches Instrument soll Klimaschäden einen Preis geben?", ["CO₂-Preis", "Handyvertrag", "Kinokarte", "Busfahrschein"], 0,
+   "Ein Preis auf Treibhausgase soll Anreize schaffen, weniger auszustoßen. Seine soziale Gestaltung wird politisch debattiert.", "Preis für Emissionen.")
+mc("Welche Aussage über „Greenwashing“ ist richtig?", ["Unternehmen stellen sich umweltfreundlicher dar, als sie tatsächlich handeln.", "Reinigung mit grüner Seife.", "Ein Umweltpreis.", "Ein Gartenfest."], 0,
+   "Verbraucher sollten Aussagen über Nachhaltigkeit prüfen, z. B. anhand unabhängiger Siegel und konkreter Angaben.", "Grün angestrichen.")
+match("Ordne den Grundsatz der Umweltpolitik zu.", [["Vorsorgeprinzip", "Schäden vermeiden, bevor sie sicher bewiesen sind"], ["Verursacherprinzip", "Wer schädigt, trägt die Kosten"], ["Kooperationsprinzip", "Staat, Wirtschaft und Gesellschaft arbeiten zusammen"], ["Nachhaltigkeitsprinzip", "Ressourcen so nutzen, dass sie künftig reichen"]],
+      "Diese Grundsätze prägen das deutsche und europäische Umweltrecht.", "Vier Prinzipien.")
+tf("Nachhaltigkeit betrifft nur die Umwelt.", False,
+   "Falsch. Zur Nachhaltigkeit gehören auch soziale Gerechtigkeit und wirtschaftliche Stabilität (drei Säulen).", "Drei Säulen.")
+tf("Technischer Fortschritt allein löst alle Umweltprobleme.", False,
+   "Falsch. Technik kann helfen, aber auch neue Probleme schaffen. Meist braucht es technische, politische und persönliche Veränderungen.", "Technik ist nicht alles.")
+tf("Fairer Handel will, dass Erzeuger in ärmeren Ländern faire Preise und bessere Arbeitsbedingungen erhalten.", True,
+   "Richtig. Siegel wie Fairtrade stehen für Mindestpreise, Prämien und Standards.", "Gerechte Preise.")
+tf("Ein hohes Bruttoinlandsprodukt (BIP) zeigt allein, dass es allen Menschen gut geht.", False,
+   "Falsch. Das BIP misst die Wirtschaftsleistung, aber nicht Verteilung, Gesundheit, Bildung oder Umweltqualität. Deshalb gibt es auch andere Wohlstandsmaße.", "Zahl ist nicht alles.")
+multi("Welche Maßnahmen fördern nachhaltiges Wirtschaften?", ["Recycling und Reparatur", "erneuerbare Energien", "faire Löhne in der Lieferkette", "Wegwerfprodukte", "Raubbau an Rohstoffen"], [0, 1, 2],
+      "Nachhaltig ist, was Ressourcen schont und Menschen gerecht behandelt.", "Drei sind nachhaltig.")
+multi("Welche Fragen gehören zur Wissenschaftsethik?", ["Dürfen Tierversuche stattfinden?", "Wie schützt man die Daten von Versuchspersonen?", "Wie geht man mit Dual-Use-Forschung um?", "Wie hoch ist das Gehalt eines Lehrers?", "Welche Farbe hat ein Laborkittel?"], [0, 1, 2],
+      "Wissenschaftsethik fragt nach moralischen Grenzen und Verantwortung der Forschung.", "Drei ethische Fragen.")
+order("Ordne die Schritte einer ethischen Bewertung einer neuen Technologie.", ["Chancen und Risiken sammeln", "Betroffene Gruppen bestimmen", "Werte und Prinzipien abwägen", "eine begründete Empfehlung formulieren"],
+      "Bei Technikfolgenabschätzung arbeiten Fachleute, Politik und Öffentlichkeit zusammen.", "Beginne mit der Faktensammlung.")
+short("Wie heißt die Abkürzung für die 17 Ziele für nachhaltige Entwicklung der UN?", ["SDG", "SDGs", "Sustainable Development Goals"],
+      "SDG steht für Sustainable Development Goals.", "Drei Buchstaben.")
+short("Wie nennt man einen Anbau- und Wirtschaftsstil, der Boden, Wasser und Artenvielfalt schont und auf Chemie weitgehend verzichtet?", ["ökologische Landwirtschaft", "Ökolandbau", "Biolandbau", "biologische Landwirtschaft"],
+      "Ökolandbau ist in der EU gesetzlich geregelt und kontrolliert.", "Bio.")
+short("Wie nennt man ein Wirtschaftssystem ohne Preise vom Markt, in dem der Staat plant, was produziert wird?", ["Planwirtschaft", "die Planwirtschaft", "Zentralverwaltungswirtschaft"],
+      "Die DDR und die Sowjetunion hatten Planwirtschaften. Die Bundesrepublik wählte die Soziale Marktwirtschaft.", "Staatliche Planung.")
+free("Würdest du für ein Produkt, das fair und nachhaltig hergestellt wurde, mehr Geld bezahlen? Wann ja, wann nein? Begründe.",
+     "Ich würde für Kleidung oder Kaffee etwas mehr zahlen, wenn ich weiß, dass Arbeiter fair bezahlt werden. Bei sehr teuren Dingen müsste ich genau prüfen, ob das Siegel glaubwürdig ist. Ich finde auch, dass der Staat Regeln setzen sollte, nicht nur die Käufer.",
+     ["Eine Position ist erkennbar.", "Die Begründung enthält Kosten und Nutzen.", "Die Rolle von Verbrauchern, Unternehmen oder Staat wird bedacht."])
+free("Forschung kann Menschen helfen, aber auch Schaden anrichten. Wer sollte entscheiden, welche Forschung erlaubt ist? Begründe deine Meinung.",
+     "Ich finde, dass nicht allein Forschende entscheiden sollten, sondern auch Ethikräte, Politik und Öffentlichkeit mitreden. So werden verschiedene Interessen beachtet. Zu strenge Regeln könnten dagegen sinnvolle Forschung verhindern.",
+     ["Eine Position ist erkennbar.", "Ein Vorschlag, wer entscheidet, ist genannt.", "Vor- und Nachteile werden bedacht."])
+
+mc("Warum gilt der Satz „Es gibt kein richtiges Leben im falschen“ nicht als Rechtfertigung, das eigene Handeln nicht zu ändern?", ["Auch kleine Schritte können wirken und politische Veränderungen unterstützen; Perfektion ist nicht die Bedingung für Verantwortung.", "Weil Handeln nie etwas bewirkt.", "Weil nur Politik zählt.", "Weil alles egal ist."], 0,
+   "Der Satz stammt von Theodor W. Adorno. In der Nachhaltigkeitsdebatte wird er oft zitiert. Verantwortung heißt, im Rahmen der eigenen Möglichkeiten zu handeln.", "Perfektion ist nicht nötig.")
+
+# ------------------------------------------------------------------ Religionsphilosophie (11/12)
+TOPICS.append({"id": "religionsphilo", "name": "Was darf ich hoffen? Religionsphilosophie", "grade": "11/12"})
+topic("religionsphilo")
+mc("Womit beschäftigt sich die Religionsphilosophie?", ["Sie fragt mit den Mitteln der Vernunft nach Gott, Glauben, Religion und letzten Fragen, ohne Glauben vorauszusetzen.", "Sie lehrt den Glauben an eine bestimmte Religion.", "Sie verbietet religiöse Fragen.", "Sie sammelt Gebete."], 0,
+   "Religionsphilosophie prüft Argumente für und gegen religiöse Aussagen. Sie ist von der Theologie zu unterscheiden, die vom Glauben ausgeht.", "Philosophisches Nachdenken über Religion.")
+mc("Was versteht man unter „Transzendenz“?", ["das, was über die erfahrbare Welt hinausgeht", "ein Gerät", "das Erdinnere", "ein Gefühl der Müdigkeit"], 0,
+   "Transzendent heißt „hinübersteigend“. Religionen beziehen sich auf eine Wirklichkeit jenseits des Sichtbaren, etwa Gott oder das Göttliche.", "trans = jenseits")
+mc("Was meint „Immanenz“ im Gegensatz zur Transzendenz?", ["das, was innerhalb der erfahrbaren Welt bleibt", "Götter", "Ewigkeit", "Zufall"], 0,
+   "Immanent heißt „innewohnend“: Alles, was in Raum und Zeit erfahrbar ist.", "in der Welt bleiben.")
+match("Ordne die Haltungen zur Gottesfrage zu.", [["Theismus", "Glaube an einen persönlichen Gott"], ["Atheismus", "Überzeugung, dass es keinen Gott gibt"], ["Agnostizismus", "Haltung, dass man über Gott nichts wissen kann"], ["Pantheismus", "Gott und Natur sind eins"]],
+      "Die Begriffe beschreiben unterschiedliche Antworten auf die Frage nach Gott, ohne sie zu bewerten.", "Vier Haltungen.")
+short("Wie nennt man die Haltung, dass sich über die Existenz Gottes nichts Sicheres wissen lässt?", ["Agnostizismus", "der Agnostizismus", "Agnostik"],
+      "Der Begriff geht auf Thomas Henry Huxley zurück (19. Jh.). Agnostiker legen sich weder auf Glauben noch auf Ablehnung fest.", "a-gnosis = Nichtwissen.")
+mc("Welche Funktion kann Religion für Menschen haben?", ["Sinn stiften, Orientierung geben, Gemeinschaft bilden und Trost spenden", "Menschen zum Schweigen bringen", "Wissenschaft ersetzen", "Steuern erheben"], 0,
+   "Religion kann Antworten auf Fragen nach Sinn, Leid, Tod und Moral geben. Wie jeder Mensch dazu steht, bleibt seine freie Entscheidung.", "Sinn, Halt, Gemeinschaft.")
+mc("Was ist mit „Religion als Kulturträger“ gemeint?", ["Religion prägt Feste, Kunst, Musik, Sprache, Recht und Bräuche einer Gesellschaft.", "Religion trägt Kulturen weg.", "Religion ist nur privat.", "Religion hat keine Spuren."], 0,
+   "Viele Feiertage, Kirchen, Moscheen, Synagogen, Gemälde oder Redewendungen haben religiöse Wurzeln.", "Spuren in der Kultur.")
+mc("Welche Religionsfreiheit garantiert das Grundgesetz?", ["Man darf glauben oder nicht glauben und seine Religion ausüben (Art. 4).", "Man muss einer Kirche angehören.", "Nur eine Religion ist erlaubt.", "Religion ist verboten."], 0,
+   "Art. 4 GG schützt Glaubens-, Gewissens- und Bekenntnisfreiheit sowie die ungestörte Religionsausübung.", "Artikel 4.")
+mc("Was bedeutet „weltanschauliche Neutralität des Staates“?", ["Der Staat bevorzugt keine Religion oder Weltanschauung.", "Der Staat hat keine Gesetze.", "Der Staat verbietet Religionen.", "Der Staat macht nur Religionspolitik."], 0,
+   "Neutralität heißt nicht, Religion auszublenden: Der Staat gewährleistet Freiheit für alle Überzeugungen.", "Gleichbehandlung.")
+mc("Was ist ein Gottesbeweis?", ["ein philosophischer Versuch, die Existenz Gottes durch Argumente zu begründen", "ein Foto von Gott", "ein Experiment im Labor", "eine Verordnung"], 0,
+   "Gottesbeweise gibt es seit der Antike. Kant hat gezeigt, dass sie nicht zwingend sind.", "Beweis durch Vernunft.")
+mc("Worauf beruht der kosmologische Gottesbeweis?", ["Alles hat eine Ursache; am Anfang der Kette muss eine erste Ursache stehen.", "Alle sind schön.", "Gott hat gesprochen.", "Es regnet."], 0,
+   "Aristoteles und Thomas von Aquin argumentierten mit der ersten Ursache (unbewegter Beweger). Kritiker fragen, warum die Kette nicht unendlich sein kann oder was Gott verursacht hat.", "Erste Ursache.")
+mc("Worauf beruht der teleologische Gottesbeweis?", ["Die Zweckmäßigkeit und Ordnung in der Natur weist auf einen Planer hin.", "Der Mensch hat Geld.", "Es gibt Berge.", "Alles ist zufällig."], 0,
+   "Der Uhrmacher-Vergleich von William Paley (1802): Wie eine Uhr einen Uhrmacher voraussetzt, setze die Natur einen Schöpfer voraus. Darwins Evolutionstheorie bietet eine natürliche Erklärung.", "telos = Ziel, Zweck.")
+mc("Was besagt der ontologische Gottesbeweis von Anselm von Canterbury?", ["Gott ist das, worüber hinaus nichts Größeres gedacht werden kann, und das müsse auch existieren.", "Gott ist ein Mensch.", "Gott liegt im Wald.", "Gott ist ein Gerücht."], 0,
+   "Der Beweis schließt allein aus dem Begriff Gottes auf seine Existenz. Kant kritisierte: Existenz ist kein Merkmal, das einem Begriff hinzugefügt werden kann.", "Beweis aus dem Begriff.")
+match("Ordne den Beweis seiner Grundidee zu.", [["kosmologischer Beweis", "Erste Ursache der Welt"], ["teleologischer Beweis", "Zweckmäßige Ordnung der Natur"], ["ontologischer Beweis", "Existenz aus dem Begriff Gottes"], ["moralischer Beweis", "Gott als Garant der Moral und Gerechtigkeit"]],
+      "Kant hielt die ersten drei Beweise für nicht stichhaltig. Gott könne aber ein Postulat (Annahme) der praktischen Vernunft sein.", "Vier Gottesbeweise.")
+tf("Immanuel Kant hielt die klassischen Gottesbeweise für zwingend richtig.", False,
+   "Falsch. Kant kritisierte sie in der „Kritik der reinen Vernunft“: Über die Grenzen möglicher Erfahrung hinaus kann die Vernunft nichts sicher beweisen. Gott, Freiheit und Unsterblichkeit sind für ihn Postulate der praktischen Vernunft.", "Kant zeigt Grenzen.")
+mc("Was ist die „Wette Pascals“?", ["Pascal argumentiert, dass es vernünftig ist, auf Gott zu setzen, weil der mögliche Gewinn unendlich ist und der Einsatz gering.", "Eine Wette auf ein Pferd.", "Eine Geldwette in der Kirche.", "Ein Würfelspiel."], 0,
+   "Blaise Pascal (17. Jh.) will nicht beweisen, dass Gott existiert, sondern zeigen, dass Glauben eine kluge Entscheidung unter Unsicherheit sei. Kritiker bezweifeln die Annahmen.", "Entscheidung unter Unsicherheit.")
+mc("Was versteht man unter „Theodizee“?", ["die Frage, wie ein guter und allmächtiger Gott das Übel und Leid in der Welt zulassen kann", "ein Tempel", "ein Gebet", "ein Fest"], 0,
+   "Der Begriff geht auf Leibniz (1710) zurück: „Rechtfertigung Gottes“. Die Frage gehört zu den schwierigsten der Religionsphilosophie.", "theos = Gott, dike = Recht.")
+mc("Wer prägte den Begriff „Theodizee“?", ["Gottfried Wilhelm Leibniz", "Immanuel Kant", "Ludwig Feuerbach", "Bertrand Russell"], 0,
+   "Leibniz versuchte zu zeigen, dass unsere Welt die „beste aller möglichen Welten“ sei.", "Philosoph und Mathematiker aus Leipzig.")
+mc("Was sagt Leibniz über die Welt?", ["Sie ist die beste aller möglichen Welten.", "Sie ist die schlechteste.", "Sie ist ein Traum.", "Sie ist zufällig."], 0,
+   "Leibniz meinte, dass Gott unter allen möglichen Welten die beste wählte. Voltaire verspottete diese Idee im Roman „Candide“.", "Optimismus.")
+mc("Welche Antwort auf die Theodizee-Frage betont die menschliche Freiheit?", ["Das Leid kommt zum Teil von menschlichen Entscheidungen; Freiheit ist wertvoll, schließt aber Missbrauch ein.", "Gott ist böse.", "Es gibt kein Leid.", "Das Leid ist zufällig."], 0,
+   "Kritiker wenden ein, dass dies Naturkatastrophen nicht erklärt.", "Freiheitsverteidigung.")
+mc("Welche Religion kennt keine Gottesvorstellung im engeren Sinn, sondern betont einen Weg zur Befreiung vom Leid?", ["Buddhismus", "Islam", "Judentum", "Christentum"], 0,
+   "Der Buddhismus lehrt Wege zum Ende des Leidens. Ob man ihn als Religion oder Philosophie versteht, wird diskutiert.", "Siddhartha Gautama.")
+mc("Welche These vertritt Ludwig Feuerbach in „Das Wesen des Christentums“ (1841)?", ["Der Mensch erschafft Gott nach seinem Bild: Gott ist eine Projektion menschlicher Wünsche und Eigenschaften.", "Gott hat den Menschen erschaffen.", "Religion ist wertlos.", "Es gibt keine Gefühle."], 0,
+   "Feuerbach sieht in Religion die Projektion menschlicher Wesenseigenschaften wie Liebe und Vernunft. Daran knüpfte später Karl Marx an.", "Projektionstheorie.")
+cloze("Feuerbach meint, dass Gott eine ___ des Menschen ist: Der Mensch überträgt seine Wünsche auf ein ___ Wesen.", [["Projektion"], ["höheres", "göttliches", "übermenschliches"]],
+      "Die Projektionstheorie erklärt Religion aus menschlichen Bedürfnissen, sie beweist aber nicht, dass es Gott nicht gibt.", "Projektion = Übertragung.")
+mc("Welche Aussage kritisiert Bertrand Russell in „Warum ich kein Christ bin“?", ["Er hält christliche Lehren und Gottesbeweise nicht für überzeugend und kritisiert religiöse Dogmen.", "Er bekennt sich zum Glauben.", "Er verteidigt die Kirche.", "Er ist Mönch."], 0,
+   "Russell (1927) argumentierte aus rationaler Sicht; er sah Religion teils auf Angst und Autorität gegründet. Gläubige Denker widersprechen.", "Britischer Philosoph und Mathematiker.")
+mc("Was ist ein Argument gegen den Gottesbeweis „von der ersten Ursache“?", ["Es bleibt offen, warum die Kette der Ursachen nicht ohne Anfang sein kann oder was Gott verursacht hat.", "Gott hat Namen.", "Ursachen gibt es nicht.", "Es regnet oft."], 0,
+   "Solche Gegenargumente zeigen, dass Gottesbeweise nicht unumstritten sind.", "Der Regress.")
+mc("Was bedeutet die Aussage „Gott ist tot“ bei Nietzsche?", ["Der Glaube an den christlichen Gott verliert in der modernen Gesellschaft seine bindende Kraft, und damit müssen Werte neu begründet werden.", "Gott ist gestorben.", "Nietzsche wollte Kirchen anzünden.", "Alle Menschen sind Atheisten."], 0,
+   "Nietzsche (1882, „Die fröhliche Wissenschaft“) beschreibt einen kulturellen Umbruch und fragt nach den Folgen für Moral und Sinn.", "Diagnose, kein Jubel.")
+mc("Welche Frage steht im Mittelpunkt von Sinnentwürfen auch ohne Religion?", ["Wofür lohnt es sich zu leben?", "Wer wird Meister?", "Wie viel kostet das?", "Welche Hausaufgaben gibt es?"], 0,
+   "Auch humanistische und existenzialistische Antworten suchen Sinn ohne Gott, z. B. in Verantwortung, Liebe, Arbeit und Gemeinschaft.", "Sinnfrage.")
+mc("Welche Position vertritt der Humanismus?", ["Der Mensch und seine Würde stehen im Mittelpunkt; Moral wird ohne Berufung auf Gott begründet.", "Der Mensch ist unwichtig.", "Götter bestimmen alles.", "Natur hat keinen Wert."], 0,
+   "Humanismus gibt es religiös und nichtreligiös. Er betont Vernunft, Bildung und Menschenrechte.", "humanus = menschlich")
+mc("Wie lässt sich das Verhältnis von Wissenschaft und Religion beschreiben?", ["Es wird unterschiedlich gesehen: als Konflikt, als getrennte Bereiche oder als mögliche Ergänzung.", "Es gibt nur Streit.", "Es gibt keine Verbindung.", "Wissenschaft ist Religion."], 0,
+   "Der Konflikt entzündet sich z. B. an Evolutionstheorie und Schöpfungsglauben. Viele Wissenschaftler sind gläubig; viele Gläubige akzeptieren die Evolution.", "Drei Modelle: Konflikt, Trennung, Dialog.")
+mc("Wie lautet die „NOMA“-Position (Stephen Jay Gould) zum Verhältnis von Wissenschaft und Religion?", ["Beide haben getrennte Zuständigkeiten: Wissenschaft für Tatsachen, Religion für Sinn und Werte.", "Beide sind identisch.", "Beide sind verfeindet.", "Beide sind überflüssig."], 0,
+   "NOMA steht für „non-overlapping magisteria“, also nicht überlappende Lehrbereiche. Kritiker bezweifeln die saubere Trennung.", "Getrennte Zuständigkeiten.")
+mc("Welcher Konflikt entsteht im Streit zwischen Kreationismus und Evolutionstheorie?", ["Wörtliche Auslegung der Schöpfungserzählung gegen naturwissenschaftliche Erklärung der Artentstehung", "Streit um Preise", "Streit um Namen", "Streit um Noten"], 0,
+   "Viele religiöse Menschen verstehen die Schöpfungserzählungen bildlich-symbolisch und sehen keinen Widerspruch zur Evolution.", "Wörtliche gegen symbolische Auslegung.")
+mc("Welche Aufgabe haben Religionen in einer pluralistischen Gesellschaft?", ["Zum Dialog beitragen und die Freiheitsrechte anderer achten", "Andere zum Glauben zwingen", "Sich abschotten", "Wissenschaft verbieten"], 0,
+   "Zusammenleben gelingt, wenn alle die Menschenrechte achten, auch die Rechte Andersglaubender.", "Dialog und Respekt.")
+mc("Was ist ein „Fundamentalismus“ in der Religion?", ["die Haltung, die eigene Lehre wörtlich und unveränderlich für allein gültig zu halten und andere Sichtweisen abzuwerten", "jede Frömmigkeit", "Vielfalt", "Toleranz"], 0,
+   "Fundamentalismus gibt es in vielen Religionen und auch in nichtreligiösen Weltanschauungen. Gläubigsein ist nicht gleich Fundamentalismus.", "Absolutheitsanspruch.")
+mc("Was verlangt die Ringparabel in Lessings „Nathan der Weise“?", ["Toleranz: Die Wahrheit der Religionen soll sich im menschlichen Handeln zeigen.", "Die Ablehnung aller Religionen.", "Die Überlegenheit des Christentums.", "Die Überlegenheit des Islam."], 0,
+   "Drei Söhne erben einen Ring, dessen Echtheit nicht feststellbar ist. Der Richter rät, durch Liebe und Menschlichkeit zu zeigen, welcher Ring wirkt.", "Drei Ringe, drei Religionen.")
+tf("Die Religionsphilosophie kann die Frage nach der Existenz Gottes mit wissenschaftlicher Sicherheit beantworten.", False,
+   "Falsch. Auch in der Philosophie bleibt die Frage umstritten. Viele halten sie weder beweisbar noch widerlegbar.", "Offene Frage.")
+tf("Religiöse Überzeugungen stehen nach dem Grundgesetz unter dem Schutz der Religionsfreiheit.", True,
+   "Richtig. Die Religionsfreiheit endet aber dort, wo die Grundrechte anderer verletzt werden.", "Art. 4 GG.")
+tf("Respekt gegenüber Andersgläubigen bedeutet, deren Überzeugung inhaltlich teilen zu müssen.", False,
+   "Falsch. Respekt heißt, Menschen und ihre Freiheit zu achten, auch wenn man ihre Überzeugung nicht teilt.", "Achtung, nicht Zustimmung.")
+mc("Welche Frage gehört zu den „letzten Fragen“?", ["Was kommt nach dem Tod?", "Was gibt es zum Mittag?", "Wo ist die Haltestelle?", "Welche Jacke passt?"], 0,
+   "Letzte Fragen betreffen Sinn, Tod, Leid, Schuld und Hoffnung. Darauf gibt es nach dem Lehrplan keine allgemein gültigen Antworten, sondern Antwortversuche.", "Sinn, Tod, Leid.")
+multi("Welche Aussagen beschreiben Funktionen von Religion?", ["Orientierung und Sinn geben", "Gemeinschaft stiften", "Trost und Hoffnung bieten", "Mathematikaufgaben lösen", "Wetter vorhersagen"], [0, 1, 2],
+      "Religion bietet Deutungsrahmen für Lebens- und Sinnfragen. Mathematik und Wetter sind Gegenstand von Wissenschaft.", "Drei Funktionen.")
+multi("Welche Positionen sind Kritiken an Religion?", ["Religion ist eine Projektion menschlicher Wünsche (Feuerbach).", "Religion kann Autorität und Dogma stützen (Russell).", "Der Glaube an Gott verliert in der Moderne seine Selbstverständlichkeit (Nietzsche).", "Religion ist die Grundlage der Mathematik.", "Religion beweist Naturgesetze."], [0, 1, 2],
+      "Religionskritik gibt es seit der Aufklärung. Ihre Argumente sind eigene philosophische Positionen und sollten fair geprüft werden.", "Drei Denker.")
+order("Ordne den Gedankengang beim Prüfen eines Gottesbeweises.", ["Behauptung und Argument herausarbeiten", "Prämissen auf Wahrheit prüfen", "die Folgerung auf Gültigkeit prüfen", "ein begründetes Urteil über die Überzeugungskraft fällen"],
+      "So wird jede Argumentation geprüft, nicht nur in der Religionsphilosophie.", "Erst verstehen, dann prüfen.")
+short("Wie heißt Lessings Drama, in dem die Ringparabel vorkommt?", ["Nathan der Weise", "Nathan"],
+      "Lessing schrieb das Stück 1779 als Plädoyer für Toleranz zwischen Judentum, Christentum und Islam.", "Titelfigur ist ein weiser Jude in Jerusalem.")
+short("Welcher deutsche Philosoph der Aufklärung schrieb „Die Religion innerhalb der Grenzen der bloßen Vernunft“?", ["Immanuel Kant", "Kant"],
+      "Kant (1793) deutet Religion vor allem als moralische Orientierung der Vernunft.", "Aufklärer aus Königsberg.")
+cloze("Der Begriff ___ bezeichnet die Frage, wie Gott das ___ in der Welt zulassen kann.", [["Theodizee"], ["Übel", "Leid", "Böse"]],
+      "Leibniz wollte Gott gegen den Vorwurf verteidigen, die Welt sei schlecht.", "Rechtfertigung Gottes.")
+free("Wie gehst du mit der Tatsache um, dass Menschen auf „letzte Fragen“ unterschiedliche Antworten geben? Was bedeutet Respekt in so einem Fall?",
+     "Ich finde es normal, dass Menschen verschieden antworten, weil niemand beweisen kann, welche Antwort die richtige ist. Respekt heißt für mich, zuzuhören, nachzufragen und niemanden wegen seines Glaubens oder Nichtglaubens abzuwerten, solange er andere nicht verletzt.",
+     ["Eine Haltung ist erkennbar.", "Respekt wird erklärt.", "Die Grenze bei Menschenrechten wird bedacht."])
+free("Religion kann Menschen Halt geben, aber auch Konflikte verschärfen. Wie siehst du das? Nenne ein Beispiel für beides.",
+     "Religion kann in Krisen trösten, zum Beispiel wenn jemand um einen Verstorbenen trauert. Konflikte entstehen, wenn Gruppen sich für allein im Recht halten. Ich denke, es kommt darauf an, ob Religion zu Dialog und Menschlichkeit anleitet.",
+     ["Ein Beispiel für Halt wird genannt.", "Ein Beispiel für Konflikt wird genannt.", "Eine begründete Einschätzung ist erkennbar."])
+
+mc("Wie nennt man die Lehre, dass Gott die Welt geschaffen hat, sich danach aber nicht mehr einmischt (Uhrmacher-Gott)?", ["Deismus", "Pantheismus", "Atheismus", "Polytheismus"], 0,
+   "Der Deismus war in der Aufklärung verbreitet. Er sieht Gott als Ursprung der Ordnung der Welt, aber nicht als eingreifenden Gott.", "deus = Gott.")
+tf("Atheismus und Agnostizismus bedeuten dasselbe.", False,
+   "Falsch. Atheisten halten die Existenz Gottes für falsch oder unbegründet. Agnostiker sagen, dass man darüber nichts wissen kann.", "Behauptung gegen Nichtwissen.")
+
+# ------------------------------------------------------------------ Anthropologie (11/12)
+TOPICS.append({"id": "anthropologie", "name": "Was ist der Mensch? Philosophische Anthropologie", "grade": "11/12"})
+topic("anthropologie")
+mc("Was untersucht die philosophische Anthropologie?", ["das Wesen und die besondere Stellung des Menschen", "die Geschichte der Tiere", "die Entstehung der Sterne", "die Grammatik"], 0,
+   "Sie fragt: Was macht den Menschen zum Menschen? Dies ist die vierte Frage Kants.", "anthropos = Mensch.")
+short("Wie lautet die vierte Frage Kants, auf die er die anderen drei zurückführt?", ["Was ist der Mensch?", "Was ist der Mensch"],
+      "Kant sah in der Frage nach dem Menschen die Grundlage für Erkenntnis, Handeln und Hoffnung.", "Der Mensch steht im Mittelpunkt.")
+mc("Was bedeutet die Bezeichnung „animal rationale“ für den Menschen?", ["vernunftbegabtes Lebewesen", "Tier ohne Verstand", "Haustier", "Raubtier"], 0,
+   "Auf Aristoteles geht die Bestimmung des Menschen als vernunftbegabtes Lebewesen zurück.", "Tier mit Vernunft.")
+mc("Welche Bezeichnung nennt Aristoteles den Menschen im Zusammenhang mit der Gemeinschaft?", ["zoon politikon (Gemeinschaftswesen)", "homo faber", "homo ludens", "homo economicus"], 0,
+   "Der Mensch lebt von Natur aus in Gemeinschaft, in der Polis. Allein genügt er sich nicht selbst.", "Politik = Gemeinschaft der Polis.")
+match("Ordne die Bezeichnung dem Merkmal des Menschen zu.", [["homo sapiens", "der weise, denkende Mensch"], ["homo faber", "der Mensch als Werkzeugmacher"], ["homo ludens", "der spielende Mensch"], ["zoon politikon", "der Mensch als Gemeinschaftswesen"]],
+      "Jede Bezeichnung hebt eine andere Seite des Menschseins hervor.", "Vier Menschenbilder.")
+cloze("Der Mensch als Werkzeugmacher heißt homo ___ . Johan Huizinga betonte den homo ___ , den spielenden Menschen.", [["faber"], ["ludens"]],
+      "Huizingas Buch „Homo ludens“ (1938) beschreibt das Spiel als Grundlage der Kultur.", "Zwei lateinische Wörter.")
+mc("Welche Bedeutung hatte Herders Satz vom Menschen als „Mängelwesen“?", ["Der Mensch ist im Vergleich zu Tieren schlecht an die Natur angepasst und muss Defizite durch Kultur ausgleichen.", "Der Mensch ist unvollkommen und böse.", "Der Mensch ist ein Haustier.", "Der Mensch ist stark."], 0,
+   "Herder und später Arnold Gehlen betonen: Gerade weil der Mensch keine festen Instinkte und Schutzorgane hat, schafft er Kultur und Technik.", "Mangel als Antrieb.")
+mc("Wer beschrieb den Menschen als „Mängelwesen“, das sich durch Kultur entlastet?", ["Arnold Gehlen", "Platon", "Epikur", "Martin Luther"], 0,
+   "Gehlen (1940, „Der Mensch“) sah Institutionen wie Sprache, Recht und Technik als „Entlastung“ für den instinktarmen Menschen.", "Soziologe und Philosoph im 20. Jahrhundert.")
+mc("Welche „Stellung“ im Kosmos beschreibt Helmuth Plessner mit dem Begriff „exzentrische Positionalität“?", ["Der Mensch ist Körper und kann sich zugleich von außen betrachten.", "Der Mensch lebt am Rand der Stadt.", "Der Mensch ist ein Zufall.", "Der Mensch hat kein Gehirn."], 0,
+   "Der Mensch hat einen Körper und ist ein Körper. Er kann sich selbst reflektieren. Daraus erklärt Plessner z. B. Lachen und Weinen.", "Selbstdistanz.")
+mc("Worin sieht Max Scheler die besondere Stellung des Menschen?", ["im „Geist“, der sich von Trieben und Umwelt lösen kann und Weltoffenheit ermöglicht", "in der Stärke", "in der Schnelligkeit", "im Besitz"], 0,
+   "Anders als ein Tier ist der Mensch nicht an seine Umwelt gebunden, sondern „weltoffen“.", "Weltoffenheit.")
+mc("Was meint die Aussage, der Mensch sei „weltoffen“?", ["Er ist nicht auf eine bestimmte Umwelt festgelegt und kann sich Neues erschließen.", "Er reist viel.", "Er ist freundlich.", "Er hat viele Freunde."], 0,
+   "Während Tiere meist durch Instinkte an ihre Umwelt gebunden sind, kann der Mensch lernen, planen und kulturell gestalten.", "Offen für Neues.")
+mc("Welche Antwort passt zur Frage „Ist der Mensch Natur- oder Kulturwesen?“?", ["Er ist beides: biologisch bedingt und zugleich durch Kultur geformt.", "Er ist nur Natur.", "Er ist nur Kultur.", "Er ist Maschine."], 0,
+   "Der Mensch ist körperlich ein Tier, zugleich aber prägt er durch Sprache, Normen und Technik seine Lebenswelt.", "Beides gehört zusammen.")
+mc("Was bedeutet der Streit „Anlage oder Umwelt“ (nature versus nurture)?", ["Es geht darum, wie sehr genetische Anlagen und wie sehr Erziehung und Umwelt Menschen prägen.", "Ob man Land oder Stadt mag.", "Ob man Pflanzen liebt.", "Ob man laut oder leise ist."], 0,
+   "Die Forschung zeigt: Anlage und Umwelt wirken zusammen. Beispiel: Intelligenz hängt von Genen und Förderung ab.", "Zusammenspiel.")
+tf("Nach heutigem Forschungsstand prägt allein die Erziehung, wer ein Mensch wird.", False,
+   "Falsch. Gene und Umwelt wirken zusammen. Auch Erfahrungen verändern, wie Gene wirken (Epigenetik).", "Beides zählt.")
+mc("Was versteht man unter Sozialisation?", ["Der Prozess, in dem ein Mensch durch Familie, Schule, Freunde und Medien in die Gesellschaft hineinwächst", "Ein Besuch beim Arzt", "Eine Wahl", "Ein Marathon"], 0,
+   "In der Sozialisation lernen Menschen Sprache, Normen und Rollen.", "Hineinwachsen in die Gesellschaft.")
+mc("Welcher Befund spricht dafür, dass der Mensch ein soziales Wesen ist?", ["Kinder, die ohne menschliche Zuwendung aufwachsen, entwickeln Sprache und Fähigkeiten nur eingeschränkt.", "Kinder lieben Süßes.", "Menschen schlafen nachts.", "Menschen essen gerne."], 0,
+   "Der Mensch lernt Sprache und Denken in der Gemeinschaft. Ohne Beziehung bleibt Entwicklung unvollständig.", "Wir brauchen andere.")
+mc("Was unterscheidet menschliche Sprache nach vielen Forschern von Tierkommunikation?", ["Sie ist abstrakt und kann mit endlich vielen Zeichen unendlich viele Sätze bilden und auch über Vergangenes und Mögliches sprechen.", "Sie ist lauter.", "Sie ist schneller.", "Sie ist kürzer."], 0,
+   "Tiere verständigen sich auch, aber meist über das Hier und Jetzt. Menschliche Sprache erlaubt Geschichten, Pläne und Philosophie.", "Über Abwesendes sprechen.")
+mc("Welches Merkmal wird häufig als typisch menschlich genannt?", ["Selbstbewusstsein und die Fähigkeit, über sich selbst nachzudenken", "Hunger", "Schlaf", "Atmung"], 0,
+   "Hunger, Schlaf und Atmung teilt der Mensch mit Tieren. Selbstreflexion gilt als besondere menschliche Fähigkeit, auch wenn manche Tiere Anzeichen von Selbstbewusstsein zeigen.", "Denken über das Denken.")
+mc("Wie sieht Sartre das Wesen des Menschen?", ["Der Mensch hat kein festes Wesen, sondern macht sich durch seine Entscheidungen erst zu dem, was er ist.", "Das Wesen steht bei der Geburt fest.", "Gott hat das Wesen bestimmt.", "Die Gesellschaft bestimmt alles."], 0,
+   "Sartres Satz: „Die Existenz geht der Essenz voraus.“", "Existenz vor Essenz.")
+mc("Was sagt Descartes über das Verhältnis von Körper und Geist?", ["Er unterscheidet strikt zwischen denkender und ausgedehnter Substanz (Dualismus).", "Er hält Körper und Geist für dasselbe.", "Er leugnet den Körper.", "Er leugnet Gedanken."], 0,
+   "Der Leib-Seele-Dualismus wirft die Frage auf, wie Geist und Körper zusammenwirken. Heute wird das Leib-Seele-Problem in Philosophie und Neurowissenschaft diskutiert.", "Zwei getrennte Substanzen.")
+match("Ordne die Position zum Leib-Seele-Problem zu.", [["Dualismus", "Körper und Geist sind verschiedene Substanzen"], ["Materialismus", "Alles Geistige ist letztlich Materie, z. B. Hirnprozesse"], ["Idealismus", "Das Geistige ist grundlegend"], ["Emergenz", "Geist entsteht aus Hirnprozessen, ist aber mehr als deren Summe"]],
+      "Das Leib-Seele-Problem ist bis heute ungelöst.", "Vier Antworten.")
+mc("Welche Aussage über Menschenwürde und Hirnforschung ist richtig?", ["Auch wenn Entscheidungen im Gehirn vorbereitet werden, bleibt die Würde des Menschen als Person unantastbar.", "Hirnforschung beweist, dass Menschen keine Würde haben.", "Würde hängt vom Gehirngewicht ab.", "Würde entsteht erst durch Leistung."], 0,
+   "Die Würde des Menschen ist nach dem Grundgesetz unabhängig von Fähigkeiten und Leistungen.", "Würde ist unantastbar.")
+mc("Welches Menschenbild liegt dem Grundgesetz zugrunde?", ["Der Mensch ist ein eigenverantwortliches, gemeinschaftsbezogenes Wesen mit unantastbarer Würde.", "Der Mensch ist nur Untertan.", "Der Mensch ist nur Konsument.", "Der Mensch ist nur Arbeitskraft."], 0,
+   "Das Bundesverfassungsgericht spricht vom Menschen als eigenverantwortlicher Persönlichkeit, die in der Gemeinschaft steht.", "Person in Gemeinschaft.")
+mc("Welche Frage stellt Aristoteles zum guten Leben?", ["Was ist das höchste Gut, das wir um seiner selbst willen anstreben?", "Wie werde ich berühmt?", "Wie viele Gäste kommen?", "Welche Pflicht gilt?"], 0,
+   "Für Aristoteles ist es die Eudaimonia, das gelungene Leben, das durch tugendhaftes Tätigsein erreicht wird.", "Glück als höchstes Ziel.")
+short("Wie nennt Aristoteles das Ziel eines gelungenen Lebens, oft mit „Glückseligkeit“ übersetzt?", ["Eudaimonia", "Eudämonie", "Glückseligkeit"],
+      "Eudaimonia bedeutet ein gelungenes, erfülltes Leben, nicht nur ein Glücksgefühl.", "Griechisches Wort mit E.")
+mc("Was macht nach Aristoteles ein gelungenes Leben aus?", ["das Verwirklichen der eigenen Fähigkeiten durch Tugenden in Gemeinschaft", "reich werden", "Berühmt werden", "viel Freizeit"], 0,
+   "Tugenden wie Mut, Besonnenheit und Gerechtigkeit gelten als Gewohnheiten, die man übt.", "Tugend und Praxis.")
+mc("Wie unterscheidet sich Glück als Gefühl von einem gelungenen Leben?", ["Glücksgefühle sind kurzzeitig, ein gelungenes Leben bezieht Sinn, Beziehungen und Werte über längere Zeit ein.", "Es gibt keinen Unterschied.", "Ein gelungenes Leben ist immer Spaß.", "Ein gelungenes Leben ist immer Reichtum."], 0,
+   "Philosophen unterscheiden Lust, Zufriedenheit und Sinnerfüllung als Aspekte des guten Lebens.", "Moment oder Lebensganzes?")
+mc("Welcher Gedanke gehört zu Epikur?", ["Lust im Sinne von Ruhe der Seele und Freisein von Schmerz ist das Ziel des Lebens.", "Pflicht geht vor allem.", "Macht ist das Ziel.", "Reichtum ist das Ziel."], 0,
+   "Epikur empfahl bescheidene Freuden, Freundschaft und Gelassenheit. Mit Hedonismus im heutigen Sinn, der Genuss ohne Grenzen, hat das wenig zu tun.", "Gelassenheit (Ataraxie).")
+mc("Wie sieht Viktor Frankl, Überlebender des Holocaust, die Sinnfrage?", ["Der Mensch kann auch in schwierigen Lagen Sinn finden, indem er Werte verwirklicht, Erfahrungen macht und eine Haltung einnimmt.", "Sinn gibt es nie.", "Sinn ist Besitz.", "Sinn ist Zufall."], 0,
+   "Frankl begründete die Logotherapie. Sein Buch „... trotzdem Ja zum Leben sagen“ beschreibt seine Erfahrungen im Konzentrationslager.", "Willen zum Sinn.")
+mc("Welche Aussage passt zum Existenzialismus von Albert Camus?", ["Das Leben hat keinen vorgegebenen Sinn, doch der Mensch kann trotzdem handeln und sich auflehnen (das Absurde).", "Das Leben hat einen festen Sinn.", "Es gibt nur Pflicht.", "Es gibt keine Gefühle."], 0,
+   "Im „Mythos des Sisyphos“ (1942) sieht Camus in der trotzigen Bejahung des Lebens eine Antwort auf die Sinnlosigkeit.", "Sisyphos.")
+mc("Warum ist die Frage „Was ist der Mensch?“ nie endgültig beantwortet?", ["Menschen verändern sich historisch und kulturell und müssen sich immer neu verstehen.", "Weil Menschen sich nicht interessieren.", "Weil es zu wenige gibt.", "Weil die Wissenschaft schweigt."], 0,
+   "Menschenbilder wandeln sich, z. B. durch neue Erkenntnisse der Biologie, durch Technik oder gesellschaftliche Entwicklung.", "Offene Frage.")
+mc("Was ist ein „Menschenbild“?", ["eine Vorstellung davon, was den Menschen ausmacht, wie er sein soll und wie man mit ihm umgeht", "ein Foto", "ein Gemälde", "eine Skulptur"], 0,
+   "Menschenbilder beeinflussen Erziehung, Politik und Recht, z. B. ob man Menschen als frei, schwach, gut oder böse ansieht.", "Leitbild.")
+mc("Welches Menschenbild vertritt Thomas Hobbes?", ["Der Mensch ist im Naturzustand egoistisch und braucht einen starken Staat.", "Der Mensch ist von Natur aus gut.", "Der Mensch ist frei von Interessen.", "Der Mensch braucht keinen Staat."], 0,
+   "Rousseau vertrat dagegen die Auffassung, dass der Mensch von Natur aus gut sei und durch die Gesellschaft verdorben werde.", "Krieg aller gegen alle.")
+mc("Welcher Denker sah den Menschen von Natur aus eher als gut an?", ["Jean-Jacques Rousseau", "Thomas Hobbes", "Niccolò Machiavelli", "Friedrich Nietzsche"], 0,
+   "Rousseau meinte, die Gesellschaft mit Besitz und Konkurrenz bringe die negativen Seiten hervor.", "Wilder Naturmensch, gut.")
+mc("Welche Aussage über den Menschen findet sich bei Kant?", ["Der Mensch muss sich zur Mündigkeit erziehen und kann nur durch Erziehung zum Menschen werden.", "Der Mensch ist fertig geboren.", "Erziehung ist überflüssig.", "Der Mensch braucht keinen Verstand."], 0,
+   "In seiner Pädagogik schreibt Kant: „Der Mensch kann nur Mensch werden durch Erziehung.“", "Erziehung macht den Menschen.")
+tf("Der Mensch wird nach Kant durch Erziehung zum Menschen.", True,
+   "Richtig. Kant betont, dass der Mensch als einziges Wesen erzogen werden muss, damit er seine Anlagen entfalten kann.", "Erziehung und Bildung.")
+tf("Die Frage „Was ist der Mensch?“ lässt sich allein mit Biologie beantworten.", False,
+   "Falsch. Biologie beschreibt viel, doch Philosophie, Geschichte, Kunst und Religion tragen weitere Sichtweisen bei.", "Mehrere Perspektiven.")
+tf("Nach Plessner kann der Mensch sich selbst von außen betrachten.", True,
+   "Richtig. Diese Fähigkeit nennt Plessner exzentrische Positionalität. Sie ist Grundlage für Selbstreflexion, aber auch für Scham und Humor.", "Selbstdistanz.")
+multi("Welche Merkmale werden häufig als typisch menschlich genannt?", ["Sprache und Symbole", "Selbstreflexion", "Kultur und Technik", "Atmen", "Schlafen"], [0, 1, 2],
+      "Atmen und Schlafen teilt der Mensch mit vielen Lebewesen.", "Drei kulturelle Merkmale.")
+multi("Welche Aussagen gehören zu Aristoteles?", ["Der Mensch ist ein Gemeinschaftswesen.", "Das höchste Gut ist die Eudaimonia.", "Tugenden werden durch Übung zur Gewohnheit.", "Der Mensch ist ein Tier ohne Vernunft.", "Das Glück liegt allein im Besitz."], [0, 1, 2],
+      "Aristoteles verbindet Vernunft, Gemeinschaft und tugendhaftes Handeln.", "Drei Aussagen.")
+order("Ordne die Stationen der Entwicklung eines Menschen in der Sozialisation.", ["Primäre Sozialisation in der Familie", "Sekundäre Sozialisation in Kita und Schule", "Einfluss von Freundesgruppen und Medien", "Selbstständige Gestaltung des eigenen Lebens"], 
+      "Sozialisation ist ein lebenslanger Prozess, der in der Familie beginnt.", "Beginne mit der Familie.")
+short("Wie heißt der Fachbegriff für das Verhältnis von Geist und Körper in der Philosophie?", ["Leib-Seele-Problem", "das Leib-Seele-Problem", "Körper-Geist-Problem", "Geist-Körper-Problem"],
+      "Das Problem fragt, ob und wie geistige Vorgänge mit körperlichen zusammenhängen.", "Zwei Wörter, mit Bindestrich.")
+short("Welcher Philosoph schrieb „Der Mythos des Sisyphos“?", ["Albert Camus", "Camus"],
+      "Camus beschreibt, dass man sich Sisyphos als glücklichen Menschen vorstellen müsse.", "Französischer Schriftsteller und Philosoph.")
+cloze("Nach Aristoteles ist der Mensch ein ___ politikon, also ein von Natur aus auf ___ angelegtes Wesen.", [["zoon", "zôon", "zóon"], ["Gemeinschaft", "Gesellschaft", "den Staat", "die Polis"]],
+      "Aristoteles meinte: Wer außerhalb der Gemeinschaft lebt, ist entweder ein Tier oder ein Gott.", "Polis.")
+free("Wann ist ein Leben aus deiner Sicht „gelungen“? Nenne zwei Merkmale und begründe sie.",
+     "Ein Leben ist gelungen, wenn man Beziehungen hat, die tragen, und wenn man etwas tut, das einem wichtig ist. Geld ist für mich weniger entscheidend, weil man ohne Sinn trotzdem unzufrieden sein kann.",
+     ["Zwei Merkmale werden genannt.", "Sie werden begründet.", "Ein Bezug zu Sinn, Glück oder Werten ist erkennbar."])
+free("Wie stark prägen deiner Meinung nach Anlage und Umwelt, wer ein Mensch wird? Begründe mit einem Beispiel.",
+     "Ich denke, beides spielt zusammen. Zum Beispiel kann jemand musikalisch begabt sein, aber ohne Unterricht entwickelt sich das Talent kaum. Umgekehrt hilft Training nicht, wenn gar keine Anlage da ist, aber meistens ist beides nötig.",
+     ["Eine Position ist erkennbar.", "Ein Beispiel wird genannt.", "Anlage und Umwelt werden bedacht."])
+
+mc("Welcher Gedanke steht hinter dem Begriff „Menschenwürde“ bei Kant?", ["Der Mensch ist ein Zweck an sich und darf nie bloß als Mittel gebraucht werden.", "Der Mensch hat einen Preis.", "Würde hängt vom Erfolg ab.", "Würde ist ein Gefühl."], 0,
+   "Kant: Was einen Preis hat, kann durch etwas anderes ersetzt werden; was Würde hat, ist unersetzlich.", "Zweck an sich.")
+mc("Was bedeutet „Anthropozentrismus“?", ["Der Mensch wird als Mittelpunkt und Maßstab aller Werte gesehen.", "Die Natur steht im Mittelpunkt.", "Tiere herrschen.", "Götter bestimmen."], 0,
+   "Kritiker fragen, ob dieser Blick Tieren und Natur gerecht wird. Gegenpositionen sind Biozentrismus und Ökozentrismus.", "anthropos = Mensch, Zentrum.")
+
+# ------------------------------------------------------------------ Bio- und Technikethik (11/12)
+TOPICS.append({"id": "biotechnik", "name": "Mensch und Technik der Zukunft: Bioethik, KI und Enhancement", "grade": "11/12"})
+topic("biotechnik")
+mc("Womit beschäftigt sich die angewandte Ethik?", ["mit moralischen Fragen konkreter Bereiche wie Medizin, Technik, Umwelt oder Wirtschaft", "mit der Geschichte von Städten", "mit Rechtschreibung", "mit Zahlen"], 0,
+   "Bereiche der angewandten Ethik sind u. a. Bioethik, Medizinethik, Technikethik und Medienethik.", "Ethik trifft Praxis.")
+mc("Welche vier Prinzipien der Medizinethik nennen Beauchamp und Childress?", ["Autonomie, Nichtschaden, Fürsorge und Gerechtigkeit", "Gewinn, Macht, Ruhm und Geld", "Schnelligkeit, Stärke, Mut und Preis", "Gehorsam, Ordnung, Fleiß und Sauberkeit"], 0,
+   "Diese vier Prinzipien dienen als Orientierung in Konfliktfällen in Klinik und Forschung.", "Selbstbestimmung steht an erster Stelle.")
+match("Ordne das Prinzip der Medizinethik der Bedeutung zu.", [["Autonomie", "Patienten entscheiden selbst über Behandlungen"], ["Nichtschaden", "Es soll kein vermeidbarer Schaden entstehen"], ["Fürsorge", "Das Wohl des Patienten fördern"], ["Gerechtigkeit", "Gesundheitsleistungen fair verteilen"]],
+      "In der Praxis können Prinzipien kollidieren, z. B. Fürsorge und Autonomie.", "Vier Prinzipien.")
+mc("Was bedeutet „informierte Einwilligung“ (informed consent)?", ["Ein Patient stimmt einer Behandlung erst zu, nachdem er verständlich über Nutzen und Risiken aufgeklärt wurde.", "Der Arzt entscheidet allein.", "Man unterschreibt blind.", "Die Familie entscheidet."], 0,
+   "Das Prinzip schützt die Selbstbestimmung. Auch Studienteilnehmer müssen freiwillig und informiert einwilligen.", "Aufklärung und Zustimmung.")
+mc("Welchen Zweck hat eine Patientenverfügung in der Medizinethik?", ["Eine schriftliche Erklärung, welche medizinischen Maßnahmen man für den Fall der Einwilligungsunfähigkeit wünscht oder ablehnt", "Ein Rezept", "Eine Krankmeldung", "Ein Testament"], 0,
+   "Sie wird in Deutschland durch § 1827 BGB geregelt und soll den Willen des Patienten bei Bewusstlosigkeit schützen.", "Vorsorge für den Ernstfall.")
+mc("Welche Frage steht im Mittelpunkt der Gentechnik-Debatte?", ["Welche Eingriffe in das Erbgut sind moralisch vertretbar?", "Wie schnell läuft ein Computer?", "Wie viel kostet Strom?", "Wie baut man Brücken?"], 0,
+   "Verfahren wie CRISPR/Cas ermöglichen gezielte Veränderungen des Erbguts. Dabei stehen Chancen (Heilung) und Risiken (Missbrauch, unbekannte Folgen) gegenüber.", "Genom-Editierung.")
+mc("Wofür steht CRISPR/Cas?", ["ein Verfahren zur gezielten Veränderung von Erbgut", "ein Computerspiel", "ein Kochrezept", "ein Impfstoff"], 0,
+   "Das „Genschere“-Verfahren wurde 2012 von Emmanuelle Charpentier und Jennifer Doudna beschrieben und 2020 mit dem Nobelpreis für Chemie geehrt.", "Genschere.")
+mc("Worin unterscheidet sich die somatische von der Keimbahn-Gentherapie?", ["Somatisch wirkt nur im behandelten Körper, Keimbahn-Veränderungen werden an Nachkommen vererbt.", "Es gibt keinen Unterschied.", "Keimbahn betrifft nur Pflanzen.", "Somatisch wirkt nie."], 0,
+   "Keimbahneingriffe sind ethisch besonders umstritten, weil künftige Generationen betroffen sind, die nicht gefragt werden können.", "Vererbbar oder nicht?")
+mc("Welches Argument wird häufig gegen Eingriffe in die Keimbahn vorgebracht?", ["Künftige Generationen können nicht einwilligen und Risiken sind schwer abzuschätzen.", "Gene sind zu klein.", "Es gäbe zu wenig Arbeit.", "Es kostet nichts."], 0,
+   "Befürworter verweisen auf die Chance, schwere Erbkrankheiten zu verhindern.", "Verantwortung für die Zukunft.")
+mc("Was versteht man unter „Enhancement“?", ["Verbesserung körperlicher oder geistiger Fähigkeiten über das Heilen von Krankheit hinaus", "Ein Arztbesuch", "Eine Operation bei Unfall", "Eine Impfung"], 0,
+   "Beispiele sind leistungssteigernde Medikamente oder Implantate. Streitpunkt ist, wo die Grenze zwischen Heilung und Verbesserung liegt.", "enhance = steigern.")
+mc("Was ist das Ziel des Transhumanismus?", ["Mit Technik die Grenzen des Menschen zu erweitern, etwa Alter, Krankheit oder geistige Fähigkeiten", "Die Natur unberührt zu lassen", "Kultur abzuschaffen", "Städte zu vergrößern"], 0,
+   "Transhumanisten sehen den Menschen als verbesserbar. Kritiker warnen vor sozialer Ungleichheit und dem Verlust von Menschenwürde.", "Mensch plus Technik.")
+mc("Welches Argument wird gegen Enhancement oft genannt?", ["Wer sich Verbesserungen leisten kann, hätte Vorteile, und soziale Ungleichheit könnte wachsen.", "Es ist zu laut.", "Es ist zu bunt.", "Niemand will gesund sein."], 0,
+   "Das Gerechtigkeitsargument fragt, ob Verbesserungen allen zugänglich wären.", "Fairness.")
+mc("Was bedeutet „Präimplantationsdiagnostik“ (PID)?", ["Untersuchung von künstlich erzeugten Embryonen auf Erbkrankheiten vor dem Einsetzen in die Gebärmutter", "Ein Sporttest", "Ein Zahnarztbesuch", "Eine Zahlungsart"], 0,
+   "In Deutschland ist PID unter engen Voraussetzungen erlaubt. Ethisch geht es um den moralischen Status des Embryos und um die Frage der Auswahl.", "Test vor der Einpflanzung.")
+mc("Welche Frage steckt im Streit um den moralischen Status des Embryos?", ["Ab wann kommt einem menschlichen Lebewesen Würde und Schutz zu?", "Wie schwer ist ein Embryo?", "Wo wohnt er?", "Wie heißt er?"], 0,
+   "Positionen reichen von Schutz ab der Befruchtung bis zu Schutzstufen mit zunehmender Entwicklung. Das Embryonenschutzgesetz schützt Embryonen in Deutschland streng.", "Schutz und Würde.")
+mc("Welche Aussage über Organspende ist richtig?", ["In Deutschland gilt die Entscheidungslösung: Man soll sich bewusst für oder gegen Organspende entscheiden.", "Organspende ist Pflicht.", "Organspende ist verboten.", "Spender erhalten Geld."], 0,
+   "Die Bereitschaft wird im Organspendeausweis oder in einem Register festgehalten. Der Handel mit Organen ist verboten.", "Freiwillige Entscheidung.")
+mc("Was ist künstliche Intelligenz (KI)?", ["Computersysteme, die Aufgaben lösen, für die sonst menschliche Intelligenz nötig wäre, z. B. Sprache verstehen oder Bilder erkennen", "Ein sehr kluger Mensch", "Ein Roboter mit Gefühlen", "Eine Maschine ohne Strom"], 0,
+   "Heutige KI-Systeme lernen aus Daten. Ob sie „denken“ oder verstehen, ist philosophisch umstritten.", "Maschinelles Lernen.")
+mc("Welches ethische Problem entsteht bei Algorithmen, die Bewerbungen vorsortieren?", ["Sie können Vorurteile aus den Trainingsdaten übernehmen und Gruppen benachteiligen.", "Sie sind zu langsam.", "Sie sind zu bunt.", "Sie kosten Strom."], 0,
+   "Man nennt das „Bias“. Deshalb sind Transparenz und Kontrolle wichtig.", "Verzerrte Daten.")
+mc("Was beschreibt der Begriff „Algorithmen-Bias“?", ["Systematische Verzerrungen in Ergebnissen, weil Daten oder Programmierung bestimmte Gruppen benachteiligen", "Ein Rechenfehler", "Ein Stromausfall", "Ein Programmname"], 0,
+   "Beispiel: Wird ein System mit Daten trainiert, in denen eine Gruppe unterrepräsentiert ist, erkennt es diese schlechter.", "Verzerrung.")
+mc("Welche Frage stellt das autonome Fahren an die Ethik?", ["Wer trägt die Verantwortung, wenn ein selbstfahrendes Auto in einer Gefahrensituation entscheiden muss?", "Wie schnell fährt es?", "Welche Farbe hat es?", "Wie heißt es?"], 0,
+   "Eine Ethikkommission empfahl 2017: Menschenleben dürfen nicht nach persönlichen Merkmalen gegeneinander aufgerechnet werden.", "Dilemma-Situationen.")
+mc("Was besagt das Grundprinzip der Ethikkommission zum automatisierten Fahren (2017)?", ["Bei unvermeidlichen Unfällen darf nicht nach Alter, Geschlecht oder anderen persönlichen Merkmalen unterschieden werden.", "Das Auto soll immer den Älteren retten.", "Das Auto soll immer den Jüngeren retten.", "Das Auto soll nie bremsen."], 0,
+   "Die Kommission stellte die Menschenwürde in den Mittelpunkt.", "Gleichbehandlung.")
+mc("Welche Frage beschäftigt sich mit „Datenschutz“?", ["Wer darf wann welche persönlichen Daten speichern und nutzen?", "Wie schnell läuft das Internet?", "Wie viel Speicher hat ein Handy?", "Wie spät ist es?"], 0,
+   "Das Recht auf informationelle Selbstbestimmung wurde 1983 vom Bundesverfassungsgericht aus der Menschenwürde und der freien Entfaltung abgeleitet.", "Persönliche Daten.")
+mc("Was bedeutet „informationelle Selbstbestimmung“?", ["Jeder soll grundsätzlich selbst entscheiden, wer welche Daten über ihn erhält und nutzt.", "Man weiß alles.", "Man liest viel.", "Man schreibt Tagebuch."], 0,
+   "Das Recht gilt im digitalen Zeitalter besonders: Social-Media-Profile, Standortdaten und Suchverläufe verraten viel über Menschen.", "Kontrolle über eigene Daten.")
+mc("Welches Dilemma entsteht bei Überwachungskameras im öffentlichen Raum?", ["Mehr Sicherheit gegen weniger Privatsphäre", "Mehr Licht gegen weniger Schatten", "Mehr Bilder gegen weniger Farben", "Mehr Schnee gegen weniger Sonne"], 0,
+   "Abwägungen müssen verhältnismäßig sein: Eignung, Erforderlichkeit und Angemessenheit.", "Sicherheit und Freiheit.")
+mc("Welche Frage betrifft die Verantwortung von Medien und Plattformen?", ["Wer haftet für Falschinformationen und Hassrede im Netz?", "Wer baut Server?", "Wer designt Logos?", "Wer verkauft Kabel?"], 0,
+   "Das Netzwerkdurchsetzungsgesetz und der Digital Services Act der EU regeln Pflichten großer Plattformen.", "Medienethik.")
+mc("Welche Position vertritt der Utilitarismus bei Tierversuchen?", ["Man wägt den Nutzen für viele Menschen gegen das Leid der Tiere ab.", "Tierversuche sind nie erlaubt.", "Tierversuche sind immer erlaubt.", "Tiere haben keine Gefühle."], 0,
+   "Peter Singer verlangt, das Leid von Tieren gleich zu berücksichtigen, und kommt zu strengeren Urteilen.", "Leid abwägen.")
+mc("Was fordert Peter Singer in seiner Tierethik?", ["Gleiche Interessen sollen gleich gewichtet werden, egal ob Mensch oder Tier.", "Tiere haben keine Rechte.", "Nur Menschen zählen.", "Tiere sind Sachen."], 0,
+   "Singer argumentiert, Leidensfähigkeit sei der entscheidende Maßstab. Er nennt die Bevorzugung der eigenen Art „Speziesismus“.", "Leidensfähigkeit zählt.")
+short("Wie nennt Peter Singer die Haltung, die Mitglieder der eigenen Art grundsätzlich bevorzugt?", ["Speziesismus", "der Speziesismus", "Spezieismus"],
+      "Der Begriff ist angelehnt an Rassismus und Sexismus. Kritiker bestreiten die Gleichsetzung und weisen auf Unterschiede in Fähigkeiten hin.", "Spezies = Art.")
+tf("Nach dem Tierschutzgesetz dürfen Tieren nur aus „vernünftigem Grund“ Schmerzen, Leiden oder Schäden zugefügt werden.", True,
+   "Richtig. Seit 2002 ist der Tierschutz auch als Staatsziel in Art. 20a Grundgesetz verankert.", "Staatsziel Tierschutz.")
+tf("Was technisch möglich ist, ist auch ethisch erlaubt.", False,
+   "Falsch. Aus „Sein“ folgt kein „Sollen“. Ob etwas getan werden darf, muss mit Gründen geprüft werden.", "Können ist nicht Dürfen.")
+tf("Technikfolgenabschätzung untersucht Chancen und Risiken neuer Techniken, bevor sie breit eingesetzt werden.", True,
+   "Richtig. So sollen politische Entscheidungen auf besserer Grundlage getroffen werden.", "Vorher bedenken.")
+tf("Der Begriff „Digitale Mündigkeit“ meint die Fähigkeit, digitale Medien selbstbestimmt und kritisch zu nutzen.", True,
+   "Richtig. Dazu gehört, Quellen zu prüfen, Datenspuren zu verstehen und eigene Rechte zu kennen.", "Mündigkeit im Netz.")
+multi("Welche Fragen gehören zur Medizinethik?", ["Wie weit reicht die Selbstbestimmung des Patienten?", "Wie werden knappe Organe gerecht verteilt?", "Wie geht man mit Patientenverfügungen um?", "Welche Farbe haben Klinikflure?", "Wie viel kostet ein Parkplatz?"], [0, 1, 2],
+      "Medizinethik fragt nach moralisch richtigem Handeln in Gesundheit und Pflege.", "Drei medizinethische Fragen.")
+multi("Welche Chancen und Risiken werden bei KI diskutiert?", ["Entlastung bei Routineaufgaben", "Diskriminierung durch verzerrte Daten", "Fragen der Haftung und Verantwortung", "Verbot von Strom", "Abschaffung des Rechts"], [0, 1, 2],
+      "Technikethik wägt Nutzen und Risiken ab und sucht Regeln, z. B. in der EU-KI-Verordnung.", "Chancen und Risiken.")
+multi("Welche Argumente werden für Gentherapie genannt?", ["Heilung schwerer Erbkrankheiten", "Verringerung von Leid", "Fortschritt der Medizin", "Abschaffung aller Krankheiten", "Pflicht für alle"], [0, 1, 2],
+      "Die letzten beiden Behauptungen sind übertrieben bzw. nicht Teil der Debatte.", "Drei sachliche Argumente.")
+order("Ordne die Schritte einer ethischen Urteilsbildung (z. B. in der Medizin).", ["Sachverhalt klären", "Werte und Konfliktpunkte benennen", "Handlungsmöglichkeiten abwägen", "Entscheidung begründen und Folgen prüfen"],
+      "Dieser Ablauf entspricht dem Vorgehen vieler Klinischer Ethikkomitees.", "Erst die Fakten.")
+order("Ordne die Entwicklung der Gentechnik zeitlich.", ["Entdeckung der DNA-Struktur (1953)", "erstes gentechnisch hergestelltes Insulin (1982)", "Klonschaf Dolly (1996)", "CRISPR/Cas als Genschere (2012)"],
+      "Mit jeder Technik wuchsen auch ethische Fragen.", "Beginne mit Watson und Crick.")
+match("Ordne die Begriffe der Bioethik und Technikethik zu.", [["Keimbahn", "Zellen, über die Erbgut weitergegeben wird"], ["Klonen", "Erzeugen genetisch identischer Lebewesen"], ["Enhancement", "Steigerung von Fähigkeiten über das Normale hinaus"], ["Bias", "systematische Verzerrung in Daten oder Entscheidungen"]],
+      "Fachbegriffe helfen, Debatten genau zu führen.", "Vier Fachbegriffe.")
+match("Ordne den Philosophen der Position in der Technik- und Tierethik zu.", [["Hans Jonas", "Verantwortung für künftige Generationen bei technischer Macht"], ["Peter Singer", "Gleiche Berücksichtigung gleicher Interessen auch bei Tieren"], ["Immanuel Kant", "Der Mensch ist Zweck an sich"], ["John Stuart Mill", "Handlungen nach ihrem Nutzen für das Glück aller beurteilen"]],
+      "Alle vier liefern Maßstäbe für Entscheidungen in angewandter Ethik.", "Vier Maßstäbe.")
+cloze("Der Begriff ___ bezeichnet die Verbesserung menschlicher Fähigkeiten durch Technik oder Medizin, die ___ Heilung hinausgeht.", [["Enhancement", "Human Enhancement"], ["über die", "über"]],
+      "Der Streit um Enhancement betrifft die Grenze zwischen Therapie und Optimierung.", "Englisches Wort.")
+short("Wie nennt man Computersysteme, die aus Daten lernen und Muster erkennen, abgekürzt mit zwei Buchstaben?", ["KI", "AI", "künstliche Intelligenz", "Künstliche Intelligenz"],
+      "KI (englisch AI) ist heute in Suchmaschinen, Übersetzungsprogrammen und Assistenten im Einsatz.", "Kürzel aus zwei Buchstaben.")
+short("Wie heißt der Mann, der mit seiner Idee „Imperativ der Verantwortung“ die Technikethik prägte?", ["Hans Jonas", "Jonas"],
+      "Sein Buch „Das Prinzip Verantwortung“ erschien 1979.", "Vorname Hans.")
+free("Würdest du es befürworten, mit Gentherapie schwere Erbkrankheiten zu verhindern, auch wenn die Veränderung an Nachkommen vererbt wird? Begründe deine Position.",
+     "Ich würde es unter strengen Regeln befürworten, weil schwere Krankheiten viel Leid bedeuten. Aber die Risiken sind schwer abzuschätzen und die Nachkommen können nicht zustimmen. Deshalb sollte es nur nach gründlicher Forschung und breiter öffentlicher Debatte erlaubt sein.",
+     ["Eine Position ist erkennbar.", "Nutzen und Risiken werden abgewogen.", "Die Frage der künftigen Generationen wird bedacht."])
+free("Eine KI soll künftig bei Bewerbungen die ersten Entscheidungen treffen. Welche Regeln würdest du fordern?",
+     "Ich würde fordern, dass die KI nicht allein entscheidet, sondern ein Mensch das Ergebnis prüft. Außerdem sollten die Kriterien offen sein und regelmäßig auf Benachteiligungen getestet werden. Bewerbende sollten wissen, dass eine KI genutzt wird.",
+     ["Mindestens eine Regel wird genannt.", "Die Regel wird begründet.", "Ein ethisches Prinzip wie Fairness oder Transparenz ist erkennbar."])
+
+mc("Was sind „Deepfakes“?", ["mit KI täuschend echt erzeugte oder veränderte Bilder, Videos oder Stimmen", "tiefe Seen", "ein Tauchverfahren", "ein Gerücht"], 0,
+   "Deepfakes können zur Täuschung, Rufschädigung oder Manipulation missbraucht werden. Medienkompetenz und Kennzeichnung sind wichtige Gegenmittel.", "Fälschung mit KI.")
+mc("Welches ethische Problem kann die gentechnische Veränderung von Nutzpflanzen betreffen?", ["Folgen für Umwelt, Gesundheit und die Abhängigkeit von Saatgut-Konzernen", "Der Name der Pflanze", "Die Form der Blätter", "Die Gartenarbeit"], 0,
+   "Befürworter verweisen auf höhere Erträge und Resistenzen; Kritiker auf Risiken und Marktmacht. Die EU regelt Zulassung und Kennzeichnung streng.", "Nutzen und Risiken.")
+mc("Welche Aussage zur Verantwortung für Technik ist richtig?", ["Entwickler, Unternehmen, Politik und Nutzer tragen jeweils einen Teil der Verantwortung.", "Nur die Maschine ist verantwortlich.", "Niemand ist verantwortlich.", "Nur die Nutzer sind verantwortlich."], 0,
+   "Man spricht von „verteilter Verantwortung“. Gerade bei komplexen Systemen muss klar geregelt werden, wer haftet.", "Mehrere Ebenen.")
+mc("Was bedeutet „Transparenz“ bei algorithmischen Entscheidungen?", ["Betroffene sollen nachvollziehen können, nach welchen Kriterien eine Entscheidung zustande kam.", "Der Bildschirm ist durchsichtig.", "Die Daten werden gelöscht.", "Der Computer ist leise."], 0,
+   "Transparenz ist Voraussetzung dafür, Fehler und Diskriminierung zu erkennen und Entscheidungen anzufechten.", "Nachvollziehbarkeit.")
+tf("Beim „Zweckentfremdungs-Problem“ (Dual Use) ist ausgeschlossen, dass nützliche Forschung missbraucht werden kann.", False,
+   "Falsch. Gerade nützliche Technik kann auch für Schaden eingesetzt werden. Deshalb sind Regeln und Aufmerksamkeit wichtig.", "Zwei mögliche Verwendungen.")
+
 # ------------------------------------------------------------------ Ausgabe
 
 
 def main(out):
-    pack = {"subject": "ethik", "version": 2, "title": "Ethik Klasse 5 bis 10 (Gymnasium Thüringen)",
-            "source": "Lehrplan Ethik für den Erwerb der allgemeinen Hochschulreife, Gymnasium Thüringen 2012 (Klassenstufen 7/8 "
-                      "und 9/10, Wiederholung 5/6)",
+    pack = {"subject": "ethik", "version": 2, "title": "Ethik Klasse 5 bis 12 (Gymnasium Thüringen)",
+            "source": "Lehrplan Ethik für den Erwerb der allgemeinen Hochschulreife, Gymnasium Thüringen 2012 (Klassenstufen 7/8, "
+                      "9/10 und Qualifikationsphase 11/12, Wiederholung 5/6)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

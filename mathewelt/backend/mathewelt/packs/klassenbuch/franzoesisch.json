@@ -195,6 +195,99 @@
    "deutsch-franzoesisch",
    "europe",
    "union europeenne"
+  ],
+  "modes_vie": [
+   "beziehung",
+   "freundschaft",
+   "engagement",
+   "ehrenamt",
+   "wohngemeinschaft",
+   "wohnen",
+   "generation",
+   "lebensweise",
+   "weltbild",
+   "selbstfindung"
+  ],
+  "valeurs": [
+   "werte",
+   "menschenrecht",
+   "laizit",
+   "laizismus",
+   "migration",
+   "integration",
+   "toleranz",
+   "freiheit",
+   "solidarit",
+   "religion"
+  ],
+  "franco_allemand": [
+   "deutsch-franz",
+   "elysee",
+   "versoehnung",
+   "europa",
+   "europaeisch",
+   "schuman",
+   "austausch",
+   "partnerschaft",
+   "adenauer"
+  ],
+  "francophonie": [
+   "frankophon",
+   "kolonial",
+   "dekolonis",
+   "region",
+   "afrika",
+   "kanada",
+   "quebec",
+   "aufklaerung",
+   "praesident",
+   "paris"
+  ],
+  "individu": [
+   "kunst",
+   "musik",
+   "literatur",
+   "sport",
+   "impressionis",
+   "surrealis",
+   "tradition",
+   "chanson",
+   "maler",
+   "gesellschaft"
+  ],
+  "travail": [
+   "beruf",
+   "arbeitswelt",
+   "bewerbung",
+   "praktikum",
+   "arbeitsmarkt",
+   "lebenslauf",
+   "ausbildung",
+   "studium",
+   "berufswahl",
+   "homeoffice"
+  ],
+  "medias_num": [
+   "medien",
+   "presse",
+   "desinformation",
+   "datenschutz",
+   "soziale netz",
+   "werbung",
+   "kuenstliche intelligenz",
+   "meinungsfreiheit",
+   "algorithm"
+  ],
+  "mondialisation": [
+   "globalisierung",
+   "klima",
+   "umwelt",
+   "nachhaltig",
+   "erderwaermung",
+   "energie",
+   "recycling",
+   "artenvielfalt",
+   "konsum"
   ]
  }
 }
