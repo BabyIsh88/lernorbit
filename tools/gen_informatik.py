@@ -1301,10 +1301,1136 @@ free("Modelliere die Klasse Handy: Nenne mindestens drei Attribute mit je einem 
      ["drei passende Attribute mit Werten", "zwei passende Methoden", "Unterschied Attribut/Methode erkennbar"])
 
 
+# ------------------------------------------------------------------ Klasse 11/12: Formale Sprachen und Automaten
+TOPICS.append({"id": "formale-sprachen", "name": "Formale Sprachen, Grammatiken und endliche Automaten", "grade": "11/12"})
+topic("formale-sprachen")
+
+
+def ableiten(regeln, start, maxlen, maxsteps=14):
+    """Alle Wörter (nur Kleinbuchstaben) bis maxlen, die sich ableiten lassen; Wert = Ableitungskette."""
+    res = {}
+    todo = [(start, [start])]
+    seen = {start}
+    while todo:
+        w, ketten = todo.pop(0)
+        if len(ketten) > maxsteps:
+            continue
+        pos = next((i for i, c in enumerate(w) if c.isupper()), None)
+        if pos is None:
+            res.setdefault(w, " ⇒ ".join(ketten) if w else " ⇒ ".join(ketten))
+            continue
+        for r in regeln[w[pos]]:
+            n = w[:pos] + r + w[pos + 1:]
+            if len([c for c in n if c.islower()]) > maxlen or n in seen:
+                continue
+            seen.add(n)
+            todo.append((n, ketten + [n]))
+    return res
+
+
+def zeige(w):
+    return w if w else "ε"
+
+
+def gram_text(regeln, start="S"):
+    zeilen = [f"{n} → " + " | ".join(zeige(r) if r else "ε" for r in rs) for n, rs in regeln.items()]
+    return "Grammatik (Startsymbol " + start + "):\n" + "\n".join(zeilen)
+
+
+def dfa_text(name, tab, start, ende):
+    zeilen = "\n".join(f"{z} --{e}--> {b}" for z, tr in tab.items() for e, b in tr.items())
+    return f"{name}\nStartzustand: {start}, Endzustand: {', '.join(sorted(ende))}\nÜbergänge:\n{zeilen}"
+
+
+def dfa_lauf(tab, start, wort):
+    z = start
+    weg = [z]
+    for c in wort:
+        z = tab[z][c]
+        weg.append(z)
+    return z, " → ".join(weg)
+
+
+def dfa_frage(name, tab, start, ende, wort, hint="Folge den Übergängen Zeichen für Zeichen."):
+    z, weg = dfa_lauf(tab, start, wort)
+    ok = z in ende
+    tf(f"Akzeptiert der Automat das Wort „{wort}“?", ok,
+       f"Zustandsfolge: {weg}. Der Lauf endet in {z}, das ist {'ein' if ok else 'kein'} Endzustand, also wird das Wort "
+       f"{'akzeptiert' if ok else 'nicht akzeptiert'}.", hint, text=dfa_text(name, tab, start, ende))
+
+
+mc("Was beschreibt die Syntax einer Sprache?", ["den formalen Aufbau zulässiger Sätze bzw. Programme (die Regeln der Schreibweise)",
+   "die Bedeutung der Sätze", "die Geschwindigkeit der Ausführung", "den Speicherbedarf eines Programms"], 0,
+   "Syntax = Form, Semantik = Bedeutung. Ein Compiler prüft zuerst die Syntax.", "Denke an Rechtschreibung und Grammatik.")
+mc("Was beschreibt die Semantik eines Programms?", ["seine Bedeutung, also was bei der Ausführung geschieht",
+   "die korrekte Schreibweise der Schlüsselwörter", "die Anzahl der Zeilen", "den verwendeten Zeichensatz"], 0,
+   "Die Semantik legt fest, was eine syntaktisch korrekte Anweisung bewirkt.")
+mc("Der Python-Ausdruck „x = = 5“ ist ...", ["syntaktisch falsch", "syntaktisch richtig, aber semantisch falsch",
+   "syntaktisch und semantisch richtig", "ein gültiger Vergleich"], 0,
+   "Zwei Gleichheitszeichen mit Leerzeichen dazwischen verletzen die Grammatik der Sprache.")
+mc("Der Satz „Die Zahl 7 ist grün.“ ist als Aussage über Zahlen ...", ["syntaktisch korrekt, aber semantisch sinnlos", "syntaktisch falsch",
+   "semantisch richtig", "ein gültiger Programmcode"], 0,
+   "Der Satz folgt den deutschen Grammatikregeln, hat aber keinen sinnvollen Inhalt.")
+tf("Ein Programm kann syntaktisch korrekt sein und trotzdem nicht das tun, was beabsichtigt war.", True,
+   "Beispiel: a - b statt a + b. Die Syntax stimmt, die Semantik (Bedeutung) passt nicht zur Absicht.")
+match("Ordne die Begriffe zu.", [["Alphabet", "endliche Menge von Zeichen"], ["Wort", "endliche Folge von Zeichen des Alphabets"],
+      ["formale Sprache", "Menge von Wörtern über einem Alphabet"], ["leeres Wort ε", "Wort der Länge 0"]],
+      "Eine formale Sprache ist einfach eine Menge von Wörtern, die durch Regeln eindeutig festgelegt ist.")
+mc("Welche Aussage über natürliche und formale Sprachen ist richtig?", ["Formale Sprachen haben eindeutig festgelegte Regeln, natürliche Sprachen sind oft mehrdeutig.",
+   "Natürliche Sprachen sind immer eindeutig.", "Formale Sprachen haben keine Grammatik.", "Formale Sprachen verstehen Menschen ohne Regeln."], 0,
+   "Bei Programmiersprachen muss jeder Satz genau eine Bedeutung haben, sonst kann der Rechner ihn nicht ausführen.")
+cloze("Eine Grammatik besteht aus Terminalsymbolen, ___, einem ___ und Ersetzungsregeln (Produktionen).",
+      [["Nichtterminalsymbolen", "Nichtterminale", "Variablen"], ["Startsymbol"]],
+      "Terminale stehen in den fertigen Wörtern, Nichtterminale werden durch Regeln ersetzt. Ableitungen beginnen immer beim Startsymbol.")
+mc("Wann ist ein Wort aus Terminalsymbolen fertig abgeleitet?", ["wenn kein Nichtterminalsymbol mehr vorkommt",
+   "wenn es länger als 10 Zeichen ist", "wenn das Startsymbol wieder auftaucht", "wenn es nur aus Großbuchstaben besteht"], 0,
+   "Solange noch ein Nichtterminal im Wort steht, kann (und muss) weiter ersetzt werden.")
+mc("Welche Rolle spielt das Zeichen → in S → aSb?", ["Es bedeutet „S darf durch aSb ersetzt werden“.", "Es bedeutet „S ist kleiner als aSb“.",
+   "Es steht für eine Zuweisung in Python.", "Es trennt zwei Wörter."], 0, "Eine Regel links → rechts ersetzt die linke Seite durch die rechte.")
+
+G1 = {"S": ["aSb", "ab"]}
+L1 = ableiten(G1, "S", 8)
+for w in ["aabb", "aaabbb", "abab", "aab", "ba", "ab"]:
+    tf(f"Lässt sich das Wort „{w}“ mit dieser Grammatik ableiten?", w in L1,
+       (f"Ja: {L1[w]}." if w in L1 else "Nein: Es kommen nur Wörter aus n-mal a gefolgt von n-mal b heraus (n ≥ 1)."),
+       "Probiere, ob sich das Wort schrittweise aus S aufbauen lässt.", text=gram_text(G1))
+mc("Welche Sprache erzeugt die Grammatik S → aSb | ab?", ["Wörter aus n-mal a, danach n-mal b (n ≥ 1)", "alle Wörter aus a und b",
+   "Wörter mit beliebig vielen a, aber nur einem b", "nur das Wort ab"], 0,
+   "Jede Anwendung von S → aSb setzt ein a nach links und ein b nach rechts. Am Ende bleibt „ab“ in der Mitte.", text=gram_text(G1))
+G2 = {"S": ["aS", "b"]}
+L2 = ableiten(G2, "S", 6)
+for w in ["aaab", "b", "ab", "ba", "abb"]:
+    tf(f"Gehört „{w}“ zur Sprache dieser Grammatik?", w in L2,
+       (f"Ja: {L2[w]}." if w in L2 else "Nein: Ein Wort besteht aus beliebig vielen a und genau einem b am Ende."),
+       text=gram_text(G2))
+short("Wie viele Ableitungsschritte braucht das Wort „aab“ mit S → aS | b mindestens?", ["3"],
+      "S ⇒ aS ⇒ aaS ⇒ aab: Zweimal wird aS verwendet, einmal b. Das sind 3 Schritte.", text=gram_text(G2))
+G3 = {"S": ["AB"], "A": ["a", "aA"], "B": ["b", "bB"]}
+L3 = ableiten(G3, "S", 5)
+for w in ["aabb", "abbb", "ba", "aa"]:
+    tf(f"Ist „{w}“ ein Wort der Sprache?", w in L3,
+       (f"Ja: {L3[w]}." if w in L3 else "Nein: Erst kommt mindestens ein a (aus A), dann mindestens ein b (aus B)."), text=gram_text(G3))
+G4 = {"S": ["0S", "1S", ""]}
+L4 = ableiten(G4, "S", 3)
+tf("Mit der Grammatik S → 0S | 1S | ε lässt sich jedes Wort aus 0 und 1 ableiten, auch das leere Wort.", True,
+   "Bei jedem Schritt wird eine 0 oder 1 angehängt, mit S → ε endet die Ableitung.", text=gram_text(G4))
+short("Wie heißt das Wort der Länge 0 (Zeichen)?", ["ε", "epsilon", "Epsilon", "leeres Wort"], "Das leere Wort wird mit ε (Epsilon) geschrieben.", exact=False)
+
+mc("Was bedeutet in der EBNF die Klammer { ... }?", ["Der Inhalt darf beliebig oft (auch null Mal) wiederholt werden.", "Der Inhalt kommt genau einmal vor.",
+   "Der Inhalt ist ein Kommentar.", "Der Inhalt wird übersprungen."], 0, "Geschweifte Klammern = Wiederholung, eckige Klammern = Option.")
+mc("Was bedeutet in der EBNF die eckige Klammer [ ... ]?", ["Der Inhalt ist optional (null oder einmal).", "Der Inhalt wird beliebig oft wiederholt.",
+   "Der Inhalt muss mindestens zweimal vorkommen.", "Der Inhalt ist ein Terminal."], 0, "Eckige Klammern kennzeichnen optionale Teile.")
+mc("Was bedeutet das Zeichen | in einer Grammatikregel?", ["oder (Alternative)", "und (Hintereinanderschreiben)", "Wiederholung", "Kommentar"], 0,
+   "Rechts vom Pfeil trennt | verschiedene Möglichkeiten für die Ersetzung.")
+EB = 'ziffer = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;\nzahl = ziffer , { ziffer } ;'
+for w, ok in [("407", True), ("7", True), ("", False), ("4a", False), ("0012", True)]:
+    tf(f"Ist „{zeige(w)}“ nach dieser EBNF eine gültige „zahl“?", ok,
+       "Eine zahl besteht aus einer Ziffer, gefolgt von beliebig vielen weiteren Ziffern. "
+       + ("Das passt." if ok else "Das passt nicht: " + ("es fehlt die erste Ziffer." if not w else "a ist keine Ziffer.")),
+       "Mindestens eine Ziffer ist Pflicht.", text=EB)
+EB2 = 'vorzeichen = "+" | "-" ;\nganzzahl = [ vorzeichen ] , ziffer , { ziffer } ;'
+for w, ok in [("-15", True), ("+0", True), ("15", True), ("--5", False), ("+", False)]:
+    tf(f"Gehört „{w}“ zur Sprache „ganzzahl“?", ok,
+       "Das Vorzeichen ist optional (eckige Klammer), danach folgt mindestens eine Ziffer. "
+       + ("Passt." if ok else "Passt nicht."), text=EB2 + '\nziffer = "0" | "1" | ... | "9" ;')
+mc("Welche Eingabe ist nach der EBNF  name = buchstabe , { buchstabe | ziffer } ;  gültig?", ["a7b", "7ab", "a-7", "_a7"], 0,
+   "Das erste Zeichen muss ein Buchstabe sein, danach dürfen Buchstaben oder Ziffern folgen.")
+mc("Welche Eingabe ist keine gültige Python-Variablenbezeichnung?", ["2ab", "ab2", "_ab", "Ab"], 0,
+   "Bezeichner dürfen nicht mit einer Ziffer beginnen.")
+
+DFA1 = {"A": {"0": "A", "1": "B"}, "B": {"0": "B", "1": "A"}}
+for w in ["1101", "0110", "1", "0000", "111"]:
+    dfa_frage("Automat M1 über {0, 1}", DFA1, "A", {"B"}, w)
+mc("Welche Wörter akzeptiert der Automat M1 (Endzustand B)?", ["Wörter mit einer ungeraden Anzahl von Einsen", "Wörter mit einer geraden Anzahl von Einsen",
+   "Wörter, die auf 0 enden", "Wörter, die mit 1 beginnen"], 0,
+   "Jede 1 wechselt zwischen A und B, jede 0 lässt den Zustand unverändert. B bedeutet: ungerade Anzahl Einsen.", text=dfa_text("Automat M1", DFA1, "A", {"B"}))
+DFA2 = {"q0": {"a": "q1", "b": "q0"}, "q1": {"a": "q1", "b": "q2"}, "q2": {"a": "q1", "b": "q0"}}
+for w in ["aab", "bbab", "abab", "ba", "abb"]:
+    dfa_frage("Automat M2 über {a, b}", DFA2, "q0", {"q2"}, w)
+mc("Welche Wörter akzeptiert M2 (Endzustand q2)?", ["Wörter, die auf „ab“ enden", "Wörter, die mit „ab“ beginnen", "Wörter, die „ba“ enthalten",
+   "Wörter mit genau zwei a"], 0, "q2 wird nur erreicht, wenn zuletzt ein a und dann ein b gelesen wurde.",
+   text=dfa_text("Automat M2", DFA2, "q0", {"q2"}))
+DFA3 = {"s0": {"0": "s1", "1": "s0"}, "s1": {"0": "s1", "1": "s0"}}
+for w in ["110", "0", "101", "1100"]:
+    dfa_frage("Automat M3 über {0, 1}", DFA3, "s0", {"s1"}, w)
+short("Wie viele Zustände braucht ein deterministischer Automat mindestens, der Wörter über {0, 1} mit gerader Anzahl Einsen akzeptiert?", ["2", "zwei"],
+      "Man muss sich nur merken, ob die bisherige Anzahl der Einsen gerade oder ungerade ist: zwei Zustände.", "Zwei Merkzustände genügen.")
+cloze("Ein endlicher Automat hat endlich viele ___, einen ___ und mindestens einen ___ zustand.",
+      [["Zustände"], ["Startzustand"], ["End", "Akzeptier", "Final"]], "Er akzeptiert ein Wort, wenn er nach dem Lesen aller Zeichen in einem Endzustand ist.")
+mc("Wann heißt ein Automat deterministisch?", ["Zu jedem Zustand und Eingabezeichen gibt es höchstens einen Folgezustand.", "Er hat genau zwei Zustände.",
+   "Er rät zufällig den nächsten Zustand.", "Er hat keinen Endzustand."], 0, "Deterministisch heißt: Der Ablauf ist durch die Eingabe eindeutig festgelegt.")
+mc("Welche Sprachen kann ein endlicher Automat erkennen?", ["reguläre Sprachen", "alle Sprachen, auch aⁿbⁿ", "nur Sprachen mit höchstens drei Wörtern", "keine Sprachen, nur Zahlen"], 0,
+   "Endliche Automaten haben nur endlich viel Gedächtnis. Für aⁿbⁿ müsste man beliebig weit zählen können.")
+tf("Die Sprache aus n-mal a gefolgt von n-mal b (n beliebig) kann von keinem endlichen Automaten erkannt werden.", True,
+   "Der Automat müsste sich beliebig große Zahlen merken, hat aber nur endlich viele Zustände.", "Wie viele Zustände bräuchte man für n = 1000?")
+tf("Reguläre Sprachen lassen sich auch durch reguläre Ausdrücke beschreiben.", True,
+   "Reguläre Grammatiken, endliche Automaten und reguläre Ausdrücke beschreiben dieselbe Sprachklasse.")
+mc("Welcher reguläre Ausdruck beschreibt alle Wörter aus a und b, die mit a beginnen und mit b enden?", ["a(a|b)*b", "(a|b)*", "ab*", "a*b*"], 0,
+   "Am Anfang steht a, am Ende b, dazwischen beliebig viele a oder b.")
+short("Wie heißt das Programm, das ein ganzes Programm in Maschinencode übersetzt, bevor es läuft?", ["Compiler", "Übersetzer"],
+      "Ein Compiler übersetzt vorab, ein Interpreter führt Zeile für Zeile aus.")
+mc("Was unterscheidet einen Interpreter von einem Compiler?", ["Der Interpreter führt den Quelltext schrittweise aus, ohne vorher eine eigene Programmdatei zu erzeugen.",
+   "Der Interpreter erzeugt immer schnelleren Code.", "Der Compiler führt Programme Zeile für Zeile aus.", "Ein Interpreter prüft keine Syntax."], 0,
+   "Python wird üblicherweise interpretiert (genauer: zu Bytecode übersetzt und dann ausgeführt).")
+match("Ordne die Hierarchiestufen von Sprachen und Maschinenmodellen zu.", [["reguläre Sprachen", "endlicher Automat"], ["kontextfreie Sprachen", "Kellerautomat"],
+      ["rekursiv aufzählbare Sprachen", "Turingmaschine"]], "Je mächtiger das Maschinenmodell, desto größer die Sprachklasse (Chomsky-Hierarchie).")
+free("Entwirf einen Automaten (Zustandsdiagramm oder Tabelle), der Wörter über {a, b} akzeptiert, die mit „ab“ enden. Erkläre in zwei Sätzen, wofür jeder Zustand steht.",
+     "Zustände: q0 (Start, noch kein passendes Ende), q1 (zuletzt a gelesen), q2 (zuletzt „ab“ gelesen, Endzustand). q0 -a-> q1, q0 -b-> q0, q1 -a-> q1, q1 -b-> q2, q2 -a-> q1, q2 -b-> q0.",
+     ["vollständige Übergangsfunktion für beide Zeichen", "ein sinnvoller Endzustand", "Zustände erklärt", "Testwort wie aab wird akzeptiert"])
+free("Erkläre den Unterschied zwischen Syntax und Semantik am Beispiel einer Programmiersprache deiner Wahl, und warum ein Compiler nur Syntaxfehler zuverlässig melden kann.",
+     "Syntax: Regeln für die Form (z. B. Klammern, Schlüsselwörter). Semantik: Bedeutung. Ein Compiler prüft die Form automatisch; ob ein Programm das Gewünschte berechnet (z. B. a - b statt a + b), kann er nicht wissen.",
+     ["Syntax als Form erklärt", "Semantik als Bedeutung erklärt", "Beispiel für jeden Fehlertyp", "Begründung zur Compilergrenze"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Berechenbarkeit und Komplexität
+TOPICS.append({"id": "berechenbarkeit", "name": "Turingmaschine, Berechenbarkeit und Komplexität", "grade": "11/12"})
+topic("berechenbarkeit")
+
+
+def tm_lauf(regeln, band, start="q0", kopf=0, limit=500):
+    """regeln: {(zustand, zeichen): (neues zeichen, R/L/N, folgezustand)}; Rückgabe (Band, Schritte)."""
+    b = dict(enumerate(band))
+    z, schritte = start, 0
+    while z != "halt" and schritte < limit:
+        s = b.get(kopf, "_")
+        ns, d, z = regeln[(z, s)]
+        b[kopf] = ns
+        kopf += {"R": 1, "L": -1, "N": 0}[d]
+        schritte += 1
+    lo, hi = min(b), max(b)
+    return "".join(b.get(i, "_") for i in range(lo, hi + 1)).strip("_"), schritte
+
+
+def tm_text(name, regeln, band):
+    zeilen = "\n".join(f"({z}, {s}) → ({ns}, {d}, {nz})" for (z, s), (ns, d, nz) in regeln.items())
+    return (f"{name}\nBand (Kopf steht auf dem ersten Zeichen links, _ = leer): {band}\nStartzustand q0, Haltezustand halt\n"
+            f"Regeln (Zustand, gelesen) → (schreibe, Bewegung, neuer Zustand):\n{zeilen}")
+
+
+FLIP = {("q0", "0"): ("1", "R", "q0"), ("q0", "1"): ("0", "R", "q0"), ("q0", "_"): ("_", "N", "halt")}
+INC = {("q0", "0"): ("0", "R", "q0"), ("q0", "1"): ("1", "R", "q0"), ("q0", "_"): ("_", "L", "q1"),
+       ("q1", "1"): ("0", "L", "q1"), ("q1", "0"): ("1", "N", "halt"), ("q1", "_"): ("1", "N", "halt")}
+UNAER = {("q0", "1"): ("1", "R", "q0"), ("q0", "+"): ("1", "R", "q0"), ("q0", "_"): ("_", "L", "q1"), ("q1", "1"): ("_", "N", "halt")}
+
+mc("Was ist eine Turingmaschine?", ["ein mathematisches Rechnermodell mit Band, Schreib-Lese-Kopf und endlich vielen Zuständen",
+   "ein besonders schneller Supercomputer", "ein Programm zur Textverarbeitung", "eine Maschine, die nur Zahlen addieren kann"], 0,
+   "Alan Turing beschrieb 1936 dieses einfache Modell, mit dem sich alles berechnen lässt, was überhaupt berechenbar ist.")
+cloze("Eine Turingmaschine besteht aus einem unendlich langen ___, einem ___, der Zeichen liest und schreibt, und einer endlichen ___ mit Zuständen.",
+      [["Band"], ["Schreib-Lese-Kopf", "Kopf", "Lesekopf"], ["Steuerung", "Zustandsmenge", "Zustandssteuerung"]],
+      "In jedem Schritt liest der Kopf ein Zeichen, schreibt ein Zeichen, bewegt sich und wechselt den Zustand.")
+mc("Welche Aktionen kann eine Turingmaschine in einem Schritt höchstens ausführen?", ["ein Zeichen schreiben, den Kopf um ein Feld bewegen und den Zustand wechseln",
+   "mehrere Zeichen gleichzeitig verändern", "das gesamte Band löschen", "beliebig weit springen"], 0,
+   "Die Übergangsfunktion ist bewusst einfach gehalten.")
+tf("Die Übergangsfunktion einer Turingmaschine legt in Abhängigkeit von Zustand und gelesenem Zeichen genau fest, was geschieht.", True,
+   "Deshalb ist die Turingmaschine ein deterministisches Modell.")
+for band in ["0110", "1001", "111"]:
+    e, st = tm_lauf(FLIP, band)
+    short("Welcher Bandinhalt steht am Ende auf dem Band?", [e], f"Jedes Zeichen wird umgekehrt, bis das leere Feld erreicht ist: {band} → {e}.",
+          "Gehe Feld für Feld nach rechts.", text=tm_text("Turingmaschine T1", FLIP, band), exact=True)
+e, st = tm_lauf(FLIP, "10110")
+short("Wie viele Schritte macht T1 bei der Eingabe 10110 bis zum Halten?", [str(st)],
+      "Fünf Zeichen werden umgedreht (5 Schritte), im sechsten Schritt wird das leere Feld erkannt und die Maschine hält.", "Zähle auch den letzten Schritt auf dem leeren Feld.",
+      text=tm_text("Turingmaschine T1", FLIP, "10110"))
+for band in ["101", "111", "1000", "0"]:
+    e, st = tm_lauf(INC, band)
+    short("Welcher Bandinhalt steht am Ende auf dem Band?", [e], f"Die Maschine addiert 1 zur Dualzahl {band}: Ergebnis {e}.",
+          "Von rechts nach links: aus 1 wird 0 (Übertrag), die erste 0 wird zu 1.", text=tm_text("Turingmaschine T2 (Zähler)", INC, band), exact=True)
+mc("Was berechnet die Turingmaschine T2 (Zähler) in der Aufgabe oben?", ["Sie addiert 1 zu einer Dualzahl.", "Sie spiegelt eine Zahl.", "Sie verdoppelt eine Zahl.", "Sie prüft, ob eine Zahl gerade ist."], 0,
+   "Beispiel 011 wird zu 100. Von rechts werden Einsen zu 0, bis die erste 0 zu 1 wird.", text=tm_text("Turingmaschine T2", INC, "011"))
+for band in ["11+111", "1+1", "111+1"]:
+    e, st = tm_lauf(UNAER, band)
+    short("Welcher Bandinhalt steht am Ende auf dem Band?", [e], f"Das + wird zu einer 1, die letzte 1 wird gelöscht: Ergebnis {e} ({len(e)} Striche).",
+          "Unärzahlen bestehen aus Strichen: 3 = 111.", text=tm_text("Turingmaschine T3 (Addition in Strichdarstellung)", UNAER, band), exact=True)
+tf("Alles, was ein heutiger Computer berechnen kann, kann im Prinzip auch eine Turingmaschine berechnen.", True,
+   "Das besagt die Church-Turing-These: Die Turingmaschine erfasst den intuitiven Begriff der Berechenbarkeit.")
+mc("Was besagt die Church-Turing-These?", ["Jede intuitiv berechenbare Funktion ist durch eine Turingmaschine berechenbar.", "Jedes Problem ist algorithmisch lösbar.",
+   "Computer werden immer schneller.", "Jedes Programm hält nach endlicher Zeit."], 0,
+   "Die These ist nicht beweisbar, weil „intuitiv berechenbar“ kein formaler Begriff ist. Sie wird aber allgemein akzeptiert.")
+tf("Die Church-Turing-These ist ein mathematisch bewiesener Satz.", False, "Sie ist eine These, kein Satz: „intuitiv berechenbar“ lässt sich nicht formal fassen.")
+mc("Wer entwickelte 1936 das Modell der Turingmaschine?", ["Alan Turing", "Konrad Zuse", "Ada Lovelace", "John von Neumann"], 0,
+   "Turing schrieb 1936 über berechenbare Zahlen und das Entscheidungsproblem.")
+mc("Was beschreibt das Halteproblem?", ["die Frage, ob ein beliebiges Programm bei einer Eingabe nach endlich vielen Schritten anhält",
+   "die Frage, wie man einen Computer ausschaltet", "die Frage, ob ein Programm Syntaxfehler enthält", "die Frage, wie schnell ein Programm ist"], 0,
+   "Das Halteproblem fragt nach einem allgemeinen Verfahren, das für jedes Programm und jede Eingabe sagt: hält oder hält nicht.")
+tf("Turing bewies, dass es kein Programm geben kann, das für jedes Programm und jede Eingabe sicher entscheidet, ob es hält.", True,
+   "Das Halteproblem ist unentscheidbar. Es gibt also Probleme, die sich grundsätzlich nicht algorithmisch lösen lassen.")
+mc("Welche Idee steckt im Beweis der Unentscheidbarkeit des Halteproblems?", ["Man nimmt einen Entscheider an und baut daraus ein Programm, das sich selbst widerspricht.",
+   "Man testet alle Programme der Welt.", "Man misst die Laufzeit eines Programms.", "Man vergleicht zwei Compiler."], 0,
+   "Ein Programm D tut das Gegenteil dessen, was der Entscheider über D vorhersagt. Das ist ein Widerspruch (Diagonalisierung).")
+mc("Warum kann man das Halteproblem nicht einfach durch Ausprobieren (Programm starten) lösen?", ["Wenn das Programm nie hält, weiß man nie, ob man noch länger warten muss.",
+   "Weil Programme nur einmal gestartet werden dürfen.", "Weil jedes Programm hält.", "Weil Programme keine Eingaben haben."], 0,
+   "Hält das Programm, sieht man es irgendwann. Läuft es noch, kann man nie sicher sagen, ob es später hält.")
+short("Wie nennt man ein Problem, für das es nachweislich kein allgemeines Lösungsverfahren (Algorithmus) gibt?", ["unentscheidbar", "nicht entscheidbar", "unlösbar", "nicht berechenbar", "unberechenbar"],
+      "Beispiel: das Halteproblem. Es ist unentscheidbar.", exact=False)
+mc("Welche Aussage über den folgenden Python-Code ist richtig?", ["Er hält nie an.", "Er hält nach 10 Schritten.", "Er enthält einen Syntaxfehler.", "Er gibt 1 aus."], 0,
+   "Die Bedingung x > 0 bleibt immer wahr, weil x nur größer wird.", text="x = 1\nwhile x > 0:\n    x = x + 1")
+mc("Was gibt dieser Code aus, bevor er hält?", ["10", "9", "11", "nichts"], 0,
+   "x wird bis 10 erhöht; dann ist die Bedingung x < 10 falsch und es wird 10 ausgegeben.", text="x = 1\nwhile x < 10:\n    x = x + 1\nprint(x)")
+tf("Man kann für ein konkretes, einfaches Programm durchaus beweisen, dass es anhält.", True,
+   "Unentscheidbar ist nur das allgemeine Problem für alle Programme. Einzelne Fälle lassen sich oft klären.")
+tf("Ein Virenscanner, der jedes mögliche Schadprogramm sicher erkennt, ist theoretisch möglich.", False,
+   "Ob ein Programm schädlich ist, ist eine Eigenschaft des Verhaltens und im allgemeinen Fall unentscheidbar. Praktische Scanner arbeiten daher mit Heuristiken.")
+
+mc("Was beschreibt die Zeitkomplexität eines Algorithmus?", ["wie die Anzahl der Rechenschritte mit der Größe der Eingabe wächst", "wie lange ein bestimmter Computer genau braucht",
+   "wie viele Zeilen der Quelltext hat", "wie alt der Algorithmus ist"], 0, "Sie ist unabhängig von konkreter Hardware und beschreibt das Wachstum in Abhängigkeit von n.")
+mc("Was beschreibt die Speicherkomplexität?", ["wie der Speicherbedarf mit der Eingabegröße wächst", "wie viel Festplatte ein Computer hat", "wie lange der Speicher hält", "wie schnell der Speicher ist"], 0,
+   "Sie wird wie die Zeitkomplexität als Funktion der Eingabegröße angegeben.")
+mc("Welche Klassen sind nach Wachstum geordnet (langsam → schnell)?", ["O(1), O(log n), O(n), O(n²), O(2ⁿ)", "O(2ⁿ), O(n²), O(n), O(log n), O(1)", "O(n), O(1), O(n²), O(log n), O(2ⁿ)", "O(log n), O(1), O(n²), O(n), O(2ⁿ)"], 0,
+   "Konstant < logarithmisch < linear < quadratisch < exponentiell.")
+cloze("In der O-Notation lässt man ___ Faktoren und Terme niedrigerer Ordnung weg. Aus 3n² + 5n + 7 wird O(___).",
+      [["konstante"], ["n²", "n^2", "n2", "n*n"]], "Für große n dominiert der Term mit der höchsten Potenz.")
+MAXWACH = [("a", "for i in range(n):\n    print(i)", "O(n)", "Die Schleife läuft n-mal."),
+           ("b", "for i in range(n):\n    for j in range(n):\n        print(i, j)", "O(n²)", "Zwei ineinander verschachtelte Schleifen mit je n Durchläufen: n · n."),
+           ("c", "print(n)\nprint(n * 2)", "O(1)", "Die Anzahl der Schritte hängt nicht von n ab."),
+           ("d", "k = n\nwhile k > 1:\n    k = k // 2", "O(log n)", "Die Zahl wird in jedem Durchlauf halbiert: ungefähr log₂ n Durchläufe."),
+           ("e", "for i in range(n):\n    for j in range(i):\n        print(j)", "O(n²)", "Insgesamt 0 + 1 + ... + (n−1) = n(n−1)/2 Schritte, das wächst quadratisch.")]
+for _, code, o, e in MAXWACH:
+    ops = ["O(1)", "O(log n)", "O(n)", "O(n²)", "O(2ⁿ)"]
+    mc("Welche Zeitkomplexität hat dieser Code (n ist die Eingabegröße)?", ops, ops.index(o), e, "Zähle, wie oft die innerste Anweisung läuft.", text=code)
+for n in (16, 100):
+    z = run(f"n={n}\nz=0\nfor i in range(n):\n    for j in range(n):\n        z+=1\nprint(z)")
+    short(f"Wie oft wird z += 1 bei n = {n} ausgeführt?", [z], f"{n} · {n} = {z}.", text="z = 0\nfor i in range(n):\n    for j in range(n):\n        z += 1")
+mc("Ein Algorithmus mit Aufwand O(n²) braucht für n = 100 Elemente 1 Sekunde. Wie lange ungefähr für n = 200?", ["4 Sekunden", "2 Sekunden", "8 Sekunden", "1 Sekunde"], 0,
+   "Bei Verdopplung von n wächst n² um den Faktor 2² = 4.")
+mc("Ein Algorithmus mit Aufwand O(n) braucht für n = 1000 genau 3 Sekunden. Wie lange ungefähr für n = 3000?", ["9 Sekunden", "27 Sekunden", "3 Sekunden", "6 Sekunden"], 0,
+   "Der Aufwand wächst linear: dreifache Eingabe, dreifache Zeit.")
+mc("Ein Algorithmus hat den Aufwand O(2ⁿ). Was passiert, wenn n um 1 größer wird?", ["Der Aufwand verdoppelt sich.", "Der Aufwand erhöht sich um 1.", "Der Aufwand halbiert sich.", "Der Aufwand bleibt gleich."], 0,
+   "2ⁿ⁺¹ = 2 · 2ⁿ. Schon für n = 60 ist 2ⁿ unvorstellbar groß.")
+for n in (20, 30):
+    sek = 2 ** n / 10 ** 6
+    short(f"Ein Rechner schafft 1 Million Schritte pro Sekunde. Wie viele Sekunden braucht ein Algorithmus mit genau 2ⁿ Schritten für n = {n}? (auf ganze Sekunden runden)",
+          [str(round(sek))], f"2^{n} = {2 ** n}; geteilt durch 10⁶ ergibt rund {round(sek)} Sekunden.", "Taschenrechner: 2^n berechnen, dann durch 1 000 000 teilen.")
+mc("Welche Zeitkomplexität ist für große n am ungünstigsten?", ["O(n!)", "O(n³)", "O(n log n)", "O(n)"], 0,
+   "Die Fakultät wächst noch schneller als jede Potenz und als 2ⁿ.")
+match("Ordne die Aufwandsklasse einem typischen Beispiel zu.", [["O(1)", "Zugriff auf ein Listenelement über den Index"], ["O(log n)", "binäre Suche in einer sortierten Liste"],
+      ["O(n)", "lineare Suche in einer Liste"], ["O(n²)", "einfache Sortierverfahren wie Bubblesort"]], "Die Klasse sagt, wie stark der Aufwand mit n wächst.")
+tf("Probleme, die in polynomieller Zeit lösbar sind (z. B. O(n²)), gelten als praktisch lösbar.", True, "Polynomielle Algorithmen bleiben auch für große n meist beherrschbar.")
+tf("Probleme mit exponentiellem Aufwand sind für größere Eingaben praktisch unlösbar, obwohl sie theoretisch lösbar sind.", True,
+   "Beispiel: Alle Lösungen ausprobieren. Schon n = 100 überschreitet jede Rechenkapazität.")
+for n in (5, 6, 8):
+    import math
+    r = math.factorial(n - 1) // 2
+    short(f"Wie viele verschiedene Rundreisen gibt es bei {n} Städten (Start beliebig, Richtung egal), wenn jede Stadt genau einmal besucht wird?", [str(r)],
+          f"Es gibt ({n} − 1)!/2 = {r} Rundreisen.", "Formel: (n − 1)! / 2.")
+mc("Worum geht es beim Problem des Handlungsreisenden (Travelling Salesman)?", ["Die kürzeste Rundreise durch alle Orte zu finden, die jeden Ort genau einmal besucht.", "Die Fahrzeit zwischen zwei Orten zu messen.",
+   "Eine Landkarte zu zeichnen.", "Den schnellsten Zug zu finden."], 0, "Das Problem gilt als typisch schwer: Es ist NP-vollständig.")
+mc("Wofür steht die Abkürzung P bei P versus NP?", ["Probleme, die ein deterministischer Algorithmus in polynomieller Zeit löst", "Probleme mit Python-Lösung", "Probleme der Programmierung", "praktisch unlösbare Probleme"], 0,
+   "NP: Lösungen lassen sich in polynomieller Zeit überprüfen. Ob P = NP gilt, ist ungeklärt.")
+tf("Ob P = NP gilt, ist bis heute ungeklärt.", True, "Es ist eines der berühmtesten offenen Probleme der Informatik.")
+mc("Was ist eine Heuristik?", ["ein Näherungsverfahren, das schnell eine gute, aber nicht unbedingt beste Lösung liefert", "ein exakter Beweis", "ein Fehler im Programm", "ein Datenformat"], 0,
+   "Bei sehr schweren Problemen begnügt man sich oft mit guten Näherungslösungen.")
+mc("Beim Handlungsreisenden besucht man immer die nächste noch nicht besuchte Stadt. Wie nennt man ein solches Verfahren?", ["Heuristik (Nächster-Nachbar-Verfahren)", "exakter Algorithmus", "Verschlüsselung", "Sortierverfahren"], 0,
+   "Das Verfahren ist schnell, findet aber nicht immer die kürzeste Rundreise.")
+free("Erkläre mit eigenen Worten, warum das Halteproblem unentscheidbar ist, und nenne eine praktische Folge für die Softwareentwicklung.",
+     "Angenommen, es gäbe ein Programm H, das für jedes Programm P und jede Eingabe sagt, ob P hält. Daraus baut man ein Programm D, das H auf sich selbst anwendet und das Gegenteil tut: Wenn H „hält“ sagt, läuft D ewig, sonst hält D. Das widerspricht sich, also kann H nicht existieren. Folge: Kein Werkzeug kann für alle Programme automatisch Endlosschleifen finden.",
+     ["Annahme eines Entscheiders", "Widerspruchsidee (Programm, das sich selbst widerspricht)", "Schluss: Entscheider existiert nicht", "praktische Folge genannt"])
+free("Mia vergleicht zwei Suchverfahren: eines braucht n Schritte, das andere n² Schritte. Erkläre, warum bei n = 1 000 000 der Unterschied entscheidend ist, auch wenn der Rechner sehr schnell ist.",
+     "n Schritte sind eine Million, n² sind eine Billion (10¹²). Bei 10⁹ Schritten pro Sekunde dauert das erste etwa 1 Millisekunde, das zweite rund 1000 Sekunden (über 16 Minuten). Schnellere Hardware ändert nur den Faktor, nicht das Wachstum.",
+     ["Anzahl der Schritte berechnet", "Vergleich der Zeiten", "Wachstum statt Hardware als Argument"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Rechnerarchitektur und Zahldarstellung
+TOPICS.append({"id": "zahldarstellung", "name": "Rechnerarchitektur und Zahldarstellung", "grade": "11/12"})
+topic("zahldarstellung")
+
+
+def zk(n, bits=8):
+    return format(n & (2 ** bits - 1), f"0{bits}b")
+
+
+def zk_wert(s):
+    v = int(s, 2)
+    return v - 2 ** len(s) if s[0] == "1" else v
+
+
+def mit_leer(s):
+    """Bitmuster auch mit Leerzeichen nach je vier Stellen erlauben (Antwortvarianten)."""
+    teile = " ".join(s[i:i + 4] for i in range(0, len(s), 4))
+    return list(dict.fromkeys([s, teile]))
+
+
+mc("Welche Bestandteile hat die von-Neumann-Architektur?", ["Rechenwerk, Steuerwerk, Speicher, Ein-/Ausgabewerk und Bussystem", "nur Prozessor und Monitor",
+   "Tastatur, Maus und Drucker", "Betriebssystem und Anwendungsprogramme"], 0,
+   "Rechenwerk und Steuerwerk bilden zusammen die CPU. Daten und Programme liegen im selben Speicher.")
+mc("Was ist das wichtigste Merkmal der von-Neumann-Architektur?", ["Programme und Daten liegen im selben Speicher.", "Es gibt keinen Arbeitsspeicher.", "Jede Anwendung hat eine eigene CPU.",
+   "Der Rechner arbeitet nur mit Dezimalzahlen."], 0, "Dadurch lassen sich Programme wie Daten laden, ändern und speichern.")
+match("Ordne die Komponenten ihrer Aufgabe zu.", [["Rechenwerk (ALU)", "führt arithmetische und logische Operationen aus"], ["Steuerwerk", "holt Befehle und steuert den Ablauf"],
+      ["Arbeitsspeicher", "enthält Programme und Daten, auf die die CPU direkt zugreift"], ["Bus", "überträgt Daten, Adressen und Steuersignale zwischen den Komponenten"]],
+      "Die CPU holt Befehle aus dem Speicher, decodiert und führt sie aus.")
+order("Bringe die Phasen des Befehlszyklus in die richtige Reihenfolge.", ["Befehl aus dem Speicher holen (Fetch)", "Befehl decodieren (Decode)", "Befehl ausführen (Execute)", "Ergebnis zurückschreiben"],
+      "Danach beginnt der Zyklus mit dem nächsten Befehl. Der Befehlszähler zeigt auf dessen Adresse.")
+mc("Welche Aufgabe hat der Befehlszähler (Program Counter)?", ["Er enthält die Adresse des nächsten auszuführenden Befehls.", "Er zählt die Anzahl der Programme.", "Er speichert Ergebnisse der ALU.", "Er misst die Taktfrequenz."], 0,
+   "Nach jedem Befehl wird er normalerweise erhöht; bei Sprüngen wird ein neuer Wert geladen.")
+mc("Was bedeutet der „von-Neumann-Flaschenhals“?", ["Daten und Befehle teilen sich denselben Bus, das begrenzt die Geschwindigkeit.", "Der Rechner hat zu wenig Arbeitsspeicher.", "Der Monitor ist zu klein.", "Das Betriebssystem ist zu langsam."], 0,
+   "CPU und Speicher sind durch einen Bus verbunden, dessen Übertragungsrate die Rechenleistung begrenzen kann.")
+short("Wie viele Bit hat ein Byte?", ["8", "acht"], "1 Byte = 8 Bit.")
+short("Wie viele Byte hat ein Kibibyte (KiB)?", ["1024"], "Das Binärpräfix Kibi steht für 2¹⁰ = 1024.")
+short("Wie viele Byte hat ein Kilobyte (kB) im SI-System?", ["1000"], "Das SI-Präfix kilo steht immer für 1000.")
+mc("Welche Aussage über KiB und kB ist richtig?", ["1 KiB = 1024 B, 1 kB = 1000 B", "1 KiB = 1000 B, 1 kB = 1024 B", "KiB und kB sind immer gleich", "1 KiB = 8 B"], 0,
+   "Die Binärpräfixe Kibi, Mebi, Gibi ... beziehen sich auf Potenzen von 2, kilo, mega, giga auf Potenzen von 10.")
+short("Wie viele KiB sind 2 MiB?", ["2048"], "1 MiB = 1024 KiB, also 2 MiB = 2048 KiB.")
+short("Wie viele Byte sind 3 KiB?", ["3072"], "3 · 1024 = 3072.")
+short("Ein Bild hat 1000 × 800 Pixel mit je 3 Byte (RGB). Wie viele Byte belegt es unkomprimiert?", ["2400000", "2,4 MB"],
+      "1000 · 800 · 3 = 2 400 000 Byte (rund 2,4 MB).", exact=False)
+short("Eine SD-Karte wird mit 32 GB (SI) angegeben. Wie viele Byte sind das?", ["32000000000"],
+      "Giga bedeutet 10⁹, also 32 · 10⁹ = 32 000 000 000 Byte.")
+mc("Warum zeigt ein Betriebssystem für eine 500-GB-Festplatte oft nur etwa 465 GiB an?", ["Der Hersteller rechnet mit Faktor 1000, das System mit Faktor 1024.", "Die Festplatte ist defekt.", "Ein Teil der Daten ist gelöscht.", "Das System zählt Bits statt Bytes."], 0,
+   "500 · 10⁹ Byte ÷ 2³⁰ ≈ 465,7 GiB. Die Zahl der Bytes ist gleich, nur die Einheit unterscheidet sich.")
+for bits in (4, 8, 10):
+    short(f"Wie viele verschiedene Werte lassen sich mit {bits} Bit darstellen?", [str(2 ** bits)], f"Jedes Bit verdoppelt die Möglichkeiten: 2^{bits} = {2 ** bits}.")
+short("Welcher größte Wert lässt sich mit 8 Bit ohne Vorzeichen darstellen?", ["255"], "Von 0 bis 2⁸ − 1 = 255.")
+short("Welche kleinste negative Zahl lässt sich mit 8 Bit im Zweierkomplement darstellen?", ["-128", "−128"], "Der Bereich im Zweierkomplement geht von −2⁷ = −128 bis 2⁷ − 1 = 127.")
+short("Welche größte Zahl lässt sich mit 8 Bit im Zweierkomplement darstellen?", ["127"], "Das höchstwertige Bit ist das Vorzeichen. Es bleiben 7 Bit für den Betrag: 2⁷ − 1 = 127.")
+for n in (5, -5, -1, -100, 77, -128):
+    short(f"Stelle {n} im Zweierkomplement mit 8 Bit dar.", mit_leer(zk(n)),
+          (f"{n} ist nicht negativ, also normale Dualzahl mit führenden Nullen: {zk(n)}." if n >= 0 else
+           f"Betrag {-n} dual: {zk(-n) if n != -128 else '10000000'}, alle Bits kippen und 1 addieren: {zk(n)}."),
+          "Negativ: Bits invertieren, dann 1 addieren.", exact=True)
+for s in ["11111011", "10000001", "11110000", "01111111", "10101010"]:
+    short(f"Welche Dezimalzahl stellt das Bitmuster {s} im Zweierkomplement (8 Bit) dar?", [str(zk_wert(s))],
+          f"Höchstes Bit: {s[0]}, also {'negativ' if s[0] == '1' else 'positiv'}. Wert = {zk_wert(s)}.", "Prüfe zuerst das höchstwertige Bit.")
+tf("Im Zweierkomplement mit 8 Bit hat die Zahl 0 zwei verschiedene Darstellungen.", False, "Anders als beim Vorzeichen-Betrag-Verfahren gibt es nur 00000000. Das ist ein Vorteil des Zweierkomplements.")
+mc("Welchen Vorteil hat das Zweierkomplement beim Rechnen?", ["Addition und Subtraktion funktionieren mit demselben Addierwerk, auch bei negativen Zahlen.", "Man braucht keine Bits.", "Die Zahlen werden immer kleiner.", "Es gibt keinen Überlauf."], 0,
+   "Subtraktion a − b wird als a + (−b) gerechnet.")
+for a, b in [(53, 25), (100, 27), (13, 6), (90, 45)]:
+    short(f"Addiere die Dualzahlen {format(a, 'b')} und {format(b, 'b')} und gib das Ergebnis dual an.", [format(a + b, "b")],
+          f"{a} + {b} = {a + b} = {format(a + b, 'b')}₂. Von rechts mit Übertrag addieren.", "Rechne von rechts nach links und merke den Übertrag.", exact=True)
+for a, b in [(-5, 3), (7, -9), (-20, -4)]:
+    short(f"Berechne {a} + ({b}) im Zweierkomplement mit 8 Bit und gib das Ergebnis als Bitmuster an.", mit_leer(zk(a + b)),
+          f"{zk(a)} + {zk(b)} = {zk(a + b)} (Übertrag über das 8. Bit wird verworfen). Das entspricht {a + b}.", exact=True)
+for a, b in [(100, 50), (127, 1)]:
+    mc(f"Zwei 8-Bit-Zahlen im Zweierkomplement: {a} + {b}. Was passiert?", ["Überlauf: das Ergebnis passt nicht in 8 Bit und wird falsch (negativ) dargestellt", "Das Ergebnis ist korrekt", "Es entsteht eine Kommazahl", "Der Rechner meldet einen Syntaxfehler"], 0,
+       f"{a} + {b} = {a + b} > 127. Das Bitmuster {zk(a + b)} bedeutet {zk_wert(zk(a + b))}. Das nennt man Überlauf (Overflow).")
+short("Welches Ergebnis erhält man bei der Multiplikation 101₂ · 11₂ (dual)?", ["1111"], "5 · 3 = 15 = 1111₂. Schriftlich: 101 + 1010 = 1111.", "Verschiebe 101 um eine Stelle nach links und addiere.", exact=True)
+tf("Das Verschieben einer Dualzahl um eine Stelle nach links entspricht der Multiplikation mit 2.", True, "Wie im Dezimalsystem das Anhängen einer Null mit 10 multipliziert.")
+mc("Wie multipliziert man zwei positive Dualzahlen schriftlich?", ["Für jede 1 im Multiplikator addiert man den entsprechend verschobenen Multiplikanden.", "Man subtrahiert die Zahlen.", "Man wandelt sie in Hexadezimal um und teilt.", "Man invertiert alle Bits."], 0,
+   "Das ist das Schulverfahren, nur mit Zweierpotenzen. Mit Schiebe- und Additionsschritten rechnet auch die ALU.")
+for x in ["0,5", "0,25", "0,75", "0,625"]:
+    v = float(x.replace(",", "."))
+    bits = ""
+    r = v
+    while r:
+        r *= 2
+        bits += str(int(r))
+        r -= int(r)
+    short(f"Stelle die Dezimalzahl {x} als Dualbruch dar (Nachkommastellen nach „0,“).", [bits, "0," + bits, "0." + bits],
+          f"Wiederholt mit 2 multiplizieren und die Vorkommastelle notieren: {x} = 0,{bits}₂.", "Mit 2 multiplizieren, die Ziffer vor dem Komma aufschreiben, mit dem Rest weitermachen.", exact=True)
+short("Berechne den Wert des Dualbruchs 0,11₂ als Dezimalzahl.", ["0,75", "0.75"], "0,11₂ = 1/2 + 1/4 = 0,75.")
+tf("Die Dezimalzahl 0,1 lässt sich im Dualsystem mit endlich vielen Nachkommastellen exakt darstellen.", False,
+   "0,1 = 0,000110011...₂ ist ein periodischer Dualbruch. Deshalb ist 0,1 im Rechner nur eine Näherung.")
+short("Was gibt print(0.1 + 0.2 == 0.3) in Python aus?", ["False", "falsch"], f"Die Summe ist {0.1 + 0.2!r} und nicht exakt 0.3, weil beide Summanden nur angenähert gespeichert sind.",
+      "Gleitkommazahlen sind Näherungen.", text="print(0.1 + 0.2 == 0.3)")
+out("Was gibt der Code aus?", "print(0.1 + 0.2)", "Wegen der Rundung bei der Dualdarstellung ergibt sich nicht genau 0.3.", "Das ist ein typisches Rundungsproblem.")
+mc("Wie vergleicht man zwei Gleitkommazahlen a und b sinnvoll auf Gleichheit?", ["abs(a - b) < kleine Toleranz", "a == b", "a is b", "str(a) == b"], 0,
+   "Wegen Rundungsfehlern prüft man, ob der Unterschied kleiner als eine vorgegebene Schranke ist.")
+cloze("Eine Gleitkommazahl besteht aus Vorzeichen, ___ und ___.", [["Mantisse"], ["Exponent"]], "Wert = ± Mantisse · 2^Exponent. Die Länge von Mantisse und Exponent legt die Genauigkeit fest.")
+mc("Was bestimmt hauptsächlich, wie genau eine Gleitkommazahl ist?", ["die Anzahl der Mantissenbits", "die Farbe des Bildschirms", "die Größe des Gehäuses", "die Anzahl der Programme"], 0,
+   "Mehr Mantissenbits bedeuten mehr signifikante Stellen.")
+short("Wie viele Bit hat eine Gleitkommazahl vom Typ „double“ (IEEE 754) insgesamt?", ["64"], "Double hat 64 Bit: 1 Vorzeichenbit, 11 Bit Exponent und 52 Bit Mantisse.")
+tf("Bei einer Festkommadarstellung mit festgelegter Stellenzahl können nur endlich viele Dezimalzahlen exakt dargestellt werden.", True,
+   "Mit k Nachkommabits sind nur Vielfache von 2⁻ᵏ möglich, alle anderen Werte werden gerundet.")
+short("Mit 3 Nachkommabits sind nur Vielfache welches Bruchs darstellbar? (Antwort als Bruch mit Zähler 1)", ["1/8"], "2⁻³ = 1/8 = 0,125. Kleiner können die Schritte nicht sein.", exact=True)
+mc("Welche Dualzahl (Festkomma, 4 Vorkomma- und 2 Nachkommastellen) entspricht 5,75?", ["0101,11", "0101,01", "0110,11", "0101,10"], 0, "5 = 0101, 0,75 = 0,11. Zusammen 0101,11.")
+tf("Das Rechnen mit Gleitkommazahlen kann zu Rundungsfehlern führen, die sich bei vielen Rechenschritten aufsummieren.", True,
+   "Deshalb sollten Geldbeträge besser als ganze Cent-Werte gespeichert werden.")
+mc("Warum speichert man Geldbeträge in Programmen oft als ganze Cent-Beträge statt als Gleitkommazahl?", ["um Rundungsfehler zu vermeiden", "weil Gleitkommazahlen keine Nullen speichern können", "weil Cent-Werte weniger Speicher brauchen als Zahlen", "weil Python keine Kommazahlen kennt"], 0,
+   "Ganze Zahlen werden exakt gespeichert, 0,10 € als Gleitkommazahl dagegen nicht.")
+mc("Wie viele Hexadezimalstellen braucht man für ein Bitmuster der Länge 16?", ["4", "2", "8", "16"], 0, "Eine Hexadezimalziffer steht für 4 Bit. 16 : 4 = 4.")
+short("Wandle 11001011₂ ins Hexadezimalsystem um.", ["CB", "cb", "0xCB", "0xcb"], "1100 = C, 1011 = B. Zusammen CB.", "Gruppiere immer vier Bit.", exact=True)
+short("Wandle 0xA7 in eine Dezimalzahl um.", ["167"], "A = 10, 7 = 7: 10 · 16 + 7 = 167.")
+free("Erkläre, warum die Rechnung 0,1 + 0,2 in vielen Programmiersprachen nicht exakt 0,3 ergibt. Nenne eine Folgerung für den Vergleich von Gleitkommazahlen.",
+     "0,1 und 0,2 sind im Dualsystem periodische Brüche und werden nur gerundet gespeichert. Die Summe weicht deshalb minimal von 0,3 ab. Man vergleicht daher nicht mit ==, sondern prüft, ob die Differenz kleiner als eine Toleranz ist.",
+     ["periodischer Dualbruch erwähnt", "Rundung als Ursache", "Vergleich mit Toleranz"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Digitaltechnik
+TOPICS.append({"id": "digitaltechnik", "name": "Digitaltechnik: Logikgatter, Flipflops und Addierwerke", "grade": "11/12"})
+topic("digitaltechnik")
+
+GATTER = {"AND": lambda a, b: a & b, "OR": lambda a, b: a | b, "NAND": lambda a, b: 1 - (a & b), "NOR": lambda a, b: 1 - (a | b), "XOR": lambda a, b: a ^ b}
+
+
+def schaltwert(ausdruck, **w):
+    """Wertet einen Ausdruck mit NOT/AND/OR/NAND/NOR/XOR-Funktionen aus."""
+    env = {"NOT": lambda a: 1 - a, **GATTER, **w}
+    return eval(ausdruck, {"__builtins__": {}}, env)
+
+
+def schreib(ausdruck):
+    return ausdruck.replace("NOT(", "NOT(")
+
+
+cloze("Ein UND-Gatter (AND) liefert nur dann 1, wenn ___ Eingänge 1 sind. Ein ODER-Gatter (OR) liefert 1, wenn ___ ein Eingang 1 ist.",
+      [["alle", "beide"], ["mindestens"]], "AND = alle Bedingungen, OR = mindestens eine Bedingung.")
+for g in ["NAND", "NOR"]:
+    z = ", ".join(f"{a}{b}→{GATTER[g](a, b)}" for a in (0, 1) for b in (0, 1))
+    mc(f"Welche Wertetabelle (Eingänge A B → Ausgang) gehört zum {g}-Gatter?",
+       [z, ", ".join(f"{a}{b}→{GATTER['AND'](a, b)}" for a in (0, 1) for b in (0, 1)), ", ".join(f"{a}{b}→{GATTER['OR'](a, b)}" for a in (0, 1) for b in (0, 1)),
+        ", ".join(f"{a}{b}→{GATTER['XOR'](a, b)}" for a in (0, 1) for b in (0, 1))], 0,
+       (f"NAND ist ein negiertes AND: Ausgang 0 nur bei 11." if g == "NAND" else "NOR ist ein negiertes OR: Ausgang 1 nur bei 00."))
+for g in ["AND", "OR", "NAND", "NOR", "XOR"]:
+    for a, b in [(1, 0), (1, 1), (0, 0)]:
+        if g == "XOR" and (a, b) == (0, 0):
+            continue
+        short(f"Welchen Wert (0 oder 1) hat der Ausgang eines {g}-Gatters bei A = {a} und B = {b}?", [str(GATTER[g](a, b))],
+              f"{g}({a}, {b}) = {GATTER[g](a, b)}.", "Schlage die Wertetabelle des Gatters nach.")
+tf("Mit NAND-Gattern allein lassen sich alle anderen Logikgatter nachbauen.", True, "NAND ist „universell“: NOT(A) = NAND(A, A), AND = NOT(NAND), und OR ergibt sich aus De Morgan.")
+mc("Wie baut man aus einem NAND-Gatter einen Inverter (NOT)?", ["Beide Eingänge zusammenschalten", "Einen Eingang auf 0 legen", "Den Ausgang auf einen Eingang zurückführen", "Zwei NAND-Gatter parallel schalten"], 0,
+   "NAND(A, A) = NOT(A AND A) = NOT A.")
+match("Ordne den Gattern ihre Funktion zu.", [["AND", "1 nur, wenn alle Eingänge 1 sind"], ["OR", "1, wenn mindestens ein Eingang 1 ist"],
+      ["NOT", "kehrt den Eingangswert um"], ["NOR", "1 nur, wenn alle Eingänge 0 sind"]], "NOR ist die Negation von OR.")
+AUSD = ["OR(AND(A, B), NOT(C))", "AND(OR(A, B), NOT(A))", "NOR(A, B)", "NAND(A, OR(B, C))", "XOR(A, AND(B, C))"]
+import itertools
+for ausd in AUSD:
+    zeilen = [(a, b, c, schaltwert(ausd, A=a, B=b, C=c)) for a, b, c in itertools.product((0, 1), repeat=3)]
+    for (a, b, c) in [(1, 0, 1), (0, 1, 0), (1, 1, 0)]:
+        w = schaltwert(ausd, A=a, B=b, C=c)
+        short(f"Wie lautet der Ausgangswert (0 oder 1) der Schaltung  {ausd}  für A = {a}, B = {b}, C = {c}?", [str(w)],
+              f"Von innen nach außen auswerten: Ergebnis {w}.", "Werte zuerst die inneren Gatter aus.")
+cnt = sum(schaltwert("OR(AND(A, B), NOT(C))", A=a, B=b, C=c) for a, b, c in itertools.product((0, 1), repeat=3))
+short("Wie viele der 8 möglichen Eingangsbelegungen ergeben bei  OR(AND(A, B), NOT(C))  den Ausgang 1?", [str(cnt)], f"Man prüft alle 8 Zeilen der Wertetabelle: {cnt} Mal ist der Ausgang 1.", "Erstelle die Wertetabelle mit 8 Zeilen.")
+cnt = sum(schaltwert("XOR(A, AND(B, C))", A=a, B=b, C=c) for a, b, c in itertools.product((0, 1), repeat=3))
+short("Wie viele der 8 Eingangsbelegungen ergeben bei  XOR(A, AND(B, C))  den Ausgang 1?", [str(cnt)], f"Prüfe alle 8 Zeilen: {cnt} Mal ist der Ausgang 1.", "Erstelle die Wertetabelle.")
+mc("Zwei Schaltungen heißen gleichwertig, wenn ...", ["sie für alle Eingangsbelegungen denselben Ausgang liefern", "sie gleich viele Gatter haben", "sie dieselben Eingänge haben", "sie gleich schnell sind"], 0,
+   "Man prüft das mit Wertetabellen oder mit Umformungsregeln (z. B. De Morgan).")
+mc("Welche Umformung gehört zum Gesetz von De Morgan?", ["NOT(A AND B) = NOT A OR NOT B", "NOT(A AND B) = NOT A AND NOT B", "A AND B = A OR B", "NOT(A OR B) = NOT A OR NOT B"], 0,
+   "Beim Auflösen der Negation wird AND zu OR und umgekehrt: NOT(A OR B) = NOT A AND NOT B.")
+tf("Es gilt NOT(A OR B) = (NOT A) AND (NOT B).", True, "Das ist das zweite De Morganʼsche Gesetz. Ein NOR-Gatter lässt sich also auch mit NOT und AND bauen.")
+mc("Was ist die disjunktive Normalform (DNF)?", ["eine ODER-Verknüpfung von UND-Termen (Minterme)", "eine UND-Verknüpfung von ODER-Termen", "eine Tabelle mit Dezimalzahlen", "eine Zeichnung eines Schaltplans"], 0,
+   "Für jede Zeile mit Ausgang 1 bildet man einen UND-Term, alle Terme werden mit OR verknüpft.")
+for ausd, name in [("XOR(A, B)", "XOR"), ("AND(A, NOT(B))", "A und nicht B")]:
+    ones = [(a, b) for a in (0, 1) for b in (0, 1) if schaltwert(ausd, A=a, B=b)]
+    term = " OR ".join("(" + ("A" if a else "NOT A") + " AND " + ("B" if b else "NOT B") + ")" for a, b in ones)
+    short(f"Bei der Funktion {ausd} gibt es zwei Eingangsbelegungen mit zwei Ausgängen. Wie viele Zeilen der Wertetabelle (von 4) haben Ausgang 1?" if False else
+          f"Wie viele Terme hat die DNF der Funktion {ausd}?", [str(len(ones))], f"Zeilen mit Ausgang 1: {', '.join(f'A={a}, B={b}' for a, b in ones)}. DNF: {term}.",
+          "Jede Zeile mit Ausgang 1 liefert einen Minterm.")
+mc("Welche Zeile der Wertetabelle liefert den Minterm (NOT A) AND B?", ["A = 0, B = 1", "A = 1, B = 0", "A = 1, B = 1", "A = 0, B = 0"], 0, "Ein Minterm ist genau für eine Belegung wahr. Hier: A ist 0 (negiert) und B ist 1.")
+mc("Die DNF einer Funktion lautet (A AND B) OR (NOT A AND NOT B). Welche Funktion ist das?", ["Äquivalenz (Ausgang 1, wenn A und B gleich sind)", "XOR", "NAND", "NOR"], 0,
+   "Ausgang 1 bei 00 und 11, sonst 0. XOR ist das Gegenteil davon.")
+tf("Jede Funktion mit endlich vielen Eingängen lässt sich in disjunktiver Normalform darstellen.", True, "Man schreibt für jede Zeile mit Ausgang 1 einen Minterm auf. Hat die Funktion nie den Wert 1, ist die DNF leer (immer 0).")
+cloze("Ein Flipflop ist ein ___ Speicherbaustein. Es kann ___ Bit speichern.", [["bistabiler", "bistabil", "digitaler"], ["1", "ein", "genau ein"]],
+      "Es hat zwei stabile Zustände (0 und 1) und behält seinen Zustand, bis es neu gesetzt wird.")
+mc("Welche Eingänge hat ein RS-Flipflop?", ["Set (S) und Reset (R)", "nur einen Eingang A", "Plus und Minus", "Start und Stopp"], 0, "S setzt den Ausgang Q auf 1, R setzt Q auf 0.")
+mc("Ein RS-Flipflop hat Q = 0. Was passiert bei S = 1, R = 0?", ["Q wird 1.", "Q bleibt 0.", "Q wird 0 und Q̄ wird 0.", "Der Speicherinhalt wird gelöscht."], 0, "Setzen: S = 1 bringt Q auf 1.")
+mc("Ein RS-Flipflop hat Q = 1. Was passiert bei S = 0, R = 0?", ["Q bleibt 1 (Speichern).", "Q wird 0.", "Q wird undefiniert.", "Q kippt bei jedem Takt."], 0, "Beide Eingänge 0 bedeutet: halten. Das ist der Speicherfall.")
+mc("Welche Eingangsbelegung ist beim RS-Flipflop verboten (unzulässig)?", ["S = 1 und R = 1", "S = 0 und R = 0", "S = 1 und R = 0", "S = 0 und R = 1"], 0, "Beide Eingänge gleichzeitig auf 1 ergeben einen unzulässigen bzw. nicht eindeutigen Zustand.")
+mc("Ein D-Flipflop speichert bei der Taktflanke ...", ["den Wert am Dateneingang D", "immer 0", "das Gegenteil von Q", "die Taktfrequenz"], 0, "Mit D-Flipflops baut man Register: ein Flipflop pro Bit.")
+mc("Wie viele D-Flipflops braucht man mindestens, um ein Byte zu speichern?", ["8", "1", "4", "16"], 0, "Ein Flipflop speichert 1 Bit, ein Byte hat 8 Bit.")
+tf("Ein Flipflop ist eine Schaltung mit Gedächtnis: Der Ausgang hängt nicht nur von den aktuellen Eingängen ab.", True, "Reine Gatterschaltungen haben kein Gedächtnis, Flipflops haben durch die Rückkopplung eines.")
+mc("Wodurch entsteht beim Flipflop das Gedächtnis?", ["durch Rückkopplung der Ausgänge auf die Eingänge", "durch eine Batterie", "durch einen Festplattenzugriff", "durch einen Bildschirm"], 0, "Zwei überkreuz gekoppelte NOR- oder NAND-Gatter halten ihren Zustand.")
+for a, b in itertools.product((0, 1), repeat=2):
+    s, c = a ^ b, a & b
+    short(f"Ein Halbaddierer addiert A = {a} und B = {b}. Gib Summenbit S und Übertrag C als zwei Ziffern ein (S zuerst).", [f"{s}{c}", f"{s} {c}", f"{s},{c}"],
+          f"S = A XOR B = {s}, C = A AND B = {c}. Es gilt {a} + {b} = {2 * c + s} (dual {c}{s}).", "S ist XOR, C ist AND.", exact=True)
+mc("Aus welchen Gattern besteht ein Halbaddierer?", ["XOR (Summe) und AND (Übertrag)", "OR und NOT", "NOR und NAND", "zwei Flipflops"], 0, "S = A XOR B, C = A AND B.")
+for a, b, c in [(1, 1, 1), (1, 0, 1), (0, 1, 0), (1, 1, 0)]:
+    t = a + b + c
+    short(f"Ein Volladdierer addiert A = {a}, B = {b} und den Übertrag Cin = {c}. Gib die Summe S und den Übertrag Cout als zwei Ziffern ein (S zuerst).",
+          [f"{t % 2}{t // 2}", f"{t % 2} {t // 2}", f"{t % 2},{t // 2}"], f"{a} + {b} + {c} = {t} = {t // 2}{t % 2}₂. Das Summenbit ist {t % 2}, der Übertrag {t // 2}.",
+          "Zähle die Einsen zusammen.", exact=True)
+mc("Aus wie vielen Halbaddierern und welchem weiteren Gatter besteht ein Volladdierer?", ["zwei Halbaddierer und ein OR-Gatter", "ein Halbaddierer und ein NOT-Gatter", "drei Flipflops", "vier NAND-Gatter und ein Takt"], 0,
+   "Der erste Halbaddierer addiert A und B, der zweite die Summe und Cin, die beiden Überträge werden mit OR verknüpft.")
+mc("Wozu braucht man den Übertragseingang (Cin) beim Volladdierer?", ["um den Übertrag der niedrigeren Stelle zu berücksichtigen", "um das Ergebnis zu löschen", "um zu subtrahieren", "um den Takt zu zählen"], 0,
+   "Nur das niedrigste Bit kommt mit dem Halbaddierer aus. Alle höheren Stellen müssen einen Übertrag mit addieren.")
+short("Wie viele Volladdierer braucht ein 4-Bit-Addierwerk (Ripple-Carry) mindestens, wenn man die niedrigste Stelle ebenfalls mit einem Volladdierer baut?", ["4", "vier"], "Pro Stelle ein Volladdierer, die Überträge laufen von rechts nach links durch die Kette.")
+tf("Beim Ripple-Carry-Addierwerk muss der Übertrag nacheinander durch alle Stellen laufen, das kostet Zeit.", True, "Deshalb sind schnellere Addierwerke mit vorausberechnetem Übertrag (Carry-Lookahead) entwickelt worden.")
+for a, b in [(5, 3), (9, 7), (6, 6)]:
+    short(f"Ein 4-Bit-Addierwerk addiert {format(a, '04b')} und {format(b, '04b')}. Wie lautet das 4-Bit-Ergebnis? (Ein Übertrag aus der obersten Stelle wird ignoriert.)",
+          mit_leer(format((a + b) % 16, "04b")), f"{a} + {b} = {a + b}; als 4-Bit-Muster {format((a + b) % 16, '04b')}" + ("; der Übertrag wird verworfen." if a + b >= 16 else "."), exact=True)
+mc("Was ist ein Multiplexer?", ["ein Schaltnetz, das aus mehreren Eingängen mit Steuerleitungen einen auswählt", "ein Flipflop mit zwei Eingängen", "ein Bildschirmtyp", "ein Speicher für Programme"], 0, "Bei 2 Steuerbits wählt er einen von 4 Dateneingängen aus.")
+mc("Was unterscheidet ein Schaltnetz von einem Schaltwerk?", ["Das Schaltwerk hat Speicher (Zustand), das Schaltnetz nicht.", "Das Schaltnetz hat Speicher, das Schaltwerk nicht.", "Das Schaltwerk hat keine Eingänge.", "Das Schaltnetz arbeitet nur mit Wechselstrom."], 0,
+   "Addierer sind Schaltnetze, Register und Zähler sind Schaltwerke.")
+mc("Ein Analog-Digital-Wandler (ADC) ...", ["wandelt eine analoge Spannung in einen Binärwert um", "wandelt Binärwerte in Spannungen um", "speichert Programme", "verschlüsselt Daten"], 0,
+   "Er tastet das Signal ab (Abtastrate) und rundet auf eine feste Anzahl Stufen (Auflösung in Bit).")
+short("Mit wie vielen Stufen kann ein 8-Bit-AD-Wandler eine Spannung unterscheiden?", ["256"], "2⁸ = 256 Stufen.")
+short("Ein 10-Bit-AD-Wandler misst 0 V bis 5 V. Wie viele verschiedene Messwerte kann er liefern?", ["1024"], "2¹⁰ = 1024 Stufen.")
+mc("Was bewirkt eine höhere Abtastrate beim Digitalisieren?", ["Das Signal wird zeitlich genauer erfasst.", "Die Spannung wird in mehr Stufen unterteilt.", "Die Datei wird kleiner.", "Das Signal wird verschlüsselt."], 0,
+   "Abtastrate = Messungen pro Sekunde. Die Auflösung (Bit) bestimmt dagegen die Stufen in der Amplitude.")
+mc("Was bewirkt eine höhere Auflösung (mehr Bit pro Messwert)?", ["Die Amplitude wird feiner abgestuft.", "Es wird häufiger gemessen.", "Die Datei wird immer kleiner.", "Das Signal wird gefiltert."], 0, "Mehr Bits bedeuten mehr Stufen, also kleinere Rundungsfehler.")
+tf("Ein Digital-Analog-Wandler (DAC) macht aus einem Binärwert wieder eine Spannung, zum Beispiel für den Kopfhörerausgang.", True, "Er erzeugt eine Spannung, die proportional zum Binärwert ist.")
+free("Erkläre, wie man aus zwei Halbaddierern und einem OR-Gatter einen Volladdierer baut. Gib an, welcher Wert bei A = 1, B = 1, Cin = 1 herauskommt.",
+     "Halbaddierer 1 addiert A und B (S1, C1). Halbaddierer 2 addiert S1 und Cin (S, C2). Der Übertrag Cout = C1 OR C2. Bei 1 + 1 + 1: S1 = 0, C1 = 1; S = 1, C2 = 0; Cout = 1. Ergebnis: Summe 1, Übertrag 1 (= 3 dual 11).",
+     ["zwei Halbaddierer in Reihe", "OR für die Überträge", "korrektes Ergebnis S = 1 und Cout = 1"])
+free("Erstelle die Wertetabelle für Y = (A AND B) OR (NOT A AND NOT B) und benenne die Funktion.",
+     "A B Y: 00→1, 01→0, 10→0, 11→1. Y ist genau dann 1, wenn A und B gleich sind: Äquivalenz (negiertes XOR, XNOR).",
+     ["vollständige Wertetabelle", "richtige Werte", "Funktion als Äquivalenz bzw. XNOR benannt"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Suchen, Sortieren, Rekursion
+TOPICS.append({"id": "such-sortier-rekursion", "name": "Such- und Sortieralgorithmen, Rekursion", "grade": "11/12"})
+topic("such-sortier-rekursion")
+
+
+def liste(l):
+    return ", ".join(map(str, l))
+
+
+def bubble_durchlauf(l, k):
+    l = list(l)
+    vergl = 0
+    for _ in range(k):
+        for i in range(len(l) - 1):
+            vergl += 1
+            if l[i] > l[i + 1]:
+                l[i], l[i + 1] = l[i + 1], l[i]
+    return l
+
+
+def bubble_stats(l):
+    l = list(l)
+    vergl = tausch = 0
+    for p in range(len(l) - 1):
+        for i in range(len(l) - 1 - p):
+            vergl += 1
+            if l[i] > l[i + 1]:
+                l[i], l[i + 1] = l[i + 1], l[i]
+                tausch += 1
+    return vergl, tausch
+
+
+def select_schritt(l, k):
+    l = list(l)
+    for p in range(k):
+        m = min(range(p, len(l)), key=lambda i: l[i])
+        l[p], l[m] = l[m], l[p]
+    return l
+
+
+def insert_schritt(l, k):
+    l = list(l)
+    for p in range(1, k + 1):
+        x = l[p]
+        j = p - 1
+        while j >= 0 and l[j] > x:
+            l[j + 1] = l[j]
+            j -= 1
+        l[j + 1] = x
+    return l
+
+
+def binsuche(l, x):
+    lo, hi, pr = 0, len(l) - 1, []
+    while lo <= hi:
+        m = (lo + hi) // 2
+        pr.append(l[m])
+        if l[m] == x:
+            return m, pr
+        if l[m] < x:
+            lo = m + 1
+        else:
+            hi = m - 1
+    return -1, pr
+
+
+def zahlen(l):
+    return [liste(l), liste(l).replace(", ", ","), liste(l).replace(", ", " ")]
+
+
+L1 = [5, 2, 8, 1, 9, 3]
+L2 = [7, 3, 6, 1, 4]
+L3 = [4, 9, 2, 7, 1, 6]
+mc("Wie arbeitet die lineare Suche?", ["Sie prüft die Elemente der Reihe nach, bis das gesuchte gefunden ist oder die Liste zu Ende ist.", "Sie halbiert den Suchbereich in jedem Schritt.",
+   "Sie sortiert die Liste vorher.", "Sie sucht nur am Anfang."], 0, "Die lineare Suche funktioniert auch in unsortierten Listen.")
+mc("Was ist Voraussetzung für die binäre Suche?", ["Die Liste ist sortiert.", "Die Liste enthält nur gerade Zahlen.", "Die Liste hat höchstens 10 Elemente.", "Die Liste enthält keine Zahlen."], 0, "Nur bei Sortierung weiß man, in welcher Hälfte man weitersuchen muss.")
+mc("Welche Zeitkomplexität hat die binäre Suche im ungünstigsten Fall?", ["O(log n)", "O(n)", "O(n²)", "O(1)"], 0, "Der Suchbereich wird in jedem Schritt halbiert.")
+mc("Welche Zeitkomplexität hat die lineare Suche im ungünstigsten Fall?", ["O(n)", "O(log n)", "O(n²)", "O(1)"], 0, "Im ungünstigsten Fall werden alle n Elemente geprüft.")
+for xs, x in [([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 23), ([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 91), ([3, 8, 15, 21, 30, 42, 57], 42), ([3, 8, 15, 21, 30, 42, 57], 4)]:
+    idx, pr = binsuche(xs, x)
+    short(f"Wie viele Vergleiche mit einem Listenelement braucht die binäre Suche nach {x}?", [str(len(pr))],
+          f"Mittlere Elemente: {liste(pr)}" + (f" – gefunden an Index {idx}." if idx >= 0 else " – nicht gefunden."),
+          "Prüfe jeweils das mittlere Element (Index (lo + hi) // 2) des Suchbereichs.", text=f"sortierte Liste: [{liste(xs)}]")
+short("Wie oft kann man 1000 Elemente höchstens halbieren, bis nur noch ein Element übrig ist? (ungefähr, aufgerundet)", ["10"], "2¹⁰ = 1024 ≥ 1000. Man braucht höchstens etwa 10 Halbierungen, also etwa 10 Vergleiche.")
+mc("Eine sortierte Liste hat 1 000 000 Elemente. Wie viele Vergleiche braucht die binäre Suche höchstens ungefähr?", ["20", "1000", "500 000", "1 000 000"], 0, "2²⁰ ≈ 1 Million, also etwa 20 Halbierungen.")
+for xs in (L1, L3):
+    for k in (1, 2):
+        r = bubble_durchlauf(xs, k)
+        short(f"Wie sieht die Liste nach {k} vollständigen Durchlauf{'en' if k > 1 else ''} von Bubblesort aus?", zahlen(r),
+              f"Benachbarte Elemente werden getauscht, wenn das linke größer ist. Nach {k} Durchlauf{'en' if k > 1 else ''}: {liste(r)}. Das größte Element steht ganz rechts.",
+              "Vergleiche immer das Paar (i, i + 1) und tausche, wenn nötig.", text=f"Liste: [{liste(xs)}]", exact=True)
+for xs in (L1, L2, L3):
+    v, t = bubble_stats(xs)
+    short(f"Wie viele Vertauschungen führt Bubblesort bei dieser Liste insgesamt aus?", [str(t)], f"Insgesamt {t} Tausche (und {v} Vergleiche ohne Frühabbruch).", "Spiele den Algorithmus Schritt für Schritt durch.", text=f"Liste: [{liste(xs)}]")
+for n in (6, 10):
+    short(f"Wie viele Vergleiche braucht die einfache Bubblesort-Variante ohne Frühabbruch bei {n} Elementen?", [str(n * (n - 1) // 2)], f"(n−1) + (n−2) + ... + 1 = n(n−1)/2 = {n * (n - 1) // 2}.")
+for xs in (L1, L2):
+    for k in (1, 2):
+        r = select_schritt(xs, k)
+        short(f"Wie sieht die Liste nach {k} Schritt{'en' if k > 1 else ''} von Selectionsort aus?", zahlen(r),
+              f"In jedem Schritt wird das kleinste Element des unsortierten Teils nach vorn getauscht: {liste(r)}.", "Suche das Minimum im Rest der Liste.", text=f"Liste: [{liste(xs)}]", exact=True)
+for xs in (L1, L2):
+    r = insert_schritt(xs, 2)
+    short("Wie sieht die Liste aus, wenn Insertionsort die ersten drei Elemente einsortiert hat?", zahlen(r),
+          f"Jedes neue Element wird in den schon sortierten linken Teil eingefügt: {liste(r)}.", "Der linke Teil ist immer sortiert.", text=f"Liste: [{liste(xs)}]", exact=True)
+mc("Welche Zeitkomplexität haben Bubblesort, Selectionsort und Insertionsort im ungünstigsten Fall?", ["O(n²)", "O(n)", "O(log n)", "O(n log n)"], 0, "Alle drei verwenden zwei ineinander geschachtelte Durchläufe über die Liste.")
+mc("Welche Zeitkomplexität haben Mergesort und Quicksort im typischen (mittleren) Fall?", ["O(n log n)", "O(n²)", "O(n)", "O(2ⁿ)"], 0, "Die Liste wird rekursiv halbiert (log n Ebenen), pro Ebene sind etwa n Schritte nötig.")
+mc("Welcher Algorithmus gehört zum Prinzip „Teile und herrsche“?", ["Mergesort", "Bubblesort", "lineare Suche", "Selectionsort"], 0, "Mergesort teilt die Liste, sortiert die Hälften rekursiv und mischt sie wieder zusammen.")
+order("Bringe die Schritte von Mergesort in die richtige Reihenfolge.", ["Liste in zwei Hälften teilen", "beide Hälften rekursiv sortieren", "die sortierten Hälften zu einer sortierten Liste mischen"], "Die Rekursion endet bei Listen der Länge 1, sie sind automatisch sortiert.")
+mc("Wie arbeitet Quicksort?", ["Er wählt ein Pivotelement, teilt in kleinere und größere Elemente und sortiert die Teile rekursiv.", "Er vergleicht nur Nachbarn.", "Er sucht immer das Minimum.", "Er mischt zwei sortierte Listen."], 0, "Pivot steht nach der Teilung an seiner endgültigen Position.")
+xs = [7, 2, 9, 4, 6, 1, 8]
+kl = [v for v in xs[1:] if v < xs[0]]
+gr = [v for v in xs[1:] if v >= xs[0]]
+short("Quicksort mit dem ersten Element 7 als Pivot: Welche Elemente (in der Reihenfolge der Liste) landen links vom Pivot?", zahlen(kl), f"Alle Elemente < 7: {liste(kl)}. Rechts: {liste(gr)}.",
+      text=f"Liste: [{liste(xs)}]", exact=True)
+tf("Bei bereits sortierten Daten ist Insertionsort besonders schnell (etwa linear).", True, "Jedes Element ist schon am richtigen Platz, es genügt ein Vergleich pro Element.")
+tf("Selectionsort ist ein stabiles Verfahren, das bei gleichen Schlüsseln immer die Reihenfolge erhält.", False, "Beim Tauschen über weite Strecken kann sich die Reihenfolge gleicher Elemente ändern. Stabil sind z. B. Mergesort und Insertionsort.")
+match("Ordne dem Verfahren sein Prinzip zu.", [["Bubblesort", "tauscht benachbarte Elemente, wenn sie falsch herum stehen"], ["Selectionsort", "wählt das kleinste Element und setzt es nach vorn"],
+      ["Insertionsort", "fügt jedes Element in den sortierten Teil ein"], ["Mergesort", "teilt, sortiert rekursiv und mischt wieder"]], "Alle vier ergeben am Ende dieselbe sortierte Liste, nur der Aufwand unterscheidet sich.")
+mc("Was ist Rekursion?", ["Ein Algorithmus oder eine Funktion ruft sich selbst mit einem einfacheren Problem auf.", "Eine Schleife ohne Bedingung.", "Das Löschen von Variablen.", "Eine Sortierung nach Größe."], 0, "Eine Rekursion braucht einen Abbruchfall und einen Rekursionsschritt.")
+cloze("Eine rekursive Funktion braucht einen ___ (Abbruch) und einen ___ mit einem kleineren Problem.", [["Basisfall", "Abbruchfall", "Rekursionsanker", "Anker", "Ende", "Abbruch"], ["Rekursionsschritt", "rekursiven Aufruf", "Rekursionsfall", "Aufruf"]], "Ohne Basisfall würde sich die Funktion endlos selbst aufrufen.")
+FAK = "def fak(n):\n    if n <= 1:\n        return 1\n    return n * fak(n - 1)\n"
+for n in (4, 5, 6):
+    out(f"Was gibt der Code aus?", FAK + f"print(fak({n}))", f"fak({n}) = {' · '.join(str(i) for i in range(n, 0, -1))}.", "Löse von oben nach unten auf.")
+FIB = "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n"
+for n in (5, 7):
+    out("Was gibt der Code aus?", FIB + f"print(fib({n}))", "Fibonacci-Folge: 0, 1, 1, 2, 3, 5, 8, 13, ... Jede Zahl ist die Summe der beiden vorigen.", "Schreibe die Folge auf.")
+out("Was gibt der Code aus?", "def summe(n):\n    if n == 0:\n        return 0\n    return n + summe(n - 1)\nprint(summe(4))", "4 + 3 + 2 + 1 + 0 = 10.")
+out("Was gibt der Code aus?", "def pot(a, n):\n    if n == 0:\n        return 1\n    return a * pot(a, n - 1)\nprint(pot(2, 5))", "2⁵ = 32.")
+out("Was gibt der Code aus?", "def ggt(a, b):\n    if b == 0:\n        return a\n    return ggt(b, a % b)\nprint(ggt(48, 18))", "ggt(48, 18) → ggt(18, 12) → ggt(12, 6) → ggt(6, 0) = 6 (Euklid).")
+short("Welche Zahlen gibt dieser Code der Reihe nach aus?", ["3 2 1", "3,2,1", "321", "3, 2, 1"], "Die Ausgabe steht vor dem rekursiven Aufruf: 3, dann 2, dann 1.", text="def f(n):\n    if n == 0:\n        return\n    print(n)\n    f(n - 1)\nf(3)", exact=True)
+short("Welche Zahlen gibt dieser Code der Reihe nach aus?", ["1 2 3", "1,2,3", "123", "1, 2, 3"], "Hier steht print nach dem rekursiven Aufruf. Zuerst wird bis n = 0 hinabgestiegen, dann geben die Aufrufe 1, 2, 3 aus.",
+      text="def f(n):\n    if n == 0:\n        return\n    f(n - 1)\n    print(n)\nf(3)", exact=True)
+short("Wie viele Aufrufe von fib gibt es insgesamt bei fib(4)? (den ersten Aufruf mitgezählt)", ["9"], "fib(4) ruft fib(3) und fib(2) auf, usw. Insgesamt 9 Aufrufe. Das zeigt: Die naive Rekursion berechnet vieles mehrfach.", text=FIB.strip())
+mc("Welchen Nachteil hat die naive rekursive Berechnung der Fibonacci-Zahlen?", ["Viele Teilergebnisse werden mehrfach berechnet, der Aufwand wächst exponentiell.", "Sie liefert falsche Werte.", "Sie braucht keinen Speicher.", "Sie funktioniert nur für gerade Zahlen."], 0, "Mit einer Schleife oder Zwischenspeichern (Memoization) wird es linear.")
+mc("Was passiert, wenn bei einer rekursiven Funktion der Basisfall fehlt?", ["Es kommt zu einem Stapelüberlauf (RecursionError).", "Die Funktion ist schneller.", "Die Funktion gibt automatisch 0 zurück.", "Python löscht die Funktion."], 0, "Jeder Aufruf belegt Speicher im Aufrufstapel. Ohne Abbruch ist er irgendwann voll.")
+mc("Welche Aussage über Rekursion und Iteration stimmt?", ["Jede Rekursion lässt sich durch eine Schleife (mit eigenem Stapel) ersetzen.", "Rekursion ist immer schneller.", "Schleifen können keine Fakultät berechnen.", "Rekursive Funktionen brauchen keine Parameter."], 0, "Rekursive Lösungen sind oft kürzer, iterative oft effizienter.")
+mc("Welche Methode beschreibt das Prinzip „Backtracking“?", ["Man probiert eine Möglichkeit, und bei einer Sackgasse geht man einen Schritt zurück und probiert die nächste.", "Man sortiert zuerst alle Daten.", "Man halbiert den Suchbereich.", "Man verschlüsselt die Lösung."], 0, "Typische Anwendungen: Labyrinth, Sudoku, Damenproblem.")
+tf("Beim Damenproblem werden n Damen so auf ein n×n-Brett gestellt, dass keine eine andere schlagen kann.", True, "Backtracking probiert Zeile für Zeile eine Spalte aus und geht bei Konflikten zurück.")
+
+
+def damen(n, k=0, sp=()):
+    if k == n:
+        return 1
+    return sum(damen(n, k + 1, sp + (c,)) for c in range(n) if all(c != s and abs(c - s) != k - r for r, s in enumerate(sp)))
+
+
+for n in (4, 5, 6):
+    short(f"Wie viele Lösungen hat das Damenproblem auf einem {n}×{n}-Brett?", [str(damen(n))], f"Zählt man alle Anordnungen mit Backtracking, erhält man {damen(n)} Lösungen.", "Das ergibt sich durch systematisches Probieren mit Rückschritt.")
+mc("Welche Aussage über „Teile und herrsche“ ist richtig?", ["Ein Problem wird in kleinere Teilprobleme zerlegt, die einzeln gelöst und zusammengesetzt werden.", "Das Problem wird immer in genau drei Teile geteilt.", "Es gibt nur eine Lösung.", "Es wird nichts rekursiv gelöst."], 0, "Beispiele: Mergesort, Quicksort, binäre Suche.")
+mc("Welche Suche braucht keine Sortierung der Daten?", ["lineare Suche", "binäre Suche", "Interpolationssuche", "Suche nach dem Halbierungsprinzip"], 0, "Die lineare Suche prüft einfach nacheinander jedes Element.")
+free("Beschreibe in Worten, wie die binäre Suche den Wert 23 in der sortierten Liste [2, 5, 8, 12, 16, 23, 38, 56, 72, 91] findet. Nenne die jeweils geprüften Elemente.",
+     "Mitte der Liste: 16 (Index 4). 23 > 16, also rechte Hälfte [23, 38, 56, 72, 91]. Mitte: 56. 23 < 56, also linke Hälfte [23, 38]. Mitte: 23. Gefunden. Es waren drei Vergleiche nötig.",
+     ["Mitte bestimmt", "Hälfte begründet gewählt", "geprüfte Elemente 16, 56, 23", "gefunden nach drei Schritten"])
+free("Erkläre den Unterschied zwischen einer iterativen und einer rekursiven Lösung für die Fakultät n! und nenne einen Vor- und Nachteil der Rekursion.",
+     "Iterativ: eine Schleife multipliziert 1 · 2 · … · n. Rekursiv: fak(n) = n · fak(n − 1) mit fak(1) = 1. Vorteil der Rekursion: kurz und nah an der Definition. Nachteil: Jeder Aufruf belegt Speicher auf dem Aufrufstapel, zu tiefe Rekursion führt zum Stapelüberlauf.",
+     ["beide Verfahren beschrieben", "Basisfall genannt", "Vorteil und Nachteil"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Datenstrukturen und Objektorientierung
+TOPICS.append({"id": "datenstrukturen-oop", "name": "Dynamische Datenstrukturen, Graphen und Objektorientierung", "grade": "11/12"})
+topic("datenstrukturen-oop")
+
+
+def stapel_lauf(ops, queue=False):
+    s = []
+    for o in ops:
+        if o[0] == "+":
+            s.append(o[1:])
+        else:
+            s.pop(0 if queue else -1)
+    return s
+
+
+def ops_text(ops):
+    return ", ".join(("einfügen " + o[1:]) if o[0] == "+" else "entfernen" for o in ops)
+
+
+class Knoten:
+    def __init__(self, w):
+        self.w, self.l, self.r = w, None, None
+
+
+def bst_ein(k, w):
+    if k is None:
+        return Knoten(w)
+    if w < k.w:
+        k.l = bst_ein(k.l, w)
+    else:
+        k.r = bst_ein(k.r, w)
+    return k
+
+
+def bst_bauen(werte):
+    k = None
+    for w in werte:
+        k = bst_ein(k, w)
+    return k
+
+
+def inorder(k):
+    return inorder(k.l) + [k.w] + inorder(k.r) if k else []
+
+
+def preorder(k):
+    return [k.w] + preorder(k.l) + preorder(k.r) if k else []
+
+
+def postorder(k):
+    return postorder(k.l) + postorder(k.r) + [k.w] if k else []
+
+
+def hoehe(k):
+    return 0 if k is None else 1 + max(hoehe(k.l), hoehe(k.r))
+
+
+def graph_text(kanten):
+    return "Kanten: " + ", ".join(f"{a}–{b}" for a, b in kanten)
+
+
+def nachbarn(kanten):
+    g = {}
+    for a, b in kanten:
+        g.setdefault(a, []).append(b)
+        g.setdefault(b, []).append(a)
+    return {k: sorted(v) for k, v in sorted(g.items())}
+
+
+def breitensuche(g, s):
+    seen, q, res = {s}, [s], []
+    while q:
+        v = q.pop(0)
+        res.append(v)
+        for w in g[v]:
+            if w not in seen:
+                seen.add(w)
+                q.append(w)
+    return res
+
+
+def tiefensuche(g, s, seen=None):
+    seen = seen if seen is not None else []
+    seen.append(s)
+    for w in g[s]:
+        if w not in seen:
+            tiefensuche(g, w, seen)
+    return seen
+
+
+def kuerzester(g, s, z):
+    q, vorg = [s], {s: None}
+    while q:
+        v = q.pop(0)
+        for w in g[v]:
+            if w not in vorg:
+                vorg[w] = v
+                q.append(w)
+    p, v = [], z
+    while v is not None:
+        p.append(v)
+        v = vorg[v]
+    return p[::-1]
+
+
+mc("Was ist ein Stapel (Stack)?", ["eine Datenstruktur, bei der das zuletzt eingefügte Element zuerst entfernt wird (LIFO)", "eine Datenstruktur, bei der das älteste Element zuerst entfernt wird (FIFO)", "eine sortierte Liste", "ein Baum mit zwei Kindern"], 0,
+   "LIFO = Last In, First Out. Beispiel: Tellerstapel.")
+mc("Was ist eine Schlange (Queue)?", ["eine Datenstruktur nach dem Prinzip FIFO: das zuerst eingefügte Element wird zuerst entfernt", "eine Datenstruktur nach dem Prinzip LIFO", "ein Baum mit Wurzel", "eine Tabelle mit Schlüsseln"], 0, "FIFO = First In, First Out. Beispiel: Warteschlange an der Kasse oder Druckauftragsliste.")
+match("Ordne die Operation der Datenstruktur zu.", [["push / pop", "Stapel"], ["enqueue / dequeue", "Schlange"], ["insert / remove an beliebiger Stelle", "verkettete Liste"]], "Der Stapel arbeitet nur an einem Ende, die Schlange an zwei Enden.")
+for ops in [["+A", "+B", "+C", "-"], ["+X", "+Y", "-", "+Z", "-"], ["+1", "+2", "+3", "-", "-", "+4"]]:
+    s = stapel_lauf(ops)
+    short("Welches Element liegt oben auf dem Stapel (Ergebnis nach allen Operationen)?", [s[-1]], f"Stapelinhalt von unten nach oben: {', '.join(s)}. Oben liegt {s[-1]}.",
+          "Entfernt wird immer das zuletzt eingefügte Element.", text="Operationen: " + ops_text(ops), exact=True)
+for ops in [["+A", "+B", "+C", "-"], ["+X", "+Y", "-", "+Z", "-"], ["+1", "+2", "+3", "-", "-", "+4"]]:
+    s = stapel_lauf(ops, True)
+    short("Welches Element steht in der Schlange vorn (wird als Nächstes entfernt)?", [s[0]], f"Schlangeninhalt von vorn nach hinten: {', '.join(s)}. Als Nächstes kommt {s[0]} dran.",
+          "Entfernt wird immer das älteste Element.", text="Operationen: " + ops_text(ops), exact=True)
+mc("Wofür wird ein Stapel typischerweise verwendet?", ["Rückgängig-Funktion, Aufrufstapel bei Funktionsaufrufen, Klammerprüfung", "Warteschlange beim Drucken", "Sortieren nach Namen", "Speichern von Bildern"], 0, "Der zuletzt geöffnete Zustand wird als Erstes wieder rückgängig gemacht.")
+mc("Wofür wird eine Schlange typischerweise verwendet?", ["Druckaufträge, Aufgabenverwaltung im Betriebssystem, Breitensuche", "Rückgängig-Funktion im Editor", "Aufrufstapel bei Rekursion", "Klammerprüfung"], 0, "Aufträge werden in der Reihenfolge ihres Eintreffens abgearbeitet.")
+tf("Die Klammerung ((a+b)*c) kann mit einem Stapel auf Korrektheit geprüft werden.", True, "Jede öffnende Klammer kommt auf den Stapel, jede schließende entfernt eine.")
+mc("Welche Eigenschaft hat eine einfach verkettete Liste?", ["Jedes Element kennt seinen Nachfolger.", "Jedes Element kennt Vorgänger und Nachfolger.", "Die Elemente liegen immer nebeneinander im Speicher.", "Die Länge ist fest vorgegeben."], 0, "Ein Knoten besteht aus Daten und einem Verweis auf den nächsten Knoten. Das letzte Element zeigt auf „nichts“.")
+mc("Was ist ein Vorteil einer verketteten Liste gegenüber einem Array fester Größe?", ["Sie kann dynamisch wachsen, ohne dass Elemente verschoben werden müssen.", "Zugriff über den Index ist schneller.", "Sie braucht weniger Speicher pro Element.", "Sie ist immer sortiert."], 0, "Zum Einfügen genügt es, Verweise umzusetzen. Dafür ist der Zugriff auf das i-te Element langsamer (man muss entlang der Kette laufen).")
+mc("Wie viele Elemente muss man bei einer einfach verketteten Liste mit n Elementen im ungünstigsten Fall durchlaufen, um das letzte zu erreichen?", ["n", "1", "log n", "n²"], 0, "Es gibt keinen direkten Zugriff, man folgt allen Verweisen vom Kopf der Liste.")
+mc("Was bewirkt es, wenn man bei einer verketteten Liste vergisst, einen Verweis beim Einfügen umzusetzen?", ["Ein Teil der Liste geht verloren (nicht mehr erreichbar).", "Nichts, die Liste bleibt gleich.", "Die Liste wird sortiert.", "Der Rechner startet neu."], 0, "Elemente, auf die kein Verweis mehr zeigt, sind nicht mehr auffindbar.")
+mc("Was ist ein binärer Baum?", ["Ein Baum, in dem jeder Knoten höchstens zwei Nachfolger (Kinder) hat.", "Ein Baum, der nur Nullen und Einsen enthält.", "Ein Baum mit genau zwei Knoten.", "Ein Baum ohne Wurzel."], 0, "Jeder Knoten hat ein linkes und ein rechtes Kind (oder keines).")
+cloze("Der oberste Knoten eines Baumes heißt ___, Knoten ohne Nachfolger heißen ___.", [["Wurzel"], ["Blätter", "Blatt"]], "Bäume wachsen in der Informatik von oben nach unten.")
+mc("Welche Bedingung gilt in einem binären Suchbaum?", ["Links vom Knoten stehen kleinere, rechts größere Werte.", "Links stehen größere, rechts kleinere Werte.", "Alle Werte sind gleich.", "Jeder Knoten hat genau ein Kind."], 0, "Dadurch lässt sich wie bei der binären Suche in jedem Schritt eine Hälfte ausschließen.")
+for werte in [[50, 30, 70, 20, 40, 60, 80], [8, 3, 10, 1, 6, 14, 4], [5, 2, 8, 1, 3, 9, 7]]:
+    b = bst_bauen(werte)
+    short("Wie lautet die Reihenfolge der Knoten bei der In-order-Traversierung (links, Wurzel, rechts)?", zahlen(inorder(b)),
+          f"In-order liefert bei einem Suchbaum die Werte aufsteigend sortiert: {liste(inorder(b))}.", "Gehe erst ganz nach links.",
+          text=f"Einfügereihenfolge in einen leeren binären Suchbaum: {liste(werte)}", exact=True)
+    short("Wie lautet die Reihenfolge bei der Pre-order-Traversierung (Wurzel, links, rechts)?", zahlen(preorder(b)),
+          f"Pre-order: {liste(preorder(b))}.", "Erst die Wurzel, dann links, dann rechts.", text=f"Einfügereihenfolge: {liste(werte)}", exact=True)
+    short("Wie hoch ist der Baum? (Anzahl der Ebenen, die Wurzel steht auf Ebene 1)", [str(hoehe(b))], f"Der längste Weg von der Wurzel zu einem Blatt führt über {hoehe(b)} Knoten.", text=f"Einfügereihenfolge: {liste(werte)}")
+b = bst_bauen([50, 30, 70, 20, 40, 60, 80])
+short("Wie lautet die Post-order-Traversierung (links, rechts, Wurzel)?", zahlen(postorder(b)), f"Post-order: {liste(postorder(b))}. Die Wurzel kommt zuletzt.", text="Einfügereihenfolge: 50, 30, 70, 20, 40, 60, 80", exact=True)
+mc("Ein binärer Suchbaum entsteht durch das Einfügen der sortierten Folge 1, 2, 3, 4, 5. Was ist das Ergebnis?", ["ein entarteter Baum, der einer Liste gleicht (Höhe 5)", "ein ausgeglichener Baum der Höhe 3", "ein leerer Baum", "ein Baum mit zwei Wurzeln"], 0, "Jedes neue Element ist größer und wird rechts angehängt. Die Suche braucht dann O(n) statt O(log n).")
+short("Wie viele Knoten hat ein vollständiger binärer Baum mit 4 Ebenen?", ["15"], "1 + 2 + 4 + 8 = 15 = 2⁴ − 1.")
+mc("Was ist ein Graph?", ["eine Menge von Knoten, die durch Kanten verbunden sind", "ein Diagramm mit Balken", "eine Funktion mit Parameter", "eine Art Baum mit Wurzel"], 0, "Beispiele: Straßennetz, soziale Netzwerke, Netzwerkstruktur.")
+match("Ordne die Begriffe zu.", [["Knoten", "Punkt, z. B. eine Stadt"], ["Kante", "Verbindung zwischen zwei Knoten"], ["gerichteter Graph", "Kanten haben eine Richtung"], ["Gewicht einer Kante", "zusätzlicher Wert wie Entfernung"]], "Ungerichtete Kanten kann man in beide Richtungen nutzen.")
+tf("Ein Baum ist ein Graph ohne Kreise, bei dem alle Knoten verbunden sind.", True, "Bäume sind besondere Graphen.")
+K1 = [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D"), ("D", "E"), ("E", "F")]
+K2 = [("1", "2"), ("1", "3"), ("2", "4"), ("3", "4"), ("4", "5"), ("3", "6")]
+for K, s in [(K1, "A"), (K2, "1")]:
+    g = nachbarn(K)
+    short(f"Welche Knoten werden bei der Breitensuche ab {s} in welcher Reihenfolge besucht? (Nachbarn in alphabetischer bzw. aufsteigender Reihenfolge)", [" ".join(breitensuche(g, s)), ",".join(breitensuche(g, s)), ", ".join(breitensuche(g, s)), "".join(breitensuche(g, s))],
+          f"Breitensuche besucht erst alle Nachbarn, dann deren Nachbarn: {' '.join(breitensuche(g, s))}.", "Benutze eine Schlange.", text=graph_text(K), exact=True)
+    short(f"Welche Knoten werden bei der Tiefensuche ab {s} in welcher Reihenfolge besucht? (Nachbarn in alphabetischer bzw. aufsteigender Reihenfolge)", [" ".join(tiefensuche(g, s)), ",".join(tiefensuche(g, s)), ", ".join(tiefensuche(g, s)), "".join(tiefensuche(g, s))],
+          f"Tiefensuche folgt einem Weg so weit wie möglich, dann geht sie zurück: {' '.join(tiefensuche(g, s))}.", "Benutze einen Stapel bzw. Rekursion.", text=graph_text(K), exact=True)
+g = nachbarn(K1)
+p = kuerzester(g, "A", "F")
+short("Wie viele Kanten hat der kürzeste Weg von A nach F (ungewichtet)?", [str(len(p) - 1)], f"Ein kürzester Weg ist {' – '.join(p)}. Das sind {len(p) - 1} Kanten.", text=graph_text(K1))
+g2 = nachbarn(K2)
+p = kuerzester(g2, "1", "6")
+short("Wie viele Kanten hat der kürzeste Weg von 1 nach 6 (ungewichtet)?", [str(len(p) - 1)], f"Ein kürzester Weg ist {' – '.join(p)}. Das sind {len(p) - 1} Kanten.", text=graph_text(K2))
+short("Ein Graph hat 5 Knoten und ist ein Baum. Wie viele Kanten hat er?", ["4"], "Ein Baum mit n Knoten hat genau n − 1 Kanten.")
+mc("Welches Verfahren findet in einem ungewichteten Graphen immer einen Weg mit der kleinsten Kantenzahl?", ["Breitensuche", "Tiefensuche", "Bubblesort", "binäre Suche"], 0, "Die Breitensuche besucht die Knoten ebenenweise, der erste gefundene Weg ist der kürzeste.")
+mc("Welches Verfahren eignet sich zum Finden eines kürzesten Weges in einem Graphen mit Entfernungen als Kantengewichten?", ["Dijkstra-Algorithmus", "Bubblesort", "Caesar-Verschlüsselung", "Huffman-Codierung"], 0, "Der Algorithmus von Dijkstra wird auch in Navigationssystemen verwendet.")
+mc("Wie lässt sich ein Graph mit n Knoten in einer Tabelle darstellen?", ["als Adjazenzmatrix mit n × n Einträgen", "als Liste mit einem Eintrag", "als Zahl", "gar nicht"], 0, "Eintrag (i, j) = 1 heißt: Es gibt eine Kante von i nach j.")
+AM = [[0, 1, 1], [1, 0, 0], [1, 0, 0]]
+short("Eine Adjazenzmatrix lautet: Zeile A: 0 1 1, Zeile B: 1 0 0, Zeile C: 1 0 0. Wie viele Kanten hat der (ungerichtete) Graph?", ["2"], "Es gibt die Kanten A–B und A–C. Jede Kante steht zweimal in der Matrix (symmetrisch).")
+mc("Welche Begriffe gehören zur Objektorientierung?", ["Klasse, Objekt, Attribut, Methode, Vererbung", "Stapel, Schlange, Baum", "Bit, Byte, Wort", "Compiler, Linker, Loader"], 0, "Eine Klasse ist der Bauplan, ein Objekt eine konkrete Ausprägung.")
+mc("Was bedeutet Vererbung in der Objektorientierung?", ["Eine Unterklasse übernimmt Attribute und Methoden der Oberklasse und kann sie erweitern oder überschreiben.", "Ein Objekt wird kopiert.", "Daten werden verschlüsselt.", "Eine Klasse wird gelöscht."], 0, "Beispiel: Hund und Katze erben von Tier.")
+mc("Welche Beziehung beschreibt „Ein Auto ist ein Fahrzeug“ im Klassendiagramm?", ["Vererbung (Auto ist Unterklasse von Fahrzeug)", "Aggregation (Auto enthält Fahrzeug)", "Assoziation ohne Bedeutung", "Instanziierung"], 0, "„ist ein“ deutet auf Vererbung, „hat ein“ auf Aggregation bzw. Komposition.")
+mc("Welche Beziehung beschreibt „Ein Auto hat vier Räder“?", ["Aggregation bzw. Komposition (Teil-Ganzes)", "Vererbung", "Polymorphie", "Rekursion"], 0, "Das Auto besteht aus Rädern, aber ein Rad ist kein Auto.")
+mc("Was bedeutet Polymorphie?", ["Derselbe Methodenaufruf führt je nach Objektklasse zu einem unterschiedlichen Verhalten.", "Eine Klasse hat mehrere Attribute.", "Ein Programm läuft auf mehreren Rechnern.", "Ein Objekt wird mehrfach gelöscht."], 0, "Beispiel: tier.laut() liefert bei einem Hund „Wau“ und bei einer Katze „Miau“.")
+mc("Was bedeutet dynamische Bindung?", ["Welche Methode aufgerufen wird, entscheidet sich erst zur Laufzeit anhand des tatsächlichen Objekts.", "Eine Methode wird beim Kompilieren festgelegt.", "Ein Objekt wird dynamisch gelöscht.", "Eine Variable ändert ihren Namen."], 0, "Sie ermöglicht Polymorphie.")
+cloze("Der Bauplan heißt ___, das konkrete Exemplar heißt ___. Die Eigenschaften nennt man ___, das Verhalten ___.",
+      [["Klasse"], ["Objekt", "Instanz"], ["Attribute", "Attribut"], ["Methoden", "Methode"]], "Ein Objekt besitzt konkrete Attributwerte.")
+TIER = ("class Tier:\n    def laut(self):\n        return \"Geräusch\"\n    def sprich(self):\n        return self.laut()\n"
+        "class Hund(Tier):\n    def laut(self):\n        return \"Wau\"\nclass Katze(Tier):\n    def laut(self):\n        return \"Miau\"\n")
+out("Was gibt der Code aus?", TIER + "print(Hund().sprich())", "sprich() ist von Tier geerbt, ruft aber laut() des tatsächlichen Objekts (Hund) auf: Polymorphie.", "Welche laut()-Methode wird gewählt?")
+out("Was gibt der Code aus?", TIER + "print(Katze().sprich())", "Die Katze überschreibt laut() mit „Miau“.")
+out("Was gibt der Code aus?", TIER + "print(Tier().sprich())", "Das allgemeine Tier verwendet die Methode der Oberklasse.")
+out("Was gibt der Code aus?", TIER + "t = [Hund(), Katze()]\nprint(len(t))", "Die Liste enthält zwei Objekte; len() zählt sie.")
+KONTO = "class Konto:\n    def __init__(self, stand):\n        self.stand = stand\n    def einzahlen(self, b):\n        self.stand += b\n    def abheben(self, b):\n        if b <= self.stand:\n            self.stand -= b\n"
+out("Was gibt der Code aus?", KONTO + "k = Konto(100)\nk.einzahlen(50)\nk.abheben(30)\nprint(k.stand)", "100 + 50 − 30 = 120.")
+out("Was gibt der Code aus?", KONTO + "k = Konto(100)\nk.abheben(150)\nprint(k.stand)", "150 ist mehr als der Kontostand, die Bedingung ist falsch, der Stand bleibt 100.")
+out("Was gibt der Code aus?", KONTO + "a = Konto(10)\nb = a\nb.einzahlen(5)\nprint(a.stand)", "a und b verweisen auf dasselbe Objekt. Die Einzahlung über b ändert also auch a: 15.", "Wurde ein neues Objekt erzeugt?")
+tf("Kapselung bedeutet, dass die Attribute eines Objekts durch Methoden geschützt und nicht direkt von außen verändert werden sollten.", True, "So bleibt der Zustand des Objekts konsistent, zum Beispiel darf ein Kontostand nicht beliebig gesetzt werden.")
+mc("Welche Aufgabe hat ein Konstruktor?", ["Er initialisiert ein neues Objekt (setzt Anfangswerte der Attribute).", "Er löscht ein Objekt.", "Er sortiert Attribute.", "Er übersetzt den Quelltext."], 0, "In Python heißt er __init__.")
+mc("Wie lautet in Python der Name der Konstruktor-Methode?", ["__init__", "__new_object__", "create", "constructor"], 0, "Sie wird beim Erzeugen eines Objekts automatisch aufgerufen.")
+free("Entwirf ein Klassendiagramm (in Worten oder als Skizze) für Fahrzeug, Auto und Fahrrad mit jeweils zwei Attributen und einer Methode. Beschreibe die Vererbungsbeziehung.",
+     "Oberklasse Fahrzeug: Attribute hersteller, geschwindigkeit; Methode beschleunigen(). Unterklassen Auto (Attribut tankinhalt, Methode tanken()) und Fahrrad (Attribut gaenge, Methode klingeln()). Vererbung: Auto und Fahrrad erben von Fahrzeug (Pfeil mit leerer Spitze zur Oberklasse).",
+     ["Oberklasse mit Attributen und Methode", "mindestens zwei Unterklassen", "Vererbungspfeil in Richtung der Oberklasse", "sinnvolle zusätzliche Attribute oder Methoden"])
+free("Erkläre den Unterschied zwischen einem Stapel und einer Schlange und nenne je ein Anwendungsbeispiel.",
+     "Stapel: LIFO, das zuletzt eingefügte Element wird zuerst entfernt (z. B. Rückgängig-Funktion oder Aufrufstapel). Schlange: FIFO, das älteste Element wird zuerst bearbeitet (z. B. Druckerwarteschlange).",
+     ["LIFO bzw. FIFO erklärt", "Beispiel für Stapel", "Beispiel für Schlange"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Netzwerke, Schichtenmodell und Kryptografie
+TOPICS.append({"id": "netze-krypto-sek2", "name": "Schichtenmodell, Routing und moderne Verschlüsselung", "grade": "11/12"})
+topic("netze-krypto-sek2")
+import ipaddress
+
+
+def vigenere(text, schluessel, richtung=1):
+    r, j = "", 0
+    for ch in text.upper():
+        if ch.isalpha():
+            k = ord(schluessel[j % len(schluessel)].upper()) - 65
+            r += chr((ord(ch) - 65 + richtung * k) % 26 + 65)
+            j += 1
+        else:
+            r += ch
+    return r
+
+
+def rle(s):
+    r, i = "", 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]:
+            j += 1
+        r += f"{j - i}{s[i]}"
+        i = j
+    return r
+
+
+mc("Wozu dient ein Schichtenmodell wie das TCP/IP-Modell?", ["Es teilt die Kommunikation in Schichten mit klar getrennten Aufgaben ein.", "Es beschreibt die Farben eines Netzwerkkabels.", "Es berechnet die Preise für Internetanschlüsse.", "Es ist eine Programmiersprache."], 0,
+   "Jede Schicht nutzt die Dienste der darunterliegenden und bietet der darüberliegenden Schicht einen Dienst an.")
+order("Ordne die Schichten des TCP/IP-Modells von oben (nahe am Benutzer) nach unten.", ["Anwendungsschicht (z. B. HTTP)", "Transportschicht (TCP/UDP)", "Internetschicht (IP)", "Netzzugangsschicht (z. B. WLAN, Ethernet)"],
+      "Beim Senden läuft die Nachricht von oben nach unten, beim Empfangen wieder nach oben.")
+match("Ordne dem Protokoll die passende Schicht zu.", [["HTTP", "Anwendungsschicht"], ["TCP", "Transportschicht"], ["IP", "Internetschicht"], ["Ethernet", "Netzzugangsschicht"]], "Jedes Protokoll gehört zu genau einer Schicht des Modells.")
+mc("Welche Aufgabe hat die Transportschicht (TCP)?", ["zuverlässige Übertragung zwischen Anwendungen, mit Zerlegung in Segmente und Bestätigungen", "Umwandlung von Domainnamen in IP-Adressen", "Darstellung von Webseiten", "Übertragung der elektrischen Signale"], 0, "TCP sorgt dafür, dass Daten vollständig und in der richtigen Reihenfolge ankommen.")
+mc("Worin unterscheiden sich TCP und UDP hauptsächlich?", ["TCP ist verbindungsorientiert und zuverlässig, UDP verzichtet darauf und ist schneller.", "UDP ist immer sicherer.", "TCP wird nur im WLAN genutzt.", "UDP braucht keine IP-Adresse."], 0, "UDP eignet sich für Streaming und Spiele, bei denen ein verlorenes Paket weniger schlimm ist als eine Verzögerung.")
+mc("Welche Aufgabe hat die Internetschicht (IP)?", ["Adressierung und Weiterleitung (Routing) von Paketen durch das Netz", "Verschlüsselung von E-Mails", "Darstellung von Bildern", "Speichern von Webseiten"], 0, "IP-Pakete werden von Router zu Router weitergereicht.")
+cloze("Beim Client-Server-Modell sendet der ___ eine Anfrage und der ___ liefert die Antwort.", [["Client"], ["Server"]], "Beispiel: Der Browser (Client) fragt eine Webseite beim Webserver an.")
+mc("Welche Aussage über das Client-Server-Modell stimmt?", ["Ein Server kann viele Clients gleichzeitig bedienen.", "Ein Client darf nur einen Server haben.", "Der Server startet immer die Anfragen.", "Clients sind immer Smartphones."], 0, "Der Server bietet einen Dienst an und wartet auf Anfragen.")
+tf("Eine IPv4-Adresse besteht aus 32 Bit, die meist in vier Dezimalzahlen zwischen 0 und 255 geschrieben werden.", True, "Beispiel: 192.168.0.1 sind vier Bytes.")
+short("Wie viele Bit hat eine IPv6-Adresse?", ["128"], "IPv6 hat 128 Bit und damit viel mehr Adressen als IPv4.")
+short("Wie viele verschiedene IPv4-Adressen gibt es insgesamt (2 hoch wie viel)?", ["32"], "Mit 32 Bit gibt es 2³² ≈ 4,3 Milliarden Adressen, das reicht nicht für alle Geräte. Deshalb gibt es IPv6.")
+for cidr in ["192.168.10.37/24", "10.1.2.200/26", "172.16.5.77/28"]:
+    n = ipaddress.ip_interface(cidr).network
+    short(f"Wie lautet die Netzadresse des Netzes, in dem die Adresse {cidr} liegt?", [str(n.network_address)], f"Die Adresse wird mit der Netzmaske {n.netmask} bitweise UND verknüpft: {n.network_address}.", "Die Hostbits werden auf 0 gesetzt.", exact=True)
+    short(f"Wie viele Hosts (Geräte) kann das Netz von {cidr} höchstens adressieren? (ohne Netz- und Broadcast-Adresse)", [str(n.num_addresses - 2)], f"2^{32 - n.prefixlen} − 2 = {n.num_addresses - 2}.", "Anzahl der Hostbits bestimmen.")
+mc("Was bedeutet /24 in der Schreibweise 192.168.1.0/24?", ["Die ersten 24 Bit bilden den Netzanteil.", "Das Netz hat 24 Geräte.", "Die Adresse ist 24 Stunden gültig.", "Die Adresse hat 24 Stellen."], 0, "/24 entspricht der Netzmaske 255.255.255.0.")
+short("Welche Netzmaske (Dezimalschreibweise) gehört zu /24?", ["255.255.255.0"], "24 Einsen = drei volle Bytes: 255.255.255.0.", exact=True)
+short("Welche Netzmaske (Dezimalschreibweise) gehört zu /26?", ["255.255.255.192"], "26 Einsen: 24 + 2 Bit im letzten Byte (11000000 = 192).", exact=True)
+tf("Die Adresse 192.168.1.5 ist eine private Adresse und wird im Internet nicht geroutet.", True, "Private Bereiche: 10.x.x.x, 172.16–31.x.x, 192.168.x.x. Zu Hause arbeitet der Router mit NAT.")
+mc("Welche Aufgabe hat das Domain Name System (DNS)?", ["Es übersetzt Domainnamen in IP-Adressen.", "Es verschlüsselt Webseiten.", "Es speichert E-Mails.", "Es vergibt Passwörter."], 0, "So muss man sich statt 93.184.216.34 nur einen Namen merken.")
+order("Ordne die Schritte beim Aufruf einer Webseite.", ["Eingabe der Adresse im Browser", "Anfrage an den DNS-Server, IP-Adresse erhalten", "Verbindung zum Webserver aufbauen", "HTTP-Anfrage senden", "Antwort mit der Webseite anzeigen"], "Der DNS-Eintrag wird oft zwischengespeichert (Cache).")
+mc("Was macht ein Router?", ["Er leitet Datenpakete anhand der Zieladresse in das richtige Netz weiter.", "Er speichert Webseiten.", "Er verschlüsselt Passwörter.", "Er zeigt Webseiten an."], 0, "Er hat eine Routingtabelle, die zu Zielnetzen den nächsten Router angibt.")
+mc("Was steht in einer Routingtabelle?", ["Zielnetze und der jeweils nächste Router (Gateway)", "alle Passwörter", "die Namen aller Nutzer", "die Seiten, die oft besucht werden"], 0, "Der Router sucht den passenden Eintrag und schickt das Paket weiter (Hop).")
+tf("Datenpakete einer Nachricht können im Internet unterschiedliche Wege nehmen und kommen am Ziel wieder zusammengesetzt an.", True, "Das Internet nutzt Paketvermittlung. TCP sortiert die Pakete beim Empfänger.")
+short("Welches Programm zeigt die Router auf dem Weg zu einem Ziel an (Name des Befehls, Linux: ...route)?", ["traceroute", "tracert"], "traceroute (Windows: tracert) listet die Zwischenstationen und ihre Antwortzeiten.")
+cloze("Eine Nachricht, die sicher übertragen werden soll, sollte ___ (Inhalt geheim), ___ (nicht verändert) und ___ (Absender geprüft) sein.", [["vertraulich", "geheim"], ["integer", "unverändert"], ["authentisch", "authentifiziert"]], "Diese drei Schutzziele nennt man Vertraulichkeit, Integrität und Authentizität.")
+match("Ordne die Schutzziele zu.", [["Vertraulichkeit", "Nur berechtigte Personen können Daten lesen."], ["Integrität", "Daten können nicht unbemerkt verändert werden."], ["Authentizität", "Der Absender ist wirklich der, für den er sich ausgibt."], ["Verfügbarkeit", "Das System ist bei Bedarf nutzbar."]], "Diese Ziele sind Grundlage der IT-Sicherheit.")
+mc("Was kennzeichnet ein symmetrisches Verschlüsselungsverfahren?", ["Sender und Empfänger benutzen denselben geheimen Schlüssel.", "Jeder hat zwei verschiedene Schlüssel.", "Es braucht keinen Schlüssel.", "Es funktioniert nur bei Bildern."], 0, "Beispiele: Caesar, Vigenère, AES. Problem: Der Schlüssel muss sicher übergeben werden.")
+mc("Was kennzeichnet ein asymmetrisches Verfahren?", ["Es gibt ein Schlüsselpaar aus öffentlichem und privatem Schlüssel.", "Es nutzt nur einen Schlüssel.", "Es braucht keinen Empfänger.", "Es ist immer unsicherer."], 0, "Beispiel: RSA. Mit dem öffentlichen Schlüssel kann jeder verschlüsseln, entschlüsseln kann nur der Besitzer des privaten Schlüssels.")
+mc("Mia möchte Ben eine verschlüsselte Nachricht mit einem asymmetrischen Verfahren schicken. Womit verschlüsselt sie?", ["mit Bens öffentlichem Schlüssel", "mit Bens privatem Schlüssel", "mit ihrem privaten Schlüssel", "gar nicht, sie signiert nur"], 0, "Nur Ben kann mit seinem privaten Schlüssel entschlüsseln.")
+mc("Wozu nutzt man eine digitale Signatur?", ["um die Echtheit des Absenders und die Unverändertheit zu prüfen", "um Dateien zu verkleinern", "um Webseiten schneller zu laden", "um Passwörter zu speichern"], 0, "Der Absender signiert mit seinem privaten Schlüssel, jeder kann mit dem öffentlichen Schlüssel die Signatur prüfen.")
+mc("Warum nutzt man in der Praxis meist ein Hybridverfahren (z. B. bei HTTPS)?", ["Asymmetrische Verfahren sind langsam und werden nur für den Schlüsselaustausch genutzt, die Daten werden symmetrisch verschlüsselt.", "Symmetrische Verfahren sind unsicher.", "Asymmetrische Verfahren verschlüsseln nur Bilder.", "Weil es nur einen Schlüssel gibt."], 0, "So verbindet man Geschwindigkeit und sicheren Schlüsselaustausch.")
+for kl, key in [("INFORMATIK", "ABI"), ("LERNEN", "KEY"), ("ZUGANG", "MIA")]:
+    c = vigenere(kl, key)
+    short(f"Verschlüssele das Wort {kl} mit dem Vigenère-Verfahren und dem Schlüsselwort {key}.", [c, c.lower()], f"Jeder Buchstabe wird um die Position des passenden Schlüsselbuchstabens verschoben (A = 0, B = 1, ...). Ergebnis: {c}.", "Das Schlüsselwort wird wiederholt.")
+mc("Warum ist das Vigenère-Verfahren sicherer als die Caesar-Verschlüsselung?", ["Derselbe Klartextbuchstabe wird je nach Position unterschiedlich verschlüsselt, das verwischt Häufigkeiten.", "Es benötigt keinen Schlüssel.", "Es ist asymmetrisch.", "Es ändert die Wortlänge."], 0, "Die Häufigkeitsanalyse ist erschwert, aber bei kurzem Schlüssel und langem Text weiterhin möglich.")
+mc("Wie funktioniert die Häufigkeitsanalyse bei einer Caesar-Verschlüsselung?", ["Der häufigste Buchstabe im Geheimtext entspricht vermutlich dem E (im Deutschen).", "Man probiert zufällige Wörter.", "Man misst die Länge der Datei.", "Man sucht nur nach Zahlen."], 0, "Im Deutschen ist E der häufigste Buchstabe. Aus dem Abstand lässt sich die Verschiebung ableiten.")
+tf("Ein One-Time-Pad ist bei zufälligem Schlüssel von der Länge der Nachricht, der nur einmal benutzt wird, beweisbar sicher.", True, "Praktisches Problem: Der lange Schlüssel muss sicher ausgetauscht werden.")
+short("Berechne 1010 XOR 0110 (bitweise).", ["1100"], "Gleiche Bits ergeben 0, verschiedene 1: 1010 ⊕ 0110 = 1100.", "XOR ist 1, wenn die Bits verschieden sind.", exact=True)
+short("Ein Klartext-Bitmuster 1101 wird mit dem Schlüssel 0110 per XOR verschlüsselt. Wie lautet der Geheimtext?", ["1011"], "1101 ⊕ 0110 = 1011. Mit demselben Schlüssel erhält man den Klartext zurück.", exact=True)
+p, q, e = 5, 11, 3
+n, phi = p * q, (p - 1) * (q - 1)
+d = pow(e, -1, phi)
+mtext = f"RSA-Beispiel: p = 5, q = 11 → n = 55, φ(n) = 40; öffentlicher Schlüssel (e, n) = (3, 55), privater Schlüssel d = {d}"
+short("Wie groß ist φ(n) = (p − 1)(q − 1) bei p = 5 und q = 11?", ["40"], "(5 − 1) · (11 − 1) = 4 · 10 = 40.")
+short("Prüfe: Welche Zahl d erfüllt e · d ≡ 1 (mod 40) mit e = 3 und 1 < d < 40?", [str(d)], f"3 · {d} = {3 * d} = 2 · 40 + 1, also {3 * d} mod 40 = 1.", "Probiere Vielfache von 40 plus 1, die durch 3 teilbar sind.")
+for m in (7, 2, 9):
+    c = pow(m, e, n)
+    short(f"Verschlüssele die Zahl m = {m} mit dem öffentlichen Schlüssel (e, n) = (3, 55): c = m^e mod n.", [str(c)], f"{m}³ = {m ** 3}; {m ** 3} mod 55 = {c}.", text=mtext)
+for m in (7, 12):
+    c = pow(m, e, n)
+    short(f"Entschlüssele c = {c} mit d = {d} und n = 55: m = c^d mod n.", [str(m)], f"{c}^{d} mod 55 = {m}. (Mit Rechnen nach Teilschritten.)", "Rechne modulo, um die Zahlen klein zu halten.", text=mtext)
+tf("Die Sicherheit von RSA beruht darauf, dass sich große Zahlen nur schwer in ihre Primfaktoren zerlegen lassen.", True, "Wer n = p · q faktorisieren kann, kann den privaten Schlüssel berechnen. Bei sehr großen Primzahlen ist das praktisch unmöglich.")
+pdh, gdh, a, b = 23, 5, 6, 15
+A, B = pow(gdh, a, pdh), pow(gdh, b, pdh)
+short("Diffie-Hellman mit p = 23, g = 5: Mia wählt a = 6. Welche Zahl A = g^a mod p sendet sie an Ben?", [str(A)], f"5⁶ = 15625; 15625 mod 23 = {A}.", "Rechne modulo 23.")
+short("Diffie-Hellman mit p = 23, g = 5: Ben wählt b = 15 und sendet B = 19. Mia kennt a = 6. Welchen gemeinsamen Schlüssel K = B^a mod p berechnet sie?", [str(pow(B, a, pdh))], f"19⁶ mod 23 = {pow(B, a, pdh)}. Ben erhält denselben Wert mit A^b mod 23.", "Rechne modulo 23.")
+mc("Welches Problem löst der Diffie-Hellman-Schlüsselaustausch?", ["Zwei Personen vereinbaren über einen offenen Kanal einen gemeinsamen geheimen Schlüssel.", "Er verschlüsselt Dateien auf der Festplatte.", "Er komprimiert Daten.", "Er prüft Viren."], 0, "Ein Lauscher kennt zwar p, g, A und B, kann den gemeinsamen Schlüssel aber nicht leicht berechnen.")
+mc("Was ist ein Man-in-the-Middle-Angriff?", ["Ein Angreifer schaltet sich unbemerkt zwischen zwei Kommunikationspartner und liest oder verändert Nachrichten.", "Ein Angriff durch Ausprobieren aller Passwörter.", "Ein Virus auf einem USB-Stick.", "Das Abhören des Telefons durch den Partner."], 0, "Schutz: Zertifikate und digitale Signaturen, die die Echtheit des Gegenübers sicherstellen.")
+mc("Was ist ein Brute-Force-Angriff?", ["systematisches Ausprobieren aller möglichen Schlüssel oder Passwörter", "Abhören des Netzwerks", "Täuschen eines Nutzers per E-Mail", "Überlasten eines Servers"], 0, "Gegenmaßnahmen: lange Schlüssel/Passwörter, Begrenzung der Fehlversuche.")
+short("Ein Passwort besteht aus 4 Ziffern. Wie viele Möglichkeiten müsste ein Brute-Force-Angriff höchstens durchprobieren?", ["10000"], "10 Möglichkeiten je Stelle: 10⁴ = 10 000.")
+mc("Um wie viel erhöht sich der Aufwand eines Brute-Force-Angriffs, wenn der Schlüssel ein Bit länger wird?", ["Er verdoppelt sich.", "Er steigt um 1.", "Er bleibt gleich.", "Er halbiert sich."], 0, "Mit n Bit gibt es 2ⁿ Schlüssel.")
+mc("Welche Eigenschaft hat eine kryptografische Hashfunktion?", ["Aus dem Hashwert lässt sich die Eingabe praktisch nicht zurückberechnen, und kleine Änderungen der Eingabe ändern den Hash stark.", "Man kann den Hash jederzeit entschlüsseln.", "Der Hash ist immer so lang wie die Eingabe.", "Der Hash ist immer 0."], 0, "Hashes werden für Passwortspeicherung und Integritätsprüfung genutzt.")
+mc("Warum speichern Webdienste Passwörter nur als Hashwert (mit Salt)?", ["Damit bei einem Datenleck nicht direkt die Passwörter lesbar sind.", "Damit Passwörter kürzer werden.", "Damit man Passwörter zurücksenden kann.", "Damit Nutzer Passwörter vergessen."], 0, "Beim Login wird das eingegebene Passwort gehasht und mit dem gespeicherten Hash verglichen. Ein Salt verhindert Tabellenangriffe.")
+for s in ["AAABBBCCD", "WWWWBBW", "XYZ"]:
+    short(f"Komprimiere „{s}“ mit der Lauflängencodierung (Anzahl, dann Zeichen).", [rle(s)], f"Gleiche Zeichen in Folge werden gezählt: {rle(s)}.", exact=True)
+mc("Welche Kompression ist verlustfrei?", ["ZIP", "JPEG bei niedriger Qualität", "MP3", "starke Videokompression (z. B. 20 Mbit auf 1 Mbit)"], 0, "Bei verlustfreier Kompression lässt sich die Originaldatei exakt wiederherstellen.")
+mc("Welche Aussage über verlustbehaftete Kompression ist richtig?", ["Sie entfernt Informationen, die für Menschen kaum wahrnehmbar sind, und erreicht dadurch höhere Kompression.", "Sie ist immer verlustfrei.", "Sie wird nur bei Texten angewendet.", "Sie vergrößert die Dateien."], 0, "Beispiele: JPEG (Bilder), MP3 (Musik).")
+free("Erkläre, wie man mit einem asymmetrischen Verfahren (z. B. RSA) eine Nachricht digital signiert und wie der Empfänger die Signatur prüft. Warum beweist das den Absender?",
+     "Der Absender bildet einen Hashwert der Nachricht und verschlüsselt ihn mit seinem privaten Schlüssel (Signatur). Der Empfänger entschlüsselt die Signatur mit dem öffentlichen Schlüssel des Absenders und vergleicht mit dem selbst berechneten Hash. Stimmen sie überein, stammt die Nachricht vom Besitzer des privaten Schlüssels und wurde nicht verändert.",
+     ["Hash der Nachricht", "Signatur mit privatem Schlüssel", "Prüfung mit öffentlichem Schlüssel", "Aussage zu Echtheit und Unverändertheit"])
+free("Beschreibe den Weg einer Webseite vom Eintippen der Adresse bis zur Anzeige im Browser. Nenne mindestens DNS, TCP/IP und HTTP.",
+     "Der Browser fragt per DNS die IP-Adresse zum Domainnamen ab. Danach baut er mit TCP eine Verbindung zum Server auf. Er sendet eine HTTP-Anfrage. Die Pakete wandern über Router (IP) zum Server, dieser antwortet mit HTML-Daten, die der Browser darstellt.",
+     ["DNS-Anfrage", "TCP-Verbindung", "HTTP-Anfrage und Antwort", "Rolle der Router/IP"])
+
+
+# ------------------------------------------------------------------ Klasse 11/12: Wissensbasierte Systeme und maschinelles Lernen
+TOPICS.append({"id": "wissen-ki", "name": "Wissensbasierte Systeme und maschinelles Lernen", "grade": "11/12"})
+topic("wissen-ki")
+
+ELTERN = [("anna", "ben"), ("anna", "carla"), ("ben", "dora"), ("ben", "emil"), ("carla", "fritz"), ("gero", "ben"), ("gero", "carla")]
+MAENNL = {"ben", "emil", "fritz", "gero"}
+FAKTEN = "eltern(A, B): A ist Elternteil von B.\n" + "\n".join(f"eltern({a}, {b})." for a, b in ELTERN) + "\nmaennlich(ben). maennlich(emil). maennlich(fritz). maennlich(gero)."
+REGELN = "grosseltern(X, Z) :- eltern(X, Y), eltern(Y, Z).\ngeschwister(X, Y) :- eltern(P, X), eltern(P, Y), X \\= Y.\nvorfahr(X, Y) :- eltern(X, Y).\nvorfahr(X, Y) :- eltern(X, Z), vorfahr(Z, Y)."
+WB = FAKTEN + "\n" + REGELN
+gross = sorted({(x, z) for x, y in ELTERN for y2, z in ELTERN if y == y2})
+gesch = sorted({(x, y) for p, x in ELTERN for p2, y in ELTERN if p == p2 and x != y})
+
+
+def vorfahren():
+    v = set(ELTERN)
+    while True:
+        n = v | {(x, z) for x, y in v for y2, z in v if y == y2}
+        if n == v:
+            return v
+        v = n
+
+
+VF = vorfahren()
+mc("Aus welchen drei Teilen besteht ein wissensbasiertes System?", ["Wissensbasis (Fakten und Regeln), Inferenzmaschine und Benutzerschnittstelle", "Prozessor, Arbeitsspeicher und Festplatte", "Eingabe, Verarbeitung, Ausgabe", "Compiler, Linker und Debugger"], 0,
+   "Die Inferenzmaschine leitet aus Fakten und Regeln neue Aussagen ab.")
+mc("Was ist ein Faktum in einer Wissensbasis?", ["eine als wahr angenommene Aussage, z. B. eltern(anna, ben)", "eine Regel mit Bedingung", "eine Anfrage", "ein Kommentar"], 0, "Fakten sind das gesicherte Grundwissen.")
+mc("Was ist eine Regel in einer Wissensbasis?", ["eine Aussage der Form „wenn Bedingungen, dann Folgerung“", "eine Liste aller Fakten", "eine Anfrage an den Nutzer", "ein Programmfehler"], 0, "Beispiel: grosseltern(X, Z) :- eltern(X, Y), eltern(Y, Z).")
+mc("Was ist eine Anfrage (Abfrage)?", ["eine Frage an das System, ob eine Aussage gilt oder welche Werte sie wahr machen", "ein neues Faktum", "eine Datei", "eine Fehlermeldung"], 0, "Beispiel: ?- grosseltern(anna, Wer).")
+match("Ordne die Begriffe zu.", [["Faktum", "eltern(anna, ben)."], ["Regel", "grosseltern(X, Z) :- eltern(X, Y), eltern(Y, Z)."], ["Anfrage", "?- eltern(anna, Wer)."], ["Variable", "Platzhalter wie X oder Wer, beginnt mit Großbuchstaben"]], "Dies ist die Schreibweise der Logikprogrammiersprache Prolog.")
+mc("Wofür steht das Zeichen :- in einer Prolog-Regel?", ["„wenn“ (die rechte Seite ist die Bedingung)", "„und nicht“", "Zuweisung", "Kommentar"], 0, "Kopf :- Rumpf liest man als „Kopf gilt, wenn Rumpf gilt“.")
+mc("Was bedeutet das Komma zwischen zwei Bedingungen im Regelrumpf?", ["und (beide müssen gelten)", "oder", "nicht", "ein Zeilenumbruch"], 0, "Das Komma ist die Konjunktion, ein Semikolon die Disjunktion.")
+for q, wer in [("eltern(anna, Wer)", ["ben", "carla"]), ("eltern(Wer, ben)", ["anna", "gero"]), ("eltern(ben, Wer)", ["dora", "emil"])]:
+    short(f"Welche Antworten liefert die Anfrage ?- {q}. (Namen mit Komma getrennt, alphabetisch)", [", ".join(wer), ",".join(wer), " ".join(wer), f"{wer[0]} und {wer[1]}"],
+          "Passende Fakten: " + ", ".join(f"eltern({x}, {y})" for x, y in ELTERN if (x == q[7:].split(",")[0] if q.endswith("Wer)") else y == q.split(", ")[1][:-1])) + f". Antworten: {', '.join(wer)}.",
+          "Setze für Wer alle Namen ein, für die ein Faktum existiert.", text=FAKTEN, exact=True)
+for x in ["anna", "gero"]:
+    zs = sorted(z for a, z in gross if a == x)
+    short(f"Welche Enkelkinder hat {x} laut Regel grosseltern(X, Z)? (alphabetisch, mit Komma)", [", ".join(zs), ",".join(zs), " ".join(zs)],
+          f"Kinder von {x}: " + ", ".join(sorted(y for a, y in ELTERN if a == x)) + f". Deren Kinder: {', '.join(zs)}.", "Gehe zwei Generationen nach unten.", text=WB, exact=True)
+short("Wie viele Lösungen hat die Anfrage ?- grosseltern(X, Z). insgesamt?", [str(len(gross))], "Alle (X, Z)-Paare: " + ", ".join(f"{a}→{b}" for a, b in gross) + ".", text=WB)
+for a, b in [("ben", "carla"), ("dora", "emil"), ("ben", "ben")]:
+    ok = (a, b) in gesch
+    tf(f"Liefert die Anfrage ?- geschwister({a}, {b}). „true“?", ok,
+       ("Beide haben dieselben Eltern (z. B. " + next(p for p, x in ELTERN if x == a and (p, b) in ELTERN) + ")." if ok else ("Sie haben keinen gemeinsamen Elternteil." if a != b else "Die Bedingung X \\= Y schließt dieselbe Person aus.")),
+       "Suche ein gemeinsames Elternteil P.", text=WB)
+for a, b in [("anna", "dora"), ("gero", "fritz"), ("dora", "anna"), ("ben", "fritz")]:
+    tf(f"Liefert die Anfrage ?- vorfahr({a}, {b}). „true“?", (a, b) in VF,
+       ("Es gibt eine Kette von eltern-Fakten von " + a + " zu " + b + "." if (a, b) in VF else "Es gibt keine Kette von eltern-Fakten von " + a + " zu " + b + "."), "Folge den eltern-Fakten Schritt für Schritt (rekursive Regel).", text=WB)
+short("Wie viele Nachkommen hat anna insgesamt (Kinder, Enkel, ...) in dieser Wissensbasis?", [str(len({b for a, b in VF if a == 'anna'}))], "Nachkommen: " + ", ".join(sorted(b for a, b in VF if a == "anna")) + ".", text=WB)
+mc("Warum ist die Regel vorfahr(X, Y) :- eltern(X, Z), vorfahr(Z, Y). rekursiv?", ["Im Regelrumpf kommt dasselbe Prädikat vor wie im Kopf.", "Weil sie zwei Variablen hat.", "Weil sie ein Komma enthält.", "Weil sie mit Kleinbuchstaben beginnt."], 0, "Rekursion beschreibt beliebig lange Ahnenketten mit nur zwei Regeln. Ein Basisfall (vorfahr(X, Y) :- eltern(X, Y).) ist nötig.")
+mc("Wie arbeitet eine Inferenzmaschine bei einer Anfrage?", ["Sie sucht mit Tiefensuche und Backtracking nach Fakten und Regeln, die die Anfrage wahr machen.", "Sie rät zufällig eine Antwort.", "Sie fragt andere Nutzer.", "Sie löscht Fakten, bis eine Antwort bleibt."], 0, "Bei einer Sackgasse geht sie einen Schritt zurück und probiert die nächste Regel.")
+mc("Was bedeutet Backtracking bei der Abarbeitung einer Anfrage?", ["Bei einem Misserfolg wird zur letzten Stelle mit Alternativen zurückgegangen.", "Die Anfrage wird rückwärts gelesen.", "Die Wissensbasis wird gelöscht.", "Der Rechner startet neu."], 0, "So werden nacheinander alle möglichen Lösungen gefunden.")
+mc("Was besagt die Closed-World-Assumption (Annahme der abgeschlossenen Welt)?", ["Was nicht aus der Wissensbasis ableitbar ist, wird als falsch angenommen.", "Alle Aussagen sind wahr.", "Das System kennt das ganze Internet.", "Nur Fakten dürfen eingegeben werden."], 0, "Fehlt eltern(emil, x) in der Wissensbasis, antwortet das System „false“, obwohl es im wahren Leben Kinder geben könnte.")
+tf("Antwortet ein Prolog-System auf ?- eltern(dora, fritz). mit false, so heißt das sicher, dass dora nicht Elternteil von fritz ist.", False, "„false“ bedeutet nur: nicht beweisbar aus der Wissensbasis (Closed-World-Assumption). Die Wissensbasis kann unvollständig sein.")
+mc("Welche Aufgabe haben Expertensysteme?", ["Sie sollen das Wissen von Fachleuten nutzen, z. B. für medizinische Diagnosen oder Fehlersuche.", "Sie ersetzen den Bildschirm.", "Sie verschlüsseln Daten.", "Sie speichern Videos."], 0, "Beispiel: Regeln wie „wenn Fieber und Husten, dann prüfe Grippe“.")
+mc("Welchen Vorteil hat ein regelbasiertes System gegenüber einem lernenden System?", ["Die Entscheidungen sind nachvollziehbar, man kann die angewendeten Regeln angeben.", "Es braucht keine Wissensbasis.", "Es lernt von selbst aus Daten.", "Es ist immer vollständig."], 0, "Dafür muss das Wissen von Menschen aufwendig formalisiert werden.")
+mc("Was versteht man unter „schwacher KI“?", ["Systeme, die für eine bestimmte, eng umgrenzte Aufgabe intelligentes Verhalten zeigen", "Systeme mit einem langsamen Prozessor", "Systeme mit echtem Bewusstsein", "Computer ohne Internet"], 0, "Alle heutigen KI-Systeme (Sprachassistenten, Bilderkennung) sind schwache KI. Starke KI wäre allgemein und dem Menschen ebenbürtig.")
+mc("Welche Aussage über „starke KI“ stimmt?", ["Sie wäre ein System mit menschenähnlicher, allgemeiner Intelligenz und gilt bisher als nicht erreicht.", "Sie ist heute weit verbreitet.", "Sie ist ein anderes Wort für schnellen Rechner.", "Sie ist ein Betriebssystem."], 0, "Ob Maschinen je echtes Verstehen oder Bewusstsein haben können, ist umstritten.")
+mc("Was ist die Grundidee des maschinellen Lernens?", ["Ein System erkennt Muster in Daten und verbessert damit seine Leistung, ohne dass alle Regeln einzeln programmiert werden.", "Der Computer liest Bücher.", "Ein Mensch tippt alle Regeln ein.", "Programme werden schneller kompiliert."], 0, "Aus Beispielen (Trainingsdaten) wird ein Modell erzeugt.")
+match("Ordne die Lernart ihrem Prinzip zu.", [["überwachtes Lernen", "Trainingsdaten enthalten die richtige Antwort (Label)"], ["unüberwachtes Lernen", "Daten ohne Label, das System findet Gruppen oder Strukturen"],
+      ["bestärkendes Lernen", "Ein Agent lernt durch Belohnung und Bestrafung"]], "Typische Beispiele: Spam-Erkennung, Kundengruppen, Spielstrategien.")
+mc("Ein Programm soll E-Mails als „Spam“ oder „kein Spam“ einordnen und wird mit vielen bereits markierten E-Mails trainiert. Welche Lernart ist das?", ["überwachtes Lernen (Klassifikation)", "unüberwachtes Lernen", "bestärkendes Lernen", "kein maschinelles Lernen"], 0, "Die Markierungen sind die Labels.")
+mc("Ein Programm gruppiert Kundendaten ohne Vorgaben in ähnliche Gruppen. Welche Lernart ist das?", ["unüberwachtes Lernen (Clustering)", "überwachtes Lernen", "bestärkendes Lernen", "Regelbasiertes System"], 0, "Es gibt keine vorgegebenen Antworten.")
+mc("Ein Roboter lernt, durch ein Labyrinth zu kommen, und erhält für jeden Schritt zum Ziel eine Belohnung. Welche Lernart ist das?", ["bestärkendes Lernen", "überwachtes Lernen", "unüberwachtes Lernen", "Datenkompression"], 0, "Reinforcement Learning: Der Agent probiert aus und optimiert die Gesamtbelohnung.")
+mc("Welche Aufgabe löst eine Regression?", ["Sie sagt einen Zahlenwert voraus, z. B. den Preis einer Wohnung.", "Sie ordnet Daten einer Klasse zu.", "Sie sortiert Wörter.", "Sie verschlüsselt Daten."], 0, "Klassifikation sagt dagegen eine Kategorie voraus.")
+mc("Welche Aufgabe löst eine Klassifikation?", ["Sie ordnet Daten einer von mehreren Klassen zu, z. B. „Katze“ oder „Hund“.", "Sie berechnet eine Wurzel.", "Sie komprimiert Bilder.", "Sie zählt Wörter."], 0, "Das Ergebnis ist eine Kategorie, kein beliebiger Zahlenwert.")
+pts = [(1, 2), (2, 4), (3, 5), (4, 4), (5, 5)]
+n = len(pts)
+sx, sy = sum(x for x, y in pts), sum(y for x, y in pts)
+sxy, sxx = sum(x * y for x, y in pts), sum(x * x for x, y in pts)
+sl = (n * sxy - sx * sy) / (n * sxx - sx ** 2)
+ic = (sy - sl * sx) / n
+short("Die Daten (x, y): (1, 2), (2, 4), (3, 5), (4, 4), (5, 5). Wie groß ist der Mittelwert der y-Werte?", ["4", "4,0", "4.0"], f"(2 + 4 + 5 + 4 + 5) : 5 = {sy / n:g}.")
+short("Eine Regressionsgerade lautet y = 2x + 1. Welchen Wert sagt das Modell für x = 7 voraus?", ["15"], "2 · 7 + 1 = 15.")
+short("Das Modell y = 0,5x + 3 sagt für x = 8 den Wert 7 voraus, der tatsächliche Wert ist 9. Wie groß ist der Fehler (Differenz, ohne Vorzeichen)?", ["2"], "|9 − 7| = 2. Beim Training minimiert man die Summe der (quadrierten) Fehler.")
+mc("Was macht das Verfahren der kleinsten Quadrate (Methode der Regression)?", ["Es wählt die Gerade, bei der die Summe der quadrierten Abweichungen zu den Datenpunkten möglichst klein ist.", "Es zeichnet die Gerade durch den ersten und letzten Punkt.", "Es sortiert die Punkte.", "Es entfernt alle Ausreißer."], 0, "Das ist die häufigste Fehlerfunktion bei Regressionsaufgaben.")
+mc("Ein Modell erreicht auf den Trainingsdaten fast 100 % Genauigkeit, auf neuen Daten aber nur 60 %. Was liegt vermutlich vor?", ["Überanpassung (Overfitting)", "Unteranpassung", "ein perfektes Modell", "ein Hardwarefehler"], 0, "Das Modell hat die Trainingsdaten „auswendig gelernt“, statt allgemeine Muster zu erkennen.")
+mc("Warum teilt man Daten in Trainings- und Testdaten auf?", ["Um zu prüfen, wie gut das Modell mit neuen, unbekannten Daten umgeht.", "Um die Datenmenge zu halbieren.", "Um Speicher zu sparen.", "Um die Daten zu verschlüsseln."], 0, "Die Testdaten dürfen beim Training nicht verwendet werden.")
+mc("Welche Anforderung sollten gute Trainingsdaten erfüllen?", ["Sie sind ausreichend zahlreich, vielfältig und repräsentativ für den Einsatzbereich.", "Sie bestehen nur aus einem einzigen Beispiel.", "Sie enthalten nur extreme Ausreißer.", "Sie stammen aus beliebigen Quellen ohne Prüfung."], 0, "Verzerrte Daten führen zu verzerrten Ergebnissen (Bias).")
+mc("Eine Gesichtserkennung wurde fast nur mit Fotos einer Bevölkerungsgruppe trainiert und erkennt andere Personen schlechter. Wie nennt man dieses Problem?", ["Verzerrung (Bias) durch einseitige Trainingsdaten", "Datenkompression", "Verschlüsselung", "Hardwarefehler"], 0, "Qualität und Zusammensetzung der Trainingsdaten bestimmen die Fairness des Systems.")
+mc("Was gehört zur Datenaufbereitung vor dem Training?", ["fehlende oder fehlerhafte Werte bereinigen, Werte skalieren, relevante Merkmale auswählen", "das Modell löschen", "die Daten verschlüsseln und wegwerfen", "nur die Trainingsdauer festlegen"], 0, "Erst bereinigte, sinnvoll skalierte Daten ergeben gute Modelle.")
+mc("Was sind Hyperparameter?", ["Einstellungen vor dem Training, z. B. Lernrate oder Anzahl der Schichten", "die Gewichte, die beim Training gelernt werden", "die Trainingsdaten", "die Namen der Klassen"], 0, "Gewichte werden gelernt, Hyperparameter werden vorher festgelegt und oft durch Ausprobieren bestimmt.")
+BEISPIELE = [(1, 1, "A"), (2, 1, "A"), (1, 2, "A"), (6, 5, "B"), (7, 6, "B"), (6, 7, "B")]
+txt = "Trainingsdaten (x, y, Klasse): " + "; ".join(f"({a}, {b}, {c})" for a, b, c in BEISPIELE)
+for neu, erg in [((2, 2), "A"), ((7, 7), "B"), ((5, 5), "B")]:
+    d = sorted((((a - neu[0]) ** 2 + (b - neu[1]) ** 2) ** 0.5, c, (a, b)) for a, b, c in BEISPIELE)
+    short(f"Klassifiziere den neuen Punkt {neu} mit dem Nächsten-Nachbarn-Verfahren (k = 1). Welche Klasse?", [erg, erg.lower()], f"Nächster Nachbar ist {d[0][2]} (Abstand {d[0][0]:.2f}), Klasse {d[0][1]}.", "Berechne den Abstand zu jedem Trainingspunkt.", text=txt, exact=True)
+pk = [(1, 1), (2, 1), (1, 2)]
+cx, cy = sum(a for a, b in pk) / 3, sum(b for a, b in pk) / 3
+short("Beim k-Means-Verfahren bilden die Punkte (1, 1), (2, 1) und (1, 2) einen Cluster. Wo liegt der neue Schwerpunkt (Mittelwert)? (x und y auf 2 Stellen runden, getrennt durch Komma)", [f"{cx:.2f}, {cy:.2f}".replace(".", ","), f"{cx:.2f},{cy:.2f}".replace(".", ","), f"{cx:.2f}, {cy:.2f}", f"({cx:.2f}, {cy:.2f})".replace(".", ","), f"({cx:.2f}, {cy:.2f})"],
+      f"Mittelwert der x-Werte: (1 + 2 + 1)/3 = {cx:.2f}; der y-Werte: (1 + 1 + 2)/3 = {cy:.2f}.", exact=True)
+order("Bringe die Schritte des k-Means-Verfahrens in die richtige Reihenfolge.", ["k Startpunkte (Zentren) wählen", "jeden Datenpunkt dem nächsten Zentrum zuordnen", "Zentren als Mittelwert ihrer Punkte neu berechnen", "Zuordnen und Neuberechnen wiederholen, bis sich nichts mehr ändert"], "Das Verfahren ist unüberwachtes Lernen.")
+mc("Welche Aufgabe hat ein einzelnes künstliches Neuron?", ["Es bildet die gewichtete Summe seiner Eingaben und gibt über eine Aktivierungsfunktion einen Wert aus.", "Es speichert Webseiten.", "Es sortiert Listen.", "Es verschlüsselt Daten."], 0, "Viele Neuronen in Schichten bilden ein neuronales Netz.")
+short("Ein Neuron hat die Eingaben x1 = 2 und x2 = 3 und die Gewichte w1 = 0,5 und w2 = 2. Wie groß ist die gewichtete Summe?", ["7", "7,0", "7.0"], "2 · 0,5 + 3 · 2 = 1 + 6 = 7.")
+short("Ein Neuron mit Schwellenwert 5 gibt 1 aus, wenn die gewichtete Summe mindestens 5 beträgt, sonst 0. Welche Ausgabe gibt es bei Summe 7?", ["1"], "7 ≥ 5, also feuert das Neuron.")
+mc("Wie „lernt“ ein neuronales Netz?", ["Die Gewichte werden so angepasst, dass die Fehler auf den Trainingsdaten kleiner werden.", "Ein Programmierer ändert jede Zahl von Hand.", "Das Netz liest das Internet.", "Die Hardware wird getauscht."], 0, "Dazu dient z. B. das Gradientenabstiegsverfahren mit Rückpropagation (Backpropagation).")
+CM = (40, 10, 5, 45)
+tp, fp, fn, tn = CM
+short("Ein Test erkannte 40 Kranke richtig (TP), 10 Gesunde fälschlich als krank (FP), 5 Kranke übersah er (FN), 45 Gesunde erkannte er richtig (TN). Wie viel Prozent aller 100 Fälle wurden richtig erkannt (Genauigkeit)?", ["85"], "(TP + TN) / alle = (40 + 45) / 100 = 85 %.")
+short("Bei demselben Test (TP = 40, FP = 10, FN = 5, TN = 45): Wie viel Prozent der tatsächlich Kranken wurden gefunden (Recall = TP / (TP + FN))? (gerundet auf ganze Prozent)", ["89"], "40 / 45 ≈ 0,889, also etwa 89 %.")
+mc("Warum ist die reine Genauigkeit bei seltenen Ereignissen (z. B. 1 % Betrugsfälle) allein kein gutes Maß?", ["Ein Modell, das nie Betrug meldet, hätte 99 % Genauigkeit, wäre aber nutzlos.", "Genauigkeit ist immer falsch.", "Seltene Ereignisse gibt es nicht.", "Genauigkeit kann man nicht berechnen."], 0, "Deshalb betrachtet man zusätzlich Precision und Recall.")
+mc("Wie nennt man Sprachmodelle wie ChatGPT-ähnliche Systeme, die große Textmengen verarbeiten?", ["Large Language Models (LLM)", "Datenbanksysteme", "Compiler", "Router"], 0, "Sie sagen auf Grundlage statistischer Muster das wahrscheinlich nächste Wort voraus.")
+tf("Ein LLM kann auch falsche Aussagen überzeugend formulieren („halluzinieren“), deshalb sollte man wichtige Angaben prüfen.", True, "Das Modell erzeugt wahrscheinliche Texte, es prüft Fakten nicht automatisch.")
+mc("Was ist beim Einsatz von KI-Werkzeugen für Hausaufgaben besonders wichtig?", ["Ergebnisse prüfen, Quellen nennen und die Nutzung nach den Regeln der Schule kennzeichnen.", "Alles ungeprüft übernehmen.", "Persönliche Daten unbedacht eingeben.", "Nie die Quelle angeben."], 0, "KI-Ausgaben können Fehler und Verzerrungen enthalten.")
+mc("Welches Risiko besteht bei Big-Data-Analysen mit KI für das Privatleben?", ["Aus vielen scheinbar harmlosen Daten lassen sich sensible Eigenschaften einer Person ableiten.", "Daten werden automatisch gelöscht.", "Die Rechnung dauert zu lang.", "Alle Daten sind anonym."], 0, "Daher sind Datensparsamkeit und Zweckbindung (DSGVO) wichtig.")
+mc("Welche Aussage über den Vergleich von regelbasierten Systemen und maschinellem Lernen stimmt?", ["Regelbasierte Systeme sind nachvollziehbar, lernende Systeme erkennen Muster, die man schwer als Regeln formuliert.", "Beide funktionieren ohne Daten.", "Maschinelles Lernen braucht keine Daten.", "Regelbasierte Systeme lernen selbstständig."], 0, "Welcher Ansatz passt, hängt von der Aufgabe ab.")
+free("Modelliere für einen Zoo eine kleine Wissensbasis in Prolog-Schreibweise: mindestens vier Fakten (z. B. Tiere und ihre Futterart) und eine Regel, die daraus etwas ableitet. Formuliere eine passende Anfrage.",
+     "Fakten: frisst(loewe, fleisch). frisst(zebra, gras). frisst(tiger, fleisch). frisst(elefant, gras). Regel: fleischfresser(X) :- frisst(X, fleisch). Anfrage: ?- fleischfresser(Wer). Antworten: loewe, tiger.",
+     ["mindestens vier Fakten", "Regel mit :- und Variable", "passende Anfrage", "erwartete Antwort genannt"])
+free("Erkläre den Unterschied zwischen überwachtem und unüberwachtem Lernen und nenne jeweils ein Beispiel. Was kann bei schlechten Trainingsdaten passieren?",
+     "Überwacht: Die Trainingsdaten haben die richtige Antwort (Label), z. B. Spam-Erkennung. Unüberwacht: keine Labels, das System findet Gruppen, z. B. Kundensegmente. Schlechte oder einseitige Daten führen zu Verzerrungen (Bias) und falschen Vorhersagen.",
+     ["Labels als Unterschied", "Beispiel überwacht", "Beispiel unüberwacht", "Folgen schlechter Daten"])
+
+
 def main(out_path):
-    pack = {"subject": "informatik", "version": 1, "title": "Informatik Klasse 9/10 (Gymnasium Thüringen)",
+    pack = {"subject": "informatik", "version": 1, "title": "Informatik Klasse 9/10 und 11/12 (Gymnasium Thüringen)",
             "source": "Lehrplan Informatik Gymnasium Thüringen (Klassenstufen 9–12, 2012; Wahlpflichtfach Kl. 9/10) "
-                      "und Erprobungsfassung Sek. II 2026; Themen aus Klasse 9/10",
+                      "und Erprobungsfassung Sek. II 2026; Themen aus Klasse 9/10 und der Qualifikationsphase (Klasse 11/12)",
             "topics": TOPICS, "tasks": T}
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

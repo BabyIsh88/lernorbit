@@ -11,15 +11,200 @@
   12
  ],
  "keywords": {
-  "konsum": ["beduerfnis", "gueter", "knappheit", "oekonomisches prinzip", "maximalprinzip", "minimalprinzip", "nachhaltigkeitsdreieck", "werbung", "konsument", "verkaufsstrategie"],
-  "geld": ["geld", "zahlungsverkehr", "girokonto", "bankgeschaeft", "haushaltsplan", "verschuldung", "schulden", "kredit", "sparen", "ueberweisung"],
-  "unternehmen": ["unternehmen", "wirtschaftskreislauf", "wertschoepfung", "produktionsfaktor", "wirtschaftssektor", "strukturwandel", "arbeitsteilung", "produzent"],
-  "markt": ["markt", "angebot", "nachfrage", "preisbildung", "gleichgewichtspreis", "monopol", "oligopol", "polypol", "marktform", "wettbewerb"],
-  "beruf": ["berufswahl", "beruf", "praktikum", "bewerbung", "ausbildung", "arbeitswelt", "lebenslauf", "studium", "berufsorientierung"],
-  "rechtsordnung": ["rechtsordnung", "funktion des rechts", "gericht", "rechtsgebiet", "zivilrecht", "strafprozess", "rechtsstaat", "gesetz"],
-  "minderjaehrige": ["geschaeftsfaehig", "rechtsfaehig", "deliktsfaehig", "strafmuendig", "taschengeld", "minderjaehrig", "jugendstrafrecht", "jugendschutz"],
-  "kaufvertrag": ["kaufvertrag", "willenserklaerung", "rechtsgeschaeft", "vertrag", "besitz", "eigentum", "sachmangel", "gewaehrleistung", "verbraucherschutz", "widerruf"],
-  "marktwirtschaft": ["marktwirtschaft", "wirtschaftsordnung", "planwirtschaft", "zentralverwaltungswirtschaft", "sozialstaat", "sozialversicherung", "magisches sechseck", "staatshaushalt", "steuern"],
-  "global": ["konjunktur", "globalisierung", "europaeische union", "binnenmarkt", "import", "export", "fuenf-sektoren", "sektoren-modell", "lieferkette", "welthandel"]
+  "konsum": [
+   "beduerfnis",
+   "gueter",
+   "knappheit",
+   "oekonomisches prinzip",
+   "maximalprinzip",
+   "minimalprinzip",
+   "nachhaltigkeitsdreieck",
+   "werbung",
+   "konsument",
+   "verkaufsstrategie"
+  ],
+  "geld": [
+   "geld",
+   "zahlungsverkehr",
+   "girokonto",
+   "bankgeschaeft",
+   "haushaltsplan",
+   "verschuldung",
+   "schulden",
+   "kredit",
+   "sparen",
+   "ueberweisung"
+  ],
+  "unternehmen": [
+   "unternehmen",
+   "wirtschaftskreislauf",
+   "wertschoepfung",
+   "produktionsfaktor",
+   "wirtschaftssektor",
+   "strukturwandel",
+   "arbeitsteilung",
+   "produzent"
+  ],
+  "markt": [
+   "markt",
+   "angebot",
+   "nachfrage",
+   "preisbildung",
+   "gleichgewichtspreis",
+   "monopol",
+   "oligopol",
+   "polypol",
+   "marktform",
+   "wettbewerb"
+  ],
+  "beruf": [
+   "berufswahl",
+   "beruf",
+   "praktikum",
+   "bewerbung",
+   "ausbildung",
+   "arbeitswelt",
+   "lebenslauf",
+   "studium",
+   "berufsorientierung"
+  ],
+  "rechtsordnung": [
+   "rechtsordnung",
+   "funktion des rechts",
+   "gericht",
+   "rechtsgebiet",
+   "zivilrecht",
+   "strafprozess",
+   "rechtsstaat",
+   "gesetz"
+  ],
+  "minderjaehrige": [
+   "geschaeftsfaehig",
+   "rechtsfaehig",
+   "deliktsfaehig",
+   "strafmuendig",
+   "taschengeld",
+   "minderjaehrig",
+   "jugendstrafrecht",
+   "jugendschutz"
+  ],
+  "kaufvertrag": [
+   "kaufvertrag",
+   "willenserklaerung",
+   "rechtsgeschaeft",
+   "vertrag",
+   "besitz",
+   "eigentum",
+   "sachmangel",
+   "gewaehrleistung",
+   "verbraucherschutz",
+   "widerruf"
+  ],
+  "marktwirtschaft": [
+   "marktwirtschaft",
+   "wirtschaftsordnung",
+   "planwirtschaft",
+   "zentralverwaltungswirtschaft",
+   "sozialstaat",
+   "sozialversicherung",
+   "magisches sechseck",
+   "staatshaushalt",
+   "steuern"
+  ],
+  "global": [
+   "konjunktur",
+   "globalisierung",
+   "europaeische union",
+   "binnenmarkt",
+   "import",
+   "export",
+   "fuenf-sektoren",
+   "sektoren-modell",
+   "lieferkette",
+   "welthandel"
+  ],
+  "sozmw_ziele": [
+   "marktwirtschaft",
+   "sozialstaat",
+   "magisches",
+   "wirtschaftsziel",
+   "tarif",
+   "mindestlohn",
+   "arbeitslos",
+   "sozialversicherung"
+  ],
+  "marktversagen": [
+   "strukturwandel",
+   "marktversagen",
+   "extern",
+   "nachhaltig",
+   "umweltpolitik",
+   "emissionshandel",
+   "klimaschutz"
+  ],
+  "kreislauf_bip": [
+   "kreislauf",
+   "bruttoinlandsprodukt",
+   "multiplikator",
+   "volkseinkommen",
+   "gesamtrechnung",
+   "aussenbeitrag"
+  ],
+  "konjunkturpolitik": [
+   "konjunktur",
+   "rezession",
+   "aufschwung",
+   "abschwung",
+   "staatshaushalt",
+   "schuldenbremse",
+   "keynes",
+   "geldpolitik",
+   "leitzins"
+  ],
+  "betrieb_kosten": [
+   "gruendung",
+   "rechtsform",
+   "aktiengesellschaft",
+   "fixkosten",
+   "variablekosten",
+   "breakeven",
+   "gewinnschwelle",
+   "standortfaktor",
+   "businessplan"
+  ],
+  "marketing_markt": [
+   "marketing",
+   "marktforschung",
+   "produktlebenszyklus",
+   "preisdifferenzierung",
+   "monopol",
+   "oligopol",
+   "polypol",
+   "kartell",
+   "fusion",
+   "zielgruppe"
+  ],
+  "finanz_bilanz": [
+   "finanzierung",
+   "bilanz",
+   "abschreibung",
+   "leasing",
+   "factoring",
+   "buchfuehrung",
+   "liquiditaet",
+   "rentabilitaet",
+   "eigenkapital"
+  ],
+  "vertrag_kauf_q": [
+   "vertrag",
+   "willenserklaerung",
+   "geschaeftsfaehig",
+   "kaufvertrag",
+   "sachmangel",
+   "gewaehrleistung",
+   "nacherfuellung",
+   "widerruf",
+   "lieferverzug"
+  ]
  }
 }

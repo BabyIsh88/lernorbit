@@ -9,15 +9,298 @@
   12
  ],
  "keywords": {
-  "basi": ["saluto", "begruess", "articol", "artikel", "plural", "genus", "numer", "zahlen", "presentar", "vorstellen"],
-  "presente": ["presente", "praesens", "konjug", "essere", "avere", "c'e", "ci sono", "domand", "fragewort", "verneinung"],
-  "famiglia": ["famiglia", "familie", "possessiv", "aspetto", "aussehen", "abbigliamento", "kleidung", "vestit", "compara", "personenbeschr"],
-  "scuola": ["scuola", "schule", "materi", "orario", "uhrzeit", "ore sono", "imperativ", "ordinal", "stundenplan"],
-  "tempo_libero": ["tempo libero", "freizeit", "hobby", "piacere", "piace", "modalverb", "potere", "volere", "dovere", "sport"],
-  "cibo": ["cibo", "mangiare", "essen", "spesa", "einkauf", "partitiv", "teilungsartikel", "cucina italiana", "ristorante", "mercato"],
-  "citta": ["citta", "stadt", "wegbeschreib", "indicazion", "preposizion", "praeposition", "tempo fa", "wetter", "stagion", "wohnort"],
-  "giornata": ["giornata", "tagesablauf", "riflessiv", "reflexiv", "routine", "alzarsi", "mi alzo", "quotidian"],
-  "passato": ["passato prossimo", "passato", "vergangenheit", "perfekt", "participio", "partizip", "ieri"],
-  "italia": ["italia", "landeskunde", "regioni", "region", "geografi", "roma", "venezia", "festa", "feste", "storia"]
+  "basi": [
+   "saluto",
+   "begruess",
+   "articol",
+   "artikel",
+   "plural",
+   "genus",
+   "numer",
+   "zahlen",
+   "presentar",
+   "vorstellen"
+  ],
+  "presente": [
+   "presente",
+   "praesens",
+   "konjug",
+   "essere",
+   "avere",
+   "c'e",
+   "ci sono",
+   "domand",
+   "fragewort",
+   "verneinung"
+  ],
+  "famiglia": [
+   "famiglia",
+   "familie",
+   "possessiv",
+   "aspetto",
+   "aussehen",
+   "abbigliamento",
+   "kleidung",
+   "vestit",
+   "compara",
+   "personenbeschr"
+  ],
+  "scuola": [
+   "scuola",
+   "schule",
+   "materi",
+   "orario",
+   "uhrzeit",
+   "ore sono",
+   "imperativ",
+   "ordinal",
+   "stundenplan"
+  ],
+  "tempo_libero": [
+   "tempo libero",
+   "freizeit",
+   "hobby",
+   "piacere",
+   "piace",
+   "modalverb",
+   "potere",
+   "volere",
+   "dovere",
+   "sport"
+  ],
+  "cibo": [
+   "cibo",
+   "mangiare",
+   "essen",
+   "spesa",
+   "einkauf",
+   "partitiv",
+   "teilungsartikel",
+   "cucina italiana",
+   "ristorante",
+   "mercato"
+  ],
+  "citta": [
+   "citta",
+   "stadt",
+   "wegbeschreib",
+   "indicazion",
+   "preposizion",
+   "praeposition",
+   "tempo fa",
+   "wetter",
+   "stagion",
+   "wohnort"
+  ],
+  "giornata": [
+   "giornata",
+   "tagesablauf",
+   "riflessiv",
+   "reflexiv",
+   "routine",
+   "alzarsi",
+   "mi alzo",
+   "quotidian"
+  ],
+  "passato": [
+   "passato prossimo",
+   "passato",
+   "vergangenheit",
+   "perfekt",
+   "participio",
+   "partizip",
+   "ieri"
+  ],
+  "italia": [
+   "italia",
+   "landeskunde",
+   "regioni",
+   "region",
+   "geografi",
+   "roma",
+   "venezia",
+   "festa",
+   "feste",
+   "storia"
+  ],
+  "tempi": [
+   "imperfetto",
+   "trapassato",
+   "futuro",
+   "zeiten",
+   "vergangenheit",
+   "zukunft",
+   "erzaehl"
+  ],
+  "condizionale": [
+   "condizionale",
+   "konditional",
+   "bedingung",
+   "wunsch",
+   "ipotesi",
+   "irreal",
+   "hoeflich"
+  ],
+  "congiuntivo": [
+   "congiuntivo",
+   "konjunktiv",
+   "meinung",
+   "hoffnung",
+   "zweifel",
+   "credo",
+   "spero"
+  ],
+  "pronomi": [
+   "pronom",
+   "objektpronom",
+   "relativ",
+   "indefinit",
+   "kombiniert",
+   "glielo"
+  ],
+  "forme": [
+   "passiv",
+   "impersonale",
+   "indirekte",
+   "adverb",
+   "mente",
+   "voce"
+  ],
+  "parole": [
+   "wortbildung",
+   "suffix",
+   "ordnungszahl",
+   "bruch",
+   "prozent",
+   "superlativ",
+   "zahlen",
+   "sammelzahl"
+  ],
+  "lavoro": [
+   "beruf",
+   "arbeitswelt",
+   "praktikum",
+   "bewerbung",
+   "lebenslauf",
+   "ausbildung",
+   "austausch",
+   "maturit"
+  ],
+  "viaggi": [
+   "reise",
+   "tourismus",
+   "hotel",
+   "bahnhof",
+   "restaurant",
+   "wegbeschreibung",
+   "postkarte",
+   "urlaub"
+  ],
+  "ambiente": [
+   "umwelt",
+   "klima",
+   "muelltrennung",
+   "natur",
+   "wetter",
+   "nachhaltig",
+   "ambiente",
+   "recycl"
+  ],
+  "media_societa": [
+   "medien",
+   "netzwerk",
+   "meinung",
+   "werte",
+   "zusammenleben",
+   "migration",
+   "tradition",
+   "brauch"
+  ],
+  "arte": [
+   "kunst",
+   "kultur",
+   "museum",
+   "film",
+   "literatur",
+   "renaissance",
+   "wissenschaft",
+   "musik"
+  ],
+  "q_remoto": [
+   "remoto",
+   "trapassato",
+   "concordanza",
+   "congiuntivo"
+  ],
+  "q_irreale": [
+   "congiuntivo",
+   "imperfetto",
+   "trapassato",
+   "ipotetico",
+   "irreal",
+   "bedingung"
+  ],
+  "q_sintassi": [
+   "gerundio",
+   "partizip",
+   "relativ",
+   "konnektor",
+   "connettiv",
+   "passiv",
+   "satzbau",
+   "nebensatz",
+   "infinito"
+  ],
+  "q_giovani": [
+   "giovani",
+   "maturit",
+   "zukunft",
+   "jugend",
+   "universit",
+   "studium",
+   "erasmus",
+   "freundschaft",
+   "volontariat",
+   "ehrenamt"
+  ],
+  "q_valori": [
+   "diritti",
+   "menschenrecht",
+   "demokratie",
+   "costituzione",
+   "verfassung",
+   "migration",
+   "integration",
+   "toleranz",
+   "solidari",
+   "religion"
+  ],
+  "q_europa": [
+   "risorgimento",
+   "europa",
+   "wirtschaft",
+   "wissenschaft",
+   "goethe"
+  ],
+  "q_cultura": [
+   "rinascimento",
+   "renaissance",
+   "kunst",
+   "dante",
+   "literatur",
+   "neorealismo",
+   "musik"
+  ],
+  "q_globale": [
+   "globali",
+   "nachhaltig",
+   "klima",
+   "umwelt",
+   "medien",
+   "social",
+   "datenschutz",
+   "arbeitsmarkt",
+   "digital"
+  ]
  }
 }

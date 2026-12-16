@@ -127,6 +127,95 @@
    "sozialer wandel",
    "solidar",
    "generationenvertrag"
+  ],
+  "sozialisation": [
+   "sozialisation",
+   "identitaet",
+   "rolle",
+   "rollen",
+   "soziologie",
+   "milgram",
+   "werte",
+   "erikson",
+   "piaget"
+  ],
+  "sozialer_wandel": [
+   "sozialer wandel",
+   "wandel",
+   "transformation",
+   "digitalisierung",
+   "individualisierung",
+   "wertewandel",
+   "demografi",
+   "strukturwandel",
+   "globalisierung"
+  ],
+  "ungleichheit": [
+   "ungleichheit",
+   "armut",
+   "schicht",
+   "milieu",
+   "klasse",
+   "bourdieu",
+   "chancengleich",
+   "mobilitaet",
+   "sozialstruktur"
+  ],
+  "sozialpolitik": [
+   "sozialpolitik",
+   "sozialstaat",
+   "sozialversicherung",
+   "rente",
+   "gerechtigkeit",
+   "solidar",
+   "rawls",
+   "grundsicherung",
+   "wohlfahrt",
+   "pflegeversicherung"
+  ],
+  "demokratietheorien": [
+   "demokratietheorie",
+   "herrschaft",
+   "diktatur",
+   "liberalismus",
+   "konservatismus",
+   "sozialismus",
+   "anarchismus",
+   "populismus",
+   "pluralismus",
+   "rousseau"
+  ],
+  "regierungssysteme": [
+   "regierungssystem",
+   "praesidentiell",
+   "parlamentarisch",
+   "wahlsystem",
+   "verhaeltniswahl",
+   "mehrheitswahl",
+   "partizipation",
+   "buergerrat",
+   "volksentscheid",
+   "medien"
+  ],
+  "eu_oberstufe": [
+   "europaeische union",
+   "kommission",
+   "europaparlament",
+   "binnenmarkt",
+   "schengen",
+   "maastricht",
+   "lissabon",
+   "brexit"
+  ],
+  "internationale_bez": [
+   "vereinte nationen",
+   "sicherheitsrat",
+   "frieden",
+   "konflikt",
+   "voelkerrecht",
+   "menschenrechte",
+   "klimapolitik",
+   "krieg"
   ]
  }
 }

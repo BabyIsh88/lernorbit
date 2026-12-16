@@ -143,6 +143,195 @@
    "taeuschung",
    "hoehlengleichnis",
    "diskriminier"
+  ],
+  "zeit": [
+   "lebenszeit",
+   "zeitverstaend",
+   "zeitmanag",
+   "tradition",
+   "fortschritt",
+   "beschleunig",
+   "lebensplan",
+   "wertewandel"
+  ],
+  "tod": [
+   "tod",
+   "sterb",
+   "trauer",
+   "organspend",
+   "hospiz",
+   "bestattung",
+   "jenseits",
+   "sterbehilfe"
+  ],
+  "glueck": [
+   "glueck",
+   "eudaimon",
+   "epikur",
+   "stoa",
+   "stoik",
+   "hedonis",
+   "tugendethik",
+   "aristoteles"
+  ],
+  "pflicht_nutzen": [
+   "kant",
+   "imperativ",
+   "pflichtethik",
+   "utilitar",
+   "nutzenethik",
+   "bentham",
+   "deontolog",
+   "konsequential"
+  ],
+  "menschenbilder": [
+   "menschenbild",
+   "hobbes",
+   "rousseau",
+   "locke",
+   "utopie",
+   "dystopie",
+   "gesellschaftsvertrag",
+   "gesellschaftsmodell"
+  ],
+  "hinduismus_buddhismus": [
+   "hindu",
+   "buddh",
+   "karma",
+   "wiedergeburt",
+   "nirwana",
+   "samsara",
+   "gandhi"
+  ],
+  "china_denken": [
+   "konfuz",
+   "daois",
+   "taois",
+   "laozi",
+   "fernoestlich",
+   "weltethos",
+   "asiatisch",
+   "chinesisch"
+  ],
+  "menschenwuerde": [
+   "wuerde",
+   "menschenrecht",
+   "diskursethik",
+   "habermas",
+   "schopenhauer",
+   "mitleidsethik",
+   "folter"
+  ],
+  "wahrheit": [
+   "wahrheit",
+   "sokrat",
+   "vorsokrat",
+   "thales",
+   "heraklit",
+   "logos",
+   "sophist",
+   "welterklaer"
+  ],
+  "gerechtigkeit": [
+   "gerechtigkeit",
+   "rawls",
+   "global",
+   "fairtrade",
+   "teilhabe",
+   "selbstbeschraenk",
+   "generationen",
+   "inklusion"
+  ],
+  "erkenntnis": [
+   "erkenntnis",
+   "descartes",
+   "rationalismus",
+   "empirismus",
+   "wahrnehmung",
+   "skeptizismus",
+   "popper",
+   "hoehlengleichnis"
+  ],
+  "argumentation": [
+   "argument",
+   "argumentation",
+   "fehlschluss",
+   "logik",
+   "wahrheit",
+   "pseudowissenschaft",
+   "quellenkritik",
+   "manipulation",
+   "these"
+  ],
+  "freiheit": [
+   "freiheit",
+   "willensfreiheit",
+   "determinismus",
+   "determination",
+   "autonomie",
+   "verantwortung",
+   "bieri",
+   "hirnforschung",
+   "libet"
+  ],
+  "demokratie": [
+   "demokratie",
+   "gerechtigkeit",
+   "gewaltenteilung",
+   "weber",
+   "gesinnungsethik",
+   "verantwortungsethik",
+   "rawls",
+   "toleranz",
+   "zivilcourage",
+   "partizipation"
+  ],
+  "oekonomie": [
+   "oekonomie",
+   "wirtschaftsethik",
+   "nachhaltigkeit",
+   "marktwirtschaft",
+   "konsum",
+   "fairer",
+   "handel",
+   "jonas",
+   "wissenschaftsethik",
+   "klimaschutz"
+  ],
+  "religionsphilo": [
+   "religion",
+   "transzendenz",
+   "gottesbeweis",
+   "theodizee",
+   "feuerbach",
+   "atheismus",
+   "agnostizismus",
+   "glaube",
+   "toleranz",
+   "aufklaerung"
+  ],
+  "anthropologie": [
+   "anthropologie",
+   "menschenbild",
+   "mensch",
+   "maengelwesen",
+   "plessner",
+   "gehlen",
+   "sozialisation",
+   "eudaimonia",
+   "gelungenes"
+  ],
+  "biotechnik": [
+   "bioethik",
+   "gentechnik",
+   "crispr",
+   "enhancement",
+   "kuenstliche",
+   "intelligenz",
+   "medizinethik",
+   "datenschutz",
+   "algorithmus",
+   "technikethik"
   ]
  }
 }

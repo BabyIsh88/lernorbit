@@ -1,0 +1,171 @@
+{
+ "subject_words": [],
+ "keywords": {
+  "kohlenstoff": [
+   "kohlenstoff",
+   "diamant",
+   "graphit",
+   "fulleren",
+   "kohlenstoffdioxid",
+   "kohlenstoffkreislauf",
+   "carbonat"
+  ],
+  "stoechiometrie": [
+   "stoechiometr",
+   "stoffmenge",
+   "molar",
+   "molvolumen",
+   "masseberechn",
+   "volumenberechn"
+  ],
+  "alkane": [
+   "alkan",
+   "methan",
+   "ethan",
+   "propan",
+   "butan",
+   "homolog",
+   "nomenklatur",
+   "isomer"
+  ],
+  "alkene": [
+   "alken",
+   "ethen",
+   "doppelbindung",
+   "addition",
+   "alkin",
+   "ethin",
+   "polymer"
+  ],
+  "alkohole": [
+   "alkohol",
+   "ethanol",
+   "methanol",
+   "hydroxy",
+   "alkanol",
+   "gaerung"
+  ],
+  "carbonsaeuren": [
+   "carbonsaeur",
+   "essigsaeur",
+   "ester",
+   "veresterung",
+   "carboxy",
+   "fruchtester"
+  ],
+  "bronsted": [
+   "bronsted",
+   "protolyse",
+   "protonen",
+   "ph-wert",
+   "neutralisation",
+   "titration",
+   "korrespondier",
+   "ampholyt"
+  ],
+  "redox": [
+   "redox",
+   "oxidation",
+   "reduktion",
+   "elektronenuebergang",
+   "oxidationszahl",
+   "galvan",
+   "elektrolyse"
+  ],
+  "reaktionsgeschwindigkeit": [
+   "reaktionsgeschwindigkeit",
+   "katalysator",
+   "aktivierungsenergie",
+   "rgt",
+   "enzym",
+   "zerteilungsgrad"
+  ],
+  "atombau_bindung": [
+   "orbital",
+   "elektronenkonfig",
+   "elektronenpaar",
+   "bindung",
+   "ionenbindung",
+   "metallbindung",
+   "wasserstoffbruecke",
+   "zwischenmolekular",
+   "flammenfaerbung"
+  ],
+  "energetik": [
+   "enthalpie",
+   "energetik",
+   "kalorimet",
+   "entropie",
+   "gibbs",
+   "exotherm",
+   "endotherm",
+   "bildungsenthalpie"
+  ],
+  "gleichgewicht": [
+   "gleichgewicht",
+   "massenwirkung",
+   "chatelier",
+   "reaktionsgeschwindigkeit",
+   "kinetik",
+   "katalys",
+   "loeslichkeit",
+   "konzentration",
+   "ammoniaksynthese"
+  ],
+  "saeure_base_gg": [
+   "puffer",
+   "protolyse",
+   "autoprotolyse",
+   "ampholyt",
+   "bronsted",
+   "pks",
+   "ph-wert"
+  ],
+  "titration": [
+   "titration",
+   "massloesung",
+   "indikator",
+   "aequivalenzpunkt",
+   "buerette",
+   "konzentrationsbestimmung",
+   "leitfaehigkeit",
+   "analytik"
+  ],
+  "redox_elektro": [
+   "redox",
+   "oxidationszahl",
+   "galvanisch",
+   "spannungsreihe",
+   "elektrolyse",
+   "korrosion",
+   "daniell",
+   "brennstoffzelle",
+   "akkumulator",
+   "standardpotenzial"
+  ],
+  "organik_q": [
+   "alkohol",
+   "aldehyd",
+   "keton",
+   "carbonsaeure",
+   "ester",
+   "substitution",
+   "addition",
+   "eliminierung",
+   "nomenklatur",
+   "radikal"
+  ],
+  "biomolekuele": [
+   "protein",
+   "aminosaeure",
+   "peptid",
+   "kohlenhydrat",
+   "glucose",
+   "staerke",
+   "cellulose",
+   "kunststoff",
+   "polymer",
+   "recycling"
+  ]
+ }
+}

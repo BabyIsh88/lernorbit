@@ -1,16 +1,281 @@
 {
- "subject_words": ["russisch", "russ"],
- "grades": [6, 12],
+ "subject_words": [
+  "russisch",
+  "russ"
+ ],
+ "grades": [
+  6,
+  12
+ ],
  "keywords": {
-  "alphabet": ["alphabet", "kyrill", "buchstab", "schreibschrift", "lesetechn", "ausspr", "betonung"],
-  "begruessung": ["begruess", "vorstell", "hoeflich", "verabschied", "personalpron", "anrede", "kennenlern"],
-  "familie": ["familie", "genus", "possessiv", "geschlecht", "u menja", "genitiv", "personenbeschr", "adjektiv"],
-  "schule": ["schule", "unterricht", "schulsach", "plural", "mehrzahl", "schulfach", "stundenplan"],
-  "verben": ["konjugation", "verb", "praesens", "gegenwart", "e-konj", "i-konj", "verneinung"],
-  "freizeit": ["freizeit", "hobby", "sport", "musik", "meinung", "nravitsja", "vorschlag"],
-  "essen": ["essen", "trinken", "speise", "kueche", "akkusativ", "restaurant", "lebensmittel", "mahlzeit"],
-  "stadt": ["stadt", "wohnort", "praepositiv", "wegbeschr", "orientier", "verkehr", "moskau", "sehenswuerd"],
-  "zahlen": ["zahl", "uhrzeit", "alter", "wochentag", "datum", "preis", "rubel"],
-  "zeiten": ["vergangenheit", "praeteritum", "futur", "zukunft", "aspekt", "erlebnis", "wochenende"]
+  "alphabet": [
+   "alphabet",
+   "kyrill",
+   "buchstab",
+   "schreibschrift",
+   "lesetechn",
+   "ausspr",
+   "betonung"
+  ],
+  "begruessung": [
+   "begruess",
+   "vorstell",
+   "hoeflich",
+   "verabschied",
+   "personalpron",
+   "anrede",
+   "kennenlern"
+  ],
+  "familie": [
+   "familie",
+   "genus",
+   "possessiv",
+   "geschlecht",
+   "u menja",
+   "genitiv",
+   "personenbeschr",
+   "adjektiv"
+  ],
+  "schule": [
+   "schule",
+   "unterricht",
+   "schulsach",
+   "plural",
+   "mehrzahl",
+   "schulfach",
+   "stundenplan"
+  ],
+  "verben": [
+   "konjugation",
+   "verb",
+   "praesens",
+   "gegenwart",
+   "e-konj",
+   "i-konj",
+   "verneinung"
+  ],
+  "freizeit": [
+   "freizeit",
+   "hobby",
+   "sport",
+   "musik",
+   "meinung",
+   "nravitsja",
+   "vorschlag"
+  ],
+  "essen": [
+   "essen",
+   "trinken",
+   "speise",
+   "kueche",
+   "akkusativ",
+   "restaurant",
+   "lebensmittel",
+   "mahlzeit"
+  ],
+  "stadt": [
+   "stadt",
+   "wohnort",
+   "praepositiv",
+   "wegbeschr",
+   "orientier",
+   "verkehr",
+   "moskau",
+   "sehenswuerd"
+  ],
+  "zahlen": [
+   "zahl",
+   "uhrzeit",
+   "alter",
+   "wochentag",
+   "datum",
+   "preis",
+   "rubel"
+  ],
+  "zeiten": [
+   "vergangenheit",
+   "praeteritum",
+   "futur",
+   "zukunft",
+   "aspekt",
+   "erlebnis",
+   "wochenende"
+  ],
+  "aspekte": [
+   "aspekt",
+   "vollendet",
+   "unvollendet",
+   "perfektiv",
+   "imperfektiv",
+   "вид"
+  ],
+  "reflexiv": [
+   "reflexiv",
+   "-ся",
+   "kurzform",
+   "passivpartizip",
+   "возвратн"
+  ],
+  "vergleich": [
+   "komparativ",
+   "superlativ",
+   "vergleich",
+   "aussehen",
+   "charakter",
+   "внешност"
+  ],
+  "satz": [
+   "satzgefuege",
+   "nebensatz",
+   "relativsatz",
+   "который",
+   "чтобы",
+   "если",
+   "konditional"
+  ],
+  "bewegung": [
+   "bewegungsverb",
+   "verben der bewegung",
+   "идти",
+   "ехать",
+   "reise",
+   "weg beschreiben",
+   "транспорт"
+  ],
+  "meinung": [
+   "meinung",
+   "argument",
+   "diskussion",
+   "debatte",
+   "мнение",
+   "stellungnahme"
+  ],
+  "medien": [
+   "medien",
+   "soziale netzwerk",
+   "internet",
+   "smartphone",
+   "kuenstliche intelligenz",
+   "сми"
+  ],
+  "umwelt": [
+   "umwelt",
+   "natur",
+   "wetter",
+   "klima",
+   "природа",
+   "погода",
+   "экология"
+  ],
+  "beruf": [
+   "beruf",
+   "praktikum",
+   "zukunft",
+   "bewerbung",
+   "профессия",
+   "работа"
+  ],
+  "kultur": [
+   "kultur",
+   "literatur",
+   "musik",
+   "kunst",
+   "feste",
+   "праздник",
+   "пушкин"
+  ],
+  "geografie": [
+   "geografie",
+   "landeskunde",
+   "russland",
+   "moskau",
+   "petersburg",
+   "sibirien",
+   "persoenlichkeit"
+  ],
+  "partizip": [
+   "partizip",
+   "partizipial",
+   "partizipien",
+   "partizipialkonstruktion",
+   "passivpartizip",
+   "aktivpartizip",
+   "adjektivpartizip"
+  ],
+  "deepr": [
+   "adverbialpartizip",
+   "gerundium",
+   "satzverkuerzung",
+   "nebenhandlung",
+   "gleichzeitig",
+   "vorzeitig"
+  ],
+  "pref": [
+   "praefix",
+   "praefigiert",
+   "bewegungsverb",
+   "verben der bewegung",
+   "ankommen",
+   "weggehen",
+   "aspektpaar"
+  ],
+  "praep": [
+   "praeposition",
+   "praepositionen",
+   "kasus",
+   "genitiv",
+   "dativ",
+   "instrumental",
+   "rektion",
+   "kasusgebrauch"
+  ],
+  "werte": [
+   "menschenrecht",
+   "demokratie",
+   "freiheit",
+   "toleranz",
+   "migration",
+   "integration",
+   "engagement",
+   "ehrenamt",
+   "solidaritaet",
+   "fluechtling"
+  ],
+  "beziehungen": [
+   "beziehungen",
+   "nachkriegs",
+   "wiedervereinigung",
+   "sowjetunion",
+   "mauer",
+   "partnerstadt",
+   "schueleraustausch",
+   "russlanddeutsch",
+   "zusammenarbeit",
+   "ostpolitik"
+  ],
+  "arbeit": [
+   "arbeitswelt",
+   "beruf",
+   "bewerbung",
+   "lebenslauf",
+   "studium",
+   "wissenschaft",
+   "forschung",
+   "technik",
+   "praktikum",
+   "stipendium"
+  ],
+  "epochen": [
+   "epoche",
+   "romantik",
+   "realismus",
+   "impressionismus",
+   "naturalismus",
+   "literatur",
+   "malerei",
+   "dichter",
+   "schriftsteller",
+   "roman"
+  ]
  }
 }

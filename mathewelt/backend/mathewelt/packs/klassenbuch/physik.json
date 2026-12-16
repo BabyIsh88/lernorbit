@@ -1,0 +1,195 @@
+{
+ "subject_words": [],
+ "keywords": {
+  "induktion": [
+   "induktion",
+   "generator",
+   "transformator",
+   "lenz",
+   "wechselspannung",
+   "wechselstrom",
+   "spule",
+   "dynamo"
+  ],
+  "energieversorgung": [
+   "halbleiter",
+   "solarzelle",
+   "fotovoltaik",
+   "photovoltaik",
+   "stromkosten",
+   "stromnetz",
+   "energieversorgung",
+   "diode",
+   "stromspeicher",
+   "kraftwerk"
+  ],
+  "bewegungen": [
+   "gleichfoermig",
+   "beschleunig",
+   "freier fall",
+   "kreisbewegung",
+   "wurf",
+   "bezugssystem",
+   "bewegungsart",
+   "drehzahl"
+  ],
+  "newton": [
+   "newton",
+   "traegheit",
+   "wechselwirkung",
+   "grundgesetz",
+   "radialkraft",
+   "geneigte",
+   "kraeftezerlegung",
+   "hangabtrieb"
+  ],
+  "gravitation": [
+   "gravitation",
+   "kepler",
+   "gezeiten",
+   "massenanziehung",
+   "ebbe",
+   "schwerelos"
+  ],
+  "radioaktivitaet": [
+   "radioaktiv",
+   "halbwertszeit",
+   "isotop",
+   "zerfall",
+   "strahlenschutz",
+   "kernspaltung",
+   "kernfusion",
+   "atomkern",
+   "ionisierend"
+  ],
+  "kosmos": [
+   "sonnenaufbau",
+   "sternentwicklung",
+   "sternentstehung",
+   "galaxie",
+   "milchstrasse",
+   "universum",
+   "urknall",
+   "parallaxe",
+   "supernova",
+   "kosmos"
+  ],
+  "erhaltungssaetze": [
+   "erhaltungssatz",
+   "energieerhaltung",
+   "impuls",
+   "goldene",
+   "hebel",
+   "flaschenzug",
+   "perpetuum",
+   "kraftwandler"
+  ],
+  "schwingungen_wellen": [
+   "schwingung",
+   "pendel",
+   "welle",
+   "schall",
+   "frequenz",
+   "amplitude",
+   "akustik",
+   "laerm"
+  ],
+  "strahlung_klima": [
+   "spektrum",
+   "elektromagnetisch",
+   "infrarot",
+   "ultraviolett",
+   "treibhaus",
+   "strahlungshaushalt",
+   "klima",
+   "albedo"
+  ],
+  "elfeld": [
+   "elektrisches feld",
+   "feldstaerke",
+   "kondensator",
+   "kapazitaet",
+   "coulomb",
+   "plattenkondensator",
+   "elementarladung",
+   "influenz"
+  ],
+  "magfeld": [
+   "magnetfeld",
+   "lorentz",
+   "induktion",
+   "flussdichte",
+   "spule",
+   "transformator",
+   "generator",
+   "selbstinduktion"
+  ],
+  "wellen_optik": [
+   "schwingung",
+   "pendel",
+   "resonanz",
+   "welle",
+   "interferenz",
+   "doppelspalt",
+   "beugung",
+   "gitter",
+   "dopplereffekt",
+   "schwingkreis"
+  ],
+  "quanten": [
+   "photoeffekt",
+   "photon",
+   "quant",
+   "planck",
+   "materiewelle",
+   "de broglie",
+   "unschaerfe",
+   "welle teilchen",
+   "austrittsarbeit"
+  ],
+  "atomhuelle": [
+   "atommodell",
+   "rutherford",
+   "energieniveau",
+   "spektrum",
+   "spektrallinie",
+   "franck",
+   "laser",
+   "orbital"
+  ],
+  "kernphysik": [
+   "kernphysik",
+   "massendefekt",
+   "bindungsenergie",
+   "halbwertszeit",
+   "zerfall",
+   "radioaktiv",
+   "kernspaltung",
+   "fusion",
+   "strahlenschutz",
+   "dosis"
+  ],
+  "relativitaet": [
+   "relativitaet",
+   "einstein",
+   "zeitdilatation",
+   "laengenkontraktion",
+   "lichtgeschwindigkeit",
+   "lorentz faktor",
+   "inertialsystem",
+   "raumzeit"
+  ],
+  "thermodynamik": [
+   "thermodynamik",
+   "gasgesetz",
+   "ideales gas",
+   "hauptsatz",
+   "entropie",
+   "waermekraftmaschine",
+   "wirkungsgrad",
+   "carnot",
+   "isotherm",
+   "adiabatisch"
+  ]
+ }
+}
