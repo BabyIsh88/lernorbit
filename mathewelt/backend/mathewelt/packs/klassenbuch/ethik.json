@@ -143,6 +143,104 @@
    "taeuschung",
    "hoehlengleichnis",
    "diskriminier"
+  ],
+  "zeit": [
+   "lebenszeit",
+   "zeitverstaend",
+   "zeitmanag",
+   "tradition",
+   "fortschritt",
+   "beschleunig",
+   "lebensplan",
+   "wertewandel"
+  ],
+  "tod": [
+   "tod",
+   "sterb",
+   "trauer",
+   "organspend",
+   "hospiz",
+   "bestattung",
+   "jenseits",
+   "sterbehilfe"
+  ],
+  "glueck": [
+   "glueck",
+   "eudaimon",
+   "epikur",
+   "stoa",
+   "stoik",
+   "hedonis",
+   "tugendethik",
+   "aristoteles"
+  ],
+  "pflicht_nutzen": [
+   "kant",
+   "imperativ",
+   "pflichtethik",
+   "utilitar",
+   "nutzenethik",
+   "bentham",
+   "deontolog",
+   "konsequential"
+  ],
+  "menschenbilder": [
+   "menschenbild",
+   "hobbes",
+   "rousseau",
+   "locke",
+   "utopie",
+   "dystopie",
+   "gesellschaftsvertrag",
+   "gesellschaftsmodell"
+  ],
+  "hinduismus_buddhismus": [
+   "hindu",
+   "buddh",
+   "karma",
+   "wiedergeburt",
+   "nirwana",
+   "samsara",
+   "gandhi"
+  ],
+  "china_denken": [
+   "konfuz",
+   "daois",
+   "taois",
+   "laozi",
+   "fernoestlich",
+   "weltethos",
+   "asiatisch",
+   "chinesisch"
+  ],
+  "menschenwuerde": [
+   "wuerde",
+   "menschenrecht",
+   "diskursethik",
+   "habermas",
+   "schopenhauer",
+   "mitleidsethik",
+   "folter"
+  ],
+  "wahrheit": [
+   "wahrheit",
+   "sokrat",
+   "vorsokrat",
+   "thales",
+   "heraklit",
+   "logos",
+   "sophist",
+   "welterklaer"
+  ],
+  "gerechtigkeit": [
+   "gerechtigkeit",
+   "rawls",
+   "global",
+   "fairtrade",
+   "teilhabe",
+   "selbstbeschraenk",
+   "generationen",
+   "inklusion"
   ]
  }
 }

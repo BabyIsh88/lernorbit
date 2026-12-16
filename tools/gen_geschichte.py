@@ -1,10 +1,13 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/geschichte.json (Geschichte, Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/geschichte.json (Geschichte, Gymnasium Thüringen, Klasse 5 bis 10).
 
 Aufruf: python tools/gen_geschichte.py mathewelt/backend/mathewelt/packs/geschichte.json
 
 Grundlage ist der Lehrplan Geschichte Gymnasium Thüringen (Erprobungsfassung, Stand 14.08.2026), Abschnitt 2.2.2,
 Lernbereiche I bis VII der Klassenstufen 7/8. Dazu kommen zwei Wiederholungsthemen aus Klasse 5/6 (Römer, Mittelalter;
 das Mittelalter stand im alten Plan von 2012 noch in Klasse 7/8).
+Klasse 9 und 10 (Abschnitte 2.3.2 und 2.4.2): Der Lehrplan trennt die beiden Klassen, deshalb haben diese Themen
+grade "9" bzw. "10". Klasse 9: Zwischenkriegszeit, Weimarer Republik, Nationalsozialismus und Zweiter Weltkrieg.
+Klasse 10: Nachkriegszeit, Kalter Krieg, die beiden deutschen Staaten und die Friedliche Revolution 1989/90.
 
 Jahreszahlen fragt year() ab: Die Zahl muss genau stimmen (strict, keine Tippfehler-Toleranz). Umstrittene Zahlen
 (Opferzahlen, Bevölkerungsverluste, Datum des Thesenanschlags an der Tür) werden bewusst nicht abgefragt.
@@ -83,6 +86,17 @@ TOPICS = [
     {"id": "nationalstaat", "name": "Wiener Kongress, Vormärz und Revolution 1848/49", "grade": "7/8"},
     {"id": "kaiserreich", "name": "Reichsgründung und Deutsches Kaiserreich", "grade": "7/8"},
     {"id": "imperialismus", "name": "Imperialismus und Erster Weltkrieg", "grade": "7/8"},
+    # ---- Klasse 9 und 10 (Lehrplan 2026, Abschnitte 2.3.2 und 2.4.2)
+    {"id": "zwischenkrieg", "name": "Europa und die Welt in der Zwischenkriegszeit", "grade": "9"},
+    {"id": "weimar", "name": "Weimarer Republik: Revolution, Verfassung und Krisenjahre 1918–1923", "grade": "9"},
+    {"id": "weimarkrise", "name": "Weimarer Republik: Goldene Zwanziger, Krise und Untergang 1924–1933", "grade": "9"},
+    {"id": "nsdiktatur", "name": "NS-Diktatur: Machtübernahme, Ideologie, Propaganda und Terror", "grade": "9"},
+    {"id": "holocaust", "name": "Verfolgung, Holocaust und Widerstand", "grade": "9"},
+    {"id": "weltkrieg2", "name": "NS-Außenpolitik und Zweiter Weltkrieg", "grade": "9"},
+    {"id": "nachkrieg", "name": "Deutschland nach 1945: Besatzungszeit und doppelte Staatsgründung", "grade": "10"},
+    {"id": "kalterkrieg", "name": "Kalter Krieg: Supermächte zwischen Konfrontation und Entspannung", "grade": "10"},
+    {"id": "teilung", "name": "Zwei deutsche Staaten 1949–1989: Demokratie und Diktatur im Vergleich", "grade": "10"},
+    {"id": "einheit", "name": "Friedliche Revolution 1989/90 und Deutsche Einheit", "grade": "10"},
 ]
 
 # ------------------------------------------------------------------ Römisches Reich (Wiederholung)
@@ -1666,9 +1680,1487 @@ free("Erkläre den Unterschied zwischen Anlass und Ursachen des Ersten Weltkrieg
      ["Attentat von Sarajevo als Anlass genannt", "mindestens zwei Ursachen genannt"])
 
 
+# ================================================================== Klasse 9 und 10
+# ------------------------------------------------------------------ Zwischenkriegszeit (Klasse 9, LB I)
+topic("zwischenkrieg")
+mc("Welchen Zeitraum bezeichnet man als „Zwischenkriegszeit“?", ["1918 bis 1939", "1871 bis 1914", "1945 bis 1949", "1914 bis 1918"], 0,
+   "Gemeint sind die gut 20 Jahre zwischen dem Ende des Ersten Weltkriegs 1918 und dem Beginn des Zweiten Weltkriegs 1939.",
+   "Zwischen welchen beiden Kriegen?")
+mc("Wie nennt man die Friedensverträge, die 1919/20 in Orten rund um Paris mit den Verlierern des Ersten Weltkriegs geschlossen wurden?",
+   ["Pariser Vorortverträge", "Wiener Kongressakte", "Römische Verträge", "Westfälischer Frieden"], 0,
+   "Die Verträge wurden in Schlössern bei Paris unterzeichnet, z. B. in Versailles, Saint-Germain und Trianon.",
+   "Die Orte liegen am Rand von Paris.")
+match("Ordne die Pariser Vorortverträge dem jeweiligen Verliererstaat zu.",
+      [["Versailles", "Deutsches Reich"], ["Saint-Germain", "Österreich"], ["Trianon", "Ungarn"], ["Neuilly", "Bulgarien"],
+       ["Sèvres", "Osmanisches Reich"]],
+      "Jeder Verlierer bekam einen eigenen Vertrag. Die Verlierer durften an den Verhandlungen nicht teilnehmen.",
+      "Versailles kennst du schon aus der Reichsgründung 1871.")
+tf("Die besiegten Staaten verhandelten 1919 gleichberechtigt mit den Siegern über die Friedensverträge.", False,
+   "Falsch. Die Sieger legten die Bedingungen fest. Deutschland durfte nur schriftlich Einwände erheben. Viele Deutsche sprachen deshalb von einem „Diktatfrieden“.", "Denke an den Begriff „Diktatfrieden“.")
+mc("Welcher Grundsatz des US-Präsidenten Wilson sollte bei der Neuordnung Europas nach 1918 eine wichtige Rolle spielen?",
+   ["das Selbstbestimmungsrecht der Völker", "das Gottesgnadentum der Könige", "das Recht des Stärkeren", "die Herrschaft der Kolonialmächte"], 0,
+   "Jedes Volk sollte selbst über seinen Staat bestimmen dürfen. In der Praxis wurde der Grundsatz aber nicht überall angewandt, z. B. durften Österreich und Deutschland sich nicht zusammenschließen.",
+   "Es steht in Wilsons „Vierzehn Punkten“.")
+multi("Welche Staaten entstanden nach dem Ersten Weltkrieg neu oder wieder als unabhängige Staaten? (mehrere richtig)",
+      ["Polen", "Tschechoslowakei", "Jugoslawien (zuerst Königreich der Serben, Kroaten und Slowenen)", "Frankreich", "Spanien"], [0, 1, 2],
+      "Mit dem Zerfall Österreich-Ungarns, des Russischen und des Osmanischen Reiches entstanden in Mittel- und Osteuropa viele neue Staaten. Frankreich und Spanien gab es schon lange.",
+      "Denke an Mittel- und Osteuropa.")
+mc("Welcher Vielvölkerstaat zerfiel 1918 in mehrere Nationalstaaten?", ["Österreich-Ungarn", "Großbritannien", "die Schweiz", "Frankreich"], 0,
+   "Aus Österreich-Ungarn gingen u. a. Österreich, Ungarn und die Tschechoslowakei hervor. Gebiete kamen auch an Polen, Rumänien, Italien und Jugoslawien.",
+   "Er hatte einen Kaiser in Wien.")
+multi("Welche Großreiche gingen infolge des Ersten Weltkriegs unter? (mehrere richtig)",
+      ["Österreich-Ungarn", "das Osmanische Reich", "das Russische Zarenreich", "das Britische Weltreich", "die USA"], [0, 1, 2],
+      "Das Zarenreich endete mit der Revolution 1917, Österreich-Ungarn 1918, das Osmanische Reich bis 1922. Großbritannien blieb Weltmacht.", "Welche Kaiser und Sultane verloren ihren Thron?")
+tf("Polen war vor 1918 über 120 Jahre lang zwischen Russland, Preußen und Österreich aufgeteilt und kein eigener Staat.", True,
+   "Richtig. Nach den Teilungen im 18. Jahrhundert gab es keinen polnischen Staat mehr. 1918 entstand Polen neu.", "Denke an die drei Teilungen Polens im 18. Jahrhundert.")
+short("Wie hieß die internationale Organisation, die 1920 gegründet wurde, um Kriege durch Verhandlungen zu verhindern?",
+      ["Völkerbund", "der Völkerbund"],
+      "Der Völkerbund hatte seinen Sitz in Genf. Er war ein Vorläufer der heutigen Vereinten Nationen (UNO).", "Ein Bund der Völker.")
+mc("In welcher Stadt hatte der Völkerbund seinen Sitz?", ["Genf", "New York", "Paris", "Berlin"], 0,
+   "Der Völkerbund tagte in Genf in der Schweiz. Die heutige UNO hat ihren Hauptsitz dagegen in New York.", "Die Stadt liegt in der Schweiz.")
+mc("Warum war der Völkerbund von Anfang an geschwächt?", ["Die USA traten ihm nie bei und er hatte keine eigenen Truppen.",
+   "Er durfte keine Versammlungen abhalten.", "Nur Deutschland war Mitglied.", "Er wurde schon 1921 wieder aufgelöst."], 0,
+   "Der US-Senat lehnte den Beitritt ab. Ohne Armee konnte der Völkerbund Angreifer kaum stoppen, z. B. Italien in Äthiopien 1935.", "Welches mächtige Land fehlte, und womit hätte man Angreifer stoppen können?")
+match("Ordne die Begriffe zur Demokratie und Diktatur zu.",
+      [["Gewaltenteilung", "Gesetzgebung, Regierung und Gerichte sind getrennt."], ["Pressefreiheit", "Zeitungen dürfen die Regierung kritisieren."],
+       ["Einparteienstaat", "Nur eine Partei ist erlaubt."], ["Zensur", "Der Staat kontrolliert, was veröffentlicht wird."],
+       ["Geheimpolizei", "überwacht und verfolgt Gegner der Regierung"]],
+      "Die ersten beiden sind Kennzeichen einer Demokratie, die letzten drei typisch für eine Diktatur.", "Überlege bei jedem Begriff: Schützt er die Freiheit oder schränkt er sie ein?")
+mc("Was ist ein Kennzeichen einer Demokratie?", ["freie, geheime Wahlen zwischen mehreren Parteien", "Herrschaft einer einzigen Partei",
+   "Verbot von Kritik an der Regierung", "Gerichte, die der Regierung gehorchen müssen"], 0,
+   "In einer Demokratie geht die Staatsgewalt vom Volk aus. Das Volk kann die Regierung in freien Wahlen abwählen.", "In einer Demokratie hat das Volk die Wahl.")
+mc("Was ist eine Diktatur?", ["eine Herrschaft, in der eine Person oder Gruppe ohne Kontrolle durch Wahlen, Parlament und freie Gerichte regiert",
+   "eine Regierung, die alle vier Jahre gewählt wird", "ein Staat ohne Regierung", "ein Bündnis mehrerer Staaten"], 0,
+   "Das Wort kommt vom lateinischen „dictator“. In einer Diktatur fehlen Gewaltenteilung und gesicherte Grundrechte.",
+   "Denke an das Gegenteil von Demokratie.")
+mc("Was bedeutet „totalitär“?", ["Der Staat will alle Lebensbereiche der Menschen kontrollieren und sie nach seiner Ideologie formen.",
+   "Der Staat ist besonders klein.", "Alle Bürger dürfen mitbestimmen.", "Der Staat mischt sich nie in das Leben der Menschen ein."], 0,
+   "Totalitäre Diktaturen wollen nicht nur Gehorsam, sondern die „ganze“ (totale) Zustimmung: in Schule, Freizeit, Arbeit und Familie.",
+   "Das Wort „total“ steckt darin.")
+cloze("In einer Demokratie sind die drei Gewalten getrennt: die gesetzgebende Gewalt (___), die ausführende Gewalt (___) und die rechtsprechende Gewalt (Gerichte).",
+      [["Parlament", "Legislative", "Volksvertretung"], ["Regierung", "Exekutive"]],
+      "Die Gewaltenteilung geht auf Montesquieu zurück. Sie verhindert, dass eine Stelle die ganze Macht hat.",
+      "Wer macht die Gesetze, wer führt sie aus?")
+short("Wie hieß der Politiker, der ab 1922 in Italien an die Macht kam und eine faschistische Diktatur errichtete?",
+      ["Mussolini", "Benito Mussolini"],
+      "Benito Mussolini wurde 1922 Ministerpräsident. Er ließ sich „Duce“ (Führer) nennen.", "Vorname: Benito.")
+year("In welchem Jahr fand der „Marsch auf Rom“ statt, nach dem Mussolini Regierungschef wurde?", 1922,
+     "Im Oktober 1922 zogen faschistische Anhänger nach Rom. Der König gab nach und ernannte Mussolini zum Ministerpräsidenten.")
+mc("Was bedeutet der Titel „Duce“, den Mussolini trug?", ["Führer", "König", "Kaiser", "Präsident"], 0,
+   "Das italienische Wort kommt vom lateinischen „dux“ (Anführer). Hitler übernahm später den Titel „Führer“.", "Hitler trug einen gleichbedeutenden deutschen Titel.")
+mc("Woher kommt der Begriff „Faschismus“?", ["vom lateinischen „fasces“, dem Rutenbündel mit Beil der römischen Amtsdiener",
+   "vom Namen eines italienischen Königs", "vom englischen Wort „fast“", "von einer Stadt in Sizilien"], 0,
+   "Das Rutenbündel stand im alten Rom für die Macht der Beamten. Mussolini nutzte es als Symbol für Einheit und Stärke.",
+   "Es hat mit dem alten Rom zu tun.")
+short("Wie wurden Mussolinis bewaffnete Anhänger nach der Farbe ihrer Kleidung genannt?", ["Schwarzhemden", "die Schwarzhemden", "Camicie nere"],
+      "Die Schwarzhemden schüchterten politische Gegner mit Gewalt ein, besonders Sozialisten und Gewerkschafter.", "Welche Farbe hatten ihre Hemden?")
+multi("Welche Merkmale kennzeichneten den italienischen Faschismus? (mehrere richtig)",
+      ["Führerkult um Mussolini", "Verbot anderer Parteien", "Verherrlichung von Gewalt, Krieg und Nation", "freie Wahlen zwischen vielen Parteien",
+       "unabhängige Presse"], [0, 1, 2],
+      "Der Faschismus lehnte Demokratie, Liberalismus und Sozialismus ab und stellte die Nation über den einzelnen Menschen.", "Zwei Antworten beschreiben eine Demokratie.")
+tf("Mussolini errichtete seine Diktatur nicht sofort 1922, sondern baute sie in den folgenden Jahren schrittweise aus.", True,
+   "Richtig. Ab 1925/26 wurden andere Parteien verboten und die Presse zensiert. Der König blieb formal Staatsoberhaupt.")
+mc("Welches Land überfiel das faschistische Italien 1935?", ["Abessinien (Äthiopien)", "Frankreich", "Spanien", "Schweden"], 0,
+   "Italien führte einen brutalen Kolonialkrieg, auch mit Giftgas. Der Völkerbund verhängte nur schwache Strafmaßnahmen.",
+   "Ein Land in Ostafrika.")
+short("Wie hieß der Diktator, der ab Ende der 1920er-Jahre die Sowjetunion allein beherrschte?", ["Stalin", "Josef Stalin", "Josef Wissarionowitsch Stalin", "Joseph Stalin"],
+      "Stalin setzte sich nach Lenins Tod 1924 im Machtkampf durch. Er herrschte bis zu seinem Tod 1953.", "Der Name bedeutet etwa „der Stählerne“.")
+year("In welchem Jahr wurde die Sowjetunion (UdSSR) gegründet?", 1922,
+     "Im Dezember 1922 schlossen sich Sowjetrussland und weitere Sowjetrepubliken zur Union der Sozialistischen Sowjetrepubliken zusammen.")
+mc("Wofür steht die Abkürzung UdSSR?", ["Union der Sozialistischen Sowjetrepubliken", "Union der Staaten Südrusslands",
+   "Unabhängiger deutsch-sowjetischer Staatsrat", "Union der sozialen Staaten Russlands"], 0,
+   "„Sowjet“ ist das russische Wort für „Rat“. Die Sowjetunion bestand bis 1991.", "„Sowjet“ heißt „Rat“.")
+mc("Was versteht man unter „Stalinismus“?", ["Stalins Herrschaftssystem mit Terror, Personenkult und totaler Kontrolle durch die Partei",
+   "eine Kunstrichtung der 1920er-Jahre", "eine demokratische Reformbewegung", "die Wirtschaftspolitik der USA"], 0,
+   "Merkmale waren u. a. Massenverhaftungen, Arbeitslager, Schauprozesse und die Verehrung Stalins als unfehlbarer Führer.", "Der Begriff ist nach einem Diktator benannt.")
+short("Wie heißt das System von Straf- und Arbeitslagern in der Sowjetunion, in das Millionen Menschen verschleppt wurden?", ["Gulag", "GULag", "Gulag-System"],
+      "Gulag ist die Abkürzung für die „Hauptverwaltung der Lager“. Viele Häftlinge starben an Hunger, Kälte und Zwangsarbeit.", "Fünf Buchstaben, beginnt mit G.")
+mc("Was bedeutet „Kollektivierung der Landwirtschaft“ unter Stalin?", ["Bauern mussten ihr Land und Vieh in staatlich gelenkte Großbetriebe (Kolchosen) einbringen.",
+   "Jeder Bauer bekam mehr eigenes Land.", "Die Landwirtschaft wurde abgeschafft.", "Bauern durften ihre Ernte frei verkaufen."], 0,
+   "Die Zwangskollektivierung ab 1929 wurde mit Gewalt durchgesetzt. Sie führte zu schweren Hungersnöten, besonders 1932/33 in der Ukraine.", "„Kollektiv“ bedeutet Gemeinschaft.")
+short("Wie hießen die landwirtschaftlichen Großbetriebe in der Sowjetunion, in die die Bauern gezwungen wurden?", ["Kolchosen", "Kolchose", "Kolchos"],
+      "In der Kolchose gehörte das Land der Gemeinschaft, die Abgaben bestimmte aber der Staat. Daneben gab es staatliche Güter (Sowchosen).", "Beginnt mit „Kol…“.")
+mc("Was waren die „Fünfjahrpläne“ in der Sowjetunion?", ["staatliche Pläne, die festlegten, was die Wirtschaft in fünf Jahren produzieren sollte",
+   "Wahlperioden des Parlaments", "Schulreformen", "Verträge mit den USA"], 0,
+   "Ab 1928 wurde vor allem die Schwerindustrie mit großer Härte aufgebaut. Man nennt das Planwirtschaft.")
+mc("Was waren die „Schauprozesse“ der 1930er-Jahre in der Sowjetunion?", ["öffentliche Gerichtsverfahren, in denen Angeklagte unter Druck erfundene Verbrechen gestanden",
+   "Theateraufführungen über die Revolution", "Kunstausstellungen", "Sportwettkämpfe"], 0,
+   "Die Urteile standen vorher fest. Die Prozesse sollten Angst verbreiten und angebliche „Volksfeinde“ vorführen.", "Die Urteile standen schon vorher fest.")
+tf("Unter Stalin wurden in der „Großen Säuberung“ (1936–1938) auch viele Kommunisten und Offiziere verhaftet und erschossen.", True,
+   "Richtig. Der Terror richtete sich nicht nur gegen Gegner, sondern gegen jeden, den Stalin für gefährlich hielt – auch alte Weggefährten.")
+mc("Was ist ein „Personenkult“?", ["die übertriebene Verehrung eines Herrschers, z. B. durch Bilder, Lieder und Denkmäler überall",
+   "ein religiöses Fest", "ein Verein für Familienforschung", "ein Wahlverfahren"], 0,
+   "Stalin wurde als weiser „Vater der Völker“ dargestellt. Auch Mussolini und Hitler ließen sich so verehren.", "Es geht um die Verehrung einer einzelnen Person.")
+match("Ordne die Diktatoren ihrem Land zu.", [["Mussolini", "Italien"], ["Stalin", "Sowjetunion"], ["Hitler", "Deutschland"], ["Franco", "Spanien"]],
+      "In der Zwischenkriegszeit wurden viele europäische Demokratien zu Diktaturen.")
+multi("Welche Mittel nutzten Diktaturen der Zwischenkriegszeit, um ihre Herrschaft zu sichern? (mehrere richtig)",
+      ["Propaganda in Zeitungen, Radio und auf Plakaten", "Terror durch Geheimpolizei und Lager", "Personenkult um den Führer",
+       "unabhängige Gerichte", "Wahlen mit echter Auswahl"], [0, 1, 2],
+      "Propaganda und Terror ergänzten sich: Die einen sollten überzeugt, die anderen eingeschüchtert werden.", "Zwei Antworten gehören zur Demokratie.")
+mc("Was ist Propaganda?", ["die gezielte, einseitige Beeinflussung von Menschen, um sie für eine politische Idee zu gewinnen",
+   "eine neutrale Nachricht", "eine wissenschaftliche Untersuchung", "ein Gesetzbuch"], 0,
+   "Propaganda arbeitet mit Vereinfachungen, Feindbildern, Wiederholung und starken Gefühlen.", "Sie ist nicht neutral.")
+order("In welcher Reihenfolge geht man bei der Analyse eines Propagandaplakats sinnvoll vor?",
+      ["Plakat beschreiben (Bild, Text, Farben)", "Entstehung klären (Wer? Wann? Für wen?)", "Gestaltungsmittel und Botschaft deuten",
+       "Wirkungsabsicht beurteilen"],
+      "Erst genau hinsehen, dann den Zusammenhang klären, dann deuten und erst am Ende bewerten.", "Am Anfang steht das genaue Beschreiben.")
+tf("Zeitgenössische Fotografien zeigen die Wirklichkeit immer neutral und vollständig.", False,
+   "Falsch. Fotos können gestellt, ausgewählt oder nachträglich verändert sein. In der Sowjetunion wurden z. B. in Ungnade gefallene Personen aus Fotos entfernt.", "Wer wählt aus, was fotografiert wird?")
+mc("Welches Land stieg nach dem Ersten Weltkrieg zur führenden Wirtschaftsmacht der Welt auf?", ["die USA", "Großbritannien", "Russland", "Österreich"], 0,
+   "Die USA waren vom Krieg nicht zerstört worden. Europäische Staaten schuldeten ihnen viel Geld für Kriegskredite.")
+mc("Warum gingen die USA wirtschaftlich gestärkt aus dem Ersten Weltkrieg hervor?", ["Sie hatten Waffen und Kredite an Europa geliefert und ihr Land war nicht zerstört.",
+   "Sie hatten Kolonien in Afrika erobert.", "Sie bekamen Elsass-Lothringen.", "Sie hatten den ganzen Krieg allein gewonnen."], 0,
+   "Aus einem Schuldnerland wurde ein Gläubigerland: Viele europäische Staaten waren nun bei den USA verschuldet.", "Wo wurde im Ersten Weltkrieg gekämpft – und wo nicht?")
+short("Welcher amerikanische Unternehmer führte 1913 die Fließbandarbeit in der Autoproduktion ein?", ["Henry Ford", "Ford"],
+      "Durch das Fließband wurde das „Model T“ so billig, dass sich auch Arbeiter ein Auto leisten konnten.", "Eine Automarke trägt bis heute seinen Namen.")
+mc("Wie nennt man die 1920er-Jahre in den USA wegen des wirtschaftlichen Aufschwungs und des neuen Lebensstils?", ["„Roaring Twenties“", "„Dark Ages“",
+   "„Gilded Cage“", "„Cold War“"], 0,
+   "Jazz, Kino, Radio und Autos prägten den Alltag vieler Menschen. Der Aufschwung stand aber auf unsicheren Füßen.", "„roaring“ = brüllend, tosend.")
+mc("Was war die „Prohibition“ in den USA (1920–1933)?", ["das Verbot von Herstellung und Verkauf alkoholischer Getränke", "ein Verbot von Autos",
+   "das Wahlrecht für Frauen", "ein Einwanderungsgesetz"], 0,
+   "Das Verbot förderte Schmuggel und organisierte Kriminalität. 1933 wurde es wieder aufgehoben.")
+mc("Was geschah im Oktober 1929 an der New Yorker Börse?", ["Die Aktienkurse brachen dramatisch ein (Börsenkrach).", "Die Börse wurde gegründet.",
+   "Alle Aktien stiegen auf das Doppelte.", "Die Börse wurde nach Europa verlegt."], 0,
+   "Der Börsenkrach löste die Weltwirtschaftskrise aus. In Deutschland sprach man vom „Schwarzen Freitag“, weil die Nachricht wegen der Zeitverschiebung am Freitag ankam.", "Das Ereignis löste die Weltwirtschaftskrise aus.")
+year("In welchem Jahr begann mit dem New Yorker Börsenkrach die Weltwirtschaftskrise?", 1929,
+     "Banken brachen zusammen, Firmen gingen pleite, Millionen Menschen wurden arbeitslos – in den USA und in Europa.")
+mc("Warum griff die Krise aus den USA schnell auf Deutschland über?", ["Amerikanische Banken forderten ihre kurzfristigen Kredite aus Deutschland zurück.",
+   "Deutschland hatte den USA den Krieg erklärt.", "Die USA kauften deutsche Fabriken auf.", "Es gab keinen Handel zwischen beiden Ländern."], 0,
+   "Die deutsche Wirtschaft war in den 1920er-Jahren stark von US-Krediten abhängig. Als diese fehlten, stürzte sie ab.", "Woher kam das Geld für den deutschen Aufschwung in den 1920er-Jahren?")
+short("Wie hieß das Wirtschafts- und Sozialprogramm, mit dem US-Präsident Franklin D. Roosevelt ab 1933 die Krise bekämpfte?", ["New Deal", "der New Deal"],
+      "Der Staat schuf Arbeit (z. B. Straßen- und Staudammbau), regulierte Banken und führte eine Sozialversicherung ein – die USA blieben dabei eine Demokratie.",
+      "Zwei englische Wörter: „neue Verteilung (der Karten)“.")
+tf("Die USA kehrten nach dem Ersten Weltkrieg zu einer Politik des Isolationismus zurück und mischten sich politisch kaum in Europa ein.", True,
+   "Richtig. Die USA traten dem Völkerbund nicht bei. Wirtschaftlich blieben sie aber eng mit Europa verbunden.", "Die USA traten dem Völkerbund nicht bei.")
+order("Bringe die Ereignisse der Zwischenkriegszeit in die richtige Reihenfolge.",
+      ["Unterzeichnung des Versailler Vertrags", "Gründung des Völkerbunds", "Marsch auf Rom", "Börsenkrach in New York", "Beginn des New Deal"],
+      "1919 – 1920 – 1922 – 1929 – 1933.", "Der Friedensvertrag steht am Anfang.")
+cloze("Nach dem Ersten Weltkrieg entstand mit Polen, der ___ und Jugoslawien eine Reihe neuer Staaten. Zur Sicherung des Friedens wurde 1920 der ___ gegründet.",
+      [["Tschechoslowakei", "CSR", "ČSR"], ["Völkerbund"]],
+      "Viele der neuen Staaten hatten große Minderheiten. Das führte zu Spannungen.", "Ein Staat aus Tschechen und Slowaken; eine Organisation in Genf.")
+cloze("In Italien errichtete ___ eine faschistische Diktatur, in der Sowjetunion herrschte ___.",
+      [["Mussolini", "Benito Mussolini"], ["Stalin", "Josef Stalin", "Joseph Stalin"]],
+      "Beide Diktaturen waren totalitär, hatten aber unterschiedliche Ideologien: Faschismus und Kommunismus.", "Der „Duce“ und der „Stählerne“.")
+mc("Was unterscheidet die Ideologie des Faschismus von der des Kommunismus?", ["Der Faschismus stellt die Nation in den Mittelpunkt, der Kommunismus die klassenlose Gesellschaft.",
+   "Beide sind demokratisch.", "Der Kommunismus verehrte den König.", "Es gibt keinen Unterschied in der Ideologie."], 0,
+   "Trotz unterschiedlicher Ziele ähnelten sich die Herrschaftsmethoden: Einparteienstaat, Terror, Propaganda und Personenkult.", "Nation gegen Klasse.")
+tf("In den 1930er-Jahren waren in Europa mehr Staaten Diktaturen als Demokratien.", True,
+   "Richtig. Neben Italien, Deutschland und der Sowjetunion wurden u. a. auch Polen, Ungarn, Portugal und Spanien autoritär regiert. Demokratien blieben z. B. Großbritannien, Frankreich, die Schweiz und die skandinavischen Länder.")
+free("Vergleiche Demokratie und Diktatur. Nenne je zwei Merkmale und erkläre einen wichtigen Unterschied.",
+     "Demokratie: freie Wahlen, Gewaltenteilung, Grundrechte wie Meinungs- und Pressefreiheit, mehrere Parteien. Diktatur: eine Partei oder ein Führer, "
+     "Zensur, Geheimpolizei, keine unabhängigen Gerichte. Wichtigster Unterschied: In der Demokratie kann das Volk die Regierung kontrollieren und abwählen, in der Diktatur nicht.",
+     ["zwei Merkmale der Demokratie", "zwei Merkmale der Diktatur", "Unterschied erklärt (z. B. Kontrolle und Abwählbarkeit der Macht)"])
+
+# ------------------------------------------------------------------ Weimarer Republik: Entstehung und Krisenjahre (Klasse 9, LB II)
+topic("weimar")
+mc("Womit begann im Herbst 1918 die Revolution in Deutschland?", ["mit dem Aufstand der Matrosen in Kiel", "mit dem Sturm auf die Bastille",
+   "mit einem Generalstreik in München 1923", "mit der Kaiserkrönung in Versailles"], 0,
+   "Die Matrosen weigerten sich, zu einer aussichtslosen letzten Seeschlacht auszulaufen. Von Kiel aus breitete sich die Revolution über ganz Deutschland aus.",
+   "Es begann bei der Marine an der Ostsee.")
+short("Wie heißen die Gremien, die im November 1918 in vielen Städten von Arbeitern und Soldaten gebildet wurden und die Macht übernahmen?",
+      ["Arbeiter- und Soldatenräte", "Räte", "Arbeiterräte", "Soldatenräte", "Arbeiter und Soldatenräte"],
+      "Die Räte übernahmen vielerorts die Verwaltung. Umstritten war, ob Deutschland eine Räterepublik oder eine parlamentarische Demokratie werden sollte.",
+      "Auf Russisch heißen sie „Sowjets“.")
+year("An welchem Tag im November 1918 wurde in Berlin die Republik ausgerufen? Gib nur die Tageszahl ein.", 9,
+     "Am 9. November 1918 rief Philipp Scheidemann (SPD) vom Reichstag aus die Republik aus. Wenig später rief Karl Liebknecht eine „freie sozialistische Republik“ aus.",
+     "Gib nur die Zahl des Tages ein.")
+match("Ordne zu: Wer rief am 9. November 1918 was aus?",
+      [["Philipp Scheidemann (SPD)", "die „deutsche Republik“ vom Balkon des Reichstags"], ["Karl Liebknecht (Spartakusbund)", "die „freie sozialistische Republik“ am Berliner Schloss"]],
+      "Schon am ersten Tag zeigte sich der Streit: parlamentarische Demokratie oder Räterepublik nach russischem Vorbild?")
+mc("Was geschah mit Kaiser Wilhelm II. im November 1918?", ["Seine Abdankung wurde verkündet und er ging ins Exil in die Niederlande.",
+   "Er wurde zum Reichspräsidenten gewählt.", "Er führte die Armee in eine neue Offensive.", "Er blieb bis 1933 Kaiser."], 0,
+   "Reichskanzler Max von Baden gab die Abdankung am 9. November bekannt. Wilhelm II. lebte bis 1941 in den Niederlanden.", "Er verließ Deutschland.")
+short("Wie hieß der SPD-Politiker, der im November 1918 die Regierungsgeschäfte übernahm und 1919 erster Reichspräsident wurde?",
+      ["Friedrich Ebert", "Ebert"],
+      "Friedrich Ebert war gelernter Sattler. Er wollte Ordnung und eine gewählte Nationalversammlung statt einer Räterepublik.", "Vorname: Friedrich.")
+mc("Wie hieß die Übergangsregierung aus SPD und USPD ab dem 10. November 1918?", ["Rat der Volksbeauftragten", "Reichsrat", "Bundesrat", "Politbüro"], 0,
+   "Je drei Mitglieder von SPD und USPD bildeten den Rat. Vorsitzender war Friedrich Ebert.", "Die Mitglieder waren „Beauftragte des Volkes“.")
+mc("Was vereinbarten Friedrich Ebert und General Groener am 10. November 1918?", ["Die Oberste Heeresleitung unterstützt die neue Regierung, die Regierung lässt die alten Offiziere im Amt.",
+   "Das Heer wird sofort aufgelöst.", "Der Kaiser kehrt zurück.", "Deutschland wird eine Räterepublik."], 0,
+   "Ebert sicherte sich so die Hilfe des Militärs gegen einen Umsturz von links. Die alten, oft republikfeindlichen Offiziere blieben aber in ihren Stellungen.", "Ebert brauchte die Hilfe des Militärs.")
+match("Ordne die Ziele den politischen Richtungen von 1918/19 zu.",
+      [["Mehrheits-SPD", "parlamentarische Demokratie mit gewählter Nationalversammlung"], ["Spartakusbund / KPD", "Räterepublik nach sowjetischem Vorbild"],
+       ["Konservative und Monarchisten", "Rückkehr zur Monarchie"]],
+      "Die Mehrheits-SPD setzte sich durch. Der Konflikt mit der radikalen Linken führte aber zu blutigen Kämpfen.")
+mc("Was geschah im Januar 1919 in Berlin beim sogenannten Spartakusaufstand?", ["Linke Aufständische wurden von Regierungstruppen und Freikorps blutig niedergeschlagen.",
+   "Der Kaiser wurde wieder eingesetzt.", "Die Nationalversammlung wurde gewählt und blieb friedlich.", "Frankreich besetzte Berlin."], 0,
+   "Danach wurden Rosa Luxemburg und Karl Liebknecht von Freikorps-Offizieren ermordet.", "Das Ereignis ist nach dem Spartakusbund benannt.")
+short("Wie hieß die bekannte Sozialistin, die im Januar 1919 zusammen mit Karl Liebknecht ermordet wurde?", ["Rosa Luxemburg", "Luxemburg"],
+      "Rosa Luxemburg war Mitbegründerin der KPD. Sie hatte die Diktatur Lenins kritisiert: „Freiheit ist immer Freiheit der Andersdenkenden.“", "Vorname: Rosa.")
+mc("Was waren die Freikorps?", ["Freiwilligenverbände aus ehemaligen Soldaten, oft republikfeindlich", "Parteien im Reichstag",
+   "Gewerkschaften der Arbeiter", "Hilfsorganisationen für Kriegsversehrte"], 0,
+   "Die Regierung setzte Freikorps gegen Aufstände ein. Viele ihrer Mitglieder lehnten die Demokratie aber selbst ab.", "Sie waren nicht Teil der regulären Armee.")
+year("In welchem Jahr durften Frauen in Deutschland zum ersten Mal an einer landesweiten Wahl teilnehmen?", 1919,
+     "Bei der Wahl zur Nationalversammlung am 19. Januar 1919 durften Frauen erstmals wählen und gewählt werden. Das Frauenwahlrecht war im November 1918 eingeführt worden.")
+short("In welcher Thüringer Stadt tagte 1919 die Nationalversammlung, die der ersten deutschen Republik ihren Namen gab?", ["Weimar"],
+      "Die Abgeordneten tagten im Nationaltheater in Weimar – fern vom unruhigen Berlin und in der Stadt von Goethe und Schiller.", "Die Stadt von Goethe und Schiller.")
+mc("Warum tagte die Nationalversammlung 1919 in Weimar und nicht in Berlin?", ["In Berlin gab es Unruhen und Straßenkämpfe; Weimar stand zudem für die Kultur der Klassik.",
+   "Berlin war von Frankreich besetzt.", "Weimar war die Hauptstadt Preußens.", "Der Kaiser lebte in Weimar."], 0,
+   "Weimar galt als ruhiger und sicherer Ort. Der „Geist von Weimar“ sollte den Neuanfang prägen.", "Denke an Unruhen in der Hauptstadt.")
+year("In welchem Jahr wurde aus mehreren kleinen Freistaaten das Land Thüringen gebildet?", 1920,
+     "Am 1. Mai 1920 schlossen sich sieben thüringische Kleinstaaten zum Land Thüringen zusammen. Hauptstadt wurde Weimar.",
+     "Gib nur die Jahreszahl ein. Es war kurz nach der Revolution.")
+mc("Welche Stadt gehörte 1920 NICHT zum neuen Land Thüringen, sondern zur preußischen Provinz Sachsen?",
+   ["Erfurt", "Weimar", "Gera", "Meiningen"], 0,
+   "Erfurt war seit 1802/1815 preußisch. Erst 1945 kam es zu Thüringen und wurde 1950 Landeshauptstadt.", "Die heutige Landeshauptstadt.")
+mc("Welcher Tag gilt als Datum der Weimarer Reichsverfassung (Verfassungstag)?", ["11. August 1919", "9. November 1918", "30. Januar 1933", "18. Januar 1871"], 0,
+   "Reichspräsident Ebert unterzeichnete die Verfassung am 11. August 1919. Der Tag wurde in der Republik als Verfassungstag gefeiert.", "Der Tag liegt im Sommer 1919.")
+match("Ordne die Verfassungsorgane der Weimarer Republik ihrer Aufgabe zu.",
+      [["Reichstag", "vom Volk gewähltes Parlament, beschließt Gesetze"], ["Reichspräsident", "vom Volk direkt gewähltes Staatsoberhaupt mit großer Macht"],
+       ["Reichskanzler", "leitet die Regierung, braucht das Vertrauen des Reichstags"], ["Reichsrat", "Vertretung der Länder"]],
+      "Anders als im Kaiserreich war der Kanzler nun vom Vertrauen des Parlaments abhängig.", "Achte darauf, wer vom Volk gewählt wurde.")
+short("Für wie viele Jahre wurde der Reichspräsident in der Weimarer Republik gewählt? (Zahl)", ["7", "sieben"],
+      "Die lange Amtszeit und die direkte Wahl durch das Volk machten den Reichspräsidenten zu einer Art „Ersatzkaiser“.", "Mehr als bei einem Reichstag.")
+mc("Was erlaubte der Artikel 48 der Weimarer Verfassung?", ["Der Reichspräsident konnte im Notfall ohne den Reichstag Notverordnungen erlassen und Grundrechte außer Kraft setzen.",
+   "Der Reichstag konnte den Präsidenten absetzen.", "Frauen durften wählen.", "Die Länder durften eigene Armeen haben."], 0,
+   "Der Artikel war für Krisen gedacht. Ab 1930 regierten die Kanzler fast nur noch mit Notverordnungen – das höhlte die Demokratie aus.",
+   "Es geht um Notfälle.")
+multi("Welche Bestimmungen der Weimarer Verfassung gelten heute als Schwächen? (mehrere richtig)",
+      ["die große Macht des Reichspräsidenten durch Notverordnungen (Art. 48)", "das Recht des Präsidenten, den Reichstag aufzulösen",
+       "ein Verhältniswahlrecht ohne Sperrklausel, das viele kleine Parteien ins Parlament brachte", "das Wahlrecht für Frauen", "die Garantie von Grundrechten"],
+      [0, 1, 2],
+      "Frauenwahlrecht und Grundrechte waren große Fortschritte. Die Väter und Mütter des Grundgesetzes zogen 1949 aus den Schwächen Lehren, z. B. mit der Fünf-Prozent-Hürde.", "Zwei Antworten waren klare Fortschritte.")
+tf("Die Weimarer Verfassung enthielt einen Katalog von Grundrechten, z. B. Meinungsfreiheit und Gleichheit vor dem Gesetz.", True,
+   "Richtig. Der zweite Hauptteil der Verfassung regelte die Grundrechte und Grundpflichten der Deutschen.")
+cloze("In der Weimarer Republik durften alle Männer und ___ ab ___ Jahren wählen.", [["Frauen"], ["20", "zwanzig"]],
+      "Im Kaiserreich durften nur Männer ab 25 Jahren den Reichstag wählen.", "Ein Fortschritt für die Hälfte der Bevölkerung.")
+short("Wie heißt die SPD-Politikerin, die 1919 als erste Frau in einem deutschen Parlament eine Rede hielt?", ["Marie Juchacz", "Juchacz"],
+      "Marie Juchacz gründete 1919 auch die Arbeiterwohlfahrt (AWO).", "Vorname: Marie.")
+mc("Welche Parteien bildeten die „Weimarer Koalition“, die die Republik von Anfang an trug?", ["SPD, Zentrum und DDP", "KPD und NSDAP",
+   "DNVP und NSDAP", "CDU und FDP"], 0,
+   "Diese drei Parteien hatten 1919 eine große Mehrheit. Bereits 1920 verloren sie diese Mehrheit und gewannen sie nie wieder zurück.", "Die Parteien, die die Verfassung ausarbeiteten.")
+year("In welchem Jahr wurde der Versailler Vertrag unterzeichnet?", 1919,
+     "Am 28. Juni 1919 unterschrieben deutsche Vertreter im Spiegelsaal von Versailles – am selben Ort, an dem 1871 das Kaiserreich ausgerufen worden war.")
+multi("Welche Bestimmungen enthielt der Versailler Vertrag für Deutschland? (mehrere richtig)",
+      ["Abtretung von Elsass-Lothringen an Frankreich", "Begrenzung des Heeres auf 100 000 Mann", "Zahlung von Reparationen", "Verlust aller Kolonien",
+       "Anschluss Österreichs an Deutschland"], [0, 1, 2, 3],
+      "Ein Zusammenschluss mit Österreich wurde ausdrücklich verboten. Deutschland verlor rund ein Siebtel seines Gebiets.", "Eine Antwort wurde im Vertrag ausdrücklich verboten.")
+mc("Was regelte der Artikel 231 des Versailler Vertrags?", ["Deutschland und seine Verbündeten wurden als Urheber des Krieges für alle Schäden verantwortlich gemacht.",
+   "Deutschland durfte eine große Luftwaffe aufbauen.", "Deutschland wurde Mitglied im Völkerbund.", "Das Saargebiet kam an Deutschland zurück."], 0,
+   "Viele Deutsche empfanden diesen „Kriegsschuldartikel“ als Demütigung. Er diente als Begründung für die Reparationen.", "Er wird auch „Kriegsschuldartikel“ genannt.")
+short("Wie nennt man die Zahlungen, die Deutschland nach dem Versailler Vertrag für Kriegsschäden leisten musste?", ["Reparationen", "Reparationszahlungen", "Reparation"],
+      "Die Höhe wurde 1921 auf 132 Milliarden Goldmark festgelegt und später mehrfach gesenkt.", "Das Wort kommt von „reparieren“ (wiederherstellen).")
+match("Ordne die Gebiete zu, die Deutschland nach dem Versailler Vertrag abgeben oder unter fremde Verwaltung stellen musste.",
+      [["Elsass-Lothringen", "an Frankreich"], ["Westpreußen und Posen", "größtenteils an Polen"], ["Saargebiet", "15 Jahre unter Verwaltung des Völkerbunds"],
+       ["Danzig", "Freie Stadt unter dem Schutz des Völkerbunds"], ["Eupen-Malmedy", "an Belgien"]],
+      "Durch den „Polnischen Korridor“ wurde Ostpreußen vom übrigen Reich getrennt.", "Elsass-Lothringen hatte Deutschland 1871 von Frankreich bekommen.")
+mc("Was besagte die „Dolchstoßlegende“?", ["Das deutsche Heer sei „im Felde unbesiegt“ gewesen und von Revolutionären in der Heimat verraten worden.",
+   "Ein Soldat habe den Kaiser erstochen.", "Frankreich habe Deutschland heimlich unterstützt.", "Der Krieg sei durch ein Messerduell entschieden worden."], 0,
+   "Die Legende war falsch: Die Heeresleitung selbst hatte 1918 den Waffenstillstand gefordert, weil der Krieg militärisch verloren war. Die Lüge belastete die Demokratie schwer.",
+   "Ein „Stoß in den Rücken“.")
+tf("Die Dolchstoßlegende entsprach den Tatsachen, denn das deutsche Heer hätte den Krieg 1918 noch gewinnen können.", False,
+   "Falsch. Die Oberste Heeresleitung um Hindenburg und Ludendorff hatte selbst erkannt, dass der Krieg verloren war, und auf einen Waffenstillstand gedrängt.")
+mc("Warum belastete der Versailler Vertrag die junge Demokratie?", ["Viele Deutsche gaben den demokratischen Politikern, die ihn unterschreiben mussten, die Schuld daran.",
+   "Er verbot alle Parteien.", "Er setzte den Kaiser wieder ein.", "Er hatte keine Folgen für Deutschland."], 0,
+   "Rechte Gegner beschimpften die Politiker als „Novemberverbrecher“. Die Republik wurde so mit der Niederlage verbunden.", "Wer musste den Vertrag unterschreiben?")
+short("Wie hieß der Putschversuch rechter Militärs und Freikorps im März 1920 in Berlin, der an einem Generalstreik scheiterte?", ["Kapp-Putsch", "Kapp Putsch", "Kapp-Lüttwitz-Putsch", "Kapputsch"],
+      "Die Reichswehr weigerte sich, die Regierung zu schützen. Erst ein Generalstreik der Arbeiter und Beamten brachte den Putsch zum Scheitern.", "Benannt nach Wolfgang Kapp.")
+mc("Welcher Außenminister wurde 1922 von Rechtsextremisten ermordet?", ["Walther Rathenau", "Gustav Stresemann", "Friedrich Ebert", "Otto von Bismarck"], 0,
+   "Rathenau war Jude und hatte als Außenminister Verträge geschlossen. Rechte Terroristen hassten ihn. Hunderttausende demonstrierten danach für die Republik.",
+   "Er war Jude und Industrieller.")
+tf("In den ersten Jahren der Weimarer Republik gab es zahlreiche politische Morde, vor allem durch rechtsextreme Täter.", True,
+   "Richtig. Opfer waren z. B. Matthias Erzberger (1921) und Walther Rathenau (1922). Viele rechte Täter wurden von den Gerichten milde bestraft.")
+mc("Warum besetzten französische und belgische Truppen im Januar 1923 das Ruhrgebiet?", ["Deutschland war mit Reparationslieferungen (z. B. Kohle und Holz) im Rückstand.",
+   "Deutschland hatte Frankreich angegriffen.", "Das Ruhrgebiet gehörte schon zu Frankreich.", "Sie wollten dort Kolonien gründen."], 0,
+   "Frankreich wollte sich die Reparationen selbst holen. Die Reichsregierung rief zum „passiven Widerstand“ auf.", "Es ging um Reparationen.")
+mc("Was bedeutete der „passive Widerstand“ im Ruhrgebiet 1923?", ["Die Arbeiter streikten und folgten den Anweisungen der Besatzer nicht; der Staat bezahlte sie weiter.",
+   "Die Bevölkerung kämpfte mit Waffen gegen die Besatzer.", "Alle Deutschen verließen das Ruhrgebiet.", "Die Regierung trat zurück."], 0,
+   "Um die Streikenden zu bezahlen, ließ die Regierung immer mehr Geld drucken. Das heizte die Inflation enorm an.", "„Passiv“ heißt: ohne Gewalt, durch Nichtstun.")
+short("Wie nennt man die extreme Geldentwertung in Deutschland 1923, bei der Preise sich täglich vervielfachten?", ["Hyperinflation", "Inflation", "Hochinflation"],
+      "Im November 1923 kostete ein US-Dollar über 4 Billionen Mark. Ersparnisse waren wertlos, Löhne wurden täglich ausgezahlt.", "„Inflation“ mit einer Vorsilbe.")
+multi("Wer litt besonders unter der Inflation von 1923? (mehrere richtig)", ["Sparer, deren Ersparnisse wertlos wurden",
+      "Rentner und Menschen mit festem Einkommen", "Arbeiter, deren Lohn bis zum Einkauf schon weniger wert war", "Menschen mit hohen Schulden in Mark",
+      "Besitzer von Sachwerten wie Fabriken und Häusern"], [0, 1, 2],
+      "Wer Schulden hatte oder Sachwerte besaß, konnte sogar profitieren. Viele Menschen aus dem Mittelstand verloren dagegen ihr Vertrauen in die Republik.", "Wer Geld gespart hatte, verlor es.")
+mc("Was geschah am 8./9. November 1923 in München?", ["Hitler und Ludendorff versuchten einen Putsch, der von der Polizei gestoppt wurde.",
+   "Die Republik wurde ausgerufen.", "Die Nationalversammlung tagte dort.", "Die Rentenmark wurde eingeführt."], 0,
+   "Der Hitlerputsch scheiterte. Hitler wurde 1924 zu fünf Jahren Festungshaft verurteilt, kam aber schon nach wenigen Monaten Ende 1924 wieder frei. In der Haft schrieb er „Mein Kampf“.", "Ein Putschversuch in Bayern.")
+short("Wie hieß die neue Währung, mit der die Inflation im November 1923 beendet wurde?", ["Rentenmark", "die Rentenmark"],
+      "Für eine Rentenmark musste man eine Billion Papiermark geben. 1924 folgte die Reichsmark.", "„Rente“ + „Mark“.")
+order("Bringe die Ereignisse von 1918 bis 1923 in die richtige Reihenfolge.",
+      ["Matrosenaufstand in Kiel", "Ausrufung der Republik", "Wahl zur Nationalversammlung", "Unterzeichnung des Versailler Vertrags", "Kapp-Putsch",
+       "Ruhrbesetzung", "Hitlerputsch in München"],
+      "Nov. 1918 – Nov. 1918 – Jan. 1919 – Juni 1919 – März 1920 – Jan. 1923 – Nov. 1923.", "Die Revolution kam vor der Wahl.")
+mc("Warum nennt man 1923 das „Krisenjahr“ der Weimarer Republik?", ["Ruhrbesetzung, Hyperinflation und Umsturzversuche von links und rechts trafen zusammen.",
+   "In diesem Jahr endete die Republik.", "In diesem Jahr begann der Erste Weltkrieg.", "Die Wirtschaft wuchs so stark wie nie."], 0,
+   "Trotzdem überstand die Republik das Jahr. Danach folgte eine Phase der Stabilisierung.", "Mehrere Krisen kamen auf einmal.")
+cloze("Am 9. November 1918 rief ___ die Republik aus. Erster Reichspräsident wurde ___.",
+      [["Philipp Scheidemann", "Scheidemann"], ["Friedrich Ebert", "Ebert"]],
+      "Beide gehörten der SPD an.", "Beide waren SPD-Politiker.")
+cloze("Der Versailler Vertrag verbot Deutschland die allgemeine ___. Auch eine eigene ___ zum Kampf in der Luft durfte es nicht haben.",
+      [["Wehrpflicht"], ["Luftwaffe", "Luftstreitkräfte", "Luftstreitmacht"]],
+      "Das Heer wurde auf 100 000 Berufssoldaten begrenzt. Panzer und U-Boote waren ebenfalls verboten.", "Pflicht zum Dienst in der Armee …")
+mc("Auf wie viele Soldaten begrenzte der Versailler Vertrag das deutsche Heer?", ["100 000", "1 000 000", "10 000", "500 000"], 0,
+   "Dazu kamen 15 000 Mann bei der Marine. Vor dem Krieg war das Heer schon in Friedenszeiten um ein Vielfaches größer gewesen.", "Eine Zahl mit fünf Nullen.")
+mc("Was bedeutet der Ausdruck „Republik ohne Republikaner“?", ["Viele Menschen in Verwaltung, Justiz, Militär und Bevölkerung lehnten die Demokratie innerlich ab.",
+   "Es gab keine Parteien.", "Die Republik hatte keinen Präsidenten.", "Alle Deutschen waren überzeugte Demokraten."], 0,
+   "Beamte, Richter und Offiziere stammten oft noch aus dem Kaiserreich und sehnten die alte Ordnung zurück.", "Eine Republik braucht Menschen, die sie unterstützen.")
+free("Erkläre, warum der Versailler Vertrag eine schwere Belastung für die Weimarer Republik war. Nenne mindestens zwei Bestimmungen.",
+     "Bestimmungen: Gebietsabtretungen (z. B. Elsass-Lothringen), Reparationen, Begrenzung des Heeres auf 100 000 Mann, Kriegsschuldartikel 231. "
+     "Belastung: Viele Deutsche empfanden den Vertrag als Demütigung („Diktatfrieden“) und gaben den demokratischen Politikern die Schuld. "
+     "Rechte Gegner nutzten das mit der Dolchstoßlegende gegen die Republik; die Reparationen belasteten zudem die Wirtschaft.",
+     ["mindestens zwei Bestimmungen genannt", "Folge für die Haltung zur Demokratie erklärt"])
+
+# ------------------------------------------------------------------ Weimarer Republik: Goldene Zwanziger und Untergang (Klasse 9, LB II)
+topic("weimarkrise")
+mc("Wie nennt man die Jahre von etwa 1924 bis 1929, in denen sich die Weimarer Republik vorübergehend stabilisierte?", ["die „Goldenen Zwanziger“",
+   "die „Gründerjahre“", "das „Krisenjahr“", "der „Vormärz“"], 0,
+   "Nach der Inflation erholte sich die Wirtschaft, und in Kultur und Wissenschaft erlebte Deutschland eine Blütezeit.", "Ein Edelmetall steckt im Namen.")
+short("Welcher Politiker war 1923 kurz Reichskanzler und danach bis 1929 Außenminister und gilt als wichtigster Außenpolitiker der Republik?",
+      ["Gustav Stresemann", "Stresemann"],
+      "Stresemann (DVP) beendete 1923 den passiven Widerstand und setzte auf Verständigung mit Frankreich.", "Vorname: Gustav.")
+mc("Was regelte der Dawes-Plan von 1924?", ["Die Reparationen wurden an die Leistungsfähigkeit Deutschlands angepasst; dazu kamen Kredite aus den USA.",
+   "Deutschland musste keine Reparationen mehr zahlen.", "Frankreich trat das Elsass an Deutschland ab.", "Deutschland durfte wieder ein großes Heer aufbauen."], 0,
+   "Die jährlichen Zahlungen stiegen langsam an. Amerikanische Kredite kurbelten die deutsche Wirtschaft an – machten sie aber auch abhängig.",
+   "Benannt nach einem amerikanischen Bankier.")
+mc("Was erkannte Deutschland im Vertrag von Locarno 1925 an?", ["seine Westgrenze zu Frankreich und Belgien", "seine Ostgrenze zu Polen als endgültig",
+   "die Monarchie in Großbritannien", "den Verlust aller Rechte im Völkerbund"], 0,
+   "Deutschland verzichtete auf eine gewaltsame Änderung der Westgrenze. Die Ostgrenze zu Polen erkannte es dagegen nicht als endgültig an.",
+   "Es ging um die Grenze zu Frankreich.")
+year("In welchem Jahr wurde Deutschland in den Völkerbund aufgenommen?", 1926,
+     "Mit der Aufnahme 1926 war Deutschland wieder als gleichberechtigte Großmacht anerkannt. 1933 trat das NS-Regime wieder aus.")
+mc("Wofür erhielten Gustav Stresemann und der französische Außenminister Aristide Briand 1926 den Friedensnobelpreis?",
+   ["für ihre Politik der Verständigung zwischen Deutschland und Frankreich", "für die Erfindung des Radios", "für den Bau des Bauhauses", "für die Beendigung der Inflation"], 0,
+   "Nach Jahrhunderten der „Erbfeindschaft“ setzten beide auf Ausgleich. Stresemann starb 1929 – ein großer Verlust für die Republik.", "Es war der Friedensnobelpreis.")
+tf("Gustav Stresemann starb im Oktober 1929, kurz vor Beginn der Weltwirtschaftskrise.", True,
+   "Richtig. Viele Historiker sehen in seinem Tod einen schweren Verlust, weil er zu den wenigen Politikern gehörte, die über Parteigrenzen hinweg Ansehen hatten.")
+short("Wie hieß die Kunst- und Designschule, die 1919 in Weimar gegründet wurde und weltberühmt ist?", ["Bauhaus", "das Bauhaus", "Staatliches Bauhaus"],
+      "Gründer war der Architekt Walter Gropius. 1925 zog das Bauhaus nach Dessau, 1932 nach Berlin; 1933 löste es sich unter dem Druck der Nationalsozialisten auf.",
+      "Ein Haus zum Bauen …")
+mc("Was war typisch für den Stil des Bauhauses?", ["schlichte, klare Formen, die zweckmäßig und für viele erschwinglich sein sollten",
+   "verschnörkelte Verzierungen wie im Barock", "Fachwerkhäuser im mittelalterlichen Stil", "goldene Kuppeln und Säulen"], 0,
+   "Leitsatz war: Die Form folgt der Funktion. Viele Möbel und Häuser von heute sind davon beeinflusst.", "„Form folgt Funktion.“")
+mc("Warum musste das Bauhaus 1925 Weimar verlassen?", ["Die neue rechtsgerichtete Thüringer Landesregierung kürzte ihm die Mittel.",
+   "Das Gebäude war abgebrannt.", "Die Lehrer wollten nach Amerika.", "Der Kaiser hatte es verboten."], 0,
+   "Konservative und völkische Kreise lehnten die moderne Kunst ab. Die Stadt Dessau nahm das Bauhaus auf.", "Moderne Kunst war bei rechten Politikern unbeliebt.")
+match("Ordne die Neuerungen der „Goldenen Zwanziger“ zu.",
+      [["Rundfunk", "ab 1923 erste regelmäßige Radiosendungen in Deutschland"], ["Kino", "Stummfilme, ab 1929 auch Tonfilme"],
+       ["„Neue Frau“", "berufstätig, selbstbewusst, mit Bubikopf"], ["Jazz und Charleston", "neue Musik und Tänze aus Amerika"]],
+      "Vor allem in Berlin entstand eine lebendige Großstadtkultur. Auf dem Land änderte sich das Leben viel langsamer.", "Vieles davon kam aus Amerika oder war ganz neu.")
+tf("Die „Goldenen Zwanziger“ waren für alle Deutschen eine Zeit des Wohlstands.", False,
+   "Falsch. Die Arbeitslosigkeit blieb relativ hoch, viele Bauern waren verschuldet, und der Aufschwung hing stark von amerikanischen Krediten ab.", "Denke an Bauern, Arbeitslose und die US-Kredite.")
+mc("Welcher Film des Regisseurs Fritz Lang (1927) zeigt eine Großstadt der Zukunft und gilt als Klassiker?", ["Metropolis", "Casablanca", "Titanic", "Der blaue Engel"], 0,
+   "Der Stummfilm zeigt eine Stadt, in der Reiche oben und Arbeiter unten leben. Er gehört heute zum Weltdokumentenerbe der UNESCO.", "Das Wort bedeutet „Großstadt“.")
+multi("Welche Fortschritte brachte die Weimarer Republik? (mehrere richtig)", ["Wahlrecht für Frauen", "Achtstundentag in vielen Bereichen",
+      "Arbeitslosenversicherung ab 1927", "Abschaffung aller Steuern", "Verbot von Gewerkschaften"], [0, 1, 2],
+      "Die Republik baute den Sozialstaat aus. Das zeigt: Sie hatte durchaus Chancen und Leistungen.", "Zwei Antworten waren keine Fortschritte.")
+mc("Welcher Politiker wurde 1925 nach dem Tod Friedrich Eberts zum Reichspräsidenten gewählt?", ["Paul von Hindenburg", "Gustav Stresemann",
+   "Adolf Hitler", "Heinrich Brüning"], 0,
+   "Hindenburg war im Ersten Weltkrieg Chef der Obersten Heeresleitung gewesen. Er war Monarchist und kein überzeugter Demokrat.", "Ein Generalfeldmarschall.")
+year("In welchem Jahr begann die Weltwirtschaftskrise, die Deutschland besonders hart traf?", 1929,
+     "Nach dem New Yorker Börsenkrach im Oktober 1929 zogen US-Banken ihre Kredite aus Deutschland ab. Firmen gingen pleite, die Arbeitslosigkeit stieg rasant.")
+mc("Wie viele Menschen waren in Deutschland Anfang 1932 offiziell arbeitslos?", ["über 6 Millionen", "etwa 100 000", "etwa 500 000", "über 30 Millionen"], 0,
+   "Dazu kamen viele, die nicht gemeldet waren oder nur kurz arbeiten durften. Not und Verzweiflung trieben viele Menschen zu radikalen Parteien.",
+   "Es war eine Zahl in Millionen.")
+mc("Woran zerbrach im März 1930 die letzte Regierung mit einer Mehrheit im Reichstag (Große Koalition unter Hermann Müller)?",
+   ["am Streit über die Finanzierung der Arbeitslosenversicherung", "am Streit über die Kolonien", "an einem Krieg mit Polen", "an der Frage der Monarchie"], 0,
+   "Die Parteien konnten sich nicht einigen, ob die Beiträge erhöht oder die Leistungen gekürzt werden sollten. Danach gab es keine parlamentarische Mehrheitsregierung mehr.", "Es ging um Geld für Arbeitslose.")
+short("Wie nennt man die Regierungen ab 1930, die nicht mehr vom Reichstag getragen wurden, sondern sich auf den Reichspräsidenten und Notverordnungen stützten?",
+      ["Präsidialkabinette", "Präsidialkabinett", "Präsidialregierungen", "Präsidialregierung"],
+      "Die Kanzler Brüning, Papen und Schleicher regierten mit Notverordnungen nach Artikel 48. Der Reichstag verlor an Bedeutung.", "Sie hingen vom Präsidenten ab.")
+match("Ordne die Reichskanzler der Endphase der Republik in ihrer Amtszeit zu.",
+      [["Heinrich Brüning", "1930 bis 1932, harte Sparpolitik"], ["Franz von Papen", "1932, „Kabinett der Barone“"], ["Kurt von Schleicher", "Dezember 1932 bis Januar 1933"],
+       ["Adolf Hitler", "ab 30. Januar 1933"]],
+      "Innerhalb von weniger als drei Jahren regierten vier Kanzler – Zeichen der tiefen Krise.", "Brüning kam zuerst, Hitler zuletzt.")
+mc("Welche Politik verfolgte Reichskanzler Brüning in der Weltwirtschaftskrise?", ["eine strenge Sparpolitik mit Kürzungen von Löhnen, Gehältern und Sozialleistungen",
+   "hohe Staatsausgaben für neue Arbeitsplätze", "die Einführung des Euro", "die Verstaatlichung aller Fabriken"], 0,
+   "Brüning wollte u. a. zeigen, dass Deutschland die Reparationen nicht zahlen kann. Die Sparpolitik verschärfte aber die Not – man nannte ihn den „Hungerkanzler“.", "Man nannte ihn „Hungerkanzler“.")
+order("Bringe die Ergebnisse der NSDAP bei Reichstagswahlen in die zeitliche Reihenfolge.",
+      ["Mai 1928: 2,6 %", "September 1930: 18,3 %", "Juli 1932: 37,3 %", "November 1932: 33,1 %"],
+      "Mit der Wirtschaftskrise stieg die NSDAP von einer Splitterpartei zur stärksten Partei auf. Im November 1932 verlor sie wieder Stimmen.",
+      "Vor der Krise war die NSDAP eine kleine Partei.")
+tf("Die NSDAP erreichte bei einer freien Reichstagswahl nie die absolute Mehrheit.", True,
+   "Richtig. Ihr bestes Ergebnis in einer freien Wahl waren 37,3 % im Juli 1932. Hitler kam nicht durch einen Wahlsieg, sondern durch die Ernennung durch Hindenburg an die Macht.", "Das beste Ergebnis lag bei 37,3 %.")
+mc("In welchem Land der Weimarer Republik war 1930 erstmals ein Nationalsozialist Minister in einer Landesregierung?", ["Thüringen", "Bayern", "Hamburg", "Preußen"], 0,
+   "Wilhelm Frick wurde 1930 in Thüringen Innen- und Volksbildungsminister. Er nutzte das Amt, um Schulen und Polizei im Sinne der NSDAP zu beeinflussen.",
+   "Unser Bundesland.")
+short("Wie hieß der Nationalsozialist, der 1930 in Thüringen Innen- und Volksbildungsminister wurde?", ["Wilhelm Frick", "Frick"],
+      "Frick war 1933 bis 1943 Reichsinnenminister und wurde 1946 in Nürnberg als Hauptkriegsverbrecher verurteilt und hingerichtet.", "Vorname: Wilhelm.")
+mc("Warum wählten in der Weltwirtschaftskrise immer mehr Menschen radikale Parteien wie NSDAP und KPD?", ["Sie hatten das Vertrauen in die Demokratie verloren und hofften auf einfache Lösungen.",
+   "Die anderen Parteien waren verboten.", "Es gab nur noch diese beiden Parteien.", "Sie wurden dafür bezahlt."], 0,
+   "Massenarbeitslosigkeit, Angst vor dem Abstieg und ständige Neuwahlen ließen viele an der Republik zweifeln.")
+multi("Welche Parteien lehnten die Weimarer Demokratie grundsätzlich ab? (mehrere richtig)", ["NSDAP", "KPD", "DNVP (in großen Teilen)", "SPD", "DDP"], [0, 1, 2],
+      "SPD und DDP gehörten zu den Stützen der Republik. NSDAP und KPD wollten sie beseitigen, die DNVP strebte eine autoritäre Ordnung an.",
+      "Wer gehörte zur Weimarer Koalition?")
+mc("Was war die SA?", ["die paramilitärische Kampftruppe der NSDAP, die politische Gegner einschüchterte und angriff",
+   "die Armee der Weimarer Republik", "eine Gewerkschaft", "eine Partei der Mitte"], 0,
+   "SA steht für „Sturmabteilung“. Saalschlachten und Straßenkämpfe mit Kommunisten gehörten zum Alltag der späten Republik.", "„Sturmabteilung“.")
+mc("Wer gewann die Reichspräsidentenwahl 1932 gegen Adolf Hitler?", ["Paul von Hindenburg", "Ernst Thälmann", "Gustav Stresemann", "Friedrich Ebert"], 0,
+   "Hindenburg wurde im zweiten Wahlgang wiedergewählt – auch mit den Stimmen von SPD-Anhängern, die Hitler verhindern wollten.", "Er war schon seit 1925 Reichspräsident.")
+year("In welchem Jahr ernannte Reichspräsident Hindenburg Adolf Hitler zum Reichskanzler?", 1933,
+     "Am 30. Januar 1933 wurde Hitler Reichskanzler einer Koalitionsregierung aus NSDAP und DNVP.")
+mc("Warum ernannte Hindenburg Hitler im Januar 1933 zum Reichskanzler?", ["Konservative Berater glaubten, Hitler „einrahmen“ und für ihre Ziele benutzen zu können.",
+   "Die NSDAP hatte die absolute Mehrheit gewonnen.", "Hitler war vom Volk direkt zum Kanzler gewählt worden.", "Das Ausland hatte es verlangt."], 0,
+   "Franz von Papen meinte, man habe sich Hitler „engagiert“. Diese Fehleinschätzung hatte katastrophale Folgen.", "Konservative Politiker glaubten, Hitler kontrollieren zu können.")
+multi("Welche Ursachen trugen zum Scheitern der Weimarer Republik bei? (mehrere richtig)",
+      ["die Belastung durch den Versailler Vertrag und die Dolchstoßlegende", "die Weltwirtschaftskrise mit Massenarbeitslosigkeit",
+       "Schwächen der Verfassung wie die Notverordnungen nach Artikel 48", "viele Gegner der Demokratie in Militär, Justiz und Verwaltung",
+       "das Frauenwahlrecht"], [0, 1, 2, 3],
+      "Historiker betonen, dass mehrere Ursachen zusammenwirkten. Das Scheitern war nicht unvermeidlich – es gab Handlungsspielräume.", "Eine Antwort war ein Fortschritt, keine Ursache.")
+match("Ordne die Ursachen für das Scheitern der Weimarer Republik dem passenden Bereich zu.",
+      [["Weltwirtschaftskrise", "wirtschaftliche Ursache"], ["Artikel 48", "verfassungsrechtliche Ursache"], ["Dolchstoßlegende", "geistig-ideologische Ursache"],
+       ["Versailler Vertrag", "außenpolitische Belastung"]],
+      "Wer Ursachen ordnet, kann besser erklären und abwägen, welche besonders schwer wogen.")
+mc("Was sagt man über die Justiz der Weimarer Republik, wenn man sie als „auf dem rechten Auge blind“ bezeichnet?",
+   ["Rechte Gewalttäter wurden oft milde, linke dagegen hart bestraft.", "Die Richter waren alle Kommunisten.", "Es gab keine Gerichte.", "Richter durften nur rechts sitzen."], 0,
+   "Statistiken der 1920er-Jahre zeigen, dass Morde von rechts meist viel milder bestraft wurden als Taten von links.", "Gemeint ist eine ungleiche Behandlung.")
+cloze("Ab 1930 regierten die Reichskanzler mit ___ des Reichspräsidenten nach Artikel ___ der Verfassung.",
+      [["Notverordnungen", "Notverordnung"], ["48"]],
+      "So wurde der Reichstag immer mehr ausgeschaltet – schon vor 1933.", "Die Zahl kennst du schon.")
+cloze("Die Wirtschaftskrise begann 1929 mit dem Börsenkrach in ___. In Deutschland waren 1932 über ___ Millionen Menschen arbeitslos.",
+      [["New York", "New York City"], ["6", "sechs"]],
+      "Die Krise erfasste die ganze Welt, Deutschland aber besonders stark.", "Eine Stadt in den USA; eine einstellige Zahl.")
+cloze("Am 30. Januar ___ ernannte Reichspräsident ___ Adolf Hitler zum Reichskanzler.",
+      [["1933"], ["Hindenburg", "Paul von Hindenburg"]],
+      "Die Nationalsozialisten nannten das „Machtergreifung“, heute spricht man oft von „Machtübertragung“ oder „Machtübergabe“.", "Das Jahr der „Machtübertragung“; der Reichspräsident.")
+mc("Warum sprechen viele Historiker heute eher von „Machtübertragung“ statt von „Machtergreifung“?",
+   ["Hitler wurde von Hindenburg legal zum Kanzler ernannt; konservative Eliten halfen ihm an die Macht.",
+    "Hitler hatte Berlin mit Waffengewalt erobert.", "Die Wähler hatten Hitler direkt zum Kanzler gewählt.", "Der Begriff „Machtergreifung“ ist zu lang."], 0,
+   "„Machtergreifung“ war ein Propagandabegriff der NSDAP. Er verschleiert die Verantwortung derer, die Hitler den Weg geebnet haben.",
+   "Wer hat Hitler ernannt?")
+mc("Was zeigt eine Statistik der Reichstagswahlen von 1919 bis 1932 vor allem?", ["Die Parteien der Mitte verloren, die republikfeindlichen Parteien am Rand gewannen.",
+   "Die Weimarer Koalition wurde immer stärker.", "Es gab bei allen Wahlen die gleichen Ergebnisse.", "Nur noch eine Partei trat an."], 0,
+   "Man spricht von einer „Polarisierung“: Die Wähler wanderten zu den Rändern, eine stabile Mehrheit für die Demokratie fehlte.", "Denke an die Wahlergebnisse von NSDAP und KPD.")
+mc("Welche Quelle eignet sich besonders, um die politische Stimmung in der Weimarer Republik zu untersuchen?", ["Wahlplakate der Parteien",
+   "ein Kochbuch aus dem Mittelalter", "eine römische Münze", "ein heutiger Spielfilm über Dinosaurier"], 0,
+   "Wahlplakate zeigen Feindbilder, Versprechen und Ängste. Man muss sie aber als Werbung einer Partei kritisch lesen.")
+tf("Karikaturen sind neutrale Abbildungen der Wirklichkeit.", False,
+   "Falsch. Karikaturen übertreiben bewusst und vertreten eine Meinung. Man muss Zeichner, Zeitung und Entstehungszeit berücksichtigen.", "Karikaturen übertreiben.")
+order("Bringe die Ereignisse von 1924 bis 1933 in die richtige Reihenfolge.",
+      ["Dawes-Plan", "Vertrag von Locarno", "Aufnahme in den Völkerbund", "Börsenkrach in New York", "Bruch der Großen Koalition", "Ernennung Hitlers zum Reichskanzler"],
+      "1924 – 1925 – 1926 – 1929 – 1930 – 1933.", "Die Phase der Stabilisierung kommt vor der Krise.")
+mc("Welcher Plan von 1929 legte die Reparationen neu fest und wurde von rechten Parteien mit einer großen Kampagne bekämpft?", ["der Young-Plan", "der Dawes-Plan", "der Marshallplan", "der Schlieffenplan"], 0,
+   "Der Young-Plan senkte die Zahlungen, sie sollten aber bis 1988 laufen. Die Kampagne dagegen machte Hitler in ganz Deutschland bekannt.",
+   "Benannt nach dem Amerikaner Owen D. Young.")
+mc("Welcher deutsche Physiker erhielt 1921 den Nobelpreis und lebte in den 1920er-Jahren in Berlin?", ["Albert Einstein", "Robert Koch", "Wilhelm Röntgen", "Isaac Newton"], 0,
+   "Einstein war Jude und Pazifist. 1933 kehrte er von einer Reise in die USA nicht mehr nach Deutschland zurück.", "Berühmt für die Relativitätstheorie.")
+tf("Die Weimarer Republik hatte keinerlei Chancen und war von Anfang an zum Scheitern verurteilt.", False,
+   "Falsch. Diese Sicht ist zu einfach. Die Republik überstand die Krisen bis 1923, brachte Frauenwahlrecht, Sozialstaat und kulturelle Blüte. Ihr Ende war das Ergebnis von Entscheidungen, nicht Schicksal.", "Denke an Frauenwahlrecht, Sozialstaat und Kultur.")
+short("Welcher Kommunist trat 1932 ebenfalls bei der Reichspräsidentenwahl an und führte die KPD?", ["Ernst Thälmann", "Thälmann"],
+      "Thälmann wurde 1933 verhaftet und 1944 im KZ Buchenwald ermordet. In der DDR wurde er später als Held verehrt.", "Vorname: Ernst.")
+mc("Wie veränderte sich die Zahl der Sitzungstage des Reichstags zwischen 1930 und 1932?", ["Sie ging stark zurück, während die Zahl der Notverordnungen stieg.",
+   "Sie stieg stark an.", "Sie blieb genau gleich.", "Der Reichstag tagte täglich."], 0,
+   "1932 trat der Reichstag nur noch an wenigen Tagen zusammen. Regiert wurde mit Notverordnungen – die parlamentarische Demokratie war schon vor 1933 ausgehöhlt.",
+   "Wer regierte in dieser Zeit wirklich?")
+tf("In der späten Weimarer Republik wurde der Reichstag mehrmals vorzeitig aufgelöst, sodass es 1932 zwei Reichstagswahlen gab.", True,
+   "Richtig. Im Juli und im November 1932 wurde gewählt. Die vielen Wahlkämpfe heizten die Stimmung und die Gewalt auf der Straße weiter an.",
+   "Denke an die Wahlergebnisse der NSDAP von 1932.")
+mc("Was war ein Ziel von Stresemanns Außenpolitik?", ["die Revision des Versailler Vertrags auf friedlichem Weg durch Verhandlungen",
+   "ein schneller Krieg gegen Frankreich", "der Austritt aus allen Verträgen", "die Rückkehr des Kaisers"], 0,
+   "Stresemann wollte Deutschland schrittweise wieder zu einer gleichberechtigten Macht machen – durch Verständigung statt Gewalt.",
+   "Er erhielt dafür den Friedensnobelpreis.")
+free("Diskutiere: Woran ist die Weimarer Republik vor allem gescheitert? Nenne mindestens drei Ursachen und begründe, welche du für besonders wichtig hältst.",
+     "Ursachen: Belastungen durch Versailler Vertrag und Dolchstoßlegende; Weltwirtschaftskrise mit über 6 Millionen Arbeitslosen; Schwächen der Verfassung "
+     "(Art. 48, Präsident mit großer Macht, Splitterparteien); demokratiefeindliche Eliten in Justiz, Militär und Verwaltung; Radikalisierung durch NSDAP und KPD; "
+     "Entscheidungen Hindenburgs und konservativer Berater. Gewichtung mit Begründung, z. B. dass die Krise allein nicht reichte, sondern Hitler bewusst an die Macht gebracht wurde.",
+     ["mindestens drei Ursachen genannt", "eine Ursache begründet gewichtet"])
+
+# ------------------------------------------------------------------ NS-Diktatur: Errichtung, Ideologie, Propaganda, Terror (Klasse 9, LB III)
+topic("nsdiktatur")
+mc("Was geschah in der Nacht vom 27. auf den 28. Februar 1933 in Berlin?", ["Das Reichstagsgebäude brannte.", "Die Berliner Mauer wurde gebaut.",
+   "Hitler wurde zum Kaiser gekrönt.", "Die Olympischen Spiele wurden eröffnet."], 0,
+   "Die Nationalsozialisten behaupteten sofort, die Kommunisten steckten dahinter, und nutzten den Brand, um ihre Gegner zu verfolgen.",
+   "Ein Feuer in einem berühmten Gebäude.")
+mc("Was bewirkte die „Reichstagsbrandverordnung“ vom 28. Februar 1933?", ["Wichtige Grundrechte wie Meinungs-, Presse- und Versammlungsfreiheit wurden außer Kraft gesetzt.",
+   "Der Reichstag wurde neu aufgebaut.", "Die Feuerwehr erhielt mehr Geld.", "Alle politischen Gefangenen wurden freigelassen."], 0,
+   "Die Verordnung „zum Schutz von Volk und Staat“ erlaubte Verhaftungen ohne Gerichtsverfahren. Sie galt bis 1945 und war eine Grundlage des NS-Terrors.",
+   "Es ging um die Grundrechte.")
+short("Wie heißt das Gesetz vom März 1933, mit dem der Reichstag der Regierung Hitler erlaubte, Gesetze ohne das Parlament zu erlassen?",
+      ["Ermächtigungsgesetz", "das Ermächtigungsgesetz", "Gesetz zur Behebung der Not von Volk und Reich"],
+      "Damit entmachtete sich das Parlament selbst. Die Regierung durfte nun sogar Gesetze beschließen, die von der Verfassung abwichen.", "Die Regierung wurde „ermächtigt“.")
+mc("Welche Partei stimmte im Reichstag als einzige anwesende Partei gegen das Ermächtigungsgesetz?", ["SPD", "Zentrum", "DNVP", "NSDAP"], 0,
+   "Die KPD-Abgeordneten waren bereits verhaftet oder geflohen. Der SPD-Vorsitzende Otto Wels sagte: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“ (Rede vom 23. März 1933)",
+   "Die älteste Partei Deutschlands.")
+tf("Bei der Abstimmung über das Ermächtigungsgesetz standen bewaffnete SA- und SS-Männer im und vor dem Sitzungssaal.", True,
+   "Richtig. Die Abgeordneten wurden eingeschüchtert. Die Abstimmung war daher alles andere als frei.", "Wie frei konnten die Abgeordneten entscheiden?")
+short("Mit welchem Begriff bezeichneten die Nationalsozialisten die Ausrichtung aller Länder, Verbände und Organisationen auf die NS-Ideologie?",
+      ["Gleichschaltung", "die Gleichschaltung"],
+      "Länder, Gewerkschaften, Parteien, Vereine und Medien wurden aufgelöst oder unter Kontrolle der NSDAP gebracht.", "Alles wurde „gleich geschaltet“.")
+multi("Welche Maßnahmen gehörten 1933 zur Gleichschaltung? (mehrere richtig)", ["Zerschlagung der Gewerkschaften am 2. Mai 1933",
+      "Verbot bzw. Selbstauflösung aller anderen Parteien", "Einsetzung von Reichsstatthaltern in den Ländern", "Einführung freier Wahlen",
+      "Gründung unabhängiger Zeitungen"], [0, 1, 2],
+      "Ab Juli 1933 war die NSDAP die einzige erlaubte Partei. Deutschland war ein Einparteienstaat.", "Zwei Antworten passen zu einer Demokratie.")
+mc("Was ersetzte die Gewerkschaften nach ihrer Zerschlagung 1933?", ["die Deutsche Arbeitsfront (DAF)", "der Deutsche Gewerkschaftsbund (DGB)",
+   "die SPD", "der Völkerbund"], 0,
+   "In der DAF waren Arbeitgeber und Arbeitnehmer zusammengefasst. Streiks waren verboten, Löhne legte der Staat fest.", "Eine „Front“ für alle Arbeitenden.")
+year("In welchem Jahr fanden in vielen deutschen Universitätsstädten öffentliche Bücherverbrennungen statt?", 1933,
+     "Am 10. Mai 1933 verbrannten Studenten Bücher jüdischer, politisch linker und anderer unerwünschter Autoren, z. B. von Heinrich Heine, Erich Kästner und Kurt Tucholsky.")
+mc("Welcher Satz Heinrich Heines aus dem Jahr 1821 wird oft im Zusammenhang mit den Bücherverbrennungen zitiert?",
+   ["„Dort, wo man Bücher verbrennt, verbrennt man auch am Ende Menschen.“", "„Ich denke, also bin ich.“", "„Wissen ist Macht.“", "„Der Mensch ist frei geboren.“"], 0,
+   "Der Satz stammt aus Heines Drama „Almansor“ (1821). Er wirkt heute wie eine Vorahnung der NS-Verbrechen.", "Es geht um Bücher und Menschen.")
+mc("Was geschah am 30. Juni 1934 („Röhm-Putsch“)?", ["Hitler ließ die Führung der SA und weitere Gegner ohne Gerichtsverfahren ermorden.",
+   "Die SA übernahm die Regierung.", "Die Reichswehr wurde aufgelöst.", "Hitler trat zurück."], 0,
+   "Hitler schaltete den SA-Chef Ernst Röhm als möglichen Rivalen aus und gewann so die Unterstützung der Reichswehr. Die Morde wurden nachträglich für „rechtens“ erklärt.", "Es ging gegen die eigene SA.")
+mc("Was änderte sich nach dem Tod Hindenburgs im August 1934?", ["Hitler vereinte die Ämter des Reichspräsidenten und Reichskanzlers als „Führer und Reichskanzler“.",
+   "Es fanden freie Wahlen statt.", "Der Kaiser kehrte zurück.", "Die Weimarer Verfassung wurde wieder voll gültig."], 0,
+   "Die Soldaten mussten nun einen Eid auf Hitler persönlich schwören, nicht mehr auf die Verfassung.", "Zwei Ämter wurden zu einem.")
+order("Bringe die Schritte zur Errichtung der NS-Diktatur in die richtige Reihenfolge.",
+      ["Ernennung Hitlers zum Reichskanzler", "Reichstagsbrandverordnung", "Ermächtigungsgesetz", "Zerschlagung der Gewerkschaften",
+       "Verbot neuer Parteien", "Morde an der SA-Führung", "Hitler wird „Führer und Reichskanzler“"],
+      "30.1.1933 – 28.2.1933 – 23./24.3.1933 – 2.5.1933 – 14.7.1933 – 30.6.1934 – 2.8.1934.", "Innerhalb von nur 18 Monaten war die Diktatur errichtet.")
+match("Ordne die Begriffe der NS-Ideologie zu.",
+      [["Volksgemeinschaft", "angeblich geschlossene Gemeinschaft aller „arischen“ Deutschen, aus der andere ausgeschlossen wurden"],
+       ["Führerprinzip", "Alle Macht geht vom Führer aus, Befehle gelten von oben nach unten."],
+       ["Lebensraum im Osten", "Ziel, Gebiete in Osteuropa zu erobern und zu besiedeln"],
+       ["Antisemitismus", "Hass und Feindschaft gegen Jüdinnen und Juden"]],
+      "Die NS-Ideologie war rassistisch, antidemokratisch und auf Krieg ausgerichtet.", "Lies die Begriffe genau – sie verraten oft schon die Bedeutung.")
+mc("Worauf beruhte die NS-„Rassenlehre“?", ["auf der falschen und unwissenschaftlichen Behauptung, Menschen gehörten unterschiedlich wertvollen „Rassen“ an",
+   "auf Forschungsergebnissen, die heute noch gelten", "auf dem Grundgesetz", "auf der Idee der Gleichheit aller Menschen"], 0,
+   "Die Wissenschaft hat klar gezeigt: Es gibt keine menschlichen „Rassen“. Die Lehre diente nur dazu, Ausgrenzung und Mord zu rechtfertigen.", "Die Wissenschaft kennt keine menschlichen „Rassen“.")
+tf("Die Nationalsozialisten lehnten Demokratie, Parlamentarismus und Gleichberechtigung aller Menschen ab.", True,
+   "Richtig. An die Stelle von Wahlen und Gewaltenteilung trat das Führerprinzip.", "Denke an das Führerprinzip.")
+short("Wie hieß der Minister für „Volksaufklärung und Propaganda“ im NS-Staat?", ["Joseph Goebbels", "Goebbels", "Josef Goebbels"],
+      "Goebbels kontrollierte Presse, Rundfunk, Film und Kultur. Er setzte die Medien gezielt zur Beeinflussung ein.", "Vorname: Joseph.")
+mc("Was war der „Volksempfänger“?", ["ein billiges Radio, mit dem möglichst viele Menschen die NS-Propaganda hören sollten",
+   "ein Briefkasten für Beschwerden", "ein Bahnhof in Berlin", "ein Wahlzettel"], 0,
+   "Das Gerät konnte vor allem deutsche Sender empfangen. Ab 1939 war das Hören ausländischer Sender verboten und wurde hart bestraft.",
+   "Ein Gerät für zu Hause.")
+multi("Welche Mittel nutzte die NS-Propaganda? (mehrere richtig)", ["Rundfunk und Wochenschau im Kino", "Massenveranstaltungen wie die Reichsparteitage in Nürnberg",
+      "Plakate mit Feindbildern", "Führerkult um Hitler", "freie, kritische Zeitungen"], [0, 1, 2, 3],
+      "Kritische Zeitungen gab es nicht mehr: Die Presse war gleichgeschaltet und zensiert.", "Eine Antwort gab es im NS-Staat nicht mehr.")
+mc("Warum nutzten die Nationalsozialisten die Olympischen Spiele 1936 in Berlin für ihre Propaganda?", ["Sie wollten der Welt ein friedliches, weltoffenes Deutschland vorspielen.",
+   "Sie wollten den Sport abschaffen.", "Sie wollten zeigen, dass jüdische Sportler bevorzugt werden.", "Sie hatten keine Propaganda-Absichten."], 0,
+   "Während der Spiele wurden z. B. antisemitische Schilder vorübergehend entfernt. Danach ging die Verfolgung verschärft weiter.", "Die Welt schaute nach Berlin.")
+short("Wie hieß die Geheime Staatspolizei des NS-Staates (Abkürzung)?", ["Gestapo"],
+      "Die Gestapo konnte Menschen ohne Gerichtsurteil festnehmen und in Konzentrationslager bringen. Viele Verhaftungen gingen auf Denunziationen aus der Bevölkerung zurück.",
+      "Ge-Sta-Po.")
+mc("Was war die SS?", ["eine Organisation der NSDAP, die Polizei, Konzentrationslager und später Vernichtungslager kontrollierte",
+   "die Armee der Weimarer Republik", "eine Jugendorganisation", "eine Gewerkschaft"], 0,
+   "SS steht für „Schutzstaffel“. Unter Heinrich Himmler wurde sie zum wichtigsten Instrument des Terrors.", "„Schutzstaffel“.")
+mc("Was ist eine Denunziation?", ["die Anzeige eines Mitmenschen bei den Behörden, oft aus niedrigen Beweggründen", "eine Abstimmung im Parlament",
+   "ein Gerichtsurteil", "eine Propagandarede"], 0,
+   "Der Terror funktionierte auch, weil Nachbarn, Kollegen oder Bekannte andere anzeigten. Die Angst davor sorgte für Schweigen.", "Jemand verrät einen anderen.")
+short("Wie hießen die Lager, in denen die Nationalsozialisten politische Gegner und andere Verfolgte ab 1933 ohne Gerichtsurteil einsperrten (Abkürzung KZ)?",
+      ["Konzentrationslager", "Konzentrationslagern", "KZ", "KZs"],
+      "Eines der ersten großen Lager war Dachau bei München (März 1933). Häftlinge wurden gequält, mussten Zwangsarbeit leisten, viele wurden ermordet.", "KZ = K… lager.")
+mc("Wo befand sich das Konzentrationslager Buchenwald, das 1937 errichtet wurde?", ["auf dem Ettersberg bei Weimar", "bei München", "in Berlin-Mitte",
+   "in Hamburg am Hafen"], 0,
+   "In Buchenwald waren bis 1945 rund 280 000 Menschen inhaftiert, Zehntausende kamen um. Heute ist es eine Gedenkstätte – ein wichtiger Erinnerungsort in Thüringen.",
+   "Ganz in der Nähe der Stadt von Goethe und Schiller.")
+mc("Welche Organisation sollte alle Jungen im NS-Staat erfassen?", ["die Hitlerjugend (HJ)", "die Freie Deutsche Jugend (FDJ)", "die Pfadfinder", "der Sportverein"], 0,
+   "Ab 1936 war die HJ „Staatsjugend“, ab 1939 wurde die Mitgliedschaft Pflicht. Jüngere Jungen kamen ins „Deutsche Jungvolk“.", "Sie trug Hitlers Namen.")
+short("Wie hieß die Organisation für Mädchen im NS-Staat? (Abkürzung)", ["BDM", "Bund Deutscher Mädel"],
+      "Im Bund Deutscher Mädel sollten Mädchen zu gesunden, gehorsamen künftigen Müttern erzogen werden.", "Bund Deutscher …")
+mc("Welches Frauenbild verbreiteten die Nationalsozialisten?", ["Frauen sollten vor allem Mütter vieler Kinder sein und sich um Haushalt und Familie kümmern.",
+   "Frauen sollten gleichberechtigt Politikerinnen werden.", "Frauen sollten keine Kinder bekommen.", "Frauen sollten Offizierinnen werden."], 0,
+   "Für vier oder mehr Kinder gab es das „Mutterkreuz“. Im Krieg wurden Frauen trotzdem in großer Zahl als Arbeitskräfte gebraucht.", "Denke an das „Mutterkreuz“.")
+mc("Warum sank die Arbeitslosigkeit nach 1933 schnell?", ["vor allem durch Aufrüstung, Staatsaufträge, Arbeitsdienst und die Wehrpflicht – finanziert mit hohen Schulden",
+   "weil die Weltwirtschaftskrise in Deutschland nie stattgefunden hatte", "weil alle Fabriken geschlossen wurden", "weil Frauen mehr arbeiten sollten"], 0,
+   "Der Aufschwung beruhte auf Rüstung und Schulden. Er sollte den Krieg vorbereiten. Frauen und Juden wurden zudem aus der Statistik verdrängt.", "Womit bereitete das Regime den Krieg vor?")
+mc("Was war das Ziel des „Vierjahresplans“ von 1936?", ["Wirtschaft und Armee sollten in vier Jahren kriegsbereit sein.", "die Abschaffung der Steuern in vier Jahren",
+   "der Bau von vier neuen Städten", "die Einführung der Demokratie"], 0,
+   "Hermann Göring leitete den Plan. Deutschland sollte von Rohstoffimporten unabhängig werden.", "Wofür brauchte man eine starke Rüstungsindustrie?")
+tf("Die Reichsautobahnen wurden vor allem gebaut, um die Arbeitslosigkeit zu beseitigen; sie waren der Hauptgrund für den Rückgang der Arbeitslosigkeit.", False,
+   "Falsch. Das ist ein verbreiteter Mythos. Im Autobahnbau arbeiteten vergleichsweise wenige Menschen. Entscheidend waren die Aufrüstung und andere Staatsaufträge.", "Es ist ein verbreiteter Mythos.")
+mc("Was war „Kraft durch Freude“ (KdF)?", ["eine NS-Organisation, die Urlaubsreisen, Ausflüge und Freizeit für Arbeiter organisierte",
+   "ein Sportverein für Profis", "eine Widerstandsgruppe", "ein Gesetz gegen Arbeitslosigkeit"], 0,
+   "Billige Reisen sollten die Arbeiter für das Regime gewinnen. Auch die Freizeit wurde so kontrolliert.", "Es ging um Freizeit und Urlaub.")
+tf("Viele Menschen, die für den „KdF-Wagen“ (den späteren VW Käfer) sparten, bekamen bis 1945 nie ein Auto.", True,
+   "Richtig. Das Werk produzierte im Krieg Militärfahrzeuge. Das gesparte Geld der Kunden floss in die Kriegswirtschaft.")
+mc("Was bedeutete die „Volksgemeinschaft“ für Menschen, die die Nationalsozialisten als „gemeinschaftsfremd“ bezeichneten?",
+   ["Sie wurden ausgegrenzt, entrechtet und verfolgt.", "Sie bekamen besondere Förderung.", "Sie durften als Erste wählen.", "Für sie änderte sich nichts."], 0,
+   "Die Volksgemeinschaft versprach Zusammenhalt – aber nur für die „Zugehörigen“. Ausgrenzung war ihr fester Bestandteil.", "Nicht alle gehörten zur „Gemeinschaft“.")
+mc("Welche Rolle spielte der Hitlergruß im Alltag?", ["Er war Pflicht für Beamte und Schüler und wurde zum Zeichen der Unterwerfung unter das Regime.",
+   "Er war verboten.", "Er war nur im Sport üblich.", "Er wurde nur von Ausländern benutzt."], 0,
+   "Wer ihn verweigerte, machte sich verdächtig. So drang die Diktatur bis in kleinste Alltagssituationen vor.")
+cloze("Am 30. Januar 1933 wurde ___ Reichskanzler. Mit dem ___ vom März 1933 schaltete er das Parlament aus.",
+      [["Hitler", "Adolf Hitler"], ["Ermächtigungsgesetz"]], "Damit begann die Diktatur, die bis 1945 dauerte.", "Ein Gesetz, das „ermächtigt“.")
+cloze("Die NS-Diktatur stützte sich auf zwei Säulen: Verführung durch ___ und Einschüchterung durch ___.",
+      [["Propaganda"], ["Terror", "Gewalt"]],
+      "Daneben spielten auch Zustimmung, Anpassung und Vorteile für viele Deutsche eine Rolle.", "Goebbels war für die erste Säule zuständig.")
+cloze("Die Jugendorganisation für Jungen hieß ___, die für Mädchen ___.",
+      [["Hitlerjugend", "HJ"], ["Bund Deutscher Mädel", "BDM"]],
+      "Die Jugend sollte von klein auf im Sinne der NS-Ideologie erzogen werden.", "Die Abkürzungen lauten HJ und BDM.")
+mc("Was war das Hauptziel der NS-Erziehung in der Schule?", ["Kinder zu gehorsamen, körperlich starken Anhängern des Regimes zu erziehen",
+   "Kinder zu kritischem Denken anzuleiten", "möglichst viele Fremdsprachen zu lernen", "Demokratie zu üben"], 0,
+   "Rassenkunde und Sport wurden wichtiger, Lehrkräfte mussten sich dem NS-Lehrerbund anschließen. Jüdische Kinder wurden zunehmend ausgeschlossen.")
+mc("Was zeigen Fotos von jubelnden Menschenmengen bei NS-Veranstaltungen?", ["Sie zeigen Zustimmung, sind aber oft inszeniert und sagen nichts über alle Deutschen aus.",
+   "Sie beweisen, dass alle Deutschen Nationalsozialisten waren.", "Sie sind völlig wertlos als Quelle.", "Sie wurden heimlich von Gegnern aufgenommen."], 0,
+   "Bei Bildquellen muss man fragen: Wer hat fotografiert, mit welcher Absicht, und was ist nicht zu sehen?")
+match("Ordne die Personen ihrer Funktion im NS-Staat zu.",
+      [["Joseph Goebbels", "Propagandaminister"], ["Heinrich Himmler", "Reichsführer SS und Chef der Polizei"], ["Hermann Göring", "Oberbefehlshaber der Luftwaffe, Leiter des Vierjahresplans"],
+       ["Rudolf Heß", "„Stellvertreter des Führers“ in der Partei"]],
+      "Der NS-Staat war kein streng geordneter Apparat: Viele Stellen konkurrierten miteinander um die Gunst Hitlers.", "Himmler leitete die SS.")
+mc("Wie bezeichnet man es, wenn Menschen in einer Diktatur sich anpassen, ohne überzeugt zu sein, um Nachteile zu vermeiden?",
+   ["Mitläufertum oder Anpassung", "Widerstand", "Emigration", "Revolution"], 0,
+   "Zwischen begeisterter Zustimmung und Widerstand gab es viele Abstufungen. Die meisten Deutschen passten sich an.", "Sie „laufen mit“.")
+tf("Der Film „Triumph des Willens“ von Leni Riefenstahl über den Reichsparteitag 1934 ist eine neutrale Dokumentation.", False,
+   "Falsch. Der Film ist Propaganda: Er inszeniert Hitler als Heilsbringer und die Massen als geschlossene Gemeinschaft.", "Der Film wurde im Auftrag der Partei gedreht.")
+mc("Was war der „Reichsarbeitsdienst“ (RAD)?", ["ein Pflichtdienst für junge Männer (später auch Frauen), z. B. bei Bau- und Landarbeiten",
+   "eine Gewerkschaft", "eine Arbeitslosenversicherung", "ein freiwilliger Sportkurs"], 0,
+   "Ab 1935 war der Arbeitsdienst Pflicht. Er diente auch der ideologischen Schulung und militärischen Vorbereitung.")
+short("Wie heißt das Gesetz vom 14. Juli 1933, das die NSDAP zur einzigen erlaubten Partei machte? (Gesetz gegen die … von Parteien)",
+      ["Neubildung", "Gesetz gegen die Neubildung von Parteien"],
+      "Wer eine andere Partei gründen oder weiterführen wollte, wurde mit Zuchthaus bedroht. Deutschland war nun ein Einparteienstaat.", "Es verbot, Parteien neu zu „bilden“.")
+mc("Welche Wahl fand am 5. März 1933 statt?", ["die letzte Reichstagswahl mit mehreren Parteien, die schon unter Terror und Behinderung stattfand",
+   "die erste freie Wahl nach dem Krieg", "eine Wahl zum Kaiser", "eine Volksabstimmung über den Völkerbund"], 0,
+   "Trotz Terror gegen SPD und KPD erreichte die NSDAP nur 43,9 %. Für die Mehrheit brauchte sie weiter die DNVP.",
+   "Wenige Tage nach dem Reichstagsbrand.")
+tf("Die NSDAP gewann bei der Reichstagswahl im März 1933 allein die absolute Mehrheit.", False,
+   "Falsch. Sie kam auf 43,9 %. Erst zusammen mit der DNVP hatte sie eine knappe Mehrheit.", "Denke an die Zahl 43,9 %.")
+mc("Was war die Inszenierung beim „Tag von Potsdam“ am 21. März 1933?", ["Hitler und Hindenburg reichten sich in der Garnisonkirche die Hand – das neue Regime knüpfte an Preußen an.",
+   "Hitler wurde verhaftet.", "Der Reichstag wurde aufgelöst und der Kaiser zurückgeholt.", "Die Olympischen Spiele begannen."], 0,
+   "Die Feier sollte konservative Bürger beruhigen: Das neue Regime stehe in der Tradition des alten Preußen.", "Ein symbolischer Handschlag.")
+order("Bringe die Ebenen der NS-Jugendorganisationen für Jungen nach dem Alter in die richtige Reihenfolge.",
+      ["Deutsches Jungvolk (10 bis 14 Jahre)", "Hitlerjugend (14 bis 18 Jahre)", "Reichsarbeitsdienst", "Wehrmacht"],
+      "Vom 10. Lebensjahr an sollte der Lebensweg junger Männer fast vollständig vom Staat bestimmt werden.", "Die Jüngsten kommen zuerst.")
+free("Erkläre, wie es den Nationalsozialisten gelang, innerhalb von 18 Monaten eine Diktatur zu errichten. Nenne mindestens drei Schritte.",
+     "Schritte: Ernennung Hitlers zum Kanzler (30.1.1933), Reichstagsbrandverordnung hebt Grundrechte auf (28.2.1933), Ermächtigungsgesetz entmachtet das Parlament (März 1933), "
+     "Gleichschaltung von Ländern, Gewerkschaften und Parteien (1933), Morde an der SA-Führung (Juni 1934), Vereinigung der Ämter Präsident und Kanzler (August 1934). "
+     "Mittel: Terror gegen Gegner, Propaganda, scheinbar legale Gesetze und Unterstützung durch konservative Eliten.",
+     ["mindestens drei Schritte in sinnvoller Reihenfolge", "Mittel wie Terror, Propaganda oder Scheinlegalität genannt"])
+
+# ------------------------------------------------------------------ Verfolgung, Holocaust und Widerstand (Klasse 9, LB III)
+topic("holocaust")
+mc("Was geschah am 1. April 1933 in ganz Deutschland?", ["SA-Männer riefen vor jüdischen Geschäften, Arztpraxen und Kanzleien zum Boykott auf.",
+   "Jüdische Bürger erhielten das Wahlrecht.", "Die Synagogen wurden eröffnet.", "Juden wurden in die Regierung berufen."], 0,
+   "„Deutsche! Wehrt euch! Kauft nicht bei Juden!“ stand auf Schildern. Es war die erste reichsweite Aktion gegen Juden nach der Machtübertragung.",
+   "Es ging um Geschäfte.")
+mc("Was bestimmte das „Gesetz zur Wiederherstellung des Berufsbeamtentums“ vom April 1933?", ["Jüdische und politisch unerwünschte Beamte wurden aus dem Dienst entlassen.",
+   "Alle Beamten bekamen mehr Lohn.", "Frauen durften Beamtinnen werden.", "Beamte durften streiken."], 0,
+   "Betroffen waren z. B. Lehrer, Richter und Professoren. Es war der Beginn der gesetzlichen Ausgrenzung aus dem Berufsleben.", "Es ging um den öffentlichen Dienst.")
+year("In welchem Jahr wurden die „Nürnberger Gesetze“ erlassen?", 1935,
+     "Im September 1935 wurden Juden zu Staatsangehörigen minderen Rechts erklärt. Ehen zwischen Juden und Nichtjuden wurden verboten.")
+mc("Was legten die „Nürnberger Gesetze“ von 1935 fest?", ["Juden verloren das volle Bürgerrecht; Ehen mit nichtjüdischen Deutschen wurden verboten.",
+   "Juden durften in den Reichstag gewählt werden.", "Alle Religionen wurden gleichgestellt.", "Die Stadt Nürnberg wurde Hauptstadt."], 0,
+   "Wer als Jude galt, bestimmten die Nationalsozialisten nach der Religion der Großeltern – nicht danach, wie sich ein Mensch selbst sah.", "Die Gesetze machten Juden zu Bürgern minderen Rechts.")
+short("Wie nennt man die von der NS-Führung gelenkten Gewalttaten gegen Juden am 9. und 10. November 1938?",
+      ["Novemberpogrom", "Novemberpogrome", "Pogromnacht", "Reichspogromnacht", "Novemberpogrom 1938"],
+      "Synagogen brannten, jüdische Geschäfte und Wohnungen wurden zerstört, Menschen ermordet, rund 30 000 jüdische Männer in KZ verschleppt. Die NS-Propaganda nannte es verharmlosend „Reichskristallnacht“.",
+      "Ein „Pogrom“ ist eine gewalttätige Ausschreitung gegen eine Minderheit.")
+mc("Warum wird heute meist der Begriff „Novemberpogrom“ statt „Reichskristallnacht“ verwendet?", ["„Kristallnacht“ verharmlost die Gewalt, weil er nur an zerbrochenes Glas denken lässt.",
+   "„Kristallnacht“ ist zu lang.", "Der Begriff „Kristallnacht“ stammt aus dem Mittelalter.", "Es gab im November keine Gewalt."], 0,
+   "Begriffe sind nicht neutral. Wer Geschichte darstellt, muss auf Sprache achten – das gilt besonders für NS-Begriffe.", "Welches Bild entsteht bei „Kristall“?")
+tf("Nach dem Novemberpogrom mussten die jüdischen Deutschen selbst eine hohe Geldsumme als „Sühneleistung“ zahlen.", True,
+   "Richtig. Die Opfer wurden zu Schuldigen erklärt: Sie sollten eine Milliarde Reichsmark zahlen und die Schäden selbst beseitigen.", "Die Opfer wurden wie Schuldige behandelt.")
+multi("Welche Gruppen wurden im NS-Staat verfolgt? (mehrere richtig)", ["Jüdinnen und Juden", "Sinti und Roma", "Menschen mit Behinderungen",
+      "politische Gegner wie Kommunisten und Sozialdemokraten", "homosexuelle Männer"], [0, 1, 2, 3, 4],
+      "Auch Zeugen Jehovas, sogenannte „Asoziale“ und viele andere wurden verfolgt. Alle hier genannten Gruppen gehörten zu den Opfern.", "Alle genannten Gruppen waren betroffen.")
+mc("Was war die sogenannte „Aktion T4“?", ["die systematische Ermordung von Menschen mit geistigen und körperlichen Behinderungen ab 1940",
+   "ein Sportfest", "ein Programm zum Bau von Autobahnen", "eine Rettungsaktion für Kinder"], 0,
+   "Der Name kommt von der Berliner Adresse Tiergartenstraße 4. Die Nationalsozialisten nannten den Mord verschleiernd „Euthanasie“ (griechisch: „schöner Tod“).", "Benannt nach einer Berliner Adresse.")
+short("Welcher katholische Bischof von Münster protestierte 1941 öffentlich in einer Predigt gegen die Ermordung von Kranken und Menschen mit Behinderungen?",
+      ["Clemens August Graf von Galen", "von Galen", "Galen", "Clemens August von Galen"],
+      "Nach seiner Predigt wurde die Mordaktion offiziell gestoppt, im Verborgenen aber fortgesetzt.", "Man nannte ihn den „Löwen von Münster“.")
+mc("Wie nennen Sinti und Roma den Völkermord an ihnen durch die Nationalsozialisten?", ["Porajmos (auch: Samudaripen)", "Schoah", "Pogrom", "Exodus"], 0,
+   "Hunderttausende Sinti und Roma wurden in Europa ermordet. Die Bundesrepublik erkannte diesen Völkermord erst 1982 offiziell an.", "Das Wort stammt aus der Sprache der Roma (Romanes).")
+short("Mit welchem hebräischen Wort wird der Völkermord an den europäischen Juden auch bezeichnet?", ["Schoah", "Shoah", "Shoa", "Schoa"],
+      "Schoah bedeutet „Unheil“ oder „große Katastrophe“. Das Wort „Holocaust“ kommt aus dem Griechischen und meint „vollständig verbrannt“.", "Beginnt mit „Sch“.")
+mc("Was versteht man unter dem Holocaust?", ["den systematischen Völkermord an rund sechs Millionen europäischen Juden durch das NS-Regime",
+   "die Bücherverbrennung von 1933", "den Zweiten Weltkrieg insgesamt", "die Vertreibung der Deutschen nach 1945"], 0,
+   "Der Holocaust war ein staatlich organisiertes, industriell durchgeführtes Verbrechen. Ziel war die Vernichtung aller Juden im deutschen Machtbereich.", "Es geht um den Völkermord an den europäischen Juden.")
+mc("Was ist mit der Aussage gemeint, der Holocaust sei „singulär“, also einzigartig in der Geschichte?",
+   ["Noch nie hatte ein Staat geplant, ein ganzes Volk – auch Kinder und Alte – überall in seinem Machtbereich systematisch und industriell zu ermorden.",
+    "Es war der einzige Krieg im 20. Jahrhundert.", "Es gab danach nie wieder Unrecht in der Welt.", "Er betraf nur ein einziges Land."], 0,
+   "Die Singularität bedeutet nicht, dass andere Völkermorde weniger schlimm sind. Sie beschreibt die Besonderheit dieses Verbrechens: Planung, Umfang, Bürokratie und Vernichtungslager.", "Achte auf Planung, Umfang und Methode.")
+short("Wie hieß die Besprechung hoher NS-Beamter am 20. Januar 1942 in Berlin, auf der die Deportation und Ermordung der europäischen Juden organisiert wurde?",
+      ["Wannseekonferenz", "Wannsee-Konferenz"],
+      "Die Teilnehmer koordinierten die Zusammenarbeit der Behörden beim Massenmord. Das Protokoll zeigt die bürokratische Kälte des Verbrechens.", "Benannt nach einem See in Berlin.")
+tf("Die Ermordung der Juden begann erst nach der Wannseekonferenz 1942.", False,
+   "Falsch. Schon seit dem Überfall auf die Sowjetunion 1941 ermordeten Einsatzgruppen hinter der Front Hunderttausende Juden durch Massenerschießungen.", "Denke an die Einsatzgruppen ab 1941.")
+mc("Was waren „Einsatzgruppen“?", ["Mordkommandos von SS und Polizei, die hinter der Front in Osteuropa vor allem Juden erschossen",
+   "Feuerwehren in deutschen Städten", "Hilfsdienste des Roten Kreuzes", "Gruppen im Widerstand"], 0,
+   "Allein bei Babyn Jar bei Kiew wurden im September 1941 an zwei Tagen über 33 000 Juden ermordet.", "Sie folgten der Wehrmacht nach Osten.")
+mc("Was waren Ghettos im besetzten Osteuropa?", ["abgesperrte Stadtviertel, in die Juden unter elenden Bedingungen zusammengepfercht wurden",
+   "Erholungsorte für Soldaten", "Fabriken für Autos", "Schulen für Kinder"], 0,
+   "Im Warschauer Ghetto starben Zehntausende an Hunger und Krankheiten. 1943 wehrten sich die Bewohner im Ghettoaufstand.", "Abgesperrte Viertel in Städten.")
+short("Wie hieß das größte deutsche Vernichtungslager im besetzten Polen, das heute zum Symbol des Holocaust geworden ist?",
+      ["Auschwitz", "Auschwitz-Birkenau", "Birkenau"],
+      "In Auschwitz-Birkenau wurden etwa eine Million Juden ermordet, außerdem Polen, Sinti und Roma, sowjetische Kriegsgefangene und andere.", "Der polnische Ortsname ist Oświęcim.")
+mc("Was unterscheidet ein Vernichtungslager von einem Konzentrationslager?", ["In Vernichtungslagern wurden die meisten Ankommenden sofort ermordet, vor allem in Gaskammern.",
+   "Es gibt keinen Unterschied.", "Vernichtungslager lagen alle in Deutschland.", "In Konzentrationslagern gab es keine Gewalt."], 0,
+   "Vernichtungslager wie Treblinka, Sobibor oder Belzec dienten fast ausschließlich dem Mord. In KZs litten und starben Häftlinge an Zwangsarbeit, Hunger und Gewalt.", "Ein Lagertyp diente fast ausschließlich dem Mord.")
+year("Am 27. Januar welchen Jahres befreite die Rote Armee das Lager Auschwitz?", 1945,
+     "Der 27. Januar ist seit 1996 in Deutschland Gedenktag für die Opfer des Nationalsozialismus, seit 2005 auch internationaler Holocaust-Gedenktag.")
+mc("Woran erinnert der Gedenktag am 27. Januar?", ["an die Opfer des Nationalsozialismus, am Tag der Befreiung von Auschwitz", "an die Gründung der Bundesrepublik",
+   "an den Mauerfall", "an das Ende des Ersten Weltkriegs"], 0,
+   "An diesem Tag gibt es Gedenkstunden im Bundestag und in vielen Schulen.", "Es geht um ein Lager, das an diesem Tag befreit wurde.")
+year("In welchem Jahr wurde das Konzentrationslager Buchenwald befreit?", 1945,
+     "Am 11. April 1945 erreichten US-Truppen das Lager. Häftlinge hatten kurz zuvor die Kontrolle übernommen. Die Gedenkstätte erinnert heute daran.")
+mc("Was war das KZ Mittelbau-Dora bei Nordhausen in Thüringen?", ["ein Lager, in dem Häftlinge unter mörderischen Bedingungen in unterirdischen Stollen Raketen bauen mussten",
+   "ein Erholungsheim", "eine Kaserne der US-Armee", "ein mittelalterliches Kloster"], 0,
+   "In den Stollen des Kohnsteins wurde die „V2“-Rakete gebaut. Tausende Häftlinge starben an Erschöpfung, Hunger und Gewalt.", "Es ging um Raketen in einem Berg.")
+mc("Warum ist die ehemalige Firma „Topf & Söhne“ in Erfurt heute ein Erinnerungsort?", ["Sie lieferte Verbrennungsöfen für Auschwitz und andere Lager – ein Beispiel für die Mitwirkung ganz normaler Firmen.",
+   "Dort wurde der Widerstand vom 20. Juli geplant.", "Dort wurde die DDR gegründet.", "Dort wurden Juden versteckt."], 0,
+   "Die Ingenieure wussten, wofür ihre Öfen gebraucht wurden. Der Ort zeigt: Der Holocaust war ohne viele Mitwirkende nicht möglich.",
+   "Es geht um Technik für die Lager.")
+short("Wie heißen die kleinen Gedenktafeln aus Messing, die im Gehweg vor den letzten Wohnorten von NS-Opfern verlegt werden?", ["Stolpersteine", "Stolperstein"],
+      "Der Künstler Gunter Demnig begann 1992 mit dem Projekt. Über die Steine „stolpert“ man im Alltag – und erinnert sich an die Menschen.", "Man „stolpert“ darüber.")
+short("Wie hieß das jüdische Mädchen, das sich mit seiner Familie in Amsterdam versteckte und ein weltberühmtes Tagebuch schrieb?", ["Anne Frank", "Anne", "Annelies Frank"],
+      "Anne Frank wurde 1944 verraten und deportiert. Sie starb Anfang 1945 im KZ Bergen-Belsen. Ihr Vater überlebte und veröffentlichte das Tagebuch.", "Sie wurde in Frankfurt am Main geboren.")
+mc("Was bedeutet „Emigration“ für die Verfolgten des NS-Regimes?", ["Sie flohen ins Ausland, um Verfolgung zu entgehen.", "Sie traten in die NSDAP ein.",
+   "Sie gingen in den Widerstand.", "Sie wurden Soldaten."], 0,
+   "Rund die Hälfte der deutschen Juden konnte bis 1939 auswandern. Viele Länder nahmen aber nur wenige Flüchtlinge auf.", "„emigrare“ = auswandern.")
+match("Ordne die Widerstandsgruppen und -personen zu.",
+      [["Weiße Rose", "Münchner Studierende um Hans und Sophie Scholl, Flugblätter"], ["Georg Elser", "Bombenanschlag im Bürgerbräukeller 1939"],
+       ["Claus Schenk Graf von Stauffenberg", "Attentat auf Hitler am 20. Juli 1944"], ["Kreisauer Kreis", "Pläne für ein Deutschland nach Hitler"],
+       ["Dietrich Bonhoeffer", "evangelischer Pfarrer der Bekennenden Kirche"]],
+      "Widerstand kam aus ganz unterschiedlichen Gruppen: Arbeiter, Christen, Studierende, Offiziere und Einzelne.", "Die Weiße Rose war eine Gruppe von Studierenden.")
+short("Wie hieß die Münchner Widerstandsgruppe, zu der Sophie und Hans Scholl gehörten?", ["Weiße Rose", "die Weiße Rose"],
+      "Die Geschwister Scholl wurden im Februar 1943 beim Verteilen von Flugblättern in der Universität entdeckt und wenige Tage später hingerichtet.", "Eine Blume in einer Farbe.")
+year("In welchem Jahr verübte Claus Schenk Graf von Stauffenberg das Attentat auf Hitler in der „Wolfsschanze“?", 1944,
+     "Am 20. Juli 1944 explodierte die Bombe, Hitler überlebte leicht verletzt. Stauffenberg und viele Mitverschwörer wurden hingerichtet.")
+mc("Was wollte Georg Elser mit seinem Anschlag am 8. November 1939 erreichen?", ["Er wollte Hitler töten, um den Krieg zu beenden.",
+   "Er wollte die Weimarer Republik stürzen.", "Er wollte den Bürgerbräukeller kaufen.", "Er wollte Mitglied der SS werden."], 0,
+   "Der Schreiner handelte allein. Hitler verließ den Saal 13 Minuten vor der Explosion. Elser wurde 1945 im KZ Dachau ermordet.", "Er handelte allein, kurz nach Kriegsbeginn.")
+multi("Welche Formen von Widerstand und Verweigerung gab es im NS-Staat? (mehrere richtig)", ["Flugblätter verteilen", "Verfolgte verstecken",
+      "Attentate auf Hitler", "Verweigerung des Hitlergrußes", "Eintritt in die SS"], [0, 1, 2, 3],
+      "Schon kleine Zeichen der Verweigerung waren gefährlich. Wer Juden versteckte, riskierte sein Leben.", "Eine Antwort ist das Gegenteil von Widerstand.")
+mc("Warum gab es im NS-Staat nur wenig Widerstand?", ["Terror, Überwachung, Propaganda und Zustimmung vieler Menschen machten Widerstand sehr gefährlich und selten.",
+   "Alle Menschen waren mit dem Regime zufrieden.", "Widerstand war erlaubt.", "Es gab keine Gründe für Widerstand."], 0,
+   "Wer Widerstand leistete, riskierte Gefängnis, KZ und den Tod – oft auch für die Familie. Das macht den Mut der Widerständler umso bemerkenswerter.", "Was riskierte, wer sich widersetzte?")
+short("Welcher Unternehmer rettete rund 1200 Juden, indem er sie in seinen Fabriken beschäftigte und so vor der Deportation bewahrte?", ["Oskar Schindler", "Schindler"],
+      "Schindler war zunächst NSDAP-Mitglied und Kriegsgewinnler, setzte dann aber sein Vermögen für die Rettung seiner Arbeiter ein.", "Vorname: Oskar.")
+mc("Wer wird von der Gedenkstätte Yad Vashem als „Gerechter unter den Völkern“ geehrt?", ["Nichtjuden, die unter Lebensgefahr Juden vor dem Holocaust retteten",
+   "alle Soldaten des Zweiten Weltkriegs", "die Mitglieder der Wannseekonferenz", "Sportler der Olympischen Spiele 1936"], 0,
+   "Bisher wurden über 28 000 Menschen geehrt, darunter Oskar Schindler.", "Es geht um Retter.")
+tf("Die meisten Deutschen konnten von der Ausgrenzung und Entrechtung der Juden nichts wissen.", False,
+   "Falsch. Boykott, Gesetze, Pogrom, der „Judenstern“ ab 1941 und die Deportationen geschahen öffentlich. Über die Morde im Osten verbreiteten sich zudem Gerüchte und Berichte von Soldaten.", "Vieles geschah öffentlich auf der Straße.")
+mc("Seit wann mussten Juden im Deutschen Reich einen gelben „Judenstern“ an der Kleidung tragen?", ["seit September 1941", "seit 1933", "seit 1871", "seit 1945"], 0,
+   "Der Stern machte Juden im Alltag sofort erkennbar. Kurz darauf begannen die großen Deportationen aus Deutschland.", "Im dritten Kriegsjahr.")
+order("Bringe die Stufen der Judenverfolgung in die richtige Reihenfolge.",
+      ["Boykott jüdischer Geschäfte", "Nürnberger Gesetze", "Novemberpogrom", "Kennzeichnung mit dem „Judenstern“", "Wannseekonferenz"],
+      "1933 – 1935 – 1938 – 1941 – 1942: Aus Ausgrenzung wurde Entrechtung, dann Gewalt und schließlich Völkermord.", "Am Anfang stand die wirtschaftliche Ausgrenzung.")
+cloze("Mit den ___ Gesetzen von 1935 wurden Juden zu Bürgern minderen Rechts. Im November ___ brannten überall in Deutschland Synagogen.",
+      [["Nürnberger"], ["1938"]], "Ausgrenzung und Gewalt steigerten sich Schritt für Schritt.", "Die Gesetze sind nach einer fränkischen Stadt benannt.")
+cloze("Die Widerstandsgruppe ___ verteilte Flugblätter. Am 20. Juli 1944 versuchte ___, Hitler mit einer Bombe zu töten.",
+      [["Weiße Rose"], ["Stauffenberg", "Claus Schenk Graf von Stauffenberg", "Claus von Stauffenberg", "Graf von Stauffenberg"]],
+      "Beide Taten gelten heute als Beispiele für Mut und Gewissen in der Diktatur.", "Eine Blume; ein Offizier.")
+mc("Was ist eine Gedenkstätte am Ort eines ehemaligen Konzentrationslagers?", ["ein Ort der Erinnerung an die Opfer und der historischen Bildung",
+   "ein Freizeitpark", "ein Gefängnis für heutige Straftäter", "ein Militärstützpunkt"], 0,
+   "Gedenkstätten wie Buchenwald oder Mittelbau-Dora bewahren Spuren der Verbrechen, erzählen Lebensgeschichten der Opfer und laden zum Nachdenken ein.",
+   "Es geht ums Erinnern.")
+mc("Welche Frage stellt sich der heutigen Generation beim Umgang mit dem Nationalsozialismus besonders?", ["Welche Verantwortung haben wir für das Erinnern und dafür, dass so etwas nie wieder geschieht?",
+   "Wer persönlich schuld an den Taten der Großeltern ist", "Wie man die Verbrechen vergessen kann", "Ob die Verbrechen wirklich geschehen sind"], 0,
+   "Nachgeborene tragen keine persönliche Schuld, aber Verantwortung: für die Erinnerung, gegen Antisemitismus und Rassismus und für die Demokratie.", "Es geht um Verantwortung, nicht um Schuld.")
+mc("Was ist bei Spielfilmen über den Nationalsozialismus zu beachten?", ["Sie verbinden Fakten mit Erfindungen und wollen Gefühle wecken – man muss sie mit Quellen vergleichen.",
+   "Sie zeigen immer genau, was passiert ist.", "Sie sind nie wahr und völlig wertlos.", "Sie wurden alle während des Krieges gedreht."], 0,
+   "Filme wie „Schindlers Liste“ prägen unser Bild von Geschichte stark. Man sollte fragen: Was ist belegt, was ist dramatisiert?", "Filme wollen auch unterhalten.")
+tf("Das Leugnen des Holocaust ist in Deutschland eine Straftat.", True,
+   "Richtig. Wer den Holocaust leugnet oder verharmlost, macht sich der Volksverhetzung strafbar. Die Verbrechen sind durch unzählige Quellen belegt.")
+match("Ordne die Orte und Firmen in Thüringen zu, die mit NS-Verbrechen verbunden sind.",
+      [["Buchenwald", "Konzentrationslager auf dem Ettersberg bei Weimar"], ["Mittelbau-Dora", "KZ bei Nordhausen mit unterirdischer Raketenproduktion"],
+       ["Topf & Söhne", "Erfurter Firma, die Verbrennungsöfen für Lager lieferte"], ["Gustloff-Werke", "Rüstungsfirma, für die Buchenwald-Häftlinge Zwangsarbeit leisten mussten"]],
+      "Die Verbrechen geschahen nicht nur weit weg, sondern auch mitten in Thüringen, oft vor den Augen der Bevölkerung.", "Zwei davon sind heute große Gedenkstätten, eine Firma ist ein Erinnerungsort.")
+mc("Was bedeutet der Begriff „Deportation“ im Zusammenhang mit dem Holocaust?", ["die zwangsweise Verschleppung von Menschen in Ghettos und Lager",
+   "eine freiwillige Urlaubsreise", "die Auswanderung nach Amerika", "der Umzug in eine neue Wohnung"], 0,
+   "Ab Oktober 1941 wurden Juden aus Deutschland in Zügen in den Osten deportiert. Fast niemand von ihnen kehrte zurück.", "„deportare“ = wegbringen.")
+tf("Jüdische Kinder durften ab November 1938 keine öffentlichen Schulen mehr besuchen.", True,
+   "Richtig. Nach dem Novemberpogrom wurden sie aus den „deutschen“ Schulen ausgeschlossen. Schritt für Schritt wurde ihnen jedes normale Leben genommen.",
+   "Denke an die Folgen des Pogroms.")
+mc("Was war das Ziel des „Arisierung“ genannten Vorgangs?", ["Jüdische Unternehmen und Vermögen sollten in nichtjüdischen Besitz übergehen – oft weit unter Wert.",
+   "Jüdische Firmen sollten Staatshilfe bekommen.", "Alle Firmen sollten gleich behandelt werden.", "Arier sollten ihr Vermögen an Juden abgeben."], 0,
+   "Viele Nachbarn, Konkurrenten und Firmen bereicherten sich am Eigentum der Verfolgten.", "Es ging um Besitz und Geld.")
+free("Beschreibe, wie sich die Verfolgung der Juden in Deutschland von 1933 bis 1942 Schritt für Schritt verschärfte. Nenne mindestens vier Stationen.",
+     "1933 Boykott jüdischer Geschäfte und Entlassung jüdischer Beamter; 1935 Nürnberger Gesetze (Entzug des vollen Bürgerrechts, Eheverbot); "
+     "1938 Novemberpogrom mit brennenden Synagogen und Verschleppung in KZ; danach Ausschluss aus Wirtschaft und Schulen; 1941 Judenstern und Beginn der Deportationen; "
+     "1942 Wannseekonferenz zur Organisation des Völkermords in den Vernichtungslagern. Die Entwicklung führte von Ausgrenzung über Entrechtung zur Vernichtung.",
+     ["mindestens vier Stationen in richtiger Reihenfolge", "Steigerung von Ausgrenzung bis Vernichtung erkannt"])
+
+# ------------------------------------------------------------------ NS-Außenpolitik und Zweiter Weltkrieg (Klasse 9, LB III)
+topic("weltkrieg2")
+mc("Was war das langfristige außenpolitische Ziel Hitlers?", ["die Eroberung von „Lebensraum im Osten“ durch Krieg", "ein dauerhafter Frieden mit allen Nachbarn",
+   "der Beitritt zum Völkerbund", "die Rückgabe aller Gebiete an Polen"], 0,
+   "Schon in „Mein Kampf“ und in internen Reden nannte Hitler die Eroberung Osteuropas als Ziel. Nach außen gab er sich anfangs friedlich.",
+   "Denke an die NS-Ideologie.")
+year("In welchem Jahr trat Deutschland aus dem Völkerbund aus?", 1933,
+     "Im Oktober 1933 verließ Deutschland den Völkerbund und die Abrüstungskonferenz. Damit wollte Hitler freie Hand für die Aufrüstung.")
+mc("Was beschloss die NS-Regierung im März 1935 – ein klarer Bruch des Versailler Vertrags?", ["die Wiedereinführung der allgemeinen Wehrpflicht",
+   "die Abschaffung der Armee", "den Beitritt zur NATO", "die Rückgabe der Kolonien"], 0,
+   "Die Westmächte protestierten nur. Hitler testete Schritt für Schritt, wie weit er gehen konnte.", "Es ging um die Armee.")
+mc("Was geschah im März 1936 im Rheinland?", ["Deutsche Truppen marschierten in das entmilitarisierte Rheinland ein.", "Frankreich besetzte das Rheinland erneut.",
+   "Das Rheinland wurde unabhängig.", "Es fand eine Olympiade statt."], 0,
+   "Der Vertrag von Versailles hatte das Rheinland zur entmilitarisierten Zone erklärt. Frankreich und Großbritannien griffen nicht ein.", "Das Gebiet war laut Versailler Vertrag entmilitarisiert.")
+match("Ordne die Schritte der NS-Außenpolitik den Jahren zu.",
+      [["Austritt aus dem Völkerbund", "1933"], ["Wiedereinführung der Wehrpflicht", "1935"], ["Einmarsch ins Rheinland", "1936"],
+       ["„Anschluss“ Österreichs", "1938"], ["Überfall auf Polen", "1939"]],
+      "Jeder Schritt ging ein Stück weiter. Weil die Westmächte nicht entschlossen reagierten, wurde Hitler immer kühner.", "Die Schritte folgten jeweils mit ein bis zwei Jahren Abstand.")
+short("Wie nennt man die Einverleibung Österreichs in das Deutsche Reich im März 1938 mit einem Wort?", ["Anschluss", "der Anschluss"],
+      "Deutsche Truppen marschierten ein und wurden von vielen Österreichern bejubelt. Gegner und Juden wurden sofort verfolgt.", "Österreich wurde „angeschlossen“.")
+mc("Was wurde im Münchner Abkommen vom September 1938 beschlossen?", ["Die Tschechoslowakei musste das Sudetenland an Deutschland abtreten.",
+   "Deutschland gab Österreich zurück.", "Polen wurde zwischen Deutschland und der Sowjetunion geteilt.", "Deutschland trat dem Völkerbund wieder bei."], 0,
+   "Großbritannien, Frankreich, Italien und Deutschland entschieden – ohne die Tschechoslowakei zu beteiligen. Man hoffte, so den Frieden zu retten.",
+   "Es ging um ein Gebiet mit vielen deutschsprachigen Einwohnern.")
+short("Wie nennt man die Politik des britischen Premierministers Chamberlain, Hitler durch Zugeständnisse zu beschwichtigen?", ["Appeasement", "Appeasementpolitik", "Appeasement-Politik", "Beschwichtigungspolitik"],
+      "Chamberlain glaubte nach München an „Frieden für unsere Zeit“. Hitler sah darin Schwäche und bereitete weitere Eroberungen vor.", "Englisch für „Beschwichtigung“.")
+mc("Welcher Schritt Hitlers im März 1939 zeigte den Westmächten, dass die Appeasement-Politik gescheitert war?", ["die Besetzung der „Rest-Tschechei“ und die Errichtung des „Protektorats Böhmen und Mähren“",
+   "der Austritt aus dem Völkerbund", "die Olympischen Spiele", "der Bau der Autobahn"], 0,
+   "Erstmals besetzte Deutschland ein Gebiet ohne deutschsprachige Mehrheit. Großbritannien und Frankreich gaben danach eine Garantie für Polen ab.", "Erstmals ein Gebiet ohne deutschsprachige Mehrheit.")
+mc("Was vereinbarten Deutschland und die Sowjetunion im August 1939 im Hitler-Stalin-Pakt?", ["einen Nichtangriffspakt mit einem geheimen Zusatzprotokoll zur Aufteilung Osteuropas",
+   "ein Bündnis gegen Italien", "die Gründung der Vereinten Nationen", "den Verzicht auf alle Kriege"], 0,
+   "Im geheimen Zusatzprotokoll teilten die beiden Diktatoren Polen, das Baltikum und weitere Gebiete in Interessensphären auf.", "Ein Vertrag mit geheimem Zusatz.")
+tf("Der Hitler-Stalin-Pakt überraschte die Welt, weil Nationalsozialismus und Kommunismus eigentlich verfeindete Ideologien waren.", True,
+   "Richtig. Für beide Diktatoren war der Pakt ein taktisches Bündnis auf Zeit. Hitler hielt sich den Rücken frei für den Krieg gegen Polen.", "Faschismus und Kommunismus waren Gegner.")
+year("In welchem Jahr begann mit dem Überfall auf Polen der Zweite Weltkrieg?", 1939,
+     "Am 1. September 1939 griff die Wehrmacht Polen an. Am 3. September erklärten Großbritannien und Frankreich Deutschland den Krieg.")
+mc("Welche Länder erklärten Deutschland am 3. September 1939 den Krieg?", ["Großbritannien und Frankreich", "die USA und Japan", "Italien und Spanien",
+   "die Sowjetunion und China"], 0,
+   "Beide hatten Polen ihre Unterstützung zugesagt. Militärisch halfen sie Polen aber kaum.", "Sie hatten Polen eine Garantie gegeben.")
+tf("Im September 1939 marschierte auch die Sowjetunion in Ostpolen ein.", True,
+   "Richtig. Am 17. September 1939 besetzte die Rote Armee den Osten Polens – wie im geheimen Zusatzprotokoll vereinbart.", "Denke an das geheime Zusatzprotokoll.")
+mc("Was versteht man unter einem „Blitzkrieg“?", ["schnelle Angriffe mit Panzern und Flugzeugen, die den Gegner in kurzer Zeit überrennen sollten",
+   "einen Krieg bei Gewitter", "einen Krieg nur auf See", "einen langen Stellungskrieg"], 0,
+   "Polen, Dänemark, Norwegen, die Niederlande, Belgien und Frankreich wurden 1939/40 innerhalb weniger Wochen besiegt.", "„Blitz“ steht für Schnelligkeit.")
+year("In welchem Jahr besiegte die Wehrmacht Frankreich in einem schnellen Feldzug?", 1940,
+     "Im Juni 1940 unterzeichnete Frankreich den Waffenstillstand – auf Hitlers Wunsch im selben Eisenbahnwagen von Compiègne wie 1918.")
+mc("Was war die „Luftschlacht um England“ 1940?", ["der gescheiterte Versuch der deutschen Luftwaffe, die Luftherrschaft über Großbritannien zu erringen",
+   "ein Sieg Deutschlands, nach dem England besetzt wurde", "ein Flugwettbewerb", "eine Schlacht zwischen England und Frankreich"], 0,
+   "Großbritannien unter Premierminister Winston Churchill hielt stand. Eine deutsche Landung in England fand nicht statt.", "Großbritannien wurde nicht besetzt.")
+short("Wie lautete der Deckname für den deutschen Überfall auf die Sowjetunion am 22. Juni 1941?", ["Unternehmen Barbarossa", "Barbarossa", "Fall Barbarossa"],
+      "Benannt nach dem mittelalterlichen Kaiser Friedrich Barbarossa. Es war der größte Angriff der Geschichte – trotz des Nichtangriffspakts.", "Ein mittelalterlicher Kaiser mit rotem Bart.")
+mc("Warum nennt man den Krieg gegen die Sowjetunion einen „Vernichtungskrieg“?", ["Er zielte von Anfang an auf die Ermordung und Versklavung großer Teile der Bevölkerung, nicht nur auf militärischen Sieg.",
+   "Weil dort keine Zivilisten lebten.", "Weil nur Waffen zerstört wurden.", "Weil er nur einen Tag dauerte."], 0,
+   "Befehle erlaubten die Erschießung politischer Kommissare und Verbrechen an Zivilisten. Millionen sowjetische Kriegsgefangene starben durch Hunger und Misshandlung.", "Es ging nicht nur um einen militärischen Sieg.")
+mc("Was geschah bei der Blockade von Leningrad (1941–1944)?", ["Die Wehrmacht schloss die Stadt ein und ließ die Bevölkerung gezielt verhungern.",
+   "Die Stadt wurde kampflos übergeben.", "Die Bewohner wurden nach Deutschland eingeladen.", "Es gab dort keine Kämpfe."], 0,
+   "Fast 900 Tage dauerte die Belagerung. Hunderttausende Einwohner verhungerten. Leningrad heißt heute wieder St. Petersburg.", "Die Stadt wurde fast 900 Tage eingeschlossen.")
+mc("Welches Ereignis brachte die USA im Dezember 1941 in den Krieg?", ["der japanische Angriff auf den US-Stützpunkt Pearl Harbor", "der Überfall auf Polen",
+   "die Luftschlacht um England", "der Bau der Berliner Mauer"], 0,
+   "Am 7. Dezember 1941 griff Japan Pearl Harbor auf Hawaii an. Wenige Tage später erklärte Deutschland den USA den Krieg.", "Ein Angriff Japans auf Hawaii.")
+match("Ordne die Mächte des Zweiten Weltkriegs den beiden Lagern zu.",
+      [["Deutschland, Italien, Japan", "Achsenmächte"], ["USA, Sowjetunion, Großbritannien", "Alliierte (Anti-Hitler-Koalition)"]],
+      "Die Achse Berlin-Rom-Tokio stand gegen eine Koalition, die trotz großer Unterschiede gemeinsam gegen Hitler kämpfte.", "Die „Achse“ Berlin–Rom–Tokio.")
+short("In welcher Stadt an der Wolga wurde die 6. Armee der Wehrmacht 1942/43 eingekesselt und musste sich ergeben?", ["Stalingrad", "Wolgograd"],
+      "Die Niederlage im Februar 1943 gilt als psychologische Wende des Krieges. Von rund 90 000 Gefangenen kehrten nur wenige tausend zurück.", "Die Stadt trug Stalins Namen.")
+mc("Warum gilt Stalingrad als Wendepunkt des Zweiten Weltkriegs?", ["Nach der Niederlage war die Wehrmacht im Osten in der Defensive; viele Deutsche begannen am Sieg zu zweifeln.",
+   "Danach endete der Krieg sofort.", "Deutschland gewann dort die Ölfelder.", "Die USA traten danach aus dem Krieg aus."], 0,
+   "Die Rote Armee rückte ab 1943 immer weiter nach Westen vor.", "Was änderte sich danach an der Ostfront?")
+mc("Was forderte Joseph Goebbels in seiner Rede im Berliner Sportpalast im Februar 1943?", ["den „totalen Krieg“", "sofortige Friedensverhandlungen",
+   "die Abschaffung der Wehrmacht", "die Rückkehr zur Demokratie"], 0,
+   "Die inszenierte Rede sollte nach Stalingrad alle Kräfte für den Krieg mobilisieren. Das Publikum war sorgfältig ausgewählt.", "Ein Wort, das „vollständig“ bedeutet.")
+year("In welchem Jahr landeten die Westalliierten in der Normandie (D-Day)?", 1944,
+     "Am 6. Juni 1944 landeten amerikanische, britische, kanadische und weitere Truppen an der französischen Küste. Damit entstand die „zweite Front“ im Westen.")
+mc("Was bedeutet „Zwangsarbeit“ im Zweiten Weltkrieg?", ["Millionen Menschen aus besetzten Ländern, Kriegsgefangene und KZ-Häftlinge mussten unter Zwang in Deutschland arbeiten.",
+   "freiwillige Arbeit von Deutschen im Urlaub", "bezahlte Arbeit von Gastarbeitern", "Arbeit nur von Soldaten"], 0,
+   "Zwangsarbeiter gab es fast überall: in Fabriken, auf Bauernhöfen, in Haushalten – auch in Thüringen. Besonders schlecht wurden Menschen aus Osteuropa behandelt.")
+mc("Welche Folge hatte der Luftkrieg für die deutschen Städte?", ["Viele Städte wurden durch Bombenangriffe schwer zerstört, Hunderttausende Zivilisten starben.",
+   "Die Städte blieben unbeschädigt.", "Nur Militäranlagen wurden getroffen.", "Die Städte wurden größer."], 0,
+   "Den Bombenkrieg gegen Städte hatte Deutschland selbst begonnen, z. B. gegen Warschau, Rotterdam und Coventry. Ab 1942 trafen die alliierten Angriffe Deutschland immer stärker.")
+mc("Wie endete Adolf Hitler?", ["Er nahm sich am 30. April 1945 im Bunker unter der Reichskanzlei in Berlin das Leben.", "Er wurde in Nürnberg verurteilt.",
+   "Er floh nach Südamerika und lebte dort bis ins hohe Alter.", "Er wurde 1944 beim Attentat getötet."], 0,
+   "Die Rote Armee kämpfte zu dieser Zeit bereits mitten in Berlin. Gerüchte über eine Flucht sind widerlegt.", "Ende April 1945 in Berlin.")
+short("An welchem Tag im Mai 1945 trat die bedingungslose Kapitulation der Wehrmacht in Kraft? Gib nur die Tageszahl ein.", ["8"],
+      "Am 8. Mai 1945 endete der Krieg in Europa. Heute erinnert man an diesem Tag an die Befreiung vom Nationalsozialismus.", "Gib nur die Zahl des Tages ein.")
+mc("Was sagte Bundespräsident Richard von Weizsäcker 1985 über den 8. Mai 1945?", ["Er sei ein „Tag der Befreiung“ gewesen.", "Er sei ein Tag der Schande der Alliierten gewesen.",
+   "Er sei bedeutungslos.", "Er sei der Tag der Reichsgründung."], 0,
+   "Die Rede war ein Meilenstein der Erinnerungskultur: Viele Deutsche hatten das Kriegsende vorher vor allem als Niederlage gesehen.", "Ein Tag der Befreiung oder der Niederlage?")
+mc("Wodurch endete der Zweite Weltkrieg in Asien?", ["Japan kapitulierte im September 1945, nachdem die USA Atombomben auf Hiroshima und Nagasaki abgeworfen hatten.",
+   "Japan eroberte die USA.", "China besiegte Großbritannien.", "Durch einen Friedensvertrag 1939."], 0,
+   "Die Atombomben vom 6. und 9. August 1945 töteten sofort und an den Spätfolgen sehr viele Menschen. Die Kapitulation wurde am 2. September 1945 unterzeichnet.", "Zwei japanische Städte im August 1945.")
+order("Bringe die Ereignisse des Zweiten Weltkriegs in die richtige Reihenfolge.",
+      ["Überfall auf Polen", "Sieg über Frankreich", "Überfall auf die Sowjetunion", "Angriff auf Pearl Harbor", "Kapitulation in Stalingrad",
+       "Landung in der Normandie", "Kapitulation der Wehrmacht"],
+      "1939 – 1940 – Juni 1941 – Dez. 1941 – Feb. 1943 – Juni 1944 – Mai 1945.", "Der Krieg begann im Osten mit Polen.")
+order("Bringe die Schritte der NS-Außenpolitik bis zum Krieg in die richtige Reihenfolge.",
+      ["Austritt aus dem Völkerbund", "Wehrpflicht wird wieder eingeführt", "Einmarsch ins Rheinland", "„Anschluss“ Österreichs", "Münchner Abkommen",
+       "Hitler-Stalin-Pakt"],
+      "1933 – 1935 – 1936 – März 1938 – Sept. 1938 – Aug. 1939.", "Am Anfang verließ Deutschland eine internationale Organisation.")
+multi("Welche Verbrechen begingen Deutsche im Zweiten Weltkrieg in den besetzten Gebieten? (mehrere richtig)", ["Massenerschießungen von Zivilisten",
+      "Ermordung von Juden in Vernichtungslagern", "Verhungernlassen sowjetischer Kriegsgefangener", "Verschleppung von Menschen zur Zwangsarbeit",
+      "Bau von Schulen für die Bevölkerung"], [0, 1, 2, 3],
+      "Diese Verbrechen wurden von SS, Polizei und auch von Teilen der Wehrmacht begangen. Die Ausstellung zu den „Verbrechen der Wehrmacht“ löste in den 1990er-Jahren große Debatten aus.")
+tf("Die Wehrmacht war an den Verbrechen im Osten nicht beteiligt; nur die SS beging Verbrechen.", False,
+   "Falsch. Das ist die „Legende von der sauberen Wehrmacht“. Die Forschung hat gezeigt, dass auch Wehrmachtseinheiten an Massenmorden und Verbrechen beteiligt waren.", "Man spricht von einer „Legende“.")
+mc("Was erlebte die Zivilbevölkerung in Polen unter deutscher Besatzung?", ["Terror, Vertreibung, Zwangsarbeit und die gezielte Ermordung der Eliten",
+   "eine friedliche Verwaltung mit freien Wahlen", "wirtschaftlichen Aufschwung", "die Gründung einer Demokratie"], 0,
+   "Polen sollte als Nation zerstört werden. Lehrer, Priester und Gebildete wurden verhaftet und ermordet, Schulen für Polen auf das Nötigste beschränkt.")
+cloze("Der Zweite Weltkrieg begann am 1. September ___ mit dem Überfall auf ___.", [["1939"], ["Polen"]],
+      "Hitler hatte den Angriff mit einem inszenierten „Überfall“ auf den Sender Gleiwitz begründet.", "Ein Nachbarland im Osten.")
+cloze("Am 22. Juni 1941 überfiel Deutschland die ___. Im Februar 1943 kapitulierte die 6. Armee in ___.",
+      [["Sowjetunion", "UdSSR"], ["Stalingrad"]], "Der Krieg im Osten forderte die meisten Opfer des gesamten Krieges.", "Ein Staat im Osten; eine Stadt an der Wolga.")
+cloze("Im Münchner Abkommen 1938 musste die Tschechoslowakei das ___ abtreten. Diese Nachgiebigkeit der Westmächte nennt man ___.",
+      [["Sudetenland"], ["Appeasement", "Appeasementpolitik", "Beschwichtigungspolitik"]], "Der Frieden wurde dadurch nur kurz gerettet.", "Ein Gebiet in Böhmen; ein englischer Begriff.")
+mc("Welche Länder hatten im Zweiten Weltkrieg die meisten Toten zu beklagen?", ["die Sowjetunion und China", "die Schweiz und Schweden", "Spanien und Portugal",
+   "Island und Irland"], 0,
+   "Allein in der Sowjetunion starben Millionen Soldaten und Zivilisten. Weltweit kostete der Krieg mehr als 60 Millionen Menschen das Leben.",
+   "Die Schweiz, Schweden, Spanien, Portugal und Irland waren neutral.")
+mc("Was war die Wochenschau?", ["ein kurzer Nachrichtenfilm vor dem Kinofilm, im Krieg ein wichtiges Propagandamittel", "eine Zeitung, die einmal pro Woche erschien",
+   "ein Fernsehprogramm", "eine Uhr für Soldaten"], 0,
+   "Die Wochenschau zeigte Siege und tapfere Soldaten – Niederlagen und Verbrechen wurden verschwiegen.", "Sie lief im Kino.")
+mc("Was meint die Unterscheidung zwischen „Front“ und „Heimatfront“?", ["Auch die Menschen zu Hause wurden für den Krieg eingespannt – durch Arbeit, Rationierung und Bombenangriffe.",
+   "Die Heimatfront war eine Schlacht in Deutschland.", "Es gab nur Soldaten an der Front.", "Die Heimatfront war ein Propagandafilm."], 0,
+   "Lebensmittel wurden über Karten zugeteilt, Frauen arbeiteten in der Rüstung, Kinder halfen als Flakhelfer.")
+tf("Ende 1944 wurden mit dem „Volkssturm“ sogar Jugendliche ab 16 und ältere Männer bis 60 zum Kampf eingezogen.", True,
+   "Richtig. Schlecht ausgerüstet sollten sie den Vormarsch der Alliierten aufhalten. Viele von ihnen starben noch in den letzten Kriegsmonaten.", "Es war der „Sturm“ des ganzen Volkes.")
+short("Wie hieß der britische Premierminister, der ab Mai 1940 Großbritannien im Krieg gegen Hitler führte?", ["Winston Churchill", "Churchill"],
+      "Churchill versprach den Briten „Blut, Mühe, Tränen und Schweiß“ und lehnte jeden Kompromiss mit Hitler ab.", "Vorname: Winston.")
+mc("Wie viel Zeit verging zwischen Hitlers Ernennung zum Reichskanzler und dem Beginn des Zweiten Weltkriegs?", ["gut sechseinhalb Jahre", "zwei Monate",
+   "zwanzig Jahre", "ein Jahr"], 0,
+   "Von Januar 1933 bis September 1939: In dieser Zeit wurden Diktatur, Aufrüstung und Kriegsvorbereitung vorangetrieben.", "Rechne von 1933 bis 1939.")
+tf("Italien unter Mussolini kämpfte im Zweiten Weltkrieg zunächst an der Seite Deutschlands.", True,
+   "Richtig. Italien trat im Juni 1940 in den Krieg ein. 1943 wurde Mussolini gestürzt, und Italien schloss einen Waffenstillstand mit den Alliierten.",
+   "Denke an die „Achse“ Berlin–Rom.")
+mc("Wo trafen sich amerikanische und sowjetische Truppen im April 1945 erstmals?", ["an der Elbe bei Torgau", "in Paris", "in Moskau", "in Rom"], 0,
+   "Am 25. April 1945 reichten sich Soldaten beider Armeen bei Torgau die Hände. Deutschland war damit in zwei Teile gespalten.", "An einem großen Fluss in Sachsen.")
+mc("Welche Truppen besetzten im April 1945 zuerst Thüringen?", ["amerikanische Truppen", "sowjetische Truppen", "französische Truppen", "polnische Truppen"], 0,
+   "US-Truppen eroberten Thüringen im April 1945. Im Juli 1945 übergaben sie das Land vereinbarungsgemäß an die Sowjetunion.", "Sie kamen von Westen.")
+free("Beurteile, warum die Appeasement-Politik Hitler nicht aufhalten konnte. Gehe auf das Münchner Abkommen und die Folgen ein.",
+     "Großbritannien und Frankreich wollten einen neuen großen Krieg vermeiden und machten Zugeständnisse (Rheinland, Anschluss Österreichs, Münchner Abkommen mit Abtretung des Sudetenlands). "
+     "Hitler deutete das als Schwäche und brach schon im März 1939 das Abkommen durch die Besetzung der Tschechoslowakei. Sein Ziel war ohnehin der Krieg um Lebensraum im Osten. "
+     "Beurteilung: Die Politik war verständlich, weil die Erinnerung an den Ersten Weltkrieg stark war, verkannte aber Hitlers Ziele.",
+     ["Münchner Abkommen und Sudetenland erklärt", "Hitlers eigentliche Ziele berücksichtigt", "begründetes Urteil"])
+
+# ------------------------------------------------------------------ Deutschland nach 1945: Besatzung und Gründung zweier Staaten (Klasse 10, LB I)
+topic("nachkrieg")
+mc("Wie nennt man die Situation in Deutschland unmittelbar nach dem Kriegsende im Mai 1945 oft?", ["„Stunde Null“", "„Goldene Zwanziger“", "„Wirtschaftswunder“",
+   "„Gründerzeit“"], 0,
+   "Der Begriff drückt das Gefühl eines totalen Zusammenbruchs aus. Historiker betonen aber, dass es auch viele Kontinuitäten gab – bei Menschen, Behörden und Denkweisen.",
+   "Eine Uhrzeit, bei der alles wieder von vorn beginnt.")
+multi("Wie sah das Leben vieler Menschen in Deutschland 1945/46 aus? (mehrere richtig)", ["Hunger und Lebensmittelkarten", "zerstörte Wohnungen in den Städten",
+      "Suche nach vermissten Angehörigen", "Wohlstand und volle Geschäfte", "Urlaubsreisen ins Ausland"], [0, 1, 2],
+      "Millionen Menschen waren obdachlos, Soldaten in Gefangenschaft, Familien auseinandergerissen. Der Winter 1946/47 war besonders hart („Hungerwinter“).",
+      "Denke an die Folgen des Bombenkriegs.")
+short("Wie nennt man die Frauen, die nach dem Krieg in den zerstörten Städten Schutt wegräumten und Ziegel säuberten?", ["Trümmerfrauen", "Trümmerfrau"],
+      "Viele Männer waren gefallen oder in Gefangenschaft. Die Trümmerfrauen wurden zu einem Symbol des Wiederaufbaus.", "Sie räumten „Trümmer“.")
+mc("Was war der „Schwarzmarkt“ in der Nachkriegszeit?", ["ein verbotener Handel, auf dem knappe Waren zu hohen Preisen oder im Tausch gehandelt wurden",
+   "ein Markt für schwarze Kleidung", "ein staatliches Kaufhaus", "eine Börse in Frankfurt"], 0,
+   "Das Geld (Reichsmark) war fast wertlos. Zigaretten wurden zu einer Art Ersatzwährung.", "Er war nicht erlaubt.")
+mc("Was galt auf dem Schwarzmarkt nach 1945 oft als Ersatzwährung?", ["Zigaretten", "Goldmünzen aus Rom", "Euro", "Briefmarken aus der Kaiserzeit"], 0,
+   "Für eine amerikanische Zigarette bekam man mehr als für viele Reichsmark-Scheine.")
+tf("Nach dem Zweiten Weltkrieg mussten Millionen Deutsche aus den früheren Ostgebieten und aus Ost- und Mitteleuropa ihre Heimat verlassen.", True,
+   "Richtig. Durch Flucht und Vertreibung kamen Millionen Menschen in die vier Besatzungszonen. Ihre Aufnahme und Eingliederung war eine riesige Aufgabe.")
+short("Wie hieß die Konferenz im Sommer 1945, auf der die Siegermächte über die Zukunft Deutschlands berieten?", ["Potsdamer Konferenz", "Potsdam", "Konferenz von Potsdam"],
+      "Sie fand im Schloss Cecilienhof in Potsdam statt. Teilnehmer waren die USA, die Sowjetunion und Großbritannien.", "Eine Stadt bei Berlin.")
+match("Ordne die Teilnehmer der Potsdamer Konferenz 1945 ihrem Land zu.",
+      [["Harry S. Truman", "USA"], ["Josef Stalin", "Sowjetunion"], ["Winston Churchill, später Clement Attlee", "Großbritannien"]],
+      "Churchill verlor während der Konferenz die Wahl in Großbritannien und wurde von Attlee abgelöst. Frankreich war nicht eingeladen.")
+match("Ordne die Grundsätze der Potsdamer Konferenz ihrer Bedeutung zu.",
+      [["Demilitarisierung", "Auflösung der Wehrmacht, Verbot der Rüstung"], ["Denazifizierung", "Entfernung von Nationalsozialisten aus wichtigen Ämtern"],
+       ["Demokratisierung", "Aufbau demokratischer Strukturen"], ["Dezentralisierung", "Aufteilung der Macht auf Länder und Gemeinden"]],
+      "Man spricht von den „vier D“. Manchmal wird noch die Demontage (Abbau von Industrieanlagen) als fünftes D genannt.", "Alle Begriffe beginnen mit D.")
+mc("Welche Linie wurde 1945 als neue Grenze zwischen Deutschland und Polen festgelegt (zunächst vorläufig)?", ["die Oder-Neiße-Linie", "die Mainlinie",
+   "die Elbe-Saale-Linie", "der Limes"], 0,
+   "Die Gebiete östlich davon kamen unter polnische bzw. sowjetische Verwaltung. Endgültig anerkannt wurde die Grenze erst 1990.", "Zwei Flüsse.")
+short("In wie viele Besatzungszonen wurde Deutschland 1945 aufgeteilt? (Zahl)", ["4", "vier"],
+      "Es gab eine amerikanische, eine britische, eine französische und eine sowjetische Zone. Berlin wurde in vier Sektoren geteilt.", "So viele Siegermächte gab es.")
+match("Ordne die Besatzungszonen der Siegermacht zu.",
+      [["Bayern, Hessen, Teile Württembergs, Bremen", "amerikanische Zone"], ["Nordrhein-Westfalen, Niedersachsen, Schleswig-Holstein, Hamburg", "britische Zone"],
+       ["Rheinland-Pfalz, Saarland, Teile Badens und Württembergs", "französische Zone"], ["Thüringen, Sachsen, Sachsen-Anhalt, Brandenburg, Mecklenburg", "sowjetische Zone"]],
+      "Thüringen gehörte zur Sowjetischen Besatzungszone (SBZ).", "Thüringen lag im Osten.")
+tf("Thüringen wurde im April 1945 von amerikanischen Truppen besetzt und im Juli 1945 an die Sowjetunion übergeben.", True,
+   "Richtig. Im Gegenzug zogen westliche Truppen in ihre Sektoren in West-Berlin ein. Viele Thüringer versuchten, vor dem Wechsel in den Westen zu gehen.")
+mc("Wie nennt man die sowjetische Besatzungszone abgekürzt?", ["SBZ", "BRD", "NATO", "EWG"], 0,
+   "Aus der SBZ ging 1949 die DDR hervor.", "S… B… Z…")
+mc("Wer wurde in den Nürnberger Prozessen 1945/46 vor Gericht gestellt?", ["die Hauptkriegsverbrecher des NS-Regimes", "die Widerstandskämpfer des 20. Juli",
+   "alle deutschen Soldaten", "die Regierungen der Alliierten"], 0,
+   "Vor einem internationalen Militärgericht standen u. a. Göring, Heß und Ribbentrop. Zwölf Angeklagte wurden zum Tod verurteilt. Erstmals wurden Verbrechen gegen die Menschlichkeit angeklagt.")
+mc("Warum gelten die Nürnberger Prozesse als Meilenstein des Völkerrechts?", ["Erstmals wurden führende Politiker und Militärs persönlich für Angriffskrieg und Verbrechen gegen die Menschlichkeit verurteilt.",
+   "Sie dauerten nur einen Tag.", "Es gab keine Verteidiger.", "Alle Angeklagten wurden freigesprochen."], 0,
+   "Daraus entwickelte sich später das Völkerstrafrecht, z. B. der Internationale Strafgerichtshof in Den Haag.")
+short("Wie nennt man die Überprüfung der Deutschen auf ihre Verstrickung in den Nationalsozialismus nach 1945?", ["Entnazifizierung", "Denazifizierung"],
+      "Millionen Fragebögen wurden ausgewertet. Viele Belastete wurden als „Mitläufer“ eingestuft. In der Bevölkerung nannte man die Bescheinigungen spöttisch „Persilscheine“.",
+      "„Nazi“ steckt im Wort.")
+mc("Was war ein „Persilschein“ in der Nachkriegszeit?", ["eine Bescheinigung, die jemanden von NS-Belastung „reinwaschen“ sollte",
+   "ein Gutschein für Waschpulver", "ein Fahrschein für die Eisenbahn", "ein Ausweis für Flüchtlinge"], 0,
+   "Bekannte oder Pfarrer bestätigten, dass jemand kein überzeugter Nazi gewesen sei. Der Name spielt auf ein Waschmittel an.", "Persil ist ein Waschmittel.")
+mc("Was war das sowjetische „Speziallager Nr. 2“ in Buchenwald (1945–1950)?", ["ein Internierungslager, in dem Tausende ohne Gerichtsverfahren festgehalten wurden und viele starben",
+   "ein Erholungsheim für Soldaten", "eine Schule", "ein Museum"], 0,
+   "Inhaftiert waren NS-Funktionäre, aber auch viele Unschuldige und Jugendliche. Die Gedenkstätte Buchenwald erinnert auch an diese zweite Geschichte des Ortes.")
+short("Wie hieß die Partei, die 1946 in der SBZ durch die Zwangsvereinigung von KPD und SPD entstand? (Abkürzung)", ["SED", "Sozialistische Einheitspartei Deutschlands"],
+      "SED steht für Sozialistische Einheitspartei Deutschlands. Sozialdemokraten, die sich widersetzten, wurden verfolgt.", "Drei Buchstaben, mit S am Anfang.")
+mc("Was bedeutete die „Bodenreform“ in der SBZ 1945?", ["Großgrundbesitzer mit mehr als 100 Hektar wurden entschädigungslos enteignet; das Land wurde an Neubauern verteilt.",
+   "Alle Bauern bekamen mehr Land aus dem Westen.", "Felder wurden in Parks umgewandelt.", "Bauern durften Land frei kaufen."], 0,
+   "Die Parole lautete „Junkerland in Bauernhand“. Später mussten viele Neubauern ihr Land in Genossenschaften (LPG) einbringen.", "„Junkerland in Bauernhand“.")
+mc("Wie entwickelten sich die Ziele der Westmächte und der Sowjetunion in Deutschland nach 1945?", ["Sie entfernten sich immer weiter voneinander: Marktwirtschaft und Demokratie im Westen, sozialistischer Umbau im Osten.",
+   "Sie blieben völlig gleich.", "Beide wollten den Kaiser zurück.", "Beide wollten Deutschland sofort vereinen."], 0,
+   "Mit dem beginnenden Kalten Krieg zerbrach die Zusammenarbeit der Siegermächte. Die Teilung Deutschlands wurde wahrscheinlicher.")
+short("Wie hieß das amerikanische Wiederaufbauprogramm für Europa ab 1948?", ["Marshallplan", "Marshall-Plan", "ERP", "European Recovery Program"],
+      "Benannt nach US-Außenminister George C. Marshall. Die Westzonen erhielten Kredite und Waren. Die Sowjetunion lehnte für sich und ihren Machtbereich ab.",
+      "Benannt nach einem US-Außenminister.")
+mc("Warum lehnte die Sowjetunion den Marshallplan für sich und die Länder in ihrem Machtbereich ab?", ["Sie fürchtete amerikanischen Einfluss und eine Bindung an die westliche Marktwirtschaft.",
+   "Sie hatte keine Kriegsschäden.", "Die USA hatten ihr die Teilnahme verboten.", "Sie war schon reicher als die USA."], 0,
+   "So vertiefte der Marshallplan die Spaltung Europas in West und Ost.")
+mc("Was war die „Bizone“ (1947)?", ["der wirtschaftliche Zusammenschluss der amerikanischen und britischen Zone", "ein Teil Berlins",
+   "ein Bündnis von Frankreich und der Sowjetunion", "eine Zone mit zwei Hauptstädten"], 0,
+   "1948/49 kam die französische Zone hinzu (Trizone). Daraus entstand später die Bundesrepublik.", "„Bi“ bedeutet „zwei“.")
+year("In welchem Jahr wurde in den Westzonen die D-Mark eingeführt (Währungsreform)?", 1948,
+     "Am 20. Juni 1948 wurde die Reichsmark abgelöst. Über Nacht füllten sich die Schaufenster, weil Händler ihre Waren nicht mehr zurückhielten.")
+mc("Wie reagierte die Sowjetunion im Juni 1948 auf die Währungsreform in den Westzonen?", ["Sie sperrte alle Land- und Wasserwege nach West-Berlin (Berlin-Blockade).",
+   "Sie führte ebenfalls die D-Mark ein.", "Sie zog sich aus Deutschland zurück.", "Sie trat der NATO bei."], 0,
+   "Die Sowjetunion wollte die Westmächte aus Berlin drängen. Auch im Osten wurde eine eigene neue Währung eingeführt.", "Berlin lag mitten in der SBZ.")
+short("Wie nennt man die Versorgung West-Berlins mit Flugzeugen während der Blockade 1948/49?", ["Luftbrücke", "Berliner Luftbrücke"],
+      "Fast ein Jahr lang flogen amerikanische und britische Flugzeuge Lebensmittel, Kohle und Medikamente ein. Die Berliner nannten sie „Rosinenbomber“.", "Eine „Brücke“ durch die Luft.")
+tf("Die Berlin-Blockade machte aus den einstigen Besatzern in den Augen vieler West-Berliner Schutzmächte.", True,
+   "Richtig. Die Luftbrücke veränderte das Verhältnis der Westdeutschen zu den Amerikanern und Briten grundlegend.")
+short("Wie heißt die Verfassung der Bundesrepublik Deutschland, die am 23. Mai 1949 verkündet wurde?", ["Grundgesetz", "das Grundgesetz", "GG"],
+      "Man nannte sie bewusst nicht „Verfassung“, weil sie nur vorläufig bis zu einer Wiedervereinigung gelten sollte. Seit 1990 gilt sie für ganz Deutschland.", "Das „Grund…“ für alle Gesetze.")
+mc("Wie hieß das Gremium, das 1948/49 in Bonn das Grundgesetz ausarbeitete?", ["Parlamentarischer Rat", "Volkskammer", "Reichstag", "Bundesrat"], 0,
+   "Ihm gehörten 65 stimmberechtigte Mitglieder an, darunter vier Frauen. Präsident war Konrad Adenauer.", "Ein „Rat“ aus Parlamentariern.")
+mc("Welche Lehre aus der Weimarer Republik zog das Grundgesetz?", ["Der Bundespräsident erhielt nur wenige Befugnisse, und es gibt kein Notverordnungsrecht wie Artikel 48.",
+   "Der Präsident wurde mächtiger als je zuvor.", "Grundrechte wurden abgeschafft.", "Es gab keine Wahlen mehr."], 0,
+   "Außerdem: Grundrechte stehen gleich am Anfang, der Kanzler kann nur durch ein konstruktives Misstrauensvotum gestürzt werden, und die Demokratie ist „wehrhaft“.")
+short("Wer wurde 1949 der erste Bundeskanzler der Bundesrepublik Deutschland?", ["Konrad Adenauer", "Adenauer"],
+      "Adenauer (CDU) war bis 1963 Kanzler. Vor 1933 war er Oberbürgermeister von Köln gewesen.", "Vorname: Konrad.")
+year("In welchem Jahr wurden sowohl die Bundesrepublik Deutschland als auch die DDR gegründet?", 1949,
+     "Die Bundesrepublik entstand im Mai 1949 mit dem Grundgesetz, die DDR am 7. Oktober 1949.")
+mc("An welchem Tag wurde die DDR gegründet?", ["7. Oktober 1949", "23. Mai 1949", "17. Juni 1953", "13. August 1961"], 0,
+   "Der 7. Oktober war in der DDR Nationalfeiertag („Tag der Republik“).", "Im Herbst 1949.")
+match("Ordne die Ämter in den beiden deutschen Staaten 1949 den Personen zu.",
+      [["Konrad Adenauer", "erster Bundeskanzler"], ["Theodor Heuss", "erster Bundespräsident"], ["Wilhelm Pieck", "erster Präsident der DDR"],
+       ["Otto Grotewohl", "erster Ministerpräsident der DDR"]],
+      "Die eigentliche Macht in der DDR lag aber nicht bei Staat und Regierung, sondern bei der SED-Führung um Walter Ulbricht.")
+mc("Welche Stadt wurde vorläufiger Regierungssitz der Bundesrepublik?", ["Bonn", "Frankfurt am Main", "Berlin", "München"], 0,
+   "Bonn war bewusst eine kleine Stadt – als Zeichen, dass die Teilung vorläufig sein sollte. Seit 1991 ist Berlin Hauptstadt.", "Eine Stadt am Rhein.")
+tf("Die Gründung der DDR war das Ergebnis freier Wahlen der Bevölkerung in der SBZ.", False,
+   "Falsch. Die Volkskammer ging aus einem Volkskongress hervor, für den nur über eine Einheitsliste abgestimmt werden konnte. Freie Wahlen gab es in der DDR erst 1990.")
+order("Bringe die Ereignisse von 1945 bis 1949 in die richtige Reihenfolge.",
+      ["Kapitulation der Wehrmacht", "Potsdamer Konferenz", "Gründung der SED", "Bildung der Bizone", "Währungsreform und Beginn der Berlin-Blockade",
+       "Verkündung des Grundgesetzes", "Gründung der DDR"],
+      "Mai 1945 – Juli/Aug. 1945 – April 1946 – Jan. 1947 – Juni 1948 – Mai 1949 – Okt. 1949.", "Erst Kriegsende, am Ende zwei Staaten.")
+cloze("Nach 1945 wurde Deutschland in vier ___ aufgeteilt, die Hauptstadt Berlin in vier ___.",
+      [["Besatzungszonen", "Zonen"], ["Sektoren", "Sektor"]], "Berlin lag mitten in der sowjetischen Zone.", "Für Berlin verwendete man ein anderes Wort als für Deutschland.")
+cloze("Im Juni 1948 wurde in den Westzonen die ___ eingeführt. Die Sowjetunion antwortete mit der Blockade ___.",
+      [["D-Mark", "Deutsche Mark", "DM"], ["Berlins", "West-Berlins", "Westberlins", "Berlin"]],
+      "Die Währungsreform war ein wichtiger Schritt zur Gründung eines Weststaats.")
+cloze("Die Bundesrepublik wurde am 23. Mai 1949 mit der Verkündung des ___ gegründet, die DDR am 7. ___ 1949.",
+      [["Grundgesetzes", "Grundgesetz"], ["Oktober"]],
+      "Damit war die Teilung Deutschlands für 40 Jahre besiegelt.", "Der Monat liegt im Herbst.")
+mc("Welche Stadt wurde 1950 Landeshauptstadt Thüringens?", ["Erfurt", "Weimar", "Jena", "Gotha"], 0,
+   "Von 1920 bis 1950 war Weimar Hauptstadt. 1952 wurden die Länder in der DDR aufgelöst und durch Bezirke ersetzt; seit 1990 ist Erfurt wieder Landeshauptstadt.",
+   "Die heutige Landeshauptstadt.")
+mc("Was ersetzte 1952 in der DDR die Länder wie Thüringen?", ["Bezirke, z. B. Erfurt, Gera und Suhl", "Kantone", "Bundesstaaten", "Provinzen der Sowjetunion"], 0,
+   "Die Länder wurden aufgelöst, um die Macht in Ost-Berlin zu bündeln. Erst 1990 entstand Thüringen neu.", "Drei davon lagen auf dem Gebiet Thüringens.")
+mc("Welche Quelle eignet sich besonders, um die Alltagserfahrungen der Menschen nach Kriegsende zu untersuchen?", ["Zeitzeugenberichte und Tagebücher",
+   "ein Gesetzestext von 1871", "eine Karte des Römischen Reiches", "ein Schulbuch von heute über die Steinzeit"], 0,
+   "Zeitzeugen erzählen aus eigener Sicht. Ihre Erinnerungen können sich mit der Zeit verändern und sollten mit anderen Quellen verglichen werden.")
+tf("Ein Zeitzeugenbericht, der 60 Jahre nach dem Ereignis aufgezeichnet wurde, gibt das Erlebte immer völlig genau wieder.", False,
+   "Falsch. Erinnerungen werden im Lauf des Lebens geprägt, verändert und ergänzt. Zeitzeugenberichte sind wertvoll, müssen aber kritisch geprüft werden.")
+mc("Was zeigt eine Geschichtskarte zu den Besatzungszonen 1945–1949?", ["die Aufteilung Deutschlands und Berlins unter den vier Siegermächten und die neue Ostgrenze",
+   "die Grenzen des Römischen Reiches", "die Bundesländer von heute", "die Kolonien des Kaiserreichs"], 0,
+   "Beim Lesen einer Geschichtskarte achtet man auf Titel, Zeitraum, Legende und Maßstab.", "Achte auf Zeitraum und Thema.")
+mc("Woran erinnert die Gedenkstätte Buchenwald heute?", ["an die Opfer des KZ Buchenwald 1937–1945 und an die Opfer des sowjetischen Speziallagers 1945–1950",
+   "nur an die Weimarer Klassik", "an den Bau der Berliner Mauer", "an die Reformation"], 0,
+   "Der Ort hat eine doppelte Geschichte. Das Gedenken an beide Lager wird klar unterschieden: Die NS-Verbrechen dürfen nicht gleichgesetzt oder relativiert werden.")
+free("Erkläre, wie es zwischen 1945 und 1949 zur Gründung zweier deutscher Staaten kam. Nenne mindestens drei Schritte.",
+     "Nach der Kapitulation teilten die Siegermächte Deutschland in vier Besatzungszonen. Mit dem Kalten Krieg zerbrach die Zusammenarbeit. Im Westen: Bizone 1947, "
+     "Marshallplan, Währungsreform 1948, Parlamentarischer Rat und Grundgesetz (Mai 1949). Im Osten: Bodenreform, Zwangsvereinigung zur SED 1946, Berlin-Blockade, "
+     "Gründung der DDR am 7. Oktober 1949. Beide Staaten wurden in die Blöcke ihrer Schutzmächte eingebunden.",
+     ["mindestens drei Schritte", "Zusammenhang mit dem Gegensatz der Siegermächte erklärt"])
+
+# ------------------------------------------------------------------ Kalter Krieg: Supermächte zwischen Konfrontation und Entspannung (Klasse 10, LB I)
+topic("kalterkrieg")
+mc("Was versteht man unter dem „Kalten Krieg“?", ["den Konflikt zwischen den USA und der Sowjetunion mit ihren Verbündeten, der ohne direkten Krieg zwischen den Supermächten geführt wurde",
+   "einen Krieg in der Arktis", "den Zweiten Weltkrieg im Winter", "einen Handelsstreit zwischen Frankreich und England"], 0,
+   "„Kalt“ bedeutet: Die Supermächte kämpften nicht direkt gegeneinander, sondern mit Wettrüsten, Propaganda, Wirtschaft und Stellvertreterkriegen.",
+   "Was wäre ein „heißer“ Krieg?")
+match("Ordne die Merkmale den beiden Blöcken im Kalten Krieg zu.",
+      [["USA", "Demokratie und Marktwirtschaft"], ["Sowjetunion", "Einparteiendiktatur und Planwirtschaft"]],
+      "Es war ein Konflikt zwischen zwei politischen und wirtschaftlichen Systemen. Beide Seiten sahen ihr System als überlegen an.")
+short("Wie nannte Winston Churchill 1946 die Grenze, die Europa in einen westlichen und einen sowjetisch beherrschten Teil trennte?", ["Eiserner Vorhang", "Eiserne Vorhang", "eiserner Vorhang"],
+      "In einer Rede in Fulton (USA) sprach Churchill von einem Vorhang „von Stettin an der Ostsee bis Triest an der Adria“.", "Ein Vorhang aus Metall.")
+mc("Was besagte die Truman-Doktrin von 1947?", ["Die USA wollten freie Völker unterstützen, die sich gegen kommunistische Unterwerfung wehrten.",
+   "Die USA wollten sich aus Europa zurückziehen.", "Die USA wollten mit der Sowjetunion ein Bündnis schließen.", "Die USA wollten alle Atomwaffen abschaffen."], 0,
+   "Ziel war die „Eindämmung“ (Containment) des sowjetischen Einflusses. Der Marshallplan war ihr wirtschaftlicher Teil.", "Benannt nach dem US-Präsidenten.")
+short("Mit welchem englischen Begriff bezeichnet man die US-Politik der „Eindämmung“ des Kommunismus?", ["Containment", "Containmentpolitik", "Containment-Politik"],
+      "Die USA wollten verhindern, dass sich der sowjetische Einfluss weiter ausbreitet.", "Englisch „to contain“ = eindämmen.")
+year("In welchem Jahr wurde das westliche Verteidigungsbündnis NATO gegründet?", 1949,
+     "Zwölf Staaten gründeten im April 1949 die NATO, darunter die USA, Kanada, Großbritannien und Frankreich. Die Bundesrepublik trat 1955 bei.")
+year("In welchem Jahr gründeten die Sowjetunion und ihre Verbündeten den Warschauer Pakt?", 1955,
+     "Der Warschauer Pakt war die Antwort auf den NATO-Beitritt der Bundesrepublik. Die DDR gehörte von Anfang an dazu.")
+match("Ordne die Bündnisse und Organisationen dem richtigen Block zu.",
+      [["NATO", "westliches Militärbündnis"], ["Warschauer Pakt", "östliches Militärbündnis"], ["EWG (Europäische Wirtschaftsgemeinschaft)", "westlicher Wirtschaftsverbund"],
+       ["RGW (Rat für gegenseitige Wirtschaftshilfe)", "östlicher Wirtschaftsverbund"]],
+      "Beide deutschen Staaten wurden fest in die Bündnisse ihres Blocks eingebunden.")
+mc("Was ist ein „Stellvertreterkrieg“?", ["ein Krieg, in dem die Supermächte nicht direkt gegeneinander kämpfen, sondern verschiedene Seiten in einem anderen Land unterstützen",
+   "ein Krieg, den ein Vizepräsident führt", "ein Krieg ohne Soldaten", "ein Krieg zwischen Stellvertretern im Parlament"], 0,
+   "Beispiele sind der Koreakrieg (1950–1953), der Vietnamkrieg und der Krieg in Afghanistan.")
+mc("Was war das Ergebnis des Koreakriegs (1950–1953)?", ["Korea blieb geteilt in einen kommunistischen Norden und einen westlich orientierten Süden.",
+   "Korea wurde vereinigt.", "Korea wurde Teil Japans.", "Die USA eroberten China."], 0,
+   "Der Waffenstillstand von 1953 gilt bis heute. Einen Friedensvertrag gibt es nicht.", "Die Teilung besteht noch heute.")
+mc("Was bedeutet „Wettrüsten“ im Kalten Krieg?", ["Beide Seiten bauten immer mehr und stärkere Waffen, vor allem Atomwaffen, um der anderen überlegen zu sein.",
+   "Ein Wettlauf bei den Olympischen Spielen.", "Ein gemeinsames Abrüstungsprogramm.", "Ein Rennen zum Mond ohne Waffen."], 0,
+   "Ab 1949 hatte auch die Sowjetunion die Atombombe. Später besaßen beide Seiten genug Waffen, um die Erde mehrfach zu zerstören.")
+mc("Was bedeutet das „Gleichgewicht des Schreckens“?", ["Keine Seite griff an, weil jede wusste, dass ein Atomkrieg auch sie selbst vernichten würde.",
+   "Beide Seiten hatten gleich viele Soldaten.", "Beide Seiten hatten keine Atomwaffen.", "Die Supermächte hatten Angst vor Gespenstern."], 0,
+   "Die Abschreckung verhinderte einen großen Krieg – aber die Welt lebte in ständiger Angst vor der Vernichtung.", "Es geht um Abschreckung.")
+short("Wie hieß der erste künstliche Erdsatellit, den die Sowjetunion 1957 ins All schoss?", ["Sputnik", "Sputnik 1"],
+      "Der „Sputnik-Schock“ erschreckte die USA: Die Sowjetunion schien technisch überlegen. Der Wettlauf ins All begann.", "Russisch für „Begleiter“.")
+year("In welchem Jahr landeten erstmals Menschen auf dem Mond?", 1969,
+     "Am 20./21. Juli 1969 betraten die US-Astronauten Neil Armstrong und Buzz Aldrin den Mond. Die USA hatten den Wettlauf ins All damit für sich entschieden.")
+mc("Was löste 1962 die Kubakrise aus?", ["Die Sowjetunion stationierte Atomraketen auf Kuba, nur rund 150 km vor der US-Küste.",
+   "Kuba griff die USA an.", "Die USA besetzten Moskau.", "Die Berliner Mauer wurde gebaut."], 0,
+   "Die USA verhängten eine Seeblockade. Die Welt stand am Rand eines Atomkriegs. Schließlich zog die Sowjetunion die Raketen ab, die USA ihre aus der Türkei.",
+   "Eine Insel in der Karibik.")
+match("Ordne die Staatschefs der Kubakrise ihrem Land zu.", [["John F. Kennedy", "USA"], ["Nikita Chruschtschow", "Sowjetunion"], ["Fidel Castro", "Kuba"]],
+      "Kennedy und Chruschtschow fanden in letzter Minute einen Kompromiss.")
+mc("Welche Lehre zogen die Supermächte aus der Kubakrise?", ["Sie richteten 1963 eine direkte Fernschreibverbindung („heißer Draht“) zwischen Washington und Moskau ein.",
+   "Sie brachen alle Kontakte ab.", "Sie verdoppelten sofort ihre Atomraketen auf Kuba.", "Sie lösten die UNO auf."], 0,
+   "Missverständnisse sollten in Krisen schnell geklärt werden. Es folgten erste Verträge, z. B. das Verbot von Atomtests in der Atmosphäre (1963).",
+   "Eine Verbindung für Krisen.")
+mc("Was geschah 1956 in Ungarn?", ["Ein Volksaufstand gegen die kommunistische Herrschaft wurde von sowjetischen Panzern niedergeschlagen.",
+   "Ungarn trat der NATO bei.", "Ungarn wurde Teil Österreichs.", "In Ungarn fanden die Olympischen Spiele statt."], 0,
+   "Der Westen griff nicht ein. Das zeigte: Die Supermächte respektierten im Ernstfall die Einflusszonen der anderen Seite.")
+short("Wie nennt man den Versuch, 1968 in der Tschechoslowakei einen „Sozialismus mit menschlichem Antlitz“ zu schaffen?", ["Prager Frühling", "der Prager Frühling"],
+      "Im August 1968 marschierten Truppen des Warschauer Pakts ein und beendeten die Reformen. Die DDR unterstützte die Niederschlagung politisch.", "Eine Hauptstadt und eine Jahreszeit.")
+mc("Was war der Vietnamkrieg?", ["ein langer Krieg, in dem die USA Südvietnam gegen das kommunistische Nordvietnam unterstützten",
+   "ein Krieg zwischen China und Japan", "ein Bürgerkrieg in Frankreich", "ein Krieg der Sowjetunion gegen die USA in Europa"], 0,
+   "Die USA zogen sich 1973 zurück, 1975 eroberte der Norden den Süden. Proteste gegen den Krieg prägten eine ganze Generation auch in Westeuropa.")
+mc("Was versteht man unter „Entspannungspolitik“ (Détente)?", ["eine Phase, in der beide Seiten verhandelten, Verträge schlossen und Spannungen abbauten",
+   "die Abschaffung aller Armeen", "einen Urlaub der Politiker", "die Auflösung der NATO"], 0,
+   "Vor allem in den 1970er-Jahren gab es Rüstungskontrollverträge wie SALT I (1972) und die KSZE-Schlussakte von Helsinki (1975).")
+mc("Was regelte die KSZE-Schlussakte von Helsinki 1975?", ["Unverletzlichkeit der Grenzen in Europa, Zusammenarbeit und die Achtung der Menschenrechte",
+   "die Wiedervereinigung Deutschlands", "die Auflösung des Warschauer Pakts", "den Bau der Berliner Mauer"], 0,
+   "Auf die Menschenrechtsartikel beriefen sich später Bürgerrechtler im Osten, z. B. bei Ausreiseanträgen in der DDR.", "KSZE = Konferenz über Sicherheit und Zusammenarbeit in Europa.")
+mc("Welches Ereignis beendete Ende 1979 die Phase der Entspannung?", ["der Einmarsch sowjetischer Truppen in Afghanistan", "die Mondlandung",
+   "der Bau der Berliner Mauer", "der Koreakrieg"], 0,
+   "Die USA und viele andere Staaten boykottierten daraufhin die Olympischen Spiele 1980 in Moskau. 1984 boykottierte der Ostblock die Spiele in Los Angeles.")
+mc("Was beinhaltete der NATO-Doppelbeschluss von 1979?", ["Angebot von Abrüstungsverhandlungen und – falls diese scheitern – Stationierung neuer Mittelstreckenraketen in Westeuropa",
+   "die Auflösung der NATO", "den Beitritt der Sowjetunion zur NATO", "den Abzug aller US-Truppen aus Europa"], 0,
+   "Der Beschluss löste in der Bundesrepublik eine große Friedensbewegung mit Massenprotesten aus.", "„Doppel“ – zwei Teile.")
+short("Wie hieß der sowjetische Staatschef, der ab 1985 mit Reformen das Ende des Kalten Krieges einleitete?", ["Michail Gorbatschow", "Gorbatschow", "Gorbachev", "Michail Gorbachev"],
+      "Gorbatschow setzte auf Offenheit und Umbau und verzichtete darauf, die Staaten Osteuropas mit Gewalt im sowjetischen Machtbereich zu halten.", "Vorname: Michail.")
+match("Ordne Gorbatschows Reformbegriffe ihrer Bedeutung zu.", [["Glasnost", "Offenheit, mehr Meinungsfreiheit"], ["Perestroika", "Umbau von Wirtschaft und Staat"]],
+      "Die Reformen sollten die Sowjetunion retten. Sie beschleunigten aber ihren Zerfall.")
+mc("Was regelte der INF-Vertrag von 1987 zwischen den USA und der Sowjetunion?", ["die Abschaffung aller landgestützten atomaren Mittelstreckenraketen",
+   "den Bau neuer Atombomben", "die Teilung Berlins", "die Gründung der NATO"], 0,
+   "Erstmals wurde eine ganze Klasse von Atomwaffen vernichtet. Ein großer Schritt zur Abrüstung.")
+year("In welchem Jahr löste sich die Sowjetunion auf?", 1991,
+     "Im Dezember 1991 erklärten die Sowjetrepubliken ihre Unabhängigkeit, Gorbatschow trat zurück. Damit war der Kalte Krieg endgültig vorbei.")
+order("Bringe die Ereignisse des Kalten Krieges in die richtige Reihenfolge.",
+      ["Truman-Doktrin", "Gründung der NATO", "Koreakrieg beginnt", "Gründung des Warschauer Pakts", "Kubakrise", "KSZE-Schlussakte von Helsinki",
+       "Auflösung der Sowjetunion"],
+      "1947 – 1949 – 1950 – 1955 – 1962 – 1975 – 1991.", "Am Anfang stand eine Erklärung des US-Präsidenten.")
+order("Bringe die Phasen des Ost-West-Konflikts in die richtige Reihenfolge.",
+      ["Entstehung der Blöcke und erste Krisen (Berlin-Blockade, Korea)", "Höhepunkt der Konfrontation (Mauerbau, Kubakrise)", "Entspannungspolitik und Verträge",
+       "erneute Verschärfung („Zweiter Kalter Krieg“)", "Reformen Gorbatschows und Ende des Konflikts"],
+      "Der Kalte Krieg verlief in Wellen von Konfrontation und Entspannung. Ein Längsschnitt macht diese Phasen sichtbar.", "Es beginnt mit der Blockbildung.")
+cloze("Im Kalten Krieg standen sich die ___ und die ___ als Supermächte gegenüber.",
+      [["USA", "Vereinigten Staaten", "Vereinigte Staaten"], ["Sowjetunion", "UdSSR"]],
+      "Beide waren die großen Sieger des Zweiten Weltkriegs.", "Die beiden Sieger mit den meisten Atomwaffen.")
+cloze("Das westliche Militärbündnis heißt ___, das östliche hieß ___.",
+      [["NATO", "Nato"], ["Warschauer Pakt", "Warschauer Vertrag"]], "Die NATO besteht bis heute, der Warschauer Pakt löste sich 1991 auf.")
+cloze("1962 brachte die ___ die Welt an den Rand eines Atomkriegs. Danach wurde der „heiße ___“ eingerichtet.",
+      [["Kubakrise", "Kuba-Krise"], ["Draht"]], "Kennedy und Chruschtschow lösten die Krise durch geheime Absprachen.")
+tf("Im Kalten Krieg kam es nie zu einem direkten großen Krieg zwischen den USA und der Sowjetunion.", True,
+   "Richtig. Die atomare Abschreckung verhinderte ihn. In anderen Weltregionen gab es aber viele Kriege mit Millionen Toten.")
+tf("Die Entspannungspolitik bedeutete, dass sich die Systeme in Ost und West einander anglichen.", False,
+   "Falsch. Die Gegensätze blieben bestehen. Man wollte aber das Risiko eines Krieges senken und praktische Verbesserungen für die Menschen erreichen.")
+mc("Welche Rolle spielte Deutschland im Kalten Krieg?", ["Es war geteilt und lag direkt an der Grenze der Blöcke – im Kriegsfall wäre es Hauptschlachtfeld gewesen.",
+   "Es war neutral wie die Schweiz.", "Es gehörte vollständig zur NATO.", "Es spielte keine Rolle."], 0,
+   "Auf deutschem Boden standen Hunderttausende Soldaten beider Seiten und viele Atomwaffen.")
+mc("Was zeigt eine Karikatur, in der zwei Männer auf je einer Atombombe sitzen und sich die Hand reichen wollen?", ["die Spannung zwischen Abrüstungswunsch und Bedrohung im Kalten Krieg",
+   "ein Sportereignis", "die Gründung der EU", "einen Handelsvertrag über Bananen"], 0,
+   "Karikaturen bringen komplizierte Lagen mit Übertreibung auf den Punkt. Beim Deuten fragt man: Wer ist dargestellt, was ist das Problem, welche Meinung vertritt der Zeichner?")
+mc("Welcher US-Präsident forderte 1987 in Berlin: „Mr. Gorbachev, tear down this wall!“?", ["Ronald Reagan", "John F. Kennedy", "Richard Nixon", "Bill Clinton"], 0,
+   "Reagan sprach vor dem Brandenburger Tor. Zwei Jahre später fiel die Mauer tatsächlich.", "Er war vorher Schauspieler.")
+mc("Welcher US-Präsident sagte 1963 in West-Berlin den berühmten Satz „Ich bin ein Berliner“?", ["John F. Kennedy", "Ronald Reagan", "Harry S. Truman", "Dwight D. Eisenhower"], 0,
+   "Kennedy versicherte den West-Berlinern, dass die USA zu ihnen stehen. Die Rede fand vor dem Rathaus Schöneberg statt.", "Er wurde im selben Jahr ermordet.")
+multi("Welche Bereiche umfasste der Systemwettbewerb zwischen Ost und West? (mehrere richtig)", ["Rüstung und Militär", "Raumfahrt", "Sport, z. B. Olympische Spiele",
+      "Wirtschaft und Lebensstandard", "gemeinsame Wahlen in ganz Europa"], [0, 1, 2, 3],
+      "Jede Seite wollte zeigen, dass ihr System besser ist – bis hin zu Medaillenspiegeln bei Olympia.")
+mc("Was bedeutet der Begriff „bipolare Welt“?", ["eine Weltordnung mit zwei Machtzentren, um die sich die anderen Staaten gruppieren", "eine Welt mit zwei Nordpolen",
+   "eine Welt ohne Staaten", "eine Welt mit nur einer Supermacht"], 0,
+   "Nach 1991 sprach man von einer „unipolaren“ Welt mit den USA als einziger Supermacht, heute oft von einer „multipolaren“ Welt.", "„bi“ = zwei, „Pol“ = Zentrum.")
+mc("Welche Staaten nannte man im Kalten Krieg „blockfrei“?", ["Staaten, die sich keinem der beiden Blöcke anschlossen, z. B. Indien und Jugoslawien",
+   "alle Staaten der NATO", "nur die Sowjetunion", "alle Staaten Europas"], 0,
+   "Die Bewegung der Blockfreien wurde 1961 gegründet. Viele frisch unabhängige Staaten in Afrika und Asien wollten sich nicht vereinnahmen lassen.")
+year("In welchem Jahr zündete die Sowjetunion ihre erste Atombombe?", 1949,
+     "Damit endete das amerikanische Atomwaffenmonopol von 1945. Das atomare Wettrüsten begann.", "Im selben Jahr wurden NATO, Bundesrepublik und DDR gegründet.")
+mc("Wie nennt man die Lehre, dass die Sowjetunion in die Angelegenheiten sozialistischer Staaten eingreifen dürfe, wenn dort der Sozialismus gefährdet sei?",
+   ["Breschnew-Doktrin", "Truman-Doktrin", "Hallstein-Doktrin", "Monroe-Doktrin"], 0,
+   "Sie wurde nach dem Einmarsch in die Tschechoslowakei 1968 formuliert. Gorbatschow gab sie Ende der 1980er-Jahre auf.", "Benannt nach dem sowjetischen Parteichef ab 1964.")
+tf("Die Sowjetunion schickte 1957 mit dem Satelliten Sputnik und 1961 mit Juri Gagarin den ersten Menschen ins All.", True,
+   "Richtig. Gagarin umrundete am 12. April 1961 die Erde. Die USA antworteten mit dem Apollo-Programm.", "Die Sowjetunion lag im Weltraum zunächst vorn.")
+mc("Was war das Ziel des US-Präsidenten Ronald Reagan in den 1980er-Jahren?", ["den Druck auf die Sowjetunion durch starke Aufrüstung zu erhöhen",
+   "die NATO aufzulösen", "die Sowjetunion zu einem Verbündeten im Warschauer Pakt zu machen", "alle Truppen aus Europa abzuziehen"], 0,
+   "Reagan nannte die Sowjetunion ein „Reich des Bösen“. Später verhandelte er aber mit Gorbatschow über Abrüstung.", "Es war die Zeit des „Zweiten Kalten Krieges“.")
+match("Ordne die Krisen des Kalten Krieges dem Ort zu.", [["Blockade 1948/49", "Berlin"], ["Raketenkrise 1962", "Kuba"], ["Volksaufstand 1956", "Ungarn"],
+      ["Einmarsch 1979", "Afghanistan"]],
+      "Der Kalte Krieg war ein weltweiter Konflikt mit Krisenherden auf mehreren Kontinenten.", "Eine Krise fand in einer deutschen Stadt statt.")
+mc("Welche Bedeutung hatte die Mondlandung 1969 im Kalten Krieg?", ["Sie war ein Prestigeerfolg der USA im Wettlauf mit der Sowjetunion.",
+   "Sie beendete den Kalten Krieg.", "Sie war ein gemeinsames Projekt beider Supermächte.", "Sie hatte keinen Bezug zum Kalten Krieg."], 0,
+   "Präsident Kennedy hatte 1961 das Ziel ausgegeben, noch in diesem Jahrzehnt einen Menschen auf den Mond zu bringen.", "Wer war im All zunächst vorn gewesen?")
+tf("Nach dem Ende des Kalten Krieges traten viele ehemalige Staaten des Warschauer Pakts der NATO und der EU bei.", True,
+   "Richtig. Polen, Tschechien und Ungarn traten 1999 der NATO bei, 2004 folgten weitere Staaten. 2004 wurden auch viele von ihnen Mitglied der EU.",
+   "Denke an Polen oder Tschechien heute.")
+free("Stelle die Politik der Supermächte im Kalten Krieg als Längsschnitt dar: Nenne je ein Beispiel für Konfrontation und für Entspannung und erkläre, warum der Konflikt endete.",
+     "Konfrontation: z. B. Berlin-Blockade 1948/49, Koreakrieg, Mauerbau 1961, Kubakrise 1962, Afghanistan 1979, Wettrüsten. Entspannung: z. B. heißer Draht 1963, "
+     "SALT I 1972, KSZE-Schlussakte 1975, INF-Vertrag 1987. Ende: Wirtschaftliche Schwäche der Sowjetunion, Reformen Gorbatschows (Glasnost, Perestroika), Verzicht auf Gewalt "
+     "gegenüber Osteuropa, Revolutionen 1989 und Auflösung der Sowjetunion 1991.",
+     ["Beispiel für Konfrontation", "Beispiel für Entspannung", "Gründe für das Ende genannt"])
+
+# ------------------------------------------------------------------ Zwei deutsche Staaten 1949–1989 (Klasse 10, LB I)
+topic("teilung")
+match("Vergleiche die beiden deutschen Staaten: Ordne die Merkmale zu.",
+      [["Bundesrepublik: politisches System", "parlamentarische Demokratie mit freien Wahlen"], ["DDR: politisches System", "Diktatur der SED mit Einheitslisten bei Wahlen"],
+       ["Bundesrepublik: Wirtschaft", "Soziale Marktwirtschaft"], ["DDR: Wirtschaft", "zentrale Planwirtschaft"]],
+      "Der Vergleich von Demokratie und Diktatur ist ein Schwerpunkt bei der Betrachtung der deutsch-deutschen Geschichte.")
+short("Wie heißt das Wirtschaftssystem der Bundesrepublik, das freien Wettbewerb mit sozialem Ausgleich verbindet?", ["Soziale Marktwirtschaft", "soziale Marktwirtschaft"],
+      "Als „Vater“ der Sozialen Marktwirtschaft gilt Wirtschaftsminister Ludwig Erhard.", "Markt + sozial.")
+mc("Wie nennt man den schnellen wirtschaftlichen Aufschwung in der Bundesrepublik in den 1950er-Jahren?", ["Wirtschaftswunder", "Gründerkrach", "Inflation", "Planerfüllung"], 0,
+   "Vollbeschäftigung, steigende Löhne und Konsum prägten die Zeit. Bald wurden sogar Arbeitskräfte aus dem Ausland angeworben („Gastarbeiter“).",
+   "Es schien wie ein „Wunder“.")
+mc("Was ist eine „Planwirtschaft“, wie es sie in der DDR gab?", ["Der Staat legt in Plänen fest, was, wie viel und zu welchem Preis produziert wird.",
+   "Jeder Betrieb entscheidet selbst, was er herstellt.", "Preise entstehen durch Angebot und Nachfrage.", "Es gibt keine Fabriken."], 0,
+   "Die Betriebe waren meist Volkseigentum (VEB). Häufige Folge: Mangel an bestimmten Waren und lange Wartezeiten.")
+match("Ordne die DDR-Abkürzungen zu.",
+      [["SED", "Staatspartei: Sozialistische Einheitspartei Deutschlands"], ["MfS (Stasi)", "Ministerium für Staatssicherheit"], ["FDJ", "Jugendorganisation Freie Deutsche Jugend"],
+       ["LPG", "Landwirtschaftliche Produktionsgenossenschaft"], ["VEB", "Volkseigener Betrieb"]],
+      "Diese Begriffe begegnen dir in Quellen zur DDR-Geschichte immer wieder.")
+mc("Was bedeutete der „Führungsanspruch der SED“?", ["Die SED bestimmte alle wichtigen Entscheidungen in Staat, Wirtschaft und Gesellschaft; das stand ab 1968 sogar in der Verfassung.",
+   "Die SED musste sich alle vier Jahre in freien Wahlen bewähren.", "Die SED war nur eine von vielen gleichberechtigten Parteien.", "Die SED durfte keine Minister stellen."], 0,
+   "Es gab zwar andere Parteien („Blockparteien“), sie mussten sich aber der SED unterordnen.", "Wer „führte“ in der DDR?")
+mc("Wie liefen Wahlen in der DDR ab?", ["Man konnte nur einer Einheitsliste der „Nationalen Front“ zustimmen; offene Stimmabgabe ohne Kabine war üblich.",
+   "Man konnte zwischen vielen konkurrierenden Parteien frei wählen.", "Es gab überhaupt keine Wahlen.", "Nur Mitglieder der SED durften wählen."], 0,
+   "Die offiziellen Ergebnisse lagen meist bei über 99 % Zustimmung. Wer die Kabine benutzte, machte sich verdächtig.")
+short("Wie wurde das Ministerium für Staatssicherheit der DDR umgangssprachlich genannt?", ["Stasi", "die Stasi"],
+      "Die Stasi überwachte die Bevölkerung mit hauptamtlichen und vielen inoffiziellen Mitarbeitern. Sie verstand sich als „Schild und Schwert der Partei“.", "Kurzform aus „Staatssicherheit“.")
+mc("Was waren „Inoffizielle Mitarbeiter“ (IM) der Stasi?", ["Menschen, die heimlich über Freunde, Kollegen oder Familienmitglieder an die Stasi berichteten",
+   "Lehrer an Schulen", "Soldaten der Grenztruppen", "Journalisten westlicher Zeitungen"], 0,
+   "Ende der 1980er-Jahre hatte die Stasi rund 190 000 inoffizielle Mitarbeiter. Seit 1992 können Betroffene ihre Akten einsehen.", "Sie arbeiteten heimlich.")
+year("In welchem Jahr kam es in der DDR zu einem landesweiten Volksaufstand, der von sowjetischen Panzern niedergeschlagen wurde?", 1953,
+     "Am 17. Juni 1953 streikten und demonstrierten in vielen Städten Hunderttausende – auch in Thüringen, z. B. in Jena und Gera. Es ging zuerst um höhere Arbeitsnormen, dann um freie Wahlen.")
+mc("Was löste den Aufstand vom 17. Juni 1953 aus?", ["die Erhöhung der Arbeitsnormen ohne mehr Lohn", "der Bau der Berliner Mauer", "die Wiedervereinigung",
+   "der Tod von Konrad Adenauer"], 0,
+   "Aus dem Protest der Bauarbeiter in Ost-Berlin wurde ein Aufstand mit Forderungen nach freien Wahlen und Einheit. In der Bundesrepublik war der 17. Juni bis 1990 Feiertag.",
+   "Es ging zuerst um Arbeit und Lohn.")
+year("In welchem Jahr wurde die Berliner Mauer gebaut?", 1961,
+     "In der Nacht zum 13. August 1961 riegelten DDR-Grenztruppen die Sektorengrenze ab. Erst Stacheldraht, dann eine Mauer trennten Berlin bis 1989.")
+mc("Warum ließ die SED-Führung 1961 die Mauer bauen?", ["Um die Massenflucht von Menschen aus der DDR in den Westen zu stoppen.",
+   "Um West-Berlin vor einem Angriff zu schützen.", "Weil die Westmächte es verlangten.", "Um einen Park anzulegen."], 0,
+   "Bis 1961 hatten rund 2,7 Millionen Menschen die DDR verlassen, viele junge und gut ausgebildete. Die DDR nannte die Mauer verharmlosend „antifaschistischen Schutzwall“.")
+short("Wie nannte die DDR-Propaganda die Berliner Mauer?", ["antifaschistischer Schutzwall", "Antifaschistischer Schutzwall", "Schutzwall"],
+      "Die Bezeichnung sollte vortäuschen, die Mauer schütze vor einem Angriff aus dem Westen. Tatsächlich sollte sie die eigene Bevölkerung einsperren.", "Ein „Wall“ zum „Schutz“ …")
+tf("An der innerdeutschen Grenze und der Berliner Mauer wurden Menschen getötet, die aus der DDR fliehen wollten.", True,
+   "Richtig. Grenzsoldaten hatten den Befehl, Flucht notfalls mit der Schusswaffe zu verhindern. Dazu kamen Minen und Selbstschussanlagen an der innerdeutschen Grenze.")
+mc("Was ist das Besondere am Dorf Mödlareuth an der Grenze zwischen Thüringen und Bayern?", ["Es war 1949 bis 1989 durch die Grenze geteilt; heute gibt es dort ein Grenzmuseum („Little Berlin“).",
+   "Dort wurde die DDR gegründet.", "Dort stand das Bauhaus.", "Dort tagte die Nationalversammlung."], 0,
+   "Ab 1966 trennte sogar eine Mauer das kleine Dorf. Amerikanische Soldaten nannten es deshalb „Little Berlin“.", "Man nannte es „Klein-Berlin“.")
+mc("Woran erinnert die Gedenk- und Bildungsstätte Andreasstraße in Erfurt?", ["an die politischen Häftlinge der Stasi-Untersuchungshaftanstalt und an die Friedliche Revolution in Thüringen",
+   "an die Reformation", "an das Bauhaus", "an den Bau der Wartburg"], 0,
+   "Im Dezember 1989 besetzten Bürgerinnen und Bürger in Erfurt als Erste die Stasi-Bezirksverwaltung. Die Gedenkstätte ist ein zentraler Erinnerungsort für die Opfer der SED-Diktatur in Thüringen.",
+   "Es geht um die Staatssicherheit.")
+mc("Was war die „Jugendweihe“ in der DDR?", ["eine staatliche Feier für 14-Jährige mit einem Gelöbnis auf den sozialistischen Staat",
+   "eine kirchliche Taufe", "eine Sportmeisterschaft", "eine Abiturprüfung"], 0,
+   "Fast alle Jugendlichen nahmen teil. Wer sich verweigerte und stattdessen zur Konfirmation ging, musste oft mit Nachteilen in Schule und Beruf rechnen.", "Mit 14 Jahren.")
+mc("Welche Jugendorganisation sollte in der DDR die Jugendlichen ab 14 Jahren erfassen?", ["die FDJ (Freie Deutsche Jugend)", "die Hitlerjugend", "die Pfadfinder", "die Junge Union"], 0,
+   "Jüngere Kinder waren Jung- und Thälmann-Pioniere. Die Mitgliedschaft war offiziell freiwillig, wer fehlte, hatte es aber schwer, z. B. bei der Zulassung zum Studium.",
+   "Blaue Hemden, Abkürzung mit drei Buchstaben.")
+multi("Was prägte den Alltag vieler Menschen in der DDR? (mehrere richtig)", ["lange Wartezeiten auf ein Auto wie den Trabant", "Mangel an manchen Waren, z. B. Südfrüchten",
+      "sichere Arbeitsplätze und billige Mieten", "freie Reisen in alle Länder der Welt", "uneingeschränkte Pressefreiheit"], [0, 1, 2],
+      "Der Alltag hatte viele Seiten: soziale Sicherheit auf der einen, Mangel, Kontrolle und fehlende Freiheit auf der anderen.")
+tf("Viele Menschen in der DDR sahen abends heimlich oder offen Westfernsehen.", True,
+   "Richtig. Fast überall in der DDR konnte man ARD und ZDF empfangen. So hatten viele ein Bild vom Leben im Westen – das den Unmut über die eigene Lage verstärkte.")
+mc("Was war ein „Intershop“ in der DDR?", ["ein Laden, in dem man Westwaren nur gegen D-Mark oder andere westliche Währungen kaufen konnte",
+   "ein Laden für Lebensmittel aus der Sowjetunion", "ein Kino", "ein Kaufhaus nur für Soldaten"], 0,
+   "Der Staat brauchte dringend westliches Geld (Devisen). Wer Westverwandte hatte, war im Vorteil.", "Es ging um Devisen.")
+short("Welcher Liedermacher wurde 1976 nach einem Konzert in Köln aus der DDR ausgebürgert, was viele Proteste auslöste?", ["Wolf Biermann", "Biermann"],
+      "Zahlreiche Künstler protestierten gegen die Ausbürgerung. Viele von ihnen gerieten danach selbst unter Druck oder verließen die DDR.", "Vorname: Wolf.")
+mc("Welches Symbol der kirchlichen Friedensbewegung in der DDR wurde Anfang der 1980er-Jahre vom Staat verfolgt?", ["„Schwerter zu Pflugscharen“", "der Bundesadler",
+   "Hammer und Zirkel", "das Brandenburger Tor"], 0,
+   "Der Aufnäher zeigte ein sowjetisches Denkmal mit einem Bibelzitat. Jugendliche, die ihn trugen, wurden von Schulen verwiesen oder die Aufnäher wurden ihnen abgenommen.")
+mc("Warum spielten die evangelischen Kirchen für die Opposition in der DDR eine wichtige Rolle?", ["Sie boten Räume, in denen sich Friedens-, Umwelt- und Menschenrechtsgruppen relativ geschützt treffen konnten.",
+   "Sie waren Teil der SED.", "Sie organisierten die Wahlen.", "Sie unterstützten den Mauerbau."], 0,
+   "Die Kirche war die einzige große Organisation, die nicht von der SED kontrolliert wurde. In Kirchen entstanden Friedensgebete, aus denen 1989 Demonstrationen wurden.")
+multi("Welche Formen von Protest und Opposition gab es in der Bundesrepublik? (mehrere richtig)", ["die Studentenbewegung von 1968", "die Friedensbewegung gegen Nachrüstung",
+      "die Umwelt- und Anti-Atomkraft-Bewegung", "Kritik in freien Zeitungen", "Ausbürgerung von Liedermachern durch den Staat"], [0, 1, 2, 3],
+      "In der Demokratie ist Opposition erlaubt und geschützt. Aus der Umwelt- und Friedensbewegung entstand z. B. 1980 die Partei der Grünen.")
+mc("Was ist der wichtigste Unterschied zwischen Opposition in der Bundesrepublik und in der DDR?", ["In der Bundesrepublik war Kritik erlaubt und geschützt, in der DDR riskierte man Haft und berufliche Nachteile.",
+   "In beiden Staaten war Opposition verboten.", "In der DDR war Kritik erwünscht, in der Bundesrepublik verboten.", "Es gab keinen Unterschied."], 0,
+   "Auch in der Bundesrepublik gab es Konflikte mit dem Staat, z. B. die „Spiegel-Affäre“ 1962. Gerichte und Öffentlichkeit konnten aber die Regierung kontrollieren.")
+mc("Was bedeutete „Westintegration“ unter Bundeskanzler Adenauer?", ["die feste Einbindung der Bundesrepublik in westliche Bündnisse wie NATO und Europäische Gemeinschaft",
+   "die Vereinigung mit der DDR", "die Neutralität Deutschlands", "der Austritt aus allen Bündnissen"], 0,
+   "Adenauer setzte auf Sicherheit und Wohlstand im Westen. Kritiker meinten, damit rücke die Wiedervereinigung in weite Ferne.", "Integration in den Westen.")
+year("In welchem Jahr wurde die Bundeswehr gegründet und trat die Bundesrepublik der NATO bei?", 1955,
+     "Nur zehn Jahre nach Kriegsende war die Wiederbewaffnung heftig umstritten. 1956 gründete die DDR die Nationale Volksarmee (NVA).")
+short("Wie hieß der SED-Chef, der 1971 Walter Ulbricht ablöste und die DDR bis 1989 führte?", ["Erich Honecker", "Honecker"],
+      "Honecker war schon für den Mauerbau verantwortlich gewesen. Er versprach eine „Einheit von Wirtschafts- und Sozialpolitik“ mit mehr Konsum und Wohnungsbau.", "Vorname: Erich.")
+mc("Was sagte die „Hallstein-Doktrin“ der Bundesrepublik (1955) aus?", ["Die Bundesrepublik brach Beziehungen zu Staaten ab, die die DDR anerkannten.",
+   "Die Bundesrepublik erkannte die DDR sofort an.", "Die DDR sollte der NATO beitreten.", "Berlin sollte Hauptstadt werden."], 0,
+   "Die Bundesrepublik sah sich als einzige rechtmäßige Vertretung aller Deutschen (Alleinvertretungsanspruch).")
+short("Welcher Bundeskanzler leitete ab 1969 die „Neue Ostpolitik“ ein?", ["Willy Brandt", "Brandt"],
+      "Brandt (SPD) setzte auf „Wandel durch Annäherung“. 1971 erhielt er den Friedensnobelpreis.", "Vorname: Willy.")
+mc("Was bedeutet das Motto „Wandel durch Annäherung“?", ["Durch Gespräche und Verträge mit dem Osten sollten langfristig Verbesserungen für die Menschen erreicht werden.",
+   "Die Bundesrepublik sollte kommunistisch werden.", "Die DDR sollte militärisch erobert werden.", "Man sollte jeden Kontakt abbrechen."], 0,
+   "Die Politik führte u. a. zu Reiseerleichterungen und Besuchsmöglichkeiten für West-Berliner im Ostteil der Stadt.")
+mc("Was zeigt das berühmte Foto vom Dezember 1970, auf dem Willy Brandt in Warschau kniet?", ["Er gedenkt der Opfer des Warschauer Ghettoaufstands und bittet symbolisch um Vergebung.",
+   "Er sucht etwas auf dem Boden.", "Er ist gestolpert.", "Er nimmt an einem Gottesdienst teil."], 0,
+   "Der „Kniefall von Warschau“ wurde weltweit als Zeichen der Versöhnung verstanden. In der Bundesrepublik war er damals umstritten.")
+mc("Was regelte der Grundlagenvertrag von 1972 zwischen Bundesrepublik und DDR?", ["gutnachbarliche Beziehungen und den Austausch „Ständiger Vertretungen“ statt Botschaften",
+   "die Wiedervereinigung", "den Abriss der Mauer", "die Auflösung der DDR"], 0,
+   "Die Bundesrepublik erkannte die DDR als Staat an, aber nicht als Ausland. 1973 wurden beide Staaten Mitglied der UNO.")
+year("In welchem Jahr wurden beide deutsche Staaten Mitglied der Vereinten Nationen (UNO)?", 1973,
+     "Im September 1973 wurden die Bundesrepublik und die DDR gleichzeitig in die UNO aufgenommen.")
+tf("Erich Honecker besuchte 1987 offiziell die Bundesrepublik und wurde in Bonn von Bundeskanzler Helmut Kohl empfangen.", True,
+   "Richtig. Der Besuch zeigte die Annäherung der beiden Staaten. Die Bundesregierung hielt aber am Ziel der Einheit fest.")
+order("Bringe die Ereignisse der deutsch-deutschen Geschichte in die richtige Reihenfolge.",
+      ["Volksaufstand in der DDR", "NATO-Beitritt der Bundesrepublik", "Bau der Berliner Mauer", "Beginn der Neuen Ostpolitik", "Grundlagenvertrag",
+       "Ausbürgerung Wolf Biermanns", "Honecker besucht Bonn"],
+      "1953 – 1955 – 1961 – 1969 – 1972 – 1976 – 1987.", "Am Anfang steht der 17. Juni.")
+cloze("Am 13. August ___ begann der Bau der Berliner Mauer. Die DDR nannte sie „antifaschistischen ___“.",
+      [["1961"], ["Schutzwall"]], "Die Mauer stand 28 Jahre lang.", "Ein „Wall“ zum Schutz …")
+cloze("Die Wirtschaft der Bundesrepublik war eine Soziale ___, die der DDR eine zentrale ___.",
+      [["Marktwirtschaft"], ["Planwirtschaft"]], "Beide Systeme standen im Wettbewerb um Wohlstand und Zustimmung.", "Markt gegen Plan.")
+cloze("Bundeskanzler ___ prägte ab 1969 die Neue Ostpolitik mit dem Leitgedanken „Wandel durch ___“.",
+      [["Willy Brandt", "Brandt"], ["Annäherung"]], "Sein Berater Egon Bahr hatte die Formel geprägt.")
+mc("Wie bezeichnet die Forschung die DDR heute meist?", ["als Diktatur, in der die SED die Macht innehatte und Grundrechte nicht gesichert waren",
+   "als Demokratie nach westlichem Vorbild", "als Monarchie", "als neutralen Staat ohne Bündnisse"], 0,
+   "Im Alltag erlebten viele Menschen die DDR unterschiedlich. Das Urteil über das politische System ist aber eindeutig: Es fehlten freie Wahlen, Gewaltenteilung und Rechtsstaat.")
+mc("Warum muss man bei Zeitzeugenberichten über den Alltag in der DDR verschiedene Stimmen vergleichen?", ["Menschen haben die DDR je nach Lebenslage sehr unterschiedlich erlebt – vom angepassten Alltag bis zur Verfolgung.",
+   "Weil alle Zeitzeugen lügen.", "Weil es nur eine richtige Erinnerung gibt.", "Weil es keine Zeitzeugen mehr gibt."], 0,
+   "Eine Erzieherin, ein Stasi-Häftling und ein Parteifunktionär erzählen sehr verschiedene Geschichten. Erst zusammen ergibt sich ein vielschichtiges Bild.")
+mc("Was ist die Gedenkstätte Point Alpha in der Rhön?", ["ein ehemaliger US-Beobachtungsposten an der innerdeutschen Grenze zwischen Hessen und Thüringen",
+   "ein Skigebiet", "ein Bergwerk", "eine Burg aus dem Mittelalter"], 0,
+   "Hier standen sich NATO und Warschauer Pakt direkt gegenüber. Die Gedenkstätte zeigt die Grenzanlagen und erinnert an die Teilung.", "Ein Ort an der ehemaligen Grenze.")
+mc("Was mussten DDR-Bürger tun, die auf legalem Weg dauerhaft in die Bundesrepublik übersiedeln wollten?", ["einen Ausreiseantrag stellen", "der FDJ beitreten", "an der Jugendweihe teilnehmen", "in die SED eintreten"], 0,
+   "Wer einen Ausreiseantrag stellte, musste oft jahrelang warten und wurde benachteiligt. Illegale Flucht hieß in der DDR „Republikflucht“ und war strafbar.")
+short("Welcher Wirtschaftsminister gilt als „Vater des Wirtschaftswunders“ und wurde 1963 Bundeskanzler?", ["Ludwig Erhard", "Erhard"],
+      "Erhard hob 1948 nach der Währungsreform viele Preisbindungen auf. Sein Markenzeichen war die Zigarre.", "Vorname: Ludwig.")
+mc("Welches Auto war in der DDR besonders verbreitet und musste oft über zehn Jahre im Voraus bestellt werden?", ["der Trabant", "der VW Käfer", "der Mercedes", "der Fiat 500"], 0,
+   "Der „Trabi“ hatte eine Karosserie aus Kunststoff (Duroplast). Er wurde in Zwickau gebaut. Der Wartburg kam aus Eisenach in Thüringen.",
+   "Der Spitzname ist „Trabi“.")
+tf("In der Bundesrepublik wurden ab 1955 gezielt Arbeitskräfte aus Ländern wie Italien und der Türkei angeworben.", True,
+   "Richtig. Man nannte sie „Gastarbeiter“, weil man dachte, sie würden zurückkehren. Viele blieben und prägen die Gesellschaft bis heute. Auch die DDR holte später Vertragsarbeiter, z. B. aus Vietnam.",
+   "Das Wirtschaftswunder brauchte viele Arbeitskräfte.")
+match("Ordne die Politiker dem richtigen deutschen Staat zu.",
+      [["Walter Ulbricht", "SED-Chef der DDR bis 1971"], ["Erich Honecker", "SED-Chef der DDR 1971 bis 1989"], ["Konrad Adenauer", "Bundeskanzler 1949 bis 1963"],
+       ["Helmut Schmidt", "Bundeskanzler 1974 bis 1982"]],
+      "In der DDR lag die Macht beim Generalsekretär der SED, in der Bundesrepublik beim gewählten Bundeskanzler.", "Zwei sind SED-Politiker.")
+free("Vergleiche die politischen Verhältnisse in der Bundesrepublik und der DDR. Gehe auf Wahlen, Grundrechte und den Umgang mit Kritik ein.",
+     "Bundesrepublik: parlamentarische Demokratie, freie und geheime Wahlen mit mehreren Parteien, Grundrechte durch das Grundgesetz und unabhängige Gerichte geschützt, "
+     "Kritik und Opposition erlaubt (z. B. 1968er, Friedensbewegung). DDR: Diktatur der SED mit Führungsanspruch, Wahlen mit Einheitsliste, Grundrechte nur auf dem Papier, "
+     "Überwachung durch die Stasi, Kritiker wurden verhaftet oder ausgebürgert (z. B. Biermann).",
+     ["Wahlen verglichen", "Grundrechte verglichen", "Umgang mit Kritik verglichen"])
+
+# ------------------------------------------------------------------ Umbruch 1989/90: Friedliche Revolution und Deutsche Einheit (Klasse 10, LB I)
+topic("einheit")
+short("Wie hieß die unabhängige Gewerkschaft, die 1980 in Polen aus Streiks auf der Danziger Werft entstand?", ["Solidarność", "Solidarnosc", "Solidarität"],
+      "Die Gewerkschaft mit Millionen Mitgliedern war die erste große unabhängige Massenbewegung im Ostblock. Ihr Anführer war Lech Wałęsa.", "Polnisch für „Solidarität“.")
+mc("Wer führte die polnische Gewerkschaft Solidarność an und wurde später polnischer Präsident?", ["Lech Wałęsa", "Václav Havel", "Michail Gorbatschow", "Erich Honecker"], 0,
+   "Wałęsa war Elektriker auf der Danziger Werft. 1983 erhielt er den Friedensnobelpreis, 1990 wurde er Staatspräsident.", "Er war Elektriker auf der Werft.")
+mc("Warum war Gorbatschows Politik für die Umbrüche in Osteuropa so wichtig?", ["Er machte deutlich, dass die Sowjetunion Reformen in den Nachbarstaaten nicht mehr mit Panzern verhindern würde.",
+   "Er schickte Truppen nach Polen und Ungarn.", "Er baute eine neue Mauer.", "Er unterstützte Honeckers harte Linie."], 0,
+   "Anders als 1953, 1956 und 1968 griff die Sowjetunion 1989 nicht ein. Die Breschnew-Doktrin galt nicht mehr.")
+tf("Die SED-Führung unter Honecker begrüßte Gorbatschows Reformen und übernahm sie in der DDR.", False,
+   "Falsch. Die SED lehnte Glasnost und Perestroika ab. 1988 wurde sogar die sowjetische Zeitschrift „Sputnik“ in der DDR verboten.")
+mc("Was zeigten Bürgerrechtler bei den DDR-Kommunalwahlen im Mai 1989?", ["Sie wiesen nach, dass die Wahlergebnisse gefälscht waren.", "Sie gewannen die Mehrheit.",
+   "Sie stellten den Bürgermeister von Berlin.", "Sie riefen zur Wahl der SED auf."], 0,
+   "Die SED verkündete fast 99 % Zustimmung. Beobachter in Wahllokalen zählten deutlich mehr Gegenstimmen. Der Wahlbetrug wurde ein Auslöser des Protests.",
+   "Es ging um die Auszählung.")
+mc("Welches Land öffnete 1989 als erstes seinen Teil des Eisernen Vorhangs?", ["Ungarn", "die DDR", "Rumänien", "Bulgarien"], 0,
+   "Im Mai 1989 begann Ungarn, die Grenzanlagen zu Österreich abzubauen. Im September ließ es DDR-Bürger offiziell ausreisen. Tausende flohen über Ungarn in den Westen.",
+   "Das Nachbarland Österreichs.")
+mc("Was geschah im Sommer und Herbst 1989 in der westdeutschen Botschaft in Prag?", ["Tausende DDR-Flüchtlinge suchten dort Zuflucht und durften schließlich in den Westen ausreisen.",
+   "Dort wurde die Mauer geplant.", "Dort fand die erste freie Wahl der DDR statt.", "Dort wurde der Warschauer Pakt gegründet."], 0,
+   "Am 30. September 1989 verkündete Außenminister Hans-Dietrich Genscher vom Balkon der Botschaft, dass die Flüchtlinge ausreisen dürfen.", "Es war eine Botschaft in der Hauptstadt der ČSSR.")
+short("Welcher Bundesaußenminister verkündete am 30. September 1989 den Flüchtlingen in der Prager Botschaft ihre Ausreise?", ["Hans-Dietrich Genscher", "Genscher"],
+      "Sein Satz ging im Jubel unter. Genscher stammte selbst aus Halle an der Saale.", "Vorname: Hans-Dietrich.")
+mc("Welche Gruppen gründeten sich im Herbst 1989 als Bürgerbewegungen in der DDR?", ["Neues Forum, Demokratie Jetzt, Demokratischer Aufbruch", "NSDAP und DNVP",
+   "CDU und CSU aus Bayern", "Spartakusbund und USPD"], 0,
+   "Das Neue Forum forderte einen offenen Dialog über die Probleme des Landes. Die SED erklärte es zunächst für staatsfeindlich.", "Eines davon hieß „Neues …“.")
+short("In welcher Stadt fanden ab September 1989 die großen Montagsdemonstrationen statt, die von der Nikolaikirche ausgingen?", ["Leipzig"],
+      "Nach Friedensgebeten in der Nikolaikirche zogen jeden Montag mehr Menschen über den Innenstadtring.", "Eine große Stadt in Sachsen.")
+mc("Warum gilt der 9. Oktober 1989 in Leipzig als Wendepunkt?", ["Rund 70 000 Menschen demonstrierten friedlich, und die Staatsmacht griff trotz Vorbereitungen nicht ein.",
+   "An diesem Tag fiel die Mauer.", "An diesem Tag trat Honecker der NATO bei.", "Die Demonstration wurde mit Panzern beendet."], 0,
+   "Viele hatten eine „chinesische Lösung“ befürchtet – im Juni 1989 hatte China Proteste in Peking blutig niedergeschlagen. Nach dem 9. Oktober war die Angst gebrochen.")
+short("Wie lautete der wichtigste Ruf der Demonstranten im Herbst 1989, mit dem sie ihr Recht auf Mitbestimmung einforderten? „Wir sind …“",
+      ["das Volk", "Wir sind das Volk", "Volk"],
+      "Der Ruf richtete sich gegen die SED, die behauptete, im Namen des Volkes zu herrschen. Später wurde daraus „Wir sind ein Volk“ – die Forderung nach Einheit.", "Vier Wörter insgesamt.")
+match("Ordne die Rufe der Demonstranten von 1989/90 ihrer Bedeutung zu.",
+      [["„Wir sind das Volk!“", "Forderung nach Demokratie und Mitbestimmung in der DDR"], ["„Wir sind ein Volk!“", "Forderung nach der deutschen Einheit"],
+       ["„Keine Gewalt!“", "Aufruf zu friedlichem Protest"]],
+      "Der Wechsel von „das“ zu „ein“ zeigt, wie sich die Ziele der Bewegung veränderten.")
+mc("Was geschah am 7. Oktober 1989 in der DDR?", ["Die SED feierte den 40. Jahrestag der DDR, während es in mehreren Städten Proteste gab.",
+   "Die Mauer fiel.", "Die DDR trat der Bundesrepublik bei.", "Es fanden die ersten freien Wahlen statt."], 0,
+   "Gorbatschow war als Gast in Ost-Berlin. Ihm wird der Satz zugeschrieben: „Wer zu spät kommt, den bestraft das Leben.“", "Der „Geburtstag“ der DDR.")
+mc("Wer löste Erich Honecker im Oktober 1989 als SED-Chef ab?", ["Egon Krenz", "Helmut Kohl", "Walter Ulbricht", "Hans Modrow"], 0,
+   "Krenz sprach von einer „Wende“. Viele misstrauten ihm, weil er für die gefälschten Kommunalwahlen verantwortlich war. Schon im Dezember trat er zurück.", "Vorname: Egon.")
+tf("Am 4. November 1989 demonstrierten in Ost-Berlin auf dem Alexanderplatz Hunderttausende für Meinungs-, Presse- und Reisefreiheit.", True,
+   "Richtig. Es war eine der größten Demonstrationen der DDR-Geschichte. Sie war offiziell genehmigt und wurde im Fernsehen übertragen.")
+year("In welchem Jahr fiel die Berliner Mauer?", 1989,
+     "Am Abend des 9. November 1989 verkündete SED-Politiker Günter Schabowski versehentlich eine sofort gültige neue Reiseregelung. Tausende strömten zu den Grenzübergängen.")
+mc("Wodurch kam es am 9. November 1989 zur Öffnung der Mauer?", ["Günter Schabowski verkündete auf einer Pressekonferenz missverständlich, die neue Reiseregelung gelte „sofort, unverzüglich“.",
+   "Die NATO befahl die Öffnung.", "Die Mauer stürzte bei einem Sturm ein.", "Gorbatschow kam nach Berlin und öffnete sie selbst."], 0,
+   "Am Grenzübergang Bornholmer Straße öffnete der verantwortliche Offizier gegen 23:30 Uhr unter dem Druck der Menge den Schlagbaum.", "Eine Pressekonferenz am Abend.")
+short("Wie hieß der SED-Politiker, der am 9. November 1989 auf einer Pressekonferenz die neue Reiseregelung verkündete?", ["Günter Schabowski", "Schabowski"],
+      "Auf die Frage, ab wann die Regel gelte, antwortete er: „Das tritt nach meiner Kenntnis … ist das sofort, unverzüglich.“", "Vorname: Günter.")
+mc("Was war der „Zentrale Runde Tisch“ ab Dezember 1989?", ["ein Gesprächsforum, an dem Vertreter der alten Parteien und der neuen Bürgerbewegungen über die Zukunft der DDR berieten",
+   "ein Möbelstück im Bundestag", "ein Treffen der NATO", "ein Gericht der Stasi"], 0,
+   "Der Runde Tisch beschloss u. a. die Auflösung der Stasi und den Termin für freie Wahlen. Runde Tische gab es auch in vielen Städten und Bezirken.")
+mc("In welcher Stadt besetzten Bürgerinnen und Bürger am 4. Dezember 1989 als Erste eine Bezirksverwaltung der Stasi, um die Vernichtung von Akten zu verhindern?",
+   ["Erfurt", "München", "Hamburg", "Bonn"], 0,
+   "Frauen der Gruppe „Frauen für Veränderung“ gaben den Anstoß. Danach wurden in vielen Städten Stasi-Dienststellen besetzt. Heute erinnert die Gedenkstätte Andreasstraße daran.",
+   "Die Landeshauptstadt Thüringens.")
+tf("Die Friedliche Revolution in der DDR verlief weitgehend ohne Gewalt und Blutvergießen.", True,
+   "Richtig. Die Demonstranten riefen „Keine Gewalt!“, und die Staatsmacht griff letztlich nicht mit Waffen ein. Das unterscheidet 1989 z. B. vom 17. Juni 1953.")
+mc("Warum spricht man von „Friedlicher Revolution“ statt nur von „Wende“?", ["Die Menschen in der DDR haben das SED-Regime selbst durch ihren Protest gestürzt; „Wende“ war ein Begriff von Egon Krenz.",
+   "Weil sich gar nichts verändert hat.", "Weil die Revolution vom Westen gesteuert wurde.", "Weil es nur um eine Kursänderung der SED ging."], 0,
+   "Der Begriff „Wende“ verschleiert, dass die Veränderungen von unten erkämpft wurden. Viele Bürgerrechtler lehnen ihn deshalb ab.")
+short("Welcher Bundeskanzler legte im November 1989 einen Zehn-Punkte-Plan zur deutschen Einheit vor?", ["Helmut Kohl", "Kohl"],
+      "Kohl (CDU) war von 1982 bis 1998 Bundeskanzler. Er gilt als „Kanzler der Einheit“.", "Vorname: Helmut.")
+year("In welchem Jahr fand die erste freie Wahl zur Volkskammer der DDR statt?", 1990,
+     "Am 18. März 1990 wählten die DDR-Bürger erstmals frei. Die „Allianz für Deutschland“ unter Führung der Ost-CDU gewann, die schnell die Einheit wollte.")
+mc("Wer wurde nach der freien Volkskammerwahl 1990 letzter Ministerpräsident der DDR?", ["Lothar de Maizière", "Egon Krenz", "Hans Modrow", "Erich Honecker"], 0,
+   "De Maizière (CDU) führte eine große Koalition und verhandelte mit der Bundesrepublik über die Einheit.", "Er war der einzige frei gewählte Regierungschef der DDR.")
+mc("Was trat am 1. Juli 1990 in Kraft?", ["die Wirtschafts-, Währungs- und Sozialunion: Die D-Mark wurde in der DDR eingeführt.",
+   "die deutsche Einheit", "der Bau der Mauer", "die Auflösung der NATO"], 0,
+   "Löhne und Gehälter wurden 1:1 umgestellt. Viele DDR-Betriebe waren danach nicht mehr wettbewerbsfähig.", "Es ging um Geld.")
+short("Wie heißt der Vertrag von 1990 zwischen den beiden deutschen Staaten und den vier Siegermächten, der die äußeren Fragen der Einheit regelte?",
+      ["Zwei-plus-Vier-Vertrag", "2+4-Vertrag", "Zwei-plus-Vier", "Zwei plus Vier Vertrag", "2-plus-4-Vertrag"],
+      "Deutschland erhielt die volle Souveränität, erkannte die Oder-Neiße-Grenze endgültig an und begrenzte seine Armee. Die sowjetischen Truppen zogen bis 1994 ab.",
+      "Zwei deutsche Staaten plus vier Siegermächte.")
+multi("Was regelte der Zwei-plus-Vier-Vertrag? (mehrere richtig)", ["die volle Souveränität des vereinten Deutschlands", "die endgültige Anerkennung der Oder-Neiße-Grenze zu Polen",
+      "den Abzug der sowjetischen Truppen", "die Begrenzung der Bundeswehr", "den Austritt Deutschlands aus der NATO"], [0, 1, 2, 3],
+      "Das vereinte Deutschland durfte in der NATO bleiben – ein großes Zugeständnis Gorbatschows.")
+year("In welchem Jahr wurde die Deutsche Einheit vollzogen?", 1990,
+     "Am 3. Oktober 1990 trat die DDR der Bundesrepublik nach Artikel 23 des Grundgesetzes bei. Der 3. Oktober ist seitdem Nationalfeiertag.")
+mc("Was feiert man in Deutschland am 3. Oktober?", ["den Tag der Deutschen Einheit", "den Mauerfall", "die Gründung der DDR", "das Ende des Zweiten Weltkriegs"], 0,
+   "Am 3. Oktober 1990 wurde die Einheit vollzogen. Der 9. November war als Feiertag ungeeignet, weil er auch an das Pogrom von 1938 erinnert.", "Seit 1990 ist er Feiertag.")
+tf("Der 9. November wurde nicht zum Nationalfeiertag gewählt, auch weil an diesem Tag 1938 das Novemberpogrom stattfand.", True,
+   "Richtig. Der 9. November ist ein „Schicksalstag“ der deutschen Geschichte: 1918 Ausrufung der Republik, 1923 Hitlerputsch, 1938 Pogrom, 1989 Mauerfall.")
+match("Ordne die Ereignisse zum „Schicksalstag“ 9. November den Jahren zu.",
+      [["Ausrufung der Republik", "1918"], ["Hitlerputsch in München", "1923"], ["Novemberpogrom", "1938"], ["Fall der Berliner Mauer", "1989"]],
+      "Kaum ein Datum verbindet so gegensätzliche Ereignisse der deutschen Geschichte.", "Die Ereignisse liegen in zeitlicher Reihenfolge.")
+mc("Wann wurde das Land Thüringen neu gegründet?", ["1990, mit der Wiedervereinigung", "1952", "1871", "1945"], 0,
+   "Mit dem Ländereinführungsgesetz der DDR entstanden die ostdeutschen Länder neu. Erfurt wurde Landeshauptstadt, im Oktober 1990 wurde der erste Landtag gewählt.",
+   "1952 waren die Länder aufgelöst worden.")
+mc("Was war die Aufgabe der Treuhandanstalt?", ["Sie sollte die volkseigenen Betriebe der DDR privatisieren, sanieren oder schließen.",
+   "Sie verwaltete die Stasi-Akten.", "Sie baute die Berliner Mauer ab.", "Sie organisierte die Volkskammerwahl."], 0,
+   "Die Arbeit der Treuhand ist bis heute umstritten: Viele Betriebe wurden geschlossen, Hunderttausende Menschen verloren ihre Arbeit.", "Sie verwaltete etwas „zu treuen Händen“.")
+multi("Welche Folgen hatte die Einheit für viele Menschen in Ostdeutschland? (mehrere richtig)", ["Reise- und Meinungsfreiheit", "Arbeitslosigkeit durch Betriebsschließungen",
+      "Abwanderung vieler junger Menschen in den Westen", "neue Konsummöglichkeiten", "Verlust des Wahlrechts"], [0, 1, 2, 3],
+      "Die Einheit brachte Freiheit und Chancen, aber auch tiefe Umbrüche in vielen Lebensläufen. Diese Erfahrungen prägen die Diskussionen bis heute.")
+mc("Was geschah 1989 in der Tschechoslowakei?", ["Die „Samtene Revolution“ führte friedlich zum Ende der kommunistischen Herrschaft; Václav Havel wurde Präsident.",
+   "Das Land trat der Sowjetunion bei.", "Es fand ein Bürgerkrieg statt.", "Die Mauer wurde gebaut."], 0,
+   "Der Schriftsteller und Bürgerrechtler Havel war vorher mehrfach im Gefängnis gewesen.", "„Samt“ steht für weich und friedlich.")
+mc("In welchem Land des Ostblocks endete die kommunistische Herrschaft 1989 gewaltsam?", ["Rumänien", "Ungarn", "Polen", "Tschechoslowakei"], 0,
+   "In Rumänien gab es Kämpfe mit vielen Toten. Diktator Nicolae Ceaușescu wurde gestürzt und hingerichtet.", "Ein Land am Schwarzen Meer.")
+order("Bringe die Ereignisse von 1989 bis 1990 in die richtige Reihenfolge.",
+      ["Gefälschte Kommunalwahlen in der DDR", "Ungarn öffnet die Grenze für DDR-Bürger", "Montagsdemonstration mit 70 000 Menschen in Leipzig", "Fall der Mauer",
+       "Erste freie Volkskammerwahl", "Währungsunion", "Tag der Deutschen Einheit"],
+      "Mai 1989 – Sept. 1989 – 9. Okt. 1989 – 9. Nov. 1989 – 18. März 1990 – 1. Juli 1990 – 3. Okt. 1990.", "Am Anfang stand ein Wahlbetrug.")
+order("Bringe die Umbrüche in Mittel- und Osteuropa in die richtige Reihenfolge.",
+      ["Gründung der Solidarność in Polen", "Gorbatschow wird Generalsekretär der KPdSU", "Fall der Berliner Mauer", "Deutsche Einheit", "Auflösung der Sowjetunion"],
+      "1980 – 1985 – 1989 – 1990 – 1991. Die Ereignisse hingen eng zusammen.", "Polen war ein Vorreiter.")
+cloze("Am 9. ___ 1989 fiel die Berliner Mauer. Die deutsche Einheit wurde am 3. ___ 1990 vollzogen.",
+      [["November"], ["Oktober"]], "Zwischen Mauerfall und Einheit lag nicht einmal ein Jahr.", "Zwei Herbstmonate.")
+cloze("In Leipzig riefen die Demonstranten „Wir sind ___ Volk!“, später „Wir sind ___ Volk!“.",
+      [["das"], ["ein"]], "Aus der Forderung nach Demokratie wurde die Forderung nach Einheit.", "Zwei kurze Wörter: ein Artikel und ein Zahlwort.")
+cloze("Die erste freie Wahl in der DDR fand am 18. März ___ statt. Ab dem 1. Juli 1990 galt auch in der DDR die ___.",
+      [["1990"], ["D-Mark", "Deutsche Mark", "DM"]], "Die Währungsunion war ein Schritt vor der staatlichen Einheit.")
+mc("Warum gilt der Umbruch in Mittel- und Osteuropa 1989–1991 als „Epochenwende“?", ["Mit ihm endeten die Teilung Europas, der Kalte Krieg und die kommunistischen Diktaturen in Europa.",
+   "Danach gab es keine Konflikte mehr auf der Welt.", "Er betraf nur Deutschland.", "Er führte zur Gründung der Sowjetunion."], 0,
+   "Eine Epochenwende verändert die Ordnung der Welt grundlegend. Viele Staaten Osteuropas wurden Demokratien und später Mitglieder von EU und NATO.")
+mc("Welche Bedeutung hatte die deutsche Einheit für Europa?", ["Sie war Teil der Überwindung der Teilung Europas; das vereinte Deutschland blieb fest in EU und NATO eingebunden.",
+   "Sie führte zu einem neuen Krieg in Europa.", "Deutschland trat aus der EU aus.", "Sie hatte keine Bedeutung für Europa."], 0,
+   "Nachbarn wie Frankreich und Großbritannien hatten anfangs Sorgen vor einem zu starken Deutschland. Die Einbindung in Europa sollte das Vertrauen sichern.")
+mc("Was ermöglicht das Stasi-Unterlagen-Gesetz von 1991?", ["Betroffene können ihre Stasi-Akten einsehen und erfahren, wer sie bespitzelt hat.",
+   "Die Stasi darf weiterarbeiten.", "Alle Akten mussten vernichtet werden.", "Nur Politiker dürfen die Akten lesen."], 0,
+   "Die Öffnung der Akten war eine Forderung der Bürgerbewegung. Seit 2021 gehören die Unterlagen zum Bundesarchiv.", "Es geht um Akteneinsicht.")
+tf("Auch in Thüringer Städten wie Erfurt, Weimar, Jena, Gera und Suhl gab es im Herbst 1989 große Demonstrationen.", True,
+   "Richtig. Die Friedliche Revolution fand nicht nur in Leipzig und Berlin statt, sondern in vielen Städten und Dörfern der DDR.")
+free("Erläutere Ursachen und Folgen der Friedlichen Revolution in der DDR. Nenne je mindestens zwei.",
+     "Ursachen: wirtschaftliche Probleme und Mangel, fehlende Freiheit und Überwachung, gefälschte Kommunalwahlen im Mai 1989, Gorbatschows Reformpolitik und der Verzicht "
+     "auf militärisches Eingreifen, Massenflucht über Ungarn und Prag, Mut der Bürgerbewegungen und Montagsdemonstrationen. Folgen: Rücktritt Honeckers, Mauerfall, "
+     "freie Wahlen 1990, Währungsunion, Deutsche Einheit am 3. Oktober 1990, aber auch Arbeitslosigkeit und Abwanderung.",
+     ["mindestens zwei Ursachen", "mindestens zwei Folgen"])
+
+# @@NEU@@
+
+
 def main(out):
-    pack = {"subject": "geschichte", "version": 1, "title": "Geschichte Klasse 7/8 (Gymnasium Thüringen)",
-            "source": "Lehrplan Geschichte Gymnasium Thüringen, Erprobungsfassung 2026 (Klassenstufen 7/8, Wiederholung 5/6)",
+    pack = {"subject": "geschichte", "version": 1, "title": "Geschichte Klasse 7 bis 10 (Gymnasium Thüringen)",
+            "source": "Lehrplan Geschichte Gymnasium Thüringen, Erprobungsfassung 2026 (Klassenstufen 7/8, 9 und 10, Wiederholung 5/6)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)
