@@ -713,6 +713,807 @@ free("Schreibe auf Russisch, was du am letzten Wochenende gemacht hast und was d
      ["Präteritum mit richtiger Endung (-л/-ла/-ли)", "Futur mit буду + Infinitiv", "Zeitangaben und Konnektoren"])
 
 
+# <<<BEGIN aspekte
+# ------------------------------------------------------------------ Aspekte (9/10)
+TOPICS.append({"id": "aspekte", "name": "Verbalaspekt: unvollendet und vollendet", "grade": "9/10"})
+topic("aspekte")
+ASP = [("читать", "прочитать", "lesen"), ("писать", "написать", "schreiben"), ("делать", "сделать", "machen"),
+       ("решать", "решить", "lösen, entscheiden"), ("покупать", "купить", "kaufen"), ("открывать", "открыть", "öffnen"),
+       ("брать", "взять", "nehmen"), ("говорить", "сказать", "sagen"), ("давать", "дать", "geben"),
+       ("видеть", "увидеть", "sehen"), ("понимать", "понять", "verstehen"), ("начинать", "начать", "anfangen"),
+       ("заканчивать", "закончить", "beenden"), ("отвечать", "ответить", "antworten"), ("спрашивать", "спросить", "fragen"),
+       ("получать", "получить", "bekommen"), ("забывать", "забыть", "vergessen"), ("помогать", "помочь", "helfen"),
+       ("готовить", "приготовить", "zubereiten"), ("звонить", "позвонить", "anrufen")]
+for k in range(0, 20, 5):
+    match(f"Ordne jedem unvollendeten Verb sein vollendetes Verb zu (Teil {k // 5 + 1}).",
+          [[a, b] for a, b, _ in ASP[k:k + 5]],
+          "Die meisten Aspektpaare bildet man mit einer Vorsilbe (читать – прочитать) oder mit einem anderen Stamm (брать – взять).")
+for a, b, de in [ASP[i] for i in (0, 1, 2, 3, 4, 5, 8, 9, 12, 13, 15, 19)]:
+    ru(f"Nenne das vollendete Verb (Infinitiv) zu „{a}“ ({de}).", [b],
+       f"{a} (unvollendet) – {b} (vollendet).", "Oft hilft eine Vorsilbe wie про-, на-, с-, по-, за-.")
+mc("Welche Frage beantwortet ein unvollendetes Verb typischerweise?", ["Was hast du gemacht? / Wie lange?", "Hast du es geschafft? (Ergebnis)",
+                                                                    "Wann genau ist es passiert? (einmalig, abgeschlossen)", "Keine davon"], 0,
+   "Der unvollendete Aspekt (несовершенный вид) beschreibt Dauer, Wiederholung oder den Vorgang selbst: Что ты делал?")
+mc("Welcher Satz betont das Ergebnis?", ["Вчера я прочитал эту книгу.", "Вчера я читал эту книгу.", "Я каждый день читаю.", "Я люблю читать."], 0,
+   "Der vollendete Aspekt sagt, dass die Handlung abgeschlossen ist: прочитал = ausgelesen.")
+mc("Welcher Satz beschreibt eine Gewohnheit?", ["Каждое утро Мия пьёт чай.", "Вчера Мия выпила чай.", "Завтра Мия выпьет чай.", "Мия уже выпила чай."], 0,
+   "каждое утро = jeden Morgen: Wiederholung verlangt den unvollendeten Aspekt (пьёт).")
+mc("Welcher Satz drückt eine Dauer aus („zwei Stunden lang“)?", ["Бен два часа писал письмо.", "Бен написал письмо.",
+                                                                  "Бен сразу написал письмо.", "Бен напишет письмо."], 0,
+   "Bei Zeitdauer (два часа) steht der unvollendete Aspekt: писал.")
+mc("Welches Signalwort passt zum vollendeten Aspekt?", ["уже (schon) mit einem Ergebnis: Я уже сделал", "обычно (gewöhnlich)", "часто (oft)", "всегда (immer)"], 0,
+   "обычно, часто, всегда, каждый день weisen auf Wiederholung hin, also auf den unvollendeten Aspekt.")
+mc("Welches Signalwort passt zum unvollendeten Aspekt?", ["часто", "вдруг", "сразу", "наконец"], 0,
+   "часто (oft) = Wiederholung. вдруг (plötzlich), сразу (sofort) und наконец (endlich) passen zu einer einmaligen, abgeschlossenen Handlung.")
+mc("Mia fragt: „Ты уже ___ домашнее задание?“ (schon gemacht)", ["сделал", "делал", "делаешь", "будешь делать"], 0,
+   "Das Ergebnis zählt (schon fertig): vollendet, сделал.")
+mc("Welcher Satz ist richtig? „Er hat gestern den ganzen Abend gelesen.“", ["Вчера он весь вечер читал.", "Вчера он весь вечер прочитал.",
+                                                                          "Вчера он весь вечер прочитает.", "Вчера он весь вечер будет читать."], 0,
+   "весь вечер = Dauer: unvollendet читал.")
+mc("Welche Form bildet das einfache Futur von „прочитать“?", ["я прочитаю", "я буду прочитать", "я буду прочитаю", "я прочитал"], 0,
+   "Vollendete Verben haben kein zusammengesetztes Futur. Ihre Präsensformen haben Zukunftsbedeutung: я прочитаю = ich werde (es) auslesen.")
+mc("Welche Form ist das zusammengesetzte Futur?", ["я буду читать", "я прочитаю", "я читал", "я прочитал"], 0,
+   "буду + Infinitiv gibt es nur beim unvollendeten Verb.")
+mc("„Я обычно ___ в семь часов.“ (вставать / встать)", ["встаю", "встану", "встал", "встанет"], 0,
+   "обычно = gewöhnlich: Wiederholung, daher unvollendet: встаю.")
+mc("„Завтра я ___ тебе. (позвонить)“ Welche Form passt (einmaliger Anruf)?", ["позвоню", "звоню", "буду звонить", "позвонил"], 0,
+   "Ein einzelner Anruf in der Zukunft: vollendet, позвоню.")
+mc("Welcher Aspekt steht nach „начинать“ (anfangen) im Infinitiv?", ["der unvollendete (Я начинаю читать)", "der vollendete (Я начинаю прочитать)",
+                                                                  "beide gleich gut", "keiner"], 0,
+   "Nach Phasenverben wie начинать, продолжать, кончать steht immer ein unvollendeter Infinitiv.")
+mc("Welcher Satz ist richtig? „Ich lese gern.“", ["Я люблю читать.", "Я люблю прочитать.", "Я люблю прочитал.", "Я люблю прочитаю."], 0,
+   "Nach любить steht der unvollendete Infinitiv, weil es um die Tätigkeit im Allgemeinen geht.")
+for q, ans, ex in [("Вчера Мия ___ письмо и сразу отправила его. (написать)", "написала", "Mia ist weiblich: написала (vollendet, einmalig)."),
+                   ("Бен весь день ___ в саду. (работать)", "работал", "весь день = Dauer: unvollendet, männlich: работал."),
+                   ("Лея ___ эту задачу за пять минут. (решить)", "решила", "за пять минут = in fünf Minuten fertig: vollendet, weiblich: решила."),
+                   ("Мы долго ___ фильм. (смотреть)", "смотрели", "долго = lange: unvollendet, Plural: смотрели."),
+                   ("Завтра Бен ___ новую куртку. (купить)", "купит", "einmaliger Kauf in der Zukunft: vollendet, 3. Person: купит."),
+                   ("Я сегодня ещё не ___. (позавтракать)", "позавтракал", "Ergebnis fehlt (noch nicht gefrühstückt): vollendet, als Junge: позавтракал.")]:
+    cloze(q, [[ans]], ex, "Dauer oder Wiederholung: unvollendet. Einmalig und abgeschlossen: vollendet.")
+for q, ans, ex in [("Завтра я ___ эту книгу. (прочитать)", "прочитаю", "Futur vollendet: прочитаю."),
+                   ("Ты ___ мне письмо? (написать, Futur)", "напишешь", "написать: я напишу, ты напишешь, он напишет."),
+                   ("Мы ___ этот тест. (сдать, Futur)", "сдадим", "сдать wie дать: я сдам, ты сдашь, мы сдадим."),
+                   ("Они ___ новую квартиру. (найти, Futur)", "найдут", "найти: я найду, ты найдёшь, они найдут."),
+                   ("Я ___ тебе завтра. (помочь, Futur)", "помогу", "помочь: я помогу, ты поможешь, он поможет."),
+                   ("Лея ___ ответ. (сказать, Futur)", "скажет", "сказать: я скажу, ты скажешь, она скажет.")]:
+    cloze(q, [[ans]], ex, "Vollendete Verben bilden das Futur mit den Präsensendungen.")
+tf("Vollendete Verben bilden das Futur mit „буду“ + Infinitiv.", False,
+   "Falsch. Nur unvollendete Verben bilden so das Futur (буду читать). Vollendete Verben: прочитаю.")
+tf("Der unvollendete Aspekt kann eine Handlung beschreiben, die sich wiederholt.", True,
+   "Richtig: Он каждый день бегает.")
+tf("„Я прочитал книгу“ bedeutet, dass das Buch gelesen ist.", True, "Richtig. Der vollendete Aspekt zeigt ein abgeschlossenes Ergebnis.")
+tf("Vollendete Verben haben ein Präsens („Er liest gerade“).", False,
+   "Falsch. Die Präsensformen eines vollendeten Verbs bedeuten Zukunft: он прочитает = er wird (es) lesen.")
+tf("Das Wort „всегда“ (immer) passt zu einem vollendeten Verb.", False,
+   "Falsch. всегда, обычно und каждый день weisen auf Wiederholung hin: unvollendet.")
+tf("Bei einer Negation wie „Я не читал эту книгу“ steht oft der unvollendete Aspekt, wenn man nur sagt, dass man es nie getan hat.", True,
+   "Richtig: Ein „Nie getan“ nennt nur die Tätigkeit. Mit vollendetem Aspekt sagt man dagegen: Ich habe es nicht geschafft.")
+order("Bringe die Wörter in die richtige Reihenfolge: Gestern habe ich das ganze Buch ausgelesen.", ["Вчера", "я", "прочитал", "всю книгу."],
+      "Вчера я прочитал всю книгу. Das Ergebnis (ganzes Buch) verlangt den vollendeten Aspekt.")
+order("Bringe in die richtige Reihenfolge: Erst habe ich gegessen, dann habe ich angerufen.", ["Сначала я поел,", "потом", "позвонил", "другу."],
+      "Aufeinanderfolgende abgeschlossene Handlungen stehen im vollendeten Aspekt.")
+multi("Welche Verben sind vollendet?", ["сделать", "делать", "написать", "писать", "решить"], [0, 2, 4],
+      "делать und писать sind unvollendet.")
+multi("Welche Signalwörter passen zum unvollendeten Aspekt?", ["всегда", "каждый день", "вдруг", "сразу", "часто"], [0, 1, 4],
+      "вдруг (plötzlich) und сразу (sofort) gehören zu einmaligen, abgeschlossenen Handlungen.")
+short("Was bedeutet „Я решил эту задачу“ im Unterschied zu „Я решал эту задачу“?", ["Ich habe die Aufgabe gelöst", "Ich habe die Aufgabe gelöst (Ergebnis)",
+                                                                                "die Aufgabe ist gelöst", "ich habe sie gelöst"],
+      "решил (vollendet) = ich habe sie gelöst. решал (unvollendet) = ich habe daran gearbeitet, ob gelöst oder nicht.")
+ru("Sag auf Russisch (als Mädchen): Ich habe den Brief geschrieben.", ["Я написала письмо.", "Я написала письмо"],
+   "Ergebnis erreicht: написала (vollendet).")
+ru("Sag auf Russisch (als Junge): Ich habe lange gelesen.", ["Я долго читал."], "долго = lange, Dauer: читал (unvollendet).")
+free("Schreibe auf Russisch 4–5 Sätze: Was machst du jeden Tag (unvollendet) und was hast du gestern fertig gemacht (vollendet)?",
+     "Каждый день я делаю домашнее задание и читаю. Вчера я сделал математику и прочитал главу в книге. Потом я позвонил другу.",
+     ["unvollendete Verben bei Wiederholung", "vollendete Verben bei Ergebnis", "Präteritum mit richtiger Endung", "kyrillisch geschrieben"])
+# <<<END aspekte
+
+
+# <<<BEGIN reflexiv
+# ------------------------------------------------------------------ Reflexive Verben (9/10)
+TOPICS.append({"id": "reflexiv", "name": "Reflexive Verben und Kurzform des Passivpartizips", "grade": "9/10"})
+topic("reflexiv")
+RF = {
+    "учиться": ["учусь", "учишься", "учится", "учимся", "учитесь", "учатся"],
+    "заниматься": ["занимаюсь", "занимаешься", "занимается", "занимаемся", "занимаетесь", "занимаются"],
+    "интересоваться": ["интересуюсь", "интересуешься", "интересуется", "интересуемся", "интересуетесь", "интересуются"],
+    "собираться": ["собираюсь", "собираешься", "собирается", "собираемся", "собираетесь", "собираются"],
+    "возвращаться": ["возвращаюсь", "возвращаешься", "возвращается", "возвращаемся", "возвращаетесь", "возвращаются"],
+    "встречаться": ["встречаюсь", "встречаешься", "встречается", "встречаемся", "встречаетесь", "встречаются"],
+}
+RSENT = [("учиться", 0, "Я ___ в школе. (учиться)"), ("учиться", 2, "Мия хорошо ___. (учиться)"),
+         ("учиться", 5, "Мои друзья ___ в гимназии. (учиться)"), ("заниматься", 0, "Я ___ спортом. (заниматься)"),
+         ("заниматься", 1, "Ты ___ танцами? (заниматься)"), ("заниматься", 3, "Мы ___ музыкой. (заниматься)"),
+         ("интересоваться", 0, "Я ___ историей. (интересоваться)"), ("интересоваться", 2, "Лея ___ искусством. (интересоваться)"),
+         ("собираться", 3, "Мы ___ поехать в Москву. (собираться)"), ("собираться", 4, "Вы ___ в кино? (собираться)"),
+         ("возвращаться", 0, "Я ___ домой в пять часов. (возвращаться)"), ("возвращаться", 5, "Они ___ в субботу. (возвращаться)"),
+         ("встречаться", 1, "Ты часто ___ с друзьями? (встречаться)"), ("встречаться", 3, "Мы ___ каждую неделю. (встречаться)")]
+for inf, k, s in RSENT:
+    cloze(s, [[RF[inf][k]]], f"{inf}: " + ", ".join(RF[inf][:3]) + f" … Hier: {RF[inf][k]}. Nach Vokal steht -сь, nach Konsonant -ся.",
+          "Nach der Endung -ю/-ешься: -сь nach Vokal, -ся nach Konsonant.")
+mc("Welche Schreibung ist richtig? „ich lerne“", ["я учусь", "я учуся", "я учусся", "я учюсь"], 0,
+   "Nach einem Vokal (-у) schreibt man -сь: я учусь. Nach Konsonant oder -ь steht -ся: он учится, ты учишься.")
+mc("Welche Form ist richtig? „Он ___ в университете.“ (учиться)", ["учится", "учиться", "учется", "учитьса"], 0,
+   "In der 3. Person Singular schreibt man -тся: учится. Mit weichem Zeichen schreibt man im Infinitiv -ться.")
+mc("Wie unterscheidet man „он учится“ und „учиться“ in der Schrift?", ["3. Person: -тся; Infinitiv: -ться", "3. Person: -ться; Infinitiv: -тся", "kein Unterschied", "nur durch die Betonung"],
+   0, "Die Frage -тся (он учится) und -ться (хочу учиться) ist eine typische Rechtschreibfalle. Test: Frage что делает? (-тся) oder что делать? (-ться).")
+cloze("Мия любит ___. (учиться, Infinitiv)", [["учиться"]], "Nach любит steht der Infinitiv: -ться.")
+cloze("Бен хорошо ___ в школе. (учиться, 3. Person)", [["учится"]], "Auf die Frage „что делает?“ schreibt man -тся.")
+mc("Welcher Satz passt? „Jonas trieb Sport.“", ["Бен занимался спортом.", "Бен занималась спортом.", "Бен занимается спортом.", "Бен занимались спортом."], 0,
+   "Männlich, Präteritum: занимался (-ся nach Konsonant).")
+mc("Welcher Satz passt? „Lea trieb Sport.“", ["Лея занималась спортом.", "Лея занимался спортом.", "Лея занимается спортом.", "Лея занимались спортом."], 0,
+   "Weiblich, Präteritum: занималась (-сь nach Vokal).")
+mc("Welcher Satz passt? „Mia und Ben trieben Sport.“", ["Мия и Бен занимались спортом.", "Мия и Бен занимался спортом.", "Мия и Бен занималась спортом.", "Мия и Бен занимаются спортом."], 0,
+   "Plural, Präteritum: занимались.")
+ru("Schreib das Präteritum (weiblich) von „учиться“.", ["училась"], "учиться: учился, училась, училось, учились.")
+ru("Schreib das Präteritum (Plural) von „встречаться“.", ["встречались"], "встречаться: встречался, встречалась, встречалось, встречались.")
+ru("Konjugiere: ты (одеваться)", ["одеваешься"], "одеваться: одеваюсь, одеваешься, одевается …")
+ru("Konjugiere: вы (готовиться)", ["готовитесь"], "готовиться: готовлюсь, готовишься, готовится, готовимся, готовитесь, готовятся.")
+ru("Schreib das reflexive Verb für „sich freuen“ (Infinitiv).", ["радоваться"], "радоваться: я радуюсь, ты радуешься.")
+ru("Schreib das reflexive Verb für „lachen“ (Infinitiv).", ["смеяться"], "смеяться: я смеюсь, ты смеёшься, они смеются.")
+ru("Sag auf Russisch: Ich interessiere mich für Musik.", ["Я интересуюсь музыкой."], "интересоваться + Instrumental: музыка → музыкой.")
+ru("Sag auf Russisch: Wir treiben Sport.", ["Мы занимаемся спортом."], "заниматься + Instrumental: спорт → спортом.")
+for q, a, ex in [("Я интересуюсь ___. (история)", "историей", "интересоваться + Instrumental: история → историей."),
+                 ("Бен увлекается ___. (футбол)", "футболом", "увлекаться + Instrumental: футбол → футболом."),
+                 ("Мия пользуется ___. (телефон)", "телефоном", "пользоваться + Instrumental: телефон → телефоном."),
+                 ("Мы занимаемся ___. (музыка)", "музыкой", "заниматься + Instrumental: музыка → музыкой."),
+                 ("Лея занимается ___. (теннис)", "теннисом", "заниматься + Instrumental: теннис → теннисом."),
+                 ("Я интересуюсь ___. (искусство)", "искусством", "интересоваться + Instrumental: искусство → искусством.")]:
+    cloze(q, [[a]], ex, "Viele reflexive Verben verlangen den Instrumental (womit? / wofür?).")
+match("Ordne die reflexiven Verben ihrer Bedeutung zu.", [["смеяться", "lachen"], ["улыбаться", "lächeln"], ["бояться", "sich fürchten"],
+                                                         ["находиться", "sich befinden"], ["казаться", "scheinen"]],
+      "Manche Verben gibt es nur mit -ся. Sie haben im Deutschen oft kein „sich“.")
+match("Ordne den Verben das richtige Instrument oder den richtigen Kasus zu.", [["заниматься", "+ Instrumental (спортом)"], ["интересоваться", "+ Instrumental (музыкой)"],
+                                                                               ["бояться", "+ Genitiv (собак)"], ["готовиться", "+ к + Dativ (к экзамену)"]],
+      "Auch reflexive Verben haben feste Rektionen.")
+tf("Reflexive Verben haben im Russischen die Endung „-ся“ oder „-сь“.", True, "Richtig: -ся nach Konsonant, -сь nach Vokal.")
+tf("Alle reflexiven Verben bedeuten, dass man etwas mit sich selbst macht.", False,
+   "Falsch. Bei vielen steht -ся ohne „sich“-Bedeutung: учиться (lernen), смеяться (lachen). Manche sind wechselseitig: встречаться = sich treffen.")
+tf("Man sagt „Я интересуюсь музыка“.", False, "Falsch. интересоваться verlangt den Instrumental: музыкой.")
+tf("Das Verb „нравиться“ ist reflexiv und der Mensch, dem etwas gefällt, steht im Dativ.", True, "Richtig: Мне нравится музыка.")
+tf("Bei „мыться“ (sich waschen) ändert sich die Bedeutung durch -ся: мыть heißt waschen (etwas), мыться heißt sich waschen.", True,
+   "Richtig: Я мою руки – я моюсь.")
+mc("Welcher Satz ist richtig? „Wir treffen uns um fünf.“", ["Мы встречаемся в пять часов.", "Мы встречаем в пять часов.", "Мы встречаемся на пять часов.", "Мы встречаюсь в пять часов."], 0,
+   "встречаться (sich treffen) ist reflexiv; мы встречаемся.")
+mc("Welche Bedeutung hat „Мы встретились в парке“?", ["Wir haben uns im Park getroffen.", "Wir haben den Park getroffen.", "Wir treffen uns morgen.", "Wir fahren in den Park."], 0,
+   "встретиться (vollendet) = sich treffen.")
+mc("Welche Form ist richtig? „Он ___ вечером домой.“ (вернуться, Präteritum)", ["вернулся", "вернулась", "вернулись", "вернулось"], 0,
+   "Männlich: вернулся (-ся nach Konsonant).")
+mc("Welche Form ist richtig? „Она ___ в семь часов.“ (проснуться)", ["проснулась", "проснулся", "проснулись", "проснуться"], 0,
+   "Weiblich: -лась.")
+mc("Welche Satzform ist ein Kurzpartizip (Passiv)?", ["Дверь закрыта.", "Дверь закрывается.", "Дверь закрывала.", "Дверь закрытая."], 0,
+   "закрыта = Kurzform des Partizips Präteritum Passiv: Zustand nach der Handlung („ist geschlossen“).")
+mc("Welches Kurzpartizip passt? „Магазин ___ до десяти часов.“ (открыть)", ["открыт", "открыта", "открыто", "открыты"], 0,
+   "магазин ist maskulin: открыт.")
+mc("Welches Kurzpartizip passt? „Окно ___.“ (открыть)", ["открыто", "открыт", "открыта", "открыты"], 0, "окно ist neutrum: открыто.")
+mc("Welches Kurzpartizip passt? „Библиотека ___.“ (закрыть)", ["закрыта", "закрыт", "закрыто", "закрыты"], 0, "библиотека ist feminin: закрыта.")
+mc("Welches Kurzpartizip passt? „Все уроки ___.“ (закончить → закончены)", ["закончены", "закончен", "закончена", "закончено"], 0, "Plural: -ы.")
+for q, a, ex in [("Письмо ___. (написать)", "написано", "письмо ist neutrum: написано."),
+                 ("Задача ___. (решить)", "решена", "задача ist feminin: решена."),
+                 ("Дом ___ в 1990 году. (построить)", "построен", "дом ist maskulin: построен."),
+                 ("Книги ___ на русском языке. (написать)", "написаны", "Plural: написаны.")]:
+    cloze(q, [[a]], ex, "Das Kurzpartizip richtet sich nach Genus und Zahl des Subjekts.")
+ru("Sag auf Russisch: Das Museum ist geschlossen.", ["Музей закрыт."], "музей ist maskulin: закрыт.")
+ru("Sag auf Russisch: Die Tür ist offen.", ["Дверь открыта."], "дверь ist feminin: открыта.")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich bereite mich auf die Prüfung vor.", ["Я", "готовлюсь", "к", "экзамену."],
+      "готовиться к + Dativ: экзамен → экзамену.")
+order("Bringe in die richtige Reihenfolge: Mia interessiert sich für Kunst.", ["Мия", "интересуется", "искусством."], "интересоваться + Instrumental.")
+multi("Welche Verben sind reflexiv?", ["учиться", "читать", "смеяться", "готовить", "улыбаться"], [0, 2, 4], "готовить (etwas zubereiten) und читать sind nicht reflexiv.")
+free("Schreibe 4–5 Sätze auf Russisch: Wofür interessierst du dich, was machst du in der Freizeit und worauf bereitest du dich vor?",
+     "Я интересуюсь историей и музыкой. Я занимаюсь спортом два раза в неделю. Мы встречаемся с друзьями в субботу. Сейчас я готовлюсь к тесту по русскому языку.",
+     ["reflexive Verben richtig konjugiert (-ся/-сь)", "Instrumental nach интересоваться/заниматься", "kyrillisch geschrieben"])
+# <<<END reflexiv
+
+
+# <<<BEGIN vergleich
+# ------------------------------------------------------------------ Aussehen, Charakter, Komparativ (9/10)
+TOPICS.append({"id": "vergleich", "name": "Personen beschreiben und vergleichen: Komparativ und Superlativ", "grade": "9/10"})
+topic("vergleich")
+vocab([("внешность", "Aussehen", ["Äußeres"]), ("характер", "Charakter", ["Wesen"]), ("волосы", "Haare", []), ("глаза", "Augen", []),
+       ("рост", "Körpergröße", ["Größe", "Wuchs"]), ("куртка", "Jacke", []), ("джинсы", "Jeans", []), ("платье", "Kleid", []),
+       ("свитер", "Pullover", ["Sweater"]), ("кроссовки", "Turnschuhe", ["Sportschuhe", "Sneaker"]), ("носить", "tragen", ["anhaben"]),
+       ("честный", "ehrlich", []), ("вежливый", "höflich", []), ("щедрый", "großzügig", []), ("ленивый", "faul", []),
+       ("трудолюбивый", "fleißig", ["arbeitsam"]), ("терпеливый", "geduldig", []), ("общительный", "kontaktfreudig", ["gesellig", "kommunikativ"]),
+       ("скромный", "bescheiden", []), ("похожий", "ähnlich", [])], "Aussehen, Kleidung und Charakter")
+CMP = [("большой", "больше", "groß"), ("маленький", "меньше", "klein"), ("хороший", "лучше", "gut"), ("плохой", "хуже", "schlecht"),
+       ("высокий", "выше", "hoch / groß gewachsen"), ("низкий", "ниже", "niedrig"), ("дорогой", "дороже", "teuer"),
+       ("дешёвый", "дешевле", "billig"), ("старый", "старше", "alt (bei Personen: älter)"), ("молодой", "моложе", "jung"),
+       ("быстрый", "быстрее", "schnell"), ("лёгкий", "легче", "leicht")]
+for a, c, de in CMP:
+    ru(f"Schreib den Komparativ von „{a}“ ({de}).", [c], f"{a} → {c}.", "Manche Komparative sind unregelmäßig und muss man lernen.")
+match("Ordne dem Adjektiv seinen Komparativ zu.", [["близкий", "ближе"], ["далёкий", "дальше"], ["короткий", "короче"], ["тихий", "тише"], ["громкий", "громче"]],
+      "Bei diesen Adjektiven wechselt der Stammkonsonant: к/г/х → ч/ж/ш, ск → щ.")
+match("Ordne dem Adjektiv seinen Komparativ mit „-ее“ zu.", [["красивый", "красивее"], ["интересный", "интереснее"], ["сильный", "сильнее"], ["умный", "умнее"], ["добрый", "добрее"]],
+      "Der Komparativ auf -ее ist die häufigste Bildung: Stamm + -ее. Er verändert sich nicht.")
+cloze("Лея выше ___. (Бен)", [["Бена"]], "Nach dem Komparativ kann der Genitiv stehen: Бен → Бена.", "Alternativ mit „чем“: выше, чем Бен.")
+cloze("Мой брат старше ___. (я)", [["меня"]], "я im Genitiv = меня.")
+cloze("Эта куртка дороже, ___ та. (als)", [["чем"]], "Mit „чем“ vergleicht man mit dem Nominativ: дороже, чем та куртка.")
+cloze("Сегодня холоднее, ___ вчера. (als)", [["чем"]], "Vor einem Adverb wie вчера braucht man „чем“.")
+cloze("Он говорит ___, чем я. (schneller: быстро)", [["быстрее"]], "Der Komparativ des Adverbs ist gleich: быстро → быстрее.")
+cloze("Бен играет ___ меня. (besser)", [["лучше"]], "хорошо → лучше.")
+cloze("Эта задача ___, чем та. (leichter)", [["легче"]], "лёгкий → легче (Wechsel г → ч).")
+cloze("Лея самая ___ в классе. (hochgewachsen: высокий)", [["высокая"]], "самый richtet sich im Genus nach dem Nomen: самая высокая.")
+cloze("Это самый ___ фильм. (interessant: интересный)", [["интересный"]], "самый + Adjektiv in der Langform: самый интересный.")
+cloze("Мия – самая ___ ученица. (fleißig: трудолюбивая)", [["трудолюбивая"]], "ученица ist feminin: самая трудолюбивая.", "Das Adjektiv steht im Femininum.")
+mc("Welcher Satz ist richtig? „Ben ist älter als Mia.“", ["Бен старше Мии.", "Бен старше Мия.", "Бен старший Мии.", "Бен старше чем Мии."], 0,
+   "Komparativ + Genitiv: Мия → Мии. (Alternativ: Бен старше, чем Мия.)")
+mc("Welcher Satz ist richtig? „Das Wetter ist heute besser als gestern.“", ["Сегодня погода лучше, чем вчера.", "Сегодня погода хороша, чем вчера.", "Сегодня погода лучший, чем вчера.", "Сегодня погода более хорошо, чем вчера."], 0,
+   "лучше = besser (Komparativ von хороший / хорошо).")
+mc("Welcher Superlativ ist richtig? „der schnellste Läufer“", ["самый быстрый бегун", "быстрее бегун", "самый быстрее бегун", "быстрый бегунее"], 0,
+   "самый + Langform des Adjektivs: самый быстрый.")
+mc("Welcher Ausdruck bedeutet „der beste Freund“?", ["лучший друг", "самый хорошо друг", "хороше друг", "хуже друг"], 0,
+   "лучший ist der Superlativ von хороший. Man kann auch „самый хороший“ sagen.")
+mc("Was bedeutet „Он умнее всех в классе“?", ["Er ist der Klügste in der Klasse.", "Er ist dümmer als alle.", "Er ist so klug wie alle.", "Er ist nicht klug."], 0,
+   "Komparativ + всех (Genitiv Plural von все) = „als alle“, also der Beste in dieser Eigenschaft.")
+mc("Welche Form ist der Komparativ von „плохой“?", ["хуже", "плохее", "худший", "плоше"], 0,
+   "плохой → хуже (Komparativ); худший ist der Superlativ.")
+mc("Welches Wort passt zu „Бен ___ Мии на два года.“ (älter)", ["старше", "старый", "старший", "самый старый"], 0,
+   "Bei „um zwei Jahre älter“ steht старше + на + Akkusativ.")
+mc("Was bedeutet „Они очень похожи“?", ["Sie sehen sich sehr ähnlich.", "Sie sind sehr verschieden.", "Sie sind sehr schön.", "Sie mögen sich."], 0,
+   "похожий = ähnlich. Они похожи = Sie sind sich ähnlich.")
+tf("Der Komparativ auf „-ее“ verändert sich nicht nach Genus und Zahl.", True, "Richtig: Бен умнее, Мия умнее, они умнее.")
+tf("Nach einem Komparativ muss immer „чем“ stehen.", False, "Falsch. Man kann auch den Genitiv benutzen: Бен выше Лены. Aber „чем“ ist immer möglich.")
+tf("Vor „чем“ steht ein Komma.", True, "Richtig: Он быстрее, чем я. Vor „чем“ im Vergleich steht ein Komma.")
+tf("„лучше“ ist der Komparativ von „хороший“.", True, "Richtig. Auch der Komparativ des Adverbs „хорошо“ lautet лучше.")
+tf("„Самый“ wird im Superlativ nicht dekliniert.", False, "Falsch. самый richtet sich nach dem Nomen: самый большой, самая большая, самое большое, самые большие.")
+order("Bringe die Wörter in die richtige Reihenfolge: Mia ist die Größte in der Klasse.", ["Мия", "самая", "высокая", "в классе."],
+      "Мия самая высокая в классе.")
+order("Bringe die Wörter in die richtige Reihenfolge: Dieses Buch ist interessanter als das Heft.", ["Эта книга", "интереснее,", "чем", "тетрадь."],
+      "Эта книга интереснее, чем тетрадь.")
+multi("Welche Komparative sind unregelmäßig?", ["лучше", "хуже", "красивее", "больше", "сильнее"], [0, 1, 3],
+      "красивее und сильнее sind regelmäßig (-ее). лучше, хуже, больше muss man lernen.")
+ru("Sag auf Russisch: Ich bin älter als mein Bruder.", ["Я старше брата.", "Я старше, чем мой брат.", "Я старше моего брата."],
+   "Komparativ + Genitiv (брат → брата) oder mit чем.")
+ru("Sag auf Russisch: Mia ist die Klügste.", ["Мия самая умная."], "самая + feminine Langform: умная.")
+free("Beschreibe auf Russisch zwei Personen (z. B. Mia und Jonas oder Menschen aus deiner Familie): Aussehen, Kleidung, Charakter und Vergleich (4–6 Sätze).",
+     "Мия высокая, у неё тёмные волосы и карие глаза. Она носит джинсы и свитер. Мия очень добрая и общительная. Бен ниже Мии, но он самый быстрый в классе. Он честнее, чем я думал.",
+     ["Aussehen, Kleidung und Charakter", "Komparativ oder Superlativ", "Adjektive richtig angeglichen", "kyrillisch geschrieben"])
+# <<<END vergleich
+
+
+# <<<BEGIN satz
+# ------------------------------------------------------------------ Satzgefüge (9/10)
+TOPICS.append({"id": "satz", "name": "Satzgefüge: что, чтобы, если (бы) und который", "grade": "9/10"})
+topic("satz")
+for q, a, ex in [("Я знаю, ___ Бен дома.", "что", "что leitet einen Inhaltssatz ein: Ich weiß, dass …"),
+                 ("Мия не пришла, ___ она больна.", "потому что", "потому что = weil; es antwortet auf die Frage „почему?“."),
+                 ("___ у меня будет время, я позвоню тебе.", "Если", "если = wenn / falls (Bedingung)."),
+                 ("___ я был маленьким, мы жили в деревне.", "Когда", "когда = als / wenn (Zeit)."),
+                 ("Лея пошла в магазин, ___ купить хлеб.", "чтобы", "чтобы = um zu / damit (Ziel, Zweck)."),
+                 ("Он сказал, ___ придёт позже.", "что", "Nach Verben des Sagens steht что."),
+                 ("Я не знаю, придёт ___ он.", "ли", "ли leitet eine indirekte Ja-Nein-Frage ein: Ich weiß nicht, ob er kommt."),
+                 ("Мы остались дома, ___ шёл дождь.", "потому что", "потому что begründet: Wir blieben zu Hause, weil es regnete."),
+                 ("Я хочу, ___ ты пришёл на мой день рождения.", "чтобы", "Nach хотеть, чтобы + Präteritumform, wenn ein anderes Subjekt handelt."),
+                 ("___ я знал это раньше, я бы помог тебе.", "Если бы", "если бы + Präteritum drückt eine unwirkliche Bedingung aus: Wenn ich das früher gewusst hätte …")]:
+    cloze(q, [[a]], ex, "Welche Beziehung besteht zwischen den beiden Sätzen: Grund, Bedingung, Zeit, Ziel?")
+for q, a, ex in [("Это девочка, ___ живёт рядом. (который)", "которая", "девочка ist feminin Nominativ Singular (sie wohnt): которая."),
+                 ("Книга, ___ я читаю, очень интересная. (который)", "которую", "Akkusativ feminin (ich lese sie): которую."),
+                 ("Мой друг, с ___ я играю в шахматы, живёт в Эрфурте. (который)", "которым", "с + Instrumental maskulin: с которым."),
+                 ("У девочки, у ___ есть собака, зовут Лея. (который)", "которой", "у + Genitiv feminin: у которой."),
+                 ("Люди, ___ живут в этом доме, добрые. (который)", "которые", "Plural Nominativ: которые."),
+                 ("Город, в ___ я живу, небольшой. (который)", "котором", "в + Präpositiv maskulin: в котором."),
+                 ("Это друг, ___ я подарил книгу. (который)", "которому", "Dativ maskulin (ich schenkte ihm): которому."),
+                 ("Фильм, ___ мы смотрели вчера, был скучным. (который)", "который", "фильм ist maskulin und unbelebt: Akkusativ = Nominativ: который.")]:
+    cloze(q, [[a]], ex, "„который“ richtet sich im Genus und in der Zahl nach dem Bezugswort, der Kasus hängt vom Nebensatz ab.")
+mc("Welche Konjunktion gehört in den Satz: „Ich lerne Russisch, weil ich nach Russland reisen möchte.“?", ["потому что", "чтобы", "если", "когда"], 0,
+   "Hier wird ein Grund genannt: потому что = weil. чтобы hieße „um zu“ und nennt ein Ziel.")
+mc("Welcher Satz bedeutet „Ich lerne Russisch, um nach Russland reisen zu können“?", ["Я учу русский язык, чтобы ездить в Россию.", "Я учу русский язык, потому что ездить в Россию.",
+                                                                                 "Я учу русский язык, если ездить в Россию.", "Я учу русский язык, что ездить в Россию."], 0,
+   "чтобы + Infinitiv bei gleichem Subjekt: um … zu.")
+mc("Welcher Satz bedeutet „Ich will, dass du anrufst“?", ["Я хочу, чтобы ты позвонил.", "Я хочу, что ты позвонил.", "Я хочу, чтобы ты позвонить.", "Я хочу, потому что ты позвонил."], 0,
+   "хотеть, чтобы + Präteritumform bei verschiedenen Subjekten (я … ты).")
+mc("Welcher Satz ist richtig? „Wenn es morgen regnet, bleiben wir zu Hause.“", ["Если завтра будет дождь, мы останемся дома.", "Когда завтра будет дождь, мы остались дома.",
+                                                                               "Если завтра был дождь, мы останемся дома.", "Чтобы завтра будет дождь, мы останемся дома."], 0,
+   "Reale Bedingung in der Zukunft: если + Futur (будет), im Hauptsatz Futur (останемся).")
+mc("Welcher Satz drückt eine unwirkliche Bedingung aus?", ["Если бы у меня было время, я пошёл бы в кино.", "Если у меня будет время, я пойду в кино.", "Когда у меня есть время, я хожу в кино.", "У меня нет времени."], 0,
+   "если бы + Präteritum, Hauptsatz mit бы: Wenn ich Zeit hätte, ginge ich ins Kino.")
+mc("Wo steht in einem russischen Satzgefüge das Komma?", ["vor jeder Konjunktion des Nebensatzes (что, потому что, если, когда)", "nur vor „и“",
+                                                         "nie, wie im Englischen", "nur vor „но“"], 0,
+   "Ein Nebensatz wird im Russischen immer durch ein Komma abgetrennt, anders als im Englischen, wo oft keins steht.")
+mc("„Он не знает, что делать.“ Was bedeutet das?", ["Er weiß nicht, was er tun soll.", "Er weiß nicht, dass er etwas tut.", "Er tut nichts.", "Er weiß, was er tun muss."], 0,
+   "что делать? = was tun? / was soll man tun? (Infinitiv-Frage).")
+mc("Was bedeutet „когда“ in „Когда ты придёшь?“?", ["wann", "als", "weil", "damit"], 0,
+   "Als Fragewort bedeutet когда „wann“; als Konjunktion „als / wenn“.")
+mc("Welche Form passt? „Девочка, ___ играет на пианино, моя сестра.“", ["которая", "который", "которое", "которые"], 0, "девочка: feminin, Singular, Subjekt im Nebensatz: которая.")
+mc("Welche Form ist richtig? „Мальчик, ___ я встретил вчера, мой брат.“", ["которого", "который", "которому", "которым"], 0,
+   "мальчик ist belebt, Akkusativ = Genitiv: которого (ich traf ihn).")
+mc("Was ist der Unterschied zwischen „потому что“ und „поэтому“?", ["потому что = weil, поэтому = deshalb", "потому что = deshalb, поэтому = weil", "kein Unterschied", "beides = obwohl"], 0,
+   "Я не пошёл, потому что болел. – Я болел, поэтому не пошёл.")
+match("Ordne die Konjunktionen ihrer Bedeutung zu.", [["что", "dass"], ["потому что", "weil"], ["если", "wenn / falls"], ["чтобы", "damit / um zu"], ["хотя", "obwohl"]],
+      "Mit diesen Konjunktionen bildest du Nebensätze. Das Komma steht davor.")
+match("Ordne die Verbindungswörter zu.", [["поэтому", "deshalb"], ["затем", "danach"], ["однако", "jedoch"], ["тем не менее", "trotzdem"], ["кроме того", "außerdem"]],
+      "Solche Verbindungswörter verknüpfen Sätze und machen Texte flüssiger.")
+tf("In „Я знаю, что он дома“ steht vor „что“ ein Komma.", True, "Richtig: Vor что als Konjunktion steht immer ein Komma.")
+tf("Nach „чтобы“ steht bei verschiedenen Subjekten ein Infinitiv.", False, "Falsch. Bei verschiedenen Subjekten folgt die Präteritumform: Я хочу, чтобы ты пришёл. Der Infinitiv steht nur bei gleichem Subjekt.")
+tf("„который“ verändert sich nach Genus, Zahl und Kasus.", True, "Richtig: который, которая, которое, которые, которого, которой …")
+tf("„если бы“ drückt eine reale Bedingung in der Zukunft aus.", False, "Falsch. если бы steht für Unwirkliches oder Irreales („hätte“). Reale Bedingung: если + Indikativ.")
+tf("In „Если будет дождь, мы останемся дома“ steht nach „если“ das Futur.", True,
+   "Richtig. Im Russischen steht nach если bei zukünftigem Geschehen das Futur (anders als im Deutschen mit Präsens).")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich weiß, dass du gut Russisch sprichst.", ["Я", "знаю,", "что", "ты", "хорошо", "говоришь", "по-русски."],
+      "Я знаю, что ты хорошо говоришь по-русски.")
+order("Bringe in die richtige Reihenfolge: Das Buch, das ich lese, ist interessant.", ["Книга,", "которую", "я", "читаю,", "интересная."],
+      "Книга, которую я читаю, интересная. Der Relativsatz wird durch Kommas eingeschlossen.")
+order("Bringe in die richtige Reihenfolge: Wenn es warm ist, gehen wir spazieren.", ["Если", "тепло,", "мы", "пойдём", "гулять."],
+      "Если тепло, мы пойдём гулять.")
+ru("Sag auf Russisch: Ich glaube, dass das richtig ist.", ["Я думаю, что это правильно.", "Я считаю, что это правильно."], "думать / считать, что … = glauben/meinen, dass …")
+ru("Sag auf Russisch: Ich bleibe zu Hause, weil ich krank bin.", ["Я остаюсь дома, потому что я болен.", "Я остаюсь дома, потому что я больна.", "Я остаюсь дома, потому что болею.", "Я сижу дома, потому что болею.",
+                                                                  "Я остаюсь дома, потому что я болею."],
+   "потому что + Satz mit Grund.")
+ru("Sag auf Russisch: Wenn ich Zeit habe, lese ich.", ["Если у меня есть время, я читаю.", "Когда у меня есть время, я читаю."], "если / когда + Präsens.")
+ru("Schreib „obwohl“ auf Russisch.", ["хотя"], "хотя = obwohl.")
+multi("Welche Wörter leiten einen Nebensatz ein?", ["что", "потому что", "если", "поэтому", "и"], [0, 1, 2], "поэтому ist ein Adverb (deshalb), keine Konjunktion; и verbindet Hauptsätze.")
+mc("Wie gibt man „Er sagte: ‚Ich komme später.‘“ in indirekter Rede wieder?", ["Он сказал, что придёт позже.", "Он сказал, что я приду позже.", "Он сказал: придёт позже.", "Он сказал, чтобы придёт позже."], 0,
+   "Indirekte Rede: что + Aussage. Die Person wechselt von „ich“ zu „er“; im Russischen bleibt die Zeitform wie in der direkten Rede (Futur: придёт).")
+mc("Wie gibt man „Mia fragte: ‚Wo wohnst du?‘“ in indirekter Rede wieder?", ["Мия спросила, где я живу.", "Мия спросила, что я живу где.", "Мия спросила, чтобы я живу.", "Мия спросила: где ты живёшь, что."], 0,
+   "Indirekte Frage mit Fragewort: Komma + Fragewort (где), Personenform angepasst.")
+cloze("Мия спросила, ___ я живу. (wo)", [["где"]], "Indirekte Fragen bleiben bei dem Fragewort: где, когда, почему.")
+cloze("Бен пошёл в библиотеку, ___ взять книгу. (um zu)", [["чтобы"]], "чтобы + Infinitiv bei gleichem Subjekt.")
+cloze("Мне нужно, ___ ты помог мне. (dass)", [["чтобы"]], "Nach нужно / хочу / прошу bei anderem Subjekt: чтобы + Präteritum.")
+free("Schreibe auf Russisch 4–5 Sätze mit Nebensätzen (что, потому что, если, который) über deinen Alltag oder deine Pläne.",
+     "Я думаю, что русский язык интересный. Я учу его, потому что хочу поехать в Москву. Если у меня будет время, я буду читать книги. Мой друг, который живёт в Эрфурте, тоже учит русский язык.",
+     ["mindestens drei verschiedene Konjunktionen", "Komma vor dem Nebensatz", "который richtig angeglichen", "kyrillisch geschrieben"])
+# <<<END satz
+
+
+# <<<BEGIN bewegung
+# ------------------------------------------------------------------ Verben der Bewegung (9/10)
+TOPICS.append({"id": "bewegung", "name": "Verben der Bewegung, Wege und Reisen", "grade": "9/10"})
+topic("bewegung")
+BW = [("идти", "ходить", "zu Fuß gehen"), ("ехать", "ездить", "fahren"), ("лететь", "летать", "fliegen"),
+      ("бежать", "бегать", "laufen / rennen"), ("плыть", "плавать", "schwimmen")]
+match("Ordne die Bewegungsverben (zielgerichtet = „in eine Richtung“) ihrer Bedeutung zu.",
+      [["идти", "gehen (jetzt, in eine Richtung)"], ["ехать", "fahren (jetzt, in eine Richtung)"], ["лететь", "fliegen (jetzt, in eine Richtung)"],
+       ["бежать", "laufen (jetzt, in eine Richtung)"], ["плыть", "schwimmen (jetzt, in eine Richtung)"]],
+      "Diese fünf Verben beschreiben eine Bewegung in eine bestimmte Richtung, die gerade stattfindet.")
+match("Ordne jedem zielgerichteten Verb sein nicht zielgerichtetes Gegenstück zu.",
+      [[a, b] for a, b, _ in BW], "Das zweite Verb steht für Wiederholung, Gewohnheit, Hin- und Rückweg oder allgemeine Fähigkeit.")
+for q, a, ex in [("Сейчас я ___ в школу. (идти)", "иду", "Eine Bewegung in diesem Moment: идти → я иду."),
+                 ("Я каждый день ___ в школу. (ходить)", "хожу", "Wiederholung: ходить → я хожу."),
+                 ("Мы сейчас ___ на автобусе в Эрфурт. (ехать)", "едем", "Jetzt, ein Ziel: ехать → мы едем."),
+                 ("Летом мы часто ___ на море. (ездить)", "ездим", "Oft = Wiederholung: ездить → мы ездим."),
+                 ("Самолёт ___ в Москву. (лететь)", "летит", "Jetzt, ein Ziel: лететь → он летит."),
+                 ("Птицы умеют ___. (летать)", "летать", "Fähigkeit: летать (Infinitiv)."),
+                 ("Лея ___ быстро. (бегать, Fähigkeit)", "бегает", "Allgemeine Fähigkeit / Gewohnheit: бегать → она бегает."),
+                 ("Смотри, Бен ___ к нам! (бежать)", "бежит", "Jetzt, in unsere Richtung: бежать → он бежит."),
+                 ("Вчера я ___ в кино. (ходить, Präteritum, männlich)", "ходил", "Hin und zurück: ходить → ходил."),
+                 ("Мия ___ в школу, когда начался дождь. (идти, Präteritum)", "шла", "идти: шёл, шла, шло, шли. Mia ist weiblich: шла."),
+                 ("Мы ___ по парку. (идти, Präteritum)", "шли", "Plural: шли."),
+                 ("Они ___ на велосипедах. (ехать, Präteritum)", "ехали", "ехать: ехал, ехала, ехали.")]:
+    cloze(q, [[a]], ex, "zielgerichtet = jetzt, eine Richtung (идти, ехать …); nicht zielgerichtet = Gewohnheit, Hin und zurück, Fähigkeit.")
+for q, a, ex in [("Завтра я ___ в Москву. (приехать)", "приеду", "приехать: я приеду, ты приедешь, они приедут."),
+                 ("Бен ___ из дома в восемь часов. (выйти, Präteritum)", "вышел", "выйти: вышел, вышла, вышли."),
+                 ("Мия ___ домой в шесть часов. (прийти, Präteritum)", "пришла", "прийти: пришёл, пришла, пришли."),
+                 ("Мы ___ в музей в субботу. (пойти, Futur)", "пойдём", "пойти: я пойду, ты пойдёшь, мы пойдём."),
+                 ("Автобус ___ в пять часов. (уйти, Präteritum, maskulin)", "ушёл", "уйти: ушёл, ушла, ушли (weggehen).")]:
+    cloze(q, [[a]], ex, "Mit Vorsilbe wird aus dem Bewegungsverb ein Verb mit Richtung: при- (ankommen), у- (weggehen), вы- (herausgehen), в- (hineingehen).")
+match("Ordne die Verben mit Vorsilbe ihrer Bedeutung zu.", [["приехать", "ankommen (mit Fahrzeug)"], ["уйти", "weggehen"], ["войти", "hineingehen"], ["выйти", "hinausgehen"], ["перейти", "hinübergehen"]],
+      "Die Vorsilbe bestimmt die Richtung: при- hin zu, у- weg, в- hinein, вы- heraus, пере- hinüber.")
+match("Ordne der Frage die richtige Präposition zu.", [["Куда? (Richtung)", "в/на + Akkusativ"], ["Где? (Ort)", "в/на + Präpositiv"], ["Откуда? (Herkunft)", "из/с + Genitiv"], ["К кому? (zu einer Person)", "к + Dativ"]],
+      "Diese Zuordnung gilt für Orte und Personen.")
+mc("Welcher Satz ist richtig? „Ich gehe zu meinem Freund.“", ["Я иду к другу.", "Я иду у друга.", "Я иду от друга.", "Я иду друга."], 0, "к + Dativ = zu einer Person: к другу.")
+mc("Welcher Satz ist richtig? „Ich komme von meiner Oma.“", ["Я иду от бабушки.", "Я иду к бабушке.", "Я иду у бабушки.", "Я иду бабушку."], 0, "от + Genitiv = von einer Person weg: от бабушки.")
+mc("Welcher Satz ist richtig? „Ich bin bei meiner Oma.“", ["Я у бабушки.", "Я к бабушке.", "Я от бабушки.", "Я в бабушке."], 0, "у + Genitiv = bei einer Person: у бабушки.")
+mc("Welche Präposition passt? „Мы гуляем ___ городу.“ (durch die Stadt, ohne festes Ziel)", ["по", "через", "в", "из"], 0, "по + Dativ: sich ohne festes Ziel in einem Raum bewegen: гулять по городу.")
+mc("Welche Präposition passt? „Мы идём ___ улицу.“ (über die Straße)", ["через", "по", "от", "к"], 0, "через + Akkusativ = über / durch: через улицу.")
+mc("Welcher Satz ist richtig? „Ich fliege aus Berlin nach Moskau.“", ["Я лечу из Берлина в Москву.", "Я лечу в Берлина из Москву.", "Я лечу от Берлин в Москве.", "Я лечу из Берлин на Москву."], 0,
+   "из + Genitiv (откуда?), в + Akkusativ (куда?).")
+mc("Welches Verb passt? „Wir fahren mit dem Zug nach Berlin.“", ["Мы едем в Берлин на поезде.", "Мы идём в Берлин на поезде.", "Мы летим в Берлин на поезде.", "Мы плывём в Берлин на поезде."], 0,
+   "Mit Fahrzeug: ехать; на + Präpositiv für das Verkehrsmittel: на поезде.")
+mc("Was bedeutet „Как добраться до вокзала?“", ["Wie komme ich zum Bahnhof?", "Wo fährt der Zug?", "Wann kommt der Zug an?", "Wer geht zum Bahnhof?"], 0, "добраться до + Genitiv = hingelangen; до вокзала = bis zum Bahnhof.")
+mc("Was bedeutet „Идите прямо, потом налево“?", ["Gehen Sie geradeaus, dann links.", "Gehen Sie links, dann geradeaus.", "Fahren Sie geradeaus, dann rechts.", "Bleiben Sie hier."], 0, "прямо = geradeaus, налево = nach links.")
+mc("Welcher Ausdruck beschreibt „an der Ampel“?", ["у светофора", "к светофору", "от светофора", "через светофор"], 0, "У + Genitiv bedeutet „bei / an“: у светофора.")
+mc("Wie sagt man „die Fahrkarte“ auf Russisch?", ["билет", "вокзал", "поезд", "платформа"], 0, "билет = Fahrkarte (auch Eintrittskarte).")
+mc("Wie heißt „die Abfahrt“ auf Russisch?", ["отправление", "прибытие", "пересадка", "остановка"], 0, "отправление = Abfahrt; прибытие = Ankunft; пересадка = Umsteigen.")
+tf("„идти“ und „ходить“ bedeuten dasselbe und können immer ausgetauscht werden.", False, "Falsch. идти = jetzt in eine Richtung, ходить = Gewohnheit, Hin und zurück, Fähigkeit.")
+tf("„Вчера я ходил в театр“ bedeutet, dass ich wieder zurück bin.", True, "Richtig. Das nicht zielgerichtete Verb im Präteritum zeigt Hin- und Rückweg.")
+tf("Nach „куда?“ steht in/на + Präpositiv.", False, "Falsch. Nach куда? (wohin) steht в/на + Akkusativ: в школу. Nach где? steht der Präpositiv: в школе.")
+tf("Mit „пешком“ sagt man, dass man zu Fuß geht.", True, "Richtig: Я иду в школу пешком.")
+tf("Das Wort „пересадка“ bedeutet „Umsteigen“.", True, "Richtig: Нужна пересадка в Москве = Man muss in Moskau umsteigen.")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich fahre jeden Tag mit dem Bus zur Schule.", ["Я", "езжу", "в школу", "на автобусе", "каждый день."],
+      "Я езжу в школу на автобусе каждый день. Wiederholung: ездить.")
+order("Bringe die Reise in die richtige Reihenfolge.", ["Мы собрали чемоданы.", "Мы приехали на вокзал.", "Мы сели в поезд.", "Поезд приехал в Берлин."],
+      "Koffer packen, zum Bahnhof fahren, einsteigen, ankommen. (Hinweis: приехать = ankommen.)")
+order("Bringe die Wörter in die richtige Reihenfolge: Wie komme ich zum Museum?", ["Как", "пройти", "к", "музею?"], "Как пройти к музею? музей → музею (к + Dativ).")
+multi("Welche Verben sind zielgerichtet (jetzt, in eine Richtung)?", ["идти", "ходить", "ехать", "ездить", "лететь"], [0, 2, 4], "ходить und ездить stehen für Wiederholung und Hin- und Rückweg.")
+ru("Sag auf Russisch: Ich gehe jeden Tag zu Fuß zur Schule.", ["Я каждый день хожу в школу пешком.", "Я хожу в школу пешком каждый день.", "Каждый день я хожу в школу пешком.", "Я хожу пешком в школу каждый день."],
+   "Wiederholung: ходить; пешком = zu Fuß.")
+ru("Sag auf Russisch: Wir fliegen nach Moskau.", ["Мы летим в Москву."], "Jetzt/geplantes Ziel: лететь; куда? в + Akkusativ: Москва → Москву.")
+ru("Frage auf Russisch: Wohin gehst du?", ["Куда ты идёшь?"], "куда? = wohin; идти: ты идёшь.")
+ru("Frage auf Russisch: Woher kommst du?", ["Откуда ты?", "Откуда ты приехал?", "Откуда ты приехала?", "Откуда ты пришёл?", "Откуда ты пришла?"], "откуда? = woher.")
+cloze("Лея ___ в бассейн по средам. (ходить)", [["ходит"]], "по средам = jeden Mittwoch: Wiederholung, ходить → она ходит.")
+cloze("Над озером ___ птица. (лететь)", [["летит"]], "Jetzt, in eine Richtung: лететь → она летит.")
+ru("Sag auf Russisch: Er ist weggefahren (männlich).", ["Он уехал."], "уехать (vollendet): уехал, уехала, уехали.")
+free("Schreibe auf Russisch 4–5 Sätze über eine Reise (echt oder ausgedacht): Wohin, womit, wann, wie lange?",
+     "В июле мы ездили в Москву. Мы ехали на поезде два дня. Потом мы ходили в музей и гуляли по центру. Мне очень понравилось. В следующем году я поеду в Санкт-Петербург.",
+     ["Bewegungsverben richtig gewählt", "куда? mit Akkusativ", "Verkehrsmittel mit на + Präpositiv", "kyrillisch geschrieben"])
+# <<<END bewegung
+
+
+# <<<BEGIN meinung
+# ------------------------------------------------------------------ Meinung und Argumentation (9/10)
+TOPICS.append({"id": "meinung", "name": "Meinung äußern, argumentieren und diskutieren", "grade": "9/10"})
+topic("meinung")
+vocab([("во-первых", "erstens", []), ("во-вторых", "zweitens", []), ("наконец", "schließlich", ["endlich", "zum Schluss"]),
+       ("например", "zum Beispiel", ["beispielsweise", "z. B."]), ("кроме того", "außerdem", ["darüber hinaus", "zudem"]),
+       ("однако", "jedoch", ["allerdings", "aber"]), ("тем не менее", "trotzdem", ["dennoch", "nichtsdestotrotz"]),
+       ("к сожалению", "leider", []), ("к счастью", "zum Glück", ["glücklicherweise"]), ("наоборот", "im Gegenteil", ["umgekehrt"]),
+       ("в заключение", "zum Schluss", ["abschließend", "zusammenfassend", "zum Abschluss"]), ("прежде всего", "vor allem", ["zuallererst", "vor allen Dingen"]),
+       ("согласен", "einverstanden", ["ich stimme zu", "einverstanden (männlich)"]), ("против", "dagegen", ["gegen"]),
+       ("возможно", "möglich", ["vielleicht", "möglicherweise"]), ("конечно", "natürlich", ["selbstverständlich", "klar", "sicher"]),
+       ("важно", "wichtig", []), ("правильно", "richtig", ["korrekt"]), ("мнение", "Meinung", ["Ansicht"]), ("довод", "Argument", ["Beweisgrund", "Begründung"])],
+      "Meinung und Argumentation")
+for q, a, ex in [("По ___ мнению, это хорошая идея. (мой)", "моему", "по + Dativ: по моему мнению = meiner Meinung nach."),
+                 ("На ___ взгляд, этот фильм интересный. (мой)", "мой", "на мой взгляд = meiner Ansicht nach (на + Akkusativ)."),
+                 ("С ___ точки зрения, ты прав. (моя)", "моей", "с моей точки зрения = aus meiner Sicht (с + Genitiv feminin)."),
+                 ("Я ___, что спорт полезен. (считать)", "считаю", "Я считаю, что … = Ich bin der Ansicht, dass …"),
+                 ("Мия, ты ___ со мной? (einverstanden, Frage an ein Mädchen)", "согласна", "Frage an ein Mädchen: Ты согласна со мной?"),
+                 ("Я полностью ___ с тобой. (согласен, männlicher Sprecher)", "согласен", "Männlich: согласен, weiblich: согласна, Plural: согласны."),
+                 ("Я не ___ в этом. (уверен, männlicher Sprecher)", "уверен", "Ich bin mir nicht sicher: Я не уверен / уверена."),
+                 ("С одной ___, это дорого. (сторона)", "стороны", "с одной стороны = einerseits (с + Genitiv)."),
+                 ("С другой ___, это очень полезно. (сторона)", "стороны", "с другой стороны = andererseits.")]:
+    cloze(q, [[a]], ex, "Feste Wendungen musst du als Ganzes lernen.")
+match("Ordne die Redemittel ihrer Funktion zu.", [["Я считаю, что …", "Meinung äußern"], ["Я согласен", "zustimmen"], ["Я не согласен", "widersprechen"],
+                                                  ["Я не уверена", "Zweifel ausdrücken"], ["Давай договоримся", "Vorschlag machen"]],
+      "Mit solchen Wendungen führst du ein Gespräch gezielt.")
+match("Ordne die Ausdrücke dem Deutschen zu.", [["на мой взгляд", "meiner Ansicht nach"], ["по-моему", "meiner Meinung nach"], ["с моей точки зрения", "aus meiner Sicht"],
+                                               ["я считаю", "ich meine"], ["мне кажется", "mir scheint"]],
+      "Alle Wendungen sind gleichwertig. Sie unterscheiden sich im Register: по-моему ist besonders gebräuchlich im Gespräch.")
+mc("Wie sagt man höflich „Ich bin anderer Meinung“?", ["Я не совсем согласен с тобой.", "Ты ничего не понимаешь!", "Это глупо.", "Я с тобой согласен."], 0,
+   "не совсем согласен = nicht ganz einverstanden: eine höfliche Form des Widerspruchs.")
+mc("Welche Wendung leitet eine Schlussfolgerung ein?", ["Итак, …", "Во-первых, …", "Например, …", "С одной стороны, …"], 0,
+   "Итак = also / somit. Es fasst zusammen. Во-первых zählt auf, например gibt ein Beispiel.")
+mc("Welcher Ausdruck beginnt eine Aufzählung von Argumenten?", ["Во-первых, …", "В заключение, …", "Наконец, …", "Итак, …"], 0,
+   "Во-первых = erstens. Danach kommen во-вторых, в-третьих und наконец.")
+mc("Welcher Ausdruck gehört an das Ende eines Vortrags?", ["В заключение скажу, что …", "Во-первых, …", "Начнём с того, что …", "Например, …"], 0,
+   "В заключение = abschließend.")
+mc("Wie sagt man „Man darf hier nicht rauchen“?", ["Здесь нельзя курить.", "Здесь нужно курить.", "Здесь можно курить.", "Здесь стоит курить."], 0,
+   "нельзя + Infinitiv = man darf nicht / es ist verboten.")
+mc("Wie sagt man „Man muss pünktlich sein“?", ["Нужно быть пунктуальным.", "Нельзя быть пунктуальным.", "Можно быть пунктуальным.", "Нужен быть пунктуальным."], 0,
+   "нужно + Infinitiv = man muss / es ist nötig.")
+mc("Was bedeutet „Стоит попробовать“?", ["Es lohnt sich, es zu probieren.", "Man darf es nicht probieren.", "Man muss es probieren.", "Er steht und probiert."], 0,
+   "стоит + Infinitiv = es lohnt sich, … (auch Empfehlung).")
+mc("Welche Antwort drückt Zustimmung aus?", ["Да, ты прав.", "Нет, это неправда.", "Не думаю.", "Вряд ли."], 0, "прав = du hast recht. (Mädchen: права, Plural: правы.)")
+mc("Welche Antwort drückt Zweifel aus?", ["Не уверен, что это так.", "Конечно, это так.", "Совершенно верно.", "Именно так."], 0,
+   "Я не уверен(а), что … = Ich bin nicht sicher, dass …")
+mc("Welcher Satz begründet eine Meinung?", ["Я за это, потому что это экономит время.", "Я за это.", "Я не знаю.", "Это всё."], 0,
+   "Eine Meinung wird mit „потому что“ oder „поэтому“ begründet.")
+mc("Was bedeutet „Я за то, чтобы мы начали сейчас“?", ["Ich bin dafür, dass wir jetzt anfangen.", "Ich bin dagegen, dass wir jetzt anfangen.", "Ich möchte nicht anfangen.", "Wir haben schon angefangen."], 0,
+   "я за = ich bin dafür; я против = ich bin dagegen.")
+mc("Wie bittet man jemanden, seine Meinung zu sagen?", ["Что ты об этом думаешь?", "Что ты делаешь?", "Где ты живёшь?", "Когда ты придёшь?"], 0,
+   "Что ты об этом думаешь? = Was denkst du darüber? (думать о + Präpositiv: об этом).")
+mc("Mit welchem Wort antwortet man höflich auf „Спасибо за помощь!“?", ["Не за что!", "Пожалуйста, за что?", "Нет, спасибо!", "Извините!"], 0, "Не за что! = Keine Ursache!")
+mc("Welche Wendung leitet einen Gegensatz ein?", ["Однако …", "Кроме того, …", "Например, …", "Итак, …"], 0, "однако = jedoch. кроме того = außerdem (Ergänzung).")
+tf("„Я считаю, что …“ kann man verwenden, um eine Meinung zu äußern.", True, "Richtig: Я считаю, что школа должна начинаться позже.")
+tf("Vor „что“ in „Я думаю, что …“ steht ein Komma.", True, "Richtig. Vor Nebensätzen steht im Russischen immer ein Komma.")
+tf("„Нельзя“ bedeutet „man muss“.", False, "Falsch. нельзя = man darf nicht. нужно = man muss. можно = man darf.")
+tf("Ein Mädchen sagt „Я согласна“, ein Junge „Я согласен“.", True, "Richtig: Kurzadjektive richten sich nach dem Geschlecht des Sprechers.")
+tf("„Тем не менее“ bedeutet „deshalb“.", False, "Falsch. тем не менее = trotzdem. „Deshalb“ heißt поэтому.")
+order("Bringe die Argumentation in die richtige Reihenfolge.", ["Я думаю, что школьная форма не нужна.", "Во-первых, каждый хочет выглядеть по-своему.",
+                                                              "Во-вторых, форма стоит дорого.", "Итак, я против школьной формы."],
+      "Thesis, erstens, zweitens, Schluss. Die Wendungen во-первых, во-вторых und итак geben dem Text eine Struktur.")
+order("Bringe die Wörter in die richtige Reihenfolge: Meiner Meinung nach ist das richtig.", ["По моему", "мнению,", "это", "правильно."], "По моему мнению, это правильно.")
+order("Bringe in die richtige Reihenfolge: Einerseits ist das teuer, andererseits praktisch.", ["С одной стороны,", "это дорого,", "с другой стороны,", "это практично."],
+      "С одной стороны, это дорого, с другой стороны, это практично.")
+ru("Sag auf Russisch: Ich bin nicht deiner Meinung.", ["Я не согласен с тобой.", "Я не согласна с тобой.", "Я с тобой не согласен.", "Я с тобой не согласна."],
+   "согласен/согласна с + Instrumental: с тобой.")
+ru("Sag auf Russisch: Meiner Meinung nach ist das interessant.", ["По моему мнению, это интересно.", "По-моему, это интересно.", "На мой взгляд, это интересно."],
+   "по моему мнению / по-моему / на мой взгляд.")
+ru("Sag auf Russisch: Du hast recht (zu einem Jungen).", ["Ты прав."], "прав = recht haben (männlich).")
+multi("Welche Ausdrücke leiten eine Meinung ein?", ["Я считаю, что …", "На мой взгляд, …", "Во-первых, …", "С моей точки зрения, …", "Например, …"], [0, 1, 3],
+      "Во-первых gliedert Argumente, например gibt ein Beispiel.")
+free("Schreibe eine kurze Stellungnahme auf Russisch (5–6 Sätze): Soll die Schule später beginnen? Nenne deine Meinung und zwei Argumente.",
+     "Я считаю, что школа должна начинаться позже. Во-первых, ученикам нужно больше спать. Во-вторых, утром многие плохо думают. С другой стороны, родители рано идут на работу. Тем не менее, я за то, чтобы школа начиналась в девять часов. В заключение скажу, что это было бы полезно для всех.",
+     ["klare Meinung", "mindestens zwei Argumente mit во-первых / во-вторых", "mindestens ein Konnektor (однако, поэтому, тем не менее)", "kyrillisch geschrieben"])
+# <<<END meinung
+
+
+# <<<BEGIN medien
+# ------------------------------------------------------------------ Medien (9/10)
+TOPICS.append({"id": "medien", "name": "Medien, soziale Netzwerke und künstliche Intelligenz", "grade": "9/10"})
+topic("medien")
+vocab([("интернет", "Internet", []), ("сайт", "Webseite", ["Website", "Internetseite", "Seite"]), ("приложение", "App", ["Anwendung", "Applikation"]),
+       ("сообщение", "Nachricht", ["Mitteilung"]), ("социальные сети", "soziale Netzwerke", ["soziale Medien", "Netzwerke"]),
+       ("пользователь", "Nutzer", ["Benutzer", "Anwender"]), ("пароль", "Passwort", ["Kennwort"]), ("видео", "Video", []),
+       ("газета", "Zeitung", []), ("журнал", "Zeitschrift", ["Magazin"]), ("новости", "Nachrichten", ["Neuigkeiten"]), ("реклама", "Werbung", []),
+       ("скачать", "herunterladen", ["downloaden", "runterladen"]), ("искусственный интеллект", "künstliche Intelligenz", ["KI"]),
+       ("личные данные", "persönliche Daten", ["Personendaten", "private Daten"]), ("безопасность", "Sicherheit", []),
+       ("зависимость", "Abhängigkeit", ["Sucht"]), ("источник", "Quelle", []), ("ложная информация", "Falschinformation", ["Fake News", "falsche Information", "Desinformation"]),
+       ("проверять", "überprüfen", ["prüfen", "kontrollieren"]), ("переписываться", "chatten", ["Nachrichten schreiben", "sich schreiben", "korrespondieren"]),
+       ("делиться", "teilen", ["etwas teilen", "sich austauschen"]), ("искать", "suchen", []), ("телеканал", "Fernsehsender", ["Sender", "TV-Kanal"])],
+      "Medien")
+for q, a, ex in [("Я смотрю фильм по ___. (телевизор)", "телевизору", "смотреть по телевизору: по + Dativ bei Übertragungsmitteln."),
+                 ("Мы слушаем музыку по ___. (радио)", "радио", "по радио: радио verändert sich nicht."),
+                 ("Я разговариваю с бабушкой по ___. (телефон)", "телефону", "по телефону = am Telefon (по + Dativ)."),
+                 ("Бен читает новости в ___. (интернет)", "интернете", "в интернете = im Internet (Präpositiv)."),
+                 ("Мия пишет сообщения в ___. (чат)", "чате", "в чате: Präpositiv, Betonung auf der Endung."),
+                 ("Я узнал это из ___. (газета)", "газеты", "из + Genitiv: из газеты = aus der Zeitung."),
+                 ("Мы часто пользуемся ___. (телефон)", "телефоном", "пользоваться + Instrumental: телефон → телефоном."),
+                 ("Лея пользуется ___. (интернет)", "интернетом", "пользоваться + Instrumental: интернет → интернетом."),
+                 ("Я проверяю информацию в разных ___. (источник, Plural)", "источниках", "в + Präpositiv Plural: в источниках.")]:
+    cloze(q.replace(" . (", ". ("), [[a]], ex, "Fragen: где? (в + Präpositiv), по чему? (по + Dativ), чем? (Instrumental).")
+mc("Wie sagt man „Ich schreibe eine Nachricht“?", ["Я пишу сообщение.", "Я читаю сообщение.", "Я скачиваю сообщение.", "Я пишусь сообщение."], 0, "писать сообщение = eine Nachricht schreiben.")
+mc("Was bedeutet „Не публикуй личные данные в интернете!“?", ["Veröffentliche keine persönlichen Daten im Internet!", "Lies keine Nachrichten im Internet!", "Kaufe nichts im Internet!", "Schreibe nicht an Freunde!"], 0,
+   "публиковать = veröffentlichen; личные данные = persönliche Daten.")
+mc("Welcher Rat ist vernünftig?", ["Проверяй информацию в нескольких источниках.", "Верь всему, что пишут в интернете.", "Давай всем свой пароль.", "Не читай новости никогда."], 0,
+   "Wichtig bei Medien: Quellen prüfen, Daten schützen, kritisch bleiben.")
+mc("Was bedeutet „Я провожу в телефоне два часа в день“?", ["Ich verbringe zwei Stunden pro Tag am Handy.", "Ich habe zwei Handys.", "Ich telefoniere zwei Minuten.", "Ich kaufe ein Handy."], 0,
+   "проводить время = Zeit verbringen.")
+mc("Wie sagt man auf Russisch „Das Foto ist im Netz“?", ["Фото в сети.", "Фото из сети.", "Фото к сети.", "Фото на сеть."], 0, "в сети = im Netz (Präpositiv).")
+mc("Welches Wort bezeichnet ein soziales Netzwerk?", ["социальная сеть", "радиостанция", "телепрограмма", "почтовая марка"], 0, "социальная сеть = soziales Netzwerk.")
+mc("Welcher Satz sagt etwas Positives über das Internet?", ["Интернет помогает быстро найти информацию.", "Интернет всегда опасен.", "В интернете нет полезного.", "Интернет делает всех глупыми."], 0,
+   "Der erste Satz nennt einen Vorteil (помогает, быстро найти информацию).")
+mc("Welcher Satz nennt ein Risiko?", ["Социальные сети могут вызывать зависимость.", "Интернет экономит время.", "Видео помогает учиться.", "Так можно общаться с друзьями."], 0,
+   "зависимость = Abhängigkeit: ein Risiko der Mediennutzung.")
+mc("Was bedeutet „К искусственному интеллекту нужно относиться критически“?", ["Man sollte künstlicher Intelligenz kritisch begegnen.", "KI ist immer falsch.", "KI ist verboten.", "KI kann alles besser."], 0,
+   "относиться критически = kritisch gegenüber stehen.")
+mc("Mit welchem Wort fragt man nach der Quelle? „___ вы это узнали?“", ["Откуда", "Куда", "Когда", "Почему"], 0, "Откуда вы это узнали? = Woher wissen Sie das?")
+mc("Welche Form passt? „Это моя сестра, я часто пишу ___.“", ["ей", "её", "она", "ней"], 0, "писать + Dativ (jemandem schreiben): сестра → ей.")
+mc("Welche Form ist richtig? „Я пишу сообщение ___.“ (dem Freund)", ["другу", "друга", "друг", "другом"], 0, "писать кому? Dativ: друг → другу.")
+tf("„Газета“ und „журнал“ sind Printmedien.", True, "Richtig: Beide erscheinen gedruckt (heute oft auch online).")
+tf("Auf Russisch sagt man „смотреть телевизор“ und „слушать радио“.", True, "Richtig: Man schaut Fernsehen und hört Radio.")
+tf("„Новости“ ist im Russischen immer im Singular.", False, "Falsch. новости hat nur die Pluralform (Nachrichten); Singular: новость (eine Nachricht).")
+tf("„Реклама“ bedeutet „Rezension“.", False, "Falsch. реклама = Werbung. Eine Rezension heißt рецензия oder отзыв.")
+tf("Man sollte sein Passwort anderen nicht weitergeben.", True, "Richtig: Не говори пароль другим.")
+match("Ordne die Medien ihrer Funktion zu.", [["газета", "gedruckte Nachrichten"], ["радио", "Hörfunk"], ["телевидение", "Fernsehen"], ["блог", "Online-Tagebuch"], ["мессенджер", "Chat-Programm"]],
+      "Medien kann man lesen, hören oder sehen.")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich lese Nachrichten im Internet.", ["Я", "читаю", "новости", "в интернете."], "Я читаю новости в интернете.")
+order("Bringe in die richtige Reihenfolge: Man sollte Informationen prüfen.", ["Нужно", "проверять", "информацию", "в источниках."], "Нужно проверять информацию в источниках. нужно + Infinitiv.")
+multi("Welche Wörter gehören zu den Massenmedien?", ["телевидение", "газета", "радио", "пароль", "блокнот"], [0, 1, 2], "пароль = Passwort, блокнот = Notizblock.")
+ru("Sag auf Russisch: Ich benutze oft das Internet.", ["Я часто пользуюсь интернетом."], "пользоваться + Instrumental: интернет → интернетом.")
+ru("Sag auf Russisch: Ich schreibe meinem Freund.", ["Я пишу другу.", "Я пишу своему другу.", "Я пишу моему другу."], "писать + Dativ.")
+free("Schreibe auf Russisch 4–5 Sätze: Wie nutzt du Medien (Handy, Internet, soziale Netzwerke)? Nenne einen Vorteil und ein Risiko.",
+     "Я часто пользуюсь телефоном. Я переписываюсь с друзьями и смотрю видео. Интернет помогает быстро найти информацию. Но социальные сети могут вызывать зависимость. Поэтому я считаю, что нужно ограничивать время.",
+     ["Mediennutzung beschrieben", "Vorteil und Risiko", "пользоваться + Instrumental oder в/по + Fall", "kyrillisch geschrieben"])
+# <<<END medien
+
+
+# <<<BEGIN umwelt
+# ------------------------------------------------------------------ Natur und Umwelt (9/10)
+TOPICS.append({"id": "umwelt", "name": "Natur, Wetter und Umweltschutz", "grade": "9/10"})
+topic("umwelt")
+vocab([("природа", "Natur", []), ("окружающая среда", "Umwelt", []), ("погода", "Wetter", []), ("климат", "Klima", []), ("лес", "Wald", []),
+       ("озеро", "See", []), ("гора", "Berg", []), ("дерево", "Baum", []), ("цветок", "Blume", ["Blüte"]), ("животное", "Tier", []),
+       ("дождь", "Regen", []), ("снег", "Schnee", []), ("ветер", "Wind", []), ("туман", "Nebel", []), ("гроза", "Gewitter", []),
+       ("мусор", "Müll", ["Abfall"]), ("загрязнение", "Verschmutzung", ["Umweltverschmutzung"]), ("охрана природы", "Naturschutz", ["Umweltschutz"]),
+       ("сортировать", "sortieren", ["trennen"]), ("экономить", "sparen", ["einsparen"]), ("беречь", "schützen", ["schonen", "bewahren"]),
+       ("переработка", "Recycling", ["Wiederverwertung", "Verwertung"]), ("потепление", "Erwärmung", ["Erderwärmung"]), ("заповедник", "Naturschutzgebiet", ["Reservat", "Schutzgebiet"])],
+      "Natur und Umwelt")
+for q, a, ex in [("Зимой ___ снег. (идти)", "идёт", "Beim Wetter sagt man: идёт дождь / идёт снег."),
+                 ("Вчера весь день ___ дождь. (идти, Präteritum)", "шёл", "дождь ist maskulin: шёл дождь. Bei снег ebenso: шёл снег; bei гроза: шла."),
+                 ("Сегодня сильный ___. (ветер)", "ветер", "дует ветер / сильный ветер = starker Wind."),
+                 ("Сегодня очень ___. (kalt)", "холодно", "Wetterprädikativ auf -о: холодно, тепло, жарко, прохладно."),
+                 ("Летом на улице ___. (heiß)", "жарко", "жарко = heiß."),
+                 ("Сегодня температура ___ пять градусов. (minus)", "минус", "минус пять градусов = minus fünf Grad."),
+                 ("___ мы ездим на море. (im Sommer)", "Летом", "Jahreszeiten stehen im Instrumental: летом, зимой, весной, осенью."),
+                 ("___ листья жёлтые. (im Herbst)", "Осенью", "осень → осенью (Instrumental)."),
+                 ("___ на улице холодно. (im Winter)", "Зимой", "зима → зимой (Instrumental)."),
+                 ("___ в лесу много цветов. (im Frühling)", "Весной", "весна → весной (Instrumental)."),
+                 ("Мне очень ___ . (kalt)", "холодно", "мне + Adverb drückt ein Gefühl aus: Мне холодно."),
+                 ("Надо ___ мусор. (sortieren)", "сортировать", "надо + Infinitiv = man muss: надо сортировать мусор."),
+                 ("Нельзя ___ мусор в лесу. (wegwerfen)", "бросать", "нельзя + unvollendeter Infinitiv: нельзя бросать мусор = man darf keinen Müll wegwerfen."),
+                 ("Мы должны ___ воду. (sparen)", "экономить", "должен + Infinitiv: Мы должны экономить воду.")]:
+    cloze(q.replace(" . (", ". ("), [[a, "выбрасывать"] if a == "бросать" else [a]], ex, "Achte auf die Wetterverben und -adverbien: идёт дождь, холодно, жарко.")
+mc("Wie sagt man „Es regnet“?", ["Идёт дождь.", "Дождь ест.", "Дождь холодно.", "Дождь жарко."], 0, "идёт дождь (wörtlich: der Regen geht).")
+mc("Wie sagt man „Es ist sonnig“?", ["Светит солнце.", "Солнце идёт.", "Солнце дует.", "Идёт солнце."], 0, "светит солнце = die Sonne scheint.")
+mc("Was bedeutet „На улице пасмурно“?", ["Draußen ist es bewölkt.", "Draußen ist es sonnig.", "Draußen ist es windig.", "Draußen schneit es."], 0, "пасмурно = bewölkt, trüb.")
+mc("Welche Jahreszeit ist „зима“?", ["Winter", "Sommer", "Frühling", "Herbst"], 0, "зима = Winter, весна = Frühling, лето = Sommer, осень = Herbst.")
+mc("Was bedeutet „Мы бережём природу“?", ["Wir schützen die Natur.", "Wir beobachten die Natur.", "Wir zerstören die Natur.", "Wir kennen die Natur."], 0, "беречь = schützen; бережём = wir schützen.")
+mc("Welcher Vorschlag hilft der Umwelt?", ["Ездить в школу на велосипеде.", "Оставлять свет включённым.", "Бросать пластик в реку.", "Не сортировать мусор."], 0,
+   "Radfahren spart Energie und vermeidet Abgase.")
+mc("Was bedeutet „возобновляемая энергия“?", ["erneuerbare Energie", "teure Energie", "Atomenergie", "Energieverbrauch"], 0, "возобновляемый = erneuerbar (Wind, Sonne, Wasser).")
+mc("Welche Aussage über das Klima ist richtig?", ["Климат – это обычная погода в регионе за много лет.", "Климат – это погода на сегодня.", "Климат – это сорт травы.", "Климат – это прогноз на завтра."], 0,
+   "Wetter = kurzfristig, Klima = langfristig.")
+mc("Welcher Satz ist richtig? „Ich möchte, dass wir die Umwelt schützen.“", ["Я хочу, чтобы мы берегли природу.", "Я хочу, что мы бережём природу.", "Я хочу, чтобы мы бережём природу.", "Я хочу, чтобы мы беречь природу."], 0,
+   "чтобы + Präteritumform (берегли) bei verschiedenen Subjekten.")
+mc("Welche Form passt? „Бен ___ о природе.“ (заботиться, Präsens)", ["заботится", "заботиться", "заботился", "заботятся"], 0, "заботиться о + Präpositiv: er sorgt für die Natur.")
+mc("Welche Präposition passt? „Мы идём ___ лес.“", ["в", "на", "из", "от"], 0, "в лес (куда? в + Akkusativ).")
+mc("Welche Präposition passt? „Мы были ___ озере.“", ["на", "в", "из", "к"], 0, "на озере = am See (feste Verbindung).")
+mc("Welche Präposition passt? „Они живут ___ горах.“", ["в", "на", "из", "у"], 0, "в горах = in den Bergen; aber на горе = auf dem Berg.")
+tf("Beim Wetter sagt man auf Russisch „Идёт дождь“ (wörtlich: Der Regen geht).", True, "Richtig. Das Verb идти wird auch für Regen und Schnee benutzt.")
+tf("„Летом“ bedeutet „im Sommer“.", True, "Richtig. Jahreszeiten als Zeitangabe stehen im Instrumental: летом, зимой, весной, осенью.")
+tf("„Охрана природы“ bedeutet Umweltverschmutzung.", False, "Falsch. охрана природы = Naturschutz; загрязнение = Verschmutzung.")
+tf("Ein Naturschutzgebiet heißt auf Russisch „заповедник“.", True, "Richtig. Der Baikalsee und viele andere Gebiete sind Schutzgebiete.")
+tf("Der Satz „Нельзя бросать мусор“ bedeutet, dass man Müll wegwerfen soll.", False, "Falsch. нельзя = man darf nicht; Mülltrennung und Sauberkeit sind gemeint.")
+match("Ordne die Wetterwörter zu.", [["идёт дождь", "es regnet"], ["идёт снег", "es schneit"], ["дует ветер", "der Wind weht"], ["светит солнце", "die Sonne scheint"], ["облачно", "bewölkt"]],
+      "Viele Wetterausdrücke bestehen aus Verb + Nomen.")
+match("Ordne den Monat dem Deutschen zu.", [["январь", "Januar"], ["март", "März"], ["май", "Mai"], ["сентябрь", "September"], ["декабрь", "Dezember"]],
+      "Monate schreibt man klein: январь, февраль, март …")
+order("Bringe die Jahreszeiten in die richtige Reihenfolge (beginne mit dem Frühling).", ["весна", "лето", "осень", "зима"], "Frühling, Sommer, Herbst, Winter.")
+order("Bringe die Wörter in die richtige Reihenfolge: Wir sortieren zu Hause den Müll.", ["Мы", "дома", "сортируем", "мусор."], "Мы дома сортируем мусор.")
+order("Bringe in die richtige Reihenfolge: Es ist wichtig, die Natur zu schützen.", ["Важно", "беречь", "природу."], "Важно беречь природу. Das Wort „важно“ bildet mit dem Infinitiv einen unpersönlichen Satz.")
+multi("Welche Dinge gehören zum Umweltschutz?", ["сортировать мусор", "экономить воду", "ездить на велосипеде", "оставлять свет", "бросать пластик"], [0, 1, 2], "Licht anlassen und Plastik wegwerfen schaden der Umwelt.")
+ru("Sag auf Russisch: Heute ist es kalt.", ["Сегодня холодно."], "холодно = kalt.")
+ru("Sag auf Russisch: Im Winter schneit es.", ["Зимой идёт снег."], "зима → зимой; идёт снег.")
+ru("Sag auf Russisch: Wir sparen Wasser.", ["Мы экономим воду."], "экономить + Akkusativ: вода → воду.")
+free("Schreibe auf Russisch 4–5 Sätze: Welche Jahreszeit magst du am liebsten, wie ist das Wetter, und was kannst du für die Umwelt tun?",
+     "Я больше всего люблю лето, потому что тепло и светит солнце. Зимой часто идёт снег. Я думаю, что нужно беречь природу. Дома мы сортируем мусор и экономим воду. Я езжу в школу на велосипеде.",
+     ["Wetter und Jahreszeit beschrieben", "ein Vorschlag zum Umweltschutz mit нужно / надо / можно", "kyrillisch geschrieben"])
+# <<<END umwelt
+
+
+# <<<BEGIN beruf
+# ------------------------------------------------------------------ Schule, Beruf, Zukunftspläne (9/10)
+TOPICS.append({"id": "beruf", "name": "Berufe, Praktikum und Zukunftspläne", "grade": "9/10"})
+topic("beruf")
+vocab([("профессия", "Beruf", []), ("врач", "Arzt", ["Ärztin", "Mediziner"]), ("инженер", "Ingenieur", []), ("программист", "Programmierer", ["Informatiker"]),
+       ("повар", "Koch", []), ("продавец", "Verkäufer", []), ("водитель", "Fahrer", ["Busfahrer", "Kraftfahrer"]), ("юрист", "Jurist", ["Rechtsanwalt", "Anwalt"]),
+       ("журналист", "Journalist", []), ("архитектор", "Architekt", []), (["стажировка", "практика"], "Praktikum", ["Praxisphase"]),
+       ("университет", "Universität", ["Uni"]), ("профессиональная подготовка", "Berufsausbildung", ["Ausbildung", "berufliche Ausbildung"]), ("экзамен", "Prüfung", ["Examen"]),
+       ("зарплата", "Gehalt", ["Lohn", "Verdienst"]), ("резюме", "Lebenslauf", ["CV"]), ("собеседование", "Vorstellungsgespräch", ["Bewerbungsgespräch", "Interview"]),
+       ("работодатель", "Arbeitgeber", []), ("коллега", "Kollege", ["Kollegin"]), ("мечтать", "träumen", ["wünschen"]), ("поступать в университет", "ein Studium aufnehmen", ["studieren", "an die Uni gehen", "sich an der Uni einschreiben", "zur Uni zugelassen werden"]),
+       ("опыт", "Erfahrung", [])], "Berufe und Ausbildung")
+for q, a, ex in [("Мой отец работает ___. (врач)", "врачом", "работать + Instrumental: врач → врачом."),
+                 ("Я хочу стать ___. (программист)", "программистом", "стать + Instrumental: программист → программистом."),
+                 ("Мия мечтает стать ___. (журналист)", "журналистом", "стать + Instrumental: журналист → журналистом."),
+                 ("Бен работает ___. (повар)", "поваром", "работать + Instrumental: повар → поваром."),
+                 ("Моя мама работает ___. (учительница)", "учительницей", "feminin auf -а: Instrumental -ой/-ей: учительница → учительницей."),
+                 ("Раньше дедушка был ___. (инженер)", "инженером", "быть im Präteritum + Instrumental: инженер → инженером."),
+                 ("Лея мечтает ___ врачом. (работать)", "работать", "мечтать + Infinitiv: Лея träumt davon, Ärztin zu werden/arbeiten."),
+                 ("Я мечтаю о ___ работе. (интересный)", "интересной", "мечтать о + Präpositiv feminin: о работе, интересной."),
+                 ("Мы собираемся ___ в университет. (поступить)", "поступить", "собираться + Infinitiv = vorhaben, planen."),
+                 ("Я хочу ___ экзамен без ошибок. (сдать)", "сдать", "сдать экзамен = eine Prüfung bestehen (vollendet).")]:
+    cloze(q, [[a]], ex, "Berufe stehen nach работать, стать und быть im Instrumental.")
+mc("Welcher Satz ist richtig? „Mia möchte Ärztin werden.“", ["Мия хочет стать врачом.", "Мия хочет стать врач.", "Мия хочет быть врач.", "Мия хочет врачом."], 0,
+   "стать + Instrumental: врач → врачом. Auch für Frauen oft in der männlichen Form.")
+mc("Welcher Satz ist richtig? „Mein Vater arbeitet als Ingenieur.“", ["Мой отец работает инженером.", "Мой отец работает инженер.", "Мой отец работает в инженер.", "Мой отец работает инженера."], 0,
+   "работать + Instrumental: инженер → инженером.")
+mc("Welche Form passt? „Он хочет стать ___.“ (Lehrer)", ["учителем", "учитель", "учителя", "учителю"], 0, "Nach стать steht der Instrumental: учитель → учителем.")
+mc("Was bedeutet „У меня практика в больнице“?", ["Ich mache ein Praktikum im Krankenhaus.", "Ich bin im Krankenhaus krank.", "Ich arbeite nie.", "Ich habe Ferien."], 0, "практика = Praktikum; в больнице = im Krankenhaus.")
+mc("Wie bewirbt man sich formell in einem Brief? Anrede für eine unbekannte Frau:", ["Уважаемая госпожа …!", "Привет, …!", "Эй, …!", "Дорогая подруга!"], 0,
+   "В официальном письме: Уважаемый господин …! / Уважаемая госпожа …!")
+mc("Welche Schlussformel passt zu einem formellen Brief?", ["С уважением,", "Пока!", "Целую,", "До скорого!"], 0, "С уважением = mit freundlichen Grüßen.")
+mc("Welches Pronomen benutzt man im formellen Brief?", ["Вы (groß geschrieben)", "ты", "они", "он"], 0, "Im Brief an eine Person schreibt man höflich Вы / Вас / Вам groß.")
+mc("Was bedeutet „Я хочу поступить в университет“?", ["Ich möchte an einer Universität studieren (aufgenommen werden).", "Ich habe die Universität abgeschlossen.", "Ich unterrichte an der Universität.", "Die Universität ist teuer."], 0, "поступить в университет = sich erfolgreich bewerben, zum Studium zugelassen werden.")
+mc("Welcher Beruf passt? „Er repariert Autos.“", ["механик", "повар", "журналист", "архитектор"], 0, "механик = Mechaniker.")
+mc("Welcher Beruf passt? „Sie schreibt Artikel für eine Zeitung.“", ["журналист(ка)", "водитель", "продавец", "повар"], 0, "журналист = Journalist.")
+mc("Welcher Beruf passt? „Er entwirft Gebäude.“", ["архитектор", "юрист", "повар", "врач"], 0, "архитектор = Architekt.")
+mc("Welche Frage stellt der Arbeitgeber im Bewerbungsgespräch?", ["Почему вы хотите работать у нас?", "Какая сегодня погода?", "Сколько стоит билет?", "Где находится вокзал?"], 0, "Typische Frage: Warum möchten Sie bei uns arbeiten?")
+mc("Wie antwortet man höflich auf die Frage nach den Stärken?", ["Я ответственный и общительный человек.", "Не знаю.", "Мне всё равно.", "Это не ваше дело."], 0, "ответственный = verantwortungsbewusst; общительный = kontaktfreudig.")
+tf("Nach „работать“ steht der Beruf im Instrumental: Он работает учителем.", True, "Richtig: учитель → учителем.")
+tf("Berufsbezeichnungen haben im Russischen immer eine eigene weibliche Form.", False, "Falsch. Bei врач, инженер, программист ist die männliche Form üblich, auch für Frauen. Mit учительница, актриса gibt es weibliche Formen.")
+tf("Im formellen Brief schreibt man „Вы“ mit großem Anfangsbuchstaben.", True, "Richtig: Вы, Вас, Вам zeigen Höflichkeit gegenüber einer Einzelperson.")
+tf("„Зарплата“ bedeutet „Lebenslauf“.", False, "Falsch. зарплата = Gehalt. Lebenslauf heißt резюме.")
+tf("Man kann in Russland bis zur 11. Klasse zur Schule gehen.", True, "Richtig. Die allgemeine Schulbildung dauert bis zur 11. Klasse.")
+match("Ordne die Berufe zu.", [["врач", "Arzt"], ["повар", "Koch"], ["водитель", "Fahrer"], ["юрист", "Jurist"], ["продавец", "Verkäufer"]],
+      "Diese Berufsbezeichnungen sind männlich, werden aber oft auch für Frauen benutzt.")
+match("Ordne die Wörter aus der Arbeitswelt zu.", [["резюме", "Lebenslauf"], ["собеседование", "Vorstellungsgespräch"], ["стажировка", "Praktikum"], ["зарплата", "Gehalt"], ["опыт", "Erfahrung"]],
+      "Wichtige Wörter für Bewerbung und Praktikum.")
+order("Bringe die Schritte einer Bewerbung in die richtige Reihenfolge.", ["Я нашёл объявление.", "Я написал резюме.", "Я пошёл на собеседование.", "Мне сказали, что я принят."],
+      "Anzeige finden, Lebenslauf schreiben, Gespräch, Zusage.")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich möchte Informatiker werden.", ["Я", "хочу", "стать", "программистом."], "Я хочу стать программистом.")
+order("Bringe in die richtige Reihenfolge: Ein Praktikum ist eine gute Erfahrung.", ["Практика", "–", "это", "хороший", "опыт."], "Практика – это хороший опыт.")
+multi("Welche Wörter nennen Berufe?", ["врач", "повар", "стол", "архитектор", "карандаш"], [0, 1, 3], "стол = Tisch, карандаш = Bleistift.")
+ru("Sag auf Russisch: Mein Bruder möchte Koch werden.", ["Мой брат хочет стать поваром."], "стать + Instrumental: повар → поваром.")
+ru("Sag auf Russisch: Ich mache ein Praktikum.", ["У меня практика.", "Я прохожу практику.", "Я на практике.", "Я прохожу стажировку.", "У меня стажировка."], "Praktikum: практика / стажировка.")
+free("Schreibe auf Russisch 4–6 Sätze: Welchen Beruf möchtest du später ausüben oder welches Praktikum würdest du gern machen? Nenne Gründe.",
+     "Я хочу стать врачом, потому что мне нравится помогать людям. Для этого нужно хорошо учиться и поступить в университет. Сейчас я хочу сделать практику в больнице. Я думаю, что это интересный опыт.",
+     ["Beruf im Instrumental nach стать/работать", "Begründung mit потому что", "Plan mit хотеть/собираться", "kyrillisch geschrieben"])
+# <<<END beruf
+
+
+# <<<BEGIN kultur
+# ------------------------------------------------------------------ Kunst, Kultur und Feste (9/10)
+TOPICS.append({"id": "kultur", "name": "Kunst, Literatur, Musik und Feste", "grade": "9/10"})
+topic("kultur")
+vocab([("литература", "Literatur", []), ("писатель", "Schriftsteller", ["Autor", "Dichter"]), ("поэт", "Dichter", ["Lyriker"]), ("роман", "Roman", []),
+       ("стихотворение", "Gedicht", []), ("сказка", "Märchen", []), ("композитор", "Komponist", []), ("балет", "Ballett", []), ("картина", "Gemälde", ["Bild"]),
+       ("художник", "Maler", ["Künstler"]), ("выставка", "Ausstellung", []), ("театр", "Theater", []), ("спектакль", "Aufführung", ["Theaterstück", "Vorstellung"]),
+       ("праздник", "Fest", ["Feiertag", "Feier"]), ("подарок", "Geschenk", []), ("ёлка", "Tannenbaum", ["Weihnachtsbaum", "Neujahrsbaum", "Tanne"]),
+       ("Новый год", "Neujahr", ["Silvester", "das neue Jahr"]), ("Рождество", "Weihnachten", []), ("поздравлять", "gratulieren", ["beglückwünschen"]),
+       ("традиция", "Tradition", []), ("обычай", "Brauch", ["Sitte"]), ("гостеприимный", "gastfreundlich", ["gastfreundschaftlich"]), ("угощать", "bewirten", ["einladen", "bewirten, anbieten", "anbieten"])],
+      "Kunst, Kultur und Feste")
+match("Ordne die Werke ihren Schöpfern zu.", [["Евгений Онегин", "Alexander Puschkin"], ["Война и мир", "Lew Tolstoi"], ["Преступление и наказание", "Fjodor Dostojewski"],
+                                              ["Вишнёвый сад", "Anton Tschechow"], ["Лебединое озеро", "Pjotr Tschaikowski"]],
+      "Puschkin (Versroman), Tolstoi (Roman), Dostojewski (Roman), Tschechow (Theaterstück), Tschaikowski (Ballett).")
+match("Ordne die Kulturorte ihrer Stadt zu.", [["Большой театр", "Moskau"], ["Эрмитаж", "Sankt Petersburg"], ["Вартбург", "Eisenach"], ["Цвингер", "Dresden"]],
+      "Das Bolschoi-Theater steht in Moskau, die Eremitage in Sankt Petersburg, die Wartburg in Thüringen, der Zwinger in Dresden.")
+match("Ordne die Feste dem Datum zu.", [["Новый год", "31. Dezember / 1. Januar"], ["Рождество (православное)", "7. Januar"], ["Международный женский день", "8. März"], ["День знаний", "1. September"]],
+      "In Russland wird Neujahr stärker gefeiert als Weihnachten; das orthodoxe Weihnachtsfest ist am 7. Januar.")
+match("Ordne die Speisen zu.", [["пирожок", "gefülltes Teiggebäck"], ["окрошка", "kalte Suppe mit Kwas"], ["гречневая каша", "Buchweizenbrei"], ["оливье", "Salat mit Mayonnaise zu Neujahr"], ["блин", "dünner Pfannkuchen"]],
+      "Russische Küche: oft Suppen, Brei, Teigspeisen und Salate.")
+mc("Wer schrieb den Versroman „Евгений Онегин“?", ["Alexander Puschkin", "Lew Tolstoi", "Anton Tschechow", "Maxim Gorki"], 0, "Puschkin (1799–1837) gilt als Begründer der modernen russischen Literatursprache.")
+mc("Welches Ballett stammt von Pjotr Tschaikowski?", ["Der Nussknacker", "Romeo und Julia (von Prokofjew)", "Der Feuervogel (von Strawinsky)", "Sylvia (von Delibes)"], 0,
+   "Tschaikowski schrieb Schwanensee, Dornröschen und Der Nussknacker. Die anderen Beispiele stammen von anderen Komponisten.")
+mc("Wer ist Baba Jaga?", ["eine Hexe aus russischen Märchen", "eine Prinzessin", "eine Köchin", "ein Zar"], 0, "Баба-Яга lebt im Märchen in einer Hütte auf Hühnerbeinen.")
+mc("Was ist der „Колобок“?", ["ein rundes Brötchen aus einem Märchen, das davonrollt", "ein Fluss", "eine Stadt", "ein Instrument"], 0, "Колобок ist eine bekannte Märchenfigur: ein rundes Gebäck, das vor Tieren davonrollt.")
+mc("Was gehört zu Neujahr in Russland?", ["Дед Мороз und Снегурочка", "Osterhase und Eier", "Heilige Drei Könige", "Nikolausstiefel"], 0, "Дед Мороз (Väterchen Frost) und seine Enkelin Снегурочка bringen Geschenke.")
+mc("Wann feiert die russisch-orthodoxe Kirche Weihnachten?", ["am 7. Januar", "am 24. Dezember", "am 6. Dezember", "am 1. Mai"], 0, "Die orthodoxe Kirche richtet sich nach dem julianischen Kalender: Weihnachten am 7. Januar.")
+mc("Was isst man zur Масленица?", ["блины", "мороженое", "пельмени", "хлеб с колбасой"], 0, "Blinis sind die traditionelle Speise der Butterwoche (Масленица).")
+mc("Was ist ein „самовар“?", ["ein Gefäß zum Teekochen", "ein Musikinstrument", "ein Kleidungsstück", "ein Auto"], 0, "Der Samowar erhitzt Wasser für Tee; Teetrinken ist ein wichtiger Teil der Gastfreundschaft.")
+mc("Welches Instrument gehört zur russischen Volksmusik?", ["балалайка", "саксофон", "банджо", "волынка"], 0, "Die Balalaika ist ein dreisaitiges Zupfinstrument mit dreieckigem Korpus.")
+mc("Wie sagt man auf Russisch „Frohe Weihnachten“?", ["С Рождеством!", "С днём рождения!", "С Новым годом!", "С праздником!"], 0, "С Рождеством! (Mit Weihnachten). С Новым годом! = Frohes neues Jahr.")
+mc("Welche Formel sagt man zum Geburtstag?", ["С днём рождения!", "С Рождеством!", "С Новым годом!", "С Пасхой!"], 0, "С днём рождения! = Alles Gute zum Geburtstag.")
+mc("Wie sagt man „Prost!“ beim Anstoßen?", ["За здоровье!", "Приятного аппетита!", "Спокойной ночи!", "До свидания!"], 0, "За здоровье! = Auf die Gesundheit!")
+mc("Was bedeutet „Хлеб да соль!“?", ["Ein traditioneller Gruß an Tisch und Gäste (Brot und Salz).", "Ein Kochrezept.", "Ein Schimpfwort.", "Ein Lied."], 0, "Brot und Salz stehen traditionell für Gastfreundschaft.")
+mc("Du kommst zu einer Familie zu Besuch. Was sagt die Gastgeberin, wenn du in die Wohnung kommst?", ["Проходите, пожалуйста!", "До свидания!", "Спокойной ночи!", "Не за что!"], 0, "Проходите, пожалуйста! = Kommen Sie bitte herein!")
+mc("Wie nennt man ein Theaterstück im Russischen?", ["пьеса", "стихотворение", "газета", "сказка"], 0, "пьеса = Theaterstück; Tschechow schrieb пьесы.")
+mc("Was kann man in einer „Третьяковская галерея“ sehen?", ["Gemälde", "Flugzeuge", "Tiere", "Autos"], 0, "Die Tretjakow-Galerie in Moskau zeigt vor allem russische Kunst.")
+tf("Ein „пирожок“ ist ein kleines gefülltes Gebäck.", True, "Richtig. Pirogi und Pirozhki werden mit Kohl, Kartoffeln, Fleisch oder Obst gefüllt.")
+tf("Lew Tolstoi schrieb „Война и мир“.", True, "Richtig: Der Roman erschien im 19. Jahrhundert.")
+tf("„Чебурашка“ ist eine bekannte Zeichentrickfigur.", True, "Richtig. Die Figur geht auf ein Kinderbuch von Eduard Uspenski zurück.")
+tf("In Russland ist Silvester wichtiger als Weihnachten.", True, "Richtig. Neujahr mit Tannenbaum, Geschenken und Feuerwerk ist das wichtigste Familienfest.")
+tf("„Я люблю театр“ bedeutet „Ich liebe das Kino“.", False, "Falsch. театр = Theater, кино = Kino.")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich gratuliere dir zum Geburtstag.", ["Я", "поздравляю", "тебя", "с днём рождения!"], "Я поздравляю тебя с днём рождения! поздравлять кого с чем?")
+order("Bringe die Einladung zum Geburtstag in die richtige Reihenfolge.", ["Привет! Приходи ко мне на день рождения!", "Спасибо за приглашение! Когда?", "В субботу в шесть часов.", "Хорошо, я приду."],
+      "Einladung, Dank, Zeit, Zusage.")
+order("Bringe die Wörter in die richtige Reihenfolge: Mia liest gern Märchen.", ["Мия", "любит", "читать", "сказки."], "Мия любит читать сказки.")
+multi("Welche Wörter gehören zu Neujahr?", ["ёлка", "подарки", "Дед Мороз", "блины"], [0, 1, 2], "блины gehören eher zur Масленица.")
+cloze("Я люблю читать ___. (Gedichte)", [["стихи", "стихотворения"]], "стихи = Gedichte (Plural).")
+cloze("Мы поздравляем маму ___ 8 марта. (mit dem Frauentag: с)", [["с"]], "поздравлять кого с чем: поздравляю тебя с праздником.")
+cloze("Мия пригласила нас ___ день рождения. (auf: на)", [["на"]], "пригласить на + Akkusativ: на день рождения.")
+cloze("Он подарил мне ___. (книга)", [["книгу"]], "подарить + Akkusativ: книга → книгу.")
+cloze("Я подарю ___ цветы. (мама)", [["маме"]], "подарить + Dativ: маме.")
+ru("Wünsche auf Russisch: Alles Gute zum Geburtstag!", ["С днём рождения!"], "С днём рождения! Der Instrumental/Genitivform: с днём.")
+ru("Wünsche auf Russisch: Frohes neues Jahr!", ["С Новым годом!"], "С Новым годом! (Instrumental).")
+ru("Schreib das Wort „Märchen“ auf Russisch.", ["сказка"], "сказка = Märchen.")
+free("Schreibe auf Russisch 4–5 Sätze über ein Fest, das du gern feierst: Wann, mit wem, was isst man, welche Geschenke gibt es?",
+     "Я люблю Новый год. Мы празднуем его дома с семьёй. У нас есть ёлка, и мы дарим друг другу подарки. Мама готовит салат и торт. Мы поздравляем друг друга и желаем счастья.",
+     ["Fest benannt und beschrieben", "поздравлять / дарить richtig verwendet", "kyrillisch geschrieben"])
+# <<<END kultur
+
+
+# <<<BEGIN geografie
+# ------------------------------------------------------------------ Geografie, Städte und Persönlichkeiten (9/10)
+TOPICS.append({"id": "geografie", "name": "Geografie, Städte und bedeutende Persönlichkeiten", "grade": "9/10"})
+topic("geografie")
+vocab([("страна", "Land", ["Staat"]), ("столица", "Hauptstadt", []), ("граница", "Grenze", []), ("территория", "Gebiet", ["Territorium", "Fläche"]), ("море", "Meer", []),
+       ("река", "Fluss", []), ("озеро", "See", []), ("горы", "Gebirge", ["Berge"]), ("равнина", "Ebene", []), ("тайга", "Taiga", []), ("степь", "Steppe", []),
+       ("остров", "Insel", []), ("население", "Bevölkerung", ["Einwohner"]), ("жители", "Einwohner", ["Bewohner"]), ("достопримечательность", "Sehenswürdigkeit", []),
+       ("путешествие", "Reise", []), ("турист", "Tourist", []), ("экскурсия", "Führung", ["Ausflug", "Exkursion"]), ("памятник", "Denkmal", ["Monument"]),
+       ("крепость", "Festung", []), ("метро", "U-Bahn", ["Metro"]), ("учёный", "Wissenschaftler", ["Gelehrter", "Forscher"]), ("изобретатель", "Erfinder", [])],
+      "Geografie und Reisen")
+match("Ordne die Stadt dem Land zu.", [["Москва", "Russland"], ["Минск", "Belarus"], ["Астана", "Kasachstan"], ["Тбилиси", "Georgien"], ["Ереван", "Armenien"]],
+      "Das sind Hauptstädte von Staaten, in denen Russisch oft als Verkehrssprache verstanden wird.")
+match("Ordne die Sehenswürdigkeit dem Ort zu.", [["Красная площадь", "Moskau"], ["Эрмитаж", "Sankt Petersburg"], ["Байкал", "Sibirien"], ["Золотое кольцо", "Zentralrussland"]],
+      "Der Rote Platz liegt in Moskau, die Eremitage in Sankt Petersburg, der Baikalsee in Sibirien, der Goldene Ring umfasst alte Städte um Moskau.")
+match("Ordne die Persönlichkeit ihrer Leistung zu.", [["Юрий Гагарин", "erster Mensch im Weltraum (1961)"], ["Дмитрий Менделеев", "Periodensystem der Elemente"],
+                                                      ["Михаил Ломоносов", "Gründer der Moskauer Universität (1755)"], ["Валентина Терешкова", "erste Frau im All (1963)"],
+                                                      ["Пётр Первый", "Gründer von Sankt Petersburg (1703)"]],
+      "Wichtige Persönlichkeiten aus Wissenschaft, Raumfahrt und Geschichte.")
+match("Ordne die Landschaft dem Namen zu.", [["Урал", "Gebirge zwischen Europa und Asien"], ["Волга", "längster Fluss Europas"], ["Байкал", "tiefster See der Erde"], ["Сибирь", "großer Teil Nordasiens"]],
+      "Der Ural gilt als traditionelle Grenze zwischen Europa und Asien.")
+for q, a, ex in [("Столица России – ___.", "Москва", "Hauptstadt ist Москва."),
+                 ("Самая длинная река Европы – ___.", "Волга", "Die Wolga ist etwa 3530 km lang."),
+                 ("Самое глубокое озеро мира – ___.", "Байкал", "Baikal: über 1600 m tief."),
+                 ("Санкт-Петербург стоит на реке ___.", "Неве", "Die Stadt liegt an der Newa: на Неве (Präpositiv)."),
+                 ("Юрий Гагарин полетел в космос в ___ году. (1961)", "1961", "Am 12. April 1961 flog Gagarin als erster Mensch ins All."),
+                 ("Санкт-Петербург основал Пётр ___. (Erster)", "Первый", "Пётр Первый (Peter I., Peter der Große) gründete die Stadt 1703."),
+                 ("Мы едем на ___ в Санкт-Петербург. (Zug)", "поезде", "ехать на поезде (на + Präpositiv)."),
+                 ("Москва – ___ город России. (der größte)", "самый большой", "самый большой = der größte; die Stadt hat mehr als zehn Millionen Einwohner."),
+                 ("В Москве есть ___. (Metro: метро)", "метро", "метро bleibt unverändert; Moskauer Metro-Stationen sind berühmt.")]:
+    cloze(q, [[a]], ex, "Kenne die wichtigsten geografischen Fakten.")
+mc("Auf welchen Kontinenten liegt Russland?", ["in Europa und Asien", "nur in Afrika", "nur in Südamerika", "in Australien"], 0,
+   "Russland erstreckt sich über Osteuropa und Nordasien; der Ural trennt traditionell die beiden Teile.")
+mc("Wie viele Zeitzonen hat Russland?", ["11", "2", "5", "20"], 0, "Russland hat 11 Zeitzonen und ist das flächengrößte Land der Erde.")
+mc("Was ist die „Транссибирская магистраль“?", ["die Transsibirische Eisenbahn", "ein Fluss in Sibirien", "ein Gebirge", "ein Flughafen"], 0, "Die Transsibirische Eisenbahn verbindet Moskau mit Wladiwostok (rund 9300 km).")
+mc("Wo liegt „Байкал“?", ["in Sibirien", "in Moskau", "am Schwarzen Meer", "im Ural"], 0, "Der Baikalsee in Südsibirien enthält etwa ein Fünftel des Süßwassers der Erde (an der Oberfläche).")
+mc("Welche Städte gehören zum „Золотое кольцо“ (Goldenen Ring)?", ["Суздаль und Владимир", "Мурманск und Якутск", "Сочи und Казань", "Новосибирск und Омск"], 0,
+   "Der Goldene Ring ist eine Touristenroute durch alte Städte nordöstlich von Moskau, darunter Susdal und Wladimir.")
+mc("Welche Stadt liegt am Schwarzen Meer und ist ein beliebter Urlaubsort?", ["Сочи", "Новосибирск", "Якутск", "Мурманск"], 0, "Sotschi liegt am Schwarzen Meer in Südrussland.")
+mc("Wie sagt man „Ich möchte eine Stadtführung machen“?", ["Я хочу пойти на экскурсию по городу.", "Я хочу купить город.", "Я хочу жить экскурсия.", "Я хочу экскурсии город."], 0,
+   "экскурсия по городу = Stadtrundgang (по + Dativ).")
+mc("Was bedeutet „Где находится музей?“", ["Wo befindet sich das Museum?", "Wann öffnet das Museum?", "Wie teuer ist das Museum?", "Wer ist im Museum?"], 0, "находиться = sich befinden.")
+mc("Welche Frage stellt man im Tourismusbüro?", ["Сколько стоит экскурсия?", "Где мой рюкзак?", "Как тебя зовут?", "Сколько тебе лет?"], 0, "Сколько стоит …? = Wie viel kostet …?")
+mc("Welches Wort bezeichnet „Touristin“?", ["туристка", "турист", "туристы", "туристов"], 0, "туристка = weiblich. Plural: туристы.")
+mc("Wer entwickelte das Periodensystem?", ["Dmitri Mendelejew", "Albert Einstein", "Marie Curie", "Isaac Newton"], 0, "Mendelejew (1834–1907) ordnete 1869 die Elemente.")
+mc("Was verbindet Walentina Tereschkowa mit dem Weltraum?", ["Sie war die erste Frau im All.", "Sie baute die erste Rakete.", "Sie entdeckte den Mars.", "Sie landete auf dem Mond."], 0, "1963 flog sie mit Wostok 6.")
+tf("Russland ist flächenmäßig das größte Land der Erde.", True, "Richtig. Die Fläche beträgt über 17 Millionen km².")
+tf("Moskau liegt an der Newa.", False, "Falsch. Moskau liegt an der Moskwa. An der Newa liegt Sankt Petersburg.")
+tf("Der Ural gilt traditionell als Grenze zwischen Europa und Asien.", True, "Richtig.")
+tf("Die Wolga fließt in die Ostsee.", False, "Falsch. Die Wolga mündet ins Kaspische Meer.")
+tf("Sankt Petersburg wurde 1703 gegründet.", True, "Richtig. Der Gründer war Zar Peter I.")
+order("Bringe die Wörter in die richtige Reihenfolge: Wir fahren mit dem Zug nach Moskau.", ["Мы", "едем", "в Москву", "на поезде."], "Мы едем в Москву на поезде.")
+order("Bringe die Stationen in die richtige Reihenfolge einer Reise: Berlin – Moskau – Sankt Petersburg.", ["Берлин", "Москва", "Санкт-Петербург"], "Eine mögliche Reiseroute von West nach Nordwest über Moskau.")
+order("Bringe die Wörter in die richtige Reihenfolge: Ich war in Sankt Petersburg im Museum.", ["Я", "был", "в музее", "в Санкт-Петербурге."], "Я был в музее в Санкт-Петербурге.")
+multi("Welche Städte liegen in Russland?", ["Москва", "Казань", "Новосибирск", "Минск", "Астана"], [0, 1, 2], "Минск ist die Hauptstadt von Belarus, Астана die von Kasachstan.")
+ru("Schreib den russischen Namen für „Sankt Petersburg“.", ["Санкт-Петербург"], "Санкт-Петербург, im Alltag oft kurz Питер.")
+ru("Schreib den russischen Namen für den Fluss „Wolga“.", ["Волга"], "Волга – längster Fluss Europas.")
+ru("Frage auf Russisch: Wo ist der Rote Platz?", ["Где находится Красная площадь?", "Где Красная площадь?"], "Где находится …? oder kürzer: Где …?")
+free("Schreibe auf Russisch 4–5 Sätze über eine Stadt oder Region im postsowjetischen Raum, die du gern besuchen würdest (Lage, Sehenswürdigkeiten, Grund).",
+     "Я хочу поехать в Санкт-Петербург. Это красивый город на реке Неве. Там есть Эрмитаж и много мостов. Я думаю, что это интересно, потому что я люблю искусство. Туда можно поехать на поезде.",
+     ["Stadt benannt und beschrieben", "Sehenswürdigkeiten", "Begründung", "kyrillisch geschrieben"])
+# <<<END geografie
+
+
 def main(out):
     qs = [json.dumps({k: v for k, v in t.items() if k not in ("id", "explain", "hint")}, sort_keys=True) for t in T]
     dup = {q for q in qs if qs.count(q) > 1}
@@ -720,7 +1521,7 @@ def main(out):
     qq = [t["q"] for t in T]
     dq = {q for q in qq if qq.count(q) > 1}
     assert not dq, dq
-    pack = {"subject": "russisch", "version": 1, "title": "Russisch Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "russisch", "version": 1, "title": "Russisch Klasse 6 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Russisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; "
                       "Wiederholung aus Klasse 6",
             "topics": TOPICS, "tasks": T}
