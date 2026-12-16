@@ -251,6 +251,94 @@
    "1989",
    "umbruch",
    "gorbatschow"
+  ],
+  "reformrev": [
+   "aufklaerung",
+   "napoleon",
+   "rheinbund",
+   "preussische reform",
+   "hardenberg",
+   "menschenrechte",
+   "industrielle revolution"
+  ],
+  "nation": [
+   "nationalismus",
+   "nationalstaat",
+   "vormaerz",
+   "paulskirche",
+   "1848",
+   "reichsgruendung",
+   "bismarck",
+   "kaiserreich",
+   "hambach",
+   "sozialistengesetz"
+  ],
+  "imperkrieg": [
+   "imperialismus",
+   "kolonial",
+   "erster weltkrieg",
+   "julikrise",
+   "versailles",
+   "kriegsschuld",
+   "sarajevo",
+   "schlieffen",
+   "voelkerbund"
+  ],
+  "weimarq": [
+   "weimar",
+   "inflation",
+   "weltwirtschaftskrise",
+   "praesidialkabinett",
+   "stresemann",
+   "notverordnung",
+   "dolchstoss",
+   "locarno",
+   "dawes"
+  ],
+  "diktaturen": [
+   "diktatur",
+   "totalitarismus",
+   "faschismus",
+   "stalin",
+   "sowjetunion",
+   "mussolini",
+   "lenin",
+   "oktoberrevolution",
+   "schauprozess",
+   "gulag"
+  ],
+  "nsq": [
+   "nationalsozialismus",
+   "ns-zeit",
+   "holocaust",
+   "shoah",
+   "widerstand",
+   "ermaechtigungsgesetz",
+   "gleichschaltung",
+   "nuernberger gesetze",
+   "erinnerungskultur"
+  ],
+  "kriegq": [
+   "kalter krieg",
+   "ost-west",
+   "nato",
+   "warschauer pakt",
+   "kubakrise",
+   "marshallplan",
+   "berlin-blockade",
+   "entspannung",
+   "ostpolitik",
+   "ksze"
+  ],
+  "dtstaaten": [
+   "ddr",
+   "bundesrepublik",
+   "stasi",
+   "friedliche revolution",
+   "wiedervereinigung",
+   "treuhand",
+   "einigungsvertrag",
+   "montagsdemonstration"
   ]
  }
 }

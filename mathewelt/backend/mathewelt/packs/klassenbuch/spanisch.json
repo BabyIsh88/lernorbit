@@ -213,6 +213,97 @@
    "konnektor",
    "convivencia",
    "migracion"
+  ],
+  "q_subjuntivo": [
+   "subjuntivo",
+   "konjunktiv",
+   "imperfecto",
+   "bedingungssatz",
+   "si-satz",
+   "si-saetze",
+   "irreal",
+   "conjuntivo",
+   "ojala"
+  ],
+  "q_tiempos": [
+   "indefinido",
+   "imperfecto",
+   "perfecto",
+   "pluscuamperfecto",
+   "vergangenheit",
+   "zeitenwahl",
+   "erzaehl",
+   "pasado"
+  ],
+  "q_pronombres": [
+   "objektpronomen",
+   "pronomen",
+   "relativsatz",
+   "relativ",
+   "konnektor",
+   "satzverknuepfung",
+   "cuyo",
+   "lo que"
+  ],
+  "q_historia": [
+   "geschichte",
+   "reconquista",
+   "conquista",
+   "franco",
+   "buergerkrieg",
+   "transicion",
+   "diktatur",
+   "azteken",
+   "inka",
+   "kolonial",
+   "unabhaengigkeit"
+  ],
+  "q_europa": [
+   "europa",
+   "autonomi",
+   "eu ",
+   "regionalsprache",
+   "katalanisch",
+   "migration",
+   "integration",
+   "erasmus",
+   "bachillerato",
+   "demokratie"
+  ],
+  "q_arte": [
+   "kunst",
+   "malerei",
+   "architektur",
+   "literatur",
+   "gaudi",
+   "picasso",
+   "flamenco",
+   "tango",
+   "kulturerbe",
+   "bildbeschreibung",
+   "dichter"
+  ],
+  "q_globalizacion": [
+   "globalisierung",
+   "klimawandel",
+   "umwelt",
+   "nachhaltig",
+   "recycling",
+   "arbeitswelt",
+   "bewerbung",
+   "arbeitsmarkt",
+   "energie"
+  ],
+  "q_digital": [
+   "medien",
+   "digital",
+   "datenschutz",
+   "meinungsfreiheit",
+   "fake",
+   "soziale netzwerke",
+   "cybermobbing",
+   "pressefreiheit",
+   "kuenstliche intelligenz"
   ]
  }
 }

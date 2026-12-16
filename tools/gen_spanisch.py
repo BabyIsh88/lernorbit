@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/spanisch.json (Spanisch, Gymnasium Thüringen, Klasse 6 bis 10).
+"""Erzeugt mathewelt/backend/mathewelt/packs/spanisch.json (Spanisch, Gymnasium Thüringen, Klasse 6 bis 12).
 
 Aufruf: python tools/gen_spanisch.py mathewelt/backend/mathewelt/packs/spanisch.json
 
@@ -145,6 +145,14 @@ TOPICS = [
     {"id": "rutina", "name": "Tagesablauf und reflexive Verben", "grade": "7/8"},
     {"id": "futuro", "name": "Pläne und Pflichten: ir a, tener que, estar + gerundio", "grade": "7/8"},
     {"id": "indefinido", "name": "Vergangenheit: pretérito indefinido", "grade": "7/8"},
+    {"id": "q_subjuntivo", "name": "Imperfecto de subjuntivo und Bedingungssätze", "grade": "11/12"},
+    {"id": "q_tiempos", "name": "Vergangenheitszeiten im Kontrast: perfecto, indefinido, imperfecto, pluscuamperfecto", "grade": "11/12"},
+    {"id": "q_pronombres", "name": "Objektpronomen, Relativsätze und Satzverknüpfung", "grade": "11/12"},
+    {"id": "q_historia", "name": "Geschichte: von den Hochkulturen bis zur Transición", "grade": "11/12"},
+    {"id": "q_europa", "name": "Spanien und Deutschland in Europa: Autonomien, Sprachen und Zusammenleben", "grade": "11/12"},
+    {"id": "q_arte", "name": "Kunst und Kultur: Malerei, Architektur, Literatur und Musik", "grade": "11/12"},
+    {"id": "q_globalizacion", "name": "Globalisierung, Klimawandel und Arbeitswelt", "grade": "11/12"},
+    {"id": "q_digital", "name": "Medien im digitalen Zeitalter: Meinungsfreiheit, Datenschutz und Verantwortung", "grade": "11/12"},
 ]
 
 # ------------------------------------------------------------------ Grundlagen (6)
@@ -2044,6 +2052,1123 @@ free("Beschreibe auf Spanisch ein Fest, das du gern feierst (deutsch oder spanis
      ["Zeit, Ort und Bräuche beschrieben", "mindestens zwei Konnektoren", "Meinung begründet (porque …)", "Verben richtig konjugiert"])
 
 
+# ================================================================ Klasse 11/12 (Qualifikationsphase)
+topic("q_subjuntivo")
+for v, ell, yo in [("hablar", "hablaron", "hablara"), ("comer", "comieron", "comiera"), ("vivir", "vivieron", "viviera"),
+                   ("ser", "fueron", "fuera"), ("tener", "tuvieron", "tuviera"), ("decir", "dijeron", "dijera"),
+                   ("hacer", "hicieron", "hiciera"), ("poder", "pudieron", "pudiera"), ("querer", "quisieron", "quisiera"),
+                   ("venir", "vinieron", "viniera"), ("dar", "dieron", "diera"), ("pedir", "pidieron", "pidiera"),
+                   ("leer", "leyeron", "leyera")]:
+    es(f"Bilde das imperfecto de subjuntivo: yo ({v})", [yo],
+       f"Man nimmt die 3. Person Plural des indefinido ({ell}), streicht -ron und hängt -ra an: {yo}.",
+       "Ausgangspunkt ist die Form „ellos“ im pretérito indefinido.", strict=True)
+cloze("Bilde den imperfecto de subjuntivo von „hablar“: tú ___, nosotros ___, ellos ___", [["hablaras"], ["habláramos"], ["hablaran"]],
+      "hablar: hablara, hablaras, hablara, habláramos, hablarais, hablaran. Bei nosotros trägt die Form einen Akzent.", strict=True)
+cloze("Bilde den imperfecto de subjuntivo von „tener“: yo ___, vosotros ___", [["tuviera"], ["tuvierais"]],
+      "tener: tuviera, tuvieras, tuviera, tuviéramos, tuvierais, tuvieran.", strict=True)
+mc("Wie lautet die zweite Form auf -se für „yo comiera“?", ["comiese", "comese", "comiere", "comiera-se"], 0,
+   "Der imperfecto de subjuntivo hat zwei gleichwertige Formen: comiera und comiese. In Spanien liest man beide, im Alltag ist -ra häufiger.")
+mc("Welcher Satz drückt eine unwahrscheinliche Bedingung in der Gegenwart aus?",
+   ["Si tuviera más tiempo, viajaría más.", "Si tengo más tiempo, viajaré más.", "Si tenía más tiempo, viajaba más.",
+    "Si tendría más tiempo, viajaría más."], 0,
+   "Irrealer Bedingungssatz: si + imperfecto de subjuntivo, Hauptsatz im condicional. Nach si steht nie das condicional.",
+   "Wenn die Bedingung nur ausgedacht ist, nimmt man si + imperfecto de subjuntivo.")
+mc("Welcher Satz ist grammatisch richtig?", ["Si vivieras en Madrid, conocerías a mis primos.",
+                                            "Si vivirías en Madrid, conocerías a mis primos.",
+                                            "Si vives en Madrid, conocerías a mis primos.",
+                                            "Si vivieras en Madrid, conocieras a mis primos."], 0,
+   "Nebensatz mit si: imperfecto de subjuntivo (vivieras). Hauptsatz: condicional (conocerías).")
+tf("Nach „si“ in einem irrealen Bedingungssatz darf kein condicional stehen.", True,
+   "Richtig. Das condicional steht im Hauptsatz, im si-Satz steht der imperfecto de subjuntivo.")
+tf("„Si llueve, nos quedamos en casa“ ist ein irrealer Bedingungssatz.", False,
+   "Falsch. Das ist ein realer Fall (Indikativ): Es kann wirklich regnen. Irreal wäre: Si lloviera, nos quedaríamos en casa.")
+cloze("Ergänze den irrealen Bedingungssatz: Si ___ (ganar, yo) la lotería, ___ (comprar) una casa en la playa.",
+      [["ganara", "ganase"], ["compraría"]],
+      "si + imperfecto de subjuntivo (ganara), Hauptsatz im condicional (compraría).", strict=True)
+cloze("Ergänze: Si Mia ___ (saber) bailar, ___ (ir) a la clase de salsa.", [["supiera", "supiese"], ["iría"]],
+      "saber → supiera (Stamm sup-); ir → condicional iría.", strict=True)
+cloze("Ergänze: Si ___ (haber) menos coches, la ciudad ___ (ser) más tranquila.", [["hubiera", "hubiese"], ["sería"]],
+      "haber → hubiera. Beim condicional ist ser regelmäßig gebildet: sería.", strict=True)
+mc("Wie drückt man höflich einen Wunsch aus („Ich möchte einen Kaffee“)?",
+   ["Quisiera un café.", "Quiero un café, por favor, ya.", "Quería que un café.", "Quisieras un café."], 0,
+   "Quisiera (imperfecto de subjuntivo von querer) klingt höflicher als quiero. Ähnlich: ¿Pudiera ayudarme?",
+   "Höfliche Wunschform von querer.")
+es("Sag höflich: „Ich würde gern mit dir sprechen.“ (querer, imperfecto de subjuntivo)", ["Quisiera hablar contigo."],
+   "Quisiera + Infinitiv ist eine höfliche Wunschform.", strict=True)
+mc("Welcher Satz drückt einen unerfüllbaren Wunsch in der Gegenwart aus?",
+   ["Ojalá tuviera más vacaciones.", "Ojalá tenga más vacaciones.", "Ojalá tengo más vacaciones.", "Ojalá tendría más vacaciones."], 0,
+   "Ojalá + imperfecto de subjuntivo: Der Wunsch ist in der Gegenwart unwahrscheinlich oder nicht erfüllt. Ojalá + presente de subjuntivo: Der Wunsch ist möglich.")
+mc("Was ist der Unterschied zwischen „Ojalá llueva“ und „Ojalá lloviera“?",
+   ["Das erste Mal ist der Regen möglich, das zweite Mal unwahrscheinlich.", "Das erste ist Vergangenheit, das zweite Zukunft.",
+    "Es gibt keinen Unterschied.", "Das erste ist höflicher."], 0,
+   "Ojalá + presente: Erfüllung möglich. Ojalá + imperfecto: Erfüllung unwahrscheinlich oder Gegenteil ist Realität.")
+mc("Welcher Satz passt? „Habla como si ___ (er wäre) el jefe.“", ["fuera", "es", "sería", "será"], 0,
+   "como si (als ob) steht immer mit imperfecto oder pluscuamperfecto de subjuntivo: Habla como si fuera el jefe.")
+cloze("Ergänze nach „como si“: Lea baila como si ___ (ser) profesional, y Ben habla como si no ___ (entender) nada.",
+      [["fuera", "fuese"], ["entendiera", "entendiese"]],
+      "como si verlangt den Subjuntivo der Vergangenheit, auch wenn die Handlung in der Gegenwart spielt.", strict=True)
+mc("Welche Zeit steht in der Vergangenheit nach einem Wunsch im imperfecto: „Mi madre quería que yo ___ más.“",
+   ["estudiara", "estudie", "estudiaré", "estudiaría"], 0,
+   "Steht der Hauptsatz in einer Vergangenheit (quería), folgt im subordinierten que-Satz der imperfecto de subjuntivo (Zeitenfolge).")
+cloze("Zeitenfolge: Quiero que vengas. → Quería que ___.", [["vinieras", "vinieses"]],
+      "Hauptsatz im Präsens → presente de subjuntivo. Hauptsatz in Vergangenheit → imperfecto de subjuntivo: venir → vinieras.",
+      strict=True)
+cloze("Zeitenfolge: Es importante que ___ (llegar, tú) a tiempo. / Fue importante que ___ (llegar, tú) a tiempo.",
+      [["llegues"], ["llegaras", "llegases"]],
+      "Präsens im Hauptsatz → llegues; Vergangenheit im Hauptsatz → llegaras.", strict=True)
+es("Übersetze: Der Lehrer wollte, dass wir mehr lesen.", ["El profesor quería que leyéramos más.", "El profesor quería que leyésemos más.",
+                                                          "El profesor quiso que leyéramos más.", "El profesor quiso que leyésemos más.",
+                                                          "El profe quería que leyéramos más.", "La profesora quería que leyéramos más."],
+   "querer que + subjuntivo. Nach quería steht der imperfecto: leyéramos (leer → leyeron → leyera).", strict=True)
+es("Übersetze: Ich hoffte, dass du kommst.", ["Esperaba que vinieras.", "Esperaba que vinieses.", "Yo esperaba que vinieras.",
+                                              "Yo esperaba que vinieses.", "Esperaba que tú vinieras."],
+   "esperar que + subjuntivo; Hauptsatz im imperfecto → vinieras.", strict=True)
+mc("Welche Form hat der Satz? „No creía que Jonas ___ la verdad.“", ["dijera", "dijo", "dice", "diría"], 0,
+   "no creer que + subjuntivo. Vergangenheit im Hauptsatz → imperfecto de subjuntivo: dijera.")
+mc("Wann steht nach „creer que“ der Indikativ und wann der Subjuntivo?",
+   ["Bejaht: Indikativ (creo que viene); verneint: Subjuntivo (no creo que venga).", "Immer Subjuntivo.", "Immer Indikativ.",
+    "Bejaht: Subjuntivo; verneint: Indikativ."], 0,
+   "Creo que + Indikativ, no creo que + Subjuntivo. Dasselbe gilt für pensar und parecer.")
+cloze("Indikativ oder Subjuntivo? Creo que Ben ___ (tener) razón, pero no creo que ___ (ser) fácil convencer a todos.",
+      [["tiene"], ["sea"]], "creo que + Indikativ (tiene); no creo que + Subjuntivo (sea).", strict=True)
+cloze("Indikativ oder Subjuntivo? Es verdad que el cambio climático ___ (ser) un problema, pero no es verdad que nadie ___ (hacer) nada.",
+      [["es"], ["haga"]],
+      "es verdad que + Indikativ; no es verdad que + Subjuntivo.", strict=True)
+mc("Welcher Satz ist richtig?", ["Busco un piso que tenga dos habitaciones.", "Busco un piso que tiene dos habitaciones.",
+                                 "Busco un piso que tendría dos habitaciones.", "Busco un piso que tuvo dos habitaciones."], 0,
+   "Im Relativsatz steht der Subjuntivo, wenn der Gegenstand unbekannt oder unbestimmt ist (ich weiß nicht, ob es ihn gibt).")
+mc("Welcher Satz drückt aus, dass die Wohnung bereits existiert?",
+   ["Tengo un piso que tiene dos habitaciones.", "Tengo un piso que tenga dos habitaciones.",
+    "Tengo un piso que tuviera dos habitaciones.", "Tengo un piso que tendría dos habitaciones."], 0,
+   "Bekannte, existierende Dinge: Indikativ im Relativsatz.")
+cloze("Ergänze: No hay nadie que ___ (poder) resolver este problema sin ayuda. Necesito a alguien que me ___ (ayudar).",
+      [["pueda"], ["ayude"]],
+      "Nach Verneinung (no hay nadie que) und bei unbestimmten Personen (alguien que) steht der Subjuntivo.", strict=True)
+mc("Welche Konjunktion verlangt immer den Subjuntivo?", ["para que", "porque", "pues", "ya que"], 0,
+   "para que (damit) + Subjuntivo: Te lo explico para que lo entiendas. porque, pues, ya que + Indikativ.")
+cloze("Ergänze: Te llamo para que ___ (saber, tú) la hora. / Habla despacio para que todos te ___ (entender).",
+      [["sepas"], ["entiendan"]],
+      "para que → Subjuntivo. saber → sepas; todos → entiendan.", strict=True)
+mc("Welche Konjunktionen verlangen immer den Subjuntivo?", ["antes de que, sin que, a menos que", "porque, como, pues",
+                                                          "mientras, cuando, si", "aunque, luego, así que"], 0,
+   "antes de que, sin que, a menos que, con tal de que, para que verlangen stets den Subjuntivo.")
+cloze("Ergänze: Voy a salir antes de que ___ (llover). Ben se fue sin que nadie lo ___ (ver).",
+      [["llueva"], ["viera", "viese"]],
+      "antes de que + Subjuntivo. Im zweiten Satz steht der Hauptsatz in der Vergangenheit (se fue), darum folgt der imperfecto: viera.", strict=True)
+mc("Welche Aussage über „cuando“ ist richtig?",
+   ["Bei Zukünftigem steht cuando + presente de subjuntivo (Cuando llegues, llámame).", "cuando verlangt nie den Subjuntivo.",
+    "cuando steht immer mit Subjuntivo.", "cuando steht nur mit dem condicional."], 0,
+   "Zukünftige Handlung → Subjuntivo: Cuando termine, te llamo. Gewohnheit oder Vergangenheit → Indikativ: Cuando llego, saludo.")
+cloze("Ergänze: Cuando ___ (terminar, yo) el trabajo, iré al cine. Cuando ___ (terminar, yo) el trabajo, siempre voy al cine.",
+      [["termine"], ["termino"]],
+      "Zukünftig und noch nicht eingetreten → Subjuntivo; regelmäßig → Indikativ.", strict=True)
+mc("Welcher Satz drückt aus, dass der Sprecher die Information für wahr hält?", ["Aunque llueve, salgo a correr.",
+                                                                              "Aunque llueva, saldré a correr.",
+                                                                              "Aunque lloviera, salgo a correr.",
+                                                                              "Aunque lloviese, salgo a correr."], 0,
+   "aunque + Indikativ: Es regnet wirklich. aunque + Subjuntivo: Es ist nur möglich oder egal, ob es regnet.")
+tf("„Aunque sea caro, lo compraré“ bedeutet: Es ist sicher teuer, trotzdem kaufe ich es.", False,
+   "Falsch. Mit Subjuntivo ist unklar oder egal, ob es teuer ist („selbst wenn es teuer sein sollte“). Sicher wäre: Aunque es caro, lo compraré.")
+multi("Welche Sätze stehen korrekt im Subjuntivo?", ["Dudo que Lea llegue hoy.", "Es posible que lleguemos tarde.",
+                                                  "Es cierto que llegue hoy.", "Me alegro de que vengas.", "Creo que venga hoy."],
+      [0, 1, 3],
+      "Zweifel (dudar que), Möglichkeit (es posible que) und Gefühle (alegrarse de que) → Subjuntivo. es cierto que und creo que → Indikativ.")
+mc("Wie bildet man den irrealen Bedingungssatz der Vergangenheit („Wenn ich gelernt hätte, hätte ich bestanden“)?",
+   ["Si hubiera estudiado, habría aprobado.", "Si estudiara, aprobaría.", "Si había estudiado, aprobé.", "Si estudié, habría aprobado."], 0,
+   "si + pluscuamperfecto de subjuntivo (hubiera + Partizip), Hauptsatz: condicional compuesto (habría + Partizip).")
+cloze("Ergänze: Si ___ (llegar, nosotros) antes, ___ (poder) ver el principio de la película.",
+      [["hubiéramos llegado", "hubiésemos llegado"], ["habríamos podido"]],
+      "Vergangenes, nicht eingetretenes Szenario: hubiéramos llegado, habríamos podido.", strict=True)
+es("Ergänze das Hilfsverb: Si ___ sabido que venías, habría cocinado.", ["hubiera", "hubiese"],
+   "Pluscuamperfecto de subjuntivo: hubiera/hubiese + Partizip. Der si-Satz steht nie im condicional.", strict=True)
+mc("Welche Zeitform steht im Hauptsatz von „Si hubiera tenido dinero, ___ un coche.“", ["habría comprado", "compraría",
+                                                                                      "compraré", "hubiera comprado"], 0,
+   "Irreal in der Vergangenheit: habría comprado (condicional compuesto). In der Umgangssprache hört man auch hubiera comprado.")
+match("Ordne die Beispiele dem Bedingungstyp zu.",
+      [["Si tengo tiempo, voy.", "real (möglich)"], ["Si tuviera tiempo, iría.", "irreal in der Gegenwart"],
+       ["Si hubiera tenido tiempo, habría ido.", "irreal in der Vergangenheit"], ["Si tienes sed, bebe agua.", "Aufforderung bei realer Bedingung"]],
+      "Typ 1: si + Indikativ. Typ 2: si + imperfecto de subjuntivo + condicional. Typ 3: si + pluscuamperfecto de subjuntivo + condicional compuesto.")
+order("Ordne die Sätze zu einem Satzgefüge.", ["Si tuviera más tiempo libre,", "me apuntaría", "a un curso de fotografía",
+                                              "y lo haría con mis amigos."],
+      "Der si-Satz steht zuerst, danach der Hauptsatz im condicional.")
+es("Übersetze: Wenn ich du wäre, würde ich ihr die Wahrheit sagen.", ["Si yo fuera tú, le diría la verdad.", "Si fuera tú, le diría la verdad.",
+                                                                      "Si yo fuese tú, le diría la verdad.", "Si fuese tú, le diría la verdad.",
+                                                                      "Yo que tú, le diría la verdad.", "Si estuviera en tu lugar, le diría la verdad.",
+                                                                      "Si yo estuviera en tu lugar, le diría la verdad."],
+   "Irreale Bedingung → si + imperfecto de subjuntivo (fuera), Hauptsatz im condicional (diría). Beachte: le diría la verdad.", strict=True)
+es("Übersetze: Ich wünschte, ich könnte fliegen.", ["Ojalá pudiera volar.", "Ojalá pudiese volar.", "Ojalá yo pudiera volar.", "Ojalá yo pudiese volar."],
+   "Ojalá + imperfecto de subjuntivo drückt einen kaum erfüllbaren Wunsch aus.", strict=True)
+tf("Der imperfecto de subjuntivo von „ir“ und „ser“ ist identisch (fuera, fueras …).", True,
+   "Richtig. Beide Verben haben im indefinido dieselbe Form (fueron), deshalb auch im subjuntivo: fuera.")
+free("Schreibe 5–6 Sätze: Was würdest du tun, wenn du ein Jahr lang in einem spanischsprachigen Land leben könntest? Benutze "
+     "mindestens drei irreale Bedingungssätze (si + imperfecto de subjuntivo + condicional) und einmal „Ojalá + imperfecto de subjuntivo“.",
+     "Si pudiera vivir un año en Argentina, estudiaría en una escuela de allí. Si viviera con una familia, hablaría español todos los días. "
+     "Si tuviera tiempo libre, viajaría por la Patagonia con mis amigos. Si fuera posible, trabajaría también en un café. "
+     "Ojalá pudiera hacerlo algún día.",
+     ["mindestens drei Bedingungssätze mit si + imperfecto de subjuntivo", "condicional im Hauptsatz", "Ojalá + imperfecto verwendet",
+      "Formen richtig geschrieben (Akzente)"])
+
+
+topic("q_tiempos")
+mc("Welche Zeit verwendest du für eine abgeschlossene Handlung zu einem genannten Zeitpunkt („Gestern ging ich ins Kino“)?",
+   ["pretérito indefinido", "pretérito imperfecto", "presente", "futuro simple"], 0,
+   "Der indefinido erzählt abgeschlossene Handlungen: Ayer fui al cine.")
+mc("Welche Zeit beschreibt Gewohnheiten und Zustände in der Vergangenheit („Früher spielte ich jeden Tag Fußball“)?",
+   ["pretérito imperfecto", "pretérito indefinido", "pretérito perfecto", "condicional"], 0,
+   "Der imperfecto beschreibt Gewohnheiten, Zustände und Hintergrund: De pequeño jugaba al fútbol todos los días.")
+mc("Welche Zeit steht bei Handlungen, deren Ergebnis noch zum Heute gehört („Dieses Jahr habe ich viel gelernt“)?",
+   ["pretérito perfecto", "pretérito indefinido", "pretérito imperfecto", "pluscuamperfecto"], 0,
+   "Das perfecto (he + Partizip) steht bei Zeitangaben, die noch nicht abgeschlossen sind: hoy, esta semana, este año, ya, todavía no.")
+mc("Welche Zeit drückt Vorzeitigkeit in der Vergangenheit aus („Als ich ankam, war der Zug schon abgefahren“)?",
+   ["pluscuamperfecto", "indefinido", "perfecto", "imperfecto"], 0,
+   "Cuando llegué, el tren ya había salido: Zuerst fuhr der Zug (pluscuamperfecto), danach kam ich an (indefinido).")
+match("Ordne die Signalwörter der passenden Zeit zu.",
+      [["ayer, anoche, el año pasado", "indefinido"], ["siempre, a menudo, de pequeño", "imperfecto"],
+       ["hoy, esta semana, todavía no", "perfecto"], ["ya, antes de, hasta entonces", "pluscuamperfecto"]],
+      "Signalwörter helfen, aber entscheidend ist, ob die Handlung abgeschlossen, andauernd, mit Gegenwartsbezug oder vorzeitig ist.")
+cloze("Setze die richtige Zeit ein: Ayer ___ (ir, yo) al mercado y ___ (comprar) fruta.", [["fui"], ["compré"]],
+      "ayer verlangt den indefinido: fui, compré.", strict=True)
+cloze("Setze die richtige Zeit ein: Esta mañana ___ (desayunar, yo) pan con queso. Hoy ___ (llegar, yo) tarde.",
+      [["he desayunado"], ["he llegado"]],
+      "esta mañana und hoy gehören noch zum aktuellen Tag: perfecto.", strict=True)
+cloze("Setze die richtige Zeit ein: Cuando era niña, ___ (vivir, yo) en un pueblo y ___ (jugar) en la calle con mis primos.",
+      [["vivía"], ["jugaba"]],
+      "Beschreibung der Kindheit, wiederholte Handlungen: imperfecto.", strict=True)
+cloze("Setze die richtige Zeit ein: Cuando Lea ___ (llegar) a la estación, el tren ya ___ (salir).",
+      [["llegó"], ["había salido"]],
+      "llegó = Ereignis (indefinido); había salido = vorzeitig (pluscuamperfecto).", strict=True)
+mc("Welcher Satz ist richtig? „Mientras yo ___ la cena, Ben ___ al teléfono.“",
+   ["preparaba / hablaba", "preparé / habló", "preparaba / habló", "preparé / hablaba"], 0,
+   "Zwei gleichzeitig andauernde Handlungen mit mientras stehen im imperfecto.")
+mc("Welcher Satz beschreibt eine Handlung, die eine andere unterbricht?",
+   ["Estaba leyendo cuando sonó el teléfono.", "Leí cuando sonaba el teléfono.", "Estuve leyendo cuando sonaba el teléfono.",
+    "Había leído cuando sonó el teléfono (gleichzeitig)."], 0,
+   "Hintergrund (andauernd) im imperfecto, unterbrechendes Ereignis im indefinido.")
+cloze("Hintergrund und Ereignis: Mientras ___ (cruzar, nosotros) la calle, un coche ___ (frenar) de repente.",
+      [["cruzábamos"], ["frenó"]],
+      "Andauernde Handlung (cruzábamos) und plötzliches Ereignis (frenó).", strict=True)
+mc("Welcher Satz ist richtig, wenn von der Uhrzeit in der Vergangenheit erzählt wird?",
+   ["Eran las ocho cuando llegué.", "Fueron las ocho cuando llegué.", "Han sido las ocho cuando llegué.", "Habían sido las ocho cuando llegué."], 0,
+   "Uhrzeit und Alter in der Vergangenheit stehen im imperfecto: Eran las ocho. Tenía diez años.")
+tf("Bei „Tenía diez años cuando me mudé a Jena“ ist „tenía“ richtig, weil das Alter als Zustand beschrieben wird.", True,
+   "Richtig. Alter, Wetter, Uhrzeit und Gefühle im Hintergrund stehen im imperfecto.")
+mc("Welcher Unterschied besteht zwischen „Conocí a Mia en 2020“ und „Conocía a Mia“?",
+   ["Das erste: Wir lernten uns kennen; das zweite: Ich kannte sie bereits.", "Kein Unterschied.",
+    "Das erste ist Gegenwart.", "Das zweite ist höflicher."], 0,
+   "Einige Verben ändern ihre Bedeutung: conocer, saber, querer, poder – im indefinido wird oft der Beginn oder das Ergebnis ausgedrückt.")
+match("Ordne die Bedeutungen zu.",
+      [["Supe la verdad.", "Ich erfuhr die Wahrheit."], ["Sabía la verdad.", "Ich kannte die Wahrheit."],
+       ["No quise ir.", "Ich weigerte mich zu gehen."], ["No quería ir.", "Ich wollte nicht gehen."],
+       ["Pude abrir la puerta.", "Es gelang mir, die Tür zu öffnen."]],
+      "Im indefinido betonen saber, querer und poder oft einen einzelnen Moment oder ein Ergebnis; im imperfecto den Zustand.")
+cloze("Bilde den indefinido: ir – yo ___, ser – ella ___, hacer – nosotros ___.",
+      [["fui"], ["fue"], ["hicimos"]],
+      "ir und ser sind im indefinido gleich: fui, fuiste, fue, fuimos, fuisteis, fueron. hacer: hice, hiciste, hizo, hicimos …", strict=True)
+es("Bilde den indefinido: tú (tener)", ["tuviste"], "tener: tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron.", strict=True)
+es("Bilde den indefinido: ellos (decir)", ["dijeron"], "decir: dije, dijiste, dijo, dijimos, dijisteis, dijeron (ohne i in -eron).", strict=True)
+es("Bilde den indefinido: él (pedir)", ["pidió"], "pedir (e → i in der 3. Person): pidió, pidieron.", strict=True)
+es("Bilde den indefinido: ella (dormir)", ["durmió"], "dormir (o → u in der 3. Person): durmió, durmieron.", strict=True)
+es("Bilde den indefinido: yo (leer)", ["leí"], "leer: leí, leíste, leyó, leímos, leísteis, leyeron.", strict=True)
+es("Bilde das imperfecto: nosotros (ir)", ["íbamos"], "Nur drei Verben sind im imperfecto unregelmäßig: ir (iba), ser (era), ver (veía).", strict=True)
+es("Bilde das imperfecto: yo (ser)", ["era"], "ser: era, eras, era, éramos, erais, eran.", strict=True)
+es("Bilde das imperfecto: ellos (ver)", ["veían"], "ver: veía, veías, veía, veíamos, veíais, veían.", strict=True)
+es("Bilde das perfecto: yo (hacer)", ["he hecho"], "hacer hat das unregelmäßige Partizip hecho.", strict=True)
+match("Ordne die unregelmäßigen Partizipien zu.", [["abrir", "abierto"], ["escribir", "escrito"], ["ver", "visto"], ["poner", "puesto"],
+                                                  ["volver", "vuelto"]],
+      "Unregelmäßig sind auch: decir – dicho, hacer – hecho, romper – roto, morir – muerto, descubrir – descubierto.")
+cloze("Bilde das pluscuamperfecto: Cuando llegamos, Jonas ya ___ (irse). Antes de la fiesta, yo no ___ (ver) a Mia.",
+      [["se había ido"], ["había visto"]],
+      "había + Partizip. Beim reflexiven Verb steht das Pronomen davor: se había ido.", strict=True)
+mc("Welche Aussage über das perfecto in Spanien und Lateinamerika stimmt?",
+   ["In Spanien sagt man häufiger „He comido“, in Lateinamerika oft „Comí“.", "Das perfecto gibt es nur in Lateinamerika.",
+    "In Spanien sagt man nie „He comido“.", "In Lateinamerika gibt es keinen indefinido."], 0,
+   "Regional ist die Verwendung unterschiedlich: In weiten Teilen Lateinamerikas benutzt man auch für heutige Ereignisse häufig den indefinido.")
+mc("Welche Zeit passt: „Hasta aquel día nunca ___ (yo, volar).“", ["había volado", "volé", "he volado", "volaba"], 0,
+   "hasta aquel día + nunca beschreibt die Vorzeitigkeit zu einem Zeitpunkt in der Vergangenheit: pluscuamperfecto.")
+mc("Welche Konstruktion drückt aus, dass man gerade etwas getan hat („Ich habe gerade gegessen“)?",
+   ["Acabo de comer.", "Acabé de comer (heute).", "Voy a comer.", "Acaba comer."], 0,
+   "acabar de + Infinitiv = gerade etwas getan haben. Acabo de comer = Ich habe gerade gegessen.")
+es("Übersetze: Ich habe gerade meine Mutter angerufen.", ["Acabo de llamar a mi madre.", "Acabo de llamar a mi mamá."],
+   "acabar de + Infinitiv. Vor Personenobjekten steht „a“: llamar a mi madre.", strict=True)
+mc("Welche Konstruktion drückt aus, dass etwas „schon lange“ andauert („Ich lerne seit zwei Jahren Spanisch“)?",
+   ["Llevo dos años estudiando español.", "Estudio dos años español.", "Estudié dos años español.", "He estudiado desde dos años español."], 0,
+   "llevar + Zeitraum + Gerundio oder desde hace + Zeitraum: Estudio español desde hace dos años.")
+es("Übersetze: Ich wohne seit drei Jahren in Erfurt.", ["Vivo en Erfurt desde hace tres años.", "Llevo tres años viviendo en Erfurt.",
+                                                        "Hace tres años que vivo en Erfurt.", "Llevo viviendo en Erfurt tres años.",
+                                                        "Llevo tres años en Erfurt."],
+   "Dauer bis heute: Präsens + desde hace + Zeitraum (oder hace + Zeitraum + que + Präsens).", strict=True)
+cloze("Ergänze „hace“, „desde“ oder „durante“: Viví en Sevilla ___ cinco años. Estudio inglés ___ 2018. Llegó ___ dos horas.",
+      [["durante"], ["desde"], ["hace"]],
+      "durante = Zeitspanne; desde = Beginn bis heute; hace = vor (zeitlicher Abstand).", strict=True)
+mc("Welcher Satz erzählt eine Geschichte im Vordergrund richtig?",
+   ["De repente, Lea abrió la puerta y vio una luz.", "De repente, Lea abría la puerta y veía una luz.",
+    "De repente, Lea había abierto la puerta y vio una luz.", "De repente, Lea abre la puerta y veía una luz."], 0,
+   "De repente führt ein Ereignis ein: indefinido (abrió, vio).")
+order("Ordne den Erzählabschnitt.", ["Era una noche fría y llovía mucho.", "Mia caminaba sola por la calle.",
+                                     "De repente oyó un ruido detrás de ella.", "Se dio la vuelta, pero no vio a nadie.",
+                                     "Entonces empezó a correr."],
+      "Erzählung: Hintergrund im imperfecto, Ereignisse im indefinido.")
+cloze("Erzähle: Aquella tarde ___ (hacer) sol, los niños ___ (jugar) en el parque, cuando de pronto ___ (empezar) a llover.",
+      [["hacía"], ["jugaban"], ["empezó"]], "Hintergrund: hacía, jugaban. Ereignis: empezó.", strict=True)
+mc("Welcher Satz ist stilistisch richtig für „Ich war müde und ging früh ins Bett“?",
+   ["Estaba cansado y me acosté temprano.", "Estuve cansado y me acostaba temprano.", "Estaba cansado y me acostaba temprano (einmal).",
+    "Había estado cansado y me acosté temprano."], 0,
+   "Zustand (estaba cansado) im imperfecto, abgeschlossene Handlung (me acosté) im indefinido.")
+tf("In „Ayer estuve en casa todo el día“ ist der indefinido richtig, obwohl die Handlung lange dauerte, weil sie abgeschlossen ist.", True,
+   "Richtig. Der indefinido drückt Abgeschlossenheit aus, nicht Kürze. Mit todo el día und anderen genauen Begrenzungen steht er oft.")
+mc("Welcher Satz ist richtig?", ["De niño, siempre comía mucha fruta.", "De niño, siempre comí mucha fruta.",
+                                 "De niño, siempre he comido mucha fruta.", "De niño, siempre había comido mucha fruta."], 0,
+   "siempre in der Vergangenheit als Gewohnheit → imperfecto.")
+multi("Welche Sätze benutzen den imperfecto richtig?", ["Cuando era joven, vivía en Chile.", "Ayer comía paella.", "Los sábados íbamos al mercado.",
+                                                      "De repente llegaba un coche."], [0, 2],
+      "Gewohnheiten und Zustände → imperfecto. Ayer und de repente verlangen indefinido (comí, llegó).")
+es("Übersetze: Als Kind las ich jeden Abend ein Buch.", ["De niño leía un libro cada noche.", "De niña leía un libro cada noche.",
+                                                          "Cuando era niño leía un libro cada noche.", "Cuando era niña leía un libro cada noche.",
+                                                          "De pequeño leía un libro cada noche.", "De pequeña leía un libro cada noche.",
+                                                          "De niño leía un libro todas las noches.", "De niña leía un libro todas las noches.",
+                                                          "Cuando era pequeño leía un libro cada noche.", "Cuando era pequeña leía un libro cada noche.",
+                                                          "De niño leía un libro todas las tardes."],
+   "Wiederholte Handlung in der Kindheit: imperfecto (leía).", strict=True)
+es("Übersetze: Gestern habe ich einen interessanten Film gesehen.", ["Ayer vi una película interesante.", "Ayer vi una peli interesante.",
+                                                                     "Ayer he visto una película interesante."],
+   "ayer → indefinido: vi (ver). Im Standard-Spanisch Spaniens ist he visto bei ayer nicht üblich.", strict=True)
+es("Übersetze: Er sagte, dass er schon gegessen hatte.", ["Dijo que ya había comido.", "Él dijo que ya había comido."],
+   "Indirekte Rede in der Vergangenheit: Vorzeitigkeit → pluscuamperfecto (había comido).", strict=True)
+cloze("Indirekte Rede: „Tengo hambre.“ → Ben dijo que ___ hambre. „Iré mañana.“ → Lea dijo que ___ al día siguiente.",
+      [["tenía"], ["iría"]],
+      "Bei der indirekten Rede in der Vergangenheit rutscht das Präsens ins imperfecto, das futuro ins condicional.", strict=True)
+mc("Welche Zeit steht in der indirekten Rede für „He terminado“ (Direkte Rede)?", ["había terminado", "terminé", "terminaba", "termino"], 0,
+   "perfecto und indefinido → pluscuamperfecto in der indirekten Rede der Vergangenheit.")
+tf("In „Me dijo que vendría“ steht „vendría“ für ein Futur aus der Sicht der Vergangenheit.", True,
+   "Richtig: Aus „Vendré“ wird in der indirekten Rede „dijo que vendría“.")
+mc("Welche Version ist richtig? Direkte Rede: „Estoy cansado“, dijo Jonas.",
+   ["Jonas dijo que estaba cansado.", "Jonas dijo que está cansado (immer).", "Jonas dijo que estuvo cansado (Zustand).", "Jonas dijo que estará cansado."], 0,
+   "Bei Verben des Sagens in der Vergangenheit wird die Zeit zurückgesetzt: Präsens → imperfecto.")
+free("Schreibe 6–8 Sätze über einen besonderen Tag in deiner Kindheit oder Jugend. Verwende imperfecto für Hintergrund und Gewohnheiten, "
+     "indefinido für Ereignisse und mindestens einmal das pluscuamperfecto.",
+     "Cuando tenía diez años, mi familia y yo fuimos al mar por primera vez. Hacía sol y el agua estaba fría. Mis padres no habían "
+     "viajado mucho antes, por eso estaban muy contentos. Yo jugaba en la arena, cuando de repente vi una gran ola. Corrí hacia mi padre "
+     "y él me abrazó. Aquel día aprendí a nadar. Nunca lo olvidaré.",
+     ["imperfecto für Hintergrund/Gewohnheiten", "indefinido für Ereignisse", "pluscuamperfecto mindestens einmal", "Zeitwechsel sinnvoll"])
+
+
+topic("q_pronombres")
+mc("Welches Pronomen ersetzt „el libro“ als direktes Objekt?", ["lo", "le", "la", "les"], 0,
+   "Direktes Objekt männlich Singular: lo. Weiblich: la; Plural: los, las.")
+mc("Welches Pronomen ersetzt „a mi hermana“ als indirektes Objekt?", ["le", "la", "lo", "se"], 0,
+   "Indirektes Objekt (wem?) Singular: le; Plural: les. Es gibt keine Geschlechtsunterscheidung.")
+es("Ersetze das direkte Objekt: Leo la novela. → ___ leo.", ["La"],
+   "novela ist weiblich: La leo. Das Pronomen steht vor dem konjugierten Verb.", "Direktes Objekt, weiblich Singular.", strict=True)
+es("Ersetze das direkte Objekt: Compramos los billetes. → ___ compramos.", ["Los"], "billetes ist männlich Plural: Los compramos.", strict=True)
+es("Ersetze das indirekte Objekt: Doy el regalo a Jonas. → ___ doy el regalo.", ["Le"], "indirektes Objekt Singular: Le doy el regalo.", strict=True)
+es("Ersetze beide Objekte: Doy el regalo a Jonas. → ___ ___ doy.", ["Se lo"],
+   "Vor lo, la, los, las wird le/les zu se: Se lo doy. Die Reihenfolge ist immer indirekt vor direkt.", strict=True)
+mc("Warum heißt es „Se lo doy“ und nicht „Le lo doy“?", ["Zwei Pronomen der 3. Person mit l- dürfen nicht aufeinander folgen.",
+                                                        "Weil „le“ nur im Plural steht.", "Weil lo immer vor le steht.",
+                                                        "Weil es im Spanischen kein „le“ gibt."], 0,
+   "Le lo / le la / les lo … sind unzulässig. Stattdessen steht se: Se lo explico.")
+mc("Welcher Satz ist richtig?", ["Me lo explicó.", "Lo me explicó.", "Me le explicó.", "Lo explicó me."], 0,
+   "Reihenfolge: indirektes Objekt vor direktem Objekt (Me lo explicó). Merkhilfe: „I-D“ – indirecto vor directo.")
+es("Ersetze beide Objekte: Mia da la llave a nosotros. → Mia ___ ___ da.", ["nos la"],
+   "indirektes Objekt (nos), dann direktes Objekt (la): Mia nos la da.", strict=True)
+mc("Welcher Satz ist richtig? (Ich will es ihr geben.)", ["Quiero dárselo.", "Quiero dar lo se.", "Quiero se darlo.", "Quiero darse lo."], 0,
+   "Beim Infinitiv hängt man die Pronomen an (dárselo, mit Akzent) oder stellt sie vor das konjugierte Verb (Se lo quiero dar).")
+es("Hänge die Pronomen an: Voy a decir la verdad a ellos. → Voy a ___.", ["decírsela"],
+   "Die Pronomen werden an den Infinitiv gehängt: decírsela (se la). Der Akzent bleibt auf der betonten Silbe.", strict=True)
+es("Wo steht das Pronomen beim Gerundio? Estoy leyendo la carta. → Estoy ___.", ["leyéndola", "leyendola"],
+   "Beim Gerundio kann man das Pronomen anhängen (leyéndola, mit Akzent) oder vorstellen (La estoy leyendo).", strict=True)
+mc("Welcher Satz ist richtig (Gerundio)?", ["Lo estoy haciendo. / Estoy haciéndolo.", "Estoy lo haciendo.", "Lo haciendo estoy.", "Estoy haciendo lo."], 0,
+   "Die Pronomen stehen entweder vor der Verbgruppe oder hängen am Gerundio (mit Akzent).")
+match("Ordne den Imperativ mit Pronomen zu.",
+      [["Gib es mir!", "¡Dámelo!"], ["Sag es ihm!", "¡Díselo!"], ["Schreib es ihr nicht!", "¡No se lo escribas!"],
+       ["Setz dich!", "¡Siéntate!"], ["Lies es!", "¡Léelo!"]],
+      "Beim bejahten Imperativ hängt man Pronomen an, beim verneinten stehen sie davor: ¡Dímelo! – ¡No me lo digas!")
+mc("Welcher Imperativ ist richtig (verneint)?", ["¡No me lo digas!", "¡No dímelo!", "¡No dímelo digas!", "¡No lo me digas!"], 0,
+   "Verneinter Imperativ: Pronomen davor, Verb im Subjuntivo: No me lo digas.")
+mc("Welche Pronomenform steht nach einer Präposition (außer con, entre, según)?", ["mí, ti, él …", "me, te, lo …", "yo, tú, él …", "le, les"], 0,
+   "Nach Präpositionen: para mí, a ti, de él. Ausnahmen: conmigo, contigo, consigo; entre tú y yo; según yo.")
+cloze("Ergänze: Este regalo es para ___ (ich). ¿Quieres venir con ___ (ich)? Voy contigo, no voy sin ___ (du).",
+      [["mí"], ["conmigo"], ["ti"]],
+      "para mí, conmigo (kein „con mí“), sin ti.", strict=True)
+tf("Im Satz „A mí me gusta el cine“ ist „a mí“ nur eine Betonung, nicht obligatorisch.", True,
+   "Richtig. me gusta genügt; a mí hebt die Person hervor oder grenzt ab: A mí me gusta, a ti no.")
+mc("Welcher Satz ist richtig? „Les dije a mis amigos …“", ["Les dije a mis amigos la verdad.", "Lo dije a mis amigos la verdad.",
+                                                         "Los dije a mis amigos la verdad.", "Dije les a mis amigos la verdad."], 0,
+   "Das indirekte Objekt wird im Spanischen häufig verdoppelt: Les dije a mis amigos …")
+cloze("Ergänze die Pronomen: ¿Has visto a Ana? – Sí, ___ he visto esta mañana. ¿Le has dado el libro a Ana? – Sí, ___ he dado.",
+      [["la"], ["se lo"]],
+      "Personen als direktes Objekt: la (a Ana). Für Buch + Ana: se lo.", strict=True)
+mc("Welches Pronomen steht bei „conocer a alguien“, „invitar a alguien“?", ["Direktes Objekt: lo/la", "Indirektes Objekt: le", "Reflexiv: se", "Kein Pronomen"], 0,
+   "conocer und invitar haben ein direktes Objekt: La conozco, Lo invito. Bei „wem?“-Verben wie escribir, decir steht dagegen le.")
+mc("Welches Verb steht mit indirektem Objekt (le/les)?", ["gustar", "ver", "conocer", "invitar"], 0,
+   "gustar, doler, encantar, parecer, interesar: Le gusta el chocolate. Ver, conocer und invitar haben ein direktes Objekt.")
+cloze("Ergänze „lo, la, le, les“: A Ben ___ duele la cabeza. A Mia y Lea ___ encantan los gatos. ___ veo todos los días (a Ben).",
+      [["le"], ["les"], ["Lo"]],
+      "doler und encantar: indirektes Objekt. ver a alguien: direktes Objekt (lo).", strict=True)
+mc("Welche Relativpronomen passen? „El chico ___ vive al lado es mi amigo.“", ["que", "quien", "cuyo", "donde"], 0,
+   "que ist das häufigste Relativpronomen für Personen und Sachen: El chico que vive al lado …")
+mc("Wann steht „quien“?", ["Nach Präposition oder in nicht-einschränkenden Nebensätzen bei Personen.", "Nur für Sachen.", "Nie nach Präposition.",
+                           "Nur bei Fragen ohne Verb."], 0,
+   "El chico con quien hablé … ; Mi hermano, quien vive en Madrid, … Bei Personen nach Präposition steht quien (oder el que).")
+cloze("Ergänze das Relativpronomen: La ciudad ___ nací se llama Jena. El profesor con ___ hablé es muy amable.",
+      [["donde", "en la que", "en que"], ["quien", "el que"]],
+      "donde (Ort) oder en la que; Person nach Präposition: con quien / con el que.", strict=True)
+mc("Welcher Satz ist richtig? „La película, ___ título no recuerdo, trata de la Guerra Civil.“", ["cuyo", "cuya", "que su", "de la que su"], 0,
+   "cuyo richtet sich nach dem folgenden Nomen (título → männlich Singular): cuyo.")
+cloze("Setze das richtige „cuyo“ ein: Conozco a una escritora ___ libros son famosos. Es un pueblo ___ iglesia es muy antigua.",
+      [["cuyos"], ["cuya"]],
+      "cuyo/cuya/cuyos/cuyas stimmen mit dem Besitztum überein, nicht mit dem Besitzer.", strict=True)
+mc("Was bedeutet „lo que“ in „Lo que me gusta es el mar“?", ["das, was", "den, der", "wie", "damit"], 0,
+   "lo que = „das, was“ (bezieht sich auf eine Aussage oder unbestimmte Sache).")
+es("Übersetze: Alles, was er sagt, ist wahr.", ["Todo lo que dice es verdad.", "Todo lo que él dice es verdad.", "Todo lo que dice es cierto.",
+                                                "Todo lo que él dice es cierto."],
+   "todo lo que = alles, was.", strict=True)
+tf("In „El libro que leo es interesante“ darf man „que“ weglassen.", False,
+   "Falsch. Im Spanischen ist das Relativpronomen nie weglassbar (anders als im Englischen).")
+multi("Welche Konnektoren drücken einen Gegensatz aus?", ["sin embargo", "no obstante", "por lo tanto", "en cambio", "además"], [0, 1, 3],
+      "sin embargo, no obstante, en cambio = Gegensatz. por lo tanto = Folge, además = Ergänzung.")
+match("Ordne die Konnektoren ihrer Funktion zu.",
+      [["por consiguiente", "Folge"], ["a pesar de", "Einräumung"], ["en primer lugar", "Aufzählung"], ["es decir", "Erklärung"],
+       ["por un lado … por otro lado", "Gegenüberstellung"]],
+      "Konnektoren machen Texte kohärent: Sie sind für Argumentation und Erörterung wichtig.")
+cloze("Ergänze mit „aunque, porque, por eso, mientras que“: Estudio español ___ me gusta. Mi hermano vive en Berlín ___ yo vivo en Jena. Estoy cansado, ___ me voy a dormir.",
+      [["porque"], ["mientras que"], ["por eso"]],
+      "porque = Grund; mientras que = Gegensatz; por eso = Folge.", strict=True)
+mc("Welcher Konnektor leitet eine Einräumung ein?", ["a pesar de que", "puesto que", "así que", "dado que"], 0,
+   "a pesar de que (obwohl) + Indikativ oder Subjuntivo. puesto que, dado que = weil; así que = also.")
+mc("Welche Konstruktion steht nach „a pesar de“?", ["Nomen oder Infinitiv: a pesar de la lluvia", "Subjuntivo ohne que", "Konjunktiv-Futur", "nur Gerundio"], 0,
+   "a pesar de + Nomen/Infinitiv; a pesar de que + Verb im Nebensatz.")
+es("Übersetze: Obwohl es regnete, gingen wir spazieren.", ["Aunque llovía, salimos a pasear.", "A pesar de que llovía, salimos a pasear.",
+                                                           "Aunque llovía, fuimos a pasear.", "A pesar de que llovía, fuimos a pasear.",
+                                                           "Aunque llovía, dimos un paseo.", "A pesar de que llovía, dimos un paseo.",
+                                                           "Aunque estaba lloviendo, salimos a pasear."],
+   "aunque + Indikativ = tatsächliche Tatsache. Hintergrund im imperfecto: llovía.", strict=True)
+mc("Welcher Satz drückt einen Zweck aus?", ["Estudio para aprobar el examen.", "Estudio porque aprobar el examen.", "Estudio por aprobar el examen (Zweck).",
+                                           "Estudio a aprobar el examen."], 0,
+   "para + Infinitiv bei gleichem Subjekt; para que + Subjuntivo bei verschiedenen Subjekten.")
+cloze("Ergänze „para“ oder „para que“: Vamos al mercado ___ comprar verdura. Lea explica la tarea ___ todos la entiendan.",
+      [["para"], ["para que"]],
+      "Gleiches Subjekt → para + Infinitiv. Verschiedene Subjekte → para que + Subjuntivo.", strict=True)
+mc("Welche Präposition passt? „Pienso ___ mi futuro.“ (Ich denke an meine Zukunft)", ["en", "de", "a", "por"], 0,
+   "pensar en = denken an; pensar de = halten von; pensar + Infinitiv = vorhaben.")
+match("Verben mit festen Präpositionen: Ordne zu.", [["soñar con", "träumen von"], ["depender de", "abhängen von"], ["acordarse de", "sich erinnern an"],
+                                                    ["participar en", "teilnehmen an"], ["preocuparse por", "sich Sorgen machen um"]],
+      "Die Präposition muss man mit dem Verb lernen und sie entspricht oft nicht der deutschen.")
+es("Übersetze: Ich träume davon, in Spanien zu studieren.", ["Sueño con estudiar en España.", "Yo sueño con estudiar en España."],
+   "soñar con + Infinitiv.", strict=True)
+cloze("Ergänze die Präposition: Me acuerdo ___ mi primer viaje. Depende ___ la situación. Participo ___ un proyecto.",
+      [["de"], ["de"], ["en"]],
+      "acordarse de, depender de, participar en.", strict=True)
+tf("In „Se lo dije a Lea“ ist „se“ ein Reflexivpronomen.", False,
+   "Falsch. se ersetzt hier le (zur Vermeidung von le lo). Es ist ein sogenanntes „Ersatz-se“.")
+mc("Welche Bedeutung hat „se“ in „Se venden pisos“?", ["Passiv/unpersönlich (Pisos werden verkauft)", "Reflexiv", "indirektes Objekt", "Besitz"], 0,
+   "Das passivische se: Das Verb richtet sich nach dem Nomen: Se vende un piso, se venden pisos.")
+es("Übersetze: Man spricht hier Spanisch.", ["Aquí se habla español.", "Se habla español aquí."], "Passiv-se: se habla.", strict=True)
+mc("Wie sagt man „Man muss pünktlich sein“ unpersönlich?", ["Hay que ser puntual.", "Se hay que ser puntual.", "Tiene que ser puntual uno.", "Es que puntual."], 0,
+   "Hay que + Infinitiv drückt eine allgemeine Notwendigkeit aus. Persönlich: tener que + Infinitiv.")
+free("Argumentiere in 6–8 Sätzen mit Konnektoren (z. B. en primer lugar, sin embargo, por eso, a pesar de que): Sollten Schülerinnen und "
+     "Schüler in der Oberstufe mehr Mitspracherecht bei der Unterrichtsgestaltung haben?",
+     "En primer lugar, creo que los alumnos deberían participar más, porque conocen sus necesidades. Además, aprendemos mejor cuando "
+     "nos interesan los temas. Sin embargo, los profesores tienen la experiencia para organizar los contenidos. Por eso, lo mejor sería "
+     "decidir juntos. A pesar de que a veces hay opiniones muy distintas, un diálogo respetuoso siempre ayuda. En conclusión, la "
+     "participación mejora el ambiente de clase.",
+     ["klare Position", "mindestens vier Konnektoren", "Argumente begründet", "Schluss vorhanden"])
+
+
+topic("q_historia")
+mc("Welche Hochkultur lebte in Mexiko und hatte ihre Hauptstadt Tenochtitlan?", ["die Azteken", "die Inka", "die Maya", "die Olmeken"], 0,
+   "Die Azteken (Mexica) gründeten Tenochtitlan auf einer Insel im Texcoco-See. Heute steht dort Mexiko-Stadt.")
+mc("Welche Hochkultur hatte ihr Zentrum in Cusco in den Anden?", ["die Inka", "die Azteken", "die Maya", "die Tolteken"], 0,
+   "Die Inka beherrschten im 15. Jahrhundert ein großes Reich in den Anden. Ihre Sprache ist Quechua; Machu Picchu gehört zu ihrem Erbe.")
+mc("Wo lebten die Maya?", ["Yucatán, Guatemala und Belize", "in den Anden Perus", "auf den Kanaren", "in der Pampa Argentiniens"], 0,
+   "Die Maya prägten die Region im Südosten Mexikos und Mittelamerikas, z. B. mit der Stadt Chichén Itzá.")
+match("Ordne die Hochkulturen ihren Orten zu.", [["los aztecas", "Tenochtitlan"], ["los incas", "Cusco"], ["los mayas", "Chichén Itzá"],
+                                                ["los romanos", "Mérida (Hispania)"], ["los árabes", "Córdoba (Al-Ándalus)"]],
+      "Die Römer prägten Hispania, die Araber Al-Ándalus (ab 711). In Amerika entstanden vor der Ankunft der Europäer eigene Hochkulturen.")
+mc("In welchem Jahr kam Christoph Kolumbus erstmals nach Amerika?", ["1492", "1453", "1519", "1588"], 0,
+   "1492 segelte Kolumbus im Auftrag der Katholischen Könige nach Westen und erreichte die Karibik.")
+mc("Welches Ereignis ereignete sich in Spanien ebenfalls 1492?", ["die Eroberung Granadas", "der Tod Francos", "die Unabhängigkeit Mexikos", "der Beginn des Bürgerkriegs"], 0,
+   "Mit der Einnahme Granadas endete 1492 die Reconquista, die christliche Rückeroberung der Iberischen Halbinsel.")
+tf("Die Reconquista begann 711 und endete 1492 mit der Einnahme Granadas.", False,
+   "Falsch. 711 begann die arabische Eroberung. Die Reconquista begann nach dem Sieg bei Covadonga (um 722) und endete 1492.")
+mc("Wer waren die „Reyes Católicos“?", ["Isabella I. von Kastilien und Ferdinand II. von Aragón", "Karl V. und Philipp II.", "Franco und Juan Carlos",
+                                        "Alfons X. und Jakob I."], 0,
+   "Die Katholischen Könige einten Kastilien und Aragón durch ihre Heirat (1469) und förderten die Reise von Kolumbus.")
+cloze("Setze in den indefinido: Cristóbal Colón ___ (llegar) a América en 1492. Los españoles ___ (conquistar) el Imperio azteca entre 1519 y 1521.",
+      [["llegó"], ["conquistaron"]],
+      "Historische, abgeschlossene Ereignisse stehen im indefinido: llegó, conquistaron.", strict=True)
+mc("Wer eroberte das Aztekenreich?", ["Hernán Cortés", "Francisco Pizarro", "Simón Bolívar", "Pedro de Valdivia"], 0,
+   "Hernán Cortés landete 1519 in Mexiko; 1521 fiel Tenochtitlan. Pizarro eroberte ab 1532 das Inkareich.")
+mc("Wer führte die Eroberung des Inkareichs an?", ["Francisco Pizarro", "Hernán Cortés", "José de San Martín", "Juan Ponce de León"], 0,
+   "Pizarro nahm 1532 den Inkaherrscher Atahualpa gefangen.")
+mc("Was war die „encomienda“?", ["ein koloniales System, in dem Kolonisten Indigene zur Arbeit heranzogen", "ein Handelsabkommen mit Portugal",
+                                 "eine spanische Steuer auf Wein", "eine Universität in Mexiko"], 0,
+   "Die encomienda gab Kolonisten das Recht auf Arbeit und Tribut der indigenen Bevölkerung; sie wurde heftig kritisiert.")
+mc("Welcher Dominikaner verteidigte im 16. Jahrhundert die Rechte der Indigenen?", ["Bartolomé de las Casas", "Hernán Cortés", "Miguel de Cervantes", "Carlos V"], 0,
+   "Las Casas beschrieb in der „Brevísima relación de la destrucción de las Indias“ (1552) die Gewalt gegen Indigene.")
+mc("Was regelte der Vertrag von Tordesillas (1494)?", ["die Aufteilung der Einflusssphären zwischen Spanien und Portugal", "das Ende des Bürgerkriegs",
+                                                      "den Beitritt zur EU", "die Gründung Madrids"], 0,
+   "Spanien und Portugal teilten die neu entdeckten Gebiete entlang einer Linie. Deshalb spricht man in Brasilien Portugiesisch.")
+tf("Brasilien spricht Portugiesisch, weil es in der Kolonialzeit zum portugiesischen Einflussbereich gehörte.", True,
+   "Richtig. Fast alle anderen Länder Südamerikas haben Spanisch als Amtssprache.")
+mc("Welches Werk von Cervantes gilt als Meilenstein der Weltliteratur?", ["Don Quijote de la Mancha", "Cien años de soledad", "La casa de Bernarda Alba",
+                                                                       "El Lazarillo de Tormes"], 0,
+   "Der erste Teil des „Don Quijote“ erschien 1605. Cervantes gehört zum Siglo de Oro, dem Goldenen Zeitalter der spanischen Kultur.")
+mc("Was bezeichnet „Siglo de Oro“?", ["das Goldene Zeitalter von Literatur und Kunst im 16. und 17. Jahrhundert", "den Goldrausch in Kalifornien",
+                                      "die Zeit nach Franco", "die Herrschaft der Mauren"], 0,
+   "Im Siglo de Oro wirkten Cervantes, Lope de Vega, Velázquez und El Greco.")
+mc("Wer war eine führende Gestalt der Unabhängigkeitskriege in Südamerika?", ["Simón Bolívar", "Pedro Sánchez", "Hernán Cortés", "Juan Carlos I"], 0,
+   "Bolívar („El Libertador“) führte um 1810–1825 die Befreiung von Venezuela, Kolumbien, Ecuador, Peru und Bolivien an.")
+mc("Welcher General befreite Argentinien, Chile und Peru?", ["José de San Martín", "Francisco Franco", "Hernán Cortés", "Diego Velázquez"], 0,
+   "San Martín überquerte 1817 die Anden und trug zur Unabhängigkeit Argentiniens, Chiles und Perus bei.")
+cloze("Ergänze: Mexiko ___ (independizarse) de España en 1821. Los países latinoamericanos ___ (conseguir) su independencia en el siglo XIX.",
+      [["se independizó"], ["consiguieron"]],
+      "independizarse ist reflexiv: se independizó. consiguieron: indefinido Plural.", strict=True)
+order("Ordne die Ereignisse zeitlich.", ["711: Die Araber erobern große Teile der Iberischen Halbinsel.", "1492: Granada fällt, Kolumbus erreicht Amerika.",
+                                        "1521: Die Spanier erobern Tenochtitlan.", "1605: Der erste Teil des „Don Quijote“ erscheint.",
+                                        "1810: Die Unabhängigkeitskriege in Lateinamerika beginnen."],
+      "Das Mittelalter (711), die Zeit der Entdeckungen (1492), Eroberungen (1521), das Goldene Zeitalter (1605) und die Befreiung der Kolonien (ab 1810).")
+mc("Wann wurde die Zweite Spanische Republik ausgerufen?", ["1931", "1898", "1936", "1975"], 0,
+   "Am 14. April 1931 dankte König Alfons XIII. praktisch ab; die Segunda República begann.")
+mc("Wann begann der Spanische Bürgerkrieg?", ["1936", "1931", "1939", "1945"], 0,
+   "Der Bürgerkrieg dauerte von 1936 bis 1939. Er begann mit einem Militärputsch gegen die Republik.")
+mc("Wer regierte Spanien nach dem Bürgerkrieg bis 1975 als Diktator?", ["Francisco Franco", "Juan Carlos I.", "Felipe González", "Adolfo Suárez"], 0,
+   "Francisco Franco war „Caudillo“ von 1939 bis zu seinem Tod 1975.")
+mc("Welches Werk von Pablo Picasso erinnert an die Bombardierung einer baskischen Stadt im Jahr 1937?", ["Guernica", "Las Meninas", "La persistencia de la memoria",
+                                                                                                         "El Grito"], 0,
+   "Das Gemälde Guernica (1937) ist ein Symbol gegen den Krieg. Es hängt im Museo Reina Sofía in Madrid.")
+tf("Der Maler von „Las Meninas“ (1656) ist Pablo Picasso.", False,
+   "Falsch. Las Meninas stammt von Diego Velázquez. Picasso malte Guernica.")
+mc("Was bedeutet „la Transición“?", ["der friedliche Übergang von der Diktatur zur Demokratie nach 1975", "der Wechsel von der Peseta zum Euro",
+                                     "der Beitritt zur NATO", "die Wiedervereinigung Spaniens"], 0,
+   "Nach Francos Tod führten König Juan Carlos I., Adolfo Suárez und viele politische Kräfte Spanien in die Demokratie.")
+mc("Wann trat die spanische Verfassung in Kraft?", ["1978", "1975", "1986", "1992"], 0,
+   "Die Verfassung von 1978 wurde in einem Referendum angenommen. Sie definiert Spanien als parlamentarische Monarchie.")
+mc("Welche Staatsform hat Spanien heute?", ["parlamentarische Monarchie", "Präsidialrepublik", "absolute Monarchie", "Militärregierung"], 0,
+   "Seit 2014 ist Felipe VI. König. Regierungschef ist der Ministerpräsident (presidente del Gobierno).")
+mc("In welchem Jahr trat Spanien der Europäischen Gemeinschaft (heute EU) bei?", ["1986", "1975", "1978", "2002"], 0,
+   "Spanien und Portugal traten am 1. Januar 1986 bei. 2002 wurde der Euro als Bargeld eingeführt.")
+cloze("Setze in den indefinido: En 1975 ___ (morir) Franco, y Juan Carlos I ___ (convertirse) en rey. En 1978 los españoles ___ (aprobar) la Constitución.",
+      [["murió"], ["se convirtió"], ["aprobaron"]],
+      "Historische Ereignisse: murió, se convirtió, aprobaron.", strict=True)
+cloze("Setze in den imperfecto: Durante la dictadura, no ___ (haber) libertad de prensa y muchas personas no ___ (poder) expresar sus ideas.",
+      [["había"], ["podían"]],
+      "Beschreibung eines länger andauernden Zustands → imperfecto: había, podían.", strict=True)
+mc("Welches Ereignis fand 1981 in Spanien statt?", ["der Putschversuch vom 23. Februar („23-F“)", "der Beginn des Bürgerkriegs", "der Beitritt zur EU", "die Olympischen Spiele"], 0,
+   "Beim 23-F stürmten Militärs das Parlament. König Juan Carlos stellte sich im Fernsehen gegen den Putsch, und die Demokratie blieb bestehen.")
+mc("Welche Stadt war Gastgeber der Olympischen Spiele 1992 und der Weltausstellung in Sevilla im selben Jahr?", ["Barcelona", "Madrid", "Valencia", "Bilbao"], 0,
+   "1992 war ein Jahr, das Spaniens Öffnung zeigte: Olympiade in Barcelona, Expo in Sevilla.")
+mc("Welches Datum gilt als Beginn des Militärputsches in Chile?", ["11. September 1973", "6. Dezember 1978", "20. November 1975", "24. März 1976"], 0,
+   "Am 11. September 1973 stürzte das Militär unter Augusto Pinochet die Regierung von Salvador Allende.")
+mc("Wie nennt man die Gruppe von Müttern in Buenos Aires, die nach Verschwundenen suchten?", ["Madres de Plaza de Mayo", "Mujeres de Cibeles",
+                                                                                              "Hijas de la Alhambra", "Abuelas de Sol"], 0,
+   "Seit 1977 versammelten sich die „Madres“ jeden Donnerstag auf der Plaza de Mayo und forderten Informationen über ihre „desaparecidos“.")
+mc("Von wann bis wann dauerte die letzte Militärdiktatur in Argentinien?", ["1976–1983", "1936–1939", "1939–1975", "1973–1990"], 0,
+   "Ab 1976 herrschte eine Militärjunta; 1983 kehrte Argentinien zur Demokratie zurück.")
+mc("Wie heißen Menschen, die unter Diktaturen spurlos verschwanden, auf Spanisch?", ["los desaparecidos", "los exiliados", "los emigrantes", "los refugiados"], 0,
+   "desaparecidos = Verschwundene. exiliados = im Exil Lebende.")
+match("Ordne die Begriffe ihrer Bedeutung zu.", [["la dictadura", "die Diktatur"], ["la democracia", "die Demokratie"], ["el golpe de Estado", "der Staatsstreich"],
+                                                ["el exilio", "das Exil"], ["la constitución", "die Verfassung"]],
+      "Diese Begriffe brauchst du, wenn du über politische Geschichte sprichst.")
+es("Übersetze: Nach dem Tod Francos begann in Spanien die Demokratie.", ["Después de la muerte de Franco, empezó la democracia en España.",
+                                                                      "Tras la muerte de Franco, empezó la democracia en España.",
+                                                                      "Después de la muerte de Franco, comenzó la democracia en España.",
+                                                                      "Tras la muerte de Franco, comenzó la democracia en España.",
+                                                                      "Después de la muerte de Franco, la democracia empezó en España.",
+                                                                      "Después de la muerte de Franco empezó la democracia en España.",
+                                                                      "Tras la muerte de Franco empezó la democracia en España."],
+   "Historische Ereignisse im indefinido: empezó oder comenzó.", strict=True)
+es("Übersetze: Die Diktatur dauerte fast vierzig Jahre.", ["La dictadura duró casi cuarenta años."], "durar im indefinido: duró.", strict=True)
+tf("Während der Franco-Zeit war Spanien eine Demokratie mit freien Wahlen.", False,
+   "Falsch. Es gab keine freien Wahlen und keine Pressefreiheit. Erst nach 1975 entstand eine Demokratie; die ersten freien Wahlen fanden 1977 statt.")
+short("In welchem Jahr fanden die ersten freien Wahlen nach Francos Tod statt?", ["1977"],
+      "Am 15. Juni 1977 wurde gewählt. Ein Jahr später folgte die Verfassung von 1978.")
+short("In welchem Jahr starb Franco?", ["1975"], "Franco starb am 20. November 1975.")
+short("Wie viele Jahre dauerte der Spanische Bürgerkrieg?", ["3", "drei", "3 Jahre", "drei Jahre"], "Von 1936 bis 1939, also etwa drei Jahre.")
+mc("Was war Al-Ándalus?", ["die muslimisch beherrschten Teile der Iberischen Halbinsel im Mittelalter", "ein Ort in Argentinien",
+                           "ein spanischer König", "eine Universität in Salamanca"], 0,
+   "Al-Ándalus bestand von 711 bis 1492. Córdoba und Granada waren bedeutende Zentren; viele spanische Wörter stammen aus dem Arabischen (z. B. azúcar, aceite).")
+multi("Welche Wörter stammen aus dem Arabischen?", ["azúcar", "aceituna", "almohada", "casa", "mesa"], [0, 1, 2],
+      "Viele Wörter mit al- oder az- stammen aus dem Arabischen: azúcar, aceituna, almohada. casa und mesa stammen aus dem Lateinischen.")
+mc("Welche Aussage zur Bedeutung der spanischen Sprache ist richtig?", ["Spanisch ist in über 20 Ländern Amtssprache.", "Spanisch wird nur in Spanien gesprochen.",
+                                                                       "Spanisch ist nur in Südamerika Amtssprache.", "Spanisch gibt es nicht in Afrika."], 0,
+   "Spanisch ist in Spanien, Hispanoamerika und Äquatorialguinea (Afrika) Amtssprache; in den USA sprechen es Millionen Menschen.")
+free("Wähle eine historische Epoche (z. B. Eroberung Amerikas, Bürgerkrieg, Transición) und beschreibe sie in 6–8 Sätzen mit indefinido und imperfecto. "
+     "Nenne wichtige Daten und Personen und gib am Ende eine kurze Bewertung.",
+     "La Transición fue el período después de la muerte de Franco en 1975. Antes, no había libertad política y los partidos estaban prohibidos. "
+     "El rey Juan Carlos I apoyó el cambio y Adolfo Suárez dirigió el gobierno. En 1977 se celebraron las primeras elecciones libres y en 1978 "
+     "los españoles aprobaron la Constitución. En 1981 hubo un intento de golpe de Estado, pero la democracia se mantuvo. Creo que fue un proceso "
+     "importante, aunque no todos estaban de acuerdo con todos los pasos.",
+     ["Daten und Personen korrekt", "indefinido für Ereignisse", "imperfecto für Hintergrund", "eigene Bewertung"])
+
+
+topic("q_europa")
+mc("In wie viele autonome Gemeinschaften (comunidades autónomas) ist Spanien gegliedert?", ["17", "9", "16", "50"], 0,
+   "Spanien hat 17 comunidades autónomas und zwei autonome Städte (Ceuta und Melilla).")
+match("Ordne die Region ihrer Hauptstadt zu.", [["Cataluña", "Barcelona"], ["Galicia", "Santiago de Compostela"], ["Andalucía", "Sevilla"],
+                                               ["Aragón", "Zaragoza"], ["Asturias", "Oviedo"]],
+      "Jede Autonomie hat eine eigene Hauptstadt mit Regionalregierung und Parlament.")
+match("Ordne die Regionalsprache der Region zu.", [["el catalán", "Cataluña"], ["el gallego", "Galicia"], ["el euskera", "País Vasco"],
+                                                  ["el valenciano", "Comunidad Valenciana"], ["el aranés", "Valle de Arán"]],
+      "In diesen Regionen sind die Regionalsprachen neben dem Kastilischen (castellano) offiziell.")
+mc("Wie nennt man Spanisch in Spanien auch, um es von den Regionalsprachen zu unterscheiden?", ["castellano", "latín", "andaluz", "portugués"], 0,
+   "castellano geht auf das Königreich Kastilien zurück und ist die gesamtspanische Amtssprache.")
+tf("Das Baskische (euskera) ist mit dem Spanischen eng verwandt, weil beide romanische Sprachen sind.", False,
+   "Falsch. Das Baskische ist keine romanische Sprache und mit keiner bekannten Sprache verwandt. Katalanisch und Galicisch sind dagegen romanisch.")
+mc("Welche Sprache verbindet Galicien eng mit Portugal?", ["das Galicische (gallego)", "das Baskische", "das Katalanische", "das Okzitanische"], 0,
+   "gallego und portugués sind sich sehr ähnlich, beide stammen aus dem mittelalterlichen Galicisch-Portugiesischen.")
+mc("Was bedeutet „bilingüe“?", ["zweisprachig", "einsprachig", "mehrsprachig mit mindestens vier Sprachen", "sprachlos"], 0,
+   "una región bilingüe = eine Region, in der zwei Sprachen offiziell sind.")
+cloze("Ergänze: En Cataluña ___ (hablarse) catalán y castellano. En muchas escuelas los alumnos ___ (aprender) las dos lenguas.",
+      [["se habla"], ["aprenden"]],
+      "Passiv/unpersönlich: se habla. Subjekt los alumnos → aprenden.", strict=True)
+mc("Welches Ereignis markiert die EU-Mitgliedschaft Spaniens und Portugals?", ["der Beitritt 1986", "die Unterzeichnung der Verfassung 1978", "die Einführung des Euro 1999",
+                                                                             "die Olympiade 1992"], 0,
+   "1986 traten Spanien und Portugal der Europäischen Gemeinschaft bei. Davor war Spanien durch die Diktatur isoliert.")
+mc("Was ermöglicht das Schengen-Abkommen?", ["Reisen ohne regelmäßige Grenzkontrollen zwischen den Mitgliedstaaten", "gemeinsame Verteidigung", "eine gemeinsame Sprache",
+                                             "kostenlose Universitäten"], 0,
+   "Spanien gehört seit 1995 zum Schengen-Raum, ebenso Deutschland. Man spricht von „la libre circulación de personas“.")
+mc("Seit wann zahlt man in Spanien mit Euro (Bargeld)?", ["2002", "1986", "1999", "2008"], 0,
+   "Der Euro wurde 2002 als Bargeld eingeführt. Davor war die Peseta Währung.")
+mc("Welches EU-Programm ermöglicht Studierenden einen Auslandsaufenthalt?", ["Erasmus", "Schengen", "Horizon Europe", "Euro"], 0,
+   "Erasmus gibt es seit 1987. Spanien ist eines der beliebtesten Ziele für Austauschstudierende.")
+es("Übersetze: Viele deutsche Jugendliche machen ein Auslandsjahr in Spanien.", ["Muchos jóvenes alemanes hacen un año en el extranjero en España.",
+                                                                                  "Muchos jóvenes alemanes pasan un año en el extranjero en España.",
+                                                                                  "Muchos jóvenes alemanes hacen un año en España.",
+                                                                                  "Muchos jóvenes alemanes pasan un año en España.",
+                                                                                  "Muchos jóvenes alemanes hacen un año en el extranjero, en España.",
+                                                                                  "Muchos jóvenes alemanes hacen un intercambio de un año en España."],
+   "Das Auslandsjahr = un año en el extranjero. jóvenes (ohne Akzent im Singular joven).", strict=True)
+mc("Wie viele Jahre dauert der „Bachillerato“ in Spanien?", ["2", "3", "4", "6"], 0,
+   "Der Bachillerato dauert zwei Jahre (etwa 16–18 Jahre) und führt zu den Hochschulzugangsprüfungen („Selectividad“, offiziell PAU/EBAU/EvAU).")
+mc("Mit welcher Prüfung beantragt man in Spanien den Zugang zur Universität?", ["Selectividad (PAU)", "Abitur", "Matura", "Baccalauréat"], 0,
+   "Die Selectividad wird in Spanien nach dem Bachillerato abgelegt. Das deutsche Gegenstück ist das Abitur.")
+match("Ordne die Bildungsbegriffe zu.", [["el colegio", "die Schule"], ["la universidad", "die Universität"], ["la beca", "das Stipendium"],
+                                        ["el título", "der Abschluss"], ["la matrícula", "die Einschreibung"]],
+      "Wortschatz für Bildung und Zukunftspläne.")
+mc("Welche Aussage zu Familien in Spanien stimmt oft?", ["Junge Erwachsene wohnen häufig lange bei den Eltern.", "Alle ziehen mit 16 aus.",
+                                                       "Großfamilien sind verboten.", "Es gibt keine Großeltern."], 0,
+   "Hohe Mieten und ein schwieriger Arbeitsmarkt führen dazu, dass viele junge Menschen erst spät ausziehen. Das ist ein Thema der Lebensgewohnheiten im Wandel.")
+mc("Welche Generation nennt man „los abuelos“?", ["die Großeltern", "die Eltern", "die Geschwister", "die Nachbarn"], 0,
+   "los abuelos = Großeltern. Oft kümmern sie sich in Spanien um die Enkel.")
+cloze("Ergänze mit dem imperfecto: Antes, las familias ___ (ser) más grandes y los abuelos ___ (vivir) con ellas.",
+      [["eran"], ["vivían"]], "Vergleich früher – heute: imperfecto.", strict=True)
+cloze("Ergänze den subjuntivo: Es posible que mucha gente ___ (preferir) vivir sola. No creo que todos ___ (poder) pagar un piso.",
+      [["prefiera"], ["puedan"]],
+      "es posible que und no creo que + Subjuntivo.", strict=True)
+mc("Aus welchen Regionen kommen viele Einwanderer nach Spanien?", ["Lateinamerika, Nordafrika und Osteuropa", "ausschließlich Asien", "nur Nordamerika", "aus der Antarktis"], 0,
+   "Seit den 1990er Jahren wanderten viele Menschen aus Lateinamerika, Marokko und Rumänien ein. Spanien ist ein Einwanderungsland geworden.")
+mc("Was bedeutet „la integración“?", ["die Eingliederung in die Gesellschaft", "die Auswanderung", "die Abschiebung", "die Trennung"], 0,
+   "integración = Eingliederung. Dazu gehören Sprache, Arbeit, Schule und Teilhabe.")
+match("Ordne die Begriffe zu.", [["el inmigrante", "der Einwanderer"], ["el emigrante", "der Auswanderer"], ["el refugiado", "der Flüchtling"],
+                                ["el extranjero", "der Ausländer"], ["la ciudadanía", "die Staatsbürgerschaft"]],
+      "inmigrar = einwandern (in ein Land); emigrar = auswandern (aus einem Land).")
+mc("Warum zogen nach 2008 viele junge Spanier ins Ausland, z. B. nach Deutschland?",
+   ["Wegen der hohen Jugendarbeitslosigkeit in Spanien suchten viele Arbeit im Ausland.", "Weil Spanisch dort Amtssprache ist.", "Weil Spanien keine Schulen hatte.",
+    "Weil sie dort kein Visum brauchten, in Spanien aber schon."], 0,
+   "Die Wirtschaftskrise führte zu hoher Jugendarbeitslosigkeit, und viele gut ausgebildete junge Menschen gingen u. a. nach Deutschland.")
+tf("Bereits in den 1960er Jahren kamen viele Spanier als Arbeitskräfte nach Deutschland.", True,
+   "Richtig. 1960 schlossen Deutschland und Spanien ein Anwerbeabkommen. Auch in den Jahren danach lebten viele spanische Familien in Deutschland.")
+mc("Welche Aussage über Religion in Spanien ist korrekt?", ["Laut Verfassung von 1978 gibt es keine Staatsreligion.", "Der Islam ist Staatsreligion.",
+                                                          "Religion ist verboten.", "Die Verfassung schreibt den Katholizismus vor."], 0,
+   "Artikel 16 garantiert Glaubensfreiheit. Der Staat ist konfessionell neutral, doch die katholische Tradition prägt Feste und Alltag.")
+tf("Die Semana Santa ist ein christliches Fest mit Prozessionen in der Karwoche.", True,
+   "Richtig. Besonders bekannt sind die Prozessionen in Sevilla, Málaga und Valladolid.")
+mc("Welche Grundwerte nennt der Lehrplan im Themenfeld „Werte und Normen“?", ["Menschenrechte, Demokratie, Freiheit, Solidarität", "Gehorsam, Strafe, Ordnung",
+                                                                           "Wettbewerb, Sieg, Besitz", "Nationalismus, Abschottung"], 0,
+   "Zu den gesellschaftlichen Werten gehören die Achtung der Menschenrechte, Demokratie, Freiheit und Solidarität.")
+match("Ordne die Begriffe zu.", [["los derechos humanos", "die Menschenrechte"], ["la libertad de expresión", "die Meinungsfreiheit"],
+                                ["la igualdad", "die Gleichheit"], ["el respeto", "der Respekt"], ["la tolerancia", "die Toleranz"]],
+      "Nomen auf -dad und -tad sind weiblich: la igualdad, la libertad.")
+cloze("Ergänze „ser“ oder „estar“: La democracia ___ un sistema basado en la libertad. Muchos jóvenes ___ comprometidos con la sociedad.",
+      [["es"], ["están"]],
+      "ser: Definition. estar: vorübergehender oder resultierender Zustand (comprometidos).", strict=True)
+es("Übersetze: Alle Menschen sind vor dem Gesetz gleich.", ["Todas las personas son iguales ante la ley.", "Todos los seres humanos son iguales ante la ley.",
+                                                              "Todos son iguales ante la ley.", "Todas las personas son iguales ante la ley."],
+   "ante la ley = vor dem Gesetz. igual(es) = gleich.", strict=True)
+mc("Welche Wörter drücken eine Meinung aus?", ["Creo que, en mi opinión, me parece que", "Hace frío, ayer, mañana", "Buenos días, adiós, gracias", "de repente, entonces, luego"], 0,
+   "Meinungsäußerung: creo que, pienso que, en mi opinión, me parece que, desde mi punto de vista.")
+mc("Welcher Satz drückt Zustimmung aus?", ["Estoy de acuerdo contigo.", "No estoy de acuerdo.", "Eso no tiene sentido.", "Me da igual."], 0,
+   "estar de acuerdo con = zustimmen.")
+es("Drücke Widerspruch aus: Ich bin nicht deiner Meinung.", ["No estoy de acuerdo contigo.", "No estoy de acuerdo.", "No comparto tu opinión.",
+                                                           "No pienso como tú.", "No soy de tu opinión.", "No soy de la misma opinión."],
+   "Widerspruch: no estoy de acuerdo, no comparto tu opinión.", strict=True)
+mc("Wie nennt man Spaniens Nationalhymne?", ["Marcha Real", "La Marseillaise", "Himno de Riego", "Cara al sol"], 0,
+   "Die Marcha Real hat keinen offiziellen Text. Deutsche Hymne, französische Marseillaise haben dagegen Texte.")
+mc("Welche Farben hat die spanische Flagge?", ["rot-gelb-rot", "rot-weiß-blau", "blau-weiß-rot", "grün-weiß-rot"], 0,
+   "Die rojigualda hat drei waagerechte Streifen: rot, gelb (doppelt so breit), rot.")
+mc("Welche Stadt ist Sitz der spanischen Regierung und des Königs?", ["Madrid", "Barcelona", "Sevilla", "Toledo"], 0,
+   "Madrid ist seit dem 16. Jahrhundert (mit Unterbrechung) Hauptstadt.")
+match("Ordne die Staaten ihren Hauptstädten zu.", [["Spanien", "Madrid"], ["Deutschland", "Berlin"], ["Frankreich", "París"], ["Italien", "Roma"],
+                                                  ["Portugal", "Lisboa"]],
+      "Hauptstädte schreibt man im Spanischen mit eigenem Namen: Lisboa, Roma, París.")
+cloze("Ergänze Zusammenarbeit: España y Alemania ___ (cooperar) en la Unión Europea. En 2022, muchos jóvenes ___ (participar) en proyectos europeos.",
+      [["cooperan"], ["participaron"]],
+      "Gegenwärtige Zusammenarbeit: Präsens (cooperan). Abgeschlossenes Ereignis 2022: indefinido (participaron).", strict=True)
+mc("Welche Aussage über die Städtepartnerschaften stimmt?", ["Sie fördern den Austausch zwischen Städten verschiedener Länder.", "Sie verbieten Reisen.",
+                                                           "Sie gibt es nur in den USA.", "Sie sind nur für Politiker."], 0,
+   "Städtepartnerschaften und Schüleraustausch bringen Menschen in Deutschland und Spanien zusammen.")
+mc("Welcher Weg führt viele Pilger aus Europa nach Galicien?", ["der Jakobsweg (Camino de Santiago)", "die Ruta 66", "die Seidenstraße", "der Rheinradweg"], 0,
+   "Der Camino de Santiago endet in Santiago de Compostela. Er ist UNESCO-Weltkulturerbe und für viele Deutsche ein Reiseziel.")
+tf("In der EU darf jede Bürgerin und jeder Bürger in jedem Mitgliedstaat leben und arbeiten (Freizügigkeit).", True,
+   "Richtig, mit einigen Bedingungen. Das nennt man la libre circulación de trabajadores.")
+mc("Welche Institution sitzt in Straßburg und Brüssel und wird von den EU-Bürgern gewählt?", ["das Europäische Parlament", "der Internationale Gerichtshof", "die NATO", "die UNO"], 0,
+   "Alle fünf Jahre wählen die EU-Bürger das Parlamento Europeo.")
+es("Übersetze: Ich finde, dass Europa zusammenarbeiten muss.", ["Creo que Europa tiene que colaborar.", "Creo que Europa debe colaborar.",
+                                                               "Creo que Europa tiene que cooperar.", "Creo que Europa debe cooperar.",
+                                                               "Pienso que Europa tiene que colaborar.", "Pienso que Europa debe colaborar.",
+                                                               "Pienso que Europa tiene que cooperar.", "Pienso que Europa debe cooperar.",
+                                                               "Creo que Europa debe trabajar junta.", "Creo que Europa tiene que trabajar junta.",
+                                                               "Opino que Europa tiene que colaborar.", "Opino que Europa debe colaborar.",
+                                                               "Creo que Europa tiene que trabajar unida.", "Creo que Europa debe trabajar unida.",
+                                                               "Me parece que Europa tiene que colaborar.", "Me parece que Europa debe colaborar."],
+   "Nach creer que / pensar que steht der Indikativ; tener que + Infinitiv.", strict=True)
+mc("Was sind Ceuta und Melilla?", ["spanische Städte an der Küste Nordafrikas", "Inseln der Balearen", "Provinzen in Galicien", "Hauptstädte der Kanaren"], 0,
+   "Ceuta und Melilla sind autonome Städte Spaniens in Nordafrika, die an Marokko grenzen.")
+es("Wie heißt „autonome Gemeinschaft“ auf Spanisch?", ["comunidad autónoma", "la comunidad autónoma"],
+   "Spanien besteht aus 17 comunidades autónomas.", "Das Adjektiv steht nach dem Nomen.", strict=True)
+tf("Die Kanarischen Inseln gehören politisch zu Spanien, liegen aber geografisch vor der Küste Afrikas.", True,
+   "Richtig. Die Islas Canarias sind eine autonome Gemeinschaft Spaniens im Atlantik.")
+cloze("Ergänze den subjuntivo: Es importante que los jóvenes ___ (participar) en la política. Muchos quieren que los políticos los ___ (escuchar).",
+      [["participen"], ["escuchen"]],
+      "Es importante que und querer que + Subjuntivo.", strict=True)
+mc("An welche Meere grenzt Spanien?", ["Atlantik und Mittelmeer", "Nordsee und Ostsee", "Schwarzes Meer und Mittelmeer", "Indischer Ozean und Atlantik"], 0,
+   "Im Norden und Westen liegt der Atlantik (Océano Atlántico), im Osten und Süden das Mittelmeer (Mar Mediterráneo).")
+free("Vergleiche in 6–8 Sätzen das Leben junger Menschen in Deutschland und in Spanien (Schule, Familie, Freizeit, Zukunftspläne). "
+     "Benutze Vergleichsstrukturen (más … que, mientras que, a diferencia de) und begründe deine Meinung.",
+     "En Alemania los jóvenes suelen terminar el Abitur a los 18 o 19 años, mientras que en España los alumnos hacen la Selectividad "
+     "después del Bachillerato. Más jóvenes españoles viven con sus padres durante la carrera que los alemanes. A diferencia de Alemania, "
+     "en España se cena más tarde. En los dos países los amigos son muy importantes. Creo que ambos sistemas tienen ventajas, porque "
+     "cada sociedad tiene sus propias circunstancias.",
+     ["mindestens zwei Vergleichsstrukturen", "Unterschiede und Gemeinsamkeiten", "Meinung begründet", "Wortschatz zum Thema Bildung/Familie"])
+
+
+topic("q_arte")
+match("Ordne die Künstler ihren Werken zu.", [["Pablo Picasso", "Guernica"], ["Diego Velázquez", "Las Meninas"], ["Salvador Dalí", "La persistencia de la memoria"],
+                                             ["Frida Kahlo", "Las dos Fridas"], ["Francisco de Goya", "El tres de mayo de 1808"]],
+      "Diese Gemälde gehören zu den bekanntesten der spanischsprachigen Welt.")
+match("Ordne den Kunststil dem passenden Künstler zu.", [["el surrealismo", "Salvador Dalí"], ["el cubismo", "Pablo Picasso"],
+                                                       ["el muralismo mexicano", "Diego Rivera"], ["el impresionismo español", "Joaquín Sorolla"],
+                                                       ["el manierismo", "El Greco"]],
+      "Muralismo = große Wandbilder mit sozialen und historischen Motiven (Rivera, Orozco, Siqueiros).")
+mc("Welcher Architekt entwarf die Sagrada Familia in Barcelona?", ["Antoni Gaudí", "Santiago Calatrava", "Frank Gehry", "Diego Rivera"], 0,
+   "Gaudí begann 1883 mit der Arbeit an der Basilika; sie ist bis heute nicht ganz fertig. Er prägte den katalanischen Modernisme.")
+mc("Welches Gebäude in Granada ist eine Palaststadt der Nasriden?", ["die Alhambra", "die Sagrada Familia", "das Guggenheim-Museum", "die Mezquita"], 0,
+   "Die Alhambra entstand vor allem im 13. und 14. Jahrhundert und zeigt die Kunst von Al-Ándalus mit Ornamenten und Wasserspielen.")
+mc("Welche Stadt besitzt ein Museum von Frank Gehry, das 1997 eröffnet wurde?", ["Bilbao", "Madrid", "Valencia", "Sevilla"], 0,
+   "Das Guggenheim-Museum Bilbao aus Titan, Glas und Kalkstein veränderte die Stadt und lockt viele Besucher an.")
+mc("Welches Bauwerk der Maya steht in Mexiko?", ["die Pyramide von Chichén Itzá", "Machu Picchu", "die Mezquita", "die Alhambra"], 0,
+   "Chichén Itzá auf der Halbinsel Yucatán gehört zum UNESCO-Welterbe. Machu Picchu liegt in Peru und gehört zu den Inka.")
+tf("Machu Picchu liegt in Mexiko.", False, "Falsch. Es liegt in den Anden Perus und stammt aus der Zeit der Inka.")
+mc("Welche Stadt ist durch die Mezquita bekannt, eine ehemalige Moschee mit christlicher Kathedrale?", ["Córdoba", "Salamanca", "Bilbao", "Santander"], 0,
+   "Die Mezquita-Catedral von Córdoba zeigt, wie sich islamische und christliche Architektur verbinden.")
+mc("Welche Künstlerin ist durch ihre Selbstporträts und das „Casa Azul“ in Mexiko-Stadt bekannt?", ["Frida Kahlo", "Isabel Allende", "Rosalía de Castro", "Remedios Varo"], 0,
+   "Frida Kahlo verarbeitete in ihren Selbstporträts Schmerz, Identität und mexikanische Tradition.")
+mc("Welcher kolumbianische Künstler ist für seine „voluminösen“ Figuren bekannt?", ["Fernando Botero", "Oswaldo Guayasamín", "Joan Miró", "Diego Rivera"], 0,
+   "Botero malte und modellierte Menschen und Tiere in runden, übertriebenen Formen.")
+cloze("Setze ins Passiv (ser + Partizip): La Sagrada Familia ___ (diseñar) por Antoni Gaudí. Las pinturas ___ (pintar) por Goya.",
+      [["fue diseñada"], ["fueron pintadas"]],
+      "ser + Partizip, das Partizip stimmt mit dem Subjekt überein: la Sagrada Familia → diseñada; las pinturas → pintadas.", strict=True)
+es("Bilde das Passiv: Cervantes schrieb „Don Quijote“. → „Don Quijote“ ___ por Cervantes.", ["fue escrito"],
+   "ser (indefinido) + Partizip (männlich): fue escrito.", strict=True)
+mc("Welche Werk gehört zum Magischen Realismus?", ["Cien años de soledad", "Don Quijote", "La Celestina", "El Cid"], 0,
+   "García Márquez (Kolumbien, Nobelpreis 1982) schrieb „Cien años de soledad“ (1967). Der Magische Realismus verbindet Alltag und Wunderbares.")
+match("Ordne die Autorinnen und Autoren ihren Ländern zu.", [["Gabriel García Márquez", "Kolumbien"], ["Pablo Neruda", "Chile"], ["Jorge Luis Borges", "Argentinien"],
+                                                            ["Octavio Paz", "Mexiko"], ["Federico García Lorca", "Spanien"]],
+      "Neruda, Paz und García Márquez erhielten den Literaturnobelpreis.")
+mc("Welcher Dichter und Dramatiker gehört zur „Generación del 27“ und schrieb „Bodas de sangre“?", ["Federico García Lorca", "Miguel de Unamuno", "Camilo José Cela", "Gustavo Adolfo Bécquer"], 0,
+   "García Lorca (1898–1936) schrieb Gedichte und Theaterstücke wie „Bodas de sangre“. Sein Tod im Bürgerkrieg machte ihn zum Symbol.")
+mc("Welche Schriftstellerin schrieb „La casa de los espíritus“?", ["Isabel Allende", "Rosalía de Castro", "Gloria Fuertes", "Carmen Martín Gaite"], 0,
+   "Isabel Allende (Chile) veröffentlichte den Roman 1982. Er verbindet Familiengeschichte und politische Ereignisse.")
+mc("Was ist ein „soneto“?", ["ein Gedicht mit 14 Versen", "ein Roman", "ein Theaterstück", "ein Zeitungsartikel"], 0,
+   "Das Sonett besteht aus zwei Quartetten und zwei Terzetten. Im Siglo de Oro war es sehr beliebt.")
+match("Ordne die literarischen Begriffe zu.", [["la novela", "der Roman"], ["el cuento", "die Erzählung"], ["la poesía", "die Dichtung"],
+                                              ["la obra de teatro", "das Theaterstück"], ["el ensayo", "der Essay"]],
+      "Wichtige Begriffe, wenn du über Lektüre sprichst.")
+mc("In welcher Region Spaniens entstand der Flamenco?", ["Andalucía", "Galicia", "Cataluña", "Asturias"], 0,
+   "Der Flamenco aus Andalusien besteht aus cante (Gesang), baile (Tanz) und toque (Gitarre). Die UNESCO erklärte ihn 2010 zum immateriellen Kulturerbe.")
+match("Ordne die Musikrichtung ihrem Herkunftsland zu.", [["el tango", "Argentinien"], ["el mariachi", "Mexiko"], ["la cumbia", "Kolumbien"],
+                                                         ["el reguetón", "Puerto Rico"], ["el flamenco", "Spanien"]],
+      "Die Musik ist ein wichtiger Teil der Identität der spanischsprachigen Länder.")
+mc("Welche Aussage zum Tango ist richtig?", ["Er entstand um 1880 in der Region Río de la Plata (Argentinien/Uruguay).", "Er stammt aus Andalusien.",
+                                            "Er wurde 1990 in Chile erfunden.", "Er wird nur ohne Musik getanzt."], 0,
+   "Der Tango entstand in den Hafenvierteln von Buenos Aires und Montevideo. Carlos Gardel machte ihn weltberühmt.")
+mc("Welches Instrument spielt man im Flamenco meist zum Gesang?", ["die Gitarre", "die Geige", "das Klavier", "die Querflöte"], 0,
+   "Zum Flamenco gehören Gitarre, Händeklatschen (palmas) und oft Kastagnetten oder Fußarbeit (zapateado).")
+tf("„Los Reyes Magos“ bringen in Spanien traditionell am 6. Januar die Geschenke.", True,
+   "Richtig. Am Dreikönigstag bekommen viele Kinder ihre Geschenke und man isst roscón de Reyes.")
+mc("Welches Fest wird im April mit Flamenco, Pferden und Casetas in Sevilla gefeiert?", ["die Feria de Abril", "die Fallas", "San Fermín", "die Tomatina"], 0,
+   "Die Feria de Abril folgt auf die Semana Santa. Frauen tragen den traje de flamenca, es gibt Tanz und Musik.")
+match("Ordne das Fest der Stadt oder Region zu.", [["las Fallas", "Valencia"], ["San Fermín", "Pamplona"], ["la Feria de Abril", "Sevilla"],
+                                                 ["el Día de Muertos", "Mexiko"], ["la Tomatina", "Buñol"]],
+      "Der Día de Muertos (1./2. November) ist in Mexiko ein farbenfrohes Fest zum Gedenken an die Verstorbenen.")
+mc("Was ist ein „altar de muertos“?", ["ein Altar mit Fotos, Blumen und Speisen zum Gedenken an Verstorbene", "eine Bühne im Theater", "eine Sportart", "ein Weihnachtsbaum"], 0,
+   "Zum Día de Muertos stellt man Ofrenden auf: Fotos, Ringelblumen (cempasúchil), Brot und Lieblingsspeisen.")
+cloze("Beschreibe das Bild mit estar + gerundio: En el cuadro, un niño ___ (jugar) con un perro y una mujer ___ (leer) un libro.",
+      [["está jugando"], ["está leyendo"]],
+      "estar + Gerundio beschreibt, was gerade geschieht. leer → leyendo (i wird y zwischen Vokalen).", strict=True)
+mc("Welche Wendung passt, um den Vordergrund eines Bildes zu beschreiben?", ["En primer plano se ve …", "Al final del libro …", "Antes de la guerra …", "Dentro de un mes …"], 0,
+   "primer plano = Vordergrund, al fondo = im Hintergrund, en el centro = in der Mitte, a la izquierda/derecha = links/rechts.")
+match("Ordne die Ortsangaben zu.", [["en primer plano", "im Vordergrund"], ["al fondo", "im Hintergrund"], ["en el centro", "in der Mitte"],
+                                   ["a la izquierda", "links"], ["a la derecha", "rechts"]],
+      "Mit diesen Angaben beschreibst du Bilder, Fotos und Gemälde.")
+cloze("Ergänze ser oder estar: El cuadro ___ de Dalí. La exposición ___ en el Museo Reina Sofía. El museo ___ abierto hasta las ocho.",
+      [["es"], ["está"], ["está"]],
+      "ser: Urheber. estar: Ort und Zustand (abierto).", strict=True)
+cloze("Ergänze den Ausdruck der Wirkung: Este cuadro me ___ (hacer) sentir tristeza. Me ___ (impresionar) los colores.",
+      [["hace"], ["impresionan"]],
+      "hacer + Infinitiv: Das Bild lässt mich traurig fühlen. impresionar verlangt Plural bei „los colores“.", strict=True)
+es("Übersetze: Das Bild gefällt mir, weil die Farben sehr lebendig sind.", ["Me gusta el cuadro porque los colores son muy vivos.",
+                                                                          "Me gusta la pintura porque los colores son muy vivos.",
+                                                                          "Me gusta el cuadro porque los colores son muy vivos",
+                                                                          "El cuadro me gusta porque los colores son muy vivos.",
+                                                                          "La pintura me gusta porque los colores son muy vivos.",
+                                                                          "Me gusta el cuadro porque los colores son muy vivos."],
+   "gustar richtet sich nach dem Gegenstand: me gusta el cuadro. Farben: son vivos.", strict=True)
+mc("Welcher fußballerische Superstar stammt aus Argentinien?", ["Lionel Messi", "Andrés Iniesta", "Cristiano Ronaldo", "Raúl"], 0,
+   "Lionel Messi wurde 2022 mit Argentinien Weltmeister. Spanien wurde 2010 Weltmeister.")
+mc("Welcher spanische Tennisspieler gewann 22 Grand-Slam-Titel?", ["Rafael Nadal", "Carlos Moyà", "David Ferrer", "Albert Costa"], 0,
+   "Rafa Nadal stammt aus Mallorca und gewann u. a. 14-mal die French Open.")
+mc("Was ist „La Liga“?", ["die erste spanische Fußballliga", "ein Kunstmuseum", "ein Fest", "eine Zeitung"], 0,
+   "La Liga ist die höchste Spielklasse. Bekannte Klubs: Real Madrid, FC Barcelona, Atlético de Madrid.")
+mc("Welcher spanische Regisseur drehte „Todo sobre mi madre“ (1999)?", ["Pedro Almodóvar", "Luis Buñuel", "Alejandro Amenábar", "Guillermo del Toro"], 0,
+   "Almodóvar gewann mit diesem Film den Oscar für den besten fremdsprachigen Film. Del Toro stammt aus Mexiko.")
+multi("Welche Aussagen über Kunst und Kultur im spanischsprachigen Raum sind richtig?", ["Es gibt Wandmalerei (Muralismo) in Mexiko.",
+                                                                                     "Flamenco kommt aus Andalusien.", "Tango entstand in Spanien.",
+                                                                                     "Gaudí war ein katalanischer Architekt."], [0, 1, 3],
+      "Tango stammt aus der Region Río de la Plata, nicht aus Spanien.")
+es("Übersetze: Er ist einer der bekanntesten Maler Spaniens.", ["Es uno de los pintores más famosos de España.", "Es uno de los pintores más conocidos de España.",
+                                                              "Él es uno de los pintores más famosos de España.", "Él es uno de los pintores más conocidos de España."],
+   "uno de los + Superlativ im Plural: uno de los pintores más famosos.", strict=True)
+es("Ergänze den Superlativ: Das ist das schönste Gemälde des Museums. → Es ___ cuadro más bonito del museo.", ["el"],
+   "Superlativ: el/la/los/las + (Nomen) + más + Adjektiv: el cuadro más bonito.", strict=True)
+mc("Welches Wort bedeutet „Ausstellung“?", ["la exposición", "la expresión", "la exportación", "la explicación"], 0,
+   "la exposición = Ausstellung (nicht „Exposé“). Vorsicht: expresión = Ausdruck.")
+mc("Was bedeutet „el patrimonio cultural“?", ["das Kulturerbe", "die Kultursteuer", "das Kulturministerium", "die Kulturreise"], 0,
+   "Die UNESCO ernennt Stätten zum Patrimonio de la Humanidad, z. B. die Alhambra, Machu Picchu oder den Camino de Santiago.")
+tf("Die UNESCO hat auch immaterielle Traditionen wie den Flamenco als Kulturerbe anerkannt.", True,
+   "Richtig. „Patrimonio cultural inmaterial“ umfasst Tänze, Feste und Handwerk.")
+order("Ordne die Beschreibung eines Gemäldes.", ["El cuadro se llama „Las Meninas“ y fue pintado por Velázquez.", "En primer plano se ve a una princesa con sus damas.",
+                                               "Al fondo hay un espejo que refleja a los reyes.", "Los colores son oscuros, pero la luz entra por la ventana.",
+                                               "Me parece una obra muy interesante porque el pintor también aparece en el cuadro."],
+      "Aufbau: Titel und Künstler, Vordergrund, Hintergrund, Wirkung, Meinung.")
+mc("Welche Zeitung ist eine große spanische Tageszeitung?", ["El País", "Le Monde", "The Guardian", "La Repubblica"], 0,
+   "El País (Madrid) und El Mundo sind große spanische Tageszeitungen; Clarín und La Nación gibt es in Argentinien.")
+mc("Was ist eine „telenovela“?", ["eine Fernsehserie mit Liebes- und Familiengeschichten", "ein Nachrichtenformat", "ein Fußballspiel", "ein Kochkurs"], 0,
+   "Telenovelas sind in Lateinamerika sehr beliebt und werden in viele Länder exportiert.")
+mc("Welches Wort bedeutet „Konzert“?", ["el concierto", "el concurso", "el contrato", "la conferencia"], 0,
+   "el concierto = Konzert; el concurso = Wettbewerb; la conferencia = Vortrag.")
+cloze("Ergänze mit „ayer“ oder „hace“ in einem Satz mit indefinido: Fui a un concierto ___ dos semanas. Ayer ___ (ver, yo) una película española.",
+      [["hace"], ["vi"]],
+      "hace + Zeitraum = vor … ; ver im indefinido: vi.", strict=True)
+tf("Gaudí gehört zur Kunstrichtung des katalanischen Modernisme, der dem Jugendstil ähnelt.", True,
+   "Richtig. Typisch sind organische Formen, Mosaiken (trencadís) und Naturmotive.")
+es("Wie heißt „Wandbild“ auf Spanisch?", ["el mural"], "el mural = das Wandbild. Muralismo ist der Name der mexikanischen Bewegung.",
+   "Das Wort ist männlich.", strict=True)
+free("Beschreibe in 6–8 Sätzen ein Kunstwerk, ein Bauwerk oder ein Lied aus dem spanischsprachigen Raum (Titel, Künstler/in, Entstehung, "
+     "was man sieht oder hört, deine Meinung). Benutze mindestens einmal das Passiv (ser + Partizip).",
+     "Voy a hablar de la Sagrada Familia en Barcelona. Fue diseñada por Antoni Gaudí y su construcción empezó en 1882. En el exterior se ven "
+     "torres altas y muchos detalles de piedra. En el interior, la luz de colores entra por las ventanas. Me impresiona porque parece "
+     "un bosque de piedra. Creo que es un ejemplo perfecto de cómo se pueden unir arte y fe.",
+     ["Titel, Künstler und Datierung", "Passiv richtig verwendet", "Beschreibung mit Ortsangaben", "eigene Meinung begründet"])
+
+
+topic("q_globalizacion")
+match("Ordne den Umweltbegriff der deutschen Bedeutung zu.", [["el cambio climático", "der Klimawandel"], ["el calentamiento global", "die globale Erwärmung"],
+                                                            ["el efecto invernadero", "der Treibhauseffekt"], ["la sequía", "die Dürre"],
+                                                            ["el deshielo", "das Abschmelzen des Eises"]],
+      "Diese Begriffe brauchst du für Texte zum Klimawandel.")
+match("Ordne zu.", [["las energías renovables", "die erneuerbaren Energien"], ["la energía solar", "die Sonnenenergie"], ["la energía eólica", "die Windenergie"],
+                   ["los combustibles fósiles", "die fossilen Brennstoffe"], ["la central nuclear", "das Atomkraftwerk"]],
+      "eólico kommt von Eolo, dem griechischen Windgott.")
+mc("Welche Aussage über Spanien und erneuerbare Energien ist richtig?", ["Wegen der vielen Sonnenstunden und des Windes ist Spanien für Solar- und Windenergie gut geeignet.",
+                                                                         "Spanien hat keine Sonne.", "Spanien verbietet Windräder.", "Spanien nutzt nur Kohle."], 0,
+   "Spanien erzeugt einen großen Teil seines Stroms aus Wind- und Sonnenenergie.")
+mc("Was bezweckt das Pariser Klimaabkommen von 2015?", ["Die Erderwärmung deutlich unter 2 °C, möglichst bei 1,5 °C, zu halten.", "Atomwaffen zu verbieten.",
+                                                     "den Euro einzuführen.", "Zölle abzuschaffen."], 0,
+   "Das Abkommen heißt auf Spanisch „Acuerdo de París“. Die Staaten legen eigene Klimaziele fest.")
+mc("Welche Folgen des Klimawandels betreffen den Süden Spaniens besonders?", ["Hitzewellen, Trockenheit und Wassermangel", "Gletscherschmelze im Flachland", "Dauerfrost",
+                                                                              "ständige Hochwasser im Winter"], 0,
+   "Im Süden Spaniens nehmen Hitze und Dürre zu; deshalb sind Wassersparen und effiziente Bewässerung wichtig.")
+mc("Welcher Regenwald wird als „Lunge der Erde“ bezeichnet?", ["la Amazonía", "la Patagonia", "la Pampa", "la Mancha"], 0,
+   "Der Amazonas-Regenwald erstreckt sich über Brasilien, Peru, Kolumbien u. a. Entwaldung bedroht Klima und Artenvielfalt.")
+mc("Welche Inselgruppe vor Ecuador ist für ihre einzigartige Tierwelt bekannt?", ["las islas Galápagos", "las islas Baleares", "las islas Canarias", "las islas Malvinas"], 0,
+   "Auf den Galápagos beobachtete Charles Darwin Tiere, die ihn zur Evolutionstheorie inspirierten. Sie sind streng geschützt.")
+mc("Wie heißen in Spanien die gelben, blauen und grünen Container?", ["Gelb: Verpackungen, Blau: Papier, Grün: Glas", "Gelb: Glas, Blau: Papier, Grün: Verpackungen",
+                                                                     "Gelb: Papier, Blau: Glas, Grün: Bio", "Gelb: Bio, Blau: Verpackung, Grün: Papier"], 0,
+   "contenedor amarillo = envases (Plastik, Dosen); azul = papel y cartón; verde = vidrio; marrón = orgánico.")
+match("Ordne die Müllbehälter ihrem Inhalt zu.", [["el contenedor amarillo", "Plastik und Dosen"], ["el contenedor azul", "Papier und Pappe"],
+                                                ["el contenedor verde", "Glas"], ["el contenedor marrón", "Bioabfall"], ["el punto limpio", "Wertstoffhof"]],
+      "Mülltrennung (la separación de residuos) hilft beim Recycling.")
+cloze("Ergänze „reciclar“ im Subjuntivo: Es importante que todos ___ (reciclar) el plástico. Dudo que la gente ___ (separar) siempre la basura.",
+      [["reciclemos"], ["separe"]],
+      "es importante que + Subjuntivo; dudar que + Subjuntivo. Bei reciclar bleibt das c: reciclemos.", strict=True)
+cloze("Ergänze den irrealen Bedingungssatz: Si todos ___ (usar) más el transporte público, ___ (haber) menos contaminación.",
+      [["usaran", "usasen"], ["habría"]],
+      "si + imperfecto de subjuntivo + condicional. haber → habría.", strict=True)
+cloze("Ergänze das futuro: Si no actuamos ahora, el nivel del mar ___ (subir) y muchas ciudades ___ (estar) en peligro.",
+      [["subirá"], ["estarán"]],
+      "Reale Bedingung mit si + Präsens → Futur im Hauptsatz.", strict=True)
+es("Übersetze: Wir müssen weniger Plastik benutzen.", ["Tenemos que usar menos plástico.", "Debemos usar menos plástico.", "Hay que usar menos plástico.",
+                                                    "Tenemos que utilizar menos plástico.", "Debemos utilizar menos plástico.", "Hay que utilizar menos plástico."],
+   "tener que / deber + Infinitiv. Hay que ist unpersönlich.", strict=True)
+tf("„Hay que ahorrar agua“ bedeutet: Man muss Wasser sparen.", True,
+   "Richtig. hay que + Infinitiv = man muss (allgemein). ahorrar = sparen.")
+mc("Welche Nachsilbe bezeichnet im Spanischen ein Nomen für „-ung“ wie in contaminación?", ["-ción", "-dor", "-ero", "-mente"], 0,
+   "Nomen auf -ción sind weiblich: la contaminación, la protección, la destrucción.")
+match("Ordne die Nomen ihren Verben zu.", [["la contaminación", "contaminar"], ["la protección", "proteger"], ["la destrucción", "destruir"],
+                                          ["el ahorro", "ahorrar"], ["el consumo", "consumir"]],
+      "Wortbildung hilft beim Lernen: Verb → Nomen (-ción, -o).")
+mc("Was bedeutet „la sostenibilidad“?", ["die Nachhaltigkeit", "die Haltbarkeit", "die Tapferkeit", "die Verfügbarkeit"], 0,
+   "desarrollo sostenible = nachhaltige Entwicklung; sostenible = nachhaltig.")
+mc("Welche Organisation setzt sich weltweit für Umweltschutz ein?", ["Greenpeace", "FIFA", "UEFA", "Interpol"], 0,
+   "Greenpeace und WWF sind internationale Umweltorganisationen. In Spanien gibt es u. a. Ecologistas en Acción.")
+mc("Was bezeichnet „el comercio justo“?", ["fairer Handel mit gerechten Preisen für Produzenten", "Handel nur innerhalb Europas", "Zollfreier Handel", "Handel im Internet"], 0,
+   "Beim fairen Handel erhalten Bauern angemessene Preise, z. B. für Kaffee aus Kolumbien.")
+mc("Welche Aussage über Globalisierung ist neutral formuliert?", ["Sie bringt Chancen, aber auch Risiken mit sich.", "Sie ist immer gut.", "Sie ist immer schlecht.", "Es gibt sie nicht."], 0,
+   "Bei einer Erörterung stellt man Vor- und Nachteile gegenüber: ventajas y desventajas.")
+match("Ordne Vor- und Nachteile zu.", [["la ventaja", "der Vorteil"], ["la desventaja", "der Nachteil"], ["el riesgo", "das Risiko"], ["la oportunidad", "die Chance"],
+                                      ["la consecuencia", "die Folge"]],
+      "Diese Nomen sind für Erörterungen sehr nützlich.")
+mc("Wie nennt man die Verlagerung von Firmen in Länder mit niedrigen Löhnen?", ["la deslocalización", "la inmigración", "la integración", "la importación"], 0,
+   "deslocalizar = Produktion ins Ausland verlagern. Das ist eine Folge der Globalisierung für die Arbeitswelt.")
+mc("Welche Bedeutung hat „el paro“ in Spanien?", ["die Arbeitslosigkeit", "der Streik", "die Pause im Theater", "der Urlaub"], 0,
+   "Im Spanischen heißt „estar en paro“ arbeitslos sein. Alternativ: el desempleo.")
+match("Ordne die Begriffe zu.", [["el empleo", "die Anstellung"], ["el desempleo", "die Arbeitslosigkeit"], ["el sueldo", "das Gehalt"], ["el contrato", "der Vertrag"],
+                                ["la jubilación", "der Ruhestand"]],
+      "Wortschatz zur Arbeitswelt.")
+mc("Was ist ein „contrato indefinido“?", ["ein unbefristeter Arbeitsvertrag", "ein Vertrag ohne Gehalt", "ein Praktikumsvertrag", "ein Mietvertrag"], 0,
+   "indefinido = unbefristet; temporal = befristet. In Spanien gibt es viele befristete Verträge.")
+mc("Was bedeutet „teletrabajar“?", ["von zu Hause aus arbeiten", "im Ausland arbeiten", "in der Nacht arbeiten", "ohne Bezahlung arbeiten"], 0,
+   "el teletrabajo = Homeoffice, besonders seit 2020 verbreitet.")
+cloze("Ergänze den subjuntivo: Busco un trabajo que me ___ (permitir) viajar. Prefiero una empresa que ___ (ofrecer) teletrabajo.",
+      [["permita"], ["ofrezca"]],
+      "Im Relativsatz steht der Subjuntivo, wenn die Sache unbestimmt ist. ofrecer → ofrezca (c → zc).", strict=True)
+es("Übersetze: Ich möchte nach dem Abitur im Ausland arbeiten.", ["Quiero trabajar en el extranjero después del Abitur.", "Quisiera trabajar en el extranjero después del Abitur.",
+                                                                  "Quiero trabajar en el extranjero después del bachillerato.", "Me gustaría trabajar en el extranjero después del Abitur.",
+                                                                  "Me gustaría trabajar en el extranjero después del bachillerato.", "Quisiera trabajar en el extranjero después del bachillerato.",
+                                                                  "Quiero trabajar en el extranjero después de terminar el instituto.",
+                                                                  "Me gustaría trabajar en el extranjero después de terminar el instituto."],
+   "Wunsch: quiero / quisiera / me gustaría + Infinitiv. Abitur: el Abitur (deutsches Wort) oder el bachillerato.", strict=True)
+order("Ordne die Bewerbung.", ["Estimados señores:", "Les escribo para solicitar el puesto de becario/a en su empresa.", "Actualmente estudio en el instituto y hablo inglés y español.",
+                              "Adjunto mi currículum vitae.", "Atentamente, Mia Schneider"],
+      "Förmlicher Brief: Anrede, Anlass, Qualifikation, Anlage, Schluss.")
+mc("Welche Anrede ist in einem formellen Brief üblich?", ["Estimados señores:", "¡Hola, amigos!", "Querido Ben:", "Ey, ¿qué tal?"], 0,
+   "Formell: Estimados señores / Estimada señora. Schluss: Atentamente oder Un cordial saludo.")
+mc("Welches Wort bedeutet „Vorstellungsgespräch“?", ["la entrevista de trabajo", "la reunión familiar", "la prueba médica", "la fiesta de la empresa"], 0,
+   "entrevista = Gespräch/Interview. el currículum = Lebenslauf.")
+cloze("Ergänze mit ser/estar: Mi sueño ___ trabajar como ingeniera. En este momento ___ buscando prácticas.",
+      [["es"], ["estoy"]],
+      "ser + Infinitiv zur Definition; estoy + Gerundio für gegenwärtige Handlung.", strict=True)
+tf("Der Satz „Esperamos que la situación mejore“ ist grammatisch richtig.", True,
+   "Richtig. esperar que + Subjuntivo.")
+mc("Wie lautet die weibliche Form von „el ingeniero“?", ["la ingeniera", "la ingeniero", "la ingeniere", "la ingenierista"], 0,
+   "Bei Berufen auf -o wechselt man zu -a. Bei -ista bleibt die Form gleich (el/la periodista).")
+match("Ordne Berufe zu.", [["el/la enfermero/a", "Krankenpfleger/in"], ["el/la abogado/a", "Anwalt/Anwältin"], ["el/la ingeniero/a", "Ingenieur/in"],
+                          ["el/la periodista", "Journalist/in"], ["el/la científico/a", "Wissenschaftler/in"]],
+      "Berufe mit -ista haben dieselbe Form für Männer und Frauen, nur der Artikel ändert sich.")
+mc("Welcher Satz drückt aus, dass die Automatisierung Arbeitsplätze verändert?", ["La automatización cambia muchos puestos de trabajo.", "La automatización come muchos trabajos.",
+                                                                                   "La automatización es una fruta.", "La automatización vive en casa."], 0,
+   "el puesto de trabajo = Arbeitsplatz. cambiar = verändern.")
+es("Übersetze: Die Globalisierung hat sowohl Vorteile als auch Nachteile.", ["La globalización tiene tanto ventajas como desventajas.",
+                                                                            "La globalización tiene ventajas y desventajas.",
+                                                                            "La globalización ofrece tanto ventajas como desventajas.",
+                                                                            "La globalización tiene tantas ventajas como desventajas.", "La globalización tiene ventajas, pero también desventajas.",
+                                                                            "La globalización trae tanto ventajas como desventajas.",
+                                                                            "La globalización trae ventajas y desventajas."],
+   "tanto … como = sowohl … als auch.", strict=True)
+mc("Welches Wort bedeutet „Entwicklungsland“?", ["el país en vías de desarrollo", "el país desarrollado", "el país vecino", "el país exportador"], 0,
+   "en vías de desarrollo = in der Entwicklung. los países industrializados = Industrieländer.")
+tf("In Lateinamerika sind Landwirtschaft und Rohstoffe (z. B. Kupfer, Erdöl, Kaffee) wichtige Exportgüter.", True,
+   "Richtig. Chile exportiert viel Kupfer, Venezuela Erdöl, Kolumbien Kaffee. Viele Länder sind von Rohstoffpreisen abhängig.")
+cloze("Ergänze den Konnektor: ___ las ventajas de la globalización, hay también riesgos (trotz). Por ___ lado, el comercio crece; por otro, desaparecen empleos locales.",
+      [["A pesar de"], ["un"]],
+      "a pesar de + Nomen; por un lado … por otro lado.", strict=True)
+mc("Welche Aussage über „la huella ecológica“ ist richtig?", ["Sie misst, wie viele Ressourcen ein Mensch oder Land verbraucht.", "Sie ist ein Fußabdruck im Sand.",
+                                                           "Sie ist eine Steuer.", "Sie ist ein Tier."], 0,
+   "la huella = Spur/Abdruck. Die huella de carbono ist der CO2-Fußabdruck.")
+es("Wie heißt „Treibhausgase“ auf Spanisch?", ["gases de efecto invernadero", "los gases de efecto invernadero"],
+   "gases de efecto invernadero (GEI) = Treibhausgase, z. B. dióxido de carbono (CO2) und metano.", strict=True)
+mc("Welcher Satz ist richtig?", ["Si usáramos más energía solar, dependeríamos menos del petróleo.", "Si usamos más energía solar, dependeríamos menos del petróleo.",
+                                "Si usáramos más energía solar, dependimos menos del petróleo.", "Si usaríamos más energía solar, dependiéramos menos del petróleo."], 0,
+   "Irrealer Bedingungssatz: si + imperfecto de subjuntivo (usáramos), Hauptsatz im condicional (dependeríamos).")
+mc("Welche Wendung leitet ein Gegenargument ein?", ["Sin embargo, …", "Por ejemplo, …", "En resumen, …", "Además, …"], 0,
+   "sin embargo = jedoch. por ejemplo = zum Beispiel, en resumen = zusammenfassend, además = außerdem.")
+tf("In der Wendung „No creo que sea tan fácil“ steht „sea“ im Indikativ.", False,
+   "Falsch. sea ist die Subjuntivo-Form von ser. no creo que verlangt den Subjuntivo.")
+cloze("Ergänze „por“ oder „para“: Trabajo ___ una organización ecologista. Lo hago ___ proteger la naturaleza.",
+      [["para"], ["para"]],
+      "para + Nomen = Arbeitgeber/Empfänger; para + Infinitiv = Zweck.", strict=True)
+cloze("Ergänze „por“ oder „para“: Gracias ___ tu ayuda. Voy a la manifestación ___ el centro de la ciudad (durch).",
+      [["por"], ["por"]],
+      "por = Grund und „durch“. Gracias por …", strict=True)
+mc("Was bedeutet „la manifestación“?", ["die Demonstration", "die Ausstellung", "die Erklärung", "die Meinung"], 0,
+   "manifestarse = demonstrieren. Jugendliche engagieren sich z. B. bei Fridays for Future („Viernes por el Futuro“).")
+mc("Welche Aussage ist ein Beispiel für soziales Engagement?", ["Ich arbeite ehrenamtlich bei einer Tafel.", "Ich kaufe viele Kleidungsstücke.", "Ich fahre jeden Tag mit dem Auto.",
+                                                          "Ich ignoriere die Nachrichten."], 0,
+   "el voluntariado = ehrenamtliche Arbeit; ser voluntario/a = freiwillig helfen.")
+es("Übersetze: Ich arbeite ehrenamtlich in einer Umweltorganisation.", ["Trabajo como voluntario en una organización ecologista.", "Soy voluntario en una organización ecologista.",
+                                                                      "Trabajo como voluntaria en una organización ecologista.", "Soy voluntaria en una organización ecologista.",
+                                                                      "Trabajo como voluntario en una organización medioambiental.", "Trabajo como voluntaria en una organización medioambiental.",
+                                                                      "Soy voluntario en una organización medioambiental.", "Soy voluntaria en una organización medioambiental."],
+   "voluntario/a = ehrenamtlich Tätige(r). organización ecologista oder medioambiental = Umweltorganisation.", strict=True)
+free("Schreibe eine kurze Erörterung (8–10 Sätze) zur Frage: „¿Cómo podemos proteger el medio ambiente en la vida diaria?“ "
+     "Nenne mindestens drei Maßnahmen, einen Einwand mit Konnektor und deine Schlussfolgerung.",
+     "En primer lugar, podemos ahorrar energía apagando la luz y los aparatos. Además, es importante que reciclemos el plástico, el papel y el vidrio. "
+     "También deberíamos usar más la bicicleta y el transporte público. Algunas personas dicen que esto no sirve de nada, pero si todos lo hiciéramos, "
+     "el efecto sería enorme. Sin embargo, no solo los ciudadanos, sino también las empresas y los gobiernos tienen que actuar. En conclusión, "
+     "cada pequeño paso cuenta.",
+     ["mindestens drei Maßnahmen", "Einwand mit Konnektor", "subjuntivo oder condicional korrekt", "Schlussfolgerung"])
+
+
+topic("q_digital")
+match("Ordne die Begriffe der deutschen Bedeutung zu.", [["la libertad de prensa", "die Pressefreiheit"], ["la desinformación", "die Falschinformation"],
+                                                         ["las noticias falsas", "die Falschmeldungen"], ["el periodismo", "der Journalismus"], ["la fuente", "die Quelle"]],
+      "Fake News heißt oft auch „bulos“ oder „noticias falsas“.")
+match("Ordne zu.", [["la protección de datos", "der Datenschutz"], ["la contraseña", "das Passwort"], ["los datos personales", "die persönlichen Daten"],
+                   ["el ciberacoso", "das Cybermobbing"], ["la privacidad", "die Privatsphäre"]],
+      "Diese Begriffe gehören zum Thema „Risiken im Netz“.")
+match("Ordne die Medien zu.", [["la prensa", "die Presse"], ["la radio", "das Radio"], ["la red social", "das soziale Netzwerk"], ["el periódico", "die Zeitung"],
+                              ["el pódcast", "der Podcast"]],
+      "Medios de comunicación = Medien.")
+mc("Was bedeutet „Meinungsfreiheit“ auf Spanisch?", ["la libertad de expresión", "la libertad de movimiento", "la libertad de comercio", "la libertad de culto"], 0,
+   "Die Meinungsfreiheit gehört zu den Menschenrechten und ist in der spanischen Verfassung (Art. 20) verankert.")
+tf("Zensur bedeutet, dass der Staat Inhalte kontrolliert oder verbietet.", True,
+   "Richtig. la censura. In Diktaturen ist sie üblich; in Demokratien ist sie verboten oder streng begrenzt.")
+mc("Welche Aufgabe haben unabhängige Medien in einer Demokratie?", ["Sie informieren und kontrollieren die Mächtigen.", "Sie verkaufen Waren.", "Sie schreiben Gesetze.", "Sie ersetzen die Schulen."], 0,
+   "Man nennt die Presse oft „el cuarto poder“ (vierte Gewalt).")
+cloze("Ergänze den subjuntivo: Es necesario que los periodistas ___ (comprobar) las fuentes. Dudo que todos los usuarios ___ (leer) las noticias completas.",
+      [["comprueben"], ["lean"]],
+      "es necesario que und dudar que + Subjuntivo. comprobar (o → ue): comprueben.", strict=True)
+cloze("Ergänze: Muchos jóvenes ___ (usar) las redes sociales todos los días, aunque no siempre ___ (saber) quién ve sus datos.",
+      [["usan"], ["saben"]],
+      "aunque mit Indikativ drückt eine Tatsache aus: usan, saben.", strict=True)
+mc("Welcher Satz ist richtig?", ["Antes de compartir una noticia, comprueba si es verdad.", "Antes compartir una noticia, comprueba si es verdad.",
+                                "Antes de que compartir una noticia, comprueba si es verdad.", "Antes de compartes una noticia, comprueba si es verdad."], 0,
+   "antes de + Infinitiv bei gleichem Subjekt; antes de que + Subjuntivo bei verschiedenen Subjekten.")
+cloze("Ergänze „antes de“ oder „antes de que“: ___ publicar la foto, pregunta a tus amigos. Borra el mensaje ___ alguien lo lea.",
+      [["Antes de"], ["antes de que"]],
+      "Gleiches Subjekt → antes de + Infinitiv. Anderes Subjekt → antes de que + Subjuntivo.", strict=True)
+mc("Welche Option ist ein Tipp, um Falschmeldungen zu erkennen?", ["die Quelle prüfen und mehrere Medien vergleichen", "nur die Überschrift lesen", "alles sofort teilen", "auf Bilder vertrauen"], 0,
+   "Kontrolliere Autor, Datum und Quelle und suche andere Berichte (contrastar la información).")
+mc("Was bedeutet „contrastar la información“?", ["Informationen vergleichen und überprüfen", "Informationen verstecken", "Informationen kopieren", "Informationen übersetzen"], 0,
+   "contrastar = überprüfen, vergleichen.")
+es("Übersetze: Man sollte nicht alles glauben, was im Internet steht.", ["No se debe creer todo lo que aparece en internet.", "No hay que creer todo lo que aparece en internet.",
+                                                                       "No deberíamos creer todo lo que aparece en internet.", "No se debería creer todo lo que aparece en internet.",
+                                                                       "No hay que creerse todo lo que aparece en internet.", "No se debe creer todo lo que hay en internet.",
+                                                                       "No se debe creer todo lo que se dice en internet.", "No hay que creer todo lo que se dice en internet.",
+                                                                       "No hay que creer todo lo que hay en internet.", "No se debe creer todo lo que sale en internet.",
+                                                                       "No hay que creer todo lo que sale en internet.", "No hay que creer todo lo que dice internet."],
+   "no hay que oder no se debe + Infinitiv; todo lo que = alles, was.", strict=True)
+mc("Welcher Ausdruck bedeutet „Likes bekommen“?", ["recibir „me gusta“", "pedir permiso", "perder datos", "borrar un perfil"], 0,
+   "dar „me gusta“ = liken; el seguidor = der Follower; el perfil = das Profil.")
+match("Ordne die Begriffe zu.", [["el seguidor", "der Follower"], ["el perfil", "das Profil"], ["la publicación", "der Beitrag"], ["el comentario", "der Kommentar"],
+                                ["subir una foto", "ein Foto hochladen"]],
+      "Wortschatz für soziale Netzwerke.")
+mc("Welche Aussage zu Datenschutz ist richtig?", ["Persönliche Daten sollten nur sparsam weitergegeben werden.", "Passwörter sollte man mit Freunden teilen.", "Datenschutz ist unwichtig.",
+                                                "Jede App darf alles speichern."], 0,
+   "En Europa protege el Reglamento General de Protección de Datos (RGPD) a las personas.")
+mc("Wie heißt die europäische Datenschutz-Grundverordnung auf Spanisch?", ["RGPD (Reglamento General de Protección de Datos)", "EURO", "PAC", "OTAN"], 0,
+   "Die DSGVO gilt seit 2018 in der gesamten EU.")
+cloze("Ergänze den Imperativ: ___ (elegir, tú) una contraseña segura y no la ___ (compartir, tú) con nadie.",
+      [["Elige"], ["compartas"]],
+      "Bejahter Imperativ: elige. Verneinter Imperativ = Subjuntivo: no compartas.", strict=True)
+es("Bilde den verneinten Imperativ: ¡No ___ (publicar, tú) fotos privadas!", ["publiques"],
+   "Verneinter Imperativ: no + Subjuntivo. publicar: c → qu vor e: publiques.", strict=True)
+es("Bilde den verneinten Imperativ: ¡No ___ (hacer, vosotros) comentarios ofensivos!", ["hagáis"],
+   "Verneinter Imperativ vosotros: no + Subjuntivo (hagáis, mit Akzent).", strict=True)
+mc("Welche Antwort passt zu „¿Es seguro usar la misma contraseña en todas las páginas?“", ["No, es mejor usar contraseñas distintas.", "Sí, es muy seguro.",
+                                                                                           "Solo en Instagram.", "Depende del color."], 0,
+   "Verschiedene Passwörter schützen vor Missbrauch (más seguro).")
+tf("Cybermobbing (ciberacoso) betrifft nur Erwachsene.", False,
+   "Falsch. Besonders Jugendliche sind betroffen. Wichtig ist, mit Vertrauenspersonen zu sprechen und Hilfe zu holen.")
+mc("Welche Aussage zeigt Respekt in Online-Diskussionen?", ["Ich respektiere andere Meinungen, auch wenn ich nicht einverstanden bin.", "Ich beleidige Leute, die anders denken.",
+                                                         "Ich verbreite Gerüchte.", "Ich lösche alle Kommentare."], 0,
+   "respetar opiniones distintas; argumentar sin insultar.")
+es("Übersetze: Ich bin nicht einverstanden, aber ich respektiere deine Meinung.", ["No estoy de acuerdo, pero respeto tu opinión.", "No estoy de acuerdo, pero respeto tu punto de vista.",
+                                                                                 "Yo no estoy de acuerdo, pero respeto tu opinión."],
+   "estar de acuerdo = einverstanden sein; respetar + Objekt.", strict=True)
+mc("Welche Wendung leitet eine Schlussfolgerung ein?", ["En conclusión, …", "Por un lado, …", "Para empezar, …", "Aunque …"], 0,
+   "Schlussfolgerungen: en conclusión, en resumen, para terminar, por lo tanto.")
+order("Ordne die Erörterung zum Thema Smartphones.", ["En primer lugar, los móviles facilitan la comunicación con amigos y familia.",
+                                                     "Además, permiten buscar información rápidamente.",
+                                                     "Sin embargo, pasar demasiado tiempo en la pantalla puede perjudicar la concentración.",
+                                                     "Por eso, es importante establecer límites de uso.",
+                                                     "En conclusión, los móviles son útiles si los usamos con responsabilidad."],
+      "Aufbau: Pro, weiteres Pro, Contra mit Konnektor, Folgerung, Schluss.")
+mc("Welche Konstruktion drückt aus, dass man etwas bereits getan hat?", ["Ya he leído el artículo.", "Todavía he leído el artículo.", "Aún no he leído el artículo (bereits).",
+                                                                       "No he leído nunca el artículo (bereits)."], 0,
+   "ya = bereits; todavía no / aún no = noch nicht.")
+tf("Der Satz „Ya he leído el artículo“ steht im pretérito perfecto.", True,
+   "Richtig. he leído = he + Partizip. ya ist ein typisches Signalwort.")
+mc("Welche Konstruktion ist richtig für „Das Foto wurde von Tausenden Menschen geteilt“?", ["La foto fue compartida por miles de personas.", "La foto fue compartido por miles de personas.",
+                                                                                           "La foto es compartiendo por miles de personas.", "La foto se fue compartida miles de personas."], 0,
+   "ser + Partizip: Das Partizip richtet sich nach dem Subjekt (la foto → compartida).")
+cloze("Setze ins Passiv: Los periodistas publicaron la noticia. → La noticia ___ por los periodistas.", [["fue publicada"]],
+      "ser (indefinido) + Partizip (weiblich Singular) + por + Handelnde.", strict=True)
+es("Übersetze: Die Nachricht wurde schnell im Internet verbreitet.", ["La noticia se difundió rápidamente en internet.", "La noticia fue difundida rápidamente en internet.",
+                                                                    "La noticia se difundió rápido en internet.", "La noticia fue difundida rápido en internet.",
+                                                                    "La noticia se difundió rápidamente por internet.", "La noticia fue difundida rápidamente por internet.",
+                                                                    "La noticia se difundió rápido por internet.", "La noticia fue difundida rápido por internet.",
+                                                                    "La noticia se extendió rápidamente por internet.", "La noticia se extendió rápidamente en internet.",
+                                                                    "La noticia se propagó rápidamente en internet.", "La noticia se propagó rápidamente por internet.",
+                                                                    "La noticia se difundió rápidamente por la red.", "La noticia se difundió rápidamente en la red."],
+   "Passiv: fue difundida oder se difundió. Beachte die Endung -ida (weiblich).", strict=True)
+mc("Was ist künstliche Intelligenz auf Spanisch?", ["la inteligencia artificial (IA)", "el internet de las cosas", "la realidad aumentada", "el aprendizaje de idiomas"], 0,
+   "IA = inteligencia artificial. Sie bietet Chancen (ayuda para traducir, aprender), aber auch Risiken (desinformación, privacidad).")
+match("Ordne Chancen und Risiken zu.", [["la oportunidad", "die Chance"], ["el riesgo", "das Risiko"], ["la responsabilidad", "die Verantwortung"],
+                                      ["la seguridad", "die Sicherheit"], ["el control", "die Kontrolle"]],
+      "Nomen auf -dad sind weiblich: la responsabilidad, la seguridad, la privacidad.")
+mc("Welche Aussage passt zu einem sinnvollen Umgang mit KI?", ["Man prüft Ergebnisse kritisch, bevor man sie benutzt.", "Man vertraut jedem Ergebnis blind.",
+                                                             "Man verbietet alle Technik.", "Man gibt private Daten ungeprüft ein."], 0,
+   "Medienkompetenz (competencia mediática) heißt: nutzen, prüfen, verantwortungsvoll handeln.")
+cloze("Ergänze mit „que“ oder „lo que“: Me preocupa ___ la gente comparta tantos datos. ___ más me gusta de internet es la posibilidad de aprender.",
+      [["que"], ["Lo que"]],
+      "me preocupa que + Subjuntivo; lo que = das, was.", strict=True)
+cloze("Ergänze den subjuntivo: Me alegra que mis amigos me ___ (escribir) por la noche. Es una pena que algunos ___ (perder) el contacto personal.",
+      [["escriban"], ["pierdan"]],
+      "Gefühle (alegrarse, es una pena que) + Subjuntivo: escriban, pierdan (e → ie).", strict=True)
+mc("Welche Wendung bedeutet „einerseits … andererseits“?", ["por un lado … por otro lado", "en primer … en segundo", "antes … después", "aquí … allí"], 0,
+   "por un lado … por otro (lado) stellt zwei Seiten einer Frage gegenüber.")
+tf("Man kann die Meinung eines Textes mit „Según el autor, …“ wiedergeben.", True,
+   "Richtig. según + Nomen = laut. Auch: de acuerdo con.")
+es("Übersetze: Laut einer Studie verbringen Jugendliche drei Stunden pro Tag im Internet.", ["Según un estudio, los jóvenes pasan tres horas al día en internet.",
+                                                                                           "Según un estudio, los adolescentes pasan tres horas al día en internet.",
+                                                                                           "Según un estudio, los jóvenes pasan tres horas al día conectados.",
+                                                                                           "Según un estudio, los jóvenes pasan tres horas diarias en internet.",
+                                                                                           "Según un estudio, los adolescentes pasan tres horas diarias en internet.",
+                                                                                           "De acuerdo con un estudio, los jóvenes pasan tres horas al día en internet.",
+                                                                                           "De acuerdo con un estudio, los adolescentes pasan tres horas al día en internet."],
+   "pasar tiempo en = Zeit verbringen. al día = pro Tag.", strict=True)
+mc("Welcher Satz ist eine passende Sprachmittlung für „Im Netz gelten dieselben Regeln wie im echten Leben“?", ["En internet se aplican las mismas reglas que en la vida real.",
+                                                                                                              "Internet no tiene reglas.", "La vida real no tiene reglas.",
+                                                                                                              "Las reglas son solo para adultos."], 0,
+   "Bei der Sprachmittlung gibst du den Sinn sinngemäß wieder, nicht Wort für Wort.")
+mc("Wie nennt man jemanden, der Beiträge für ein Medium schreibt?", ["el/la periodista", "el/la peluquero/a", "el/la panadero/a", "el/la piloto"], 0,
+   "periodista bleibt in der Form gleich: el periodista, la periodista.")
+es("Wie heißt „Nachrichten (im Fernsehen)“ auf Spanisch? Schreib mit Artikel (Plural).", ["las noticias", "los informativos", "los telediarios"],
+   "las noticias = Nachrichten (Plural); el telediario = Tagesschau in Spanien.", strict=True)
+mc("Was bedeutet „viral“ in „un vídeo viral“?", ["Es verbreitet sich sehr schnell im Netz.", "Es ist verboten.", "Es ist alt.", "Es ist kostenlos."], 0,
+   "viral = sich rasant verbreitend (wie ein Virus).")
+mc("Welches Verb bedeutet „löschen“?", ["borrar", "bajar", "buscar", "abrir"], 0,
+   "borrar = löschen; bajar = herunterladen; abrir = öffnen; buscar = suchen.")
+match("Ordne Handlungen im Netz zu.", [["descargar", "herunterladen"], ["compartir", "teilen"], ["borrar", "löschen"], ["buscar", "suchen"], ["guardar", "speichern"]],
+      "Wichtige Verben für die Arbeit am Computer.")
+cloze("Ergänze das Gerundio: Estoy ___ (buscar) información. Ella está ___ (escribir) un correo. Estamos ___ (leer) un artículo.",
+      [["buscando"], ["escribiendo"], ["leyendo"]],
+      "-ar → -ando; -er/-ir → -iendo; leer → leyendo.", strict=True)
+tf("Das Wort „el correo electrónico“ bedeutet E-Mail.", True, "Richtig. Kurz: el correo oder el e-mail.")
+mc("Welche Antwort passt? „¿Para qué usas internet?“", ["Lo uso para buscar información y hablar con amigos.", "Lo uso por la lluvia.", "Lo uso con mi hermano mayor ayer.", "Lo uso de manzana."], 0,
+   "¿Para qué? fragt nach dem Zweck, die Antwort beginnt mit para + Infinitiv.")
+free("Schreibe 8–10 Sätze: „¿Qué ventajas y riesgos tienen las redes sociales para los jóvenes?“ Benutze mindestens zwei Konnektoren, "
+     "einen Satz mit Subjuntivo (z. B. es importante que …) und einen Satz im Passiv.",
+     "Por un lado, las redes sociales permiten mantener el contacto con amigos de todo el mundo. Además, se pueden compartir ideas y "
+     "aprender cosas nuevas. Por otro lado, muchas fotos son compartidas sin permiso y los datos personales pueden usarse mal. "
+     "Es importante que los jóvenes lean las condiciones de uso y que protejan su privacidad. Aunque es divertido tener muchos seguidores, "
+     "no hay que olvidar la vida real. En conclusión, las redes pueden ser útiles si las usamos con responsabilidad.",
+     ["Vorteile und Risiken", "mindestens zwei Konnektoren", "Subjuntivo korrekt", "Passiv oder passivisches se", "klares Fazit"])
+
+
 def main(out):
     for t in T:
         if t["format"] == "match":
@@ -2051,9 +3176,9 @@ def main(out):
     qs = [json.dumps({k: v for k, v in t.items() if k not in ("id", "explain", "hint")}, sort_keys=True) for t in T]
     dup = {q for q in qs if qs.count(q) > 1}
     assert not dup, dup
-    pack = {"subject": "spanisch", "version": 1, "title": "Spanisch Klasse 6 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "spanisch", "version": 1, "title": "Spanisch Klasse 6 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Spanisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; "
-                      "Wiederholung aus Klasse 6; Klassenstufen 7 bis 10",
+                      "Wiederholung aus Klasse 6; Klassenstufen 7 bis 10; Qualifikationsphase (Klassenstufen 11/12)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)
