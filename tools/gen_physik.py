@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/physik.json (Physik und Astronomie, Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/physik.json (Physik und Astronomie, Gymnasium Thüringen, Klasse 7 bis 10).
 
 Aufruf: python tools/gen_physik.py mathewelt/backend/mathewelt/packs/physik.json
 
@@ -44,9 +44,9 @@ def short(q, answers, explain, hint="", img=None):
     add("short", q, explain, hint, img, answers=answers)
 
 
-def calc(q, answer, explain, hint=""):
-    """Rechenaufgabe: answer wie „12 m/s“. Die Zahl allein gilt auch."""
-    add("short", q, explain, hint, answers=[answer], strict=True)
+def calc(q, answer, explain, hint="", alt=()):
+    """Rechenaufgabe: answer wie „12 m/s“. Die Zahl allein gilt auch. alt: weitere richtige Schreibweisen."""
+    add("short", q, explain, hint, answers=[answer, *alt], strict=True)
 
 
 def cloze(q, gaps, explain, hint=""):
@@ -1581,8 +1581,1300 @@ free("Erkläre in 2 bis 3 Sätzen, warum man in einem Versuch immer nur eine Gr�
      ["mehrere Änderungen machen die Ursache unklar", "nur so lässt sich die Wirkung einer Größe zuordnen"])
 
 
+# ================================================================== 0.1.40: Klassenstufen 9 und 10 (Lehrplan 2026)
+# Der Lehrplan trennt Klasse 9 und Klasse 10, darum steht bei grade die einzelne Klasse.
+
+# ------------------------------------------------------------------ Kl. 9: Induktion, Generator und Transformator (48)
+TOPICS.append({"id": "induktion", "name": "Induktion, Generator und Transformator", "grade": "9"})
+topic("induktion")
+mc("Wann wird in einer Spule eine Spannung induziert?",
+   ["wenn sich das Magnetfeld in der Spule ändert", "wenn ein Magnet ruhig in der Spule liegt",
+    "wenn die Spule warm wird", "wenn die Spule aus Kupfer ist"], 0,
+   "Induktion entsteht nur bei einer Änderung des Magnetfelds, zum Beispiel wenn man einen Magneten in die Spule hineinschiebt oder herauszieht.",
+   "Denk an das Wort „Änderung“.")
+tf("Ein Stabmagnet, der still in einer Spule liegt, induziert eine Spannung.", False,
+   "Falsch. Ohne Bewegung oder andere Änderung des Magnetfelds wird keine Spannung induziert.",
+   "Was muss sich ändern?")
+multi("Wodurch wird die induzierte Spannung größer?", ["mehr Windungen der Spule", "schnellere Bewegung des Magneten",
+      "stärkerer Magnet", "dünnere Kabel zum Messgerät"], [0, 1, 2],
+      "Die Induktionsspannung wächst mit der Windungszahl und mit der Geschwindigkeit und Stärke der Magnetfeldänderung.",
+      "Drei Dinge machen die Änderung „stärker“ oder vervielfachen sie.")
+mc("Ein Magnet wird in eine Spule hineingeschoben, das Messgerät schlägt nach rechts aus. Was passiert beim Herausziehen?",
+   ["Das Messgerät schlägt nach links aus.", "Es schlägt wieder nach rechts aus.", "Es zeigt nichts an.",
+    "Es zeigt dauerhaft einen Wert an."], 0,
+   "Die Richtung der Induktionsspannung hängt von der Richtung der Änderung ab. Beim Herausziehen kehrt sie sich um.",
+   "Die Bewegung kehrt sich um.")
+mc("Wer entdeckte 1831 die elektromagnetische Induktion?", ["Michael Faraday", "Isaac Newton", "Albert Einstein", "Galileo Galilei"], 0,
+   "Der Engländer Michael Faraday zeigte, dass ein sich änderndes Magnetfeld eine Spannung erzeugt.")
+cloze("Bewegt man einen Magneten schneller in einer Spule, wird die induzierte Spannung ___. Bei doppelter Windungszahl wird sie etwa ___ so groß.",
+      [["größer", "groesser", "höher", "hoeher"], ["doppelt", "zweimal"]],
+      "U ist umso größer, je schneller sich das Magnetfeld ändert und je mehr Windungen die Spule hat.",
+      "Mehr Windungen bedeuten mehr „Einzelspannungen“, die sich addieren.")
+mc("Was besagt das lenzsche Gesetz?",
+   ["Der Induktionsstrom ist so gerichtet, dass er seiner Ursache entgegenwirkt.",
+    "Der Induktionsstrom verstärkt immer die Bewegung des Magneten.",
+    "Induktion funktioniert nur mit Wechselstrom.", "Die Spannung ist immer 230 V."], 0,
+   "Der Induktionsstrom erzeugt ein Magnetfeld, das die Änderung hemmt. Sonst würde Energie aus dem Nichts entstehen.",
+   "Es geht um ein „Dagegen“.")
+mc("Warum muss der Induktionsstrom seiner Ursache entgegenwirken?", ["sonst würde der Energieerhaltungssatz verletzt",
+   "weil Kupfer magnetisch ist", "weil Spulen immer kalt sind", "weil Strom nur in eine Richtung fließen kann"], 0,
+   "Würde der Strom die Bewegung verstärken, könnte man ohne Arbeit immer mehr Energie gewinnen. Das ist unmöglich.",
+   "Denk an den Energieerhaltungssatz.")
+tf("Ein Aluminiumring springt weg, wenn man einen Magneten schnell auf ihn zubewegt.", True,
+   "Richtig. Im Ring wird ein Strom induziert, dessen Magnetfeld den Magneten abstößt (lenzsches Gesetz). Das zeigt der Thomsonsche Ringversuch.",
+   "Der Ring „wehrt sich“ gegen die Änderung.")
+mc("Warum ist es schwerer, die Kurbel eines Generators zu drehen, wenn eine Lampe angeschlossen ist?",
+   ["Der Induktionsstrom bremst die Drehung, man muss mehr Arbeit verrichten.", "Weil die Lampe schwer ist.",
+    "Weil die Kurbel heiß wird.", "Das ist gar nicht so."], 0,
+   "Fließt Strom, entsteht ein bremsendes Magnetfeld. Die elektrische Energie der Lampe kommt aus der Arbeit an der Kurbel.",
+   "Energie kommt nicht aus dem Nichts.")
+order("Bring die Energieumwandlung in einem Fahrraddynamo in die richtige Reihenfolge.",
+      ["Bewegungsenergie des Rades", "Drehung des Magneten im Dynamo", "elektrische Energie", "Licht (und etwas Wärme) in der Lampe"],
+      "Ein Generator wandelt mechanische Energie in elektrische Energie um.", "Am Anfang steht das Fahren.")
+mc("Welche Energieumwandlung findet in einem Generator statt?", ["mechanische Energie → elektrische Energie",
+   "elektrische Energie → mechanische Energie", "Wärme → Licht", "chemische Energie → elektrische Energie"], 0,
+   "Generatoren erzeugen aus Bewegung elektrische Energie. Ein Elektromotor macht es umgekehrt.",
+   "Generator = Stromerzeuger.")
+match("Ordne die Bauteile eines Generators ihrer Aufgabe zu.",
+      [["Rotor (Läufer)", "dreht sich und erzeugt ein sich änderndes Magnetfeld"],
+       ["Stator (Ständer)", "feststehende Spulen, in denen die Spannung induziert wird"],
+       ["Eisenkern", "verstärkt das Magnetfeld"],
+       ["Antrieb (z. B. Turbine)", "liefert die Bewegungsenergie"]],
+      "Im Kraftwerk dreht eine Turbine den Magneten (Rotor) innerhalb fester Spulen (Stator).",
+      "Rotor kommt von „rotieren“.")
+tf("Ein Elektromotor und ein Generator sind ähnlich aufgebaut.", True,
+   "Richtig. Man kann einen kleinen Motor sogar als Generator nutzen, wenn man seine Achse dreht.",
+   "Vergleiche die Bauteile.")
+mc("Was erzeugt ein Generator, in dem sich ein Magnet gleichmäßig dreht?", ["Wechselspannung", "Gleichspannung",
+   "gar keine Spannung", "nur Wärme"], 0,
+   "Bei jeder halben Umdrehung kehrt sich die Richtung der Magnetfeldänderung um, darum wechselt die Spannung ihre Richtung.",
+   "Nord- und Südpol kommen abwechselnd an der Spule vorbei.")
+mc("Wie oft wechselt der Strom im deutschen Haushaltsnetz pro Sekunde zwischen den Richtungen hin und her (Frequenz)?",
+   ["50-mal (50 Hz)", "230-mal", "1-mal", "1000-mal"], 0,
+   "Das Netz in Europa hat die Frequenz 50 Hz: 50 vollständige Schwingungen pro Sekunde.", "Steht oft auf Netzteilen: „50/60 Hz“.")
+match("Ordne die Begriffe der Wechselspannung zu.",
+      [["Frequenz", "Anzahl der Schwingungen pro Sekunde"], ["Amplitude", "größter Wert der Spannung (Scheitelwert)"],
+       ["Effektivwert", "Wert, der dieselbe Wärmewirkung wie eine gleich große Gleichspannung hat"],
+       ["Periodendauer", "Zeit für eine vollständige Schwingung"]],
+      "Auf Geräten steht meist der Effektivwert, zum Beispiel 230 V.", "Effektiv = wirksam.")
+mc("Auf einer Steckdose steht 230 V. Was ist damit gemeint?", ["der Effektivwert der Wechselspannung",
+   "der größte Wert der Spannung", "die Frequenz", "die Stromstärke"], 0,
+   "230 V ist der Effektivwert. Der Scheitelwert (Amplitude) liegt bei etwa 325 V.", "Was steht auf Geräten?")
+calc("Eine Wechselspannung hat die Frequenz 50 Hz. Wie lange dauert eine Periode in Millisekunden?", "20 ms",
+     "T = 1 : f = 1 : 50 Hz = 0,02 s = 20 ms.", "Periodendauer = 1 geteilt durch Frequenz.")
+tf("Bei Gleichstrom fließen die Elektronen immer in dieselbe Richtung.", True,
+   "Richtig. Bei Wechselstrom ändert sich die Richtung ständig, bei Gleichstrom nicht.", "Gleich = gleiche Richtung.")
+mc("Welche Quelle liefert Gleichspannung?", ["eine Batterie", "die Steckdose", "ein Fahrraddynamo ohne Gleichrichter",
+   "ein Kraftwerksgenerator"], 0, "Batterien und Akkus liefern Gleichspannung. Generatoren liefern Wechselspannung.",
+   "Woran schließt man eine Taschenlampe an?")
+multi("Welche Geräte nutzen die elektromagnetische Induktion?", ["Transformator", "Induktionsherd", "Fahrraddynamo",
+      "Glühlampe"], [0, 1, 2],
+      "Transformator, Induktionsherd, Dynamo, kabelloses Laden und Metalldetektor arbeiten mit Induktion. Eine Glühlampe leuchtet durch Wärme.",
+      "Wo ändert sich ein Magnetfeld?")
+mc("Wie wird beim Induktionsherd der Topf erwärmt?", ["Ein wechselndes Magnetfeld induziert Ströme im Topfboden, die ihn erwärmen.",
+   "Eine Heizspirale glüht unter der Platte.", "Eine Flamme brennt unter dem Glas.", "Mikrowellen bringen das Wasser zum Kochen."], 0,
+   "Im Topfboden entstehen Wirbelströme. Darum braucht man Töpfe mit magnetischem Boden.", "Der Topf selbst wird zur „Heizung“.")
+mc("Wie lädt ein Smartphone auf einer kabellosen Ladestation?", ["durch Induktion zwischen zwei Spulen",
+   "durch Licht", "durch Schall", "durch Wärmeleitung"], 0,
+   "In der Ladestation fließt Wechselstrom durch eine Spule. Ihr Magnetfeld induziert eine Spannung in einer Spule im Handy.",
+   "Zwei Spulen, kein Kabel.")
+mc("Woraus besteht ein Transformator?", ["aus zwei Spulen auf einem gemeinsamen Eisenkern",
+   "aus einer Batterie und einer Lampe", "aus einem Magneten und einer Kurbel", "aus zwei Widerständen"], 0,
+   "Primärspule und Sekundärspule sitzen auf einem geschlossenen Eisenkern.", "Zwei Spulen und ein Kern.")
+match("Ordne die Teile eines Transformators zu.",
+      [["Primärspule", "an die Spannungsquelle angeschlossen"], ["Sekundärspule", "liefert die umgewandelte Spannung"],
+       ["Eisenkern", "leitet das Magnetfeld von einer Spule zur anderen"]],
+      "Primär heißt „zuerst“, sekundär „danach“.", "Wo geht die Energie hinein, wo heraus?")
+tf("Ein Transformator funktioniert auch mit Gleichspannung.", False,
+   "Falsch. Nur eine Wechselspannung erzeugt ein sich ständig änderndes Magnetfeld, das in der Sekundärspule eine Spannung induziert.",
+   "Induktion braucht Änderung.")
+cloze("Am unbelasteten Transformator gilt: U₁ : U₂ = ___ : ___.", [["N₁", "N1"], ["N₂", "N2"]],
+      "Die Spannungen verhalten sich wie die Windungszahlen.", "Spannung und Windungszahl gehören zusammen.")
+calc("Ein Transformator hat 500 Windungen in der Primärspule und 50 in der Sekundärspule. Er wird an 230 V angeschlossen. Welche Spannung liegt an der Sekundärspule?",
+     "23 V", "U₂ = U₁ · N₂ : N₁ = 230 V · 50 : 500 = 23 V.", "U₂ = U₁ · N₂ : N₁")
+calc("Primärspule 1200 Windungen, Sekundärspule 60 Windungen, Primärspannung 230 V. Berechne U₂.", "11,5 V",
+     "U₂ = 230 V · 60 : 1200 = 11,5 V.", "Das Windungsverhältnis ist 20 : 1.")
+calc("Ein Transformator hat N₁ = 200 und N₂ = 1000. An der Primärspule liegen 12 V. Wie groß ist U₂?", "60 V",
+     "U₂ = 12 V · 1000 : 200 = 60 V. Die Sekundärspule hat mehr Windungen, darum wird die Spannung größer.",
+     "Mehr Windungen auf der Sekundärseite → größere Spannung.")
+calc("Aus 230 V sollen 6 V werden. Die Primärspule hat 1150 Windungen. Wie viele Windungen braucht die Sekundärspule?", "30",
+     "N₂ = N₁ · U₂ : U₁ = 1150 · 6 V : 230 V = 30.", "N₂ = N₁ · U₂ : U₁", alt=["30 Windungen"])
+calc("Ein Transformator wandelt 230 V in 23 V um. Die Sekundärspule hat 100 Windungen. Wie viele Windungen hat die Primärspule?", "1000",
+     "N₁ = N₂ · U₁ : U₂ = 100 · 230 : 23 = 1000.", "Das Verhältnis der Spannungen ist 10 : 1.", alt=["1000 Windungen"])
+calc("An einem Transformator mit N₁ = 600 und N₂ = 300 liegen primär 24 V. Welche Spannung misst man sekundär?", "12 V",
+     "U₂ = 24 V · 300 : 600 = 12 V.", "Halbe Windungszahl, halbe Spannung.")
+mc("Ein Transformator hat auf der Sekundärseite mehr Windungen als auf der Primärseite. Was passiert mit der Spannung?",
+   ["Sie wird hochtransformiert (größer).", "Sie wird kleiner.", "Sie bleibt gleich.", "Sie wird zu Gleichspannung."], 0,
+   "N₂ > N₁ bedeutet U₂ > U₁. Man spricht von Hochtransformieren.", "U₁ : U₂ = N₁ : N₂")
+mc("Warum transportiert man elektrische Energie über weite Strecken mit Hochspannung (z. B. 380 kV)?",
+   ["Bei hoher Spannung ist die Stromstärke klein, darum sind die Wärmeverluste in den Leitungen gering.",
+    "Weil Hochspannung billiger zu erzeugen ist.", "Damit die Vögel nicht auf den Leitungen sitzen.",
+    "Weil Haushaltsgeräte Hochspannung brauchen."], 0,
+   "Für dieselbe Leistung P = U · I braucht man bei hoher Spannung nur eine kleine Stromstärke. Kleine Ströme erwärmen die Leitungen weniger.",
+   "Die Wärme in der Leitung hängt von der Stromstärke ab.")
+order("Ordne die Stationen vom Kraftwerk bis zur Steckdose.",
+      ["Generator im Kraftwerk", "Transformator: Hochspannung", "Überlandleitung", "Umspannwerk: Mittelspannung",
+       "Ortsnetztransformator: 230 V", "Steckdose im Haushalt"],
+      "Die Spannung wird zum Transport hochtransformiert und vor den Häusern wieder heruntertransformiert.",
+      "Erst hoch, dann schrittweise herunter.")
+mc("Wozu dient ein Netzteil (Ladegerät) für ein Handy unter anderem?", ["Es setzt die 230 V auf eine kleine Spannung herab.",
+   "Es erhöht die Spannung auf 1000 V.", "Es erzeugt Wechselstrom aus Licht.", "Es kühlt das Handy."], 0,
+   "Im Netzteil wird die Spannung heruntergesetzt und gleichgerichtet, zum Beispiel auf 5 V Gleichspannung.",
+   "Lies, was auf einem Ladegerät steht: „Output 5 V“.")
+tf("Ein idealer Transformator gibt auf der Sekundärseite genauso viel Leistung ab, wie er auf der Primärseite aufnimmt.", True,
+   "Richtig. Ein Transformator kann keine Energie erzeugen. Wird die Spannung größer, wird die Stromstärke kleiner. Echte Transformatoren haben kleine Verluste.",
+   "Energieerhaltung.")
+mc("Warum wird ein echter Transformator im Betrieb etwas warm?", ["Wegen Verlusten in den Spulen und im Eisenkern",
+   "weil Strom erzeugt wird", "weil er Licht abgibt", "weil der Eisenkern brennt"], 0,
+   "Ein Teil der Energie wird in den Drähten und im Eisenkern in Wärme umgewandelt. Der Wirkungsgrad großer Transformatoren liegt trotzdem bei über 95 %.",
+   "Kein Gerät ist ohne Verluste.")
+mc("Warum ist der Eisenkern eines Transformators aus vielen dünnen, voneinander isolierten Blechen aufgebaut?",
+   ["um Wirbelströme und damit Wärmeverluste klein zu halten", "damit er leichter wird", "damit er besser aussieht",
+    "weil Eisen sonst rostet"], 0,
+   "In einem massiven Eisenkern würden große Wirbelströme fließen und ihn erhitzen. Isolierte Bleche unterbrechen sie.",
+   "Denk an den Induktionsherd: Dort sind Wirbelströme erwünscht, hier nicht.")
+short("Wie heißt die Spule eines Transformators, an die die Spannungsquelle angeschlossen wird?", ["Primärspule", "Primaerspule", "Eingangsspule"],
+      "Die Primärspule nimmt die Energie auf, die Sekundärspule gibt sie ab.", "Lateinisch primus = der Erste.")
+short("Mit welchem Fachbegriff bezeichnet man das Erzeugen einer Spannung durch ein sich änderndes Magnetfeld?",
+      ["Induktion", "elektromagnetische Induktion"], "Das Wort kommt von lateinisch inducere = hineinführen.", "Beginnt mit I.")
+short("Wie heißt die Einheit der Frequenz?", ["Hertz", "Hz"], "1 Hz = eine Schwingung pro Sekunde, benannt nach Heinrich Hertz.",
+      "Benannt nach einem deutschen Physiker.")
+mc("Was zeigt ein Oszilloskop bei Netzwechselspannung?", ["eine Sinuskurve", "eine waagerechte Linie", "einen Kreis", "einen Punkt"], 0,
+   "Die Spannung schwingt gleichmäßig zwischen positiven und negativen Werten hin und her.", "Wellenförmig.")
+mc("Was zeigt ein Oszilloskop bei einer Batterie?", ["eine waagerechte Linie", "eine Sinuskurve", "eine Zickzacklinie",
+   "gar nichts"], 0, "Gleichspannung ist zeitlich konstant, die Linie bleibt auf einer Höhe.", "Gleichspannung ändert sich nicht.")
+calc("Eine Wechselspannung hat die Periodendauer 0,01 s. Wie groß ist ihre Frequenz?", "100 Hz",
+     "f = 1 : T = 1 : 0,01 s = 100 Hz.", "Frequenz = 1 geteilt durch Periodendauer.")
+tf("Wenn man eine Leiterschleife im Magnetfeld schneller dreht, steigen sowohl die Frequenz als auch die Amplitude der Wechselspannung.", True,
+   "Richtig. Mehr Umdrehungen pro Sekunde bedeuten eine höhere Frequenz. Die schnellere Änderung macht die Spannung zusätzlich größer.",
+   "Was ändert sich bei schnellerer Drehung?")
+mc("Welches Gerät setzt man ein, um aus Wechselstrom Gleichstrom zu machen?", ["einen Gleichrichter (Dioden)", "einen Transformator",
+   "einen Generator", "eine Glühlampe"], 0, "Dioden lassen Strom nur in eine Richtung durch und können so Wechselstrom gleichrichten.",
+   "Ein Bauteil mit „Ventilwirkung“.")
+mc("Lea schiebt einen Magneten mit dem Nordpol voran in eine Spule. Welcher Pol entsteht an dem Spulenende, das zum Magneten zeigt?",
+   ["ein Nordpol, der den Magneten abstößt", "ein Südpol, der den Magneten anzieht", "gar kein Pol", "abwechselnd beide"], 0,
+   "Nach dem lenzschen Gesetz wehrt sich die Spule gegen das Hineinschieben, also entsteht ein abstoßender Nordpol.",
+   "Die Spule wirkt der Bewegung entgegen.")
+free("Erkläre in 3 bis 4 Sätzen, wie ein Transformator eine Spannung umwandelt.",
+     "An der Primärspule liegt eine Wechselspannung. Der Wechselstrom erzeugt im Eisenkern ein sich ständig änderndes Magnetfeld. "
+     "Dieses Magnetfeld durchsetzt auch die Sekundärspule und induziert dort eine Spannung. Das Verhältnis der Spannungen entspricht dem Verhältnis der Windungszahlen.",
+     ["Wechselspannung an der Primärspule", "sich änderndes Magnetfeld im Eisenkern", "Induktion in der Sekundärspule",
+      "U₁ : U₂ = N₁ : N₂ genannt"])
+
+# ------------------------------------------------------------------ Kl. 9: Halbleiter, elektrische Leistung und Energieversorgung (48)
+TOPICS.append({"id": "energieversorgung", "name": "Halbleiter, elektrische Leistung und Energieversorgung", "grade": "9"})
+topic("energieversorgung")
+cloze("Die elektrische Leistung berechnet man mit P = ___ · ___.", [["U"], ["I"]],
+      "Leistung = Spannung mal Stromstärke. Die Einheit ist Watt: 1 W = 1 V · 1 A.", "Spannung mal Stromstärke.")
+calc("Eine Lampe liegt an 230 V, es fließen 0,2 A. Wie groß ist ihre Leistung?", "46 W",
+     "P = U · I = 230 V · 0,2 A = 46 W.", "P = U · I")
+calc("Ein Wasserkocher nimmt an 230 V eine Stromstärke von 10 A auf. Berechne die Leistung in Watt.", "2300 W",
+     "P = 230 V · 10 A = 2300 W = 2,3 kW.", "P = U · I")
+calc("Eine Lampe hat die Leistung 23 W und liegt an 230 V. Wie groß ist die Stromstärke in A?", "0,1 A",
+     "I = P : U = 23 W : 230 V = 0,1 A.", "I = P : U")
+calc("Ein Föhn hat die Leistung 1150 W und wird an 230 V betrieben. Welche Stromstärke fließt?", "5 A",
+     "I = P : U = 1150 W : 230 V = 5 A.", "Stelle P = U · I nach I um.")
+calc("Ein Handy-Ladegerät liefert 5 V und 2 A. Wie groß ist die abgegebene Leistung?", "10 W", "P = 5 V · 2 A = 10 W.", "P = U · I")
+cloze("Die elektrische Energie berechnet man mit E = ___ · ___.", [["P"], ["t"]],
+      "Energie = Leistung mal Zeit. Im Haushalt rechnet man in Kilowattstunden (kWh).", "Leistung mal Zeit.")
+calc("Ein Fernseher mit 100 W läuft 5 Stunden. Wie viel Energie braucht er in kWh?", "0,5 kWh",
+     "E = P · t = 0,1 kW · 5 h = 0,5 kWh.", "Rechne 100 W in kW um: 0,1 kW.")
+calc("Ein Backofen mit 2 kW läuft 1,5 Stunden. Wie viel elektrische Energie wird umgesetzt (in kWh)?", "3 kWh",
+     "E = 2 kW · 1,5 h = 3 kWh.", "E = P · t")
+calc("Eine 10-W-LED leuchtet 100 Stunden. Wie viel Energie braucht sie in kWh?", "1 kWh",
+     "E = 10 W · 100 h = 1000 Wh = 1 kWh.", "1000 Wh = 1 kWh")
+calc("1 kWh kostet 0,35 €. Wie viel kosten 3 kWh (in €)?", "1,05 €", "3 · 0,35 € = 1,05 €.", "Energie mal Preis pro kWh.")
+calc("Ein Kühlschrank braucht 150 kWh im Jahr, 1 kWh kostet 0,40 €. Wie hoch sind die Stromkosten pro Jahr in €?", "60 €",
+     "150 kWh · 0,40 €/kWh = 60 €.", "Energie mal Preis.")
+calc("Ein Elektroauto lädt 40 kWh in den Akku. 1 kWh kostet 0,30 €. Wie viel kostet die Ladung in €?", "12 €",
+     "40 kWh · 0,30 €/kWh = 12 €.", "Energie mal Preis.")
+calc("Eine Wallbox lädt ein Elektroauto mit 11 kW. Wie lange dauert es, 44 kWh zu laden (in Stunden)? Verluste werden vernachlässigt.", "4 h",
+     "t = E : P = 44 kWh : 11 kW = 4 h.", "t = E : P")
+calc("Ein Gerät im Standby braucht 5 W, und zwar 8000 Stunden im Jahr. Wie viel Energie ist das in kWh?", "40 kWh",
+     "E = 5 W · 8000 h = 40 000 Wh = 40 kWh.", "Erst in Wh rechnen, dann durch 1000 teilen.")
+mc("Welche Einheit steht auf der Stromrechnung für die gelieferte Energie?", ["Kilowattstunde (kWh)", "Kilowatt (kW)", "Volt (V)", "Ampere (A)"], 0,
+   "Bezahlt wird die Energie, nicht die Leistung. 1 kWh = 3 600 000 J.", "Energie = Leistung mal Zeit.")
+tf("Kilowatt (kW) und Kilowattstunde (kWh) bedeuten dasselbe.", False,
+   "Falsch. kW ist eine Leistung (wie schnell Energie umgesetzt wird), kWh ist eine Energiemenge.", "Eine der Einheiten enthält eine Zeit.")
+match("Ordne jedem Gerät eine typische Leistung zu.",
+      [["LED-Lampe", "etwa 8 W"], ["Laptop", "etwa 50 W"], ["Staubsauger", "etwa 800 W"], ["Wasserkocher", "etwa 2000 W"]],
+      "Geräte, die heizen, haben meist eine besonders große Leistung.", "Heizgeräte brauchen viel.")
+mc("Eine LED-Lampe (8 W) ersetzt eine Glühlampe (60 W) mit gleicher Helligkeit. Warum spart sie Energie?",
+   ["Sie wandelt einen viel größeren Anteil der Energie in Licht um, statt in Wärme.", "Sie leuchtet kürzer.",
+    "Sie braucht eine höhere Spannung.", "Sie ist kleiner."], 0,
+   "Eine Glühlampe wandelt nur etwa 5 % der Energie in Licht um, der Rest wird Wärme. Eine LED ist viel effizienter.",
+   "Wirkungsgrad.")
+mc("Was gibt die Energieeffizienzklasse (A bis G) auf einem Kühlschrank an?", ["wie sparsam das Gerät mit Energie umgeht",
+   "wie groß das Gerät ist", "wie laut das Gerät ist", "wie alt das Gerät ist"], 0,
+   "A steht für sehr sparsam, G für hohen Energiebedarf bei gleicher Leistung des Geräts.", "Effizienz = Sparsamkeit.")
+multi("Wie kann man im Haushalt elektrische Energie sparen?", ["Geräte ganz ausschalten statt Standby", "LED statt Glühlampen nutzen",
+      "Wäsche an der Luft trocknen", "die Kühlschranktür lange offen lassen"], [0, 1, 2],
+      "Jede vermiedene Kilowattstunde spart Geld und schont die Umwelt.", "Eine Antwort verschwendet Energie.")
+mc("Was ist ein Halbleiter?", ["ein Stoff, dessen Leitfähigkeit zwischen der von Leitern und Isolatoren liegt und stark von Licht und Temperatur abhängt",
+   "ein halb so langer Leiter", "ein Kabel mit nur einer Ader", "ein Metall, das nur halb so gut leitet wie Kupfer"], 0,
+   "Silicium und Germanium sind typische Halbleiter. Ihre Leitfähigkeit lässt sich gezielt verändern.", "Weder richtig Leiter noch Isolator.")
+short("Welcher Halbleiterstoff wird am häufigsten für Computerchips und Solarzellen verwendet?", ["Silicium", "Silizium", "Si"],
+      "Silicium wird aus Quarzsand gewonnen und ist der wichtigste Halbleiter.", "Er steckt im Sand.")
+tf("Ein Halbleiter leitet bei höherer Temperatur besser.", True,
+   "Richtig. Durch Wärme werden mehr Elektronen frei beweglich. Bei Metallen ist es umgekehrt: Sie leiten bei Wärme schlechter.",
+   "Wärme setzt Ladungsträger frei.")
+mc("Wie verändert sich der Widerstand eines Fotowiderstands (LDR), wenn mehr Licht auf ihn fällt?", ["Er wird kleiner.",
+   "Er wird größer.", "Er bleibt gleich.", "Er wird null und der Fotowiderstand geht kaputt."], 0,
+   "Licht setzt im Halbleiter Ladungsträger frei, er leitet besser. So schaltet sich zum Beispiel eine Straßenlampe in der Dämmerung ein.",
+   "Mehr Licht → mehr freie Ladungsträger.")
+match("Ordne die Halbleiterbauteile ihrer Anwendung zu.",
+      [["Leuchtdiode (LED)", "Beleuchtung und Anzeigen"], ["Heißleiter (NTC)", "Temperaturfühler im Thermometer"],
+       ["Fotowiderstand (LDR)", "Dämmerungsschalter"], ["Solarzelle", "elektrische Energie aus Sonnenlicht"]],
+      "Halbleiter stecken in fast jedem elektronischen Gerät.", "Achte auf die Wörter Licht, Wärme, Leuchten.")
+mc("Was macht eine Diode im Stromkreis?", ["Sie lässt Strom nur in eine Richtung durch.", "Sie verstärkt den Strom.",
+   "Sie speichert Energie wie ein Akku.", "Sie erzeugt Wechselstrom."], 0,
+   "In Durchlassrichtung leitet sie, in Sperrrichtung sperrt sie. Das nutzt man zum Gleichrichten.", "Wie ein Ventil.")
+mc("Welche Energieumwandlung findet in einer Solarzelle statt?", ["Strahlungsenergie (Licht) → elektrische Energie",
+   "Wärme → Licht", "elektrische Energie → Licht", "chemische Energie → elektrische Energie"], 0,
+   "In der Solarzelle setzt Licht im Halbleiter Elektronen frei, die als Strom fließen können (Fotovoltaik).", "Solar = Sonne.")
+multi("Wovon hängt die Leistung einer Solarzelle ab?", ["von der Beleuchtungsstärke", "vom Einfallswinkel des Lichts",
+      "von Verschattung", "von der Farbe des Hauses daneben"], [0, 1, 2],
+      "Am meisten liefert eine Solarzelle, wenn viel Licht senkrecht und ohne Schatten auf sie fällt.", "Licht, Winkel, Schatten.")
+mc("Warum werden Solaranlagen in Deutschland meist nach Süden ausgerichtet?", ["weil die Sonne mittags im Süden steht und dort am meisten Licht liefert",
+   "weil es im Norden regnet", "damit sie im Winter nicht einfrieren", "weil das Gesetz es verlangt"], 0,
+   "Auf der Nordhalbkugel steht die Sonne mittags im Süden. Ost-West-Anlagen liefern dafür morgens und abends mehr.",
+   "Wo steht die Sonne mittags?")
+tf("Schon ein kleiner Schatten auf einem Teil eines Solarmoduls kann die Leistung des ganzen Moduls deutlich senken.", True,
+   "Richtig. Die Zellen sind in Reihe geschaltet. Eine verschattete Zelle bremst den Strom der anderen.",
+   "Denk an eine Reihenschaltung.")
+calc("Eine Solaranlage liefert im Jahr 4500 kWh. Ein Haushalt braucht 3000 kWh. Wie viel kWh bleiben übrig?", "1500 kWh",
+     "4500 kWh − 3000 kWh = 1500 kWh. Sie können ins Netz eingespeist oder gespeichert werden.", "Subtrahiere.")
+mc("Was zeigt eine Tageslastkurve?", ["wie viel elektrische Leistung im Netz zu jeder Tageszeit gebraucht wird",
+   "wie warm es an einem Tag ist", "wie viele Autos fahren", "wann die Sonne aufgeht"], 0,
+   "Der Bedarf ist nachts klein und mittags und abends groß. Die Kraftwerke müssen sich danach richten.", "Last = Bedarf im Netz.")
+mc("Warum müssen im Stromnetz Erzeugung und Verbrauch in jedem Moment gleich groß sein?", ["sonst ändert sich die Netzfrequenz und das Netz wird instabil",
+   "sonst wird der Strom teurer", "weil Strom sonst verloren geht und die Kabel leer werden", "das ist gar nicht nötig"], 0,
+   "Ist zu wenig Leistung im Netz, sinkt die Frequenz unter 50 Hz, bei zu viel steigt sie. Netzbetreiber regeln ständig nach.",
+   "Denk an die 50 Hz.")
+multi("Womit kann man elektrische Energie für später speichern?", ["Akku bzw. Batteriespeicher", "Pumpspeicherkraftwerk",
+      "Wasserstoff aus Elektrolyse", "Glühlampe"], [0, 1, 2],
+      "Speicher gleichen Schwankungen von Wind und Sonne aus. Eine Glühlampe speichert nichts.", "Eins davon verbraucht nur.")
+mc("Wie funktioniert ein Pumpspeicherkraftwerk?", ["Bei Überschuss wird Wasser nach oben gepumpt, bei Bedarf fließt es durch Turbinen wieder herab.",
+   "Es verbrennt Wasser.", "Es speichert Strom in Kabeln.", "Es kühlt Wasser zu Eis."], 0,
+   "Elektrische Energie wird als Lageenergie des Wassers gespeichert und bei Bedarf zurückgewonnen.", "Lageenergie.")
+match("Ordne jedem Kraftwerk die Energieform zu, mit der es arbeitet.",
+      [["Windkraftanlage", "Bewegungsenergie der Luft"], ["Wasserkraftwerk", "Lageenergie und Bewegungsenergie des Wassers"],
+       ["Kohlekraftwerk", "chemische Energie des Brennstoffs"], ["Solaranlage", "Strahlungsenergie der Sonne"]],
+      "Fast alle Kraftwerke treiben am Ende einen Generator an, die Solaranlage braucht keinen.", "Woher kommt die Energie?")
+order("Ordne die Energieumwandlungen in einem Kohlekraftwerk.",
+      ["chemische Energie der Kohle", "thermische Energie (heißer Dampf)", "Bewegungsenergie der Turbine", "elektrische Energie aus dem Generator"],
+      "Verbrennen, Dampf erzeugen, Turbine drehen, Generator antreiben. Dabei geht viel Energie als Abwärme verloren.", "Erst verbrennen.")
+mc("Was zeigt ein Energieflussdiagramm (Sankey-Diagramm)?", ["wie viel zugeführte Energie in nutzbare Energie und in Verluste umgewandelt wird",
+   "den Weg der Stromkabel", "die Höhe der Strompreise", "die Lage der Kraftwerke"], 0,
+   "Die Breite der Pfeile zeigt die Größe der Energiebeträge.", "Pfeile verschiedener Breite.")
+calc("Ein Kraftwerk erhält 1000 MJ chemische Energie und gibt 400 MJ elektrische Energie ab. Wie groß ist der Wirkungsgrad in %?", "40 %",
+     "η = 400 MJ : 1000 MJ = 0,4 = 40 %.", "Nutzenergie geteilt durch zugeführte Energie.")
+mc("Was ist ein Vorteil von Wind- und Solarenergie?", ["Sie verursachen im Betrieb kein Kohlenstoffdioxid.",
+   "Sie liefern immer gleich viel Energie.", "Sie brauchen keine Fläche.", "Sie funktionieren nachts besser."], 0,
+   "Ein Nachteil ist die schwankende Einspeisung. Darum braucht man Speicher und ein gut ausgebautes Netz.", "Denk ans Klima.")
+mc("Was ist ein Nachteil von Wind- und Solarenergie?", ["Die Einspeisung schwankt mit Wetter und Tageszeit.",
+   "Sie erzeugen viel Abgas.", "Ihre Brennstoffe sind teuer.", "Sie erzeugen radioaktiven Abfall."], 0,
+   "Wind weht nicht immer und die Sonne scheint nachts nicht. Speicher und Netze gleichen das aus.", "Wetterabhängig.")
+mc("Was ist ein dynamischer Stromtarif?", ["Der Preis pro kWh ändert sich je nach Angebot und Nachfrage im Laufe des Tages.",
+   "Man zahlt für jedes Gerät einzeln.", "Strom ist nachts verboten.", "Der Preis gilt nur für Elektroautos."], 0,
+   "So lohnt es sich, Geräte dann laufen zu lassen, wenn viel Wind- und Sonnenstrom im Netz ist.", "Dynamisch = veränderlich.")
+short("Wie heißt die Einheit der elektrischen Leistung?", ["Watt", "W"], "Benannt nach James Watt. 1 kW = 1000 W.", "Benannt nach dem Erfinder einer verbesserten Dampfmaschine.")
+short("Wie nennt man die Gewinnung von elektrischer Energie aus Licht mit Solarzellen?", ["Fotovoltaik", "Photovoltaik", "PV"],
+      "Foto (Licht) und Volt (Spannung). Solarthermie dagegen erwärmt Wasser.", "Licht + Spannung.")
+tf("Auf der Stromrechnung steht ein Zählerstand. Der Verbrauch ist die Differenz zwischen neuem und altem Zählerstand.", True,
+   "Richtig. Der Stromzähler zählt die gelieferten Kilowattstunden fortlaufend.", "Neu minus alt.")
+calc("Der Zählerstand war am 1. Januar 12 480 kWh und am 31. Dezember 14 980 kWh. Wie viel Energie wurde verbraucht?", "2500 kWh",
+     "14 980 kWh − 12 480 kWh = 2500 kWh.", "Neuer Stand minus alter Stand.")
+mc("Welche Aufgabe hat ein Umspannwerk?", ["Es wandelt mit Transformatoren die Spannung zwischen den Netzebenen um.",
+   "Es erzeugt elektrische Energie.", "Es speichert Strom für den Winter.", "Es misst den Verbrauch der Haushalte."], 0,
+   "Zwischen Höchstspannungs-, Hochspannungs-, Mittelspannungs- und Niederspannungsnetz wird umgespannt.", "Umspannen = Spannung ändern.")
+free("Ben will seinem Opa erklären, warum man Geräte nicht im Standby lassen sollte. Schreibe eine kurze Erklärung mit einer Beispielrechnung.",
+     "Auch im Standby nimmt ein Gerät Leistung auf, zum Beispiel 5 W. Das ist rund um die Uhr: 5 W · 24 h · 365 ≈ 44 kWh im Jahr. "
+     "Bei 0,35 € pro kWh sind das etwa 15 € pro Gerät und Jahr, ohne dass man es nutzt. Mit einer abschaltbaren Steckerleiste spart man das.",
+     ["Standby braucht Leistung", "Rechnung E = P · t", "Umrechnung in Kosten", "Lösungsvorschlag (ausschalten, Steckerleiste)"])
+
+# ------------------------------------------------------------------ Kl. 9: Bewegungen beschreiben (48)
+TOPICS.append({"id": "bewegungen", "name": "Bewegungen beschreiben: gleichförmig, beschleunigt, Kreis und Wurf", "grade": "9"})
+topic("bewegungen")
+mc("Jonas sitzt im fahrenden Zug. Ist er in Ruhe oder in Bewegung?", ["Das hängt vom Bezugssystem ab.",
+   "Er ist immer in Ruhe.", "Er ist immer in Bewegung.", "Weder noch."], 0,
+   "Gegenüber dem Zug ruht er, gegenüber den Bahngleisen bewegt er sich. Bewegung ist immer relativ zu einem Bezugssystem.",
+   "Von wo aus betrachtet?")
+tf("Ob ein Körper ruht oder sich bewegt, hängt davon ab, von wo aus man ihn betrachtet.", True,
+   "Richtig. Man muss immer ein Bezugssystem angeben, meist die Erdoberfläche.", "Bezugssystem.")
+match("Ordne jeder Bewegungsform ein Beispiel zu.",
+      [["geradlinige Bewegung", "ein Aufzug fährt nach oben"], ["Kreisbewegung", "ein Kettenkarussell dreht sich"],
+       ["Schwingung", "eine Schaukel pendelt hin und her"], ["Wurfbewegung", "ein Basketball fliegt zum Korb"]],
+      "Man unterscheidet Bewegungen nach der Form der Bahn.", "Achte auf die Form der Bahn.")
+match("Ordne jeder Bewegungsart ihre Beschreibung zu.",
+      [["gleichförmig", "Die Geschwindigkeit bleibt gleich."], ["beschleunigt", "Die Geschwindigkeit nimmt zu."],
+       ["verzögert", "Die Geschwindigkeit nimmt ab."]],
+      "Auch Bremsen ist physikalisch eine Beschleunigung, nur mit negativem Vorzeichen.", "Was passiert mit v?")
+cloze("Bei der gleichförmigen Bewegung gilt s = ___ · ___.", [["v"], ["t"]], "Weg = Geschwindigkeit mal Zeit.", "Weg = …")
+calc("Ein Auto fährt 15 s lang mit konstant 20 m/s. Welchen Weg legt es zurück?", "300 m", "s = v · t = 20 m/s · 15 s = 300 m.", "s = v · t")
+calc("Rechne 72 km/h in m/s um.", "20 m/s", "72 : 3,6 = 20, also 72 km/h = 20 m/s.", "Teile durch 3,6.")
+calc("Rechne 25 m/s in km/h um.", "90 km/h", "25 · 3,6 = 90, also 25 m/s = 90 km/h.", "Multipliziere mit 3,6.")
+calc("Ein Radfahrer fährt gleichförmig 6 m/s. Wie lange braucht er für 1,2 km (in Sekunden)?", "200 s",
+     "t = s : v = 1200 m : 6 m/s = 200 s.", "Erst 1,2 km in m umrechnen.")
+mc("Wie sieht das Weg-Zeit-Diagramm einer gleichförmigen Bewegung aus?", ["eine schräge Gerade durch den Ursprung",
+   "eine waagerechte Linie", "eine nach oben gekrümmte Kurve (Parabel)", "eine senkrechte Linie"], 0,
+   "Der Weg wächst gleichmäßig mit der Zeit. Je steiler die Gerade, desto größer die Geschwindigkeit.", "Gleich viel Weg in gleicher Zeit.")
+mc("Wie sieht das Geschwindigkeit-Zeit-Diagramm einer gleichförmigen Bewegung aus?", ["eine waagerechte Linie",
+   "eine schräge Gerade durch den Ursprung", "eine Parabel", "eine fallende Kurve"], 0,
+   "v ist konstant, also bleibt die Linie auf einer Höhe.", "v ändert sich nicht.")
+mc("Im s-t-Diagramm sind zwei Geraden eingezeichnet: A ist steiler als B. Was folgt daraus?", ["A ist schneller als B.",
+   "B ist schneller als A.", "Beide sind gleich schnell.", "A steht still."], 0,
+   "Die Steigung im s-t-Diagramm ist die Geschwindigkeit.", "Steigung = Weg pro Zeit.")
+mc("Was gibt im v-t-Diagramm die Fläche unter der Kurve an?", ["den zurückgelegten Weg", "die Beschleunigung", "die Masse", "die Kraft"], 0,
+   "Bei konstantem v ist die Fläche ein Rechteck v · t, und das ist der Weg.", "v · t = ?")
+cloze("Die Beschleunigung gibt an, wie schnell sich die ___ ändert. Ihre Einheit ist ___.",
+      [["Geschwindigkeit"], ["m/s²", "Meter pro Sekunde zum Quadrat", "m/s2", "Meter pro Quadratsekunde"]],
+      "a = Δv : Δt. 3 m/s² bedeutet: Die Geschwindigkeit wächst jede Sekunde um 3 m/s.", "a = Δv : Δt")
+calc("Ein Auto beschleunigt in 9 s aus dem Stand auf 27 m/s. Wie groß ist die Beschleunigung?", "3 m/s²",
+     "a = Δv : Δt = 27 m/s : 9 s = 3 m/s².", "a = Δv : Δt")
+calc("Ein Motorrad beschleunigt aus dem Stand 5 s lang mit 2 m/s². Wie schnell ist es dann?", "10 m/s",
+     "v = a · t = 2 m/s² · 5 s = 10 m/s.", "v = a · t")
+calc("Wie weit kommt das Motorrad aus der vorigen Aufgabe (a = 2 m/s², 5 s, Start aus dem Stand) in dieser Zeit?", "25 m",
+     "s = a/2 · t² = 1 m/s² · 25 s² = 25 m.", "s = a/2 · t²")
+calc("Ein Zug fährt aus dem Stand mit a = 0,5 m/s² an. Welchen Weg hat er nach 20 s zurückgelegt?", "100 m",
+     "s = 0,5 : 2 · 20² m = 0,25 · 400 m = 100 m.", "s = a/2 · t²")
+calc("Ein Auto bremst gleichmäßig von 20 m/s bis zum Stillstand mit 4 m/s². Wie lange dauert das Bremsen (in s)?", "5 s",
+     "t = v : a = 20 m/s : 4 m/s² = 5 s.", "t = v : a")
+calc("Wie lang ist der Bremsweg des Autos aus der vorigen Aufgabe (von 20 m/s mit 4 m/s² bis zum Stillstand)?", "50 m",
+     "s = v² : (2a) = 400 : 8 m = 50 m. Oder: s = a/2 · t² = 2 · 25 m = 50 m.", "s = a/2 · t² mit t = 5 s")
+mc("Wie sieht das s-t-Diagramm einer gleichmäßig beschleunigten Bewegung aus dem Stand aus?", ["eine nach oben gekrümmte Kurve (Parabelast)",
+   "eine waagerechte Gerade", "eine schräge Gerade", "eine fallende Gerade"], 0,
+   "Der Weg wächst mit dem Quadrat der Zeit: doppelte Zeit, vierfacher Weg.", "s = a/2 · t²")
+mc("Wie sieht das v-t-Diagramm einer gleichmäßig beschleunigten Bewegung aus dem Stand aus?", ["eine schräge Gerade durch den Ursprung",
+   "eine waagerechte Linie", "eine Parabel", "eine senkrechte Linie"], 0,
+   "v = a · t wächst gleichmäßig. Die Steigung der Geraden ist die Beschleunigung.", "v = a · t")
+tf("Wird die Zeit bei einer gleichmäßig beschleunigten Bewegung aus dem Stand verdoppelt, verdoppelt sich auch der Weg.", False,
+   "Falsch. s = a/2 · t²: Bei doppelter Zeit wird der Weg viermal so groß.", "Achte auf das Quadrat.")
+tf("Bei einer gleichmäßig beschleunigten Bewegung aus dem Stand wächst die Geschwindigkeit proportional zur Zeit.", True,
+   "Richtig. v = a · t, doppelte Zeit bedeutet doppelte Geschwindigkeit.", "v = a · t")
+mc("Was ist der freie Fall?", ["eine gleichmäßig beschleunigte Bewegung ohne Luftwiderstand mit a = g ≈ 9,81 m/s²",
+   "eine gleichförmige Bewegung nach unten", "eine Bewegung, bei der schwere Körper schneller fallen", "ein Fall mit Fallschirm"], 0,
+   "Ohne Luft fallen alle Körper gleich schnell, egal wie schwer sie sind.", "Ohne Luftwiderstand.")
+tf("Im luftleeren Raum fallen eine Feder und eine Stahlkugel gleich schnell.", True,
+   "Richtig. Das zeigt der Fallröhrenversuch und auch ein berühmtes Experiment auf dem Mond (Apollo 15).", "Ohne Luft.")
+calc("Ein Stein fällt frei. Wie schnell ist er nach 2 s? Rechne mit g = 10 m/s².", "20 m/s", "v = g · t = 10 m/s² · 2 s = 20 m/s.", "v = g · t")
+calc("Ein Stein fällt 3 s lang frei. Welche Strecke hat er zurückgelegt? Rechne mit g = 10 m/s².", "45 m",
+     "s = g/2 · t² = 5 m/s² · 9 s² = 45 m.", "s = g/2 · t²")
+calc("Mia lässt einen Stein in einen Brunnen fallen und hört ihn nach 2 s aufschlagen. Wie tief ist der Brunnen ungefähr? Rechne mit g = 10 m/s² und vernachlässige die Schalllaufzeit.",
+     "20 m", "s = g/2 · t² = 5 m/s² · 4 s² = 20 m.", "s = g/2 · t²")
+mc("Warum fällt ein Blatt Papier langsamer als ein Apfel?", ["wegen des Luftwiderstands", "weil Papier keine Masse hat",
+   "weil die Gravitation auf Papier nicht wirkt", "weil Äpfel magnetisch sind"], 0,
+   "Zerknüllt man das Papier zu einer Kugel, fällt es fast so schnell wie der Apfel.", "Was fehlt im Vakuum?")
+cloze("Bei der gleichförmigen Kreisbewegung gilt für die Bahngeschwindigkeit v = 2 · π · ___ : ___.", [["r"], ["T"]],
+      "In einer Umlaufzeit T legt der Körper den Kreisumfang 2πr zurück.", "Umfang geteilt durch Umlaufzeit.")
+calc("Ein Karussellsitz bewegt sich auf einem Kreis mit r = 5 m und braucht für eine Runde 10 s. Berechne die Bahngeschwindigkeit. Rechne mit π = 3,14.",
+     "3,14 m/s", "v = 2 · π · r : T = 2 · 3,14 · 5 m : 10 s = 3,14 m/s.", "v = 2πr : T")
+calc("Eine Waschmaschine schleudert mit 1200 Umdrehungen pro Minute. Wie viele Umdrehungen sind das pro Sekunde?", "20",
+     "1200 : 60 = 20 Umdrehungen pro Sekunde (n = 20 s⁻¹).", "Eine Minute hat 60 s.", alt=["20 pro Sekunde", "20 Umdrehungen", "20 1/s"])
+calc("Ein Rad dreht sich 4-mal pro Sekunde. Wie groß ist die Umlaufzeit T in Sekunden?", "0,25 s",
+     "T = 1 : n = 1 : 4 s⁻¹ = 0,25 s.", "T = 1 : n")
+match("Ordne die Größen der Kreisbewegung ihrer Bedeutung zu.",
+      [["Umlaufzeit T", "Zeit für eine volle Umdrehung"], ["Drehzahl n", "Anzahl der Umdrehungen pro Zeit"],
+       ["Bahngeschwindigkeit v", "Weg auf der Kreisbahn pro Zeit"], ["Radius r", "Abstand zum Mittelpunkt"]],
+      "Zwischen Umlaufzeit und Drehzahl gilt n = 1 : T.", "n und T sind Kehrwerte.")
+tf("Bei einer gleichförmigen Kreisbewegung ändert sich ständig die Richtung der Geschwindigkeit.", True,
+   "Richtig. Der Betrag bleibt gleich, die Richtung zeigt immer tangential zur Bahn und ändert sich ständig.", "Betrag und Richtung.")
+mc("Zwei Kinder sitzen auf einem Karussell, Lea außen, Ben innen. Wer hat die größere Bahngeschwindigkeit?", ["Lea, weil ihr Kreis größer ist",
+   "Ben", "beide gleich", "keiner von beiden bewegt sich"], 0,
+   "Beide haben dieselbe Umlaufzeit, aber Lea legt in dieser Zeit einen längeren Weg zurück.", "v = 2πr : T")
+mc("Was versteht man unter Superposition von Bewegungen?", ["Eine Bewegung setzt sich aus Teilbewegungen zusammen, die sich nicht gegenseitig stören.",
+   "Zwei Körper stoßen zusammen.", "Ein Körper ist schneller als das Licht.", "Eine Bewegung hört plötzlich auf."], 0,
+   "Beim waagerechten Wurf überlagern sich eine gleichförmige Bewegung nach vorn und der freie Fall nach unten.", "Überlagerung.")
+mc("Aus welchen Teilbewegungen setzt sich der waagerechte Wurf zusammen?", ["gleichförmige Bewegung waagerecht und freier Fall senkrecht",
+   "zwei Kreisbewegungen", "nur freier Fall", "gleichförmige Bewegung nach oben und nach unten"], 0,
+   "Waagerecht wirkt keine Kraft (ohne Luft), senkrecht zieht die Gewichtskraft.", "Waagerecht + senkrecht.")
+tf("Eine Kugel wird waagerecht vom Tisch gestoßen, eine zweite fällt zur gleichen Zeit aus derselben Höhe einfach herunter. Beide kommen (ohne Luftwiderstand) gleichzeitig am Boden an.", True,
+   "Richtig. Die senkrechte Bewegung ist bei beiden ein freier Fall. Die waagerechte Bewegung ändert daran nichts.", "Superposition.")
+calc("Ein Ball rollt mit 8 m/s waagerecht über die Kante einer 5 m hohen Mauer. Nach welcher Zeit landet er (g = 10 m/s²)?", "1 s",
+     "5 m = 5 m/s² · t², also t² = 1 s², t = 1 s.", "Nur die Fallhöhe bestimmt die Flugzeit: h = g/2 · t²")
+calc("Wie weit vom Fuß der Mauer landet der Ball aus der vorigen Aufgabe (8 m/s waagerecht, Flugzeit 1 s)?", "8 m",
+     "Waagerechter Weg: s = v · t = 8 m/s · 1 s = 8 m.", "Waagerecht ist die Bewegung gleichförmig.")
+mc("Wie heißt die Bahnkurve beim waagerechten Wurf?", ["Parabel (Wurfparabel)", "Kreis", "Gerade", "Spirale"], 0,
+   "Waagerecht wächst der Weg linear, senkrecht quadratisch mit der Zeit, das ergibt eine Parabel.", "Wie der Graph von y = x².")
+calc("Ein Auto fährt 54 km/h. Der Fahrer reagiert nach 1 s. Wie lang ist der Reaktionsweg in Metern?", "15 m",
+     "54 km/h = 15 m/s. In 1 s fährt das Auto noch ungebremst 15 m.", "Erst in m/s umrechnen.")
+mc("Warum verlängert Ablenkung durch das Handy beim Radfahren den Anhalteweg?", ["Die Reaktionszeit wird länger, man fährt länger ungebremst.",
+   "Das Handy macht das Rad schwerer.", "Die Bremsen werden schwächer.", "Das stimmt nicht."], 0,
+   "Anhalteweg = Reaktionsweg + Bremsweg. Der Reaktionsweg wächst mit jeder Sekunde Ablenkung.", "Anhalteweg = Reaktionsweg + Bremsweg")
+order("Ordne nach der Geschwindigkeit, die kleinste zuerst.", ["Fußgänger (5 km/h)", "Radfahrer (5 m/s)", "Auto in der Stadt (50 km/h)",
+      "ICE (300 km/h)"], "5 m/s = 18 km/h. Fußgänger 5 km/h < Rad 18 km/h < Auto 50 km/h < ICE 300 km/h.", "Rechne alles in km/h um.")
+short("Wie heißt die Größe, die angibt, wie schnell sich die Geschwindigkeit ändert?", ["Beschleunigung"],
+      "Formelzeichen a von lateinisch accelerare.", "Formelzeichen a.")
+short("Welches Formelzeichen hat die Fallbeschleunigung?", ["g"], "Auf der Erde ist g ≈ 9,81 m/s².", "Ein kleiner Buchstabe.")
+free("Beschreibe, wie man mit einem Smartphone-Video die Bewegung eines rollenden Balls untersuchen kann und wie man erkennt, ob sie gleichförmig ist.",
+     "Man filmt den Ball neben einem Maßstab und wertet das Video Bild für Bild aus. Für jeden Zeitpunkt notiert man den Ort. "
+     "Dann zeichnet man ein s-t-Diagramm. Liegen die Punkte auf einer Geraden, ist die Bewegung gleichförmig; ist die Kurve gekrümmt, ist sie beschleunigt.",
+     ["Video mit Maßstab", "Ort und Zeit ablesen", "s-t-Diagramm", "Gerade = gleichförmig"])
+
+# ------------------------------------------------------------------ Kl. 9: Kraft als Ursache für Bewegungen (48)
+TOPICS.append({"id": "newton", "name": "Kraft als Ursache für Bewegungen (Newton)", "grade": "9"})
+topic("newton")
+mc("Was kann eine Kraft bei einem Körper bewirken?", ["seine Geschwindigkeit nach Betrag oder Richtung ändern oder ihn verformen",
+   "nur seine Farbe ändern", "nur seine Masse ändern", "gar nichts, wenn er sich bewegt"], 0,
+   "Kräfte erkennt man an ihren Wirkungen: Bewegungsänderung oder Verformung.", "Zwei Arten von Wirkungen.")
+mc("Wie stellt man eine Kraft zeichnerisch dar?", ["als Pfeil: Länge = Betrag, Richtung = Richtung der Kraft, Beginn = Angriffspunkt",
+   "als Kreis", "als Zahl ohne Einheit", "als Wellenlinie"], 0,
+   "Die Kraft ist eine gerichtete (vektorielle) Größe. Dazu braucht man einen Maßstab, z. B. 1 cm ≙ 10 N.", "Gerichtete Größe.")
+cloze("Das Trägheitsgesetz: Ein Körper bleibt in Ruhe oder in gleichförmiger geradliniger Bewegung, solange keine ___ auf ihn wirkt.",
+      [["Kraft", "resultierende Kraft", "äußere Kraft", "aeussere Kraft"]],
+      "Das ist das erste newtonsche Gesetz. Um eine Bewegung zu ändern, braucht man eine Kraft.", "Was braucht man, um eine Bewegung zu ändern?")
+mc("Warum soll man im Auto immer angeschnallt sein?", ["Beim plötzlichen Bremsen bewegt sich der Körper wegen seiner Trägheit weiter nach vorn.",
+   "Weil der Gurt das Auto schneller macht.", "Weil man sonst nach hinten fällt.", "Damit man besser sitzt."], 0,
+   "Der Gurt übt die Kraft aus, die den Körper zusammen mit dem Auto abbremst.", "Trägheit.")
+tf("Ein Puck auf glattem Eis gleitet lange weiter, weil auf ihn kaum Reibungskraft wirkt.", True,
+   "Richtig. Ohne Reibung würde er nach dem Trägheitsgesetz immer weitergleiten.", "Trägheitsgesetz.")
+mc("Ein Bus fährt plötzlich an. Was passiert mit den stehenden Fahrgästen?", ["Sie kippen nach hinten.", "Sie kippen nach vorn.",
+   "Nichts.", "Sie springen nach oben."], 0,
+   "Ihr Körper will in Ruhe bleiben, während sich der Bus nach vorn bewegt. Darum scheinen sie nach hinten zu kippen.", "Trägheit.")
+cloze("Das newtonsche Grundgesetz lautet F = ___ · ___.", [["m"], ["a"]],
+      "Kraft = Masse mal Beschleunigung. 1 N ist die Kraft, die 1 kg mit 1 m/s² beschleunigt.", "Masse und Beschleunigung.")
+calc("Ein Auto mit der Masse 1000 kg wird mit 2 m/s² beschleunigt. Welche Kraft ist dafür nötig?", "2000 N",
+     "F = m · a = 1000 kg · 2 m/s² = 2000 N.", "F = m · a")
+calc("Auf einen Wagen der Masse 1200 kg wirkt eine resultierende Kraft von 600 N. Wie groß ist die Beschleunigung?", "0,5 m/s²",
+     "a = F : m = 600 N : 1200 kg = 0,5 m/s².", "a = F : m")
+calc("Eine Kraft von 30 N beschleunigt einen Körper mit 6 m/s². Wie groß ist seine Masse?", "5 kg",
+     "m = F : a = 30 N : 6 m/s² = 5 kg.", "m = F : a")
+calc("Ein Radfahrer (mit Rad 80 kg) beschleunigt mit 1,5 m/s². Welche resultierende Kraft wirkt?", "120 N",
+     "F = 80 kg · 1,5 m/s² = 120 N.", "F = m · a")
+calc("Welche Gewichtskraft wirkt auf einen Körper mit 50 kg? Rechne mit g = 10 N/kg.", "500 N", "F_G = m · g = 50 kg · 10 N/kg = 500 N.", "F_G = m · g")
+mc("Was passiert mit der Beschleunigung, wenn man dieselbe Kraft auf einen doppelt so schweren Wagen wirken lässt?", ["Sie halbiert sich.",
+   "Sie verdoppelt sich.", "Sie bleibt gleich.", "Sie wird null."], 0, "a = F : m. Doppelte Masse bedeutet halbe Beschleunigung.", "a = F : m")
+mc("Was passiert mit der Beschleunigung eines Körpers, wenn man die Kraft verdreifacht?", ["Sie verdreifacht sich.",
+   "Sie wird ein Drittel so groß.", "Sie bleibt gleich.", "Sie verneunfacht sich."], 0, "a ist proportional zu F.", "a = F : m")
+tf("Ein Körper, der sich mit konstanter Geschwindigkeit geradeaus bewegt, braucht keine resultierende Kraft.", True,
+   "Richtig. Alle Kräfte heben sich auf. Nur Änderungen der Geschwindigkeit brauchen eine resultierende Kraft.", "Trägheitsgesetz.")
+cloze("Das Wechselwirkungsgesetz: Übt ein Körper A eine Kraft auf B aus, so übt B auf A eine gleich große, ___ gerichtete Kraft aus.",
+      [["entgegengesetzt", "entgegen", "umgekehrt"]], "Kraft und Gegenkraft (actio = reactio) wirken immer auf verschiedene Körper.",
+      "Actio und Reactio.")
+multi("Welche Vorgänge erklärt man mit dem Wechselwirkungsgesetz?", ["Eine Rakete stößt Gas nach hinten aus und fliegt nach vorn.",
+      "Beim Abstoßen vom Boot bewegt sich das Boot zurück.", "Ein Schwimmer drückt das Wasser nach hinten und kommt voran.",
+      "Ein Stein liegt ruhig auf dem Tisch, ohne dass irgendeine Kraft wirkt."], [0, 1, 2],
+      "Immer wirkt eine Kraft auf den einen und die Gegenkraft auf den anderen Körper. Auf einen ruhenden Stein wirken Kräfte, die sich aufheben.",
+      "Kraft und Gegenkraft.")
+mc("Ben steht auf einem Skateboard und wirft einen schweren Ball nach vorn. Was passiert?", ["Ben rollt nach hinten.",
+   "Ben rollt nach vorn.", "Ben bleibt stehen.", "Ben springt hoch."], 0,
+   "Ben drückt den Ball nach vorn, der Ball drückt Ben mit gleich großer Kraft nach hinten.", "Wechselwirkung.")
+match("Ordne die newtonschen Gesetze zu.",
+      [["1. Gesetz", "Trägheitsgesetz"], ["2. Gesetz", "Grundgesetz F = m · a"], ["3. Gesetz", "Wechselwirkungsgesetz"]],
+      "Isaac Newton veröffentlichte die Gesetze 1687 in seinem Werk „Principia“.", "Trägheit kommt zuerst.")
+calc("Zwei Jungen ziehen in dieselbe Richtung an einem Schlitten, mit 30 N und 40 N. Wie groß ist die resultierende Kraft?", "70 N",
+     "Gleiche Richtung: Die Kräfte werden addiert. 30 N + 40 N = 70 N.", "Gleiche Richtung → addieren.")
+calc("Beim Tauziehen zieht Team A mit 800 N nach links, Team B mit 750 N nach rechts. Wie groß ist die resultierende Kraft (Betrag)?", "50 N",
+     "Entgegengesetzte Richtungen: subtrahieren. 800 N − 750 N = 50 N nach links.", "Entgegengesetzt → subtrahieren.")
+calc("Zwei Kräfte von 30 N und 40 N greifen im rechten Winkel an einem Körper an. Wie groß ist die resultierende Kraft?", "50 N",
+     "Kräfteparallelogramm: F = √(30² + 40²) N = √2500 N = 50 N.", "Satz des Pythagoras.")
+mc("Wie bestimmt man zeichnerisch die Resultierende zweier Kräfte, die in verschiedene Richtungen zeigen?", ["mit einem Kräfteparallelogramm",
+   "mit einem Kreis", "indem man die Pfeile nebeneinander legt und die Längen addiert", "gar nicht"], 0,
+   "Die Diagonale des Parallelogramms aus beiden Kraftpfeilen ist die resultierende Kraft.", "Superposition.")
+tf("Zwei gleich große, entgegengesetzt gerichtete Kräfte an einem Körper heben sich auf. Man sagt: Kräftegleichgewicht.", True,
+   "Richtig. Die resultierende Kraft ist null. Der Körper ändert seine Bewegung nicht.", "Resultierende = 0.")
+mc("In welche zwei Teilkräfte zerlegt man die Gewichtskraft auf einer geneigten Ebene?", ["Hangabtriebskraft und Normalkraft",
+   "Reibungskraft und Auftriebskraft", "Zugkraft und Druckkraft", "Federkraft und Magnetkraft"], 0,
+   "Die Hangabtriebskraft wirkt parallel zur Ebene nach unten, die Normalkraft drückt senkrecht auf die Ebene.", "Parallel und senkrecht zur Ebene.")
+mc("Wie ändert sich die Hangabtriebskraft, wenn die Ebene steiler wird?", ["Sie wird größer.", "Sie wird kleiner.",
+   "Sie bleibt gleich.", "Sie wird null."], 0,
+   "Je steiler die Ebene, desto größer die Hangabtriebskraft und desto kleiner die Normalkraft.", "Denk an eine steile Rodelbahn.")
+calc("Auf einer geneigten Ebene gilt F_H = F_G · h : l. Ein Wagen hat die Gewichtskraft 600 N, die Ebene ist 3 m lang und 1 m hoch. Wie groß ist die Hangabtriebskraft?",
+     "200 N", "F_H = 600 N · 1 m : 3 m = 200 N.", "F_H = F_G · h : l")
+calc("Ein Kasten mit der Gewichtskraft 100 N liegt auf einer Rampe mit 30° Neigung. Wie groß ist die Hangabtriebskraft? (sin 30° = 0,5)", "50 N",
+     "F_H = F_G · sin α = 100 N · 0,5 = 50 N.", "F_H = F_G · sin α")
+tf("Auf einer waagerechten Ebene ist die Hangabtriebskraft null.", True,
+   "Richtig. Ohne Neigung zieht die Gewichtskraft nur senkrecht nach unten, es gibt keine Teilkraft entlang der Ebene.", "Neigungswinkel 0°.")
+mc("Welche Kraft hält einen Körper auf einer Kreisbahn?", ["die Radialkraft (Zentripetalkraft), die zum Mittelpunkt zeigt",
+   "eine Kraft, die nach außen zeigt", "gar keine Kraft", "die Auftriebskraft"], 0,
+   "Ohne Kraft zum Mittelpunkt würde sich der Körper geradeaus weiterbewegen (Trägheit).", "Radius → Mittelpunkt.")
+cloze("Für die Radialkraft gilt F = m · ___² : ___.", [["v"], ["r"]],
+      "F_r = m · v² : r. Doppelte Geschwindigkeit bedeutet vierfache Radialkraft.", "Masse, Geschwindigkeit, Radius.")
+calc("Ein Ball mit 2 kg wird an einer Schnur mit 3 m/s auf einem Kreis mit r = 1,5 m herumgeschleudert. Wie groß ist die Radialkraft?", "12 N",
+     "F = m · v² : r = 2 kg · 9 m²/s² : 1,5 m = 12 N.", "F = m · v² : r")
+calc("Ein Auto (1000 kg) fährt mit 10 m/s durch eine Kurve mit r = 50 m. Welche Radialkraft ist nötig?", "2000 N",
+     "F = 1000 kg · 100 m²/s² : 50 m = 2000 N.", "F = m · v² : r")
+mc("Ein Auto fährt doppelt so schnell durch dieselbe Kurve. Wie ändert sich die nötige Radialkraft?", ["Sie wird viermal so groß.",
+   "Sie wird doppelt so groß.", "Sie bleibt gleich.", "Sie halbiert sich."], 0,
+   "F ~ v². Darum ist zu schnelles Fahren in Kurven so gefährlich.", "v steht im Quadrat.")
+mc("Welche Kraft liefert die Radialkraft, wenn ein Auto durch eine Kurve fährt?", ["die Haftreibung zwischen Reifen und Straße",
+   "der Motor", "der Fahrtwind", "die Gewichtskraft"], 0,
+   "Bei Glatteis ist die Haftreibung zu klein, das Auto rutscht geradeaus weiter aus der Kurve.", "Was fehlt bei Glatteis?")
+mc("Lässt man beim Hammerwurf los, wohin fliegt der Hammer?", ["tangential, also in Richtung der Geschwindigkeit im Moment des Loslassens",
+   "genau nach außen vom Mittelpunkt weg", "zum Mittelpunkt", "senkrecht nach oben"], 0,
+   "Ohne Radialkraft bewegt er sich nach dem Trägheitsgesetz geradeaus in Richtung seiner momentanen Geschwindigkeit.", "Trägheitsgesetz.")
+tf("Fährt ein Auto mit konstantem Tempo durch eine Kurve, wird es beschleunigt.", True,
+   "Richtig. Die Richtung der Geschwindigkeit ändert sich, dafür ist eine Kraft nötig. Das ist auch eine Beschleunigung.", "Richtung zählt.")
+mc("Was beschreibt die Masse eines Körpers unter anderem?", ["seine Trägheit", "seine Farbe", "seine Temperatur", "seine Geschwindigkeit"], 0,
+   "Je größer die Masse, desto schwerer lässt sich die Bewegung des Körpers ändern.", "Ein voller Einkaufswagen …")
+short("Wie heißt die Einheit der Kraft?", ["Newton", "N"], "1 N = 1 kg · m/s². Benannt nach Isaac Newton.", "Benannt nach einem englischen Physiker.")
+short("Wie nennt man die Kraft, die einen Körper auf einer Kreisbahn zum Mittelpunkt hin zieht?", ["Radialkraft", "Zentripetalkraft"],
+      "Radial = in Richtung des Radius. Zentripetal = zum Zentrum strebend.", "Radius …")
+short("Wie heißt die Kraft, die einen Körper auf einer geneigten Ebene parallel zur Ebene nach unten zieht?", ["Hangabtriebskraft"],
+      "Sie ist eine Teilkraft der Gewichtskraft.", "Hang …")
+order("Ordne die Schritte, um die Beschleunigung eines Wagens zu berechnen.", ["Kräfte auf den Wagen einzeichnen",
+      "resultierende Kraft bestimmen", "Masse des Wagens bestimmen", "a = F : m berechnen"],
+      "Erst alle Kräfte, dann die Resultierende, dann das Grundgesetz.", "Am Ende steht die Rechnung.")
+mc("Warum ist der Bremsweg eines voll beladenen Lkw länger als der eines leeren (bei gleicher Bremskraft)?", ["Größere Masse bedeutet kleinere Bremsverzögerung.",
+   "Volle Lkw fahren schneller.", "Die Bremsen sind dann nass.", "Das stimmt nicht."], 0,
+   "a = F : m. Bei gleicher Kraft und größerer Masse ist die Verzögerung kleiner, der Bremsweg länger.", "a = F : m")
+mc("Ein Fallschirmspringer fällt mit konstanter Geschwindigkeit. Was gilt?", ["Luftwiderstand und Gewichtskraft sind gleich groß.",
+   "Die Gewichtskraft ist verschwunden.", "Der Luftwiderstand ist größer als die Gewichtskraft.", "Es wirken keine Kräfte."], 0,
+   "Bei konstanter Geschwindigkeit ist die resultierende Kraft null. Gewichtskraft und Luftwiderstand gleichen sich aus.", "Kräftegleichgewicht.")
+mc("Welcher Zusammenhang gilt nach dem Grundgesetz bei konstanter Masse zwischen Kraft und Beschleunigung?", ["Sie sind proportional.",
+   "Sie sind umgekehrt proportional.", "Es gibt keinen Zusammenhang.", "Die Beschleunigung ist immer 9,81 m/s²."], 0,
+   "Doppelte Kraft, doppelte Beschleunigung: F ~ a.", "F = m · a")
+tf("Kraft und Gegenkraft heben sich immer auf, darum kann sich nie etwas bewegen.", False,
+   "Falsch. Kraft und Gegenkraft wirken auf verschiedene Körper. Sie können sich deshalb nicht gegenseitig aufheben.",
+   "Auf welchen Körper wirkt welche Kraft?")
+free("Erkläre mit den newtonschen Gesetzen, warum ein Airbag und ein Sicherheitsgurt bei einem Unfall schützen.",
+     "Nach dem Trägheitsgesetz bewegt sich der Körper beim Aufprall weiter nach vorn. Gurt und Airbag bremsen ihn ab. "
+     "Weil sie nachgeben, ist der Bremsweg länger und die Bremsbeschleunigung kleiner. Nach F = m · a ist dann auch die Kraft auf den Körper kleiner.",
+     ["Trägheit nennen", "Abbremsen über einen längeren Weg bzw. eine längere Zeit", "kleinere Beschleunigung → kleinere Kraft (F = m · a)"])
+calc("Ein Aufzug (500 kg) wird mit 1 m/s² nach oben beschleunigt. Welche resultierende Kraft wirkt auf ihn?", "500 N",
+     "F = m · a = 500 kg · 1 m/s² = 500 N. Das Seil muss zusätzlich noch die Gewichtskraft tragen.", "F = m · a")
+match("Ordne jeder Situation die passende Erklärung zu.",
+      [["Tischdecke wird ruckartig unter dem Geschirr weggezogen", "Trägheit des Geschirrs"],
+       ["Ein Ruderer drückt mit dem Ruder Wasser nach hinten", "Wechselwirkung: das Boot fährt nach vorn"],
+       ["Ein leerer Einkaufswagen lässt sich leichter anschieben als ein voller", "kleinere Masse, größere Beschleunigung"]],
+      "Alle drei newtonschen Gesetze begegnen uns im Alltag.", "Trägheit, Wechselwirkung, F = m · a.")
+
+# ------------------------------------------------------------------ Kl. 9: Sonnensystem II – Gravitation und keplersche Gesetze (48)
+TOPICS.append({"id": "gravitation", "name": "Gravitation und Kepler (Sonnensystem II)", "grade": "9"})
+topic("gravitation")
+mc("Was ist die Gravitation?", ["die anziehende Kraft zwischen allen Körpern mit Masse", "eine abstoßende Kraft zwischen Planeten",
+   "eine magnetische Kraft der Erde", "eine Kraft, die es nur auf der Erde gibt"], 0,
+   "Jeder Körper mit Masse zieht jeden anderen an. Bei kleinen Massen ist die Kraft aber winzig.", "Massenanziehung.")
+tf("Auch zwei Äpfel auf einem Tisch ziehen sich durch Gravitation gegenseitig an.", True,
+   "Richtig. Die Kraft ist aber so klein, dass man sie im Alltag nicht bemerkt.", "Alle Massen ziehen sich an.")
+cloze("Das Gravitationsgesetz: F = G · m₁ · m₂ : ___². Die Kraft wird also kleiner, wenn der ___ zwischen den Körpern größer wird.",
+      [["r"], ["Abstand", "Entfernung"]], "r ist der Abstand der Mittelpunkte. G ist die Gravitationskonstante.", "r steht im Nenner.")
+mc("Der Abstand zwischen zwei Körpern wird verdoppelt. Wie ändert sich die Gravitationskraft?", ["Sie wird ein Viertel so groß.",
+   "Sie halbiert sich.", "Sie verdoppelt sich.", "Sie bleibt gleich."], 0, "F ~ 1 : r². (1 : 2)² = 1 : 4.", "r steht im Quadrat im Nenner.")
+mc("Der Abstand zwischen zwei Körpern wird verdreifacht. Wie ändert sich die Gravitationskraft?", ["Sie wird ein Neuntel so groß.",
+   "Sie wird ein Drittel so groß.", "Sie wird neunmal so groß.", "Sie bleibt gleich."], 0, "(1 : 3)² = 1 : 9.", "Quadrat des Abstands.")
+mc("Die Masse eines der beiden Körper wird verdoppelt. Wie ändert sich die Gravitationskraft?", ["Sie verdoppelt sich.",
+   "Sie vervierfacht sich.", "Sie halbiert sich.", "Sie bleibt gleich."], 0, "F ist proportional zu jeder der beiden Massen.", "F ~ m₁ · m₂")
+calc("Die Gravitationskraft zwischen zwei Körpern ist 36 N. Wie groß ist sie, wenn man den Abstand verdreifacht?", "4 N",
+     "36 N : 9 = 4 N.", "Teile durch 3².")
+mc("Wer stellte das Gravitationsgesetz auf?", ["Isaac Newton", "Johannes Kepler", "Nikolaus Kopernikus", "Galileo Galilei"], 0,
+   "Newton erkannte, dass dieselbe Kraft den Apfel fallen lässt und den Mond auf seiner Bahn hält.", "Derselbe wie beim Grundgesetz.")
+mc("Warum fällt der Mond nicht auf die Erde?", ["Er bewegt sich so schnell seitwärts, dass er ständig um die Erde „herumfällt“.",
+   "Weil die Gravitation dort nicht wirkt.", "Weil er von der Sonne festgehalten wird.", "Weil er leichter als Luft ist."], 0,
+   "Die Gravitation der Erde wirkt als Radialkraft und zwingt den Mond auf eine Kreisbahn.", "Radialkraft.")
+tf("Die Gravitation der Erde wirkt als Radialkraft auf den Mond und hält ihn auf seiner Bahn.", True,
+   "Richtig. Ohne sie würde der Mond nach dem Trägheitsgesetz geradeaus davonfliegen.", "Kreisbewegung braucht eine Kraft.")
+tf("Astronauten auf der Raumstation ISS schweben, weil dort keine Gravitation wirkt.", False,
+   "Falsch. In 400 km Höhe ist die Gravitation fast so stark wie am Boden. Die ISS und die Astronauten fallen gemeinsam ständig um die Erde herum, darum fühlen sie sich schwerelos.",
+   "Was macht die ISS ständig?")
+calc("Auf dem Mond ist g = 1,6 N/kg. Welche Gewichtskraft hat dort ein Astronaut mit 60 kg Masse (ohne Anzug)?", "96 N",
+     "F_G = m · g = 60 kg · 1,6 N/kg = 96 N.", "F_G = m · g")
+calc("Auf dem Jupiter ist g etwa 25 N/kg. Welche Gewichtskraft hätte dort ein Rucksack mit 4 kg?", "100 N",
+     "F_G = 4 kg · 25 N/kg = 100 N.", "F_G = m · g")
+mc("Warum ist der Ortsfaktor g auf dem Mond kleiner als auf der Erde?", ["Der Mond hat viel weniger Masse als die Erde.",
+   "Der Mond hat keine Luft.", "Der Mond ist weiter von der Sonne entfernt.", "Auf dem Mond ist es kalt."], 0,
+   "Die Mondmasse ist nur etwa 1/81 der Erdmasse. Weil der Mond auch kleiner ist, beträgt g dort etwa 1/6 des Erdwertes.", "Masse des Himmelskörpers.")
+mc("Wodurch entstehen vor allem die Gezeiten (Ebbe und Flut)?", ["durch die Anziehung des Mondes (und der Sonne) auf das Wasser der Meere",
+   "durch den Wind", "durch Erdbeben", "durch die Erwärmung des Wassers"], 0,
+   "Die Anziehung des Mondes ist auf der mondzugewandten Seite größer als auf der abgewandten. So entstehen zwei Flutberge.", "Mond.")
+mc("Wie oft gibt es an einem Ort an der Nordsee ungefähr Flut pro Tag?", ["zweimal", "einmal", "viermal", "nie"], 0,
+   "Es gibt zwei Flutberge, einen auf der dem Mond zugewandten und einen auf der abgewandten Seite. Die Erde dreht sich unter beiden hindurch.",
+   "Es gibt zwei Flutberge.")
+mc("Wann ist der Tidenhub (Unterschied zwischen Ebbe und Flut) besonders groß (Springflut)?", ["bei Neumond und Vollmond",
+   "nur bei Halbmond", "nur im Winter", "bei Sonnenuntergang"], 0,
+   "Bei Neu- und Vollmond stehen Sonne, Erde und Mond in einer Linie, ihre Gezeitenwirkungen addieren sich.", "Sonne, Erde, Mond in einer Linie.")
+tf("Bei Halbmond ist der Tidenhub kleiner (Nippflut), weil Sonne und Mond im rechten Winkel zur Erde stehen.", True,
+   "Richtig. Ihre Gezeitenwirkungen schwächen sich dann teilweise ab.", "Rechter Winkel.")
+mc("Warum ist eine Wattwanderung ohne kundige Führung gefährlich?", ["Die Flut kommt schnell und kann Wanderern den Rückweg abschneiden.",
+   "Weil das Watt giftig ist.", "Weil es dort Haie gibt.", "Weil es dort immer stürmt."], 0,
+   "Das Wasser steigt in den Prielen oft schneller als erwartet. Man muss die Gezeitenzeiten kennen.", "Gezeiten.")
+mc("Was beschreibt der Begriff „Spaghettisierung“?", ["Ein Körper wird nahe einem Schwarzen Loch durch die sehr unterschiedlich starke Anziehung in die Länge gezogen.",
+   "Planeten werden zu Ringen.", "Sterne werden länglich, wenn sie sich drehen.", "Kometen haben lange Schweife."], 0,
+   "Das Ende, das näher am Schwarzen Loch ist, wird viel stärker angezogen als das andere. Das ist dieselbe Ursache wie bei den Gezeiten, nur extrem.",
+   "Unterschiedlich starke Anziehung an den beiden Enden.")
+mc("Was ist ein Schwarzes Loch?", ["ein Objekt mit so starker Gravitation, dass nicht einmal Licht entkommen kann",
+   "ein Loch in der Erdkruste", "ein dunkler Planet", "ein Bereich ohne Sterne"], 0,
+   "Schwarze Löcher entstehen zum Beispiel, wenn sehr massereiche Sterne am Ende ihres Lebens zusammenstürzen.", "Nicht einmal Licht …")
+match("Ordne die keplerschen Gesetze ihrem Inhalt zu.",
+      [["1. keplersches Gesetz", "Die Planeten bewegen sich auf Ellipsen, die Sonne steht in einem Brennpunkt."],
+       ["2. keplersches Gesetz", "Die Verbindungslinie Sonne–Planet überstreicht in gleichen Zeiten gleiche Flächen."],
+       ["3. keplersches Gesetz", "T² : a³ ist für alle Planeten gleich."]],
+      "Johannes Kepler fand die Gesetze Anfang des 17. Jahrhunderts aus Beobachtungsdaten von Tycho Brahe.", "Bahnform, Flächen, Umlaufzeiten.")
+mc("Welche Form haben die Bahnen der Planeten nach dem 1. keplerschen Gesetz?", ["Ellipsen", "genaue Kreise", "Geraden", "Spiralen"], 0,
+   "Die Ellipsen der meisten Planeten sind allerdings fast kreisförmig.", "Eine „gestreckte“ Kreisform.")
+mc("Wo steht die Sonne bei einer Planetenbahn?", ["in einem Brennpunkt der Ellipse", "genau im Mittelpunkt der Ellipse",
+   "außerhalb der Bahn", "auf der Bahn"], 0, "Eine Ellipse hat zwei Brennpunkte. In einem davon steht die Sonne.", "Ellipsen haben zwei besondere Punkte.")
+mc("Wann bewegt sich ein Planet nach dem 2. keplerschen Gesetz am schnellsten?", ["wenn er der Sonne am nächsten ist (Perihel)",
+   "wenn er am weitesten weg ist (Aphel)", "immer gleich schnell", "nur im Winter"], 0,
+   "In Sonnennähe muss er in gleicher Zeit die gleiche Fläche überstreichen wie in Sonnenferne, also einen längeren Bahnbogen zurücklegen.",
+   "Gleiche Flächen in gleichen Zeiten.")
+tf("Die Erde ist im Januar der Sonne am nächsten und bewegt sich dann am schnellsten auf ihrer Bahn.", True,
+   "Richtig. Das Perihel liegt Anfang Januar. Die Jahreszeiten entstehen nicht durch den Abstand, sondern durch die Neigung der Erdachse.",
+   "Perihel Anfang Januar.")
+match("Ordne die Begriffe zu.", [["Perihel", "sonnennächster Punkt einer Planetenbahn"], ["Aphel", "sonnenfernster Punkt einer Planetenbahn"],
+      ["große Halbachse a", "halber längster Durchmesser der Ellipse"]],
+      "Peri (griechisch) = nahe bei, apo = weg von.", "Peri = nahe.")
+cloze("Das 3. keplersche Gesetz: Für alle Planeten ist T² : ___³ gleich. Dabei ist T die ___.",
+      [["a"], ["Umlaufzeit", "Umlaufdauer", "siderische Umlaufzeit"]],
+      "Je weiter ein Planet von der Sonne entfernt ist, desto länger braucht er für einen Umlauf.", "a ist die große Halbachse.")
+calc("Ein Planet hat die große Halbachse 4 AE. Wie lang ist seine Umlaufzeit in Jahren? (Für die Erde: a = 1 AE, T = 1 Jahr.)", "8 Jahre",
+     "T² = a³ = 4³ = 64, also T = 8 Jahre.", "T² = a³ in den Einheiten Jahr und AE")
+calc("Ein Asteroid umläuft die Sonne mit a = 9 AE. Berechne seine Umlaufzeit in Jahren.", "27 Jahre",
+     "T² = 9³ = 729, T = 27 Jahre.", "T² = a³")
+calc("Ein Komet hat eine Umlaufzeit von 1000 Jahren. Wie groß ist seine große Halbachse in AE?", "100 AE",
+     "a³ = T² = 1 000 000, a = 100 AE.", "a³ = T²")
+calc("Wie lang ist die Umlaufzeit eines Himmelskörpers mit a = 16 AE um die Sonne (in Jahren)?", "64 Jahre",
+     "T² = 16³ = 4096, T = 64 Jahre.", "T² = a³")
+mc("Welcher Planet braucht am längsten für einen Umlauf um die Sonne?", ["Neptun", "Merkur", "Erde", "Jupiter"], 0,
+   "Neptun ist am weitesten entfernt und braucht etwa 165 Jahre. Merkur braucht nur 88 Tage.", "3. keplersches Gesetz.")
+short("Wie heißt die Längeneinheit, die dem mittleren Abstand Erde–Sonne entspricht?", ["Astronomische Einheit", "AE"],
+      "1 AE ≈ 150 Millionen km.", "Abkürzung AE.")
+short("Wie heißt der Astronom, der die drei Gesetze der Planetenbewegung fand?", ["Kepler", "Johannes Kepler"],
+      "Johannes Kepler (1571–1630) arbeitete unter anderem in Prag.", "Vorname Johannes.")
+mc("Warum erscheint der Vollmond nicht immer gleich groß?", ["Die Mondbahn ist eine Ellipse, der Abstand zur Erde ändert sich.",
+   "Der Mond wächst und schrumpft.", "Die Erdatmosphäre ist unterschiedlich dick.", "Er dreht sich unterschiedlich schnell."], 0,
+   "In Erdnähe erscheint er etwa 14 % größer als in Erdferne. Ein „Supermond“ ist ein Vollmond in Erdnähe.", "1. keplersches Gesetz gilt auch für Monde.")
+tf("Die keplerschen Gesetze gelten auch für Monde, die um einen Planeten kreisen, und für Satelliten um die Erde.", True,
+   "Richtig. Sie gelten für alle Körper, die durch Gravitation um einen viel schwereren Zentralkörper laufen.", "Allgemeingültig.")
+mc("Ein Satellit soll die Erde in geringerer Höhe umkreisen. Was gilt für seine Umlaufzeit?", ["Sie ist kürzer.",
+   "Sie ist länger.", "Sie bleibt gleich.", "Er kann gar nicht kreisen."], 0,
+   "Nach dem 3. keplerschen Gesetz haben kleinere Bahnen kürzere Umlaufzeiten. Die ISS braucht nur etwa 90 Minuten.", "Kleineres a.")
+mc("Was ist ein geostationärer Satellit?", ["ein Satellit, der in 24 h die Erde umläuft und daher immer über demselben Punkt steht",
+   "ein Satellit, der auf der Erde steht", "ein Satellit, der nicht kreist", "ein Satellit am Nordpol"], 0,
+   "Er umläuft die Erde in etwa 36 000 km Höhe über dem Äquator. Fernsehsatelliten nutzen solche Bahnen.", "Er steht scheinbar still.")
+tf("Die Gravitation hat auch Sterne und Planeten aus Gas und Staub geformt.", True,
+   "Richtig. Gas- und Staubwolken ziehen sich durch ihre eigene Gravitation zusammen. So entstanden Sonne und Planeten.", "Zusammenziehen.")
+multi("Wo zeigt sich die Wirkung der Gravitation?", ["Ein Apfel fällt vom Baum.", "Der Mond umkreist die Erde.",
+      "Ebbe und Flut an der Küste", "Ein Kompass zeigt nach Norden."], [0, 1, 2],
+      "Der Kompass richtet sich nach dem Magnetfeld der Erde, das ist keine Gravitation.", "Einer davon ist Magnetismus.")
+mc("Warum sind Planeten und große Monde kugelförmig?", ["Die eigene Gravitation zieht alle Teile möglichst nah zum Mittelpunkt.",
+   "Weil sie sich im All abschleifen.", "Weil das Licht sie rund macht.", "Zufall."], 0,
+   "Bei genügend großer Masse ist die Kugel die Form, bei der alles möglichst nah am Zentrum liegt. Kleine Asteroiden sind oft unregelmäßig.",
+   "Alle Teile werden zum Zentrum gezogen.")
+order("Ordne nach der Entfernung von der Sonne, den nächsten zuerst.", ["Merkur", "Venus", "Erde", "Mars", "Jupiter", "Saturn"],
+      "Merkur, Venus, Erde, Mars sind Gesteinsplaneten. Jupiter und Saturn sind Gasplaneten.", "Mein Vater erklärt mir jeden Sonntag …")
+order("Ordne die Personen nach der Zeit, in der sie lebten, die früheste zuerst.", ["Nikolaus Kopernikus", "Johannes Kepler",
+      "Isaac Newton"], "Kopernikus (1473–1543) setzte die Sonne in die Mitte, Kepler (1571–1630) fand die Bahngesetze, Newton (1643–1727) erklärte sie mit der Gravitation.",
+      "Vom Weltbild zum Gesetz.")
+mc("Was erklärte Newton mit dem Gravitationsgesetz, was Kepler nur beschrieben hatte?", ["warum die Planeten sich so bewegen, wie es die keplerschen Gesetze sagen",
+   "dass es Planeten gibt", "dass die Erde rund ist", "wie viele Monde Jupiter hat"], 0,
+   "Kepler fand die Regeln aus Messdaten, Newton lieferte mit der Gravitation die Ursache.", "Beschreiben oder erklären?")
+tf("Die Gravitationskraft der Erde auf den Mond ist genauso groß wie die Gravitationskraft des Mondes auf die Erde.", True,
+   "Richtig. Das folgt aus dem Wechselwirkungsgesetz. Die Erde wird aber wegen ihrer großen Masse kaum beschleunigt.", "Wechselwirkungsgesetz.")
+short("Wie nennt man den sonnennächsten Punkt einer Planetenbahn?", ["Perihel"], "Der sonnenfernste Punkt heißt Aphel.", "Griechisch peri = nahe.")
+calc("Ein Planet eines anderen Sterns mit Sonnenmasse hat die große Halbachse a = 0,25 AE. Wie lang ist seine Umlaufzeit in Jahren?",
+     "0,125 Jahre", "T² = 0,25³ = 0,015625, T = 0,125 Jahre (etwa 46 Tage).", "T² = a³")
+free("Erkläre, wie die Gezeiten entstehen und warum es pro Tag ungefähr zweimal Flut gibt.",
+     "Der Mond zieht das Wasser auf der ihm zugewandten Seite der Erde stärker an als die Erde als Ganzes, dort entsteht ein Flutberg. "
+     "Auf der abgewandten Seite wird das Wasser schwächer angezogen als die Erde und bleibt zurück, so entsteht ein zweiter Flutberg. "
+     "Weil sich die Erde in etwa einem Tag einmal dreht, kommt jeder Ort zweimal durch einen Flutberg.",
+     ["Anziehung des Mondes", "zwei Flutberge (zugewandte und abgewandte Seite)", "Erddrehung führt jeden Ort durch beide Flutberge"])
+
+# ------------------------------------------------------------------ Kl. 10: Bedeutung von Radioaktivität (48)
+TOPICS.append({"id": "radioaktivitaet", "name": "Atomkern, Radioaktivität und Strahlenschutz", "grade": "10"})
+topic("radioaktivitaet")
+match("Ordne die Teilchen des Atoms ihren Eigenschaften zu.",
+      [["Proton", "positiv geladen, im Kern"], ["Neutron", "ungeladen, im Kern"], ["Elektron", "negativ geladen, in der Hülle"]],
+      "Protonen und Neutronen heißen zusammen Nukleonen (Kernbausteine).", "Neutron = neutral.")
+cloze("Die Ordnungszahl (Kernladungszahl) gibt die Zahl der ___ an. Die Massenzahl ist die Zahl der Protonen plus die Zahl der ___.",
+      [["Protonen"], ["Neutronen"]], "Massenzahl A = Z + N.", "A = Z + N")
+calc("Uran-238 hat die Ordnungszahl 92. Wie viele Neutronen hat ein Kern dieses Isotops?", "146", "N = A − Z = 238 − 92 = 146.", "N = A − Z", alt=["146 Neutronen"])
+calc("Kohlenstoff-14 hat die Ordnungszahl 6. Wie viele Neutronen enthält sein Kern?", "8", "N = 14 − 6 = 8.", "N = A − Z", alt=["8 Neutronen"])
+calc("Wie viele Neutronen hat der Kern ⁶⁰₂₇Co (Cobalt-60)?", "33", "Oben steht die Massenzahl 60, unten die Ordnungszahl 27. N = 60 − 27 = 33.",
+     "Oben Massenzahl, unten Ordnungszahl.", alt=["33 Neutronen"])
+calc("Wie viele Elektronen hat ein neutrales Atom von ²³⁵₉₂U?", "92", "Im neutralen Atom gibt es so viele Elektronen wie Protonen: 92.",
+     "Neutral: Elektronen = Protonen.", alt=["92 Elektronen"])
+calc("Wie viele Protonen hat ein Kern von ¹³¹₅₃I (Iod-131)?", "53", "Die untere Zahl ist die Ordnungszahl, also 53 Protonen.", "Die untere Zahl.", alt=["53 Protonen"])
+mc("Was sind Isotope?", ["Atome desselben Elements mit verschieden vielen Neutronen", "Atome mit verschieden vielen Protonen",
+   "Atome ohne Elektronen", "Moleküle aus zwei Atomen"], 0,
+   "Zum Beispiel C-12 und C-14: beide 6 Protonen, aber 6 bzw. 8 Neutronen.", "Gleiche Ordnungszahl, andere Massenzahl.")
+tf("Kohlenstoff-12 und Kohlenstoff-14 haben gleich viele Protonen.", True, "Richtig. Beide haben 6 Protonen, sonst wären sie kein Kohlenstoff.",
+   "Was legt das Element fest?")
+mc("Was passiert bei der Ionisation eines Atoms?", ["Es werden Elektronen aus der Hülle entfernt oder hinzugefügt, das Atom wird geladen.",
+   "Der Kern spaltet sich.", "Das Atom wird größer.", "Protonen werden zu Neutronen."], 0,
+   "Ionisierende Strahlung hat genug Energie, um Elektronen aus Atomen herauszuschlagen. Das kann Zellen schädigen.", "Ion = geladenes Teilchen.")
+mc("Was versteht man unter Radioaktivität?", ["die Eigenschaft instabiler Atomkerne, sich spontan umzuwandeln und dabei ionisierende Strahlung auszusenden",
+   "Strahlung von Radios und Handys", "das Leuchten von Glühwürmchen", "die Wärmestrahlung heißer Körper"], 0,
+   "Der Zerfall geschieht von selbst und lässt sich nicht beeinflussen, etwa durch Temperatur oder Druck.", "Instabile Kerne.")
+match("Ordne jeder Strahlungsart ihre Natur zu.",
+      [["α-Strahlung", "Heliumkerne (2 Protonen, 2 Neutronen)"], ["β⁻-Strahlung", "schnelle Elektronen aus dem Kern"],
+       ["γ-Strahlung", "energiereiche elektromagnetische Strahlung"]],
+      "α und β sind Teilchenstrahlung, γ ist eine elektromagnetische Welle.", "Alpha, Beta, Gamma.")
+match("Ordne jeder Strahlungsart zu, wodurch sie abgeschirmt wird.",
+      [["α-Strahlung", "ein Blatt Papier"], ["β-Strahlung", "einige Millimeter Aluminium"], ["γ-Strahlung", "dicke Bleiplatten oder Beton (nur abgeschwächt)"]],
+      "α hat die kleinste, γ die größte Durchdringungsfähigkeit.", "Je größer das Teilchen, desto schneller wird es gestoppt.")
+mc("Welche Strahlung hat in Luft die kleinste Reichweite (nur wenige Zentimeter)?", ["α-Strahlung", "β-Strahlung", "γ-Strahlung", "Licht"], 0,
+   "α-Teilchen ionisieren sehr stark und geben ihre Energie deshalb schnell ab.", "Die schwersten Teilchen.")
+tf("α-Strahler sind besonders gefährlich, wenn sie mit der Atemluft oder Nahrung in den Körper gelangen.", True,
+   "Richtig. Von außen hält schon die Haut sie ab. Im Körper geben sie ihre ganze Energie auf engem Raum an das Gewebe ab.", "Innen oder außen?")
+mc("Wie ändern sich Massenzahl und Ordnungszahl beim α-Zerfall?", ["Massenzahl − 4, Ordnungszahl − 2", "Massenzahl − 2, Ordnungszahl − 4",
+   "Massenzahl gleich, Ordnungszahl + 1", "beide bleiben gleich"], 0,
+   "Der Kern verliert ein Heliumkern-Teilchen mit 2 Protonen und 2 Neutronen.", "α = Heliumkern.")
+mc("Wie ändern sich Massenzahl und Ordnungszahl beim β⁻-Zerfall?", ["Massenzahl gleich, Ordnungszahl + 1",
+   "Massenzahl − 4, Ordnungszahl − 2", "Massenzahl + 1, Ordnungszahl gleich", "Massenzahl − 1, Ordnungszahl − 1"], 0,
+   "Ein Neutron wandelt sich in ein Proton und ein Elektron um. Das Elektron verlässt den Kern.", "n → p + e")
+calc("Radium-226 (Ordnungszahl 88) zerfällt durch α-Zerfall. Welche Massenzahl hat der neue Kern?", "222",
+     "226 − 4 = 222. Es entsteht Radon-222 mit der Ordnungszahl 86.", "Massenzahl − 4")
+calc("Radium-226 (Ordnungszahl 88) ist ein α-Strahler. Welche Ordnungszahl hat der Tochterkern?", "86",
+     "88 − 2 = 86. Das ist das Edelgas Radon.", "Ordnungszahl − 2")
+calc("Kohlenstoff-14 (Ordnungszahl 6) ist ein β⁻-Strahler. Welche Ordnungszahl hat der Tochterkern?", "7",
+     "6 + 1 = 7, es entsteht Stickstoff-14.", "Ordnungszahl + 1")
+short("Welches Element entsteht beim β⁻-Zerfall von Kohlenstoff-14?", ["Stickstoff", "N", "Stickstoff-14", "N-14"],
+      "¹⁴₆C → ¹⁴₇N + e⁻. Ordnungszahl 7 ist Stickstoff.", "Ordnungszahl 7.")
+mc("Welche Strahlung entsteht oft zusätzlich, wenn ein Kern nach einem Zerfall noch Energie abgibt?", ["γ-Strahlung", "α-Strahlung",
+   "Schall", "Neutronen"], 0, "Bei γ-Strahlung ändern sich weder Massenzahl noch Ordnungszahl, der Kern gibt nur Energie ab.", "Elektromagnetisch.")
+mc("Womit weist man radioaktive Strahlung nach?", ["mit einem Geiger-Müller-Zählrohr", "mit einem Thermometer", "mit einem Kompass",
+   "mit einem Mikrofon"], 0, "Jedes registrierte Teilchen erzeugt einen Impuls, oft als Knacken hörbar.", "Geigerzähler.")
+mc("Was ist die Nullrate?", ["die Zählrate ohne Präparat, verursacht durch natürliche Umgebungsstrahlung",
+   "die Zählrate, wenn das Gerät kaputt ist", "die Zählrate bei 0 °C", "die Zählrate von Blei"], 0,
+   "Strahlung aus dem Boden, der Luft (Radon), dem Weltall und dem eigenen Körper ist immer vorhanden.", "Ohne Präparat.")
+multi("Woher stammt die natürliche Strahlenbelastung?", ["kosmische Strahlung aus dem Weltall", "radioaktive Stoffe in Boden und Gestein",
+      "Radon in der Atemluft", "Stromleitungen im Haus"], [0, 1, 2],
+      "Stromleitungen erzeugen keine ionisierende Strahlung.", "Eine Antwort ist keine ionisierende Strahlung.")
+calc("Ein Zählrohr misst mit Präparat 80 Impulse pro Minute, ohne Präparat 20 Impulse pro Minute. Wie groß ist die Zählrate, die vom Präparat stammt?", "60",
+     "80 − 20 = 60 Impulse pro Minute.", "Nullrate abziehen.",
+     alt=["60 Impulse pro Minute", "60 Impulse", "60 1/min"])
+cloze("Die Halbwertszeit ist die Zeit, nach der die ___ der noch nicht zerfallenen Kerne zerfallen ist.", [["Hälfte"]],
+      "Nach einer Halbwertszeit ist noch die Hälfte übrig, nach zwei noch ein Viertel usw.", "Halb …")
+calc("Iod-131 hat die Halbwertszeit 8 Tage. Ein Präparat hat die Aktivität 800 Bq. Wie groß ist sie nach 24 Tagen?", "100 Bq",
+     "24 Tage = 3 Halbwertszeiten. 800 → 400 → 200 → 100 Bq.", "Wie viele Halbwertszeiten sind 24 Tage?")
+calc("Von 1000 radioaktiven Kernen sind wie viele nach drei Halbwertszeiten noch nicht zerfallen?", "125",
+     "1000 → 500 → 250 → 125.", "Dreimal halbieren.", alt=["125 Kerne"])
+calc("Wie viel Prozent der Kerne sind nach zwei Halbwertszeiten noch vorhanden?", "25 %", "100 % → 50 % → 25 %.", "Zweimal halbieren.")
+calc("Die Aktivität eines Präparats sinkt in 20 Minuten von 640 Bq auf 40 Bq. Wie groß ist die Halbwertszeit in Minuten?", "5 min",
+     "640 → 320 → 160 → 80 → 40: vier Halbwertszeiten in 20 min, also 5 min.", "Zähle die Halbierungen.")
+calc("Ein Präparat hat eine Halbwertszeit von 2 Stunden. Nach wie vielen Stunden ist nur noch ein Achtel der Kerne übrig?", "6 h",
+     "1/8 = (1/2)³, also drei Halbwertszeiten: 3 · 2 h = 6 h.", "1/8 = 1/2 · 1/2 · 1/2")
+mc("Was gibt die Aktivität eines Präparats an?", ["die Zahl der Kernzerfälle pro Sekunde", "die Masse des Präparats",
+   "die Temperatur des Präparats", "die Reichweite der Strahlung"], 0, "Einheit Becquerel: 1 Bq = 1 Zerfall pro Sekunde.", "Zerfälle pro Zeit.")
+short("Wie heißt die Einheit der Aktivität?", ["Becquerel", "Bq"], "Benannt nach Henri Becquerel, der 1896 die Radioaktivität entdeckte.",
+      "Benannt nach einem französischen Physiker.")
+mc("Wie sieht eine Zerfallskurve (Zahl der Kerne über der Zeit) aus?", ["Sie fällt erst steil und dann immer flacher ab, ohne null ganz zu erreichen.",
+   "Sie fällt gleichmäßig als Gerade bis null.", "Sie steigt an.", "Sie bleibt waagerecht."], 0,
+   "In jeder Halbwertszeit halbiert sich der Rest. Man spricht von exponentiellem Abfall.", "Immer die Hälfte vom Rest.")
+mc("Warum müssen Abfälle mit langlebigen radioaktiven Stoffen sehr lange sicher gelagert werden?", ["Bei großer Halbwertszeit nimmt die Aktivität nur sehr langsam ab.",
+   "Weil sie explodieren könnten.", "Weil sie wertvoll sind.", "Weil sie schnell zerfallen."], 0,
+   "Plutonium-239 hat zum Beispiel eine Halbwertszeit von etwa 24 000 Jahren.", "Halbwertszeit.")
+tf("Ein Stoff mit kurzer Halbwertszeit hat bei gleicher Anzahl von Kernen eine größere Aktivität als ein Stoff mit langer Halbwertszeit.", True,
+   "Richtig. Seine Kerne zerfallen schneller, also gibt es mehr Zerfälle pro Sekunde. Dafür ist er auch schneller abgeklungen.", "Schneller Zerfall …")
+multi("Welche Regeln gelten für den Strahlenschutz?", ["Abstand halten", "Aufenthaltsdauer kurz halten", "Abschirmen", "Präparate in die Hosentasche stecken"],
+      [0, 1, 2], "Die „drei A“: Abstand, Aufenthaltsdauer, Abschirmung. Dazu kommt: radioaktive Stoffe nicht aufnehmen.", "Drei A.")
+mc("Wofür nutzt man radioaktive Stoffe in der Medizin?", ["für Diagnose (z. B. Schilddrüsenuntersuchung) und Tumortherapie",
+   "zum Desinfizieren von Pflastern im Haushalt", "zum Kühlen von Medikamenten", "zum Messen der Körpertemperatur"], 0,
+   "In der Nuklearmedizin werden Stoffe mit kurzer Halbwertszeit eingesetzt, damit die Belastung klein bleibt.", "Diagnose und Therapie.")
+mc("Wozu nutzt man die C-14-Methode?", ["zur Altersbestimmung von Funden aus organischem Material", "zum Messen der Temperatur",
+   "zur Herstellung von Strom", "zur Bestimmung der Dichte"], 0,
+   "Lebende Organismen nehmen C-14 auf. Nach dem Tod zerfällt es mit einer Halbwertszeit von etwa 5730 Jahren.", "Archäologie.")
+mc("Was passiert bei der Kernspaltung?", ["Ein schwerer Kern (z. B. Uran-235) zerfällt nach Neutroneneinfang in zwei mittelschwere Kerne und gibt Energie und Neutronen ab.",
+   "Zwei leichte Kerne verschmelzen.", "Ein Elektron verlässt die Hülle.", "Ein Atom wird ionisiert."], 0,
+   "Die frei werdenden Neutronen können weitere Kerne spalten (Kettenreaktion).", "Spalten = teilen.")
+mc("Was passiert bei der Kernfusion?", ["Leichte Kerne (z. B. Wasserstoff) verschmelzen zu schwereren Kernen, dabei wird Energie frei.",
+   "Ein schwerer Kern wird gespalten.", "Elektronen verschmelzen.", "Ein Atom verliert seine Hülle."], 0,
+   "Kernfusion ist die Energiequelle der Sonne.", "Fusion = Verschmelzung.")
+match("Ordne zu.", [["Kernspaltung", "Uran-235 im Kernkraftwerk"], ["Kernfusion", "Wasserstoff in der Sonne"],
+      ["Kettenreaktion", "freigesetzte Neutronen spalten weitere Kerne"]],
+      "Spaltung nutzt schwere, Fusion leichte Kerne.", "Schwer oder leicht?")
+mc("Wie groß ist die Energie aus der vollständigen Spaltung von 1 kg Uran-235 ungefähr im Vergleich zur Verbrennung von 1 kg Steinkohle?",
+   ["mehrere Millionen Mal so groß", "etwa doppelt so groß", "etwa gleich groß", "etwa zehnmal so groß"], 0,
+   "Kernreaktionen setzen pro Masse Millionen Mal mehr Energie frei als chemische Reaktionen.", "Kernkräfte sind sehr stark.")
+tf("Bei der Kernspaltung entstehen radioaktive Spaltprodukte, die sicher entsorgt werden müssen.", True,
+   "Richtig. Ein Teil davon bleibt sehr lange radioaktiv. Die Suche nach einem Endlager ist eine große Aufgabe.", "Abfall.")
+order("Ordne die Strahlungsarten nach ihrer Durchdringungsfähigkeit, die kleinste zuerst.", ["α-Strahlung", "β-Strahlung", "γ-Strahlung"],
+      "α wird von Papier gestoppt, β von Aluminium, γ nur von dickem Blei abgeschwächt.", "Papier, Aluminium, Blei.")
+short("Wie nennt man Atome desselben Elements mit unterschiedlicher Neutronenzahl?", ["Isotope", "Isotop"],
+      "Griechisch isos = gleich, topos = Ort: Sie stehen am gleichen Platz im Periodensystem.", "Gleicher Platz im Periodensystem.")
+free("Bewerte in 4 bis 5 Sätzen die Nutzung der Kernspaltung zur Stromerzeugung. Nenne dabei mindestens je ein Argument dafür und dagegen.",
+     "Für die Kernspaltung spricht, dass sie im Betrieb kaum Kohlenstoffdioxid ausstößt und rund um die Uhr zuverlässig Energie liefert. "
+     "Dagegen spricht, dass langlebiger radioaktiver Abfall entsteht, der sehr lange sicher gelagert werden muss, und dass Unfälle große Gebiete verstrahlen können. "
+     "Deutschland hat 2023 die letzten Kernkraftwerke abgeschaltet, andere Länder bauen neue. Am Ende muss man die Argumente abwägen und begründet Stellung nehmen.",
+     ["mindestens ein Pro-Argument", "mindestens ein Contra-Argument", "sachliche Begründung", "eigene begründete Position"])
+mc("Wer entdeckte 1896 die Radioaktivität an Uransalzen?", ["Henri Becquerel", "Marie Curie", "Albert Einstein", "Isaac Newton"], 0,
+   "Becquerel bemerkte, dass Uransalze Fotoplatten schwärzen. Marie und Pierre Curie erforschten danach Polonium und Radium.",
+   "Nach ihm ist die Einheit der Aktivität benannt.")
+
+# ------------------------------------------------------------------ Kl. 10: Objekte und Strukturen im Kosmos (48)
+TOPICS.append({"id": "kosmos", "name": "Die Sonne, Sternentwicklung und das Universum", "grade": "10"})
+topic("kosmos")
+order("Ordne die Schichten der Sonne von innen nach außen.", ["Kern", "Strahlungszone", "Konvektionszone", "Photosphäre", "Chromosphäre", "Korona"],
+      "Im Kern läuft die Fusion. Die Energie wandert durch Strahlung, dann durch Strömung nach außen. Die Photosphäre ist die sichtbare Oberfläche.",
+      "Innen der Kern, außen die Korona.")
+mc("Woher stammt die Energie der Sonne?", ["aus der Kernfusion von Wasserstoff zu Helium im Sonnenkern", "aus der Verbrennung von Kohle",
+   "aus der Kernspaltung von Uran", "aus der Reibung der Gasschichten"], 0,
+   "Im Kern verschmelzen bei etwa 15 Millionen Kelvin Wasserstoffkerne zu Helium.", "Fusion.")
+mc("Wie heißt die sichtbare „Oberfläche“ der Sonne?", ["Photosphäre", "Korona", "Kern", "Konvektionszone"], 0,
+   "Photo bedeutet Licht. Von dort kommt der größte Teil des Sonnenlichts, sie ist etwa 5800 K heiß.", "Photo = Licht.")
+mc("Welche Temperatur hat die Oberfläche (Photosphäre) der Sonne ungefähr?", ["etwa 5800 K", "etwa 15 Millionen K", "etwa 300 K", "etwa 1000 K"], 0,
+   "15 Millionen K herrschen im Kern. Die Korona ist mit über 1 Million K überraschend heiß.", "Einige tausend Kelvin.")
+match("Ordne die Erscheinungen der Sonnenaktivität zu.",
+      [["Sonnenflecken", "kühlere, dunkler erscheinende Stellen in der Photosphäre"],
+       ["Protuberanzen", "riesige Bögen aus Gas über dem Sonnenrand"],
+       ["Flares (Eruptionen)", "plötzliche, sehr starke Strahlungsausbrüche"],
+       ["Sonnenwind", "Strom geladener Teilchen von der Sonne ins All"]],
+      "Die Sonnenaktivität schwankt in einem Zyklus von etwa 11 Jahren.", "Flecken sind kühler.")
+tf("Sonnenflecken sind dunkel, weil sie kühler sind als ihre Umgebung.", True,
+   "Richtig. Sie sind etwa 1500 K kühler als die übrige Photosphäre, leuchten aber immer noch hell. Nur im Vergleich wirken sie dunkel.",
+   "Dunkel im Vergleich.")
+calc("Die Zahl der Sonnenflecken schwankt in einem Zyklus. Wie viele Jahre dauert ein Zyklus ungefähr?", "11 Jahre",
+     "Etwa alle 11 Jahre gibt es ein Maximum der Sonnenaktivität.", "Etwas mehr als 10.")
+mc("Wie entstehen Polarlichter?", ["Geladene Teilchen des Sonnenwinds werden vom Erdmagnetfeld zu den Polen gelenkt und bringen die Luft zum Leuchten.",
+   "durch Spiegelung des Mondlichts am Eis", "durch Blitze über den Polen", "durch Vulkanausbrüche"], 0,
+   "Nach starken Eruptionen auf der Sonne kann man Polarlichter manchmal sogar in Thüringen sehen.", "Sonnenwind und Magnetfeld.")
+mc("Warum darf man niemals ohne Spezialfilter in die Sonne oder mit einem Fernglas zur Sonne schauen?",
+   ["Das Licht kann die Netzhaut dauerhaft zerstören, bis zur Erblindung.", "Weil man dann niest.", "Weil das Fernglas kaputtgeht.", "Weil es verboten ist."], 0,
+   "Die gebündelte Strahlung verbrennt die Netzhaut in Sekunden. Schäden sind nicht heilbar. Nur zertifizierte Sonnenfilter schützen.",
+   "Augenschutz.")
+multi("Welche Bedeutung hat die Sonne für die Erde?", ["Sie liefert Licht und Wärme.", "Ihre Gravitation hält die Erde auf ihrer Bahn.",
+      "Sie ermöglicht Fotosynthese.", "Sie erzeugt das Magnetfeld der Erde."], [0, 1, 2],
+      "Das Magnetfeld entsteht im Erdinneren. Es schützt uns aber vor dem Sonnenwind.", "Das Magnetfeld hat eine andere Ursache.")
+mc("Was ist die habitable Zone um einen Stern?", ["der Abstandsbereich, in dem auf einem Planeten flüssiges Wasser möglich ist",
+   "die Zone, in der keine Planeten existieren", "der heißeste Bereich eines Sterns", "der Bereich innerhalb der Korona"], 0,
+   "Die Erde liegt in der habitablen Zone der Sonne, Venus zu nah, Mars am äußeren Rand.", "Habitabel = bewohnbar.")
+mc("Welche Strahlung der Sonne verursacht vor allem Sonnenbrand?", ["UV-Strahlung", "Infrarotstrahlung", "sichtbares grünes Licht", "Radiowellen"], 0,
+   "UV-Strahlung kann die Haut schädigen und das Hautkrebsrisiko erhöhen. Sonnencreme, Kleidung und Schatten schützen.", "Ultraviolett.")
+mc("Wie entsteht Licht in einem Atom?", ["Ein Elektron wechselt von einem höheren auf ein niedrigeres Energieniveau und gibt die Energie als Licht ab.",
+   "Der Atomkern verbrennt.", "Protonen stoßen zusammen.", "Das Atom dreht sich schnell."], 0,
+   "Jedes Element sendet Licht ganz bestimmter Farben aus. Daran erkennt man, woraus Sterne bestehen.", "Energieniveaus.")
+tf("Aus dem Licht eines Sterns kann man ablesen, welche Elemente in seiner Atmosphäre vorkommen.", True,
+   "Richtig. Jedes Element hat typische Spektrallinien wie einen Fingerabdruck. So wurde Helium zuerst auf der Sonne entdeckt.", "Spektrallinien.")
+mc("Was verrät die Farbe eines Sterns?", ["seine Oberflächentemperatur", "seine Entfernung", "sein Alter genau", "die Zahl seiner Planeten"], 0,
+   "Blaue Sterne sind sehr heiß, rote vergleichsweise kühl.", "Wie bei glühendem Eisen.")
+order("Ordne die Sternfarben nach der Oberflächentemperatur, die kühlste zuerst.", ["rot", "orange", "gelb", "weiß", "blau"],
+      "Rote Sterne haben etwa 3000 K, die gelbe Sonne etwa 5800 K, blaue Sterne über 10 000 K.", "Rot ist am kühlsten.")
+mc("Beteigeuze im Orion leuchtet rötlich, Rigel bläulich-weiß. Was folgt daraus?", ["Rigel hat die heißere Oberfläche.",
+   "Beteigeuze ist heißer.", "Beide sind gleich heiß.", "Rigel ist näher."], 0, "Bläuliche Sterne sind heißer als rötliche.", "Blau = heiß.")
+mc("Auf einer LED-Lampe steht „2700 K, warmweiß“. Was bedeutet die Angabe?", ["Das Licht hat eine Farbe wie ein Körper mit 2700 K, also rötlich-gelb.",
+   "Die Lampe wird 2700 °C heiß.", "Die Lampe hält 2700 Stunden.", "Die Lampe hat 2700 Watt."], 0,
+   "Die Farbtemperatur beschreibt die Lichtfarbe. Tageslichtweiß liegt bei etwa 5500 bis 6500 K, wie die Sonne.", "Farbtemperatur.")
+tf("Eine Lampe mit 6500 K Farbtemperatur leuchtet bläulicher als eine mit 2700 K.", True,
+   "Richtig. Höhere Farbtemperatur bedeutet bläulicheres, „kälteres“ Licht, genau wie bei heißen Sternen.", "Wie bei Sternen.")
+mc("Wie entstehen Sterne?", ["Eine Gas- und Staubwolke zieht sich durch ihre Gravitation zusammen, bis im Kern die Kernfusion zündet.",
+   "Sie werden von Planeten ausgestoßen.", "Sie entstehen aus Kometen.", "Sie bestehen seit jeher unverändert."], 0,
+   "Der Orionnebel ist ein bekanntes Sternentstehungsgebiet, das man schon mit einem Fernglas sieht.", "Gravitation und Fusion.")
+mc("Wovon hängt vor allem ab, wie sich ein Stern entwickelt und wie er endet?", ["von seiner Masse", "von seiner Farbe am Anfang",
+   "von seinem Namen", "von der Zahl seiner Planeten"], 0, "Massereiche Sterne leben kurz und enden spektakulär, massearme leben lange.", "Masse.")
+match("Ordne den Sternen ihr Endstadium zu.",
+      [["Stern wie die Sonne", "Weißer Zwerg (nach Roter-Riese-Phase)"], ["Stern mit etwa 10 Sonnenmassen", "Supernova und Neutronenstern"],
+       ["Stern mit sehr großer Masse (über etwa 25 Sonnenmassen)", "Supernova und Schwarzes Loch"]],
+      "Je größer die Masse, desto dichter ist das Endstadium.", "Je schwerer, desto extremer.")
+tf("Massereiche Sterne leben länger als massearme Sterne.", False,
+   "Falsch. Massereiche Sterne verbrauchen ihren Brennstoff viel schneller. Sie leben nur einige Millionen Jahre, die Sonne etwa 10 Milliarden Jahre.",
+   "Wer verbraucht schneller?")
+mc("Was wird die Sonne in etwa 5 Milliarden Jahren?", ["ein Roter Riese, danach ein Weißer Zwerg", "ein Schwarzes Loch", "ein Neutronenstern",
+   "ein Planet"], 0, "Für eine Supernova ist die Sonne zu massearm.", "Die Sonne ist ein eher kleiner Stern.")
+mc("Was ist eine Supernova?", ["die gewaltige Explosion eines massereichen Sterns am Ende seines Lebens", "ein neu entstehender Stern",
+   "ein besonders heller Planet", "ein Komet in Sonnennähe"], 0,
+   "Eine Supernova kann kurze Zeit heller leuchten als eine ganze Galaxie. Dabei entstehen auch schwere Elemente.", "Explosion.")
+tf("Viele Atome in unserem Körper, zum Beispiel Kohlenstoff und Sauerstoff, wurden einst in Sternen erzeugt.", True,
+   "Richtig. Schwerere Elemente als Helium entstanden durch Kernfusion in Sternen und wurden bei deren Ende ins All verteilt.", "Sternenstaub.")
+mc("Was ist ein Lichtjahr?", ["die Strecke, die das Licht in einem Jahr zurücklegt", "die Zeit, die ein Stern leuchtet",
+   "ein Jahr mit besonders viel Sonnenschein", "die Umlaufzeit eines Sterns"], 0, "1 Lichtjahr ≈ 9,5 Billionen km.", "Eine Strecke.")
+calc("Die Sonne ist 150 000 000 km entfernt, Licht legt 300 000 km pro Sekunde zurück. Wie viele Sekunden braucht das Licht von der Sonne zur Erde?", "500 s",
+     "t = s : c = 150 000 000 km : 300 000 km/s = 500 s ≈ 8,3 min.", "t = s : c")
+mc("Mit welcher Methode bestimmt man die Entfernung naher Sterne?", ["mit der Parallaxe: Man beobachtet die scheinbare Verschiebung des Sterns von zwei Positionen der Erdbahn aus",
+   "mit einem Maßband", "mit einem Radarecho", "durch Wiegen des Sterns"], 0,
+   "Je näher der Stern, desto größer seine scheinbare Verschiebung vor dem Hintergrund. Das kennt man vom Daumensprung.",
+   "Halte den Daumen hoch und schließe abwechselnd die Augen.")
+tf("Je weiter ein Stern entfernt ist, desto kleiner ist seine Parallaxe.", True,
+   "Richtig. Darum funktioniert die Methode nur für relativ nahe Sterne. Es gilt d (in pc) = 1 : p (in Bogensekunden).", "Daumensprung mit weit entferntem Daumen.")
+calc("Ein Stern hat die Parallaxe 0,1 Bogensekunden. Wie weit ist er in Parsec entfernt? (d = 1 : p)", "10 pc",
+     "d = 1 : 0,1 = 10 pc. Das sind etwa 32,6 Lichtjahre.", "d = 1 : p")
+calc("Ein Stern ist 4 Parsec entfernt. 1 pc sind etwa 3,26 Lichtjahre. Wie viele Lichtjahre sind das?", "13,04 Lichtjahre",
+     "4 · 3,26 Lj = 13,04 Lj.", "Mit 3,26 multiplizieren.", alt=["13,04 Lj", "13,04 ly"])
+mc("Welcher Stern ist der Sonne am nächsten?", ["Proxima Centauri (etwa 4,2 Lichtjahre)", "Polarstern", "Sirius", "Beteigeuze"], 0,
+   "Proxima Centauri gehört zum Alpha-Centauri-System und ist vom Südhimmel aus zu sehen.", "Proxima = die Nächste.")
+mc("Wie alt ist das Universum nach heutigem Wissen ungefähr?", ["etwa 13,8 Milliarden Jahre", "etwa 6000 Jahre", "etwa 4,6 Milliarden Jahre",
+   "unendlich alt"], 0, "4,6 Milliarden Jahre ist das Alter der Sonne und der Erde.", "Älter als das Sonnensystem.")
+mc("Wie nennt man die Theorie über den Anfang des Universums aus einem sehr heißen, dichten Zustand?", ["Urknall", "Kopernikanische Wende",
+   "Plattentektonik", "Gravitationsgesetz"], 0, "Seitdem dehnt sich das Universum aus und kühlt ab.", "Englisch: Big Bang.")
+multi("Welche Beobachtungen stützen die Urknalltheorie?", ["Die Galaxien entfernen sich voneinander (Expansion).",
+      "Es gibt eine schwache Hintergrundstrahlung aus allen Richtungen.", "Im All gibt es viel Wasserstoff und Helium.",
+      "Die Erde dreht sich um sich selbst."], [0, 1, 2],
+      "Die Erddrehung hat mit dem Urknall nichts zu tun.", "Eins betrifft nur die Erde.")
+mc("Welche Form hat unsere Galaxie, die Milchstraße?", ["eine Balkenspirale (flache Scheibe mit Spiralarmen)", "eine Kugel",
+   "ein Würfel", "ein Ring ohne Mitte"], 0, "Von der Erde aus sehen wir die Scheibe von innen als helles Band am Himmel.", "Spiralarme.")
+mc("Wie groß ist der Durchmesser der Milchstraßenscheibe ungefähr?", ["etwa 100 000 Lichtjahre", "etwa 100 Lichtjahre",
+   "etwa 1 Lichtjahr", "etwa 100 Milliarden Lichtjahre"], 0, "Sie enthält etwa 100 bis 400 Milliarden Sterne.", "Sehr groß, aber nicht das ganze Universum.")
+tf("Die Sonne steht im Zentrum der Milchstraße.", False,
+   "Falsch. Sie liegt in einem Spiralarm, etwa 26 000 Lichtjahre vom Zentrum entfernt, und umläuft es in etwa 230 Millionen Jahren.",
+   "Wo liegt unser Sonnensystem?")
+mc("Was befindet sich im Zentrum der Milchstraße?", ["ein supermassereiches Schwarzes Loch", "die Sonne", "die Erde", "nichts"], 0,
+   "Es heißt Sagittarius A* und hat etwa 4 Millionen Sonnenmassen.", "Sehr viel Masse auf kleinem Raum.")
+match("Ordne die Sternhaufen zu.",
+      [["Kugelsternhaufen", "sehr alte Sterne, kugelförmig, im Halo um die Milchstraße"],
+       ["offener Sternhaufen", "junge Sterne, locker verteilt, in der Scheibe (z. B. Plejaden)"],
+       ["Sternentstehungsgebiet", "leuchtende Gaswolke, in der neue Sterne entstehen (z. B. Orionnebel)"]],
+      "Der Herkuleshaufen ist ein bekannter Kugelsternhaufen am Nordhimmel.", "Kugel = alt, offen = jung.")
+order("Ordne von der kleinsten zur größten Struktur.", ["Erde", "Sonnensystem", "Milchstraße", "Lokale Gruppe", "Virgo-Superhaufen"],
+      "Die Milchstraße gehört mit der Andromeda-Galaxie zur Lokalen Gruppe, diese zum Virgo-Superhaufen.", "Vom Planeten zum Superhaufen.")
+mc("Was ist die Andromeda-Galaxie?", ["die nächste große Spiralgalaxie, etwa 2,5 Millionen Lichtjahre entfernt", "ein Sternbild ohne Bedeutung",
+   "ein Planet im Sonnensystem", "ein Stern in der Milchstraße"], 0,
+   "Sie ist das am weitesten entfernte Objekt, das man in dunklen Nächten mit bloßem Auge sehen kann.", "Mit bloßem Auge sichtbar.")
+tf("Das Licht der Andromeda-Galaxie, das wir heute sehen, wurde vor etwa 2,5 Millionen Jahren ausgesandt.", True,
+   "Richtig. Ein Blick in die Ferne ist immer ein Blick in die Vergangenheit.", "Lichtlaufzeit.")
+short("Wie heißt die Galaxie, in der unser Sonnensystem liegt?", ["Milchstraße", "Milchstrasse", "Galaxis", "Milchstraßensystem"],
+      "Der Name kommt vom milchig hellen Band am Nachthimmel.", "Sie hat einen Namen wie ein Getränk.")
+short("Wie heißt das Endstadium eines Sterns wie der Sonne?", ["Weißer Zwerg", "weisser Zwerg"],
+      "Ein Weißer Zwerg ist etwa so groß wie die Erde, aber sehr dicht.", "Klein und heiß.")
+short("Mit welchem Gerät beobachtet man in der Astronomie vor allem?", ["Teleskop", "Fernrohr"],
+      "Große Teleskope sammeln viel Licht und machen so auch lichtschwache Objekte sichtbar.", "Fern …")
+mc("Warum stehen große Sternwarten oft auf hohen Bergen in trockenen Gegenden?", ["Dort ist die Luft klar, trocken und ruhig, und es gibt wenig Lichtverschmutzung.",
+   "weil es dort wärmer ist", "weil man den Sternen dort näher ist", "weil es dort häufiger regnet"], 0,
+   "Wolken, Wasserdampf und Stadtlicht stören astronomische Beobachtungen.", "Störungen vermeiden.")
+free("Beschreibe den Lebensweg eines Sterns wie der Sonne von der Entstehung bis zum Endstadium.",
+     "Der Stern entsteht aus einer Gas- und Staubwolke, die sich durch Gravitation zusammenzieht, bis im Kern die Fusion von Wasserstoff zu Helium zündet. "
+     "Milliarden Jahre lang leuchtet er stabil. Wenn der Wasserstoff im Kern verbraucht ist, bläht er sich zum Roten Riesen auf. "
+     "Schließlich stößt er seine äußeren Schichten ab und der Kern bleibt als Weißer Zwerg zurück.",
+     ["Entstehung aus Gaswolke durch Gravitation", "Kernfusion im Kern", "Roter Riese", "Weißer Zwerg"])
+
+# ------------------------------------------------------------------ Kl. 10: Erhaltungssätze (48)
+TOPICS.append({"id": "erhaltungssaetze", "name": "Erhaltungssätze: Arbeit, Energie und Impuls", "grade": "10"})
+topic("erhaltungssaetze")
+cloze("Mechanische Arbeit wird verrichtet, wenn eine Kraft längs eines Weges wirkt: W = ___ · ___.", [["F"], ["s"]],
+      "Die Kraft muss dabei in Wegrichtung wirken. Einheit: 1 J = 1 N · 1 m.", "Kraft mal Weg.")
+calc("Mia schiebt einen Wagen mit 50 N über 4 m. Wie viel Arbeit verrichtet sie?", "200 J", "W = F · s = 50 N · 4 m = 200 J.", "W = F · s")
+calc("Ein Kasten mit 20 kg wird 3 m hoch gehoben. Wie groß ist die Hubarbeit? Rechne mit g = 10 N/kg.", "600 J",
+     "W = m · g · h = 20 kg · 10 N/kg · 3 m = 600 J.", "Hubarbeit = Gewichtskraft · Höhe")
+tf("Wer einen schweren Koffer nur ruhig in der Hand hält, verrichtet im physikalischen Sinne keine Arbeit am Koffer.", True,
+   "Richtig. Der Koffer bewegt sich nicht, der Weg ist null. Man wird trotzdem müde, weil die Muskeln Energie umsetzen.", "Weg = 0.")
+short("Wie heißt die Einheit der Arbeit und der Energie?", ["Joule", "J"], "Benannt nach James Prescott Joule. 1 J = 1 N · m.",
+      "Benannt nach einem englischen Physiker.")
+cloze("Goldene Regel der Mechanik: Was man an ___ spart, muss man an ___ zusetzen.", [["Kraft"], ["Weg"]],
+      "Kraftwandler wie Hebel, Rollen und schiefe Ebenen verringern die nötige Kraft, verlängern aber den Weg. Die Arbeit bleibt gleich.",
+      "Kraft und Weg.")
+mc("Was bleibt bei einer kraftumformenden Einrichtung (ohne Reibung) gleich?", ["die Arbeit", "die Kraft", "der Weg", "die Masse des Seils"], 0,
+   "Kraft mal Weg bleibt gleich. Darum kann man mit keiner Maschine Arbeit sparen.", "W = F · s")
+calc("Ein Hebel: Eine Last von 600 N hängt 0,5 m vom Drehpunkt entfernt. Mit welcher Kraft muss man am anderen Ende in 1,5 m Abstand ziehen, damit Gleichgewicht herrscht?",
+     "200 N", "Hebelgesetz: F₁ · a₁ = F₂ · a₂, also F = 600 N · 0,5 m : 1,5 m = 200 N.", "Kraft mal Kraftarm = Last mal Lastarm")
+calc("Mit einer losen Rolle wird eine Last von 400 N gehoben. Welche Zugkraft ist nötig (Rolle und Reibung vernachlässigt)?", "200 N",
+     "Die Last hängt an zwei Seilstücken, jedes trägt die Hälfte: 200 N.", "Zwei tragende Seilstücke.")
+calc("Mit der losen Rolle soll die Last um 1 m gehoben werden. Wie viel Seil muss man ziehen (in m)?", "2 m",
+     "Halbe Kraft, doppelter Weg: 2 m. Die Arbeit bleibt 400 J.", "Goldene Regel.")
+calc("Ein Flaschenzug hat 4 tragende Seilstücke. Wie groß ist die Zugkraft, um eine Last von 800 N zu heben?", "200 N",
+     "F = 800 N : 4 = 200 N.", "Last durch Zahl der tragenden Seile.")
+calc("Mit dem Flaschenzug (4 tragende Seilstücke) wird eine Last 1,5 m hoch gehoben. Wie viel Seil muss man ziehen?", "6 m",
+     "s = 4 · 1,5 m = 6 m.", "Viertel Kraft, vierfacher Weg.")
+calc("Ein Fass mit der Gewichtskraft 900 N wird über eine 3 m lange Rampe 1 m hoch gerollt. Welche Kraft braucht man mindestens (ohne Reibung)?", "300 N",
+     "Gleiche Arbeit: F · 3 m = 900 N · 1 m, also F = 300 N.", "F · l = F_G · h")
+multi("Welche Werkzeuge nutzen die Hebelwirkung?", ["Schere", "Zange", "Schubkarre", "Lineal"], [0, 1, 2],
+      "Lange Griffe ergeben einen langen Kraftarm und damit eine kleine nötige Kraft.", "Wo gibt es einen Drehpunkt?")
+mc("Warum lassen sich Schrauben mit einem langen Schraubenschlüssel leichter lösen?", ["Der längere Hebelarm verringert die nötige Kraft.",
+   "Weil der Schlüssel schwerer ist.", "Weil die Schraube wärmer wird.", "Das stimmt nicht."], 0,
+   "Das Drehmoment ist Kraft mal Hebelarm. Mit langem Arm reicht eine kleinere Kraft.", "Hebelgesetz.")
+match("Ordne jeder Energieform ihre Formel zu.",
+      [["kinetische Energie", "E = ½ · m · v²"], ["potenzielle Energie (Lageenergie)", "E = m · g · h"], ["mechanische Arbeit", "W = F · s"]],
+      "Kinetisch kommt von griechisch kinesis = Bewegung.", "Bewegung → v, Lage → h.")
+calc("Ein Ball (2 kg) fliegt mit 3 m/s. Wie groß ist seine kinetische Energie?", "9 J", "E = ½ · 2 kg · (3 m/s)² = 9 J.", "E = ½ · m · v²")
+calc("Ein Auto mit 1000 kg fährt 20 m/s. Wie groß ist seine kinetische Energie in kJ?", "200 kJ",
+     "E = ½ · 1000 kg · 400 m²/s² = 200 000 J = 200 kJ.", "E = ½ · m · v²")
+calc("Ein Blumentopf (5 kg) steht 4 m hoch auf einem Balkon. Wie groß ist seine potenzielle Energie gegenüber dem Boden? Rechne mit g = 10 N/kg.", "200 J",
+     "E = m · g · h = 5 kg · 10 N/kg · 4 m = 200 J.", "E = m · g · h")
+mc("Ein Auto fährt doppelt so schnell. Wie verändert sich seine kinetische Energie?", ["Sie wird viermal so groß.", "Sie wird doppelt so groß.",
+   "Sie bleibt gleich.", "Sie halbiert sich."], 0, "E ~ v². Darum ist auch der Bremsweg bei doppelter Geschwindigkeit etwa viermal so lang.", "v steht im Quadrat.")
+cloze("Energieerhaltungssatz: In einem abgeschlossenen System bleibt die ___ Energie konstant. Energie kann nur ___ werden.",
+      [["gesamte"], ["umgewandelt", "übertragen", "uebertragen", "umgeformt"]],
+      "Energie entsteht nicht aus dem Nichts und verschwindet nicht.", "Gesamtenergie bleibt.")
+calc("Ein Stein fällt aus 5 m Höhe. Wie schnell ist er unten, wenn man den Luftwiderstand vernachlässigt? Rechne mit g = 10 m/s².", "10 m/s",
+     "m · g · h = ½ · m · v², also v = √(2 · g · h) = √100 m/s = 10 m/s.", "Lageenergie wird ganz zu Bewegungsenergie.")
+calc("Ein Ball wird mit 10 m/s senkrecht nach oben geworfen. Wie hoch steigt er ohne Luftwiderstand? Rechne mit g = 10 m/s².", "5 m",
+     "½ · v² = g · h, also h = v² : (2g) = 100 : 20 m = 5 m.", "Bewegungsenergie wird ganz zu Lageenergie.")
+order("Ordne die Energieumwandlungen bei einem springenden Ball, der losgelassen wird.",
+      ["potenzielle Energie oben", "kinetische Energie kurz vor dem Boden", "Spannenergie bei der Verformung am Boden",
+       "kinetische Energie beim Hochspringen", "potenzielle Energie oben (etwas weniger als vorher)"],
+      "Bei jedem Aufprall wird ein Teil in Wärme umgewandelt, darum springt der Ball nicht ganz so hoch.", "Lage → Bewegung → Spannung → …")
+tf("Ein Ball springt nach dem Aufprall nicht mehr ganz so hoch, weil Energie verloren geht und verschwindet.", False,
+   "Falsch. Die Energie verschwindet nicht, sondern wird zum Teil in Wärme (thermische Energie) und Schall umgewandelt.", "Energie verschwindet nie.")
+mc("Wo hat ein schwingendes Pendel die größte kinetische Energie?", ["am tiefsten Punkt", "an den Umkehrpunkten", "überall gleich", "nirgends"], 0,
+   "Unten ist die Lageenergie am kleinsten, also die Bewegungsenergie am größten.", "Wo ist es am schnellsten?")
+mc("Was ist ein Perpetuum mobile?", ["eine gedachte Maschine, die ohne Energiezufuhr ewig läuft und Arbeit verrichtet",
+   "ein Elektromotor", "ein Uhrwerk mit Batterie", "ein Windrad"], 0,
+   "Ein Perpetuum mobile ist unmöglich, weil es den Energieerhaltungssatz verletzen würde.", "Lateinisch: das sich ewig Bewegende.")
+tf("Ein Perpetuum mobile ist unmöglich, weil durch Reibung immer Energie entwertet wird und keine Energie aus dem Nichts entstehen kann.", True,
+   "Richtig. Viele historische Entwürfe (z. B. Räder mit beweglichen Gewichten) wirken auf den ersten Blick überzeugend, scheitern aber am Energieerhaltungssatz.",
+   "Energieerhaltung.")
+mc("Ein Erfinder behauptet, sein Gerät gebe mehr Energie ab, als ihm zugeführt wird. Was sagt die Physik dazu?", ["Das ist unmöglich, es widerspricht dem Energieerhaltungssatz.",
+   "Das ist mit guten Magneten möglich.", "Das ist möglich, wenn das Gerät groß genug ist.", "Das ist bei Kälte möglich."], 0,
+   "Kein Gerät kann einen Wirkungsgrad über 100 % haben.", "Wirkungsgrad.")
+cloze("Der Impuls eines Körpers ist p = ___ · ___.", [["m"], ["v"]], "Einheit: kg · m/s. Der Impuls hat eine Richtung wie die Geschwindigkeit.", "Masse mal Geschwindigkeit.")
+calc("Ein Läufer (80 kg) rennt mit 5 m/s. Wie groß ist sein Impuls in kg·m/s?", "400 kg·m/s", "p = m · v = 80 kg · 5 m/s = 400 kg·m/s.", "p = m · v",
+     alt=["400 kg*m/s", "400 kgm/s", "400 Ns", "400 N·s"])
+calc("Ein Tennisball (0,06 kg) fliegt mit 50 m/s. Berechne seinen Impuls in kg·m/s.", "3 kg·m/s", "p = 0,06 kg · 50 m/s = 3 kg·m/s.", "p = m · v",
+     alt=["3 kg*m/s", "3 kgm/s", "3 Ns", "3 N·s"])
+mc("Was besagt der Impulserhaltungssatz?", ["In einem abgeschlossenen System bleibt der Gesamtimpuls konstant.",
+   "Jeder Körper hat immer denselben Impuls.", "Der Impuls ist immer null.", "Der Impuls wird bei Stößen größer."], 0,
+   "Der Impuls, den ein Körper abgibt, nimmt ein anderer auf.", "Gesamtimpuls.")
+calc("Ein Wagen (1000 kg) fährt mit 10 m/s auf einen gleich schweren, stehenden Wagen auf. Beide bleiben aneinander hängen. Wie schnell sind sie danach?", "5 m/s",
+     "Vorher: p = 1000 kg · 10 m/s = 10 000 kg·m/s. Nachher: 2000 kg · v = 10 000 kg·m/s, also v = 5 m/s.", "Gesamtimpuls bleibt gleich.")
+calc("Zwei Kinder stehen auf Rollschuhen und stoßen sich voneinander ab. Lea (40 kg) rollt mit 3 m/s weg. Wie schnell rollt Ben (60 kg) in die andere Richtung?", "2 m/s",
+     "Vorher ist der Gesamtimpuls null. 40 kg · 3 m/s = 60 kg · v, also v = 2 m/s.", "Die Impulse sind gleich groß und entgegengesetzt.")
+mc("Warum fliegt eine Rakete auch im luftleeren Weltraum?", ["Sie stößt Gas mit großem Impuls nach hinten aus und erhält dadurch Impuls nach vorn.",
+   "Sie stößt sich an der Luft ab.", "Sie wird von der Sonne gezogen.", "Sie braucht Luft zum Fliegen."], 0,
+   "Rückstoßprinzip: Der Gesamtimpuls von Rakete und Gas bleibt null bzw. gleich.", "Impulserhaltung.")
+mc("Warum springt ein Gewehr oder eine Wasserspritzpistole beim Abfeuern nach hinten zurück?", ["wegen der Impulserhaltung (Rückstoß)",
+   "wegen der Schwerkraft", "wegen der Reibung", "weil es leichter wird"], 0, "Das Geschoss bzw. Wasser erhält Impuls nach vorn, das Gerät nach hinten.", "Rückstoß.")
+tf("Beim Billard stößt eine Kugel zentral auf eine gleich schwere ruhende Kugel. Die stoßende Kugel bleibt fast liegen, die andere rollt weiter.", True,
+   "Richtig. Beim elastischen Stoß gleicher Massen wird der Impuls vollständig übertragen.", "Impulsübertragung.")
+match("Ordne zu.", [["Erhaltungsgröße beim Stoß, mit Richtung", "Impuls"], ["Erhaltungsgröße ohne Richtung, Einheit Joule", "Energie"],
+      ["keine Erhaltungsgröße, wird beim Hebel umgeformt", "Kraft"]],
+      "Energie und Impuls bleiben erhalten, Kräfte können mit Kraftwandlern verändert werden.", "Was bleibt beim Hebel nicht gleich?")
+short("Wie nennt man die Größe m · v?", ["Impuls"], "Der Impuls (englisch momentum) ist eine Erhaltungsgröße.", "Beginnt mit I.")
+short("Wie heißt die Maschine, die es nach dem Energieerhaltungssatz nicht geben kann?", ["Perpetuum mobile"],
+      "Lateinisch: das sich ständig Bewegende.", "Lateinischer Name.")
+mc("Bei einer Achterbahn ohne Antrieb: Warum muss der erste Hügel der höchste sein?", ["Die Bahn kann später nie mehr Lageenergie haben als anfangs Gesamtenergie vorhanden war.",
+   "Weil es sonst langweilig ist.", "Weil die Wagen sonst zu leicht sind.", "Weil der Wind von vorne kommt."], 0,
+   "Wegen Reibung muss jeder spätere Hügel sogar etwas niedriger sein.", "Energieerhaltung mit Reibung.")
+calc("Ein Kran hebt eine Last von 5000 N in 10 s um 6 m. Wie groß ist seine mechanische Leistung in W?", "3000 W",
+     "W = 5000 N · 6 m = 30 000 J; P = W : t = 30 000 J : 10 s = 3000 W.", "Erst die Arbeit, dann P = W : t.")
+mc("Was bedeutet „Energieentwertung“?", ["Energie wird in Formen umgewandelt (meist Wärme an die Umgebung), die man kaum noch nutzen kann.",
+   "Energie verschwindet.", "Energie wird teurer.", "Energie entsteht neu."], 0,
+   "Die Energie ist noch da, aber verteilt und nicht mehr nützlich.", "Nicht weg, aber wertlos.")
+tf("Mit einem Flaschenzug spart man Arbeit.", False,
+   "Falsch. Man spart Kraft, muss aber einen längeren Weg ziehen. Wegen Reibung braucht man sogar etwas mehr Arbeit.", "Goldene Regel.")
+free("Beschreibe ein Experiment, mit dem man die Goldene Regel der Mechanik an einer losen Rolle überprüfen kann.",
+     "Man hängt eine Last an eine lose Rolle und misst mit einem Kraftmesser die Zugkraft. Dann hebt man die Last um eine gemessene Höhe "
+     "und misst, wie viel Seil man ziehen muss. Man vergleicht die Arbeit F · s am Seil mit der Hubarbeit an der Last. "
+     "Ergebnis: halbe Kraft, doppelter Weg, die Arbeit ist (bis auf Reibung) gleich.",
+     ["Kraft messen (Kraftmesser)", "Wege messen (Hubhöhe und Seillänge)", "Arbeit vergleichen", "Ergebnis: Kraft halb, Weg doppelt"])
+calc("Ein Kind (30 kg) rutscht eine 2 m hohe Rutsche hinunter. Wie viel potenzielle Energie wird umgewandelt? Rechne mit g = 10 N/kg.", "600 J",
+     "E = m · g · h = 30 kg · 10 N/kg · 2 m = 600 J. Ein Teil davon wird durch Reibung zu Wärme.", "E = m · g · h")
+mc("Bei welchem Gerät ist der Kraftarm kürzer als der Lastarm, sodass man Kraft zusetzt, aber Weg gewinnt?", ["Pinzette",
+   "langer Schraubenschlüssel", "Brechstange", "Nussknacker"], 0,
+   "Bei der Pinzette drückt man nahe am Drehpunkt. Man braucht mehr Kraft, die Spitzen bewegen sich dafür weiter. Auch das folgt der Goldenen Regel.",
+   "Wo drückt man nah am Drehpunkt?")
+tf("Ein Lkw und ein Pkw fahren gleich schnell. Der Lkw hat wegen seiner größeren Masse den größeren Impuls.", True,
+   "Richtig. p = m · v, bei gleichem v ist p proportional zur Masse.", "p = m · v")
+mc("Ein Auto fährt mit 2 m/s gegen eine Wand und mit 4 m/s gegen eine zweite. Wie verhalten sich die kinetischen Energien?", ["Bei 4 m/s ist sie viermal so groß.",
+   "Bei 4 m/s ist sie doppelt so groß.", "Sie sind gleich.", "Bei 2 m/s ist sie größer."], 0, "E ~ v²: (4 : 2)² = 4.", "Quadrat der Geschwindigkeit.")
+
+# ------------------------------------------------------------------ Kl. 10: Mechanische Schwingungen und Wellen (48)
+TOPICS.append({"id": "schwingungen_wellen", "name": "Mechanische Schwingungen und Wellen", "grade": "10"})
+topic("schwingungen_wellen")
+mc("Was ist eine mechanische Schwingung?", ["eine periodische Hin- und Herbewegung um eine Gleichgewichtslage", "eine Bewegung immer geradeaus",
+   "eine einmalige Bewegung nach oben", "eine Kreisbewegung um die Sonne"], 0,
+   "Beispiele sind Pendel, Federschwinger, Schaukel und Gitarrensaite.", "Hin und her.")
+match("Ordne die Kenngrößen einer Schwingung ihrer Bedeutung zu.",
+      [["Elongation (Auslenkung) y", "momentaner Abstand von der Gleichgewichtslage"], ["Amplitude", "größte Auslenkung"],
+       ["Periodendauer T", "Zeit für eine vollständige Schwingung"], ["Frequenz f", "Anzahl der Schwingungen pro Sekunde"]],
+      "Zwischen T und f gilt f = 1 : T.", "Amplitude = Maximum.")
+cloze("Frequenz und Periodendauer hängen so zusammen: f = 1 : ___.", [["T"]], "Je kürzer eine Schwingung dauert, desto größer ist die Frequenz.", "Kehrwert.")
+calc("Ein Pendel macht 20 Schwingungen in 10 s. Wie groß ist die Periodendauer?", "0,5 s", "T = 10 s : 20 = 0,5 s.", "Zeit geteilt durch Zahl der Schwingungen.")
+calc("Ein Pendel macht 20 Schwingungen in 10 s. Wie groß ist die Frequenz in Hz?", "2 Hz", "f = 20 : 10 s = 2 Hz.", "Schwingungen pro Sekunde.")
+calc("Eine Schwingung hat die Periodendauer 0,002 s. Wie groß ist die Frequenz?", "500 Hz", "f = 1 : 0,002 s = 500 Hz.", "f = 1 : T")
+calc("Eine Stimmgabel schwingt mit 440 Hz. Wie viele Schwingungen macht sie in 5 s?", "2200", "440 · 5 = 2200 Schwingungen.", "Frequenz mal Zeit.", alt=["2200 Schwingungen"])
+mc("Warum misst man beim Pendelversuch die Zeit für 10 Schwingungen statt für eine?", ["Die Reaktionszeit beim Stoppen fällt dann weniger ins Gewicht.",
+   "weil eine Schwingung zu langsam ist", "weil das Pendel sonst stehen bleibt", "weil die Stoppuhr es verlangt"], 0,
+   "Der Fehler von etwa 0,2 s verteilt sich auf 10 Schwingungen. Danach teilt man durch 10.", "Messunsicherheit verkleinern.")
+mc("Wovon hängt die Periodendauer eines Fadenpendels (bei kleiner Auslenkung) ab?", ["von der Pendellänge", "von der Masse des Pendelkörpers",
+   "von der Farbe des Fadens", "von der Amplitude"], 0, "Längere Pendel schwingen langsamer. Masse und kleine Amplituden spielen keine Rolle.", "Was muss man am Pendel ändern, damit es langsamer schwingt?")
+tf("Ein schwererer Pendelkörper schwingt bei gleicher Fadenlänge langsamer.", False,
+   "Falsch. Die Periodendauer eines Fadenpendels hängt nicht von der Masse ab, nur von Länge und Fallbeschleunigung.", "Masse egal.")
+mc("Eine Feder mit angehängtem Körper schwingt. Wie ändert sich die Periodendauer, wenn man einen schwereren Körper anhängt?", ["Sie wird größer.",
+   "Sie wird kleiner.", "Sie bleibt gleich.", "Die Feder schwingt nicht mehr."], 0,
+   "Beim Federschwinger hängt T von der Masse und der Härte der Feder ab: Größere Masse, langsamere Schwingung.", "Beim Federpendel zählt die Masse.")
+mc("Welche Energieumwandlung findet beim Fadenpendel statt?", ["ständig zwischen potenzieller und kinetischer Energie", "nur kinetische Energie in Wärme",
+   "elektrische in mechanische Energie", "gar keine"], 0,
+   "An den Umkehrpunkten ist die Lageenergie am größten, im tiefsten Punkt die Bewegungsenergie.", "Hoch und schnell wechseln sich ab.")
+mc("Was ist eine gedämpfte Schwingung?", ["eine Schwingung, deren Amplitude wegen Reibung mit der Zeit abnimmt", "eine Schwingung mit wachsender Amplitude",
+   "eine Schwingung ohne Energie", "eine Schwingung unter Wasser"], 0, "Ohne Energiezufuhr kommt jede reale Schwingung irgendwann zur Ruhe.", "Amplitude nimmt ab.")
+tf("Bei einer ungedämpften Schwingung bleibt die Amplitude gleich.", True, "Richtig. Das gelingt in der Praxis nur, wenn man Energie nachliefert, z. B. beim Anschubsen einer Schaukel.", "Ungedämpft.")
+mc("Wie sieht das y-t-Diagramm einer ungedämpften Schwingung aus?", ["eine Sinuskurve mit gleichbleibender Amplitude", "eine Gerade",
+   "eine Sinuskurve mit kleiner werdender Amplitude", "eine Parabel"], 0, "Bei gedämpften Schwingungen werden die Ausschläge immer kleiner.", "Gleichmäßig auf und ab.")
+mc("Im y-t-Diagramm liegen zwischen zwei Wellenbergen der Schwingung 0,4 s. Was ist das?", ["die Periodendauer", "die Amplitude", "die Frequenz", "die Wellenlänge"], 0,
+   "Von einem Maximum zum nächsten vergeht genau eine Periode. Hier ist f = 1 : 0,4 s = 2,5 Hz.", "Zeitabstand.")
+mc("Was ist eine mechanische Welle?", ["die Ausbreitung einer Schwingung im Raum, wobei Energie, aber kein Stoff transportiert wird",
+   "ein Strom von Wasser in eine Richtung", "eine Kreisbewegung", "ein Lichtstrahl"], 0,
+   "Bei einer Welle schwingen die Teilchen nur um ihre Ruhelage, die Schwingung wandert weiter.", "Energie wandert, Stoff bleibt.")
+tf("Bei einer Wasserwelle wandert das Wasser mit der Welle bis ans Ufer.", False,
+   "Falsch. Ein Korken auf dem Wasser bewegt sich nur auf und ab. Weiter wandert die Energie der Schwingung.", "Denk an einen Korken.")
+match("Ordne die Wellenarten zu.", [["Querwelle (Transversalwelle)", "Teilchen schwingen senkrecht zur Ausbreitungsrichtung"],
+      ["Längswelle (Longitudinalwelle)", "Teilchen schwingen in Ausbreitungsrichtung"]],
+      "Seilwellen sind Querwellen, Schall in Luft ist eine Längswelle.", "Quer oder längs.")
+mc("Was für eine Welle ist Schall in Luft?", ["eine Längswelle aus Verdichtungen und Verdünnungen", "eine Querwelle", "eine elektromagnetische Welle",
+   "gar keine Welle"], 0, "Die Luftteilchen schwingen in Ausbreitungsrichtung hin und her.", "Verdichtungen.")
+cloze("Für Wellen gilt: Ausbreitungsgeschwindigkeit c = ___ · ___.", [["λ", "Lambda"], ["f"]],
+      "Wellenlänge mal Frequenz. Die Wellenlänge ist der Abstand zweier benachbarter Wellenberge.", "Wellenlänge mal Frequenz.")
+calc("Schall breitet sich in Luft mit 340 m/s aus. Welche Wellenlänge hat ein Ton mit 340 Hz?", "1 m", "λ = c : f = 340 m/s : 340 Hz = 1 m.", "λ = c : f")
+calc("Welche Wellenlänge hat ein Ton mit 680 Hz in Luft (c = 340 m/s)?", "0,5 m", "λ = 340 m/s : 680 Hz = 0,5 m.", "λ = c : f")
+calc("Eine Wasserwelle hat die Wellenlänge 2 m und die Frequenz 0,5 Hz. Wie schnell breitet sie sich aus?", "1 m/s", "c = λ · f = 2 m · 0,5 Hz = 1 m/s.", "c = λ · f")
+calc("Eine Seilwelle breitet sich mit 6 m/s aus, ihre Wellenlänge ist 1,5 m. Wie groß ist die Frequenz?", "4 Hz", "f = c : λ = 6 m/s : 1,5 m = 4 Hz.", "f = c : λ")
+calc("Nach einem Blitz hört Jonas den Donner 3 s später. Wie weit ist das Gewitter ungefähr entfernt? (c = 340 m/s)", "1020 m",
+     "s = c · t = 340 m/s · 3 s = 1020 m, also etwa 1 km.", "Das Licht kommt fast sofort an.")
+calc("Ben ruft vor einer Felswand und hört das Echo nach 2 s. Wie weit ist die Wand entfernt? (c = 340 m/s)", "340 m",
+     "Der Schall legt in 2 s 680 m zurück, hin und zurück. Die Wand ist halb so weit weg: 340 m.", "Hin und zurück!")
+tf("Schall kann sich im luftleeren Weltraum ausbreiten.", False, "Falsch. Schall braucht einen Stoff (Luft, Wasser, Festkörper), dessen Teilchen schwingen können.", "Was schwingt beim Schall?")
+order("Ordne die Stoffe nach der Schallgeschwindigkeit, die kleinste zuerst.", ["Luft", "Wasser", "Stahl"],
+      "Luft etwa 340 m/s, Wasser etwa 1500 m/s, Stahl etwa 5000 m/s.", "Je fester die Teilchen gekoppelt sind …")
+mc("Wie hängt die Tonhöhe mit der Frequenz zusammen?", ["Je größer die Frequenz, desto höher der Ton.", "Je größer die Frequenz, desto tiefer der Ton.",
+   "Die Tonhöhe hängt von der Amplitude ab.", "Gar nicht."], 0, "Hohe Töne schwingen schnell, tiefe langsam.", "Schnell = hoch.")
+mc("Wie hängt die Lautstärke mit der Schwingung zusammen?", ["Je größer die Amplitude, desto lauter der Ton.", "Je größer die Frequenz, desto lauter.",
+   "Je kleiner die Amplitude, desto lauter.", "Gar nicht."], 0, "Starkes Anschlagen erzeugt große Ausschläge und damit laute Töne.", "Großer Ausschlag.")
+mc("Welchen Frequenzbereich kann ein junger Mensch ungefähr hören?", ["etwa 20 Hz bis 20 000 Hz", "etwa 1 Hz bis 100 Hz",
+   "etwa 1000 Hz bis 1 000 000 Hz", "alle Frequenzen"], 0, "Darunter liegt Infraschall, darüber Ultraschall. Mit dem Alter sinkt die obere Grenze.", "20 bis 20 000.")
+match("Ordne die Frequenzbereiche zu.", [["Infraschall", "unter etwa 20 Hz"], ["Hörschall", "etwa 20 Hz bis 20 kHz"], ["Ultraschall", "über etwa 20 kHz"]],
+      "Fledermäuse und Delfine nutzen Ultraschall, Elefanten verständigen sich auch mit Infraschall.", "Infra = unter, ultra = über.")
+mc("Wie kann man bei einer Gitarre einen höheren Ton erzeugen?", ["die Saite verkürzen (greifen) oder stärker spannen", "die Saite länger machen",
+   "leiser zupfen", "die Gitarre umdrehen"], 0, "Kürzere, straffere und dünnere Saiten schwingen schneller.", "Kürzer = schneller.")
+mc("Wie entsteht bei einer Flöte der Ton?", ["Die Luftsäule im Rohr wird zum Schwingen angeregt.", "Eine Saite schwingt.",
+   "Ein Fell schwingt.", "Elektrischer Strom fließt."], 0, "Durch Schließen und Öffnen der Löcher ändert man die Länge der schwingenden Luftsäule.", "Was ist in der Flöte?")
+multi("Welche Eigenschaften zeigen alle Wellen?", ["Reflexion", "Brechung", "Beugung", "Rosten"], [0, 1, 2],
+      "Dazu kommt noch die Interferenz (Überlagerung). Rosten ist eine chemische Reaktion.", "Eins ist Chemie.")
+mc("Was passiert, wenn sich zwei Wellenberge überlagern?", ["Sie verstärken sich (Interferenz).", "Sie verschwinden immer.",
+   "Sie prallen ab wie Bälle.", "Sie werden zu Licht."], 0, "Treffen Berg und Tal aufeinander, können sie sich auslöschen. Das nutzen Kopfhörer mit Geräuschunterdrückung.", "Überlagerung.")
+mc("Was ist ein Echo?", ["reflektierter Schall", "gebrochener Schall", "besonders lauter Schall", "Schall im Vakuum"], 0,
+   "Echolot und Ultraschalluntersuchung arbeiten mit reflektierten Schallwellen.", "Reflexion.")
+mc("Warum hört man einen Freund auch um eine Hausecke herum?", ["Schallwellen werden an Kanten gebeugt.", "Schall breitet sich nur geradlinig aus.",
+   "Schall wird vom Haus verstärkt.", "Das geht gar nicht."], 0, "Beugung ist bei Schall deutlich, weil seine Wellenlänge im Bereich von Metern liegt.", "Beugung.")
+short("Wie heißt die Einheit des Schallpegels, mit der man Lautstärke angibt?", ["Dezibel", "dB"], "Ab etwa 85 dB über längere Zeit kann das Gehör geschädigt werden.", "Abkürzung dB.")
+multi("Welche Maßnahmen schützen vor Lärm?", ["Lärmschutzwände an Autobahnen", "Gehörschutz bei lauter Arbeit", "Kopfhörer nicht zu laut stellen",
+      "Lautsprecher direkt ans Ohr halten"], [0, 1, 2], "Lärm kann Hörschäden und Stress verursachen. Hörschäden sind oft nicht heilbar.", "Eins schadet.")
+short("Wie heißt der Abstand zweier benachbarter Wellenberge?", ["Wellenlänge", "λ", "Lambda"], "Formelzeichen λ (Lambda), Einheit Meter.", "Griechisch λ.")
+short("Wie nennt man Schall mit Frequenzen über 20 000 Hz?", ["Ultraschall"], "In der Medizin nutzt man Ultraschall zur Untersuchung (Sonografie).", "Ultra = jenseits.")
+free("Beschreibe, wie man mit einem Fadenpendel die Periodendauer möglichst genau bestimmt, und nenne zwei Fehlerquellen.",
+     "Man lenkt das Pendel wenig aus und misst mit der Stoppuhr die Zeit für 10 Schwingungen. Diese Messung wiederholt man mehrmals, bildet den Mittelwert "
+     "und teilt durch 10. Fehlerquellen sind die Reaktionszeit beim Starten und Stoppen, ungenaues Zählen der Schwingungen und eine zu große Auslenkung.",
+     ["mehrere Schwingungen messen und teilen", "Messung wiederholen, Mittelwert", "mindestens zwei Fehlerquellen"])
+calc("Ein Fadenpendel braucht für 10 Schwingungen 14 s. Wie groß ist seine Periodendauer?", "1,4 s", "T = 14 s : 10 = 1,4 s.", "Durch 10 teilen.")
+mc("Was passiert bei Resonanz?", ["Ein schwingungsfähiger Körper wird im Takt seiner Eigenfrequenz angeregt und schwingt dabei besonders stark.",
+   "Eine Schwingung hört sofort auf.", "Zwei Wellen löschen sich aus.", "Ein Ton wird tiefer."], 0,
+   "Beim Schaukeln stößt man im richtigen Takt an. Bei Brücken und Maschinen kann Resonanz gefährlich werden.", "Denk an das Anschubsen einer Schaukel.")
+tf("Ein Ton mit 100 Hz hat in Luft eine größere Wellenlänge als ein Ton mit 1000 Hz.", True,
+   "Richtig. Bei gleicher Geschwindigkeit gilt λ = c : f, also kleinere Frequenz, größere Wellenlänge.", "λ = c : f")
+mc("Ein Schiff sendet ein Ultraschallsignal zum Meeresgrund. Das Echo kommt nach 2 s zurück, Schall hat im Wasser 1500 m/s. Wie tief ist das Meer?",
+   ["1500 m", "3000 m", "750 m", "6000 m"], 0, "Weg hin und zurück: 1500 m/s · 2 s = 3000 m. Die Tiefe ist die Hälfte: 1500 m.", "Hin und zurück!")
+order("Ordne die Töne nach ihrer Höhe, den tiefsten zuerst.", ["50 Hz (Brummen)", "440 Hz (Kammerton a)", "4000 Hz (Pfeifen)", "15 000 Hz (sehr hohes Fiepen)"],
+      "Je größer die Frequenz, desto höher der Ton.", "Nach der Frequenz ordnen.")
+
+# ------------------------------------------------------------------ Kl. 10: Elektromagnetische Wellen und Strahlungshaushalt der Erde (48)
+TOPICS.append({"id": "strahlung_klima", "name": "Elektromagnetisches Spektrum und Strahlungshaushalt der Erde", "grade": "10"})
+topic("strahlung_klima")
+order("Ordne die elektromagnetischen Wellen nach der Wellenlänge, die größte zuerst.",
+      ["Radiowellen", "Mikrowellen", "Infrarotstrahlung", "sichtbares Licht", "Ultraviolettstrahlung", "Röntgenstrahlung", "Gammastrahlung"],
+      "Je kleiner die Wellenlänge, desto größer die Frequenz und die Energie der Strahlung.", "Radio ist am längsten.")
+mc("Welche Geschwindigkeit haben alle elektromagnetischen Wellen im Vakuum?", ["etwa 300 000 km/s", "etwa 340 m/s", "etwa 1500 m/s", "etwa 30 km/s"], 0,
+   "Die Lichtgeschwindigkeit c ≈ 300 000 km/s gilt für Radiowellen ebenso wie für Gammastrahlung.", "Lichtgeschwindigkeit.")
+tf("Elektromagnetische Wellen brauchen keinen Stoff, um sich auszubreiten.", True,
+   "Richtig. Darum erreicht uns das Licht der Sonne durch das leere All, Schall dagegen nicht.", "Sonnenlicht.")
+match("Ordne den Lichtfarben die passende Wellenlänge zu.", [["rot", "etwa 700 nm"], ["grün", "etwa 530 nm"], ["violett", "etwa 400 nm"]],
+      "Sichtbares Licht reicht von etwa 380 nm (violett) bis 780 nm (rot). 1 nm ist ein Milliardstel Meter.", "Rot hat die größte Wellenlänge.")
+cloze("Auch für Licht gilt c = λ · f. Je kleiner die Wellenlänge, desto ___ die Frequenz. Blaues Licht hat eine ___ Frequenz als rotes.",
+      [["größer", "groesser", "höher", "hoeher"], ["größere", "groessere", "höhere", "hoehere"]],
+      "Bei gleicher Geschwindigkeit sind Wellenlänge und Frequenz umgekehrt proportional.", "λ · f bleibt gleich.")
+calc("Ein UKW-Radiosender sendet mit 100 MHz (100 000 000 Hz). Wie groß ist die Wellenlänge? (c = 300 000 000 m/s)", "3 m",
+     "λ = c : f = 300 000 000 m/s : 100 000 000 Hz = 3 m.", "λ = c : f")
+calc("Ein WLAN funkt mit 5 GHz (5 000 000 000 Hz). Wie groß ist die Wellenlänge in cm? (c = 300 000 000 m/s)", "6 cm",
+     "λ = 300 000 000 : 5 000 000 000 m = 0,06 m = 6 cm.", "λ = c : f, dann in cm umrechnen.")
+calc("Ein Mittelwellensender hat die Wellenlänge 300 m. Wie groß ist seine Frequenz in kHz? (c = 300 000 000 m/s)", "1000 kHz",
+     "f = c : λ = 300 000 000 m/s : 300 m = 1 000 000 Hz = 1000 kHz.", "f = c : λ")
+match("Ordne jeder Strahlungsart eine Anwendung zu.",
+      [["Radiowellen", "Rundfunk und Mobilfunk"], ["Mikrowellen", "Erwärmen von Speisen"], ["Infrarotstrahlung", "Wärmebildkamera und Fernbedienung"],
+       ["Ultraviolettstrahlung", "Prüfen von Geldscheinen"], ["Röntgenstrahlung", "Durchleuchten von Knochen und Gepäck"]],
+      "Alle diese Strahlungsarten sind elektromagnetische Wellen, sie unterscheiden sich nur in der Wellenlänge.", "Von lang nach kurz.")
+mc("Wie kann man Infrarotstrahlung sichtbar machen?", ["mit einer Wärmebildkamera oder der Handykamera bei einer Fernbedienung",
+   "mit einer Lupe", "mit einem Spiegel", "gar nicht"], 0,
+   "Viele Handykameras zeigen das Infrarotlicht der Fernbedienung als hellen Fleck.", "Probier es mit der Fernbedienung.")
+mc("Wer entdeckte 1800 die Infrarotstrahlung, indem er ein Thermometer hinter das rote Ende eines Spektrums legte?",
+   ["Wilhelm Herschel", "Wilhelm Conrad Röntgen", "Isaac Newton", "Heinrich Hertz"], 0,
+   "Das Thermometer zeigte jenseits des sichtbaren Rots eine Erwärmung an.", "Er entdeckte auch den Uranus.")
+mc("Wer entdeckte 1895 die nach ihm benannte Strahlung?", ["Wilhelm Conrad Röntgen", "Wilhelm Herschel", "Albert Einstein", "Marie Curie"], 0,
+   "Röntgen erhielt dafür 1901 den ersten Nobelpreis für Physik.", "Die Strahlung trägt seinen Namen.")
+mc("Welche Strahlung der Sonne wird zum großen Teil von der Ozonschicht zurückgehalten?", ["UV-Strahlung", "sichtbares Licht", "Infrarotstrahlung",
+   "Radiowellen"], 0, "Ozon in der Stratosphäre absorbiert den gefährlichsten Teil der UV-Strahlung.", "Sonnenbrand.")
+mc("Welche Strahlungsarten sind ionisierend?", ["Röntgen- und Gammastrahlung (und kurzwelliges UV)", "Radiowellen", "Mikrowellen", "Infrarotstrahlung"], 0,
+   "Nur sehr kurzwellige Strahlung hat genug Energie, um Elektronen aus Atomen zu lösen.", "Kurze Wellenlänge, hohe Energie.")
+tf("Je kürzer die Wellenlänge einer elektromagnetischen Strahlung, desto energiereicher ist sie.", True,
+   "Richtig. Darum ist UV-Licht für die Haut gefährlicher als sichtbares Licht.", "Gamma ist am energiereichsten.")
+match("Ordne die Wechselwirkungen von Strahlung mit Materie zu.",
+      [["Reflexion", "Strahlung wird zurückgeworfen"], ["Absorption", "Strahlung wird aufgenommen, der Körper erwärmt sich"],
+       ["Transmission", "Strahlung geht durch den Stoff hindurch"], ["Streuung", "Strahlung wird in viele Richtungen abgelenkt"],
+       ["Emission", "ein Körper sendet Strahlung aus"]],
+      "Was passiert, hängt vom Stoff und von der Wellenlänge ab.", "Trans = hindurch.")
+mc("Warum ist der Himmel blau?", ["Blaues Licht wird an den Luftteilchen stärker gestreut als rotes.", "Weil er das Meer spiegelt.",
+   "Weil die Luft blau gefärbt ist.", "Weil die Sonne blau leuchtet."], 0,
+   "Kurzwelliges Licht wird viel stärker gestreut. Bei Sonnenuntergang ist der Weg durch die Luft lang, darum bleibt vor allem Rot übrig.", "Streuung.")
+tf("Fensterglas lässt sichtbares Licht durch, hält aber einen großen Teil der langwelligen Infrarotstrahlung zurück.", True,
+   "Richtig. Darum heizt sich ein Auto in der Sonne stark auf. Dasselbe Prinzip hat dem Treibhauseffekt seinen Namen gegeben.", "Auto in der Sonne.")
+mc("Was versteht man unter dem natürlichen Treibhauseffekt?", ["Gase in der Atmosphäre halten einen Teil der Wärmestrahlung der Erde zurück und erwärmen so die Erde.",
+   "die Erwärmung von Gewächshäusern durch Heizungen", "die Abkühlung der Erde in der Nacht", "das Schmelzen von Eis durch Salz"], 0,
+   "Ohne ihn hätte die Erde im Mittel etwa −18 °C statt etwa +15 °C. Er macht Leben, wie wir es kennen, erst möglich.", "Gase halten Wärme zurück.")
+calc("Ohne natürlichen Treibhauseffekt läge die mittlere Temperatur der Erde bei etwa −18 °C, mit ihm bei etwa 15 °C. Um wie viel Kelvin erwärmt er die Erde?", "33 K",
+     "15 °C − (−18 °C) = 33 K.", "Abstand von −18 bis +15.")
+order("Ordne die Schritte des Treibhauseffekts.", ["Kurzwelliges Sonnenlicht durchdringt die Atmosphäre.", "Die Erdoberfläche absorbiert das Licht und erwärmt sich.",
+      "Die Erde strahlt langwellige Infrarotstrahlung ab.", "Treibhausgase absorbieren einen Teil davon und strahlen ihn auch zur Erde zurück."],
+      "Die Atmosphäre ist für Sonnenlicht durchlässiger als für die Wärmestrahlung der Erde.", "Erst Licht, dann Wärmestrahlung.")
+multi("Welche Gase sind Treibhausgase?", ["Kohlenstoffdioxid (CO₂)", "Methan (CH₄)", "Wasserdampf (H₂O)", "Stickstoff (N₂)"], [0, 1, 2],
+      "Stickstoff und Sauerstoff, die Hauptbestandteile der Luft, absorbieren kaum Infrarotstrahlung.", "Der Hauptbestandteil der Luft ist keins.")
+mc("Was ist der anthropogene (vom Menschen verursachte) Treibhauseffekt?", ["die zusätzliche Erwärmung durch Treibhausgase, die der Mensch freisetzt, z. B. aus Kohle, Öl und Gas",
+   "der natürliche Treibhauseffekt", "die Abkühlung durch Vulkane", "die Wärme aus dem Erdinneren"], 0,
+   "Seit der Industrialisierung ist der CO₂-Anteil der Luft von etwa 280 ppm auf über 420 ppm gestiegen.", "Anthropos = Mensch.")
+mc("Was gibt die Albedo einer Oberfläche an?", ["welcher Anteil der einfallenden Strahlung reflektiert wird", "wie warm die Oberfläche ist",
+   "wie groß die Fläche ist", "wie viel Wasser sie speichert"], 0, "Frischer Schnee hat eine sehr hohe Albedo (bis 90 %), dunkler Ozean eine sehr niedrige.", "Albus = weiß.")
+order("Ordne die Oberflächen nach ihrer Albedo, die größte zuerst.", ["frischer Schnee", "Wüstensand", "Wald", "offener Ozean"],
+      "Helle Flächen reflektieren viel, dunkle absorbieren viel und erwärmen sich stärker.", "Hell reflektiert.")
+calc("Von 100 Einheiten Sonnenstrahlung, die auf die Erde treffen, werden etwa 30 reflektiert. Wie viele Einheiten werden absorbiert?", "70",
+     "100 − 30 = 70 Einheiten. Die mittlere Albedo der Erde ist also etwa 30 %.", "Was nicht reflektiert wird …", alt=["70 Einheiten"])
+mc("Was ist die Eis-Albedo-Rückkopplung?", ["Schmilzt Eis, kommt dunkle Fläche zum Vorschein, die mehr Strahlung absorbiert, wodurch noch mehr Eis schmilzt.",
+   "Eis kühlt die Erde immer weiter ab.", "Eis reflektiert Radiowellen.", "Eis entsteht durch Strahlung."], 0,
+   "Das ist eine sich selbst verstärkende (positive) Rückkopplung.", "Ein Effekt verstärkt sich selbst.")
+tf("Wenn das Meereis in der Arktis schmilzt, steigt der Meeresspiegel dadurch kaum.", True,
+   "Richtig. Schwimmendes Eis verdrängt schon so viel Wasser, wie es beim Schmelzen liefert. Schmelzendes Festlandeis (Grönland, Antarktis) lässt den Meeresspiegel dagegen steigen.",
+   "Eiswürfel im Glas.")
+multi("Wodurch steigt der Meeresspiegel bei Erwärmung?", ["Schmelzen von Gletschern und Eisschilden an Land", "Ausdehnung des wärmer werdenden Meerwassers",
+      "Schmelzen von schwimmendem Meereis", "mehr Fische im Meer"], [0, 1],
+      "Wasser dehnt sich beim Erwärmen aus. Dazu kommt Schmelzwasser vom Festland.", "Zwei Gründe.")
+mc("Was ist ein Kippelement im Klimasystem?", ["ein Teil des Klimasystems, der sich nach Überschreiten einer Schwelle stark und oft unumkehrbar verändern kann",
+   "ein Thermometer, das umkippt", "ein Wetterballon", "eine Wolke"], 0,
+   "Beispiele: Grönländischer Eisschild, Amazonas-Regenwald, Permafrostböden, Golfstromsystem.", "Schwelle.")
+multi("Welche Beispiele werden als mögliche Kippelemente genannt?", ["Grönländischer Eisschild", "Permafrostböden", "Amazonas-Regenwald",
+      "der Erdkern"], [0, 1, 2], "Taut Permafrost auf, wird zusätzlich Methan frei, ein weiteres Beispiel für Rückkopplung.", "Eins liegt tief im Inneren der Erde.")
+mc("Warum sind die Meere ein „Klimapuffer“?", ["Sie speichern große Mengen Wärme und Kohlenstoffdioxid.", "Sie sind blau.",
+   "Sie erzeugen Wind.", "Sie reflektieren das meiste Sonnenlicht."], 0,
+   "Wasser hat eine große spezifische Wärmekapazität. Die Meere haben bisher über 90 % der zusätzlichen Wärme aufgenommen.", "Wärmekapazität.")
+mc("Warum ist es am Äquator wärmer als an den Polen?", ["Die Sonnenstrahlen treffen steiler auf und verteilen ihre Energie auf eine kleinere Fläche.",
+   "Der Äquator ist näher an der Sonne.", "Am Äquator gibt es mehr Vulkane.", "Am Äquator ist mehr CO₂."], 0,
+   "An den Polen fällt das Licht flach ein und verteilt sich auf eine große Fläche. Das erklärt die Klimazonen.", "Einfallswinkel.")
+tf("Ein Strahlungsgleichgewicht der Erde bedeutet: Sie strahlt im Mittel genauso viel Energie ab, wie sie von der Sonne aufnimmt.", True,
+   "Richtig. Wird die Abstrahlung behindert, z. B. durch mehr Treibhausgase, erwärmt sich die Erde, bis ein neues Gleichgewicht erreicht ist.", "Bilanz.")
+short("Wie heißt die Strahlung jenseits des roten Endes des sichtbaren Spektrums?", ["Infrarot", "Infrarotstrahlung", "IR", "Wärmestrahlung"],
+      "Infra = unterhalb: Ihre Frequenz liegt unter der des roten Lichts.", "Infra …")
+short("Wie heißt die Strahlung jenseits des violetten Endes des sichtbaren Spektrums?", ["Ultraviolett", "Ultraviolettstrahlung", "UV", "UV-Strahlung"],
+      "Ultra = jenseits.", "Ultra …")
+short("Welches Treibhausgas entsteht bei der Verbrennung von Kohle, Öl und Gas vor allem?", ["Kohlenstoffdioxid", "CO2", "CO₂", "Kohlendioxid"],
+      "Kohlenstoff verbindet sich mit Sauerstoff zu CO₂.", "Formel CO₂.")
+mc("Welche Folge des Klimawandels ist in Deutschland bereits messbar?", ["häufigere Hitzetage und längere Trockenperioden", "keine Sommer mehr",
+   "ständiger Schnee im Juli", "das Verschwinden der Jahreszeiten"], 0, "Die mittlere Jahrestemperatur in Deutschland ist seit Beginn der Messungen 1881 um mehr als 1,5 K gestiegen.", "Wärmer und trockener.")
+mc("Ein Analogieexperiment: Zwei gleiche Gläser, eines mit Luft, eines mit mehr CO₂, werden gleich beleuchtet. Was erwartet man?",
+   ["Die Luft im CO₂-Glas erwärmt sich etwas stärker.", "Beide bleiben genau gleich.", "Das CO₂-Glas kühlt ab.", "Das CO₂ leuchtet."], 0,
+   "CO₂ absorbiert Infrarotstrahlung. Ein Modellversuch zeigt die Wirkung nur vereinfacht.", "Treibhausgas.")
+tf("Ein Analogieexperiment im Klassenzimmer bildet das Klima der Erde vollständig und genau nach.", False,
+   "Falsch. Es zeigt nur ein einzelnes Prinzip vereinfacht. Für das echte Klima braucht man Messungen und Klimamodelle.", "Modell und Wirklichkeit.")
+match("Ordne die Begriffe zu.", [["Wetter", "Zustand der Atmosphäre an einem Ort zu einem Zeitpunkt"],
+      ["Klima", "Durchschnitt des Wetters über mindestens 30 Jahre"]],
+      "Ein kalter Winter widerlegt den Klimawandel nicht, denn Klima ist ein langjähriger Mittelwert.", "Zeitraum.")
+mc("Wie heißt das Gerät, das die Temperaturverteilung auf Oberflächen sichtbar macht, z. B. Wärmeverluste an Häusern?", ["Wärmebildkamera",
+   "Röntgengerät", "Lupe", "Mikroskop"], 0, "Sie misst die Infrarotstrahlung, die jeder warme Körper aussendet.", "Infrarot.")
+tf("Jeder Körper sendet elektromagnetische Strahlung aus, und zwar umso mehr, je wärmer er ist.", True,
+   "Richtig. Menschen strahlen vor allem im Infrarotbereich. Sehr heiße Körper glühen sichtbar.", "Auch Menschen strahlen.")
+mc("Welche Strahlung lässt die Atmosphäre gut bis zum Erdboden durch?", ["sichtbares Licht und Radiowellen", "Gammastrahlung", "Röntgenstrahlung",
+   "kurzwelliges UV"], 0, "Darum gibt es optische Teleskope und Radioteleskope am Boden. Röntgenteleskope müssen ins All.", "Fenster der Atmosphäre.")
+free("Erkläre den Unterschied zwischen natürlichem und anthropogenem Treibhauseffekt und nenne eine Folge des anthropogenen Treibhauseffekts.",
+     "Der natürliche Treibhauseffekt entsteht durch Wasserdampf, CO₂ und andere Gase, die schon immer in der Atmosphäre sind. "
+     "Er hält die Erde bei etwa 15 °C statt −18 °C. Der anthropogene Treibhauseffekt entsteht zusätzlich durch Gase, die der Mensch freisetzt, vor allem CO₂ aus Kohle, Öl und Gas. "
+     "Folgen sind z. B. steigende Temperaturen, mehr Hitzewellen und ein steigender Meeresspiegel.",
+     ["natürlicher Effekt: lebenswichtige Erwärmung durch vorhandene Gase", "anthropogener Effekt: zusätzliche Gase durch den Menschen",
+      "mindestens eine Folge"])
+mc("Was haben Licht, Radiowellen und Röntgenstrahlung gemeinsam?", ["Sie sind alle elektromagnetische Wellen.",
+   "Sie sind alle sichtbar.", "Sie brauchen alle Luft zur Ausbreitung.", "Sie haben alle dieselbe Wellenlänge."], 0,
+   "Sie unterscheiden sich nur in Wellenlänge und Frequenz und breiten sich alle mit Lichtgeschwindigkeit aus.", "Spektrum.")
+tf("Licht zeigt Welleneigenschaften wie Beugung und Interferenz, zum Beispiel die Farben an einer CD oder an Seifenblasen.", True,
+   "Richtig. Die bunten Farben entstehen durch Überlagerung von Lichtwellen. Das spricht für den Wellencharakter des Lichts.", "Welleneigenschaften.")
+calc("Ein Mikrowellenherd arbeitet mit 2,5 GHz (2 500 000 000 Hz). Wie groß ist die Wellenlänge in cm? (c = 300 000 000 m/s)", "12 cm",
+     "λ = 300 000 000 m/s : 2 500 000 000 Hz = 0,12 m = 12 cm.", "λ = c : f, dann in cm umrechnen.")
+mc("Warum schützt man sich mit Sonnencreme und Sonnenbrille?", ["Sie halten einen großen Teil der UV-Strahlung ab.",
+   "Sie halten das sichtbare Licht vollständig ab.", "Sie kühlen die Haut mit Infrarot.", "Sie verhindern Radiowellen."], 0,
+   "UV-Strahlung schädigt Haut und Augen. Gute Sonnenbrillen tragen die Angabe UV400.", "UV.")
+
+
 def main(out):
-    pack = {"subject": "physik", "version": 3, "title": "Physik und Astronomie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "physik", "version": 4, "title": "Physik und Astronomie Klasse 7 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Physik und Astronomie Gymnasium Thüringen, Erprobungsfassung 2026/27", "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

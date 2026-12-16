@@ -200,8 +200,16 @@ def _targets(m, subject: str) -> list[dict]:
     katalog.sync(m)
     return [{"id": t["id"], "name": t["name"],
              "keys": _words(re.sub(r"\(.*?\)", " ", t["name"])) + _words(t["name"])
-             + [_stem(w) for k in kw.get(t["id"], []) for w in _words(k)], "subs": [], "name_keys": _words(t["name"])}
-            for t in m.db.q("SELECT id, name FROM subject_topics WHERE subject_id=?", (subject,))]
+             + [_stem(w) for k in kw.get(t["id"], []) for w in _words(k)], "subs": [], "name_keys": _words(t["name"]),
+             "grade": t["grade"]}
+            for t in m.db.q("SELECT id, name, grade FROM subject_topics WHERE subject_id=?", (subject,))]
+
+
+def _grade_lo(t: dict | None) -> int:
+    try:
+        return int(re.split(r"[/–-]", str((t or {}).get("grade") or ""))[0])
+    except ValueError:
+        return 99
 
 
 def match(m, subject: str, curriculum: str) -> dict | None:
@@ -213,8 +221,8 @@ def match(m, subject: str, curriculum: str) -> dict | None:
     for t in _targets(m, subject):
         s = _hits(words, t["keys"])
         s = s + 0.5 * _hits(words, t["name_keys"]) if s else 0
-        if s > score:
-            best, score = t, s
+        if s > score or (s and s == score and _grade_lo(t) < _grade_lo(best)):
+            best, score = t, s   # 0.1.50: bei Gleichstand das Thema der früheren Klassenstufe (Grundlagen zuerst)
     if not best:
         return None
     out = {"topic": best["id"], "topic_name": best["name"], "sub": None, "sub_name": None}

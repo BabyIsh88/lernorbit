@@ -1182,8 +1182,1363 @@ mc("Wie viele Sauerstoff-Atome stehen auf der rechten Seite von 2 H₂ + O₂ �
    "2 H₂O enthält 2 · 1 = 2 Sauerstoff-Atome, genauso viele wie links in O₂.")
 
 
+# ================================================================== Erweiterung: Klassenstufen 9 und 10
+# Lehrplan Chemie Gymnasium Thüringen (Erprobungsfassung 2026/27): Der Lehrplan trennt die Klassen 9 und 10,
+# deshalb steht bei den neuen Themen grade „9“ oder „10“. Die Klassenstufen 11/12 folgen später.
+
+
+def num(q, answers, explain, hint=""):
+    """Rechenaufgabe mit mehreren erlaubten Schreibweisen der Einheit (22,4 l, 22,4 Liter, 22,4 dm³)."""
+    add("short", q, explain, hint, answers=list(answers), strict=True)
+
+
+def formel(q, f, explain, hint="", extra=()):
+    """Formel, bei der Groß- und Kleinschreibung zählt (CO ist nicht Co): H₂O und H2O zählen beide."""
+    plain = f.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁺⁻²³", "0123456789+-23"))
+    add("short", q, explain, hint, answers=list(dict.fromkeys([f, plain, *extra])), exact=True)
+
+
+def word(q, answers, explain, hint=""):
+    """Fachbegriff, der genau so geschrieben werden soll (Rechtschreibung zählt)."""
+    add("short", q, explain, hint, answers=list(answers), exact=True)
+
+
+def new_topic(tid, name, grade):
+    TOPICS.append({"id": tid, "name": name, "grade": grade})
+    topic(tid)
+
+
+# ------------------------------------------------------------------ Kohlenstoff und Kohlenstoffoxide (Kl. 9)
+new_topic("kohlenstoff", "Kohlenstoff und Kohlenstoffoxide", "9")
+image("Tippe auf das Element, das in allen organischen Verbindungen vorkommt.", "chem_pse", "c",
+      "Kohlenstoff (C) ist das Grundelement der organischen Chemie. Er steht in der IV. Hauptgruppe und 2. Periode.",
+      "Es steht in der IV. Hauptgruppe.")
+mc("Wie viele Valenzelektronen hat ein Kohlenstoff-Atom?", ["4", "2", "6", "8"], 0,
+   "Kohlenstoff steht in der IV. Hauptgruppe, also hat er 4 Valenzelektronen (Elektronenverteilung 2, 4).",
+   "Die Hauptgruppennummer verrät es.")
+mc("Wie viele Elektronenpaarbindungen bildet ein Kohlenstoff-Atom in seinen Verbindungen meist aus?", ["4", "1", "2", "8"], 0,
+   "Mit 4 Valenzelektronen kann Kohlenstoff 4 Elektronenpaarbindungen bilden und so das Oktett erreichen.",
+   "Jedes Valenzelektron kann ein gemeinsames Elektronenpaar bilden.")
+cloze("Kohlenstoff hat die Ordnungszahl ___ und steht in der ___. Periode.", [["6", "sechs"], ["2", "zweiten", "zwei"]],
+      "6 Protonen, 6 Elektronen auf zwei Schalen (2, 4). Zwei besetzte Schalen bedeuten 2. Periode.",
+      "Die Periode entspricht der Zahl der besetzten Schalen.")
+mc("Was sind Modifikationen eines Elements?", ["verschiedene Erscheinungsformen desselben Elements mit unterschiedlicher Struktur",
+                                               "verschiedene Elemente mit gleicher Struktur", "Verbindungen eines Elements mit Sauerstoff",
+                                               "Isotope mit gleicher Neutronenzahl"], 0,
+   "Diamant und Graphit bestehen beide nur aus Kohlenstoff-Atomen. Die Atome sind aber verschieden angeordnet.",
+   "Denk an Diamant und Graphit.")
+match("Ordne jeder Eigenschaft die passende Modifikation des Kohlenstoffs zu.",
+      [["härtester natürlicher Stoff", "Diamant"], ["leitet den elektrischen Strom", "Graphit"],
+       ["kugelförmige Moleküle aus 60 Atomen", "Fulleren"]],
+      "Diamant ist sehr hart, Graphit leitet und ist weich, Fullerene sind fußballförmige Moleküle wie C₆₀.",
+      "Bleistiftminen enthalten Graphit.")
+mc("Warum ist Diamant so hart?", ["Jedes C-Atom ist fest mit vier anderen C-Atomen in einem räumlichen Gitter verbunden.",
+                                  "Diamant enthält viel Eisen.", "Zwischen den Atomen liegen frei bewegliche Elektronen.",
+                                  "Diamant besteht aus Molekülen, die sich kaum anziehen."], 0,
+   "Im Diamantgitter ist jedes Atom über vier starke Elektronenpaarbindungen in alle Raumrichtungen gebunden (Tetraeder).",
+   "Wie viele Bindungen hat jedes C-Atom im Diamant?")
+mc("Warum leitet Graphit den elektrischen Strom?", ["Jedes C-Atom ist nur an drei Nachbarn gebunden, ein Elektron ist frei beweglich.",
+                                                    "Graphit enthält Metall-Ionen.", "Graphit ist ein Salz.",
+                                                    "Graphit ist flüssig."], 0,
+   "In den Schichten des Graphits bleibt je Atom ein Elektron übrig. Diese Elektronen sind innerhalb der Schichten beweglich.",
+   "Vier Valenzelektronen, aber nur drei Bindungen.")
+mc("Warum schreibt eine Bleistiftmine auf Papier?", ["Die Graphitschichten sind nur schwach verbunden und gleiten leicht ab.",
+                                                     "Die Mine enthält Blei, das abfärbt.", "Graphit schmilzt beim Schreiben.",
+                                                     "Das Papier reagiert mit dem Graphit."], 0,
+   "Zwischen den Schichten wirken nur schwache Kräfte. Beim Schreiben bleiben dünne Schichten am Papier haften. Blei ist nicht enthalten.",
+   "Graphit ist aus Schichten aufgebaut.")
+multi("Wofür verwendet man Graphit?", ["Bleistiftminen", "Elektroden", "Schmiermittel", "Bohrkronen für hartes Gestein"], [0, 1, 2],
+      "Graphit ist weich, leitfähig und gleitfähig. Für Bohrkronen braucht man den harten Diamant.",
+      "Weich und leitfähig")
+multi("Wofür verwendet man Diamant?", ["Schmuck", "Bohr- und Schneidwerkzeuge", "Glasschneider", "Batterie-Elektroden"], [0, 1, 2],
+      "Diamant ist sehr hart und funkelt. Für Elektroden braucht man einen Leiter wie Graphit.", "Hart, aber kein Leiter")
+tf("Diamant und Graphit bestehen aus demselben Element.", True,
+   "Richtig. Beide bestehen nur aus Kohlenstoff-Atomen. Verbrennt man sie, entsteht jeweils nur Kohlenstoffdioxid.")
+tf("Diamant leitet den elektrischen Strom gut.", False,
+   "Falsch. Im Diamant sind alle vier Valenzelektronen in Bindungen fest. Es gibt keine beweglichen Elektronen.",
+   "Gibt es im Diamant frei bewegliche Elektronen?")
+mc("Was entsteht, wenn man einen Diamanten in reinem Sauerstoff stark erhitzt?", ["Kohlenstoffdioxid", "Wasser", "Graphitpulver und Wasser",
+                                                                                  "gar nichts, Diamant ist unbrennbar"], 0,
+   "Diamant ist reiner Kohlenstoff und verbrennt bei hoher Temperatur zu Kohlenstoffdioxid. Das zeigte schon Lavoisier im 18. Jahrhundert.",
+   "Woraus besteht Diamant?")
+formel("Gib die Summenformel des Gases an, das Kalkwasser trübt.", "CO₂", "Kohlenstoffdioxid trübt Kalkwasser. Formel: ein Kohlenstoff-Atom und zwei Sauerstoff-Atome.", "di = zwei")
+formel("Wie lautet die Formel von Kohlenstoffmonooxid?", "CO", "Ein Kohlenstoff-Atom und ein Sauerstoff-Atom. „mono“ heißt eins. "
+       "Achtung: Co (mit kleinem o) ist das Metall Cobalt.", "mono = eins")
+mc("Welche Valenzstrichformel hat das Kohlenstoffdioxid-Molekül?", ["O=C=O", "O–C–O", "C=O=O", "O≡C–O"], 0,
+   "Das C-Atom bildet zu jedem O-Atom eine Doppelbindung. So haben alle drei Atome ein Oktett.",
+   "Kohlenstoff bildet vier Bindungen, Sauerstoff zwei.")
+mc("Welche Form hat das Kohlenstoffdioxid-Molekül?", ["linear (gestreckt)", "gewinkelt wie Wasser", "pyramidenförmig", "ringförmig"], 0,
+   "Die beiden Doppelbindungen stoßen sich ab und liegen sich genau gegenüber. Der Winkel beträgt 180°.",
+   "O=C=O liegt auf einer Linie.")
+mc("Die C=O-Bindungen sind polar. Warum ist das CO₂-Molekül trotzdem kein Dipol?",
+   ["Das Molekül ist linear gebaut, die Ladungsschwerpunkte fallen zusammen.", "Kohlenstoff und Sauerstoff sind gleich elektronegativ.",
+    "CO₂ ist ein Gas.", "CO₂ enthält keine Elektronen."], 0,
+   "Beide O-Atome ziehen gleich stark in entgegengesetzte Richtungen. Die Wirkungen heben sich auf, das Molekül ist nach außen unpolar.",
+   "Denk an zwei gleich starke Mannschaften beim Tauziehen.")
+tf("Die Bindungen im CO₂-Molekül sind polare Elektronenpaarbindungen.", True,
+   "Richtig. Sauerstoff ist elektronegativer als Kohlenstoff und zieht die Bindungselektronen stärker an. Das C-Atom ist positiv teilgeladen (δ+).",
+   "Vergleiche die Elektronegativität von C und O.")
+mc("Mit welchem Nachweis erkennt man Kohlenstoffdioxid?", ["Kalkwasser (Calciumhydroxid-Lösung) trübt sich milchig.", "Die Knallgasprobe knallt.",
+                                            "Ein glimmender Span flammt auf.", "Wasserfreies Kupfersulfat wird blau."], 0,
+   "Es entsteht schwer lösliches Calciumcarbonat, das die Lösung milchig trübt. Knallgasprobe: Wasserstoff, Glimmspan: Sauerstoff, Kupfersulfat: Wasser.",
+   "Calciumhydroxid-Lösung hat noch einen anderen Namen.")
+cloze("Kohlenstoffdioxid + Calciumhydroxid → ___ + Wasser", [["Calciumcarbonat", "Kalk", "Kalziumcarbonat", "Calciumkarbonat"]],
+      "Das Calciumcarbonat (Kalk) ist in Wasser schwer löslich und fällt als weiße Trübung aus.", "Ein Salz der Kohlensäure")
+formel("Gib die Verhältnisformel von Kalk (Calciumcarbonat, aus Ca²⁺ und CO₃²⁻) an.", "CaCO₃",
+       "Ein Ca²⁺ und ein CO₃²⁻ gleichen sich aus. Calciumcarbonat kennt man als Kalkstein, Marmor und Kreide.",
+       "Ladungen +2 und −2")
+match("Ordne die Eigenschaften dem richtigen Gas zu.",
+      [["sehr giftig, bindet an den roten Blutfarbstoff", "Kohlenstoffmonooxid"], ["trübt Kalkwasser", "Kohlenstoffdioxid"]],
+      "Beide Gase sind farb- und geruchlos. CO ist brennbar und sehr giftig, CO₂ ist nicht brennbar und erstickt Flammen.",
+      "Welches Gas entsteht bei der Atmung?")
+multi("Welche Aussagen treffen auf Kohlenstoffmonooxid zu?", ["farblos und geruchlos", "sehr giftig", "brennbar", "trübt Kalkwasser"],
+      [0, 1, 2], "Kohlenstoffmonooxid verbrennt mit blauer Flamme zu CO₂. Kalkwasser trübt erst das Kohlenstoffdioxid.",
+      "Drei Aussagen stimmen.")
+multi("Welche Aussagen treffen auf Kohlenstoffdioxid zu?", ["nicht brennbar", "dichter als Luft", "löst sich in Wasser", "sehr giftig schon in Spuren"],
+      [0, 1, 2], "CO₂ ist nicht giftig wie CO, in hoher Konzentration verdrängt es aber den Sauerstoff und wirkt erstickend.",
+      "Drei Aussagen stimmen.")
+mc("Wann entsteht bei einer Verbrennung vor allem Kohlenstoffmonooxid?", ["wenn zu wenig Sauerstoff vorhanden ist", "wenn sehr viel Sauerstoff da ist",
+                                                                         "nur unter Wasser", "nur bei Metallen"], 0,
+   "Bei Sauerstoffmangel verbrennt Kohlenstoff unvollständig. Deshalb sind schlecht belüftete Öfen und Holzkohlegrills in Innenräumen lebensgefährlich.",
+   "unvollständige Verbrennung")
+match("Ordne die Reaktionsgleichung zu.", [["C + O₂ → CO₂", "vollständige Verbrennung"], ["2 C + O₂ → 2 CO", "unvollständige Verbrennung"]],
+      "Bei der vollständigen Verbrennung reicht der Sauerstoff, jedes C-Atom bekommt zwei O-Atome.", "Wo reicht der Sauerstoff?")
+mc("Warum ist Kohlenstoffmonooxid so gefährlich?", ["Es bindet viel fester an den roten Blutfarbstoff als Sauerstoff und blockiert den Sauerstofftransport.",
+                                                    "Es riecht stark und reizt die Augen.", "Es ist radioaktiv.", "Es löst Knochen auf."], 0,
+   "Man bemerkt es nicht, weil es farb- und geruchlos ist. CO-Melder warnen rechtzeitig.", "Es geht um den Transport im Blut.")
+mc("Welches Gerät warnt in Wohnungen mit Gasthermen oder Kaminöfen vor einer Vergiftung?", ["ein CO-Melder", "ein Thermometer", "ein Hygrometer",
+                                                                                           "ein Barometer"], 0,
+   "CO-Melder messen Kohlenstoffmonooxid. Rauchmelder reagieren auf Rauch, aber nicht zuverlässig auf CO.", "Das giftige Gas heißt CO.")
+cloze("Kohlenstoffmonooxid verbrennt mit blauer Flamme: 2 CO + O₂ → 2 ___", [["CO2", "CO₂", "Kohlenstoffdioxid"]],
+      "CO kann noch ein Sauerstoff-Atom aufnehmen. Darum ist es brennbar.", "Das Produkt einer vollständigen Verbrennung")
+mc("Was ist Trockeneis?", ["festes Kohlenstoffdioxid", "gefrorenes Wasser ohne Luft", "festes Kohlenstoffmonooxid", "gefrorener Stickstoff"], 0,
+   "Festes CO₂ sublimiert bei etwa −78 °C direkt zu Gas, ohne flüssig zu werden. Deshalb heißt es Trockeneis.",
+   "Es wird beim Erwärmen nicht nass.")
+mc("Warum kann man mit Kohlenstoffdioxid Brände löschen?", ["Es brennt nicht, ist dichter als Luft und verdrängt den Sauerstoff.",
+                                                           "Es kühlt nur durch Wasser.", "Es reagiert mit dem Feuer zu Wasser.",
+                                                           "Es ist leichter als Luft und bläst die Flamme aus."], 0,
+   "CO₂ legt sich wie eine Decke über den Brand. Ohne Sauerstoff erlischt das Feuer.", "Was braucht ein Feuer zum Brennen?")
+tf("Kohlenstoffdioxid sammelt sich in Gärkellern und Höhlen am Boden.", True,
+   "Richtig. CO₂ ist dichter als Luft. Deshalb ist es in Gärkellern gefährlich, man prüfte früher mit einer Kerze.",
+   "Ist CO₂ schwerer oder leichter als Luft?")
+mc("Welche Säure entsteht, wenn sich Kohlenstoffdioxid in Wasser löst?", ["Kohlensäure", "Salzsäure", "Essigsäure", "Schwefelsäure"], 0,
+   "CO₂ + H₂O ⇌ H₂CO₃. Ein kleiner Teil des gelösten CO₂ bildet Kohlensäure, darum ist Sprudelwasser schwach sauer.", "Sprudelwasser")
+order("Ordne die Schritte des Kohlenstoffdioxid-Nachweises.",
+      ["Kalkwasser in ein Reagenzglas füllen", "das zu prüfende Gas einleiten", "beobachten, ob sich die Lösung milchig trübt",
+       "Trübung zeigt: Das Gas enthielt Kohlenstoffdioxid."],
+      "Die Trübung entsteht durch ausfallendes Calciumcarbonat.", "Erst vorbereiten, dann einleiten, dann beobachten")
+mc("Wie lautet die Wortgleichung der Fotosynthese?", ["Kohlenstoffdioxid + Wasser → Traubenzucker + Sauerstoff",
+                                                      "Traubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser",
+                                                      "Sauerstoff + Wasser → Kohlenstoffdioxid", "Kohlenstoff + Wasser → Zucker"], 0,
+   "Pflanzen nehmen CO₂ auf und bilden mit Lichtenergie Traubenzucker. Die Zellatmung läuft umgekehrt.",
+   "Pflanzen nehmen CO₂ auf und geben Sauerstoff ab.")
+tf("Bei der Zellatmung von Mensch und Tier wird Kohlenstoffdioxid abgegeben.", True,
+   "Richtig. Traubenzucker wird mit Sauerstoff zu CO₂ und Wasser umgesetzt. Die ausgeatmete Luft enthält etwa 4 % CO₂.",
+   "Was trübt Kalkwasser, wenn man mit einem Strohhalm hineinpustet?")
+mc("Welchen Anteil hat Kohlenstoffdioxid heute ungefähr an der Luft?", ["etwa 0,04 %", "etwa 21 %", "etwa 78 %", "etwa 4 %"], 0,
+   "Der Anteil ist klein, aber seit der Industrialisierung von etwa 0,028 % auf über 0,04 % gestiegen. 21 % ist Sauerstoff, 78 % Stickstoff.",
+   "Es ist nur ein winziger Anteil.")
+mc("Warum nennt man Kohlenstoffdioxid ein Treibhausgas?", ["Es hält einen Teil der Wärmestrahlung der Erde in der Atmosphäre zurück.",
+                                                          "Es wird nur in Gewächshäusern gebildet.", "Es zerstört die Ozonschicht.",
+                                                          "Es färbt den Himmel blau."], 0,
+   "CO₂ nimmt Wärmestrahlung (Infrarot) auf und gibt sie zum Teil zur Erde zurück. Mehr CO₂ verstärkt diesen Treibhauseffekt.",
+   "Es geht um Wärmestrahlung.")
+multi("Welche Maßnahmen verringern den Ausstoß von Kohlenstoffdioxid?", ["Strom aus Wind und Sonne nutzen", "Energie sparen und gut dämmen",
+                                                                       "Bus, Bahn oder Fahrrad statt Auto nutzen", "mehr Kohle verbrennen"],
+      [0, 1, 2], "Beim Verbrennen von Kohle, Erdöl und Erdgas entsteht CO₂. Wälder und Moore binden dagegen CO₂.",
+      "Was vermeidet das Verbrennen fossiler Brennstoffe?")
+mc("Welcher Vorgang entzieht der Atmosphäre Kohlenstoffdioxid?", ["Fotosynthese der Pflanzen", "Verbrennung von Erdgas", "Atmung der Tiere",
+                                                                 "Brandrodung von Wäldern"], 0,
+   "Pflanzen bauen CO₂ in Zucker ein. Verbrennung, Atmung und Brandrodung setzen CO₂ frei.", "Was machen grüne Pflanzen im Licht?")
+tf("Beim Verbrennen von Holz entsteht kein Kohlenstoffdioxid.", False,
+   "Falsch. Holz enthält Kohlenstoff und verbrennt zu CO₂ und Wasser. Der Baum hat dieses CO₂ aber vorher beim Wachsen aufgenommen.",
+   "Woraus besteht Holz zu einem großen Teil?")
+match("Ordne die Stoffe zu.", [["Kalkstein und Marmor", "Calciumcarbonat"], ["Sprudel", "Kohlensäure"], ["Holzkohle und Ruß", "Kohlenstoff"],
+                               ["Erdgas", "Methan"]],
+      "Kohlenstoff kommt elementar und in vielen Verbindungen vor.", "Kalk ist ein Carbonat.")
+mc("Was entsteht, wenn man Salzsäure auf Kalkstein tropft?", ["Es schäumt, weil Kohlenstoffdioxid entsteht.", "Es entsteht Wasserstoff.",
+                                                              "Es entsteht Sauerstoff.", "Es passiert nichts."], 0,
+   "Säuren setzen aus Carbonaten Kohlenstoffdioxid frei. So erkennt man Kalk im Gestein.", "Carbonate und Säuren")
+calc("Wie groß ist die molare Masse von Kohlenstoffmonooxid (CO)? C = 12 g/mol, O = 16 g/mol.", "28 g/mol", "M(CO) = 12 + 16 = 28 g/mol.",
+     "Addiere die Atommassen.")
+calc("Wie groß ist die molare Masse von Calciumcarbonat (CaCO₃)? Ca = 40 g/mol, C = 12 g/mol, O = 16 g/mol.", "100 g/mol",
+     "M(CaCO₃) = 40 + 12 + 3 · 16 = 100 g/mol.", "Drei Sauerstoff-Atome")
+mc("Welche Aussage über Kohlenstoff in der Natur stimmt?", ["Kohlenstoff wandert in einem Kreislauf zwischen Luft, Lebewesen, Meer und Gestein.",
+                                                           "Kohlenstoff kommt nur in Diamanten vor.", "Kohlenstoff verschwindet beim Verbrennen.",
+                                                           "Kohlenstoff gibt es nur in der Luft."], 0,
+   "Im Kohlenstoffkreislauf geht kein Kohlenstoff verloren. Er wechselt nur zwischen verschiedenen Verbindungen und Speichern.",
+   "Atome gehen bei Reaktionen nicht verloren.")
+word("Wie heißt die Erscheinungsform des Kohlenstoffs, aus der Bleistiftminen bestehen?", ["Graphit", "Grafit"],
+     "Graphit (auch Grafit) ist weich, grau-schwarz und leitet Strom.", "Es beginnt mit G.")
+word("Wie heißt der Fachbegriff für verschiedene Erscheinungsformen desselben Elements, zum Beispiel Diamant und Graphit?",
+     ["Modifikationen", "Modifikation"], "Modifikationen unterscheiden sich in der Anordnung der Atome, nicht im Element.",
+     "Es beginnt mit M.")
+mc("Lea pustet mit einem Strohhalm in Kalkwasser. Was beobachtet sie?", ["Das Kalkwasser wird milchig trüb.", "Das Kalkwasser färbt sich blau.",
+                                                                         "Das Kalkwasser beginnt zu brennen.", "Es passiert nichts."], 0,
+   "Ausgeatmete Luft enthält etwa 4 % Kohlenstoffdioxid. Das reicht für die Trübung.", "Ausgeatmete Luft enthält ein bestimmtes Gas.")
+free("Erkläre mit dem Bau von Diamant und Graphit, warum Graphit weich ist und Strom leitet, Diamant dagegen hart ist und nicht leitet.",
+     "Im Diamant ist jedes C-Atom über vier Elektronenpaarbindungen mit vier Nachbarn in einem räumlichen Gitter verbunden. Das macht ihn sehr "
+     "hart, und alle Valenzelektronen sind fest in Bindungen, daher leitet er nicht. Im Graphit ist jedes C-Atom nur mit drei Nachbarn in "
+     "Schichten verbunden. Das vierte Elektron ist beweglich und leitet den Strom. Die Schichten halten nur schwach zusammen und gleiten "
+     "leicht aufeinander, darum ist Graphit weich.",
+     ["Diamant: vier Bindungen je Atom, räumliches Gitter", "Graphit: drei Bindungen, Schichten", "bewegliche Elektronen im Graphit",
+      "schwacher Zusammenhalt der Schichten"])
+
+
+# ------------------------------------------------------------------ Molares Volumen und Stöchiometrie (Kl. 9)
+def L(x):
+    return [f"{x} l", f"{x} Liter", f"{x} dm³", f"{x} L"]
+
+
+def G(x):
+    return [f"{x} g", f"{x} Gramm"]
+
+
+VM = "Rechne mit Vm = 22,4 l/mol (Normbedingungen)."
+new_topic("stoechiometrie", "Molares Volumen und stöchiometrisches Rechnen", "9")
+mc("Was gibt das molare Volumen Vm an?", ["das Volumen, das 1 mol eines Gases einnimmt", "die Masse von 1 mol eines Stoffes",
+                                         "das Volumen eines einzelnen Moleküls", "die Anzahl der Teilchen in 1 Liter"], 0,
+   "Das molare Volumen hat die Einheit l/mol. Es gilt für Gase bei festgelegtem Druck und festgelegter Temperatur.",
+   "Molar heißt: bezogen auf 1 mol.")
+mc("Wie groß ist das molare Volumen eines Gases bei Normbedingungen (0 °C, 1013 hPa)?", ["22,4 l/mol", "1 l/mol", "18 g/mol", "6 · 10²³ l/mol"], 0,
+   "Bei Normbedingungen nimmt 1 mol jedes Gases etwa 22,4 Liter ein. Das ist ungefähr der Inhalt von zwei großen Wassereimern.",
+   "Eine Zahl zwischen 20 und 25")
+mc("Was sind Normbedingungen?", ["0 °C und 1013 hPa", "20 °C und 1000 hPa", "100 °C und 1013 hPa", "25 °C und 2000 hPa"], 0,
+   "Bei 0 °C und normalem Luftdruck (1013 hPa) gilt Vm = 22,4 l/mol. Bei 25 °C ist es etwas mehr, rund 24,5 l/mol.",
+   "Der Gefrierpunkt des Wassers spielt eine Rolle.")
+tf("Bei gleicher Temperatur und gleichem Druck nimmt 1 mol Wasserstoff etwa dasselbe Volumen ein wie 1 mol Kohlenstoffdioxid.", True,
+   "Richtig. Das Volumen eines Gases hängt von der Teilchenzahl ab, kaum von der Art der Teilchen. Die Abstände zwischen den Teilchen sind riesig.",
+   "Im Gas sind die Teilchen weit voneinander entfernt.")
+tf("1 mol Wasserstoff und 1 mol Kohlenstoffdioxid haben dieselbe Masse.", False,
+   "Falsch. 1 mol H₂ wiegt 2 g, 1 mol CO₂ aber 44 g. Gleich ist nur die Teilchenzahl und bei Gasen das Volumen.",
+   "Vergleiche die molaren Massen.")
+mc("Nach welchem Forscher ist das Gesetz benannt, dass gleiche Gasvolumina bei gleichen Bedingungen gleich viele Teilchen enthalten?",
+   ["Amedeo Avogadro", "Marie Curie", "Isaac Newton", "Dmitri Mendelejew"], 0,
+   "Avogadro stellte das Gesetz 1811 auf. Nach ihm ist auch die Avogadro-Konstante (etwa 6,022 · 10²³ Teilchen je mol) benannt.",
+   "Die Teilchenzahl je mol trägt auch seinen Namen.")
+cloze("Für Gase gilt: Stoffmenge n = Volumen V geteilt durch ___.", [["Vm", "V m", "molares Volumen", "das molare Volumen"]],
+      "n = V : Vm. Umgekehrt gilt V = n · Vm.", "Das Volumen von 1 mol")
+match("Ordne jeder Größe ihre Einheit zu.", [["Stoffmenge n", "mol"], ["molare Masse M", "g/mol"], ["molares Volumen Vm", "l/mol"],
+                                             ["Masse m", "g"]],
+      "Aus den Einheiten kann man die Rechenwege ablesen, zum Beispiel g : g/mol = mol.", "Molar heißt „je mol“.")
+match("Was berechnet man mit welcher Formel?", [["n = m : M", "Stoffmenge aus der Masse"], ["V = n · Vm", "Gasvolumen aus der Stoffmenge"],
+                                                ["m = n · M", "Masse aus der Stoffmenge"], ["n = V : Vm", "Stoffmenge aus dem Gasvolumen"]],
+      "Die Stoffmenge n ist immer die Brücke zwischen Masse und Volumen.", "Achte darauf, welche Größe links steht.")
+num("Welches Volumen nehmen 2 mol Sauerstoff bei Normbedingungen ein? " + VM, L("44,8"),
+    "V = n · Vm = 2 mol · 22,4 l/mol = 44,8 l.", "V = n · Vm")
+num("Welches Volumen nehmen 0,5 mol Wasserstoff bei Normbedingungen ein? " + VM, L("11,2"),
+    "V = 0,5 mol · 22,4 l/mol = 11,2 l.", "V = n · Vm")
+num("Welche Stoffmenge sind 11,2 l Kohlenstoffdioxid bei Normbedingungen? " + VM, ["0,5 mol"],
+    "n = V : Vm = 11,2 l : 22,4 l/mol = 0,5 mol.", "n = V : Vm")
+num("Welche Stoffmenge sind 67,2 l Stickstoff bei Normbedingungen? " + VM, ["3 mol"],
+    "n = 67,2 l : 22,4 l/mol = 3 mol.", "n = V : Vm")
+num("Welche Stoffmenge sind 5,6 l Methan bei Normbedingungen? " + VM, ["0,25 mol"],
+    "n = 5,6 l : 22,4 l/mol = 0,25 mol.", "n = V : Vm")
+num("Welche Masse haben 22,4 l Kohlenstoffdioxid bei Normbedingungen? M(CO₂) = 44 g/mol. " + VM, G("44"),
+    "22,4 l sind genau 1 mol. m = n · M = 1 mol · 44 g/mol = 44 g.", "Erst die Stoffmenge, dann die Masse")
+num("Welche Masse haben 11,2 l Sauerstoff (O₂) bei Normbedingungen? M(O₂) = 32 g/mol. " + VM, G("16"),
+    "n = 11,2 l : 22,4 l/mol = 0,5 mol. m = 0,5 mol · 32 g/mol = 16 g.", "Erst n = V : Vm")
+num("Welches Volumen haben 8 g Wasserstoff (H₂) bei Normbedingungen? M(H₂) = 2 g/mol. " + VM, L("89,6"),
+    "n = 8 g : 2 g/mol = 4 mol. V = 4 mol · 22,4 l/mol = 89,6 l.", "Erst n = m : M, dann V = n · Vm")
+num("Welches Volumen haben 64 g Sauerstoff (O₂) bei Normbedingungen? M(O₂) = 32 g/mol. " + VM, L("44,8"),
+    "n = 64 g : 32 g/mol = 2 mol. V = 2 mol · 22,4 l/mol = 44,8 l.", "Erst n = m : M")
+mc("Welches dieser Gase hat bei Normbedingungen die größte Dichte?", ["Kohlenstoffdioxid (M = 44 g/mol)", "Wasserstoff (M = 2 g/mol)",
+                                                                     "Methan (M = 16 g/mol)", "Stickstoff (M = 28 g/mol)"], 0,
+   "Gleich große Volumina enthalten gleich viele Teilchen. Das Gas mit der größten molaren Masse ist also am schwersten.",
+   "Gleiches Volumen, gleiche Teilchenzahl")
+mc("Was bedeutet die Gleichung 2 H₂ + O₂ → 2 H₂O mengenmäßig?", ["2 mol Wasserstoff reagieren mit 1 mol Sauerstoff zu 2 mol Wasser.",
+                                                                 "2 g Wasserstoff reagieren mit 1 g Sauerstoff zu 2 g Wasser.",
+                                                                 "2 Liter Wasser entstehen aus 1 Liter Sauerstoff.",
+                                                                 "Wasserstoff und Sauerstoff reagieren im Massenverhältnis 1 : 1."], 0,
+   "Die Koeffizienten geben das Verhältnis der Teilchenzahlen und damit der Stoffmengen an, nicht der Massen.",
+   "Die Zahlen vor den Formeln zählen Teilchen.")
+num("Nach 2 H₂ + O₂ → 2 H₂O: Wie viel Liter Sauerstoff braucht man für 2 Liter Wasserstoff (gleiche Bedingungen)?", L("1"),
+    "Bei Gasen entspricht das Volumenverhältnis dem Stoffmengenverhältnis: 2 : 1. Also 1 Liter Sauerstoff.",
+    "Volumenverhältnis = Verhältnis der Koeffizienten")
+cloze("In der Gleichung 2 Mg + O₂ → 2 MgO gilt n(Mg) : n(O₂) = ___ : ___.", [["2", "zwei"], ["1", "eins"]],
+      "Das Stoffmengenverhältnis liest man an den Koeffizienten ab. Eine fehlende Zahl bedeutet 1.", "Vor O₂ steht keine Zahl.")
+mc("Warum entspricht bei Gasen das Volumenverhältnis dem Verhältnis der Koeffizienten?",
+   ["Gleiche Volumina enthalten bei gleichen Bedingungen gleich viele Teilchen.", "Alle Gase haben dieselbe Masse.",
+    "Gase haben keine Teilchen.", "Weil Gase immer 1 Liter einnehmen."], 0,
+   "Nach Avogadro ist das Volumen eines Gases proportional zu seiner Stoffmenge.", "Avogadro")
+num("Kohlenstoff verbrennt vollständig: C + O₂ → CO₂. Wie viel Liter CO₂ entstehen bei Normbedingungen aus 12 g Kohlenstoff? "
+    "M(C) = 12 g/mol. " + VM, L("22,4"), "n(C) = 12 g : 12 g/mol = 1 mol. Daraus entsteht 1 mol CO₂, also 22,4 l.",
+    "1 mol C ergibt 1 mol CO₂.")
+num("C + O₂ → CO₂. Welche Masse Kohlenstoffdioxid entsteht aus 6 g Kohlenstoff? M(C) = 12 g/mol, M(CO₂) = 44 g/mol.", G("22"),
+    "n(C) = 6 g : 12 g/mol = 0,5 mol. n(CO₂) = 0,5 mol. m = 0,5 mol · 44 g/mol = 22 g.", "Rechne über die Stoffmenge.")
+num("C + O₂ → CO₂. Welche Masse Kohlenstoffdioxid entsteht aus 24 g Kohlenstoff? M(C) = 12 g/mol, M(CO₂) = 44 g/mol.", G("88"),
+    "n(C) = 2 mol, also n(CO₂) = 2 mol und m = 2 mol · 44 g/mol = 88 g.", "24 g sind 2 mol Kohlenstoff.")
+num("2 Mg + O₂ → 2 MgO. Welche Masse Magnesiumoxid entsteht aus 48 g Magnesium? M(Mg) = 24 g/mol, M(MgO) = 40 g/mol.", G("80"),
+    "n(Mg) = 48 g : 24 g/mol = 2 mol. Verhältnis 2 : 2, also n(MgO) = 2 mol und m = 80 g.", "n(Mg) : n(MgO) = 2 : 2")
+num("2 Mg + O₂ → 2 MgO. Welche Masse Magnesiumoxid entsteht aus 12 g Magnesium? M(Mg) = 24 g/mol, M(MgO) = 40 g/mol.", G("20"),
+    "n(Mg) = 0,5 mol, n(MgO) = 0,5 mol, m = 0,5 mol · 40 g/mol = 20 g.", "Erst die Stoffmenge an Magnesium")
+num("2 Mg + O₂ → 2 MgO. Wie viel Liter Sauerstoff braucht man bei Normbedingungen für 48 g Magnesium? M(Mg) = 24 g/mol. " + VM, L("22,4"),
+    "n(Mg) = 2 mol. Nach der Gleichung braucht man halb so viel O₂, also 1 mol = 22,4 l.", "n(Mg) : n(O₂) = 2 : 1")
+num("2 H₂ + O₂ → 2 H₂O. Welche Masse Wasser entsteht aus 4 g Wasserstoff? M(H₂) = 2 g/mol, M(H₂O) = 18 g/mol.", G("36"),
+    "n(H₂) = 4 g : 2 g/mol = 2 mol. Daraus entstehen 2 mol Wasser, also 2 · 18 g = 36 g.", "n(H₂) : n(H₂O) = 1 : 1")
+num("2 H₂ + O₂ → 2 H₂O. Wie viel Gramm Wasserstoff braucht man für 9 g Wasser? M(H₂) = 2 g/mol, M(H₂O) = 18 g/mol.", G("1"),
+    "n(H₂O) = 9 g : 18 g/mol = 0,5 mol. Man braucht ebenso 0,5 mol H₂, also 0,5 mol · 2 g/mol = 1 g.", "Rückwärts rechnen: erst n(H₂O)")
+num("Kalk reagiert mit Salzsäure: CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. Wie viel Liter CO₂ entstehen bei Normbedingungen aus 10 g Kalk? "
+    "M(CaCO₃) = 100 g/mol. " + VM, L("2,24"), "n(CaCO₃) = 10 g : 100 g/mol = 0,1 mol. Es entsteht 0,1 mol CO₂, also 0,1 · 22,4 l = 2,24 l.",
+    "n(CaCO₃) : n(CO₂) = 1 : 1")
+num("CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. Wie viel Liter CO₂ entstehen bei Normbedingungen aus 50 g Calciumcarbonat? "
+    "M(CaCO₃) = 100 g/mol. " + VM, L("11,2"), "n = 50 g : 100 g/mol = 0,5 mol CaCO₃ ergibt 0,5 mol CO₂ = 11,2 l.", "Erst die Stoffmenge an Kalk")
+num("Methan verbrennt: CH₄ + 2 O₂ → CO₂ + 2 H₂O. Welche Masse CO₂ entsteht aus 16 g Methan? M(CH₄) = 16 g/mol, M(CO₂) = 44 g/mol.", G("44"),
+    "16 g Methan sind 1 mol. Daraus entsteht 1 mol CO₂ mit 44 g.", "1 mol CH₄ ergibt 1 mol CO₂.")
+num("CH₄ + 2 O₂ → CO₂ + 2 H₂O. Wie viel Liter Sauerstoff braucht man für 1 Liter Methan (gleiche Bedingungen)?", L("2"),
+    "Das Volumenverhältnis entspricht den Koeffizienten: 1 : 2. Für 1 l Methan braucht man 2 l Sauerstoff.", "Lies die Koeffizienten ab.")
+num("Propan verbrennt: C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Wie viel Liter CO₂ entstehen bei Normbedingungen aus 1 mol Propan? " + VM, L("67,2"),
+    "Aus 1 mol Propan entstehen 3 mol CO₂: 3 · 22,4 l = 67,2 l.", "n(C₃H₈) : n(CO₂) = 1 : 3")
+num("Zink reagiert mit Salzsäure: Zn + 2 HCl → ZnCl₂ + H₂. Wie viel Liter Wasserstoff entstehen bei Normbedingungen aus 13 g Zink? "
+    "M(Zn) = 65 g/mol. " + VM, L("4,48"), "n(Zn) = 13 g : 65 g/mol = 0,2 mol. Es entstehen 0,2 mol H₂, also 0,2 · 22,4 l = 4,48 l.",
+    "n(Zn) : n(H₂) = 1 : 1")
+num("Eisen reagiert mit Schwefel: Fe + S → FeS. Welche Masse Eisensulfid entsteht aus 28 g Eisen? M(Fe) = 56 g/mol, M(FeS) = 88 g/mol.", G("44"),
+    "n(Fe) = 28 g : 56 g/mol = 0,5 mol. Daraus entstehen 0,5 mol FeS, also 0,5 · 88 g = 44 g.", "Erst n(Fe)")
+num("2 Cu + O₂ → 2 CuO. Welche Masse Kupferoxid entsteht aus 6,35 g Kupfer? M(Cu) = 63,5 g/mol, M(CuO) = 79,5 g/mol.", G("7,95"),
+    "n(Cu) = 6,35 g : 63,5 g/mol = 0,1 mol, also 0,1 mol CuO mit 0,1 · 79,5 g = 7,95 g.", "Kupfer und Kupferoxid stehen im Verhältnis 2 : 2.")
+num("Ammoniak-Synthese: N₂ + 3 H₂ → 2 NH₃. Wie viel Liter Ammoniak entstehen bei Normbedingungen aus 6 g Wasserstoff? "
+    "M(H₂) = 2 g/mol. " + VM, L("44,8"), "n(H₂) = 3 mol. Aus 3 mol H₂ entstehen 2 mol NH₃, also 2 · 22,4 l = 44,8 l.", "n(H₂) : n(NH₃) = 3 : 2")
+num("2 CO + O₂ → 2 CO₂. Wie viel Liter Sauerstoff braucht man, um 44,8 l Kohlenstoffmonooxid zu verbrennen (gleiche Bedingungen)?", L("22,4"),
+    "Volumenverhältnis CO : O₂ = 2 : 1, also braucht man die Hälfte: 22,4 l.", "Halb so viel Sauerstoff")
+num("56 g Eisen reagieren vollständig mit 32 g Schwefel zu Eisensulfid. Welche Masse Eisensulfid entsteht?", G("88"),
+    "Nach dem Gesetz von der Erhaltung der Masse ist die Masse der Produkte gleich der Masse der Ausgangsstoffe: 56 g + 32 g = 88 g.",
+    "Masse geht bei Reaktionen nicht verloren.")
+order("Bringe die Schritte einer stöchiometrischen Berechnung in die richtige Reihenfolge.",
+      ["Reaktionsgleichung aufstellen", "Stoffmengenverhältnis ablesen", "gegebene Masse in Stoffmenge umrechnen",
+       "Stoffmenge des gesuchten Stoffes berechnen", "gesuchte Masse oder gesuchtes Volumen berechnen"],
+      "Der Weg führt immer über die Stoffmenge: Masse → Stoffmenge → Stoffmenge des anderen Stoffes → Masse oder Volumen.",
+      "Am Anfang steht die Gleichung.")
+mc("Wie viele Teilchen enthält 1 mol eines Stoffes ungefähr?", ["6 · 10²³", "1000", "22,4", "12"], 0,
+   "Die Avogadro-Konstante beträgt etwa 6,022 · 10²³ je mol. 22,4 ist das molare Volumen in Litern.", "Eine riesige Zahl")
+mc("Wie viele Moleküle enthalten 2 mol Wasser ungefähr?", ["12 · 10²³", "6 · 10²³", "3 · 10²³", "36"], 0,
+   "N = n · NA = 2 mol · 6 · 10²³ je mol = 12 · 10²³ (also 1,2 · 10²⁴) Moleküle.", "Verdopple die Avogadro-Konstante.")
+multi("Was gilt für 22,4 l eines beliebigen Gases bei Normbedingungen?", ["Es ist 1 mol des Gases.", "Es enthält etwa 6 · 10²³ Teilchen.",
+                                                                        "Bei Kohlenstoffdioxid wiegt es 44 g.", "Es wiegt immer genau 22,4 g."],
+      [0, 1, 2], "Die Masse hängt vom Gas ab: 1 mol CO₂ wiegt 44 g, 1 mol H₂ nur 2 g.", "Volumen und Teilchenzahl sind gleich, die Masse nicht.")
+tf("Bei 25 °C ist das molare Volumen eines Gases etwas größer als bei 0 °C.", True,
+   "Richtig. Gase dehnen sich beim Erwärmen aus. Bei 25 °C und 1013 hPa sind es etwa 24,5 l/mol.", "Gase dehnen sich beim Erwärmen aus.")
+tf("Die Koeffizienten einer Reaktionsgleichung geben das Massenverhältnis der Stoffe an.", False,
+   "Falsch. Sie geben das Verhältnis der Teilchenzahlen und Stoffmengen an. Für Massen muss man mit der molaren Masse umrechnen.",
+   "Koeffizienten zählen Teilchen.")
+word("Wie heißt das Teilgebiet der Chemie, das die Mengenverhältnisse bei Reaktionen berechnet?", ["Stöchiometrie", "Stoechiometrie"],
+     "Das Wort kommt aus dem Griechischen: stoicheion (Grundstoff) und metron (Maß).", "Es beginnt mit Stö.")
+mc("Ben will wissen, wie viel Gramm Wasser bei der Verbrennung von 4 g Wasserstoff entstehen. Was muss er zuerst tun?",
+   ["die Reaktionsgleichung aufstellen", "die Masse durch 22,4 teilen", "das Volumen messen", "die Temperatur senken"], 0,
+   "Ohne Reaktionsgleichung kennt er das Stoffmengenverhältnis nicht.", "Woher kommt das Stoffmengenverhältnis?")
+mc("Warum rechnet man in der Chemie mit der Stoffmenge statt nur mit Massen?", ["Atome reagieren in festen Anzahlverhältnissen, nicht in gleichen Massen.",
+                                                                               "Massen kann man nicht messen.", "Die Stoffmenge ist immer 1.",
+                                                                               "Weil Gase keine Masse haben."], 0,
+   "Ein Kohlenstoff-Atom ist leichter als ein Sauerstoff-Atom. Gleiche Massen enthalten deshalb verschieden viele Atome.",
+   "Reaktionen zählen Teilchen.")
+mc("Welche Masse hat 1 Liter Kohlenstoffdioxid bei Normbedingungen ungefähr?", ["etwa 2 g", "etwa 44 g", "etwa 22 g", "etwa 0,1 g"], 0,
+   "1 l sind 1/22,4 mol. 44 g/mol : 22,4 l/mol ≈ 1,96 g/l. Luft wiegt nur etwa 1,3 g pro Liter.", "Teile die molare Masse durch das molare Volumen.")
+free("Berechne, welches Volumen Kohlenstoffdioxid bei Normbedingungen entsteht, wenn 36 g Kohlenstoff vollständig verbrennen. "
+     "Schreibe alle Schritte auf. M(C) = 12 g/mol, Vm = 22,4 l/mol.",
+     "C + O₂ → CO₂. n(C) : n(CO₂) = 1 : 1. n(C) = m : M = 36 g : 12 g/mol = 3 mol. Also n(CO₂) = 3 mol. "
+     "V(CO₂) = n · Vm = 3 mol · 22,4 l/mol = 67,2 l.",
+     ["Reaktionsgleichung", "Stoffmengenverhältnis 1 : 1", "n(C) = 3 mol", "Ergebnis 67,2 l mit Einheit"])
+
+
+# ------------------------------------------------------------------ Alkane (Kl. 9)
+new_topic("alkane", "Alkane: homologe Reihe, Namen und Reaktionen", "9")
+mc("Was ist eine organische Verbindung?", ["eine Kohlenstoffverbindung (außer einfachen wie CO₂, CO und Carbonaten)",
+                                           "jeder Stoff aus der Natur", "nur Stoffe aus Lebewesen ohne Kohlenstoff", "jede Verbindung mit Sauerstoff"], 0,
+   "Früher dachte man, nur Lebewesen könnten solche Stoffe bilden. Heute zählen fast alle Kohlenstoffverbindungen zur organischen Chemie.",
+   "Ein bestimmtes Element ist immer dabei.")
+multi("Welche Stoffe zählt man zu den anorganischen Verbindungen?", ["Kohlenstoffdioxid", "Calciumcarbonat", "Wasser", "Methan"], [0, 1, 2],
+      "CO₂ und Carbonate enthalten zwar Kohlenstoff, zählen aber zur anorganischen Chemie. Methan ist eine organische Verbindung.",
+      "Drei sind anorganisch.")
+mc("Was ist ein Kohlenwasserstoff?", ["eine Verbindung, die nur aus Kohlenstoff und Wasserstoff besteht", "Wasser, in dem Kohle gelöst ist",
+                                      "eine Verbindung aus Kohlenstoff, Wasserstoff und Sauerstoff", "ein Gemisch aus Kohle und Wasserstoff"], 0,
+   "Beispiele sind Methan (CH₄), Propan (C₃H₈) und Ethen (C₂H₄).", "Der Name verrät beide Elemente.")
+mc("Was bedeutet „gesättigt“ bei einem Kohlenwasserstoff?", ["Im Molekül gibt es nur C-C-Einfachbindungen.",
+                                                             "Der Stoff löst sich nicht mehr in Wasser.", "Das Molekül enthält Doppelbindungen.",
+                                                             "Der Stoff ist satt an Sauerstoff."], 0,
+   "Alkane sind gesättigt: Jedes C-Atom hat so viele Wasserstoff-Atome gebunden wie möglich.", "Einfach- oder Mehrfachbindung?")
+mc("Wie lautet die allgemeine Summenformel der Alkane?", ["CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₋₂", "CₙHₙ"], 0,
+   "Beispiel Propan: n = 3, also C₃H₈ (2 · 3 + 2 = 8).", "Prüfe mit Methan: CH₄.")
+match("Ordne jeder Summenformel den Namen des Alkans zu.", [["CH₄", "Methan"], ["C₂H₆", "Ethan"], ["C₃H₈", "Propan"], ["C₄H₁₀", "Butan"]],
+      "Die ersten vier Namen muss man lernen: Meth-, Eth-, Prop-, But-. Ab fünf zählt man griechisch: Pent-, Hex-, Hept-, Oct- ...",
+      "Die Endung -an steht für Alkan.")
+match("Ordne jedem Namen die Anzahl der Kohlenstoff-Atome zu.", [["Pentan", "5"], ["Hexan", "6"], ["Heptan", "7"], ["Octan", "8"], ["Decan", "10"]],
+      "Die Vorsilben kommen von griechischen Zahlwörtern: penta = 5, hexa = 6, hepta = 7, octa = 8, deca = 10.", "Pentagon hat 5 Ecken.")
+order("Ordne die Alkane nach der Zahl der Kohlenstoff-Atome, das kleinste zuerst.", ["Methan", "Ethan", "Propan", "Butan", "Pentan", "Hexan"],
+      "Das ist der Anfang der homologen Reihe der Alkane.", "Meth-, Eth-, Prop-, But- ...")
+formel("Gib die Summenformel von Hexan an.", "C₆H₁₄", "n = 6: 2 · 6 + 2 = 14 Wasserstoff-Atome.", "CₙH₂ₙ₊₂")
+formel("Gib die Summenformel von Octan an.", "C₈H₁₈", "n = 8: 2 · 8 + 2 = 18 Wasserstoff-Atome.", "CₙH₂ₙ₊₂")
+formel("Gib die Summenformel von Pentan an.", "C₅H₁₂", "n = 5: 2 · 5 + 2 = 12 Wasserstoff-Atome.", "CₙH₂ₙ₊₂")
+formel("Gib die Summenformel von Decan an.", "C₁₀H₂₂", "n = 10: 2 · 10 + 2 = 22 Wasserstoff-Atome.", "CₙH₂ₙ₊₂")
+short("Wie heißt das Alkan mit der Summenformel C₇H₁₆?", ["Heptan", "n-Heptan"], "7 Kohlenstoff-Atome: hepta = sieben.", "griechisch sieben")
+short("Wie heißt das Alkan mit der Summenformel C₉H₂₀?", ["Nonan", "n-Nonan"], "9 Kohlenstoff-Atome: nona = neun.", "Die Vorsilbe für neun")
+mc("Was ist eine homologe Reihe?", ["eine Reihe ähnlich gebauter Verbindungen, die sich jeweils um eine CH₂-Gruppe unterscheiden",
+                                    "eine Reihe von Elementen im Periodensystem", "eine Reihe von Isomeren mit gleicher Summenformel",
+                                    "eine Liste aller Gase"], 0,
+   "Methan, Ethan, Propan ... unterscheiden sich jeweils um CH₂. Sie haben gleiche Strukturmerkmale und ähnliche chemische Eigenschaften.",
+   "Von Glied zu Glied kommt dieselbe Gruppe dazu.")
+cloze("In der homologen Reihe der Alkane unterscheiden sich benachbarte Glieder um eine ___-Gruppe.", [["CH2", "CH₂"]],
+      "Zum Beispiel CH₄ → C₂H₆: Es kommen ein C-Atom und zwei H-Atome hinzu.", "ein C und zwei H")
+mc("Welche Halbstrukturformel gehört zu Propan?", ["CH₃–CH₂–CH₃", "CH₃–CH₃", "CH₂=CH–CH₃", "CH₃–CH₂–CH₂–CH₃"], 0,
+   "Propan hat drei C-Atome in einer Kette. Die äußeren tragen je drei, das mittlere zwei H-Atome.", "Zähle die C-Atome.")
+mc("Welche Siedetemperatur hat Methan ungefähr?", ["−162 °C", "36 °C", "100 °C", "−1 °C"], 0,
+   "Methan ist bei Zimmertemperatur gasförmig. Die kleinen Moleküle ziehen sich kaum an.", "Methan ist Hauptbestandteil von Erdgas.")
+mc("Warum steigen die Siedetemperaturen in der homologen Reihe der Alkane an?",
+   ["Größere Moleküle ziehen sich durch stärkere van-der-Waals-Kräfte an.", "Größere Moleküle sind Ionen.",
+    "Längere Ketten enthalten Sauerstoff.", "Die Elektronenpaarbindungen in der Kette werden schwächer."], 0,
+   "Mit der Kettenlänge wächst die Oberfläche der Moleküle. Die van-der-Waals-Kräfte zwischen ihnen werden stärker.",
+   "Es geht um Kräfte zwischen den Molekülen.")
+mc("Was sind van-der-Waals-Kräfte?", ["schwache Anziehungskräfte zwischen Molekülen durch kurzzeitige Ladungsverschiebungen",
+                                      "Bindungen innerhalb eines Moleküls", "Anziehung zwischen Ionen im Salzgitter", "Kräfte im Atomkern"], 0,
+   "Sie wirken zwischen allen Molekülen und sind bei unpolaren Molekülen wie den Alkanen die einzigen zwischenmolekularen Kräfte.",
+   "Sie wirken zwischen den Molekülen.")
+match("Ordne den Aggregatzustand bei Zimmertemperatur zu.", [["Methan bis Butan", "gasförmig"], ["Pentan bis etwa Hexadecan", "flüssig"],
+                                                             ["Octadecan (Kerzenwachs)", "fest"]],
+      "Je länger die Kette, desto höher Schmelz- und Siedetemperatur.", "Erdgas, Benzin, Kerze")
+order("Ordne nach steigender Siedetemperatur.", ["Methan", "Propan", "Pentan", "Octan", "Decan"],
+      "Methan −162 °C, Propan −42 °C, Pentan 36 °C, Octan 126 °C, Decan 174 °C.", "Längere Kette, höhere Siedetemperatur")
+mc("Warum lösen sich Alkane nicht in Wasser?", ["Alkan-Moleküle sind unpolar, Wasser-Moleküle sind Dipole.", "Alkane sind zu schwer.",
+                                                 "Alkane reagieren mit Wasser.", "Wasser ist unpolar."], 0,
+   "Ähnliches löst sich in Ähnlichem. Alkane sind hydrophob (wasserabweisend) und lipophil (fettliebend).", "polar und unpolar")
+match("Ordne die Fachbegriffe zu.", [["hydrophob", "wasserabweisend"], ["hydrophil", "wasserliebend"], ["lipophil", "fettliebend"],
+                                     ["lipophob", "fettabweisend"]],
+      "hydro = Wasser, lipo = Fett, phil = liebend, phob = meidend.", "hydro heißt Wasser.")
+tf("Alkane lösen sich gut in Benzin und anderen unpolaren Lösemitteln.", True,
+   "Richtig. Benzin besteht selbst aus Alkanen. Unpolare Stoffe lösen sich in unpolaren Lösemitteln.", "Ähnliches löst sich in Ähnlichem.")
+tf("Flüssige Alkane schwimmen auf Wasser.", True, "Richtig. Ihre Dichte ist kleiner als die von Wasser, und sie mischen sich nicht.",
+   "Denk an Ölflecken auf Pfützen.")
+match("Ordne jedem Alkan eine typische Verwendung zu.", [["Methan", "Erdgas zum Heizen"], ["Propan und Butan", "Flüssiggas für Campingkocher"],
+                                                         ["Octan", "Bestandteil von Benzin"], ["Decan", "Bestandteil von Diesel"],
+                                                         ["Octadecan", "Kerzenparaffin"]],
+      "Kurze Ketten sind Gase, mittlere flüssige Kraftstoffe, lange Ketten feste Wachse.", "Vom Gas bis zum Wachs")
+mc("Welches Gas ist in Feuerzeugen meist enthalten?", ["Butan", "Methan", "Wasserstoff", "Kohlenstoffdioxid"], 0,
+   "Butan wird schon bei geringem Druck flüssig und lässt sich so gut speichern.", "Ein Flüssiggas")
+mc("Was sind Isomere?", ["Verbindungen mit gleicher Summenformel, aber verschiedener Struktur", "Atome mit verschiedener Neutronenzahl",
+                         "Verbindungen mit gleichem Namen", "Moleküle mit gleicher Struktur und verschiedener Summenformel"], 0,
+   "Butan und 2-Methylpropan haben beide die Summenformel C₄H₁₀, ihre Ketten sind aber verschieden gebaut.", "gleiche Formel, anderer Bau")
+mc("Wie viele Isomere gibt es mit der Summenformel C₄H₁₀?", ["2", "1", "3", "4"], 0,
+   "Butan (unverzweigt) und 2-Methylpropan (verzweigt).", "eine Kette und eine Verzweigung")
+mc("Wie viele Isomere gibt es mit der Summenformel C₅H₁₂?", ["3", "2", "4", "5"], 0,
+   "Pentan, 2-Methylbutan und 2,2-Dimethylpropan.", "Eine gerade Kette und zwei verzweigte Formen")
+mc("Wie heißt CH₃–CH(CH₃)–CH₂–CH₃ nach IUPAC?", ["2-Methylbutan", "3-Methylbutan", "Pentan", "1-Methylbutan"], 0,
+   "Die längste Kette hat vier C-Atome (Butan). Man nummeriert so, dass die Methylgruppe die kleinste Nummer bekommt: 2.",
+   "Längste Kette suchen, dann kleinste Nummer")
+mc("Wie heißt CH₃–C(CH₃)₂–CH₃ nach IUPAC?", ["2,2-Dimethylpropan", "Tetramethylmethan", "2-Methylbutan", "1,1-Dimethylpropan"], 0,
+   "Die Hauptkette hat drei C-Atome (Propan). Am mittleren C-Atom hängen zwei Methylgruppen: 2,2-Dimethyl.", "di = zwei gleiche Gruppen")
+mc("Wie heißt CH₃–CH(CH₃)–CH(CH₃)–CH₃ nach IUPAC?", ["2,3-Dimethylbutan", "2-Ethylbutan", "Dimethylbutan", "1,2-Dimethylbutan"], 0,
+   "Hauptkette: vier C-Atome. Methylgruppen an C2 und C3. Jede Gruppe bekommt eine eigene Nummer.", "Jede Methylgruppe braucht eine Nummer.")
+mc("Welcher Name ist nach den IUPAC-Regeln richtig gebildet?", ["3-Methylhexan", "4-Methylhexan", "1-Methylhexan", "2-Ethylpropan"], 0,
+   "4-Methylhexan nummeriert falsch herum (richtig: 3-Methylhexan). 1-Methylhexan wäre Heptan, 2-Ethylpropan wäre 2-Methylbutan.",
+   "Kleinste Nummern und längste Kette")
+mc("Ein Schüler nennt ein Molekül „2-Ethylbutan“. Wie heißt es richtig?", ["3-Methylpentan", "2-Ethylbutan ist richtig", "Hexan", "2-Methylbutan"], 0,
+   "Die Ethylgruppe verlängert die Kette. Die längste Kette hat fünf C-Atome, am mittleren hängt eine Methylgruppe.",
+   "Zähle die längste Kette noch einmal.")
+order("Bringe die Schritte zur Benennung eines verzweigten Alkans in die richtige Reihenfolge.",
+      ["längste Kohlenstoffkette suchen und benennen", "Kette so nummerieren, dass die Seitenketten kleine Nummern bekommen",
+       "Seitenketten benennen (Methyl, Ethyl ...) und gleiche zählen (di, tri)", "Seitenketten alphabetisch mit Nummern vor den Namen der Hauptkette setzen"],
+      "Beispiel: 3-Ethyl-2-methylpentan. Die Vorsilben di und tri zählen beim Alphabet nicht mit.", "Erst die Hauptkette")
+match("Ordne jeder Seitenkette ihren Namen zu.", [["–CH₃", "Methyl"], ["–C₂H₅", "Ethyl"], ["–C₃H₇", "Propyl"]],
+      "Seitenketten heißen Alkylgruppen. Aus Methan wird Methyl, aus Ethan Ethyl.", "Endung -yl statt -an")
+cloze("Wenn eine Seitenkette zweimal vorkommt, setzt man die Vorsilbe ___ davor, bei dreimal die Vorsilbe ___.", [["di"], ["tri"]],
+      "Beispiel: 2,2-Dimethylpropan, 2,2,4-Trimethylpentan.", "lateinisch und griechisch: zwei und drei")
+tf("Verzweigte Alkane haben niedrigere Siedetemperaturen als unverzweigte Isomere.", True,
+   "Richtig. Verzweigte Moleküle sind kompakter und berühren sich weniger. Die van-der-Waals-Kräfte sind schwächer.",
+   "Kugel oder lange Kette: Wo berühren sich Moleküle mehr?")
+mc("Welche Produkte entstehen bei der vollständigen Verbrennung eines Alkans?", ["Kohlenstoffdioxid und Wasser", "Kohlenstoffmonooxid und Ruß",
+                                                                               "Wasserstoff und Kohlenstoff", "nur Wasser"], 0,
+   "Alle C-Atome werden zu CO₂, alle H-Atome zu H₂O. Bei Sauerstoffmangel entstehen auch CO und Ruß.", "C wird zu ..., H wird zu ...")
+cloze("Methan verbrennt vollständig: CH₄ + ___ O₂ → CO₂ + 2 H₂O", [["2", "zwei"]],
+      "Rechts stehen 2 + 2 = 4 Sauerstoff-Atome, also braucht man links 2 O₂.", "Zähle die O-Atome rechts.")
+cloze("Propan verbrennt vollständig: C₃H₈ + ___ O₂ → 3 CO₂ + 4 H₂O", [["5", "fünf"]],
+      "Rechts: 3 · 2 + 4 · 1 = 10 Sauerstoff-Atome. Links also 5 O₂.", "Zähle die O-Atome rechts.")
+mc("Welche Gleichung beschreibt die vollständige Verbrennung von Butan richtig?",
+   ["2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O", "C₄H₁₀ + O₂ → CO₂ + H₂O", "C₄H₁₀ + 4 O₂ → 4 CO₂ + 5 H₂", "2 C₄H₁₀ + 9 O₂ → 8 CO + 10 H₂O"], 0,
+   "Links: 8 C, 20 H, 26 O. Rechts: 8 C, 20 H, 16 + 10 = 26 O. Die Gleichung ist ausgeglichen.", "Zähle jede Atomart auf beiden Seiten.")
+mc("Woran erkennt man eine unvollständige Verbrennung eines Alkans?", ["an einer rußenden, gelb leuchtenden Flamme", "an einer blauen Flamme ohne Ruß",
+                                                                       "daran, dass Wasser entsteht", "daran, dass die Flamme rauscht"], 0,
+   "Bei Sauerstoffmangel bleibt Kohlenstoff als Ruß übrig, und es kann giftiges CO entstehen.", "Was bleibt bei Sauerstoffmangel übrig?")
+mc("Wie heißt die Reaktion CH₄ + Br₂ → CH₃Br + HBr?", ["Substitution", "Addition", "Eliminierung", "Neutralisation"], 0,
+   "Ein Wasserstoff-Atom wird durch ein Brom-Atom ersetzt (substituiert). Die Reaktion braucht Licht als Anstoß.", "lateinisch substituere = ersetzen")
+cloze("Bei der Substitution von Ethan mit Brom entstehen Bromethan und ___.", [["Bromwasserstoff", "HBr", "Hydrogenbromid"]],
+      "C₂H₆ + Br₂ → C₂H₅Br + HBr. Bromwasserstoff färbt feuchtes Indikatorpapier rot.", "Das zweite Brom-Atom nimmt ein H-Atom mit.")
+mc("Wie heißt die Reaktion C₂H₆ → C₂H₄ + H₂?", ["Eliminierung", "Substitution", "Addition", "Polymerisation"], 0,
+   "Aus einem Molekül werden zwei Atome abgespalten, und es entsteht eine Doppelbindung. Das Gegenteil ist die Addition.",
+   "lateinisch eliminare = hinausschaffen")
+match("Ordne jeder Reaktionsart die passende Beschreibung zu.", [["Substitution", "ein Atom wird gegen ein anderes ausgetauscht"],
+                                                                ["Eliminierung", "Atome werden abgespalten, eine Mehrfachbindung entsteht"],
+                                                                ["Verbrennung", "Reaktion mit Sauerstoff zu CO₂ und Wasser"]],
+      "Alkane reagieren wenig. Die typische Reaktion ist die Substitution.", "Ersetzen, Abspalten, Verbrennen")
+tf("Alkane reagieren bei Zimmertemperatur kaum mit Säuren, Laugen oder Wasser.", True,
+   "Richtig. Darum nannte man sie früher Paraffine (lateinisch parum affinis: wenig reaktionsfreudig).", "Paraffin")
+calc("Wie groß ist die molare Masse von Propan (C₃H₈)? C = 12 g/mol, H = 1 g/mol.", "44 g/mol", "M = 3 · 12 + 8 · 1 = 44 g/mol.",
+     "Drei C und acht H")
+calc("Wie groß ist die molare Masse von Butan (C₄H₁₀)? C = 12 g/mol, H = 1 g/mol.", "58 g/mol", "M = 4 · 12 + 10 · 1 = 58 g/mol.",
+     "Vier C und zehn H")
+mc("Welches Gas entsteht in Kuhmägen und Mooren und ist ein starkes Treibhausgas?", ["Methan", "Propan", "Sauerstoff", "Stickstoff"], 0,
+   "Methan entsteht, wenn Bakterien organisches Material ohne Sauerstoff abbauen. Es ist auch Hauptbestandteil von Biogas.",
+   "Der einfachste Kohlenwasserstoff")
+free("Erkläre, warum Methan bei Zimmertemperatur ein Gas ist, Octan aber eine Flüssigkeit.",
+     "Beide sind unpolare Alkane. Zwischen ihren Molekülen wirken nur van-der-Waals-Kräfte. Octan-Moleküle sind viel größer und haben eine "
+     "größere Oberfläche als Methan-Moleküle. Deshalb ziehen sie sich stärker an, und man braucht mehr Energie, um sie zu trennen. "
+     "Die Siedetemperatur von Octan (126 °C) liegt über, die von Methan (−162 °C) weit unter Zimmertemperatur.",
+     ["van-der-Waals-Kräfte genannt", "Molekülgröße bzw. Oberfläche verglichen", "Zusammenhang mit der Siedetemperatur"])
+
+
+# ------------------------------------------------------------------ Alkene, Alkine und Kunststoffe (Kl. 9)
+new_topic("alkene", "Alkene, Alkine und Kunststoffe", "9")
+mc("Was ist ein ungesättigter Kohlenwasserstoff?", ["ein Kohlenwasserstoff mit mindestens einer C-C-Doppel- oder Dreifachbindung",
+                                                    "ein Kohlenwasserstoff, der sich in Wasser löst", "ein Kohlenwasserstoff mit nur Einfachbindungen",
+                                                    "ein Kohlenwasserstoff mit Sauerstoff-Atomen"], 0,
+   "Ungesättigte Moleküle können an der Mehrfachbindung weitere Atome aufnehmen. Gesättigte Alkane können das nicht.",
+   "Gegenteil von gesättigt")
+formel("Gib die Summenformel von Ethen an.", "C₂H₄", "Ethen: H₂C=CH₂. Zwei C-Atome mit Doppelbindung und vier H-Atome.", "Zwei H weniger als Ethan")
+formel("Gib die Summenformel von Ethin an.", "C₂H₂", "Ethin: HC≡CH. Zwei C-Atome mit Dreifachbindung und zwei H-Atome.", "Vier H weniger als Ethan")
+mc("Welche Valenzstrichformel gehört zu Ethen?", ["H₂C=CH₂", "H₃C–CH₃", "HC≡CH", "H₂C=CH–CH₃"], 0,
+   "Zwischen den beiden C-Atomen liegt eine Doppelbindung. Jedes C-Atom bindet zusätzlich zwei H-Atome.", "Endung -en")
+mc("Welche Valenzstrichformel gehört zu Ethin?", ["HC≡CH", "H₂C=CH₂", "H₃C–CH₃", "HC≡C–CH₃"], 0,
+   "Ethin hat eine C-C-Dreifachbindung. Das Molekül ist gestreckt (linear).", "Endung -in")
+match("Ordne jeder Stoffklasse ihre allgemeine Summenformel zu.", [["Alkane", "CₙH₂ₙ₊₂"], ["Alkene (eine Doppelbindung)", "CₙH₂ₙ"],
+                                                                   ["Alkine (eine Dreifachbindung)", "CₙH₂ₙ₋₂"]],
+      "Jede zusätzliche Bindung zwischen C-Atomen kostet zwei H-Atome.", "Je mehr Mehrfachbindungen, desto weniger H")
+match("Ordne die Endung der Bindungsart zu.", [["-an", "nur Einfachbindungen"], ["-en", "Doppelbindung"], ["-in", "Dreifachbindung"]],
+      "Ethan, Ethen, Ethin: Die Endung verrät die Bindung zwischen den C-Atomen.", "Ethan, Ethen, Ethin")
+cloze("Die C-C-Doppelbindung ist die ___ Gruppe der Alkene.", [["funktionelle"]],
+      "Die funktionelle Gruppe bestimmt, wie ein Stoff reagiert. Bei Alkenen ist es die Doppelbindung.", "Sie bestimmt die Funktion, also das Reaktionsverhalten.")
+mc("Wie viele gemeinsame Elektronenpaare bilden eine Doppelbindung?", ["2", "1", "3", "4"], 0,
+   "Einfachbindung: ein Elektronenpaar, Doppelbindung: zwei, Dreifachbindung: drei.", "Doppelt")
+formel("Gib die Summenformel von Propen an.", "C₃H₆", "Alkene: CₙH₂ₙ. Für n = 3: C₃H₆.", "CₙH₂ₙ")
+short("Wie heißt das Alken mit der Summenformel C₄H₈ und der Doppelbindung am ersten C-Atom?", ["But-1-en", "Buten-1"],
+      "Vier C-Atome: But-. Die Zahl gibt an, wo die Doppelbindung beginnt: But-1-en. But-1-en und But-2-en sind Isomere.",
+      "Name der Kette mit vier C, Endung -en")
+mc("Was beobachtet man, wenn man Ethen in Bromwasser einleitet?", ["Das braune Bromwasser wird farblos.", "Das Bromwasser wird blau.",
+                                                                   "Es entsteht ein weißer Niederschlag.", "Es passiert nichts."], 0,
+   "Brom lagert sich an die Doppelbindung an. Die Entfärbung von Bromwasser ist der Nachweis für C-C-Mehrfachbindungen.",
+   "Das Brom wird verbraucht.")
+tf("Die schnelle Entfärbung von Bromwasser zeigt eine C-C-Mehrfachbindung an.", True,
+   "Richtig. Alkene und Alkine entfärben Bromwasser rasch. Alkane reagieren mit Brom nur langsam und nur im Licht.", "Nachweis für ungesättigte Stoffe")
+mc("Wie heißt die Reaktion H₂C=CH₂ + Br₂ → BrH₂C–CH₂Br?", ["Addition", "Substitution", "Eliminierung", "Neutralisation"], 0,
+   "Die Doppelbindung öffnet sich, und beide Brom-Atome lagern sich an. Es entsteht nur ein Produkt: 1,2-Dibromethan.",
+   "lateinisch addere = hinzufügen")
+mc("Wie heißt das Produkt der Addition von Brom an Ethen?", ["1,2-Dibromethan", "Bromethen", "Bromwasserstoff", "Ethanol"], 0,
+   "An jedes der beiden C-Atome lagert sich ein Brom-Atom an: C1 und C2.", "Zwei Brom-Atome an zwei verschiedenen C-Atomen")
+mc("Was entsteht bei der Addition von Wasserstoff an Ethen?", ["Ethan", "Ethin", "Ethanol", "Methan"], 0,
+   "H₂C=CH₂ + H₂ → H₃C–CH₃. Diese Hydrierung braucht einen Katalysator, zum Beispiel Nickel oder Platin.", "Aus dem Alken wird ein Alkan.")
+mc("Was entsteht bei der Addition von Wasser an Ethen (mit Katalysator)?", ["Ethanol", "Ethan", "Ethansäure", "Kohlenstoffdioxid"], 0,
+   "H₂C=CH₂ + H₂O → CH₃–CH₂OH. So wird in der Industrie Ethanol hergestellt.", "Ein Alkohol")
+mc("Was entsteht bei der Addition von Chlorwasserstoff an Ethen?", ["Chlorethan", "Dichlorethan", "Ethan", "Chlorethin"], 0,
+   "H₂C=CH₂ + HCl → CH₃–CH₂Cl. Das H-Atom geht an das eine, das Cl-Atom an das andere C-Atom.", "Ein H und ein Cl lagern sich an.")
+match("Additions-, Substitutions- oder Eliminierungsreaktion?", [["C₂H₄ + Br₂ → C₂H₄Br₂", "Addition"], ["C₂H₆ + Br₂ → C₂H₅Br + HBr", "Substitution"],
+                                                                 ["C₂H₅Br → C₂H₄ + HBr", "Eliminierung"]],
+      "Addition: zwei Moleküle werden eins. Substitution: Austausch. Eliminierung: Abspaltung mit Bildung einer Doppelbindung.",
+      "Zähle Moleküle links und rechts.")
+tf("Bei einer Addition entsteht aus zwei Molekülen ein einziges Produktmolekül.", True,
+   "Richtig. Bei der Substitution entstehen dagegen zwei Produkte, zum Beispiel Bromethan und Bromwasserstoff.", "Addieren heißt zusammenzählen.")
+mc("Welche Gleichung beschreibt die vollständige Verbrennung von Ethen?", ["C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O", "C₂H₄ + O₂ → 2 CO + 2 H₂",
+                                                                         "C₂H₄ + 2 O₂ → 2 CO₂ + 2 H₂O", "C₂H₄ + 3 O₂ → 2 CO₂ + 4 H₂O"], 0,
+   "Links 6 O-Atome, rechts 4 + 2 = 6. C und H stimmen auch: 2 C und 4 H auf beiden Seiten.", "Zähle die O-Atome auf beiden Seiten.")
+cloze("Ethin verbrennt: 2 C₂H₂ + ___ O₂ → 4 CO₂ + 2 H₂O", [["5", "fünf"]], "Rechts: 4 · 2 + 2 = 10 O-Atome, also 5 O₂.", "Zähle die O-Atome rechts.")
+mc("Wofür nutzt man Ethin (Acetylen) mit reinem Sauerstoff?", ["zum Schweißen und Schneiden von Metall", "als Kühlmittel", "zum Füllen von Ballons",
+                                                              "als Lebensmittelzusatz"], 0,
+   "Die Ethin-Sauerstoff-Flamme wird über 3000 °C heiß. Damit kann man Stahl schmelzen.", "Eine sehr heiße Flamme")
+tf("Ethin verbrennt an der Luft mit stark rußender Flamme.", True,
+   "Richtig. Ethin hat einen hohen Kohlenstoffanteil. An der Luft reicht der Sauerstoff nicht für eine vollständige Verbrennung.",
+   "Vergleiche den Kohlenstoffanteil mit Methan.")
+mc("Warum legt man eine unreife Banane zu reifen Äpfeln?", ["Äpfel geben Ethen ab, das die Reifung beschleunigt.", "Äpfel geben Wärme ab.",
+                                                           "Äpfel entziehen der Banane Wasser.", "Äpfel geben Kohlenstoffdioxid ab, das süß macht."], 0,
+   "Ethen ist ein Pflanzenhormon. Reife Früchte bilden es und lassen andere Früchte schneller reifen.", "Ein gasförmiges Pflanzenhormon")
+mc("Was ist ein Monomer?", ["ein kleines Molekül, aus dem durch Verknüpfung ein Polymer entsteht", "ein sehr großes Kettenmolekül",
+                            "ein einzelnes Atom", "ein Kunststoffabfall"], 0,
+   "Ethen ist zum Beispiel das Monomer von Polyethen (Polyethylen, PE).", "mono = eins, poly = viele")
+mc("Was ist ein Polymer?", ["ein Riesenmolekül aus vielen verknüpften Monomeren", "ein Gemisch aus Monomeren", "ein Isomer",
+                            "ein Edelgas"], 0, "Polymere heißen auch Makromoleküle. Kunststoffe bestehen aus ihnen.", "poly = viele")
+mc("Wie heißt die Reaktion, bei der sich viele Ethen-Moleküle zu einem langen Kettenmolekül verbinden?", ["Polymerisation", "Substitution",
+                                                                                                      "Verbrennung", "Destillation"], 0,
+   "Die Doppelbindungen öffnen sich, und die Moleküle verknüpfen sich zu Polyethen: n H₂C=CH₂ → (–CH₂–CH₂–)ₙ.", "Viele Monomere werden zu einem ...")
+tf("Für eine Polymerisation wie bei Polyethen braucht das Monomer eine C-C-Doppelbindung.", True,
+   "Richtig. Die Doppelbindung öffnet sich, und die frei werdenden Bindungen verknüpfen die Moleküle.", "Was öffnet sich?")
+match("Ordne jedem Kunststoff sein Monomer zu.", [["Polyethen (PE)", "Ethen"], ["Polypropen (PP)", "Propen"], ["Polyvinylchlorid (PVC)", "Chlorethen"],
+                                                  ["Polystyrol (PS)", "Styrol"]],
+      "Der Name des Polymers ist meist „Poly“ plus der Name des Monomers.", "Poly + Monomer")
+match("Ordne jedem Kunststoff eine typische Verwendung zu.", [["Polyethen (PE)", "Tragetaschen und Folien"], ["Polypropen (PP)", "Flaschenverschlüsse und Autoteile"],
+                                                              ["PVC", "Rohre und Fensterrahmen"], ["Polystyrol (PS)", "Styropor-Verpackungen"]],
+      "Kunststoffe lassen sich gut formen und sind leicht, beständig und billig.", "Styropor ist aufgeschäumtes Polystyrol.")
+mc("Woraus werden die meisten Kunststoffe hergestellt?", ["aus Erdöl", "aus Eisenerz", "aus Kalkstein", "aus Kochsalz"], 0,
+   "Aus Erdöl gewinnt man zum Beispiel Ethen und Propen. Es gibt auch Kunststoffe aus nachwachsenden Rohstoffen.", "fossiler Rohstoff")
+match("Ordne die Recyclingarten zu.", [["werkstoffliches Recycling", "Kunststoff einschmelzen und neu formen"],
+                                       ["rohstoffliches Recycling", "Kunststoff in kleine Moleküle zerlegen"],
+                                       ["energetische Verwertung", "Kunststoff verbrennen und Wärme nutzen"]],
+      "Werkstoffliches Recycling spart am meisten Rohstoffe. Verbrennen setzt CO₂ frei.", "Werkstoff, Rohstoff, Energie")
+mc("Was sind Thermoplaste?", ["Kunststoffe, die beim Erwärmen weich werden und sich neu formen lassen", "Kunststoffe, die beim Erwärmen hart werden",
+                              "Metalle, die Wärme leiten", "Kunststoffe, die nicht brennen"], 0,
+   "PE und PP sind Thermoplaste. Deshalb kann man sie einschmelzen und recyceln.", "thermo = Wärme, plastisch = formbar")
+mc("Welche Recyclingnummer im Dreieckspfeil steht für Polypropen (PP)?", ["05", "01", "03", "07"], 0,
+   "01 PET, 02 PE-HD, 03 PVC, 04 PE-LD, 05 PP, 06 PS, 07 andere. So lassen sich Kunststoffe sortenrein trennen.", "Es ist die Fünf.")
+mc("Was ist Mikroplastik?", ["Kunststoffteilchen, die kleiner als 5 mm sind", "besonders leichter Kunststoff", "Kunststoff aus Pflanzen",
+                             "Kunststoff, der in der Mikrowelle schmilzt"], 0,
+   "Mikroplastik entsteht zum Beispiel durch Abrieb von Reifen oder den Zerfall von Plastikmüll. Es gelangt in Gewässer und Böden.",
+   "mikro = klein")
+tf("Polyethen wird in der Natur innerhalb weniger Wochen vollständig abgebaut.", False,
+   "Falsch. Polyethen zerfällt nur sehr langsam in immer kleinere Stücke, das kann Jahrzehnte bis Jahrhunderte dauern.", "Plastik im Meer")
+multi("Was hilft, Kunststoffabfall zu verringern?", ["Mehrwegflaschen und Stoffbeutel nutzen", "Verpackungen richtig in die Wertstoffsammlung geben",
+                                                    "Dinge reparieren statt wegwerfen", "Plastik im Wald vergraben"], [0, 1, 2],
+      "Vermeiden kommt vor Wiederverwenden und Recyceln. Vergrabener Kunststoff bleibt sehr lange im Boden.", "Vermeiden, wiederverwenden, recyceln")
+mc("Mia leitet ein Gas in Bromwasser. Die braune Farbe bleibt. Welches Gas könnte es sein?", ["Methan", "Ethen", "Ethin", "Propen"], 0,
+   "Methan ist ein Alkan ohne Mehrfachbindung und entfärbt Bromwasser nicht schnell. Ethen, Ethin und Propen sind ungesättigt.",
+   "Welches Gas ist gesättigt?")
+mc("Wie viele Isomere gibt es bei den unverzweigten Butenen?", ["2: But-1-en und But-2-en", "1: nur Buten", "3", "4"], 0,
+   "Die Doppelbindung kann am Anfang der Kette (C1) oder in der Mitte (C2) liegen.", "Wo kann die Doppelbindung liegen?")
+mc("Welcher Stoff ist ein Alkin?", ["Propin (C₃H₄)", "Propen (C₃H₆)", "Propan (C₃H₈)", "Ethen (C₂H₄)"], 0,
+   "Alkine haben die Endung -in und die allgemeine Formel CₙH₂ₙ₋₂: Für n = 3 ist das C₃H₄.", "Endung -in")
+mc("Was macht ein Katalysator bei der Hydrierung von Ethen?", ["Er beschleunigt die Reaktion und wird nicht verbraucht.",
+                                                              "Er liefert den Wasserstoff.", "Er wird zu Ethan.", "Er färbt das Produkt."], 0,
+   "Katalysatoren wie Nickel oder Platin senken die Aktivierungsenergie.", "Er wird nicht verbraucht.")
+order("Ordne nach der Anzahl der Wasserstoff-Atome, die wenigsten zuerst.", ["Ethin", "Ethen", "Ethan"],
+      "Ethin C₂H₂, Ethen C₂H₄, Ethan C₂H₆.", "Dreifach-, Doppel-, Einfachbindung")
+mc("Wie gewinnt man in der Industrie Ethen aus langkettigen Alkanen?", ["durch Cracken: lange Moleküle werden in kürzere gespalten",
+                                                                       "durch Destillation von Luft", "aus Kalkstein", "durch Elektrolyse von Wasser"], 0,
+   "Beim Cracken werden große Alkan-Moleküle mit Hitze und Katalysator zerlegt. Dabei entstehen kürzere Alkane und Alkene wie Ethen.",
+   "englisch to crack = spalten")
+mc("Welche Form hat das Ethen-Molekül?", ["flach (eben), mit Bindungswinkeln von etwa 120°", "gestreckt (linear) mit 180°",
+                                          "räumlich wie ein Tetraeder", "ringförmig"], 0,
+   "Alle sechs Atome des Ethens liegen in einer Ebene. Ethin ist linear, Ethan ist räumlich gebaut.", "Die Doppelbindung hält das Molekül flach.")
+tf("Ethen und Propen gehören zur selben homologen Reihe.", True,
+   "Richtig. Beide sind Alkene mit einer Doppelbindung und unterscheiden sich um eine CH₂-Gruppe.", "Unterschied: CH₂")
+calc("Wie groß ist die molare Masse von Ethen (C₂H₄)? C = 12 g/mol, H = 1 g/mol.", "28 g/mol", "M = 2 · 12 + 4 · 1 = 28 g/mol.",
+     "Zwei C und vier H")
+mc("Welche Aussage über Kunststoff-Tragetaschen aus Polyethen stimmt?", ["Sie bestehen aus sehr langen Kettenmolekülen aus Kohlenstoff und Wasserstoff.",
+                                                                         "Sie bestehen aus Ionen.", "Sie enthalten viele Doppelbindungen.",
+                                                                         "Sie lösen sich in Wasser auf."], 0,
+   "Bei der Polymerisation öffnen sich die Doppelbindungen. Polyethen ist gesättigt und ähnelt einem sehr langen Alkan.",
+   "Was passiert mit der Doppelbindung bei der Polymerisation?")
+word("Wie heißt das Fachwort für die Anlagerung von Atomen an eine Mehrfachbindung?", ["Addition"],
+     "Bei der Addition wird die Doppelbindung zur Einfachbindung.", "Es beginnt mit A.")
+word("Wie heißt das Fachwort für die Reaktion, bei der aus vielen Monomeren ein Polymer entsteht?", ["Polymerisation"],
+     "Polymerisation: Viele Monomere mit Doppelbindung verknüpfen sich zu einer langen Kette.", "poly = viele")
+free("Beschreibe, wie man mit Bromwasser ein Alkan von einem Alken unterscheiden kann, und erkläre die Beobachtung.",
+     "Man gibt beide Stoffe getrennt zu Bromwasser und schüttelt. Das Alken entfärbt das braune Bromwasser rasch, weil sich die Brom-Moleküle "
+     "an die C-C-Doppelbindung anlagern (Addition). Beim Alkan bleibt die Farbe zunächst erhalten, weil es keine Mehrfachbindung hat "
+     "und nur langsam im Licht substituiert wird.",
+     ["Durchführung beschrieben", "Alken entfärbt, Alkan nicht", "Addition an die Doppelbindung als Erklärung"])
+
+
+# ------------------------------------------------------------------ Alkohole (Kl. 10)
+new_topic("alkohole", "Alkohole: Ethanol und Alkanole", "10")
+mc("Welche funktionelle Gruppe kennzeichnet die Alkohole?", ["die Hydroxygruppe –OH", "die Carboxygruppe –COOH", "die C-C-Doppelbindung",
+                                                             "das Hydroxid-Ion OH⁻"], 0,
+   "Die Hydroxygruppe ist fest (über eine Elektronenpaarbindung) an ein C-Atom gebunden. Sie ist kein Ion.", "Sie enthält O und H.")
+mc("Welche Halbstrukturformel hat Ethanol?", ["CH₃–CH₂–OH", "CH₃–OH", "CH₃–COOH", "CH₂=CH–OH"], 0,
+   "Ethanol leitet sich vom Ethan ab: Ein H-Atom ist durch eine Hydroxygruppe ersetzt.", "Zwei C-Atome und eine OH-Gruppe")
+formel("Gib die Summenformel von Ethanol an (Schreibweise mit OH-Gruppe).", "C₂H₅OH",
+       "Ethanol: C₂H₅OH. Als reine Summenformel schreibt man auch C₂H₆O.", "Ethylgruppe plus Hydroxygruppe", extra=("C2H6O", "C₂H₆O", "CH3CH2OH"))
+cloze("Bei der alkoholischen Gärung wandeln ___ Traubenzucker in Ethanol und ___ um.", [["Hefen", "Hefe", "Hefepilze"],
+                                                                                         ["Kohlenstoffdioxid", "CO2", "CO₂"]],
+      "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂. Das Gas lässt den Brotteig aufgehen und sorgt für Bläschen im Sekt.", "Kleine Pilze, die auch im Brotteig sind")
+mc("Welche Gleichung beschreibt die alkoholische Gärung?", ["C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂", "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O",
+                                                            "C₂H₄ + H₂O → C₂H₅OH", "C₂H₅OH + O₂ → CH₃COOH + H₂O"], 0,
+   "Die zweite Gleichung ist die Zellatmung, die dritte die Addition von Wasser an Ethen, die vierte die Essigsäuregärung.",
+   "Aus Zucker entstehen Alkohol und ein Gas.")
+tf("Die alkoholische Gärung läuft ohne Sauerstoff ab.", True,
+   "Richtig. Hefen gewinnen ohne Sauerstoff Energie, indem sie Zucker zu Ethanol und CO₂ abbauen. Mit Sauerstoff atmen sie.", "anaerob")
+mc("Warum enthalten durch Gärung hergestellte Getränke höchstens etwa 15 % Ethanol?", ["Ab dieser Konzentration sterben die Hefen ab.",
+                                                                                      "Dann ist der Zucker immer schon verbraucht.",
+                                                                                      "Ethanol verdunstet sofort.", "Das ist gesetzlich so festgelegt."], 0,
+   "Ethanol ist ein Zellgift, auch für die Hefen. Höhere Gehalte erreicht man nur durch Destillation.", "Ethanol ist ein Zellgift.")
+mc("Mit welchem Trennverfahren erhöht man den Ethanolgehalt einer vergorenen Lösung?", ["Destillation", "Filtration", "Dekantieren", "Sieben"], 0,
+   "Ethanol siedet bei 78 °C, Wasser bei 100 °C. Beim Destillieren verdampft zuerst vor allem Ethanol.", "Unterschiedliche Siedetemperaturen")
+mc("Wie stellt man Ethanol in der Industrie aus Erdöl-Produkten her?", ["durch Addition von Wasser an Ethen", "durch Substitution von Ethan mit Brom",
+                                                                       "durch Verbrennen von Methan", "durch Eliminierung von Wasser aus Ethan"], 0,
+   "H₂C=CH₂ + H₂O → CH₃–CH₂OH. Die Reaktion braucht einen Katalysator.", "Ethen hat eine Doppelbindung.")
+mc("Welches Atom im Ethanol-Molekül trägt eine negative Teilladung (δ−)?", ["das Sauerstoff-Atom", "das H-Atom der Hydroxygruppe",
+                                                                           "das C-Atom der Methylgruppe", "keines"], 0,
+   "Sauerstoff ist stark elektronegativ. Er zieht die Elektronen der O–H- und der C–O-Bindung an. Das H-Atom der OH-Gruppe ist δ+.",
+   "Welches Element ist am elektronegativsten?")
+mc("Warum mischt sich Ethanol sowohl mit Wasser als auch mit Benzin?", ["Das Molekül hat einen polaren Teil (OH) und einen unpolaren Teil (C₂H₅).",
+                                                                       "Ethanol ist ein Salz.", "Ethanol ist völlig unpolar.", "Ethanol reagiert mit beiden."], 0,
+   "Die Hydroxygruppe ist hydrophil, die kurze Ethylgruppe lipophil. Deshalb ist Ethanol ein gutes Lösemittel, etwa für Parfüm.",
+   "Schau dir beide Enden des Moleküls an.")
+mc("Warum siedet Ethanol (78 °C) viel höher als Ethan (−89 °C)?", ["Zwischen Ethanol-Molekülen bilden sich Wasserstoffbrücken.",
+                                                                  "Ethanol-Moleküle sind viel größer als Ethan-Moleküle.", "Ethanol ist ein Ionengitter.",
+                                                                  "Ethan hat eine Doppelbindung."], 0,
+   "Die OH-Gruppen benachbarter Moleküle ziehen sich stark an. Die Moleküle sind dagegen fast gleich groß.", "Die OH-Gruppe macht den Unterschied.")
+tf("Eine Ethanol-Lösung ist basisch, weil Ethanol eine OH-Gruppe enthält.", False,
+   "Falsch. Ethanol-Lösung ist neutral. Die Hydroxygruppe ist fest gebunden und bildet keine Hydroxid-Ionen.", "Gruppe oder Ion?")
+mc("Wie lautet die allgemeine Formel der Alkanole?", ["CₙH₂ₙ₊₁OH", "CₙH₂ₙ₊₂", "CₙH₂ₙ₊₁COOH", "CₙH₂ₙOH₂"], 0,
+   "Ein H-Atom des Alkans CₙH₂ₙ₊₂ wird durch OH ersetzt: CₙH₂ₙ₊₁OH.", "Vom Alkan ein H weg, OH dazu")
+match("Ordne jeder Formel den Namen zu.", [["CH₃OH", "Methanol"], ["C₂H₅OH", "Ethanol"], ["C₃H₇OH (OH am Kettenende)", "Propan-1-ol"],
+                                          ["C₄H₉OH (OH am Kettenende)", "Butan-1-ol"]],
+      "Alkanole heißen wie das Alkan mit der Endung -ol. Die Zahl gibt die Stellung der OH-Gruppe an.", "Alkan + ol")
+mc("Wie heißt CH₃–CH(OH)–CH₃ nach IUPAC?", ["Propan-2-ol", "Propan-1-ol", "Propanol-3", "2-Propen"], 0,
+   "Die OH-Gruppe sitzt am mittleren, also zweiten C-Atom der Propankette.", "Am wievielten C-Atom sitzt die OH-Gruppe?")
+mc("Wie heißt CH₃–CH₂–CH₂–OH nach IUPAC?", ["Propan-1-ol", "Propan-3-ol", "Propan-2-ol", "Propanal"], 0,
+   "Man nummeriert so, dass die OH-Gruppe die kleinste Nummer bekommt: 1, nicht 3.", "kleinste Nummer")
+mc("Wie heißt CH₃–CH₂–CH(OH)–CH₃ nach IUPAC?", ["Butan-2-ol", "Butan-3-ol", "Butan-1-ol", "Propan-2-ol"], 0,
+   "Vier C-Atome: Butan. Von der näheren Seite gezählt sitzt die OH-Gruppe am C2.", "Von welcher Seite zählst du?")
+tf("Propan-1-ol und Propan-2-ol sind Isomere.", True,
+   "Richtig. Beide haben die Summenformel C₃H₇OH (C₃H₈O), aber die OH-Gruppe sitzt an verschiedenen Stellen.", "gleiche Summenformel?")
+short("Wie heißt das Alkanol mit nur einem Kohlenstoff-Atom?", ["Methanol"], "Methanol (CH₃OH) leitet sich vom Methan ab. Es ist sehr giftig.",
+      "Vom einfachsten Alkan abgeleitet")
+mc("Warum ist Methanol besonders gefährlich?", ["Schon kleine Mengen können zu Erblindung und Tod führen.", "Es ist radioaktiv.",
+                                                 "Es explodiert an der Luft.", "Es ist eine starke Säure."], 0,
+   "Methanol wird im Körper zu giftigen Stoffen abgebaut. Es riecht und schmeckt ähnlich wie Ethanol und ist deshalb tückisch.",
+   "Es greift die Sehnerven an.")
+order("Ordne die Alkanole nach steigender Siedetemperatur.", ["Methanol", "Ethanol", "Propan-1-ol", "Butan-1-ol"],
+      "Methanol 65 °C, Ethanol 78 °C, Propan-1-ol 97 °C, Butan-1-ol 117 °C. Längere Ketten verstärken die van-der-Waals-Kräfte.",
+      "Längere Kette, höhere Siedetemperatur")
+mc("Wie ändert sich die Wasserlöslichkeit der Alkanole mit zunehmender Kettenlänge?", ["Sie nimmt ab.", "Sie nimmt zu.", "Sie bleibt gleich.",
+                                                                                     "Sie wird unendlich."], 0,
+   "Der unpolare Alkylrest wird größer, die eine OH-Gruppe fällt weniger ins Gewicht. Methanol bis Propanol mischen sich unbegrenzt mit Wasser, "
+   "Pentanol kaum noch.", "Der unpolare Teil wird größer.")
+mc("Was ist ein mehrwertiger Alkohol?", ["ein Alkohol mit mehreren Hydroxygruppen im Molekül", "ein besonders teurer Alkohol",
+                                         "ein Alkohol mit langer Kohlenstoffkette", "ein Gemisch aus mehreren Alkoholen"], 0,
+   "Glycerin (Propan-1,2,3-triol) hat drei OH-Gruppen, Sorbit sechs.", "Die Zahl der OH-Gruppen")
+match("Ordne jedem Alkohol seine Verwendung zu.", [["Glycerin (Propan-1,2,3-triol)", "Feuchthaltemittel in Cremes"],
+                                                    ["Sorbit (Hexan-1,2,3,4,5,6-hexol)", "Zuckeraustauschstoff in zuckerfreiem Kaugummi"],
+                                                    ["Glykol (Ethan-1,2-diol)", "Frostschutzmittel im Kühlwasser"],
+                                                    ["Ethanol", "Lösemittel in Parfüm"]],
+      "Mehrwertige Alkohole schmecken oft süß und halten Feuchtigkeit gut fest.", "Zuckerfrei, Frostschutz, Creme, Parfüm")
+cloze("Glycerin heißt nach IUPAC Propan-1,2,3-___.", [["triol"]], "Drei OH-Gruppen an den C-Atomen 1, 2 und 3: tri-ol.", "drei OH-Gruppen")
+multi("Wofür wird Ethanol verwendet?", ["Desinfektionsmittel", "Lösemittel", "Zusatz im Ottokraftstoff (E10)", "Frostschutz im Trinkwasser"], [0, 1, 2],
+      "Ethanol tötet Keime ab, löst viele Stoffe und ist Biokraftstoff. Ins Trinkwasser gehört es nicht.", "Drei Verwendungen stimmen.")
+mc("Was bedeutet die Angabe E10 an der Tankstelle?", ["Das Benzin enthält bis zu 10 % Ethanol.", "Das Benzin hat 10 Oktan.",
+                                                     "Das Benzin ist zu 10 % Wasser.", "Das Benzin reicht 10 km."], 0,
+   "Das Ethanol stammt aus vergorenen Pflanzen wie Getreide oder Zuckerrüben (Bioethanol).", "E steht für Ethanol.")
+cloze("Ethanol verbrennt vollständig: C₂H₅OH + 3 O₂ → 2 CO₂ + ___ H₂O", [["3", "drei"]],
+      "Ethanol hat 6 H-Atome. Daraus entstehen 3 Wasser-Moleküle.", "Zähle die H-Atome im Ethanol.")
+calc("Wie groß ist die molare Masse von Ethanol (C₂H₅OH)? C = 12 g/mol, H = 1 g/mol, O = 16 g/mol.", "46 g/mol",
+     "M = 2 · 12 + 6 · 1 + 16 = 46 g/mol.", "Zwei C, sechs H, ein O")
+mc("Was ist Brennspiritus?", ["vergälltes Ethanol, das durch Zusätze ungenießbar gemacht wurde", "reines Methanol", "ein Alkan", "Benzin"], 0,
+   "Vergällungsmittel schmecken bitter und verhindern, dass man Brennspiritus trinkt.", "Er ist ungenießbar gemacht.")
+tf("Ethanol ist ein Zellgift, das besonders das Gehirn von Jugendlichen schädigen kann.", True,
+   "Richtig. Das Gehirn entwickelt sich bis ins junge Erwachsenenalter. Darum schützt das Jugendschutzgesetz Kinder und Jugendliche.",
+   "Hefen sterben bei etwa 15 % Ethanol.")
+mc("Welches Organ baut Ethanol im Körper vor allem ab?", ["die Leber", "die Lunge", "das Herz", "die Haut"], 0,
+   "Die Leber baut Ethanol über Zwischenstufen bis zu CO₂ und Wasser ab. Das dauert Stunden.", "Das große Entgiftungsorgan")
+word("Wie heißt die funktionelle Gruppe –OH in Alkoholen?", ["Hydroxygruppe", "Hydroxylgruppe", "Hydroxy-Gruppe", "Hydroxyl-Gruppe"],
+     "Hydroxy kommt von hydro (Wasserstoff) und oxy (Sauerstoff).", "Es beginnt mit Hydroxy.")
+word("Wie lautet die Endung im Namen der Alkanole?", ["-ol", "ol"], "Methanol, Ethanol, Propanol: Die Endung -ol zeigt die Hydroxygruppe an.",
+     "Sie steckt in Ethanol.")
+mc("Welcher Stoff hat die höchste Siedetemperatur?", ["Glycerin (drei OH-Gruppen)", "Ethanol (eine OH-Gruppe)", "Propan", "Methan"], 0,
+   "Glycerin siedet erst bei etwa 290 °C. Drei OH-Gruppen bilden viele Wasserstoffbrücken.", "Mehr OH-Gruppen, mehr Wasserstoffbrücken")
+mc("Woran erkennt man im Namen „Ethan-1,2-diol“, wie viele OH-Gruppen das Molekül hat?", ["an der Vorsilbe di vor -ol", "an der Zahl 1",
+                                                                                           "am Wortstamm Ethan", "gar nicht"], 0,
+   "di-ol bedeutet zwei OH-Gruppen. Die Zahlen 1,2 geben an, an welchen C-Atomen sie sitzen.", "di = zwei")
+tf("Alkohole haben eine größere Wasserlöslichkeit als die Alkane mit gleicher Kettenlänge.", True,
+   "Richtig. Die polare Hydroxygruppe kann Wasserstoffbrücken zu Wasser-Molekülen bilden.", "Die OH-Gruppe ist hydrophil.")
+mc("Jonas gibt einige Tropfen Ethanol und einige Tropfen Hexan jeweils zu Wasser. Was beobachtet er?",
+   ["Ethanol mischt sich mit Wasser, Hexan bildet eine eigene Schicht.", "Beide mischen sich mit Wasser.", "Beide bilden eine Schicht.",
+    "Hexan mischt sich, Ethanol nicht."], 0,
+   "Ethanol ist durch die OH-Gruppe polar genug. Hexan ist unpolar und schwimmt oben.", "Welcher Stoff hat eine OH-Gruppe?")
+mc("Welche Beobachtung zeigt, dass beim Verbrennen von Ethanol Wasser entsteht?", ["Ein kaltes Glas über der Flamme beschlägt.",
+                                                                                 "Die Flamme ist blau.", "Kalkwasser trübt sich.", "Es riecht nach Essig."], 0,
+   "Der Wasserdampf kondensiert am kalten Glas. Kalkwasser würde CO₂ nachweisen, nicht Wasser.", "Kondensation")
+match("Ordne die Herstellungswege von Ethanol zu.", [["Hefe und Zuckerlösung", "alkoholische Gärung"], ["Ethen und Wasser mit Katalysator", "Addition"]],
+      "Gärung nutzt nachwachsende Rohstoffe, die Addition nutzt Ethen aus dem Erdöl.", "biologisch oder industriell")
+mc("Wie viele Kohlenstoff-Atome hat Hexan-1,2,3,4,5,6-hexol (Sorbit)?", ["6", "1", "3", "12"], 0,
+   "Hexan: sechs C-Atome. An jedem sitzt eine OH-Gruppe (hexol: sechs OH).", "hex = sechs")
+mc("Welche Aussage über die Hydroxygruppe stimmt?", ["Sie ist über eine Elektronenpaarbindung an ein C-Atom gebunden.",
+                                                    "Sie ist ein negativ geladenes Ion.", "Sie macht Lösungen basisch.", "Sie enthält Stickstoff."], 0,
+   "Hydroxid-Ionen (OH⁻) in Laugen und die Hydroxygruppe (–OH) in Alkoholen sind verschiedene Dinge.", "Ion oder Molekülteil?")
+mc("Wie heißt die Stoffklasse, die entsteht, wenn man in einem Alkan-Molekül ein H-Atom durch eine OH-Gruppe ersetzt?",
+   ["Alkanole", "Alkene", "Alkansäuren", "Alkine"], 0,
+   "Alkanole sind einwertige Alkohole, die sich von den Alkanen ableiten: Methanol, Ethanol, Propanol ...", "Alkan + ol")
+tf("Reines Ethanol leitet den elektrischen Strom gut.", False,
+   "Falsch. Ethanol besteht aus Molekülen und bildet keine Ionen. Ohne frei bewegliche Ladungsträger gibt es keinen Strom.",
+   "Gibt es Ionen im Ethanol?")
+mc("Warum wirken Lösungen mit etwa 70 % Ethanol desinfizierend?", ["Ethanol zerstört Hüllen und Eiweiße von Bakterien.",
+                                                                  "Ethanol kühlt die Bakterien ein.", "Ethanol färbt die Bakterien.",
+                                                                  "Ethanol macht die Hände basisch."], 0,
+   "Ethanol dringt in die Zellen ein und verändert deren Eiweiße. Die Keime sterben ab.", "Ethanol ist ein Zellgift.")
+num("Welche Stoffmenge sind 92 g Ethanol? M(C₂H₅OH) = 46 g/mol.", ["2 mol"], "n = m : M = 92 g : 46 g/mol = 2 mol.", "n = m : M")
+mc("Warum geht ein Hefeteig in der Wärme auf?", ["Hefen vergären Zucker, das entstehende Kohlenstoffdioxid bildet Bläschen.",
+                                                "Die Wärme dehnt das Mehl aus.", "Das Wasser verdampft sofort.", "Hefen bilden Sauerstoff."], 0,
+   "Die Gasbläschen lockern den Teig. Das wenige Ethanol verdampft später beim Backen.", "Ein Gas entsteht bei der Gärung.")
+mc("Welche Halbstrukturformel gehört zu Glycerin (Propan-1,2,3-triol)?", ["CH₂OH–CHOH–CH₂OH", "CH₃–CHOH–CH₃", "CH₂OH–CH₂OH",
+                                                                         "CH₃–CH₂–CH₂OH"], 0,
+   "An jedem der drei C-Atome sitzt eine OH-Gruppe. CH₂OH–CH₂OH ist Glykol, die anderen sind Propanole.", "Drei C-Atome, drei OH-Gruppen")
+free("Erkläre am Bau des Ethanol-Moleküls, warum Ethanol sich mit Wasser mischt und trotzdem Fett lösen kann. Verwende die Begriffe "
+     "Hydroxygruppe, polar, unpolar, Teilladung.",
+     "Ethanol (CH₃–CH₂–OH) besteht aus einer unpolaren Ethylgruppe und einer polaren Hydroxygruppe. Am Sauerstoff-Atom liegt eine negative, "
+     "am H-Atom der OH-Gruppe eine positive Teilladung. Die Hydroxygruppe kann Wasserstoffbrücken zu Wasser-Molekülen bilden, darum mischt "
+     "sich Ethanol mit Wasser. Die unpolare Ethylgruppe zieht über van-der-Waals-Kräfte unpolare Stoffe wie Fett an.",
+     ["polare Hydroxygruppe mit Teilladungen", "unpolarer Alkylrest", "Wasserstoffbrücken zu Wasser", "Fettlöslichkeit durch unpolaren Teil"])
+
+
+# ------------------------------------------------------------------ Carbonsäuren (Kl. 10)
+new_topic("carbonsaeuren", "Carbonsäuren: Ethansäure und ihre Verwandten", "10")
+mc("Welche funktionelle Gruppe kennzeichnet die Carbonsäuren?", ["die Carboxygruppe –COOH", "die Hydroxygruppe –OH", "die C-C-Dreifachbindung",
+                                                                  "die Aminogruppe –NH₂"], 0,
+   "Die Carboxygruppe besteht aus einem C-Atom mit einer C=O-Doppelbindung und einer OH-Gruppe.", "carbo + oxy")
+mc("Welche Halbstrukturformel hat Ethansäure (Essigsäure)?", ["CH₃–COOH", "CH₃–CH₂–OH", "H–COOH", "CH₃–CH₂–COOH"], 0,
+   "Ethansäure hat zwei C-Atome. Das zweite gehört zur Carboxygruppe.", "Zwei C-Atome insgesamt")
+formel("Gib die Formel von Ethansäure in der Schreibweise mit Carboxygruppe an.", "CH₃COOH",
+       "CH₃COOH. Als Summenformel schreibt man auch C₂H₄O₂.", "Methylgruppe plus Carboxygruppe", extra=("C2H4O2", "C₂H₄O₂", "CH3-COOH"))
+mc("Wie heißt Ethansäure im Alltag?", ["Essigsäure", "Ameisensäure", "Zitronensäure", "Milchsäure"], 0,
+   "Speiseessig ist eine verdünnte Ethansäure-Lösung mit mindestens 5 % Essigsäure.", "Sie steckt im Salatdressing.")
+cloze("Bei der Essigsäuregärung oxidieren Essigsäurebakterien ___ mit Sauerstoff zu Ethansäure und Wasser.", [["Ethanol", "Alkohol"]],
+      "C₂H₅OH + O₂ → CH₃COOH + H₂O. Darum wird offener Wein mit der Zeit sauer.", "Woraus wird Weinessig gemacht?")
+mc("Welche Gleichung beschreibt die Essigsäuregärung?", ["C₂H₅OH + O₂ → CH₃COOH + H₂O", "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂",
+                                                         "CH₃COOH + NaOH → CH₃COONa + H₂O", "C₂H₄ + H₂O → C₂H₅OH"], 0,
+   "Die zweite Gleichung ist die alkoholische Gärung, die dritte eine Neutralisation, die vierte eine Addition.", "Ausgangsstoff ist Ethanol.")
+tf("Die Essigsäuregärung braucht Sauerstoff.", True,
+   "Richtig. Anders als die alkoholische Gärung läuft sie nur mit Sauerstoff aus der Luft (aerob).", "Offener oder verschlossener Wein?")
+mc("Warum wird eine offene Weinflasche nach einigen Tagen sauer?", ["Bakterien wandeln Ethanol mit Luftsauerstoff in Essigsäure um.",
+                                                                  "Der Zucker wird zu Salz.", "Das Wasser verdunstet und wird sauer.",
+                                                                  "Das Glas gibt Säure ab."], 0,
+   "Essigsäurebakterien sind überall in der Luft. Sie brauchen Ethanol und Sauerstoff.", "Essigsäuregärung")
+mc("Welches Atom der Carboxygruppe trägt eine positive Teilladung und kann als Proton abgegeben werden?", ["das H-Atom der OH-Gruppe",
+                                                                                                          "ein H-Atom der Methylgruppe",
+                                                                                                          "das C-Atom der Methylgruppe",
+                                                                                                          "das O-Atom der C=O-Gruppe"], 0,
+   "Die beiden O-Atome ziehen Elektronen an. Das H-Atom der OH-Gruppe ist stark positiv teilgeladen und wird als H⁺ abgegeben.",
+   "Nur ein H-Atom ist sauer.")
+mc("Welchen pH-Wert hat Speiseessig ungefähr?", ["etwa 2,5 bis 3", "etwa 7", "etwa 10", "etwa 13"], 0,
+   "Speiseessig ist sauer, Universalindikator färbt sich orange bis rot.", "Essig ist sauer.")
+mc("Welche Teilchen sind in einer Ethansäure-Lösung für die saure Wirkung verantwortlich?", ["Oxonium-Ionen (H₃O⁺)", "Hydroxid-Ionen (OH⁻)",
+                                                                                            "Natrium-Ionen", "Ethanol-Moleküle"], 0,
+   "CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺. Die Oxonium-Ionen machen die Lösung sauer.", "Sauer wird es durch H⁺ bzw. H₃O⁺.")
+mc("Warum nennt man Ethansäure eine schwache Säure?", ["Nur ein kleiner Teil der Moleküle gibt in Wasser Protonen ab.",
+                                                       "Sie riecht nur schwach.", "Sie ist immer stark verdünnt.", "Sie hat nur ein C-Atom."], 0,
+   "In Essig liegt der größte Teil als CH₃COOH-Moleküle vor. Salzsäure gibt dagegen fast alle Protonen ab.", "Wie viele Moleküle reagieren?")
+tf("Ethansäure-Lösung leitet den elektrischen Strom, reine Ethansäure dagegen kaum.", True,
+   "Richtig. Erst in Wasser entstehen Ionen (Acetat- und Oxonium-Ionen), die den Strom leiten.", "Wo entstehen Ionen?")
+cloze("Die Salze der Ethansäure heißen Ethanoate oder ___.", [["Acetate", "Acetat", "Azetate"]],
+      "Zum Beispiel Natriumacetat (CH₃COONa) oder Calciumacetat.", "von lateinisch acetum = Essig")
+mc("Was entsteht, wenn Ethansäure-Lösung mit Magnesium reagiert?", ["Magnesiumacetat und Wasserstoff", "Magnesiumoxid und Wasser",
+                                                                     "Magnesiumcarbonat und Sauerstoff", "nur Wasser"], 0,
+   "2 CH₃COOH + Mg → (CH₃COO)₂Mg + H₂. Wie bei anderen sauren Lösungen bilden unedle Metalle ein Salz und Wasserstoff.",
+   "Säure + unedles Metall")
+mc("Wie weist man das Gas nach, das bei der Reaktion von Essig mit Magnesium entsteht?", ["Knallgasprobe", "Kalkwasserprobe", "Glimmspanprobe",
+                                                                                        "Bromwasser"], 0,
+   "Es entsteht Wasserstoff. Hält man das Reagenzglas an eine Flamme, gibt es einen pfeifenden Knall.", "Welches Gas entsteht mit unedlen Metallen?")
+mc("Was beobachtet man, wenn man Essig auf Kalk (Calciumcarbonat) tropft?", ["Es schäumt, weil Kohlenstoffdioxid entsteht.",
+                                                                            "Es entsteht ein brennbares Gas.", "Der Kalk wird blau.", "Nichts."], 0,
+   "2 CH₃COOH + CaCO₃ → (CH₃COO)₂Ca + H₂O + CO₂. Das Calciumacetat ist löslich, der Kalk verschwindet.", "Säure und Carbonat")
+mc("Warum kann man mit Essig einen Wasserkocher entkalken?", ["Die Säure wandelt den unlöslichen Kalk in ein lösliches Salz um.",
+                                                             "Essig schmilzt den Kalk.", "Essig verdünnt den Kalk.", "Essig färbt den Kalk unsichtbar."], 0,
+   "Aus Calciumcarbonat wird lösliches Calciumacetat, dazu entstehen Wasser und CO₂.", "Was passiert mit Kalk in Säure?")
+cloze("Ethansäure + Natronlauge → Natriumacetat + ___", [["Wasser"]],
+      "CH₃COOH + NaOH → CH₃COONa + H₂O. Das ist eine Neutralisation.", "Säure + Lauge → Salz + ...")
+mc("Was steckt in vielen wiederverwendbaren Wärmekissen?", ["eine übersättigte Natriumacetat-Lösung", "Essigsäure", "Ethanol", "Kochsalz"], 0,
+   "Beim Knicken des Metallplättchens kristallisiert das Natriumacetat schlagartig aus und gibt dabei Wärme ab. Im heißen Wasser löst es sich wieder.",
+   "Ein Salz der Essigsäure")
+mc("Wie lautet die allgemeine Formel der Alkansäuren?", ["CₙH₂ₙ₊₁COOH", "CₙH₂ₙ₊₁OH", "CₙH₂ₙ₊₂", "CₙH₂ₙ"], 0,
+   "Zum Beispiel Ethansäure: n = 1, CH₃COOH. Bei Methansäure ist n = 0: HCOOH.", "Alkylrest plus Carboxygruppe")
+match("Ordne jeder Formel den IUPAC-Namen zu.", [["HCOOH", "Methansäure"], ["CH₃COOH", "Ethansäure"], ["C₂H₅COOH", "Propansäure"],
+                                                 ["C₃H₇COOH", "Butansäure"]],
+      "Das C-Atom der Carboxygruppe zählt mit. C₂H₅COOH hat also drei C-Atome: Propansäure.", "Zähle alle C-Atome.")
+match("Ordne jeder Säure ihren Trivialnamen zu.", [["Methansäure", "Ameisensäure"], ["Ethansäure", "Essigsäure"], ["Butansäure", "Buttersäure"]],
+      "Trivialnamen sind alte Alltagsnamen. Sie verraten oft, wo die Säure vorkommt.", "Ameisen, Essig, Butter")
+mc("Wo kommt Methansäure (Ameisensäure) natürlich vor?", ["in Ameisen und Brennnesseln", "in Zitronen", "im Magensaft", "in Sprudelwasser"], 0,
+   "Ameisen versprühen sie zur Abwehr, Brennnesselhaare spritzen sie in die Haut. Sie wird auch als Entkalker verwendet.", "Der Name hilft.")
+mc("Nach welcher Säure riecht ranzige Butter?", ["Butansäure", "Ethansäure", "Methansäure", "Citronensäure"], 0,
+   "Butansäure (Buttersäure) entsteht, wenn Butterfett zersetzt wird. Sie riecht auch in Schweiß unangenehm.", "Der Trivialname verrät es.")
+match("Ordne jeder Carbonsäure ihr natürliches Vorkommen zu.", [["Citronensäure", "Zitrusfrüchte"], ["Milchsäure", "Joghurt und Sauerkraut"],
+                                              ["Oxalsäure", "Rhabarber"], ["Weinsäure", "Weintrauben"]],
+      "Diese Säuren enthalten alle Carboxygruppen und kommen in Lebensmitteln vor.", "Der Name hilft oft.")
+mc("Welche Aufgabe hat Propansäure (E 280) in Brot?", ["Sie hemmt Schimmelpilze und macht Brot länger haltbar.", "Sie färbt das Brot.",
+                                                      "Sie macht das Brot süß.", "Sie lässt den Teig aufgehen."], 0,
+   "Einige Carbonsäuren und ihre Salze sind zugelassene Konservierungsstoffe, etwa Propansäure, Sorbinsäure und Benzoesäure.",
+   "E-Nummern zwischen 200 und 299")
+mc("Was sind Fettsäuren?", ["langkettige Carbonsäuren, die in Fetten gebunden sind", "Säuren aus Fett und Salz", "kurzkettige Alkohole",
+                            "anorganische Säuren"], 0,
+   "Beispiele sind Palmitinsäure (16 C-Atome) und Stearinsäure (18 C-Atome). Ölsäure hat zusätzlich eine Doppelbindung.", "lange Ketten")
+tf("Langkettige Fettsäuren wie Stearinsäure lösen sich sehr gut in Wasser.", False,
+   "Falsch. Der lange unpolare Rest überwiegt. Nur kurzkettige Carbonsäuren wie Ethansäure mischen sich gut mit Wasser.", "polare und unpolare Anteile")
+mc("Warum siedet Ethansäure (118 °C) höher als Ethanol (78 °C)?", ["Ethansäure-Moleküle bilden mehr und stärkere Wasserstoffbrücken.",
+                                                                  "Ethansäure ist ein Salz.", "Ethansäure ist ein Alkan.", "Ethansäure ist leichter."], 0,
+   "Die Carboxygruppe hat zwei O-Atome und eine stark polare OH-Gruppe. Je zwei Moleküle können sich doppelt verbinden.", "Zwei O-Atome in der Carboxygruppe")
+mc("Was ist Eisessig?", ["reine, wasserfreie Ethansäure, die schon bei 17 °C erstarrt", "gefrorener Speiseessig", "Essig mit Eiswürfeln",
+                         "eine Lösung von Essig in Ethanol"], 0,
+   "Reine Ethansäure erstarrt bei 17 °C zu eisartigen Kristallen. Sie ist stark ätzend.", "Name nach dem Aussehen")
+mc("Welche Gefahr geht von Essigessenz (etwa 25 % Ethansäure) aus?", ["Sie verursacht Verätzungen an Haut und Augen.", "Sie ist explosiv.",
+                                                                    "Sie ist radioaktiv.", "Sie hat keine Gefahren."], 0,
+   "Konzentrierte Säuren sind ätzend. Essigessenz verdünnt man vor dem Gebrauch und bewahrt sie außer Reichweite von Kindern auf.",
+   "Konzentration zählt.")
+multi("Welche Eigenschaften hat eine Ethansäure-Lösung?", ["Sie färbt Universalindikator rot bis orange.", "Sie reagiert mit Magnesium unter Gasentwicklung.",
+                                                          "Sie leitet den elektrischen Strom.", "Sie färbt Universalindikator blau."], [0, 1, 2],
+      "Das sind typische Eigenschaften saurer Lösungen. Blau zeigt basische Lösungen an.", "Typische Eigenschaften saurer Lösungen")
+order("Ordne nach steigendem Sauerstoffanteil im Molekül.", ["Ethan", "Ethanol", "Ethansäure"],
+      "Ethan (C₂H₆) hat kein O-Atom, Ethanol (C₂H₅OH) eines in der Hydroxygruppe, Ethansäure (CH₃COOH) zwei in der Carboxygruppe.", "Zähle die O-Atome.")
+calc("Wie groß ist die molare Masse von Ethansäure (CH₃COOH)? C = 12 g/mol, H = 1 g/mol, O = 16 g/mol.", "60 g/mol",
+     "M = 2 · 12 + 4 · 1 + 2 · 16 = 60 g/mol.", "Zwei C, vier H, zwei O")
+num("Wie viel Gramm Ethansäure sind in 1 kg Speiseessig mit 5 % Ethansäure enthalten?", G("50"),
+    "5 % von 1000 g sind 50 g.", "5 % von 1000 g")
+num("Welche Stoffmenge sind 30 g Ethansäure? M(CH₃COOH) = 60 g/mol.", ["0,5 mol"], "n = m : M = 30 g : 60 g/mol = 0,5 mol.", "n = m : M")
+word("Wie heißt die funktionelle Gruppe –COOH?", ["Carboxygruppe", "Carboxylgruppe", "Carboxy-Gruppe", "Carboxyl-Gruppe"],
+     "Carboxy setzt sich aus carbonyl (C=O) und hydroxy (–OH) zusammen.", "Es beginnt mit Carboxy.")
+short("Wie heißt das Salz aus Ethansäure und Natronlauge?", ["Natriumacetat", "Natriumethanoat", "Natriumazetat"],
+      "CH₃COOH + NaOH → CH₃COONa + H₂O. Das Salz heißt Natriumacetat oder Natriumethanoat.", "Natrium + Salzname der Essigsäure")
+mc("Lea gibt einige Tropfen Essig in Rotkohlsaft. Welche Farbe erwartet sie?", ["rot bis rosa", "blau", "grün", "gelb"], 0,
+   "Rotkohlsaft ist ein Indikator: sauer rot, neutral violett, basisch blau bis grün.", "Essig ist sauer.")
+tf("Carbonsäuren gehören zu den organischen Verbindungen.", True,
+   "Richtig. Sie enthalten Kohlenstoff-Ketten mit einer Carboxygruppe.", "Kohlenstoffketten")
+mc("Wie viele Kohlenstoff-Atome hat Butansäure?", ["4", "3", "5", "2"], 0, "But- steht für vier C-Atome, das Carboxy-C zählt mit: C₃H₇COOH.",
+   "But- wie bei Butan")
+mc("Welche Aussage über Methansäure stimmt?", ["Sie ist die einfachste Carbonsäure, HCOOH.", "Sie hat zwei C-Atome.", "Sie ist ein Alkohol.",
+                                              "Sie ist basisch."], 0,
+   "An der Carboxygruppe hängt nur ein H-Atom. Sie ist etwas stärker sauer als Ethansäure.", "Meth- heißt ein C-Atom.")
+match("Ordne zu: Alkohol oder Carbonsäure?", [["Propan-1-ol", "Alkohol"], ["Propansäure", "Carbonsäure"]],
+      "-ol zeigt die Hydroxygruppe, -säure die Carboxygruppe.", "Endung -ol oder -säure")
+mc("Was passiert mit dem pH-Wert, wenn man Essig mit viel Wasser verdünnt?", ["Er steigt in Richtung 7.", "Er sinkt unter 0.",
+                                                                             "Er bleibt genau gleich.", "Er steigt über 7."], 0,
+   "Verdünnen senkt die Konzentration der Oxonium-Ionen. Die Lösung wird weniger sauer, aber nie basisch.", "weniger sauer")
+mc("Welcher Stoff ist der Ausgangsstoff für Weinessig?", ["Wein (Ethanol)", "Ameisen", "Kalk", "Erdgas"], 0,
+   "Essigsäurebakterien wandeln das Ethanol im Wein zu Essigsäure um.", "Der Name verrät es.")
+tf("Die Carboxygruppe enthält eine C=O-Doppelbindung und eine OH-Gruppe.", True,
+   "Richtig. Beide sitzen am selben C-Atom: –C(=O)–OH, kurz –COOH.", "Carbonyl + Hydroxy")
+mc("Welche Carbonsäure versteckt sich hinter der Angabe E 330 auf vielen Lebensmitteln?", ["Citronensäure", "Ameisensäure", "Buttersäure",
+                                                                                           "Stearinsäure"], 0,
+   "Citronensäure wird als Säuerungsmittel verwendet. Sie ist auch in vielen Entkalkern enthalten.", "Sie kommt in Zitronen vor.")
+free("Beschreibe zwei Versuche, mit denen du zeigen kannst, dass eine Ethansäure-Lösung typische Eigenschaften einer sauren Lösung hat. "
+     "Gib jeweils Beobachtung und Wortgleichung an.",
+     "1. Magnesiumband in Ethansäure-Lösung: Es bilden sich Gasbläschen, die Knallgasprobe ist positiv. Ethansäure + Magnesium → "
+     "Magnesiumacetat + Wasserstoff. 2. Kalk (Calciumcarbonat) in Ethansäure-Lösung: Es schäumt, das Gas trübt Kalkwasser. "
+     "Ethansäure + Calciumcarbonat → Calciumacetat + Wasser + Kohlenstoffdioxid. Auch möglich: Universalindikator wird rot.",
+     ["zwei passende Versuche", "Beobachtungen", "Nachweis der Gase", "Wortgleichungen"])
+
+
+# ------------------------------------------------------------------ Ammoniak und Säure-Base-Theorie nach Brønsted (Kl. 10)
+new_topic("bronsted", "Ammoniak und Säure-Base-Reaktionen nach Brønsted", "10")
+formel("Gib die Formel von Ammoniak an.", "NH₃", "Ein Stickstoff-Atom ist mit drei Wasserstoff-Atomen verbunden.", "Stickstoff und drei H")
+multi("Welche Eigenschaften hat Ammoniak?", ["farbloses Gas", "stechender Geruch", "sehr gut wasserlöslich", "dichter als Luft"], [0, 1, 2],
+      "Ammoniak (M = 17 g/mol) ist leichter als Luft (etwa 29 g/mol). Es ist giftig und reizt Augen und Atemwege.", "Drei Aussagen stimmen.")
+mc("Wo riecht man Ammoniak im Alltag?", ["im Stall und bei Gülle", "an frischen Zitronen", "an einer Kerzenflamme", "an frischem Brot"], 0,
+   "Ammoniak entsteht, wenn Bakterien Eiweiße und Harnstoff abbauen.", "Tierhaltung")
+mc("Wofür wird der größte Teil des Ammoniaks verwendet?", ["zur Herstellung von Düngemitteln", "als Treibstoff für Autos",
+                                                           "als Speisewürze", "zum Löschen von Bränden"], 0,
+   "Aus Ammoniak stellt man Stickstoffdünger wie Ammoniumnitrat und Harnstoff her. Er sichert die Ernährung vieler Menschen.", "Landwirtschaft")
+mc("Wie heißt das großtechnische Verfahren zur Herstellung von Ammoniak aus Stickstoff und Wasserstoff?", ["Haber-Bosch-Verfahren", "Hochofenprozess",
+                                                                                                         "Destillation", "Elektrolyse"], 0,
+   "N₂ + 3 H₂ ⇌ 2 NH₃. Das Verfahren arbeitet bei hohem Druck, etwa 450 °C und mit einem Eisenkatalysator.", "Zwei Chemiker gaben ihm den Namen.")
+cloze("Ammoniak-Synthese: N₂ + ___ H₂ ⇌ 2 NH₃", [["3", "drei"]], "Rechts stehen 2 · 3 = 6 H-Atome, also braucht man links 3 H₂.", "Zähle die H-Atome rechts.")
+mc("Wie ist das Ammoniak-Molekül gebaut?", ["pyramidenförmig mit einem freien Elektronenpaar am Stickstoff-Atom",
+                                            "flach und dreieckig ohne freies Elektronenpaar", "linear wie CO₂", "ringförmig"], 0,
+   "Die drei N–H-Bindungen und das freie Elektronenpaar stoßen sich ab. Das Molekül hat die Form einer dreiseitigen Pyramide.",
+   "Stickstoff hat fünf Valenzelektronen, drei sind in Bindungen.")
+mc("Welches Atom im Ammoniak-Molekül trägt die negative Teilladung?", ["das Stickstoff-Atom", "ein Wasserstoff-Atom", "alle gleichmäßig", "keines"], 0,
+   "Stickstoff ist elektronegativer als Wasserstoff. Die H-Atome sind δ+, das N-Atom ist δ−.", "Vergleiche die Elektronegativität.")
+tf("Das Ammoniak-Molekül ist ein Dipol.", True,
+   "Richtig. Die Bindungen sind polar, und wegen der Pyramidenform heben sich die Ladungsverschiebungen nicht auf.", "Pyramide, nicht linear")
+mc("Was zeigt der Springbrunnenversuch mit Ammoniak?", ["Ammoniak löst sich extrem gut in Wasser.", "Ammoniak ist brennbar.",
+                                                        "Ammoniak ist schwerer als Luft.", "Ammoniak ist unlöslich."], 0,
+   "Ein paar Tropfen Wasser lösen so viel Ammoniak, dass im Kolben ein Unterdruck entsteht. Das Wasser schießt als Springbrunnen hinein.",
+   "Unterdruck im Kolben")
+mc("Welche Farbe zeigt Phenolphthalein im Springbrunnenversuch mit Ammoniak?", ["pink (rotviolett)", "farblos", "gelb", "grün"], 0,
+   "Ammoniak-Lösung ist basisch. Phenolphthalein ist in sauren und neutralen Lösungen farblos, in basischen pink.", "Ammoniak-Lösung ist basisch.")
+mc("Was ist nach Brønsted eine Säure?", ["ein Teilchen, das Protonen abgibt (Protonendonator)", "ein Teilchen, das Protonen aufnimmt",
+                                         "ein Stoff, der Hydroxid-Ionen bildet", "ein Stoff, der sauer schmeckt"], 0,
+   "Brønsted betrachtet Teilchen. Eine Säure gibt ein Proton (H⁺) an ein anderes Teilchen ab.", "Donator = Spender")
+mc("Was ist nach Brønsted eine Base?", ["ein Teilchen, das Protonen aufnimmt (Protonenakzeptor)", "ein Teilchen, das Protonen abgibt",
+                                        "ein Stoff, der sauer ist", "ein Metall-Atom"], 0,
+   "Eine Base braucht ein freies Elektronenpaar, an das sie das Proton binden kann, zum Beispiel NH₃ oder OH⁻.", "Akzeptor = Empfänger")
+match("Ordne die Begriffe der Säure-Base-Theorie nach Brønsted zu.", [["Protonendonator", "Brønsted-Säure"], ["Protonenakzeptor", "Brønsted-Base"],
+                                 ["Protonenübertragung", "Säure-Base-Reaktion (Protolyse)"]],
+      "Bei jeder Säure-Base-Reaktion nach Brønsted wandert ein Proton von der Säure zur Base.", "Donator gibt, Akzeptor nimmt.")
+tf("Eine Brønsted-Säure kann nur reagieren, wenn gleichzeitig eine Base das Proton aufnimmt.", True,
+   "Richtig. Protonen liegen nie frei vor. Säure und Base reagieren immer gemeinsam (Donator-Akzeptor-Prinzip).", "Donator und Akzeptor")
+cloze("Chlorwasserstoff reagiert mit Wasser: HCl + H₂O → ___ + Cl⁻", [["H3O+", "H₃O⁺", "H3O⁺", "Oxonium-Ion", "Oxoniumion"]],
+      "Das HCl-Molekül gibt ein Proton an ein Wasser-Molekül ab. Es entsteht ein Oxonium-Ion.", "Wasser nimmt ein Proton auf.")
+mc("Welches Teilchen ist bei HCl + H₂O → H₃O⁺ + Cl⁻ die Brønsted-Base?", ["das Wasser-Molekül", "das HCl-Molekül", "das Chlorid-Ion",
+                                                                        "das Oxonium-Ion"], 0,
+   "Das Wasser-Molekül nimmt das Proton auf und wird zum Oxonium-Ion.", "Wer nimmt das Proton auf?")
+mc("Welches Teilchen ist bei NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ die Brønsted-Säure?", ["das Wasser-Molekül", "das Ammoniak-Molekül", "das Ammonium-Ion",
+                                                                          "das Hydroxid-Ion"], 0,
+   "Hier gibt das Wasser-Molekül ein Proton an das Ammoniak-Molekül ab. Wasser wirkt also als Säure.", "Wer gibt das Proton ab?")
+cloze("Ammoniak reagiert mit Wasser: NH₃ + H₂O ⇌ NH₄⁺ + ___", [["OH-", "OH⁻", "Hydroxid-Ion", "Hydroxidion"]],
+      "Es entstehen Ammonium-Ionen und Hydroxid-Ionen. Deshalb ist Ammoniak-Lösung basisch.", "Was bleibt vom Wasser übrig?")
+formel("Gib die Formel des Ammonium-Ions an.", "NH₄⁺", "Ammoniak nimmt ein Proton auf: NH₃ + H⁺ → NH₄⁺.", "Ammoniak plus ein Proton",
+       extra=("NH4+",))
+formel("Gib die Formel des Oxonium-Ions an.", "H₃O⁺", "Ein Wasser-Molekül hat ein Proton aufgenommen: H₂O + H⁺ → H₃O⁺.", "Wasser plus ein Proton",
+       extra=("H3O+",))
+mc("Was beobachtet man, wenn sich Chlorwasserstoff-Gas und Ammoniak-Gas treffen?", ["Es bildet sich weißer Rauch.", "Es entsteht eine blaue Flamme.",
+                                                                                     "Es entsteht ein brauner Niederschlag.", "Es passiert nichts."], 0,
+   "HCl + NH₃ → NH₄Cl. Der weiße Rauch besteht aus feinen Ammoniumchlorid-Kristallen.", "Es entsteht ein festes Salz.")
+short("Wie heißt das Salz, das aus Ammoniak und Chlorwasserstoff entsteht?", ["Ammoniumchlorid", "Salmiak", "NH4Cl"],
+      "NH₃ + HCl → NH₄Cl. Ammoniumchlorid heißt auch Salmiak.", "Ammonium + Chlorid")
+mc("Welche Teilchen bilden die korrespondierenden Säure-Base-Paare bei HCl + NH₃ → NH₄⁺ + Cl⁻?", ["HCl/Cl⁻ und NH₄⁺/NH₃",
+                                                                                                "HCl/NH₃ und NH₄⁺/Cl⁻", "HCl/NH₄⁺ und NH₃/Cl⁻",
+                                                                                                "es gibt keine Paare"], 0,
+   "Ein korrespondierendes Paar unterscheidet sich genau um ein Proton: HCl gibt ein Proton ab und wird zu Cl⁻, NH₃ nimmt eines auf und wird NH₄⁺.",
+   "Paarpartner unterscheiden sich um ein H⁺.")
+match("Ordne jeder Brønsted-Säure ihre korrespondierende Base zu.", [["HCl", "Cl⁻"], ["H₃O⁺", "H₂O"], ["NH₄⁺", "NH₃"], ["H₂O", "OH⁻"]],
+      "Die korrespondierende Base ist das, was nach Abgabe eines Protons übrig bleibt.", "Ein H⁺ weniger")
+mc("Was ist ein Ampholyt?", ["ein Teilchen, das je nach Partner als Säure oder als Base reagieren kann", "ein besonders starkes Salz",
+                             "ein Teilchen ohne Elektronen", "ein Indikator"], 0,
+   "Das Wasser-Molekül ist ein Ampholyt: Mit HCl ist es Base, mit NH₃ ist es Säure.", "griechisch amphoteros = beides")
+tf("Das Wasser-Molekül kann sowohl Protonen abgeben als auch aufnehmen.", True,
+   "Richtig. Wasser ist ein Ampholyt. Es kann zu H₃O⁺ oder zu OH⁻ werden.", "Ampholyt")
+mc("Wie unterscheidet sich das Säurekonzept von Arrhenius von dem nach Brønsted?",
+   ["Arrhenius beschreibt Stoffe, die in Wasser H⁺- bzw. OH⁻-Ionen bilden, Brønsted beschreibt Teilchen als Protonendonatoren und -akzeptoren.",
+    "Beide sind genau gleich.", "Brønsted kennt keine Basen.", "Arrhenius betrachtet nur Gase."], 0,
+   "Nach Brønsted kann auch Ammoniak ohne OH-Gruppe eine Base sein, weil es Protonen aufnimmt.", "Stoffebene und Teilchenebene")
+tf("Nach Brønsted ist das Ammoniak-Molekül eine Base, obwohl es keine Hydroxid-Ionen enthält.", True,
+   "Richtig. Es nimmt mit seinem freien Elektronenpaar ein Proton auf.", "Protonenakzeptor")
+mc("Wie weist man Ammonium-Ionen in einem Salz nach?", ["Mit Natronlauge erwärmen: Entweichendes Ammoniak färbt feuchtes Indikatorpapier blau.",
+                                                        "Mit Kalkwasser: Die Lösung wird trüb.", "Mit einem glimmenden Span: Er flammt auf.",
+                                                        "Mit Bromwasser: Es wird entfärbt."], 0,
+   "NH₄⁺ + OH⁻ → NH₃ + H₂O. Das Ammoniak-Gas ist am Geruch und am Farbumschlag des feuchten Indikatorpapiers zu erkennen.",
+   "Eine Lauge setzt Ammoniak frei.")
+order("Bringe die Schritte des Ammonium-Nachweises in die richtige Reihenfolge.",
+      ["Probe in ein Reagenzglas geben", "Natronlauge zugeben", "vorsichtig erwärmen", "feuchtes Indikatorpapier über die Öffnung halten",
+       "Blaufärbung zeigt Ammonium-Ionen an"],
+      "Die Lauge entreißt den Ammonium-Ionen ein Proton. Das Ammoniak entweicht beim Erwärmen.", "Lauge vor dem Erwärmen")
+mc("Was beobachtet man beim Erhitzen von Ammoniumchlorid im Reagenzglas?", ["Es verschwindet unten und setzt sich weiter oben als weißer Belag wieder ab.",
+                                                                            "Es wird schwarz.", "Es schmilzt zu einer blauen Flüssigkeit.",
+                                                                            "Es bleibt unverändert."], 0,
+   "NH₄Cl zerfällt beim Erhitzen in NH₃ und HCl. Im kühleren Teil des Glases verbinden sich beide wieder zu NH₄Cl.", "Zerfall und Rückbildung")
+tf("Der Zerfall von Ammoniumchlorid beim Erhitzen ist umkehrbar.", True,
+   "Richtig. NH₄Cl ⇌ NH₃ + HCl. Beim Abkühlen bildet sich wieder Ammoniumchlorid.", "Was passiert im kühleren Teil des Glases?")
+mc("Welche Reaktion läuft nach Brønsted bei jeder Neutralisation einer sauren mit einer basischen Lösung ab?", ["H₃O⁺ + OH⁻ → 2 H₂O",
+                                                                                                             "Na⁺ + Cl⁻ → NaCl", "H₂ + O₂ → H₂O₂",
+                                                                                                             "NH₃ + H₂O → NH₄⁺ + OH⁻"], 0,
+   "Das Oxonium-Ion gibt ein Proton an das Hydroxid-Ion ab. Es entstehen zwei Wasser-Moleküle.", "Oxonium- und Hydroxid-Ionen")
+mc("Welche Teilchen verursachen die basische Reaktion einer Ammoniak-Lösung?", ["Hydroxid-Ionen", "Ammonium-Ionen", "Chlorid-Ionen", "Oxonium-Ionen"], 0,
+   "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Die Hydroxid-Ionen machen die Lösung basisch.", "Was macht Lösungen basisch?")
+match("Ordne jedem Teilchen seinen Namen zu.", [["H₃O⁺", "Oxonium-Ion"], ["OH⁻", "Hydroxid-Ion"], ["NH₄⁺", "Ammonium-Ion"], ["Cl⁻", "Chlorid-Ion"]],
+      "Positive Ionen aus Molekülen heißen oft -onium: Oxonium, Ammonium.", "-onium für positive Ionen")
+mc("Wie viele Valenzelektronen hat ein Stickstoff-Atom?", ["5", "3", "7", "4"], 0,
+   "Stickstoff steht in der V. Hauptgruppe. Drei Elektronen bilden Bindungen zu H, zwei bilden das freie Elektronenpaar.", "Hauptgruppe V")
+mc("Wo hat das Ammoniak-Molekül sein freies Elektronenpaar?", ["am Stickstoff-Atom", "an einem Wasserstoff-Atom", "zwischen zwei H-Atomen", "es hat keines"], 0,
+   "Mit diesem Elektronenpaar bindet Ammoniak ein Proton und wird zum Ammonium-Ion.", "Am Atom mit fünf Valenzelektronen")
+num("Welche Stoffmenge sind 34 g Ammoniak? M(NH₃) = 17 g/mol.", ["2 mol"], "n = m : M = 34 g : 17 g/mol = 2 mol.", "n = m : M")
+mc("Warum kann man Ammoniak-Gas in einem umgedrehten Gefäß (Öffnung nach unten) auffangen?", ["Es ist leichter als Luft.", "Es ist schwerer als Luft.",
+                                                                                            "Es löst sich in Luft.", "Es ist flüssig."], 0,
+   "Ammoniak (17 g/mol) ist leichter als Luft (etwa 29 g/mol) und steigt nach oben.", "Vergleiche die molaren Massen.")
+mc("Welche Aussage über die Säure-Base-Reaktion HCl + H₂O → H₃O⁺ + Cl⁻ stimmt?", ["Chlorwasserstoff ist Protonendonator, Wasser Protonenakzeptor.",
+                                                                                 "Wasser ist Protonendonator.", "Chlorid-Ionen geben Protonen ab.",
+                                                                                 "Es werden Elektronen übertragen."], 0,
+   "Bei Säure-Base-Reaktionen werden Protonen übertragen, bei Redoxreaktionen Elektronen.", "Wer gibt das H⁺ ab?")
+match("Was wird übertragen?", [["Säure-Base-Reaktion", "Protonen"], ["Redoxreaktion", "Elektronen"]],
+      "Beide folgen dem Donator-Akzeptor-Prinzip: Ein Teilchen gibt ab, ein anderes nimmt auf.", "H⁺ oder e⁻")
+word("Wie heißt das Fachwort für einen Protonenspender?", ["Protonendonator", "Donator"], "Donator kommt vom lateinischen donare = schenken.",
+     "Es beginnt mit Protonen.")
+word("Wie heißt ein Teilchen, das je nach Reaktionspartner Säure oder Base sein kann?", ["Ampholyt", "Ampholyte"],
+     "Wasser ist das wichtigste Beispiel für einen Ampholyten.", "Es beginnt mit Amph.")
+mc("Welches Teilchen kann nach Brønsted KEINE Base sein?", ["NH₄⁺", "NH₃", "OH⁻", "H₂O"], 0,
+   "Das Ammonium-Ion hat kein freies Elektronenpaar mehr am Stickstoff und kann kein weiteres Proton aufnehmen. Es ist eine Säure.",
+   "Eine Base braucht ein freies Elektronenpaar.")
+mc("Ben hält einen Glasstab mit konzentrierter Salzsäure über eine offene Ammoniak-Flasche. Was sieht er?", ["weißen Rauch",
+                                                                                                            "eine grüne Flamme", "Eisbildung", "nichts"], 0,
+   "Aus beiden Flüssigkeiten entweichen Gase (HCl und NH₃). Sie reagieren in der Luft zu festem Ammoniumchlorid.", "Zwei Gase bilden ein Salz.")
+multi("Welche Teilchen sind Brønsted-Säuren?", ["HCl", "H₃O⁺", "NH₄⁺", "Cl⁻"], [0, 1, 2],
+      "Alle drei können ein Proton abgeben. Das Chlorid-Ion ist die korrespondierende Base von HCl.", "Wer hat ein abspaltbares H⁺?")
+mc("Welcher Dünger enthält Ammonium-Ionen?", ["Ammoniumnitrat", "Kaliumchlorid", "Calciumcarbonat", "Natriumchlorid"], 0,
+   "Ammoniumnitrat (NH₄NO₃) liefert den Pflanzen Stickstoff gleich zweimal: im Ammonium und im Nitrat.", "Der Name verrät es.")
+tf("Ammoniak-Lösung färbt Universalindikator rot.", False,
+   "Falsch. Ammoniak-Lösung ist basisch und färbt Universalindikator blau.", "Ammoniak ist eine Base.")
+free("Formuliere die Reaktionsgleichung von Ammoniak mit Wasser. Kennzeichne Säure und Base, den Protonenübergang und die beiden "
+     "korrespondierenden Säure-Base-Paare.",
+     "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Wasser gibt ein Proton ab und ist die Säure (Protonendonator). Ammoniak nimmt das Proton auf und ist die "
+     "Base (Protonenakzeptor). Korrespondierende Paare: NH₄⁺/NH₃ und H₂O/OH⁻.",
+     ["richtige Gleichung", "Wasser als Säure, Ammoniak als Base", "Protonenübergang gekennzeichnet", "beide Paare"])
+
+
+# ------------------------------------------------------------------ Redoxreaktionen und galvanische Zelle (Kl. 10)
+new_topic("redox", "Redoxreaktionen, Oxidationszahlen und Daniell-Element", "10")
+mc("Was ist eine Oxidation im erweiterten Sinn?", ["eine Elektronenabgabe", "eine Elektronenaufnahme", "eine Protonenabgabe",
+                                                   "immer eine Reaktion mit Sauerstoff"], 0,
+   "Früher hieß Oxidation nur „Reaktion mit Sauerstoff“. Heute gilt: Ein Teilchen, das Elektronen abgibt, wird oxidiert.", "OIL: Oxidation is loss")
+mc("Was ist eine Reduktion im erweiterten Sinn?", ["eine Elektronenaufnahme", "eine Elektronenabgabe", "eine Protonenaufnahme",
+                                                   "eine Abgabe von Wärme"], 0,
+   "Ein Teilchen, das Elektronen aufnimmt, wird reduziert. Seine Oxidationszahl wird kleiner.", "RIG: Reduction is gain")
+match("Ordne die Begriffe zu Redoxreaktionen zu.", [["Oxidationsmittel", "Elektronenakzeptor, wird selbst reduziert"],
+                                 ["Reduktionsmittel", "Elektronendonator, wird selbst oxidiert"],
+                                 ["Redoxreaktion", "Elektronenübertragung zwischen zwei Teilchen"]],
+      "Oxidation und Reduktion laufen immer gleichzeitig ab: Was einer abgibt, nimmt der andere auf.", "Donator gibt, Akzeptor nimmt.")
+tf("Bei einer Redoxreaktion laufen Oxidation und Reduktion immer gleichzeitig ab.", True,
+   "Richtig. Elektronen verschwinden nicht. Die abgegebenen Elektronen werden vom Reaktionspartner aufgenommen.", "Donator-Akzeptor-Prinzip")
+mc("Natrium reagiert mit Chlor: 2 Na + Cl₂ → 2 NaCl. Welcher Stoff wird oxidiert?", ["Natrium", "Chlor", "Natriumchlorid", "keiner"], 0,
+   "Jedes Natrium-Atom gibt ein Elektron ab (Na → Na⁺ + e⁻). Chlor nimmt die Elektronen auf und wird reduziert. Auch ohne Sauerstoff ist das eine Redoxreaktion.",
+   "Wer gibt Elektronen ab?")
+cloze("Teilgleichung der Oxidation: Mg → Mg²⁺ + ___ e⁻", [["2", "zwei"]],
+      "Ein Magnesium-Atom gibt zwei Valenzelektronen ab und wird zum zweifach positiv geladenen Ion.", "Ladung des Ions")
+cloze("Teilgleichung der Reduktion: Cu²⁺ + 2 e⁻ → ___", [["Cu", "Kupfer", "Kupfer-Atom", "Kupferatom"]],
+      "Das Kupfer-Ion nimmt zwei Elektronen auf und wird zum neutralen Kupfer-Atom.", "Aus dem Ion wird das Metall.")
+mc("Welche Oxidationszahl haben Atome in einem Element wie O₂, Fe oder Cl₂?", ["0", "+I", "−II", "+II"], 0,
+   "In Elementen sind die Elektronen gleichmäßig verteilt. Deshalb ist die Oxidationszahl immer null.", "Elemente sind ungeladen.")
+mc("Welche Oxidationszahl hat Sauerstoff in den meisten Verbindungen?", ["−II", "+II", "0", "−I"], 0,
+   "Sauerstoff ist sehr elektronegativ und zieht zwei Elektronen an sich. Ausnahme: In Peroxiden wie H₂O₂ hat er −I.", "Er braucht zwei Elektronen zum Oktett.")
+mc("Welche Oxidationszahl hat Wasserstoff in den meisten Verbindungen?", ["+I", "−I", "0", "+II"], 0,
+   "Wasserstoff ist meist der weniger elektronegative Partner und gibt sein Elektron formal ab.", "In H₂O hat O −II.")
+cloze("Die Summe aller Oxidationszahlen in einem neutralen Molekül ist ___.", [["0", "null"]],
+      "Beispiel H₂O: 2 · (+I) + (−II) = 0. Bei Ionen ist die Summe gleich der Ladung.", "Moleküle sind nach außen neutral.")
+mc("Welche Oxidationszahl hat Kohlenstoff in CO₂?", ["+IV", "+II", "−IV", "0"], 0, "x + 2 · (−II) = 0, also x = +IV.", "Jedes O hat −II.")
+mc("Welche Oxidationszahl hat Kohlenstoff in CO?", ["+II", "+IV", "−II", "0"], 0, "x + (−II) = 0, also x = +II.", "Ein O mit −II")
+mc("Welche Oxidationszahl hat Kohlenstoff in Methan (CH₄)?", ["−IV", "+IV", "0", "−I"], 0, "x + 4 · (+I) = 0, also x = −IV.", "Vier H mit je +I")
+mc("Welche Oxidationszahl hat Eisen in Fe₂O₃?", ["+III", "+II", "+VI", "−III"], 0, "2x + 3 · (−II) = 0, also 2x = 6 und x = +III.", "Drei O mit je −II")
+mc("Welche Oxidationszahl hat Schwefel in SO₂?", ["+IV", "+II", "−II", "+VI"], 0, "x + 2 · (−II) = 0, also x = +IV.", "Zwei O")
+mc("Welche Oxidationszahl hat Schwefel in Schwefelsäure (H₂SO₄)?", ["+VI", "+IV", "−II", "+II"], 0,
+   "2 · (+I) + x + 4 · (−II) = 0, also x = +VI.", "Zwei H und vier O")
+mc("Welche Oxidationszahl hat Stickstoff in Ammoniak (NH₃)?", ["−III", "+III", "0", "+V"], 0, "x + 3 · (+I) = 0, also x = −III.", "Drei H mit +I")
+mc("Welche Oxidationszahl hat Kupfer in Cu₂O?", ["+I", "+II", "−II", "0"], 0, "2x + (−II) = 0, also x = +I. In CuO hat Kupfer dagegen +II.",
+   "Zwei Cu teilen sich −II.")
+mc("Welche Oxidationszahl hat Mangan in Kaliumpermanganat (KMnO₄)?", ["+VII", "+IV", "+II", "−I"], 0,
+   "(+I) + x + 4 · (−II) = 0, also x = +VII. Kalium als Alkalimetall hat immer +I.", "K hat +I, vier O")
+match("Ordne jedem Teilchen die Oxidationszahl des Metalls zu.", [["Na⁺", "+I"], ["Mg²⁺", "+II"], ["Al³⁺", "+III"], ["Fe", "0"]],
+      "Bei einatomigen Ionen ist die Oxidationszahl gleich der Ladung. Elemente haben 0.", "Ladung = Oxidationszahl")
+tf("Wenn die Oxidationszahl eines Atoms steigt, wird es oxidiert.", True,
+   "Richtig. Elektronenabgabe macht die Oxidationszahl größer, zum Beispiel Fe (0) → Fe³⁺ (+III).", "Abgabe negativer Ladung")
+mc("CuO + H₂ → Cu + H₂O. Welches Element wird reduziert?", ["Kupfer (von +II auf 0)", "Wasserstoff (von 0 auf +I)", "Sauerstoff", "keines"], 0,
+   "Kupfer nimmt Elektronen auf. Wasserstoff wird oxidiert und ist das Reduktionsmittel.", "Wessen Oxidationszahl sinkt?")
+mc("Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂. Welcher Stoff ist das Reduktionsmittel?", ["Kohlenstoffmonooxid", "Eisenoxid", "Eisen", "Kohlenstoffdioxid"], 0,
+   "Der Kohlenstoff im CO wird von +II auf +IV oxidiert. CO gibt dabei Elektronen ab und reduziert das Eisen von +III auf 0.",
+   "Wer wird oxidiert?")
+mc("Was beobachtet man, wenn man einen Zinkstab in blaue Kupfersulfat-Lösung stellt?", ["Am Zink scheidet sich rotbraunes Kupfer ab, die Lösung wird heller.",
+                                                                                        "Es passiert nichts.", "Die Lösung wird rot.", "Das Zink wird blau."], 0,
+   "Zn + Cu²⁺ → Zn²⁺ + Cu. Das unedlere Zink gibt Elektronen an die Kupfer-Ionen ab.", "Das unedlere Metall gibt Elektronen ab.")
+tf("Ein Kupferblech in Zinksulfat-Lösung überzieht sich mit Zink.", False,
+   "Falsch. Kupfer ist edler als Zink und gibt keine Elektronen an Zink-Ionen ab. Es findet keine Reaktion statt.", "Wer ist edler?")
+mc("Ein Eisennagel liegt in Kupfersulfat-Lösung. Was passiert?", ["Er überzieht sich mit Kupfer.", "Er löst sich sofort ganz auf.",
+                                                                  "Er wird zu Gold.", "Nichts."], 0,
+   "Fe + Cu²⁺ → Fe²⁺ + Cu. Eisen ist unedler als Kupfer und reduziert die Kupfer-Ionen.", "Eisen ist unedler als Kupfer.")
+mc("Ein Kupferdraht hängt in Silbernitrat-Lösung. Was beobachtet man?", ["Es bilden sich glänzende Silberkristalle, die Lösung wird bläulich.",
+                                                                        "Das Kupfer wird weiß.", "Es entsteht ein Gas.", "Nichts."], 0,
+   "Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag. Kupfer ist unedler als Silber. Die entstehenden Kupfer-Ionen färben die Lösung blau.", "Kupfer ist unedler als Silber.")
+order("Ordne die Metalle nach abnehmender Neigung, Elektronen abzugeben (unedelstes zuerst).", ["Magnesium", "Zink", "Eisen", "Kupfer", "Silber", "Gold"],
+      "Das ist ein Ausschnitt aus der Redoxreihe der Metalle. Unedle Metalle sind starke Reduktionsmittel.", "Gold gibt Elektronen am schwersten ab.")
+mc("Welches Metall ist das stärkste Reduktionsmittel?", ["Magnesium", "Kupfer", "Silber", "Gold"], 0,
+   "Je unedler ein Metall, desto leichter gibt es Elektronen ab und desto stärker wirkt es als Reduktionsmittel.", "das unedelste")
+mc("Welches Metall-Ion nimmt am leichtesten Elektronen auf?", ["Ag⁺", "Mg²⁺", "Zn²⁺", "Fe²⁺"], 0,
+   "Ionen edler Metalle sind starke Oxidationsmittel. Silber-Ionen werden leicht zu Silber reduziert.", "Ionen edler Metalle")
+mc("Welche Regel gilt für Redoxreaktionen zwischen Metallen und Metall-Ionen?", ["Ein Metall reduziert die Ionen aller edleren Metalle.",
+                                                                                  "Ein Metall reduziert die Ionen aller unedleren Metalle.",
+                                                                                  "Metalle reagieren nie mit Metall-Ionen.", "Nur Gold reagiert."], 0,
+   "Zink reduziert Kupfer-Ionen, aber Kupfer reduziert keine Zink-Ionen.", "Das unedlere gibt ab.")
+mc("Was ist ein korrespondierendes Redoxpaar?", ["die reduzierte und die oxidierte Form eines Teilchens, z. B. Zn/Zn²⁺", "zwei gleiche Metalle",
+                                                 "ein Säure-Base-Paar", "zwei Elektronen"], 0,
+   "Zn und Zn²⁺ unterscheiden sich um zwei Elektronen. Bei jeder Redoxreaktion sind zwei Redoxpaare beteiligt.", "Unterschied: Elektronen")
+mc("Was ist das Grundprinzip einer galvanischen Zelle?", ["Oxidation und Reduktion laufen räumlich getrennt ab, die Elektronen fließen durch einen Draht.",
+                                                         "Strom zerlegt einen Stoff in Elemente.", "Ein Metall wird geschmolzen.",
+                                                         "Wärme wird in Licht umgewandelt."], 0,
+   "Durch die Trennung fließen die Elektronen über den äußeren Stromkreis und können ein Gerät antreiben.", "Getrennte Halbzellen")
+mc("Welche Energieumwandlung findet in einer galvanischen Zelle statt?", ["chemische Energie → elektrische Energie", "elektrische Energie → chemische Energie",
+                                                                        "Lichtenergie → chemische Energie", "Wärme → Lichtenergie"], 0,
+   "Die Redoxreaktion liefert die Energie. Bei der Elektrolyse ist es umgekehrt.", "Batterie")
+mc("Welche Halbzellen bilden das Daniell-Element?", ["Zink in Zinksulfat-Lösung und Kupfer in Kupfersulfat-Lösung",
+                                                    "Eisen in Wasser und Kupfer in Luft", "Silber in Salzsäure und Gold in Wasser",
+                                                    "Zink in Kupfersulfat-Lösung"], 0,
+   "Jedes Metall taucht in die Lösung seiner eigenen Ionen. Die Lösungen sind durch ein Diaphragma oder eine Salzbrücke verbunden.",
+   "Jedes Metall in der Lösung seiner Ionen")
+mc("Welche Elektrode ist im Daniell-Element der Minuspol?", ["die Zink-Elektrode", "die Kupfer-Elektrode", "das Diaphragma", "keine"], 0,
+   "Zink gibt Elektronen ab (Zn → Zn²⁺ + 2 e⁻). Dort entsteht ein Elektronenüberschuss, das ist der Minuspol.", "Wo werden Elektronen abgegeben?")
+match("Was passiert im Daniell-Element?", [["Zink-Halbzelle", "Oxidation: Zn → Zn²⁺ + 2 e⁻"], ["Kupfer-Halbzelle", "Reduktion: Cu²⁺ + 2 e⁻ → Cu"],
+                                           ["Draht", "Elektronen fließen vom Zink zum Kupfer"], ["Diaphragma", "Ionen wandern und schließen den Stromkreis"]],
+      "Ohne Diaphragma oder Salzbrücke würde der Stromkreis nicht geschlossen und kein Strom fließen.", "Elektronen im Draht, Ionen in der Lösung")
+mc("In welche Richtung fließen die Elektronen im äußeren Stromkreis des Daniell-Elements?", ["vom Zink zum Kupfer", "vom Kupfer zum Zink",
+                                                                                            "durch das Diaphragma", "gar nicht"], 0,
+   "Elektronen fließen vom Minuspol (Zink) zum Pluspol (Kupfer).", "Vom Minus- zum Pluspol")
+tf("Im Daniell-Element wird die Zink-Elektrode mit der Zeit leichter.", True,
+   "Richtig. Zink-Atome gehen als Zink-Ionen in Lösung. Die Kupfer-Elektrode wird schwerer, weil sich Kupfer abscheidet.", "Zink wird oxidiert.")
+mc("Welche Spannung liefert ein Daniell-Element ungefähr?", ["1,1 V", "230 V", "12 V", "0,001 V"], 0,
+   "Mit einer Lösung von 1 mol/l in beiden Halbzellen sind es etwa 1,1 Volt. Das reicht, um mit mehreren Zellen eine LED zu betreiben.",
+   "Etwas mehr als ein Volt")
+mc("Warum braucht das Daniell-Element ein Diaphragma oder eine Salzbrücke?", ["Damit Ionen wandern können und der Stromkreis geschlossen ist.",
+                                                                             "Damit die Lösungen sich vollständig mischen.", "Damit die Spannung auf 230 V steigt.",
+                                                                             "Damit Elektronen durch die Lösung fließen."], 0,
+   "Die Lösungen dürfen sich nicht mischen, sonst reagiert Zink direkt mit Kupfer-Ionen und es entsteht nur Wärme. Ionen müssen aber wandern können.",
+   "Es trennt, lässt aber Ionen durch.")
+tf("Taucht man einen Zinkstab direkt in Kupfersulfat-Lösung, entsteht nutzbarer elektrischer Strom.", False,
+   "Falsch. Die Elektronen gehen direkt vom Zink auf die Kupfer-Ionen über. Die Energie wird nur als Wärme frei.", "Räumliche Trennung fehlt.")
+multi("Was braucht man, um eine galvanische Zelle zu bauen?", ["zwei verschiedene Metalle als Elektroden", "Elektrolyt-Lösungen",
+                                                              "einen geschlossenen Stromkreis", "einen Magneten"], [0, 1, 2],
+      "Unterschiedlich edle Metalle, Ionen-Lösungen und ein geschlossener Stromkreis sind nötig. Ein Magnet nicht.", "Drei Dinge sind nötig.")
+mc("Was ist ein Akkumulator (Akku)?", ["eine galvanische Zelle, die man wieder aufladen kann", "eine Batterie, die nur einmal benutzt werden kann",
+                                       "ein Kraftwerk", "ein Elektromotor"], 0,
+   "Beim Laden läuft die Redoxreaktion durch zugeführten Strom rückwärts. Beispiele: Lithium-Ionen-Akku im Handy, Bleiakku im Auto.",
+   "Er kann wieder geladen werden.")
+word("Wie heißt das Fachwort für einen Elektronenempfänger?", ["Elektronenakzeptor", "Akzeptor"], "Das Oxidationsmittel ist ein Elektronenakzeptor.",
+     "Akzeptor kommt von accipere (annehmen).")
+word("Wie heißt der Forscher, nach dem das Zink-Kupfer-Element benannt ist?", ["Daniell", "John Frederic Daniell", "John Daniell"],
+     "John Frederic Daniell baute diese Zelle 1836. Sie lieferte eine viel gleichmäßigere Spannung als frühere Batterien.", "Es beginnt mit D.")
+num("2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu. Wie viele Elektronen werden bei dieser Gleichung insgesamt übertragen?", ["6", "sechs"],
+     "Jedes Al-Atom gibt 3 Elektronen ab: 2 · 3 = 6. Jedes Cu²⁺ nimmt 2 auf: 3 · 2 = 6.", "Elektronenabgabe = Elektronenaufnahme")
+mc("Welche Aussage zu 2 Mg + O₂ → 2 MgO stimmt?", ["Magnesium wird von 0 auf +II oxidiert, Sauerstoff von 0 auf −II reduziert.",
+                                                  "Magnesium wird reduziert.", "Sauerstoff wird oxidiert.", "Es ist keine Redoxreaktion."], 0,
+   "Jedes Mg-Atom gibt zwei Elektronen an ein O-Atom ab.", "Wer gibt ab, wer nimmt auf?")
+mc("Jonas baut eine Zelle aus Magnesium und Kupfer in ihren Salzlösungen. Welches Metall wird zum Minuspol?", ["Magnesium", "Kupfer", "beide", "keines"], 0,
+   "Das unedlere Metall gibt Elektronen ab und wird zum Minuspol. Magnesium ist unedler als Kupfer.", "Das unedlere Metall")
+free("Beschreibe den Aufbau und die Vorgänge im Daniell-Element. Gib die Teilgleichungen an und erkläre, warum Strom fließt.",
+     "Eine Zinkelektrode taucht in Zinksulfat-Lösung, eine Kupferelektrode in Kupfersulfat-Lösung. Beide Halbzellen sind durch ein "
+     "Diaphragma oder eine Salzbrücke getrennt und über einen Draht mit Verbraucher verbunden. Minuspol: Zn → Zn²⁺ + 2 e⁻ (Oxidation). "
+     "Pluspol: Cu²⁺ + 2 e⁻ → Cu (Reduktion). Zink ist unedler und gibt Elektronen ab; sie fließen durch den Draht zum Kupfer. "
+     "Im Diaphragma wandern Ionen und schließen den Stromkreis. Chemische Energie wird in elektrische Energie umgewandelt.",
+     ["Aufbau mit zwei Halbzellen und Trennung", "beide Teilgleichungen", "Minus- und Pluspol", "Elektronenfluss und Ionenwanderung"])
+
+
+# ------------------------------------------------------------------ Reaktionsgeschwindigkeit (Kl. 10)
+new_topic("reaktionsgeschwindigkeit", "Verlauf chemischer Reaktionen: Reaktionsgeschwindigkeit", "10")
+mc("Was gibt die Reaktionsgeschwindigkeit an?", ["wie schnell sich die Menge eines Stoffes während der Reaktion ändert",
+                                                 "wie schnell sich die Teilchen im Gas bewegen", "wie viel Energie frei wird",
+                                                 "wie groß die Ausbeute am Ende ist"], 0,
+   "Man misst zum Beispiel, wie viel Gas pro Sekunde entsteht oder wie schnell die Konzentration eines Stoffes abnimmt.",
+   "Änderung pro Zeit")
+match("Ordne die Faktoren zu: Was erhöht die Reaktionsgeschwindigkeit?", [["Konzentration", "höhere Konzentration der Ausgangsstoffe"],
+                                                                          ["Temperatur", "höhere Temperatur"],
+                                                                          ["Zerteilungsgrad", "feiner zerteilte Feststoffe"],
+                                                                          ["Katalysator", "Zugabe eines passenden Katalysators"]],
+      "Diese vier Faktoren nennt der Lehrplan. Alle erhöhen die Zahl der wirksamen Zusammenstöße pro Sekunde.", "Mehr, wärmer, feiner, mit Helfer")
+mc("Was besagt die Stoßtheorie?", ["Teilchen reagieren nur, wenn sie mit genug Energie und passender Ausrichtung zusammenstoßen.",
+                                   "Jeder Zusammenstoß führt zur Reaktion.", "Teilchen reagieren nur, wenn sie ruhen.",
+                                   "Reaktionen laufen ohne Berührung ab."], 0,
+   "Nur ein kleiner Teil der Zusammenstöße ist wirksam. Alles, was diesen Anteil oder die Zahl der Stöße erhöht, beschleunigt die Reaktion.",
+   "Stöße müssen wirksam sein.")
+mc("Warum reagiert Magnesium mit konzentrierter Salzsäure schneller als mit verdünnter?", ["In konzentrierter Säure treffen mehr Säureteilchen pro Sekunde auf das Metall.",
+                                                                                         "Konzentrierte Säure ist kälter.", "Verdünnte Säure enthält keine Säureteilchen.",
+                                                                                         "Magnesium wird in verdünnter Säure edler."], 0,
+   "Höhere Konzentration heißt: mehr Teilchen im gleichen Volumen, also mehr Zusammenstöße pro Zeit.", "Mehr Teilchen, mehr Stöße")
+mc("Warum laufen Reaktionen bei höherer Temperatur schneller ab?", ["Die Teilchen bewegen sich schneller, stoßen häufiger und öfter mit genug Energie zusammen.",
+                                                                    "Die Teilchen werden größer.", "Die Aktivierungsenergie verschwindet.",
+                                                                    "Es entstehen mehr Teilchen."], 0,
+   "Bei höherer Temperatur haben mehr Teilchen mindestens die nötige Aktivierungsenergie.", "Teilchenbewegung")
+mc("Was besagt die RGT-Regel (Reaktionsgeschwindigkeit-Temperatur-Regel)?", ["Bei 10 K Temperaturerhöhung steigt die Geschwindigkeit etwa auf das Doppelte bis Vierfache.",
+                                                                            "Bei 10 K Temperaturerhöhung halbiert sich die Geschwindigkeit.",
+                                                                            "Die Temperatur hat keinen Einfluss.", "Die Geschwindigkeit steigt um genau 10 %."], 0,
+   "Das ist eine Faustregel. Sie erklärt, warum Lebensmittel im Kühlschrank viel länger halten.", "Faustregel mit dem Faktor 2 bis 4")
+num("Eine Reaktion dauert bei 20 °C 80 Minuten. Wie lange dauert sie bei 30 °C, wenn sich die Geschwindigkeit pro 10 K verdoppelt?",
+    ["40 min", "40 Minuten", "40 Min"], "Doppelte Geschwindigkeit bedeutet halbe Zeit: 80 min : 2 = 40 min.", "Doppelt so schnell, halb so lange")
+num("Eine Reaktion dauert bei 20 °C 80 Minuten. Wie lange dauert sie bei 40 °C, wenn sich die Geschwindigkeit pro 10 K verdoppelt?",
+    ["20 min", "20 Minuten", "20 Min"], "Zweimal 10 K: Die Geschwindigkeit vervierfacht sich, die Zeit wird geviertelt: 80 min : 4 = 20 min.",
+    "Zweimal verdoppeln")
+mc("Warum verderben Lebensmittel im Kühlschrank langsamer?", ["Bei niedriger Temperatur laufen die Zersetzungsreaktionen langsamer ab.",
+                                                             "Im Kühlschrank gibt es keinen Sauerstoff.", "Kälte tötet alle Bakterien sofort.",
+                                                             "Das Licht im Kühlschrank konserviert."], 0,
+   "Auch die Stoffwechselreaktionen von Bakterien und Schimmelpilzen werden langsamer. Abgetötet werden sie durch Kälte aber nicht.",
+   "RGT-Regel")
+mc("Warum reagiert Kalkpulver schneller mit Salzsäure als ein gleich schweres Stück Marmor?", ["Das Pulver hat eine viel größere Oberfläche.",
+                                                                                              "Pulver ist ein anderer Stoff.", "Pulver ist wärmer.",
+                                                                                              "Marmor enthält kein Calciumcarbonat."], 0,
+   "Reaktionen zwischen Feststoff und Lösung laufen an der Oberfläche ab. Je feiner zerteilt, desto mehr Teilchen können getroffen werden.",
+   "Zerteilungsgrad")
+mc("Warum ist Mehlstaub in der Luft explosionsgefährlich, ein Sack Mehl aber kaum brennbar?", ["Der feine Staub hat eine riesige Oberfläche und ist mit Luft gemischt.",
+                                                                                              "Mehlstaub enthält Sprengstoff.", "Mehl im Sack ist nass.",
+                                                                                              "Staub ist wärmer als Mehl."], 0,
+   "Fein verteilte brennbare Stäube reagieren schlagartig mit Sauerstoff. Deshalb gelten in Mühlen und Schreinereien strenge Regeln.",
+   "Zerteilungsgrad und Kontakt zum Sauerstoff")
+tf("Eisenwolle verbrennt in der Brennerflamme, ein Eisennagel dagegen kaum.", True,
+   "Richtig. Die dünnen Fasern der Eisenwolle haben eine große Oberfläche und kommen gut mit Sauerstoff in Kontakt.", "Oberfläche")
+mc("Was bewirkt ein Katalysator?", ["Er senkt die Aktivierungsenergie und beschleunigt so die Reaktion, ohne verbraucht zu werden.",
+                                    "Er erhöht die Aktivierungsenergie.", "Er wird bei der Reaktion verbraucht.", "Er ändert, welche Produkte entstehen sollen."], 0,
+   "Der Katalysator ermöglicht einen anderen Reaktionsweg mit niedrigerem Energieberg. Nach der Reaktion liegt er unverändert vor.",
+   "Er ist ein Helfer, der übrig bleibt.")
+mc("Was zeigt im Energiediagramm, dass ein Katalysator gewirkt hat?", ["Der Energieberg (Aktivierungsenergie) ist niedriger.",
+                                                                      "Die Produkte liegen höher.", "Die Ausgangsstoffe liegen tiefer.",
+                                                                      "Es gibt gar keinen Berg mehr."], 0,
+   "Die Energie von Ausgangsstoffen und Produkten bleibt gleich. Nur der Weg dazwischen wird leichter.", "Nur der Berg ändert sich.",
+   img="chem_energie")
+tf("Ein Katalysator ändert die Energie, die bei einer exothermen Reaktion insgesamt frei wird.", False,
+   "Falsch. Die Reaktionsenergie hängt nur von Ausgangsstoffen und Produkten ab. Der Katalysator senkt nur die Aktivierungsenergie.",
+   "Anfang und Ende bleiben gleich.")
+cloze("Wasserstoffperoxid zerfällt mit Braunstein als Katalysator: 2 H₂O₂ → 2 H₂O + ___", [["O2", "O₂", "Sauerstoff"]],
+      "Das entstehende Gas lässt einen glimmenden Holzspan aufflammen. Der Braunstein (MnO₂) liegt danach unverändert vor.", "Glimmspanprobe")
+mc("Mit welcher Probe weist man das Gas nach, das beim katalytischen Zerfall von Wasserstoffperoxid entsteht?", ["Glimmspanprobe", "Knallgasprobe",
+                                                                                                                "Kalkwasserprobe", "Bromwasserprobe"], 0,
+   "Es entsteht Sauerstoff. Ein glimmender Span flammt darin hell auf.", "Sauerstoff")
+mc("Wie kann man zeigen, dass Braunstein beim Zerfall von Wasserstoffperoxid nicht verbraucht wird?", ["Man wiegt ihn vor und nach der Reaktion.",
+                                                                                                       "Man riecht daran.", "Man färbt ihn.",
+                                                                                                       "Man erhitzt das Wasserstoffperoxid."], 0,
+   "Nach dem Abfiltrieren und Trocknen hat der Braunstein dieselbe Masse und wirkt erneut.", "Masse vorher und nachher")
+mc("Was sind Enzyme?", ["Biokatalysatoren, die Reaktionen in Lebewesen beschleunigen", "Gifte in Pflanzen", "Vitamine", "Salze im Blut"], 0,
+   "Zum Beispiel zerlegt das Enzym Katalase in Kartoffeln und Leber Wasserstoffperoxid. Amylase im Speichel spaltet Stärke.",
+   "Katalysatoren in Lebewesen")
+mc("Lea gibt ein Stück rohe Kartoffel in Wasserstoffperoxid-Lösung. Was beobachtet sie?", ["Es bilden sich Gasbläschen.", "Die Kartoffel wird blau.",
+                                                                                           "Die Lösung wird fest.", "Nichts."], 0,
+   "Das Enzym Katalase in der Kartoffel beschleunigt den Zerfall von H₂O₂ in Wasser und Sauerstoff.", "Die Kartoffel enthält ein Enzym.")
+multi("Welche Stoffe wandelt der Abgaskatalysator im Auto um?", ["Kohlenstoffmonooxid", "Stickstoffoxide", "unverbrannte Kohlenwasserstoffe", "Wasser"],
+      [0, 1, 2], "Sie werden zu Kohlenstoffdioxid, Stickstoff und Wasser umgesetzt. Als Katalysator dienen Edelmetalle wie Platin.",
+      "Schadstoffe im Abgas")
+mc("Welche Metalle wirken im Abgaskatalysator eines Autos?", ["Platin, Rhodium und Palladium", "Eisen und Kupfer", "Natrium und Kalium",
+                                                            "Blei und Zinn"], 0,
+   "Diese Edelmetalle sind auf einer großen Oberfläche aus Keramik fein verteilt.", "teure Edelmetalle")
+mc("Was ist ein Inhibitor?", ["ein Stoff, der eine Reaktion verlangsamt", "ein besonders starker Katalysator", "ein Reaktionsprodukt",
+                              "ein Messgerät"], 0,
+   "Inhibitoren hemmen Reaktionen. Antioxidantien in Lebensmitteln bremsen zum Beispiel das Ranzigwerden von Fett.", "lateinisch inhibere = hemmen")
+mc("Wie kann man die Geschwindigkeit der Reaktion von Magnesium mit Salzsäure messen?", ["Man misst das entstehende Gasvolumen in bestimmten Zeitabständen.",
+                                                                                        "Man misst die Farbe des Magnesiums.", "Man zählt die Atome.",
+                                                                                        "Man misst den Luftdruck im Raum."], 0,
+   "Mit einem Kolbenprober oder einem Messzylinder über Wasser liest man zum Beispiel alle 10 Sekunden das Wasserstoffvolumen ab.",
+   "Es entsteht ein Gas.")
+mc("Wie kann man die Reaktion von Marmor mit Salzsäure auf einer Waage verfolgen?", ["Die Masse nimmt ab, weil Kohlenstoffdioxid entweicht.",
+                                                                                      "Die Masse nimmt zu, weil Gas entsteht.", "Die Masse bleibt immer gleich.",
+                                                                                      "Die Waage zeigt die Temperatur."], 0,
+   "Im offenen Gefäß entweicht das CO₂. Je schneller die Masse sinkt, desto schneller läuft die Reaktion.", "Was verlässt das offene Gefäß?")
+num("In den ersten 20 Sekunden entstehen 40 ml Wasserstoff. Wie groß ist die mittlere Reaktionsgeschwindigkeit in ml/s?", ["2 ml/s"],
+    "v = ΔV : Δt = 40 ml : 20 s = 2 ml/s.", "Volumen geteilt durch Zeit")
+num("Zwischen der 60. und der 80. Sekunde entstehen nur noch 10 ml Gas. Wie groß ist die mittlere Reaktionsgeschwindigkeit in diesem Abschnitt in ml/s?",
+    ["0,5 ml/s"], "v = 10 ml : 20 s = 0,5 ml/s. Die Reaktion ist langsamer geworden.", "Volumen geteilt durch Zeit")
+mc("Warum wird die Reaktion von Magnesium mit Salzsäure mit der Zeit langsamer?", ["Die Ausgangsstoffe werden verbraucht, ihre Konzentration sinkt.",
+                                                                                  "Der Katalysator ist verbraucht.", "Die Temperatur steigt.",
+                                                                                  "Es entsteht mehr Säure."], 0,
+   "Weniger Säureteilchen bedeuten weniger Zusammenstöße. Die Kurve im Volumen-Zeit-Diagramm wird flacher.", "Konzentration")
+mc("Wie sieht die Kurve im Volumen-Zeit-Diagramm einer Gasentwicklung typischerweise aus?", ["Erst steil, dann immer flacher, bis sie waagerecht wird.",
+                                                                                            "Eine waagerechte Linie.", "Erst flach, dann immer steiler.",
+                                                                                            "Eine senkrechte Linie."], 0,
+   "Am Anfang ist die Reaktion am schnellsten. Ist ein Ausgangsstoff verbraucht, entsteht kein Gas mehr.", "Am Anfang am schnellsten")
+mc("Warum reagiert Zinkpulver schneller mit Salzsäure als ein Zinkblech gleicher Masse?", ["Das Pulver hat eine viel größere Oberfläche.",
+                                                                                         "Pulver ist ein anderer Stoff.", "Das Blech ist kälter.",
+                                                                                         "Das Pulver enthält einen Katalysator."], 0,
+   "Je feiner ein Feststoff zerteilt ist, desto mehr Teilchen liegen an der Oberfläche und können mit der Säure zusammenstoßen.", "Zerteilungsgrad")
+tf("Eine Erhöhung der Temperatur um 10 °C verdoppelt die Reaktionsgeschwindigkeit vieler Reaktionen ungefähr.", True,
+   "Richtig. Das besagt die RGT-Regel (Reaktionsgeschwindigkeit-Temperatur-Regel). Mehr Teilchen haben genug Energie für wirksame Zusammenstöße.", "RGT-Regel")
+mc("Warum bewahrt man Lebensmittel im Kühlschrank auf?", ["Bei niedriger Temperatur laufen Zersetzungsreaktionen langsamer ab.",
+                                                          "Kälte tötet alle Bakterien sofort.", "Kälte ist ein Katalysator.",
+                                                          "Im Kühlschrank fehlt der Sauerstoff."], 0,
+   "Niedrige Temperatur senkt die Reaktionsgeschwindigkeit, auch die der Stoffwechselvorgänge von Mikroorganismen.", "Temperatur und Geschwindigkeit")
+mc("Was passiert mit der Aktivierungsenergie, wenn ein Katalysator eingesetzt wird?", ["Sie wird kleiner.", "Sie wird größer.",
+                                                                                        "Sie bleibt gleich.", "Sie wird zur Reaktionsenergie addiert."], 0,
+   "Der Katalysator ermöglicht einen anderen Reaktionsweg mit niedrigerer Aktivierungsenergie. Die Reaktionsenergie selbst ändert sich nicht.", "anderer Reaktionsweg")
+mc("Welche Änderung macht die Reaktion von Marmor mit Salzsäure NICHT schneller?", ["eine verdünntere Säure verwenden", "die Säure erwärmen",
+                                                                                     "den Marmor zerkleinern", "eine konzentriertere Säure verwenden"], 0,
+   "Verdünnte Säure enthält weniger Säureteilchen pro Volumen. Es kommt seltener zu Zusammenstößen, die Reaktion wird langsamer.", "Konzentration")
+tf("Mit einem Katalysator entsteht am Ende mehr Produkt.", False,
+   "Falsch. Der Katalysator beschleunigt nur. Wie viel Produkt entsteht, hängt von der Menge der Ausgangsstoffe ab.", "Schneller oder mehr?")
+order("Ordne die Versuche nach der Geschwindigkeit der Gasentwicklung, den schnellsten zuerst.",
+      ["Magnesiumpulver in warmer, konzentrierter Salzsäure", "Magnesiumband in warmer, konzentrierter Salzsäure",
+       "Magnesiumband in kalter, konzentrierter Salzsäure", "Magnesiumband in kalter, verdünnter Salzsäure"],
+      "Feiner zerteilt, wärmer und konzentrierter bedeuten jeweils mehr wirksame Zusammenstöße.", "Vergleiche jeweils nur einen Unterschied.")
+mc("Warum kaut man Essen gründlich, bevor man es schluckt?", ["Kleinere Stücke haben eine größere Oberfläche, Enzyme können schneller wirken.",
+                                                              "Damit es wärmer wird.", "Damit es mehr Kalorien hat.", "Damit es saurer wird."], 0,
+   "Zerkleinern erhöht den Zerteilungsgrad. Die Verdauungsenzyme finden mehr Angriffsfläche.", "Zerteilungsgrad im Alltag")
+mc("Warum löst sich eine zerbröselte Brausetablette schneller auf als eine ganze?", ["Die Oberfläche ist größer.", "Die Tablette wird leichter.",
+                                                                                     "Das Wasser wird wärmer.", "Die Krümel enthalten mehr Säure."], 0,
+   "In der Tablette reagieren eine feste Säure und Natron mit Wasser. Je mehr Oberfläche, desto schneller.", "Zerteilungsgrad")
+mc("Ben will zeigen, dass die Temperatur die Reaktionsgeschwindigkeit beeinflusst. Was muss er bei seinen Versuchen gleich lassen?",
+   ["Konzentration, Menge und Zerteilungsgrad der Stoffe", "nur die Temperatur", "gar nichts", "nur die Uhrzeit"], 0,
+   "Bei einem fairen Versuch ändert man nur eine Größe. Alle anderen Bedingungen bleiben gleich (Variablenkontrolle).", "Nur eine Größe ändern")
+mc("Wie heißt die Mindestenergie, die Teilchen für eine wirksame Reaktion brauchen?", ["Aktivierungsenergie", "Reaktionsenergie",
+                                                                                     "Bindungsenergie", "Bewegungsenergie"], 0,
+   "Sie entspricht der Höhe des Energiebergs im Energiediagramm.", "Sie aktiviert die Reaktion.")
+tf("Auch eine exotherme Reaktion braucht meist eine Aktivierungsenergie.", True,
+   "Richtig. Ein Streichholz muss zum Beispiel erst angerieben werden, bevor es von selbst weiterbrennt.", "Streichholz")
+match("Welcher Faktor wird hier genutzt?", [["Holz wird zum Anzünden in dünne Späne gespalten.", "Zerteilungsgrad"],
+                                            ["Milch kommt in den Kühlschrank.", "Temperatur"],
+                                            ["Im Auto wandelt ein Edelmetall Abgase um.", "Katalysator"],
+                                            ["Statt verdünntem nimmt man konzentrierten Essig zum Entkalken.", "Konzentration"]],
+      "Alle vier Faktoren begegnen uns im Alltag.", "Feiner, kälter, Helfer, stärker")
+mc("Was passiert mit der Reaktionsgeschwindigkeit, wenn man die Konzentration der Salzsäure verdoppelt?", ["Sie nimmt zu.", "Sie nimmt ab.",
+                                                                                                          "Sie bleibt gleich.", "Die Reaktion stoppt."], 0,
+   "Mehr Säureteilchen pro Volumen bedeuten mehr Zusammenstöße pro Sekunde.", "Mehr Teilchen")
+word("Wie heißt das Fachwort für einen Stoff, der eine Reaktion beschleunigt und dabei nicht verbraucht wird?", ["Katalysator"],
+     "Katalysatoren gibt es in der Industrie, im Auto und als Enzyme in Lebewesen.", "Es beginnt mit K.")
+word("Wie heißt das Enzym in Kartoffeln und Leber, das Wasserstoffperoxid zerlegt?", ["Katalase"],
+     "Katalase schützt Zellen vor dem giftigen Wasserstoffperoxid, das beim Stoffwechsel entsteht.", "Es klingt ähnlich wie Katalysator.")
+mc("Welche Einheit passt zu einer Reaktionsgeschwindigkeit, die man über das Gasvolumen misst?", ["ml/s", "ml", "s", "g/mol"], 0,
+   "Geschwindigkeit ist immer eine Änderung pro Zeit, hier Milliliter pro Sekunde.", "pro Zeit")
+mc("Warum verwendet man im Labor oft Magnesiumband statt eines Magnesiumklotzes?", ["Das dünne Band hat eine größere Oberfläche und reagiert schneller.",
+                                                                                  "Das Band ist edler.", "Der Klotz enthält kein Magnesium.",
+                                                                                  "Das Band ist ein Katalysator."], 0,
+   "Bei gleicher Masse hat ein dünnes Band viel mehr Oberfläche als ein kompakter Klotz.", "Zerteilungsgrad")
+tf("Eine höhere Temperatur erhöht die Reaktionsgeschwindigkeit nur, weil die Teilchen häufiger zusammenstoßen.", False,
+   "Falsch. Wichtiger ist: Bei höherer Temperatur haben viel mehr Teilchen genug Energie, um die Aktivierungsenergie zu überwinden.",
+   "Es geht auch um die Energie der Stöße.")
+free("Plane einen Versuch, mit dem du zeigst, wie der Zerteilungsgrad die Reaktionsgeschwindigkeit beeinflusst. Nenne Geräte, Chemikalien, "
+     "die Durchführung, die erwartete Beobachtung und eine Erklärung mit der Stoßtheorie.",
+     "Zwei Reagenzgläser mit gleich viel Salzsäure gleicher Konzentration und Temperatur. In eines kommt ein Stück Marmor, in das andere gleich "
+     "viel Marmorpulver (gleiche Masse). Beobachtung: Mit Pulver schäumt es viel heftiger, das Gas entsteht schneller (ggf. Gasvolumen pro Zeit "
+     "messen). Erklärung: Das Pulver hat eine größere Oberfläche, mehr Säureteilchen treffen pro Sekunde auf Calciumcarbonat, also gibt es mehr "
+     "wirksame Zusammenstöße. Schutzbrille tragen.",
+     ["nur der Zerteilungsgrad wird verändert", "Durchführung und Beobachtung", "Erklärung mit Oberfläche und Zusammenstößen", "Sicherheit erwähnt"])
+
+
 def main(out):
-    pack = {"subject": "chemie", "version": 1, "title": "Chemie Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "chemie", "version": 1, "title": "Chemie Klasse 7 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Chemie Gymnasium Thüringen, Erprobungsfassung 2026/27; Vorwissen aus Mensch-Natur-Technik",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:

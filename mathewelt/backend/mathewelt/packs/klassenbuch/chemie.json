@@ -1,0 +1,84 @@
+{
+ "subject_words": [],
+ "keywords": {
+  "kohlenstoff": [
+   "kohlenstoff",
+   "diamant",
+   "graphit",
+   "fulleren",
+   "kohlenstoffdioxid",
+   "kohlenstoffkreislauf",
+   "carbonat"
+  ],
+  "stoechiometrie": [
+   "stoechiometr",
+   "stoffmenge",
+   "molar",
+   "molvolumen",
+   "masseberechn",
+   "volumenberechn"
+  ],
+  "alkane": [
+   "alkan",
+   "methan",
+   "ethan",
+   "propan",
+   "butan",
+   "homolog",
+   "nomenklatur",
+   "isomer"
+  ],
+  "alkene": [
+   "alken",
+   "ethen",
+   "doppelbindung",
+   "addition",
+   "alkin",
+   "ethin",
+   "polymer"
+  ],
+  "alkohole": [
+   "alkohol",
+   "ethanol",
+   "methanol",
+   "hydroxy",
+   "alkanol",
+   "gaerung"
+  ],
+  "carbonsaeuren": [
+   "carbonsaeur",
+   "essigsaeur",
+   "ester",
+   "veresterung",
+   "carboxy",
+   "fruchtester"
+  ],
+  "bronsted": [
+   "bronsted",
+   "protolyse",
+   "protonen",
+   "ph-wert",
+   "neutralisation",
+   "titration",
+   "korrespondier",
+   "ampholyt"
+  ],
+  "redox": [
+   "redox",
+   "oxidation",
+   "reduktion",
+   "elektronenuebergang",
+   "oxidationszahl",
+   "galvan",
+   "elektrolyse"
+  ],
+  "reaktionsgeschwindigkeit": [
+   "reaktionsgeschwindigkeit",
+   "katalysator",
+   "aktivierungsenergie",
+   "rgt",
+   "enzym",
+   "zerteilungsgrad"
+  ]
+ }
+}
