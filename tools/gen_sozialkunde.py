@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/sozialkunde.json (Sozialkunde, Gymnasium Thüringen, Klasse 9/10).
+"""Erzeugt mathewelt/backend/mathewelt/packs/sozialkunde.json (Sozialkunde, Gymnasium Thüringen, Klasse 9/10 und 11/12).
 
 Aufruf: python tools/gen_sozialkunde.py mathewelt/backend/mathewelt/packs/sozialkunde.json
 
@@ -86,6 +86,14 @@ TOPICS = [
     {"id": "jugend_recht", "name": "Jugend und Recht", "grade": "9/10"},
     {"id": "eu", "name": "Die Europäische Union", "grade": "9/10"},
     {"id": "sozialstaat", "name": "Sozialstaat und sozialer Wandel", "grade": "9/10"},
+    {"id": "sozialisation", "name": "Sozialisation, Identität und soziale Rollen", "grade": "11/12"},
+    {"id": "sozialer_wandel", "name": "Sozialer Wandel und Transformation moderner Gesellschaften", "grade": "11/12"},
+    {"id": "ungleichheit", "name": "Soziale Ungleichheit und Sozialstruktur", "grade": "11/12"},
+    {"id": "sozialpolitik", "name": "Sozialpolitik, Gerechtigkeit und Sozialstaat im Vergleich", "grade": "11/12"},
+    {"id": "demokratietheorien", "name": "Herrschaftsformen, Demokratietheorien und politische Grundströmungen", "grade": "11/12"},
+    {"id": "regierungssysteme", "name": "Regierungssysteme, Wahlsysteme, Partizipation und Medien", "grade": "11/12"},
+    {"id": "eu_oberstufe", "name": "Die Europäische Union: Institutionen, Politik und Zukunft", "grade": "11/12"},
+    {"id": "internationale_bez", "name": "Internationale Beziehungen: Konflikte, UNO, NATO und globale Herausforderungen", "grade": "11/12"},
 ]
 
 # ------------------------------------------------------------------ Grundgesetz und Grundrechte
@@ -1718,13 +1726,1002 @@ mc("Wie heißt die Bundesbehörde, die u. a. Arbeitslosengeld auszahlt und bei d
    "Bundesamt für Verfassungsschutz", "Bundesrechnungshof", "Bundeskartellamt"], 0,
    "Vor Ort sind die Agenturen für Arbeit und die Jobcenter Ansprechpartner. Sie bieten auch Berufsberatung für Schüler an.")
 
+# ------------------------------------------------------------------ Sozialisation, Identität und soziale Rollen
+topic("sozialisation")
+short("Wie nennt man den Prozess, in dem ein Mensch in die Normen, Werte und Rollen seiner Gesellschaft hineinwächst?", ["Sozialisation", "soziale Sozialisation"],
+      "Sozialisation ist das lebenslange Hineinwachsen in eine Gesellschaft: Man lernt Normen, Werte, Sprache und Rollen und entwickelt dabei zugleich die eigene Persönlichkeit.",
+      "Das Wort kommt von „sozial“.")
+mc("Wie lässt sich die Soziologie als Wissenschaft am besten kennzeichnen?", ["Sie untersucht das Zusammenleben von Menschen, soziales Handeln und gesellschaftliche Strukturen.",
+   "Sie erforscht ausschließlich die Seele des einzelnen Menschen.", "Sie erforscht die Entstehung von Gesteinen.", "Sie verfasst die Gesetze des Staates."], 0,
+   "Soziologie ist eine Sozialwissenschaft, die soziales Handeln, Gruppen, Institutionen und Gesellschaft empirisch und theoretisch untersucht. Das Innenleben des Einzelnen ist eher Gegenstand der Psychologie.")
+mc("Welche Sozialisationsinstanz prägt Kinder in den ersten Lebensjahren in der Regel am stärksten?", ["die Familie", "der Betrieb", "das Militär", "die Universität"], 0,
+   "Die Familie ist die Instanz der primären Sozialisation. Hier lernt das Kind Sprache, Grundwerte und erste Verhaltensregeln.")
+match("Ordne die Sozialisationsphasen ihrer Beschreibung zu.",
+      [["primäre Sozialisation", "frühe Prägung in der Familie"], ["sekundäre Sozialisation", "Einflüsse von Schule und Gleichaltrigen"],
+       ["tertiäre Sozialisation", "Anpassung im Erwachsenenalter, z. B. an Beruf und Ruhestand"]],
+      "Die Einteilung ist ein Hilfsmittel; die Phasen gehen ineinander über und Sozialisation endet nie ganz.")
+multi("Welche der folgenden Gruppen gelten als Sozialisationsinstanzen?", ["Familie", "Schule", "Peer Group (Gleichaltrige)", "Medien", "ein Sonnenaufgang"],
+      [0, 1, 2, 3], "Zu den klassischen Instanzen zählen Familie, Schule, Peer Group und Medien. Ein Naturereignis ist keine soziale Instanz.")
+mc("Was versteht man unter einer Peer Group?", ["eine Gruppe Gleichaltriger oder Gleichgestellter, die sich gegenseitig stark beeinflusst",
+   "eine Gruppe von Lehrkräften", "eine staatliche Behörde für Jugendfragen", "die Verwandten väterlicherseits"], 0,
+   "In der Jugend gewinnt die Peer Group an Gewicht: Freunde prägen Kleidung, Sprache, Musikgeschmack und Einstellungen.")
+tf("Sozialisation endet mit dem Eintritt ins Erwachsenenalter.", False,
+   "Falsch. Sozialisation dauert ein Leben lang, z. B. beim Berufseinstieg, bei der Familiengründung oder im Ruhestand.")
+cloze("Die Familie gilt als Instanz der ___ Sozialisation, die Schule und die Peer Group werden der ___ Sozialisation zugeordnet.",
+      [["primären", "primäre", "primar", "primaeren"], ["sekundären", "sekundäre", "sekundar", "sekundaeren"]],
+      "Primär bedeutet „zuerst“, sekundär „danach“.")
+mc("Was bezeichnet der Begriff „Identität“ in der Soziologie und Psychologie?", ["das Bild, das ein Mensch von sich selbst hat: Wer bin ich und wohin gehöre ich?",
+   "den Ausweis, den man bei Behörden vorzeigt", "die Staatsangehörigkeit", "die Körpergröße und das Gewicht"], 0,
+   "Identität meint das Selbstbild eines Menschen, das sich im Austausch mit anderen entwickelt und verändern kann.")
+mc("Wer unterschied bei der Identität zwischen „I“ und „Me“?", ["George Herbert Mead", "Karl Marx", "Max Weber", "Niklas Luhmann"], 0,
+   "Der amerikanische Sozialpsychologe Mead beschrieb das „Me“ als verinnerlichte Erwartungen der anderen und das „I“ als spontane, eigenständige Antwort darauf.")
+mc("Was versteht Erving Goffman unter „Rollendistanz“?", ["die Fähigkeit, sich von den Erwartungen an die eigene Rolle zu lösen und sie reflektiert zu spielen",
+   "den räumlichen Abstand zwischen zwei Personen", "das Verweigern jeder Rolle", "die Entfernung zwischen Wohnort und Arbeitsplatz"], 0,
+   "Rollendistanz zeigt, dass Menschen Rollen nicht nur ausführen, sondern sie auch bewusst gestalten können.")
+match("Ordne die Begriffe der Rollentheorie zu.",
+      [["Rollenerwartung", "Was andere von der Trägerin oder dem Träger einer Rolle erwarten"],
+       ["Intrarollenkonflikt", "Widerspruch innerhalb einer einzigen Rolle"],
+       ["Interrollenkonflikt", "Widerspruch zwischen zwei Rollen derselben Person"],
+       ["Rollenübernahme", "sich in die Sichtweise eines anderen hineinversetzen"]],
+      "Rollen sind Bündel von Verhaltenserwartungen. Konflikte entstehen, wenn Erwartungen sich widersprechen.")
+mc("Mia ist Schulsprecherin und zugleich Torhüterin im Verein. Wegen eines Spiels fehlt sie bei einer wichtigen Schülerratssitzung. Welche Art von Konflikt liegt vor?",
+   ["Interrollenkonflikt", "Intrarollenkonflikt", "Generationenkonflikt", "kein Konflikt, da Rollen sich nie widersprechen"], 0,
+   "Zwei unterschiedliche Rollen (Schulsprecherin und Spielerin) stellen gleichzeitig Anforderungen: ein Interrollenkonflikt.")
+mc("Eine Lehrerin soll laut Erwartung fair zu allen sein, aber auch die Klasse zu guten Noten führen und zugleich jeden einzelnen schonen. Welcher Konflikt liegt vor?",
+   ["Intrarollenkonflikt", "Interrollenkonflikt", "Rollenwechsel", "Statusgewinn"], 0,
+   "Die widersprüchlichen Erwartungen betreffen eine einzige Rolle. Man nennt das Intrarollenkonflikt.")
+short("Wie nennt man verbindliche Verhaltensregeln einer Gesellschaft, deren Verletzung sanktioniert werden kann?", ["Normen", "soziale Normen", "Norm"],
+      "Normen legen fest, was in einer Gesellschaft erwartet wird. Sanktionen reichen von Missbilligung bis zur Strafe.",
+      "Das Wort beginnt mit N.")
+mc("Was ist eine Sanktion im soziologischen Sinn?", ["eine Reaktion der Gruppe auf normgerechtes oder normabweichendes Verhalten, z. B. Lob oder Strafe",
+   "ausschließlich eine Geldstrafe", "ein Gesetz des Bundestages", "ein Vertrag zwischen Staaten"], 0,
+   "Sanktionen können positiv (Belohnung, Anerkennung) oder negativ (Tadel, Ausschluss, Strafe) sein.")
+tf("Sanktionen können auch positiv sein, z. B. Lob oder eine Auszeichnung.", True,
+   "Richtig. Soziale Kontrolle arbeitet mit positiven und negativen Sanktionen.")
+mc("Welche Aussage über Werte trifft zu?", ["Werte sind allgemeine Vorstellungen davon, was wünschenswert ist, z. B. Freiheit oder Gerechtigkeit.",
+   "Werte sind einklagbare Rechtsvorschriften.", "Werte sind immer weltweit gleich.", "Werte betreffen nur den Geldwert."], 0,
+   "Werte sind Orientierungsmaßstäbe, aus denen Normen abgeleitet werden. Sie unterscheiden sich zwischen Gesellschaften und verändern sich.")
+mc("Welcher Psychologe entwarf ein Stufenmodell der psychosozialen Entwicklung mit acht Krisen, darunter „Identität gegen Identitätsdiffusion“?",
+   ["Erik H. Erikson", "Jean Piaget", "Lawrence Kohlberg", "Stanley Milgram"], 0,
+   "Eriksons Modell beschreibt, welche Entwicklungsaufgabe in welcher Lebensphase im Vordergrund steht. Die Jugendphase ist bei ihm die Zeit der Identitätsfindung.")
+mc("Wofür ist Jean Piaget vor allem bekannt?", ["für ein Modell der kognitiven Entwicklung des Kindes in Stufen", "für Experimente zum Gehorsam gegenüber Autoritäten",
+   "für eine Theorie der Weltgesellschaft", "für die Einführung der Sozialversicherung"], 0,
+   "Piaget unterschied u. a. die sensomotorische, präoperationale, konkret-operationale und formal-operationale Stufe.")
+mc("Welche Entwicklung beschreibt Lawrence Kohlberg?", ["die Entwicklung des moralischen Urteilens in Stufen", "die Entwicklung der Sprache", "die Entstehung von Staaten",
+   "die Verteilung des Einkommens"], 0,
+   "Kohlberg unterschied präkonventionelle, konventionelle und postkonventionelle Moral. Beispiele werden meist über Dilemma-Geschichten geprüft.")
+match("Ordne die Forscher ihrem Schwerpunkt zu.",
+      [["Piaget", "kognitive Entwicklung"], ["Kohlberg", "moralische Entwicklung"], ["Erikson", "psychosoziale Entwicklung (Identität)"],
+       ["Mead", "Identität durch Rollenübernahme"]],
+      "Alle vier prägen bis heute die Sozialisations- und Entwicklungstheorie.")
+order("Bringe die Entwicklungsstufen nach Piaget in die zeitliche Reihenfolge.",
+      ["sensomotorische Stufe", "präoperationale Stufe", "konkret-operationale Stufe", "formal-operationale Stufe"],
+      "Die Stufen bauen aufeinander auf, vom Handeln mit den Sinnen bis zum abstrakten Denken im Jugendalter.")
+order("Ordne die Stufen der Moralentwicklung nach Kohlberg von früh nach spät.",
+      ["präkonventionelle Ebene (Strafe und Belohnung)", "konventionelle Ebene (Erwartungen der Gruppe, Gesetze)", "postkonventionelle Ebene (selbst gewählte ethische Prinzipien)"],
+      "Auf der postkonventionellen Ebene begründen Menschen ihr Handeln mit allgemeinen Prinzipien wie Gerechtigkeit oder Menschenrechten.")
+mc("Was wollte Stanley Milgram mit seinem Experiment der 1960er-Jahre untersuchen?", ["wie weit Menschen autoritären Anweisungen gehorchen, auch wenn sie anderen Schmerz zufügen sollen",
+   "wie Kinder Sprache lernen", "wie Gruppen Wahlen entscheiden", "wie sich Einkommen verteilt"], 0,
+   "Viele Versuchspersonen verabreichten (vermeintlich) starke Stromstöße, weil eine Autorität es verlangte. Das Experiment gilt wegen der Belastung der Teilnehmenden als ethisch umstritten.")
+mc("Was zeigte das Asch-Experiment zum Konformitätsdruck?", ["Viele Menschen schlossen sich einem offensichtlich falschen Gruppenurteil an.",
+   "Alle Versuchspersonen widersprachen sofort der Gruppe.", "Gruppen entscheiden immer richtig.", "Menschen lernen nur durch Belohnung."], 0,
+   "Solomon Asch ließ Linienlängen vergleichen. Obwohl die richtige Lösung klar war, passte sich ein erheblicher Teil der Probanden der falschen Mehrheit an.")
+tf("Das Stanford-Prison-Experiment wird heute wegen methodischer und ethischer Mängel stark kritisiert.", True,
+   "Richtig. Kritisiert werden u. a. fehlende Kontrolle, Beeinflussung der Wärter durch die Versuchsleitung und die Belastung der Teilnehmenden.")
+short("Wie heißt der Wissenschaftler, der das Gehorsamsexperiment mit den vermeintlichen Stromstößen durchführte?", ["Milgram", "Stanley Milgram"],
+      "Stanley Milgram führte die Versuche ab 1961 an der Yale-Universität durch.")
+mc("Was bedeutet Konformität?", ["die Anpassung des eigenen Verhaltens oder Urteils an Erwartungen einer Gruppe", "die bewusste Verweigerung jeder Regel", "ein Gesetz über die Gleichstellung",
+   "eine besondere Form der Wahl"], 0,
+   "Konformität kann Zusammenleben erleichtern, kann aber auch dazu führen, dass Einzelne gegen die eigene Überzeugung handeln.")
+mc("Was bezeichnet man als Devianz?", ["Abweichung von geltenden gesellschaftlichen Normen", "die Zustimmung zu allen Regeln", "ein Wahlsystem", "eine Form der Familie"], 0,
+   "Was als abweichend gilt, hängt von Zeit und Gesellschaft ab. Nicht jede Devianz ist strafbar.")
+mc("Welche Bedeutung hat das Aufwachsen im Zeitalter der Digitalität für die Sozialisation?", ["Soziale Netzwerke und Messenger werden zu zusätzlichen Räumen für Kontakt, Selbstdarstellung und Orientierung.",
+   "Digitale Medien haben keinerlei Einfluss auf Jugendliche.", "Die Familie verliert dadurch ihre gesamte Bedeutung.", "Es gibt keine Chancen, nur Risiken."], 0,
+   "Digitale Medien bieten Chancen wie Vernetzung und Information, bergen aber Risiken wie Vergleichsdruck, Cybermobbing und Desinformation.")
+multi("Welche Risiken werden mit der digitalen Sozialisation Jugendlicher diskutiert?", ["Vergleichsdruck durch idealisierte Selbstdarstellung", "Cybermobbing",
+      "Weitergabe von Desinformation", "Gefahr, übermäßig viel Zeit am Bildschirm zu verbringen", "automatische Verbesserung aller Schulnoten"], [0, 1, 2, 3],
+      "Die letzte Option ist keine nachgewiesene Folge. Digitale Medien haben Chancen und Risiken; entscheidend ist der kompetente Umgang (Medienkompetenz).")
+mc("Was versteht man unter „Medienkompetenz“?", ["Medien sachgerecht, kritisch und verantwortungsvoll zu nutzen und zu gestalten", "möglichst viele Geräte zu besitzen",
+   "alle Medien zu meiden", "den Beruf Journalist auszuüben"], 0,
+   "Medienkompetenz umfasst Wissen, Bewerten und verantwortliches Handeln. Sie wird in Schule und Familie gefördert.")
+mc("Welcher Unterschied besteht zwischen Sozialisation und Erziehung?", ["Erziehung ist bewusste, zielgerichtete Beeinflussung; Sozialisation umfasst auch unbeabsichtigte Prägung.",
+   "Es gibt keinen Unterschied, beide Begriffe sind identisch.", "Sozialisation geschieht nur in der Schule.", "Erziehung geschieht nur im Erwachsenenalter."], 0,
+   "Vieles lernen Kinder durch Beobachtung und Nachahmung, ohne dass jemand es bewusst beabsichtigt. Das gehört zur Sozialisation, nicht nur zur Erziehung.")
+mc("Welchen Wandel zeigt die Rolle der Familie als Sozialisationsinstanz in den letzten Jahrzehnten?", ["Neben der Kernfamilie gibt es mehr Patchwork-, Ein-Eltern- und Regenbogenfamilien.",
+   "Es gibt heute nur noch Großfamilien in einem Haushalt.", "Die Familie ist verboten worden.", "Alle Familien sind kinderlos."], 0,
+   "Familienformen sind vielfältiger geworden. Zugleich übernehmen Kitas, Ganztagsschulen und Medien mehr Aufgaben der Sozialisation.")
+mc("Was bedeutet der Begriff „Geschlechterrolle“?", ["gesellschaftliche Erwartungen an Verhalten und Eigenschaften, die an das Geschlecht geknüpft werden",
+   "das biologische Geschlecht eines Menschen", "ein Theaterstück", "ein Gesetz über Wahlen"], 0,
+   "Geschlechterrollen werden sozialisiert und können sich wandeln. Das Grundgesetz verlangt in Art. 3 die Gleichberechtigung von Frauen und Männern.")
+mc("Was ist mit „Intersektionalität“ gemeint (erhöhtes Niveau)?", ["Das Zusammenwirken mehrerer Merkmale wie Geschlecht, Herkunft oder Klasse, die gemeinsam Benachteiligung oder Privilegien prägen.",
+   "eine Kreuzung von zwei Straßen", "die Teilung eines Staates", "ein Verfahren der Bundestagswahl"], 0,
+   "Der Begriff geht auf Kimberlé Crenshaw zurück. Er macht deutlich, dass sich Diskriminierungsformen überschneiden können.")
+mc("Worin unterscheiden sich Sozialisationsbedingungen in offenen und geschlossenen Gesellschaften typischerweise?", ["In offenen Gesellschaften gibt es mehr Wahlmöglichkeiten und Meinungsvielfalt; in geschlossenen werden Werte stärker staatlich vorgegeben.",
+   "In offenen Gesellschaften gibt es keine Regeln.", "In geschlossenen Gesellschaften gibt es mehr freie Medien.", "Es gibt keine Unterschiede."], 0,
+   "Offene Gesellschaften sind pluralistisch, mit Meinungs- und Pressefreiheit. In geschlossenen Systemen werden Schule und Medien oft stärker zur Vermittlung staatlicher Ideologie genutzt.")
+tf("Die Shell-Jugendstudie untersucht regelmäßig Einstellungen und Wertvorstellungen von Jugendlichen in Deutschland.", True,
+   "Richtig. Sie ist eine große repräsentative Studie zu Lebenslagen, Werten und politischen Einstellungen junger Menschen.")
+mc("Was ist der „Thüringen-Monitor“?", ["eine regelmäßige Untersuchung zu politischen Einstellungen und politischer Kultur in Thüringen", "eine Wetterkarte", "ein Bildschirm im Landtag",
+   "ein Gesetzentwurf"], 0,
+   "Der Thüringen-Monitor erhebt Meinungen der Bevölkerung zu Demokratie, Politik und Gesellschaft und wird im Auftrag der Landesregierung veröffentlicht.")
+mc("Was bezeichnet man als „politische Sozialisation“?", ["den Prozess, in dem Menschen politische Einstellungen, Werte und Verhaltensweisen erwerben", "die Wahl des Bundespräsidenten",
+   "die Gründung einer Partei", "die Arbeit des Landtags"], 0,
+   "Politische Sozialisation findet in Familie, Schule, Peer Group und Medien statt. Eltern prägen oft die ersten politischen Orientierungen.")
+mc("Welche politische Entscheidung wirkt unmittelbar auf die Sozialisation von Kindern?", ["die gesetzliche Schulpflicht", "die Höhe der Zölle für Stahl", "die Zahl der Bundestagswahlkreise",
+   "der Zinssatz der Zentralbank"], 0,
+   "Mit der Schulpflicht legt der Staat fest, dass alle Kinder in einer wichtigen Sozialisationsinstanz aufwachsen.")
+cloze("Der Soziologe George Herbert ___ beschrieb Identität als Ergebnis von ___ (sich in die Sicht anderer hineinversetzen).",
+      [["Mead"], ["Rollenübernahme", "Rollenuebernahme", "Perspektivübernahme", "Perspektivuebernahme"]],
+      "Durch die Übernahme der Rolle des „generalisierten Anderen“ lernt das Kind, die Erwartungen der Gesellschaft zu verstehen.")
+tf("Geschlossene Gesellschaften zeichnen sich durch Meinungs- und Pressefreiheit aus.", False,
+   "Falsch. Das ist ein Kennzeichen offener Gesellschaften.")
+mc("Welche Aussage über Rollen ist richtig?", ["Menschen übernehmen im Laufe des Tages mehrere Rollen, z. B. Schülerin, Freundin, Tochter.", "Jeder Mensch hat genau eine Rolle.",
+   "Rollen sind unveränderlich.", "Rollen gibt es nur im Theater."], 0,
+   "Das Rollenbündel einer Person ändert sich mit der Lebensphase und mit dem sozialen Umfeld.")
+short("Wie nennt man die Gesamtheit der Rollen, die eine Person innehat?", ["Rollenset", "Rollenbündel", "Rollensatz", "Rollenensemble"],
+      "Der Begriff Rollenset geht auf den Soziologen Robert K. Merton zurück. Jede Position ist mit einem Bündel von Rollen verbunden.", exact=False)
+free("Beschreibe, welche Sozialisationsinstanz deine Einstellungen zur Politik bisher am stärksten geprägt hat, und begründe deine Einschätzung.",
+     "Bei mir hat vor allem die Familie geprägt, weil wir am Tisch oft über Nachrichten sprechen. Seit der Oberstufe wächst der Einfluss von Schule und Freundeskreis, weil wir dort andere Meinungen hören.",
+     ["Mindestens eine Sozialisationsinstanz wird genannt.", "Die Einschätzung wird mit einem Beispiel begründet.", "Andere Einflüsse werden mindestens kurz berücksichtigt."])
+free("Erörtere, ob soziale Medien die Identitätsbildung Jugendlicher eher fördern oder eher erschweren.",
+     "Soziale Medien können helfen, Gleichgesinnte zu finden und sich auszuprobieren. Sie erschweren aber die Identitätsbildung, wenn sie zum ständigen Vergleich mit perfekt inszenierten Profilen führen.",
+     ["Eine Chance und ein Risiko werden genannt.", "Es wird ein begründetes Gesamturteil formuliert."])
+
+# ------------------------------------------------------------------ Sozialer Wandel und Transformation moderner Gesellschaften
+topic("sozialer_wandel")
+short("Wie nennt man tiefgreifende und dauerhafte Veränderungen der Struktur einer Gesellschaft, z. B. von Wirtschaft, Werten und Lebensformen?", ["sozialer Wandel", "Sozialer Wandel", "gesellschaftlicher Wandel"],
+      "Sozialer Wandel meint grundlegende Veränderungen der Sozialstruktur, der Institutionen, der Werte und des Handelns. Er kann schnell oder langsam, geplant oder ungeplant ablaufen.")
+multi("Welche Merkmale kennzeichnen sozialen Wandel?", ["Er verändert Strukturen, Institutionen oder Werte einer Gesellschaft.", "Er ist dauerhaft und nicht nur kurzfristig.",
+      "Er kann sowohl gewollt als auch ungewollte Folgen haben.", "Er findet immer in allen Gesellschaften gleich schnell statt.", "Er betrifft nur einzelne Personen."], [0, 1, 2],
+      "Sozialer Wandel verläuft nicht überall gleich. Er unterscheidet sich von persönlichen Veränderungen einzelner Menschen.")
+mc("Was bezeichnet man als gesellschaftliche Transformation?", ["einen tiefgreifenden Umbau von Wirtschaft, Politik und Gesellschaft", "den Wechsel eines Ministers",
+   "eine Wahl in einer Gemeinde", "die Änderung eines Gesetzesparagrafen"], 0,
+   "Beispiele sind die Industrialisierung, die Digitalisierung oder die Transformation der ostdeutschen Gesellschaft nach 1990.")
+mc("Welche Folge hatte der Strukturwandel in Ostdeutschland nach 1990?", ["Viele Industriebetriebe wurden stillgelegt oder privatisiert; es entstand zeitweise hohe Arbeitslosigkeit.",
+   "Alle Betriebe wurden unverändert weitergeführt.", "Die Wirtschaft schrumpfte nicht.", "Es gab keinerlei Abwanderung."], 0,
+   "Der Übergang von der Plan- zur Marktwirtschaft brachte neue Chancen, aber auch Brüche in Erwerbsbiografien und Abwanderung in manchen Regionen.")
+match("Ordne die Gesellschaftsbegriffe der passenden Beschreibung zu.",
+      [["Industriegesellschaft", "Mehrheit arbeitet in Fabriken und Produktion"], ["Dienstleistungsgesellschaft", "Mehrheit arbeitet im tertiären Sektor"],
+       ["Wissensgesellschaft", "Wissen und Bildung sind zentrale Ressourcen"], ["Risikogesellschaft", "Gesellschaft muss mit selbst erzeugten Risiken umgehen"]],
+      "Die Begriffe betonen jeweils einen anderen Aspekt der modernen Gesellschaft. Der Begriff Risikogesellschaft geht auf Ulrich Beck zurück.")
+mc("Wer prägte den Begriff „Risikogesellschaft“ (1986)?", ["Ulrich Beck", "Karl Marx", "Max Weber", "Jürgen Habermas"], 0,
+   "Beck beschrieb, dass moderne Gesellschaften Risiken wie Umweltzerstörung oder Technikfolgen selbst erzeugen. Der Reaktorunfall von Tschernobyl (1986) war ein wichtiger Anlass.")
+mc("Was versteht man unter Individualisierung?", ["die Herauslösung des Einzelnen aus traditionellen Bindungen und die wachsende Pflicht, das eigene Leben selbst zu gestalten",
+   "die Abschaffung aller Gesetze", "die Verteilung gleicher Einkommen", "die Rückkehr zur Großfamilie"], 0,
+   "Individualisierung bringt mehr Wahlfreiheit, aber auch mehr Verantwortung und Unsicherheit, z. B. bei Berufs- und Familienentscheidungen.")
+mc("Welcher Soziologe wird mit dem Konzept der Individualisierung besonders verbunden?", ["Ulrich Beck", "Auguste Comte", "Émile Durkheim", "Talcott Parsons"], 0,
+   "Beck beschrieb, wie Klassen- und Familienbindungen an Verbindlichkeit verlieren und Lebensläufe offener werden.")
+mc("Was ist mit „Säkularisierung“ gemeint?", ["Rückgang des gesellschaftlichen Einflusses der Religion", "die Zunahme der Bevölkerung", "ein Wahlverfahren", "der Zusammenschluss von Firmen"], 0,
+   "In Deutschland ist die Zahl der Kirchenmitglieder gesunken. Das gilt als Beispiel für Säkularisierung, auch wenn Religion weiter eine Rolle spielt.")
+mc("Was bedeutet Pluralisierung der Lebensformen?", ["Es gibt mehr unterschiedliche Formen des Zusammenlebens, z. B. Alleinlebende, Patchworkfamilien, Paare ohne Trauschein.",
+   "Alle Menschen leben in gleichen Familien.", "Es gibt weniger Menschen.", "Die Ehe wurde abgeschafft."], 0,
+   "Die Vielfalt von Lebensentwürfen ist ein Kennzeichen moderner Gesellschaften.")
+mc("Was erklärt Ronald Inglehart in seiner Theorie des Wertewandels?", ["Mit wachsendem Wohlstand und Sicherheit gewinnen postmaterialistische Werte wie Selbstentfaltung an Bedeutung.",
+   "Nur materielle Werte sind wichtig.", "Werte ändern sich nie.", "Werte werden durch Wahlen festgelegt."], 0,
+   "Inglehart unterschied materialistische (Sicherheit, Ordnung, Wohlstand) und postmaterialistische Werte (Mitbestimmung, Umweltschutz, Selbstverwirklichung).")
+match("Ordne die Werte den Wertetypen nach Inglehart zu.",
+      [["Schutz vor Kriminalität und Aufrechterhaltung von Ordnung", "materialistisch"], ["Mehr Mitsprache am Arbeitsplatz und in der Gemeinde", "postmaterialistisch"]],
+      "Materialistische Werte betreffen Sicherheit und Versorgung, postmaterialistische die Selbstverwirklichung und Teilhabe. Die Zuordnung ist ein Modell, in der Realität mischen sich beide Orientierungen.")
+mc("Welcher dieser Werte gilt nach Inglehart als postmaterialistisch?", ["Schutz der Umwelt", "stabile Preise", "Wirtschaftswachstum", "starke Verteidigung"], 0,
+   "Inglehart ordnete Umweltschutz, Mitbestimmung und Selbstentfaltung dem postmaterialistischen Wertetyp zu.")
+mc("Welches Ereignis löste in Deutschland 2011 den Beschluss zum beschleunigten Atomausstieg aus?", ["die Reaktorkatastrophe von Fukushima", "die Wiedervereinigung", "der Mauerfall", "die Einführung des Euro"], 0,
+   "Der Beschluss gilt als Beispiel dafür, wie ein Ereignis in Verbindung mit gesellschaftlichem Wertewandel politische Entscheidungen verändern kann.")
+tf("Die Zahl der Kirchenmitglieder in Deutschland ist über Jahrzehnte gesunken.", True,
+   "Richtig. Das zeigt sich u. a. an Kirchenaustritten und ist ein Beispiel für Säkularisierung.")
+mc("Welche Folge kann die Alterung der Gesellschaft für den Arbeitsmarkt haben?", ["Es können Fachkräfte fehlen.", "Es gibt zu viele Arbeitskräfte für jede Stelle.", "Die Arbeitslosigkeit sinkt auf Null.", "Berufe verschwinden vollständig."], 0,
+   "Wenn mehr Menschen in den Ruhestand gehen als nachrücken, entsteht in vielen Branchen Fachkräftemangel.")
+tf("Werte und Normen einer Gesellschaft sind unveränderlich.", False,
+   "Falsch. Werte und Normen wandeln sich, z. B. die Einstellung zu Gleichberechtigung, Umweltschutz oder Familienformen.")
+mc("Was beschreibt der demografische Wandel in Deutschland?", ["eine alternde Gesellschaft bei niedriger Geburtenrate und längerer Lebenserwartung", "ein starkes Wachstum der Geburtenzahl",
+   "sinkende Lebenserwartung", "eine Abnahme der Zahl älterer Menschen"], 0,
+   "Der Anteil Älterer an der Bevölkerung steigt. Das stellt u. a. Rentensystem, Pflege und Arbeitsmarkt vor Herausforderungen.")
+mc("Was bezeichnet die Geburtenrate (zusammengefasste Geburtenziffer)?", ["die durchschnittliche Zahl der Kinder, die eine Frau im Laufe ihres Lebens zur Welt bringt", "die Zahl der Geburten pro Tag in Deutschland",
+   "die Zahl der Eheschließungen", "den Anteil der Kinder an der Bevölkerung"], 0,
+   "Zur Erhaltung der Bevölkerungszahl ohne Zuwanderung wären etwa 2,1 Kinder pro Frau nötig; Deutschland liegt deutlich darunter.")
+mc("Welche Altersgruppe wächst im demografischen Wandel in Deutschland anteilig besonders?", ["die über 65-Jährigen", "die unter 10-Jährigen", "die 15- bis 25-Jährigen", "alle Gruppen gleich stark"], 0,
+   "Die Babyboomer-Jahrgänge kommen in das Rentenalter. Dadurch steigt der Anteil Älterer.")
+short("Wie nennt man die Form des Bevölkerungsdiagramms, bei der die Altersgruppen als waagerechte Balken übereinander dargestellt werden?", ["Alterspyramide", "Bevölkerungspyramide", "Alterspyramide (Bevölkerungspyramide)"],
+      "Die Form der Alterspyramide zeigt den Altersaufbau. In Deutschland ähnelt sie heute eher einer „Urne“ als einer Pyramide.")
+mc("Welcher Bereich wird durch Digitalisierung besonders stark verändert?", ["Arbeitswelt, Kommunikation und Konsum", "nur die Landwirtschaft", "nur die Kunst", "nichts davon"], 0,
+   "Automatisierung, Homeoffice, Plattformarbeit und Onlinehandel zeigen, wie Digitalisierung viele Bereiche betrifft.")
+multi("Welche Chancen werden mit der Digitalisierung der Arbeitswelt verbunden?", ["flexiblere Arbeitszeit und Arbeitsorte", "neue Berufe", "Entlastung von Routinetätigkeiten",
+      "automatische Abschaffung aller Arbeit", "Wegfall jeder Qualifikation"], [0, 1, 2],
+      "Digitalisierung bringt aber auch Risiken wie den Wegfall von Tätigkeiten oder Überlastung durch ständige Erreichbarkeit.")
+mc("Was bezeichnet der Begriff „Globalisierung“?", ["die weltweite Vernetzung von Wirtschaft, Politik, Kultur und Kommunikation", "die Abschaffung aller Staaten", "den Rückgang des Welthandels",
+   "eine Umweltschutzmaßnahme"], 0,
+   "Globalisierung ist ein vielschichtiger Prozess. Sie kann Wohlstand fördern, aber auch Ungleichheit und Abhängigkeiten verstärken.")
+mc("Wie nannte der Soziologe Jean Fourastié den Wandel von der Landwirtschaft über die Industrie zum Dienstleistungssektor?", ["Drei-Sektoren-Hypothese", "Zwei-Klassen-Theorie", "Gesellschaftsvertrag", "Evolutionstheorie"], 0,
+   "Nach der Hypothese verlagert sich die Beschäftigung vom primären (Landwirtschaft) über den sekundären (Industrie) zum tertiären Sektor (Dienstleistungen).")
+match("Ordne die Wirtschaftssektoren ihren Beispielen zu.",
+      [["primärer Sektor", "Landwirtschaft"], ["sekundärer Sektor", "Automobilproduktion"], ["tertiärer Sektor", "Pflege und Handel"], ["quartärer Sektor", "Informations- und Wissensberufe"]],
+      "Der quartäre Sektor wird je nach Autor unterschiedlich abgegrenzt; oft sind Informationsberufe und Forschung gemeint.")
+mc("Was ist mit „Urbanisierung“ gemeint?", ["Zunahme der städtischen Bevölkerung und Ausbreitung städtischer Lebensweisen", "Abwanderung aus der Stadt aufs Land", "Abriss von Hochhäusern", "ein Gesetz zur Stadtplanung"], 0,
+   "Weltweit leben heute mehr Menschen in Städten als auf dem Land. In Deutschland wachsen vor allem große Städte, während manche ländlichen Regionen schrumpfen.")
+mc("Was bedeutet der Begriff „Mobilität“ in der Sozialstruktur?", ["Bewegung zwischen sozialen Positionen oder Orten", "ein bestimmtes Auto", "das Tempo eines Zuges", "den Wert einer Währung"], 0,
+   "Man unterscheidet z. B. räumliche und soziale Mobilität. Aufstieg oder Abstieg in der Gesellschaft sind Formen vertikaler Mobilität.")
+mc("Wie unterscheidet sich Modernisierung von Fortschritt?", ["Modernisierung beschreibt Veränderungsprozesse; ob sie „besser“ sind, ist eine Wertung.", "Beides ist ein Gesetz.", "Modernisierung ist immer schlecht.",
+   "Fortschritt ist nur Technik."], 0,
+   "Begriffe wie „Fortschritt“ enthalten ein Werturteil. In der Soziologie wird zwischen beschreibender Analyse und Bewertung unterschieden.")
+mc("Welche Theorie erklärt sozialen Wandel mit dem Widerspruch zwischen Produktivkräften und Produktionsverhältnissen?", ["die Theorie von Karl Marx", "die Theorie von Max Weber", "die Systemtheorie von Luhmann", "die Theorie von Inglehart"], 0,
+   "Nach Marx treiben Klassenkonflikte die Geschichte voran. Er erwartete den Übergang vom Kapitalismus zu einer klassenlosen Gesellschaft.")
+mc("Was ist ein zentraler Gedanke von Max Weber zum gesellschaftlichen Wandel?", ["Rationalisierung: Immer mehr Lebensbereiche werden nach Regeln, Berechnung und Bürokratie organisiert.",
+   "Die Gesellschaft wird immer irrationaler.", "Es gibt nur Klassenkämpfe.", "Wandel kommt nur durch Kriege."], 0,
+   "Weber beschrieb die Rationalisierung als Kennzeichen der Moderne, etwa in Wirtschaft und Verwaltung. Seine Studie zur „protestantischen Ethik“ erklärt kulturelle Einflüsse auf den Kapitalismus.")
+mc("Wofür steht der Begriff „Anomie“ bei Émile Durkheim?", ["Zustand, in dem verbindliche Normen schwach sind oder fehlen", "eine Wahlform", "ein Naturgesetz", "ein Bündnis"], 0,
+   "Durkheim sah in Anomie eine mögliche Folge raschen sozialen Wandels, wenn alte Normen nicht mehr greifen und neue noch nicht gefestigt sind.")
+mc("Was versteht man unter „Strukturwandel“ in der Wirtschaft?", ["dauerhafte Verschiebung der Anteile von Branchen und Beschäftigung, z. B. weg von Kohle und Stahl", "den Umzug einer Firma in ein neues Gebäude",
+   "eine Preiserhöhung", "ein Streik"], 0,
+   "Strukturwandel zeigt sich etwa im Ruhrgebiet oder in den Braunkohlerevieren. Er erfordert oft Umschulung und neue Perspektiven für die Region.")
+tf("Sozialer Wandel kann auch ungeplante Nebenfolgen haben.", True,
+   "Richtig. Politische Maßnahmen oder technische Neuerungen haben oft Wirkungen, die vorher nicht beabsichtigt oder erwartet wurden.")
+mc("Welcher Begriff beschreibt das Auseinanderfallen von technischer Entwicklung und gesellschaftlicher Anpassung nach William Ogburn?", ["kultureller Rückstand (Cultural Lag)", "Gewaltenteilung", "Anomie", "Globalisierung"], 0,
+   "Nach Ogburn entwickelt sich die technische Kultur schneller als Normen, Gesetze und Gewohnheiten; es entsteht ein „Rückstand“.")
+mc("Wie hat sich die Erwerbstätigkeit von Frauen in Deutschland seit den 1970er-Jahren entwickelt?", ["Sie ist deutlich gestiegen, oft allerdings in Teilzeit.", "Sie ist gesunken.", "Sie ist vollständig verboten worden.", "Sie ist unverändert."], 0,
+   "Die Erwerbsbeteiligung der Frauen ist gewachsen. Ungleichheiten bestehen aber z. B. bei Teilzeit, Einkommen und Führungspositionen.")
+mc("Was versteht man unter „Gender Pay Gap“?", ["den durchschnittlichen Verdienstunterschied zwischen Frauen und Männern", "einen Unterschied in der Körpergröße", "ein Wahlgesetz", "die Zahl der Kinder pro Familie"], 0,
+   "Man unterscheidet den unbereinigten Gap (Gesamtunterschied) und den bereinigten (bei vergleichbarer Tätigkeit und Qualifikation).")
+mc("Welchen Zusammenhang zeigen Statistiken zum Wandel der Haushaltsgrößen in Deutschland?", ["Der Anteil der Ein-Personen-Haushalte ist stark gestiegen.", "Es gibt nur noch Haushalte mit zehn Personen.",
+   "Die Zahl der Haushalte sinkt.", "Es gibt keine Veränderung."], 0,
+   "Heute besteht ein großer Teil der Haushalte in Deutschland aus nur einer Person. Das hängt mit Individualisierung, Alterung und Urbanisierung zusammen.")
+mc("Welche Aussage über Migration und sozialen Wandel ist zutreffend?", ["Migration verändert die Bevölkerungsstruktur und trägt zur kulturellen Vielfalt bei.", "Migration ist ein neues Phänomen des 21. Jahrhunderts.",
+   "Migration hat keinerlei gesellschaftliche Wirkung.", "Migration wird nur durch Gesetze ausgelöst."], 0,
+   "Migration gibt es seit Jahrhunderten. In Deutschland haben z. B. Gastarbeiter, Spätaussiedler und Geflüchtete die Gesellschaft verändert.")
+mc("Was ist mit „Generationenvertrag“ in der gesetzlichen Rentenversicherung gemeint?", ["Die aktuell Erwerbstätigen finanzieren mit ihren Beiträgen die Renten der Älteren.", "ein schriftlicher Vertrag jeder Familie",
+   "Jeder spart nur für sich selbst.", "Der Staat zahlt alle Renten aus Zöllen."], 0,
+   "Das Umlageverfahren beruht auf diesem Prinzip. Der demografische Wandel belastet es, weil weniger Beitragszahler mehr Rentner finanzieren.")
+mc("Welche Entwicklung kennzeichnet die Wissensgesellschaft?", ["Bildung, Information und Innovation werden zu zentralen Ressourcen für Wirtschaft und Gesellschaft.", "Wissen verliert an Bedeutung.",
+   "Es gibt nur noch körperliche Arbeit.", "Schulen werden abgeschafft."], 0,
+   "In der Wissensgesellschaft steigen die Anforderungen an Bildung und lebenslanges Lernen.")
+mc("Welches Instrument dient der Zukunftsplanung, indem mehrere mögliche Entwicklungen durchgespielt werden?", ["Szenariotechnik", "Zensus", "Volksentscheid", "Sitzverteilung"], 0,
+   "Bei der Szenariotechnik werden z. B. ein positives, ein negatives und ein wahrscheinliches Zukunftsbild entwickelt und verglichen.")
+order("Ordne die Phasen der gesellschaftlichen Entwicklung nach dem Dominieren der Sektoren in Deutschland von früh nach spät.",
+      ["Agrargesellschaft", "Industriegesellschaft", "Dienstleistungsgesellschaft", "Wissens- und Informationsgesellschaft"],
+      "Die Übergänge verlaufen fließend und überlagern sich; die Reihenfolge beschreibt den jeweils prägenden Schwerpunkt.")
+order("Bringe die Schritte einer Szenariotechnik in sinnvolle Reihenfolge.",
+      ["Thema und Zeitraum festlegen", "Einflussfaktoren sammeln", "mögliche Zukunftsbilder entwerfen", "Szenarien vergleichen und bewerten"],
+      "So entsteht eine strukturierte Grundlage für Diskussion und Entscheidungen.")
+tf("Transformationsprozesse betreffen immer nur die Wirtschaft, nicht die Gesellschaft.", False,
+   "Falsch. Wirtschaftlicher Wandel wirkt auf Arbeit, Familie, Politik und Werte, also auf die gesamte Gesellschaft.")
+tf("Auf erhöhtem Anforderungsniveau werden auch unterschiedliche Theorien des sozialen Wandels analysiert und verglichen.", True,
+   "Richtig. Man vergleicht z. B. marxistische, funktionalistische und modernisierungstheoretische Erklärungen.")
+cloze("Nach Ulrich Beck lebt die moderne Gesellschaft in einer ___ Gesellschaft und erlebt gleichzeitig eine ___ der Lebensläufe.",
+      [["Risikogesellschaft", "Risiko-Gesellschaft", "Risikogesellschaft."], ["Individualisierung", "individualisierung"]],
+      "Beck verband die Risiken der Moderne mit einer zunehmenden Eigenverantwortung des Einzelnen.")
+free("Wie hat die Digitalisierung dein eigenes Leben verändert? Nenne eine Chance und ein Risiko.",
+     "Durch das Smartphone kann ich schnell Informationen finden und mit Freunden in Kontakt bleiben. Ein Risiko ist, dass ich mich leicht ablenken lasse und wenig Schlaf bekomme.",
+     ["Eine Chance und ein Risiko werden genannt.", "Die Beispiele stammen aus dem eigenen Leben."], meinung=False)
+free("Soll der Staat Regionen, die vom Strukturwandel betroffen sind, besonders unterstützen? Begründe.",
+     "Ich finde ja, weil Menschen dort ohne eigenes Verschulden ihre Arbeit verlieren. Förderung kann neue Jobs schaffen. Sie sollte aber zeitlich begrenzt und gezielt sein.",
+     ["Eine Position ist erkennbar.", "Es wird mit einem Argument begründet.", "Ein Gegenargument oder eine Bedingung wird genannt."])
+mc("Welche Reaktion ist ein Beispiel für Anpassung an sozialen Wandel im Bildungswesen?", ["mehr digitale Lernangebote und lebenslanges Lernen", "Abschaffung der Schulpflicht", "Rückkehr zu reinem Auswendiglernen",
+   "Verbot von Büchern"], 0,
+   "Bildungseinrichtungen reagieren auf Digitalisierung und veränderte Qualifikationsanforderungen.")
+
+# ------------------------------------------------------------------ Soziale Ungleichheit und Sozialstruktur
+topic("ungleichheit")
+short("Wie nennt man die ungleiche Verteilung von Einkommen, Bildung, Macht oder Ansehen zwischen Gruppen in der Gesellschaft?", ["soziale Ungleichheit", "Soziale Ungleichheit"],
+      "Soziale Ungleichheit liegt vor, wenn wertvolle Güter und Lebenschancen dauerhaft ungleich verteilt sind und die Unterschiede mit der Stellung in der Gesellschaft zusammenhängen.")
+mc("Welche Aussage über soziale Ungleichheit stimmt?", ["Sie meint systematische Unterschiede in den Lebenschancen, die an gesellschaftliche Merkmale gebunden sind.",
+   "Sie meint nur Unterschiede im Aussehen.", "Sie gibt es nur in Entwicklungsländern.", "Sie wird durch das Grundgesetz verboten."], 0,
+   "Nicht jeder Unterschied ist soziale Ungleichheit. Entscheidend ist, dass Vorteile und Nachteile dauerhaft mit Positionen wie Bildung, Einkommen oder Herkunft verknüpft sind.")
+multi("Welche Merkmale gelten als Dimensionen sozialer Ungleichheit?", ["Einkommen und Vermögen", "Bildung", "Macht und Ansehen", "Gesundheit", "Haarfarbe"], [0, 1, 2, 3],
+      "Neben Geld spielen Bildung, Prestige, Macht, Gesundheit, Geschlecht und Herkunft eine Rolle. Haarfarbe ist kein gesellschaftlich begründetes Ungleichheitsmerkmal.")
+match("Ordne die Begriffe ihrer Bedeutung zu.",
+      [["Einkommen", "regelmäßig zufließende Geldbeträge"], ["Vermögen", "angesammelter Besitz, z. B. Immobilien und Ersparnisse"],
+       ["Prestige", "gesellschaftliches Ansehen"], ["Bildungskapital", "Abschlüsse und Kompetenzen"]],
+      "Einkommen ist ein Fluss, Vermögen ein Bestand. Beides ist in Deutschland ungleich verteilt, das Vermögen sogar stärker.")
+tf("In Deutschland ist das Vermögen ungleicher verteilt als das Einkommen.", True,
+   "Richtig. Ein kleiner Teil der Bevölkerung besitzt einen großen Teil des Gesamtvermögens.")
+mc("Was gibt der Gini-Koeffizient an?", ["das Ausmaß der Ungleichverteilung, z. B. von Einkommen", "die Höhe der Arbeitslosigkeit", "die Zahl der Schüler je Klasse", "die Inflationsrate"], 0,
+   "Der Wert liegt zwischen 0 (alle haben gleich viel) und 1 (eine Person besitzt alles). Je höher der Wert, desto ungleicher die Verteilung.")
+mc("Welcher Gini-Wert bedeutet vollständige Gleichverteilung?", ["0", "1", "0,5", "100"], 0,
+   "Bei 0 hat jede Person dasselbe Einkommen; bei 1 hat eine Person das gesamte Einkommen.")
+mc("Was zeigt eine Lorenzkurve?", ["wie viel Prozent des Einkommens oder Vermögens auf welchen Anteil der Bevölkerung entfallen", "den Verlauf der Temperatur", "die Sitzverteilung im Bundestag",
+   "die Zahl der Geburten"], 0,
+   "Je stärker die Kurve von der Gleichverteilungsgeraden abweicht, desto größer die Ungleichheit.")
+mc("Wie wird relative Armut in Deutschland und der EU üblicherweise gemessen?", ["Wer weniger als 60 Prozent des mittleren Einkommens (Median) zur Verfügung hat, gilt als armutsgefährdet.",
+   "Wer weniger als 1 Euro am Tag hat.", "Wer keine Wohnung besitzt.", "Wer keine Hochschule besucht."], 0,
+   "Die Armutsgefährdungsschwelle liegt bei 60 Prozent des Medians des Nettoäquivalenzeinkommens. Sie misst Abstand zum Durchschnitt, nicht das Existenzminimum.")
+mc("Was ist der Unterschied zwischen absoluter und relativer Armut?", ["Absolute Armut: Grundbedürfnisse sind nicht gedeckt; relative Armut: deutlich weniger als der gesellschaftliche Durchschnitt.",
+   "Es gibt keinen Unterschied.", "Absolute Armut gibt es nur in Europa.", "Relative Armut betrifft nur Reiche."], 0,
+   "In Deutschland spricht man meist von relativer Armut bzw. Armutsgefährdung.")
+mc("Welches Risiko für Armut ist in Deutschland besonders hoch?", ["Alleinerziehende und Familien mit mehreren Kindern", "Beamte mit Pension", "Spitzenverdiener", "Hochschulprofessoren"], 0,
+   "Hohe Armutsgefährdung betrifft auch Menschen ohne Berufsabschluss und Langzeitarbeitslose.")
+mc("Wie nennt man die Bewegung eines Menschen in eine höhere oder niedrigere soziale Position?", ["vertikale soziale Mobilität", "horizontale Wanderung", "Migration", "Globalisierung"], 0,
+   "Aufstieg und Abstieg sind vertikale Mobilität. Ein Wechsel auf gleicher Ebene (z. B. Berufswechsel ohne Statusänderung) ist horizontale Mobilität.")
+mc("Wie nennt man den Vergleich der sozialen Position von Eltern und Kindern?", ["intergenerationale Mobilität", "intragenerationale Mobilität", "internationale Mobilität", "interne Wahl"], 0,
+   "Intergenerational heißt „zwischen den Generationen“. Der Vergleich innerhalb eines Lebenslaufs heißt intragenerational.")
+mc("Was versteht man unter Chancengleichheit?", ["Alle sollen unabhängig von Herkunft und Geschlecht gleiche Zugangschancen haben.", "Alle sollen am Ende gleich viel besitzen.", "Nur Leistung zählt, Herkunft ist egal und darf nie gefördert werden.",
+   "Jeder bekommt dieselbe Note."], 0,
+   "Chancengleichheit bedeutet gleiche Startbedingungen, nicht gleiche Ergebnisse. Sie ist ein Ziel der Bildungs- und Sozialpolitik.")
+mc("Worin unterscheiden sich Chancengleichheit und Ergebnisgleichheit?", ["Bei Chancengleichheit zählt der gleiche Zugang, bei Ergebnisgleichheit das gleiche Resultat.", "Es gibt keinen Unterschied.",
+   "Chancengleichheit gilt nur bei Wahlen.", "Ergebnisgleichheit betrifft nur den Sport."], 0,
+   "Über das richtige Maß streiten Gerechtigkeitstheorien und politische Lager.")
+mc("Was besagt das Leistungsprinzip (Meritokratie)?", ["Soziale Positionen sollen nach Leistung und Qualifikation vergeben werden.", "Soziale Positionen werden vererbt.", "Alle erhalten dasselbe.", "Positionen werden ausgelost."], 0,
+   "Kritik: Leistung ist schwer messbar und hängt auch von Startbedingungen ab, z. B. vom Elternhaus.")
+mc("Was zeigen die PISA-Studien für Deutschland seit 2000 in Bezug auf Bildung?", ["Der Bildungserfolg hängt in Deutschland vergleichsweise stark von der sozialen Herkunft ab.", "Die Herkunft hat keinen Einfluss.",
+   "Alle Schüler erreichen gleiche Ergebnisse.", "Nur Schulen im Ausland sind betroffen."], 0,
+   "Die Studien wurden Anlass für Reformen. Auch neuere Untersuchungen zeigen weiter einen Zusammenhang zwischen Elternhaus und Bildungschancen.")
+match("Ordne die Theoretiker ihrem Ansatz zu.",
+      [["Karl Marx", "Klassen nach Besitz an Produktionsmitteln"], ["Max Weber", "Klasse, Stand und Partei als Ungleichheitsdimensionen"],
+       ["Pierre Bourdieu", "ökonomisches, kulturelles und soziales Kapital sowie Habitus"], ["Theodor Geiger", "Schichtmodell der deutschen Gesellschaft"]],
+      "Die Ansätze zeigen, dass Ungleichheit unterschiedlich erklärt werden kann: ökonomisch, mehrdimensional oder kulturell.")
+mc("Welche zwei Hauptklassen unterscheidet Karl Marx in der kapitalistischen Gesellschaft?", ["Bourgeoisie (Besitzer von Produktionsmitteln) und Proletariat (Lohnarbeiter)", "Adel und Klerus", "Stadt- und Landbevölkerung", "Beamte und Angestellte"], 0,
+   "Nach Marx beruht die Klassenlage auf dem Verhältnis zu den Produktionsmitteln.")
+mc("Was sind Produktionsmittel im Sinne von Marx?", ["Fabriken, Maschinen, Land und andere Mittel zur Herstellung von Gütern", "Konsumgüter wie Kleidung", "Lebensmittel", "Taschengeld"], 0,
+   "Wer die Produktionsmittel besitzt, kann die Arbeit anderer nutzen, so die marxistische Analyse.")
+mc("Wofür stehen die „Kapitalarten“ bei Pierre Bourdieu?", ["ökonomisches, kulturelles, soziales und symbolisches Kapital", "nur Geld und Gold", "Kapital von Banken", "Kapital der Parteien"], 0,
+   "Bourdieu erweiterte den Kapitalbegriff: Bildung, Beziehungen und Ansehen sind ebenfalls Ressourcen, die Chancen eröffnen.")
+mc("Was ist mit „kulturellem Kapital“ bei Bourdieu gemeint?", ["Bildung, Wissen, Sprachstil, Titel und Geschmack", "Geld in der Tasche", "Gebäude", "Immobilienbesitz"], 0,
+   "Kulturelles Kapital wird in der Familie weitergegeben und zahlt sich z. B. in der Schule aus.")
+mc("Was versteht Bourdieu unter „Habitus“?", ["verinnerlichte Denk-, Wahrnehmungs- und Handlungsmuster, die durch das soziale Umfeld geprägt sind", "die Kleidung bei einer Prüfung",
+   "ein bestimmter Beruf", "eine Wahlkampfrede"], 0,
+   "Der Habitus wirkt oft unbewusst und trägt zur Reproduktion von Ungleichheit bei.")
+mc("Was bezeichnet „soziales Kapital“?", ["nützliche Beziehungen und Netzwerke", "staatliche Sozialleistungen", "gespartes Geld", "ein Schulabschluss"], 0,
+   "Wer über gute Kontakte verfügt, hat z. B. leichter Zugang zu Praktika oder Jobs.")
+mc("Welches Bild beschreibt das Schichtungsmodell von Bolte für die Bundesrepublik der 1960er-Jahre?", ["Zwiebel- bzw. Urnenform", "Pyramide mit breiter Spitze", "Uhrglas", "Quadrat"], 0,
+   "Das Modell zeigt eine breite Mitte und schmale obere und untere Ränder. Es soll die Mittelschichtgesellschaft veranschaulichen.")
+mc("Welche Aussage kennzeichnet ein Schichtmodell?", ["Es ordnet Menschen nach vertikaler Stellung, meist nach Einkommen, Bildung und Beruf.", "Es teilt Menschen nach Lebensstilen und Werten ein.",
+   "Es zeigt Parteienverteilung.", "Es zeigt Wetterlagen."], 0,
+   "Milieumodelle beziehen dagegen Werte und Lebensstile ein. Beide Ansätze ergänzen sich.")
+mc("Wodurch unterscheiden sich Milieus (z. B. Sinus-Milieus) von Schichten?", ["Milieus fassen Menschen mit ähnlichen Werten, Einstellungen und Lebensstilen zusammen, nicht nur nach Einkommen.",
+   "Milieus bestehen nur aus Politikern.", "Milieus sind Regionen.", "Es gibt keinen Unterschied."], 0,
+   "Milieuforschung wird u. a. in Marketing, Politikberatung und Sozialwissenschaft genutzt.")
+mc("Was beschreibt das Konzept der „sozialen Lagen“ (z. B. nach Hradil)?", ["Gruppen mit ähnlichen Lebensbedingungen, die aus mehreren Merkmalen wie Geld, Bildung, Alter, Geschlecht und Wohnort entstehen",
+   "eine Landkarte", "ein Parteiprogramm", "ein Gesetz"], 0,
+   "Das Modell soll die Vielfalt der modernen Ungleichheit besser abbilden als das einfache Oben-unten-Schema.")
+mc("Was meint Ulrich Beck mit „Fahrstuhleffekt“?", ["Das Wohlstandsniveau steigt für alle Schichten, die Abstände zwischen ihnen bleiben aber bestehen.", "Alle werden gleich reich.",
+   "Alle werden arm.", "Aufzüge ersetzen Treppen."], 0,
+   "Wenn alle im „Fahrstuhl“ nach oben fahren, bleibt die relative Ungleichheit bestehen.")
+tf("In Deutschland gilt der Bildungsabschluss als eine der wichtigsten Voraussetzungen für sozialen Aufstieg.", True,
+   "Richtig. Bildung beeinflusst Beruf, Einkommen und Gesundheit.")
+mc("Welche Maßnahme kann Bildungsungleichheit verringern?", ["frühe Förderung, z. B. in Kita und Grundschule, und Unterstützung benachteiligter Schüler", "höhere Gebühren für Schulbücher",
+   "Verkürzung der Schulzeit für alle", "Abschaffung der Schulpflicht"], 0,
+   "Auch Ganztagsangebote und individuelle Förderung werden diskutiert.")
+mc("Was bedeutet „Glasdecke“ (Glass Ceiling) im Berufsleben?", ["unsichtbare Hürden, die z. B. Frauen den Aufstieg in Führungspositionen erschweren", "eine Fensterart", "ein Gesetz", "eine Prüfung"], 0,
+   "Der Begriff verweist auf strukturelle Hindernisse, die nicht offen verboten sind, aber wirksam bleiben.")
+tf("Diskriminierung aufgrund der Herkunft kann zu sozialer Ungleichheit beitragen.", True,
+   "Richtig. Das Allgemeine Gleichbehandlungsgesetz (AGG) schützt vor Benachteiligung aus Gründen der ethnischen Herkunft, des Geschlechts, der Religion, einer Behinderung, des Alters oder der sexuellen Identität.")
+mc("Wie heißt das Gesetz, das Benachteiligungen z. B. bei Arbeit und Wohnungssuche verbietet?", ["Allgemeines Gleichbehandlungsgesetz (AGG)", "Bürgerliches Gesetzbuch", "Strafprozessordnung", "Parteiengesetz"], 0,
+   "Das AGG gilt seit 2006 und setzt europäische Richtlinien um.")
+mc("Welche Folgen kann Kinderarmut haben?", ["schlechtere Bildungs- und Gesundheitschancen sowie weniger Teilhabe", "höhere Schulnoten garantiert", "keine Folgen", "bessere Berufschancen"], 0,
+   "Frühe Benachteiligung wirkt oft langfristig und kann sich auf spätere Lebensläufe auswirken.")
+mc("Was ist mit „Teilhabe“ im Zusammenhang mit Armut gemeint?", ["die Möglichkeit, am gesellschaftlichen, kulturellen und politischen Leben mitzuwirken", "die Höhe der Miete", "ein Parteieintritt", "der Besitz eines Autos"], 0,
+   "Wer sich Vereinsbeiträge, Ausflüge oder Bücher nicht leisten kann, ist von Teilhabe eingeschränkt.")
+mc("Welche Gruppe ist im Durchschnitt in Deutschland stärker von Altersarmut bedroht?", ["Menschen mit unterbrochenen Erwerbsbiografien und geringen Einkommen, häufig Frauen", "Menschen mit hohem Einkommen",
+   "Beamte mit Pension", "Schüler"], 0,
+   "Teilzeit und Familienzeiten wirken sich auf Rentenansprüche aus.")
+order("Ordne die Stufen der Einkommensverteilung nach Quintilen vom ärmsten zum reichsten Fünftel.",
+      ["unterstes Fünftel", "zweites Fünftel", "mittleres Fünftel", "viertes Fünftel", "oberstes Fünftel"],
+      "Quintile teilen die Bevölkerung nach Einkommen in fünf gleich große Gruppen. Vergleiche zeigen, wie viel jedes Fünftel vom Gesamteinkommen erhält.")
+order("Bringe die Schritte der Auswertung einer Statistik zur Ungleichheit in sinnvolle Reihenfolge.",
+      ["Thema und Quelle der Statistik klären", "Zahlen und Darstellung beschreiben", "Auffälligkeiten und Zusammenhänge erklären", "Aussagekraft und Grenzen beurteilen"],
+      "So werden Daten nicht nur abgelesen, sondern auch kritisch eingeordnet.")
+cloze("Die Armutsgefährdungsschwelle liegt bei ___ Prozent des ___ (mittleres Einkommen, das die Bevölkerung in zwei gleich große Hälften teilt).",
+      [["60", "60 %", "sechzig"], ["Medians", "Median", "Medianeinkommens", "Medianeinkommen"]],
+      "Der Median ist weniger anfällig für sehr hohe Einkommen als der Durchschnitt.")
+cloze("Ein Gini-Koeffizient von 0 bedeutet ___ Gleichverteilung, ein Wert von 1 bedeutet ___ Ungleichheit.",
+      [["vollständige", "völlige", "volle", "komplette", "vollkommene"], ["maximale", "größtmögliche", "extreme", "absolute", "vollständige"]],
+      "Reale Gesellschaften liegen dazwischen.")
+tf("Die soziale Herkunft spielt in Deutschland für den Zugang zum Gymnasium keine Rolle mehr.", False,
+   "Falsch. Studien zeigen, dass Kinder aus Akademikerfamilien deutlich häufiger das Gymnasium besuchen als Kinder aus anderen Familien, auch bei gleicher Leistung.")
+tf("Klassische Theorien wie die von Marx erklären Ungleichheit hauptsächlich über Besitz an Produktionsmitteln.", True,
+   "Richtig. Neuere Modelle berücksichtigen zusätzlich Bildung, Lebensstil, Geschlecht und Herkunft.")
+multi("Welche Aussagen zu Bourdieus Theorie sind richtig?", ["Kapital kann auch kulturell oder sozial sein.", "Der Habitus ist von der Herkunft geprägt.",
+      "Bildungssysteme können soziale Unterschiede fortsetzen.", "Es gibt nur ökonomisches Kapital.", "Ungleichheit hängt ausschließlich von der Haarfarbe ab."], [0, 1, 2],
+      "Bourdieu zeigte, wie kulturelle Unterschiede soziale Ungleichheit stabilisieren können.")
+mc("Welche Kritik wird an einfachen Klassenmodellen für die heutige Gesellschaft geäußert?", ["Sie erfassen die Vielfalt von Lebensstilen, Geschlecht und Herkunft kaum.", "Sie sind zu modern.", "Sie wurden nie genutzt.", "Sie sind verboten."], 0,
+   "Deshalb werden Milieus, soziale Lagen und intersektionale Ansätze ergänzt.")
+mc("Welches Ziel hat das Sozialstaatsprinzip im Hinblick auf Ungleichheit?", ["übermäßige Ungleichheit mindern und soziale Sicherheit schaffen", "jede Ungleichheit verbieten", "Armut ignorieren", "Vermögen abschaffen"], 0,
+   "Art. 20 GG nennt Deutschland einen „sozialen Bundesstaat“. Wie weit der Ausgleich gehen soll, ist politisch umstritten.")
+mc("Wie nennt man Steuern, bei denen der Steuersatz mit höherem Einkommen steigt?", ["progressive Steuern", "regressive Steuern", "Kopfsteuern", "Zölle"], 0,
+   "Die deutsche Einkommensteuer ist progressiv. Dadurch soll die Belastung nach Leistungsfähigkeit verteilt werden.")
+short("Wie nennt man die Verteilung von Einkommen und Vermögen von oben nach unten durch Steuern und Sozialleistungen?", ["Umverteilung", "Redistribution", "Umverteilung durch den Staat"],
+      "Umverteilung kann Ungleichheit verringern, ist aber ein Streitthema, weil sie in Freiheit und Eigentum eingreift.")
+free("Erörtere, ob Bildung der wichtigste Schlüssel gegen soziale Ungleichheit ist.",
+     "Bildung ist sehr wichtig, weil sie Berufschancen und Einkommen verbessert. Sie reicht aber nicht allein, weil auch Vermögen, Netzwerke und Diskriminierung wirken.",
+     ["Eine Position wird erkennbar.", "Mindestens zwei Argumente werden genannt.", "Eine Einschränkung oder Gegenposition wird berücksichtigt."])
+free("Wie lässt sich Kinderarmut in Deutschland verringern? Nenne und bewerte eine Maßnahme.",
+     "Eine Möglichkeit ist eine höhere und leichter erhältliche Förderung für Kinder in einkommensschwachen Familien. Das hilft schnell, kostet aber viel und muss gut zielen, damit es ankommt.",
+     ["Eine Maßnahme wird genannt.", "Die Maßnahme wird begründet bewertet."], meinung=False)
+mc("Welche Aussage über Sinus-Milieus trifft zu?", ["Sie ordnen Menschen nach Grundorientierung und sozialer Lage ein.", "Sie bilden die Sitzverteilung im Bundestag ab.", "Sie sind ein Gesetz.", "Sie zeigen die Höhe des Wassers."], 0,
+   "Sinus-Milieus sind ein Marktforschungsmodell, das in der politischen Bildung und Sozialforschung verwendet wird.")
+mc("Welche Folge kann hohe Vermögensungleichheit haben?", ["Vermögen kann vererbt werden und Chancen unabhängig von eigener Leistung beeinflussen.", "Alle haben dieselben Chancen.", "Das Vermögen verschwindet.", "Es gibt keinen Einfluss."], 0,
+   "Vererbung und Schenkung sind ein wichtiges Thema in Debatten über Chancengerechtigkeit.")
+
+# ------------------------------------------------------------------ Sozialpolitik, Gerechtigkeit und Sozialstaat im Vergleich
+topic("sozialpolitik")
+cloze("Nach Art. 20 Abs. 1 GG ist Deutschland ein demokratischer und ___ Bundesstaat. Dieses Staatsziel heißt deshalb Sozialstaatsprinzip.", [["sozialer"]],
+      "Das Sozialstaatsprinzip ist ein Staatsziel. Es verpflichtet den Staat zu sozialer Sicherheit und sozialem Ausgleich, ohne konkrete Leistungen vorzuschreiben.")
+tf("Das Sozialstaatsprinzip ist durch die Ewigkeitsklausel (Art. 79 Abs. 3 GG) vor einer Abschaffung geschützt.", True,
+   "Richtig. Die in Art. 20 GG genannten Grundsätze dürfen nicht geändert werden, auch nicht mit Zweidrittelmehrheit.")
+mc("Wer führte in Deutschland ab 1883 die ersten Sozialversicherungen ein?", ["Reichskanzler Otto von Bismarck", "Konrad Adenauer", "Friedrich Ebert", "Helmut Kohl"], 0,
+   "Bismarck wollte u. a. der Arbeiterbewegung den Wind aus den Segeln nehmen. Es entstanden Kranken-, Unfall- und Rentenversicherung.")
+order("Ordne die Zweige der Sozialversicherung nach ihrer Einführung in Deutschland.",
+      ["Krankenversicherung (1883)", "Unfallversicherung (1884)", "Rentenversicherung (1889)", "Arbeitslosenversicherung (1927)", "Pflegeversicherung (1995)"],
+      "Die Pflegeversicherung ist die jüngste Säule des deutschen Sozialversicherungssystems.")
+match("Ordne die Prinzipien der Sozialpolitik ihrer Bedeutung zu.",
+      [["Solidarprinzip", "Die Gemeinschaft trägt Risiken gemeinsam."], ["Äquivalenzprinzip", "Leistungen hängen von den gezahlten Beiträgen ab."],
+       ["Subsidiaritätsprinzip", "Zuerst helfen kleine Einheiten, dann größere."], ["Fürsorgeprinzip", "Hilfe nach Bedürftigkeit aus Steuermitteln."]],
+      "In der deutschen Sozialpolitik wirken mehrere Prinzipien nebeneinander.")
+mc("Wie werden die Sozialversicherungsbeiträge in Deutschland überwiegend aufgebracht?", ["von Arbeitnehmern und Arbeitgebern gemeinsam (paritätisch)", "allein vom Staat", "allein von Arbeitslosen", "ausschließlich von Rentnern"], 0,
+   "Für die Unfallversicherung zahlt allein der Arbeitgeber. Bei der Krankenversicherung gibt es zusätzlich einkommensabhängige Zusatzbeiträge.")
+mc("Welches Verfahren nutzt die gesetzliche Rentenversicherung in Deutschland?", ["das Umlageverfahren", "das Kapitaldeckungsverfahren", "das Losverfahren", "das Verfahren der Steuerprogression"], 0,
+   "Die laufenden Beiträge der Beschäftigten finanzieren direkt die Renten der heutigen Rentner.")
+mc("Was ist der Unterschied zwischen Umlage- und Kapitaldeckungsverfahren?", ["Beim Umlageverfahren werden laufende Beiträge sofort ausgezahlt, beim Kapitaldeckungsverfahren wird für jeden Einzelnen Kapital angespart.",
+   "Es gibt keinen Unterschied.", "Das Umlageverfahren benötigt keine Beiträge.", "Das Kapitaldeckungsverfahren wird nur vom Staat betrieben."], 0,
+   "Das Umlageverfahren ist stark vom Verhältnis zwischen Beitragszahlern und Rentnern abhängig. Kapitaldeckung hängt von den Entwicklungen auf den Finanzmärkten ab.")
+mc("Wer führte 1957 die dynamische Rente ein, die sich an die Lohnentwicklung koppelt?", ["die Regierung unter Konrad Adenauer", "die Regierung unter Willy Brandt", "die Regierung unter Helmut Schmidt", "die Weimarer Regierung"], 0,
+   "Die Rentenreform von 1957 machte aus der Rente ein Einkommen, das mit den Löhnen steigt, und stärkte den Generationenvertrag.")
+mc("Wie nennt man das Prinzip, dass gesetzlich Versicherte unabhängig von der Höhe ihrer Beiträge die gleiche Gesundheitsversorgung erhalten?", ["Solidarprinzip", "Äquivalenzprinzip", "Wettbewerbsprinzip", "Eigentumsprinzip"], 0,
+   "Die Gesunden zahlen für die Kranken, die Besserverdienenden für die weniger gut Verdienenden.")
+mc("Was bedeutet das Subsidiaritätsprinzip in der Sozialpolitik?", ["Die größere Einheit (z. B. der Staat) hilft erst, wenn die kleinere (Familie, Gemeinde, Verband) es nicht leisten kann.",
+   "Der Staat übernimmt zuerst alle Aufgaben.", "Hilfe wird nur gegen Bezahlung geleistet.", "Alle Hilfe kommt aus dem Ausland."], 0,
+   "Wohlfahrtsverbände wie Caritas, Diakonie oder AWO sind Ausdruck dieses Prinzips.")
+multi("Welche Leistungen gehören zur gesetzlichen Sozialversicherung?", ["Krankenversicherung", "Rentenversicherung", "Arbeitslosenversicherung", "Pflegeversicherung", "Kfz-Haftpflichtversicherung"], [0, 1, 2, 3],
+      "Die Kfz-Haftpflicht ist eine private Pflichtversicherung, nicht Teil der Sozialversicherung.")
+mc("Aus welchem Gesetzbuch ergeben sich die Regeln zu den Sozialleistungen in Deutschland?", ["dem Sozialgesetzbuch (SGB)", "dem Handelsgesetzbuch", "dem Strafgesetzbuch", "dem Bundeswahlgesetz"], 0,
+   "Das SGB ist in zwölf Bücher gegliedert, z. B. SGB V (Krankenversicherung), SGB VI (Rentenversicherung), SGB II (Grundsicherung für Arbeitsuchende).")
+mc("Welche Aussage über die Versicherungspflicht ist richtig?", ["Wer abhängig beschäftigt ist und unter bestimmten Grenzen verdient, ist in der gesetzlichen Sozialversicherung pflichtversichert.", "Versicherung ist völlig freiwillig.",
+   "Nur Beamte sind versichert.", "Nur Selbstständige müssen zahlen."], 0,
+   "Beamte und viele Selbstständige sind anders abgesichert. Es gibt Grenzen und Sonderregelungen.")
+mc("Was ist die Beitragsbemessungsgrenze?", ["Das Einkommen, bis zu dem Beiträge erhoben werden.", "Der Höchstbetrag der Rente.", "Die Grenze des Bürgergeldes.", "Der Mindestlohn."], 0,
+   "Einkommen oberhalb der Grenze wird bei der Beitragsberechnung nicht mehr berücksichtigt.")
+mc("Welche Aufgabe hat die gesetzliche Unfallversicherung?", ["Schutz bei Arbeits- und Wegeunfällen sowie Berufskrankheiten", "Schutz vor Arbeitslosigkeit", "Altersvorsorge", "Absicherung von Autounfällen in der Freizeit"], 0,
+   "Träger sind u. a. die Berufsgenossenschaften und die Unfallkassen.")
+mc("Welche Sozialleistung deckt in Deutschland das Existenzminimum, wenn kein ausreichendes Einkommen vorhanden ist?", ["Grundsicherung (z. B. Sozialhilfe oder Grundsicherung für Arbeitsuchende)", "Kindergeld", "Wohnungsbauprämie", "Erbschaftsteuer"], 0,
+   "Diese steuerfinanzierten Leistungen folgen dem Fürsorgeprinzip. Das Bundesverfassungsgericht leitet ein Grundrecht auf ein menschenwürdiges Existenzminimum aus Art. 1 und Art. 20 GG ab.")
+tf("Das Bundesverfassungsgericht hat ein Grundrecht auf Gewährleistung eines menschenwürdigen Existenzminimums anerkannt.", True,
+   "Richtig. Die Höhe darf aber der Gesetzgeber im Rahmen des Sozialstaatsprinzips ausgestalten.")
+mc("Welche Bedeutung hat das Prinzip „Fördern und Fordern“ in der Arbeitsmarktpolitik?", ["Hilfen und Pflichten der Leistungsberechtigten gehören zusammen.", "Es gibt nur Pflichten.", "Es gibt nur Geld ohne Gegenleistung.", "Es betrifft nur Beamte."], 0,
+   "Der Gedanke prägt seit den Hartz-Reformen (2003 bis 2005) die Grundsicherung für Arbeitsuchende, wird aber politisch unterschiedlich bewertet.")
+mc("Was bedeutet Generationengerechtigkeit?", ["Lasten und Chancen sollen fair zwischen heutigen und künftigen Generationen verteilt werden.", "Alle Generationen erhalten dasselbe Einkommen.",
+   "Nur die Jungen sind wichtig.", "Nur die Alten sind wichtig."], 0,
+   "Sie spielt z. B. in der Renten-, Schulden- und Klimapolitik eine Rolle.")
+match("Ordne die Gerechtigkeitsvorstellungen ihrer Kernidee zu.",
+      [["Leistungsgerechtigkeit", "Wer mehr leistet, soll mehr erhalten."], ["Bedarfsgerechtigkeit", "Wer mehr braucht, soll mehr Hilfe bekommen."],
+       ["Chancengerechtigkeit", "Alle sollen gleiche Startchancen haben."], ["Generationengerechtigkeit", "Lasten sollen zwischen Jung und Alt fair verteilt sein."]],
+      "Die Konzepte können sich widersprechen, was die politische Debatte prägt.")
+mc("Welche Grundidee verfolgt John Rawls mit dem „Schleier des Nichtwissens“?", ["Regeln für die Gesellschaft sollten so gewählt werden, als wüsste man nicht, welche Position man selbst einnimmt.", "Alle Menschen müssen gleich viel besitzen.",
+   "Gesetze werden gewürfelt.", "Nur Reiche entscheiden."], 0,
+   "Rawls schloss daraus, dass vernünftige Menschen Grundfreiheiten für alle und Ungleichheiten nur zugunsten der am schlechtesten Gestellten akzeptieren würden.")
+mc("Welcher Philosoph begründete die Theorie der Gerechtigkeit als Fairness (1971)?", ["John Rawls", "Immanuel Kant", "Karl Marx", "Thomas Hobbes"], 0,
+   "„A Theory of Justice“ gilt als einflussreiches Werk der politischen Philosophie des 20. Jahrhunderts.")
+mc("Welcher Gerechtigkeitsbegriff steht im Mittelpunkt, wenn man fordert, dass Beitragszahlungen sich in der Rentenhöhe widerspiegeln?", ["Leistungs- bzw. Beitragsgerechtigkeit", "Bedarfsgerechtigkeit", "Generationengerechtigkeit allein", "Verfahrensgerechtigkeit"], 0,
+   "Die gesetzliche Rente folgt zu großen Teilen dem Äquivalenzprinzip.")
+mc("Wie unterscheidet Gøsta Esping-Andersen drei Typen von Wohlfahrtsstaaten?", ["liberal, konservativ-korporatistisch und sozialdemokratisch", "monarchisch, republikanisch und föderal", "nördlich, südlich und westlich", "großer, mittlerer und kleiner Staat"], 0,
+   "Die Typologie vergleicht, wie stark der Staat vom Markt unabhängig macht (Dekommodifizierung) und wie er Schichtung prägt.")
+match("Ordne die Länder den Typen von Wohlfahrtsstaaten nach Esping-Andersen zu.",
+      [["USA", "liberal"], ["Deutschland", "konservativ-korporatistisch"], ["Schweden", "sozialdemokratisch"]],
+      "Typische Beispiele: liberal (USA), konservativ-korporatistisch (Deutschland), sozialdemokratisch (Skandinavien). Reale Staaten sind Mischformen.")
+mc("Was kennzeichnet einen liberalen Wohlfahrtsstaat?", ["geringere staatliche Leistungen, starke Rolle des Marktes und privater Vorsorge", "sehr hohe Leistungen für alle", "kein Staat", "reine Planwirtschaft"], 0,
+   "Der Staat greift vor allem bei Bedürftigkeit ein. Private Vorsorge und Marktlösungen haben großes Gewicht.")
+mc("Was kennzeichnet nach Esping-Andersen sozialdemokratische Wohlfahrtsstaaten?", ["umfassende, steuerfinanzierte Leistungen für alle (universalistisch)", "nur Leistungen für Beamte", "keine Leistungen", "allein Familienversorgung"], 0,
+   "Typische Beispiele sind Schweden oder Dänemark mit hohem Steuer- und Abgabenniveau.")
+mc("Worin unterscheidet sich das Bismarck-Modell vom Beveridge-Modell?", ["Bismarck: beitragsfinanzierte Versicherung für Beschäftigte; Beveridge: steuerfinanzierte Grundversorgung für alle.",
+   "Beide sind identisch.", "Bismarck: nur private Versicherung; Beveridge: keine Versicherung.", "Beveridge stammt aus dem 14. Jahrhundert."], 0,
+   "Deutschland folgt eher dem Bismarck-Modell, Großbritannien (NHS) eher dem Beveridge-Modell.")
+mc("Welches Land hat mit dem National Health Service (NHS) ein überwiegend steuerfinanziertes Gesundheitssystem?", ["Großbritannien", "Deutschland", "Italien vor 1900", "Russland"], 0,
+   "Der NHS wurde 1948 gegründet und folgt dem Beveridge-Gedanken.")
+mc("Was ist die sogenannte „Rente mit 67“?", ["die schrittweise Anhebung des regulären Renteneintrittsalters auf 67 Jahre", "ein neuer Beitragssatz", "eine private Zusatzrente", "eine Lotterie"], 0,
+   "Die Anhebung erfolgt seit 2012 stufenweise und soll die Rentenversicherung angesichts der Alterung entlasten.")
+mc("Wie nennt man die Säulen der Alterssicherung in Deutschland?", ["gesetzliche, betriebliche und private Vorsorge", "Bundestag, Bundesrat, Bundesregierung", "Wasser, Luft, Erde", "Kinder-, Jugend-, Erwachsenenrente"], 0,
+   "Die gesetzliche Rente gilt als wichtigste Säule, betriebliche und private Vorsorge sollen sie ergänzen.")
+mc("Was bezeichnet der Begriff „Sozialquote“?", ["den Anteil der Sozialausgaben am Bruttoinlandsprodukt", "den Anteil der Arbeitslosen", "den Anteil der Rentner", "den Anteil der Steuern aus Tabak"], 0,
+   "Sie zeigt, wie viel der Wirtschaftsleistung für soziale Sicherung ausgegeben wird.")
+mc("Wie werden Wohngeld und Mietpreisbremse unterschieden?", ["Wohngeld ist ein Zuschuss zur Miete, die Mietpreisbremse begrenzt Mietsteigerungen bei Neuvermietung.", "Beides ist dasselbe.",
+   "Wohngeld erhöht die Miete.", "Die Mietpreisbremse zahlt Miete."], 0,
+   "Beide Instrumente sind Antworten auf Wohnungsnot, wirken aber unterschiedlich. Wie wirksam sie sind, ist politisch umstritten.")
+mc("Welche Folge kann Wohnungsnot in Großstädten haben?", ["Verdrängung einkommensschwacher Haushalte und steigende Wohnkostenbelastung", "Sinkende Mieten überall", "Abschaffung des Mietrechts", "Mehr Leerstand in allen Städten"], 0,
+   "Wohnungsnot ist ein Beispiel für ein sozialpolitisches Problem, bei dem Markt und Staat zusammenwirken.")
+tf("Die Krankenversicherung ist in Deutschland in der Regel verpflichtend.", True,
+   "Richtig. Seit 2009 gibt es eine allgemeine Krankenversicherungspflicht, entweder gesetzlich oder privat.")
+mc("Was ist ein Argument für mehr Eigenverantwortung in der Sozialpolitik?", ["Es kann Anreize zur Eigenvorsorge und Arbeit stärken und den Staat entlasten.", "Es führt automatisch zu Gleichheit.",
+   "Es schafft die Armut ab.", "Es verbietet Sozialversicherung."], 0,
+   "Das Gegenargument: Nicht alle können Risiken allein tragen, deshalb braucht es Solidarität.")
+mc("Was ist ein Argument für einen starken Sozialstaat?", ["Er kann Risiken wie Krankheit und Arbeitslosigkeit abfedern und sozialen Zusammenhalt stärken.", "Er verursacht keine Kosten.", "Er macht jede Eigenverantwortung unnötig.",
+   "Er verbietet Märkte."], 0,
+   "Kritik: hohe Abgaben, mögliche Fehlanreize und Grenzen der Finanzierbarkeit.")
+tf("Im Spannungsfeld von Freiheit und Sicherheit gilt: Mehr staatliche Absicherung kann Freiheit einschränken, wenn sie hohe Abgaben erfordert.", True,
+   "Das ist ein zentrales Argument in sozialpolitischen Kontroversen. Gleichzeitig kann Absicherung Freiheit erst ermöglichen, weil sie Existenzangst nimmt.")
+multi("Welche Vorschläge werden in der Debatte um die Zukunft der Rente genannt?", ["längere Lebensarbeitszeit", "höhere Beiträge", "höhere Steuerzuschüsse", "mehr private Vorsorge", "Abschaffung aller Renten"], [0, 1, 2, 3],
+      "Alle Vorschläge haben Vor- und Nachteile. Die Abschaffung aller Renten wird nicht ernsthaft verfolgt.")
+mc("Welche Gruppe bleibt von der gesetzlichen Rentenversicherung in der Regel ausgenommen und wird nach dem Versorgungsprinzip abgesichert?", ["Beamte", "Angestellte", "Arbeiter", "Auszubildende"], 0,
+   "Beamte erhalten im Ruhestand eine Pension aus dem Haushalt des Dienstherrn.")
+mc("Mia ist alleinerziehend und verliert ihren Job. Welche Absicherung greift zuerst, wenn sie zuvor versicherungspflichtig beschäftigt war?", ["das Arbeitslosengeld aus der Arbeitslosenversicherung", "das Kindergeld als einziges Einkommen", "die Beamtenpension", "ein Studienkredit"], 0,
+   "Arbeitslosengeld I ist eine Versicherungsleistung nach dem Äquivalenzprinzip. Reicht es nicht, kommen ergänzende Leistungen infrage.")
+short("Wie nennt man Organisationen wie Caritas, Diakonie oder AWO, die soziale Dienste anbieten?", ["Wohlfahrtsverbände", "freie Wohlfahrtspflege", "Wohlfahrtsverband", "Verbände der freien Wohlfahrtspflege"],
+      "Sie erfüllen soziale Aufgaben neben dem Staat und werden oft öffentlich finanziert.")
+order("Bringe die Schritte der Analyse eines sozialpolitischen Problems in eine sinnvolle Reihenfolge.",
+      ["Problem und Betroffene beschreiben", "Ursachen und Zahlen untersuchen", "Handlungsmöglichkeiten sammeln", "Vor- und Nachteile abwägen und urteilen"],
+      "So lässt sich z. B. Kinderarmut oder Wohnungsnot methodisch bearbeiten.")
+tf("In Deutschland werden alle Sozialleistungen ausschließlich aus Sozialversicherungsbeiträgen finanziert.", False,
+   "Falsch. Ein großer Teil kommt aus Steuern, z. B. Kindergeld, Sozialhilfe und Zuschüsse zur Rentenversicherung.")
+free("Soll der Staat die Absicherung eher ausbauen oder stärker auf Eigenverantwortung setzen? Entwickle eine begründete Position.",
+     "Ich halte ein Gleichgewicht für sinnvoll: Der Staat sollte die Grundrisiken wie Krankheit und Pflege absichern, aber Anreize für Arbeit und Vorsorge lassen. Zu hohe Abgaben können die Freiheit einschränken.",
+     ["Eine Position ist erkennbar.", "Freiheit und Sicherheit werden in Beziehung gesetzt.", "Mindestens ein Gegenargument wird beachtet."])
+free("Nenne zwei Gründe, warum die Finanzierung der gesetzlichen Rente vor Herausforderungen steht.",
+     "Erstens leben die Menschen länger und beziehen länger Rente. Zweitens gibt es weniger Beitragszahler, weil die Geburtenzahlen niedriger sind als bei den Rentnern.",
+     ["Zwei Gründe werden genannt.", "Die Gründe passen zum demografischen Wandel oder zur Finanzierung."], meinung=False)
+cloze("Die gesetzliche Rente wird im ___verfahren finanziert; die Beiträge der heute Erwerbstätigen zahlen die Renten der ___.",
+      [["Umlage", "Umlageverfahren", "Umlage-"], ["Rentner", "Rentnerinnen und Rentner", "heutigen Rentner", "Älteren", "älteren Menschen"]],
+      "Dieses Prinzip heißt auch Generationenvertrag.")
+short("Wie nennt man den gesetzlichen Mindestbetrag je Stunde, den Arbeitgeber zahlen müssen?", ["Mindestlohn", "gesetzlicher Mindestlohn", "der Mindestlohn"],
+      "Der Mindestlohn wurde 2015 in Deutschland bundesweit eingeführt. Die Höhe wird regelmäßig durch eine Kommission vorgeschlagen.")
+
+# ------------------------------------------------------------------ Herrschaftsformen, Demokratietheorien und politische Grundströmungen
+topic("demokratietheorien")
+mc("Was bedeutet das Wort „Demokratie“ wörtlich?", ["Herrschaft des Volkes", "Herrschaft eines Einzelnen", "Herrschaft der Besten", "Herrschaft des Gesetzes allein"], 0,
+   "Das Wort stammt aus dem Griechischen: demos = Volk, kratein = herrschen.")
+match("Ordne die Herrschaftsformen ihrer Beschreibung zu.",
+      [["Monarchie", "Herrschaft eines Monarchen, oft erblich"], ["Oligarchie", "Herrschaft einer kleinen Gruppe"], ["Theokratie", "Herrschaft mit religiöser Legitimation"],
+       ["Demokratie", "Herrschaft, die vom Volk ausgeht"]],
+      "Herrschaftsformen unterscheiden sich darin, wer herrscht und wie die Herrschaft legitimiert wird.")
+mc("Was kennzeichnet eine Diktatur?", ["Machtkonzentration bei einer Person oder Gruppe ohne wirksame Kontrolle und ohne freie Wahlen", "freie Wahlen und Gewaltenteilung", "Herrschaft der Mehrheit nach Verfassung", "eine Regierung nach Losverfahren"], 0,
+   "Diktaturen schränken meist Grundrechte, Opposition und Pressefreiheit stark ein.")
+mc("Welcher Unterschied besteht zwischen autoritären und totalitären Regimen?", ["Totalitäre Regime wollen auch das Denken und Privatleben der Menschen kontrollieren; autoritäre beschränken sich eher auf die politische Macht.",
+   "Autoritäre Regime sind immer Demokratien.", "Es gibt keinen Unterschied.", "Totalitäre Regime haben freie Medien."], 0,
+   "Der Nationalsozialismus und der Stalinismus gelten als Beispiele totalitärer Herrschaft mit umfassendem Ideologieanspruch.")
+mc("Was versteht man unter einem hybriden Regime?", ["eine Mischform mit demokratischen und autoritären Elementen", "eine reine Monarchie", "eine direkte Demokratie", "eine Räterepublik"], 0,
+   "In hybriden Regimen finden Wahlen statt, doch Opposition, Medien oder Justiz werden eingeschränkt.")
+match("Ordne die Herrschaftstypen nach Max Weber zu.",
+      [["legale Herrschaft", "Gehorsam gegenüber gesetzten Regeln"], ["traditionale Herrschaft", "Gehorsam aus Gewohnheit und Herkommen"],
+       ["charismatische Herrschaft", "Gehorsam gegenüber einer außergewöhnlichen Führungsperson"]],
+      "In der Realität treten die Typen oft gemischt auf. Moderne Demokratien beruhen vor allem auf legaler Herrschaft.")
+mc("Wer entwickelte die Lehre von der Gewaltenteilung, die in modernen Verfassungen wirkt?", ["Montesquieu", "Karl Marx", "Niccolò Machiavelli", "Thomas Hobbes"], 0,
+   "In „Vom Geist der Gesetze“ (1748) forderte Montesquieu die Trennung von Legislative, Exekutive und Judikative.")
+mc("Welche Staatsphilosophen begründeten den Gesellschaftsvertrag?", ["Hobbes, Locke und Rousseau", "Marx, Engels und Lenin", "Platon, Aristoteles und Sokrates", "Smith, Ricardo und Keynes"], 0,
+   "Nach der Vorstellung eines Gesellschaftsvertrags geben Menschen Teile ihrer Freiheit an einen Staat ab, der dafür Schutz und Ordnung sichert.")
+mc("Was vertritt Thomas Hobbes in seinem „Leviathan“ (1651)?", ["Ein starker Staat ist nötig, um den Krieg aller gegen alle zu verhindern.", "Die Menschen sind immer friedlich.", "Der Staat soll abgeschafft werden.", "Alle Macht gehört der Kirche."], 0,
+   "Hobbes sah im Naturzustand Unsicherheit und rechtfertigte daher eine starke Staatsgewalt.")
+mc("Was fordert John Locke für den Staat?", ["Schutz der natürlichen Rechte auf Leben, Freiheit und Eigentum; Herrschaft nur mit Zustimmung der Regierten", "unbegrenzte Macht des Königs", "Abschaffung des Eigentums", "Herrschaft des Militärs"], 0,
+   "Locke gilt als wichtiger Vordenker des Liberalismus und der konstitutionellen Demokratie.")
+mc("Welche Idee steht im Mittelpunkt der Identitätstheorie der Demokratie (Jean-Jacques Rousseau)?", ["Regierende und Regierte sollen identisch sein; der Gemeinwille (volonté générale) bestimmt.", "Konkurrenz der Eliten um Stimmen", "Herrschaft einer Partei", "Verteilung der Macht auf mehrere Parlamente"], 0,
+   "Rousseau betonte die Volkssouveränität und lehnte die Repräsentation ab. Kritiker sehen die Gefahr, dass der „Gemeinwille“ Minderheiten übergeht.")
+mc("Welche Aussage kennzeichnet die Konkurrenztheorie der Demokratie (Joseph Schumpeter)?", ["Demokratie ist ein Wettbewerb von Eliten bzw. Parteien um die Stimmen der Wähler.", "Alle entscheiden direkt jeden Sachverhalt.",
+   "Eine einzige Partei führt das Volk.", "Es gibt keine Wahlen."], 0,
+   "Das Volk entscheidet vor allem durch Wahlen, wer regiert. Kritik: Der Bürger werde zum bloßen Zuschauer.")
+mc("Wofür steht die Konsenstheorie (z. B. deliberative Demokratie nach Jürgen Habermas)?", ["Politische Entscheidungen sollen durch vernünftige Beratung und Argumente aller Betroffenen zustande kommen.",
+   "Entscheidungen fallen durch Los.", "Eine Elite bestimmt alles.", "Der Stärkste setzt sich durch."], 0,
+   "Habermas betont den herrschaftsfreien Diskurs. Kritik: Der Anspruch sei in großen, komplexen Gesellschaften schwer erfüllbar.")
+mc("Welche Theorie betont, dass in der Demokratie viele Interessengruppen und Verbände miteinander konkurrieren und sich ausgleichen (Ernst Fraenkel)?", ["Pluralismustheorie", "Identitätstheorie", "Elitentheorie", "Rätetheorie"], 0,
+   "Fraenkel sprach vom „Neopluralismus“. Gemeinwohl entsteht im Ausgleich der Interessen nach fairen Regeln, nicht vorab.")
+match("Ordne die Demokratietheorien ihrem Kernaspekt zu.",
+      [["Identitätstheorie", "Volkswille und Gemeinwille"], ["Konkurrenztheorie", "Wettbewerb um Wählerstimmen"], ["Pluralismustheorie", "Ausgleich vieler Interessen"],
+       ["deliberative Demokratietheorie", "Beratung und Argumentation"]],
+      "Jede Theorie hebt einen Aspekt hervor, die Wirklichkeit enthält meist mehrere.")
+mc("Was ist ein typischer Kritikpunkt an der Identitätstheorie?", ["Der Gemeinwille kann zur Unterdrückung von Minderheiten missbraucht werden.", "Sie lässt zu wenig Beteiligung zu.", "Sie kennt keine Volkssouveränität.", "Sie lehnt Gleichheit ab."], 0,
+   "Daher wird in repräsentativen Demokratien der Minderheitenschutz durch Grundrechte und Verfassungsgerichte gesichert.")
+mc("Was kritisiert man häufig an der reinen Konkurrenztheorie?", ["Sie reduziert Bürgerbeteiligung auf den Wahlakt.", "Sie verlangt ständige Volksabstimmungen.", "Sie schafft Parteien ab.", "Sie verbietet Wahlen."], 0,
+   "Partizipatorische Ansätze fordern deshalb mehr Mitwirkung im Alltag, etwa durch Bürgerbeteiligung.")
+mc("Was kennzeichnet die partizipatorische Demokratietheorie?", ["Möglichst viele Bürger sollen aktiv an politischen Entscheidungen mitwirken.", "Nur Experten entscheiden.", "Der Staat entscheidet allein.", "Politik findet nur in Wahllokalen statt."], 0,
+   "Beteiligung gilt als Lernprozess, der Bürger zu informierten und engagierten Mitgliedern macht.")
+mc("Wie lässt sich die Demokratie nach dem Grundgesetz am besten kennzeichnen?", ["repräsentative, parlamentarische Demokratie mit Gewaltenteilung, Grundrechten und wenigen direktdemokratischen Elementen", "reine direkte Demokratie",
+   "Rätedemokratie", "Präsidialdiktatur"], 0,
+   "Auf Bundesebene gibt es bisher keine bundesweiten Volksentscheide, außer bei einer Neugliederung der Länder (Art. 29 GG) und beim Beschluss einer neuen Verfassung (Art. 146 GG).")
+mc("Welche Grundströmung politischen Denkens stellt die individuelle Freiheit in den Mittelpunkt?", ["Liberalismus", "Sozialismus", "Konservatismus", "Anarchismus"], 0,
+   "Der Liberalismus betont Freiheitsrechte, Rechtsstaat und begrenzte Staatsmacht. Wichtige Vertreter sind Locke, Mill und Kant.")
+mc("Was ist ein Kennzeichen des Konservatismus?", ["Wertschätzung bewährter Traditionen und vorsichtige, schrittweise Reform", "Forderung nach vollständiger Umwälzung", "Ablehnung jeder Ordnung", "Abschaffung des Eigentums"], 0,
+   "Edmund Burke gilt als Begründer des modernen Konservatismus. Er kritisierte die Französische Revolution.")
+mc("Welche Grundidee verbindet der Sozialismus?", ["mehr soziale Gleichheit und kollektive oder soziale Kontrolle über wirtschaftliche Macht", "uneingeschränkte Marktfreiheit", "Herrschaft eines Monarchen", "Rückkehr zur Zunft"], 0,
+   "Unter Sozialismus werden sehr unterschiedliche Ansätze gefasst, von demokratischem Sozialismus bis zu Planwirtschaft.")
+mc("Welches Ziel verfolgt der Anarchismus?", ["eine Gesellschaft ohne staatliche Herrschaft, die auf freiwilliger Zusammenarbeit beruht", "eine Diktatur", "ein starker Staat", "eine Monarchie"], 0,
+   "Anarchismus bedeutet „ohne Herrschaft“ und wird häufig fälschlich mit Chaos gleichgesetzt.")
+match("Ordne die Strömungen ihrer zentralen Wertorientierung zu.",
+      [["Liberalismus", "Freiheit des Einzelnen"], ["Sozialismus", "soziale Gleichheit und Solidarität"], ["Konservatismus", "Bewahrung und Ordnung"], ["Anarchismus", "Herrschaftsfreiheit"]],
+      "Die Strömungen sind Orientierungsmuster; in Parteien und Programmen mischen sie sich.")
+mc("Wer verfasste gemeinsam mit Friedrich Engels das „Kommunistische Manifest“ (1848)?", ["Karl Marx", "Adam Smith", "John Stuart Mill", "Edmund Burke"], 0,
+   "Das Manifest rief zur Überwindung des Kapitalismus durch die Arbeiterklasse auf.")
+mc("Wer begründete mit „Der Wohlstand der Nationen“ (1776) die klassische Volkswirtschaftslehre und den ökonomischen Liberalismus?", ["Adam Smith", "Karl Marx", "Jean-Jacques Rousseau", "Max Weber"], 0,
+   "Smith beschrieb die „unsichtbare Hand“ des Marktes, die durch eigennütziges Handeln zum Gesamtnutzen führen könne.")
+mc("Was bedeutet Pluralismus in der Demokratie?", ["Vielfalt von Meinungen, Interessen und Lebensformen wird anerkannt und geschützt.", "Es gibt nur eine Wahrheit.", "Es gibt nur eine Partei.", "Es herrschen Verbote."], 0,
+   "Pluralismus ist ein Wesenselement der freiheitlichen demokratischen Grundordnung.")
+mc("Welche Bedeutung hat das Prinzip der Volkssouveränität?", ["Alle Staatsgewalt geht vom Volk aus (Art. 20 Abs. 2 GG).", "Ein König regiert.", "Die Verwaltung entscheidet allein.", "Gerichte wählen die Regierung."], 0,
+   "Das Volk übt die Staatsgewalt in Wahlen und Abstimmungen und durch besondere Organe aus.")
+mc("Welche Aufgabe haben Parteien nach Art. 21 GG?", ["Sie wirken bei der politischen Willensbildung des Volkes mit.", "Sie ersetzen das Parlament.", "Sie sprechen Recht.", "Sie führen die Verwaltung."], 0,
+   "Parteien bündeln Interessen, stellen Personal für Wahlen und verbinden Gesellschaft und Staat.")
+mc("Was bedeutet „wehrhafte Demokratie“ im Grundgesetz?", ["Die Demokratie schützt sich mit Instrumenten wie Parteiverbot, Verwirkung von Grundrechten und Ewigkeitsklausel gegen ihre Gegner.",
+   "Die Armee regiert.", "Jeder darf alles.", "Demokratie wird durch Waffen verteidigt."], 0,
+   "Das Grundgesetz zog Lehren aus dem Scheitern der Weimarer Republik.")
+mc("Wer entscheidet über ein Parteiverbot in Deutschland?", ["das Bundesverfassungsgericht", "der Bundestag", "die Bundesregierung", "der Bundespräsident"], 0,
+   "Antragsberechtigt sind Bundestag, Bundesrat und Bundesregierung. Das Bundesverfassungsgericht entscheidet (Art. 21 Abs. 2 und 4 GG).")
+multi("Welche Instrumente gehören zur wehrhaften Demokratie?", ["Parteiverbot (Art. 21 GG)", "Verwirkung von Grundrechten (Art. 18 GG)", "Ewigkeitsklausel (Art. 79 Abs. 3 GG)", "Abschaffung des Wahlrechts", "Verbot der Presse"],
+      [0, 1, 2], "Die letzten beiden Optionen widersprechen dem Grundgesetz.")
+mc("Worin besteht die Grenze der Meinungsfreiheit nach Art. 5 Abs. 2 GG?", ["in den allgemeinen Gesetzen, den Jugendschutzbestimmungen und dem Recht der persönlichen Ehre", "Es gibt keine Grenze.", "in der Zustimmung der Regierung", "nur in der Höhe der Strafe"], 0,
+   "Grundrechte gelten nicht schrankenlos. Bei Konflikten wird abgewogen.")
+tf("Grundrechte können in bestimmten Fällen durch Gesetz eingeschränkt werden, aber nicht in ihrem Wesensgehalt.", True,
+   "Richtig. Art. 19 Abs. 2 GG: „In keinem Fall darf ein Grundrecht in seinem Wesensgehalt angetastet werden.“")
+mc("Was bezeichnet man als Populismus?", ["eine Politikform, die „das Volk“ gegen „die Eliten“ stellt und komplexe Probleme stark vereinfacht", "jede Politik, die beliebt ist", "die Arbeit der Verwaltung", "ein Wahlgesetz"], 0,
+   "Populismus tritt in verschiedenen politischen Richtungen auf. Als Merkmale gelten Antielitismus und der Anspruch, allein für den „wahren Volkswillen“ zu sprechen.")
+mc("Welches Merkmal gilt als typisch für populistische Rhetorik?", ["Anspruch, den „wahren Volkswillen“ allein zu vertreten", "Betonung von Gewaltenteilung", "ausführliche Abwägung vieler Positionen", "Anerkennung von Minderheitenrechten"], 0,
+   "Der Politikwissenschaftler Jan-Werner Müller beschreibt diesen Alleinvertretungsanspruch als Kern des Populismus.")
+mc("Warum gilt Pluralismus als Gegenstück zu extremistischen Ideologien?", ["Extremismus erkennt nur eine „richtige“ Ordnung an und lehnt Vielfalt und Minderheitenrechte ab.", "Extremismus fördert Vielfalt.", "Pluralismus verbietet Meinungen.", "Beide meinen dasselbe."], 0,
+   "Extremismus richtet sich gegen die freiheitliche demokratische Grundordnung, auch wenn er sich auf das Volk beruft.")
+mc("Welche Aussage zu den Weimarer Erfahrungen trifft zu?", ["Das Grundgesetz stärkte Kanzler, Parteien und Verfassungsgericht, um Instabilität und Machtmissbrauch zu verhindern.", "Das Grundgesetz kopierte die Weimarer Verfassung unverändert.", "Es führte direkte Volkswahl des Präsidenten ein.", "Es schaffte Parteien ab."], 0,
+   "Beispiele: konstruktives Misstrauensvotum, Fünf-Prozent-Klausel, schwächere Stellung des Bundespräsidenten.")
+mc("Welche Aussage zu Karl Popper und der „offenen Gesellschaft“ ist richtig?", ["Popper verteidigte eine Gesellschaft, in der Regierungen ohne Gewalt abgewählt werden können, und warnte vor geschlossenen, ideologischen Systemen.", "Popper forderte eine Diktatur der Weisen.",
+   "Popper lehnte jede Kritik ab.", "Popper verfasste das Grundgesetz."], 0,
+   "Popper beschrieb Demokratie als Verfahren, mit dem Regierungen friedlich abgelöst werden können.")
+mc("Welche Aussage über Demokratieindizes (z. B. des Economist oder von Freedom House) ist richtig?", ["Sie messen anhand von Kriterien wie Wahlen, Freiheitsrechten und Pressefreiheit, wie demokratisch Staaten sind.",
+   "Sie zeigen das Wetter.", "Sie sind Gesetze.", "Sie bestimmen Wahlergebnisse."], 0,
+   "Die Ergebnisse hängen von der Auswahl der Kriterien ab und werden daher kritisch eingeordnet.")
+mc("Was versteht man unter einer „illiberalen Demokratie“?", ["Staaten mit Wahlen, aber eingeschränktem Rechtsstaat, geschwächten Medien und beschnittenen Minderheitenrechten", "eine direkte Demokratie", "ein Land ohne Wahlen", "eine liberale Marktwirtschaft"], 0,
+   "Der Begriff wird in der Forschung kritisch diskutiert, weil Demokratie ohne Rechtsstaat und Grundrechte nach üblichem Verständnis unvollständig ist.")
+tf("Nach dem Grundgesetz ist die Bundesrepublik Deutschland eine repräsentative Demokratie, in der das Volk überwiegend durch Wahlen Einfluss nimmt.", True,
+   "Richtig. Art. 20 Abs. 2 GG nennt Wahlen und Abstimmungen als Wege der Ausübung der Staatsgewalt, praktisch überwiegen Wahlen.")
+tf("Der Begriff „Gewaltenteilung“ bedeutet, dass Gewalt in der Politik aufgeteilt ist.", False,
+   "Falsch. Gemeint ist die Aufteilung der Staatsgewalt auf Gesetzgebung, Vollziehung und Rechtsprechung, nicht von körperlicher Gewalt.")
+cloze("Nach Art. 20 Abs. 2 GG geht alle Staatsgewalt vom ___ aus; sie wird in Wahlen und ___ ausgeübt.", [["Volke", "Volk"], ["Abstimmungen", "Abstimmung"]],
+      "Der Satz legt das Prinzip der Volkssouveränität fest.")
+cloze("Die drei Gewalten sind Legislative, ___ und Judikative.", [["Exekutive"]], "Exekutive = ausführende Gewalt: Regierung und Verwaltung.")
+order("Ordne die Schritte der Prüfung einer politischen These bzw. eines Programms in sinnvoller Reihenfolge.",
+      ["Aussage und Quelle klären", "Interessen der Beteiligten bestimmen", "mit Grundgesetz und Verfassungsprinzipien abgleichen", "begründet urteilen"],
+      "Programmaussagen werden vor dem Hintergrund der Verfassungsgrundsätze und unterschiedlicher Interessen beurteilt.")
+free("Beurteile: Würden mehr Volksentscheide auf Bundesebene die Demokratie in Deutschland stärken?",
+     "Mehr Volksentscheide könnten die Beteiligung erhöhen und Politik näher an die Bürger bringen. Sie bergen aber Risiken wie Vereinfachung komplexer Fragen und Gefährdung von Minderheitenrechten. Ich würde sie nur mit klaren Regeln einführen.",
+     ["Eine Position ist erkennbar.", "Chancen und Risiken werden genannt.", "Die Position wird begründet."])
+free("Ordne eine der Demokratietheorien (Identitäts-, Konkurrenz-, Konsenstheorie) einem aktuellen Beispiel zu und erkläre die Zuordnung.",
+     "Ein Bürgerrat, in dem zufällig ausgewählte Menschen über eine Frage beraten, passt zur Konsenstheorie, weil dort Argumente und Verständigung im Mittelpunkt stehen.",
+     ["Eine Theorie wird genannt.", "Ein passendes Beispiel wird genannt.", "Die Zuordnung wird begründet."], meinung=False)
+
+# ------------------------------------------------------------------ Regierungssysteme, Wahlsysteme, Partizipation und Medien
+topic("regierungssysteme")
+mc("Was kennzeichnet ein parlamentarisches Regierungssystem?", ["Die Regierung wird vom Parlament gewählt oder getragen und ist von dessen Vertrauen abhängig.", "Das Staatsoberhaupt leitet die Regierung und wird direkt vom Volk gewählt.",
+   "Es gibt kein Parlament.", "Die Regierung wird vom Gericht ernannt."], 0,
+   "Beispiele: Deutschland, Großbritannien, Italien. Das Parlament kann die Regierung stürzen, und die Regierung kann unter Bedingungen das Parlament auflösen lassen.")
+mc("Was kennzeichnet ein präsidentielles Regierungssystem wie das der USA?", ["Der Präsident ist zugleich Staatsoberhaupt und Regierungschef und wird unabhängig vom Kongress gewählt.", "Der Präsident wird vom Parlament gewählt und kann abgewählt werden.",
+   "Es gibt keinen Präsidenten.", "Der Präsident ist ein Monarch."], 0,
+   "Präsident und Kongress sind getrennt legitimiert. Dadurch entstehen „checks and balances“ (gegenseitige Kontrolle).")
+mc("Was kennzeichnet ein semipräsidentielles System wie das Frankreichs?", ["Ein direkt gewählter Präsident mit starken Rechten steht neben einem Premierminister, der vom Parlamentsvertrauen abhängt.",
+   "Der Präsident hat keine Macht.", "Der Premierminister wird vom Volk gewählt und ist Staatsoberhaupt.", "Es gibt kein Parlament."], 0,
+   "Das Vertrauen der Nationalversammlung ist für die Regierung nötig. Der Präsident bestimmt wichtige Politikfelder wie Außen- und Sicherheitspolitik wesentlich mit.")
+match("Ordne die Staaten dem Regierungssystem zu.",
+      [["Deutschland", "parlamentarisches System"], ["USA", "präsidentielles System"], ["Frankreich", "semipräsidentielles System"]],
+      "Die Zuordnung orientiert sich an der Stellung von Staatsoberhaupt, Regierung und Parlament.")
+mc("Wie lange beträgt die reguläre Amtszeit des US-Präsidenten?", ["vier Jahre", "zwei Jahre", "fünf Jahre", "sechs Jahre"], 0,
+   "Eine Wiederwahl ist nur einmal möglich (22. Zusatzartikel). Insgesamt sind also höchstens zwei Amtszeiten erlaubt.")
+mc("Aus welchen beiden Kammern besteht der Kongress der USA?", ["Senat und Repräsentantenhaus", "Bundestag und Bundesrat", "Oberhaus und Unterhaus", "Nationalrat und Ständerat"], 0,
+   "Der Senat vertritt die Bundesstaaten (je zwei Senatoren), das Repräsentantenhaus die Bevölkerung nach Größe der Staaten.")
+mc("Wie wird der US-Präsident formal gewählt?", ["durch Wahlleute (Electoral College), die in den Bundesstaaten bestimmt werden", "durch das Parlament", "durch den Obersten Gerichtshof", "durch direkte Mehrheit aller Wähler im Land ohne Wahlleute"], 0,
+   "Daher kann ein Kandidat die Mehrheit der Wahlleute gewinnen, ohne landesweit die meisten Stimmen erhalten zu haben.")
+mc("Was bedeutet „Checks and Balances“ im politischen System der USA?", ["gegenseitige Kontrolle und Begrenzung der Gewalten", "Bankensystem", "Wahlkampfspenden", "ein Verfahren der Steuerberechnung"], 0,
+   "Beispiele: Veto des Präsidenten, Zustimmungsrechte des Senats, Normenkontrolle durch den Supreme Court, Amtsenthebungsverfahren (Impeachment).")
+mc("Was ist ein Impeachment-Verfahren?", ["ein Verfahren zur Amtsenthebung hoher Amtsträger", "eine Wahl", "eine Volksabstimmung", "ein Gesetz"], 0,
+   "In den USA erhebt das Repräsentantenhaus die Anklage, der Senat entscheidet.")
+mc("Was bezeichnet man in Frankreich als „Cohabitation“?", ["Präsident und Premierminister gehören verschiedenen politischen Lagern an.", "ein gemeinsamer Wohnsitz", "eine Wahlkoalition", "eine Volksabstimmung"], 0,
+   "Das System bleibt arbeitsfähig, verlangt aber Kompromisse zwischen Präsident und Parlamentsmehrheit.")
+mc("Welches Wahlsystem gilt bei Wahlen zum britischen Unterhaus?", ["Mehrheitswahl in Einerwahlkreisen", "reine Verhältniswahl", "Losverfahren", "Ernennung durch den Monarchen"], 0,
+   "Wer im Wahlkreis die meisten Stimmen erhält, gewinnt den Sitz („first past the post“).")
+match("Ordne die Merkmale dem Wahlsystem zu.",
+      [["Mehrheitswahl", "Sieger im Wahlkreis erhält das Mandat"], ["Verhältniswahl", "Sitze richten sich nach dem Stimmenanteil der Parteien"]],
+      "Die Wahlsysteme haben unterschiedliche Folgen: Mehrheitswahl begünstigt große Parteien und klare Mehrheiten, Verhältniswahl bildet die Vielfalt der Stimmen genauer ab.")
+mc("Welche Wirkung wird der Mehrheitswahl häufig zugeschrieben?", ["Sie begünstigt Zwei-Parteien-Systeme und klare Regierungsmehrheiten.", "Sie führt immer zu vielen kleinen Parteien.", "Sie bildet jeden Stimmenanteil exakt ab.", "Sie verbietet Parteien."], 0,
+   "Politikwissenschaftler sprechen vom Duverger-Gesetz. Es beschreibt eine Tendenz, kein Naturgesetz.")
+mc("Welche Wirkung wird der Verhältniswahl häufig zugeschrieben?", ["Mehr Parteien im Parlament und häufiger Koalitionen", "immer Alleinregierungen", "Verbot kleiner Parteien", "keine Wahlbeteiligung"], 0,
+   "Dafür bildet sie den Wählerwillen genauer ab. Nachteil: Regierungsbildung kann komplizierter sein.")
+mc("Wie lässt sich das Wahlsystem zum Bundestag beschreiben?", ["personalisierte Verhältniswahl", "reine Mehrheitswahl", "Losverfahren", "Ständewahl"], 0,
+   "Mit der Erststimme wird eine Person im Wahlkreis gewählt, mit der Zweitstimme eine Landesliste. Das Verhältnis der Zweitstimmen bestimmt die Sitzverteilung.")
+mc("Was bewirkt die Fünf-Prozent-Klausel bei Bundestagswahlen?", ["Parteien unter fünf Prozent der Zweitstimmen ziehen grundsätzlich nicht in den Bundestag ein.", "Mehr als fünf Parteien sind verboten.", "Jede Partei erhält fünf Sitze.",
+   "Es dürfen nur fünf Prozent wählen."], 0,
+   "Sie soll Zersplitterung des Parlaments verhindern. Ausnahme: Grundmandatsklausel bei mindestens drei gewonnenen Direktmandaten.")
+mc("Was versteht man unter „konstruktivem Misstrauensvotum“ (Art. 67 GG)?", ["Der Bundestag kann den Kanzler nur abwählen, indem er gleichzeitig mit Mehrheit einen Nachfolger wählt.", "Der Bundestag kann den Kanzler jederzeit ohne Nachfolger stürzen.",
+   "Das Volk wählt den Kanzler ab.", "Der Bundespräsident entlässt den Kanzler."], 0,
+   "Das soll Regierungslosigkeit wie in der Weimarer Republik verhindern. Es wurde 1982 erfolgreich eingesetzt (Schmidt → Kohl); 1972 scheiterte ein Versuch gegen Brandt.")
+mc("Was geschieht bei der Vertrauensfrage nach Art. 68 GG?", ["Der Bundeskanzler beantragt, dass ihm der Bundestag das Vertrauen ausspricht.", "Die Bürger bewerten die Regierung.", "Der Bundesrat stimmt über den Kanzler ab.", "Der Bundespräsident befragt den Kanzler."], 0,
+   "Verliert der Kanzler die Abstimmung, kann der Bundespräsident auf seinen Vorschlag den Bundestag auflösen.")
+mc("Welche Rolle hat der Bundespräsident im parlamentarischen System Deutschlands?", ["überwiegend repräsentative Aufgaben, wenige politische Befugnisse", "Er leitet die Regierung.", "Er erlässt allein Gesetze.", "Er ist Oberbefehlshaber im Frieden."], 0,
+   "Der Bundespräsident wird von der Bundesversammlung gewählt, nicht direkt vom Volk. Das entspricht den Lehren aus der Weimarer Republik.")
+mc("Wer wählt den Bundeskanzler?", ["der Bundestag", "das Volk direkt", "der Bundesrat", "der Bundespräsident allein"], 0,
+   "Der Bundespräsident schlägt vor, der Bundestag wählt ohne Aussprache mit der Mehrheit seiner Mitglieder (Art. 63 GG).")
+mc("Welches System hat die Schweiz in Bezug auf die Regierung?", ["Direktorialsystem mit einem siebenköpfigen Bundesrat und starken direktdemokratischen Elementen", "Monarchie", "präsidentielles System wie die USA", "Einparteienstaat"], 0,
+   "Der Bundesrat wird vom Parlament gewählt und ist kollegial. Volksinitiativen und Referenden sind häufig.")
+mc("Welche Besonderheit hat das politische System Großbritanniens?", ["Es gibt keine einheitliche geschriebene Verfassung; die Monarchie ist rein repräsentativ.", "Es gibt keinen Premierminister.", "Der König regiert absolut.", "Es gibt kein Parlament."], 0,
+   "Die britische Verfassung besteht aus Gesetzen, Gerichtsurteilen und Konventionen. Das Parlament ist souverän („Westminster-Modell“).")
+mc("Welcher Unterschied besteht zwischen einem Staatsoberhaupt und einem Regierungschef?", ["Das Staatsoberhaupt repräsentiert den Staat; der Regierungschef leitet die Regierungsgeschäfte.", "Es gibt keinen Unterschied.",
+   "Der Regierungschef repräsentiert nur.", "Beides ist immer dieselbe Person."], 0,
+   "In den USA sind beide Ämter in einer Person vereint, in Deutschland getrennt (Bundespräsident und Bundeskanzler).")
+cloze("In Deutschland sind das Amt des Staatsoberhaupts (Bundes___) und des Regierungschefs (Bundes___) getrennt.", [["präsident", "praesident"], ["kanzler"]],
+      "Diese Trennung ist typisch für parlamentarische Demokratien.")
+tf("Im präsidentiellen System der USA kann das Parlament den Präsidenten jederzeit durch ein Misstrauensvotum abwählen.", False,
+   "Falsch. Nur durch das Amtsenthebungsverfahren (Impeachment) und nur bei schweren Vergehen.")
+match("Ordne die Formen politischer Beteiligung zu.",
+      [["Wahl", "konventionelle Beteiligung"], ["Mitarbeit in einer Partei", "konventionelle Beteiligung in einer Organisation"],
+       ["Online-Petition", "digitale Beteiligung"], ["Demonstration", "Protestform"]],
+      "Konventionelle Beteiligung läuft in etablierten Verfahren, nicht-konventionelle Formen sind z. B. Protest, Boykott oder Online-Kampagnen.")
+multi("Welche der Formen zählen zu nicht-konventioneller politischer Partizipation?", ["Demonstration", "Boykott von Produkten", "Online-Kampagne", "Stimmabgabe bei der Bundestagswahl", "Unterschriftensammlung für ein Bürgerbegehren"], [0, 1, 2],
+      "Die Stimmabgabe ist klassische konventionelle Partizipation. Bürgerbegehren sind ein rechtlich geregeltes Verfahren der direkten Demokratie.")
+mc("Was ist ein Bürgerrat?", ["eine zufällig ausgewählte Gruppe von Bürgern, die zu einem Thema berät und Empfehlungen ausspricht", "ein Teil des Bundesrates", "eine Partei", "eine Behörde für Ausweise"], 0,
+   "Bürgerräte sollen die Bevölkerung abbilden. Ihre Empfehlungen sind meist nicht bindend.")
+mc("Worin besteht ein Unterschied zwischen Volksbegehren und Volksentscheid auf Landesebene?", ["Das Volksbegehren sammelt Unterstützung für ein Gesetz, der Volksentscheid stimmt darüber ab.", "Sie sind identisch.", "Volksbegehren sind verboten.",
+   "Der Volksentscheid findet vor dem Volksbegehren statt."], 0,
+   "In den Ländern gibt es unterschiedliche Regeln. In Thüringen sind Volksbegehren und Volksentscheid in der Landesverfassung vorgesehen.")
+mc("Welches Recht erlaubt es jedem, sich schriftlich mit Bitten oder Beschwerden an Behörden oder Volksvertretungen zu wenden?", ["das Petitionsrecht (Art. 17 GG)", "das Streikrecht", "das Wahlrecht", "das Briefgeheimnis"], 0,
+   "Jeder kann Petitionen einreichen, auch Minderjährige. Der Petitionsausschuss des Bundestages prüft sie.")
+mc("Welche Chance und welches Risiko verbindet man mit E-Demokratie?", ["Chance: leichtere Beteiligung; Risiko: Manipulation und digitale Spaltung", "Chance: Wegfall von Wahlen; Risiko: keines", "Chance: weniger Information; Risiko: mehr Teilnahme", "Es gibt keine Chancen."], 0,
+   "Digitale Tools können Beteiligung erleichtern, aber nicht alle haben gleichen Zugang. Zudem sind Sicherheit und Desinformation Probleme.")
+mc("Was ist ein Argument für mehr direkte Demokratie?", ["Bürger können unmittelbar über Sachfragen entscheiden und fühlen sich ernster genommen.", "Entscheidungen werden immer besser.", "Minderheiten sind immer geschützt.", "Parlamente werden überflüssig."], 0,
+   "Gegenargumente: komplexe Themen, Einfluss von Kampagnen und Gefahr, dass Minderheiten überstimmt werden.")
+mc("Was ist ein Argument gegen reine direkte Demokratie in großen Staaten?", ["Komplexe Themen lassen sich schwer auf Ja-oder-Nein-Fragen verkürzen.", "Sie ist zu teuer, weil Abgeordnete fehlen.", "Sie ist immer verboten.", "Sie hat keine Befürworter."], 0,
+   "Zudem können Mehrheiten Rechte von Minderheiten verletzen, wenn der Schutz nicht verfassungsrechtlich abgesichert ist.")
+mc("Was versteht man unter Medialisierung der Politik?", ["Politik richtet sich zunehmend nach den Regeln und Logiken der Medien.", "Politiker lesen keine Zeitung mehr.", "Medien werden abgeschafft.", "Medien entscheiden Wahlen rechtlich."], 0,
+   "Politische Kommunikation wird kürzer, bildlicher und stärker auf Aufmerksamkeit ausgerichtet.")
+mc("Was bedeutet Personalisierung von Politik?", ["Persönlichkeit und Auftreten von Kandidaten gewinnen gegenüber Inhalten an Bedeutung.", "Jeder Bürger erhält einen eigenen Abgeordneten.", "Parteien werden verboten.", "Nur Einzelne dürfen wählen."], 0,
+   "Wahlkämpfe konzentrieren sich oft auf Spitzenkandidaten. Das kann Aufmerksamkeit erhöhen, aber Inhalte in den Hintergrund drängen.")
+mc("Was versteht man unter Agenda-Setting?", ["Medien beeinflussen, welche Themen als wichtig wahrgenommen werden.", "Die Tagesordnung im Bundestag wird festgelegt.", "Ein Parteitag wird vorbereitet.", "Termine werden gestrichen."], 0,
+   "Medien bestimmen nicht, was Menschen denken, aber stark, worüber sie nachdenken.")
+mc("Wie nennt man Personen oder Institutionen, die entscheiden, welche Nachrichten veröffentlicht werden?", ["Gatekeeper (Schleusenwärter)", "Whistleblower", "Lobbyisten", "Moderatoren"], 0,
+   "Redaktionen wählen aus der Informationsflut aus. In sozialen Netzwerken übernehmen Algorithmen teilweise diese Rolle.")
+mc("Was bezeichnet der Begriff „Filterblase“?", ["Nutzer sehen durch Algorithmen vor allem Inhalte, die ihren bisherigen Interessen und Ansichten entsprechen.", "eine Wasserfilteranlage", "eine Zeitungsredaktion", "eine Partei"], 0,
+   "Das kann die Wahrnehmung anderer Sichtweisen verringern. Wie stark der Effekt tatsächlich ist, ist in der Forschung umstritten.")
+mc("Was ist eine „Echokammer“ in sozialen Medien?", ["ein Umfeld, in dem ähnliche Meinungen verstärkt wiederholt werden und abweichende kaum vorkommen", "ein schalldichter Raum", "ein Forum für Streit", "ein Sendeformat im Fernsehen"], 0,
+   "Echokammern können Polarisierung verstärken, wenn kaum Kontakt mit anderen Sichtweisen besteht.")
+mc("Welche Aufgabe haben Medien in der Demokratie nach klassischer Vorstellung?", ["informieren, Kritik und Kontrolle üben und zur Meinungsbildung beitragen", "Regierungsentscheidungen fällen", "Gesetze beschließen", "Wahlen durchführen"], 0,
+   "Man spricht von der „vierten Gewalt“, obwohl Medien rechtlich keine Staatsgewalt sind.")
+tf("Medien werden in der Demokratie häufig „vierte Gewalt“ genannt, sind aber keine Staatsgewalt im Sinne des Grundgesetzes.", True,
+   "Richtig. Der Begriff bezieht sich auf ihre Kontrollfunktion.")
+mc("Was ist Framing in der politischen Kommunikation?", ["die Einordnung eines Themas in einen bestimmten Deutungsrahmen, der die Wahrnehmung beeinflusst", "das Einrahmen von Bildern", "ein Wahlverfahren", "ein Verfahren der Stimmenauszählung"], 0,
+   "Dieselbe Maßnahme kann als „Entlastung“ oder „Kürzung“ beschrieben werden, je nach Interessen.")
+mc("Welche Maßnahme hilft bei der Prüfung von Informationen aus sozialen Netzwerken?", ["Quelle prüfen, mehrere Medien vergleichen und Faktencheck-Angebote nutzen", "nur die erste Meldung glauben", "nur Videos ansehen", "Kommentare zählen"], 0,
+   "Quellenkritik ist ein Kernbestandteil der Medienkompetenz.")
+mc("Wie nennt man bewusst verbreitete falsche Informationen, die täuschen sollen?", ["Desinformation", "Berichterstattung", "Bildung", "Kommentar"], 0,
+   "Davon unterscheidet man Fehlinformation (ohne Täuschungsabsicht) und Propaganda (systematische Beeinflussung).")
+mc("Welches Gericht entscheidet in Streitigkeiten zwischen Verfassungsorganen im Bund?", ["das Bundesverfassungsgericht", "der Bundesgerichtshof", "das Landgericht", "der Europäische Gerichtshof"], 0,
+   "Solche Organstreitverfahren gehören zu den Aufgaben des Bundesverfassungsgerichts in Karlsruhe.")
+order("Ordne die Schritte vom Wahlkampf zur Regierungsbildung nach der Bundestagswahl in eine sinnvolle Reihenfolge.",
+      ["Wahl des Bundestages", "Koalitionsverhandlungen der Parteien", "Wahl des Bundeskanzlers im Bundestag", "Ernennung der Bundesminister durch den Bundespräsidenten"],
+      "Der Bundestag tritt spätestens 30 Tage nach der Wahl zusammen. Der Kanzler wird gewählt und die Minister werden auf seinen Vorschlag ernannt.")
+tf("Bei Bundestagswahlen gilt das aktive Wahlrecht ab 18 Jahren.", True,
+   "Richtig. Bei Europawahlen dürfen in Deutschland bereits 16-Jährige wählen.")
+free("Soll das Wahlalter bei Bundestagswahlen auf 16 Jahre gesenkt werden? Begründe.",
+     "Ich bin dafür, weil auch 16-Jährige von politischen Entscheidungen betroffen sind und sich informieren können. Dagegen spricht, dass Reife und Erfahrung unterschiedlich sind. Eine bessere politische Bildung könnte helfen.",
+     ["Eine Position ist erkennbar.", "Mindestens ein Argument wird genannt.", "Ein Gegenargument wird beachtet."])
+free("Vergleiche kurz zwei Regierungssysteme (z. B. Deutschland und USA) in zwei Punkten.",
+     "In Deutschland wird der Kanzler vom Bundestag gewählt und kann abgewählt werden, in den USA wird der Präsident getrennt vom Kongress gewählt. In Deutschland sind Staatsoberhaupt und Regierungschef getrennt, in den USA nicht.",
+     ["Zwei Vergleichspunkte werden genannt.", "Die Aussagen sind fachlich richtig."], meinung=False)
+cloze("Bei einer ___wahl entscheidet im Wahlkreis die Stimmenmehrheit; bei einer ___wahl richtet sich die Sitzverteilung nach dem Stimmenanteil.", [["Mehrheits", "Mehrheit"], ["Verhältnis", "Verhältnis-"]],
+      "Das deutsche System verbindet beide Prinzipien zur personalisierten Verhältniswahl.")
+
+# ------------------------------------------------------------------ Die Europäische Union: Institutionen, Politik und Zukunft
+topic("eu_oberstufe")
+mc("Welches Hauptmotiv stand am Beginn der europäischen Einigung nach 1945?", ["dauerhaft Frieden sichern und Wiederaufbau durch wirtschaftliche Zusammenarbeit fördern", "Eroberung neuer Kolonien", "Abschaffung aller Grenzen weltweit", "Bildung einer Weltregierung"], 0,
+   "Der Schuman-Plan von 1950 wollte Kohle und Stahl unter gemeinsame Kontrolle stellen, damit ein Krieg zwischen Frankreich und Deutschland „nicht nur undenkbar, sondern materiell unmöglich“ wird.")
+order("Ordne diese Stationen der europäischen Integration zeitlich.",
+      ["Montanunion (EGKS) 1951", "Römische Verträge 1957", "Vertrag von Maastricht 1992", "Einführung des Euro-Bargelds 2002", "Vertrag von Lissabon 2009"],
+      "Der Weg führte von einer Wirtschaftsgemeinschaft zur politischen Union mit gemeinsamer Währung.")
+mc("Wer gilt als Initiator des Plans zur Montanunion?", ["der französische Außenminister Robert Schuman", "Winston Churchill", "Konrad Adenauer allein", "Willy Brandt"], 0,
+   "Der Schuman-Plan wurde am 9. Mai 1950 vorgestellt. Der 9. Mai ist heute „Europatag“.")
+mc("Welche Sechs gründeten 1951 die Montanunion?", ["Belgien, Frankreich, Italien, Luxemburg, Niederlande und die Bundesrepublik Deutschland", "Deutschland, Österreich, Polen, Spanien, Schweden, Irland",
+   "Frankreich, Spanien, Portugal, Griechenland, Italien, Malta", "Großbritannien, Frankreich, USA, Deutschland, Italien, Kanada"], 0,
+   "Diese sechs Staaten gründeten später auch EWG und Euratom (1957).")
+mc("Welcher Vertrag schuf 1992/93 die Europäische Union mit den Euro-Konvergenzkriterien?", ["der Vertrag von Maastricht", "der Vertrag von Versailles", "der Vertrag von Rom", "der Vertrag von Lissabon"], 0,
+   "Maastricht begründete die Europäische Union mit drei Säulen und leitete die Wirtschafts- und Währungsunion ein.")
+mc("Was bedeutet der Vertrag von Lissabon (in Kraft seit 2009) vor allem?", ["Er ist die aktuelle vertragliche Grundlage der EU; er stärkte das Europäische Parlament und schuf das Amt des Präsidenten des Europäischen Rates.", "Er löste die EU auf.", "Er führte den Euro ein.", "Er gründete die NATO."], 0,
+   "Die Grundrechtecharta wurde rechtsverbindlich.")
+mc("Wie viele Mitgliedstaaten hat die EU nach dem Austritt Großbritanniens (2020)?", ["27", "28", "25", "30"], 0,
+   "Großbritannien verließ die EU zum 31. Januar 2020. Dies war der erste Austritt eines Mitgliedstaats.")
+mc("Welcher Artikel des EU-Vertrags regelt den Austritt eines Mitgliedstaats?", ["Art. 50 EUV", "Art. 1 GG", "Art. 20 GG", "Art. 5 EUV"], 0,
+   "Der Austritt erfolgt nach Mitteilung und Verhandlung eines Austrittsabkommens.")
+mc("Welche Werte nennt Art. 2 des EU-Vertrags als Grundlage der Union?", ["Menschenwürde, Freiheit, Demokratie, Gleichheit, Rechtsstaatlichkeit und Menschenrechte", "Profit, Wachstum und Wettbewerb", "Tradition und Gehorsam", "militärische Stärke"], 0,
+   "Diese Werte sind gemeinsam für alle Mitgliedstaaten; ihre Verletzung kann Verfahren auslösen.")
+match("Ordne die EU-Institutionen ihrer Aufgabe zu.",
+      [["Europäischer Rat", "legt politische Leitlinien fest (Staats- und Regierungschefs)"], ["Rat der EU", "Vertreter der Regierungen, beschließt Gesetze mit"],
+       ["Europäische Kommission", "schlägt Gesetze vor und überwacht die Verträge"], ["Europäisches Parlament", "direkt gewählte Vertretung der Bürger"]],
+      "Die Institutionen arbeiten im Zusammenspiel; die Kommission hat das Initiativrecht.")
+mc("Wer wählt das Europäische Parlament?", ["die Bürgerinnen und Bürger der EU in allgemeinen, unmittelbaren Wahlen", "die Regierungen allein", "der Europäische Rat", "der Gerichtshof"], 0,
+   "Die Wahl findet alle fünf Jahre statt. Das Parlament hat 720 Abgeordnete (seit der Wahl 2024).")
+mc("Wo hat der Europäische Gerichtshof (EuGH) seinen Sitz?", ["Luxemburg", "Brüssel", "Straßburg", "Frankfurt"], 0,
+   "Der EuGH sichert die einheitliche Auslegung des EU-Rechts. Er entscheidet auch über Klagen gegen Mitgliedstaaten.")
+mc("Wo hat die Europäische Zentralbank (EZB) ihren Sitz?", ["Frankfurt am Main", "Brüssel", "Paris", "Luxemburg"], 0,
+   "Die EZB steuert die Geldpolitik des Euroraums und soll vor allem Preisstabilität sichern.")
+mc("Welche Aufgabe hat die Europäische Kommission?", ["Sie schlägt Rechtsakte vor, führt sie aus und wacht als „Hüterin der Verträge“ über die Einhaltung des EU-Rechts.", "Sie entscheidet allein über Gesetze.", "Sie ist das Parlament der Länder.", "Sie führt Krieg."], 0,
+   "Ihr Sitz ist Brüssel. Die Kommissionsmitglieder werden von den Mitgliedstaaten vorgeschlagen und vom Parlament bestätigt.")
+mc("Wie läuft das ordentliche Gesetzgebungsverfahren der EU grundsätzlich ab?", ["Die Kommission schlägt vor; Europäisches Parlament und Rat der EU beschließen gemeinsam.", "Der Europäische Rat beschließt allein.", "Der EuGH formuliert Gesetze.", "Das Volk entscheidet per Referendum."], 0,
+   "Das Parlament ist seit Lissabon in den meisten Bereichen gleichberechtigt mit dem Rat beteiligt.")
+order("Ordne die Schritte des vereinfachten ordentlichen Gesetzgebungsverfahrens.",
+      ["Vorschlag der Kommission", "Beratung und Änderungswünsche im Europäischen Parlament", "Beschluss des Rates der EU", "Verkündung und Inkrafttreten"],
+      "Wenn Parlament und Rat sich nicht einigen, gibt es weitere Lesungen und einen Vermittlungsausschuss.")
+mc("Was ist der Unterschied zwischen einer EU-Verordnung und einer EU-Richtlinie?", ["Eine Verordnung gilt unmittelbar in allen Mitgliedstaaten; eine Richtlinie muss erst in nationales Recht umgesetzt werden.",
+   "Beide gelten nicht.", "Eine Richtlinie gilt unmittelbar; eine Verordnung ist nur Empfehlung.", "Es gibt keinen Unterschied."], 0,
+   "Beispiel Verordnung: Datenschutz-Grundverordnung (DSGVO). Richtlinien lassen den Staaten Spielraum bei der Umsetzung.")
+mc("Was bedeutet der Vorrang des Unionsrechts?", ["Im Konfliktfall geht das EU-Recht entgegenstehendem nationalem Recht vor.", "Nationale Gesetze gehen immer vor.", "EU-Recht gilt nicht für Staaten.", "Gerichte dürfen EU-Recht nicht anwenden."], 0,
+   "Dieser Grundsatz wurde vom EuGH entwickelt und prägt das Verhältnis von EU und Mitgliedstaaten.")
+mc("Was besagt das Subsidiaritätsprinzip in der EU?", ["Die EU wird nur tätig, wenn Ziele auf nationaler oder regionaler Ebene nicht ausreichend erreicht werden können.", "Die EU entscheidet alles.", "Staaten dürfen nichts entscheiden.", "Nur Gerichte entscheiden."], 0,
+   "Das Prinzip soll Entscheidungen möglichst bürgernah halten.")
+mc("Was bezeichnet die qualifizierte Mehrheit im Rat der EU?", ["mindestens 55 % der Mitgliedstaaten, die zusammen mindestens 65 % der EU-Bevölkerung vertreten", "einfache Mehrheit der Parlamentarier", "Zustimmung aller Staaten", "Zustimmung von zwei Staaten"], 0,
+   "Das Verfahren bündelt Staatenzahl und Bevölkerungsgröße. Für einige sensible Bereiche ist Einstimmigkeit nötig.")
+match("Ordne die Grundfreiheiten des Binnenmarkts den Beispielen zu.",
+      [["freier Warenverkehr", "Ein Händler verkauft Waren ohne Zölle in einem anderen EU-Land."], ["Personenfreizügigkeit", "Jonas arbeitet in einem anderen EU-Staat."],
+       ["Dienstleistungsfreiheit", "Ein Handwerksbetrieb arbeitet vorübergehend im Nachbarland."], ["freier Kapitalverkehr", "Ben überweist Geld problemlos innerhalb der EU."]],
+      "Der Binnenmarkt garantiert die „vier Freiheiten“: Waren, Personen, Dienstleistungen und Kapital.")
+mc("Was regelt das Schengener Abkommen?", ["Den Wegfall systematischer Grenzkontrollen zwischen den teilnehmenden Staaten.", "Die Einführung des Euro.", "Die Gründung der NATO.", "Eine gemeinsame Armee."], 0,
+   "Das Abkommen wurde 1985 unterzeichnet und trat 1995 in Kraft. Zeitweise können Kontrollen jedoch wieder eingeführt werden.")
+mc("Welche Länder gehören zur Eurozone?", ["EU-Staaten, die den Euro als Währung eingeführt haben", "alle Staaten in Europa", "nur Deutschland und Frankreich", "alle Staaten der Welt"], 0,
+   "Nicht alle EU-Staaten haben den Euro, z. B. Polen oder Schweden nutzen eigene Währungen.")
+mc("Welche Aufgabe hat der Stabilitäts- und Wachstumspakt?", ["Er begrenzt Staatsdefizit und Schuldenstand, um die Stabilität der Währungsunion zu sichern.", "Er legt Löhne fest.", "Er verbietet Handel.", "Er regelt das Wahlrecht."], 0,
+   "Die Grenzwerte sind 3 % des BIP für das jährliche Defizit und 60 % für den Schuldenstand.")
+mc("Welche Kriterien müssen Beitrittskandidaten erfüllen (Kopenhagener Kriterien)?", ["politische (Demokratie, Rechtsstaat), wirtschaftliche (funktionierende Marktwirtschaft) und die Übernahme des EU-Rechts", "nur eine große Armee",
+   "nur ein hohes Einkommen", "nur eine gemeinsame Sprache"], 0,
+   "Die Kriterien wurden 1993 in Kopenhagen beschlossen.")
+mc("Welche Aufgabe hat die Europäische Bürgerinitiative?", ["Eine Million Unterschriften aus mindestens sieben Mitgliedstaaten können die Kommission auffordern, einen Rechtsakt vorzuschlagen.", "Sie ersetzt die Wahlen.", "Sie ist ein Gericht.", "Sie verwaltet den Haushalt."], 0,
+   "Sie ist ein Instrument direkter Beteiligung auf EU-Ebene, verpflichtet die Kommission aber nicht zum Handeln.")
+mc("Was versteht man unter dem „demokratischen Defizit“ der EU?", ["Kritik, dass EU-Entscheidungen den Bürgern zu fern und ihre Legitimation unzureichend sei", "ein Haushaltsloch", "die Zahl der Wahlen", "ein Streik"], 0,
+   "Befürworter verweisen darauf, dass das Parlament gestärkt wurde. Kritiker bemängeln u. a. die Rolle des Rates und die geringe Wahlbeteiligung.")
+multi("Welche aktuellen Herausforderungen für die EU werden häufig genannt?", ["Migration und Asylpolitik", "Rechtsstaatlichkeit in einzelnen Mitgliedstaaten", "sicherheitspolitische Bedrohungen", "Klimaschutz und Energieversorgung", "zu viele Feiertage"], [0, 1, 2, 3],
+      "Die letzte Option ist kein politisches Hauptproblem. Weitere Themen sind Wettbewerbsfähigkeit, Erweiterung und Euroskepsis.")
+mc("Welche Folgen des russischen Angriffskriegs auf die Ukraine (seit 2022) beschäftigen die EU besonders?", ["Sicherheits- und Energiepolitik, Sanktionen und Aufnahme von Geflüchteten", "den Rückgang des Welthandels allein", "die Abschaffung des Euro", "die Auflösung der EU"], 0,
+   "Die EU beschloss Sanktionspakete und unterstützt die Ukraine; das Land ist seit 2022 offizieller Beitrittskandidat.")
+mc("Was bedeutet GASP?", ["Gemeinsame Außen- und Sicherheitspolitik", "Gemeinsame Agrarstrukturpolitik", "Gesamteuropäische Arbeitsstatistik", "Gesellschaft für Atomsicherheit"], 0,
+   "In der GASP gilt meist Einstimmigkeit. Der Hohe Vertreter koordiniert sie.")
+mc("Wie lässt sich die EU als globaler Akteur charakterisieren?", ["als große Wirtschafts- und Handelsmacht mit begrenzten Möglichkeiten in der Sicherheits- und Militärpolitik", "als Militärmacht ohne Handel", "als bedeutungsloser Akteur", "als Weltregierung"], 0,
+   "Die EU nutzt Handel, Entwicklungspolitik und Regulierung. In der Sicherheitspolitik sind die Mitgliedstaaten oft uneinig.")
+mc("Was beschreibt der Begriff „Brüssel-Effekt“?", ["Die EU-Regeln setzen faktisch Standards auch außerhalb der EU, weil Unternehmen sich an den großen Markt anpassen.", "Ein Wetterphänomen in Belgien", "Ein Hotelstreit", "Eine Steuer"], 0,
+   "Die DSGVO ist ein Beispiel, an dem sich auch Unternehmen außerhalb der EU orientieren.")
+tf("Der Euro ist die Währung aller 27 Mitgliedstaaten der EU.", False,
+   "Falsch. Nicht alle Mitgliedstaaten haben den Euro eingeführt; mehrere behalten eigene Währungen.")
+tf("Der Europäische Rat und der Rat der Europäischen Union sind dasselbe Gremium.", False,
+   "Falsch. Der Europäische Rat besteht aus den Staats- und Regierungschefs und gibt Impulse; der Rat der EU besteht aus Fachministern und beschließt Gesetze.")
+tf("Der Europäische Gerichtshof gehört nicht zum Europarat.", True,
+   "Richtig. Der EuGH ist ein Organ der EU in Luxemburg. Der Europarat ist eine eigene Organisation in Straßburg, zu der auch der Europäische Gerichtshof für Menschenrechte gehört.")
+mc("Wie heißt die Organisation mit Sitz in Straßburg, der der Europäische Gerichtshof für Menschenrechte angehört?", ["Europarat", "Europäische Union", "NATO", "OSZE"], 0,
+   "Der Europarat wurde 1949 gegründet und hat viel mehr Mitglieder als die EU. Er schützt Menschenrechte, die Europäische Menschenrechtskonvention ist sein wichtigstes Dokument.")
+mc("Welche Auszeichnung erhielt die EU 2012?", ["den Friedensnobelpreis", "den Literaturnobelpreis", "den Nobelpreis für Physik", "keinen Preis"], 0,
+   "Das Nobelkomitee würdigte die Rolle der EU für Frieden, Versöhnung, Demokratie und Menschenrechte in Europa.")
+mc("Welche Rolle spielt die Grundrechtecharta der EU?", ["Sie schützt Grundrechte der Unionsbürger, wenn EU-Recht angewendet wird.", "Sie ersetzt das Grundgesetz vollständig.", "Sie regelt den Euro.", "Sie ist ein Wahlgesetz."], 0,
+   "Sie wurde 2000 proklamiert und ist seit dem Vertrag von Lissabon rechtsverbindlich.")
+mc("Welche Bedeutung hat das Programm Erasmus+ für die europäische Identität?", ["Es ermöglicht Auslandsaufenthalte für Lernen und Studium und fördert Begegnung zwischen jungen Europäern.", "Es ist ein Handelsabkommen.", "Es ist ein militärisches Bündnis.", "Es regelt den Euro."], 0,
+   "Solche Programme sollen das Zugehörigkeitsgefühl zur Union stärken.")
+mc("Welche Alltagsregel zeigt europäische Normen?", ["Roaming-Regeln, die zusätzliche Handykosten im EU-Ausland weitgehend abschaffen", "Landesweite Feiertage", "die Schulpflicht in Deutschland", "das Wahlalter bei Kommunalwahlen"], 0,
+   "EU-Recht prägt den Alltag, z. B. bei Verbraucherschutz, Datenschutz und Reisen.")
+mc("Was meint „differenzierte Integration“ („Europa der zwei Geschwindigkeiten“)?", ["Einige Staaten vertiefen die Zusammenarbeit schneller, andere folgen später oder nicht.", "Alle Staaten tun immer das Gleiche.", "Die EU löst sich auf.", "Staaten dürfen nur langsam fahren."], 0,
+   "Beispiele sind der Euro und der Schengenraum, an denen nicht alle EU-Staaten teilnehmen.")
+mc("Welche Zukunftsvision verfolgt ein „Bundesstaat Europa“?", ["Die EU entwickelt sich zu einem Staat mit starken gemeinsamen Institutionen, die Mitgliedstaaten behalten begrenzte Zuständigkeiten.", "Die EU wird aufgelöst.",
+   "Die EU wird zu einer Monarchie.", "Staaten geben ihre Selbstständigkeit nie ab."], 0,
+   "Diskutiert werden auch ein Staatenbund (Zusammenarbeit souveräner Staaten) und ein „Europa à la carte“.")
+match("Ordne die Zukunftsszenarien der EU ihrer Kernidee zu.",
+      [["Bundesstaat", "weitgehende Übertragung von Zuständigkeiten auf die EU"], ["Staatenbund", "Zusammenarbeit souveräner Staaten"], ["Kerneuropa", "kleinere Gruppe vertieft die Integration"],
+       ["Rückbau", "Zuständigkeiten gehen an die Nationalstaaten zurück"]],
+      "Die Szenarien sind Denkmodelle für die Zukunftsdiskussion.")
+mc("Welche Aufgabe hat der Europäische Auswärtige Dienst?", ["Er unterstützt die gemeinsame Außenpolitik und den Hohen Vertreter für Außen- und Sicherheitspolitik.", "Er verwaltet Schulen.", "Er zahlt Renten.", "Er prüft Autos."], 0,
+   "Er ist eine Art diplomatischer Dienst der EU mit Vertretungen in vielen Ländern.")
+mc("Welches Ziel verfolgt die gemeinsame Agrarpolitik (GAP)?", ["Einkommen der Landwirte stützen, Versorgung sichern und ländliche Räume fördern", "Autoproduktion fördern", "den Handel mit Rüstung", "das Bildungswesen vereinheitlichen"], 0,
+   "Sie ist ein großer Posten im EU-Haushalt und wird wegen Kosten und Umweltwirkungen diskutiert.")
+mc("Woraus finanziert sich der EU-Haushalt überwiegend?", ["aus Beiträgen der Mitgliedstaaten und Eigenmitteln wie Zöllen", "aus Kirchensteuern", "aus Krediten bei Banken allein", "aus Lotterieeinnahmen"], 0,
+   "Der Haushalt macht nur einen kleinen Teil der Wirtschaftsleistung der EU aus.")
+cloze("Der erste Mitgliedstaat, der die EU verließ, war ___ (im Jahr ___).", [["Großbritannien", "das Vereinigte Königreich", "Vereinigtes Königreich", "UK"], ["2020"]],
+      "Der Austritt wird als Brexit bezeichnet.")
+cloze("Das Europäische Parlament wird alle ___ Jahre direkt gewählt; sein Hauptsitz ist ___.", [["fünf", "5"], ["Straßburg", "Strasbourg"]],
+      "Das Parlament tagt in Straßburg, Ausschüsse und Zusatztagungen finden in Brüssel statt.")
+short("Wie heißt die Währung, die in der Eurozone gilt?", ["Euro", "der Euro"], "Der Euro wurde 1999 als Buchgeld und 2002 als Bargeld eingeführt.")
+free("Beurteile: Sollte die EU in der Außen- und Sicherheitspolitik stärker mit Mehrheit statt einstimmig entscheiden?",
+     "Mehrheitsentscheidungen würden die EU handlungsfähiger machen, weil ein einzelner Staat nicht blockieren könnte. Andererseits könnten kleinere Staaten sich übergangen fühlen. Ich würde sie nur für klar abgegrenzte Bereiche einführen.",
+     ["Eine Position ist erkennbar.", "Vorteile und Nachteile werden genannt.", "Die Position wird begründet."])
+free("Welche Elemente deines Alltags sind von EU-Regeln geprägt? Nenne zwei Beispiele.",
+     "Beim Reisen im Schengenraum gibt es keine Grenzkontrollen, und beim Handy gelten EU-Regeln zu Roaming. Auch der Datenschutz im Internet folgt der DSGVO.",
+     ["Zwei Beispiele werden genannt.", "Die Beispiele sind zutreffend."], meinung=False)
+
+# ------------------------------------------------------------------ Internationale Beziehungen: Konflikte, UNO, NATO und globale Herausforderungen
+topic("internationale_bez")
+mc("Wie unterscheiden sich Konflikt und Krieg?", ["Ein Konflikt ist ein Interessengegensatz; Krieg ist ein organisierter, mit Waffengewalt ausgetragener Konflikt.", "Beides ist dasselbe.", "Krieg ist ein friedlicher Streit.", "Konflikte gibt es nur zwischen Staaten."], 0,
+   "Nicht jeder Konflikt führt zu Gewalt. Konflikte lassen sich oft durch Verhandlungen, Vermittlung oder Recht friedlich bearbeiten.")
+mc("Was bedeutet „negativer Frieden“ nach Johan Galtung?", ["Abwesenheit von direkter Gewalt, z. B. Krieg", "Frieden ohne Regeln", "Frieden, der schlecht ist", "dauerhaftes Chaos"], 0,
+   "Beim positiven Frieden kommen soziale Gerechtigkeit und Abbau struktureller Gewalt hinzu.")
+mc("Was versteht man unter „struktureller Gewalt“ bei Galtung?", ["Gewalt, die in gesellschaftlichen Strukturen liegt, z. B. durch Armut und ungleiche Chancen", "Gewalt mit Waffen", "Gewalt durch Naturkatastrophen", "Gewalt durch Schiedsrichter"], 0,
+   "Strukturelle Gewalt schädigt Menschen, ohne dass es eine Person gibt, die direkt Gewalt ausübt.")
+mc("Was kennzeichnet einen „erweiterten Sicherheitsbegriff“?", ["Sicherheit umfasst nicht nur militärische Bedrohungen, sondern auch Umwelt, Wirtschaft, Gesundheit und Cybersicherheit.", "Sicherheit meint nur Streitkräfte.", "Sicherheit gibt es nicht.", "Sicherheit betrifft nur Polizei."], 0,
+   "Nach dem Ende des Kalten Krieges wurde Sicherheit breiter verstanden, z. B. auch als Schutz vor Klimafolgen oder Pandemien.")
+match("Ordne die Theorien der Internationalen Beziehungen ihrer Grundannahme zu.",
+      [["Realismus", "Staaten streben nach Macht und Sicherheit in einem anarchischen System."], ["Liberalismus/Institutionalismus", "Zusammenarbeit und Institutionen fördern Frieden."],
+       ["Konstruktivismus", "Ideen, Normen und Identitäten prägen das Handeln der Staaten."]],
+      "Jede Theorie betont andere Faktoren: Macht, Institutionen oder Ideen.")
+mc("Was beschreibt das „Sicherheitsdilemma“?", ["Wenn ein Staat aufrüstet, um sicherer zu sein, fühlen sich andere bedroht und rüsten ebenfalls auf.", "Ein Staat ist immer sicher.", "Rüstung schafft Frieden ohne Nebenwirkungen.", "Verträge sind unnötig."], 0,
+   "Das Dilemma kann zu Rüstungsspiralen führen, obwohl niemand Krieg will.")
+mc("Welcher Wissenschaftler gilt als wichtiger Vertreter des klassischen Realismus?", ["Hans Morgenthau", "Karl Marx", "Immanuel Kant", "Adam Smith"], 0,
+   "Morgenthau sah Macht als zentralen Begriff der internationalen Politik.")
+mc("Welche Idee von Immanuel Kant („Zum ewigen Frieden“, 1795) wird für die Friedensforschung genutzt?", ["Republikanische Staaten, ein Völkerbund und Weltbürgerrecht können Frieden fördern.", "Nur Krieg schafft Ordnung.", "Staaten brauchen keine Gesetze.", "Kriege sind natürlich."], 0,
+   "Daraus entwickelte sich u. a. die Theorie des „demokratischen Friedens“: Demokratien führen selten Krieg gegeneinander.")
+mc("Wie wird eine Weltordnung mit einer dominierenden Supermacht bezeichnet?", ["unipolar", "bipolar", "multipolar", "anarchisch"], 0,
+   "Die Zeit nach 1990 wurde zeitweise als unipolar (USA) beschrieben. Heute sprechen viele von zunehmender Multipolarität.")
+mc("Wie nennt man die Weltordnung zur Zeit des Kalten Krieges zwischen USA und Sowjetunion?", ["bipolar", "unipolar", "multipolar", "föderal"], 0,
+   "Zwei Blöcke standen sich gegenüber: NATO und Warschauer Pakt.")
+mc("Wann wurde die UNO gegründet?", ["1945", "1919", "1989", "2001"], 0,
+   "Die Charta der Vereinten Nationen trat am 24. Oktober 1945 in Kraft. Der Völkerbund (1919) war der Vorläufer.")
+mc("Wo befindet sich der Hauptsitz der UNO?", ["New York", "Genf", "Brüssel", "Den Haag"], 0,
+   "Wichtige Nebensitze sind Genf, Wien und Nairobi. Der Internationale Gerichtshof sitzt in Den Haag.")
+mc("Wie viele ständige Mitglieder mit Vetorecht hat der UN-Sicherheitsrat?", ["fünf", "drei", "zehn", "fünfzehn"], 0,
+   "Ständige Mitglieder sind die USA, Russland, China, Frankreich und Großbritannien. Hinzu kommen zehn nichtständige Mitglieder, die für zwei Jahre gewählt werden.")
+multi("Welche Staaten sind ständige Mitglieder des UN-Sicherheitsrats?", ["USA", "Russland", "China", "Frankreich", "Deutschland"], [0, 1, 2, 3],
+      "Deutschland ist kein ständiges Mitglied, strebt aber seit Langem eine Reform des Sicherheitsrats an.")
+mc("Welche Folge hat das Veto eines ständigen Mitglieds im Sicherheitsrat?", ["Die Resolution kommt nicht zustande, auch wenn die übrigen Mitglieder zustimmen.", "Die Resolution gilt trotzdem.", "Die Vollversammlung wird aufgelöst.", "Das Mitglied verliert den Sitz."], 0,
+   "Das Vetorecht wird kritisiert, weil es den Sicherheitsrat bei Konflikten blockieren kann, an denen ein ständiges Mitglied beteiligt ist.")
+mc("Welche Aufgabe hat die UN-Generalversammlung?", ["Sie ist das Beratungsorgan, in dem jeder Mitgliedstaat eine Stimme hat.", "Sie ist ein Gericht.", "Sie ist eine Armee.", "Sie ist ein Verwaltungsgericht."], 0,
+   "Ihre Beschlüsse sind meist Empfehlungen. Sie wählt u. a. nichtständige Mitglieder des Sicherheitsrats.")
+mc("Welche Aufgabe haben UN-Friedensmissionen („Blauhelme“)?", ["Waffenstillstände überwachen und Friedensprozesse sichern, meist mit Zustimmung der Konfliktparteien", "Länder erobern", "Wahlen manipulieren", "Handel verbieten"], 0,
+   "Die Soldaten und Polizisten werden von Mitgliedstaaten gestellt. Der Sicherheitsrat erteilt das Mandat.")
+mc("Was legt das Gewaltverbot in Art. 2 Abs. 4 der UN-Charta fest?", ["Staaten dürfen keine Gewalt gegen die territoriale Unversehrtheit oder politische Unabhängigkeit anderer Staaten anwenden.", "Staaten dürfen immer Gewalt anwenden.",
+   "Gewalt ist nur Frauen verboten.", "Gewalt darf nur der Papst erlauben."], 0,
+   "Ausnahmen sind das Recht auf Selbstverteidigung (Art. 51) und Maßnahmen, die der Sicherheitsrat beschließt.")
+mc("Was ist die Allgemeine Erklärung der Menschenrechte (1948)?", ["eine Resolution der UN-Generalversammlung, die grundlegende Rechte aller Menschen formuliert", "ein Strafgesetzbuch", "ein Militärvertrag", "ein Handelsabkommen"], 0,
+   "Sie wurde am 10. Dezember 1948 angenommen und ist rechtlich zunächst nicht bindend, prägte aber spätere Verträge.")
+mc("Wann wurde die NATO gegründet?", ["1949", "1939", "1969", "1991"], 0,
+   "Der Nordatlantikvertrag wurde am 4. April 1949 in Washington unterzeichnet. Die Bundesrepublik trat 1955 bei.")
+mc("Was regelt Artikel 5 des Nordatlantikvertrags?", ["Ein bewaffneter Angriff auf einen Bündnispartner gilt als Angriff auf alle; sie leisten Beistand.", "Alle Mitglieder zahlen gleich viel.", "Mitglieder dürfen nie Truppen entsenden.", "Es gibt keinen Beistand."], 0,
+   "Der Bündnisfall wurde bisher einmal ausgerufen, nach den Terroranschlägen vom 11. September 2001.")
+mc("Welcher Zusammenschluss war das militärische Bündnis des Ostblocks im Kalten Krieg?", ["der Warschauer Pakt", "die NATO", "die EU", "die OECD"], 0,
+   "Er wurde 1955 gegründet und 1991 aufgelöst.")
+mc("Wie unterscheidet sich die NATO von der UNO?", ["Die NATO ist ein regionales Verteidigungsbündnis; die UNO ist eine weltweite Organisation zur Friedenssicherung.", "Beide sind identisch.", "Die UNO ist ein Militärbündnis.", "Die NATO umfasst alle Staaten."], 0,
+   "Die NATO beruht auf kollektiver Verteidigung, die UNO auf kollektiver Sicherheit.")
+mc("Welche Organisation, der auch Russland und die USA angehören, setzt sich für Sicherheit und Zusammenarbeit in Europa ein?", ["die OSZE", "die NATO", "die EU", "die WTO"], 0,
+   "Die OSZE (Organisation für Sicherheit und Zusammenarbeit in Europa) geht auf die KSZE-Schlussakte von Helsinki (1975) zurück und hat ihren Sitz in Wien.")
+mc("Wofür steht NGO?", ["nichtstaatliche Organisation", "nationale Gerichtsorganisation", "Netzwerk für Gemeindeorganisation", "nordische Gesundheitsorganisation"], 0,
+   "Beispiele sind Amnesty International, Greenpeace oder Ärzte ohne Grenzen. Sie beeinflussen internationale Politik, ohne Staaten zu sein.")
+match("Ordne die Akteure der internationalen Politik zu.",
+      [["Staat", "zwischenstaatlicher Akteur mit Gebiet und Gewaltmonopol"], ["UNO", "internationale Organisation von Staaten"], ["Amnesty International", "nichtstaatliche Organisation (NGO)"], ["multinationaler Konzern", "Wirtschaftsakteur"]],
+      "Internationale Politik wird von staatlichen, zwischenstaatlichen und nichtstaatlichen Akteuren gestaltet.")
+mc("Welches Gericht in Den Haag entscheidet über Streitigkeiten zwischen Staaten?", ["der Internationale Gerichtshof (IGH)", "der Internationale Strafgerichtshof (IStGH)", "das Bundesverfassungsgericht", "der Europäische Gerichtshof"], 0,
+   "Der IGH ist das Hauptrechtsorgan der UNO. Der IStGH verfolgt dagegen Einzelpersonen wegen Völkermordes, Kriegsverbrechen und Verbrechen gegen die Menschlichkeit.")
+mc("Was ist die Aufgabe des Internationalen Strafgerichtshofs (IStGH)?", ["Einzelpersonen wegen schwerster Verbrechen wie Völkermord und Kriegsverbrechen zur Verantwortung ziehen", "Handelsstreitigkeiten schlichten", "Wahlen überwachen", "Staatsgrenzen festlegen"], 0,
+   "Grundlage ist das Römische Statut von 1998. Nicht alle Staaten sind Vertragsparteien.")
+mc("Was bedeutet „Responsibility to Protect“ (Schutzverantwortung)?", ["Die Staatengemeinschaft soll Menschen vor Völkermord und Kriegsverbrechen schützen, wenn ein Staat dazu nicht willens oder fähig ist.", "Staaten dürfen immer eingreifen.", "Staaten schützen nur ihr Eigentum.", "Nur die NATO darf handeln."], 0,
+   "Das Konzept wurde 2005 von den UN-Mitgliedstaaten angenommen. Seine Anwendung ist umstritten, weil es mit staatlicher Souveränität kollidieren kann.")
+mc("Welches Dilemma entsteht oft bei einer humanitären Intervention?", ["Schutz bedrohter Menschen steht gegen Souveränität und das Risiko weiterer Gewalt.", "Kosten stehen gegen Gewinne.", "Wetter gegen Klima.", "Kein Dilemma."], 0,
+   "Solche Abwägungen sind typisch für die Debatten im Sicherheitsrat und in der politischen Ethik.")
+mc("Welche Länder und Regionen gelten als Beispiele für anhaltende Konfliktregionen?", ["Naher Osten, Ukraine, Sahel-Zone", "Island und Norwegen", "Luxemburg und Liechtenstein", "Malta und Zypern allein"], 0,
+   "Konfliktlinien verlaufen oft entlang von Machtinteressen, Ressourcen, Identitäten und ungelösten Grenzfragen.")
+mc("Was bezeichnet man als Kalter Krieg?", ["die Konfrontation zwischen Ost- und Westblock nach 1945 ohne direkten Krieg der Supermächte", "einen Winterkrieg", "einen Atomwaffentest", "eine Handelsmesse"], 0,
+   "Er endete mit dem Zerfall der Sowjetunion 1991. Stellvertreterkriege fanden dennoch in verschiedenen Regionen statt.")
+mc("Welches Prinzip steckt hinter Abschreckung im Atomzeitalter?", ["Wer angreift, muss mit vernichtender Vergeltung rechnen und lässt deshalb den Angriff.", "Wer Waffen besitzt, wird immer angegriffen.", "Atomwaffen gelten als Kriegsmittel ohne Folgen.", "Abschreckung bedeutet Abrüstung."], 0,
+   "Das Gleichgewicht des Schreckens stabilisierte den Kalten Krieg, blieb aber riskant.")
+mc("Was regelt der Atomwaffensperrvertrag (1968)?", ["Er soll die Verbreitung von Atomwaffen verhindern und Abrüstung fördern.", "Er verbietet Atomkraftwerke.", "Er erlaubt allen Staaten Atomwaffen.", "Er regelt den Uranhandel."], 0,
+   "Nicht alle Staaten haben ihn unterzeichnet. Er ist Grundlage der internationalen Nichtverbreitungspolitik.")
+mc("Welches Ziel hat das Pariser Klimaabkommen (2015)?", ["die Erderwärmung deutlich unter 2 Grad, möglichst auf 1,5 Grad, zu begrenzen", "die Abschaffung des Welthandels", "die Einführung einer Weltwährung", "ein Verbot von Autos"], 0,
+   "Die Staaten legen eigene Klimabeiträge (NDCs) fest, die regelmäßig überprüft werden.")
+mc("Welches Problem erschwert internationale Klimapolitik besonders?", ["Das Trittbrettfahrerproblem: Alle profitieren vom Klimaschutz, aber jeder Staat scheut Kosten.", "Es gibt keine Wissenschaft.", "Es gibt zu viel Gemeinsamkeit.", "Zu viele Regeln."], 0,
+   "Klima ist ein globales öffentliches Gut. Verträge ohne Sanktionen setzen auf freiwillige Beiträge.")
+mc("Was sind die Ziele für nachhaltige Entwicklung (SDGs)?", ["17 Ziele der UNO bis 2030, z. B. keine Armut, Bildung und Klimaschutz", "ein Rüstungsprogramm", "Ziele der NATO", "Wahlregeln der EU"], 0,
+   "Die Agenda 2030 wurde 2015 beschlossen und gilt für alle Staaten.")
+mc("Was regelt die Genfer Flüchtlingskonvention (1951)?", ["Rechte von Flüchtlingen und das Verbot, sie in Verfolgerstaaten zurückzuschicken (Non-Refoulement)", "den Warenverkehr", "den Handel mit Rüstungsgütern", "die Besteuerung"], 0,
+   "Als Flüchtling gilt, wer wegen Rasse, Religion, Nationalität, politischer Überzeugung oder Zugehörigkeit zu einer sozialen Gruppe verfolgt wird.")
+mc("Was ist ein Beispiel für Ressourcenkonflikte?", ["Streit um Wasser, Rohstoffe oder Ackerland", "Streit um Urlaub", "Streit um Fernsehsender", "Streit um Moden"], 0,
+   "Knappheit kann bestehende Spannungen verschärfen, vor allem wenn Institutionen fehlen, die gerecht verteilen.")
+mc("Welche Chance und welches Risiko verbindet sich mit künstlicher Intelligenz als globalem Thema?", ["Chance: Fortschritte in Medizin und Wirtschaft; Risiko: Missbrauch, Überwachung und Wettrüsten", "Chance: kein Risiko", "Risiko: keine Chance", "Beides ist unbedeutend"], 0,
+   "Internationale Regeln für KI werden diskutiert, z. B. in der EU und bei der UNO.")
+mc("Was ist die WTO?", ["die Welthandelsorganisation, die Regeln für den internationalen Handel setzt und Streitschlichtung anbietet", "eine Weltwetterorganisation", "ein Militärbündnis", "eine Hilfsorganisation"], 0,
+   "Sie hat ihren Sitz in Genf.")
+mc("Welche Aufgabe haben Weltbank und Internationaler Währungsfonds?", ["Entwicklungsfinanzierung (Weltbank) und Stabilisierung der Währungs- und Zahlungsfähigkeit (IWF)", "Wahlen überwachen", "Armeen führen", "Gerichtsurteile fällen"], 0,
+   "Beide wurden 1944 in Bretton Woods gegründet.")
+mc("Welche Gruppen von Staaten treffen sich regelmäßig zu Gipfeltreffen der wichtigsten Volkswirtschaften?", ["G7 und G20", "NATO und WTO", "EU und OSZE", "UNO und IWF"], 0,
+   "Die G20 umfasst große Industrie- und Schwellenländer, die zusammen den Großteil der Weltwirtschaft ausmachen.")
+tf("Die Vereinten Nationen verfügen über eine eigene ständige Armee.", False,
+   "Falsch. Friedenstruppen werden von den Mitgliedstaaten bereitgestellt.")
+tf("Die NATO ist eine Organisation der EU.", False,
+   "Falsch. Die NATO ist ein eigenständiges Bündnis; nicht alle NATO-Mitglieder sind EU-Mitglieder (z. B. USA, Türkei) und nicht alle EU-Mitglieder sind in der NATO.")
+tf("Der Internationale Strafgerichtshof verfolgt Staaten, nicht Einzelpersonen.", False,
+   "Falsch. Er verfolgt Einzelpersonen, die schwerste Verbrechen begangen haben.")
+tf("Nach dem Völkerrecht ist die Anwendung militärischer Gewalt zwischen Staaten grundsätzlich verboten.", True,
+   "Richtig. Ausnahmen sind Selbstverteidigung und Beschlüsse des Sicherheitsrats.")
+order("Ordne die Eskalationsstufen eines Konflikts von niedrig nach hoch.",
+      ["Meinungsverschiedenheit", "Verhärtung der Positionen", "Drohungen und Sanktionen", "begrenzte Gewalt", "offener Krieg"],
+      "Modelle der Konfliktforschung beschreiben, wie sich Konflikte steigern und in welchen Stadien Vermittlung möglich ist.")
+order("Ordne den Weg einer UN-Sicherheitsratsresolution.",
+      ["Entwurf wird eingebracht", "Beratung im Sicherheitsrat", "Abstimmung", "Annahme ohne Veto oder Ablehnung"],
+      "Für Beschlüsse sind mindestens neun Stimmen nötig, und keines der ständigen Mitglieder darf ein Veto einlegen.")
+cloze("Die NATO ist ein Bündnis der kollektiven ___; die UNO beruht auf dem Prinzip der kollektiven ___.", [["Verteidigung"], ["Sicherheit"]],
+      "Bei kollektiver Verteidigung schützen sich die Mitglieder gegenseitig gegen Angriffe von außen; bei kollektiver Sicherheit wirken alle Mitglieder gegen einen Friedensbrecher in den eigenen Reihen.")
+short("Wie heißt das Recht, das das Verhältnis zwischen Staaten und internationalen Organisationen regelt?", ["Völkerrecht", "das Völkerrecht"], "Das Völkerrecht beruht auf Verträgen und Gewohnheitsrecht, hat aber keine zentrale Durchsetzungsinstanz.")
+free("Soll Deutschland mehr Verantwortung in internationalen Konflikten übernehmen, auch militärisch? Begründe deine Position.",
+     "Ich finde, Deutschland sollte Verantwortung übernehmen, weil es als große Volkswirtschaft Sicherheit mitgestaltet. Der Einsatz von Militär sollte aber das letzte Mittel sein und ein klares Mandat haben.",
+     ["Eine Position ist erkennbar.", "Es werden Argumente genannt.", "Ein Gegenargument oder eine Bedingung wird genannt."])
+free("Nenne drei persönliche Handlungsmöglichkeiten im Kontext globaler Probleme wie dem Klimawandel und bewerte ihre Wirkung.",
+     "Ich kann weniger Fleisch essen, Bahn statt Flugzeug nutzen und mich in einer Umweltgruppe engagieren. Die ersten beiden wirken direkt, aber klein; politisches Engagement kann größere Wirkung haben.",
+     ["Drei Möglichkeiten werden genannt.", "Die Wirkung wird bewertet."], meinung=False)
+
 # ------------------------------------------------------------------ Ausgabe
 
 
 def main(out):
-    pack = {"subject": "sozialkunde", "version": 1, "title": "Sozialkunde Klasse 9/10 (Gymnasium Thüringen)",
+    pack = {"subject": "sozialkunde", "version": 1, "title": "Sozialkunde Klasse 9 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Sozialkunde für den Erwerb der allgemeinen Hochschulreife, Gymnasium Thüringen 2012 "
-                      "(Klassenstufen 9/10)",
+                      "(Klassenstufen 9/10) und Lehrplan Sozialkunde Klassenstufen 11/12 (Qualifikationsphase, Erprobungsfassung 2026)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)
