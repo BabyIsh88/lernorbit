@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/mbi.json (Medienbildung und Informatik, Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/mbi.json (Medienbildung und Informatik, Gymnasium Thüringen, Klasse 5 bis 10).
 
 Aufruf: python tools/gen_mbi.py mathewelt/backend/mathewelt/packs/mbi.json
 
@@ -1411,10 +1411,827 @@ mc("Welche Operation entfernt ein ausgemustertes Buch aus der Datenbank?", ["Lö
 tf("Ein Primärschlüssel darf in einer Tabelle doppelt vorkommen.", False, "Falsch. Er muss jeden Datensatz eindeutig kennzeichnen.")
 
 
+# >>> NEU 9/10
+# ------------------------------------------------------------------ Komplexe Dokumente und KI-Schreibhilfen (Klasse 9)
+TOPICS.append({"id": "texte9", "name": "Komplexe Dokumente und KI-Schreibhilfen", "grade": "9"})
+topic("texte9")
+mc("Was ist der Hauptvorteil von Formatvorlagen in einem langen Dokument?", ["Änderungen am Aussehen gelten für alle Absätze dieser Vorlage auf einmal",
+   "Das Dokument wird automatisch kürzer", "Die Rechtschreibung wird nie falsch", "Das Dokument braucht keinen Speicherplatz"], 0,
+   "Ändert man z. B. die Vorlage „Überschrift 1“, passen sich alle Überschriften dieser Ebene an. Das spart Zeit und sorgt für ein einheitliches Aussehen.",
+   "Denke an ein Dokument mit 40 Überschriften.")
+mc("Warum sollte man Überschriften mit Formatvorlagen statt mit Hand-Formatierung (fett, größer) gestalten?", [
+   "Nur so kann das Programm automatisch ein Inhaltsverzeichnis erzeugen", "Fette Schrift ist verboten", "Vorlagen machen die Schrift schöner",
+   "Hand-Formatierung funktioniert nicht beim Drucken"], 0,
+   "Das Inhaltsverzeichnis liest die Überschriftenvorlagen aus. Nur mit Formatvorlagen erkennt das Programm, was eine Überschrift ist.")
+match("Ordne jeder Funktion ihren Zweck zu.", [["Inhaltsverzeichnis", "listet Überschriften mit Seitenzahlen auf"],
+      ["Fußnote", "Anmerkung oder Quelle unten auf derselben Seite"], ["Endnote", "Anmerkung oder Quelle gesammelt am Ende des Dokuments"],
+      ["Textmarke", "benannte Stelle, zu der man per Verweis springen kann"], ["Seitenumbruch", "erzwingt den Beginn einer neuen Seite"]],
+      "Diese Funktionen automatisieren Arbeit, die man sonst von Hand machen und bei jeder Änderung neu prüfen müsste.")
+mc("Was geschieht mit einem automatischen Inhaltsverzeichnis, wenn man Überschriften ändert?", ["Man kann es mit „Aktualisieren“ anpassen lassen",
+   "Es ändert sich nie wieder", "Es wird gelöscht", "Es muss komplett neu abgetippt werden"], 0,
+   "Das Verzeichnis ist ein Feld, das neu aus den Überschriften gebaut wird. Vor dem Abgeben sollte man es aktualisieren.")
+tf("Ein Inhaltsverzeichnis, das man von Hand mit Leerzeichen und Punkten abtippt, passt sich bei Änderungen automatisch an.", False,
+   "Falsch. Nur ein automatisch erzeugtes Verzeichnis kann aktualisiert werden. Ein abgetipptes bleibt starr und wird schnell falsch.")
+mc("Welche Dateiendung hat das offene Standardformat für Textdokumente von LibreOffice?", [".odt", ".mp3", ".png", ".csv"], 0,
+   ".odt steht für OpenDocument Text. Das Format ist offen dokumentiert und nicht an ein einzelnes Programm gebunden.")
+match("Ordne jede Dateiendung dem passenden Format zu.", [[".txt", "reiner Text ohne Formatierung"], [".odt", "offenes Textdokument mit Formatierung"],
+      [".docx", "Textdokument im Format einer verbreiteten Büro-Software"], [".pdf", "Dokument mit festem Layout zum Lesen und Weitergeben"]],
+      "Reiner Text ist sehr klein und universell lesbar, ODT und DOCX speichern Formatierung, PDF friert das Aussehen ein.")
+mc("Wofür eignet sich das PDF-Format besonders?", ["Das Aussehen eines Dokuments auf allen Geräten gleich zu halten", "Texte gemeinsam live zu bearbeiten",
+   "Bilder zu bearbeiten", "Tabellen zu berechnen"], 0,
+   "PDF speichert Layout, Schriften und Bilder so, dass das Dokument überall gleich aussieht. Bearbeiten ist dagegen umständlich.")
+mc("Welches Format ist für eine Textdatei geeignet, die jedes Programm und jedes Betriebssystem öffnen kann?", [".txt", ".odt", ".pdf", ".docx"], 0,
+   "Reiner Text hat keine Formatierung, deshalb kann ihn praktisch jedes Programm lesen.")
+tf("In einer .txt-Datei kann man Wörter fett oder kursiv speichern.", False,
+   "Falsch. Eine reine Textdatei enthält nur Zeichen, keine Angaben zu Schriftart, Größe oder Auszeichnung.")
+mc("Du speicherst dieselbe Seite als .txt und als .odt mit Bildern und Tabellen. Welche Datei ist meist kleiner?", [".txt", ".odt", "beide genau gleich groß",
+   "nicht vorhersagbar, Bilder haben keinen Einfluss"], 0,
+   "Die .txt enthält nur den Text. In der .odt stecken zusätzlich Formatierung, Bilder und Tabellen.")
+cloze("Eine einheitliche Gestaltung von Absätzen erreicht man mit ___.", [["Formatvorlagen", "Formatvorlage", "Absatzvorlagen", "Absatzformatvorlagen"]],
+      "Formatvorlagen legen Schrift, Größe, Abstand und mehr für eine Art von Absatz fest.")
+cloze("Eine Anmerkung unten auf der Seite heißt ___, am Ende des gesamten Dokuments heißt sie Endnote.", [["Fußnote", "Fussnote"]],
+      "Fußnoten stehen am Seitenende, Endnoten gesammelt am Ende.")
+mc("Welche Angabe gehört mindestens in ein Quellenverzeichnis?", ["Autor oder Herausgeber, Titel und Jahr bzw. bei Webseiten die Adresse mit Abrufdatum",
+   "nur das Wort „Internet“", "die Farbe des Covers", "die Seitenzahl des Inhaltsverzeichnisses"], 0,
+   "Andere müssen die Quelle wiederfinden können. Bei Webseiten ändert sich der Inhalt, deshalb ist das Abrufdatum wichtig.")
+tf("Wenn man einen Satz fast wörtlich aus einer Webseite übernimmt, reicht es, die Quelle nur ins Verzeichnis am Ende zu schreiben.", False,
+   "Falsch. Wörtliche Übernahmen müssen im Text als Zitat gekennzeichnet (Anführungszeichen) und mit Quellenangabe versehen werden.")
+mc("Was versteht man unter Plagiat?", ["fremde Texte oder Ideen als eigene auszugeben", "einen Text korrekt zu zitieren", "einen Text zu übersetzen",
+   "einen Text zu drucken"], 0,
+   "Ein Plagiat ist die Übernahme fremder Leistung ohne Kennzeichnung. In Schule und Studium kann das die Note kosten.")
+mc("Wie kennzeichnet man ein wörtliches Zitat in einer Facharbeit richtig?", ["in Anführungszeichen setzen und die Quelle angeben",
+   "kursiv schreiben und die Quelle weglassen", "in Klammern setzen ohne Quelle", "gar nicht kennzeichnen, wenn es kurz ist"], 0,
+   "Anführungszeichen zeigen, dass die Worte von jemand anderem stammen, die Quellenangabe nennt wen.")
+order("Ordne die Schritte zum Einfügen eines automatischen Inhaltsverzeichnisses.", ["Überschriften mit Überschriften-Vorlagen formatieren",
+      "Cursor an die gewünschte Stelle setzen", "Einfügen-Menü und Verzeichnis wählen", "Inhaltsverzeichnis erzeugen lassen",
+      "nach Änderungen das Verzeichnis aktualisieren"], "Ohne Überschriften-Vorlagen hätte das Programm nichts, woraus es das Verzeichnis bauen kann.")
+order("Ordne die Arbeitsschritte beim Erstellen eines längeren Berichts sinnvoll.", ["Thema und Gliederung festlegen", "Material recherchieren und Quellen notieren",
+      "Text schreiben und Formatvorlagen nutzen", "Verzeichnisse und Seitenzahlen einfügen", "Korrekturlesen und als PDF speichern"],
+      "Erst planen, dann schreiben, dann gestalten und prüfen. Quellen notiert man sofort, sonst findet man sie später kaum wieder.")
+mc("Mia und Jonas schreiben gleichzeitig am selben Online-Dokument. Wie nennt man das?", ["kollaboratives Arbeiten", "Kompression", "Backup", "Streaming"], 0,
+   "Bei kollaborativer Arbeit bearbeiten mehrere Personen gemeinsam dasselbe Dokument, oft mit Kommentaren und Änderungsverlauf.")
+mc("Wozu dient die Funktion „Änderungen nachverfolgen“?", ["Sie zeigt, wer was im Dokument geändert hat, und man kann Änderungen annehmen oder ablehnen",
+   "Sie verschlüsselt das Dokument", "Sie druckt das Dokument automatisch", "Sie verkleinert die Datei"], 0,
+   "So bleibt bei Gruppenarbeiten nachvollziehbar, wer welchen Vorschlag gemacht hat.")
+mc("Wofür sind Kommentare in einem gemeinsamen Dokument gedacht?", ["Hinweise und Fragen an die Mitschreibenden, ohne den Text selbst zu ändern",
+   "um den Text zu löschen", "um die Seitenzahl zu ändern", "um das Dokument zu verschlüsseln"], 0,
+   "Kommentare stehen am Rand und gehören nicht zum eigentlichen Text.")
+tf("Bei gemeinsamer Arbeit an einem Dokument sollte man vorher klären, wer welchen Abschnitt übernimmt.", True,
+   "Richtig. Klare Absprachen verhindern doppelte Arbeit und widersprüchliche Änderungen.")
+mc("Was ist ein sinnvoller Dateiname für die dritte Fassung eines Referats von Lea zu Klimaschutz?", ["referat_klimaschutz_lea_v3.odt", "Neues Dokument (7).odt",
+   "asdf.odt", "referat.odt.odt.odt"], 0,
+   "Ein guter Name nennt Inhalt, Person und Version. Er enthält keine Sonderzeichen, die Probleme machen könnten.")
+mc("Welche Aufgabe übernimmt eine automatische Rechtschreibprüfung?", ["Sie markiert Wörter, die nicht im Wörterbuch stehen", "Sie versteht den Inhalt des Textes vollständig",
+   "Sie garantiert, dass der Text fehlerfrei ist", "Sie überprüft Quellenangaben"], 0,
+   "Die Prüfung vergleicht Wörter mit einem Wörterbuch und Regeln. Richtig geschriebene, aber falsch gewählte Wörter bemerkt sie oft nicht.")
+tf("Ein Text, den die Rechtschreibprüfung nicht beanstandet, ist garantiert fehlerfrei.", False,
+   "Falsch. Die Prüfung erkennt nur Wörter, die nicht im Wörterbuch stehen. Verwechslungen wie „das“ und „dass“ oder falsche Aussagen fallen oft nicht auf.")
+mc("Was ist ein Large Language Model (LLM), wie es in Chatbots genutzt wird?", ["ein KI-Modell, das aus sehr vielen Texten gelernt hat, wahrscheinliche Wortfolgen zu erzeugen",
+   "eine Datenbank mit geprüften Fakten", "eine Suchmaschine", "ein Antivirenprogramm"], 0,
+   "Ein LLM berechnet, welches Wort wahrscheinlich als nächstes folgt. Es „weiß“ nichts im menschlichen Sinn und kann Fehler überzeugend formulieren.")
+tf("Ein KI-Chatbot kann Aussagen erfinden, die überzeugend klingen, aber falsch sind.", True,
+   "Richtig. Man nennt das „Halluzinieren“. Wichtige Aussagen sollte man deshalb immer in verlässlichen Quellen prüfen.")
+mc("Wie nennt man es, wenn eine KI erfundene Fakten oder Quellen als Tatsachen ausgibt?", ["Halluzinieren", "Komprimieren", "Streamen", "Debuggen"], 0,
+   "Das Modell erzeugt wahrscheinlich klingenden Text, ohne die Wahrheit zu prüfen.")
+mc("Du lässt dir von einer KI ein Zitat samt Quelle nennen. Was ist als Nächstes sinnvoll?", ["die Quelle selbst suchen und das Zitat dort überprüfen",
+   "es unverändert übernehmen", "die Quelle löschen", "das Zitat vorsichtshalber verdoppeln"], 0,
+   "KI-Programme erfinden manchmal Zitate und Literaturangaben, die es gar nicht gibt.")
+mc("Wofür ist ein KI-Textassistent im Schreibprozess besonders gut geeignet?", ["für Vorschläge zur Formulierung und zur Gliederung, die man selbst prüft",
+   "als Ersatz für das eigene Denken und die Quellensuche", "für verbindliche Rechtsberatung", "um Quellen zu beglaubigen"], 0,
+   "KI kann Anregungen liefern. Verantwortlich bleibt die schreibende Person, die den Text prüft und versteht.")
+mc("Wie sollte man KI-Hilfe bei einer Schularbeit angeben?", ["offen kennzeichnen, z. B. mit Hinweis auf Werkzeug und Zweck", "gar nicht erwähnen",
+   "nur mündlich nach der Abgabe", "als eigenes Zitat ausgeben"], 0,
+   "Transparenz gehört zum fairen Arbeiten. Welche Hilfe erlaubt ist, legt die Lehrkraft fest.")
+tf("Wer KI-generierten Text ungeprüft als eigene Leistung abgibt, kann damit gegen Regeln zur Eigenständigkeit verstoßen.", True,
+   "Richtig. Auch ohne Plagiat im klassischen Sinn gilt: Was man abgibt, soll die eigene Leistung sein oder offen als Hilfe gekennzeichnet werden.")
+mc("Ben tippt sehr lange und vage Aufträge an die KI und wiederholt sie zehnmal. Welcher Hinweis aus dem Lehrplan zur Nachhaltigkeit passt?", [
+   "Präzise, kurze Anfragen sparen Rechenleistung und damit Energie", "KI braucht nie Energie", "Je länger, desto umweltfreundlicher",
+   "Es spielt keine Rolle, wie oft man fragt"], 0,
+   "Jede KI-Anfrage verbraucht Strom in Rechenzentren. Gut überlegte, gezielte Anfragen sind sparsamer.")
+mc("Was gehört zu einem sparsamen Umgang mit Papier und Ressourcen beim Arbeiten mit Dokumenten?", ["Dokumente digital austauschen und nur bei Bedarf drucken",
+   "jede Fassung ausdrucken", "alle Dateien doppelt ausdrucken", "Entwürfe immer farbig drucken"], 0,
+   "Digitale Weitergabe spart Papier und Tinte. Vor dem Drucken hilft die Seitenvorschau.")
+match("Ordne den Gestaltungsregeln für einen formellen Brief den Zweck zu.", [["Betreff", "nennt kurz, worum es geht"], ["Anrede", "spricht die Person passend und höflich an"],
+      ["Grußformel", "beendet den Brief höflich"], ["Absender", "sagt, von wem der Brief kommt und wie man antwortet"]],
+      "Ein formeller Brief folgt festen Regeln, damit der Empfänger Inhalt und Absender schnell erfasst.")
+mc("Welche Schriftgestaltung passt am besten zu einem formellen Schreiben?", ["gut lesbare Schrift in üblicher Größe, wenige Hervorhebungen",
+   "viele bunte Schriftarten", "sehr kleine Schrift, um Platz zu sparen", "Großbuchstaben im ganzen Text"], 0,
+   "Zu viele Farben und Schriften wirken unruhig. Lesbarkeit ist wichtiger als Effekte.")
+tf("Zeilenumbrüche mit der Eingabetaste mitten im Satz sind die beste Art, einen Absatz zu formatieren.", False,
+   "Falsch. Absätze und Abstände sollte man über Absatzformate regeln. Feste Umbrüche zerstören das Layout, wenn sich Text oder Seitengröße ändern.")
+mc("Warum sollte man Einrückungen nicht mit vielen Leerzeichen erzeugen?", ["Das Layout bricht leicht, besser sind Tabulatoren oder Absatzformate",
+   "Leerzeichen sind verboten", "Das macht die Datei zu klein", "Leerzeichen zählen als Zeichen für Seitenzahlen"], 0,
+   "Mit Leerzeichen zu formatieren ist ungenau und verrutscht schnell. Absatz- oder Tabulatoreinstellungen sind verlässlich.")
+mc("Wozu dient eine Dokumentvorlage (Template)?", ["als fertige Grundlage mit Format und Aufbau für neue Dokumente", "als Virenschutz", "zum Verschlüsseln", "zum Komprimieren von Bildern"], 0,
+   "Eine Vorlage spart Zeit, wenn man oft gleichartige Dokumente erstellt, z. B. Briefe oder Protokolle.")
+cloze("Ein Dokument, das nach festen Regeln immer gleich aufgebaut ist, kann man als ___ speichern.", [["Dokumentvorlage", "Vorlage", "Template"]],
+      "Dokumentvorlagen enthalten Seitenformat, Formatvorlagen und Platzhalter.")
+mc("Welche Kopf- oder Fußzeilen-Angabe ist sinnvoll in einer Facharbeit?", ["Seitenzahl und Titel", "nur der Hinweis „Seite folgt“", "ein Werbeslogan", "das aktuelle Wetter"], 0,
+   "Seitenzahlen helfen beim Orientieren und Zitieren. Sie sollten automatisch eingefügt werden, nicht von Hand.")
+tf("Ein Dokument gilt als barrierearm, wenn es klare Überschriften, gut lesbare Schrift und Alternativtexte für Bilder hat.", True,
+   "Richtig. Das hilft Menschen mit Sehbehinderung ebenso wie Vorlese-Programmen und der allgemeinen Verständlichkeit.")
+mc("Was bedeutet automatisiert erstellte Textzusammenfassung im Vergleich zu einer eigenen Zusammenfassung?", [
+   "Sie ist schnell, kann aber Wichtiges auslassen oder verfälschen", "Sie ist immer fehlerfrei", "Sie ist rechtlich geschützt", "Sie ersetzt das Lesen des Originals zuverlässig"], 0,
+   "Automatische Zusammenfassungen sparen Zeit, ersetzen aber keine kritische Prüfung am Original.")
+short("Wie heißt die Funktion, mit der man sich eine Übersicht aller Überschriften mit Seitenzahlen erzeugen lässt?", ["Inhaltsverzeichnis", "Verzeichnis", "Inhaltsübersicht"],
+      "Das Inhaltsverzeichnis wird aus den Überschriftenvorlagen gebaut und lässt sich aktualisieren.")
+short("Wie nennt man die Anmerkungen am unteren Seitenrand, in denen oft Quellen stehen?", ["Fußnoten", "Fußnote", "Fussnoten", "Fussnote"],
+      "Fußnoten stehen auf derselben Seite wie die Stelle, auf die sie sich beziehen.")
+short("Wie nennt man das Übernehmen fremder Texte als eigene?", ["Plagiat", "Plagiieren", "Plagiarismus"], "Plagiate verstoßen gegen die Regeln guten wissenschaftlichen Arbeitens und können Folgen haben.")
+short("Welches Dateiformat speichert das Aussehen eines Dokuments fest, sodass es überall gleich angezeigt wird (Abkürzung)?", ["PDF", ".pdf"], "PDF steht für Portable Document Format.")
+tf("Gemeinsam bearbeitete Online-Dokumente erlauben, dass mehrere Personen sehen, welche Fassung die aktuelle ist.", True,
+   "Richtig. Es gibt nur eine zentrale Fassung, oft mit Versionsverlauf, statt vieler E-Mail-Anhänge.")
+free("Beschreibe, wie du eine KI beim Verfassen eines Referats sinnvoll nutzen würdest und wo du sie bewusst nicht einsetzt. Nenne mindestens zwei Beispiele.",
+     "Sinnvoll: Gliederungsvorschläge, Formulierungsvarianten, Verständnisfragen. Nicht sinnvoll: Fakten ohne Prüfung übernehmen, Quellen erfinden lassen, den ganzen Text einfach abgeben. Wichtig: Ergebnisse prüfen, Hilfe kennzeichnen.",
+     "Nennt mindestens zwei sinnvolle und eine bewusst nicht gewählte Nutzung; erwähnt Prüfen der Ergebnisse oder Kennzeichnen.")
+
+
+# ------------------------------------------------------------------ Meinungsbildung in digitalen Medienwelten (Klasse 9)
+TOPICS.append({"id": "meinung9", "name": "Meinungsbildung: Filterblasen, Plattformen und KI", "grade": "9"})
+topic("meinung9")
+mc("Was versteht man unter einer Filterblase?", ["Ein Nutzer sieht vor allem Inhalte, die zu seinen bisherigen Interessen und Ansichten passen",
+   "einen Wasserfilter im Rechenzentrum", "ein Sicherheitsprogramm gegen Viren", "eine Sammlung gesperrter Webseiten"], 0,
+   "Algorithmen wählen aus, was angezeigt wird. Wer nur Passendes sieht, bekommt ein einseitiges Bild von der Welt.")
+mc("Was ist eine Echokammer?", ["eine Gruppe, in der sich Gleichgesinnte gegenseitig bestätigen und andere Meinungen kaum vorkommen",
+   "ein Raum mit besonders gutem Ton", "eine Videokonferenz mit Hall", "ein Sprachassistent"], 0,
+   "In der Echokammer „hallt“ die eigene Meinung zurück. Das kann Ansichten verstärken und verhärten.")
+match("Ordne die Begriffe ihrer Erklärung zu.", [["Personalisierung", "Anpassen der Inhalte an eine einzelne Person"],
+      ["Profiling", "Zusammenstellen eines Nutzerprofils aus gesammelten Daten"], ["Filterblase", "einseitig passende Auswahl an Informationen"],
+      ["Viralität", "schnelle, starke Verbreitung eines Beitrags"], ["Reichweite", "Zahl der Menschen, die einen Beitrag sehen"]],
+      "Plattformen sammeln Daten, bilden daraus ein Profil und passen damit Beiträge und Werbung an.")
+mc("Wodurch entsteht Personalisierung auf Social-Media-Plattformen hauptsächlich?", ["durch gesammelte Daten über Klicks, Verweildauer und Likes",
+   "durch Zufall", "durch die Wetterlage", "durch die Größe des Bildschirms"], 0,
+   "Je genauer das Verhalten erfasst wird, desto besser kann der Algorithmus vorhersagen, was Aufmerksamkeit bindet.")
+tf("Ein Empfehlungsalgorithmus zeigt allen Nutzerinnen und Nutzern dieselben Beiträge in derselben Reihenfolge.", False,
+   "Falsch. Meist wird die Auswahl auf jede Person zugeschnitten, deshalb sehen zwei Leute nie genau denselben Feed.")
+mc("Warum verdienen Plattformen daran, wenn Nutzer lange bleiben?", ["Sie können mehr Werbung anzeigen", "Sie sparen Strom", "Sie müssen weniger Daten speichern",
+   "Sie brauchen weniger Beiträge"], 0,
+   "Verweildauer bedeutet mehr Werbekontakte. Deshalb sortieren Algorithmen oft nach Inhalten, die stark fesseln.")
+mc("Welche Inhalte verbreiten sich auf vielen Plattformen besonders schnell?", ["emotionale, überraschende oder empörende Beiträge", "ruhige Sachtexte mit Quellen",
+   "lange Tabellen", "technische Handbücher"], 0,
+   "Starke Gefühle führen zu Likes, Kommentaren und Teilen. Das belohnt der Algorithmus oft mit Reichweite.")
+tf("Was auf einer Plattform viele Likes hat, ist deswegen auch wahr.", False,
+   "Falsch. Likes zeigen Aufmerksamkeit und Gefallen, nicht Richtigkeit. Auch Falsches kann sich massenhaft verbreiten.")
+mc("Wie kann man aus einer Filterblase herauskommen?", ["bewusst verschiedene Quellen und Sichtweisen nutzen", "nur noch einem Kanal folgen",
+   "alle Kommentare ignorieren", "mehr Likes verteilen"], 0,
+   "Wer aktiv Medien mit unterschiedlichen Haltungen liest, bekommt ein vollständigeres Bild.")
+mc("Welche Maßnahme der Nutzerin hilft, personalisierte Auswahl zu verringern?", ["Tracking einschränken, Verlauf löschen oder chronologische Ansicht wählen",
+   "mehr persönliche Daten angeben", "der Plattform das Passwort geben", "nur noch Videos ansehen"], 0,
+   "Je weniger Daten die Plattform bekommt oder je weniger sie nutzt, desto weniger personalisiert ist die Auswahl.")
+tf("Auch Suchmaschinen können Ergebnisse personalisieren.", True,
+   "Richtig. Standort, Sprache und bisherige Suchen können die Reihenfolge der Treffer beeinflussen.")
+mc("Welches Ziel verfolgt ein Content-Ranking auf einer Plattform?", ["Beiträge in eine Rangfolge bringen, was zuerst angezeigt wird", "Beiträge zu löschen",
+   "Passwörter zu prüfen", "Bilder zu komprimieren"], 0,
+   "Die Plattform legt mit ihren Regeln fest, was oben steht und was kaum jemand sieht.")
+mc("Was sind „Content-Regeln“ (Community-Richtlinien) einer Plattform?", ["Regeln, welche Inhalte erlaubt sind und was gelöscht oder gesperrt wird",
+   "ein Gesetz des Bundestages", "technische Normen für Kabel", "Regeln für Rechenzentren"], 0,
+   "Anbieter setzen diese Regeln selbst. Sie wirken wie ein Hausrecht, ergänzend zu staatlichen Gesetzen.")
+mc("Warum ist es für die Meinungsvielfalt problematisch, wenn wenige große Konzerne die wichtigsten Plattformen betreiben?", [
+   "Sie können mit ihren Regeln und Algorithmen stark beeinflussen, was viele Menschen sehen", "Es gibt dann zu viele Angebote", "Alle Beiträge werden teurer",
+   "Die Internetverbindung wird langsamer"], 0,
+   "Wenn viele Menschen dieselben Dienste nutzen, haben deren Entscheidungen große Wirkung auf die öffentliche Diskussion.")
+match("Ordne die Interessen der Beteiligten zu.", [["Plattformbetreiber", "Gewinn durch Werbung und Daten"], ["Werbetreibende", "Aufmerksamkeit für ihre Produkte"],
+      ["Nutzende", "Information, Unterhaltung und Kontakt"], ["Influencer", "Reichweite und Einnahmen durch Kooperationen"]],
+      "Beteiligte verfolgen unterschiedliche Ziele. Das hilft zu verstehen, warum Inhalte so aufbereitet sind, wie sie sind.")
+cloze("Verdient eine Plattform durch Werbung, nennt man das ___.", [["Monetarisierung", "Monetarisieren"]],
+      "Monetarisierung bedeutet, Inhalte oder Aufmerksamkeit in Geld umzuwandeln.")
+mc("Was versteht man unter einem Deepfake im Zusammenhang mit Meinungsbildung?", ["ein mit KI erzeugtes oder verändertes Bild, Video oder Tonbeispiel, das täuschend echt wirkt", "ein besonders hochauflösendes Foto",
+   "ein verschlüsselter Chat", "eine Datenbank mit Gesichtern"], 0,
+   "Deepfakes entstehen mit Verfahren des maschinellen Lernens. Sie können echte Personen Dinge sagen oder tun lassen, die nie stattgefunden haben.")
+mc("Welcher Hinweis spricht bei einem Video eher für eine Fälschung?", ["unnatürliche Mimik, Übergänge am Gesichtsrand oder nicht passende Lippenbewegung",
+   "eine hohe Zahl von Aufrufen", "ein bekannter Hintergrund", "ein kurzes Video"], 0,
+   "Solche Fehler sind Hinweise, aber gute Fälschungen sind kaum zu erkennen. Deshalb zählt zusätzlich die Quelle.")
+tf("Wenn ein Video echt aussieht, ist es auch echt.", False,
+   "Falsch. Mit KI lassen sich sehr überzeugende Fälschungen erzeugen. Aussehen allein beweist nichts.")
+mc("Welche Prüfung hilft bei einem verdächtigen Video am meisten?", ["prüfen, ob seriöse Medien oder die Originalquelle es bestätigen", "mehr Likes abwarten",
+   "es sofort weiterleiten", "die Lautstärke ändern"], 0,
+   "Eine zweite, unabhängige Quelle ist das wichtigste Prüfmittel.")
+mc("Welche Gefahr geht von Deepfakes für die Meinungsbildung aus?", ["Man kann Politikerinnen oder Politikern falsche Aussagen unterschieben und Vertrauen untergraben",
+   "Sie machen Videos kleiner", "Sie verbessern die Tonqualität", "Sie beschleunigen das Internet"], 0,
+   "Schon der Zweifel, ob etwas echt ist, kann dazu führen, dass man auch echten Aufnahmen nicht mehr glaubt.")
+tf("Auch Sprachaufnahmen können mit KI nachgeahmt werden.", True,
+   "Richtig. Mit wenigen Sekunden Sprachprobe lassen sich Stimmen täuschend ähnlich nachbilden.")
+mc("Was bedeutet automatisierte Desinformation?", ["Falschinformationen werden mit Programmen in großer Menge erzeugt und verbreitet", "Nachrichten werden per Post verschickt",
+   "Texte werden korrekturgelesen", "Informationen werden verschlüsselt"], 0,
+   "Mit KI und Bots kann man in kurzer Zeit sehr viele Texte und Konten erstellen, die Stimmung machen sollen.")
+mc("Was ist ein Social Bot?", ["ein Programm, das automatisch Beiträge schreibt oder Konten betreibt, als wäre es ein Mensch", "ein Kuscheltier-Roboter", "eine Art Virenscanner",
+   "ein besonders schneller Browser"], 0,
+   "Bots können Beiträge liken, teilen und Trends vortäuschen. Dadurch wirkt eine Meinung verbreiteter, als sie ist.")
+mc("Warum können viele Bot-Konten die Meinungsbildung verzerren?", ["Sie täuschen vor, dass eine Ansicht viele Menschen teilen", "Sie machen Webseiten schneller",
+   "Sie sparen Strom", "Sie ersetzen Passwörter"], 0,
+   "Menschen orientieren sich an dem, was viele andere denken. Bots können diese Wahrnehmung künstlich verändern.")
+tf("Zahlen wie Follower oder Likes lassen sich kaufen und sagen deshalb nicht sicher, wie beliebt etwas wirklich ist.", True,
+   "Richtig. Es gibt Anbieter, die gefälschte Follower und Likes verkaufen.")
+mc("Welche ethische Frage stellt sich beim Einsatz von KI für Nachrichtenempfehlungen?", ["Wer trägt die Verantwortung, wenn Algorithmen bestimmte Gruppen benachteiligen?",
+   "Wie groß ist der Bildschirm?", "Welche Farbe hat das Logo?", "Wie lang ist das Netzkabel?"], 0,
+   "Transparenz, Verantwortung und Diskriminierung sind zentrale Fragen: Wer legt die Regeln fest und wer prüft sie?")
+mc("Was bedeutet algorithmische Verzerrung (Bias)?", ["Das System bevorzugt oder benachteiligt bestimmte Gruppen, weil die Daten oder Regeln einseitig sind",
+   "Das System ist besonders schnell", "Das System braucht wenig Strom", "Das System hat keinen Fehler"], 0,
+   "Lernt eine KI aus einseitigen Daten, übernimmt sie diese Einseitigkeit, ohne dass es jemand will.")
+tf("Ein Algorithmus ist immer neutral, weil er nur rechnet.", False,
+   "Falsch. Algorithmen werden von Menschen entworfen und mit Daten trainiert. Ziele und Daten beeinflussen, was herauskommt.")
+mc("Was kann Transparenz bei Empfehlungsalgorithmen bedeuten?", ["Nutzende erfahren, nach welchen Kriterien Inhalte angezeigt werden", "Die Plattform ist durchsichtig gestaltet",
+   "Der Quellcode darf nicht gelesen werden", "Es gibt keine Werbung"], 0,
+   "Wer weiß, wie Inhalte ausgewählt werden, kann sie besser einordnen und bewusster entscheiden.")
+mc("Was versteht man unter digitaler Teilhabe?", ["die Möglichkeit, digitale Angebote zu nutzen und sich an gesellschaftlichen Prozessen zu beteiligen",
+   "den Besitz möglichst vieler Geräte", "einen schnellen Prozessor", "ein Passwort mit 20 Zeichen"], 0,
+   "Teilhabe bedeutet, Zugang, Fähigkeiten und Möglichkeiten zu haben, online mitzureden, zu lernen und Angebote zu nutzen.")
+match("Ordne Beispiele den Formen digitaler Teilhabe zu.", [["Online-Petition unterschreiben", "politische Mitwirkung"], ["Lernplattform nutzen", "Bildung"],
+      ["Behördentermin online buchen", "Zugang zu Verwaltung"], ["Kommentar in einer Debatte schreiben", "Teilnahme an öffentlicher Diskussion"]],
+      "Digitale Angebote erweitern die Möglichkeiten, sich zu beteiligen, wenn alle Zugang und Kompetenz haben.")
+mc("Was hindert manche Menschen an digitaler Teilhabe?", ["fehlender Internetzugang, fehlende Geräte oder fehlende Kenntnisse", "zu viele Pixel", "zu lange Passwörter",
+   "zu kurze Kabel"], 0,
+   "Man spricht von einer „digitalen Spaltung“, wenn nicht alle gleiche Chancen haben.")
+tf("Wenn Verwaltungsleistungen nur noch online möglich wären, würde das manche Menschen ausschließen.", True,
+   "Richtig. Darum bleiben oft zusätzliche Wege bestehen, etwa persönliche Beratung.")
+mc("Was ist der Unterschied zwischen einer redaktionellen Auswahl und einer algorithmischen Auswahl von Nachrichten?", [
+   "Redaktion: Menschen entscheiden nach journalistischen Regeln. Algorithmus: Software wählt nach berechneten Kriterien, oft nach Interesse des Nutzers",
+   "Es gibt keinen Unterschied", "Algorithmen sind immer unabhängig", "Redaktionen arbeiten nur mit Zufall"], 0,
+   "Beide Wege haben Vor- und Nachteile. Redaktionen können selbst Schwerpunkte setzen, Algorithmen zeigen individuell Passendes.")
+mc("Welche Kombination ergibt ein möglichst vollständiges Bild bei einer politischen Frage?", ["mehrere Quellen mit unterschiedlichen Perspektiven vergleichen",
+   "nur die erste Treffer-Seite lesen", "nur Beiträge von Freunden lesen", "nur Videos mit vielen Likes ansehen"], 0,
+   "Unterschiedliche Quellen zeigen unterschiedliche Schwerpunkte. Erst im Vergleich erkennt man, was fehlt.")
+order("Ordne die Schritte, wie in einer Filterblase die Auswahl immer einseitiger werden kann.", ["Nutzerin klickt auf Beiträge zu einem Thema",
+      "Plattform speichert das Interesse im Profil", "Algorithmus zeigt mehr ähnliche Beiträge", "Nutzerin sieht kaum noch andere Sichtweisen",
+      "Das Profil verstärkt sich weiter"], "Es entsteht eine Rückkopplung: Interesse führt zu mehr Passendem und das wiederum zu mehr Interesse.")
+cloze("Wenn zwei Personen bei der gleichen Suchanfrage unterschiedliche Treffer sehen, liegt das oft an der ___ der Ergebnisse.", [["Personalisierung"]],
+      "Die Ergebnisse werden an Standort, Sprache und bisheriges Verhalten angepasst.")
+cloze("Ein Programm, das automatisch wie ein Mensch in sozialen Netzwerken schreibt, heißt Social ___.", [["Bot", "Botnetz"]],
+      "Bots können Beiträge in großer Zahl veröffentlichen und Stimmung vortäuschen.")
+short("Wie nennt man Bilder, Videos oder Tonaufnahmen, die mit KI täuschend echt gefälscht wurden?", ["Deepfake", "Deepfakes", "Deep Fake"],
+      "Der Name verbindet „Deep Learning“ und „Fake“.")
+short("Wie nennt man die schnelle, massenhafte Verbreitung eines Beitrags im Netz?", ["Viralität", "viral", "Viralität eines Beitrags", "Viral gehen"],
+      "Wie ein Virus verbreitet sich der Beitrag, weil viele ihn teilen.")
+tf("Wer Beiträge ohne Prüfung weiterleitet, hilft möglicherweise, Falschinformationen zu verbreiten.", True,
+   "Richtig. Jede Weiterleitung vergrößert die Reichweite, auch bei falschen Inhalten.")
+tf("Personalisierte Werbung beruht darauf, dass Daten über das Verhalten einer Person gesammelt und ausgewertet werden.", True,
+   "Richtig. Je mehr eine Plattform über Interessen weiß, desto gezielter kann sie Werbung ausspielen.")
+mc("Wie kann Jonas erkennen, ob ein Beitrag emotional inszeniert ist, um Reaktionen zu erzeugen?", [
+   "Auffällige Wörter, Ausrufezeichen, Schreckensbilder und Aufrufe zum sofortigen Teilen", "Der Beitrag enthält Quellenangaben", "Der Beitrag ist ruhig formuliert", "Der Beitrag hat ein Impressum"], 0,
+   "Starke Emotionen sollen schnelle Reaktionen auslösen. Das ist ein Warnsignal, nachzudenken und zu prüfen.")
+mc("Welche Aussage über „Social Media als Nachrichtenquelle“ stimmt?", ["Dort mischen sich geprüfte Nachrichten mit Meinungen, Werbung und Falschmeldungen", "Dort steht nur Geprüftes",
+   "Dort gibt es nie Werbung", "Dort arbeitet immer eine Redaktion"], 0,
+   "Soziale Netzwerke sind ein Verteiler, kein Garant für geprüfte Inhalte.")
+tf("Je mehr verschiedene unabhängige Quellen eine Aussage bestätigen, desto eher kann man ihr vertrauen.", True,
+   "Richtig. Unabhängige Bestätigung durch mehrere Quellen verringert das Risiko, auf einen Einzelfehler oder eine Fälschung hereinzufallen.")
+mc("Warum ist eine chronologische Anzeige der Beiträge (neueste zuerst) weniger anfällig für Filterblasen?", ["Es wird nicht nach vermutetem Interesse sortiert, sondern nach Zeit",
+   "Sie zeigt nur Werbung", "Sie löscht alte Beiträge", "Sie ist schneller"], 0,
+   "Ohne Personalisierung entscheidet nicht das Profil, was oben steht. Man sieht auch Beiträge, die nicht zu den bisherigen Vorlieben passen.")
+mc("Welche Frage hilft, die Absicht hinter einem Online-Beitrag zu erkennen?", ["Wer hat den Beitrag erstellt und was könnte er damit erreichen wollen?", "Wie viele Zeichen hat der Beitrag?",
+   "Welche Farbe hat der Hintergrund?", "Wie spät wurde er hochgeladen?"], 0,
+   "Hinter Beiträgen stehen Interessen wie Information, Werbung oder Einfluss auf Meinungen. Wer sie sucht, kann besser einordnen.")
+free("Erkläre mit eigenen Worten, wie eine Filterblase entsteht, und nenne zwei Dinge, die du selbst tun kannst, um dein Bild einer Sache zu erweitern.",
+     "Plattform sammelt Daten über Klicks und Interessen, zeigt mehr Ähnliches, andere Sichtweisen kommen kaum vor. Gegenmaßnahmen: verschiedene Quellen und Medien nutzen, Tracking einschränken, bewusst andere Meinungen lesen, Quellen vergleichen.",
+     "Nennt Datensammlung, Personalisierung und Rückkopplung; mindestens zwei sinnvolle eigene Maßnahmen.")
+
+
+# ------------------------------------------------------------------ Desinformation, Hassrede und Quellenprüfung (Klasse 9)
+TOPICS.append({"id": "desinfo9", "name": "Desinformation, Hassrede und Quellenprüfung", "grade": "9"})
+topic("desinfo9")
+match("Ordne die Begriffe ihrer Bedeutung zu.", [["Fehlinformation", "falsche Information, die ohne Absicht verbreitet wird"],
+      ["Desinformation", "bewusst verbreitete Falschinformation"], ["Satire", "übertriebene Darstellung zur Kritik oder Unterhaltung"],
+      ["Gerücht", "unbestätigte Information, die weitererzählt wird"]],
+      "Entscheidend ist die Absicht: Wer bewusst täuscht, betreibt Desinformation, wer sich irrt, verbreitet Fehlinformation.")
+mc("Welches Ziel verfolgt Desinformation häufig?", ["Meinungen beeinflussen, Verunsicherung oder Misstrauen erzeugen", "Bilder verkleinern", "Speicher sparen", "Texte korrigieren"], 0,
+   "Sie soll gezielt Wirkung erzielen, etwa Stimmung machen, Ängste schüren oder Vertrauen in Institutionen schwächen.")
+mc("Was ist ein typisches Merkmal reißerischer Falschmeldungen?", ["starke Gefühle wie Wut oder Angst, aber keine überprüfbaren Quellen",
+   "ein Impressum und Quellenangaben", "sachliche Sprache und Datumsangabe", "mehrere Experten, die sich äußern"], 0,
+   "Emotionen sollen schnelles Teilen auslösen, bevor jemand prüft.")
+mc("Welche Überschrift ist am ehesten Clickbait?", ["„Das glaubst du nicht! Dieser Trick verändert ALLES!“", "„Stadtrat beschließt neuen Radweg“", "„Wetter am Wochenende: Regen im Norden“",
+   "„Schule eröffnet Bibliothek neu“"], 0,
+   "Clickbait verspricht Spannung, nennt aber keine Information. Der Inhalt enttäuscht oft.")
+mc("Welche Frage gehört zur Quellenprüfung?", ["Wer hat das veröffentlicht und woher stammen die Angaben?", "Wie bunt ist die Seite?", "Wie viele Anzeigen gibt es?", "Wie groß ist die Schrift?"], 0,
+   "Urheber, Datum, Belege und Interessen sind wichtige Prüfpunkte.")
+order("Ordne die Schritte beim Überprüfen einer verdächtigen Meldung.", ["Meldung nicht sofort teilen", "Quelle und Datum prüfen", "mit seriösen Quellen oder Faktenchecks vergleichen",
+      "Bild oder Video per Rückwärtssuche prüfen", "erst dann entscheiden, ob man teilt oder meldet"], "Erst prüfen, dann teilen. Jede zusätzliche Quelle erhöht die Sicherheit.")
+mc("Was kann eine Rückwärts-Bildersuche zeigen?", ["wo und wann ein Bild schon früher im Netz erschienen ist", "wie viele Pixel ein Bild hat", "wer das Bild bearbeitet hat, mit Sicherheit",
+   "ob das Bild schön ist"], 0,
+   "Oft stellt sich heraus, dass ein „aktuelles“ Foto in Wahrheit alt ist oder zu einem ganz anderen Ereignis gehört.")
+tf("Ein altes Foto kann in einem neuen Zusammenhang gezeigt werden, um etwas Falsches zu behaupten.", True,
+   "Richtig. Das ist ein häufiger Trick: echtes Bild, falscher Zusammenhang.")
+mc("Was sind Faktencheck-Seiten?", ["Redaktionen oder Organisationen, die Behauptungen überprüfen und ihre Ergebnisse veröffentlichen", "Seiten mit Rezepten", "Anbieter für Videospiele", "Dienste für Passwörter"], 0,
+   "Faktenchecks nennen ihre Belege und Quellen offen. Man kann ihre Arbeit nachvollziehen.")
+tf("Nur weil eine Webseite professionell gestaltet ist, enthält sie auch zuverlässige Informationen.", False,
+   "Falsch. Schöne Gestaltung sagt nichts über die Qualität aus. Entscheidend sind Urheber, Belege und Unabhängigkeit.")
+mc("Was verrät das Impressum einer Webseite?", ["wer für den Inhalt verantwortlich ist", "wie schnell die Seite lädt", "wie viele Besucher sie hat", "welche Farben sie nutzt"], 0,
+   "In Deutschland müssen die meisten Webseiten ein Impressum mit Namen und Anschrift haben. Fehlt es, ist Vorsicht angebracht.")
+mc("Was ist mit „Quellenvielfalt“ gemeint?", ["Man nutzt mehrere unabhängige Quellen mit unterschiedlichen Blickwinkeln", "Man zitiert viele Seiten derselben Firma", "Man liest eine Quelle mehrmals",
+   "Man nutzt nur Videos"], 0,
+   "Mehrere unabhängige Quellen ergeben ein belastbareres Bild.")
+tf("Mehrere Webseiten, die alle denselben Text abgeschrieben haben, zählen als mehrere unabhängige Quellen.", False,
+   "Falsch. Wenn alle von derselben Ursprungsquelle abschreiben, ist es faktisch nur eine Quelle.")
+mc("Wie prüft man das Interesse hinter einer Quelle?", ["fragen, wer von der Aussage profitiert und wer die Seite finanziert", "die Schriftgröße vergleichen", "die Zahl der Bilder zählen",
+   "den Namen der Domain buchstabieren"], 0,
+   "Auch seriöse Quellen haben Interessen. Wer sie kennt, kann Aussagen besser einordnen.")
+mc("Was bedeutet Primärquelle?", ["ursprüngliches Dokument oder Zeugnis, z. B. Studie, Gesetzestext, Originalrede", "Zusammenfassung durch andere", "ein Kommentar in sozialen Netzen",
+   "eine Bildunterschrift"], 0,
+   "Sekundärquellen berichten über Primärquellen. Je näher man am Ursprung ist, desto weniger Verfälschung gibt es.")
+match("Ordne jede Quelle ihrer Art zu.", [["Originalstudie einer Universität", "Primärquelle aus der Forschung"], ["Zeitungsartikel über die Studie", "Sekundärquelle aus den Medien"],
+      ["Gesetzestext im Bundesgesetzblatt", "Primärquelle aus dem Recht"], ["Lexikonartikel", "Sekundärquelle als Nachschlagewerk"]],
+      "Primärquellen sind Originale, Sekundärquellen fassen sie zusammen oder deuten sie. Sie sind nützlich, aber ein Schritt vom Original entfernt.")
+mc("Was ist Hatespeech (Hassrede)?", ["Äußerungen, die Menschen wegen ihrer Herkunft, Religion, ihres Geschlechts oder Ähnlichem abwerten oder bedrohen", "eine Form von Satire", "ein Spielmodus",
+   "ein Fehler im Browser"], 0,
+   "Hassrede richtet sich gegen Gruppen oder Personen als Ganzes. Sie kann strafbar sein, z. B. als Volksverhetzung oder Bedrohung.")
+tf("Beleidigungen und Bedrohungen im Internet können strafbar sein, auch wenn man sie nur schreibt.", True,
+   "Richtig. Online gelten dieselben Strafgesetze wie im Alltag.")
+mc("Du siehst einen hasserfüllten Kommentar unter einem Beitrag. Was ist eine sinnvolle Reaktion?", ["melden, Beweise sichern (z. B. Screenshot) und gegebenenfalls sachlich widersprechen oder Hilfe holen",
+   "mitmachen und noch eins draufsetzen", "ignorieren und weiterteilen", "den Absender mit Beleidigungen antworten"], 0,
+   "Melden und Sichern der Beweise helfen. Auf Beleidigungen mit Beleidigungen zu antworten, verschlimmert die Lage.")
+mc("Was bedeutet Netiquette?", ["Verhaltensregeln für respektvollen Umgang im Internet", "eine Schriftart", "ein Netzwerkkabel", "ein Passwortmanager"], 0,
+   "Netiquette = Netz + Etikette, also höfliche Regeln für Chats, Foren und Kommentare.")
+match("Ordne den Verstoß der passenden Reaktion zu.", [["Beleidigender Kommentar", "bei der Plattform melden"], ["Drohung gegen eine Person", "Anzeige bei der Polizei erwägen und Beweise sichern"],
+      ["Verdächtige Nachricht mit Link", "nicht anklicken und löschen"], ["Persönliche Beschimpfung im Klassenchat", "Vertrauenslehrkraft informieren"]],
+      "Verschiedene Verstöße brauchen verschiedene Wege. Wichtig ist, nicht allein damit zu bleiben.")
+mc("Warum ist es sinnvoll, Beweise wie Screenshots zu sichern, bevor man einen Beitrag meldet?", ["Der Beitrag kann später gelöscht werden, und man braucht einen Beleg", "Screenshots sind verboten", "Das verbessert die Reichweite",
+   "Das spart Datenvolumen"], 0,
+   "Ohne Beleg kann man später kaum nachweisen, was geschrieben wurde. Persönliche Daten Dritter sollte man nicht weiterverbreiten.")
+tf("Cybermobbing hört auf, sobald man das Handy ausschaltet, und hat deshalb kaum Folgen.", False,
+   "Falsch. Beiträge können dauerhaft sichtbar sein und sich schnell verbreiten. Betroffene leiden oft stark, auch wenn das Gerät aus ist.")
+mc("Wo kann ein Kind oder Jugendlicher anonym Hilfe bei Online-Problemen bekommen?", ["bei Beratungsstellen wie der „Nummer gegen Kummer“ oder bei Vertrauenslehrkräften", "nur im Chat der Täter", "bei keinem",
+   "nur bei Werbung"], 0,
+   "Hilfe ist kostenlos und oft anonym. Man sollte nicht schweigen, wenn man betroffen ist oder etwas beobachtet.")
+mc("Wie kann man als Zuschauer von Mobbing im Netz helfen?", ["Betroffene unterstützen, den Beitrag melden und nicht weiterverbreiten", "Beitrag teilen", "kommentieren und mitlachen", "nichts tun und wegsehen"], 0,
+   "Wer nicht mitmacht und Hilfe holt, verhindert, dass sich die Situation verschärft.")
+mc("Welche Merkmale zeigt oft politisch motivierte Propaganda?", ["Einfache Feindbilder, starke Emotionen und Aufrufe zum Handeln ohne Belege", "ausgewogene Darstellung mit Quellen", "nüchterne Statistiken",
+   "Hinweise auf Gegenpositionen"], 0,
+   "Propaganda will überzeugen, nicht informieren. Sie vereinfacht stark und blendet Gegenargumente aus.")
+mc("Welche Gestaltungsmittel nutzen politische Videos häufig, um Wirkung zu erzeugen?", ["Musik, schnelle Schnitte, Symbole und emotionale Bilder", "ein leerer Hintergrund", "Texte in kleiner Schrift",
+   "Fußnoten mit Quellen"], 0,
+   "Bild, Ton und Schnitt wirken auf Gefühle. Wer das erkennt, kann die Botschaft kritischer prüfen.")
+tf("Bei politischen Videos lohnt es sich zu fragen, wer sie veröffentlicht und welches Ziel er hat.", True,
+   "Richtig. Urheber und Absicht entscheiden, wie man Aussagen einordnet.")
+mc("Welcher Zusatz macht eine Statistik besonders verdächtig?", ["Es fehlen Angaben zu Quelle, Zeitraum und Stichprobe", "Die Quelle ist genannt", "Der Zeitraum ist erklärt", "Die Achsen sind beschriftet"], 0,
+   "Ohne diese Angaben kann man die Zahl nicht prüfen. Auch abgeschnittene Achsen können täuschen.")
+tf("Ein Diagramm, dessen Achse nicht bei 0 beginnt, kann Unterschiede größer aussehen lassen, als sie sind.", True,
+   "Richtig. Das ist ein beliebter Trick, um Wirkung zu erzeugen. Deshalb Achsen immer genau ansehen.")
+cloze("Eine absichtlich verbreitete Falschinformation nennt man ___.", [["Desinformation", "Desinformationen"]],
+      "Fehlinformation ist dagegen unabsichtlich.")
+cloze("Respektvolle Regeln für das Miteinander im Netz heißen ___.", [["Netiquette"]],
+      "Auch online gilt: Man sollte so schreiben, wie man es persönlich sagen würde.")
+short("Wie nennt man erfundene oder irreführende Meldungen, die wie echte Nachrichten aussehen (englischer Begriff)?",
+      ["Fake News", "Fake-News", "Fakenews"], "„Fake News“ sollen glaubwürdig wirken, sind aber falsch oder verdreht.")
+short("Welche Angabe auf einer Webseite nennt die verantwortliche Person oder Organisation (ein Wort)?", ["Impressum"], "Das Impressum ist in Deutschland für viele Seiten vorgeschrieben.")
+short("Wie nennt man Beleidigungen und Schikane über das Internet, die über längere Zeit gegen eine Person gerichtet sind?", ["Cybermobbing", "Cyber-Mobbing", "Mobbing"],
+      "Cybermobbing findet in Chats, sozialen Netzwerken oder Spielen statt und kann sehr belasten.")
+mc("Wie erkennt man einen Phishing-Link in einer Nachricht am ehesten?", ["Die Adresse passt nicht zum angeblichen Absender und es wird zu schnellem Handeln gedrängt", "Die Nachricht ist kurz", "Der Absender kennt deinen Vornamen",
+   "Die Nachricht enthält ein Bild"], 0,
+   "Phishing will an Zugangsdaten kommen. Warnzeichen: seltsame Adressen, Zeitdruck, Drohungen oder Gewinnversprechen.")
+mc("Ein Beitrag behauptet: „Wissenschaftler haben bewiesen …“ ohne Namen. Was ist sinnvoll?", ["nach der konkreten Studie oder Institution suchen", "es sofort glauben", "es anderen weitererzählen", "es für falsch erklären, ohne zu prüfen"], 0,
+   "Vage Berufung auf „Experten“ ist ein Warnzeichen. Gute Quellen nennen Namen, Institut und Veröffentlichung.")
+mc("Welche Auswirkung kann Desinformation vor Wahlen haben?", ["Sie kann das Vertrauen in Wahlen und demokratische Institutionen schwächen", "Sie verkürzt die Wahlzeit", "Sie macht die Wahl günstiger",
+   "Sie ändert die Wahlkreise"], 0,
+   "Wer falsche Behauptungen glaubt, trifft möglicherweise falsche Entscheidungen oder misstraut dem gesamten Verfahren.")
+tf("Medienkompetenz heißt auch, sich zu fragen, ob die eigenen Gefühle bei einer Meldung gezielt angesprochen werden.", True,
+   "Richtig. Wer starke Reaktionen bemerkt, sollte innehalten und prüfen.")
+mc("Was ist eine sinnvolle Planung für ein eigenes Medienprodukt, z. B. ein Aufklärungsvideo zu Desinformation?", ["Ziel, Zielgruppe, Aussage und Quellen festlegen, dann Drehbuch und Umsetzung", "gleich losfilmen ohne Plan",
+   "nur Musik aussuchen", "das Produkt von einer KI komplett übernehmen lassen"], 0,
+   "Gute Medienprodukte beginnen mit Ziel und Zielgruppe. Danach folgen Planung, Umsetzung, Prüfung und Präsentation.")
+order("Ordne die Phasen der Entstehung eines Medienprodukts.", ["Idee und Ziel festlegen", "Material und Quellen sammeln", "Entwurf oder Drehbuch erstellen", "Produzieren und gestalten",
+      "Präsentieren und Rückmeldungen auswerten"], "Planen, Produzieren und Auswerten bilden den Kreislauf der Projektarbeit.")
+mc("Was gehört bei einem eigenen Medienprodukt zum Urheberrecht?", ["Bilder, Musik und Texte nur mit Erlaubnis oder freier Lizenz nutzen und Quellen nennen", "alles aus dem Netz frei verwenden", "Quellen weglassen",
+   "Bilder von anderen mit eigenem Namen versehen"], 0,
+   "Fremde Werke sind meist geschützt. Freie Lizenzen wie Creative Commons erlauben Nutzung unter Bedingungen.")
+mc("Welche Eigenschaft sollte eine Quelle für eine Facharbeit möglichst haben?", ["nachprüfbar, aktuell und von erkennbaren Urhebern", "anonym und ohne Datum", "nur Meinung ohne Belege", "nur Bilder"], 0,
+   "Nachprüfbarkeit ist die Grundlage wissenschaftlichen Arbeitens.")
+tf("Auch seriöse Medien machen manchmal Fehler und veröffentlichen Korrekturen.", True,
+   "Richtig. Seriöse Quellen zeichnen sich dadurch aus, dass sie Fehler öffentlich korrigieren.")
+mc("Welche Frage gehört nicht zur Prüfung der Glaubwürdigkeit?", ["Wie viele Likes hat der Beitrag?", "Wer ist der Autor?", "Gibt es Belege?", "Wann wurde es veröffentlicht?"], 0,
+   "Likes zeigen Beliebtheit, nicht Wahrheit. Autor, Belege und Datum sind echte Prüfkriterien.")
+tf("Satire ist keine Desinformation, wenn sie erkennbar übertreibt, kann aber ohne den Zusammenhang für echt gehalten werden.", True,
+   "Richtig. Satire will überspitzen und kritisieren. Aus dem Zusammenhang gerissen glauben manche Menschen sie trotzdem.")
+mc("Welche Aussage über Quellenprüfung mit KI-Chatbots stimmt?", ["Antworten sollte man mit Primär- oder seriösen Quellen gegenprüfen", "Chatbots nennen immer echte Quellen", "Chatbot-Antworten sind amtlich geprüft", "Eine zweite Quelle ist überflüssig"], 0,
+   "Chatbots können Fehler und erfundene Quellen enthalten. Prüfen bleibt Aufgabe der Nutzerin oder des Nutzers.")
+mc("Warum verbreiten sich Falschmeldungen oft schneller als Richtigstellungen?", ["Sie sind meist überraschender und emotionaler, Richtigstellungen sind sachlicher", "Sie sind kürzer als Richtigstellungen", "Sie werden automatisch bevorzugt, weil sie falsch sind", "Das ist nur Zufall"], 0,
+   "Überraschung und Empörung sorgen für Aufmerksamkeit. Nüchterne Korrekturen erreichen oft weniger Menschen.")
+free("Wähle eine aktuelle Meldung (oder eine erfundene Beispielmeldung) und beschreibe in fünf Schritten, wie du sie auf Glaubwürdigkeit prüfst.",
+     "Etwa: 1. Wer hat es veröffentlicht? 2. Datum prüfen. 3. Belege und Quellen suchen. 4. Mit anderen unabhängigen Quellen oder Faktencheck vergleichen. 5. Bilder per Rückwärtssuche prüfen und eigene Gefühle beachten.",
+     "Mindestens vier nachvollziehbare Prüfschritte (Urheber, Datum, Belege, Vergleich mit weiteren Quellen).")
+
+
+# ------------------------------------------------------------------ Digitale Spielwelten (Klasse 10)
+TOPICS.append({"id": "spiele10", "name": "Digitale Spielwelten analysieren und gestalten", "grade": "10"})
+topic("spiele10")
+match("Ordne die Spielmodi ihrer Beschreibung zu.", [["Einzelspielermodus", "Eine Person spielt allein gegen das Spiel"], ["Mehrspielermodus", "Mehrere Personen spielen zusammen oder gegeneinander"],
+      ["kooperativ", "Spielende verfolgen ein gemeinsames Ziel"], ["kompetitiv", "Spielende treten gegeneinander an"]],
+      "Viele Spiele bieten mehrere Modi. Kooperativ bedeutet zusammenarbeiten, kompetitiv gegeneinander antreten.")
+mc("Was bedeutet „online“ bei einem Computerspiel?", ["Das Spiel braucht eine Internetverbindung oder nutzt sie zum Spielen mit anderen", "Das Spiel hat besonders gute Grafik", "Das Spiel läuft nur auf Konsolen", "Das Spiel ist kostenlos"], 0,
+   "Online-Spiele senden Daten über das Netz, etwa für Mehrspielermodus, Updates oder Speicherstände.")
+mc("Welches Spiel kann man in der Regel ohne Internetverbindung spielen?", ["ein Offline-Spiel", "ein reines Online-Spiel", "ein Spiel mit Onlinezwang", "ein Cloud-Spiel"], 0,
+   "Offline-Spiele laufen komplett auf dem Gerät. Bei Onlinezwang muss die Verbindung dauerhaft bestehen.")
+mc("Was ist mit „Onlinezwang“ bei Spielen gemeint?", ["Das Spiel funktioniert nur mit bestehender Internetverbindung", "Man muss mindestens eine Stunde täglich spielen", "Man muss Freunde einladen", "Man darf nicht offline sein"], 0,
+   "Das kann für Kopierschutz, Mehrspieler-Funktionen oder Datensammlung genutzt werden und ist für Spielende oft ein Nachteil.")
+mc("Was bedeutet „Free-to-play“?", ["Das Spiel kann kostenlos gestartet werden, Einnahmen kommen aus Werbung oder Käufen im Spiel", "Das Spiel ist rechtlich frei", "Das Spiel hat keine Regeln", "Das Spiel kostet immer einmalig Geld"], 0,
+   "Kostenlos heißt nicht ohne Kosten. Viele Anbieter verdienen über Zusatzkäufe, Werbung oder Daten.")
+match("Ordne den Geschäftsmodellen die passende Beschreibung zu.", [["Einmalkauf", "Man zahlt einmal und besitzt das Spiel"], ["Abonnement", "Man zahlt regelmäßig für den Zugang"],
+      ["In-App-Kauf", "Man zahlt im Spiel für Zusatzinhalte"], ["Werbefinanzierung", "Der Anbieter verdient an eingeblendeter Werbung"]],
+      "Es gibt viele Wege, mit Spielen Geld zu verdienen. Welcher gewählt wird, beeinflusst auch das Spieldesign.")
+mc("Was ist „Pay to win“?", ["Spielvorteile lassen sich mit echtem Geld kaufen, sodass zahlende Spielende im Vorteil sind", "ein Preisausschreiben", "ein Turnier mit Preisen", "ein Zahlungsdienst"], 0,
+   "Das kann Wettbewerb unfair machen, weil nicht Können, sondern Geld entscheidet.")
+mc("Was sind Lootboxen?", ["Zufallsbehälter, die man gegen Geld oder Spielwährung öffnet und deren Inhalt vorher unbekannt ist", "Kisten mit Hardware", "Lagerräume für Spielstände", "Werbepakete"], 0,
+   "Der Reiz liegt in der Überraschung. Weil der Gewinn vom Zufall abhängt, werden sie oft mit Glücksspiel verglichen.")
+tf("Lootboxen funktionieren ähnlich wie Glücksspiel, weil man Geld für einen zufälligen Gewinn einsetzt.", True,
+   "Richtig. Darum werden sie in manchen Ländern streng reguliert oder diskutiert, besonders wegen des Jugendschutzes.")
+mc("Was sind „Streaks“ in Apps und Spielen?", ["Serien täglicher Nutzung, die belohnt werden und bei einer Pause verfallen", "Videos von Spielen", "Fehlermeldungen", "Rabatte"], 0,
+   "Die Angst, die Serie zu verlieren, bindet Spielende. Das kann zu Zwang statt Spaß führen.")
+match("Ordne den Mechanismus dem Ziel des Anbieters zu.", [["Tägliche Belohnung", "häufige Rückkehr der Spielenden fördern"], ["Zeitlich begrenztes Angebot", "schnelle Kaufentscheidung auslösen"],
+      ["Rangliste", "Vergleich und Wettbewerb anregen"], ["Fortschrittsbalken", "zum Weiterspielen motivieren"]],
+      "Viele Spielmechaniken sind gezielt darauf angelegt, Aufmerksamkeit und Spielzeit zu erhöhen.")
+mc("Warum können Zeitlimits bei Angeboten („Nur noch 2 Stunden!“) problematisch sein?", ["Sie erzeugen Druck und verleiten zu schnellen Käufen", "Sie sind verboten", "Sie sparen Strom", "Sie verbessern die Grafik"], 0,
+   "Künstliche Verknappung nutzt aus, dass Menschen Angst haben, etwas zu verpassen.")
+tf("Spielwährung wie „Gems“ oder „Coins“ kann dazu führen, dass man den Überblick über echte Geldausgaben verliert.", True,
+   "Richtig. Wer erst Geld in Spielwährung umtauscht, rechnet den Preis oft nicht mehr in Euro.")
+mc("Jonas hat in einer App 20-mal je 4,99 € für Spielwährung ausgegeben. Wie viel hat er insgesamt ausgegeben?", ["99,80 €", "24,95 €", "9,98 €", "100,80 €"], 0,
+   "20 · 4,99 € = 99,80 €. Kleine Beträge summieren sich schnell.", "Rechne 20 · 5 € und ziehe 20 · 0,01 € ab.")
+calc("Lea gibt im Monat im Spiel durchschnittlich 3,50 € aus. Wie viel Euro sind das in einem Jahr?", "42 €", "12 · 3,50 € = 42 €.")
+calc("In einer Kiste sind mit 2 % Wahrscheinlichkeit ein seltenes Objekt. Wie viele seltene Objekte erwartet man im Durchschnitt bei 200 geöffneten Kisten?", "4",
+     "2 % von 200 = 4. Einzelne Spieler können aber deutlich mehr oder weniger bekommen.")
+mc("Welche Risiken können mit exzessivem Computerspielen verbunden sein?", ["Schlafmangel, Vernachlässigung anderer Aktivitäten, im Extremfall Abhängigkeit", "bessere Noten in allen Fächern", "weniger Wasserverbrauch", "mehr freie Zeit"], 0,
+   "Spielen ist für die meisten unproblematisch. Warnzeichen sind Kontrollverlust, Rückzug und Vernachlässigung von Schule und Freunden.")
+mc("Welche Chancen können Computerspiele bieten?", ["Training von Reaktion, Planung und Zusammenarbeit sowie Kontakt mit Gleichgesinnten", "Pflicht zur Werbung", "Ersatz für Schlaf", "bessere Gesundheit ohne Bewegung"], 0,
+   "Spiele können Lernen, Kreativität und soziale Kontakte fördern, wenn die Nutzung bewusst erfolgt.")
+tf("Computerspiele können auch zum Lernen genutzt werden, etwa als Lernspiele oder Simulationen.", True,
+   "Richtig. Serious Games und Simulationen vermitteln Wissen spielerisch.")
+mc("Was zeigt ein Hinweis auf Abhängigkeit beim Spielen?", ["Man kann nicht aufhören, vernachlässigt Schule und Freunde und ist ohne Spiel gereizt", "Man spielt am Wochenende gelegentlich", "Man spielt gern mit Freunden", "Man spielt ein bestimmtes Genre"], 0,
+   "Entscheidend ist nicht die Stundenzahl allein, sondern der Kontrollverlust und die Folgen für den Alltag.")
+mc("Wer vergibt in Deutschland die Alterskennzeichen für Computerspiele?", ["die USK (Unterhaltungssoftware Selbstkontrolle) mit Prüfern", "die Schulen", "die Spielehersteller allein", "die Eltern"], 0,
+   "Die USK-Kennzeichen sind gesetzlich vorgeschrieben (Jugendschutzgesetz) und zeigen, ab welchem Alter ein Spiel freigegeben ist.")
+match("Ordne dem USK-Kennzeichen das Alter zu.", [["USK 0", "ohne Altersbeschränkung"], ["USK 6", "ab 6 Jahren"], ["USK 12", "ab 12 Jahren"], ["USK 16", "ab 16 Jahren"], ["USK 18", "ab 18 Jahren"]],
+      "Die Kennzeichen sind 0, 6, 12, 16 und 18.")
+mc("Was bedeutet USK 16?", ["Freigegeben ab 16 Jahren", "Spiel dauert 16 Stunden", "Das Spiel hat 16 Level", "Das Spiel kostet 16 Euro"], 0,
+   "Die Zahl nennt das Mindestalter.")
+tf("Die Alterskennzeichnung sagt, wie schwer ein Spiel ist.", False,
+   "Falsch. Die USK bewertet, ob Inhalte für Kinder und Jugendliche eines Alters geeignet sind, nicht den Schwierigkeitsgrad.")
+mc("Was bedeutet die Hinweisangabe „In-Game-Käufe“ bei der Alterskennzeichnung?", ["Es gibt Kaufmöglichkeiten im Spiel", "Das Spiel enthält Gewalt", "Das Spiel ist kostenlos", "Das Spiel hat Musik"], 0,
+   "Solche Zusatzhinweise (Deskriptoren) informieren Eltern und Spielende über Risiken außerhalb des Inhalts.")
+mc("Was ist Altersverifikation?", ["eine Prüfung, ob jemand tatsächlich das nötige Alter hat", "die Datensicherung eines Spiels", "ein Update", "eine Übersetzung"], 0,
+   "Einfaches Anklicken „Ich bin 18“ ist keine echte Prüfung. Sicherere Verfahren prüfen z. B. einen Ausweis.")
+tf("Eine Alterskennzeichnung ersetzt die Verantwortung der Erziehenden, mit den Kindern über Spiele zu sprechen.", False,
+   "Falsch. Sie ist eine Orientierung, kein Ersatz für Begleitung und Gespräche.")
+mc("Welche Einstellungen helfen, die Nutzung von Spielen im Familienkreis zu begrenzen?", ["Jugendschutzeinstellungen mit Zeitlimit und Kaufsperre", "höhere Auflösung", "bessere Soundkarte", "ein größerer Bildschirm"], 0,
+   "Konsolen und Smartphones bieten Kinderschutz-Funktionen: Spielzeit, Kaufsperre, Kontaktbeschränkungen.")
+mc("Wie nennt man Computerspiele als Teil der Kultur, mit eigenen Gemeinschaften (Fans, Turniere, Videos)?", ["Spielkultur", "Schaltkreis", "Softwarepflege", "Codierung"], 0,
+   "Zur Spielkultur gehören Fanart, Let’s Plays, E-Sport und Gemeinschaften, die sich über Spiele definieren.")
+match("Ordne die Begriffe der Spielkultur zu.", [["E-Sport", "wettbewerbsmäßiges Spielen von Computerspielen"], ["Let’s Play", "Video, in dem jemand ein Spiel kommentiert"],
+      ["Mod", "von Fans veränderte oder erweiterte Spielversion"], ["Clan oder Gilde", "feste Spielergemeinschaft"]],
+      "Spielende sind oft auch Gestaltende, die Inhalte erstellen und teilen.")
+mc("Welche Aussage über Geschlechterbilder in Computerspielen stimmt?", ["Manche Spiele zeigen Klischees, andere durchbrechen sie", "Alle Spiele sind frei von Klischees", "In Spielen kommen nur Frauen vor", "Klischees gibt es nur in Büchern"], 0,
+   "Man kann Figuren und Geschichten kritisch betrachten: Wer wird wie dargestellt und warum?")
+tf("Gewaltdarstellungen in Spielen können unterschiedlich wirken und werden deshalb im Jugendschutz besonders betrachtet.", True,
+   "Richtig. Alter, Umfeld und Darstellung spielen eine Rolle. Deshalb gibt es Altersfreigaben.")
+mc("Was ist ein sinnvoller Umgang mit Gewaltspielen?", ["Altersfreigaben beachten, Inhalte einordnen und über Eindrücke sprechen", "alles spielen, ohne nachzudenken", "Gewalt als Vorbild nehmen", "nie darüber reden"], 0,
+   "Kritisches Einordnen hilft zu unterscheiden zwischen Spiel und Wirklichkeit.")
+mc("Welche Aufgabe hat das Spielprinzip „Belohnung und Fortschritt“?", ["Es motiviert durch Erfolge, Level und Abzeichen zum Weiterspielen", "Es spart Speicher", "Es verhindert Updates", "Es beendet das Spiel"], 0,
+   "Das Belohnungssystem ist ein Kern vieler Spiele. Es wird auch außerhalb von Spielen eingesetzt.")
+mc("Was versteht man unter Gamification?", ["Spielelemente wie Punkte und Level in nicht spielerischen Zusammenhängen, z. B. in Lern-Apps", "Computerspiele zu verbieten", "Spielkonsolen zu reparieren", "Filme zu Spielen zu machen"], 0,
+   "Gamification nutzt Spielprinzipien, um Verhalten zu motivieren, etwa beim Vokabellernen oder Sport.")
+tf("Punkte, Level und Abzeichen findet man nicht nur in Spielen, sondern auch in Lern-Apps und Fitness-Apps.", True,
+   "Richtig. Das ist Gamification, die Übertragung von Spielprinzipien in andere Lebensbereiche.")
+order("Ordne die Schritte beim Entwickeln eines einfachen Spiels in einer grafischen Programmierumgebung.", ["Spielidee und Regeln festlegen", "Figuren und Hintergrund gestalten", "Bewegung und Steuerung programmieren",
+      "Punkte und Spielende umsetzen", "testen, Fehler beheben und verbessern"], "Man beginnt mit der Idee, baut dann das Spiel Stück für Stück auf und testet immer wieder.")
+mc("In einem einfachen Spiel soll eine Figur bei Berührung mit einem Hindernis ein Leben verlieren. Welche Struktur wird gebraucht?", ["Eine Verzweigung: wenn Figur Hindernis berührt, dann Leben − 1", "Nur eine Schleife ohne Bedingung", "Eine Tabelle ohne Daten", "Keine Struktur"], 0,
+   "Bedingte Anweisungen (wenn … dann …) prüfen Ereignisse im Spiel.")
+mc("Wozu dient in einem Spiel eine Variable wie „punkte“?", ["Sie speichert einen Wert, der sich im Spielverlauf ändern kann", "Sie legt das Aussehen der Figur fest", "Sie sperrt das Spiel", "Sie sendet Daten ins Internet"], 0,
+   "Variablen merken sich Zustände wie Punkte, Leben oder Zeit.")
+calc("punkte = 0. Bei jedem gefangenen Stern gilt punkte = punkte + 10. Wie viele Punkte hat man nach 7 Sternen?", "70", "7 · 10 = 70.")
+calc("leben = 3. Bei jedem Treffer gilt leben = leben − 1. Nach wie vielen Treffern ist leben = 0?", "3", "3 − 1 − 1 − 1 = 0. Nach drei Treffern endet das Spiel.")
+mc("Wie nennt man in der Programmierung den Ablauf, der ständig wiederholt wird, solange das Spiel läuft?", ["Hauptschleife (Game Loop)", "Datenbank", "Fußnote", "Dokumentvorlage"], 0,
+   "In der Schleife werden Eingaben gelesen, Zustände berechnet und das Bild neu gezeichnet.")
+tf("In grafischen Programmierumgebungen wie Scratch setzt man Programme aus Blöcken zusammen.", True,
+   "Richtig. Blockbasierte Umgebungen machen die Struktur sichtbar und vermeiden viele Tippfehler.")
+mc("Was bedeutet es, ein Spiel zu „modellieren“?", ["Regeln, Objekte und Abläufe vor dem Programmieren beschreiben", "Figuren aus Ton formen", "das Spiel zu verkaufen", "Spielstände zu löschen"], 0,
+   "Ein Modell legt fest, welche Objekte es gibt, welche Eigenschaften sie haben und wie sie sich verhalten.")
+cloze("Spielende, die zusammen ein gemeinsames Ziel verfolgen, spielen ___.", [["kooperativ", "kooperativ miteinander", "gemeinsam"]],
+      "Das Gegenteil ist kompetitiv: Spielende treten gegeneinander an.")
+cloze("Die Altersfreigabe von Computerspielen in Deutschland vergibt die ___.", [["USK"]],
+      "USK steht für Unterhaltungssoftware Selbstkontrolle.")
+short("Wie nennt man den Spielmechanismus, bei dem man Zufallsbelohnungen für Geld öffnet (Anglizismus, ein Wort)?", ["Lootbox", "Lootboxen", "Loot-Box", "Loot Box"],
+      "Der Inhalt ist vorher unbekannt, daher der Vergleich mit Glücksspiel.")
+short("Wie nennt man es, wenn Spielelemente wie Punkte und Abzeichen in andere Bereiche übertragen werden?", ["Gamification", "Gamifizierung", "Spielifizierung"],
+      "Gamification soll durch Spielprinzipien motivieren.")
+free("Wähle ein Spiel oder eine App, die du kennst, und beschreibe zwei Mechanismen, die zum Weiterspielen motivieren (z. B. Streaks, Belohnungen). Bewerte, wann das hilfreich und wann problematisch sein kann.",
+     "Beispiele: tägliche Belohnung oder Streak; Ranglisten; zeitlich begrenzte Angebote. Hilfreich: Motivation, Lernerfolg. Problematisch: Druck, Zeitverlust, unbedachte Käufe.",
+     "Zwei Mechanismen sinnvoll beschrieben und mit Vor- und Nachteil bewertet.")
+
+
+# ------------------------------------------------------------------ Netzwerke und Kommunikation im Internet (Klasse 10)
+TOPICS.append({"id": "netz10", "name": "Netzwerke, Internet und Namensauflösung", "grade": "10"})
+topic("netz10")
+match("Ordne den Netzwerkarten ihre Reichweite zu.", [["LAN", "lokales Netz, z. B. in Schule oder Wohnung"], ["WAN", "Netz über große Entfernungen, z. B. zwischen Städten"],
+      ["Internet", "weltweiter Verbund vieler Netze"], ["WLAN", "drahtloses lokales Netz"]],
+      "LAN = Local Area Network, WAN = Wide Area Network. Das Internet verbindet viele einzelne Netze.")
+mc("Wofür steht die Abkürzung LAN?", ["Local Area Network", "Large Access Node", "Long Automatic Net", "Link And Notify"], 0,
+   "Ein LAN ist ein Netz auf kleinem Raum, z. B. in einer Schule.")
+mc("Was ist ein Router?", ["ein Gerät, das Datenpakete zwischen Netzen weiterleitet, z. B. zwischen Heimnetz und Internet", "ein Speichermedium", "ein Bildschirm", "ein Druckertreiber"], 0,
+   "Der Router wählt für jedes Paket den Weg ins richtige Netz.")
+mc("Welche Aufgabe hat ein Switch in einem lokalen Netz?", ["Er verbindet Geräte im selben Netz und leitet Daten gezielt an das Zielgerät", "Er verschlüsselt alle Daten", "Er ersetzt den Router im Internet", "Er speichert Webseiten"], 0,
+   "Ein Switch lernt, welches Gerät an welchem Anschluss hängt, und schickt die Daten nur dorthin.")
+tf("Ein WLAN-Router im Haushalt verbindet das Heimnetz mit dem Internet.", True,
+   "Richtig. Er ist Übergang zwischen lokalem Netz und dem Netz des Anbieters.")
+mc("Was ist das Smart-Home-Netz in einer Wohnung?", ["ein lokales Netz, in dem vernetzte Geräte wie Lampen oder Thermostate kommunizieren", "ein Verzeichnis im Internet", "eine Online-Bank", "ein Kabel"], 0,
+   "Smart-Home-Geräte hängen meist im selben lokalen Netz und werden über eine App oder Zentrale gesteuert.")
+mc("Welche Eigenschaft unterscheidet das Internet von einem einzelnen LAN?", ["Es besteht aus vielen verbundenen Netzen und gehört keiner einzelnen Person", "Es ist immer kabellos", "Es hat nur einen Server", "Es steht nur in Schulen"], 0,
+   "Das Internet ist ein Netz der Netze, zusammengeschlossen über einheitliche Protokolle.")
+mc("Warum brauchen Geräte im Internet gemeinsame Protokolle?", ["Nur mit festgelegten Regeln für den Datenaustausch verstehen sich Geräte verschiedener Hersteller",
+   "Protokolle machen Kabel überflüssig", "Protokolle sind Sitzungsnotizen im Unterricht", "Protokolle zeichnen Bilder"], 0,
+   "Ein Protokoll legt fest, wie Daten aufgebaut sein müssen und wie Sender und Empfänger sich abstimmen.")
+match("Ordne dem Protokoll seinen Zweck zu.", [["HTTP/HTTPS", "Übertragen von Webseiten"], ["SMTP", "Versenden von E-Mails"], ["IP", "Adressierung und Weiterleitung von Paketen"], ["DNS", "Umwandlung von Namen in IP-Adressen"]],
+      "Im Internet arbeiten viele Protokolle zusammen, jedes mit einer klaren Aufgabe.")
+mc("Was bedeutet Paketvermittlung?", ["Daten werden in kleine Pakete zerlegt, die einzeln und möglicherweise auf verschiedenen Wegen zum Ziel gelangen", "Daten werden per Post verschickt", "Daten werden nur auf CD gespeichert", "Pakete werden verschlüsselt gelöscht"], 0,
+   "Die Zerlegung macht das Netz robust und erlaubt, dass viele Teilnehmer dieselben Leitungen gleichzeitig nutzen.")
+mc("Warum werden große Dateien im Internet in Pakete zerlegt?", ["Die Leitungen können so von vielen gleichzeitig genutzt werden, und verlorene Teile lassen sich neu senden", "Damit die Datei kleiner wird", "Damit sie verschlüsselt ist", "Damit sie weniger kostet"], 0,
+   "Geht ein Paket verloren, muss nur dieses neu gesendet werden, nicht die ganze Datei.")
+tf("Alle Pakete einer Datei nehmen immer denselben Weg durch das Netz.", False,
+   "Falsch. Jedes Paket wird einzeln weitergeleitet und kann einen anderen Weg nehmen. Am Ziel werden sie wieder zusammengesetzt.")
+order("Ordne den Weg einer Nachricht durch das Netz.", ["Nachricht wird in Pakete zerlegt", "Jedes Paket erhält Absender- und Zieladresse", "Router leiten die Pakete Schritt für Schritt weiter",
+      "Pakete kommen beim Ziel an", "Empfänger setzt die Pakete wieder zusammen"], "Paketierung, Adressierung, Routing und Zusammensetzen bilden den Kern der Datenübertragung.")
+mc("Welche Aufgabe hat die IP-Adresse?", ["Sie kennzeichnet ein Gerät im Netz, damit Pakete ihr Ziel finden", "Sie speichert Passwörter", "Sie bestimmt die Bildqualität", "Sie zeigt die Uhrzeit"], 0,
+   "Wie eine Postanschrift sorgt sie dafür, dass Daten das richtige Gerät erreichen.")
+mc("Wie sieht eine IPv4-Adresse aus?", ["vier Zahlen von 0 bis 255, durch Punkte getrennt, z. B. 192.168.0.12", "ein Wort mit Endung .de", "acht Buchstaben", "eine Zahl mit 20 Stellen"], 0,
+   "IPv4-Adressen bestehen aus vier Bytes. Jede Zahl liegt zwischen 0 und 255.")
+mc("Welche der folgenden IPv4-Adressen ist ungültig?", ["192.168.1.300", "10.0.0.1", "172.16.5.9", "8.8.8.8"], 0,
+   "Jede Zahl darf höchstens 255 sein. 300 ist zu groß.")
+calc("Wie viele Bit hat eine IPv4-Adresse insgesamt?", "32 Bit", "Vier Zahlen zu je 8 Bit (1 Byte) ergeben 4 · 8 = 32 Bit.")
+calc("Wie viele verschiedene Werte kann eine einzelne Zahl einer IPv4-Adresse annehmen (0 bis 255)?", "256", "Mit 8 Bit gibt es 2⁸ = 256 Werte.")
+mc("Warum wurde IPv6 eingeführt?", ["weil es nicht mehr genug IPv4-Adressen für alle Geräte gibt", "weil IPv4 zu schnell ist", "weil IPv4 kein Internet erlaubt", "weil IPv6 ohne Router auskommt"], 0,
+   "IPv4 hat etwa 4,3 Milliarden Adressen. IPv6 hat einen riesigen Adressraum.")
+tf("Private IP-Adressen wie 192.168.x.x werden im lokalen Netz verwendet und sind von außen nicht direkt erreichbar.", True,
+   "Richtig. Der Router tauscht sie beim Zugriff auf das Internet gegen eine öffentliche Adresse aus.")
+mc("Was ist eine MAC-Adresse?", ["eine fest in der Netzwerkkarte hinterlegte Hardware-Adresse für das lokale Netz", "die Internetadresse einer Webseite", "ein Passwort", "eine E-Mail-Adresse"], 0,
+   "Die MAC-Adresse identifiziert die Netzwerkschnittstelle im lokalen Netz. Die IP-Adresse dagegen regelt die Zuordnung im Internet.")
+mc("Welche Aufgabe hat das Client-Server-Modell?", ["Clients fragen Dienste an, Server stellen sie bereit", "Alle Geräte sind gleichberechtigt", "Der Server fragt den Client, was er will", "Es gibt nur einen Computer"], 0,
+   "Beim Abruf einer Webseite ist der Browser der Client, der Webserver liefert die Seite.")
+match("Ordne Anwendungen der Rolle im Client-Server-Modell zu.", [["Browser auf Jonas’ Laptop", "Client, der eine Webseite anfordert"], ["Webserver einer Zeitung", "Server, der die Seite ausliefert"],
+      ["Mail-Server der Schule", "Server, der E-Mails bereithält"], ["Mail-Programm auf dem Handy", "Client, der E-Mails abruft"]],
+      "Clients stellen Anfragen, Server antworten. Ein Gerät kann je nach Dienst beides sein.")
+tf("Ein Server ist immer ein riesiger Rechner in einem Rechenzentrum.", False,
+   "Falsch. Jeder Computer kann als Server dienen, auch ein kleiner Rechner im Heimnetz. Entscheidend ist die Rolle.")
+mc("Was ist ein Peer-to-Peer-Netz?", ["Teilnehmer sind gleichberechtigt und tauschen Daten direkt untereinander", "Ein Server steuert alles", "Alle Daten liegen auf einem Rechner", "Es gibt keine Verbindung"], 0,
+   "Es gibt keinen zentralen Server, jeder Teilnehmer kann Daten anbieten und abrufen.")
+mc("Welche Aufgabe hat der DNS (Domain Name System)?", ["Er wandelt Domainnamen wie „beispiel.de“ in IP-Adressen um", "Er schützt vor Viren", "Er speichert Webseiten", "Er verschlüsselt E-Mails"], 0,
+   "Menschen merken sich Namen leichter als Zahlen. Der DNS ist wie ein Telefonbuch des Internets.")
+order("Ordne die Schritte der Namensauflösung beim Aufruf von „www.beispiel.de“.", ["Nutzer gibt die Adresse im Browser ein", "Der Browser fragt den DNS-Server nach der IP-Adresse", "Der DNS-Server antwortet mit der IP-Adresse",
+      "Der Browser sendet die Anfrage an diese IP-Adresse", "Der Webserver schickt die Seite zurück"], "Erst wird der Name aufgelöst, dann kann der Browser die Seite beim richtigen Server anfordern.")
+match("Ordne die Bestandteile der Adresse „https://www.beispiel.de/seite/info.html“ zu.", [["https", "Protokoll"], ["www.beispiel.de", "Domain (Rechnername)"], ["/seite/info.html", "Pfad zur Datei"], [".de", "Top-Level-Domain"]],
+      "Eine URL (Uniform Resource Locator) besteht aus Protokoll, Domain und Pfad.")
+mc("Was bedeutet „URL“?", ["die vollständige Adresse einer Ressource im Netz", "ein Passwort", "ein Dateiformat", "eine Programmiersprache"], 0,
+   "URL = Uniform Resource Locator, z. B. https://www.beispiel.de/seite.")
+mc("Was ist die Top-Level-Domain in „www.schule-beispiel.de“?", [".de", "www", "schule-beispiel", "https"], 0,
+   "Die Top-Level-Domain steht ganz rechts, hier „.de“ für Deutschland. Beispiele sind auch .org und .com.")
+tf("Zwei verschiedene Domainnamen können auf dieselbe IP-Adresse zeigen.", True,
+   "Richtig. Ein Server kann mehrere Webseiten unter verschiedenen Namen anbieten.")
+mc("Warum merken wir uns Domainnamen statt IP-Adressen?", ["Namen sind leichter zu merken als Zahlenfolgen", "Weil IP-Adressen verboten sind", "Weil Namen schneller laden", "Weil Zahlen nicht funktionieren"], 0,
+   "Der DNS übersetzt die Namen automatisch.")
+mc("Was geschieht, wenn der DNS-Server nicht erreichbar ist, die Internetverbindung aber besteht?", ["Webseiten sind per Name oft nicht erreichbar, per IP-Adresse eventuell schon", "Alle Geräte schalten sich ab", "Das Internet ist gelöscht", "Es werden nur Bilder geladen"], 0,
+   "Ohne Namensauflösung kennt der Browser die Ziel-IP-Adresse nicht.")
+mc("Was ist mit Routing gemeint?", ["Die Wahl des Weges, über den ein Paket zum Ziel geleitet wird", "Das Verschlüsseln von Paketen", "Das Zerlegen eines Bildes", "Das Löschen von Paketen"], 0,
+   "Router entscheiden an jeder Station, an welchen nächsten Router das Paket weitergegeben wird.")
+mc("Welchen Nutzen hat die Aufteilung in viele Teilnetze und Router für das Internet?", ["Fällt eine Leitung aus, können Pakete oft über andere Wege laufen", "Das Internet wird dadurch abhörsicher", "Alle Nutzer sehen dieselbe Seite", "Es braucht keine Protokolle mehr"], 0,
+   "Das Netz wurde so entworfen, dass Ausfälle einzelner Teile nicht alles lahmlegen.")
+mc("Aus welchem historischen Zusammenhang stammt die Idee des paketvermittelten Netzes (ARPANET, 1960er Jahre)?", ["Es sollte Rechner von Forschungseinrichtungen robust und flexibel verbinden", "Es sollte Videospiele verteilen", "Es sollte Handys vernetzen", "Es sollte Musik verkaufen"], 0,
+   "Das ARPANET gilt als Vorläufer des Internets. Es verband zunächst wenige Forschungseinrichtungen in den USA.")
+tf("Das World Wide Web und das Internet sind dasselbe.", False,
+   "Falsch. Das Internet ist das weltweite Netzwerk. Das WWW ist ein Dienst, der darauf läuft. Weitere Dienste sind E-Mail oder Messenger.")
+match("Ordne Dienste und Beispiele zu.", [["E-Mail", "Nachrichten an eine Adresse wie name@beispiel.de"], ["World Wide Web", "Webseiten mit Links im Browser"], ["Messenger", "Chatnachrichten in Echtzeit"], ["Videostreaming", "Filme über das Netz ansehen"]],
+      "Alle diese Dienste nutzen das Internet als gemeinsame Grundlage.")
+calc("Eine Datei ist 12 MB groß. Die Übertragung läuft mit 4 MB pro Sekunde. Wie viele Sekunden dauert sie?", "3 s", "12 MB : 4 MB/s = 3 s.")
+calc("Eine Leitung schafft 100 Mbit pro Sekunde. Wie viele Megabyte (MB) sind das pro Sekunde? (8 Bit = 1 Byte)", "12,5", "100 : 8 = 12,5 MB/s.", "Teile durch 8.")
+calc("Eine Datei hat 200 MB. Die Übertragungsrate beträgt 20 MB/s. Wie viele Sekunden dauert der Download?", "10 s", "200 : 20 = 10 s.")
+mc("Welche Eigenschaft beschreibt die Latenz (Ping)?", ["die Verzögerung, bis ein Datenpaket ankommt", "die Menge gespeicherter Daten", "die Lautstärke", "die Anzahl der Nutzer"], 0,
+   "Für Spiele und Videotelefonie ist eine niedrige Latenz wichtig.")
+mc("Welche Eigenschaft beschreibt die Bandbreite?", ["die Datenmenge, die pro Sekunde übertragen werden kann", "die Länge des Kabels", "die Zahl der Router", "die Zahl der Pixel"], 0,
+   "Hohe Bandbreite ermöglicht z. B. Videos in hoher Qualität.")
+mc("Ein Netz soll aus vier Computern im Klassenraum bestehen. Was braucht man mindestens, um sie zu verbinden?", ["einen Switch oder WLAN-Zugangspunkt", "einen Drucker", "einen Beamer", "einen Lautsprecher"], 0,
+   "Ein Switch oder Access-Point verbindet die Geräte im lokalen Netz.")
+tf("In einem virtuellen Netzwerkmodell kann man ein Schulnetz planen und testen, ohne Geräte zu kaufen.", True,
+   "Richtig. Simulationsprogramme erlauben es, Geräte zu platzieren, zu verbinden und den Datenverkehr zu beobachten.")
+cloze("Der Dienst, der Domainnamen in IP-Adressen umwandelt, heißt ___.", [["DNS", "Domain Name System", "Namensauflösung"]],
+      "Ohne DNS müsste man sich die Zahlenadressen aller Server merken.")
+cloze("Ein Gerät, das Pakete zwischen verschiedenen Netzen weiterleitet, heißt ___.", [["Router"]],
+      "Router verbinden Netze, Switches verbinden Geräte innerhalb eines Netzes.")
+cloze("Beim Abruf einer Webseite stellt der Browser als ___ eine Anfrage an den Webserver.", [["Client"]],
+      "Der Client fordert an, der Server liefert.")
+short("Wie nennt man die weltweite Adresse einer Webseite, z. B. „https://www.beispiel.de“?", ["URL", "Webadresse", "Internetadresse"], "URL steht für Uniform Resource Locator.")
+short("Wie viele Bit hat eine IPv6-Adresse?", ["128", "128 Bit"], "IPv6 verwendet 128 Bit und bietet damit einen enormen Adressraum.")
+short("Wie heißt das Verfahren, bei dem Daten in kleine Einheiten zerlegt und einzeln verschickt werden?", ["Paketvermittlung", "Paketierung", "Paketvermittelung"], "Die Pakete werden am Ziel wieder zusammengesetzt.")
+tf("Hinter dem Namen einer Webseite steht immer genau ein einziger Computer.", False,
+   "Falsch. Große Dienste verteilen Anfragen auf viele Server, die unter demselben Namen erreichbar sind.")
+free("Beschreibe in eigenen Worten, was passiert, wenn du in den Browser „www.beispiel.de“ eingibst, bis die Seite erscheint. Nutze die Begriffe DNS, IP-Adresse, Paket und Server.",
+     "Der Browser fragt den DNS-Server nach der IP-Adresse zu „www.beispiel.de“. Mit dieser Adresse sendet er eine Anfrage in Form von Paketen über Router zum Webserver. Der Server antwortet mit Paketen, der Browser setzt sie zusammen und zeigt die Seite.",
+     "Nennt Namensauflösung per DNS, Anfrage an den Server mit IP-Adresse, Übertragung in Paketen, Antwort und Anzeige.")
+
+
+# ------------------------------------------------------------------ Netzsicherheit und virtuelle Räume (Klasse 10)
+TOPICS.append({"id": "netzsicher10", "name": "Netzsicherheit, Verschlüsselung und virtuelle Räume", "grade": "10"})
+topic("netzsicher10")
+mc("Was macht eine Firewall?", ["Sie filtert Datenverkehr nach festgelegten Regeln und blockiert unerwünschte Verbindungen", "Sie kühlt den Computer", "Sie speichert Passwörter", "Sie beschleunigt das Internet"], 0,
+   "Eine Firewall prüft, welche Verbindungen in ein Netz hinein oder aus ihm heraus erlaubt sind.")
+tf("Eine Firewall allein schützt vollständig vor allen Gefahren im Netz.", False,
+   "Falsch. Sie ist ein Baustein. Dazu kommen Updates, sichere Passwörter, Virenschutz und vorsichtiges Verhalten.")
+match("Ordne Sicherheitsmaßnahmen ihrer Wirkung zu.", [["Firewall", "blockiert unerwünschte Verbindungen"], ["Updates", "schließen bekannte Sicherheitslücken"], ["Zwei-Faktor-Anmeldung", "zusätzliche Sicherung des Zugangs"],
+      ["Verschlüsselung", "macht Daten ohne Schlüssel unlesbar"], ["Backup", "ermöglicht Wiederherstellung nach Datenverlust"]],
+      "Mehrere Schutzmaßnahmen ergänzen sich. Jede deckt einen anderen Teil des Risikos ab.")
+mc("Was versteht man unter einer Netzsperre?", ["Der Zugriff auf bestimmte Adressen oder Dienste wird technisch blockiert", "Das Kabel wird durchgeschnitten", "Das Netz wird schneller", "Alle Passwörter werden geändert"], 0,
+   "Schulen und Firmen sperren z. B. bestimmte Seiten. Das kann Schutz bieten, schränkt aber auch ein und sollte begründet sein.")
+mc("Was spricht für eine Netzsperre in einem Schulnetz?", ["Schutz vor schädlichen oder für Kinder ungeeigneten Seiten", "Die Sperre ist nie umgehbar", "Man braucht dann keine Aufsicht mehr", "Man braucht keine Updates"], 0,
+   "Sperren sind eine Schutzmaßnahme. Sie ersetzen aber weder Aufsicht noch Medienbildung.")
+mc("Was spricht gegen sehr strenge Sperren in einem Schulnetz?", ["Sie können auch sinnvolle Seiten blockieren und das Lernen behindern", "Sie machen das WLAN lauter", "Sie verbrauchen mehr Papier", "Sie verlängern die Ferien"], 0,
+   "Zu viel Sperre kann Recherche und Unterricht stören. Nötig ist eine abgewogene Lösung.")
+mc("Was ist Verschlüsselung?", ["Umwandlung von Daten in eine unlesbare Form, die nur mit passendem Schlüssel wieder lesbar ist", "Löschen von Daten", "Verkleinern von Daten", "Kopieren von Daten"], 0,
+   "So können Nachrichten abgefangen werden, ohne dass Dritte sie lesen können.")
+mc("Woran erkennt man im Browser eine verschlüsselte Verbindung?", ["an „https“ am Adressanfang und einem Schloss-Symbol", "an einer roten Schriftfarbe", "an der Länge der Adresse", "an der Zahl der Bilder"], 0,
+   "Das „s“ in https steht für „secure“. Die Verbindung zum Server ist verschlüsselt.")
+tf("HTTPS garantiert, dass der Inhalt einer Webseite vertrauenswürdig ist.", False,
+   "Falsch. HTTPS schützt nur die Übertragung. Auch betrügerische Seiten können HTTPS nutzen.")
+mc("Welchen Vorteil hat HTTPS gegenüber HTTP?", ["Die Daten zwischen Browser und Server können unterwegs nicht einfach mitgelesen werden", "Die Seite lädt immer schneller", "Die Seite hat keine Werbung", "Die Seite ist kostenlos"], 0,
+   "Bei HTTP werden Daten im Klartext übertragen. Wer im selben Netz mithört, könnte sie lesen.")
+mc("Was ist ein VPN?", ["eine verschlüsselte Verbindung durch ein öffentliches Netz zu einem anderen Netz", "ein Spielmodus", "eine Webseite", "ein Virenscanner"], 0,
+   "Ein virtuelles privates Netz schützt Daten in unsicheren Netzen, z. B. im öffentlichen WLAN.")
+tf("In einem offenen öffentlichen WLAN können andere Nutzer unter Umständen unverschlüsselte Daten mitlesen.", True,
+   "Richtig. Man sollte dort möglichst nur HTTPS-Seiten nutzen und keine sensiblen Daten übertragen.")
+mc("Wozu dient ein Passwortmanager?", ["ein Programm, das viele lange, zufällige Passwörter sicher speichert", "ein Chef im Büro", "ein Router-Menü", "ein Spiel"], 0,
+   "Man muss sich nur ein starkes Hauptpasswort merken, die anderen verwaltet das Programm.")
+mc("Welches dieser Passwörter ist am schwersten zu erraten?", ["tK7#mQ9vL2$pX4wZ", "passwort123", "12345678", "mia2010"], 0,
+   "Lange, zufällige Passwörter mit verschiedenen Zeichen sind schwer zu erraten. Namen und Zahlenreihen sind leicht zu knacken.")
+mc("Warum sollte man nicht dasselbe Passwort für mehrere Dienste verwenden?", ["Wird eines bekannt, können Angreifer auch die anderen Konten öffnen", "Es würde Speicher verbrauchen", "Das ist gesetzlich verboten", "Die Dienste würden langsamer"], 0,
+   "Datenlecks kommen immer wieder vor. Verschiedene Passwörter begrenzen den Schaden.")
+calc("Ein Passwort besteht aus 4 Ziffern. Wie viele verschiedene Passwörter sind möglich?", "10000", "10 · 10 · 10 · 10 = 10 000.")
+calc("Ein Code besteht aus 2 Kleinbuchstaben (26 Möglichkeiten je Stelle). Wie viele verschiedene Codes gibt es?", "676", "26 · 26 = 676. Jede weitere Stelle multipliziert die Zahl mit 26, deshalb sind lange Passwörter so viel sicherer.")
+mc("Wie ändert sich die Zahl der möglichen Passwörter, wenn man ein Zeichen mehr (aus 70 möglichen) hinzufügt?", ["Sie wird mit 70 multipliziert", "Sie wird um 70 größer", "Sie bleibt gleich", "Sie halbiert sich"], 0,
+   "Jede zusätzliche Stelle multipliziert die Möglichkeiten mit der Zeichenanzahl. Länge schlägt Komplexität.")
+mc("Was ist eine Brute-Force-Attacke?", ["Das systematische Ausprobieren sehr vieler Passwörter", "Das Abhören eines Kabels", "Ein Wurm im Netz", "Das Verändern von Bildern"], 0,
+   "Mit schnellen Computern lassen sich kurze Passwörter in kurzer Zeit durchprobieren.")
+mc("Was versteht man bei Betrugsmaschen im Netz unter Phishing?", ["Betrugsversuch, bei dem man mit gefälschten Nachrichten oder Webseiten an Zugangsdaten kommen will", "ein Hobby", "ein Programm zum Fischen", "eine Netzwerkart"], 0,
+   "Die Nachrichten sehen aus wie von Banken oder Diensten und fordern zum Eingeben von Daten auf.")
+match("Ordne die Schadsoftware ihrer Eigenschaft zu.", [["Virus", "heftet sich an Dateien und verbreitet sich beim Öffnen"], ["Wurm", "verbreitet sich selbstständig über Netzwerke"],
+      ["Trojaner", "tarnt sich als nützliches Programm"], ["Ransomware", "verschlüsselt Daten und fordert Lösegeld"]],
+      "Der Oberbegriff lautet Malware. Die Arten unterscheiden sich darin, wie sie verbreitet werden und was sie tun.")
+mc("Wie schützt man sich am besten vor Ransomware-Schäden?", ["regelmäßige Backups, die nicht dauerhaft am Rechner hängen", "mehr Bildschirmhelligkeit", "längere Kabel", "bunte Hintergründe"], 0,
+   "Mit einem aktuellen Backup lassen sich die Daten wiederherstellen, ohne zu zahlen.")
+tf("Updates für Betriebssystem und Programme sind auch aus Sicherheitsgründen wichtig.", True,
+   "Richtig. Updates schließen entdeckte Sicherheitslücken, die sonst ausgenutzt werden können.")
+mc("Was tut man, wenn man einen unbekannten USB-Stick findet?", ["nicht an den eigenen Rechner anschließen und abgeben", "sofort anschließen", "auf mehreren Geräten ausprobieren", "den Inhalt verschicken"], 0,
+   "Solche Sticks können Schadsoftware enthalten.")
+mc("Was bedeutet das CIA-Dreieck der IT-Sicherheit (Vertraulichkeit, Integrität, Verfügbarkeit)?", ["Daten sollen geheim bleiben, unverändert sein und bei Bedarf nutzbar sein", "Ein Dreieck aus drei Kabeln", "Eine Geheimdienstorganisation", "Ein Spielbrett"], 0,
+   "Vertraulichkeit, Integrität und Verfügbarkeit sind die drei Schutzziele.")
+match("Ordne den Schutzzielen eine Bedrohung zu.", [["Vertraulichkeit", "Unbefugte lesen private Daten mit"], ["Integrität", "Daten werden unbemerkt verändert"], ["Verfügbarkeit", "Ein Dienst fällt durch Überlastung aus"]],
+      "Je nach Ziel braucht man andere Schutzmaßnahmen, z. B. Verschlüsselung, Prüfsummen oder Ersatzsysteme.")
+mc("Was ist ein DDoS-Angriff?", ["Ein Dienst wird mit Massenanfragen überlastet, sodass er nicht mehr erreichbar ist", "Ein Passwort wird geraten", "Eine E-Mail wird verschlüsselt", "Ein Bild wird bearbeitet"], 0,
+   "Viele Geräte schicken gleichzeitig Anfragen. Dadurch wird die Verfügbarkeit angegriffen.")
+mc("Welche Rolle hat ein Administrator in einem Netzwerk oder Chatraum?", ["Er verwaltet Rechte und Regeln und kann Mitglieder verwalten", "Er repariert Kabel allein", "Er schreibt alle Nachrichten", "Er verkauft Werbung"], 0,
+   "Administratorinnen und Administratoren bestimmen, wer was darf, z. B. Gäste, Mitglieder und Moderation.")
+match("Ordne die Rollen in einem virtuellen Raum zu.", [["Administration", "legt Regeln und Rechte fest"], ["Moderation", "achtet auf Einhaltung der Regeln im Alltag"], ["Mitglied", "darf nach den vergebenen Rechten teilnehmen"], ["Gast", "hat eingeschränkte Rechte"]],
+      "Virtuelle Räume wie Gruppenchats sind gestaltete Räume. Wer Rechte vergibt, prägt, wie dort miteinander umgegangen wird.")
+tf("In einem Gruppenchat kann die Administration festlegen, wer Mitglieder hinzufügen oder Nachrichten löschen darf.", True,
+   "Richtig. Rechte lassen sich meist fein einstellen.")
+mc("Welche Regel kann einen Klassenchat freundlicher machen?", ["Gemeinsam festgelegte Verhaltensregeln und eine Ansprechperson bei Konflikten", "Möglichst viele Mitglieder ohne Prüfung", "Keine Regeln", "Nur anonyme Konten"], 0,
+   "Eigene Regeln und klare Zuständigkeiten helfen, Streit und Mobbing vorzubeugen.")
+mc("Welcher Unterschied besteht zwischen einem öffentlichen und einem privaten Gruppenchat?", ["Öffentliche Gruppen kann jeder finden und betreten, private nur mit Einladung", "Private sind immer größer", "Öffentliche sind verschlüsselt", "Es gibt keinen Unterschied"], 0,
+   "Je nach Ziel und Zielgruppe wählt man die passende Zugangsart.")
+tf("Virtuelle Räume sind nicht neutral, weil ihre Gestalter Ziele, Zielgruppen und Regeln festlegen.", True,
+   "Richtig. Wer eine Plattform gestaltet, entscheidet mit, was dort möglich und erwünscht ist.")
+mc("Welche Maßnahme gehört zur Sicherheit beim Admin-Zugang zu einem Netzwerk?", ["das Standardpasswort des Routers ändern", "das Standardpasswort behalten", "das Passwort auf den Router kleben, sodass alle es sehen", "den Router ohne Updates lassen"], 0,
+   "Standardpasswörter sind bekannt und werden von Angreifern gezielt ausprobiert.")
+mc("Welche WLAN-Verschlüsselung ist heute zu bevorzugen?", ["WPA2 oder WPA3", "keine Verschlüsselung", "WEP", "ein einfaches Netzwerkpasswort 1234"], 0,
+   "WEP gilt als unsicher. WPA2 und WPA3 bieten deutlich besseren Schutz.")
+mc("Was bedeutet SSID im WLAN?", ["der Name des WLAN-Netzes", "das Passwort", "die Geschwindigkeit", "die Adresse des Routers"], 0,
+   "Die SSID wird in der Liste verfügbarer Netze angezeigt.")
+order("Ordne die Schritte, um ein WLAN sicherer zu machen.", ["Zugang zum Router-Menü öffnen", "Standard-Zugangspasswort ändern", "Verschlüsselung WPA2 oder WPA3 aktivieren", "starkes WLAN-Passwort setzen", "Router-Firmware aktualisieren"],
+      "Diese Schritte verhindern, dass Fremde ins Netz kommen oder Geräte übernehmen.")
+cloze("Eine Software, die Datenverkehr nach Regeln filtert, heißt ___.", [["Firewall", "Brandmauer"]],
+      "Sie schützt Netze und einzelne Geräte vor unerwünschten Verbindungen.")
+cloze("Beim ___ werden Nutzer mit gefälschten Nachrichten dazu gebracht, Zugangsdaten preiszugeben.", [["Phishing"]],
+      "Phishing zielt auf Passwörter und Bankdaten.")
+cloze("Daten in eine unlesbare Form umzuwandeln, nennt man ___.", [["Verschlüsselung", "verschlüsseln", "Verschlüsseln"]],
+      "Nur mit dem richtigen Schlüssel lassen sie sich wieder lesen.")
+short("Wie heißt der Oberbegriff für Viren, Würmer und Trojaner?", ["Malware", "Schadsoftware", "Schadprogramme"], "Malware ist die Abkürzung für „malicious software“.")
+short("Wofür steht das „s“ in https?", ["secure", "sicher", "Secure", "security"], "https = Hypertext Transfer Protocol Secure. Die Verbindung wird verschlüsselt.")
+short("Wie nennt man ein Programm, das Passwörter sicher speichert und verwaltet (zusammengesetztes Wort)?", ["Passwortmanager", "Passwort-Manager", "Passwort Manager"], "Es erzeugt auch zufällige Passwörter.")
+tf("Zwei-Faktor-Authentifizierung kombiniert zwei unterschiedliche Nachweise, z. B. Passwort und Code auf dem Handy.", True,
+   "Richtig. Selbst wenn das Passwort bekannt wird, braucht ein Angreifer noch den zweiten Faktor.")
+mc("Welche Kombination gilt als Zwei-Faktor-Anmeldung?", ["Passwort und einmaliger Code aus einer App", "zwei Passwörter, die man sich merkt", "dasselbe Passwort zweimal", "Benutzername und E-Mail-Adresse"], 0,
+   "Wissen (Passwort) und Besitz (Gerät) sind zwei verschiedene Faktoren.")
+mc("Wie handelt Mia richtig, wenn sie eine E-Mail ihrer „Bank“ mit Link und der Aufforderung zur Kontobestätigung bekommt?", ["Nicht auf den Link klicken, sondern die Bank über die bekannte Webseite oder App direkt kontaktieren", "Den Link anklicken und Daten eingeben", "Die Mail an Freunde weiterleiten", "Auf die Mail mit dem Passwort antworten"], 0,
+   "Seriöse Banken fragen Zugangsdaten nicht per Link-Mail ab.")
+tf("Ein sicheres Passwort sollte möglichst lang sein und nicht aus Wörtern oder Namen bestehen, die man leicht erraten kann.", True,
+   "Richtig. Länge und Zufälligkeit machen Passwörter stark.")
+mc("Welche der Aussagen zum Datenschutz im Netzwerk ist richtig?", ["Persönliche Daten sollten nur so weit gespeichert und weitergegeben werden, wie es nötig ist", "Alle Daten dürfen unbegrenzt gespeichert werden", "Datenschutz gilt nur offline", "Datenschutz gilt nur für Firmen"], 0,
+   "Datensparsamkeit ist ein Grundprinzip des Datenschutzes.")
+free("Du sollst für eine Schulklasse einen Gruppenchat einrichten. Beschreibe vier Einstellungen oder Regeln, die den Chat sicher und respektvoll machen, und begründe sie.",
+     "Z. B.: Beitritt nur per Einladung (keine Fremden); Administration mit Lehrkraft und Klassensprecher; Regeln zu Umgangston und Bildern; Meldeweg bei Verstößen; keine persönlichen Daten teilen; Zwei-Faktor-Anmeldung empfehlen.",
+     "Vier sinnvolle Maßnahmen mit knapper Begründung (Zugang, Rechte, Regeln, Umgang mit Verstößen).")
+
+
+# ------------------------------------------------------------------ Große Datenmengen erfassen und auswerten (Klasse 10)
+TOPICS.append({"id": "bigdata10", "name": "Große Datenmengen erfassen, auswerten und visualisieren", "grade": "10"})
+topic("bigdata10")
+mc("Was versteht man unter „Big Data“?", ["sehr große, schnell wachsende und vielfältige Datenmengen, die man mit besonderen Verfahren auswertet", "eine besonders große Festplatte", "eine Programmiersprache", "ein Dateiformat"], 0,
+   "Es geht um Datenmengen, die zu groß oder zu komplex für einfache Auswertung von Hand sind.")
+match("Ordne Anwendungsfälle den Zielen der Datenauswertung zu.", [["Wettervorhersage", "Muster aus Messdaten für Prognosen"], ["Verkehrsstau-Meldung", "Positionsdaten vieler Fahrzeuge zusammenführen"],
+      ["Personalisierte Werbung", "Interessen aus Nutzerdaten ableiten"], ["Forschung zur Pflanzenentwicklung", "Sensordaten über Wochen vergleichen"]],
+      "Daten werden in Wissenschaft, Verkehr, Wirtschaft und vielen anderen Bereichen gesammelt und ausgewertet.")
+mc("Welche Daten sind Messdaten?", ["Temperaturwerte eines Sensors", "Ein Freundeskreis", "Ein Gedicht", "Ein Wunsch"], 0,
+   "Messdaten entstehen, wenn Sensoren physikalische Größen erfassen, z. B. Temperatur, Licht oder Bewegung.")
+mc("Welche Daten gehören zu den personenbezogenen Daten?", ["Name, Standort und Kaufverlauf einer Person", "Wetterdaten eines Gebirges", "Zahlen einer Tabelle über Planeten", "Der Pi-Wert"], 0,
+   "Personenbezogen sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen.")
+match("Ordne die Methode der Datenerfassung zu.", [["Sensor", "misst physikalische Größen automatisch"], ["Crawling", "Programm durchsucht Webseiten und sammelt Inhalte"],
+      ["Tracking", "Verhalten von Nutzenden wird aufgezeichnet"], ["Umfrage", "Menschen werden gezielt befragt"]],
+      "Je nach Ziel werden Daten unterschiedlich erhoben.")
+mc("Was macht ein Webcrawler?", ["Er durchsucht und indexiert automatisch Webseiten, indem er Links folgt", "Er repariert Kabel", "Er zeichnet Bilder", "Er löscht Cookies"], 0,
+   "Suchmaschinen setzen Crawler ein, um Webseiten zu finden und zu erfassen.")
+mc("Was ist Tracking im Internet?", ["das Verfolgen und Aufzeichnen des Nutzungsverhaltens, z. B. mit Cookies", "das Reparieren von Geräten", "eine Art Programmieren", "ein Kompressionsverfahren"], 0,
+   "Tracking dient oft Werbung und Analyse. Es greift in die Privatsphäre ein und braucht meist eine Einwilligung.")
+mc("Was sind Metadaten?", ["Daten über Daten, z. B. Aufnahmedatum und Ort eines Fotos", "Daten, die gelöscht wurden", "besonders große Daten", "verschlüsselte Daten"], 0,
+   "Metadaten beschreiben Eigenschaften einer Datei oder Nachricht, ohne den Inhalt zu enthalten. Auch sie können viel verraten.")
+tf("Auch ohne Inhalt einer Nachricht verraten Metadaten wie Zeit und Gesprächspartner viel über eine Person.", True,
+   "Richtig. Aus Metadaten lassen sich Gewohnheiten und Beziehungen ableiten.")
+mc("Welche Metadaten kann ein Handyfoto enthalten?", ["Aufnahmezeit, Gerätetyp und oft den Aufnahmeort", "das Passwort des Besitzers", "den Namen der Freunde im Hintergrund", "den Kontostand"], 0,
+   "Beim Teilen von Fotos können Ortsangaben mitgeschickt werden. Das lässt sich in den Einstellungen abschalten.")
+mc("Wie entstehen Sensordaten?", ["Ein Sensor misst und ein Programm speichert die Werte, meist mit Zeitstempel", "Man tippt sie von Hand", "Sie entstehen durch Zufall", "Sie werden gekauft"], 0,
+   "Zeitstempel sind wichtig, um Messwerte später in zeitlicher Folge auszuwerten.")
+mc("Welche Frage steht am Anfang einer Datenauswertung?", ["Was will ich herausfinden?", "Wie bunt wird das Diagramm?", "Welche Schrift nehme ich?", "Wie groß wird der Bildschirm?"], 0,
+   "Ohne klare Fragestellung weiß man nicht, welche Daten man braucht und wie man sie auswertet.")
+order("Ordne die Schritte einer automatisierten Datenanalyse.", ["Fragestellung formulieren", "Daten erfassen und speichern", "Daten bereinigen und aufbereiten", "Daten auswerten (z. B. Mittelwert, Vergleich)", "Ergebnisse visualisieren und deuten"],
+      "Aufbereiten und Prüfen der Daten kostet oft den größten Teil der Arbeit.")
+mc("Was bedeutet Datenbereinigung?", ["fehlerhafte, doppelte oder unvollständige Einträge entfernen oder korrigieren", "Daten verschlüsseln", "Daten kopieren", "Daten drucken"], 0,
+   "Falsche oder fehlende Werte verfälschen Ergebnisse, wenn man sie nicht beachtet.")
+mc("Ein Temperatursensor liefert plötzlich den Wert −999. Was ist am wahrscheinlichsten?", ["ein Messfehler oder Platzhalter, der vor der Auswertung bereinigt werden muss", "ein Rekord-Kälteeinbruch", "ein Zeichen für besonders genaue Messung", "ein Zeichen für schönes Wetter"], 0,
+   "Solche Werte sind oft Fehlercodes. Ungeprüft verfälschen sie Mittelwert und Diagramm.")
+calc("Messwerte: 12, 15, 11, 14, 18. Wie groß ist der Mittelwert?", "14", "Summe 70, geteilt durch 5 = 14.")
+calc("Messwerte: 3, 9, 4, 7, 5. Wie groß ist der Median? (Werte der Größe nach ordnen, mittlerer Wert)", "5", "Geordnet: 3, 4, 5, 7, 9. In der Mitte steht 5.")
+calc("Messwerte: 2, 8, 3, 6. Wie groß ist der Median?", "4,5", "Geordnet: 2, 3, 6, 8. Bei gerader Anzahl: Mittelwert der beiden mittleren Werte (3 + 6) : 2 = 4,5.")
+calc("Messwerte: 4, 9, 6, 13, 8. Wie groß ist die Spannweite (größter minus kleinster Wert)?", "9", "13 − 4 = 9.")
+calc("Welcher Wert kommt in der Reihe 5, 7, 5, 9, 5, 7 am häufigsten vor (Modalwert)?", "5", "Die 5 kommt dreimal vor, die 7 zweimal, die 9 einmal.")
+mc("Eine Reihe hat die Werte 1, 2, 3, 4, 100. Welcher Kennwert beschreibt die „Mitte“ hier besser?", ["der Median 3, weil der Ausreißer 100 ihn nicht verzerrt", "der Mittelwert 22, weil er genauer ist", "die Spannweite", "der größte Wert"], 0,
+   "Der Mittelwert ist hier 22 und wird durch den Ausreißer stark nach oben gezogen. Der Median bleibt bei 3.")
+mc("Was ist ein Ausreißer?", ["ein Messwert, der stark von den übrigen Werten abweicht", "ein Programmfehler", "ein Sensortyp", "ein Diagrammtyp"], 0,
+   "Ausreißer können echte Besonderheiten oder Fehler sein. Man sollte sie prüfen, nicht automatisch löschen.")
+mc("Wozu dienen String-Operationen in der Datenanalyse?", ["zum Bearbeiten und Durchsuchen von Texten, z. B. Teile abschneiden oder zählen", "zum Zeichnen von Kreisen", "zum Löschen von Dateien", "zum Verschlüsseln von Kabeln"], 0,
+   "Texte sind Zeichenketten (Strings). Mit Operationen wie Zerlegen, Suchen und Zählen werden sie ausgewertet.")
+calc("Wie viele Zeichen hat das Wort „Datenanalyse“ (ohne Anführungszeichen)?", "12", "D-a-t-e-n-a-n-a-l-y-s-e: 12 Buchstaben.")
+calc("Wie oft kommt der Buchstabe „a“ im Wort „Datenanalyse“ vor?", "3", "D-a-t-e-n-a-n-a-l-y-s-e: a an Stelle 2, 6 und 8.")
+calc("In der Zeichenkette „2024-05-17“ steht das Jahr in den ersten vier Zeichen. Wie viel ist das Jahr plus 1?", "2025", "„2024“ als Zahl ist 2024. Plus 1 ergibt 2025.")
+mc("Welche Zeichenkette ergibt sich, wenn man aus „Medienbildung“ die ersten fünf Zeichen nimmt?", ["Medie", "Medi", "Mediens", "bildung"], 0,
+   "M-e-d-i-e sind die ersten fünf Zeichen.")
+mc("Was liefert die Textanalyse, wenn man in einem Text zählt, wie oft jedes Wort vorkommt?", ["eine Häufigkeitsverteilung der Wörter", "eine Verschlüsselung", "eine Bildgröße", "eine IP-Adresse"], 0,
+   "Häufigkeiten zeigen, welche Begriffe im Text dominieren. Das nutzt man z. B. bei der Auswertung von Kommentaren.")
+mc("Welches Diagramm eignet sich am besten, um die Temperatur über 24 Stunden darzustellen?", ["Liniendiagramm", "Kreisdiagramm", "Piktogramm ohne Achse", "Tabelle ohne Zeit"], 0,
+   "Die Linie zeigt den Verlauf über die Zeit und macht Anstiege und Rückgänge erkennbar.")
+mc("Welches Diagramm zeigt gut Anteile an einem Ganzen?", ["Kreisdiagramm", "Liniendiagramm", "Streudiagramm", "Histogramm für Zeitverlauf"], 0,
+   "Ein Kreisdiagramm zeigt, wie sich ein Ganzes in Teile aufteilt, z. B. Anteile verschiedener Apps an der Nutzungszeit.")
+mc("Welches Diagramm zeigt gut den Zusammenhang zwischen zwei Messgrößen (z. B. Lernzeit und Note)?", ["Streudiagramm (Punktdiagramm)", "Kreisdiagramm", "Torte", "Textfeld"], 0,
+   "Im Streudiagramm steht jeder Punkt für ein Messwertpaar. So erkennt man Muster oder fehlende Zusammenhänge.")
+tf("Zwei Größen, die gleichzeitig zunehmen, hängen deshalb auch ursächlich zusammen.", False,
+   "Falsch. Korrelation ist nicht Kausalität. Z. B. steigen Eisverkäufe und Sonnenbrände im Sommer gemeinsam, weil beide mit dem Wetter zusammenhängen.")
+mc("Eine Studie zeigt: Wo mehr Störche leben, werden mehr Kinder geboren. Was ist die beste Deutung?", ["Es gibt eine gemeinsame Ursache oder Zufall, Störche bringen keine Babys", "Störche bringen die Kinder", "Kinder locken Störche an", "Das ist unmöglich"], 0,
+   "Ein Zusammenhang in Daten beweist keine Ursache. Hier hängt beides z. B. mit ländlichen Regionen zusammen.")
+mc("Was kann bei einer Datenauswertung die Aussagekraft einschränken?", ["zu kleine oder einseitige Stichprobe und fehlerhafte Messungen", "ein buntes Diagramm", "eine große Schrift", "ein langer Dateiname"], 0,
+   "Nur wenn die Daten zur Fragestellung passen und genug Fälle enthalten, lassen sich verlässliche Aussagen treffen.")
+tf("Eine Umfrage nur unter Mitgliedern eines Fußballvereins zeigt, wie alle Jugendlichen in Deutschland über Fußball denken.", False,
+   "Falsch. Die Stichprobe ist nicht repräsentativ, sie besteht nur aus Menschen, die Fußball ohnehin mögen.")
+mc("Wie kann man mit Diagrammen manipulieren?", ["mit abgeschnittenen Achsen oder ungewöhnlichen Maßstäben", "mit sauber beschrifteten Achsen", "mit Angaben zur Quelle", "mit Legende"], 0,
+   "Ein stark gekürzter Achsenabschnitt lässt Unterschiede riesig wirken. Deshalb immer auf Achsenbeschriftung achten.")
+mc("Warum ist es wichtig, die Datenquelle zu kennen?", ["Man kann dann einschätzen, wie verlässlich und aktuell die Daten sind", "Sie macht das Diagramm bunter", "Sie verkürzt die Rechenzeit", "Sie verhindert Rechenfehler"], 0,
+   "Ohne Quelle weiß man nicht, wer die Daten erhoben hat, wie und wofür.")
+mc("Welcher Zusammenhang besteht zwischen Datenerfassung und Datenschutz?", ["Bei personenbezogenen Daten sind Einwilligung, Zweckbindung und Sparsamkeit zu beachten", "Es gibt keinen Zusammenhang", "Datenschutz gilt nur für Messdaten", "Datenschutz verbietet jede Auswertung"], 0,
+   "Datenerfassung ist nicht beliebig erlaubt. Es gelten Regeln, z. B. aus der Datenschutz-Grundverordnung (DSGVO).")
+mc("Was bedeutet Anonymisierung von Daten?", ["Angaben werden so verändert, dass man keine Person mehr erkennen kann", "Daten werden gelöscht", "Daten werden verschlüsselt, aber bleiben erkennbar", "Daten werden gedruckt"], 0,
+   "Echte Anonymisierung verhindert die Zuordnung zu einer Person. Bei kleinen Gruppen ist das schwierig.")
+tf("Wenn man nur den Namen aus einem Datensatz entfernt, ist er automatisch anonym.", False,
+   "Falsch. Aus Kombinationen wie Geburtsdatum, Wohnort und Schule lässt sich oft eine Person erkennen.")
+mc("Welche Gefahr besteht beim Zusammenführen vieler Datenquellen über eine Person?", ["Es entsteht ein genaues Profil, das Privatsphäre und Selbstbestimmung bedroht", "Das Profil wird kleiner", "Es entsteht ein Backup", "Es entsteht Strom"], 0,
+   "Einzelne Angaben wirken harmlos, zusammen können sie viel über Gewohnheiten, Gesundheit und Meinungen verraten.")
+match("Ordne die Verwendung dem Beispiel zu: Nutzen oder Missbrauch von Datenauswertung?", [["Forschung findet Muster in Wetterdaten", "gesellschaftlicher Nutzen"], ["Sensordaten verbessern die Ernte", "Nutzen für die Landwirtschaft"],
+      ["Betrüger werten Kontaktdaten für gezielte Täuschung aus", "Missbrauch"], ["Datenhändler verkaufen heimlich Bewegungsprofile", "Eingriff in die Privatsphäre"]],
+      "Dieselben Methoden können nützen oder schaden. Es kommt auf Zweck, Einwilligung und Regeln an.")
+mc("In welchem Fach kann man informatische Datenanalyse besonders gut nutzen?", ["in allen Natur- und Gesellschaftswissenschaften", "nur in Informatik", "nur in Sport", "nur in Kunst"], 0,
+   "Datenanalyse hilft in Biologie, Physik, Geografie, Wirtschaft und vielen Fächern, Muster zu finden.")
+tf("Ein Programm kann Tausende Messwerte in Sekunden auswerten, für die man von Hand Stunden bräuchte.", True,
+   "Richtig. Automatisierung spart Zeit und verringert Rechenfehler, vorausgesetzt das Programm ist richtig geschrieben.")
+mc("Wie kann ein Programm die Summe einer Liste von Messwerten berechnen?", ["Mit einer Schleife wird jeder Wert zu einer Variablen addiert", "Mit einer Verzweigung ohne Daten", "Durch Raten", "Durch Löschen aller Werte"], 0,
+   "summe = 0; für jeden Wert: summe = summe + wert. Dann ist die Summe in der Variablen gespeichert.")
+calc("summe = 0. Liste = [4, 7, 9]. Für jeden Wert w: summe = summe + w. Welchen Wert hat summe am Ende?", "20", "4 + 7 + 9 = 20.")
+calc("Liste = [3, 9, 12]. mittelwert = summe : Anzahl. Wie groß ist der Mittelwert?", "8", "Summe 24, geteilt durch 3 Werte ergibt 8.")
+calc("maximum = 0. Für jeden Wert w in [3, 12, 7, 9]: wenn w > maximum, dann maximum = w. Welchen Wert hat maximum am Ende?", "12", "Der größte Wert der Liste ist 12.")
+cloze("Daten über Daten, z. B. Ort und Zeit einer Aufnahme, heißen ___.", [["Metadaten", "Meta-Daten"]],
+      "Metadaten beschreiben andere Daten.")
+cloze("Der mittlere Wert einer geordneten Messreihe heißt ___.", [["Median", "Zentralwert"]],
+      "Bei einer geraden Anzahl nimmt man den Mittelwert der beiden mittleren Werte.")
+short("Wie nennt man ein Programm, das Webseiten automatisch durchsucht und Daten sammelt?", ["Crawler", "Webcrawler", "Web-Crawler", "Spider"], "Suchmaschinen nutzen Crawler, um das Netz zu durchsuchen.")
+short("Wie nennt man einen Messwert, der stark vom Rest der Werte abweicht?", ["Ausreißer", "Ausreisser"], "Ausreißer sollte man prüfen, bevor man sie bei der Auswertung berücksichtigt.")
+tf("Eine Datenauswertung kann so gestaltet werden, dass sie ein gewünschtes Ergebnis stützt, indem man Daten auswählt oder Diagramme manipuliert.", True,
+   "Richtig. Deshalb sind Offenlegung der Methode und kritisches Prüfen so wichtig.")
+free("Beschreibe ein Beispiel (z. B. Raumtemperatur in der Schule messen), wie man mit Sensoren Daten erfasst, automatisch auswertet und darstellt. Nenne zwei Punkte, die die Aussagekraft beeinflussen könnten.",
+     "Sensor misst alle 10 Minuten die Temperatur und speichert sie mit Zeitstempel. Programm berechnet Mittelwert pro Tag, Maximum und Minimum und zeichnet ein Liniendiagramm. Einflüsse: Standort des Sensors (nahe Heizung oder Fenster), Messfehler, zu kurzer Zeitraum.",
+     "Erfassung, Speicherung, Auswertung und Darstellung sind sinnvoll beschrieben; zwei Einflussfaktoren auf die Aussagekraft genannt.")
+
+
+# <<< NEU 9/10
+
+
 def main(out):
-    pack = {"subject": "mbi", "version": 1, "title": "Medienbildung und Informatik Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "mbi", "version": 1, "title": "Medienbildung und Informatik Klasse 5 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Medienbildung und Informatik Gymnasium Thüringen, Erprobungsfassung 2026/27 (Klassenstufen 5–10); "
-                      "Themen aus Klasse 7/8, Wiederholung aus Klasse 5/6",
+                      "Themen aus Klasse 7/8, 9 und 10, Wiederholung aus Klasse 5/6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

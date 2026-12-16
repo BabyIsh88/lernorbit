@@ -1,0 +1,151 @@
+{
+ "subject_words": [],
+ "keywords": {
+  "epochen": [
+   "epoche",
+   "literaturgeschicht",
+   "literaturepoch",
+   "stroemung",
+   "barock",
+   "vanitas"
+  ],
+  "goethe_schiller": [
+   "goethe",
+   "schiller",
+   "faust",
+   "werther",
+   "erlkoenig",
+   "raeuber",
+   "kabale",
+   "weimar"
+  ],
+  "drama": [
+   "drama",
+   "dramat",
+   "szenenanalyse",
+   "tragoedie",
+   "komoedie",
+   "theater",
+   "exposition",
+   "brecht"
+  ],
+  "roman_parabel": [
+   "parabel",
+   "satire",
+   "dystopie",
+   "glosse",
+   "bildungsroman",
+   "briefroman",
+   "erzaehlzeit",
+   "ironie"
+  ],
+  "lyrik_910": [
+   "gedankenlyrik",
+   "liebeslyrik",
+   "metrum",
+   "versmass",
+   "sonett",
+   "jambus",
+   "kadenz",
+   "poetry"
+  ],
+  "eroerterung": [
+   "eroerter",
+   "dialektisch",
+   "argumentation",
+   "kontra",
+   "these",
+   "stellungnahme",
+   "kommentar",
+   "textgebunden"
+  ],
+  "rs_910": [
+   "getrenntschreib",
+   "zusammenschreib",
+   "bindestrich",
+   "worttrennung",
+   "silbentrennung",
+   "infinitivgrupp",
+   "fremdwoert"
+  ],
+  "bewerbung": [
+   "bewerb",
+   "lebenslauf",
+   "vorstellungsgespraech",
+   "anschreiben",
+   "praktikum",
+   "berufsorientier"
+  ],
+  "kommunikation": [
+   "kommunikation",
+   "watzlawick",
+   "schulz",
+   "thun",
+   "organon",
+   "buehler",
+   "axiom",
+   "kommunikationsquadrat"
+  ],
+  "aufklaerung_romantik": [
+   "aufklaerung",
+   "romantik",
+   "sturm",
+   "drang",
+   "empfindsamkeit",
+   "lessing",
+   "novalis",
+   "eichendorff"
+  ],
+  "vormaerz_gegenwart": [
+   "vormaerz",
+   "realismus",
+   "naturalismus",
+   "expressionismus",
+   "exilliteratur",
+   "nachkriegsliteratur",
+   "moderne",
+   "gegenwartsliteratur",
+   "buechner",
+   "fontane"
+  ],
+  "interpretation": [
+   "interpretation",
+   "interpretier",
+   "erzaehltheorie",
+   "erzaehlinstanz",
+   "fokalisierung",
+   "gedichtvergleich",
+   "deutungshypothese",
+   "textanalyse"
+  ],
+  "sachtextanalyse": [
+   "sachtextanalyse",
+   "sachtext",
+   "materialgestuetzt",
+   "essay",
+   "diagramm",
+   "quellenkritik",
+   "exzerpt"
+  ],
+  "rhetorik": [
+   "rhetorik",
+   "rhetorisch",
+   "redeanalyse",
+   "redner",
+   "aristoteles",
+   "ethos",
+   "pathos",
+   "logos"
+  ],
+  "sprachreflexion": [
+   "sprachreflexion",
+   "sapir",
+   "whorf",
+   "spracherwerb",
+   "sprachgeschicht",
+   "varietaet",
+   "sprachkritik",
+   "wittgenstein"
+  ]
+ }
+}

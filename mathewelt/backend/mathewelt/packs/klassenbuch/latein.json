@@ -1,18 +1,274 @@
 {
- "subject_words": ["latein", "latin"],
- "grades": [5, 12],
+ "subject_words": [
+  "latein",
+  "latin"
+ ],
+ "grades": [
+  5,
+  12
+ ],
  "keywords": {
-  "dekl56": ["a-dekl", "o-dekl", "konsonantische dekl", "kons. dekl", "deklination", "kasus", "substantiv", "nominativ", "genitiv", "vokativ"],
-  "praesens56": ["praesens", "imperativ", "esse", "konjugation", "personalendung", "infinitiv", "a-konj", "e-konj", "i-konj"],
-  "deklination": ["e-dekl", "u-dekl", "adjektiv", "adverb", "kng", "kongruenz", "steigerung", "komparativ", "zahlw", "numeral"],
-  "tempora": ["imperfekt", "futur", "posse", "ire", "tempus", "tempora", "zeitform"],
-  "perfekt": ["perfekt", "plusquamperfekt", "stammform", "perfektstamm", "v-perf", "u-perf", "s-perf", "reduplikation", "dehnungsperf"],
-  "pronomen": ["pronomen", "pronomina", "relativ", "personalpron", "possessiv", "reflexiv", "demonstrativ", "is ea id", "hic haec hoc"],
-  "kasus": ["praeposition", "ablativ", "kasusfunktion", "dativ", "akkusativ", "ablativus", "genitivus", "dativus"],
-  "aci": ["aci", "a.c.i", "akkusativ mit infinitiv", "accusativus cum", "infinitiv perfekt", "zeitverhaeltnis", "kopfverb"],
-  "partizip": ["partizip", "ppp", "ppa", "participium", "pc", "passiv", "coniunctum"],
-  "wortschatz": ["vokabel", "wortschatz", "lernwort", "fremdwort", "lehnwort", "wortfeld", "sachfeld", "wortfamilie", "romanische"],
-  "geschichte": ["republik", "kaiser", "caesar", "augustus", "konsul", "senat", "imperium", "provinz", "hannibal", "limes"],
-  "alltag": ["alltag", "goetter", "gott", "mythos", "mythen", "familie", "thermen", "gladiator", "sklave", "religion"]
+  "dekl56": [
+   "a-dekl",
+   "o-dekl",
+   "konsonantische dekl",
+   "kons. dekl",
+   "deklination",
+   "kasus",
+   "substantiv",
+   "nominativ",
+   "genitiv",
+   "vokativ"
+  ],
+  "praesens56": [
+   "praesens",
+   "imperativ",
+   "esse",
+   "konjugation",
+   "personalendung",
+   "infinitiv",
+   "a-konj",
+   "e-konj",
+   "i-konj"
+  ],
+  "deklination": [
+   "e-dekl",
+   "u-dekl",
+   "adjektiv",
+   "adverb",
+   "kng",
+   "kongruenz",
+   "steigerung",
+   "komparativ",
+   "zahlw",
+   "numeral"
+  ],
+  "tempora": [
+   "imperfekt",
+   "futur",
+   "posse",
+   "ire",
+   "tempus",
+   "tempora",
+   "zeitform"
+  ],
+  "perfekt": [
+   "perfekt",
+   "plusquamperfekt",
+   "stammform",
+   "perfektstamm",
+   "v-perf",
+   "u-perf",
+   "s-perf",
+   "reduplikation",
+   "dehnungsperf"
+  ],
+  "pronomen": [
+   "pronomen",
+   "pronomina",
+   "relativ",
+   "personalpron",
+   "possessiv",
+   "reflexiv",
+   "demonstrativ",
+   "is ea id",
+   "hic haec hoc"
+  ],
+  "kasus": [
+   "praeposition",
+   "ablativ",
+   "kasusfunktion",
+   "dativ",
+   "akkusativ",
+   "ablativus",
+   "genitivus",
+   "dativus"
+  ],
+  "aci": [
+   "aci",
+   "a.c.i",
+   "akkusativ mit infinitiv",
+   "accusativus cum",
+   "infinitiv perfekt",
+   "zeitverhaeltnis",
+   "kopfverb"
+  ],
+  "partizip": [
+   "partizip",
+   "ppp",
+   "ppa",
+   "participium",
+   "pc",
+   "passiv",
+   "coniunctum"
+  ],
+  "wortschatz": [
+   "vokabel",
+   "wortschatz",
+   "lernwort",
+   "fremdwort",
+   "lehnwort",
+   "wortfeld",
+   "sachfeld",
+   "wortfamilie",
+   "romanische"
+  ],
+  "geschichte": [
+   "republik",
+   "kaiser",
+   "caesar",
+   "augustus",
+   "konsul",
+   "senat",
+   "imperium",
+   "provinz",
+   "hannibal",
+   "limes"
+  ],
+  "alltag": [
+   "alltag",
+   "goetter",
+   "gott",
+   "mythos",
+   "mythen",
+   "familie",
+   "thermen",
+   "gladiator",
+   "sklave",
+   "religion"
+  ],
+  "konjunktiv": [
+   "konjunktiv",
+   "coniunctiv",
+   "utinam",
+   "irrealis",
+   "finalsatz",
+   "konsekutiv",
+   "cum-satz",
+   "indirekte frage",
+   "begehrsatz"
+  ],
+  "deponentien": [
+   "deponen",
+   "semideponen",
+   "hortari",
+   "loqui",
+   "sequi",
+   "proficisci"
+  ],
+  "ablativus": [
+   "ablativus absolutus",
+   "abl. abs",
+   "ablabs",
+   "partizip futur",
+   "pfa",
+   "infinitiv futur",
+   "zeitverhaeltnis"
+  ],
+  "ndformen": [
+   "gerundium",
+   "gerundiv",
+   "nd-form",
+   "ndform",
+   "dativus auctoris"
+  ],
+  "komparation": [
+   "komparation",
+   "steigerung",
+   "komparativ",
+   "superlativ",
+   "anomala",
+   "velle",
+   "ferre",
+   "fieri",
+   "nolle"
+  ],
+  "qkonj": [
+   "konjunktiv",
+   "irrealis",
+   "potentialis",
+   "optativ",
+   "hortativ",
+   "finalsatz",
+   "konsekutiv",
+   "indirekte frage"
+  ],
+  "qcons": [
+   "zeitenfolge",
+   "consecutio",
+   "oratio",
+   "obliqua",
+   "indirekte rede",
+   "gleichzeitig",
+   "vorzeitig",
+   "nachzeitig"
+  ],
+  "qnd": [
+   "gerundium",
+   "gerundivum",
+   "nd-form",
+   "partizip",
+   "ablativus",
+   "absolutus",
+   "participium",
+   "coniunctum",
+   "infinitiv futur"
+  ],
+  "qformen": [
+   "deponens",
+   "deponentien",
+   "anomala",
+   "pronomen",
+   "komparation",
+   "steigerung",
+   "komparativ",
+   "superlativ",
+   "velle",
+   "ferre"
+  ],
+  "qstil": [
+   "stilmittel",
+   "rhetorik",
+   "metrik",
+   "hexameter",
+   "distichon",
+   "pentameter",
+   "anapher",
+   "chiasmus",
+   "alliteration"
+  ],
+  "qautoren": [
+   "caesar",
+   "cicero",
+   "catull",
+   "seneca",
+   "martial",
+   "phaedrus",
+   "plinius",
+   "nepos",
+   "lektuere"
+  ],
+  "qkultur": [
+   "republik",
+   "kaiserzeit",
+   "spaetantike",
+   "etrusk",
+   "mythologie",
+   "topografie",
+   "imperium",
+   "senat",
+   "provinz",
+   "gesellschaft"
+  ],
+  "qethik": [
+   "christentum",
+   "vulgata",
+   "augustinus",
+   "fremdwort",
+   "lehnwort",
+   "fortleben",
+   "wortschatz",
+   "etymologie"
+  ]
  }
 }

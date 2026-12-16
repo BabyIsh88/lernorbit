@@ -82,6 +82,17 @@ TOPICS = [
     {"id": "global", "name": "Konjunktur, EU und Globalisierung", "grade": "10"},
 ]
 
+TOPICS += [
+    {"id": "sozmw_ziele", "name": "Soziale Marktwirtschaft, Wirtschaftsziele und Zielbeziehungen", "grade": "11/12"},
+    {"id": "marktversagen", "name": "Strukturwandel, Marktversagen und Nachhaltigkeit", "grade": "11/12"},
+    {"id": "kreislauf_bip", "name": "Kreislaufmodell, Bruttoinlandsprodukt und Multiplikator", "grade": "11/12"},
+    {"id": "konjunkturpolitik", "name": "Konjunktur, Wirtschaftspolitik und Staatshaushalt", "grade": "11/12"},
+    {"id": "betrieb_kosten", "name": "Unternehmen, Rechtsformen, Kosten und Gewinnschwelle", "grade": "11/12"},
+    {"id": "marketing_markt", "name": "Marketing, Marktformen und Preisbildung", "grade": "11/12"},
+    {"id": "finanz_bilanz", "name": "Investition, Finanzierung, Bilanz und Erfolg", "grade": "11/12"},
+    {"id": "vertrag_kauf_q", "name": "Vertragslehre und Pflichtverletzungen beim Kauf", "grade": "11/12"},
+]
+
 # ------------------------------------------------------------------ Bedürfnisse, Güter, Nachhaltigkeit, Werbung
 topic("konsum")
 mc("Was ist ein Bedürfnis?", ["das Gefühl eines Mangels, verbunden mit dem Wunsch, ihn zu beseitigen",
@@ -1462,10 +1473,1168 @@ match("Ordne die Wirtschaftsbegriffe ihrer Bedeutung zu.", [["Rezession", "die W
 short("Wie heißt die Phase im Konjunkturzyklus, die auf den Tiefstand folgt?", ["Aufschwung", "Expansion", "Erholung"],
       "Nach dem Tiefstand steigen Nachfrage und Produktion wieder an.")
 
+# ------------------------------------------------------------------ Klasse 11/12: Soziale Marktwirtschaft und Zielbeziehungen
+topic("sozmw_ziele")
+mc("Wer gilt als Begründer des Begriffs „soziale Marktwirtschaft“?", ["Alfred Müller-Armack", "Karl Marx", "John Maynard Keynes", "Adam Smith"], 0,
+   "Der Ökonom Alfred Müller-Armack prägte den Begriff. Ludwig Erhard setzte das Konzept als Wirtschaftsminister politisch um.")
+mc("Welche Idee kennzeichnet die soziale Marktwirtschaft am besten?", ["Freier Wettbewerb am Markt, ergänzt durch sozialen Ausgleich des Staates",
+   "Der Staat plant Produktion und Preise vollständig", "Der Staat greift niemals in den Markt ein", "Alle Unternehmen gehören der Allgemeinheit"], 0,
+   "Die soziale Marktwirtschaft verbindet die Effizienz des Marktes mit sozialer Sicherheit und Gerechtigkeit.")
+match("Ordne die Wirtschaftsordnung dem Merkmal zu.",
+      [["Zentralverwaltungswirtschaft", "Ein staatlicher Plan legt Produktion und Preise fest"],
+       ["freie Marktwirtschaft", "Angebot und Nachfrage steuern fast alles, der Staat hält sich zurück"],
+       ["soziale Marktwirtschaft", "Marktsteuerung mit staatlichem Rahmen und sozialem Ausgleich"]],
+      "Die soziale Marktwirtschaft liegt zwischen den beiden Extremen: Markt als Grundprinzip, aber mit Regeln und Sozialstaat.")
+mc("Welcher Grundsatz zählt zu den Prinzipien der sozialen Marktwirtschaft?", ["Wettbewerb, gesichert durch staatliche Rahmenregeln",
+   "staatliche Festpreise für alle Güter", "Verbot von Privateigentum an Produktionsmitteln", "Zuteilung von Arbeitsplätzen durch den Staat"], 0,
+   "Der Staat setzt die Spielregeln (z. B. Kartellrecht), damit Wettbewerb funktioniert. Er plant aber nicht die Produktion.")
+cloze("Der Staat setzt in der sozialen Marktwirtschaft die ___, schützt den ___ und sorgt für sozialen ___.",
+      [["Rahmenbedingungen", "Rahmenordnung", "Spielregeln", "Regeln"], ["Wettbewerb"], ["Ausgleich", "Schutz"]],
+      "Diese ordnungspolitische Aufgabe geht auf Walter Eucken und Müller-Armack zurück.")
+match("Ordne das Grundgesetz-Prinzip der wirtschaftlichen Bedeutung zu.",
+      [["Art. 14 GG", "Schutz des Eigentums"], ["Art. 12 GG", "Berufsfreiheit"], ["Art. 9 Abs. 3 GG", "Koalitionsfreiheit der Tarifparteien"],
+       ["Art. 20 GG", "Sozialstaatsprinzip"]],
+      "Das Grundgesetz nennt die soziale Marktwirtschaft nicht ausdrücklich, enthält aber ihre Bausteine.")
+mc("Welche Bedeutung hat das Sozialstaatsprinzip (Art. 20 GG) für die Wirtschaft?", ["Der Staat soll für sozialen Ausgleich und soziale Sicherheit sorgen",
+   "Der Staat soll alle Unternehmen führen", "Die Preise müssen für alle gleich sein", "Jeder Bürger erhält das gleiche Einkommen"], 0,
+   "Das Sozialstaatsprinzip verpflichtet den Staat, soziale Gerechtigkeit zu fördern, z. B. durch Sozialversicherungen.")
+tf("Das Grundgesetz schreibt die soziale Marktwirtschaft ausdrücklich als einzig zulässige Wirtschaftsordnung vor.", False,
+   "Falsch. Das Grundgesetz ist wirtschaftspolitisch offen. Es gibt aber Rahmen vor: Eigentum, Berufsfreiheit, Sozialstaat.")
+mc("Welche Aufgabe haben die Tarifparteien im Rahmen der Tarifautonomie?", ["Sie handeln Löhne und Arbeitsbedingungen ohne staatliche Vorgaben aus",
+   "Sie legen die Steuersätze fest", "Sie bestimmen die Preise der Güter", "Sie überwachen die Geldmenge"], 0,
+   "Gewerkschaften und Arbeitgeberverbände verhandeln Tarifverträge selbstständig. Das schützt Art. 9 Abs. 3 GG.")
+short("Wie heißt die Freiheit, dass Gewerkschaften und Arbeitgeberverbände Löhne ohne Einmischung des Staates aushandeln?", ["Tarifautonomie"],
+      "Tarifautonomie bedeutet, dass der Staat Löhne nicht vorschreibt, sondern die Tarifparteien verhandeln.")
+mc("Was ist ein Mindestlohn?", ["eine gesetzliche Untergrenze für den Stundenlohn", "der durchschnittliche Lohn aller Beschäftigten",
+   "der Lohn, den ein Tarifvertrag nie unterschreiten darf", "eine Zahlung des Staates an Arbeitslose"], 0,
+   "In Deutschland gilt der gesetzliche Mindestlohn seit 2015. Eine Kommission schlägt Anpassungen vor.")
+mc("Welche Aussage über Mindestlöhne ist ein typisches Argument der Befürworter?", ["Sie schützen Beschäftigte vor Löhnen, von denen man kaum leben kann",
+   "Sie senken sicher die Arbeitskosten aller Unternehmen", "Sie erhöhen niemals die Preise", "Sie ersetzen alle Tarifverträge"], 0,
+   "Befürworter betonen den Schutz vor Niedrigstlöhnen. Kritiker befürchten weniger Stellen für gering Qualifizierte.")
+match("Ordne die Maßnahme der Beteiligung der Beschäftigten zu.",
+      [["Betriebsrat", "betriebliche Mitbestimmung nach Betriebsverfassungsgesetz"], ["Gewinnbeteiligung", "Beschäftigte erhalten einen Teil des Gewinns"],
+       ["Investivlohn", "Lohnanteil wird im Unternehmen als Kapitalbeteiligung angelegt"]],
+      "Alle drei Instrumente sollen Beschäftigte stärker an Entscheidungen oder am Erfolg beteiligen.")
+mc("Welche Aufgabe hat der Betriebsrat?", ["Er vertritt die Interessen der Belegschaft gegenüber der Unternehmensleitung",
+   "Er bestimmt die Produktpreise", "Er prüft die Bilanz für das Finanzamt", "Er verhandelt die Tarifverträge mit dem Verband"], 0,
+   "Der Betriebsrat wirkt bei sozialen und personellen Fragen im Betrieb mit. Tarifverträge schließen Gewerkschaften ab.")
+mc("Welche vier Ziele nennt das Stabilitäts- und Wachstumsgesetz von 1967 (magisches Viereck)?",
+   ["Preisniveaustabilität, hoher Beschäftigungsstand, außenwirtschaftliches Gleichgewicht, angemessenes Wachstum",
+    "Preisniveaustabilität, Umweltschutz, Bildung, Verteilungsgerechtigkeit", "Vollbeschäftigung, Steuersenkung, Zollfreiheit, Exportüberschuss",
+    "Wachstum, Staatsverschuldung, Inflation, Mindestlohn"], 0,
+   "§ 1 StWG verpflichtet Bund und Länder zu diesen vier Zielen, die gleichzeitig kaum zu erreichen sind (daher „magisch“).")
+match("Ordne dem Ziel des magischen Vierecks einen Indikator zu.",
+      [["Preisniveaustabilität", "Inflationsrate"], ["hoher Beschäftigungsstand", "Arbeitslosenquote"], ["angemessenes Wachstum", "Veränderung des realen BIP"],
+       ["außenwirtschaftliches Gleichgewicht", "Leistungsbilanzsaldo"]],
+      "Zu jedem Ziel gehört eine Messgröße, an der man den Grad der Zielerreichung prüft.")
+mc("Welche beiden Ziele kommen zum magischen Viereck hinzu, wenn man vom magischen Sechseck spricht?",
+   ["gerechte Einkommens- und Vermögensverteilung sowie Umweltschutz", "Bildung und Gesundheit", "Steuergerechtigkeit und Zollfreiheit",
+    "Exportüberschuss und Staatsverschuldung"], 0,
+   "Das Sechseck ergänzt das Viereck um soziale (Verteilung) und ökologische Ziele (Umwelt, Nachhaltigkeit).")
+tf("Das magische Sechseck ist im Stabilitäts- und Wachstumsgesetz in dieser Form als Gesetzesziel festgeschrieben.", False,
+   "Falsch. Gesetzlich steht nur das magische Viereck im StWG. Verteilung und Umwelt wurden später als Ziele ergänzt.")
+mc("Welche Inflationsrate strebt die Europäische Zentralbank mittelfristig an?", ["2 %", "0 %", "5 %", "10 %"], 0,
+   "Die EZB versteht Preisniveaustabilität als mittelfristige Inflationsrate von 2 %. Ein kleiner Anstieg gilt als unschädlich.",
+   "Es ist eine kleine positive Zahl.")
+calc("Das Preisniveau stieg von 100 auf 103,5. Wie hoch ist die Inflationsrate?", "3,5 %", "(103,5 − 100) : 100 · 100 = 3,5 %.")
+calc("In einem Land gibt es 2,4 Mio. Arbeitslose und 42 Mio. zivile Erwerbspersonen. Wie hoch ist die Arbeitslosenquote (auf eine Stelle nach dem Komma gerundet)?",
+     "5,7 %", "2,4 : 42 · 100 = 5,71 … ≈ 5,7 %. Die Quote bezieht sich auf alle zivilen Erwerbspersonen.")
+calc("Das reale BIP betrug im Vorjahr 3 000 Mrd. € und in diesem Jahr 3 060 Mrd. €. Wie hoch ist das Wirtschaftswachstum?", "2 %",
+     "(3 060 − 3 000) : 3 000 · 100 = 2 %.")
+calc("Ein Land exportiert Waren für 1 500 Mrd. € und importiert Waren für 1 380 Mrd. €. Wie hoch ist der Handelsbilanzsaldo?", "120 Mrd. €",
+     "1 500 − 1 380 = 120 Mrd. € Überschuss. Die Handelsbilanz erfasst nur Waren.")
+mc("Was gibt die Leistungsbilanz an?", ["Saldo aus Waren, Dienstleistungen, Primär- und Sekundäreinkommen mit dem Ausland",
+   "nur die Einfuhr von Rohstoffen", "die Staatsschulden gegenüber dem Ausland", "die Geldmenge im Inland"], 0,
+   "Die Leistungsbilanz umfasst Handels-, Dienstleistungs-, Primär- und Sekundäreinkommensbilanz. Sie ist Teil der Zahlungsbilanz.")
+mc("Was versteht man unter „importierter Inflation“?", ["Preissteigerungen im Inland, die durch teurere Einfuhrgüter wie Energie entstehen",
+   "Inflation, die der Staat selbst herbeiführt", "sinkende Preise durch billige Importe", "Inflation durch Lohnerhöhungen im Inland"], 0,
+   "Steigen z. B. Öl- oder Gaspreise auf dem Weltmarkt, verteuern sich Produktion und Konsum im Inland, auch ohne inländische Ursache.")
+match("Ordne die Art der Arbeitslosigkeit der Ursache zu.",
+      [["konjunkturelle Arbeitslosigkeit", "schwache Gesamtnachfrage im Abschwung"], ["saisonale Arbeitslosigkeit", "wiederkehrende Schwankungen, z. B. im Baugewerbe im Winter"],
+       ["strukturelle Arbeitslosigkeit", "Qualifikationen passen nicht zu den neuen Stellen"], ["friktionelle Arbeitslosigkeit", "kurze Suchzeit beim Stellenwechsel"]],
+      "Die Ursache bestimmt die Politik: Konjunkturpolitik hilft bei konjunktureller, Qualifizierung eher bei struktureller Arbeitslosigkeit.")
+mc("Was bedeutet Vollbeschäftigung in der Wirtschaftspolitik?", ["Eine geringe Arbeitslosigkeit, die nicht mit null gleichzusetzen ist",
+   "Jeder Einwohner hat eine Stelle", "Alle Unternehmen sind voll ausgelastet", "Es gibt keinen Strukturwandel mehr"], 0,
+   "Schon wegen Stellenwechsels und Suchzeiten gibt es immer etwas Arbeitslosigkeit. Man spricht von Vollbeschäftigung, wenn sie sehr niedrig ist.")
+mc("Was bedeutet „Zielkonflikt“ zwischen zwei Wirtschaftszielen?", ["Das Erreichen des einen Ziels erschwert das andere",
+   "Beide Ziele fördern sich gegenseitig", "Beide Ziele sind unabhängig voneinander", "Beide Ziele wurden bereits erreicht"], 0,
+   "Bei einem Zielkonflikt (konkurrierende Beziehung) geht Fortschritt bei einem Ziel zulasten eines anderen.")
+match("Ordne das Beispiel der Zielbeziehung zu.",
+      [["Mehr Wachstum schafft meist mehr Beschäftigung", "Zielharmonie"], ["Mehr Wachstum belastet oft die Umwelt", "Zielkonflikt"],
+       ["Die Preisniveaustabilität hängt kaum von der Verteilung ab", "Zielneutralität"]],
+      "Zielbeziehungen können komplementär (harmonisch), konkurrierend (Konflikt) oder neutral sein.")
+mc("Was zeigt die Phillips-Kurve in ihrer ursprünglichen Form?", ["einen kurzfristigen Zielkonflikt zwischen Inflation und Arbeitslosigkeit",
+   "den Zusammenhang zwischen Zinsen und Sparen", "den Verlauf des Konjunkturzyklus", "die Verteilung der Einkommen"], 0,
+   "Nach der Phillips-Kurve geht niedrigere Arbeitslosigkeit kurzfristig mit höherer Inflation einher. In den 1970ern (Stagflation) galt das nicht mehr.")
+mc("Was bezeichnet man als Stagflation?", ["gleichzeitig stagnierendes Wachstum, hohe Arbeitslosigkeit und hohe Inflation",
+   "starkes Wachstum bei sinkenden Preisen", "sinkende Preise und Vollbeschäftigung", "eine Hochkonjunktur mit Geldwertstabilität"], 0,
+   "Stagflation (Stagnation + Inflation) widerlegt die einfache Phillips-Kurve und stellte die Politik vor ein Dilemma.")
+mc("Welcher Zusammenhang beschreibt einen typischen Zielkonflikt im magischen Sechseck?", ["Wirtschaftswachstum und Umweltschutz",
+   "Wirtschaftswachstum und hoher Beschäftigungsstand", "hoher Beschäftigungsstand und Steuereinnahmen", "Preisstabilität und Zinsniveau"], 0,
+   "Mehr Produktion verbraucht meist mehr Ressourcen und Energie. Technischer Fortschritt kann den Konflikt abmildern.")
+mc("Ein Land erzielt dauerhaft hohe Exportüberschüsse. Welches Ziel ist dann verletzt?", ["außenwirtschaftliches Gleichgewicht",
+   "Preisniveaustabilität", "Umweltschutz", "Tarifautonomie"], 0,
+   "Ausgeglichen bedeutet Exporte ≈ Importe. Dauerhafte Überschüsse bedeuten, dass das Land Forderungen im Ausland aufbaut, und belasten Handelspartner.")
+tf("Ein hoher Exportüberschuss ist per se immer ein Erfolg, weil er das Ziel des außenwirtschaftlichen Gleichgewichts erfüllt.", False,
+   "Falsch. Gleichgewicht heißt ausgeglichene Leistungsbilanz. Überschüsse wie Defizite können langfristig problematisch sein.")
+mc("Was misst der Gini-Koeffizient?", ["die Ungleichheit der Einkommens- oder Vermögensverteilung", "die Höhe der Inflation",
+   "die Zahl der Arbeitslosen", "die Höhe der Staatsschulden"], 0,
+   "Der Gini-Koeffizient liegt zwischen 0 (alle gleich) und 1 (eine Person besitzt alles).")
+mc("Ein Gini-Koeffizient von 0 bedeutet…", ["vollkommene Gleichverteilung", "extreme Ungleichheit", "hohe Arbeitslosigkeit", "kein Wirtschaftswachstum"], 0,
+   "Bei 0 hätten alle genau gleich viel. Je näher der Wert an 1 liegt, desto ungleicher ist die Verteilung.")
+mc("Was versteht man unter dem Subsidiaritätsprinzip?", ["Was der Einzelne oder eine kleine Gemeinschaft leisten kann, soll nicht der Staat übernehmen",
+   "Der Staat übernimmt grundsätzlich alle Aufgaben", "Jeder erhält gleich viel Hilfe", "Hilfe erhält nur, wer vorher eingezahlt hat"], 0,
+   "Der Staat soll erst helfen, wenn die Kräfte von Einzelnen und Familien nicht reichen („Hilfe zur Selbsthilfe“).")
+match("Ordne das Prinzip der sozialen Sicherung zu.",
+      [["Solidarprinzip", "Starke helfen Schwachen, Beiträge richten sich nach Einkommen"], ["Äquivalenzprinzip", "Leistung hängt von den eingezahlten Beiträgen ab"],
+       ["Subsidiaritätsprinzip", "Eigenverantwortung hat Vorrang vor staatlicher Hilfe"]],
+      "Die Sozialversicherungen mischen diese Prinzipien, z. B. Solidarprinzip in der Krankenversicherung und Äquivalenzprinzip in der Rente.")
+mc("Welche Versicherung gehört NICHT zu den fünf Zweigen der gesetzlichen Sozialversicherung?", ["Hausratversicherung", "Rentenversicherung", "Pflegeversicherung",
+   "Unfallversicherung"], 0,
+   "Die fünf Zweige sind Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung. Hausrat ist eine private Versicherung.")
+mc("Wie wird die gesetzliche Rentenversicherung hauptsächlich finanziert?", ["im Umlageverfahren: Die Beiträge der Erwerbstätigen zahlen die laufenden Renten",
+   "durch Aktiengewinne eines Staatsfonds", "durch Spenden", "durch Zölle"], 0,
+   "Das Umlageverfahren ist ein Generationenvertrag. Bei sinkender Zahl der Beitragszahler im Verhältnis zu den Rentnern entsteht Reformdruck.")
+mc("Welches Problem verschärft der demografische Wandel für die gesetzliche Rente?", ["Weniger Beitragszahler müssen mehr Rentner finanzieren",
+   "Es gibt zu viele junge Arbeitskräfte", "Die Beiträge sinken von selbst", "Die Inflation steigt automatisch"], 0,
+   "Eine alternde Gesellschaft verschiebt das Verhältnis zwischen Beitragszahlern und Leistungsempfängern.")
+mc("Welche Maßnahme ist mit der sozialen Marktwirtschaft NICHT vereinbar?", ["vollständige staatliche Planung aller Produktionsmengen",
+   "Kartellkontrolle durch eine staatliche Behörde", "Tarifverträge zwischen Gewerkschaften und Arbeitgebern", "gesetzlicher Kündigungsschutz"], 0,
+   "Zentrale Planung widerspricht dem Marktprinzip. Die anderen Beispiele gehören zur Rahmenordnung.")
+mc("Welche Behörde schützt in Deutschland den Wettbewerb vor Kartellen und Missbrauch von Marktmacht?", ["Bundeskartellamt", "Bundesagentur für Arbeit",
+   "Statistisches Bundesamt", "Bundesrechnungshof"], 0,
+   "Das Bundeskartellamt prüft Kartelle, Fusionen und Marktmissbrauch nach dem Gesetz gegen Wettbewerbsbeschränkungen (GWB).")
+cloze("Zielkonflikte nennt man auch ___ Zielbeziehungen, Zielharmonien nennt man ___ Zielbeziehungen.",
+      [["konkurrierende", "konkurrierend"], ["komplementäre", "komplementär"]],
+      "Konkurrierende Ziele behindern sich, komplementäre Ziele fördern sich gegenseitig.")
+order("Bringe die Schritte einer Zielanalyse in sinnvolle Reihenfolge.",
+      ["Indikator für das Ziel auswählen", "aktuelle Daten ermitteln", "Daten mit dem Zielwert vergleichen", "Zielerreichungsgrad beurteilen"],
+      "Erst misst man mit passenden Kennzahlen, dann vergleicht man mit der Zielmarke und beurteilt, ob das Ziel erreicht ist.")
+mc("In einem Jahr steigen Löhne stärker als die Produktivität. Welche Folge ist wahrscheinlich?", ["Die Stückkosten steigen, was Preissteigerungen begünstigen kann",
+   "Die Preise sinken automatisch", "Die Arbeitslosigkeit sinkt immer", "Das Wachstum steigt immer"], 0,
+   "Steigen die Löhne schneller als die Produktivität, werden Produkte pro Stück teurer. Unternehmen können das über Preise weitergeben.")
+tf("Zwischen hohem Beschäftigungsstand und hohem Wachstum besteht meist eine komplementäre Zielbeziehung.", True,
+   "Richtig. Mehr Produktion braucht meist mehr Arbeitskräfte, deshalb fördern sich beide Ziele in der Regel.")
+tf("Ein Ziel des magischen Vierecks kann man unabhängig von den anderen immer ohne Nebenwirkungen erreichen.", False,
+   "Falsch. Die Ziele beeinflussen sich. Deshalb heißt das Viereck „magisch“: Alle vier gleichzeitig zu erreichen, ist sehr schwierig.")
+mc("Welche Maßnahme dient vor allem dem Ziel einer gerechteren Einkommensverteilung?", ["ein progressiver Einkommensteuertarif", "ein Importzoll auf Autos",
+   "die Senkung der Leitzinsen", "ein Exportförderprogramm"], 0,
+   "Bei der Progression steigt der Steuersatz mit dem Einkommen. Wer mehr verdient, trägt anteilig mehr bei.")
+mc("Welches Beispiel zeigt eine Transferleistung des Staates?", ["Bürgergeld", "Bezahlung eines Lehrers", "Kauf eines Dienstwagens", "Bau einer Straße"], 0,
+   "Transferleistungen sind staatliche Zahlungen ohne direkte Gegenleistung, z. B. Kindergeld, Wohngeld, Bürgergeld.")
+free("Erläutere am Beispiel von Wachstum und Umweltschutz, wie ein Zielkonflikt entsteht und wie er sich abschwächen lässt.",
+     "Mehr Wachstum bedeutet meist mehr Produktion, Energie- und Rohstoffverbrauch und damit mehr Emissionen. Der Konflikt lässt sich abschwächen durch Effizienz, erneuerbare "
+     "Energien, Recycling und Preise für Umweltschäden (z. B. CO2-Preis). So kann die Wirtschaft wachsen, ohne dass Umweltbelastung im gleichen Maß zunimmt.",
+     ["Zielkonflikt Wachstum – Umwelt erklärt", "mindestens eine Lösung (Effizienz, CO2-Preis, Technik) genannt"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Strukturwandel, Marktversagen, Nachhaltigkeit
+topic("marktversagen")
+mc("Was bedeutet Strukturwandel in der Volkswirtschaft?", ["dauerhafte Verschiebung der Anteile von Branchen, Berufen oder Regionen an der Wirtschaft",
+   "kurzfristige Schwankungen der Nachfrage im Jahresverlauf", "der Wechsel der Regierung", "ein Anstieg des Preisniveaus"], 0,
+   "Strukturwandel ist ein langfristiger Prozess, bei dem sich die Zusammensetzung der Wirtschaft ändert, z. B. von der Industrie zu Dienstleistungen.")
+match("Ordne den Wirtschaftssektor dem Beispiel zu.",
+      [["Primärer Sektor", "Landwirtschaft und Bergbau"], ["Sekundärer Sektor", "Maschinenbau und Bauwesen"], ["Tertiärer Sektor", "Banken, Handel und Pflege"]],
+      "Die Drei-Sektoren-Hypothese beschreibt die Verschiebung von Landwirtschaft über Industrie hin zu Dienstleistungen.")
+mc("Welche Aussage beschreibt den sektoralen Strukturwandel in Deutschland am besten?", ["Der Anteil der Dienstleistungen an Wertschöpfung und Beschäftigung steigt",
+   "Der Anteil der Landwirtschaft an der Beschäftigung steigt stark", "Die Industrie ist inzwischen verschwunden", "Es gibt nur noch Beschäftigung im Bergbau"], 0,
+   "Die Tertiarisierung bedeutet, dass der Dienstleistungssektor in entwickelten Volkswirtschaften den größten Anteil hat.")
+match("Ordne die Form des Strukturwandels dem Beispiel zu.",
+      [["sektoraler Wandel", "Beschäftigung wandert von der Industrie in die Dienstleistungen"],
+       ["intrasektoraler Wandel", "Innerhalb der Industrie lösen Elektroautos Verbrenner ab"],
+       ["regionaler Wandel", "Ein Kohlerevier verliert Arbeitsplätze, eine Metropolregion gewinnt"]],
+      "Strukturwandel zeigt sich zwischen Sektoren, innerhalb eines Sektors und zwischen Regionen.")
+mc("Welche Ursache des Strukturwandels wird durch den Satz beschrieben: „Immer mehr Aufgaben übernehmen Algorithmen und Roboter“?",
+   ["technischer Fortschritt und Digitalisierung", "demografischer Wandel", "Änderung der Währungsparität", "saisonale Schwankungen"], 0,
+   "Technischer Fortschritt verändert Produktionsverfahren, Berufe und Qualifikationsanforderungen.")
+mc("Welche Entwicklung zählt zu den Ursachen des Strukturwandels?", ["Globalisierung und veränderte Weltmarktpreise", "ein saisonaler Anstieg der Nachfrage im Dezember",
+   "eine einmalige Preiserhöhung bei Brot", "ein verlängerter Ferienzeitraum"], 0,
+   "Ursachen sind u. a. technischer Fortschritt, Globalisierung, veränderte Nachfrage, Demografie und Klimapolitik.")
+mc("Der Kohleausstieg verändert eine Region wirtschaftlich stark. Welche Strukturpolitik ist sinnvoll?", ["Förderung neuer Branchen, Qualifizierung und Infrastruktur",
+   "Verbot jeder Weiterbildung", "dauerhafte Stilllegung der Region", "Preisfestsetzung für Kohle"], 0,
+   "Strukturpolitik hilft Regionen beim Übergang, z. B. mit Ansiedlung neuer Betriebe, Weiterbildung und Verkehrsanbindung.")
+mc("Was bezeichnet strukturelle Arbeitslosigkeit?", ["Arbeitslosigkeit, weil Qualifikationen oder Wohnort nicht zu den vorhandenen Stellen passen",
+   "Arbeitslosigkeit im Winter", "Arbeitslosigkeit durch einen kurzen Jobwechsel", "Arbeitslosigkeit, weil die Nachfrage kurzfristig sinkt"], 0,
+   "Beim Strukturwandel entstehen neue Stellen, die andere Qualifikationen verlangen als die verschwundenen. Weiterbildung ist ein Gegenmittel.")
+mc("Welche Maßnahme der Strukturpolitik setzt am Angebot von Arbeit an?", ["Umschulung und Weiterbildung", "Senkung des Leitzinses", "ein Zoll auf Importstahl",
+   "ein Preisstopp für Energie"], 0,
+   "Weiterbildung verbessert die Qualifikation und die Chancen, zu neuen Stellen zu wechseln.")
+mc("Was ist das Hauptziel von Strukturpolitik?", ["Anpassung der Wirtschaft an langfristige Veränderungen erleichtern",
+   "kurzfristig Konjunkturschwankungen glätten", "die Geldmenge begrenzen", "die Importe verbieten"], 0,
+   "Konjunkturpolitik bekämpft kurzfristige Schwankungen, Strukturpolitik begleitet langfristigen Wandel.")
+tf("Strukturwandel ist ein kurzfristiges Phänomen, das innerhalb eines Quartals abgeschlossen ist.", False,
+   "Falsch. Strukturwandel wirkt über Jahre und Jahrzehnte und unterscheidet sich damit von konjunkturellen Schwankungen.")
+mc("Welcher demografische Trend wirkt sich auf Branchen wie Pflege und Gesundheit aus?", ["Alterung der Bevölkerung", "stark steigende Geburtenzahlen",
+   "sinkende Lebenserwartung", "abnehmende Zahl der Rentner"], 0,
+   "Eine ältere Bevölkerung fragt mehr Gesundheits- und Pflegeleistungen nach, was zu sektoralen Verschiebungen führt.")
+mc("Was versteht man unter Marktversagen?", ["Der Markt liefert aus gesellschaftlicher Sicht kein gutes Ergebnis, z. B. bei öffentlichen Gütern",
+   "Ein Unternehmen macht Verluste", "Die Preise steigen einmal", "Der Staat erhebt Steuern"], 0,
+   "Marktversagen heißt, dass freie Märkte Ressourcen nicht effizient oder gerecht verteilen. Das kann staatliche Eingriffe begründen.")
+match("Ordne den Grund des Marktversagens dem Beispiel zu.",
+      [["externe Effekte", "Eine Fabrik verschmutzt die Luft, ohne dafür zu zahlen"], ["öffentliche Güter", "Straßenbeleuchtung nützt allen, niemand kann ausgeschlossen werden"],
+       ["Marktmacht", "Ein Monopolist kann überhöhte Preise verlangen"], ["asymmetrische Information", "Der Verkäufer eines Gebrauchtwagens kennt Mängel besser als der Käufer"]],
+      "Jede dieser Ursachen verhindert, dass der Markt allein ein gesellschaftlich gutes Ergebnis erzeugt.")
+mc("Was sind externe Effekte?", ["Auswirkungen wirtschaftlichen Handelns auf Dritte, die nicht über den Preis ausgeglichen werden",
+   "Preissteigerungen im Ausland", "Gewinne eines Unternehmens im Ausland", "Steuern auf Importe"], 0,
+   "Externe Effekte entstehen, wenn Kosten (negativ) oder Nutzen (positiv) bei Unbeteiligten anfallen, ohne dass dafür bezahlt wird.")
+match("Ordne das Beispiel dem externen Effekt zu.",
+      [["Abgase einer Fabrik belasten Anwohner", "negativer externer Effekt"], ["Ein Imker bestäubt nebenbei die Obstbäume des Nachbarn", "positiver externer Effekt"],
+       ["Eine Bäckerei verkauft Brötchen an Kunden", "kein externer Effekt"]],
+      "Beim Kauf von Brötchen zahlt der Kunde den Preis, Dritte sind nicht betroffen.")
+mc("Warum ist ein negativer externer Effekt aus Sicht der Volkswirtschaft problematisch?", ["Der Verursacher trägt nicht alle Kosten, deshalb wird zu viel produziert",
+   "Der Verursacher zahlt zu hohe Kosten", "Die Preise sinken immer", "Es gibt weniger Wettbewerb"], 0,
+   "Die gesellschaftlichen Kosten sind höher als die privaten. Die Produktion liegt über dem gesellschaftlich besten Niveau.")
+mc("Was bedeutet „Internalisierung externer Effekte“?", ["Die Kosten werden dem Verursacher zugerechnet, z. B. über Steuern oder Zertifikate",
+   "Der Staat verbietet jede Produktion", "Die Kosten werden auf andere verteilt", "Die Kosten werden aus dem Ausland bezahlt"], 0,
+   "Internalisierung heißt, dass der Verursacher die externen Kosten in seine Entscheidung einbezieht (Verursacherprinzip).")
+match("Ordne das umweltpolitische Instrument der Beschreibung zu.",
+      [["Ordnungsrecht (Verbote, Grenzwerte)", "Der Staat schreibt ein Verhalten verbindlich vor"], ["Steuer oder Abgabe", "Umweltschäden erhalten einen Preis"],
+       ["Zertifikatehandel", "Die Menge der Emissionen wird begrenzt, Rechte können gehandelt werden"], ["Subvention", "Der Staat fördert umweltfreundliches Verhalten finanziell"]],
+      "Der Staat kann über Gebote, Preise, Mengen oder Anreize steuern.")
+mc("Wie funktioniert der europäische Emissionshandel (EU-ETS) im Grundsatz?", ["Eine Obergrenze für Emissionen wird festgelegt, Unternehmen handeln Zertifikate",
+   "Der Staat verbietet allen Unternehmen jegliche Emissionen", "Jedes Unternehmen darf unbegrenzt ausstoßen, wenn es Steuern zahlt", "Nur Privathaushalte nehmen am Handel teil"], 0,
+   "Die Gesamtmenge ist begrenzt (Cap). Wer weniger ausstößt, kann Zertifikate verkaufen (Trade). So entsteht ein Preis für Emissionen.")
+mc("Welches Prinzip besagt, dass der Verursacher von Umweltschäden die Kosten tragen soll?", ["Verursacherprinzip", "Gemeinlastprinzip", "Äquivalenzprinzip", "Subsidiaritätsprinzip"], 0,
+   "Das Verursacherprinzip ist ein Grundsatz der Umweltpolitik. Beim Gemeinlastprinzip zahlt die Allgemeinheit.")
+mc("Welcher Vorschlag für den Klimaschutz ist ein marktwirtschaftliches Instrument?", ["ein CO2-Preis", "ein Verbot aller Autos", "eine feste Produktionsquote für jedes Werk",
+   "die Verstaatlichung der Industrie"], 0,
+   "Ein CO2-Preis nutzt Preissignale. Unternehmen und Haushalte entscheiden selbst, wie sie Emissionen vermeiden.")
+mc("Was kennzeichnet ein öffentliches Gut?", ["Niemand kann von der Nutzung ausgeschlossen werden und die Nutzung durch einen mindert den Nutzen anderer nicht",
+   "Es wird nur von Behörden hergestellt", "Es hat immer einen hohen Preis", "Es ist knapp und nur für Zahlende verfügbar"], 0,
+   "Merkmale: Nichtausschließbarkeit und Nichtrivalität. Beispiele sind Landesverteidigung und Deichschutz.")
+mc("Warum bietet der Markt öffentliche Güter oft nicht ausreichend an?", ["Wer nicht zahlt, kann trotzdem nutzen (Trittbrettfahrer), deshalb lohnt sich der Verkauf kaum",
+   "Weil öffentliche Güter zu billig sind", "Weil der Staat sie verbietet", "Weil niemand sie nutzen möchte"], 0,
+   "Das Trittbrettfahrer-Problem: Jeder hofft, dass andere zahlen. Der Staat finanziert solche Güter daher über Steuern.")
+short("Wie nennt man Personen, die ein Gut nutzen, ohne sich an den Kosten zu beteiligen?", ["Trittbrettfahrer", "Trittbrettfahrer-Problem", "Schwarzfahrer"],
+      "Beim Trittbrettfahrer-Problem sinkt die Zahlungsbereitschaft, weil man auch ohne Zahlung profitiert.")
+match("Ordne das Gut der Kategorie zu.",
+      [["Leuchtturm", "öffentliches Gut"], ["Eintrittskarte für ein Konzert", "privates Gut"], ["frei zugänglicher Fischbestand im Meer", "Allmendegut (Gemeingut)"]],
+      "Öffentliche Güter: nicht ausschließbar, nicht rival. Allmendegüter sind nicht ausschließbar, aber rival.")
+mc("Was beschreibt die „Tragik der Allmende“?", ["Eine frei zugängliche, begrenzte Ressource wird durch Übernutzung zerstört",
+   "Ein Staat besitzt zu viel Land", "Ein Gut wird zu teuer verkauft", "Eine Steuer wird nicht gezahlt"], 0,
+   "Jeder Einzelne profitiert von der Nutzung, die Kosten der Erschöpfung tragen alle. Beispiel: Überfischung der Meere.")
+mc("Wann liegt asymmetrische Information vor?", ["Eine Marktseite weiß mehr über das Gut als die andere", "Alle Beteiligten kennen alle Fakten",
+   "Beide Seiten haben gleich viel Geld", "Der Staat gibt Informationen vor"], 0,
+   "Bei asymmetrischer Information kann es zu Fehlentscheidungen kommen. Beispiel: „Zitronen“ auf dem Gebrauchtwagenmarkt.")
+mc("Welche Maßnahme kann Informationsvorsprünge von Anbietern verringern?", ["Pflichtangaben und Kennzeichnung, z. B. das EU-Energielabel", "ein Verbot der Werbung",
+   "höhere Preise für alle", "Abschaffung des Verbraucherschutzes"], 0,
+   "Informationspflichten helfen Käufern, Qualität und Folgen einzuschätzen.")
+mc("Ein Monopolist verlangt überhöhte Preise. Welche Reaktion des Staates ist typisch?", ["Kartell- und Wettbewerbsrecht, Missbrauchsaufsicht",
+   "Senkung der Einkommensteuer", "Erhöhung des Mindestlohns", "Erhöhung der Leitzinsen"], 0,
+   "Das Bundeskartellamt kann Missbrauch von Marktmacht untersagen und Fusionen prüfen.")
+tf("Der Staat sollte nach der Idee der sozialen Marktwirtschaft bei jedem Marktergebnis eingreifen.", False,
+   "Falsch. Eingriffe brauchen eine Begründung (z. B. Marktversagen). Staatsversagen und Bürokratiekosten sind ebenfalls zu bedenken.")
+mc("Was versteht man unter Staatsversagen?", ["Staatliche Eingriffe führen zu schlechteren Ergebnissen als der Markt", "Der Staat ist zahlungsunfähig",
+   "Der Staat verbietet den Markt", "Ein Land verliert seinen Wahlen"], 0,
+   "Staatsversagen: Eingriffe können durch Fehlinformation, Bürokratie oder Lobbyeinfluss Probleme verschärfen statt lösen.")
+mc("Welche drei Dimensionen umfasst nachhaltige Entwicklung im „Drei-Säulen-Modell“?", ["Ökologie, Ökonomie, Soziales", "Politik, Recht, Religion",
+   "Industrie, Handel, Landwirtschaft", "Export, Import, Binnenmarkt"], 0,
+   "Nachhaltigkeit verlangt, ökologische, ökonomische und soziale Ziele gemeinsam zu betrachten.")
+mc("Welche Aussage beschreibt starke Nachhaltigkeit am besten?", ["Natürliches Kapital lässt sich nicht beliebig durch künstliches Kapital ersetzen",
+   "Natur kann immer durch Technik ersetzt werden", "Wachstum geht stets vor", "Umweltschutz ist nur Aufgabe der Privathaushalte"], 0,
+   "Bei starker Nachhaltigkeit gelten ökologische Grenzen, die nicht durch mehr Sachkapital ausgeglichen werden dürfen.")
+mc("Welche Aussage über das Konzept der Nachhaltigkeit nach dem Brundtland-Bericht von 1987 stimmt?", ["Die Bedürfnisse der Gegenwart sollen befriedigt werden, ohne die Chancen künftiger Generationen zu gefährden",
+   "Nur die heutige Generation zählt", "Wachstum ist verboten", "Die Natur hat keinen Wert"], 0,
+   "Das ist die klassische Definition nachhaltiger Entwicklung.")
+mc("Welche Vorschrift im Grundgesetz verpflichtet den Staat zum Schutz der natürlichen Lebensgrundlagen?", ["Art. 20a GG", "Art. 1 GG", "Art. 12 GG", "Art. 14 GG"], 0,
+   "Art. 20a GG enthält das Staatsziel Umweltschutz, auch in Verantwortung für künftige Generationen.")
+tf("Umweltbewusstsein und tatsächliches Umweltverhalten stimmen bei vielen Menschen nicht vollständig überein.", True,
+   "Richtig. Das nennt man Bewusstsein-Verhalten-Lücke: Man hält Umweltschutz für wichtig, handelt aber aus Bequemlichkeit oder Preisgründen anders.")
+mc("Welcher Grund erklärt häufig die Diskrepanz zwischen Umweltbewusstsein und -verhalten?", ["Nachhaltige Alternativen sind oft teurer oder aufwendiger",
+   "Menschen kennen keinen einzigen Umweltbegriff", "Es gibt keine nachhaltigen Produkte", "Der Staat verbietet nachhaltiges Verhalten"], 0,
+   "Kosten, Gewohnheit und fehlende Information spielen eine Rolle. Politik kann durch Preise und Rahmen unterstützen.")
+mc("Was beschreibt der Begriff „Rebound-Effekt“?", ["Effizienzgewinne werden durch mehr Nutzung teilweise oder ganz aufgezehrt",
+   "Preise sinken bei steigender Nachfrage", "Ein Unternehmen verlässt den Markt", "Der Staat senkt Steuern"], 0,
+   "Beispiel: Ein sparsameres Auto wird häufiger genutzt. Die Einsparung fällt kleiner aus als erwartet.")
+match("Ordne den Nachhaltigkeitsbegriff der Beschreibung zu.",
+      [["Kreislaufwirtschaft", "Rohstoffe werden möglichst lange genutzt, wiederverwendet und recycelt"], ["Lineare Wirtschaft", "herstellen, nutzen, wegwerfen"],
+       ["Ökologischer Fußabdruck", "Maß für die beanspruchte Fläche und Ressourcen"]],
+      "Die Kreislaufwirtschaft soll Abfälle vermeiden und Rohstoffe schonen.")
+mc("Welche Folge hat ein steigender CO2-Preis typischerweise für Anbieter mit hohen Emissionen?", ["Ihre Kosten steigen und es lohnt sich mehr, Emissionen zu senken",
+   "Ihre Kosten sinken", "Sie erhalten automatisch Subventionen", "Der Wettbewerb verschwindet"], 0,
+   "Der Preis macht Emissionen kostspielig und setzt Anreize für klimafreundliche Technik.")
+mc("Welcher Einwand wird gegen einen alleinigen nationalen CO2-Preis oft vorgebracht?", ["Produktion könnte ins Ausland verlagert werden (Carbon Leakage)",
+   "Er senkt die Emissionen immer vollständig", "Er erhöht die Exporte stark", "Er ist rechtlich verboten"], 0,
+   "Carbon Leakage: Unternehmen weichen in Länder mit niedrigeren Klimaauflagen aus. Deshalb gibt es Ausgleichsmechanismen wie den CO2-Grenzausgleich der EU.")
+cloze("Ein ___ externer Effekt verursacht Kosten für Dritte, ein ___ externer Effekt bringt Dritten Nutzen.",
+      [["negativer", "negativ"], ["positiver", "positiv"]], "Beispiele: Lärm bzw. Bildung, von der auch andere profitieren.")
+cloze("Wirtschaftspolitik soll bei Marktversagen durch Regeln, ___ oder Subventionen eingreifen, ohne den ___ auszuschalten.",
+      [["Steuern", "Abgaben"], ["Wettbewerb", "Markt"]], "Marktkonforme Instrumente (Preise, Steuern) nutzen den Markt und setzen trotzdem Grenzen.")
+order("Bringe die Schritte der Internalisierung eines externen Effekts in sinnvolle Reihenfolge.",
+      ["externen Schaden erkennen und bewerten", "Instrument auswählen (z. B. Steuer)", "Instrument umsetzen", "Wirkung überprüfen und anpassen"],
+      "Erst Ursache und Schaden erfassen, dann ein Instrument einführen und nach der Wirkung nachsteuern.")
+tf("Ein Zertifikatehandel legt eine Menge fest, eine Steuer legt dagegen einen Preis fest.", True,
+   "Richtig. Beim Handel steuert man die Menge, der Preis bildet sich am Markt. Bei der Steuer ist der Preis vorgegeben, die Menge ergibt sich.")
+tf("Subventionen für Solarstrom sind ein Beispiel für die Förderung positiver externer Effekte.", True,
+   "Richtig. Saubere Energie nützt der Allgemeinheit (weniger Emissionen). Förderung soll das Angebot erhöhen.")
+mc("Welche staatliche Maßnahme fördert positive externe Effekte der Bildung?", ["staatlich finanzierte Schulen und Hochschulen", "Verbot des Studiums",
+   "höhere Preise für Bücher", "Abschaffung der Schulpflicht"], 0,
+   "Bildung nützt auch Dritten (bessere Gesellschaft, mehr Innovation). Ohne staatliche Förderung gäbe es zu wenig davon.")
+free("Beurteile, ob ein CO2-Preis oder ein Verbot von Verbrennungsmotoren besser geeignet ist, um Emissionen im Verkehr zu senken. Nenne Vorteile und Nachteile.",
+     "CO2-Preis: nutzt Preissignale, Verbraucher und Firmen wählen die günstigste Vermeidung; Nachteil: soziale Härten, Wirkung unsicher. Verbot: klare, sichere Wirkung; Nachteil: "
+     "wenig Flexibilität, Technologie wird vorgegeben. Abwägung: oft Kombination mit sozialem Ausgleich.",
+     ["mindestens ein Vorteil und ein Nachteil je Instrument", "begründetes Urteil oder Kombination"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Kreislaufmodell, BIP, Multiplikator
+topic("kreislauf_bip")
+mc("Welche fünf Sektoren umfasst das Kreislaufmodell einer offenen Volkswirtschaft?", ["private Haushalte, Unternehmen, Staat, Banken (Vermögensänderung), Ausland",
+   "Landwirtschaft, Industrie, Handel, Verkehr, Bildung", "Konsum, Sparen, Steuern, Zinsen, Export", "Erzeuger, Verbraucher, Händler, Lieferanten, Kunden"], 0,
+   "Im 5-Sektoren-Modell kommen zum einfachen Kreislauf (Haushalte, Unternehmen) der Staat, die Vermögensänderung (Banken) und das Ausland hinzu.")
+match("Ordne den Strom im Kreislauf dem Beispiel zu.",
+      [["Güterstrom", "Unternehmen liefern Waren an Haushalte"], ["Geldstrom", "Haushalte zahlen für die Waren"],
+       ["Faktorleistung", "Haushalte stellen Arbeit zur Verfügung"], ["Faktoreinkommen", "Unternehmen zahlen Löhne an Haushalte"]],
+      "Jedem Güterstrom steht ein gegenläufiger Geldstrom gegenüber.")
+mc("Was fließt im Kreislauf von den Unternehmen zu den Haushalten?", ["Löhne, Gehälter, Zinsen und Gewinnausschüttungen", "Konsumausgaben", "Steuern", "Spareinlagen"], 0,
+   "Unternehmen entlohnen die Produktionsfaktoren, die Haushalte zur Verfügung stellen (Arbeit, Kapital, Boden). Haushalte geben das Einkommen für Konsum aus.")
+mc("Wie lautet die Verwendungsgleichung des BIP in einer offenen Volkswirtschaft?", ["BIP = Konsum + Investitionen + Staatsausgaben + Außenbeitrag",
+   "BIP = Löhne + Gewinne − Steuern", "BIP = Exporte + Importe", "BIP = Sparen − Konsum"], 0,
+   "Y = C + I + G + (X − M). Der Außenbeitrag ist die Differenz aus Exporten und Importen.")
+short("Wie nennt man die Differenz aus Exporten und Importen von Waren und Dienstleistungen?", ["Außenbeitrag", "Nettoexporte", "Exportüberschuss"],
+      "Ein positiver Außenbeitrag erhöht das BIP, ein negativer senkt es.")
+calc("Konsum 1 800 Mrd. €, Investitionen 600 Mrd. €, Staatsausgaben 700 Mrd. €, Exporte 1 100 Mrd. €, Importe 1 000 Mrd. €. Wie hoch ist das BIP (Verwendungsseite)?",
+     "3200 Mrd. €", "1 800 + 600 + 700 + (1 100 − 1 000) = 3 200 Mrd. €.", "Außenbeitrag nicht vergessen.")
+calc("Das BIP beträgt 3 400 Mrd. €, Konsum 1 900 Mrd. €, Staatsausgaben 750 Mrd. €, Investitionen 650 Mrd. €. Wie hoch ist der Außenbeitrag?", "100 Mrd. €",
+     "Außenbeitrag = BIP − C − I − G = 3 400 − 1 900 − 650 − 750 = 100 Mrd. €.")
+mc("Wofür steht BIP?", ["Bruttoinlandsprodukt", "Bundesinvestitionsprogramm", "Basisinflationspunkt", "Bilanzierter Inlandspreis"], 0,
+   "Das BIP misst den Wert aller in einem Land in einem Zeitraum hergestellten Waren und Dienstleistungen (ohne Vorleistungen).")
+mc("Warum werden Vorleistungen beim BIP herausgerechnet?", ["Damit nichts doppelt gezählt wird", "Weil sie nichts kosten", "Weil sie nur im Ausland entstehen",
+   "Weil Vorleistungen keinen Wert haben"], 0,
+   "Vorleistungen (z. B. Mehl für Brot) stecken im Wert des Endprodukts schon drin. Würde man sie addieren, entstünde eine Doppelzählung.")
+calc("Ein Bäcker verkauft Brot im Wert von 80 000 €. Er hat Mehl und andere Vorleistungen für 30 000 € gekauft. Wie hoch ist seine Bruttowertschöpfung?", "50000 €",
+     "Bruttowertschöpfung = Produktionswert − Vorleistungen = 80 000 − 30 000 = 50 000 €.")
+match("Ordne die BIP-Berechnung der Sicht zu.",
+      [["Entstehungsrechnung", "Wertschöpfung der Wirtschaftsbereiche"], ["Verwendungsrechnung", "Konsum, Investitionen, Staat, Außenbeitrag"],
+       ["Verteilungsrechnung", "Arbeitnehmerentgelte sowie Unternehmens- und Vermögenseinkommen"]],
+      "Die drei Rechnungen führen (theoretisch) zum gleichen BIP: Was entsteht, wird verwendet und als Einkommen verteilt.")
+mc("Welche Aussage zu den drei Berechnungsarten des BIP stimmt?", ["Sie müssen im Prinzip zum gleichen Ergebnis führen", "Sie liefern völlig verschiedene Werte",
+   "Nur die Entstehungsrechnung ist erlaubt", "Die Verteilungsrechnung ignoriert Einkommen"], 0,
+   "Die Volkswirtschaftliche Gesamtrechnung stellt sicher, dass Entstehung, Verwendung und Verteilung konsistent sind.")
+mc("Was unterscheidet das nominale vom realen BIP?", ["Das reale BIP ist um Preisänderungen bereinigt", "Das nominale BIP ist um Preisänderungen bereinigt",
+   "Das reale BIP enthält nur Exporte", "Es gibt keinen Unterschied"], 0,
+   "Nominal wird zu aktuellen Preisen gerechnet, real zu konstanten Preisen eines Basisjahres. Wachstumsraten betrachtet man real.")
+calc("Das nominale BIP beträgt 3 150 Mrd. €, der Preisindex 105 (Basisjahr = 100). Wie hoch ist das reale BIP?", "3000 Mrd. €",
+     "Reales BIP = nominales BIP : Preisindex · 100 = 3 150 : 105 · 100 = 3 000 Mrd. €.")
+calc("Das nominale BIP steigt um 6 %, die Preise steigen um 4 %. Wie stark wächst das reale BIP ungefähr (in Prozentpunkten gerundet)?", "2 %",
+     "Näherung: reales Wachstum ≈ nominales Wachstum − Inflationsrate = 6 − 4 = 2 %.")
+calc("Das BIP einer Volkswirtschaft beträgt 3 600 Mrd. €, die Einwohnerzahl 80 Mio. Wie hoch ist das BIP pro Kopf?", "45000 €",
+     "3 600 000 Mio. € : 80 Mio. = 45 000 € je Einwohner.")
+mc("Welche Schwäche hat das BIP als Wohlstandsmaß?", ["Unbezahlte Arbeit, Schattenwirtschaft und Umweltschäden werden nicht richtig erfasst",
+   "Es misst nur den Konsum der Reichen", "Es enthält keinerlei Dienstleistungen", "Es wird nur alle zehn Jahre berechnet"], 0,
+   "Hausarbeit, Ehrenamt und Umweltzerstörung spiegeln sich nicht oder verzerrt wider. Auch Verteilung und Lebensqualität fehlen.")
+mc("Welcher Vorgang erhöht das BIP, obwohl er den Wohlstand nicht unbedingt verbessert?", ["Aufräumarbeiten nach einer Naturkatastrophe", "ein Spaziergang im Park",
+   "unbezahlte Pflege von Angehörigen", "ein Tauschgeschäft unter Nachbarn ohne Geld"], 0,
+   "Reparaturen und Aufräumen werden als Produktion gezählt, ersetzen aber nur Zerstörtes. Das BIP unterscheidet nicht zwischen „nützlich“ und „schädlich“.")
+mc("Was ist der Unterschied zwischen Bruttoinlandsprodukt und Bruttonationaleinkommen (BNE)?", ["Das BNE ist das BIP plus Saldo der Primäreinkommen mit dem Ausland",
+   "Das BNE ist immer kleiner als das BIP", "Das BNE enthält keine Exporte", "Es gibt keinen Unterschied"], 0,
+   "BIP: wo produziert wird (Inlandskonzept). BNE: wem das Einkommen zufließt (Inländerkonzept).")
+mc("Wie wird das Nettonationaleinkommen aus dem BNE berechnet?", ["BNE minus Abschreibungen", "BNE plus Abschreibungen", "BNE minus Exporte", "BNE plus Importe"], 0,
+   "Abschreibungen sind der Wertverlust des Kapitalstocks. Das Nettonationaleinkommen zeigt, was nach Ersatz des Verschleißes bleibt.")
+mc("Was bezeichnet das Volkseinkommen?", ["die Summe aller Einkommen aus Arbeit, Unternehmertätigkeit und Vermögen der Inländer",
+   "das Einkommen des Staates", "die Summe aller Kredite", "das Vermögen aller Haushalte"], 0,
+   "Das Volkseinkommen besteht aus Arbeitnehmerentgelt und Unternehmens- und Vermögenseinkommen.")
+mc("Was gehört zu den Bruttoinvestitionen?", ["Neuinvestitionen und Ersatzinvestitionen", "nur Spareinlagen", "Konsumausgaben der Haushalte", "Staatliche Transferleistungen"], 0,
+   "Bruttoinvestitionen = Neuinvestitionen (Erweiterung) + Ersatzinvestitionen (Ersatz von Verschleiß).")
+calc("Bruttoinvestitionen 620 Mrd. €, Abschreibungen (Ersatzinvestitionen) 450 Mrd. €. Wie hoch sind die Nettoinvestitionen?", "170 Mrd. €",
+     "Nettoinvestitionen = Bruttoinvestitionen − Abschreibungen = 620 − 450 = 170 Mrd. €.")
+tf("Sind die Nettoinvestitionen negativ, schrumpft der Kapitalstock einer Volkswirtschaft.", True,
+   "Richtig. Dann wird weniger investiert, als verschleißt. Der Kapitalstock wird kleiner.")
+mc("Wie beeinflusst Sparen den einfachen Wirtschaftskreislauf?", ["Es ist ein Abfluss, der den Konsum verringert, solange das Geld nicht investiert wird",
+   "Es erhöht immer sofort den Konsum", "Es hat keine Wirkung", "Es ist ein Zufluss in den Unternehmenssektor ohne Umweg"], 0,
+   "Sparen entzieht dem Kreislauf Kaufkraft. Über die Banken kann es als Kredit für Investitionen zurückfließen.")
+mc("Welche Bedingung muss im einfachen Kreislauf mit Sparen erfüllt sein, damit das Volkseinkommen konstant bleibt?", ["Investitionen = Sparen", "Konsum = Investitionen",
+   "Sparen = 0 und Investitionen = 0", "Steuern = Konsum"], 0,
+   "Was die Haushalte sparen, müssen die Unternehmen (über die Banken) investieren. Sonst sinkt die Nachfrage.")
+mc("Wie nennt man Einnahmen des Staates, die Haushalte und Unternehmen direkt auf Einkommen oder Gewinn zahlen?", ["direkte Steuern", "indirekte Steuern", "Transferleistungen", "Subventionen"], 0,
+   "Beispiele für direkte Steuern: Einkommensteuer, Körperschaftsteuer. Indirekte Steuern sind z. B. Umsatzsteuer und Energiesteuer.")
+match("Ordne die Steuer der Art zu.",
+      [["Einkommensteuer", "direkte Steuer"], ["Umsatzsteuer", "indirekte Steuer"], ["Körperschaftsteuer", "direkte Steuer auf Gewinne von Kapitalgesellschaften"],
+       ["Tabaksteuer", "indirekte Steuer (Verbrauchsteuer)"]],
+      "Direkte Steuern knüpfen an die Leistungsfähigkeit der Zahlenden an, indirekte werden über den Preis getragen.")
+mc("Wie wirkt der Staat im Kreislauf mit Steuern und Staatsausgaben?", ["Steuern entziehen Kaufkraft, Staatsausgaben führen sie wieder zu",
+   "Beides erhöht ausschließlich die Importe", "Beides ist ohne Wirkung", "Steuern erhöhen den Konsum, Ausgaben verringern ihn"], 0,
+   "Staatseinnahmen sind ein Abfluss, Staatsausgaben ein Zufluss. Ihr Saldo beeinflusst die Gesamtnachfrage.")
+match("Ordne die staatliche Zahlung der Bedeutung zu.",
+      [["Transferleistung", "Zahlung ohne unmittelbare Gegenleistung, z. B. Kindergeld"], ["Subvention", "finanzielle Hilfe für Unternehmen"],
+       ["Staatsverbrauch", "Ausgaben für Gehälter und Sachgüter des Staates"]],
+      "Transferleistungen und Subventionen zählen nicht zum BIP, weil keine Güter erzeugt werden. Der Staatsverbrauch zählt.")
+mc("Was versteht man unter gesamtwirtschaftlicher Nachfrage?", ["die Summe der Nachfrage von Haushalten, Unternehmen, Staat und Ausland", "nur die Konsumnachfrage",
+   "nur die Exporte", "die Nachfrage nach Arbeit"], 0,
+   "AD = C + I + G + X (aus Sicht der Güternachfrage), abzüglich der Importe, die ins Ausland fließen.")
+mc("Was ist ein expansiver Effekt im Kreislaufmodell?", ["Er erhöht Nachfrage und Einkommen", "Er senkt die Nachfrage", "Er verändert nichts", "Er erhöht nur die Preise"], 0,
+   "Expansiv = ausweitend: z. B. mehr Staatsausgaben, höhere Exporte, Steuersenkung. Kontraktiv = einschränkend.")
+match("Ordne den Vorgang dem Effekt zu.",
+      [["Der Staat senkt die Einkommensteuer", "expansiv"], ["Exporte brechen ein", "kontraktiv"]],
+      "Maßgeblich ist die Wirkung auf die gesamtwirtschaftliche Nachfrage.")
+mc("Welche Wirkungskette beschreibt einen kontraktiven Effekt?", ["Exporte sinken → Aufträge sinken → Einkommen sinken → Konsum sinkt",
+   "Staatsausgaben steigen → Aufträge steigen → Einkommen steigen", "Löhne steigen → Konsum steigt", "Steuern sinken → Konsum steigt"], 0,
+   "Ein Rückgang der Nachfrage pflanzt sich über Aufträge, Beschäftigung und Einkommen durch die Wirtschaft fort.")
+order("Ordne die Wirkungskette nach einer Senkung der Einkommensteuer.",
+      ["verfügbares Einkommen der Haushalte steigt", "Konsumnachfrage steigt", "Unternehmen erhalten mehr Aufträge", "Produktion und Beschäftigung steigen"],
+      "Die Entlastung wirkt erst auf das Einkommen, dann auf die Nachfrage und schließlich auf Produktion und Beschäftigung.")
+mc("Was beschreibt der Multiplikatoreffekt?", ["Eine Änderung der Nachfrage verändert das Volkseinkommen um ein Vielfaches", "Preise verdoppeln sich bei jeder Steuererhöhung",
+   "Die Geldmenge wächst durch Vermehrung der Banknoten", "Exporte werden mit Importen multipliziert"], 0,
+   "Zusätzliche Ausgaben werden zu Einkommen anderer, die einen Teil wieder ausgeben. So wirkt der erste Impuls mehrfach.")
+tf("Der Multiplikator ist umso größer, je höher die Konsumquote (marginale Konsumneigung) ist.", True,
+   "Richtig. Je mehr jedes zusätzliche Einkommen ausgegeben wird, desto stärker wirkt der Impuls weiter.")
+calc("Die marginale Konsumquote beträgt 0,8. Wie hoch ist der einfache Multiplikator k = 1 : (1 − c)?", "5", "k = 1 : (1 − 0,8) = 1 : 0,2 = 5.")
+calc("Die marginale Konsumquote beträgt 0,75. Wie hoch ist der Multiplikator?", "4", "k = 1 : (1 − 0,75) = 1 : 0,25 = 4.")
+calc("Der Staat investiert zusätzlich 10 Mrd. €. Der Multiplikator beträgt 4. Um wie viel steigt das Volkseinkommen insgesamt?", "40 Mrd. €",
+     "ΔY = k · ΔI = 4 · 10 = 40 Mrd. €.")
+calc("Die marginale Sparquote beträgt 0,2. Wie hoch ist der Multiplikator (k = 1 : Sparquote)?", "5", "k = 1 : s = 1 : 0,2 = 5.")
+mc("Welche Aussage zum Multiplikator stimmt, wenn die Haushalte mehr sparen (höhere Sparquote)?", ["Der Multiplikator sinkt", "Der Multiplikator steigt", "Er bleibt gleich",
+   "Er wird negativ"], 0,
+   "Je mehr vom zusätzlichen Einkommen gespart wird, desto weniger fließt in neue Nachfrage. Die Kette bricht früher ab.")
+mc("Welcher Faktor schwächt den Multiplikator in einer offenen Volkswirtschaft zusätzlich?", ["hohe Importneigung", "hohe Exportneigung", "Nachfrage nach inländischen Gütern",
+   "höhere Investitionen"], 0,
+   "Wird zusätzliches Einkommen für Importe ausgegeben, fließt Nachfrage ins Ausland ab und erreicht heimische Unternehmen nicht.")
+mc("Der Multiplikator wirkt auch in umgekehrter Richtung. Was geschieht bei einem Rückgang der Investitionen um 10 Mrd. € und k = 3?", ["Das Volkseinkommen sinkt um 30 Mrd. €",
+   "Das Volkseinkommen sinkt um 3 Mrd. €", "Das Volkseinkommen steigt um 30 Mrd. €", "Nichts ändert sich"], 0,
+   "ΔY = k · ΔI = 3 · (−10) = −30 Mrd. €. Der Multiplikator verstärkt Abschwünge.")
+mc("Was ist ein Beispiel für einen realen Ausgleichsmechanismus in der Volkswirtschaft?", ["Preisbewegungen und Mengenanpassungen gleichen Nachfrage und Angebot aus",
+   "Der Staat druckt zusätzlich Geld", "Die Zentralbank ändert den Leitzins", "Die Bank vergibt Kredite"], 0,
+   "Reale Mechanismen wirken über Güter, Preise und Einkommen. Monetäre Mechanismen wirken über Geldmenge und Zinsen.")
+mc("Welcher Zusammenhang gilt in einer geschlossenen Volkswirtschaft ohne Staat im Gleichgewicht (ex post)?", ["Sparen = Investieren", "Konsum = Sparen", "Import = Export",
+   "Steuern = Subventionen"], 0,
+   "Das Einkommen wird entweder konsumiert oder gespart. Die Produktion besteht aus Konsum- und Investitionsgütern. Daher gilt S = I.")
+tf("Importe erhöhen das BIP, weil importierte Güter im Inland gekauft werden.", False,
+   "Falsch. Importe werden bei der Verwendungsrechnung abgezogen, weil sie nicht im Inland produziert wurden.")
+mc("Welche Aussage über die volkswirtschaftliche Gesamtrechnung (VGR) ist richtig?", ["Sie erfasst Produktion, Einkommen und Verwendung einer Volkswirtschaft systematisch",
+   "Sie erfasst nur Staatsausgaben", "Sie wird von jedem Unternehmen einzeln für sein Finanzamt erstellt", "Sie enthält nur Preise, keine Mengen"], 0,
+   "Das Statistische Bundesamt berechnet die VGR. Sie ist die Datengrundlage der Wirtschaftspolitik.")
+mc("Wieso ist die Verteilungsrechnung für die Sozialpolitik wichtig?", ["Sie zeigt, wie das Volkseinkommen auf Arbeit und Kapital aufgeteilt wird",
+   "Sie misst die Inflation", "Sie bestimmt den Leitzins", "Sie berechnet Steuern der Unternehmen"], 0,
+   "Die Lohnquote (Anteil der Arbeitnehmerentgelte) sagt etwas über die Verteilung zwischen Arbeit und Kapital.")
+calc("Das Volkseinkommen beträgt 2 400 Mrd. €, die Arbeitnehmerentgelte 1 680 Mrd. €. Wie hoch ist die Lohnquote?", "70 %",
+     "Lohnquote = Arbeitnehmerentgelt : Volkseinkommen · 100 = 1 680 : 2 400 · 100 = 70 %.")
+cloze("Konsum, Investitionen, Staatsausgaben und ___ bilden zusammen die ___ des Bruttoinlandsprodukts.",
+      [["Außenbeitrag", "Nettoexporte", "Exporte minus Importe"], ["Verwendung"]],
+      "Die Verwendungsrechnung zeigt, wofür die produzierten Güter eingesetzt werden.")
+cloze("Ein ___ Effekt erhöht die gesamtwirtschaftliche Nachfrage, ein ___ Effekt senkt sie.",
+      [["expansiver", "expansiv"], ["kontraktiver", "kontraktiv"]], "Expansiv = ausweitend, kontraktiv = zusammenziehend.")
+free("Entwickle eine Wirkungskette im Kreislaufmodell: Die Exporte eines Landes steigen deutlich. Beschreibe die Folgen für Unternehmen, Haushalte und Staat.",
+     "Höhere Exporte → Exportunternehmen erhalten mehr Aufträge, produzieren mehr und stellen ein → Löhne und Einkommen steigen → Haushalte konsumieren mehr → "
+     "weitere Aufträge (Multiplikator). Der Staat nimmt mehr Steuern und Sozialbeiträge ein. Teil des Einkommens fließt über Importe oder Sparen ab.",
+     ["Wirkungskette in mehreren Schritten", "Unternehmen, Haushalte und Staat genannt", "Abfluss oder Multiplikator erwähnt"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Konjunktur, Wirtschaftspolitik, Staatshaushalt
+topic("konjunkturpolitik")
+mc("Welche Arten wirtschaftlicher Schwankungen unterscheidet man?", ["saisonale, konjunkturelle und langfristige (Trend-)Schwankungen",
+   "nur kurzfristige Preisschwankungen", "nur Schwankungen der Währung", "nur Schwankungen der Arbeitslosigkeit"], 0,
+   "Saisonale Schwankungen wiederholen sich jährlich, konjunkturelle verlaufen in mehrjährigen Wellen, der Trend beschreibt die langfristige Richtung.")
+match("Ordne die Schwankung der Ursache zu.",
+      [["saisonal", "Weihnachtsgeschäft im Einzelhandel"], ["konjunkturell", "mehrjähriger Wechsel von Boom und Abschwung"], ["Trend", "langfristiges Wachstum durch technischen Fortschritt"]],
+      "Nur die konjunkturellen Schwankungen sind Gegenstand der Konjunkturpolitik im engeren Sinn.")
+mc("Welche Phasen hat der idealtypische Konjunkturzyklus?", ["Aufschwung, Boom, Abschwung, Depression (Tiefpunkt)", "Inflation, Deflation, Stagnation, Wachstum",
+   "Planung, Produktion, Verkauf, Gewinn", "Frühling, Sommer, Herbst, Winter"], 0,
+   "Der Zyklus durchläuft Expansion (Aufschwung, Boom) und Kontraktion (Abschwung, Rezession, Depression/Tiefpunkt).")
+order("Ordne die Phasen des Konjunkturzyklus nacheinander (ab dem Tiefpunkt).",
+      ["Tiefpunkt", "Aufschwung", "Hochkonjunktur (Boom)", "Abschwung"], "Nach dem Tiefpunkt folgt der Aufschwung, dann der Boom, schließlich der Abschwung. Dann beginnt der Zyklus von vorn.")
+match("Ordne das Merkmal der Konjunkturphase zu.",
+      [["Aufschwung", "Auslastung und Investitionen steigen, Arbeitslosigkeit sinkt"], ["Boom", "Kapazitäten voll ausgelastet, Preise und Zinsen steigen"],
+       ["Abschwung", "Nachfrage und Gewinne sinken, Entlassungen beginnen"], ["Tiefpunkt (Depression)", "Produktion niedrig, Arbeitslosigkeit hoch, Preise stagnieren"]],
+      "Die Phasen unterscheiden sich in Auslastung, Beschäftigung, Preisen und Zinsen.")
+mc("Wann spricht man häufig von einer technischen Rezession?", ["Wenn das reale BIP in zwei aufeinanderfolgenden Quartalen sinkt",
+   "Wenn die Preise in einem Monat steigen", "Wenn die Arbeitslosenquote 5 % übersteigt", "Wenn der Leitzins auf null sinkt"], 0,
+   "Das ist eine übliche Faustregel für den Beginn einer Rezession.")
+tf("Eine Rezession bedeutet, dass die Wirtschaft nur langsamer wächst als im Vorjahr.", False,
+   "Falsch. Bei einer Rezession schrumpft die Wirtschaftsleistung (negatives Wachstum). Ein langsameres Wachstum ist noch keine Rezession.")
+mc("Wie unterscheidet man Konjunkturindikatoren nach dem zeitlichen Verlauf?", ["Früh-, Präsenz- und Spätindikatoren", "Ex-ante- und Ex-post-Indikatoren",
+   "Binnen- und Außenindikatoren", "Mengen- und Preisindikatoren"], 0,
+   "Frühindikatoren eilen der Konjunktur voraus, Präsenzindikatoren laufen gleichzeitig, Spätindikatoren folgen mit Verzögerung.")
+match("Ordne den Indikator der Gruppe zu.",
+      [["Auftragseingänge in der Industrie", "Frühindikator"], ["Kapazitätsauslastung", "Präsenzindikator"], ["Arbeitslosenquote", "Spätindikator"]],
+      "Aufträge kündigen künftige Produktion an. Die Arbeitslosigkeit reagiert erst mit Verzögerung auf die Konjunktur.")
+mc("Welcher Indikator gehört zu den Frühindikatoren?", ["Geschäftserwartungen der Unternehmen (z. B. ifo-Index)", "Arbeitslosenquote", "Inflationsrate", "Lohnstückkosten"], 0,
+   "Erwartungen und Baugenehmigungen zeigen künftige Entwicklung. Die anderen Größen folgen der Konjunktur.")
+mc("Welche Entwicklung deutet auf den Boom hin?", ["Die Kapazitätsauslastung liegt sehr hoch und die Preise steigen", "Die Arbeitslosigkeit steigt stark",
+   "Die Produktion sinkt in allen Branchen", "Die Zinsen fallen auf null"], 0,
+   "Im Boom ist die Nachfrage hoch, Engpässe treiben Preise und Löhne nach oben.")
+mc("Welche Folge hat ein Abschwung typischerweise für den Staatshaushalt?", ["Steuereinnahmen sinken, Sozialausgaben steigen", "Steuereinnahmen steigen stark",
+   "Die Staatsausgaben sinken automatisch", "Der Staat hat weniger Aufgaben"], 0,
+   "Weniger Einkommen und Gewinne bedeuten geringere Steuern. Mehr Arbeitslose bedeuten höhere Sozialausgaben.")
+mc("Was sind automatische Stabilisatoren?", ["Regelungen, die ohne neue Entscheidung Konjunkturausschläge abmildern, z. B. Arbeitslosengeld",
+   "Beschlüsse der Notenbank in einer Krise", "Staatliche Preisobergrenzen", "Zölle auf Importe"], 0,
+   "Im Abschwung sinken die Steuern und steigen die Transferleistungen. Das stützt die Nachfrage ohne neues Gesetz.")
+mc("Wie wirkt die progressive Einkommensteuer als automatischer Stabilisator?", ["Im Boom steigt die Steuerlast überproportional und dämpft die Nachfrage",
+   "Sie erhöht im Abschwung die Steuerlast", "Sie hat keinen Konjunktureffekt", "Sie senkt im Boom die Steuerlast"], 0,
+   "Steigende Einkommen werden stärker besteuert, sinkende entlastet. Das glättet die Nachfrage.")
+match("Ordne die wirtschaftspolitische Richtung ihrem Grundgedanken zu.",
+      [["nachfrageorientiert", "Der Staat soll die Gesamtnachfrage steuern"], ["angebotsorientiert", "Gute Bedingungen für Unternehmen schaffen Wachstum"]],
+      "Beide Konzepte setzen an unterschiedlichen Ursachen von Konjunkturproblemen an.")
+mc("Welche Denkrichtung steht hinter dem Fiskalismus (Nachfragepolitik)?", ["John Maynard Keynes", "Milton Friedman", "Adam Smith", "Karl Marx"], 0,
+   "Keynes sah die Nachfrage als Engpass und forderte staatliche Nachfrage in der Krise. Friedman steht für den Monetarismus.")
+mc("Welche Denkrichtung steht für den Monetarismus?", ["Milton Friedman", "John Maynard Keynes", "Ludwig Erhard", "Thomas Piketty"], 0,
+   "Der Monetarismus sieht die Geldmenge als wichtigste Größe und fordert eine regelgebundene Geldpolitik.")
+mc("Was besagt das saysche Theorem?", ["Jedes Angebot schafft sich seine eigene Nachfrage", "Jede Nachfrage schafft sich ihr Angebot",
+   "Der Staat muss die Nachfrage lenken", "Zinsen steuern allein die Konjunktur"], 0,
+   "Nach Jean-Baptiste Say entsteht durch Produktion Einkommen, das wieder Nachfrage erzeugt. Dauerhafte Nachfragelücken gibt es demnach nicht. Keynes bestritt das.")
+mc("Was bedeutet deficit spending?", ["Der Staat erhöht seine Ausgaben über die Einnahmen hinaus, finanziert durch Kredite, um die Nachfrage zu stützen",
+   "Der Staat spart möglichst viel", "Der Staat verkauft Staatsbesitz", "Der Staat erhöht Steuern, um Schulden zu tilgen"], 0,
+   "Es ist ein Instrument der nachfrageorientierten Politik im Abschwung. Im Aufschwung sollen die Schulden wieder abgebaut werden.")
+match("Ordne das Merkmal der Politikrichtung zu.",
+      [["Fiskalismus", "Staatsausgaben und Steuern steuern die Nachfrage"], ["Monetarismus", "stetiges Geldmengenwachstum sichert stabile Preise"],
+       ["Neoklassische Angebotspolitik", "Steuersenkungen, Deregulierung und Flexibilität verbessern Produktionsbedingungen"]],
+      "Jede Richtung betont ein anderes Instrument. In der Praxis werden sie oft gemischt.")
+mc("Welche Maßnahme gehört zur angebotsorientierten Wirtschaftspolitik?", ["Senkung der Unternehmensteuern und Abbau bürokratischer Hürden",
+   "ein staatliches Konjunkturprogramm mit Schulden", "Erhöhung von Transferleistungen zur Stützung des Konsums", "Kaufprämien für Konsumenten"], 0,
+   "Angebotspolitik soll die Investitionsbedingungen verbessern. Konjunkturprogramme und Kaufprämien setzen an der Nachfrage an.")
+mc("Welche Maßnahme ist typisch für nachfrageorientierte Politik in einer Rezession?", ["zusätzliche Staatsinvestitionen und Steuersenkungen für Haushalte",
+   "höhere Steuern und Ausgabenkürzungen", "Abbau von Arbeitnehmerrechten", "Verringerung der Geldmenge"], 0,
+   "Der Staat soll die ausfallende private Nachfrage ersetzen und so Produktion und Beschäftigung stützen.")
+mc("Was bedeutet antizyklische Haushaltspolitik?", ["Im Abschwung mehr ausgeben, im Boom sparen", "Immer mehr ausgeben", "Im Boom mehr ausgeben, im Abschwung sparen", "Nie Schulden machen"], 0,
+   "Der Staat wirkt dem Konjunkturverlauf entgegen. Er dämpft den Boom und stützt den Abschwung.")
+mc("Was bedeutet prozyklische Haushaltspolitik?", ["Der Staat verstärkt die Konjunkturlage, z. B. kürzt im Abschwung die Ausgaben", "Der Staat wirkt dem Zyklus entgegen",
+   "Der Staat ändert nichts", "Der Staat steuert nur die Geldmenge"], 0,
+   "Sparen im Abschwung verschärft die Krise, Mehrausgaben im Boom heizen ihn an.")
+tf("Ein Konjunkturprogramm im Boom, das die Nachfrage noch weiter erhöht, wäre prozyklisch.", True,
+   "Richtig. Im Boom würde es Überhitzung und Inflation verstärken. Antizyklisch wäre eine Dämpfung.")
+mc("Was meint der Begriff „Timelag“ in der Wirtschaftspolitik?", ["Zeitverzögerung zwischen Problem, Erkennen, Entscheiden und Wirkung einer Maßnahme", "Zeitunterschied zwischen zwei Börsen",
+   "Verspätete Lieferung von Waren", "die Laufzeit eines Kredits"], 0,
+   "Man unterscheidet Erkennungs-, Entscheidungs- und Wirkungsverzögerung. Das kann dazu führen, dass Maßnahmen zu spät greifen und prozyklisch wirken.")
+match("Ordne den Timelag der Bedeutung zu.",
+      [["Erkennungslag", "Die Konjunkturwende wird erst spät festgestellt"], ["Entscheidungslag", "Politik braucht Zeit, um sich zu einigen"],
+       ["Wirkungslag", "Die Maßnahme entfaltet erst nach Monaten ihre Wirkung"]],
+      "Alle drei Verzögerungen erschweren die Feinsteuerung der Konjunktur.")
+mc("Was beschreibt der Crowding-out-Effekt?", ["Staatliche Kreditaufnahme verdrängt private Investitionen, z. B. über höhere Zinsen", "Der Staat verdrängt Importe",
+   "Banken verdrängen den Staat vom Markt", "Haushalte verdrängen den Konsum"], 0,
+   "Nimmt der Staat viel Geld am Kapitalmarkt auf, kann der Zins steigen, sodass private Investitionen unattraktiver werden.")
+mc("Welches Problem kann bei dauerhaft hohen Staatsschulden entstehen?", ["hohe Zinslasten schränken künftige Handlungsspielräume ein",
+   "Sie führen immer zu Wirtschaftswachstum", "Sie senken automatisch die Inflation", "Sie erhöhen die Zahl der Beitragszahler"], 0,
+   "Zinszahlungen belasten künftige Haushalte, Mittel für Bildung oder Infrastruktur fehlen.")
+mc("Was sind konsumtive Staatsausgaben?", ["Ausgaben für laufenden Betrieb, z. B. Gehälter im öffentlichen Dienst", "Ausgaben für neue Brücken",
+   "Ausgaben für Forschungsgebäude", "Ausgaben für neue Schienen"], 0,
+   "Investive Ausgaben schaffen dauerhaft Vermögen (Infrastruktur, Bildung). Konsumtive verbrauchen sich im laufenden Jahr.")
+match("Ordne die Staatsausgabe der Art zu.",
+      [["Bau einer neuen Brücke", "investive Ausgabe"], ["Gehälter für Verwaltungsangestellte", "konsumtive Ausgabe"], ["Zahlung von Kindergeld", "Transferleistung"]],
+      "Investive Ausgaben erhöhen den Kapitalstock und das Wachstumspotenzial.")
+mc("Welche Einnahme ist die ertragreichste des Bundes?", ["Steuern (z. B. Umsatzsteuer und Lohn-/Einkommensteuer)", "Kredite der EZB", "Gebühren für Ausweise", "Bußgelder"], 0,
+   "Steuern machen den größten Teil der Einnahmen aus. Kredite sind keine Einnahmen im engeren Sinn, sondern Finanzierung eines Defizits.")
+mc("Wie nennt man die Differenz zwischen Einnahmen und Ausgaben des Staates in einem Jahr?", ["Haushaltssaldo (Überschuss oder Defizit)", "Außenbeitrag", "Konsumquote", "Schuldenstand"], 0,
+   "Ist der Saldo negativ, liegt ein Defizit vor. Die Summe vergangener Defizite ergibt den Schuldenstand.")
+calc("Der Staat nimmt 820 Mrd. € ein und gibt 860 Mrd. € aus. Wie hoch ist das Defizit?", "40 Mrd. €", "860 − 820 = 40 Mrd. € Defizit.")
+calc("Das BIP beträgt 4000 Mrd. €, das Staatsdefizit 100 Mrd. €. Wie hoch ist die Defizitquote?", "2,5 %", "100 : 4000 · 100 = 2,5 %. Der Maastricht-Wert liegt bei maximal 3 %.")
+calc("Die Staatsverschuldung beträgt 2400 Mrd. €, das BIP 4000 Mrd. €. Wie hoch ist die Schuldenquote?", "60 %",
+     "2400 : 4000 · 100 = 60 %. Das ist der Referenzwert der Maastricht-Kriterien.")
+mc("Welche Referenzwerte nennen die Maastricht-Kriterien für Staatsdefizit und Schuldenstand?", ["3 % und 60 % des BIP", "6 % und 30 % des BIP", "1 % und 100 % des BIP", "10 % und 80 % des BIP"], 0,
+   "Das jährliche Defizit soll höchstens 3 % des BIP betragen, der Schuldenstand höchstens 60 % des BIP.")
+mc("Was regelt die Schuldenbremse im Grundgesetz für den Bund?", ["Das strukturelle Defizit darf höchstens 0,35 % des BIP betragen", "Der Bund darf überhaupt keine Kredite aufnehmen",
+   "Die Schulden dürfen jährlich um 10 % steigen", "Die Länder dürfen unbegrenzt Schulden aufnehmen"], 0,
+   "Die Schuldenbremse (Art. 109, 115 GG) begrenzt die Neuverschuldung. Ausnahmen gibt es bei Naturkatastrophen und Notlagen und bei Konjunktureinbrüchen.")
+tf("Die Schuldenbremse erlaubt dem Bund in schweren Krisen unter bestimmten Bedingungen Ausnahmen.", True,
+   "Richtig. Bei Naturkatastrophen und außergewöhnlichen Notlagen kann der Bundestag eine Ausnahme beschließen, mit Tilgungsplan.")
+mc("Wer entscheidet in der Eurozone über den Leitzins?", ["der EZB-Rat", "die Bundesregierung", "der Deutsche Bundestag", "der Internationale Währungsfonds"], 0,
+   "Die Europäische Zentralbank steuert die Geldpolitik der Eurozone unabhängig von Regierungen.")
+mc("Was ist das vorrangige Ziel der EZB?", ["Preisstabilität", "Vollbeschäftigung", "Exportüberschüsse", "Staatsfinanzierung"], 0,
+   "Nach dem EU-Vertrag ist die Preisstabilität das Hauptziel. Darüber hinaus unterstützt die EZB die allgemeine Wirtschaftspolitik, wenn dies das Ziel nicht gefährdet.")
+mc("Wie wirkt eine Senkung des Leitzinses typischerweise?", ["Kredite werden günstiger, Investitionen und Konsum können steigen", "Kredite werden teurer",
+   "Die Geldmenge sinkt", "Die Preise sinken sofort"], 0,
+   "Niedrigere Zinsen verbilligen Kredite und regen die Nachfrage an. Das ist expansive Geldpolitik.")
+match("Ordne das geldpolitische Instrument der Wirkung zu.",
+      [["Leitzins (Hauptrefinanzierungssatz)", "Preis, zu dem sich Banken kurzfristig bei der Zentralbank Geld leihen"], ["Mindestreserve", "Banken müssen einen Teil der Einlagen bei der Zentralbank halten"],
+       ["Offenmarktgeschäft", "Zentralbank kauft oder verkauft Wertpapiere gegen Zentralbankgeld"], ["Einlagefazilität", "Banken parken überschüssiges Geld bei der Zentralbank"]],
+      "Die EZB steuert mit diesen Instrumenten Zinsen und Liquidität im Bankensystem.")
+mc("Was unterscheidet Mengentender und Zinstender?", ["Beim Mengentender ist der Zins fest und die Banken nennen Mengen, beim Zinstender bieten sie Zinsen",
+   "Mengentender sind verboten", "Zinstender legen die Menge fest", "Es gibt keinen Unterschied"], 0,
+   "Beim Mengentender steht der Zinssatz fest. Beim Zinstender bieten Banken Zinssätze und Mengen, die Zentralbank wählt die höchsten Gebote.")
+mc("Warum sind geldpolitische Maßnahmen nicht immer wirksam?", ["Banken können die Kredite trotz niedriger Zinsen nicht vergeben oder Unternehmen fragen keine nach",
+   "Zinsänderungen wirken immer sofort", "Geldpolitik hat nie Nebenwirkungen", "Der Staat ändert den Zins per Gesetz"], 0,
+   "Bei schlechter Stimmung („Liquiditätsfalle“) helfen niedrige Zinsen kaum. Es gibt auch Zeitverzögerungen.")
+mc("Welche Folge hat hohe Inflation für Sparer, wenn der Zins niedriger als die Inflationsrate ist?", ["Die Kaufkraft ihrer Ersparnisse sinkt (negativer Realzins)",
+   "Die Kaufkraft steigt", "Die Ersparnisse wachsen schneller", "Nichts verändert sich"], 0,
+   "Realzins ≈ Nominalzins − Inflationsrate. Ist er negativ, verlieren Sparguthaben an Wert.")
+calc("Der Nominalzins beträgt 2 %, die Inflationsrate 3,5 %. Wie hoch ist der Realzins (näherungsweise)?", "-1,5 %", "Realzins ≈ 2 − 3,5 = −1,5 %.")
+mc("Wie ist die Wirkung eines Konjunkturpakets im Boom, wenn die Kapazitäten bereits voll ausgelastet sind?", ["Es treibt vor allem die Preise und kaum die Produktion",
+   "Es erhöht die Produktion kräftig", "Es senkt die Preise", "Es senkt die Arbeitslosigkeit stark"], 0,
+   "Ohne freie Kapazitäten kann das Angebot nicht mehr wachsen. Die zusätzliche Nachfrage führt zu Preissteigerungen.")
+mc("Wirtschaftswachstum und Nachhaltigkeit können im Konflikt stehen. Welcher Begriff beschreibt die Idee, Wohlstand nicht mehr an Wachstum zu koppeln?", ["Postwachstum (Degrowth)", "Stagflation", "Protektionismus", "Fiskalismus"], 0,
+   "Postwachstumskonzepte fordern, ökologische Grenzen höher zu gewichten als BIP-Wachstum. Ihre Realisierbarkeit ist umstritten.")
+cloze("Der Staat nutzt in der Konjunkturpolitik die ___ (Einnahmen und Ausgaben des Staates) und die Zentralbank die ___.",
+      [["Fiskalpolitik", "Finanzpolitik"], ["Geldpolitik"]], "Fiskal- und Geldpolitik sind die beiden Säulen der Konjunkturpolitik.")
+cloze("Im Aufschwung sinkt die ___ , im Abschwung steigt sie. Dabei reagiert sie als ___ verzögert.",
+      [["Arbeitslosigkeit", "Arbeitslosenquote"], ["Spätindikator"]], "Die Arbeitslosenquote folgt der Konjunktur mit Verzögerung.")
+free("Ein Land steckt in einer Rezession. Vergleiche, wie eine nachfrageorientierte und eine angebotsorientierte Politik darauf reagieren würden, und beurteile kurz, welche Maßnahme schneller wirkt.",
+     "Nachfrageorientiert: Staat erhöht Investitionen, senkt Steuern für Haushalte, Transferleistungen steigen; wirkt relativ schnell auf die Nachfrage, belastet aber den Haushalt (Schulden). "
+     "Angebotsorientiert: Unternehmenssteuern senken, Bürokratie abbauen, Arbeitsmarkt flexibilisieren; wirkt eher langfristig, weil Unternehmen erst investieren müssen. In der akuten Rezession wirken Nachfragemaßnahmen meist schneller.",
+     ["mindestens zwei Maßnahmen je Richtung", "Vergleich der Wirkungsgeschwindigkeit", "begründetes Urteil"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Unternehmen, Rechtsformen, Kosten, Break-even
+topic("betrieb_kosten")
+mc("Welches Motiv nennt man häufig bei einer Unternehmensgründung?", ["Selbstständigkeit und die Chance, eigene Ideen umzusetzen", "Pflicht durch das Finanzamt",
+   "automatische staatliche Zuweisung", "Verbot einer Anstellung"], 0,
+   "Typische Motive: eigenes Einkommen, Unabhängigkeit, Selbstverwirklichung, Chance auf Gewinn.")
+mc("Welches Risiko trägt ein Existenzgründer besonders?", ["Er haftet mit seinem Kapital und kann sein Einkommen verlieren, wenn die Idee scheitert",
+   "Er hat nie Konkurrenz", "Er erhält garantiert Gewinn", "Er muss keine Steuern zahlen"], 0,
+   "Gründer tragen das unternehmerische Risiko: Verluste, Kreditschulden und unsichere Einnahmen.")
+mc("Was ist ein Businessplan?", ["ein schriftliches Konzept zu Idee, Markt, Finanzen und Organisation eines Vorhabens", "ein Mietvertrag für die Geschäftsräume",
+   "eine Steuererklärung", "ein Tarifvertrag"], 0,
+   "Der Businessplan dient der eigenen Planung und überzeugt Kreditgeber und Investoren.")
+mc("Was ist eine Innovation im wirtschaftlichen Sinn?", ["eine neue Idee, die erfolgreich in Produkt, Verfahren oder Dienstleistung umgesetzt wird", "jede neue Idee, auch wenn sie nie genutzt wird",
+   "ein Patent allein", "ein Nachbau eines Produkts"], 0,
+   "Entscheidend ist die Markteinführung. Eine Erfindung allein (Invention) wird erst durch die Umsetzung zur Innovation.")
+match("Ordne die Innovationsart dem Beispiel zu.",
+      [["Produktinnovation", "ein neues Elektroauto kommt auf den Markt"], ["Prozessinnovation", "ein Betrieb nutzt ein neues, effizienteres Fertigungsverfahren"],
+       ["soziale Innovation", "neue Form der Zusammenarbeit, z. B. Sharing-Modelle"]],
+      "Innovationen betreffen Produkte, Prozesse oder die Organisation des Zusammenlebens.")
+match("Ordne den Standortfaktor der Art zu.",
+      [["Verkehrsanbindung", "harter Standortfaktor"], ["Kulturangebot und Wohnqualität", "weicher Standortfaktor"], ["Steuern und Fördermittel", "harter Standortfaktor (Kosten)"]],
+      "Harte Faktoren sind messbar und kostenwirksam. Weiche Faktoren beeinflussen die Zufriedenheit, vor allem der Beschäftigten.")
+mc("Welcher Standortfaktor ist für eine Brauerei mit hohem Wasserverbrauch besonders wichtig?", ["Zugang zu Wasser", "ein großes Kulturangebot", "viele Bürogebäude", "Nähe zum Flughafen"], 0,
+   "Der Standort richtet sich nach dem wichtigsten Faktor des Betriebs, hier der Rohstoffversorgung.")
+mc("Was ist der Unterschied zwischen gewinnorientierten und gemeinnützigen Unternehmen?", ["Gemeinnützige Organisationen verfolgen vor allem gemeinwohlorientierte Zwecke und schütten Gewinne nicht an Eigentümer aus",
+   "Gemeinnützige Unternehmen zahlen keine Löhne", "Gewinnorientierte Unternehmen verfolgen keine Ziele", "Es gibt keinen Unterschied"], 0,
+   "Beispiele für gemeinnützige Organisationen: e. V., gGmbH, Stiftungen. Gewinne werden für den Satzungszweck verwendet.")
+mc("Was bedeutet Corporate Social Responsibility (CSR)?", ["Ein Unternehmen übernimmt freiwillig soziale und ökologische Verantwortung", "ein gesetzlich vorgeschriebener Jahresabschluss",
+   "ein besonderer Steuertarif", "eine Werbeaktion"], 0,
+   "CSR geht über gesetzliche Pflichten hinaus, z. B. faire Lieferketten, Klimaschutz, Engagement vor Ort.")
+mc("Welche Rechtsform haftet der Inhaber mit seinem gesamten Privatvermögen?", ["Einzelunternehmen", "GmbH", "AG", "UG (haftungsbeschränkt)"], 0,
+   "Beim Einzelunternehmen gibt es keine Trennung zwischen privatem und geschäftlichem Vermögen.")
+match("Ordne die Rechtsform der Haftung zu.",
+      [["Einzelunternehmen", "Inhaber haftet unbeschränkt"], ["OHG", "alle Gesellschafter haften unbeschränkt und solidarisch"],
+       ["GmbH", "Haftung grundsätzlich auf das Gesellschaftsvermögen beschränkt"], ["KG", "Komplementär unbeschränkt, Kommanditist bis zur Einlage"]],
+      "Die Haftung ist ein zentrales Kriterium bei der Wahl der Rechtsform.")
+mc("Wie hoch ist das gesetzliche Mindest-Stammkapital einer GmbH?", ["25 000 €", "1 €", "50 000 €", "500 000 €"], 0,
+   "§ 5 GmbHG: Mindeststammkapital 25 000 €. Die UG (haftungsbeschränkt) kann ab 1 € gegründet werden.",
+   "Die Aktiengesellschaft braucht 50 000 €.")
+mc("Wie hoch ist das gesetzliche Mindest-Grundkapital einer Aktiengesellschaft?", ["50 000 €", "25 000 €", "1 €", "1 Mio. €"], 0,
+   "§ 7 AktG: Das Grundkapital beträgt mindestens 50 000 €.")
+mc("Wie wird eine GmbH wirksam gegründet?", ["Gesellschaftsvertrag in notarieller Form und Eintragung ins Handelsregister", "Mündliche Absprache der Gesellschafter",
+   "Eintragung im Melderegister", "Antrag bei der Industrie- und Handelskammer allein"], 0,
+   "Der Gesellschaftsvertrag muss notariell beurkundet werden. Mit der Eintragung im Handelsregister entsteht die GmbH als juristische Person.")
+mc("Was ist ein Kommanditist?", ["Gesellschafter einer KG, der nur mit seiner Einlage haftet", "Geschäftsführer einer GmbH", "Aktionär einer AG", "Vollhafter einer OHG"], 0,
+   "Der Komplementär führt die KG und haftet unbeschränkt, der Kommanditist ist Kapitalgeber mit beschränkter Haftung.")
+match("Ordne das Organ der AG der Aufgabe zu.",
+      [["Vorstand", "leitet das Unternehmen in eigener Verantwortung"], ["Aufsichtsrat", "bestellt und überwacht den Vorstand"], ["Hauptversammlung", "Aktionäre beschließen z. B. über Gewinnverwendung"]],
+      "Die AG hat eine Trennung von Leitung, Kontrolle und Eigentümern.")
+mc("Wer trifft in der Hauptversammlung einer AG Entscheidungen?", ["die Aktionäre", "die Gewerkschaft", "das Finanzamt", "der Betriebsrat allein"], 0,
+   "Aktionäre als Anteilseigner stimmen u. a. über die Gewinnverwendung und die Entlastung von Vorstand und Aufsichtsrat ab.")
+mc("Welcher Vorteil spricht für die Rechtsform der Kapitalgesellschaft (GmbH, AG)?", ["Haftungsbeschränkung auf das Gesellschaftsvermögen", "keine Pflicht zur Buchführung",
+   "keine Steuerpflicht", "geringere Gründungsformalitäten als beim Einzelunternehmen"], 0,
+   "Die Gesellschafter riskieren in der Regel nur ihre Einlage. Dafür gelten strengere Formvorschriften.")
+mc("Welcher Nachteil ist mit der Rechtsform AG besonders verbunden?", ["aufwendige Gründung und strenge Publizitäts- und Kontrollpflichten", "unbeschränkte Haftung aller Aktionäre",
+   "Verbot, Kapital aufzunehmen", "keine Möglichkeit, Eigentum zu übertragen"], 0,
+   "Als börsennotierte oder große Gesellschaft hat die AG hohe Anforderungen an Berichte und Transparenz.")
+match("Ordne den Fall der geeigneten Rechtsform zu.",
+      [["Eine Friseurin eröffnet allein ein kleines Studio", "Einzelunternehmen"], ["Zwei Freunde starten ein Start-up und wollen ihre Haftung begrenzen", "GmbH oder UG"],
+       ["Ein Großkonzern will viel Eigenkapital über die Börse einsammeln", "Aktiengesellschaft"]],
+      "Die Wahl hängt von Haftung, Kapitalbedarf, Zahl der Gesellschafter und Aufwand ab.")
+mc("Was beschreibt eine Genossenschaft?", ["Zusammenschluss von Mitgliedern zur Förderung ihrer wirtschaftlichen Interessen, jedes Mitglied hat eine Stimme", "ein Konzern aus mehreren Aktiengesellschaften",
+   "eine staatliche Behörde", "ein Einzelunternehmen mit mehreren Standorten"], 0,
+   "Genossenschaften (z. B. Wohnungsbau-, Energie- oder Volksbanken) folgen dem Prinzip „ein Mitglied, eine Stimme“.")
+tf("Eine UG (haftungsbeschränkt) kann mit einem Stammkapital von nur 1 € gegründet werden.", True,
+   "Richtig. Sie ist eine Sonderform der GmbH. Sie muss aber Rücklagen aus dem Gewinn bilden.")
+mc("Was ist im Handelsregister eingetragen?", ["Firma, Rechtsform, Sitz und Vertretungsberechtigte von Unternehmen", "Steuerschulden von Privatpersonen",
+   "alle Arbeitsverträge", "Preise von Produkten"], 0,
+   "Das Handelsregister ist öffentlich und gibt Auskunft über wichtige Rechtsverhältnisse von Kaufleuten und Gesellschaften.")
+mc("Welcher Begriff beschreibt Kosten, die unabhängig von der Produktionsmenge anfallen?", ["Fixkosten", "variable Kosten", "Grenzkosten", "Erlöse"], 0,
+   "Fixkosten fallen auch bei Produktion von null Stück an, z. B. Miete, Versicherung, Zinsen.")
+match("Ordne die Kostenart dem Beispiel zu.",
+      [["Fixkosten", "monatliche Miete der Werkhalle"], ["variable Kosten", "Materialkosten pro Stück"], ["sprungfixe Kosten", "zusätzliche Halle bei Überschreiten der Kapazität"]],
+      "Variable Kosten wachsen mit der Menge, Fixkosten bleiben konstant, sprungfixe Kosten steigen stufenweise.")
+mc("Wie lautet die lineare Gesamtkostenfunktion?", ["K = Kf + kv · x", "K = p · x", "K = x : kv", "K = Kf − kv · x"], 0,
+   "Gesamtkosten = Fixkosten + variable Stückkosten · Menge. Der Graph ist eine Gerade, die bei Kf beginnt.")
+mc("Wie ist die Erlösfunktion (Umsatz) bei konstantem Preis p definiert?", ["E = p · x", "E = p + x", "E = Kf + p", "E = x : p"], 0,
+   "Erlös = Preis · Absatzmenge. Bei konstantem Preis ist der Erlös linear.")
+mc("Wie lautet die Gewinnfunktion?", ["G = E − K", "G = K − E", "G = p · x + K", "G = E : K"], 0, "Gewinn = Erlös − Kosten. Ein negativer Wert bedeutet Verlust.")
+calc("Fixkosten 12000 €, variable Stückkosten 8 €, Menge 3000 Stück. Wie hoch sind die Gesamtkosten?", "36000 €", "K = 12000 + 8 · 3000 = 36000 €.")
+calc("Gesamtkosten 36000 € bei 3000 Stück. Wie hoch sind die Stückkosten (Durchschnittskosten)?", "12 €", "k = K : x = 36000 : 3000 = 12 €.")
+calc("Preis 20 € pro Stück, Absatz 3000 Stück, Gesamtkosten 36000 €. Wie hoch ist der Gewinn?", "24000 €", "E = 20 · 3000 = 60000 €. G = 60000 − 36000 = 24000 €.")
+calc("Preis 15 €, variable Stückkosten 9 €. Wie hoch ist der Stückdeckungsbeitrag?", "6 €", "db = p − kv = 15 − 9 = 6 €.")
+mc("Was bedeutet der Stückdeckungsbeitrag?", ["Der Betrag, den ein verkauftes Stück zur Deckung der Fixkosten und des Gewinns beiträgt", "der Gewinn pro Stück vor allen Kosten",
+   "die Steuer pro Stück", "der Einkaufspreis eines Stücks"], 0,
+   "db = Preis − variable Stückkosten. Erst wenn die Summe aller Deckungsbeiträge die Fixkosten übersteigt, entsteht Gewinn.")
+mc("Wie wird die Gewinnschwelle (Break-even-Point) in Mengen berechnet?", ["x = Fixkosten : (Preis − variable Stückkosten)", "x = Preis : Fixkosten", "x = Fixkosten · Preis",
+   "x = variable Kosten : Fixkosten"], 0,
+   "Am BEP gilt E = K. Aus p · x = Kf + kv · x folgt x = Kf : (p − kv).")
+calc("Fixkosten 24000 €, Preis 14 €, variable Stückkosten 8 €. Bei welcher Menge liegt der Break-even-Point?", "4000", "x = 24000 : (14 − 8) = 24000 : 6 = 4000 Stück.")
+calc("Fixkosten 9000 €, Preis 25 €, variable Stückkosten 10 €. Wie viele Stück muss das Unternehmen mindestens verkaufen, um keinen Verlust zu machen?", "600",
+     "x = 9000 : (25 − 10) = 9000 : 15 = 600 Stück.")
+calc("Fixkosten 15000 €, Preis 12 €, variable Stückkosten 7 €. Wie hoch ist der Umsatz am Break-even-Point?", "36000 €",
+     "BEP-Menge: 15000 : 5 = 3000 Stück. Umsatz = 3000 · 12 = 36000 €.")
+calc("Der BEP liegt bei 500 Stück, der Preis beträgt 40 €. Bei 700 verkauften Stück beträgt der Stückdeckungsbeitrag 10 €. Wie hoch ist der Gewinn?", "2000 €",
+     "Über dem BEP erzielt jedes Stück den Deckungsbeitrag als Gewinn: (700 − 500) · 10 = 2000 €.")
+mc("Was geschieht mit dem BEP, wenn die Fixkosten steigen und alles andere gleich bleibt?", ["Er steigt (mehr Stück müssen verkauft werden)", "Er sinkt", "Er bleibt gleich",
+   "Er verschwindet"], 0,
+   "Höhere Fixkosten verlangen mehr Deckungsbeiträge, also eine höhere Mindestmenge.")
+mc("Was geschieht mit dem BEP, wenn der Verkaufspreis steigt und die Kosten gleich bleiben?", ["Er sinkt (weniger Stück reichen)", "Er steigt", "Er bleibt gleich", "Er wird negativ"], 0,
+   "Ein höherer Preis erhöht den Stückdeckungsbeitrag, sodass die Fixkosten schneller gedeckt sind.")
+mc("Wo schneiden sich Erlös- und Kostenfunktion im Diagramm?", ["im Break-even-Point (Gewinnschwelle)", "im Kostenoptimum", "im Nullpunkt", "bei der Sättigungsmenge"], 0,
+   "Dort ist der Gewinn null. Links davon liegt die Verlustzone, rechts die Gewinnzone.")
+tf("Unterhalb des Break-even-Points macht das Unternehmen Gewinn.", False, "Falsch. Unterhalb der Gewinnschwelle sind die Kosten höher als der Erlös, es entsteht Verlust.")
+mc("Was versteht man unter Fixkostendegression?", ["Die fixen Kosten pro Stück sinken, wenn die Menge steigt", "Die variablen Kosten steigen mit der Menge",
+   "Die Fixkosten steigen mit jeder zusätzlichen Einheit", "Die Gesamtkosten sinken mit der Menge"], 0,
+   "Die gleichen Fixkosten verteilen sich auf mehr Stück. Dadurch sinken die Stückkosten (Skaleneffekt).")
+calc("Fixkosten 20000 €, Produktion 2000 Stück. Wie hoch sind die fixen Kosten pro Stück?", "10 €", "20000 : 2000 = 10 € je Stück.")
+mc("Was sind Grenzkosten?", ["zusätzliche Kosten für die Herstellung einer weiteren Einheit", "Kosten an der Landesgrenze", "die höchsten Kosten eines Betriebs", "Fixkosten pro Stück"], 0,
+   "Bei linearem Kostenverlauf entsprechen die Grenzkosten den konstanten variablen Stückkosten.")
+mc("Bei einer linearen Kostenfunktion K = 5000 + 3x entsprechen die Grenzkosten…", ["3 € je Stück", "5000 €", "5003 €", "1666 €"], 0,
+   "Jede zusätzliche Einheit verursacht 3 € mehr Kosten. Die Fixkosten bleiben unverändert.")
+mc("Wann ist es kostengünstiger, einen Bauteil selbst herzustellen als zuzukaufen („Make or Buy“)?", ["wenn die Eigenfertigungskosten niedriger sind als der Bezugspreis",
+   "immer", "nie", "wenn der Lieferant ein großes Unternehmen ist"], 0,
+   "Make-or-Buy vergleicht Kosten, Qualität, Kapazitäten und Abhängigkeit vom Lieferanten.")
+mc("Welcher Zielkonflikt besteht oft zwischen Kunden- und Kostenorientierung?", ["Hohe Qualität und Service erhöhen die Kosten, niedrige Kosten gefährden die Kundenzufriedenheit",
+   "Beide Ziele widersprechen sich nie", "Kundenorientierung senkt immer die Kosten", "Kostenorientierung steigert automatisch die Qualität"], 0,
+   "Unternehmen müssen abwägen, wie viel Kundennutzen sich über Preise finanzieren lässt.")
+mc("Welches Argument spricht für Nachhaltigkeit als Kostenfaktor im Unternehmen?", ["Energie- und Rohstoffeinsparung senkt Kosten, schlechter Ruf kann Umsatz kosten",
+   "Nachhaltigkeit verursacht immer nur Kosten", "Nachhaltigkeit spielt für Kunden keine Rolle", "Umweltauflagen gelten nur für den Staat"], 0,
+   "Effizienz spart Geld, ökologische und soziale Probleme können Reputation und Absatz belasten.")
+mc("Was sind externe Kosten eines Unternehmens?", ["Kosten, die Dritte oder die Allgemeinheit tragen, z. B. Umweltschäden", "Kosten für externe Berater", "Zinsen für Kredite",
+   "Lieferantenrechnungen"], 0,
+   "Externe Kosten tauchen in der Kalkulation des Verursachers nicht auf. Sie werden z. B. durch Abgaben internalisiert.")
+cloze("Gesamtkosten setzen sich aus ___ Kosten und ___ Kosten zusammen.", [["fixen", "fixe", "Fix"], ["variablen", "variable"]],
+      "Fixe Kosten fallen mengenunabhängig an, variable wachsen mit der Menge.")
+cloze("Am Break-even-Point sind Erlös und ___ gleich groß, der ___ beträgt null.", [["Kosten", "Gesamtkosten"], ["Gewinn"]],
+      "Danach beginnt die Gewinnzone.")
+order("Bringe die Schritte der Break-even-Analyse in sinnvolle Reihenfolge.",
+      ["Fixkosten und variable Stückkosten ermitteln", "Verkaufspreis festlegen", "Stückdeckungsbeitrag berechnen", "Break-even-Menge berechnen"],
+      "Erst Kosten und Preis, dann der Deckungsbeitrag, damit die Mindestmenge ermittelt werden kann.")
+tf("Je höher die Fixkosten eines Betriebs sind, desto größer ist sein Risiko bei sinkendem Absatz.", True,
+   "Richtig. Fixkosten fallen trotz Absatzrückgang an. Der Betrieb muss die Gewinnschwelle trotzdem erreichen.")
+free("Eine Gründerin plant ein Café. Beschreibe, welche Fix- und variablen Kosten anfallen und wie sie ihre Gewinnschwelle bestimmen kann.",
+     "Fixkosten: Miete, Versicherung, Geräte-Abschreibung, Grundgehälter; variable Kosten: Kaffee, Milch, Backwaren, Verpackung. Stückdeckungsbeitrag = Verkaufspreis − variable Kosten je Tasse. "
+     "Break-even-Menge = Fixkosten : Stückdeckungsbeitrag. Liegt die erwartete Menge darüber, entsteht Gewinn.",
+     ["Fixkosten und variable Kosten korrekt zugeordnet", "Formel oder Rechenweg für den Break-even genannt"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Marketing, Marktformen, Preisbildung
+topic("marketing_markt")
+mc("Was bedeutet Marketing im modernen Sinn?", ["konsequente Ausrichtung aller Unternehmensentscheidungen an den Bedürfnissen des Marktes", "nur Werbung und Plakate",
+   "nur der Verkauf an der Kasse", "die Herstellung der Ware"], 0,
+   "Marketing umfasst Marktforschung, Produkt-, Preis-, Vertriebs- und Kommunikationspolitik, nicht nur Werbung.")
+match("Ordne die Marktforschungsart dem Beispiel zu.",
+      [["Primärforschung", "eigene Kundenbefragung zu einem neuen Produkt"], ["Sekundärforschung", "Auswertung vorhandener Branchenstatistiken"]],
+      "Primärdaten werden neu erhoben, Sekundärdaten sind schon vorhanden und werden ausgewertet.")
+mc("Was ist Marktsegmentierung?", ["Aufteilung des Marktes in Kundengruppen mit ähnlichen Merkmalen", "Aufteilung des Gewinns auf die Eigentümer", "Verbot von Werbung",
+   "Zusammenlegung zweier Märkte"], 0,
+   "Segmentiert wird z. B. nach Alter, Einkommen, Lebensstil oder Region, um Zielgruppen gezielt anzusprechen.")
+mc("Welche Aussage über eine Zielgruppe ist richtig?", ["Sie ist die Gruppe, die ein Unternehmen mit seinem Marketing gezielt ansprechen möchte", "Sie umfasst alle Einwohner eines Landes",
+   "Sie besteht nur aus Mitarbeitenden", "Sie wird vom Staat vorgegeben"], 0,
+   "Je genauer die Zielgruppe beschrieben ist, desto gezielter lassen sich Produkt, Preis und Werbung planen.")
+match("Ordne die Politik des Marketingmix dem Beispiel zu.",
+      [["Produktpolitik", "neue Verpackung und Markenname"], ["Preispolitik", "Rabatte und Sonderpreise"], ["Distributionspolitik", "Verkauf über Onlineshop und Fachhandel"],
+       ["Kommunikationspolitik", "Werbespots und Social-Media-Kampagne"]],
+      "Die vier Instrumente (4 P: product, price, place, promotion) müssen aufeinander abgestimmt sein.")
+mc("Wofür stehen die „4 P“ des Marketingmix?", ["Product, Price, Place, Promotion", "Profit, Planning, People, Politics", "Plan, Produce, Pack, Pay", "Price, Pay, Place, Profit"], 0,
+   "Product (Produkt), Price (Preis), Place (Distribution) und Promotion (Kommunikation).")
+mc("Welche Aussage über den Produktlebenszyklus stimmt?", ["Jedes Produkt durchläuft Phasen von der Einführung bis zum Rückgang", "Ein Produkt wächst ewig",
+   "Ein Produkt endet direkt nach der Einführung", "Der Produktlebenszyklus gilt nur für Dienstleistungen"], 0,
+   "Typische Phasen: Einführung, Wachstum, Reife, Sättigung, Rückgang. Der Umsatz steigt, erreicht ein Maximum und sinkt dann.")
+order("Ordne die Phasen des Produktlebenszyklus.", ["Einführung", "Wachstum", "Reife", "Rückgang"], "Der Umsatz beginnt niedrig, wächst, flacht in der Reife ab und sinkt zuletzt.")
+mc("In welcher Phase des Produktlebenszyklus sind Umsatz und Gewinn meist am höchsten?", ["Reifephase", "Einführungsphase", "Rückgangsphase", "vor der Markteinführung"], 0,
+   "In der Reife ist das Produkt bekannt, die Entwicklungskosten sind getilgt und die Nachfrage liegt hoch.")
+mc("Ein Hersteller bringt ein verbessertes Modell eines bestehenden Produkts auf den Markt. Welche produktpolitische Entscheidung ist das?", ["Produktvariation", "Produktelimination",
+   "Diversifikation", "Preisdifferenzierung"], 0,
+   "Bei der Variation wird ein vorhandenes Produkt verändert. Bei der Diversifikation kommen ganz neue Produkte dazu.")
+mc("Ein Hersteller von Fahrrädern nimmt zusätzlich Pflegeprodukte ins Sortiment auf. Was ist das?", ["Diversifikation", "Variation", "Elimination", "Markenpiraterie"], 0,
+   "Diversifikation bedeutet, das Sortiment um neue Produkte zu erweitern, auch in neuen Märkten.")
+match("Ordne die Preisstrategie der Beschreibung zu.",
+      [["Skimming", "hoher Einführungspreis, dann schrittweise Senkung"], ["Penetration", "niedriger Einführungspreis zur schnellen Marktdurchdringung"]],
+      "Skimming schöpft die Zahlungsbereitschaft zuerst ab, Penetration will schnell Marktanteile.")
+mc("Was ist Preisdifferenzierung?", ["Dasselbe Produkt wird zu unterschiedlichen Preisen an verschiedene Kundengruppen verkauft", "Der Preis wird ständig gesenkt", "Der Preis ist staatlich festgelegt",
+   "Der Preis sinkt bei steigender Qualität"], 0,
+   "Ziel ist, die unterschiedlichen Zahlungsbereitschaften auszunutzen und die Konsumentenrente abzuschöpfen.")
+match("Ordne die Form der Preisdifferenzierung dem Beispiel zu.",
+      [["zeitlich", "günstigerer Kinopreis am Dienstag"], ["räumlich", "Medikamentenpreise in verschiedenen Ländern"], ["personell", "Schülerticket im Zug"], ["mengenmäßig", "Rabatt bei Abnahme großer Mengen"]],
+      "Preisdifferenzierung kann nach Zeit, Ort, Person oder Menge erfolgen.")
+mc("Welche Voraussetzung muss gegeben sein, damit Preisdifferenzierung funktioniert?", ["Die Märkte müssen getrennt sein, damit Kunden nicht billig kaufen und weiterverkaufen", "Alle Kunden müssen gleich viel zahlen wollen",
+   "Es darf keine Nachfrage geben", "Der Staat muss die Preise festlegen"], 0,
+   "Sonst kaufen Kunden zum günstigen Preis und verkaufen weiter (Arbitrage).")
+calc("Eine Kundin würde höchstens 12 € für ein Buch zahlen. Sie kauft es für 8 €. Wie hoch ist ihre Konsumentenrente?", "4 €", "Konsumentenrente = höchste Zahlungsbereitschaft − bezahlter Preis = 12 − 8 = 4 €.")
+mc("Was ist die Produzentenrente?", ["Differenz zwischen dem erzielten Marktpreis und dem Preis, den der Anbieter mindestens akzeptiert hätte", "Gewinn aus Exporten",
+   "Preis-Mengen-Produkt", "Rente für Hersteller"], 0,
+   "Produzentenrente = Marktpreis − Mindestpreis des Anbieters. Sie misst den Vorteil der Anbieter durch den Markt.")
+calc("Ein Anbieter hätte seine Ware schon ab 5 € verkauft. Der Marktpreis beträgt 9 €. Wie hoch ist seine Produzentenrente je Stück?", "4 €", "9 − 5 = 4 €.")
+mc("Was ist ein vollkommener Markt?", ["Homogene Güter, vollständige Transparenz, keine Präferenzen, schnelle Anpassung", "Ein Markt ohne Konkurrenz", "Ein Markt, auf dem der Staat die Preise festlegt",
+   "Ein Markt mit nur einem Anbieter"], 0,
+   "Das Modell dient als Maßstab. In der Realität gibt es Präferenzen, Informationslücken und Marktmacht (unvollkommene Märkte).")
+mc("Welche Marktform hat viele kleine Anbieter und viele Nachfrager?", ["Polypol", "Monopol", "Oligopol", "Monopson"], 0,
+   "Im Polypol hat der einzelne Anbieter kaum Einfluss auf den Marktpreis.")
+match("Ordne die Marktform der Anbieterzahl zu (viele Nachfrager).",
+      [["Monopol", "ein Anbieter"], ["Oligopol", "wenige große Anbieter"], ["Polypol", "viele kleine Anbieter"]],
+      "Je weniger Anbieter, desto größer ihre Preissetzungsmacht.")
+mc("Wie verhält sich ein Anbieter im Polypol auf einem vollkommenen Markt?", ["Er ist Preisnehmer und passt seine Menge an", "Er ist Preissetzer", "Er legt Menge und Preis allein fest",
+   "Er verlässt sofort den Markt"], 0,
+   "Der Marktpreis ist für ihn gegeben. Er maximiert den Gewinn, indem er die Menge wählt, bei der die Grenzkosten dem Preis entsprechen.")
+mc("Wie verhält sich ein Monopolist?", ["Er ist Preissetzer und wählt Preis und Menge entlang der Nachfragekurve", "Er ist Preisnehmer", "Er hat keinen Einfluss auf den Preis",
+   "Er kann nur Mengen anbieten, nicht Preise"], 0,
+   "Als einziger Anbieter kann er nur entweder den Preis oder die Menge frei wählen. Die andere Größe bestimmt die Nachfragekurve.")
+tf("Ein Monopolist kann gleichzeitig Preis und Menge beliebig festlegen, ohne dass die Nachfrage Einfluss hat.", False,
+   "Falsch. Er kann nur einen der beiden Werte frei wählen. Der andere folgt aus der Preis-Absatz-Funktion.")
+mc("Wo liegt der Cournotsche Punkt?", ["bei der gewinnmaximalen Preis-Mengen-Kombination des Monopolisten auf der Preis-Absatz-Funktion", "beim Schnittpunkt von Angebot und Nachfrage im Polypol",
+   "beim Break-even-Point", "bei den minimalen Stückkosten"], 0,
+   "Der Monopolist wählt die Menge mit Grenzerlös = Grenzkosten. Der zugehörige Preis auf der Nachfragekurve ist der Cournotsche Preis.")
+mc("Welche Bedingung kennzeichnet das Gewinnmaximum?", ["Grenzerlös = Grenzkosten", "Erlös = Kosten", "Preis = Fixkosten", "Menge = Preis"], 0,
+   "Solange der zusätzliche Erlös höher ist als die zusätzlichen Kosten, lohnt sich mehr Produktion. Beim Schnittpunkt ist das Maximum erreicht.")
+calc("Die Preis-Absatz-Funktion eines Monopolisten lautet p = 80 − 2x. Der Erlös ist E = 80x − 2x². Der Grenzerlös beträgt GE = 80 − 4x. Die Grenzkosten sind konstant 20 €. Welche Menge maximiert den Gewinn?", "15",
+     "GE = GK: 80 − 4x = 20 → 4x = 60 → x = 15 Stück.", "Setze Grenzerlös gleich Grenzkosten.")
+calc("Gleiche Funktion (p = 80 − 2x, Gewinnmenge x = 15). Wie hoch ist der Cournotsche Preis?", "50 €", "p = 80 − 2 · 15 = 50 €.")
+calc("Preis-Absatz-Funktion p = 80 − 2x, Gewinnmenge 15, Preis 50 €, variable Stückkosten 20 €, Fixkosten 100 €. Wie hoch ist der maximale Gewinn?", "350 €",
+     "E = 50 · 15 = 750 €. K = 100 + 20 · 15 = 400 €. G = 750 − 400 = 350 €.")
+mc("Welche Folgen hat ein Monopol im Vergleich zum Wettbewerb typischerweise für Verbraucher?", ["höherer Preis und geringere Menge", "niedrigerer Preis und größere Menge", "kein Unterschied",
+   "höhere Qualität garantiert"], 0,
+   "Der Monopolist verknappt die Menge, um einen höheren Preis durchzusetzen. Das ist ein Fall von Marktversagen.")
+mc("Wie nennt man die Situation, wenn die Nachfrage bei einem Preis über dem Angebot liegt?", ["Angebotslücke (Nachfrageüberhang)", "Nachfragelücke", "Gleichgewicht", "Sättigung"], 0,
+   "Bei Nachfrage > Angebot liegt eine Angebotslücke vor. Der Preis tendiert zu steigen.")
+mc("Bei einem Preis über dem Gleichgewichtspreis entsteht…", ["Angebotsüberhang (Nachfragelücke)", "Nachfrageüberhang", "Vollbeschäftigung", "ein neues Gleichgewicht ohne Anpassung"], 0,
+   "Zu hoher Preis → Angebot > Nachfrage. Die Anbieter senken die Preise, bis der Markt geräumt ist.")
+mc("Ein Höchstpreis liegt unter dem Gleichgewichtspreis. Was ist die Folge?", ["Nachfrageüberhang, es wird knapp", "Angebotsüberhang", "keine Folge", "höhere Produktion"], 0,
+   "Der niedrige Preis erhöht die Nachfrage und senkt das Angebot. Es kommt zu Knappheit, Warteschlangen oder Schwarzmarkt.")
+mc("Ein Mindestpreis liegt über dem Gleichgewichtspreis. Was ist die Folge?", ["Angebotsüberhang", "Nachfrageüberhang", "Gleichgewicht", "sinkende Produktion"], 0,
+   "Anbieter wollen mehr verkaufen, als die Nachfrager zum höheren Preis abnehmen. Beispiel: früher Agrarmarkt.")
+match("Ordne die Preisfunktion der Wirkung zu.",
+      [["Informationsfunktion", "Der Preis zeigt Knappheit und Zahlungsbereitschaft"], ["Lenkungsfunktion", "Ressourcen fließen dorthin, wo sie am dringendsten gebraucht werden"],
+       ["Ausgleichsfunktion", "Der Preis bringt Angebot und Nachfrage zum Ausgleich"]],
+      "Der Preis ist im Markt Signalgeber, Lenker und Ausgleicher zugleich.")
+mc("Was sind Unternehmenszusammenschlüsse?", ["Verbindungen von Unternehmen zur Zusammenarbeit oder Vereinigung", "Streiks von Beschäftigten", "Konkurse von Betrieben", "Abspaltungen von Betrieben"], 0,
+   "Zusammenschlüsse gibt es vom losen Zusammenwirken (Kartell) bis zur Verschmelzung (Fusion).")
+mc("Warum schließen sich Unternehmen zusammen?", ["um Kosten zu senken, Marktmacht zu gewinnen und Risiken zu teilen", "um Steuern zu erhöhen", "um den Wettbewerb zu fördern",
+   "um weniger Gewinn zu machen"], 0,
+   "Motive sind Größenvorteile, Know-how, Marktzugang und Verringerung von Konkurrenz.")
+match("Ordne die Form des Zusammenschlusses der Beschreibung zu.",
+      [["Kartell", "rechtlich selbstständige Unternehmen stimmen z. B. Preise ab"], ["Konzern", "rechtlich selbstständige Unternehmen unter einheitlicher Leitung"],
+       ["Trust (Fusion)", "Unternehmen verlieren ihre rechtliche Selbstständigkeit"], ["Konsortium", "zeitlich befristete Zusammenarbeit für ein Projekt"]],
+      "Mit zunehmender Bindung nimmt die Selbstständigkeit der Beteiligten ab.")
+tf("Preisabsprachen zwischen Wettbewerbern sind in Deutschland und der EU grundsätzlich verboten.", True,
+   "Richtig. Kartelle sind nach § 1 GWB und Art. 101 AEUV verboten, weil sie Wettbewerb ausschalten.")
+mc("Ein Autohersteller kauft einen Zulieferer von Bremsen. Was ist das?", ["vertikaler Zusammenschluss", "horizontaler Zusammenschluss", "diagonaler Zusammenschluss", "Kartell"], 0,
+   "Vertikal = aufeinanderfolgende Produktionsstufen. Horizontal = gleiche Stufe (zwei Autohersteller). Diagonal = branchenfremd.")
+mc("Zwei Supermarktketten verschmelzen. Was ist das?", ["horizontaler Zusammenschluss", "vertikaler Zusammenschluss", "diagonaler Zusammenschluss", "Konsortium"], 0,
+   "Beide Unternehmen sind auf derselben Wirtschaftsstufe tätig. Dadurch sinkt der Wettbewerb.")
+mc("Welche Behörde prüft in Deutschland große Fusionen auf Wettbewerbswirkungen?", ["Bundeskartellamt", "Statistisches Bundesamt", "Bundesbank", "Bundesagentur für Arbeit"], 0,
+   "Fusionen ab bestimmten Umsatzschwellen müssen angemeldet werden. Bei EU-weiter Bedeutung prüft die Europäische Kommission.")
+mc("Welcher Vertriebsweg ist ein indirekter Absatzweg?", ["Verkauf über den Handel", "Verkauf über den eigenen Onlineshop des Herstellers", "Verkauf im Werksverkauf", "Verkauf durch eigenen Außendienst"], 0,
+   "Beim indirekten Vertrieb schalten Hersteller Zwischenhändler ein. Direkter Vertrieb geht ohne Zwischenstufen.")
+match("Ordne das Kommunikationsinstrument der Beschreibung zu.",
+      [["Werbung", "bezahlte Botschaft über Medien"], ["Public Relations", "Pflege des Bildes in der Öffentlichkeit"], ["Verkaufsförderung", "zeitlich begrenzte Aktionen wie Proben oder Gutscheine"],
+       ["Sponsoring", "Unterstützung von Sport oder Kultur gegen Werbewirkung"]],
+      "Die Kommunikationspolitik nutzt mehrere Instrumente, oft kombiniert.")
+mc("Welcher Einfluss geht von Werbung auf das Konsumentenverhalten aus?", ["Sie kann Bedürfnisse wecken und Kaufentscheidungen lenken", "Sie hat nie eine Wirkung", "Sie verbietet den Kauf anderer Marken",
+   "Sie ersetzt alle Informationen"], 0,
+   "Werbung informiert, weckt aber auch Wünsche und prägt Marken. Verbraucher sollten ihre Wirkung kritisch prüfen.")
+mc("Welches Ziel hat Markenbildung (Branding)?", ["Wiedererkennung, Vertrauen und Bindung der Kunden", "Senkung der Produktionskosten", "Verbot von Konkurrenz", "Reduzierung der Qualität"], 0,
+   "Eine starke Marke kann einen höheren Preis rechtfertigen und Kunden treu halten.")
+cloze("Ein Anbieter, der den Marktpreis als gegeben hinnehmen muss, heißt ___. Ein Anbieter, der den Preis selbst festlegen kann, heißt ___.",
+      [["Preisnehmer", "Mengenanpasser"], ["Preissetzer", "Preisbestimmer"]], "Preisnehmer finden sich im Polypol, Preissetzer in Monopol und Oligopol.")
+cloze("Liegt der Preis über dem Gleichgewichtspreis, entsteht ein ___, liegt er darunter, ein ___.",
+      [["Angebotsüberhang", "Angebotsüberschuss"], ["Nachfrageüberhang", "Nachfrageüberschuss"]], "Der Markt gleicht dies über Preisanpassungen wieder aus.")
+tf("Auf einem unvollkommenen Markt können Präferenzen der Käufer unterschiedliche Preise für dasselbe Gut ermöglichen.", True,
+   "Richtig. Markenbindung oder Standortvorteile führen dazu, dass der Preis nicht für alle Anbieter gleich ist.")
+free("Entwickle ein kurzes Marketingkonzept für ein neues Mehrwegprodukt (z. B. eine Trinkflasche). Beschreibe Zielgruppe und je eine Maßnahme zu Produkt, Preis, Vertrieb und Kommunikation.",
+     "Zielgruppe: umweltbewusste Schüler und Studierende (14 bis 25). Produkt: robuste, auslaufsichere Flasche mit Designauswahl. Preis: mittleres Segment, Einführungsrabatt. "
+     "Vertrieb: Onlineshop und Partnerläden. Kommunikation: Social Media mit Influencern, Aktion „Schulwasser“. Alle Maßnahmen passen zur Zielgruppe und zum Nachhaltigkeitsversprechen.",
+     ["Zielgruppe benannt", "je eine Maßnahme zu allen vier P", "Stimmigkeit der Maßnahmen"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Investition, Finanzierung, Bilanz, Erfolg
+topic("finanz_bilanz")
+mc("Was ist eine Investition?", ["die langfristige Bindung von Kapital in Vermögenswerten, um künftig Erträge zu erzielen", "der Verbrauch von Material im Betrieb",
+   "die Zahlung von Gehältern", "der Verkauf von Waren"], 0,
+   "Investitionen verwandeln Geld in Anlagen, Beteiligungen oder Immaterielles, z. B. eine Maschine, Patent oder Software.")
+match("Ordne die Investitionsart dem Beispiel zu.",
+      [["Ersatzinvestition", "Eine verschlissene Maschine wird durch eine gleichwertige ersetzt"], ["Erweiterungsinvestition", "Eine zweite Produktionshalle erhöht die Kapazität"],
+       ["Rationalisierungsinvestition", "Ein Roboter senkt die Stückkosten"]],
+      "Nach dem Zweck unterscheidet man Ersatz-, Erweiterungs- und Rationalisierungsinvestitionen.")
+match("Ordne die Investitionsart dem Gegenstand zu.",
+      [["Sachinvestition", "Maschinen und Gebäude"], ["Finanzinvestition", "Kauf von Aktien oder Beteiligungen"], ["immaterielle Investition", "Forschung, Patente, Mitarbeiterschulung"]],
+      "Nach dem Gegenstand wird zwischen Sach-, Finanz- und immateriellen Investitionen unterschieden.")
+mc("Wie hängen Investition und Finanzierung zusammen?", ["Die Investition verwendet Kapital, die Finanzierung beschafft es", "Beides bedeutet dasselbe", "Die Finanzierung ist immer billiger als die Investition",
+   "Investition und Finanzierung haben nichts miteinander zu tun"], 0,
+   "Finanzierung = Mittelherkunft (Kapitalbeschaffung). Investition = Mittelverwendung (Kapitalanlage).")
+mc("Was ist die Hauptaufgabe der Finanzwirtschaft eines Unternehmens?", ["Die Zahlungsfähigkeit (Liquidität) jederzeit sichern", "die Werbung planen", "die Löhne möglichst niedrig halten",
+   "Waren herstellen"], 0,
+   "Ein Unternehmen muss jederzeit zahlen können. Fehlende Liquidität kann auch bei Gewinn zur Insolvenz führen.")
+match("Ordne die Finanzierungsart dem Beispiel zu.",
+      [["Außenfinanzierung mit Eigenkapital", "Gesellschafter zahlen neue Einlagen ein"], ["Außenfinanzierung mit Fremdkapital", "Aufnahme eines Bankkredits"],
+       ["Innenfinanzierung", "Gewinne bleiben im Unternehmen (Selbstfinanzierung)"]],
+      "Außenfinanzierung führt Kapital von außen zu, Innenfinanzierung stammt aus dem Umsatzprozess des Unternehmens.")
+mc("Welche Aussage über Eigenkapital ist richtig?", ["Es wird von den Eigentümern bereitgestellt und haftet für Verluste", "Es muss an einem festen Termin zurückgezahlt werden",
+   "Es besteht aus Krediten von Banken", "Es hat keinen Einfluss auf die Kreditwürdigkeit"], 0,
+   "Eigenkapital ist Haftungskapital und stärkt das Vertrauen von Banken. Fremdkapital muss zurückgezahlt und verzinst werden.")
+mc("Was ist ein Vorteil der Fremdfinanzierung?", ["Zinsen sind steuerlich abzugsfähig und die Eigentümer behalten ihre Mitbestimmung", "Es gibt keine Rückzahlungspflicht", "Sie ist immer billiger als Eigenkapital",
+   "Gläubiger haften für Verluste"], 0,
+   "Zinsen mindern den steuerpflichtigen Gewinn. Gläubiger erhalten kein Stimmrecht. Dafür steigen Zins- und Tilgungsverpflichtungen.")
+match("Ordne die Finanzierungsform der Beschreibung zu.",
+      [["Leasing", "Nutzung eines Gegenstands gegen Raten, ohne ihn zu kaufen"], ["Factoring", "Verkauf von Forderungen an ein Unternehmen gegen sofortige Auszahlung"],
+       ["Aktienemission", "Ausgabe neuer Anteile an Anleger"], ["Lieferantenkredit", "Waren werden geliefert, bezahlt wird später"]],
+      "Leasing und Factoring sind Sonderformen, die Liquidität schonen.")
+mc("Was ist ein Vorteil von Leasing für ein Start-up?", ["Es muss nicht sofort hohe Anschaffungskosten aufbringen", "Es erwirbt automatisch Eigentum", "Es zahlt keine Raten", "Es erhält immer die günstigsten Konditionen"], 0,
+   "Leasing schont die Liquidität. Nachteil: Die Summe der Raten ist oft höher als der Kaufpreis, und das Eigentum bleibt beim Leasinggeber.")
+mc("Was geschieht bei Factoring?", ["Ein Unternehmen verkauft Kundenforderungen an eine Factoringgesellschaft und erhält sofort Geld", "Ein Unternehmen verkauft seine Maschinen",
+   "Die Bank schenkt Kapital", "Der Staat zahlt Subventionen"], 0,
+   "Das Unternehmen erhält schneller Liquidität, übergibt aber das Einzugsrisiko (je nach Vertrag) und zahlt eine Gebühr.")
+mc("Was bedeutet Selbstfinanzierung?", ["Gewinne werden nicht ausgeschüttet, sondern im Unternehmen behalten (Rücklagen)", "Das Unternehmen nimmt einen Kredit auf",
+   "Die Eigentümer zahlen neues Kapital ein", "Der Staat gibt einen Zuschuss"], 0,
+   "Selbstfinanzierung ist Innenfinanzierung aus dem Gewinn. Sie erhöht das Eigenkapital ohne neue Einlagen.")
+mc("Was beschreibt der Lohmann-Ruchti-Effekt?", ["Abschreibungsgelder fließen in neue Maschinen zurück und erhöhen mit der Zeit die Kapazität", "Löhne steigen mit der Inflation",
+   "Preise steigen durch höhere Löhne", "Aktien steigen durch Kapitalerhöhung"], 0,
+   "Die über den Preis verdienten Abschreibungen werden reinvestiert. So kann mit der Zeit mehr Kapital gebunden und die Kapazität vergrößert werden.")
+tf("Rückstellungen sind Verbindlichkeiten, deren Höhe oder Fälligkeit noch ungewiss ist, und stellen bis zur Auszahlung zinslos Kapital zur Verfügung.", True,
+   "Richtig. Beispiel: Rückstellung für einen drohenden Gerichtsprozess oder Pensionen. Sie mindern den Gewinn und halten Geld im Unternehmen.")
+match("Ordne den Begriff aus dem Jahresabschluss der Beschreibung zu.",
+      [["Rückstellung", "Vorsorge für eine ungewisse Verbindlichkeit"], ["Rücklage", "aus dem Gewinn gebildeter Teil des Eigenkapitals"], ["Abschreibung", "Erfassung des Wertverlusts von Anlagegütern"]],
+      "Rückstellungen sind Fremdkapital, Rücklagen Eigenkapital. Abschreibungen verteilen die Anschaffungskosten auf die Nutzungsdauer.")
+calc("Eine Maschine kostet 60000 €, die Nutzungsdauer beträgt 5 Jahre, der Restwert 0 €. Wie hoch ist die jährliche lineare Abschreibung?", "12000 €", "60000 : 5 = 12000 € pro Jahr.")
+calc("Maschine: Anschaffungskosten 60000 €, jährliche Abschreibung 12000 €. Wie hoch ist der Buchwert nach zwei Jahren?", "36000 €", "60000 − 2 · 12000 = 36000 €.")
+calc("Anschaffungskosten 45000 €, Restwert 5000 €, Nutzungsdauer 8 Jahre. Wie hoch ist die lineare Abschreibung pro Jahr?", "5000 €", "(45000 − 5000) : 8 = 5000 € pro Jahr.")
+calc("Ein Fahrzeug (Anschaffung 30000 €) wird degressiv mit 20 % vom Buchwert abgeschrieben. Wie hoch ist der Buchwert nach dem ersten Jahr?", "24000 €",
+     "30000 · 0,8 = 24000 €. Abschreibung im ersten Jahr: 6000 €.")
+mc("Was unterscheidet die degressive von der linearen Abschreibung?", ["Die degressive Abschreibung ist anfangs höher und sinkt von Jahr zu Jahr", "Die lineare Abschreibung wird jährlich größer",
+   "Beide sind identisch", "Die degressive Abschreibung entfällt im ersten Jahr"], 0,
+   "Bei der linearen Methode bleibt der Betrag gleich. Bei der degressiven richtet er sich nach dem sinkenden Restbuchwert.")
+mc("Was ist ein Bezugsrecht bei einer Kapitalerhöhung?", ["Das Recht der Altaktionäre, neue Aktien vorrangig zu beziehen", "Das Recht auf Dividende", "Das Recht, Aktien zu verkaufen", "Das Recht auf Mitbestimmung im Betriebsrat"], 0,
+   "So können Altaktionäre ihren Anteil am Unternehmen behalten und werden vor Verwässerung geschützt.")
+mc("Was bedeutet das Bezugsverhältnis 4 : 1?", ["Auf vier alte Aktien kann eine neue Aktie bezogen werden", "Eine alte Aktie berechtigt zu vier neuen Aktien", "Der Preis sinkt um 4 %", "Vier Aktionäre teilen eine Aktie"], 0,
+   "Aus dem Verhältnis von altem Grundkapital zur Kapitalerhöhung ergibt sich, wie viele alte Aktien für eine neue nötig sind.")
+mc("Was ist ein Agio?", ["Aufpreis des Ausgabekurses über den Nennwert einer Aktie", "Abschlag vom Nennwert", "Steuer auf Dividenden", "Bearbeitungsgebühr der Bank"], 0,
+   "Das Agio fließt in die Kapitalrücklage und stärkt das Eigenkapital.")
+calc("Der Nennwert einer Aktie beträgt 1 €, der Ausgabekurs 12 €. Wie hoch ist das Agio je Aktie?", "11 €", "12 − 1 = 11 € Agio.")
+calc("Alte Aktie: 40 €. Neue Aktie: 25 € (Bezugspreis). Bezugsverhältnis 4 : 1. Wie hoch ist der Mischkurs?", "37 €",
+     "Mischkurs = (4 · 40 + 1 · 25) : 5 = 185 : 5 = 37 €.")
+calc("Alter Kurs 40 €, Mischkurs 37 €. Wie hoch ist der rechnerische Wert des Bezugsrechts?", "3 €", "Bezugsrechtswert = alter Kurs − Mischkurs = 40 − 37 = 3 €.")
+mc("Was sagt die horizontale Finanzierungsregel (goldene Finanzierungsregel)?", ["Langfristig gebundenes Vermögen soll langfristig finanziert werden", "Das Eigenkapital muss gleich dem Fremdkapital sein",
+   "Das Umlaufvermögen muss mit Eigenkapital finanziert werden", "Kredite müssen innerhalb eines Monats getilgt werden"], 0,
+   "Das ist die Fristenkongruenz („Banker's Rule“): Die Kapitalbindung im Vermögen soll zur Kapitalüberlassungsdauer passen.")
+mc("Was besagt die vertikale Finanzierungsregel?", ["Das Verhältnis von Eigenkapital zu Fremdkapital soll ausgewogen sein, z. B. Eigenkapital mindestens ein Drittel der Bilanzsumme", "Anlagevermögen und Umlaufvermögen sind gleich groß",
+   "Alle Schulden müssen sofort getilgt werden", "Das Fremdkapital muss das Eigenkapital übersteigen"], 0,
+   "Die vertikale Regel betrachtet die Kapitalstruktur (Passivseite). Zu wenig Eigenkapital erhöht das Insolvenzrisiko.")
+mc("Wofür steht die Bilanz?", ["Gegenüberstellung von Vermögen (Aktiva) und Kapital (Passiva) zu einem Stichtag", "Aufstellung aller Aufwendungen und Erträge eines Jahres",
+   "Liste aller Mitarbeitenden", "Plan der künftigen Einnahmen"], 0,
+   "Die Bilanz ist eine Stichtagsrechnung. Die Gewinn- und Verlustrechnung dagegen eine Zeitraumrechnung.")
+match("Ordne den Bilanzposten der Seite zu.",
+      [["Maschinen", "Aktiva, Anlagevermögen"], ["Warenbestand", "Aktiva, Umlaufvermögen"], ["Eigenkapital", "Passiva"], ["Bankdarlehen", "Passiva, Fremdkapital"]],
+      "Die Aktivseite zeigt die Mittelverwendung, die Passivseite die Mittelherkunft.")
+mc("Welche Gleichung gilt für die Bilanz?", ["Summe Aktiva = Summe Passiva", "Vermögen < Kapital", "Eigenkapital = Fremdkapital", "Anlagevermögen = Umlaufvermögen"], 0,
+   "Jedes Vermögen muss irgendwie finanziert sein: Die beiden Bilanzseiten sind immer gleich groß.")
+calc("Das Anlagevermögen beträgt 400000 €, das Umlaufvermögen 250000 €. Das Eigenkapital beträgt 300000 €. Wie hoch ist das Fremdkapital?", "350000 €",
+     "Bilanzsumme = 400000 + 250000 = 650000 €. Fremdkapital = 650000 − 300000 = 350000 €.")
+calc("Eigenkapital 200000 €, Fremdkapital 300000 €. Wie hoch ist die Eigenkapitalquote?", "40 %", "Eigenkapitalquote = EK : Bilanzsumme · 100 = 200000 : 500000 · 100 = 40 %.")
+calc("Eigenkapital 200000 €, Fremdkapital 300000 €. Wie hoch ist der Verschuldungsgrad (Fremdkapital in Prozent des Eigenkapitals)?", "150 %",
+     "Verschuldungsgrad = Fremdkapital : Eigenkapital · 100 = 300000 : 200000 · 100 = 150 %.")
+mc("Zu welchem Bereich gehört eine Forderung aus Lieferungen und Leistungen?", ["Umlaufvermögen", "Anlagevermögen", "Eigenkapital", "Rücklagen"], 0,
+   "Forderungen werden in absehbarer Zeit zu Geld und gehören zum Umlaufvermögen, ebenso Vorräte und Kasse.")
+mc("Was geschieht mit der Bilanz, wenn ein Unternehmen Waren auf Ziel (Rechnung) einkauft?", ["Der Warenbestand und die Verbindlichkeiten steigen (Bilanzverlängerung)", "Der Warenbestand sinkt und die Kasse steigt",
+   "Das Eigenkapital steigt", "Nichts verändert sich"], 0,
+   "Aktiva (Waren) und Passiva (Verbindlichkeiten) nehmen um denselben Betrag zu: Aktiv-Passiv-Mehrung.")
+mc("Welcher Vorgang ist ein Aktivtausch?", ["Barzahlung eines Kunden für eine offene Forderung", "Kreditaufnahme zum Kauf einer Maschine", "Gewinnausschüttung", "Rückzahlung eines Darlehens aus der Kasse"], 0,
+   "Beim Aktivtausch tauschen zwei Aktivposten die Beträge, hier Forderungen gegen Kasse. Die Bilanzsumme bleibt gleich.")
+mc("Was gehört zu den Erfolgskonten?", ["Aufwands- und Ertragskonten", "Kassenkonto und Bankkonto", "Eigenkapitalkonto", "Forderungs- und Verbindlichkeitenkonten"], 0,
+   "Erfolgskonten erfassen Aufwendungen und Erträge. Sie werden über die Gewinn- und Verlustrechnung abgeschlossen.")
+match("Ordne das Konto der Art zu.",
+      [["Kasse", "Bestandskonto (Aktiv)"], ["Verbindlichkeiten", "Bestandskonto (Passiv)"], ["Mietaufwand", "Erfolgskonto (Aufwand)"], ["Zinserträge", "Erfolgskonto (Ertrag)"]],
+      "Bestandskonten zeigen Bestände, Erfolgskonten Veränderungen des Eigenkapitals durch Aufwand und Ertrag.")
+calc("Erträge 520000 €, Aufwendungen 470000 €. Wie hoch ist der Jahresüberschuss?", "50000 €", "Erfolg = Erträge − Aufwendungen = 520000 − 470000 = 50000 €.")
+mc("Wie wirkt ein Jahresüberschuss auf das Eigenkapital (ohne Ausschüttung)?", ["Das Eigenkapital steigt", "Das Eigenkapital sinkt", "Es bleibt unverändert", "Das Fremdkapital sinkt automatisch"], 0,
+   "Gewinn erhöht das Eigenkapital. Verlust mindert es.")
+mc("Wie lautet der Buchungssatz für den Barkauf von Waren für 500 € (Wareneinsatz)?", ["Wareneinsatz an Kasse", "Kasse an Wareneinsatz", "Verbindlichkeiten an Kasse", "Kasse an Forderungen"], 0,
+   "Soll (Aufwand, Zunahme) an Haben (Kasse nimmt ab). Man liest „Soll an Haben“.")
+mc("Wie lautet der Buchungssatz, wenn ein Kunde eine offene Rechnung bar bezahlt?", ["Kasse an Forderungen", "Forderungen an Kasse", "Kasse an Verbindlichkeiten", "Verbindlichkeiten an Kasse"], 0,
+   "Die Kasse nimmt zu (Soll), die Forderung nimmt ab (Haben).")
+mc("Was ist ein Merkmal der doppelten Buchführung?", ["Jeder Geschäftsvorfall wird auf mindestens zwei Konten erfasst (Soll und Haben)", "Jeder Geschäftsvorfall wird zweimal bezahlt",
+   "Es gibt zwei Bilanzen pro Tag", "Jede Buchung wird doppelt kontrolliert"], 0,
+   "Das Prinzip „Soll gleich Haben“ ermöglicht Kontrolle und die Erfolgsermittlung über Bestands- und Erfolgskonten.")
+mc("Was regelt das Handelsgesetzbuch (HGB) in Bezug auf die Bilanz?", ["Kaufleute müssen Bücher führen und einen Jahresabschluss aufstellen", "Wie hoch die Dividende sein muss",
+   "Wie viele Aktien ausgegeben werden", "Wie hoch die Löhne sein müssen"], 0,
+   "Nach § 238 HGB sind Kaufleute zur Buchführung verpflichtet. Nach § 242 HGB sind Eröffnungsbilanz und Jahresabschluss aufzustellen.")
+mc("Was ist die Liquidität eines Unternehmens?", ["Fähigkeit, Zahlungsverpflichtungen fristgerecht zu erfüllen", "Höhe des Gewinns", "Menge der Lagerbestände", "Höhe des Eigenkapitals"], 0,
+   "Zahlungsfähigkeit ist Voraussetzung für das Fortbestehen. Eine dauerhafte Zahlungsunfähigkeit ist ein Insolvenzgrund.")
+calc("Flüssige Mittel 40000 €, Forderungen 60000 €, kurzfristige Verbindlichkeiten 100000 €. Wie hoch ist die Liquidität 2. Grades?", "100 %",
+     "(40000 + 60000) : 100000 · 100 = 100 %. Ein Wert von mindestens 100 % gilt als solide.")
+calc("Eigenkapital 300000 €, Anlagevermögen 450000 €. Wie hoch ist der Anlagendeckungsgrad I (auf eine Stelle nach dem Komma gerundet)?", "66,7 %", "300000 : 450000 · 100 = 66,67 … ≈ 66,7 %. Ideal wäre ≥ 100 % (Anlagevermögen durch Eigenkapital gedeckt).")
+calc("Jahresüberschuss 40000 €, Abschreibungen 25000 €. Wie hoch ist der vereinfachte Cash-Flow (Jahresüberschuss + Abschreibungen)?", "65000 €",
+     "Der Cash-Flow zeigt die selbst erwirtschafteten Mittel für Investitionen, Tilgung und Ausschüttung: 40000 + 25000 = 65000 €.")
+calc("Gewinn 30000 €, Eigenkapital 300000 €. Wie hoch ist die Eigenkapitalrentabilität?", "10 %", "30000 : 300000 · 100 = 10 %.")
+calc("Gewinn 30000 €, Umsatz 600000 €. Wie hoch ist die Umsatzrentabilität?", "5 %", "30000 : 600000 · 100 = 5 %.")
+mc("Was beschreibt der Leverage-Effekt?", ["Mehr Fremdkapital erhöht die Eigenkapitalrentabilität, solange die Gesamtkapitalrentabilität über dem Fremdkapitalzins liegt",
+   "Mehr Fremdkapital senkt immer das Risiko", "Der Zins steigt mit der Gewinnhöhe", "Ein Unternehmen ist zahlungsunfähig"], 0,
+   "Der Hebel wirkt in beide Richtungen: Bei Verlusten und niedriger Rendite verstärkt Fremdkapital den Rückgang.")
+calc("Das Gesamtkapital beträgt 1000000 € (davon 400000 € Eigenkapital). Der Gewinn vor Zinsen beträgt 100000 €, der Fremdkapitalzins 5 % auf 600000 € = 30000 €. Wie hoch ist die Eigenkapitalrentabilität (Gewinn nach Zinsen : Eigenkapital)?", "17,5 %",
+     "Gewinn nach Zinsen = 100000 − 30000 = 70000 €. 70000 : 400000 · 100 = 17,5 %. Gesamtkapitalrentabilität: 10 %, größer als Zins 5 % → positiver Leverage.")
+mc("Welches Risiko entsteht bei hoher Verschuldung, wenn die Gesamtkapitalrentabilität unter den Fremdkapitalzins fällt?", ["Die Eigenkapitalrentabilität sinkt stärker (negativer Leverage)", "Die Rentabilität steigt weiter",
+   "Es entsteht keine Wirkung", "Das Fremdkapital fällt weg"], 0,
+   "Zinszahlungen bleiben fest, auch wenn der Gewinn einbricht. Das verstärkt Verluste.")
+cloze("Die ___ zeigt das Vermögen und das Kapital zu einem Stichtag, die ___ zeigt Erträge und Aufwendungen eines Zeitraums.",
+      [["Bilanz"], ["Gewinn- und Verlustrechnung", "GuV", "Gewinn und Verlustrechnung"]], "Beide zusammen bilden den Kern des Jahresabschlusses.")
+cloze("Die Aktivseite der Bilanz zeigt die Mittel___, die Passivseite die Mittel___.", [["verwendung"], ["herkunft"]],
+      "Aktiva = Verwendung des Kapitals (Vermögen), Passiva = Herkunft (Eigen- und Fremdkapital).")
+order("Bringe die Schritte des Jahresabschlusses in eine sinnvolle Reihenfolge.",
+      ["Inventur durchführen", "Erfolgskonten über die GuV abschließen", "Gewinn oder Verlust auf das Eigenkapitalkonto buchen", "Schlussbilanz aufstellen"],
+      "Erst werden Bestände erfasst, dann der Erfolg über die GuV ermittelt und dem Eigenkapital zugeschrieben. Zuletzt entsteht die Schlussbilanz.")
+tf("Ein Unternehmen kann trotz Gewinn zahlungsunfähig werden, wenn Zahlungen zu spät eingehen.", True,
+   "Richtig. Gewinn und Liquidität sind verschiedene Größen. Hohe Forderungen und knappe Kasse können zur Zahlungsunfähigkeit führen.")
+free("Ein Unternehmen will eine Maschine für 200000 € kaufen. Vergleiche Kredit und Leasing und erläutere, welche Finanzierung zu einem jungen Betrieb mit wenig Eigenkapital passt.",
+     "Kredit: Eigentum an der Maschine, Zinsen und Tilgung, Sicherheiten nötig, Belastung der Bilanz. Leasing: geringere Anfangsbelastung, Rate als Aufwand, Maschine gehört dem Leasinggeber, "
+     "insgesamt oft teurer. Für ein junges Unternehmen mit wenig Eigenkapital ist Leasing meist günstiger, weil es die Liquidität schont. Entscheidend sind Gesamtkosten und Nutzungsdauer.",
+     ["je zwei Eigenschaften von Kredit und Leasing", "begründete Empfehlung"])
+
+# ------------------------------------------------------------------ Klasse 11/12: Vertragslehre und Pflichtverletzungen beim Kauf
+topic("vertrag_kauf_q")
+mc("Was versteht man unter Rechtsfähigkeit?", ["die Fähigkeit, Träger von Rechten und Pflichten zu sein", "die Fähigkeit, wirksame Verträge zu schließen", "die Fähigkeit, Straftaten zu begehen",
+   "die Fähigkeit, vor Gericht zu klagen, ohne Anwalt"], 0,
+   "Rechtsfähig ist jeder Mensch ab Vollendung der Geburt (§ 1 BGB). Auch juristische Personen wie GmbH oder Verein sind rechtsfähig.")
+match("Ordne den Personentyp dem Beispiel zu.",
+      [["natürliche Person", "ein Mensch, z. B. Mia"], ["juristische Person des Privatrechts", "eine GmbH oder ein eingetragener Verein"], ["juristische Person des öffentlichen Rechts", "eine Gemeinde oder eine Universität"]],
+      "Natürliche Personen sind Menschen, juristische Personen sind rechtlich geschaffene Einheiten, die Rechte und Pflichten haben können.")
+match("Ordne die Stufe der Geschäftsfähigkeit dem Alter zu.",
+      [["geschäftsunfähig", "unter 7 Jahren"], ["beschränkt geschäftsfähig", "7 bis 17 Jahre"], ["voll geschäftsfähig", "ab 18 Jahren"]],
+      "§§ 104, 106, 2 BGB. Geschäftsunfähig sind außerdem Menschen mit krankhafter Störung der Geistestätigkeit, die ihren Willen nicht frei bestimmen können.")
+mc("Wie ist die Willenserklärung eines 5-jährigen Kindes rechtlich zu bewerten?", ["nichtig", "wirksam", "schwebend unwirksam", "anfechtbar"], 0,
+   "Willenserklärungen Geschäftsunfähiger sind nichtig (§ 105 BGB). Nur die Eltern können wirksam handeln.")
+mc("Wie ist ein Vertrag zu bewerten, den ein 16-Jähriger ohne Zustimmung der Eltern schließt (nicht nur vorteilhaft)?", ["schwebend unwirksam, bis die Eltern genehmigen", "sofort wirksam", "sofort nichtig", "anfechtbar durch den Verkäufer"], 0,
+   "Ohne Einwilligung hängt die Wirksamkeit von der Genehmigung der gesetzlichen Vertreter ab (§ 108 BGB).")
+mc("Was regelt der „Taschengeldparagraph“ (§ 110 BGB)?", ["Verträge Minderjähriger sind wirksam, wenn sie mit eigenen Mitteln vollständig erfüllt werden, die ihnen überlassen wurden", "Minderjährige dürfen nie Verträge schließen",
+   "Eltern müssen alle Verträge bezahlen", "Minderjährige dürfen Ratenverträge ohne Zustimmung schließen"], 0,
+   "Das gilt für Mittel, die zu diesem Zweck oder zur freien Verfügung überlassen wurden. Ratenkäufe sind davon nicht gedeckt.")
+mc("Welche Rechtsgeschäfte darf ein beschränkt Geschäftsfähiger allein wirksam abschließen?", ["solche, die ihm nur einen rechtlichen Vorteil bringen, z. B. eine Schenkung", "Käufe mit hohem Preis", "Kreditverträge",
+   "Mietverträge für eine Wohnung"], 0,
+   "§ 107 BGB: Nur lediglich rechtlich vorteilhafte Geschäfte bedürfen keiner Einwilligung.")
+mc("Lea (15) kauft von ihrem Taschengeld ein Buch für 12 € bar. Ist der Kauf wirksam?", ["Ja, nach § 110 BGB", "Nein, nur mit Genehmigung der Eltern", "Nein, weil sie unter 16 ist", "Nur wenn der Verkäufer zustimmt"], 0,
+   "Das Buch wird sofort mit eigenen Mitteln bezahlt. Der Vertrag gilt damit von Anfang an als wirksam.")
+mc("Jonas (17) schließt ohne Wissen der Eltern einen Handyvertrag über 24 Monate mit monatlicher Zahlung. Wie ist der Vertrag zu beurteilen?", ["schwebend unwirksam, Genehmigung der Eltern erforderlich", "wirksam, weil er fast 18 ist",
+   "wirksam, weil Mobilfunk Taschengeld ist", "nichtig von Anfang an"], 0,
+   "Ein Vertrag mit Ratenzahlung ist nicht „bewirkt“ im Sinne von § 110 BGB. Ohne Genehmigung bleibt er unwirksam.")
+mc("Was geschieht, wenn die Eltern einen schwebend unwirksamen Vertrag genehmigen?", ["Er wird von Anfang an wirksam", "Er wird erst ab der Genehmigung wirksam", "Er wird nichtig", "Er muss neu abgeschlossen werden"], 0,
+   "Die Genehmigung wirkt zurück (§ 184 BGB). Verweigern die Eltern, ist der Vertrag endgültig unwirksam.")
+mc("Der Verkäufer fordert die Eltern auf, einen schwebend unwirksamen Vertrag zu genehmigen. Sie äußern sich nicht. Was gilt nach zwei Wochen?", ["Die Genehmigung gilt als verweigert (§ 108 Abs. 2 BGB)", "Die Genehmigung gilt automatisch als erteilt",
+   "Der Verkäufer kann auf Zahlung klagen", "Der Minderjährige muss die Ware behalten"], 0,
+   "Nach der Aufforderung durch den Vertragspartner muss die Genehmigung innerhalb von zwei Wochen erklärt werden. Schweigen bedeutet Verweigerung.")
+mc("Was versteht man unter Deliktsfähigkeit?", ["die Fähigkeit, für unerlaubte Handlungen zivilrechtlich verantwortlich zu sein", "die Fähigkeit, Verträge zu schließen",
+   "die Fähigkeit, Gerichtsurteile zu vollstrecken", "die Fähigkeit, ein Geschäft zu führen"], 0,
+   "Nach § 828 BGB sind Kinder unter 7 nicht deliktsfähig, im Straßenverkehr unter 10. Ab 7 bzw. 10 haften sie nur bei Einsichtsfähigkeit.")
+mc("Was ist eine Willenserklärung?", ["die Äußerung eines Willens, die eine Rechtsfolge herbeiführen soll", "jedes Gespräch über Wünsche", "eine Erklärung vor dem Standesamt",
+   "die Zusage eines Gerichts"], 0,
+   "Beispiele: Angebot, Annahme, Kündigung, Anfechtung. Sie ist Kernbestandteil jedes Rechtsgeschäfts.")
+match("Ordne die Form der Willenserklärung dem Beispiel zu.",
+      [["ausdrücklich", "Ich möchte das Fahrrad für 80 € kaufen"], ["konkludent (schlüssiges Verhalten)", "Legen von Waren auf das Kassenband"], ["Schweigen", "keine Antwort auf ein Angebot (grundsätzlich keine Zustimmung)"]],
+      "Auch durch schlüssiges Verhalten kann man Willen erklären. Schweigen gilt grundsätzlich nicht als Zustimmung.")
+mc("Welche Bestandteile hat der innere Tatbestand einer Willenserklärung?", ["Handlungswille, Erklärungsbewusstsein, Geschäftswille", "Preis, Menge, Qualität", "Name, Anschrift, Unterschrift", "Alter, Beruf, Einkommen"], 0,
+   "Handlungswille: bewusstes Handeln. Erklärungsbewusstsein: Bewusstsein, etwas rechtlich Erhebliches zu erklären. Geschäftswille: Wille zu einem bestimmten Rechtsgeschäft.")
+match("Ordne die Art der Willenserklärung der Beschreibung zu.",
+      [["empfangsbedürftige Willenserklärung", "muss einer anderen Person zugehen, z. B. Kündigung"], ["nicht empfangsbedürftige Willenserklärung", "wird schon mit der Abgabe wirksam, z. B. Testament"]],
+      "Die meisten Willenserklärungen sind empfangsbedürftig und werden erst mit Zugang wirksam.")
+mc("Wann wird eine Willenserklärung unter Abwesenden wirksam?", ["wenn sie dem Empfänger zugeht (§ 130 BGB)", "wenn sie abgeschickt wird", "wenn der Empfänger sie liest", "nach drei Tagen"], 0,
+   "Zugegangen ist sie, wenn sie so in den Machtbereich des Empfängers gelangt, dass dieser unter normalen Umständen Kenntnis nehmen kann, z. B. Einwurf in den Briefkasten.")
+mc("Jonas wirft einen Brief mit Kündigung abends um 22 Uhr in den Briefkasten des Vermieters. Wann geht sie in der Regel zu?", ["am nächsten Tag zur üblichen Leerungszeit", "sofort um 22 Uhr", "erst nach drei Tagen", "wenn der Vermieter antwortet"], 0,
+   "Nach der Verkehrsanschauung ist der Zugang erst dann gegeben, wenn der Empfänger normalerweise den Briefkasten leert.")
+mc("Bis wann kann man eine Willenserklärung unter Abwesenden widerrufen?", ["bis spätestens gleichzeitig mit dem Zugang", "nur bis zur Absendung", "bis eine Woche nach dem Zugang", "gar nicht"], 0,
+   "§ 130 Abs. 1 Satz 2 BGB: Der Widerruf muss dem Empfänger vor oder gleichzeitig mit der Erklärung zugehen.")
+mc("Wie kommt ein Vertrag grundsätzlich zustande?", ["durch Antrag und Annahme, die inhaltlich übereinstimmen", "durch einseitigen Beschluss des Verkäufers", "durch Eintragung ins Handelsregister",
+   "durch Zahlung der Steuer"], 0,
+   "Zwei übereinstimmende Willenserklärungen (Antrag und Annahme) bilden den Vertrag.")
+mc("Ein Schuhgeschäft stellt Schuhe mit Preisschild ins Schaufenster. Was ist das rechtlich?", ["Aufforderung an Kunden, ein Angebot abzugeben (invitatio ad offerendum)", "verbindliches Angebot, das jeder annehmen kann", "Annahme eines Angebots",
+   "Schenkungsversprechen"], 0,
+   "Der Händler will sich nicht an alle Interessenten binden. Das Angebot gibt der Kunde an der Kasse ab, die Annahme erklärt der Händler.")
+mc("Der Kunde bietet 90 € für das Fahrrad, der Verkäufer antwortet: „Nur 100 €.“ Wie ist das rechtlich zu werten?", ["als Ablehnung verbunden mit einem neuen Antrag (§ 150 Abs. 2 BGB)", "als Annahme", "als Widerruf", "als Schenkung"], 0,
+   "Eine Annahme mit Änderungen gilt als neuer Antrag. Ein Vertrag entsteht erst, wenn die andere Seite zustimmt.")
+mc("Wie lange ist man an einen Antrag unter Anwesenden gebunden?", ["nur bis zum Ende des Gesprächs", "eine Woche", "einen Monat", "unbegrenzt"], 0,
+   "Unter Anwesenden kann der Antrag nur sofort angenommen werden (§ 147 BGB). Unter Abwesenden gilt eine angemessene Frist.")
+match("Ordne die Freiheit der Vertragsfreiheit zu.",
+      [["Abschlussfreiheit", "Man darf frei entscheiden, ob und mit wem man einen Vertrag schließt"], ["Inhaltsfreiheit", "Die Vertragsparteien gestalten den Inhalt selbst"],
+       ["Formfreiheit", "Verträge sind meist formlos wirksam, z. B. mündlich"]],
+      "Vertragsfreiheit gehört zur Privatautonomie. Sie wird durch Gesetze begrenzt.")
+mc("Welcher Vertrag bedarf einer besonderen Form?", ["Grundstückskaufvertrag (notarielle Beurkundung)", "Kauf eines Brotes", "mündlicher Kauf eines Fahrrads", "Tauschgeschäft unter Freunden"], 0,
+   "§ 311b BGB: Verträge über Grundstücke müssen notariell beurkundet werden. Das schützt vor Übereilung und sichert Beweis.")
+mc("Welche Folge hat ein Formverstoß, wenn das Gesetz eine Form vorschreibt?", ["Der Vertrag ist nichtig (§ 125 BGB)", "Der Vertrag bleibt voll wirksam", "Der Vertrag ist nur anfechtbar", "Der Vertrag wird genehmigt"], 0,
+   "Die Form dient der Sicherheit. Ohne sie ist das Geschäft in der Regel nichtig.")
+mc("Welche Grenze der Vertragsfreiheit ist ein Abschlusszwang?", ["Ein Energieversorger muss Haushalte in der Grundversorgung beliefern", "Jeder muss Versicherungen abschließen, die ihm angeboten werden",
+   "Jeder Verkäufer muss jedes Angebot annehmen", "Jeder Kunde muss Waren kaufen"], 0,
+   "Abschlusszwang gibt es für lebensnotwendige Leistungen, z. B. Grundversorgung mit Strom, Gas oder Wasser.")
+mc("Was macht ein Vertrag, der gegen die guten Sitten verstößt (z. B. Wucher)?", ["Er ist nichtig (§ 138 BGB)", "Er ist wirksam", "Er ist nur durch Genehmigung wirksam", "Er ist nur schwebend unwirksam"], 0,
+   "Sittenwidrige Rechtsgeschäfte, z. B. Wucherzinsen, sind nichtig.")
+match("Ordne Rechtsgeschäft und Realakt der Beschreibung zu.",
+      [["Rechtsgeschäft", "enthält mindestens eine Willenserklärung und führt eine gewollte Rechtsfolge herbei"], ["Realakt", "tatsächliches Handeln, bei dem die Rechtsfolge kraft Gesetz eintritt, z. B. Verarbeitung"]],
+      "Beim Realakt kommt es auf den Willen zur Rechtsfolge nicht an, beim Rechtsgeschäft schon.")
+mc("Welches Beispiel ist ein einseitiges Rechtsgeschäft?", ["Kündigung eines Mietvertrags", "Kaufvertrag", "Mietvertrag", "Schenkungsvertrag"], 0,
+   "Beim einseitigen Rechtsgeschäft genügt die Willenserklärung einer Seite. Verträge sind mehrseitig.")
+mc("Was sagt das Trennungs- und Abstraktionsprinzip aus?", ["Verpflichtungs- und Verfügungsgeschäft sind rechtlich getrennt zu betrachten", "Ein Vertrag besteht nur, wenn die Ware übergeben wurde",
+   "Kaufvertrag und Zahlung sind dasselbe Geschäft", "Eigentum geht mit der Unterschrift über"], 0,
+   "Der Kaufvertrag (§ 433 BGB) verpflichtet, die Übereignung (§ 929 BGB) erfüllt. Dadurch bleibt das Verfügungsgeschäft auch bei Mängeln des Kaufvertrags in der Regel wirksam.")
+tf("Beim Kauf eines Brötchens am Kiosk liegen rechtlich mehrere Rechtsgeschäfte vor: Kaufvertrag, Übereignung der Ware und Übereignung des Geldes.", True,
+   "Richtig. Man spricht vom Trennungsprinzip. Im Alltag laufen alle Geschäfte gleichzeitig ab.")
+match("Ordne die Vertragsart dem Beispiel zu.",
+      [["Kaufvertrag (§ 433 BGB)", "Ware gegen Geld"], ["Mietvertrag (§ 535 BGB)", "Gebrauchsüberlassung gegen Miete"], ["Schenkungsvertrag (§ 516 BGB)", "unentgeltliche Zuwendung"],
+       ["Darlehensvertrag (§ 488 BGB)", "Überlassung von Geld mit Rückzahlungspflicht"]],
+      "Jeder Vertragstyp hat eigene Pflichten der Parteien.")
+mc("Worin unterscheiden sich Werkvertrag und Dienstvertrag?", ["Beim Werkvertrag wird ein Erfolg geschuldet, beim Dienstvertrag eine Tätigkeit", "Beim Dienstvertrag wird ein Erfolg geschuldet",
+   "Beim Werkvertrag wird nur Zeit bezahlt", "Es gibt keinen Unterschied"], 0,
+   "Beispiel Werkvertrag: Reparatur wird erledigt. Dienstvertrag: Arzt, Lehrer, Arbeitnehmer schulden die Tätigkeit, nicht den Heilerfolg.")
+mc("Was ist die Pflicht des Verkäufers beim Kaufvertrag?", ["die Sache frei von Sach- und Rechtsmängeln zu übergeben und das Eigentum zu verschaffen", "den Kaufpreis zu zahlen",
+   "die Ware zu bewerben", "den Käufer zu beraten, was er kaufen soll"], 0,
+   "§ 433 Abs. 1 BGB. Der Käufer muss den Preis zahlen und die Ware abnehmen (Abs. 2).")
+mc("Welche Pflichtverletzungen unterscheidet man beim Kaufvertrag in der Praxis häufig?", ["mangelhafte Lieferung, Lieferverzug und Zahlungsverzug", "Preiserhöhung und Preissenkung", "Werbung und Absatz",
+   "Zinsen und Tilgung"], 0,
+   "Der Verkäufer kann mangelhaft oder zu spät liefern. Der Käufer kann mit der Zahlung in Verzug geraten.")
+match("Ordne die Art des Sachmangels dem Beispiel zu.",
+      [["Mangel der vereinbarten Beschaffenheit", "Das Handy hat nicht den vereinbarten Speicher"], ["Mangel der üblichen Verwendbarkeit", "Das Fahrrad hat Bremsen, die nicht funktionieren"],
+       ["Montagemangel", "Der Schrank wird falsch aufgebaut"], ["Falschlieferung (Aliud)", "Es wird ein anderes Modell geliefert als bestellt"]],
+      "§ 434 BGB. Auch eine falsche Montageanleitung kann ein Mangel sein.")
+mc("Was ist ein Rechtsmangel?", ["Ein Dritter kann Rechte an der Sache geltend machen, z. B. weil sie gestohlen ist", "Die Ware ist kaputt", "Der Kaufpreis ist zu hoch", "Die Ware wurde zu spät geliefert"], 0,
+   "§ 435 BGB. Ein Rechtsmangel besteht, wenn der Käufer vom Dritten Herausgabe oder Nutzungsverbote befürchten muss.")
+mc("Welcher Anspruch hat bei einem mangelhaften Kaufgegenstand grundsätzlich Vorrang?", ["Nacherfüllung (Reparatur oder Ersatzlieferung)", "Minderung", "Rücktritt", "Schadensersatz statt der Leistung"], 0,
+   "§ 439 BGB. Erst wenn die Nacherfüllung fehlschlägt oder verweigert wird, kommen Rücktritt, Minderung oder Schadensersatz in Betracht.")
+mc("Wer wählt bei der Nacherfüllung zwischen Reparatur und Ersatzlieferung?", ["der Käufer", "der Verkäufer", "ein Gericht", "die Verbraucherzentrale"], 0,
+   "Der Käufer hat das Wahlrecht. Der Verkäufer darf die gewählte Art aber verweigern, wenn sie unverhältnismäßige Kosten verursacht.")
+match("Ordne das Recht der Wirkung zu.",
+      [["Rücktritt", "Der Kauf wird rückgängig gemacht, Ware und Geld werden zurückgegeben"], ["Minderung", "Der Kaufpreis wird herabgesetzt, die Ware wird behalten"],
+       ["Nacherfüllung", "Mangel wird beseitigt oder mangelfreie Ware geliefert"], ["Schadensersatz", "Ausgleich eines zusätzlichen Schadens, z. B. Folgeschäden"]],
+      "Die Rechte stehen unter bestimmten Voraussetzungen nebeneinander (§ 437 BGB).")
+order("Ordne die Schritte bei einer mangelhaften Kaufsache.",
+      ["Mangel feststellen und dokumentieren", "Verkäufer informieren und Nacherfüllung verlangen", "angemessene Frist setzen", "bei Misserfolg Rücktritt oder Minderung erklären"],
+      "Zuerst Beweise sichern, dann Nacherfüllung, Fristsetzung und erst danach Rücktritt oder Minderung.")
+mc("Wie lang ist die gesetzliche Verjährungsfrist für Mängelansprüche beim Kauf neuer beweglicher Sachen?", ["zwei Jahre", "sechs Monate", "fünf Jahre", "zehn Jahre"], 0,
+   "§ 438 BGB: Zwei Jahre ab Ablieferung. Bei Bauwerken fünf Jahre.")
+mc("Was bedeutet Beweislastumkehr beim Verbrauchsgüterkauf?", ["Innerhalb der ersten 12 Monate wird vermutet, dass der Mangel schon bei Übergabe vorlag", "Der Käufer muss immer beweisen, dass die Ware mangelhaft ist",
+   "Der Verkäufer muss nie etwas beweisen", "Der Mangel gilt als nie vorhanden"], 0,
+   "§ 477 BGB. Der Verkäufer muss beweisen, dass der Mangel nicht schon bei Übergabe bestand.")
+mc("Was ist ein Verbrauchsgüterkauf?", ["Kauf einer beweglichen Sache durch einen Verbraucher von einem Unternehmer", "Kauf zwischen zwei Privatleuten", "Kauf zwischen zwei Unternehmen", "Kauf eines Grundstücks"], 0,
+   "§§ 474 ff. BGB schützen Verbraucher besonders, z. B. durch Beweislastumkehr und Einschränkung von Haftungsausschlüssen.")
+tf("Beim Verbrauchsgüterkauf darf der Verkäufer die Mängelrechte des Verbrauchers in AGB ganz ausschließen.", False,
+   "Falsch. Von den Verbraucherschutzregeln darf zum Nachteil des Verbrauchers nicht abgewichen werden (§ 476 BGB).")
+mc("Welche Aussage über Garantie und Gewährleistung ist richtig?", ["Gewährleistung ist gesetzlich vorgeschrieben, Garantie ist eine freiwillige zusätzliche Zusage", "Garantie ist gesetzlich, Gewährleistung freiwillig",
+   "Beide sind dasselbe", "Beides gibt es nur bei Gebrauchtwagen"], 0,
+   "Die gesetzliche Gewährleistung trifft den Verkäufer. Garantien geben Hersteller oder Händler freiwillig, oft für längere Zeit.")
+mc("Was bedeutet Kulanz?", ["Ein Händler hilft freiwillig, obwohl keine rechtliche Pflicht besteht", "Ein Händler erfüllt seine gesetzliche Pflicht", "Der Käufer verzichtet auf alle Rechte", "Der Hersteller verlängert die Garantie gesetzlich"], 0,
+   "Kulanz ist ein Entgegenkommen aus Kundenbindung, kein Rechtsanspruch.")
+match("Ordne Gewährleistung, Garantie und Kulanz der Beschreibung zu.",
+      [["Gewährleistung", "gesetzliche Haftung des Verkäufers für Mängel"], ["Garantie", "freiwillige Zusage des Herstellers oder Händlers"], ["Kulanz", "freiwilliges Entgegenkommen ohne Rechtsanspruch"]],
+      "Der Unterschied ist für die Durchsetzung von Ansprüchen entscheidend.")
+mc("Wann kommt der Verkäufer in Lieferverzug?", ["wenn er nach Fälligkeit und Mahnung nicht leistet, obwohl er es könnte", "sobald der Kauf vereinbart ist", "wenn der Käufer noch nicht gezahlt hat",
+   "wenn der Preis steigt"], 0,
+   "§ 286 BGB: Verzug setzt in der Regel eine Mahnung voraus, außer wenn die Leistung kalendermäßig bestimmt ist oder der Schuldner ernsthaft verweigert.")
+mc("Welche Rechte hat der Käufer bei Lieferverzug nach erfolgloser Fristsetzung?", ["Rücktritt oder Schadensersatz statt der Leistung", "nur ein Recht auf Zinsen", "Mietminderung", "keine Rechte"], 0,
+   "§§ 281, 323 BGB. Zusätzlich kann er Ersatz des Verzögerungsschadens verlangen.")
+mc("Wie lange läuft die gesetzliche Widerrufsfrist bei Fernabsatzverträgen (z. B. Online-Kauf)?", ["14 Tage", "7 Tage", "30 Tage", "ein Jahr"], 0,
+   "§§ 312g, 355 BGB. Die Frist beginnt in der Regel mit Erhalt der Ware, vorausgesetzt der Verbraucher wurde über sein Widerrufsrecht informiert.")
+mc("Welches Risiko besteht im Onlinehandel besonders für Verbraucher?", ["Man kann die Ware vor dem Kauf nicht prüfen und Anbieter sind schwer erreichbar", "Es gibt immer zu viele Rabatte", "Die Produkte sind immer zu teuer",
+   "Es gibt keinen Rechtsschutz"], 0,
+   "Daher gelten Informationspflichten, Widerrufsrecht und Verbraucherschutz. Zahlungsarten mit Käuferschutz sind zu empfehlen.")
+mc("Was gilt bei digitalen Produkten (z. B. Software, Streaming) in Bezug auf Mängel?", ["Der Unternehmer muss während der Vertragslaufzeit Aktualisierungen bereitstellen", "Es gelten keine Mängelrechte",
+   "Der Käufer trägt alle Risiken", "Nur Hardware kann mangelhaft sein"], 0,
+   "§§ 327 ff. BGB regeln Verträge über digitale Produkte. Eine Update-Pflicht ist wesentlicher Bestandteil.")
+mc("Was sind Allgemeine Geschäftsbedingungen (AGB)?", ["vorformulierte Vertragsbedingungen, die eine Partei für viele Verträge stellt", "individuell ausgehandelte Verträge", "Gesetze für alle Käufer",
+   "Anweisungen des Gerichts"], 0,
+   "§ 305 BGB. Sie müssen wirksam einbezogen werden und unterliegen einer Inhaltskontrolle.")
+mc("Was gilt, wenn AGB-Klauseln überraschend sind?", ["Sie werden nicht Vertragsbestandteil (§ 305c BGB)", "Sie gelten immer", "Sie sind nur für Unternehmer wirksam", "Sie werden vom Gericht erhöht"], 0,
+   "Ungewöhnliche Klauseln, mit denen man nicht rechnen muss, schützen den Kunden nicht zu seinem Nachteil.")
+mc("Welche Rangfolge gilt zwischen individueller Absprache und AGB?", ["Individuelle Vertragsabreden haben Vorrang vor AGB", "AGB haben immer Vorrang", "Beide sind gleichrangig", "AGB gelten nur mündlich"], 0,
+   "§ 305b BGB. Was die Parteien im Einzelfall vereinbart haben, geht den vorformulierten Regeln vor.")
+mc("Der Händler verlangt von einem Verbraucher in den AGB den Ausschluss jeder Haftung für Mängel. Wie ist das zu bewerten?", ["unwirksam", "wirksam, wenn der Kunde unterschreibt", "wirksam bei Gebrauchtwagen immer", "wirksam, wenn der Händler es erklärt"], 0,
+   "§§ 307 ff., 309 Nr. 7, 8 BGB sowie § 476 BGB: Ein umfassender Haftungsausschluss benachteiligt den Verbraucher unangemessen.")
+mc("Was sind Strategien zur außergerichtlichen Durchsetzung von Ansprüchen?", ["Mängelanzeige, Fristsetzung, Beratung durch die Verbraucherzentrale, Schlichtung", "sofort Klage erheben", "Ware zurückschicken, ohne Kontakt aufzunehmen",
+   "Rechnung nicht mehr bezahlen und schweigen"], 0,
+   "Zuerst schriftlich und mit Frist verlangen, Beweise sichern und notfalls Verbraucherschlichtung nutzen. Gerichte sind die letzte Stufe.")
+mc("Welche Aufgabe hat das gerichtliche Mahnverfahren?", ["schnelle Titulierung unbestrittener Geldforderungen", "Entscheidung über Mängelstreit", "Beratung von Käufern", "Prüfung von AGB"], 0,
+   "Gegen den Mahnbescheid kann Widerspruch eingelegt werden. Dann folgt ein normales Verfahren, sonst gibt es einen Vollstreckungsbescheid.")
+cloze("Im Rechtsgutachten prüft man erst die ___, dann wendet man die Rechtsnorm auf den Fall an (___) und formuliert zuletzt das ___.",
+      [["Voraussetzungen", "Tatbestandsmerkmale", "Tatbestandsvoraussetzungen"], ["Subsumtion", "subsumieren"], ["Ergebnis"]],
+      "Subsumtion bedeutet, den Sachverhalt den Merkmalen der Norm zuzuordnen.")
+cloze("Eine Rechtsnorm besteht aus ___ (Voraussetzungen) und ___ (was folgt).", [["Tatbestand"], ["Rechtsfolge"]], "Wenn der Tatbestand erfüllt ist, tritt die Rechtsfolge ein.")
+tf("Ein Vertragspartner, der wusste, dass sein Gegenüber minderjährig ist, kann den schwebend unwirksamen Vertrag grundsätzlich jederzeit bis zur Genehmigung widerrufen.", False,
+   "Falsch. Wer die Minderjährigkeit kannte, darf nur widerrufen, wenn der Minderjährige die Einwilligung der Eltern wahrheitswidrig behauptet hat (§ 109 BGB).")
+free("Mia kauft online ein Smartphone. Nach vier Monaten fällt der Akku ständig aus. Beschreibe, welche Rechte sie hat und in welcher Reihenfolge sie vorgehen sollte.",
+     "Es liegt ein Sachmangel vor (§ 434 BGB). Innerhalb der ersten 12 Monate wird vermutet, dass er schon bei Übergabe bestand (Verbrauchsgüterkauf). Mia verlangt Nacherfüllung (Reparatur oder Ersatz) "
+     "und setzt eine Frist. Hilft das nicht, kann sie vom Vertrag zurücktreten oder den Preis mindern, ggf. Schadensersatz verlangen. Außergerichtlich kann sie die Verbraucherzentrale einschalten.",
+     ["Sachmangel erkannt", "Nacherfüllung zuerst, dann Rücktritt oder Minderung", "Beweislastumkehr oder Fristsetzung erwähnt"])
+
 
 def main(out):
-    pack = {"subject": "wirtschaft_recht", "version": 1, "title": "Wirtschaft und Recht Klasse 9/10 (Gymnasium Thüringen)",
-            "source": "Lehrplan Wirtschaft und Recht Gymnasium Thüringen, Erprobungsfassung 2026 (Klassenstufen 9/10)",
+    pack = {"subject": "wirtschaft_recht", "version": 1, "title": "Wirtschaft und Recht Klasse 9 bis 12 (Gymnasium Thüringen)",
+            "source": "Lehrplan Wirtschaft und Recht Gymnasium Thüringen, Erprobungsfassung 2026 (Klassenstufen 9/10) und Lehrplan 2013 (Qualifikationsphase 11/12)",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

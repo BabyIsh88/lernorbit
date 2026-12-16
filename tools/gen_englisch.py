@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/englisch.json (Englisch, Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/englisch.json (Englisch, Gymnasium Thüringen, Klasse 7 bis 12).
 
 Aufruf: python tools/gen_englisch.py mathewelt/backend/mathewelt/packs/englisch.json
 
@@ -7,7 +7,14 @@ Abschnitt 2.5.2 „Sprachliche Mittel“, Tabelle Klassenstufen 7/8 (passive voi
 Verlaufsformen, question tags, conditional clauses I/II, relative clauses, indirekte Rede mit backshift,
 Adverbien auf -ly, Modalverben mit Ersatzformen, Gerundium und present participle) sowie die Themenfelder
 (Schule, Medien, Natur und Umwelt, Wohn- und Lebensraum UK/USA). Zwei Themen wiederholen Klasse 5/6.
-Alle Sätze und Texte sind für Lernorbit selbst geschrieben.
+
+Klassenstufen 9/10: Tabellen „Klassenstufe 9“ und „Klassenstufe 10“ in 2.5.2 (present perfect progressive, passive voice,
+conditional clauses III, participle clauses, adverbial clauses, preposition + gerund, Konstruktionen mit dem Infinitiv,
+direkte und indirekte Rede) und Themenfelder (Schule und Ausbildung/Bewerbung, Medien, Werte und Normen, Geschichte).
+Klassenstufen 11/12: Kapitel 5 „Qualifikationsphase“ (Textanalyse, Textsorten und Operatoren, Mediation, gefestigte und
+vertiefte sprachliche Mittel; Themenfelder The individual and society, USA, UK und ein weiteres englischsprachiges Land,
+The Media, The world of work, Global chances and challenges, Science and technology).
+Alle Sätze und Texte sind für Lernorbit selbst geschrieben; Zitate nur aus gemeinfreien Texten mit Quelle.
 
 Wo die Schreibweise zählt (Verbformen, Vokabeln), steht exact=True: Dann zählt Groß- und Kleinschreibung, und es gibt
 keine Tippfehler-Toleranz. Kurzformen und Langformen (don't / do not) sowie gerade und typografische Apostrophe
@@ -107,8 +114,17 @@ def tf(q, answer, explain, hint="", text=None):
     add("tf", q, explain, hint, text, answer=answer)
 
 
-def short(q, answers, explain, hint="", text=None, exact=False):
+# Ab Klasse 9: Bei Satzumformungen und Übersetzungen zur Grammatik entscheidet oft ein Buchstabe (plays/played,
+# had/has), darum dort keine Tippfehler-Toleranz (strict). Satzzeichen und Groß-/Kleinschreibung zählen weiter nicht.
+STRICT_TOPICS = {"tenses9", "passive9", "cond3", "participle", "infinitive", "reported9", "linking", "advgram"}
+
+
+def short(q, answers, explain, hint="", text=None, exact=False, strict=None):
     kw = {"exact": True} if exact else {}
+    if strict is None:
+        strict = cur["topic"] in STRICT_TOPICS
+    if strict and not exact:
+        kw["strict"] = True
     add("short", q, explain, hint, text, answers=variants(answers), **kw)
 
 
@@ -160,6 +176,24 @@ TOPICS = [
     {"id": "tags", "name": "Frageanhängsel (question tags)", "grade": "7/8"},
     {"id": "gerund", "name": "-ing-Formen: Gerund und present participle", "grade": "7/8"},
     {"id": "vocab", "name": "Wortschatz: Schule, Medien, Umwelt, UK und USA", "grade": "7/8"},
+    # Klassenstufen 9/10 (Lehrplan 2.5.2, Tabellen Klassenstufe 9 und Klassenstufe 10)
+    {"id": "tenses9", "name": "Zeitformen: present perfect progressive und past perfect (progressive)", "grade": "9"},
+    {"id": "passive9", "name": "Passiv in allen Zeitformen, mit Modalverben und have something done", "grade": "9"},
+    {"id": "cond3", "name": "Bedingungssätze Typ III, Mischformen und wish", "grade": "9"},
+    {"id": "participle", "name": "Partizipialkonstruktionen und Präposition + Gerund", "grade": "9"},
+    {"id": "infinitive", "name": "Infinitivkonstruktionen: to-infinitive, Infinitiv ohne to oder -ing", "grade": "9/10"},
+    {"id": "reported9", "name": "Indirekte Rede: Fragen, Aufforderungen und reporting verbs", "grade": "9/10"},
+    {"id": "linking", "name": "Adverbialsätze und Konnektoren (linking words)", "grade": "9/10"},
+    {"id": "vocab910", "name": "Wortschatz: Bewerbung, Arbeitswelt, Medien und Gesellschaft", "grade": "9/10"},
+    # Qualifikationsphase 11/12 (Lehrplan Kapitel 5)
+    {"id": "stylistic", "name": "Textanalyse: Stilmittel (stylistic devices) und ihre Wirkung", "grade": "11/12"},
+    {"id": "literature", "name": "Literarische Texte: Erzähltechnik, Figuren, Drama und Lyrik", "grade": "11/12"},
+    {"id": "writing12", "name": "Operatoren, Textsorten, Register und Mediation", "grade": "11/12"},
+    {"id": "advgram", "name": "Grammatik vertieft: modal perfect, future perfect, Inversion, cleft sentences", "grade": "11/12"},
+    {"id": "usa", "name": "USA: American ideals and realities (Geschichte und Politik)", "grade": "11/12"},
+    {"id": "uk", "name": "Großbritannien: Elizabethan Age, Empire, Commonwealth und Politik", "grade": "11/12"},
+    {"id": "media12", "name": "The Media: Medienlandschaft, Fake News, KI und Werbung", "grade": "11/12"},
+    {"id": "society12", "name": "Individuum, Arbeitswelt und globale Herausforderungen", "grade": "11/12"},
 ]
 
 # ================================================================== present (5/6)
@@ -1533,10 +1567,1876 @@ free("Write an email to a British pen friend: Tell them about your school day an
      ["Anrede und Gruß", "Schultag und Lieblingsfach beschrieben", "Wortschatz zum Thema Schule richtig verwendet"])
 
 
+# ################################################################## Klassenstufen 9/10
+# Lehrplan 2.5.2, Tabellen Klassenstufe 9 und 10: Zeitformen mit Verlaufsformen (present perfect progressive),
+# passive voice, conditional clauses I–III, participle clauses, adverbial clauses, preposition + gerund,
+# Konstruktionen mit dem Infinitiv, direkte und indirekte Rede; Themenfelder Schule und Ausbildung (Bewerbung),
+# Medien (KI, Werbung), Werte und Normen, Geschichte und Gegenwart (GB, USA).
+
+# ================================================================== tenses9 (9)
+topic("tenses9")
+PPP = "has/have been + -ing: Die Handlung hat in der Vergangenheit begonnen und dauert bis jetzt an (Betonung der Dauer)."
+for sent, ans, why in [
+        ("Mia ___ (wait) for the bus for twenty minutes now.", ["has been waiting", "'s been waiting"], PPP),
+        ("We ___ (learn) English since Year 5.", ["have been learning", "'ve been learning"], PPP + " since + Zeitpunkt."),
+        ("Jonas is out of breath because he ___ (run).", ["has been running", "'s been running"],
+         "Man sieht noch die Folge (außer Atem) einer Tätigkeit, die gerade erst aufgehört hat: present perfect progressive."),
+        ("It ___ (rain) all day. The streets are completely wet.", ["has been raining", "'s been raining"], PPP),
+        ("I ___ (read) this novel for weeks, but I still haven't finished it.", ["have been reading", "'ve been reading"],
+         PPP + " for + Zeitraum."),
+        ("Lea and Ben ___ (practise) for the concert since January.", ["have been practising", "have been practicing",
+                                                                    "'ve been practising", "'ve been practicing"],
+         PPP + " Britisch practise (Verb), amerikanisch practice."),
+        ("Lea was exhausted because she ___ (jog) for an hour.", ["had been jogging", "'d been jogging"],
+         "past perfect progressive (had been + -ing): Eine Tätigkeit dauerte bis zu einem Zeitpunkt in der Vergangenheit an."),
+        ("When the bus finally came, we ___ (stand) in the rain for half an hour.", ["had been standing", "'d been standing"],
+         "Die Dauer bis zu einem Punkt in der Vergangenheit (when the bus came) → had been + -ing."),
+        ("The workers ___ (build) the bridge for three years when it finally opened.", ["had been building", "'d been building"],
+         "had been + -ing: Dauer vor einem vergangenen Ereignis."),
+        ("My grandparents ___ (live) in Erfurt since 1985.", ["have lived", "have been living", "'ve lived", "'ve been living"],
+         "seit 1985 bis heute → present perfect. Bei live sind simple und progressive möglich."),
+        ("I ___ (know) Ben since primary school.", ["have known", "'ve known"],
+         "know ist ein Zustandsverb (state verb): keine Verlaufsform, also present perfect simple."),
+        ("This bike ___ (belong) to my sister since her birthday.", ["has belonged"],
+         "belong ist ein Zustandsverb: has belonged, nicht has been belonging."),
+        ("Ben ___ (write) three emails this morning.", ["has written", "'s written"],
+         "Es geht um das Ergebnis und eine Anzahl (three emails): present perfect simple."),
+        ("Yesterday Mia ___ (meet) her old teacher in town.", ["met"],
+         "yesterday = abgeschlossener Zeitpunkt in der Vergangenheit → simple past."),
+        ]:
+    gap("Fill in the right tense: " + sent, ans, why, "Signalwörter: for, since, all day, yesterday, by the time …")
+cloze("Fill in the past perfect: By the time the film started, we ___ already ___ (eat) all the popcorn.",
+      [["had"], ["eaten"]], "Was vor einem Zeitpunkt in der Vergangenheit schon passiert war: past perfect (had + 3. Form).",
+      "had + past participle", exact=True)
+cloze("Fill in the present perfect progressive: Look at your hands! What ___ you ___ (do)?",
+      [["have"], ["been doing"]], "Man sieht das Ergebnis einer gerade beendeten Tätigkeit: What have you been doing?",
+      "Frage: have + Subjekt + been + -ing", exact=True)
+cloze("Complete the question: How long ___ you ___ (play) the drums?", [["have"], ["been playing"]],
+      "How long …? fragt nach der Dauer bis jetzt: How long have you been playing …?", exact=True)
+mc("Choose the right form: I ___ three chapters of the book so far.", ["have read", "have been reading", "had been reading",
+   "am reading"], 0, "so far + Anzahl (three chapters) → present perfect simple. Die Verlaufsform betont die Dauer, nicht das Ergebnis.",
+   "Ergebnis oder Dauer?")
+mc("Choose the right form: She ___ for this company since 2019.", ["has been working", "is working", "works", "worked"], 0,
+   "Deutsch: „Sie arbeitet seit 2019 …“. Englisch braucht hier das present perfect (progressive), nicht das present.",
+   "Achtung, deutsches „seit“!")
+mc("Choose the right form: When I arrived at the party, Mia ___.", ["had already left", "has already left", "already leaves",
+   "have already left"], 0, "Sie war vor meiner Ankunft gegangen: past perfect.", hint="Was passierte zuerst?")
+mc("Choose the right form: I ___ Lea for five years.", ["have known", "have been knowing", "know", "am knowing"], 0,
+   "know ist ein Zustandsverb und steht nicht in der Verlaufsform.", "know, like, own, belong …")
+mc("Choose the right form: ___ you ever ___ to New York?", ["Have – been", "Did – go", "Had – been", "Are – been"], 0,
+   "ever fragt nach Erfahrungen bis jetzt: Have you ever been …?", hint="ever = jemals (bis jetzt)")
+mc("Choose the right form: Ben ___ his homework. Now he can go out.", ["has finished", "has been finishing", "had finished",
+   "is finishing"], 0, "Das Ergebnis zählt jetzt (Now he can go out): present perfect simple.")
+mc("Choose the right form: We ___ for hours when we finally found the right street.", ["had been walking", "have been walking",
+   "are walking", "walk"], 0, "Dauer bis zu einem Zeitpunkt in der Vergangenheit: past perfect progressive.", hint="Dauer bis zu einem Punkt in der Vergangenheit")
+mc("Choose the right form: In 2015 my family ___ to Jena.", ["moved", "has moved", "has been moving", "moves"], 0,
+   "Ein abgeschlossener Zeitpunkt (in 2015) verlangt das simple past.", hint="Ist der Zeitpunkt abgeschlossen?")
+mc("Which sentence stresses how long an activity has lasted?", ["I've been painting the kitchen all morning.",
+   "I've painted the kitchen.", "I painted the kitchen yesterday.", "I'll paint the kitchen."], 0,
+   "all morning + present perfect progressive betont die Dauer.")
+mc("Which sentence is correct?", ["I have been living here since three years.", "I have been living here for three years.",
+   "I am living here for three years.", "I live here since three years."], 1,
+   "for + Zeitraum (three years), since + Zeitpunkt (2022). Deutsches „seit“ → present perfect.",
+   "for oder since?")
+mc("Which time expression goes with the simple past?", ["two days ago", "since Monday", "so far", "lately"], 0,
+   "ago, yesterday, last week, in 2010 → simple past.", hint="abgeschlossener Zeitpunkt")
+mc("Which time expression goes with the present perfect?", ["so far", "last summer", "in 2018", "an hour ago"], 0,
+   "so far, yet, already, ever, never, lately, since … → present perfect.", hint="Zeitraum bis jetzt")
+multi("Which verbs are state verbs (usually no progressive form)?", ["know", "believe", "own", "run", "write"], [0, 1, 2],
+      "Zustandsverben: know, believe, own, like, belong, understand. run und write sind Tätigkeitsverben.")
+multi("Which sentences are correct?", ["She has been working here for two years.", "I have seen that film last week.",
+      "They had left before we arrived.", "We know each other since 2020.", "How long have you been waiting?"], [0, 2, 4],
+      "last week → simple past (I saw). seit 2020 bis heute → We have known each other since 2020.")
+match("Match the tenses and the examples.", [["present perfect progressive", "She has been studying all day."],
+      ["past perfect", "She had studied before the test."], ["past perfect progressive", "She had been studying for hours."],
+      ["simple past", "She studied yesterday."], ["present perfect simple", "She has studied three units."]],
+      "Achte auf has/had und auf been + -ing.")
+match("Match the signal words and the tenses.", [["since 2010", "present perfect"], ["yesterday", "simple past"],
+      ["by the time + past", "past perfect"], ["at the moment", "present progressive"]],
+      "Signalwörter helfen, die Zeitform zu wählen.")
+match("Match the German and English sentences.", [["Ich warte seit einer Stunde.", "I've been waiting for an hour."],
+      ["Ich habe eine Stunde gewartet.", "I waited for an hour."], ["Ich hatte eine Stunde gewartet.", "I had waited for an hour."],
+      ["Ich warte jeden Tag.", "I wait every day."]], "Deutsch „seit“ + Präsens → englisch present perfect (progressive).")
+tf("„I am waiting here since ten o'clock.“ is correct English.", False,
+   "Falsch. Richtig: I have been waiting here since ten o'clock.", hint="Wie übersetzt man deutsches „seit“?")
+tf("The past perfect describes something that happened before another past event.", True,
+   "Richtig: When we arrived, the film had started.")
+tf("„for“ is used with a point in time, „since“ with a period of time.", False,
+   "Umgekehrt: for + Zeitraum (for two weeks), since + Zeitpunkt (since Monday).", hint="for two weeks oder for Monday?")
+tf("„She has been owning this car for years.“ is correct.", False,
+   "Falsch. own ist ein Zustandsverb: She has owned this car for years.", hint="own ist ein Zustandsverb.")
+tf("„How long have you lived here?“ and „How long have you been living here?“ are both correct.", True,
+   "Richtig. Bei live, work, study, teach sind beide Formen möglich.")
+short("Translate: „Ich lerne seit drei Jahren Gitarre.“", ["I've been learning the guitar for three years.",
+      "I've been learning guitar for three years.", "I've been playing the guitar for three years.",
+      "I've been playing guitar for three years."],
+      "„seit“ + Dauer → present perfect (progressive) + for.", "for oder since? Und welche Zeitform?")
+short("Translate: „Wir wohnen seit 2015 in Jena.“", ["We've lived in Jena since 2015.", "We've been living in Jena since 2015."],
+      "„seit“ + Zeitpunkt → present perfect + since.")
+short("Translate: „Als ich ankam, war der Zug schon abgefahren.“", ["When I arrived, the train had already left.",
+      "When I arrived the train had already left.", "When I got there, the train had already left.",
+      "The train had already left when I arrived."], "Vorvergangenheit → past perfect: had left.")
+short("Ask for the duration: „Mia is learning Spanish.“ (Start with How long …)", ["How long has Mia been learning Spanish?"],
+      "How long + has + Subjekt + been + -ing?")
+order("Put the words in the right order.", ["She", "has", "been", "working", "on", "the", "project", "all", "week"],
+      "Subjekt + has been + -ing + Objekt + Zeitangabe.")
+order("Put the words in the right order.", ["How", "long", "have", "you", "been", "waiting"],
+      "Fragewort + have + Subjekt + been + -ing.")
+order("Put the events in the order they happened: „Before Ben went to bed, he had already packed his bag, but he had been watching TV first.“",
+      ["Ben watched TV.", "Ben packed his bag.", "Ben went to bed."],
+      "Das past perfect progressive (had been watching) liegt am weitesten zurück, dann past perfect, dann simple past.")
+free("Write 4–5 sentences about a hobby you have been doing for a long time. Use the present perfect progressive, the present perfect simple and the simple past.",
+     "I have been playing handball since I was eight. I have played in more than 100 matches so far. "
+     "Last year our team won the regional cup. I have been training three times a week this season, so I'm quite fit.",
+     ["present perfect progressive für die Dauer", "present perfect simple für Ergebnis/Anzahl",
+      "simple past für abgeschlossene Zeitpunkte", "for/since richtig verwendet"])
+mc("Choose the right form: Lea ___ in the garden all afternoon, so she is very tired now.", ["has been working", "works",
+   "is working", "had worked"], 0, "Dauer bis jetzt + sichtbare Folge (tired now): present perfect progressive.")
+mc("Choose the right form: How many pages ___ so far?", ["have you written", "have you been writing", "did you write",
+   "are you writing"], 0, "How many …? fragt nach einer Anzahl/einem Ergebnis → present perfect simple.")
+tf("„I've been reading your book. I'm on page 80.“ means that I have finished the book.", False,
+   "Falsch. Die Verlaufsform zeigt: Die Tätigkeit ist noch nicht abgeschlossen.")
+gap("Fill in the right tense: The ground was wet because it ___ (rain) all night.", ["had been raining", "'d been raining"],
+    "Ursache in der Vergangenheit, die bis zu einem vergangenen Zeitpunkt andauerte: past perfect progressive.",
+    "Die Ursache liegt vor einem Zeitpunkt in der Vergangenheit.")
+gap("Fill in the right tense: Ben ___ (not / see) his cousin since Christmas.", ["hasn't seen"],
+    "Verneintes present perfect mit since: hasn't seen.", "since → present perfect")
+short("Translate: „Wie lange wartest du schon?“", ["How long have you been waiting?", "How long have you been waiting already?"],
+      "„schon“ + Dauer bis jetzt → present perfect progressive.", "How long …?")
+
+# ================================================================== passive9 (9)
+topic("passive9")
+PAS = "Passiv = Form von be + past participle (3. Form). Die Zeitform steckt in be."
+for sent, ans, why in [
+        ("The new sports hall ___ (open) next month.", ["will be opened", "is going to be opened"],
+         "will-future im Passiv: will be + 3. Form."),
+        ("Sorry, the road ___ (repair) at the moment.", ["is being repaired"],
+         "present progressive im Passiv: is/are being + 3. Form."),
+        ("Three new teachers ___ (employ) at our school this year.", ["have been employed"],
+         "present perfect im Passiv: have/has been + 3. Form."),
+        ("The castle ___ (build) in the 12th century.", ["was built"], "simple past im Passiv: was/were + 3. Form."),
+        ("While our classroom ___ (paint), we had lessons in the library.", ["was being painted"],
+         "past progressive im Passiv: was/were being + 3. Form."),
+        ("English ___ (speak) in more than 50 countries.", ["is spoken"], "simple present im Passiv: am/is/are + 3. Form."),
+        ("Phones must ___ (switch) off during the exam.", ["be switched"], "Modalverb im Passiv: must be + 3. Form."),
+        ("This problem can't ___ (solve) in five minutes.", ["be solved"], "can't be + 3. Form."),
+        ("Plastic bottles should ___ (recycle).", ["be recycled"], "should be + 3. Form."),
+        ("The thief ___ (catch) by the police last night.", ["was caught"], "catch – caught – caught; last night → simple past."),
+        ("When we got to the cinema, all the tickets ___ (sell).", ["had been sold"],
+         "past perfect im Passiv: had been + 3. Form."),
+        ("Our flat ___ (clean) every Friday.", ["is cleaned"], "every Friday → simple present: is cleaned."),
+        ("The winners ___ (announce) tomorrow.", ["will be announced", "are going to be announced"],
+         "Zukunft im Passiv: will be announced."),
+        ("A lot of rainforest ___ (destroy) in the last 50 years.", ["has been destroyed"],
+         "in the last 50 years (bis heute) → present perfect: has been destroyed."),
+        ("The homework has to ___ (hand) in by Monday.", ["be handed"], "has to be + 3. Form.")]:
+    gap("Fill in the passive: " + sent, ans, why + " " + PAS, "Welche Zeitform? Dann be in diese Zeitform setzen.")
+mc("What is the passive of „They are building a new school.“?", ["A new school is being built.", "A new school is built.",
+   "A new school was being built.", "A new school has been built."], 0, "present progressive → is being built.", hint="present progressive → is/are being + 3. Form")
+mc("What is the passive of „Someone has stolen my bike.“?", ["My bike has been stolen.", "My bike was stolen by someone.",
+   "My bike had been stolen.", "My bike is stolen."], 0,
+   "present perfect → has been stolen. „by someone“ lässt man weg, weil es nichts Neues sagt.", hint="present perfect → has/have been + 3. Form")
+mc("What is the passive of „They will finish the work soon.“?", ["The work will be finished soon.", "The work will finished soon.",
+   "The work will been finished soon.", "The work is finished soon."], 0, "will be + 3. Form.", hint="will + be + 3. Form")
+mc("What is the passive of „You must wear a helmet.“?", ["A helmet must be worn.", "A helmet must worn.",
+   "A helmet must been worn.", "A helmet must be wear."], 0, "wear – wore – worn: must be worn.", hint="Modalverb + be + 3. Form")
+mc("Choose the personal passive: „They gave Mia a prize.“", ["Mia was given a prize.", "Mia gave a prize.",
+   "Mia was give a prize.", "Mia has given a prize."], 0,
+   "Bei zwei Objekten wird im Englischen oft die Person Subjekt: Mia was given … (Deutsch: Mia bekam …).", hint="Die Person wird Subjekt.")
+mc("Choose the right form: The pyramids ___ thousands of years ago.", ["were built", "are built", "have been built", "built"], 0,
+   "thousands of years ago → simple past; die Pyramiden bauen nicht selbst → Passiv.", hint="Bauen die Pyramiden selbst?")
+mc("When do you leave out the by-agent?", ["Wenn der Handelnde unbekannt oder unwichtig ist.", "Immer, wenn das Verb unregelmäßig ist.",
+   "Nur im simple past.", "Nie, der by-agent ist Pflicht."], 0,
+   "My bike was stolen. Wer es war, weiß man nicht. „by somebody“ wäre überflüssig.")
+mc("Why is the passive often used in news reports and science texts?", ["Die Handlung oder das Ergebnis steht im Vordergrund.",
+   "Es ist kürzer als das Aktiv.", "Es ist die einzige höfliche Form.", "Es zeigt immer die Zukunft."], 0,
+   "Beispiel: The vaccine was tested on 2,000 people. Wer testete, ist weniger wichtig.")
+mc("Choose the right form: Lea ___ her hair ___ yesterday.", ["had – cut", "has – cutted", "was – cut", "had – cutting"], 0,
+   "have something done: Man lässt etwas machen. Lea had her hair cut = Lea ließ sich die Haare schneiden.",
+   "jemand anders hat geschnitten")
+mc("Choose the right form: We are going to ___ our kitchen ___ next week.", ["have – painted", "be – painted", "have – paint",
+   "make – painted"], 0, "have + Objekt + 3. Form: have our kitchen painted (streichen lassen).")
+mc("Choose the right form: The singer ___ to be very shy.", ["is said", "says", "is saying", "said"], 0,
+   "be said to = Man sagt, dass … The singer is said to be shy.", hint="Man sagt, dass …")
+mc("Choose the right form: The suspect ___ to have left the country.", ["is believed", "believes", "is believing", "believed"], 0,
+   "be believed to have + 3. Form: Man glaubt, dass er … verlassen hat.", hint="Man glaubt, dass …")
+multi("Which of these sentences are passive?", ["The letter was sent yesterday.", "The match is being shown on TV.",
+      "Ben has sent the letter.", "The results will be published soon.", "They were watching TV."], [0, 1, 3],
+      "Passiv erkennt man an be + past participle.")
+multi("Which sentences are correct?", ["The car is being repaired.", "The car is repairing.", "The car has been repaired.",
+      "The car was repair.", "The car will be repaired."], [0, 2, 4],
+      "Das Auto repariert nicht selbst → Passiv mit be + repaired.")
+match("Match the active tense and the passive form.", [["simple present", "is made"], ["simple past", "was made"],
+      ["present perfect", "has been made"], ["will-future", "will be made"], ["present progressive", "is being made"]],
+      "Im Passiv bekommt be die Zeitform, das Vollverb steht immer in der 3. Form.")
+match("Match the verbs and their past participles.", [["steal", "stolen"], ["write", "written"], ["choose", "chosen"],
+      ["forget", "forgotten"], ["break", "broken"]], "Unregelmäßige Verben: 3. Form lernen!")
+match("Match the sentences and their meaning.", [["I cut my hair.", "Ich schneide mir selbst die Haare."],
+      ["I had my hair cut.", "Ich habe mir die Haare schneiden lassen."], ["My hair was cut.", "Meine Haare wurden geschnitten."]],
+      "have something done = etwas machen lassen.")
+tf("In passive sentences the main verb is always in the past participle.", True, "Richtig: is spoken, was built, will be done.")
+tf("„The window was broke by the ball.“ is correct.", False, "Falsch. 3. Form von break ist broken: The window was broken by the ball.", hint="3. Form von break?")
+tf("„I was given a new phone for my birthday.“ is a correct passive sentence.", True,
+   "Richtig. Persönliches Passiv: Die Person wird Subjekt.")
+tf("„have something done“ means that you do it yourself.", False, "Falsch. Jemand anders macht es für dich: I had my bike repaired.", hint="Lea had her hair cut.")
+tf("The passive of „Nobody has seen the film.“ is „The film hasn't been seen by anybody.“", True,
+   "Richtig. Aus nobody wird eine Verneinung mit by anybody (oder man lässt es ganz weg).")
+cloze("Complete the passive sentences: The museum ___ (visit) by thousands of tourists every year. It ___ (open) in 1902.",
+      [["is visited"], ["was opened"]], "every year → simple present; in 1902 → simple past.", "Zwei verschiedene Zeitformen", exact=True)
+cloze("Complete: The match ___ ___ (cancel) because of the storm last Saturday.", [["was"], ["cancelled", "canceled"]],
+      "simple past Passiv. Britisch cancelled, amerikanisch canceled.", exact=True)
+short("Rewrite in the passive: „The students organise the school party.“", ["The school party is organised by the students.",
+      "The school party is organized by the students."], "Objekt wird Subjekt, be im simple present + 3. Form, by + Handelnde.", hint="Objekt nach vorne, is + 3. Form, by …")
+short("Rewrite in the passive (leave out the agent): „Someone stole my wallet on the bus.“",
+      ["My wallet was stolen on the bus."], "simple past: was stolen. „by someone“ fällt weg.", hint="simple past: was + 3. Form")
+short("Rewrite in the passive: „They are going to build a new skate park.“",
+      ["A new skate park is going to be built.", "A new skate park is going to be built by them."],
+      "going to + be + 3. Form. „by them“ lässt man normalerweise weg.")
+short("Rewrite in the personal passive: „They showed us the way to the station.“",
+      ["We were shown the way to the station."], "Die Person (us) wird Subjekt: We were shown …", hint="We were …")
+short("Rewrite with „be said to“: „People say that Lea is a great singer.“", ["Lea is said to be a great singer."],
+      "People say that X is … → X is said to be …")
+short("Translate: „Das Fenster wurde gestern repariert.“", ["The window was repaired yesterday.",
+      "Yesterday the window was repaired.", "The window was fixed yesterday."], "wurde + Partizip → was + 3. Form.")
+order("Put the words in the right order.", ["The", "results", "will", "be", "published", "next", "week"],
+      "will be + 3. Form.")
+order("Put the words in the right order.", ["Our", "car", "is", "being", "repaired", "at", "the", "moment"],
+      "present progressive Passiv: is being + 3. Form.")
+order("Put the steps in the right order to change an active sentence into the passive.",
+      ["Find the object of the active sentence.", "Make it the subject.", "Put be into the tense of the active verb.",
+       "Add the past participle.", "Add by + agent if it is important."], "So bildet man das Passiv Schritt für Schritt.")
+free("Describe how something is made or done (e.g. chocolate, paper, a school newspaper). Write 4–5 sentences in the passive.",
+     "First the cocoa beans are picked and dried. Then they are shipped to factories in Europe. There they are roasted and ground. "
+     "After that, sugar and milk are added. Finally the chocolate is poured into moulds and packed.",
+     ["mindestens vier Passivsätze", "be in der richtigen Zeitform", "richtige 3. Formen", "sinnvolle Reihenfolge (first, then, finally)"])
+gap("Fill in the passive: Many new words ___ (add) to the dictionary every year.", ["are added"],
+    "simple present Passiv (Plural): are + 3. Form.", "every year → simple present")
+mc("Which sentence is NOT correct?", ["The letter was wrote by Ben.", "The letter was written by Ben.",
+   "The letter has been written.", "The letter will be written tomorrow."], 0,
+   "write – wrote – written: Im Passiv braucht man die 3. Form (written).", "Prüfe die 3. Form.")
+tf("„It is said that …“ and „… is said to …“ can express the same idea.", True,
+   "Richtig: It is said that Lea is rich. = Lea is said to be rich.")
+short("Translate: „Mir wurde ein Job angeboten.“", ["I was offered a job."],
+      "Persönliches Passiv: Die Person (I) wird Subjekt.", "Wer ist im Englischen das Subjekt?")
+
+# ================================================================== cond3 (9)
+topic("cond3")
+C3 = "Typ III: If + past perfect, … would have + 3. Form. Es geht um die Vergangenheit, die man nicht mehr ändern kann."
+for sent, ans, why in [
+        ("If Ben had studied harder, he ___ (pass) the test.", ["would have passed", "'d have passed", "would've passed"], C3),
+        ("If we ___ (leave) earlier, we wouldn't have missed the train.", ["had left", "'d left"], C3),
+        ("If it hadn't rained, we ___ (have) a picnic.", ["would have had", "'d have had", "would've had"], C3),
+        ("Mia ___ (not / get) lost if she had taken her phone with her.", ["wouldn't have got", "wouldn't have gotten"], C3),
+        ("If I ___ (know) about the party, I would have come.", ["had known", "'d known"], C3),
+        ("If Jonas ___ (not / break) his leg, he would have played in the final.", ["hadn't broken"], C3),
+        ("The team ___ (win) if the goalkeeper hadn't made that mistake.", ["would have won", "'d have won", "would've won"], C3),
+        ("If you ___ (ask) me, I would have helped you.", ["had asked", "'d asked"], C3),
+        ("If Lea ___ (not / miss) the bus, she wouldn't have been late.", ["hadn't missed"], C3),
+        ("If it ___ (rain) tomorrow, we will stay at home.", ["rains"],
+         "Typ I: If + simple present, … will + Grundform (realistische Bedingung)."),
+        ("If I ___ (be) you, I would say sorry to her.", ["were", "was"],
+         "Typ II: If + simple past, … would + Grundform. Bei be oft were für alle Personen."),
+        ("If Lea ___ (have) more free time, she would learn Japanese.", ["had"], "Typ II: unwirkliche Gegenwart → If + simple past."),
+        ("If I had gone to bed earlier last night, I ___ (not / be) so tired now.", ["wouldn't be"],
+         "Mischform: Bedingung in der Vergangenheit (Typ III), Folge in der Gegenwart (Typ II): wouldn't be … now."),
+        ("If Ben were more careful, he ___ (not / lose) his keys yesterday.", ["wouldn't have lost"],
+         "Mischform: Eigenschaft in der Gegenwart (were more careful), Folge in der Vergangenheit (wouldn't have lost)."),
+        ("I wish I ___ (study) for the test last week.", ["had studied", "'d studied"],
+         "I wish + past perfect: Bedauern über die Vergangenheit."),
+        ("I wish I ___ (have) a dog.", ["had"], "I wish + simple past: Wunsch für die Gegenwart.")]:
+    gap("Fill in the right form: " + sent, ans, why, "Typ I, II oder III? Schau auf die Zeitform im anderen Satzteil.")
+mc("Choose the right form: If you had told me earlier, I ___ you.", ["would have helped", "would help", "will help", "had helped"], 0,
+   C3, hint="had told → Typ III")
+mc("Choose the right form: If I ___ the answer, I would have told you.", ["had known", "knew", "would have known", "know"], 0,
+   "Im if-Satz steht bei Typ III das past perfect, nicht would.", "Kein would im if-Satz!")
+mc("Which type is this sentence? „If I had more money, I would buy a new bike.“", ["Typ II", "Typ I", "Typ III", "Mischform"], 0,
+   "If + simple past, would + Grundform = Typ II (unwirkliche Gegenwart).", hint="Welche Zeitform steht im if-Satz?")
+mc("Which type is this sentence? „If you heat ice, it melts.“", ["Typ 0 (allgemeine Tatsache)", "Typ I", "Typ II", "Typ III"], 0,
+   "Typ 0: If + present, present. Das gilt immer.", hint="Gilt das immer?")
+mc("Which type is this sentence? „If she had called, I would have answered.“", ["Typ III", "Typ II", "Typ I", "Typ 0"], 0, C3, hint="had called = past perfect")
+mc("What does this sentence mean? „If Ben had trained more, he would have won.“", ["Ben hat nicht genug trainiert und nicht gewonnen.",
+   "Ben hat viel trainiert und gewonnen.", "Ben wird mehr trainieren und gewinnen.", "Ben trainiert jetzt mehr."], 0,
+   "Typ III beschreibt das Gegenteil der Wirklichkeit in der Vergangenheit.", hint="Typ III beschreibt das Gegenteil der Wirklichkeit.")
+mc("Choose the right word: We'll miss the bus ___ we hurry.", ["unless", "if", "when", "because"], 0,
+   "unless = if not: wenn wir uns nicht beeilen.", hint="= if we don't hurry")
+mc("Choose the right sentence.", ["If I had seen you, I would have said hello.", "If I would have seen you, I had said hello.",
+   "If I saw you, I would have say hello.", "If I had seen you, I would said hello."], 0, C3)
+mc("Choose the right form: Mia wishes she ___ more careful yesterday.", ["had been", "was", "would be", "is"], 0,
+   "Wunsch über die Vergangenheit: wish + past perfect.", hint="yesterday → Vergangenheit")
+mc("Choose the right form: If I ___ you, I'd talk to the teacher.", ["were", "am", "had been", "would be"], 0,
+   "Ratschlag mit Typ II: If I were you, …", hint="Ratschlag: If I … you")
+multi("Which sentences are correct type III sentences?", ["If we had hurried, we would have caught the train.",
+      "If she had known, she would have come.", "If he would have asked, I had helped.", "If they had won, they would celebrate yesterday.",
+      "Would you have come if I had invited you?"], [0, 1, 4],
+      "Typ III: If + had + 3. Form, would have + 3. Form. Kein would im if-Satz.")
+match("Match the conditional types and their forms.", [["Typ I", "If + present, will + Grundform"],
+      ["Typ II", "If + past, would + Grundform"], ["Typ III", "If + past perfect, would have + 3. Form"],
+      ["Typ 0", "If + present, present"]], "Die Zeitform im if-Satz bestimmt den Typ.")
+match("Match the sentence halves.", [["If I had set my alarm,", "I wouldn't have overslept."],
+      ["If it rains tomorrow,", "we'll go to the museum."], ["If I won the lottery,", "I would travel around the world."],
+      ["If you mix blue and yellow,", "you get green."]], "Achte darauf, dass beide Satzhälften zum selben Typ passen.")
+match("Match the conditional types and their meanings.", [["Typ I", "realistisch, kann passieren"],
+      ["Typ II", "unwahrscheinlich oder unwirklich (Gegenwart)"], ["Typ III", "unwirklich, Vergangenheit, nicht mehr änderbar"]],
+      "Je höher der Typ, desto weiter weg von der Wirklichkeit.")
+tf("In type III conditional sentences, „would“ is used in the if-clause.", False,
+   "Falsch. Im if-Satz steht das past perfect: If I had known …", hint="Steht would im if-Satz?")
+tf("„If I had known, I would have come.“ means that I didn't know.", True, "Richtig. Typ III beschreibt das Gegenteil der Wirklichkeit.")
+tf("„unless“ means „if … not“.", True, "Richtig: Unless you hurry = If you don't hurry.")
+tf("You can start a conditional sentence with the main clause: „I would have helped if you had asked.“", True,
+   "Richtig. Steht der if-Satz hinten, braucht man kein Komma.")
+cloze("Complete the type III sentence: If Lea ___ ___ (take) the bus, she would have arrived on time.", [["had"], ["taken"]],
+      "If + had + 3. Form.", exact=True)
+cloze("Complete: If we ___ (not / forget) the map, we ___ (not / get) lost.", [["hadn't forgotten"],
+      ["wouldn't have got", "wouldn't have gotten"]], C3, exact=True)
+short("Rewrite as a type III sentence: „I didn't know the answer, so I didn't put up my hand.“ (Start with If …)",
+      ["If I had known the answer, I would have put up my hand.", "If I'd known the answer, I would have put up my hand.",
+       "If I had known the answer, I'd have put up my hand.", "If I had known the answer, I would have put my hand up.",
+       "If I'd known the answer, I'd have put up my hand."], "Aus „didn't know“ wird „had known“, aus „didn't put“ wird „would have put“.", hint="If I had …, I would have …")
+short("Rewrite as a type III sentence: „Ben forgot his ticket, so he couldn't get on the train.“ (Start with If Ben hadn't …)",
+      ["If Ben hadn't forgotten his ticket, he could have got on the train.",
+       "If Ben hadn't forgotten his ticket, he would have got on the train.",
+       "If Ben hadn't forgotten his ticket, he could have gotten on the train.",
+       "If Ben hadn't forgotten his ticket, he would have been able to get on the train."],
+      "couldn't → could have + 3. Form (oder would have been able to).")
+short("Translate: „Wenn ich das gewusst hätte, hätte ich dich angerufen.“", ["If I had known that, I would have called you.",
+      "If I'd known that, I would have called you.", "If I had known that, I'd have called you.", "If I had known, I would have called you.",
+      "If I had known that, I would have phoned you.", "If I had known that, I would have rung you."],
+      "hätte gewusst → had known; hätte angerufen → would have called.")
+short("Write a sentence with „I wish“: You are sorry that you didn't go to the concert.", ["I wish I had gone to the concert.",
+      "I wish I'd gone to the concert."], "Bedauern über die Vergangenheit: I wish + past perfect.", hint="wish + past perfect")
+order("Put the words in the right order.", ["If", "we", "had", "left", "earlier", "we", "would", "have", "caught", "the", "bus"],
+      "If + past perfect, would have + 3. Form.")
+order("Put the words in the right order.", ["She", "would", "have", "won", "if", "she", "had", "trained", "more"],
+      "Hauptsatz zuerst, dann der if-Satz (ohne Komma).")
+free("Think of a day that went wrong. Write 4 sentences about what would have happened if things had been different (type III).",
+     "If my alarm had rung, I wouldn't have overslept. If I had got up on time, I would have caught the bus. "
+     "If I had caught the bus, I wouldn't have been late for the test. If I had been on time, I would have finished all the tasks.",
+     ["vier richtige Typ-III-Sätze", "past perfect im if-Satz", "would have + 3. Form im Hauptsatz", "sinnvoller Zusammenhang"])
+gap("Fill in the right form: If the weather ___ (be) better yesterday, we would have gone to the lake.", ["had been", "'d been"],
+    "Typ III: If + past perfect.", "yesterday → Vergangenheit")
+gap("Fill in the right form: If you ___ (not / help) me, I would never have finished the project.", ["hadn't helped"],
+    "Typ III, verneint: hadn't + 3. Form.", "Kein would im if-Satz!")
+gap("Fill in the right form: We ___ (can / go) to the beach if the weather had been nicer.", ["could have gone"],
+    "could have + 3. Form = hätten … können.", "could + have + 3. Form")
+gap("Fill in the right form: If only I ___ (listen) to my parents!", ["had listened", "'d listened"],
+    "If only + past perfect: Bedauern über die Vergangenheit.", "Wie bei I wish …")
+mc("Choose the right form: If Mia hadn't missed the train, she ___ at the party now.", ["would be", "would have been", "will be",
+   "had been"], 0, "Mischform: Vergangenheit im if-Satz, Folge jetzt (now): would be.", "Achte auf „now“!")
+mc("What does „If I were rich, I would have bought that house.“ express?", [
+   "a mixed conditional: a present situation with a result in the past", "a type I conditional", "a real future plan",
+   "a general fact"], 0, "Mischform: unwirkliche Gegenwart (were rich) und Folge in der Vergangenheit (would have bought).")
+tf("„I wish I had more time.“ refers to the present.", True, "Richtig. wish + simple past = Wunsch für die Gegenwart.")
+tf("„If I would have known, I would have helped.“ is correct written English.", False,
+   "Falsch. Im if-Satz: If I had known, I would have helped.")
+short("Translate: „Wenn du früher gekommen wärst, hättest du Lea getroffen.“",
+      ["If you had come earlier, you would have met Lea.", "If you'd come earlier, you would have met Lea.",
+       "If you had come earlier, you'd have met Lea.", "If you had arrived earlier, you would have met Lea.",
+       "If you had come earlier, you could have met Lea."], "wärst gekommen → had come; hättest getroffen → would have met.")
+
+# ================================================================== participle (9)
+topic("participle")
+for sent, ans, why in [
+        ("The girl ___ (sit) next to Ben is my cousin.", ["sitting"],
+         "present participle (-ing) ersetzt einen aktiven Relativsatz: the girl who is sitting → the girl sitting."),
+        ("Most of the cars ___ (produce) in this factory are electric.", ["produced"],
+         "past participle (3. Form) ersetzt einen passiven Relativsatz: cars which are produced → cars produced."),
+        ("___ (feel) tired, Lea went to bed early.", ["Feeling"], "present participle als Grund: Weil sie müde war, …"),
+        ("___ (finish) her homework, Mia went out with her friends.", ["Having finished"],
+         "perfect participle (having + 3. Form): Die Handlung war vorher abgeschlossen."),
+        ("___ (not / know) what to do, Jonas called his dad.", ["Not knowing"], "Verneinung: not steht vor dem Partizip."),
+        ("___ (see) from the hill, the town looks tiny.", ["Seen"],
+         "past participle mit passiver Bedeutung: Wenn man sie vom Hügel aus sieht (die Stadt wird gesehen)."),
+        ("People ___ (live) near the airport often complain about the noise.", ["living"],
+         "People who live … → people living …"),
+        ("The man ___ (arrest) yesterday has been released.", ["arrested"],
+         "The man who was arrested → the man arrested (passiv)."),
+        ("___ (walk) home from school, I met an old friend.", ["Walking"],
+         "present participle für eine gleichzeitige Handlung: Als ich nach Hause ging, …"),
+        ("___ (be) a good swimmer, Lea won the race easily.", ["Being"], "Being = Da sie … ist/war (Grund)."),
+        ("___ (lose) his key, Jonas couldn't get into the house.", ["Having lost"],
+         "Er hatte den Schlüssel vorher verloren: Having lost."),
+        ("The books ___ (write) by this author are very popular.", ["written"], "write – wrote – written; passive Bedeutung."),
+        ("Ben hurt his knee while ___ (play) football.", ["playing"],
+         "Konjunktion + -ing: while playing = während er spielte."),
+        ("You can improve your English by ___ (watch) films in English.", ["watching"],
+         "Präposition + gerund: by watching = indem man … anschaut."),
+        ("Mia left the room without ___ (say) a word.", ["saying"], "without + -ing = ohne etwas zu tun."),
+        ("After ___ (read) the instructions, we started the experiment.", ["reading", "having read"],
+         "after + -ing (oder after having + 3. Form)."),
+        ("Instead of ___ (take) the car, we went by bike.", ["taking"], "instead of + -ing = statt … zu.")]:
+    gap("Fill in the right form: " + sent, ans, why, "aktiv → -ing, passiv → 3. Form, vorher abgeschlossen → having + 3. Form")
+mc("Which participle clause can replace the relative clause? „The boy who is talking to Mia is new.“",
+   ["The boy talking to Mia is new.", "The boy talked to Mia is new.", "The boy having talked to Mia is new.",
+    "The boy to talk to Mia is new."], 0, "Aktiver Relativsatz → present participle (talking).", hint="aktiv → -ing")
+mc("Which participle clause can replace the relative clause? „The pictures which were taken on holiday are great.“",
+   ["The pictures taken on holiday are great.", "The pictures taking on holiday are great.",
+    "The pictures having taken on holiday are great.", "The pictures take on holiday are great."], 0,
+   "Passiver Relativsatz → past participle (taken).", hint="passiv → 3. Form")
+mc("Which participle clause can replace the adverbial clause? „Because he was ill, Ben stayed at home.“",
+   ["Being ill, Ben stayed at home.", "Been ill, Ben stayed at home.", "Having ill, Ben stayed at home.", "Be ill, Ben stayed at home."],
+   0, "Grund im Aktiv → Being …", hint="Grund: Being …")
+mc("Which participle clause can replace: „After she had packed her bag, Lea left.“?", ["Having packed her bag, Lea left.",
+   "Packed her bag, Lea left.", "Being packed her bag, Lea left.", "Have packed her bag, Lea left."], 0,
+   "Vorzeitigkeit → perfect participle: Having + 3. Form.", hint="vorzeitig: Having + 3. Form")
+mc("Which sentence is correct?", ["Walking along the beach, we saw a dolphin.", "Walking along the beach, a dolphin swam past us.",
+   "Walked along the beach, we saw a dolphin.", "Walking along the beach, the sun was shining on us."], 0,
+   "Das Partizip bezieht sich auf das Subjekt des Hauptsatzes. Im zweiten und vierten Satz würden der Delfin bzw. die Sonne spazieren gehen (dangling participle).",
+   "Wer macht die Handlung des Partizips?")
+mc("What does the participle clause express? „Not having any money, Jonas couldn't buy a ticket.“",
+   ["einen Grund", "eine Bedingung", "einen Gegensatz", "einen Zweck"], 0, "Weil er kein Geld hatte, … → Grund.", hint="Warum konnte er kein Ticket kaufen?")
+mc("What does the participle clause express? „Opening the door, she saw a big parcel.“",
+   ["eine Handlung zur gleichen Zeit", "einen Gegensatz", "einen Zweck", "eine Bedingung"], 0,
+   "Als sie die Tür öffnete, … → gleichzeitige Handlung.")
+mc("Choose the right form: The students ___ in the competition will get a certificate.", ["taking part", "taken part",
+   "take part", "having been taken part"], 0, "The students who take part → the students taking part.")
+mc("Choose the right form: The language ___ in Brazil is Portuguese.", ["spoken", "speaking", "speaks", "having spoken"], 0,
+   "The language which is spoken → the language spoken (passiv).", hint="Die Sprache wird gesprochen.")
+mc("Choose the right form: She succeeded in ___ the exam.", ["passing", "pass", "to pass", "passed"], 0,
+   "succeed in + -ing: Präposition + gerund.")
+multi("Which sentences contain a participle clause?", ["Feeling hungry, Ben made a sandwich.", "The photos taken by Lea are amazing.",
+      "Ben felt hungry.", "Having finished, we went home.", "Lea took the photos."], [0, 1, 3],
+      "Participle clauses verkürzen Neben- oder Relativsätze.")
+multi("Which prepositions are often followed by a gerund in adverbial phrases?", ["after", "before", "by", "without", "because"],
+      [0, 1, 2, 3], "after/before/by/without/instead of + -ing. because ist eine Konjunktion (because of + -ing geht aber).")
+match("Match the participle forms and their use.", [["present participle (writing)", "aktive Bedeutung, gleichzeitig"],
+      ["past participle (written)", "passive Bedeutung"], ["perfect participle (having written)", "Handlung vorher abgeschlossen"]],
+      "Drei Partizipformen, drei Aufgaben.")
+match("Match the long and the short versions.", [["the man who is standing there", "the man standing there"],
+      ["the car which was stolen", "the car stolen"], ["After he had eaten, …", "Having eaten, …"],
+      ["Because she was afraid, …", "Being afraid, …"]], "Participle clauses machen Texte kürzer und eleganter.")
+match("Match the prepositions + gerund and the German meanings.", [["by working hard", "indem man hart arbeitet"],
+      ["without asking", "ohne zu fragen"], ["instead of waiting", "statt zu warten"], ["before leaving", "bevor man geht"]],
+      "Präposition + -ing ersetzt oft einen deutschen Nebensatz oder eine Infinitivgruppe.")
+tf("A participle clause must refer to the subject of the main clause.", True,
+   "Richtig. Sonst entsteht ein „dangling participle“, und der Satz wird unlogisch.")
+tf("„Having finished“ shows that the action happened before the action in the main clause.", True,
+   "Richtig: perfect participle = vorzeitig.")
+tf("„The film showing yesterday was great.“ is correct.", False,
+   "Falsch. Der Film wurde gezeigt (passiv): The film shown yesterday was great.", hint="Zeigt der Film selbst etwas?")
+tf("Participle clauses are more typical of written English than of spoken English.", True,
+   "Richtig. In Texten wirken sie knapp und elegant; im Gespräch nutzt man eher Nebensätze.")
+short("Shorten with a participle clause: „The woman who is wearing a red coat is our new teacher.“",
+      ["The woman wearing a red coat is our new teacher."], "who is wearing → wearing.", hint="who is wearing → …")
+short("Shorten with a participle clause: „Because he didn't feel well, Ben left early.“",
+      ["Not feeling well, Ben left early.", "Not feeling well Ben left early."], "Verneinung: Not + -ing.", hint="Not + -ing")
+short("Shorten with a participle clause: „After Lea had finished her essay, she went to bed.“",
+      ["Having finished her essay, Lea went to bed."], "Vorzeitigkeit: Having + 3. Form.", hint="Having + 3. Form")
+short("Shorten with a participle clause: „The houses which were built in 1900 are protected.“",
+      ["The houses built in 1900 are protected."], "Passiver Relativsatz → past participle.", hint="passiv → 3. Form")
+order("Put the words in the right order.", ["Having", "missed", "the", "bus", "Mia", "walked", "to", "school"],
+      "Having + 3. Form, dann der Hauptsatz.")
+order("Put the words in the right order.", ["The", "boy", "playing", "the", "guitar", "is", "my", "brother"],
+      "Partizip direkt nach dem Nomen, auf das es sich bezieht.")
+free("Describe a photo from a holiday or school trip in 4 sentences. Use at least three participle clauses.",
+     "Standing on the bridge, we could see the whole city. The boat passing under the bridge was full of tourists. "
+     "Having walked for hours, we were really tired. The photo taken by my friend shows us laughing.",
+     ["mindestens drei participle clauses", "richtige Partizipform (aktiv/passiv/vorzeitig)", "Partizip bezieht sich auf das Subjekt"])
+gap("Fill in the right form: The bus ___ (leave) at 7:15 is always full.", ["leaving"], "The bus which leaves → the bus leaving.",
+    "aktiv → -ing")
+gap("Fill in the right form: ___ (shock) by the news, Lea couldn't say a word.", ["Shocked"],
+    "past participle: Sie wurde von der Nachricht geschockt (passiv).", "Wurde sie geschockt oder schockte sie?")
+gap("Fill in the right form: ___ (live) in London for years, Ben knows the city very well.", ["Having lived"],
+    "Having + 3. Form: Weil er jahrelang dort gelebt hat …", "vorher und über längere Zeit")
+mc("Choose the right form: The money ___ last week has not been found.", ["stolen", "stealing", "stole", "having stolen"], 0,
+   "Das Geld wurde gestohlen: past participle.")
+mc("Choose the right form: ___ the answer, Jonas put up his hand.", ["Knowing", "Known", "Know", "To knowing"], 0,
+   "Knowing = Da er die Antwort wusste …")
+mc("Which conjunction can be used together with a participle?", ["while", "despite", "because of", "during"], 0,
+   "while/when/after/before + -ing: while waiting, when leaving.")
+tf("„Seen from space, the earth looks blue.“ is correct.", True, "Richtig. Die Erde wird gesehen: past participle.")
+tf("„Having eaten“ and „After eating“ can have the same meaning.", True, "Richtig. Beide zeigen eine vorher abgeschlossene Handlung.")
+cloze("Complete with participles: The students ___ (wait) outside were cold. The door ___ (lock) by the caretaker didn't open.",
+      [["waiting"], ["locked"]], "aktiv → waiting; passiv → locked.", "aktiv oder passiv?", exact=True)
+
+# ================================================================== infinitive (9/10)
+topic("infinitive")
+for sent, ans, why in [
+        ("My parents want me ___ (help) in the garden.", ["to help"], "want + Objekt + to-Infinitiv: want somebody to do something."),
+        ("The teacher made us ___ (write) the text again.", ["write"], "make + Objekt + Infinitiv ohne to: make somebody do something."),
+        ("Mia's parents let her ___ (go) to the concert.", ["go"], "let + Objekt + Infinitiv ohne to: let somebody do something."),
+        ("Do you know how ___ (use) this app?", ["to use"], "Fragewort + to-Infinitiv: how to use = wie man … benutzt."),
+        ("The water is too cold ___ (swim) in.", ["to swim"], "too + Adjektiv + to-Infinitiv: zu kalt, um darin zu schwimmen."),
+        ("Ben isn't old enough ___ (drive) a car.", ["to drive"], "Adjektiv + enough + to-Infinitiv."),
+        ("I remember ___ (visit) London when I was little.", ["visiting"],
+         "remember + -ing = sich an etwas erinnern, das man früher gemacht hat."),
+        ("Please remember ___ (lock) the door when you leave.", ["to lock"],
+         "remember + to-Infinitiv = daran denken, etwas (später) zu tun."),
+        ("On the way home we stopped ___ (buy) some bread.", ["to buy"],
+         "stop + to-Infinitiv = anhalten, um etwas zu tun."),
+        ("Jonas stopped ___ (eat) sweets because of his teeth.", ["eating"], "stop + -ing = mit etwas aufhören."),
+        ("I'll never forget ___ (meet) my favourite singer last summer.", ["meeting"],
+         "forget + -ing = ein Erlebnis aus der Vergangenheit vergessen."),
+        ("Lea forgot ___ (call) her grandma, so she called her the next morning.", ["to call"],
+         "forget + to-Infinitiv = vergessen, etwas zu tun (es wurde nicht gemacht)."),
+        ("We can't afford ___ (buy) a new car this year.", ["to buy"], "afford + to-Infinitiv."),
+        ("They are planning ___ (travel) to Ireland in the summer.", ["to travel"], "plan + to-Infinitiv."),
+        ("Ben suggested ___ (go) to the cinema.", ["going"], "suggest + -ing (oder suggest that …), nie suggest to go."),
+        ("I'd like you ___ (meet) my friend Lea.", ["to meet"], "would like + Objekt + to-Infinitiv."),
+        ("It's important for young people ___ (learn) how to manage money.", ["to learn"],
+         "It's + Adjektiv + for somebody + to-Infinitiv."),
+        ("Lea saved money in order ___ (buy) a new bike.", ["to buy"], "in order to = um … zu (Zweck)."),
+        ("Mia avoided ___ (answer) the question.", ["answering"], "avoid + -ing."),
+        ("They agreed ___ (meet) at six.", ["to meet"], "agree + to-Infinitiv."),
+        ("My brother keeps ___ (borrow) my headphones.", ["borrowing"], "keep + -ing = etwas immer wieder tun."),
+        ("The test was easy ___ (understand).", ["to understand"], "Adjektiv + to-Infinitiv: easy to understand."),
+        ("Ben was the first student ___ (finish) the test.", ["to finish"], "the first/last/only + to-Infinitiv: der Erste, der …")]:
+    gap("Fill in the right form (to-infinitive, infinitive without to or -ing): " + sent, ans, why,
+        "Welches Verb steht davor? Manche Verben verlangen -ing, andere to + Grundform.")
+mc("Which sentence is correct?", ["She made me laugh.", "She made me to laugh.", "She made me laughing.", "She made to me laugh."], 0,
+   "make + Objekt + Grundform ohne to.")
+mc("Which sentence is correct?", ["I'd like you to help me.", "I'd like that you help me.", "I'd like you help me.",
+   "I'd like you helping me."], 0, "Deutsch „Ich möchte, dass du …“ → I'd like you to … (kein that-Satz).", "Kein „that“!")
+mc("Which sentence is correct?", ["My mum wants me to tidy my room.", "My mum wants that I tidy my room.",
+   "My mum wants me tidy my room.", "My mum wants I tidy my room."], 0, "want somebody to do something.")
+mc("Choose the right form: I used to ___ in Erfurt, but now I live in Gera.", ["live", "living", "lived", "to live"], 0,
+   "used to + Grundform = früher (aber heute nicht mehr).", hint="used to + Grundform")
+mc("What does „I stopped to talk to Lea.“ mean?", ["Ich blieb stehen, um mit Lea zu sprechen.", "Ich hörte auf, mit Lea zu sprechen.",
+   "Ich wollte nie mit Lea sprechen.", "Ich spreche oft mit Lea."], 0, "stop + to-Infinitiv = anhalten, um …", hint="stop + to = anhalten, um …")
+mc("What does „I remember locking the door.“ mean?", ["Ich erinnere mich, dass ich die Tür abgeschlossen habe.",
+   "Ich denke daran, die Tür abzuschließen.", "Ich habe vergessen, die Tür abzuschließen.", "Ich schließe nie die Tür ab."], 0,
+   "remember + -ing = Erinnerung an etwas Vergangenes.", hint="remember + -ing = Erinnerung")
+mc("Choose the right form: Lea didn't know what ___.", ["to say", "saying", "say", "said"], 0, "Fragewort + to-Infinitiv: what to say.")
+mc("Choose the right form: This box is too heavy for me ___.", ["to carry", "carrying", "carry", "for carrying it"], 0,
+   "too + Adjektiv + for + Person + to-Infinitiv.")
+mc("Choose the right form: We went to the library ___ for the test.", ["to study", "for studying", "for study", "studying"], 0,
+   "Zweck: to-Infinitiv (um zu). Nicht: for + -ing bei einem Zweck einer Person.", "Deutsch: um zu lernen")
+mc("Choose the right form: Would you mind ___ the window?", ["opening", "to open", "open", "to opening"], 0,
+   "mind + -ing.")
+mc("Choose the right form: The police officer let us ___.", ["go", "to go", "going", "went"], 0, "let + Objekt + Grundform ohne to.")
+mc("Choose the right form: Mia was made ___ the classroom.", ["to clean", "clean", "cleaning", "cleaned"], 0,
+   "Im Passiv bekommt make das to zurück: She was made to clean …", hint="Im Passiv kommt das to zurück.")
+multi("Which verbs are followed by the to-infinitive?", ["decide", "hope", "refuse", "enjoy", "avoid"], [0, 1, 2],
+      "decide, hope, refuse, promise, agree + to-Infinitiv. enjoy, avoid, mind, suggest + -ing.")
+multi("Which verbs are followed by an object + infinitive without „to“?", ["make", "let", "want", "ask", "tell"], [0, 1],
+      "make und let + Grundform ohne to. want, ask, tell + Objekt + to-Infinitiv.")
+match("Match the sentences and their meanings.", [["I stopped smoking.", "Ich habe mit dem Rauchen aufgehört."],
+      ["I stopped to smoke.", "Ich habe angehalten, um zu rauchen."], ["I remember posting the letter.", "Ich weiß noch, dass ich den Brief eingeworfen habe."],
+      ["Remember to post the letter.", "Denk daran, den Brief einzuwerfen."]],
+      "Bei stop, remember, forget, try ändert sich die Bedeutung je nach Form.")
+match("Match the verbs and the forms that follow.", [["enjoy", "+ -ing"], ["decide", "+ to-infinitive"],
+      ["let", "+ object + infinitive without to"], ["want", "+ object + to-infinitive"]], "Diese Muster muss man mit dem Verb lernen.")
+tf("After „make“ and „let“ you use the infinitive without „to“.", True, "Richtig: They made us wait. Let me help you.")
+tf("„I suggest to go home.“ is correct.", False, "Falsch. suggest + -ing: I suggest going home (oder I suggest that we go home).", hint="suggest + -ing")
+tf("„I forgot to feed the cat.“ means that the cat wasn't fed.", True, "Richtig. forget + to = es wurde nicht gemacht.")
+tf("„Ben is the youngest player to score in this league.“ is correct.", True,
+   "Richtig. Nach the first/last/youngest/only folgt oft ein to-Infinitiv.")
+cloze("Complete: Lea asked her brother ___ ___ (not / tell) anyone.", [["not"], ["to tell"]],
+      "Verneinter Infinitiv: not to + Grundform.", "not steht vor to", exact=True)
+cloze("Complete: Ben is saving money ___ ___ he can buy a new laptop.", [["so"], ["that"]],
+      "so that + Satz: damit (Zweck mit eigenem Subjekt).", exact=True)
+short("Translate: „Meine Eltern wollen, dass ich Medizin studiere.“", ["My parents want me to study medicine."],
+      "wollen, dass → want somebody to do something.", hint="want + Person + to")
+short("Translate: „Ich weiß nicht, was ich tun soll.“", ["I don't know what to do."], "Fragewort + to-Infinitiv.")
+short("Translate: „Der Lehrer ließ uns früher gehen.“", ["The teacher let us go early.", "The teacher let us leave early.",
+      "The teacher let us go earlier.", "The teacher let us leave earlier."], "let + Objekt + Grundform ohne to.", hint="let + Person + Grundform")
+short("Combine with „too … to“: „The film was very scary. Mia couldn't watch it.“", ["The film was too scary for Mia to watch.",
+      "The film was too scary for Mia to watch it."], "too + Adjektiv + for + Person + to-Infinitiv. Das it am Ende fällt meist weg.")
+order("Put the words in the right order.", ["Could", "you", "tell", "me", "how", "to", "get", "to", "the", "station"],
+      "tell somebody how to do something.")
+order("Put the words in the right order.", ["Her", "parents", "didn't", "let", "her", "stay", "out", "late"],
+      "let + Objekt + Grundform.")
+free("Give advice to a new student at your school: Write 4 sentences using „remember to“, „make sure to“, „how to“ and „let“.",
+     "Remember to bring your PE kit on Tuesdays. Make sure to check the timetable every morning. "
+     "Ask a classmate how to use the school app. The teachers usually let you sit with your friends.",
+     ["remember to / make sure to richtig", "how to + Grundform", "let + Objekt + Grundform ohne to"])
+tf("„She let me to use her laptop.“ is correct.", False, "Falsch. let + Grundform ohne to: She let me use her laptop.")
+mc("Choose the right form: I'm not sure ___.", ["what to do", "what doing", "what do", "to what do"], 0,
+   "Fragewort + to-Infinitiv.")
+
+# ================================================================== reported9 (9/10)
+topic("reported9")
+for sent, ans, why in [
+        ("„Where do you live?“ → She asked me where I ___.", ["lived"],
+         "Indirekte Frage: Fragewort + Subjekt + Verb (ohne do), Zeitform eine Stufe zurück: live → lived."),
+        ("„Are you hungry?“ → He asked me ___ I was hungry.", ["if", "whether"], "Ja/Nein-Frage → if oder whether."),
+        ("„Close the window, please.“ → The teacher asked Ben ___ close the window.", ["to"],
+         "Bitten und Aufforderungen: ask/tell + Person + to-Infinitiv."),
+        ("„Have you seen my keys?“ → Lea asked me if I ___ her keys.", ["had seen"],
+         "present perfect → past perfect."),
+        ("„What will you do after school?“ → She asked me what I ___ do after school.", ["would"], "will → would."),
+        ("„I'm sorry I lied.“ → Jonas admitted ___ (lie).", ["lying", "having lied"], "admit + -ing."),
+        ("„I'll help you with the project.“ → Mia promised ___ (help) me with the project.", ["to help"],
+         "promise + to-Infinitiv."),
+        ("„I didn't take the money.“ → The boy denied ___ (take) the money.", ["taking", "having taken"], "deny + -ing."),
+        ("„Why don't we go to the beach?“ → Ben suggested ___ (go) to the beach.", ["going"], "suggest + -ing."),
+        ("„You should see a doctor.“ → My friend advised me ___ (see) a doctor.", ["to see"], "advise + Person + to-Infinitiv."),
+        ("„Shall I carry your bag?“ → He offered ___ (carry) my bag.", ["to carry"], "offer + to-Infinitiv."),
+        ("„I won't wear that jacket!“ → Lea refused ___ (wear) that jacket.", ["to wear"], "refuse + to-Infinitiv."),
+        ("„Be careful, the floor is wet.“ → She warned us that the floor ___ wet.", ["was"], "is → was (backshift)."),
+        ("„We met here yesterday.“ → She said that they had met there ___.", ["the day before", "the previous day"],
+         "yesterday → the day before / the previous day."),
+        ("„I'm leaving tomorrow.“ → He said he was leaving ___.", ["the next day", "the following day"],
+         "tomorrow → the next day / the following day."),
+        ("„Can you swim?“ → The coach asked me if I ___ swim.", ["could"], "can → could."),
+        ("„When did the film start?“ → Ben wanted to know when the film ___.", ["had started", "started"],
+         "simple past → past perfect (in der gesprochenen Sprache bleibt oft das simple past).")]:
+    gap("Complete the reported speech: " + sent, ans, why, "backshift: eine Zeitform zurück; Ort und Zeit anpassen")
+cloze("Complete: „Don't touch the cake!“ → Mum told us ___ ___ touch the cake.", [["not"], ["to"]],
+      "Verneinte Aufforderung: tell somebody not to do something.", exact=True)
+cloze("Complete: „Why are you crying?“ → She asked me why I ___ ___.", [["was"], ["crying"]],
+      "present progressive → past progressive; Wortstellung wie im Aussagesatz.", exact=True)
+mc("Which reported question is correct?", ["She asked me where I was going.", "She asked me where was I going.",
+   "She asked me where did I go.", "She asked me where am I going."], 0,
+   "In indirekten Fragen steht das Subjekt vor dem Verb, wie im Aussagesatz.", "Keine Fragewortstellung!")
+mc("Which reported question is correct?", ["He wanted to know if I liked pizza.", "He wanted to know did I like pizza.",
+   "He wanted to know if did I like pizza.", "He wanted to know do I like pizza."], 0, "if + Subjekt + Verb, ohne do/did.")
+mc("„I didn't do it!“ said Tom. → Tom ___ breaking the window.", ["denied", "admitted", "suggested", "promised"], 0,
+   "deny = abstreiten.", hint="abstreiten")
+mc("„Yes, it was me. I ate the last biscuit.“ → Ben ___ eating the last biscuit.", ["admitted", "denied", "refused", "offered"], 0,
+   "admit = zugeben.", hint="zugeben")
+mc("„Don't go near the edge!“ → The guide ___ us not to go near the edge.", ["warned", "suggested", "admitted", "offered"], 0,
+   "warn somebody not to do something = jemanden warnen.")
+mc("„Let's order pizza.“ → Lea ___ ordering pizza.", ["suggested", "told", "asked", "promised"], 0, "Let's … → suggest + -ing.", hint="vorschlagen")
+mc("„I'll be there at eight.“ → He ___ to be there at eight.", ["promised", "suggested", "denied", "admitted"], 0,
+   "Ein Versprechen: promise + to-Infinitiv.", hint="versprechen")
+mc("„The earth goes round the sun.“ → The teacher explained that the earth ___ round the sun.", ["goes", "has gone", "had gone",
+   "is going"], 0, "Allgemeine Wahrheiten müssen nicht zurückversetzt werden.", "Ist es immer noch wahr?")
+mc("„I live in Gera.“ (Mia said this five minutes ago and still lives there.) → Mia said she ___ in Gera.",
+   ["lives", "will live", "had lived", "has lived"], 0,
+   "Ist die Aussage noch aktuell und das Einleitungsverb im past, kann die Zeitform bleiben (lives); lived wäre auch möglich.")
+mc("Which word do you use for a reported yes/no question?", ["if", "that", "what", "which"], 0, "if oder whether.")
+multi("Which reporting verbs are followed by „to“ + infinitive?", ["promise", "refuse", "offer", "suggest", "deny"], [0, 1, 2],
+      "promise/refuse/offer/agree + to. suggest/deny/admit + -ing.")
+multi("Which sentences are correct?", ["She told me to wait.", "She said me to wait.", "She asked me where I lived.",
+      "He said that he was tired.", "He told that he was tired."], [0, 2, 3],
+      "tell + Person (told me), say ohne Person (said that). „said me“ und „told that“ sind falsch.")
+match("Match the direct and the reported time and place expressions.", [["now", "then"], ["today", "that day"],
+      ["yesterday", "the day before"], ["tomorrow", "the next day"], ["here", "there"], ["ago", "before"]],
+      "Wenn man später berichtet, passt man Zeit und Ort an.")
+match("Match the direct and reported tenses.", [["simple present", "simple past"], ["present perfect", "past perfect"],
+      ["will", "would"], ["can", "could"], ["present progressive", "past progressive"]], "backshift of tenses.")
+match("Match the direct speech and the reporting verb.", [["„Sorry, I broke it.“", "apologise"], ["„Watch out!“", "warn"],
+      ["„I'll call you.“", "promise"], ["„No, I won't do it.“", "refuse"]], "Reporting verbs fassen zusammen, wie etwas gesagt wurde.")
+tf("In reported questions you don't use do, does or did.", True, "Richtig: He asked where I lived (nicht: where did I live).")
+tf("„She said me that she was tired.“ is correct.", False, "Falsch. say ohne Person: She said that … oder She told me that …", hint="say oder tell?")
+tf("After „ask“ in reported commands you use the to-infinitive: „He asked me to help.“", True, "Richtig.")
+tf("„tomorrow“ always changes to „the next day“, even if you report it on the same day.", False,
+   "Falsch. Berichtet man noch am selben Tag, bleibt tomorrow tomorrow. Die Änderung hängt von der Situation ab.")
+short("Report the question: „Do you play an instrument?“ Lea asked Ben …", ["Lea asked Ben if he played an instrument.",
+      "Lea asked Ben whether he played an instrument."], "Ja/Nein-Frage → if/whether, do play → played.", hint="if/whether + Subjekt + Verb")
+short("Report the question: „Where have you been?“ Mum asked me …", ["Mum asked me where I had been."],
+      "present perfect → past perfect; Subjekt vor dem Verb.")
+short("Report the command: „Put your phones away!“ The teacher told us …", ["The teacher told us to put our phones away.",
+      "The teacher told us to put away our phones."], "tell + Person + to-Infinitiv; your → our.", hint="told us to …")
+short("Report: „I can't come to the party.“ Jonas said …", ["Jonas said that he couldn't come to the party.",
+      "Jonas said he couldn't come to the party."], "can't → couldn't; I → he.", hint="can't → couldn't")
+order("Put the words in the right order.", ["She", "asked", "me", "what", "time", "the", "train", "left"],
+      "Fragewort, dann Subjekt + Verb.")
+order("Put the words in the right order.", ["The", "doctor", "advised", "him", "not", "to", "eat", "so", "much", "sugar"],
+      "advise + Person + not to + Grundform.")
+free("You interviewed a classmate about their plans for the future. Report the interview in 4–5 sentences (questions and answers).",
+     "I asked Ben what he wanted to do after school. He said that he wanted to become a nurse. I asked him if he had already done "
+     "work experience. He told me that he had worked in a hospital for two weeks. He promised to send me some photos.",
+     ["indirekte Fragen mit richtiger Wortstellung", "backshift der Zeitformen", "Pronomen angepasst", "verschiedene reporting verbs"])
+gap("Complete the reported speech: „I have finished my essay.“ → Mia said that she ___ her essay.", ["had finished"],
+    "present perfect → past perfect.", "backshift")
+gap("Complete the reported speech: „I'm working on a project.“ → Ben said that he ___ on a project.", ["was working"],
+    "present progressive → past progressive.", "am working → …")
+gap("Complete the reported speech: „We went to Rome last summer.“ → They said they had been to Rome ___.",
+    ["the summer before", "the previous summer"], "last summer → the summer before / the previous summer.", "Zeitangabe anpassen")
+mc("„Could you lend me your bike?“ → Lea asked me ___ her my bike.", ["to lend", "lend", "lending", "if lend"], 0,
+   "Bitte: ask somebody to do something.")
+mc("„Where is the station?“ → The tourist asked ___.", ["where the station was", "where was the station",
+   "where the station is it", "where did the station be"], 0, "Indirekte Frage: Subjekt + Verb.")
+mc("„You broke my phone!“ → She ___ me of breaking her phone.", ["accused", "suggested", "promised", "offered"], 0,
+   "accuse somebody of + -ing = beschuldigen.")
+tf("„He asked me where did I live.“ is correct.", False, "Falsch. Richtig: He asked me where I lived.")
+short("Report: „I will call you tomorrow.“ (reported a week later) Ben said …", ["Ben said that he would call me the next day.",
+      "Ben said he would call me the next day.", "Ben said that he would call me the following day.",
+      "Ben said he would call me the following day."], "will → would, tomorrow → the next day, you → me.")
+
+# ================================================================== linking (9/10)
+topic("linking")
+for sent, ans, why in [
+        ("___ it was raining, we went for a walk.", ["Although", "Even though", "Though"],
+         "Gegensatz mit Nebensatz: although/even though + Subjekt + Verb."),
+        ("We went for a walk ___ the rain.", ["despite", "in spite of"], "Gegensatz mit Nomen: despite / in spite of + Nomen."),
+        ("___ having a cold, Jonas played in the match.", ["Despite", "In spite of"], "despite / in spite of + -ing."),
+        ("The match was cancelled ___ the storm.", ["because of", "due to"], "Grund mit Nomen: because of / due to + Nomen."),
+        ("Lea saved money ___ she could buy a new phone.", ["so that"], "so that + Subjekt + Verb = damit (Zweck)."),
+        ("Take an umbrella ___ it rains.", ["in case"], "in case = für den Fall, dass."),
+        ("You can borrow my bike ___ you bring it back tonight.", ["as long as", "if", "provided that", "providing that", "provided"],
+         "Bedingung: as long as / provided that = vorausgesetzt, dass."),
+        ("I'll call you ___ I get home.", ["as soon as", "when", "once", "after"], "Zeit: as soon as = sobald."),
+        ("The film was very long. ___, it was never boring.", ["However", "Nevertheless", "Nonetheless", "Still"],
+         "Gegensatz zum vorigen Satz: However, … (mit Komma am Satzanfang)."),
+        ("Ben missed the bus. ___, he was late for school.", ["Therefore", "As a result", "Consequently", "So"],
+         "Folge: therefore / as a result / consequently."),
+        ("Mia loves maths, ___ her brother prefers languages.", ["whereas", "while", "but"],
+         "Vergleich mit Gegensatz: whereas / while."),
+        ("The hotel was cheap. ___, it was close to the beach.", ["Moreover", "Furthermore", "In addition", "What's more", "Also"],
+         "Zusätzliches Argument: moreover / furthermore / in addition."),
+        ("We stayed inside ___ it was too hot.", ["because", "as", "since"], "Grund mit Nebensatz: because / as / since + Subjekt + Verb."),
+        ("You won't pass the test ___ you study.", ["unless"], "unless = if not."),
+        ("___ I was waiting for the bus, I read the news.", ["While", "As", "When"], "Gleichzeitigkeit: while + Verlaufsform."),
+        ("Many people use social media every day. ___, Lea spends three hours a day on her phone.", ["For example", "For instance"],
+         "Ein Beispiel anführen: for example / for instance."),
+        ("___, I think school uniforms have more advantages than disadvantages.", ["In conclusion", "To sum up", "All in all",
+                                                                                   "To conclude", "Overall"],
+         "Schlussfolgerung am Ende eines Textes.")]:
+    cloze("Fill in a suitable linking word: " + sent, [ans], why, "Gegensatz, Grund, Folge, Zweck, Zeit oder Bedingung?")
+mc("Which linking word expresses a contrast?", ["although", "because", "so that", "as soon as"], 0, "although = obwohl (Gegensatz).", hint="obwohl")
+mc("Which linking word expresses a result?", ["therefore", "although", "whereas", "in case"], 0, "therefore = deshalb (Folge).", hint="deshalb")
+mc("Which linking word expresses a purpose?", ["so that", "despite", "however", "whereas"], 0, "so that = damit (Zweck).", hint="damit")
+mc("Which sentence is correct?", ["Despite the bad weather, we had fun.", "Despite the weather was bad, we had fun.",
+   "Although the bad weather, we had fun.", "Despite of the bad weather, we had fun."], 0,
+   "despite + Nomen (ohne of); although + Satz.", "despite oder although?")
+mc("Which sentence is correct?", ["Although it was late, we kept talking.", "Despite it was late, we kept talking.",
+   "In spite it was late, we kept talking.", "However it was late, we kept talking."], 0, "although + Subjekt + Verb.")
+mc("Which sentence is correct?", ["The trip was cancelled because of the strike.", "The trip was cancelled because the strike.",
+   "The trip was cancelled because of there was a strike.", "The trip was cancelled due the strike."], 0,
+   "because of + Nomen; because + Satz.")
+mc("Which sentence is correct?", ["I'll text you as soon as I arrive.", "I'll text you as soon as I will arrive.",
+   "I text you as soon as I will arrive.", "I'll text you as soon I arrive."], 0,
+   "Nach Zeitkonjunktionen (when, as soon as, before, after) steht kein will.")
+mc("Where does „however“ usually stand when it links two sentences?", ["Am Anfang des zweiten Satzes, gefolgt von einem Komma.",
+   "Immer am Ende des ersten Satzes.", "Zwischen Subjekt und Verb ohne Komma.", "Nur in Fragen."], 0,
+   "Phones are useful. However, they can be distracting.")
+mc("What does „whereas“ mean?", ["während, wohingegen", "weil", "obwohl", "sobald"], 0, "whereas stellt zwei Dinge gegenüber.")
+mc("What does „in case“ mean?", ["für den Fall, dass", "im Fall von Regen", "auf jeden Fall", "trotzdem"], 0,
+   "Take some money in case you need a taxi.")
+mc("Which word introduces an additional argument in a formal text?", ["furthermore", "but", "though", "unless"], 0,
+   "furthermore / moreover / in addition = außerdem.")
+multi("Which words and phrases express a contrast?", ["however", "although", "whereas", "therefore", "in addition"], [0, 1, 2],
+      "therefore = Folge, in addition = Ergänzung.")
+multi("Which words and phrases can introduce a reason?", ["because", "as", "since", "unless", "in order to"], [0, 1, 2],
+      "as und since können auch „weil, da“ bedeuten. unless = Bedingung, in order to = Zweck.")
+match("Match the linking words and their functions.", [["however", "Gegensatz"], ["therefore", "Folge"], ["so that", "Zweck"],
+      ["unless", "Bedingung"], ["moreover", "Ergänzung"], ["as soon as", "Zeit"]], "Linking words zeigen, wie Gedanken zusammenhängen.")
+match("Match the English and German linking words.", [["although", "obwohl"], ["despite", "trotz"], ["whereas", "wohingegen"],
+      ["consequently", "folglich"], ["meanwhile", "inzwischen"]], "Gute Texte brauchen abwechslungsreiche Verbindungswörter.")
+tf("„despite“ is followed by a noun or an -ing form, not by a full clause.", True,
+   "Richtig: despite the rain / despite being tired. Mit Satz: although it rained.")
+tf("„In spite of“ and „despite“ mean the same.", True, "Richtig. Aber: in spite of (mit of), despite (ohne of).")
+tf("„Therefore“ introduces a reason.", False, "Falsch. therefore führt eine Folge ein (deshalb). Grund: because.", hint="therefore = deshalb")
+tf("You can use „although“ and „but“ in the same sentence: „Although it was cold, but we swam.“", False,
+   "Falsch. Im Englischen nur eins von beiden: Although it was cold, we swam. / It was cold, but we swam.")
+short("Combine with „although“: „Ben was tired. He finished his homework.“", ["Although Ben was tired, he finished his homework.",
+      "Ben finished his homework although he was tired.", "Although he was tired, Ben finished his homework."],
+      "although + Satz; mit Komma, wenn der Nebensatz vorne steht.", hint="although + Satz")
+short("Combine with „despite“: „It was raining. The match went on.“", ["Despite the rain, the match went on.",
+      "The match went on despite the rain.", "Despite the rain the match went on."], "despite + Nomen: despite the rain.", hint="despite + Nomen")
+short("Combine with „so that“: „Lea spoke slowly. Everyone could understand her.“",
+      ["Lea spoke slowly so that everyone could understand her.", "Lea spoke slowly, so that everyone could understand her."],
+      "so that = damit.", hint="so that + Subjekt + could")
+order("Put the parts of an argumentative text in the right order.", ["introduction", "first argument", "second argument",
+      "counter-argument", "conclusion"], "Einleitung, Argumente, Gegenargument, Schluss.")
+order("Put the linking words in the typical order of an argument.", ["First of all", "Secondly", "Moreover", "On the other hand",
+      "In conclusion"], "Aufzählung, Ergänzung, Gegenposition, Fazit.")
+order("Put the words in the right order.", ["We", "stayed", "at", "home", "because", "of", "the", "storm"],
+      "because of + Nomen.")
+free("Should mobile phones be allowed in class? Write a short argumentative paragraph (5–6 sentences) with at least five different linking words.",
+     "First of all, phones can be useful for research in class. Moreover, many apps help students to learn vocabulary. "
+     "However, phones can also be very distracting. Some students chat with friends instead of listening, so they miss important information. "
+     "In conclusion, I think phones should only be allowed when the teacher says so.",
+     ["mindestens fünf verschiedene linking words", "klarer Aufbau mit Argumenten und Gegenargument", "Fazit am Ende"])
+mc("Choose the right word: ___ the fact that it was expensive, Mia bought the jacket.", ["Despite", "Although", "However", "Because"],
+   0, "despite the fact that + Satz (aber: although + Satz direkt).")
+mc("Choose the right word: Lea studied hard. ___, she passed the exam with an A.", ["As a result", "Although", "Despite", "Unless"],
+   0, "Folge: As a result / Therefore.")
+mc("Choose the right word: I'll lend you the book ___ you give it back next week.", ["provided that", "although", "whereas",
+   "despite"], 0, "provided that = vorausgesetzt, dass (Bedingung).")
+mc("Choose the right word: ___ Ben loves football, his sister can't stand it.", ["While", "Because", "So that", "In case"], 0,
+   "while kann auch einen Gegensatz ausdrücken (= whereas).")
+tf("„Due to“ is followed by a noun: „due to the weather“.", True, "Richtig. Mit Satz: because it rained.")
+tf("„Furthermore“ introduces a contrast.", False, "Falsch. furthermore führt ein weiteres Argument ein (außerdem).")
+short("Combine with „because of“: „The roads were icy. The bus was late.“", ["Because of the icy roads, the bus was late.",
+      "The bus was late because of the icy roads.", "Because of the ice on the roads, the bus was late.",
+      "The bus was late because of the ice on the roads."], "because of + Nomen (the icy roads).")
+short("Combine with „whereas“: „Ben likes summer. Lea prefers winter.“", ["Ben likes summer, whereas Lea prefers winter.",
+      "Ben likes summer whereas Lea prefers winter.", "Whereas Ben likes summer, Lea prefers winter."], "whereas stellt gegenüber.")
+match("Match the sentence halves.", [["Take a jacket", "in case it gets cold."], ["I passed the test", "although I was nervous."],
+      ["She whispered", "so that nobody could hear her."], ["We'll go out", "as soon as the rain stops."]],
+      "Achte auf die Bedeutung der Konnektoren.")
+
+# ================================================================== vocab910 (9/10)
+topic("vocab910")
+for de, en, note in [("Bewerbung", ["application", "job application"], "to apply for a job – an application."),
+                     ("Lebenslauf (britisch)", ["CV", "curriculum vitae"], "britisch CV (curriculum vitae), amerikanisch résumé."),
+                     ("Vorstellungsgespräch", ["job interview", "interview"], "interview = Vorstellungsgespräch oder Interview."),
+                     ("Schülerpraktikum (britisch)", ["work experience"], "In Großbritannien heißt das Schülerpraktikum work experience."),
+                     ("Ausbildung (Lehre)", ["apprenticeship", "vocational training"], "an apprentice = ein Auszubildender."),
+                     ("Arbeitgeber", ["employer"], "employer (Arbeitgeber) – employee (Arbeitnehmer)."),
+                     ("arbeitslos", ["unemployed", "jobless", "out of work"], "unemployment = Arbeitslosigkeit."),
+                     ("Gehalt", ["salary"], "salary (Monatsgehalt), wage(s) (Lohn, oft pro Stunde)."),
+                     ("Fähigkeit, Fertigkeit", ["skill", "ability"], "language skills, computer skills."),
+                     ("Gesellschaft", ["society"], "society – social – sociology."),
+                     ("Menschenrechte", ["human rights"], "the Universal Declaration of Human Rights (1948)."),
+                     ("Einwanderung", ["immigration"], "immigration (Einwanderung), emigration (Auswanderung), migration."),
+                     ("Wahl (politisch)", ["election"], "general election = Parlamentswahl; to vote = wählen."),
+                     ("Künstliche Intelligenz", ["artificial intelligence", "AI"], "artificial intelligence, kurz AI."),
+                     ("Vorurteil", ["prejudice"], "prejudice: Achte auf die Schreibung pre-ju-dice."),
+                     ("Gleichberechtigung", ["equality", "equal rights", "gender equality"], "equal = gleich, equality = Gleichheit."),
+                     ("ehrenamtliche Arbeit", ["voluntary work", "volunteering", "volunteer work"], "a volunteer = ein Freiwilliger."),
+                     ("Werbung (allgemein)", ["advertising"], "advertising (Werbung allgemein), an advertisement (eine Anzeige).")]:
+    spell(f"Translate into English: „{de}“", en, note, "Achte auf die genaue Schreibweise.")
+match("Match the formal and informal expressions.", [["Dear Sir or Madam", "Hi there"], ["I would like to apply for", "I want"],
+      ["I look forward to hearing from you.", "Write back soon!"], ["Yours faithfully", "Love"], ["receive", "get"]],
+      "Formelle Briefe und Bewerbungen brauchen formelle Sprache.")
+match("Match the collocations.", [["make", "a decision"], ["do", "research"], ["take", "responsibility"], ["gain", "experience"],
+      ["raise", "awareness"]], "Kollokationen: Wörter, die oft zusammen vorkommen.")
+match("Match the words and definitions.", [["employee", "a person who works for a company"],
+      ["employer", "a person or company that gives people work"], ["applicant", "a person who applies for a job"],
+      ["colleague", "a person you work with"], ["customer", "a person who buys goods or services"]], "Wortschatz Arbeitswelt.")
+match("Match the media words and their meanings.", [["fake news", "false information presented as news"],
+      ["algorithm", "rules a computer uses to choose content"], ["influencer", "a person paid to promote products online"],
+      ["privacy", "the right to keep personal data to yourself"]], "Wortschatz Medien.")
+mc("How do you end a formal letter that begins with „Dear Sir or Madam“ (British English)?", ["Yours faithfully", "Yours sincerely",
+   "Love", "Cheers"], 0, "Name unbekannt (Dear Sir or Madam) → Yours faithfully. Name bekannt (Dear Ms Smith) → Yours sincerely.",
+   "Kennst du den Namen?")
+mc("How do you end a formal letter that begins with „Dear Mr Brown“ (British English)?", ["Yours sincerely", "Yours faithfully",
+   "Best wishes, mate", "See you"], 0, "Name bekannt → Yours sincerely.", hint="Kennst du den Namen?")
+mc("Which sentence is suitable for a job application?", ["I am writing to apply for the position of trainee.",
+   "Hey, I want that job!", "Gimme the job, please.", "Your job looks cool, so here I am."], 0,
+   "In Bewerbungen schreibt man formell und ohne Kurzformen.", hint="formell, ohne Umgangssprache")
+mc("Where does the UK Parliament meet?", ["in the Palace of Westminster", "in Buckingham Palace", "in the Tower of London",
+   "in Downing Street"], 0, "Das Parlament tagt im Palace of Westminster. 10 Downing Street ist der Amtssitz des Premierministers.")
+mc("What are the two houses of the US Congress?", ["the Senate and the House of Representatives", "the House of Commons and the House of Lords",
+   "the White House and the Senate", "the Supreme Court and the Senate"], 0,
+   "Congress = Senate + House of Representatives. House of Commons/Lords gibt es in Großbritannien.")
+mc("Who is the head of government in the United Kingdom?", ["the Prime Minister", "the King", "the President", "the Speaker"], 0,
+   "Der Monarch ist Staatsoberhaupt; die Regierung führt der Prime Minister.")
+mc("What does „unemployment rate“ mean?", ["Arbeitslosenquote", "Arbeitszeit", "Einstellungsquote", "Stundenlohn"], 0,
+   "rate = Quote, Rate; unemployment = Arbeitslosigkeit.")
+mc("False friend: What does „undertaker“ mean?", ["Bestatter(in)", "Unternehmer(in)", "Unterhändler(in)", "Untermieter(in)"], 0,
+   "undertaker = Bestatter; Unternehmer = entrepreneur / business owner.", "Nicht „Unternehmer“!")
+mc("False friend: What does „sensible“ mean?", ["vernünftig", "sensibel", "empfindlich", "sinnlos"], 0,
+   "sensible = vernünftig; sensibel = sensitive.", hint="Nicht „sensibel“!")
+mc("False friend: What does „actual“ mean?", ["tatsächlich, eigentlich", "aktuell", "aktiv", "alt"], 0,
+   "actual = tatsächlich; aktuell = current, up-to-date.", hint="Nicht „aktuell“!")
+mc("False friend: What does „brave“ mean?", ["mutig", "brav", "braun", "breit"], 0, "brave = mutig; brav = good, well-behaved.", hint="Nicht „brav“!")
+mc("Which word describes a person who can work well with others?", ["a team player", "a lone wolf", "a couch potato",
+   "a know-all"], 0, "team player = teamfähig – wichtig in Bewerbungen.")
+multi("Which skills are often called „soft skills“?", ["teamwork", "communication", "reliability", "typing speed", "driving licence"],
+      [0, 1, 2], "Soft skills sind persönliche und soziale Fähigkeiten; typing speed und ein Führerschein sind eher hard skills.")
+multi("Which documents are usually part of a job application in the UK?", ["a covering letter", "a CV", "references",
+      "a school timetable", "a passport photo on every page"], [0, 1, 2],
+      "covering letter (Anschreiben), CV, references (Referenzen). Ein Foto ist in GB und den USA unüblich.")
+tf("In British and American job applications, a photo is usually expected.", False,
+   "Falsch. Fotos sind dort unüblich, um Diskriminierung zu vermeiden.")
+tf("„Yours faithfully“ is used when you know the name of the person you are writing to.", False,
+   "Falsch. Name bekannt → Yours sincerely; Name unbekannt → Yours faithfully.")
+tf("Contractions like „I'm“ or „don't“ should be avoided in formal letters.", True,
+   "Richtig. In formellen Texten schreibt man I am, do not.")
+tf("The King is the head of state in the United Kingdom.", True, "Richtig. Seit 2022 ist Charles III. König und Staatsoberhaupt.")
+short("Word formation: Make a noun from „apply“.", ["application"], "apply – application (Bewerbung) – applicant (Bewerber).", exact=True, hint="-ation")
+short("Word formation: Make a noun from „responsible“.", ["responsibility"], "-ible → -ibility: responsible – responsibility.", exact=True, hint="-ibility")
+short("Word formation: Make an adjective from „reliability“.", ["reliable"], "reliable = zuverlässig.", exact=True, hint="-able")
+short("Word formation: Make the opposite of „employed“ with a prefix.", ["unemployed"], "un- + employed.", exact=True)
+short("Word formation: Make a noun from „discriminate“.", ["discrimination"], "-ate → -ation.", exact=True, hint="-ation")
+cloze("Complete the sentence from a job application: I am writing to ___ for the position of sales assistant which was ___ on your website.",
+      [["apply"], ["advertised"]], "apply for a position; advertised = ausgeschrieben.", exact=True)
+order("Put the parts of a covering letter in the right order.", ["your address and the date", "Dear Ms Taylor",
+      "reason for writing", "your skills and experience", "I look forward to hearing from you.", "Yours sincerely"],
+      "Adresse/Datum, Anrede, Anlass, Qualifikationen, Schlusssatz, Grußformel.")
+free("Write a short covering letter (5–6 sentences) for a summer job in a café in Brighton.",
+     "Dear Sir or Madam, I am writing to apply for the summer job in your café which I saw on your website. I am 16 years old and I "
+     "go to a grammar school in Germany. Last year I did work experience in a bakery, so I am used to serving customers. "
+     "I am friendly, reliable and I enjoy working in a team. I look forward to hearing from you. Yours faithfully, Lea Schmidt",
+     ["formelle Anrede und Grußformel passend", "Anlass, Qualifikationen und Schlusssatz", "formelle Sprache ohne Kurzformen"])
+mc("What does „to apply for a job“ mean?", ["sich um eine Stelle bewerben", "eine Stelle kündigen", "eine Stelle anbieten",
+   "befördert werden"], 0, "apply for = sich bewerben um.")
+mc("What does „to be promoted“ mean?", ["befördert werden", "entlassen werden", "beworben werden", "versetzt werden"], 0,
+   "promotion = Beförderung. to be fired / dismissed = entlassen werden.")
+tf("A „trainee“ is a person who is learning a job.", True, "Richtig. trainee = Auszubildende(r), Praktikant(in).")
+match("Match the job words.", [["full-time", "Vollzeit"], ["part-time", "Teilzeit"], ["shift", "Schicht"], ["deadline", "Abgabetermin"],
+      ["overtime", "Überstunden"]], "Wortschatz Arbeitswelt.")
+
+# ################################################################## Qualifikationsphase 11/12
+# Lehrplan Kapitel 5 (Qualifikationsphase, gA/eA, Niveau B2/punktuell C1): Textanalyse (Gestaltungsmerkmale, Erzähltechniken,
+# Personencharakterisierung), Textsorten und Schreibformen (informierend, argumentierend, analysierend), Mediation,
+# sprachliche Mittel gefestigt und vertieft; Themenfelder 1–8 (The individual and society; USA; UK; ein weiteres
+# englischsprachiges Land; The Media; The world of work; Global chances and challenges; Science and technology).
+
+# ================================================================== stylistic (11/12)
+topic("stylistic")
+SD_HINT = "Achte auf Klang, Wiederholung, Vergleich oder Übertreibung."
+for ex, opts, why in [
+        ("„Peter's purple parrot packed a picnic.“", ["alliteration", "metaphor", "rhetorical question", "hyperbole"],
+         "alliteration: Mehrere Wörter beginnen mit demselben Laut (p). Wirkung: einprägsamer Klang, typisch für Slogans."),
+        ("„We will fight for our parks. We will fight for our schools. We will fight for our future.“",
+         ["anaphora", "simile", "oxymoron", "euphemism"],
+         "anaphora: Wiederholung am Anfang aufeinanderfolgender Sätze. Wirkung: Nachdruck, Rhythmus, Wiedererkennung."),
+        ("„Her smile was as bright as the sun.“", ["simile", "metaphor", "personification", "anaphora"],
+         "simile: Vergleich mit as … as oder like."),
+        ("„Time is a thief.“", ["metaphor", "simile", "alliteration", "onomatopoeia"],
+         "metaphor: Gleichsetzung ohne like/as – die Zeit „stiehlt“ uns Jahre."),
+        ("„The wind whispered through the empty streets.“", ["personification", "simile", "anaphora", "rhetorical question"],
+         "personification: Dinge oder Naturerscheinungen bekommen menschliche Eigenschaften (whisper)."),
+        ("„I've told you a million times to tidy your room!“", ["hyperbole", "understatement", "simile", "anaphora"],
+         "hyperbole: starke Übertreibung, um etwas zu betonen."),
+        ("„Do we really want our children to grow up in a polluted world?“", ["rhetorical question", "simile", "oxymoron",
+                                                                              "onomatopoeia"],
+         "rhetorical question: Eine Frage, auf die keine Antwort erwartet wird. Sie lenkt das Publikum zur gewünschten Meinung."),
+        ("„The old door creaked, and somewhere a dog went woof.“", ["onomatopoeia", "metaphor", "rhetorical question", "euphemism"],
+         "onomatopoeia: Wörter ahmen Geräusche nach (creak, woof, buzz, bang)."),
+        ("„There was a deafening silence in the room.“", ["oxymoron", "simile", "anaphora", "rhetorical question"],
+         "oxymoron: zwei Wörter mit gegensätzlicher Bedeutung direkt zusammen (deafening + silence)."),
+        ("„Her grandfather passed away last spring.“", ["euphemism", "hyperbole", "alliteration", "simile"],
+         "euphemism: Beschönigung eines unangenehmen Themas (passed away statt died)."),
+        ("„It's just a scratch,“ said the knight after the battle, with his arm in a sling.",
+         ["understatement", "hyperbole", "simile", "anaphora"],
+         "understatement: Etwas Ernstes wird absichtlich verharmlost – oft mit humorvoller Wirkung."),
+        ("„Wonderful! My train is late again,“ Ben said, rolling his eyes.", ["irony", "simile", "onomatopoeia", "anaphora"],
+         "irony: Man sagt das Gegenteil von dem, was man meint."),
+        ("„Ask not what your country can do for you – ask what you can do for your country.“ (John F. Kennedy, 1961)",
+         ["chiasmus", "simile", "onomatopoeia", "euphemism"],
+         "chiasmus: Satzglieder werden über Kreuz wiederholt (country – you / you – country)."),
+        ("„It was the best of times, it was the worst of times …“ (Charles Dickens, A Tale of Two Cities, 1859)",
+         ["antithesis", "simile", "onomatopoeia", "euphemism"],
+         "antithesis: Gegensätze werden in gleich gebauten Satzteilen gegenübergestellt (best – worst)."),
+        ("„… government of the people, by the people, for the people …“ (Abraham Lincoln, Gettysburg Address, 1863)",
+         ["tricolon", "simile", "euphemism", "onomatopoeia"],
+         "tricolon (rule of three): drei gleich gebaute Glieder. Wirkung: rhythmisch, vollständig, leicht zu merken."),
+        ("„All the world's a stage …“ (William Shakespeare, As You Like It)", ["metaphor", "simile", "onomatopoeia", "understatement"],
+         "metaphor: Die Welt wird mit einer Bühne gleichgesetzt, ohne like oder as."),
+        ("„We need doctors, nurses, teachers, engineers, bus drivers and cleaners.“", ["enumeration", "simile", "oxymoron",
+                                                                                       "rhetorical question"],
+         "enumeration: Aufzählung. Wirkung: zeigt Fülle und Vielfalt."),
+        ("„First they ignored the problem, then they argued about it, and in the end they paid the price for it.“",
+         ["climax", "simile", "onomatopoeia", "euphemism"],
+         "climax: Steigerung von schwächeren zu stärkeren Aussagen."),
+        ("„He's a real Romeo – every week he's in love with someone new.“", ["allusion", "simile", "onomatopoeia", "understatement"],
+         "allusion: Anspielung auf eine bekannte Figur, Geschichte oder ein Ereignis (Shakespeares Romeo)."),
+        ("„Work, work, work – that's all he ever does.“", ["repetition", "simile", "oxymoron", "euphemism"],
+         "repetition: dasselbe Wort wird wiederholt, um es zu betonen."),
+        ("„Together we can make a difference – all of us, you and me.“", ["inclusive „we“ (personal pronouns)", "simile",
+                                                                         "onomatopoeia", "oxymoron"],
+         "Das inklusive „we“ schafft Nähe und Gemeinschaft zwischen Redner und Publikum."),
+        ("„Shall I compare thee to a summer's day?“ (William Shakespeare, Sonnet 18)", ["rhetorical question", "onomatopoeia",
+                                                                                       "euphemism", "understatement"],
+         "Der Sprecher stellt eine Frage, auf die er selbst antwortet – sie leitet den Vergleich im Gedicht ein.")]:
+    mc("Which stylistic device is used here? " + ex, opts, 0, why, SD_HINT)
+for de, en, note in [("Übertreibung", ["hyperbole"], "hyperbole – Betonung auf der zweiten Silbe: hy-PER-bo-le."),
+                     ("Vergleich mit „like“ oder „as“", ["simile"], "simile: Her eyes were like stars."),
+                     ("Lautmalerei", ["onomatopoeia"], "onomatopoeia – schwierige Schreibung: o-no-ma-to-poe-ia."),
+                     ("Wiederholung am Satz- oder Versanfang", ["anaphora"], "anaphora: I have … I have … I have …"),
+                     ("Vermenschlichung", ["personification"], "personification: The sun smiled at us."),
+                     ("Beschönigung", ["euphemism"], "euphemism: to pass away statt to die."),
+                     ("Stabreim (gleicher Anfangslaut)", ["alliteration"], "alliteration: Coca-Cola, Mickey Mouse.")]:
+    spell(f"Write the English term for the stylistic device: {de}", en, note, "Ein Fachbegriff, klein geschrieben.")
+match("Match the stylistic devices and their typical effects.", [["rhetorical question", "makes the audience think and agree"],
+      ["hyperbole", "exaggerates to emphasise a point"], ["euphemism", "makes something unpleasant sound milder"],
+      ["alliteration", "creates a catchy sound"], ["enumeration", "shows the number or variety of things"]],
+      "In einer Analyse nennt man das Stilmittel, zitiert ein Beispiel und erklärt die Wirkung.")
+match("Match the devices and the examples.", [["simile", "as cold as ice"], ["metaphor", "a heart of stone"],
+      ["oxymoron", "bittersweet"], ["onomatopoeia", "the clock ticked"], ["personification", "the city never sleeps"]],
+      "Vergleich (simile) hat like/as, Metapher nicht.")
+match("Match the English terms and the German terms.", [["simile", "Vergleich"], ["metaphor", "Metapher"],
+      ["understatement", "Untertreibung"], ["antithesis", "Gegenüberstellung"], ["allusion", "Anspielung"]], "Fachbegriffe der Textanalyse.")
+mc("What is the difference between a simile and a metaphor?", ["A simile uses „like“ or „as“, a metaphor doesn't.",
+   "A metaphor uses „like“ or „as“, a simile doesn't.", "A simile is always about animals.", "There is no difference."], 0,
+   "simile: as brave as a lion; metaphor: He is a lion.", hint="Welches Stilmittel nutzt like oder as?")
+mc("Why do politicians often use the rule of three (tricolon)?", ["It sounds complete and is easy to remember.",
+   "It makes the speech shorter.", "It hides the speaker's opinion.", "It is required by law."], 0,
+   "Drei Glieder wirken rhythmisch und abgeschlossen.")
+mc("Which sentence is a correct way to analyse a device?", [
+   "The speaker uses a rhetorical question (l. 4) to make the audience think about their own behaviour.",
+   "There is a rhetorical question in the text.", "Line 4 is nice.", "The text has many stylistic devices, which is good."], 0,
+   "Gute Analyse: Stilmittel benennen + Beleg (Zeile) + Wirkung erklären.", "Benennen, belegen, Wirkung erklären")
+mc("Which device is typical of advertising slogans because it is easy to remember?", ["alliteration", "understatement",
+   "flashback", "stage direction"], 0, "Alliterationen klingen eingängig: „Best Burgers in Brighton“.")
+multi("Which devices work mainly with sound?", ["alliteration", "onomatopoeia", "rhyme", "metaphor", "euphemism"], [0, 1, 2],
+      "Klangfiguren: alliteration, onomatopoeia, rhyme, assonance.")
+multi("Which devices are based on comparison or imagery?", ["simile", "metaphor", "personification", "anaphora", "enumeration"],
+      [0, 1, 2], "Bildliche Sprache (imagery): simile, metaphor, personification.")
+tf("A simile compares two things using „like“ or „as“.", True, "Richtig: He runs like the wind.")
+tf("„Euphemism“ means making something sound worse than it is.", False,
+   "Falsch. Ein euphemism beschönigt. Etwas schlimmer darstellen ist eher hyperbole.")
+tf("In a text analysis it is enough to list the stylistic devices you find.", False,
+   "Falsch. Man muss auch Belege (Zitat, Zeile) nennen und die Wirkung erklären.")
+tf("A rhetorical question expects an answer from the audience.", False, "Falsch. Die Antwort ist schon klar oder wird mitgedacht.", hint="Wird wirklich eine Antwort erwartet?")
+SPEECH = ("Friends, look around you. Our river is dying. Our forests are dying. Our future is dying. "
+          "Do we really want to tell our grandchildren that we did nothing? The companies say the pollution is “a minor issue”. "
+          "A minor issue? Tell that to the fish! Together we can change this – today, tomorrow and every day after.")
+mc("Which stylistic device is used in „Our river is dying. Our forests are dying. Our future is dying.“?",
+   ["anaphora and personification", "simile and onomatopoeia", "euphemism and understatement", "chiasmus and oxymoron"], 0,
+   "Our … is dying wird wiederholt (anaphora), Fluss und Wälder „sterben“ (personification).", text=SPEECH)
+mc("What is the function of „Do we really want to tell our grandchildren that we did nothing?“", [
+   "It is a rhetorical question that appeals to the audience's sense of responsibility.",
+   "It asks the audience for information.", "It is a euphemism to hide the problem.", "It is an understatement to calm the audience."],
+   0, "Die rhetorische Frage soll Schuldgefühle und Verantwortung wecken.", text=SPEECH)
+mc("How does the speaker treat the companies' words „a minor issue“?", ["He repeats them ironically and rejects them.",
+   "He agrees with them.", "He uses them as a simile.", "He ignores them."], 0,
+   "Die Wiederholung als Frage („A minor issue?“) zeigt Ironie und Ablehnung.", text=SPEECH)
+mc("Which device is „today, tomorrow and every day after“?", ["tricolon (climax)", "oxymoron", "euphemism", "simile"], 0,
+   "Drei Glieder mit Steigerung: tricolon / climax.", text=SPEECH)
+free("Analyse two stylistic devices in this extract: name them, quote them and explain their effect (4–5 sentences).",
+     "The speaker uses an anaphora („Our river is dying. Our forests are dying. Our future is dying.“) to emphasise how serious the "
+     "situation is. The repetition creates a strong rhythm and builds up to the most important point, the future. Furthermore, "
+     "he asks a rhetorical question („Do we really want …?“), which makes the audience feel responsible and leads them to agree with him.",
+     ["zwei Stilmittel richtig benannt", "mit Zitat belegt", "Wirkung erklärt", "Analysesprache (uses … to …, emphasises, creates)"],
+     text=SPEECH)
+mc("Which stylistic device is used here? „The classroom was a zoo.“", ["metaphor", "simile", "onomatopoeia", "euphemism"], 0,
+   "metaphor: Das Klassenzimmer wird mit einem Zoo gleichgesetzt (laut, chaotisch).", SD_HINT)
+mc("Which stylistic device is used here? „He was as busy as a bee.“", ["simile", "metaphor", "oxymoron", "anaphora"], 0,
+   "simile mit as … as.", SD_HINT)
+mc("Which stylistic device is used here? „an open secret“", ["oxymoron", "simile", "anaphora", "rhetorical question"], 0,
+   "oxymoron: open und secret widersprechen sich.", SD_HINT)
+tf("An anaphora is the repetition of words at the end of sentences.", False,
+   "Falsch. Anaphora = Wiederholung am Anfang; Wiederholung am Ende heißt epiphora.")
+tf("Personification gives human qualities to animals, objects or ideas.", True, "Richtig: The camera loves her.")
+order("Put the steps of analysing a stylistic device in the right order.", ["name the device", "quote the example with the line",
+      "explain the effect on the reader", "link it to the intention of the text"], "Benennen – belegen – Wirkung – Absicht.")
+
+# ================================================================== literature (11/12)
+topic("literature")
+mc("A story is told by a narrator who is a character in it and uses „I“. What type of narrator is this?",
+   ["first-person narrator", "third-person omniscient narrator", "third-person limited narrator", "chorus"], 0,
+   "first-person narrator: Ich-Erzähler, kennt nur die eigenen Gedanken.", "Wer spricht – mit „I“ oder „he/she“?")
+mc("A narrator knows the thoughts and feelings of all the characters. What type of narrator is this?",
+   ["omniscient narrator", "first-person narrator", "unreliable narrator", "limited narrator"], 0,
+   "omniscient = allwissend.", hint="omni = alles, science = Wissen")
+mc("A third-person narrator only knows the thoughts of one character. What is this called?",
+   ["third-person limited narrator", "omniscient narrator", "first-person narrator", "objective chorus"], 0,
+   "limited point of view: Die Leser sehen die Welt aus der Sicht einer Figur.", hint="Die Sicht ist auf eine Figur begrenzt.")
+mc("What is an „unreliable narrator“?", ["a narrator whose version of events cannot be fully trusted",
+   "a narrator who knows everything", "a narrator who never uses „I“", "a narrator who only describes the setting"], 0,
+   "Der Erzähler lügt, irrt sich oder sieht die Dinge sehr einseitig.", hint="reliable = zuverlässig")
+mc("What is „stream of consciousness“?", ["a technique that presents a character's flow of thoughts and feelings directly",
+   "a long description of a river", "a dialogue between two characters", "a summary at the end of a novel"], 0,
+   "Bewusstseinsstrom: Gedanken springen ungeordnet wie im Kopf der Figur.", hint="consciousness = Bewusstsein")
+mc("„Lea slammed the door and didn't say a word all evening.“ What kind of characterisation is this?",
+   ["indirect characterisation", "direct characterisation", "stage direction", "foreshadowing"], 0,
+   "Indirekt: Man schließt aus Handlungen und Verhalten auf den Charakter (Lea ist wütend).", hint="Nennt der Erzähler die Eigenschaft oder zeigt er sie?")
+mc("„Ben was a selfish and lazy young man.“ What kind of characterisation is this?",
+   ["direct characterisation", "indirect characterisation", "flashback", "dramatic irony"], 0,
+   "Direkt: Der Erzähler nennt die Eigenschaften ausdrücklich.", hint="Nennt der Erzähler die Eigenschaft oder zeigt er sie?")
+mc("What is a „round character“?", ["a complex character who has many traits and often develops",
+   "a character who never changes and has one main trait", "the narrator of a poem", "a character who only appears once"], 0,
+   "round = vielschichtig; flat = eindimensional.", hint="Gegenteil: flat character")
+mc("What is the „protagonist“?", ["the main character of a story", "the opponent of the main character", "the author",
+   "the place where the story happens"], 0, "protagonist = Hauptfigur; antagonist = Gegenspieler.", hint="griechisch protos = der Erste")
+mc("What is the „setting“ of a story?", ["the time and place in which the story happens", "the main conflict",
+   "the last sentence", "the title"], 0, "setting = Ort und Zeit der Handlung (und die Atmosphäre).")
+mc("What is a „flashback“?", ["a scene that interrupts the story to show earlier events", "a hint at future events",
+   "the turning point of the plot", "a list of characters"], 0, "flashback = Rückblende.", hint="back = zurück")
+mc("What is „foreshadowing“?", ["hints at what will happen later in the story", "a scene from the past", "the title of a chapter",
+   "a description of the weather only"], 0, "foreshadowing = Vorausdeutung.", hint="fore = vorher, shadow = Schatten")
+mc("Which part of the plot is the point of highest tension?", ["climax", "exposition", "falling action", "resolution"], 0,
+   "climax = Höhepunkt; danach folgen falling action und resolution.", hint="Denk an den Spannungsbogen.")
+mc("What does the „exposition“ of a story do?", ["It introduces characters, setting and the situation.",
+   "It solves the conflict.", "It shows the highest point of tension.", "It is always written as a poem."], 0,
+   "exposition = Einführung.")
+mc("Which feature is typical of a short story?", ["an open ending and a sudden beginning", "many subplots and hundreds of characters",
+   "a list of stage directions", "a fixed rhyme scheme"], 0,
+   "Kurzgeschichten: wenige Figuren, kurze Zeitspanne, unvermittelter Anfang, oft offenes Ende.")
+mc("What is „dramatic irony“?", ["The audience knows something that a character does not know.",
+   "A character tells a joke.", "The play has a happy ending.", "The actors speak in rhyme."], 0,
+   "Beispiel: Die Zuschauer wissen, dass Julia nur schläft – Romeo nicht.", hint="Wer weiß mehr – das Publikum oder die Figur?")
+mc("What is a „soliloquy“?", ["a speech in which a character, alone on stage, speaks their thoughts aloud",
+   "a conversation between two characters", "the list of characters", "a song at the end of the play"], 0,
+   "Monolog allein auf der Bühne, z. B. Hamlets „To be, or not to be“.", hint="lateinisch solus = allein")
+mc("What is an „aside“ in a play?", ["a short remark to the audience that the other characters on stage cannot hear",
+   "a scene change", "the setting of the play", "a long speech in Act 5"], 0, "aside = Beiseitesprechen.", hint="aside = zur Seite")
+mc("What are „stage directions“?", ["instructions in a play about movements, setting or tone of voice",
+   "the lines spoken by the actors", "the reviews of a play", "the ticket prices"], 0,
+   "Bühnenanweisungen stehen meist kursiv oder in Klammern.")
+mc("What is a „stanza“?", ["a group of lines in a poem", "a single word that rhymes", "a chapter of a novel", "a scene in a play"], 0,
+   "stanza = Strophe; line = Vers/Zeile.")
+mc("A poem has the rhyme scheme AABB. What is this called?", ["rhyming couplets", "cross rhyme", "blank verse", "free verse"], 0,
+   "AABB = Paarreim (couplets); ABAB = Kreuzreim (alternate rhyme).", hint="couple = Paar")
+mc("How many lines does a sonnet have?", ["14", "12", "10", "16"], 0, "Ein Sonett hat 14 Zeilen, z. B. Shakespeares Sonette.")
+mc("What is „enjambment“?", ["A sentence runs on from one line of a poem into the next without a pause.",
+   "Two lines rhyme.", "A poem has no title.", "A word is repeated at the start of each line."], 0, "enjambment = Zeilensprung.", hint="französisch enjamber = überschreiten")
+mc("What is „blank verse“?", ["unrhymed lines in iambic pentameter", "a poem without words", "free verse without rhythm",
+   "a poem with only one stanza"], 0, "Shakespeare schrieb viele Dialoge in blank verse.")
+mc("What is a „dystopia“?", ["an imagined society in which life is very bad, often controlled and unfree",
+   "a perfect society", "a true story about a famous person", "a funny play"], 0,
+   "dystopia ↔ utopia. Beispiele: Nineteen Eighty-Four (George Orwell), Brave New World (Aldous Huxley).", hint="Gegenteil von utopia")
+mc("In which period did William Shakespeare live?", ["in the Elizabethan and Jacobean age (1564–1616)",
+   "in the Victorian age (1837–1901)", "in the Middle Ages (around 1200)", "in the 20th century"], 0,
+   "Shakespeare lebte 1564–1616, unter Elizabeth I. und James I.")
+mc("Which of these plays was written by Shakespeare?", ["Macbeth", "Pygmalion", "Death of a Salesman", "The Crucible"], 0,
+   "Macbeth (um 1606). Pygmalion: G. B. Shaw; Death of a Salesman und The Crucible: Arthur Miller.", hint="Eine schottische Tragödie um einen ehrgeizigen König")
+for de, en, note in [("Erzähler", ["narrator"], "narrator – narrate – narrative."), ("Handlung (einer Geschichte)", ["plot"],
+                      "plot = Handlung; subplot = Nebenhandlung."), ("Hauptfigur", ["protagonist", "main character"],
+                      "protagonist ↔ antagonist."), ("Strophe", ["stanza", "verse"], "Im Englischen meist stanza."),
+                     ("Bühnenanweisung", ["stage direction"], "stage directions stehen im Dramentext."),
+                     ("Wendepunkt", ["turning point"], "turning point: Die Handlung nimmt eine neue Richtung.")]:
+    spell(f"Write the English literary term: „{de}“", en, note, "Fachbegriff, klein geschrieben")
+match("Match the parts of a plot and their descriptions.", [["exposition", "introduction of characters and setting"],
+      ["rising action", "the conflict develops and tension grows"], ["climax", "the moment of highest tension"],
+      ["falling action", "events after the climax"], ["resolution", "the conflict ends or is solved"]],
+      "Klassisches Handlungsschema (Freytag's pyramid).")
+match("Match the genres and their features.", [["novel", "long prose text with many characters"],
+      ["short story", "short prose text, few characters, often open ending"], ["drama", "text written to be performed on stage"],
+      ["poem", "text in lines and stanzas, often with rhythm or rhyme"]], "Gattungen (genres).")
+match("Match the terms and their German equivalents.", [["point of view", "Erzählperspektive"], ["characterisation", "Charakterisierung"],
+      ["setting", "Schauplatz"], ["foreshadowing", "Vorausdeutung"], ["atmosphere", "Stimmung"]], "Begriffe für die Textanalyse.")
+multi("Which elements belong to drama?", ["act", "scene", "stage directions", "stanza", "chapter"], [0, 1, 2],
+      "Drama: acts, scenes, dialogue, stage directions. stanza → Lyrik, chapter → Roman.")
+multi("Which techniques can a writer use to characterise a figure indirectly?", ["the character's actions",
+      "the way the character speaks", "what other characters say about them", "the narrator saying „she was kind“",
+      "the page number"], [0, 1, 2], "Indirekt: Handlungen, Sprache, Aussehen, Reaktionen anderer.")
+tf("A first-person narrator can know exactly what all other characters think.", False,
+   "Falsch. Ein Ich-Erzähler kann nur vermuten, was andere denken.")
+tf("In a play, an aside is heard by the audience but not by the other characters.", True, "Richtig.")
+tf("A flat character usually develops a lot during the story.", False, "Falsch. Flat characters bleiben meist gleich; round characters entwickeln sich.")
+tf("The narrator and the author of a novel are always the same person.", False,
+   "Falsch. Der Erzähler ist eine Figur bzw. Instanz des Textes, nicht der Autor selbst.")
+order("Put the parts of the plot in the right order.", ["exposition", "rising action", "climax", "falling action", "resolution"],
+      "Spannungsbogen einer klassischen Geschichte.")
+free("Characterise the main character of a story or novel you read in class (4–5 sentences). Use direct and indirect characterisation and quote one example.",
+     "Mia, the protagonist, is a 16-year-old girl who has just moved to a new town. The narrator describes her as „shy and careful“ "
+     "(direct characterisation). Her actions show that she is also brave: she stands up for a classmate who is being bullied. "
+     "At the end of the story she has changed and become more self-confident, so she is a round character.",
+     ["direkte und indirekte Charakterisierung", "Beleg/Zitat", "Entwicklung der Figur", "Analysesprache im simple present"])
+mc("What is the „theme“ of a story?", ["the central idea or message, e.g. friendship or loss", "the title of the story",
+   "the place where it happens", "the name of the narrator"], 0, "theme = Leitgedanke, zentrales Thema.")
+mc("What is the „atmosphere“ of a text?", ["the mood or feeling that the text creates", "the weather in the text",
+   "the number of characters", "the length of the text"], 0, "atmosphere / mood = Stimmung.")
+mc("What is an „open ending“?", ["an ending that leaves important questions unanswered", "a happy ending",
+   "an ending with a wedding", "a summary at the end"], 0, "Typisch für Kurzgeschichten: Die Leser sollen weiterdenken.")
+mc("What is „iambic pentameter“?", ["a line of five pairs of syllables, each unstressed–stressed", "a poem with five stanzas",
+   "a play with five acts", "a rhyme scheme ABABA"], 0, "da-DUM × 5 – typisch für Shakespeare.")
+mc("What is „interior monologue“?", ["a character's thoughts presented directly, as if we were inside their head",
+   "a dialogue on stage", "a description of a house", "a newspaper interview"], 0,
+   "Innerer Monolog: Gedanken in der 1. Person und im Präsens.")
+mc("A story is told from the perspective of a character, but in the third person („she thought …“). What is this?",
+   ["third-person limited point of view", "first-person point of view", "omniscient point of view", "dramatic monologue"], 0,
+   "Personaler Erzähler: Er/sie-Form, aber nur die Innensicht einer Figur.")
+tf("A soliloquy is spoken by a character who is alone on stage.", True, "Richtig.")
+tf("An antagonist is the main character's best friend.", False, "Falsch. Der antagonist ist der Gegenspieler.")
+match("Match the narrative techniques and their German terms.", [["flashback", "Rückblende"], ["foreshadowing", "Vorausdeutung"],
+      ["interior monologue", "innerer Monolog"], ["dialogue", "Dialog"]], "Erzähltechniken.")
+
+# ================================================================== writing12 (11/12)
+topic("writing12")
+for op, opts, why in [
+        ("summarise", ["Give the main points of a text in your own words, briefly and without your opinion.",
+                       "Give your personal opinion on the text.", "Describe the stylistic devices in detail.",
+                       "Translate the text word by word."], "summarise = zusammenfassen: Hauptaussagen, eigene Worte, keine Meinung."),
+        ("analyse", ["Examine parts of a text (e.g. structure, language, devices) and explain how they work and what effect they have.",
+                     "Retell the story.", "Write a letter to the author.", "Give only your personal opinion."],
+         "analyse = untersuchen: Teile + Wirkung, mit Belegen."),
+        ("comment", ["State your opinion on a topic and support it with arguments and examples.",
+                     "List the facts without any opinion.", "Retell the text in the past tense.", "Copy quotations from the text."],
+         "comment = Stellung nehmen: Meinung + Begründung."),
+        ("outline", ["Give the main features or structure of something in a short, clear way.",
+                     "Give a detailed analysis of the language.", "Write a creative text.", "Compare two texts in detail."],
+         "outline = in Grundzügen darstellen."),
+        ("characterise", ["Describe a character's traits and support them with evidence from the text.",
+                          "Describe only what the character looks like.", "Write the story from the character's point of view.",
+                          "List all the characters of the text."], "characterise = charakterisieren: Eigenschaften + Belege."),
+        ("discuss", ["Look at arguments for and against something and come to a conclusion.",
+                     "Give only arguments for something.", "Describe a picture.", "Summarise the text in three sentences."],
+         "discuss = erörtern: Pro und Contra abwägen, Fazit ziehen."),
+        ("evaluate", ["Judge something carefully, look at its strengths and weaknesses and give a reasoned opinion.",
+                      "Repeat the facts.", "Translate a text.", "List words from the text."],
+         "evaluate / assess = bewerten, beurteilen."),
+        ("compare", ["Point out similarities and differences.", "Describe only one text.", "Give a summary of one text.",
+                     "Write a poem about two texts."], "compare = vergleichen: Gemeinsamkeiten und Unterschiede."),
+        ("explain", ["Make clear why or how something happens, with reasons.", "Give your personal feelings only.",
+                     "Write a dialogue.", "Repeat the question."], "explain = erklären, erläutern."),
+        ("mediate", ["Pass on the relevant information from a text in the other language, adapted to the situation and addressee.",
+                     "Translate every word exactly.", "Write a summary of your own opinion.", "Analyse the stylistic devices."],
+         "mediate = sprachmitteln: sinngemäß, adressatengerecht, nur das Wichtige.")]:
+    mc(f"What do you have to do when the task says „{op}“?", opts, 0, why, "Operatoren sagen, was genau verlangt ist.")
+mc("Which tense do you normally use in a summary?", ["simple present", "simple past", "past perfect", "will-future"], 0,
+   "Zusammenfassungen und Analysen stehen im simple present.", hint="Wie bei Inhaltsangaben im Deutschen")
+mc("Which sentence is a good topic sentence for a summary?", [
+   "In the article „Screens at School“, published in The Daily Courier in 2025, Jonas Miller argues that tablets should replace books.",
+   "I think this article is very interesting.", "The article is about stuff.", "Once upon a time there was an article about tablets."], 0,
+   "Einleitungssatz: Textsorte, Titel, Autor, Quelle/Datum, Hauptthema.", "TAG: text type, author, title, date + topic")
+mc("What does NOT belong in a summary?", ["your own opinion", "the main ideas", "the topic of the text", "the author and title"], 0,
+   "In eine summary gehören keine eigene Meinung, keine Zitate, keine Details.", hint="Eine summary ist objektiv.")
+mc("Which sentence is written in a formal register?", ["Furthermore, the government should invest in public transport.",
+   "Plus, the government's gotta pay for buses.", "Also the guys in charge should, like, pay for buses.",
+   "Buses! Government! Pay up!"], 0, "Formell: vollständige Formen, sachliche Wörter, Konnektoren wie furthermore.")
+mc("How do you correctly refer to a line in a text?", ["(l. 12)", "(line twelve!)", "(Zeile 12)", "(page)"], 0,
+   "l. = line, ll. = lines: (ll. 12–15).")
+mc("Which phrase is typical of a comment?", ["In my opinion, …", "The text is divided into three parts.",
+   "The author uses a metaphor in l. 5.", "The article was published in 2024."], 0,
+   "Ein comment äußert und begründet die eigene Meinung.")
+mc("Which phrase is typical of an analysis?", ["The author uses … to emphasise …", "I totally love this!",
+   "Dear Sir or Madam, …", "Once upon a time …"], 0, "Analysesprache verbindet Mittel und Wirkung.")
+mc("What is the main aim of mediation (Sprachmittlung)?", ["to pass on the relevant content in a way that fits the situation and the reader",
+   "to translate every single word", "to give your own opinion on the topic", "to correct the grammar of the original text"], 0,
+   "Mediation ist sinngemäß, nicht wörtlich.")
+mc("In a mediation task, an English exchange student wants to know what a German article says about school lunches. What should you do?",
+   ["Explain the main points in English and add short explanations of German terms if necessary.",
+    "Translate the whole article word by word.", "Write your opinion about German food.", "Copy the German article."], 0,
+   "Adressatengerecht: Was braucht die Person? Ggf. kulturelle Erklärungen (z. B. Mensa, Ganztagsschule).")
+mc("What is an „editorial“?", ["an article in which a newspaper gives its own opinion on a topic", "an advertisement",
+   "a letter from a reader", "a weather report"], 0, "editorial = Leitartikel (Meinung der Redaktion).", hint="editor = Redakteur")
+mc("What is a „feature article“?", ["a longer article that explores a topic in depth, often with personal stories",
+   "a short news item of two lines", "a list of TV programmes", "a crossword puzzle"], 0, "feature = Reportage, Hintergrundbericht.")
+mc("Which text type is usually written to persuade an audience face to face?", ["a speech", "a summary", "a dictionary entry",
+   "a timetable"], 0, "Reden (speeches) sollen überzeugen und nutzen rhetorische Mittel.")
+mc("What is the best way to start a formal email to a person whose name you know?", ["Dear Ms Lewis,", "Hey Lewis!",
+   "Yo Ms Lewis,", "To whom it concerns: hi"], 0, "Dear + Titel + Nachname.")
+for de, en, note in [("Zusammenfassung", ["summary"], "to summarise (BE) / summarize (AE) – a summary."),
+                     ("Analyse", ["analysis"], "Plural: analyses. Verb: analyse (BE) / analyze (AE)."),
+                     ("Stellungnahme, Kommentar", ["comment", "commentary"], "to comment on something."),
+                     ("Leserbrief", ["letter to the editor"], "letter to the editor = Brief an die Redaktion."),
+                     ("Schlussfolgerung", ["conclusion"], "In conclusion, …"),
+                     ("Gegenargument", ["counter-argument", "counterargument"], "counter-argument, mit oder ohne Bindestrich.")]:
+    spell(f"Translate into English: „{de}“", en, note, "Achte auf die Schreibweise.")
+match("Match the operators and their German meanings.", [["outline", "in Grundzügen darstellen"], ["analyse", "untersuchen"],
+      ["assess", "beurteilen"], ["illustrate", "veranschaulichen"], ["point out", "herausstellen, aufzeigen"]],
+      "Operatoren gehören zu den Anforderungsbereichen I–III.")
+match("Match the operators and the levels of difficulty (Anforderungsbereiche).", [["summarise", "AFB I (Reproduktion)"],
+      ["analyse", "AFB II (Reorganisation, Transfer)"], ["evaluate", "AFB III (Werten, Beurteilen)"]],
+      "AFB I: wiedergeben; AFB II: untersuchen, erklären; AFB III: beurteilen, Stellung nehmen, gestalten.")
+match("Match the informal and formal words.", [["get", "obtain"], ["show", "demonstrate"], ["a lot of", "a considerable number of"],
+      ["think about", "consider"], ["kids", "children"]], "Formelle Texte brauchen ein höheres Register.")
+match("Match the text types and their purpose.", [["news report", "to inform objectively"], ["comment", "to give an opinion"],
+      ["advertisement", "to make people buy something"], ["short story", "to entertain and make readers think"]],
+      "Textsorten haben unterschiedliche Absichten (intentions).")
+multi("Which rules apply to a summary?", ["use the simple present", "use your own words", "leave out details and examples",
+      "add your opinion at the end", "use lots of quotations"], [0, 1, 2],
+      "Keine Meinung, keine wörtlichen Zitate in der summary.")
+multi("Which phrases introduce a counter-argument?", ["On the other hand, …", "However, …", "Critics claim that …",
+      "Furthermore, …", "To sum up, …"], [0, 1, 2], "furthermore = Ergänzung, to sum up = Schluss.")
+tf("You should use direct speech and many quotations in a summary.", False,
+   "Falsch. Direkte Rede wird in indirekte Rede bzw. eigene Worte umgewandelt.")
+tf("In formal writing, contractions like „isn't“ should be avoided.", True, "Richtig: is not, do not, cannot.")
+tf("In mediation, cultural explanations can be added if the reader needs them.", True,
+   "Richtig. Begriffe wie „Abitur“ oder „Mensa“ kann man kurz erklären.")
+tf("A comment always ends without any conclusion.", False, "Falsch. Ein comment endet mit einem klaren Fazit (conclusion).")
+order("Put the parts of a text analysis in the right order.", ["introduction with author, title, text type and topic",
+      "thesis or main question of the analysis", "main part with analysis of content, structure and language",
+      "conclusion summing up the results"], "Einleitung – These – Hauptteil – Schluss.")
+order("Put the steps of writing a comment in the right order.", ["collect ideas and arguments", "decide on your opinion",
+      "make an outline", "write the text", "check language and spelling"], "Planen – schreiben – überarbeiten.")
+free("Write a topic sentence and two more sentences of a summary of a text you know (e.g. a newspaper article from class).",
+     "In the article „Too Much Screen Time?“, published on a British news website in 2025, the journalist Sarah Hill discusses how "
+     "smartphones affect teenagers' sleep. She explains that many young people use their phones late at night. According to the "
+     "article, this leads to tiredness and worse results at school.",
+     ["Einleitungssatz mit Textsorte, Titel, Autor/Quelle und Thema", "simple present", "eigene Worte, keine Meinung"])
+mc("Which sentence is suitable for a summary?", ["The author claims that school should start later.",
+   "„School should start later,“ the author says (l. 3).", "I agree that school should start later.",
+   "School should start later!!!"], 0, "Eigene Worte, keine Zitate, keine Meinung.")
+mc("Which phrase introduces a quotation correctly?", ["As the author points out, „…“ (l. 7).", "Quote: …", "Here comes a quote:",
+   "Look at this: …"], 0, "Zitate werden in den Satz eingebettet und belegt.")
+mc("What should the conclusion of a comment contain?", ["a summary of your opinion based on the strongest arguments",
+   "a completely new argument", "a list of all quotations", "a question to the teacher"], 0, "Fazit: Meinung noch einmal klar.")
+mc("What does „register“ mean in language?", ["the level of formality of language", "a list of students", "a type of text",
+   "the speed of speaking"], 0, "Register: formal, neutral, informal.")
+mc("Which word is the most formal?", ["purchase", "buy", "get", "grab"], 0, "purchase ist formell; grab ist umgangssprachlich.")
+mc("Which word is the most formal?", ["assist", "help out", "give a hand", "lend a hand"], 0, "assist = formell für help.")
+tf("In an analysis you should support your statements with evidence from the text.", True, "Richtig: Zitate oder Zeilenangaben.")
+tf("A summary is usually longer than the original text.", False, "Falsch. Eine summary ist deutlich kürzer.")
+short("Replace the informal word with a formal one: „The results were really good.“ (really → ?)", ["extremely",
+      "highly", "exceptionally", "remarkably", "particularly"], "Formeller: extremely, remarkably.")
+cloze("Complete the introduction of an analysis: The ___ (Rede) was given by the mayor and ___ (zielt darauf ab) to convince young people to vote.",
+      [["speech"], ["aims"]], "speech = Rede; aim to = darauf abzielen.", exact=True)
+
+# ================================================================== advgram (11/12)
+topic("advgram")
+for sent, ans, why in [
+        ("Ben isn't answering. He ___ (must / fall) asleep.", ["must have fallen"],
+         "must have + 3. Form = Vermutung über die Vergangenheit (Er muss eingeschlafen sein)."),
+        ("Lea ___ (can't / see) the film yesterday – she was with me all evening.", ["can't have seen", "couldn't have seen"],
+         "can't have + 3. Form = Das kann nicht sein (Ausschluss)."),
+        ("You ___ (should / tell) me earlier! Now it's too late.", ["should have told"],
+         "should have + 3. Form = Kritik/Bedauern: Du hättest … sollen."),
+        ("I'm not sure where my keys are. I ___ (might / leave) them at school.", ["might have left", "may have left", "could have left"],
+         "might/may/could have + 3. Form = vielleicht (Vergangenheit)."),
+        ("We ___ (needn't / hurry) – the train was late anyway.", ["needn't have hurried"],
+         "needn't have + 3. Form = Man hat es getan, aber es war unnötig."),
+        ("By the end of next year, Mia ___ (finish) school.", ["will have finished"],
+         "future perfect (will have + 3. Form): bis zu einem Zeitpunkt in der Zukunft abgeschlossen."),
+        ("This time tomorrow, we ___ (fly) to Canada.", ["will be flying"],
+         "future progressive (will be + -ing): Handlung läuft zu einem Zeitpunkt in der Zukunft."),
+        ("By 2030, scientists ___ (develop) new kinds of batteries.", ["will have developed"], "future perfect: By 2030 …"),
+        ("Never ___ I seen such a beautiful sunset.", ["have"],
+         "Inversion nach negativen Ausdrücken am Satzanfang: Never have I seen … (formell, betont)."),
+        ("Not only ___ she speak English, but she also speaks Chinese.", ["does"],
+         "Not only + Hilfsverb + Subjekt: Not only does she speak …"),
+        ("Hardly ___ we arrived when it started to rain.", ["had"], "Hardly had … when …: Kaum waren wir angekommen, als …"),
+        ("No sooner ___ the match started than the lights went out.", ["had"], "No sooner had … than …"),
+        ("Only then ___ I realise what had happened.", ["did"], "Only then + did + Subjekt + Grundform."),
+        ("Under no circumstances ___ you open this door.", ["should", "must"], "Under no circumstances + Hilfsverb + Subjekt."),
+        ("It was Jonas ___ broke the window, not Ben.", ["who", "that"],
+         "cleft sentence: It was X who/that … betont X."),
+        ("___ I need now is a cup of tea.", ["What", "All"], "cleft sentence mit What: What I need is … (Das, was ich brauche, …)."),
+        ("I'd rather you ___ (not / tell) anyone about this.", ["didn't tell"],
+         "would rather + Person + simple past: Mir wäre lieber, du würdest es niemandem sagen."),
+        ("You ___ better leave now, or you'll miss the bus.", ["had", "'d"], "had better + Grundform = Du solltest besser …"),
+        ("It's high time we ___ (do) something about climate change.", ["did"],
+         "It's (high) time + simple past: Es ist höchste Zeit, dass …")]:
+    gap("Fill in the right form: " + sent, ans, why, "Achte auf Signalwörter und auf die Wortstellung.")
+mc("What does „She must have forgotten our meeting.“ mean?", ["Sie hat unser Treffen sicher vergessen.",
+   "Sie musste unser Treffen vergessen.", "Sie darf unser Treffen nicht vergessen.", "Sie wird unser Treffen vergessen."], 0,
+   "must have + 3. Form = logische Schlussfolgerung über die Vergangenheit.", hint="must have = Schlussfolgerung")
+mc("What does „You shouldn't have bought that phone.“ express?", ["criticism of a past action", "a plan for the future",
+   "a permission", "an ability"], 0, "shouldn't have + 3. Form = Kritik: Das hättest du nicht tun sollen.")
+mc("Which sentence means „Es war unnötig, aber wir haben es getan.“?", ["We needn't have taken a taxi.", "We didn't need to take a taxi.",
+   "We mustn't take a taxi.", "We can't have taken a taxi."], 0,
+   "needn't have + 3. Form: getan, aber unnötig. didn't need to: war unnötig (und meist nicht getan).")
+mc("Which sentence is correct (inversion)?", ["Rarely do we see such talent.", "Rarely we see such talent.",
+   "Rarely see we such talent.", "Rarely we do see such talent."], 0, "Negativer Ausdruck vorne → Hilfsverb vor das Subjekt.")
+mc("Which sentence is correct?", ["Not until I got home did I notice the hole in my bag.",
+   "Not until I got home I noticed the hole in my bag.", "Not until did I get home I noticed the hole.",
+   "Not until I got home noticed I the hole in my bag."], 0, "Not until … + Inversion im Hauptsatz.")
+mc("Which sentence emphasises „the music“?", ["It was the music that made the evening special.", "The music made the evening special.",
+   "The evening was special.", "Music is special."], 0, "It was … that … (cleft sentence) hebt einen Satzteil hervor.", hint="It was … that …")
+mc("What is the function of „do“ in „I do understand your point, but …“?", ["It adds emphasis.", "It forms a question.",
+   "It shows the past tense.", "It makes the sentence negative."], 0, "Emphatic do betont: Ich verstehe dich wirklich, aber …")
+mc("Choose the right form: By the time you read this letter, I ___ the country.", ["will have left", "will leave", "am leaving",
+   "have left"], 0, "Abgeschlossen vor einem Zeitpunkt in der Zukunft → future perfect.", hint="Vor einem Zeitpunkt in der Zukunft abgeschlossen")
+mc("Choose the right form: Don't call me at eight – I ___ dinner then.", ["will be having", "will have had", "have", "had had"], 0,
+   "Handlung, die zu einem Zeitpunkt in der Zukunft gerade läuft → future progressive.")
+mc("Choose the right form: The minister is ___ visit Edinburgh next week.", ["to", "for", "going", "about"], 0,
+   "be to + Grundform: offizieller Plan (Der Minister soll … besuchen).")
+mc("Which sentence uses a nominal style typical of formal texts?", ["The reduction of emissions is essential.",
+   "We really need to reduce emissions.", "Let's cut emissions!", "Emissions? Cut them!"], 0,
+   "Nominalstil: Verben werden zu Nomen (reduce → reduction) – sachlich und formell.")
+multi("Which sentences contain correct inversion?", ["Seldom have I felt so tired.", "Never I have felt so tired.",
+      "Only later did she understand.", "Not only he is clever, but also kind.", "Little did they know about the plan."],
+      [0, 2, 4], "Inversion: Hilfsverb + Subjekt. Not only is he clever, but he is also kind.")
+multi("Which modal perfect forms express a deduction (Schlussfolgerung) about the past?", ["must have done", "can't have done",
+      "might have done", "should have done", "needn't have done"], [0, 1, 2],
+      "should have = Kritik/Bedauern; needn't have = unnötig.")
+match("Match the modal perfect forms and their meanings.", [["must have done", "sicher getan (Schluss)"],
+      ["can't have done", "sicher nicht getan"], ["might have done", "vielleicht getan"], ["should have done", "hätte tun sollen"],
+      ["needn't have done", "getan, aber unnötig"]], "Modalverb + have + 3. Form bezieht sich auf die Vergangenheit.")
+match("Match the future forms and their uses.", [["will have finished", "abgeschlossen bis zu einem Zeitpunkt in der Zukunft"],
+      ["will be working", "läuft gerade zu einem Zeitpunkt in der Zukunft"], ["is going to rain", "Vorhersage aufgrund von Anzeichen"],
+      ["is meeting", "fest verabredet (Termin)"]], "Verschiedene Zukunftsformen haben verschiedene Funktionen.")
+match("Match the verbs and the nouns (nominal style).", [["decide", "decision"], ["fail", "failure"], ["develop", "development"],
+      ["analyse", "analysis"], ["refuse", "refusal"]], "Nominalisierung ist typisch für formelle, sachliche Texte.")
+tf("„Never have I been so happy.“ is correct English.", True, "Richtig. Inversion nach never am Satzanfang (formell, betont).")
+tf("„You should have came earlier.“ is correct.", False, "Falsch. should have + 3. Form: should have come.")
+tf("„I'd rather stay at home“ means „Ich würde lieber zu Hause bleiben“.", True, "Richtig. would rather + Grundform.")
+tf("Cleft sentences are used to emphasise a part of the sentence.", True, "Richtig: What I love about London is the parks.")
+short("Rewrite with inversion: „I have never seen so many people.“ (Start with Never …)",
+      ["Never have I seen so many people.", "Never have I seen so many people before."], "Never + have + I + 3. Form.", hint="Never + have + I …")
+short("Rewrite as a cleft sentence: „Lea found the solution.“ (Start with It was …)", ["It was Lea who found the solution.",
+      "It was Lea that found the solution."], "It was + betonter Teil + who/that …", hint="It was … who …")
+short("Rewrite with a modal perfect: „I'm sure he didn't steal the money.“ (He can't …)", ["He can't have stolen the money.",
+      "He couldn't have stolen the money."], "Sicher nicht → can't have + 3. Form.")
+short("Rewrite in a nominal style: „Because it rained heavily, the festival was cancelled.“ (Start with Due to …)",
+      ["Due to heavy rain, the festival was cancelled.", "Due to the heavy rain, the festival was cancelled.",
+       "Due to heavy rainfall, the festival was cancelled.", "Due to the heavy rainfall, the festival was cancelled."],
+      "due to + Nomen (heavy rain) statt Nebensatz.")
+order("Put the words in the right order.", ["Not", "only", "did", "they", "lose", "but", "they", "also", "played", "badly"],
+      "Not only + did + Subjekt + Grundform, but … also …")
+free("Write 4 sentences about a mistake you or a famous person made in the past. Use should have, could have, must have and might have.",
+     "I should have checked the weather before the trip. We could have taken the train instead of the bike. "
+     "My friend must have been really cold because she only had a T-shirt. We might have reached the hut earlier if we had left at eight.",
+     ["vier verschiedene modal perfects", "have + 3. Form korrekt", "Bedeutungen passend (Kritik, Möglichkeit, Schluss)"])
+gap("Fill in the right form: Seldom ___ we had such a good time.", ["have"], "Seldom + have + Subjekt + 3. Form.",
+    "Inversion")
+gap("Fill in the right form: Mia looks happy. She ___ (must / pass) her driving test.", ["must have passed"],
+    "must have + 3. Form = Schlussfolgerung.", "Vermutung über die Vergangenheit")
+mc("Choose the right form: By the end of 2030, I ___ my studies.", ["will have completed", "have completed",
+   "am completing", "completed"], 0, "By + Zeitpunkt in der Zukunft, dann abgeschlossen → future perfect.")
+mc("Choose the right form: She ___ (= hätte) helped us, but she was ill.", ["would have", "will have", "had have", "would"], 0,
+   "would have + 3. Form = hätte … (getan).")
+tf("„What annoys me is the noise.“ is a cleft sentence.", True, "Richtig. What … is … betont „the noise“.")
+short("Rewrite with „had better“: „It would be a good idea for you to take an umbrella.“",
+      ["You had better take an umbrella.", "You'd better take an umbrella."], "had better + Grundform.")
+match("Match the beginnings and endings (inversion).", [["No sooner had we arrived", "than the phone rang."],
+      ["Hardly had the film started", "when the power went off."], ["Not only did she win,", "but she also broke the record."]],
+      "Feste Paare: No sooner … than, Hardly … when, Not only … but also.")
+
+# ================================================================== usa (11/12)
+topic("usa")
+DOI = ("“We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with "
+       "certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.” "
+       "(Declaration of Independence, 1776)")
+mc("When was the Declaration of Independence adopted?", ["on 4 July 1776", "on 4 July 1789", "in 1620", "in 1865"], 0,
+   "Am 4. Juli 1776 erklärten die 13 Kolonien ihre Unabhängigkeit von Großbritannien – heute Independence Day.", hint="Independence Day wird am 4. Juli gefeiert.")
+mc("Who was the main author of the Declaration of Independence?", ["Thomas Jefferson", "Abraham Lincoln", "George Washington",
+   "Benjamin Franklin"], 0, "Thomas Jefferson schrieb den Entwurf; Franklin und Adams arbeiteten mit.", hint="Er wurde später der dritte Präsident.")
+mc("Which three rights does the Declaration name as examples of „unalienable Rights“?", ["Life, Liberty and the pursuit of Happiness",
+   "Freedom, Wealth and Power", "Speech, Religion and Press", "Land, Work and Family"], 0,
+   "Diese Ideale prägen bis heute das Selbstverständnis der USA (American ideals).", text=DOI)
+mc("What does „self-evident“ mean in the Declaration?", ["so obvious that no proof is needed", "written by oneself",
+   "secret", "only true for some people"], 0, "self-evident = selbstverständlich, offensichtlich.", text=DOI)
+mc("What is the „Bill of Rights“?", ["the first ten amendments to the US Constitution", "a list of taxes",
+   "the Declaration of Independence", "a law that ended the Civil War"], 0,
+   "Die Bill of Rights (1791) schützt Grundrechte wie Rede-, Presse- und Religionsfreiheit.", hint="amendment = Zusatzartikel")
+mc("Which freedoms does the First Amendment protect?", ["religion, speech, press, assembly and petition",
+   "the right to free healthcare", "the right to vote at 16", "the right to a job"], 0,
+   "First Amendment: Religions-, Meinungs-, Presse- und Versammlungsfreiheit, Petitionsrecht.", hint="Es geht um Grundfreiheiten der Bürger.")
+mc("What is meant by „checks and balances“?", ["The three branches of government control and limit each other.",
+   "The government checks people's bank accounts.", "The President controls all courts.", "States can leave the Union at any time."],
+   0, "Gewaltenteilung mit gegenseitiger Kontrolle, damit keine Gewalt zu mächtig wird.", hint="check = kontrollieren, balance = Gleichgewicht")
+mc("Which branch of government makes the laws in the USA?", ["Congress", "the President", "the Supreme Court", "the Cabinet"], 0,
+   "Legislative: Congress (Senate + House of Representatives).", hint="legislative = gesetzgebend")
+mc("How many senators does each US state have?", ["two", "one", "depends on the population", "ten"], 0,
+   "Jeder Bundesstaat hat zwei Senatoren, also 100 insgesamt. Im House of Representatives zählt die Einwohnerzahl.", hint="Im Senat sind alle Staaten gleich stark vertreten.")
+mc("How long is the term of a US President?", ["four years", "five years", "six years", "two years"], 0,
+   "Vier Jahre, höchstens zwei Amtszeiten (22nd Amendment).", hint="Gewählt wird im Schaltjahr.")
+mc("How is the US President elected?", ["indirectly, through the Electoral College", "directly by Congress",
+   "by the Supreme Court", "by the governors of the states"], 0,
+   "Die Wähler bestimmen in jedem Bundesstaat Wahlleute (electors), die dann den Präsidenten wählen.", hint="electors = Wahlleute")
+mc("Who appoints the judges of the Supreme Court?", ["the President, with the approval of the Senate", "the voters",
+   "the House of Representatives alone", "the governors"], 0, "Supreme Court justices werden auf Lebenszeit ernannt.")
+mc("Which ship brought the Pilgrims to America in 1620?", ["the Mayflower", "the Titanic", "the Endeavour", "the Windrush"], 0,
+   "Die Pilgrims gründeten Plymouth Colony; daran erinnert Thanksgiving.", hint="Ein Blumenname im Monat Mai")
+mc("When did the American Civil War take place?", ["1861–1865", "1775–1783", "1914–1918", "1812–1815"], 0,
+   "Union (Norden) gegen Confederacy (Süden); zentrale Frage war die Sklaverei.", hint="Lincoln war damals Präsident (ab 1861).")
+mc("Which amendment abolished slavery in the USA?", ["the 13th Amendment (1865)", "the 1st Amendment (1791)",
+   "the 19th Amendment (1920)", "the 22nd Amendment (1951)"], 0, "Das 13th Amendment schaffte die Sklaverei 1865 ab.", hint="Es wurde am Ende des Bürgerkriegs beschlossen.")
+mc("Who was President during the Civil War?", ["Abraham Lincoln", "George Washington", "Thomas Jefferson", "Franklin D. Roosevelt"],
+   0, "Lincoln erließ 1863 die Emancipation Proclamation.", hint="Er hielt 1863 die Gettysburg Address.")
+mc("What did Rosa Parks do in Montgomery, Alabama, in 1955?", ["She refused to give up her bus seat to a white passenger.",
+   "She became the first female senator.", "She founded a university.", "She wrote the Constitution."], 0,
+   "Ihre Verhaftung löste den Montgomery Bus Boycott aus – ein Meilenstein der Bürgerrechtsbewegung.", hint="Es geht um einen Sitzplatz im Bus.")
+mc("Which law of 1964 banned discrimination based on race, colour, religion, sex or national origin?", ["the Civil Rights Act",
+   "the Bill of Rights", "the Emancipation Proclamation", "the Homestead Act"], 0, "Civil Rights Act von 1964.")
+mc("What was Ellis Island?", ["the main immigration station in New York (1892–1954)", "a prison for soldiers",
+   "the first English colony", "the home of the President"], 0, "Millionen Einwanderer kamen über Ellis Island in die USA.", hint="Die Insel liegt neben der Freiheitsstatue.")
+mc("What does the „melting pot“ metaphor suggest?", ["Immigrants blend into one common American culture.",
+   "Every group keeps its culture completely separate.", "America is a very hot country.", "Only one group may live in the USA."], 0,
+   "Gegenbild: salad bowl – die Gruppen behalten ihre Eigenheiten und ergeben zusammen ein Ganzes.", hint="to melt = schmelzen")
+mc("What is the „American Dream“?", ["the idea that anyone can succeed through hard work, whatever their background",
+   "a famous Hollywood film", "a law about immigration", "the name of the national anthem"], 0,
+   "Ein zentrales, aber auch kritisch diskutiertes Ideal (ideals vs. realities).", hint="from rags to riches")
+mc("What does the US motto „E pluribus unum“ mean?", ["Out of many, one", "In God we trust", "Freedom for all", "One nation, one language"],
+   0, "Lateinisch: Aus vielen eines – die vielen Staaten (und Menschen) bilden eine Nation.", hint="Latein: unum = eins")
+mc("What was „Manifest Destiny“?", ["the 19th-century belief that the USA was meant to expand across North America",
+   "a peace treaty with Canada", "the name of a ship", "a civil rights law"], 0,
+   "Die Westexpansion hatte schwere Folgen für die Native Americans (z. B. Trail of Tears).", hint="destiny = Schicksal; Richtung Westen")
+mc("Which event in 1941 led the USA to enter the Second World War?", ["the attack on Pearl Harbor", "the moon landing",
+   "the Boston Tea Party", "the fall of the Berlin Wall"], 0, "Japan griff am 7. Dezember 1941 Pearl Harbor (Hawaii) an.", hint="Ein Hafen auf Hawaii")
+mc("Which war divided American society deeply in the 1960s and early 1970s?", ["the Vietnam War", "the Civil War",
+   "the War of Independence", "the First World War"], 0, "Gegen den Vietnamkrieg gab es große Proteste, besonders an Universitäten.")
+match("Match the branches of US government and their institutions.", [["legislative", "Congress"], ["executive", "the President"],
+      ["judicial", "the Supreme Court"]], "separation of powers (Gewaltenteilung).")
+match("Match the dates and events.", [["1620", "arrival of the Mayflower"], ["1776", "Declaration of Independence"],
+      ["1787", "Constitution written in Philadelphia"], ["1861", "beginning of the Civil War"], ["1964", "Civil Rights Act"]],
+      "Wichtige Daten der US-Geschichte.")
+match("Match the terms and their meanings.", [["amendment", "change or addition to the Constitution"],
+      ["segregation", "separation of people by race"], ["Founding Fathers", "leaders who created the new nation"],
+      ["immigrant", "a person who comes to live in a new country"], ["civil rights", "rights of citizens to equal treatment"]],
+      "Wortschatz zur US-Geschichte.")
+match("Match the institutions and the numbers.", [["Senate", "100 members"], ["House of Representatives", "435 members"],
+      ["Supreme Court", "9 justices"], ["states", "50"]], "Zahlen zum politischen System der USA.")
+multi("Which of these were Founding Fathers?", ["George Washington", "Benjamin Franklin", "James Madison", "Abraham Lincoln",
+      "Martin Luther King Jr."], [0, 1, 2], "Lincoln (Präsident 1861–1865) und King (Bürgerrechtsbewegung) lebten später.")
+multi("Which were goals of the Civil Rights Movement?", ["an end to segregation", "equal voting rights", "equal access to education",
+      "independence from Britain", "the abolition of the Senate"], [0, 1, 2],
+      "Die Bewegung kämpfte gegen Rassentrennung und für gleiche Rechte.")
+tf("The US Constitution is one of the oldest written national constitutions still in use.", True,
+   "Richtig. Sie trat 1789 in Kraft und wurde seitdem durch 27 Amendments ergänzt.")
+tf("The President of the USA can make laws without Congress.", False,
+   "Falsch. Gesetze beschließt der Congress; der Präsident kann sie unterschreiben oder ein Veto einlegen.")
+tf("When the Declaration of Independence said „all men are created equal“, slavery still existed in the colonies.", True,
+   "Richtig. Dieser Widerspruch zwischen Ideal und Wirklichkeit prägte die US-Geschichte (ideals vs. realities).")
+tf("Martin Luther King Jr. gave his famous „I Have a Dream“ speech in Washington, D.C., in 1963.", True,
+   "Richtig. Beim March on Washington am 28. August 1963.")
+tf("The USA has an official national language written into the Constitution.", False,
+   "Falsch. Die Verfassung nennt keine Amtssprache; Englisch ist aber die mit Abstand verbreitetste Sprache.")
+for de, en, note in [("Verfassung", ["constitution", "Constitution"], "the Constitution (der USA) – groß, weil Eigenname."),
+                     ("Sklaverei", ["slavery"], "slave – slavery; abolition = Abschaffung."),
+                     ("Rassentrennung", ["segregation"], "segregation ↔ integration."),
+                     ("Bürgerkrieg", ["civil war", "Civil War"], "the Civil War (USA, 1861–1865)."),
+                     ("Einwanderer", ["immigrant", "immigrants"], "immigrant – immigration – to immigrate.")]:
+    spell(f"Translate into English: „{de}“", en, note, "Achte auf die Schreibweise.")
+short("What is the name of the official residence of the US President?", ["the White House", "White House"],
+      "Das Weiße Haus in Washington, D.C.")
+short("In which city were the Declaration of Independence and the Constitution signed?", ["Philadelphia", "in Philadelphia"],
+      "Beide Dokumente wurden in der Independence Hall in Philadelphia (Pennsylvania) unterzeichnet.", "Stadt in Pennsylvania")
+order("Put the events in chronological order.", ["arrival of the Pilgrims", "Declaration of Independence", "Civil War",
+      "attack on Pearl Harbor", "Civil Rights Act"], "1620 – 1776 – 1861–65 – 1941 – 1964.")
+order("Put the steps of a US presidential election in the right order.", ["primaries and caucuses in the states",
+      "national party conventions", "election day in November", "the Electoral College votes", "inauguration in January"],
+      "Vorwahlen, Parteitage, Wahltag, Wahlleute, Amtseinführung.")
+free("„All men are created equal“ – explain in 4–5 sentences to what extent American ideals and American realities have differed in history. Give two examples.",
+     "The Declaration of Independence promised that all men are created equal. However, at that time slavery was legal and women "
+     "could not vote. After the Civil War slavery was abolished, but segregation continued in the South for almost 100 years. "
+     "The Civil Rights Movement fought for equal rights, which led to the Civil Rights Act of 1964. So the ideal was an important "
+     "goal, but it took a long time to make it more real.",
+     ["zwei passende historische Beispiele", "Ideal und Wirklichkeit gegenübergestellt", "sachlich und ausgewogen formuliert"],
+     text=DOI)
+mc("What is the national anthem of the USA called?", ["The Star-Spangled Banner", "America the Beautiful", "God Save the King",
+   "Yankee Doodle"], 0, "The Star-Spangled Banner ist seit 1931 offiziell die Nationalhymne.")
+mc("Which group lived in North America long before European settlers arrived?", ["Native Americans", "the Pilgrims",
+   "the Founding Fathers", "the Puritans"], 0, "Native Americans (American Indians) lebten seit Jahrtausenden dort.")
+mc("Which event in 1969 is seen as a highlight of the space race?", ["the first moon landing", "the first satellite",
+   "the first space station", "the first flight to Mars"], 0, "Apollo 11 – Neil Armstrong betrat am 20. Juli 1969 den Mond.")
+tf("The Statue of Liberty was a gift from France.", True, "Richtig. Sie wurde 1886 im Hafen von New York eingeweiht.")
+tf("Members of the House of Representatives are elected every two years.", True, "Richtig. Senatoren dagegen für sechs Jahre.")
+tf("Washington, D.C. is part of the state of Washington.", False,
+   "Falsch. D.C. (District of Columbia) ist ein eigener Bundesdistrikt an der Ostküste; der Staat Washington liegt im Nordwesten.")
+match("Match the people and what they are known for.", [["Abraham Lincoln", "President during the Civil War"],
+      ["Rosa Parks", "Montgomery Bus Boycott"], ["Thomas Jefferson", "main author of the Declaration of Independence"],
+      ["George Washington", "first President of the USA"]], "Wichtige Personen der US-Geschichte.")
+
+# ================================================================== uk (11/12)
+topic("uk")
+mc("When did Elizabeth I reign?", ["1558–1603", "1837–1901", "1485–1509", "1952–2022"], 0,
+   "Elizabeth I. regierte 1558–1603 (Elizabethan Age). 1837–1901: Victoria; 1952–2022: Elizabeth II.", hint="Sie starb 1603; Shakespeare schrieb in ihrer Zeit.")
+mc("Which famous victory in 1588 strengthened England under Elizabeth I?", ["the defeat of the Spanish Armada",
+   "the Battle of Waterloo", "the Battle of Hastings", "the Battle of Britain"], 0,
+   "Der Sieg über die spanische Flotte 1588 machte England zu einer wichtigen Seemacht.", hint="armada = Flotte (spanisch)")
+mc("Why is the Elizabethan Age often called a „Golden Age“?", ["because of flourishing literature, theatre, exploration and trade",
+   "because England found a lot of gold", "because there were no wars at all", "because the Queen wore golden clothes"], 0,
+   "Shakespeare, Marlowe, Entdeckungsfahrten (Drake) und Handel prägten diese Zeit.", hint="Denk an Kunst, Theater und Entdeckungen.")
+mc("Which American state was named after Elizabeth I, the „Virgin Queen“?", ["Virginia", "Georgia", "Maryland", "Carolina"], 0,
+   "Virginia; Georgia wurde nach George II benannt, Maryland nach Königin Henrietta Maria, Carolina nach Charles I.", hint="virgin = Jungfrau")
+mc("In which theatre were many of Shakespeare's plays performed?", ["the Globe Theatre", "the Royal Albert Hall",
+   "the Old Vic", "Covent Garden Opera House"], 0, "Das Globe (1599) in London; ein Nachbau steht heute an der Themse.", hint="globe = Erdkugel")
+mc("What was meant by „the empire on which the sun never sets“?", ["The British Empire was so large that it was always daytime somewhere in it.",
+   "Britain has very long summer days.", "The Queen never slept.", "The Empire only existed in summer."], 0,
+   "Um 1920 umfasste das Empire etwa ein Viertel der Landfläche der Erde.", hint="Denk an Zeitzonen.")
+mc("Which colony was often called the „jewel in the crown“ of the British Empire?", ["India", "Canada", "Australia", "Jamaica"], 0,
+   "Indien war die wirtschaftlich wichtigste Kolonie.", hint="die wirtschaftlich wichtigste Kolonie in Asien")
+mc("When did India become independent?", ["1947", "1918", "1960", "1901"], 0,
+   "Am 15. August 1947, verbunden mit der Teilung (partition) in Indien und Pakistan.", hint="kurz nach dem Zweiten Weltkrieg")
+mc("Which method did Mahatma Gandhi use in the struggle for Indian independence?", ["non-violent resistance",
+   "military attacks", "a royal marriage", "buying the country"], 0, "Gewaltfreier Widerstand, z. B. der Salzmarsch 1930.", hint="Gandhi lehnte Gewalt ab.")
+mc("What is the Commonwealth of Nations today?", ["a voluntary association of more than 50 countries, most of them former British colonies",
+   "a British company", "a military alliance led by the USA", "a part of the European Union"], 0,
+   "Die Mitglieder arbeiten freiwillig zusammen; der britische Monarch ist Oberhaupt des Commonwealth.", hint="Die Mitgliedschaft ist freiwillig.")
+mc("What does the „Windrush generation“ refer to?", ["people who came from the Caribbean to Britain between 1948 and the 1970s",
+   "British soldiers in the Second World War", "the first settlers in Australia", "sailors in the Elizabethan Age"], 0,
+   "Benannt nach dem Schiff HMT Empire Windrush, das 1948 Menschen aus der Karibik nach Großbritannien brachte.", hint="Windrush war der Name eines Schiffes (1948).")
+mc("What is special about the British constitution?", ["It is not written down in one single document.",
+   "It was written by Shakespeare.", "It is the same as the US Constitution.", "It can only be changed by the King."], 0,
+   "Uncodified constitution: Gesetze, Gerichtsurteile und Konventionen bilden die Verfassung.", hint="uncodified = nicht in einem Dokument zusammengefasst")
+mc("Which house of the UK Parliament is elected by the people?", ["the House of Commons", "the House of Lords",
+   "both houses", "neither house"], 0, "Die Members of Parliament (MPs) im House of Commons werden gewählt; die Lords nicht.", hint="commons = das einfache Volk")
+mc("What is the voting system for UK general elections called?", ["first past the post", "proportional representation only",
+   "Electoral College", "two-round system"], 0,
+   "Mehrheitswahlrecht: In jedem Wahlkreis gewinnt der Kandidat mit den meisten Stimmen.", hint="Wer zuerst die Ziellinie überquert, gewinnt.")
+mc("Who usually becomes Prime Minister in the UK?", ["the leader of the party with a majority in the House of Commons",
+   "the oldest member of the House of Lords", "the person chosen by the King without an election", "the Mayor of London"], 0,
+   "Der König ernennt formell den Führer der Mehrheitspartei.", hint="Es zählt die Mehrheit im House of Commons.")
+mc("What does „devolution“ mean in the UK?", ["the transfer of some powers to Scotland, Wales and Northern Ireland",
+   "leaving the European Union", "the end of the monarchy", "the independence of India"], 0,
+   "Seit 1999 haben Schottland, Wales und Nordirland eigene Parlamente bzw. Versammlungen.", hint="Macht wird abgegeben – an wen?")
+mc("In which year did the UK hold the referendum on leaving the EU?", ["2016", "2010", "2020", "1973"], 0,
+   "Referendum 2016; der Austritt (Brexit) erfolgte am 31. Januar 2020. 1973 trat das UK der EG bei.", hint="Der Austritt selbst war erst 2020.")
+mc("What was the result of the Scottish independence referendum in 2014?", ["A majority voted to stay in the UK.",
+   "A majority voted for independence.", "The referendum was cancelled.", "Scotland joined Ireland."], 0,
+   "Rund 55 % stimmten gegen die Unabhängigkeit.")
+mc("Which agreement of 1998 helped bring peace to Northern Ireland?", ["the Good Friday Agreement", "the Treaty of Versailles",
+   "the Magna Carta", "the Paris Agreement"], 0, "Das Karfreitagsabkommen beendete weitgehend den Nordirlandkonflikt (the Troubles).", hint="Es wurde an einem Feiertag vor Ostern geschlossen.")
+mc("Which document of 1215 limited the power of the English king?", ["Magna Carta", "the Bill of Rights", "the Act of Union",
+   "the Good Friday Agreement"], 0, "Die Magna Carta gilt als frühes Dokument zur Begrenzung königlicher Macht.", hint="Latein: die große Urkunde")
+mc("Where did the Industrial Revolution begin in the 18th century?", ["in Britain", "in the USA", "in India", "in Australia"], 0,
+   "Dampfmaschine, Textilfabriken und Eisenbahn veränderten zuerst Großbritannien.")
+mc("Australia: When did the First Fleet arrive and start British colonisation?", ["1788", "1620", "1901", "1947"], 0,
+   "1788 in Sydney Cove. Die Aboriginal and Torres Strait Islander peoples lebten schon zehntausende Jahre dort.")
+mc("South Africa: What was apartheid?", ["a system of racial segregation that lasted until the early 1990s",
+   "a trade agreement with Britain", "a type of government in which the King rules alone", "a sports competition"], 0,
+   "1994 fanden die ersten freien Wahlen statt; Nelson Mandela wurde Präsident.", hint="Afrikaans apart = getrennt")
+mc("Which two languages are official at the federal level in Canada?", ["English and French", "English and Spanish",
+   "English and German", "only English"], 0, "Kanada ist offiziell zweisprachig.")
+match("Match the dates and events in British history.", [["1215", "Magna Carta"], ["1588", "defeat of the Spanish Armada"],
+      ["1947", "independence of India"], ["1948", "arrival of the Empire Windrush"], ["2020", "the UK leaves the EU"]],
+      "Wichtige Daten von der Tudor-Zeit bis heute.")
+match("Match the countries and their capitals.", [["Scotland", "Edinburgh"], ["Wales", "Cardiff"], ["Northern Ireland", "Belfast"],
+      ["Australia", "Canberra"], ["Canada", "Ottawa"]], "Hauptstädte im Vereinigten Königreich und im Commonwealth.")
+match("Match the terms and their meanings.", [["colony", "a country ruled by another country"],
+      ["independence", "freedom from control by another country"], ["partition", "division of a country into separate states"],
+      ["postcolonial", "after the end of colonial rule"], ["MP", "Member of Parliament"]], "Wortschatz Empire und Politik.")
+multi("Which parts of the UK have their own parliament or assembly?", ["Scotland", "Wales", "Northern Ireland", "Cornwall",
+      "Yorkshire"], [0, 1, 2], "Devolution betrifft Schottland, Wales und Nordirland; England hat kein eigenes Parlament.")
+multi("Which countries were once British colonies?", ["India", "Australia", "Kenya", "Germany", "Brazil"], [0, 1, 2],
+      "Deutschland und Brasilien gehörten nie zum British Empire.")
+tf("The House of Lords is elected by the British people.", False,
+   "Falsch. Die Lords werden ernannt oder erben (zum Teil) ihren Sitz; gewählt wird nur das House of Commons.")
+tf("The British monarch is the head of state, but the government is led by the Prime Minister.", True,
+   "Richtig: konstitutionelle Monarchie.")
+tf("All former British colonies are members of the Commonwealth today.", False,
+   "Falsch. Die Mitgliedschaft ist freiwillig; die USA z. B. gehören nicht dazu.")
+tf("English is one of the official languages used by India's central government.", True,
+   "Richtig. Neben Hindi wird Englisch als Amtssprache der Zentralregierung verwendet.")
+tf("William Shakespeare lived during the reign of Queen Victoria.", False, "Falsch. Er lebte 1564–1616, unter Elizabeth I. und James I.")
+for de, en, note in [("Weltreich", ["empire"], "the British Empire."), ("Kolonialismus", ["colonialism"], "colony – colonial – colonialism."),
+                     ("Unabhängigkeit", ["independence"], "Endung -ence: independence."),
+                     ("Unterhaus", ["House of Commons", "the House of Commons"], "House of Commons ↔ House of Lords (Oberhaus)."),
+                     ("Premierminister", ["Prime Minister", "prime minister"], "the Prime Minister (PM).")]:
+    spell(f"Translate into English: „{de}“", en, note, "Achte auf die Schreibweise.")
+short("What is the address of the British Prime Minister's official residence?", ["10 Downing Street", "Ten Downing Street",
+      "Number 10 Downing Street", "No. 10 Downing Street"], "10 Downing Street in London.")
+order("Put the events in chronological order.", ["Magna Carta", "defeat of the Spanish Armada", "Industrial Revolution begins",
+      "independence of India", "Brexit referendum"], "1215 – 1588 – 18. Jh. – 1947 – 2016.")
+free("Explain in 4–5 sentences how the history of the British Empire still shapes Britain today.",
+     "Because of the Empire, many people from former colonies such as India, Pakistan and the Caribbean came to Britain after 1945. "
+     "Today Britain is a multicultural society, and you can see this in food, music and language. The Commonwealth still connects "
+     "Britain with many former colonies. At the same time, people discuss the negative sides of colonialism, for example in museums "
+     "and schools.",
+     ["Bezug zwischen Geschichte und Gegenwart", "mindestens zwei konkrete Beispiele", "ausgewogen und sachlich"])
+mc("Which royal house ruled England during the Elizabethan Age?", ["the Tudors", "the Windsors", "the Stuarts", "the Normans"], 0,
+   "Elizabeth I. war die letzte Tudor-Monarchin.")
+mc("Who is the current monarch of the United Kingdom?", ["King Charles III", "Queen Elizabeth II", "King George VI",
+   "King William V"], 0, "Charles III. ist seit September 2022 König.")
+mc("What is the official name of the clock tower at the Palace of Westminster?", ["Elizabeth Tower", "Tower Bridge", "the Shard",
+   "Marble Arch"], 0, "Seit 2012 heißt der Turm Elizabeth Tower; Big Ben ist eigentlich der Name der großen Glocke.")
+mc("What is the capital of India?", ["New Delhi", "Mumbai", "Kolkata", "Chennai"], 0,
+   "New Delhi ist Hauptstadt; Mumbai ist die größte Stadt. Kolkata (Kalkutta) war bis 1911 Hauptstadt von Britisch-Indien.")
+mc("What is the „Union Jack“?", ["the flag of the United Kingdom", "a British ship", "a famous sailor", "a royal crown"], 0,
+   "Die Flagge vereint die Kreuze von England, Schottland und (Nord-)Irland.")
+mc("Who was the first Black President of South Africa (1994)?", ["Nelson Mandela", "Mahatma Gandhi", "Desmond Tutu",
+   "Kofi Annan"], 0, "Mandela war 27 Jahre in Haft und wurde 1994 Präsident.")
+tf("The United Kingdom joined the European Economic Community in 1973.", True, "Richtig; 2020 trat es aus der EU aus.")
+tf("Scotland has its own parliament in Edinburgh.", True, "Richtig. Seit 1999 (devolution).")
+tf("The Commonwealth is a military alliance.", False, "Falsch. Es ist eine freiwillige Gemeinschaft von Staaten.")
+match("Match the words and their meanings.", [["monarchy", "a country ruled by a king or queen"],
+      ["referendum", "a vote by the people on one political question"], ["MP", "an elected member of the House of Commons"],
+      ["coalition", "a government formed by two or more parties"]], "Wortschatz britische Politik.")
+cloze("Complete: The UK is a constitutional ___ (Monarchie). The head of government is the Prime ___.", [["monarchy"], ["Minister"]],
+      "constitutional monarchy; Prime Minister.", exact=True)
+
+# ================================================================== media12 (11/12)
+topic("media12")
+for word, opts, why in [
+        ("filter bubble", ["a situation in which algorithms mainly show you content that fits your existing views",
+                           "a soap bubble used in film effects", "a type of water filter", "a password manager"],
+         "filter bubble: Algorithmen zeigen vor allem, was zu den eigenen Interessen und Meinungen passt."),
+        ("echo chamber", ["an online space where people mostly hear opinions that repeat and confirm their own",
+                          "a room for recording music", "a radio station", "a cave in the mountains"],
+         "In der Echokammer verstärken sich gleiche Meinungen gegenseitig."),
+        ("clickbait", ["headlines or pictures designed to make people click, often misleading",
+                       "a fishing tool", "a computer mouse", "a secure payment method"],
+         "clickbait: reißerische Überschriften für möglichst viele Klicks."),
+        ("disinformation", ["false information that is spread on purpose to deceive people",
+                            "false information spread by mistake", "information about the weather", "correct but boring news"],
+         "disinformation = absichtlich falsch; misinformation = unabsichtlich falsch."),
+        ("misinformation", ["false information that is spread without the intention to deceive",
+                            "false information spread on purpose", "a secret message", "an official government statement"],
+         "misinformation: Jemand teilt etwas Falsches, glaubt es aber selbst."),
+        ("deepfake", ["a video, picture or audio file manipulated with AI so that it looks or sounds real",
+                      "a very deep swimming pool", "a fake diving licence", "a sad film"],
+         "Deepfakes zeigen Menschen bei Dingen, die sie nie gesagt oder getan haben."),
+        ("data mining", ["analysing large amounts of data to find patterns, e.g. about users' behaviour",
+                         "digging for coal", "deleting data", "buying a new hard drive"],
+         "Unternehmen werten Nutzerdaten aus, z. B. für personalisierte Werbung."),
+        ("surveillance", ["close observation of people, often by the state or companies", "a holiday camp",
+                          "a type of TV show", "a school subject"], "surveillance = Überwachung."),
+        ("fact-checking", ["checking whether claims in the media are true", "writing a fictional story",
+                           "counting the words in an article", "designing a website"],
+         "Faktenchecker prüfen Aussagen anhand verlässlicher Quellen."),
+        ("bias", ["a one-sided view that favours one side unfairly", "a neutral report", "a type of camera",
+                  "a long article"], "bias = Voreingenommenheit, Einseitigkeit."),
+        ("tabloid", ["a popular newspaper with short articles, big headlines and many celebrity stories",
+                     "a serious newspaper with long analyses", "a scientific journal", "a TV channel for children"],
+         "tabloid (Boulevardzeitung) ↔ quality paper / broadsheet."),
+        ("public service broadcasting", ["radio and TV meant to serve the public, e.g. the BBC, financed by a licence fee",
+                                         "private TV that only shows adverts", "a streaming service for films",
+                                         "a social media platform"],
+         "Die BBC wird in Großbritannien hauptsächlich über die licence fee finanziert."),
+        ("algorithm", ["a set of rules a computer follows, e.g. to decide which posts you see", "a kind of music",
+                       "a type of newspaper", "a law about data"], "Algorithmen steuern, was in Feeds erscheint."),
+        ("generative AI", ["artificial intelligence that creates new texts, images or sounds from prompts",
+                           "a robot that cleans the house", "a calculator", "a search engine that only lists links"],
+         "Generative KI erzeugt Inhalte – die man kritisch prüfen muss."),
+        ("AI hallucination", ["an answer from an AI that sounds convincing but is false or invented",
+                              "a dream that a robot has", "a very fast computer", "a video game"],
+         "KI-Antworten können falsche Fakten oder erfundene Quellen enthalten – deshalb prüfen!")]:
+    mc(f"What does „{word}“ mean?", opts, 0, why, "Begriffe aus der Mediendiskussion (media literacy)")
+mc("Which advertising strategy uses a famous person to recommend a product?", ["testimonial / celebrity endorsement",
+   "bandwagon", "scarcity", "plain folks"], 0, "Ein Star empfiehlt das Produkt – die Sympathie soll sich übertragen.")
+mc("„Everyone is wearing them – don't be the only one without!“ Which strategy is this?", ["bandwagon", "testimonial",
+   "scarcity", "facts and figures"], 0, "bandwagon: Alle machen mit, also du auch (Gruppendruck).")
+mc("„Only 3 left in stock – order now!“ Which strategy is this?", ["scarcity", "bandwagon", "testimonial", "humour"], 0,
+   "scarcity: künstliche Knappheit erzeugt Kaufdruck.")
+mc("What does the AIDA model describe?", ["the steps of advertising: Attention, Interest, Desire, Action",
+   "a type of opera", "the parts of a newspaper", "rules for data protection"], 0,
+   "Werbung soll Aufmerksamkeit wecken, Interesse erzeugen, den Wunsch auslösen und zum Kauf führen.")
+mc("What is „sponsored content“ or an „ad“ label in an influencer's post supposed to show?", [
+   "that the influencer was paid or got something for the post", "that the post is a joke", "that the post is very old",
+   "that the photo was taken by a professional"], 0, "Werbung muss als solche erkennbar sein.")
+mc("Which source is usually the most reliable for checking a news story?", ["several independent, reputable news outlets",
+   "a single anonymous post", "a meme shared by a friend", "the comments under a video"], 0,
+   "Mehrere seriöse Quellen vergleichen (lateral reading).")
+mc("What is „lateral reading“?", ["leaving a website to check what other sources say about it and its claims",
+   "reading a text from right to left", "reading only the headlines", "reading very fast"], 0,
+   "Faktenprüfer öffnen neue Tabs, um eine Quelle von außen zu prüfen.")
+mc("What is a „broadsheet“?", ["a quality newspaper (originally printed on large paper)", "a tabloid", "a magazine for children",
+   "an online forum"], 0, "broadsheet = Qualitätszeitung; tabloid = Boulevardzeitung.")
+mc("Which phrase is typical of a neutral news report?", ["According to the police, …", "This is the most shocking thing ever!",
+   "Obviously, the minister is a fool.", "You won't believe this!"], 0, "Neutrale Berichte nennen Quellen und vermeiden Wertungen.")
+mc("Which of these is a „primary source“?", ["an interview with an eyewitness", "a summary of an article on a blog",
+   "a review of a book about the event", "a school textbook chapter"], 0,
+   "Primärquelle = direkt vom Ereignis; Sekundärquelle = Bericht darüber.")
+multi("Which questions help you check whether an online source is trustworthy?", ["Who is the author or organisation?",
+      "Do other reliable sources report the same?", "Is there a date and are sources given?", "Does it have many likes?",
+      "Is the headline very emotional?"], [0, 1, 2, 4],
+      "Likes sagen nichts über die Wahrheit; sehr emotionale Überschriften sind ein Warnsignal.")
+multi("Which are risks of social media?", ["cyberbullying", "addiction-like behaviour", "loss of privacy",
+      "access to information", "staying in touch with friends"], [0, 1, 2],
+      "Zugang zu Informationen und Kontakt mit Freunden sind Chancen.")
+match("Match the advertising strategies and the examples.", [["humour", "a funny talking dog sells crisps"],
+      ["facts and figures", "„9 out of 10 dentists recommend …“"], ["scarcity", "„Limited edition – only today!“"],
+      ["emotional appeal", "a family laughing together at dinner"]], "Werbestrategien erkennen.")
+match("Match the English and German terms.", [["press freedom", "Pressefreiheit"], ["privacy", "Privatsphäre"],
+      ["censorship", "Zensur"], ["source", "Quelle"], ["headline", "Schlagzeile"]], "Wortschatz Medien.")
+match("Match the media and their typical features.", [["tabloid", "sensational headlines, gossip"],
+      ["quality paper", "detailed background reports"], ["podcast", "audio programme you can listen to any time"],
+      ["social network", "user-generated content and sharing"]], "Medienlandschaft: traditionell und modern.")
+tf("Misinformation and disinformation mean exactly the same.", False,
+   "Falsch. Disinformation wird absichtlich verbreitet, misinformation nicht.")
+tf("AI tools can produce answers that sound convincing but are wrong.", True,
+   "Richtig. Deshalb muss man KI-Ergebnisse mit verlässlichen Quellen prüfen.")
+tf("The BBC is mainly financed by advertising.", False,
+   "Falsch. Die BBC wird in Großbritannien hauptsächlich über die licence fee finanziert.")
+tf("A filter bubble can make people think that everybody shares their opinion.", True,
+   "Richtig. Man sieht kaum Gegenpositionen.")
+for de, en, note in [("Überwachung", ["surveillance"], "surveillance – Achte auf -ei- und -ance."),
+                     ("Datenschutz", ["data protection", "privacy"], "data protection (rechtlich), privacy (Privatsphäre)."),
+                     ("Meinungsfreiheit", ["freedom of speech", "freedom of expression"], "freedom of speech / freedom of expression."),
+                     ("Zensur", ["censorship"], "censor – censorship."),
+                     ("zuverlässig", ["reliable", "trustworthy"], "reliable source = verlässliche Quelle.")]:
+    spell(f"Translate into English: „{de}“", en, note, "Achte auf die Schreibweise.")
+order("Put the steps of checking a viral post in a sensible order.", ["stop and don't share immediately", "check who posted it",
+      "search for the claim in reliable sources", "check the date and the original context", "decide whether to share it"],
+      "Erst innehalten, dann Quelle und Inhalt prüfen, dann entscheiden.")
+free("Should schools teach media literacy as a separate subject? Write a short comment (5–6 sentences).",
+     "In my opinion, media literacy is so important today that it should be taught regularly. Young people get most of their "
+     "information from social media, where fake news and deepfakes spread quickly. A separate subject would give students time to "
+     "practise checking sources. On the other hand, the timetable is already full, so it could also be part of other subjects. "
+     "All in all, I think a separate subject in Years 9 and 10 would be the best solution.",
+     ["klare Meinung mit Begründung", "Gegenargument berücksichtigt", "Fachwortschatz (fake news, sources …)", "Fazit"])
+mc("What does „to go viral“ mean?", ["to spread very quickly on the internet", "to get a virus on your computer",
+   "to delete a post", "to become ill"], 0, "viral = sich rasend schnell verbreiten.")
+mc("What is an „op-ed“?", ["an opinion article written by a guest author", "a type of video game", "an advert on TV",
+   "a weather forecast"], 0, "op-ed = opposite the editorial page: Meinungsbeitrag eines Gastautors.")
+mc("What is the „fourth estate“?", ["the press and the media as a control of political power", "a large farm",
+   "the fourth floor of a building", "the House of Lords"], 0, "Die Medien als „vierte Gewalt“ im Staat.")
+mc("What does „personalised advertising“ use?", ["data about a person's behaviour and interests", "only the weather",
+   "random numbers", "television schedules"], 0, "Daten aus Suchen, Likes und Käufen werden genutzt.")
+mc("Which headline is most likely clickbait?", ["You won't believe what this teenager found in her garden!",
+   "Council approves new cycle lanes", "Inflation rate falls to 2.1 per cent", "School year starts on 1 September"], 0,
+   "Clickbait macht neugierig, verrät aber nichts.")
+mc("What does „citizen journalism“ mean?", ["ordinary people collecting and spreading news, e.g. with their phones",
+   "news written only by politicians", "news for children", "a newspaper paid by the state"], 0,
+   "Bürgerjournalismus – schnell, aber nicht immer geprüft.")
+tf("Influencers must make clear when a post is paid advertising.", True, "Richtig. Werbung muss gekennzeichnet sein.")
+tf("A deepfake is always easy to recognise.", False, "Falsch. Gute Deepfakes sind kaum zu erkennen; Quellen prüfen hilft.")
+tf("Tabloids usually report in a calmer and more detailed way than quality papers.", False,
+   "Falsch. Tabloids sind reißerischer und kürzer; quality papers ausführlicher.")
+match("Match the terms and their German meanings.", [["media literacy", "Medienkompetenz"], ["algorithm", "Algorithmus"],
+      ["misinformation", "Falschinformation"], ["eyewitness", "Augenzeuge"], ["broadcast", "Sendung, senden"]], "Medienwortschatz.")
+cloze("Complete: Before you share a post, you should check the ___ (Quelle) and whether the information is ___ (zuverlässig).",
+      [["source"], ["reliable", "trustworthy"]], "source = Quelle; reliable = zuverlässig.", exact=True)
+
+# ================================================================== society12 (11/12)
+topic("society12")
+for word, opts, why in [
+        ("generation gap", ["differences in values and attitudes between younger and older people",
+                            "a gap in a fence", "a break between two lessons", "a missing page in a book"],
+         "generation gap = Generationenkonflikt, -kluft."),
+        ("peer pressure", ["influence from people of your own age to behave like them",
+                           "pressure from teachers", "air pressure in a tyre", "a type of exam"],
+         "peers = Gleichaltrige."),
+        ("gender roles", ["expectations about how women and men should behave", "parts in a play", "jobs in a hospital",
+                          "rules of a game"], "Geschlechterrollen ändern sich im Lauf der Zeit."),
+        ("multiculturalism", ["the coexistence of different cultures in one society", "a type of music", "learning many languages at school",
+                              "travelling to many countries"], "multicultural society = multikulturelle Gesellschaft."),
+        ("mental health", ["a person's emotional and psychological well-being", "the size of the brain", "a type of medicine",
+                           "physical fitness only"], "mental health = psychische Gesundheit."),
+        ("automation", ["the use of machines and computers to do work that people used to do", "a car factory", "a robot film",
+                        "a job interview"], "Automatisierung verändert die Arbeitswelt."),
+        ("gig economy", ["a labour market with many short-term, flexible jobs, often via apps", "the music industry",
+                         "a market for concert tickets", "a government department"],
+         "Beispiele: Essenslieferanten oder Fahrdienste über Apps."),
+        ("lingua franca", ["a language used for communication between people with different first languages",
+                           "the language of France", "a dead language", "a secret code"],
+         "Englisch ist heute die wichtigste lingua franca weltweit."),
+        ("remote work", ["working from home or another place outside the office, often online", "working far away in a mine",
+                         "a job without pay", "working at night"], "remote work / working from home."),
+        ("globalisation", ["the growing connection of economies, cultures and people around the world",
+                           "the study of maps", "the production of globes", "travelling around the world once"],
+         "globalisation (BE) / globalization (AE)."),
+        ("sustainability", ["meeting the needs of today without harming the chances of future generations",
+                            "making things as cheap as possible", "using as much energy as possible", "staying at home"],
+         "sustainable = nachhaltig."),
+        ("carbon footprint", ["the amount of greenhouse gases caused by a person, product or activity",
+                              "a footprint in the snow", "a type of shoe", "black marks on the floor"],
+         "CO₂-Fußabdruck."),
+        ("refugee", ["a person who has been forced to leave their country because of war, persecution or disaster",
+                     "a tourist", "a person who moves for a better job only", "a soldier"],
+         "refugee = Flüchtling; migrant ist der allgemeinere Begriff."),
+        ("autocracy", ["a system in which one person or a small group has almost unlimited power",
+                       "a system with free elections and independent courts", "a car company", "a type of school"],
+         "autocracy ↔ democracy."),
+        ("peacekeeping", ["international efforts, e.g. by the UN, to keep peace in conflict areas", "a police TV series",
+                          "a sports competition", "a holiday programme"], "UN peacekeepers (Blauhelme)."),
+        ("genetic engineering", ["changing the genes of living things with scientific methods", "building engines",
+                                 "studying family trees", "repairing computers"], "Gentechnik – ein Thema der ethics of science."),
+        ("utopia", ["an imagined perfect society", "a very bad society", "a country in Africa", "a computer game"],
+         "utopia ↔ dystopia.")]:
+    mc(f"What does „{word}“ mean?", opts, 0, why, "Wortschatz der Themenfelder in der Qualifikationsphase")
+mc("How many Sustainable Development Goals (SDGs) did the United Nations adopt in 2015?", ["17", "10", "12", "25"], 0,
+   "Die 17 Ziele der Agenda 2030, z. B. SDG 13: Climate Action.")
+mc("What is the main aim of the Paris Agreement (2015)?", ["to limit global warming to well below 2 °C, ideally 1.5 °C",
+   "to build more airports", "to end all trade between countries", "to create a world government"], 0,
+   "Das Pariser Klimaabkommen begrenzt die Erderwärmung im Vergleich zum vorindustriellen Niveau.")
+mc("Which word describes a job that you do in addition to your main job?", ["a side job", "a career path", "a pension", "a salary"], 0,
+   "side job / side hustle = Nebenjob.")
+mc("What does „life-long learning“ mean?", ["continuing to learn new skills throughout your whole life", "studying until you are 18",
+   "learning only at university", "learning one job for life"], 0, "Wegen des technischen Wandels muss man ständig dazulernen.")
+mc("Which statement about English as a global language is true?", ["Many more people speak English as a second or foreign language than as a first language.",
+   "English is the first language of most people in the world.", "English is only spoken in the UK and the USA.",
+   "English is not used in international business."], 0,
+   "Englisch als lingua franca: Die meisten Sprecher sind Nicht-Muttersprachler.")
+mc("Which of these is an example of „fair trade“?", ["paying producers in poorer countries a fair price for their products",
+   "selling products as cheaply as possible", "banning all imports", "trading only with neighbouring countries"], 0,
+   "Fairer Handel soll faire Löhne und Arbeitsbedingungen sichern.")
+mc("Which feature is typical of a democracy?", ["free and fair elections", "one party with unlimited power", "no free press",
+   "courts controlled by the government"], 0, "Demokratie: freie Wahlen, Gewaltenteilung, Presse- und Meinungsfreiheit.")
+mc("In a dystopian novel, which situation is most typical?", ["a state that controls and watches its citizens",
+   "a happy village where everyone is free", "a love story without any conflict", "a travel guide to Scotland"], 0,
+   "Dystopien warnen vor Überwachung und Unfreiheit, z. B. in George Orwells Nineteen Eighty-Four (1949).")
+multi("Which developments are changing the world of work?", ["automation", "digitalisation", "artificial intelligence",
+      "the invention of the printing press", "the Elizabethan Age"], [0, 1, 2],
+      "Heutige Veränderungen: Automatisierung, Digitalisierung, KI, Globalisierung.")
+multi("Which actions are part of a sustainable lifestyle?", ["using public transport", "repairing things instead of buying new ones",
+      "eating more seasonal and local food", "taking short-haul flights for weekend trips", "throwing away working phones every year"],
+      [0, 1, 2], "Nachhaltig: weniger Ressourcen verbrauchen und Emissionen vermeiden.")
+match("Match the global challenges and the SDGs.", [["climate change", "Climate Action"], ["poverty", "No Poverty"],
+      ["unequal opportunities for women", "Gender Equality"], ["dirty water", "Clean Water and Sanitation"]],
+      "Die SDGs nennen konkrete Ziele für globale Herausforderungen.")
+match("Match the words and their German meanings.", [["identity", "Identität"], ["diversity", "Vielfalt"],
+      ["prejudice", "Vorurteil"], ["integration", "Integration"], ["discrimination", "Benachteiligung, Diskriminierung"]],
+      "Wortschatz: The individual and society.")
+match("Match the words and their opposites.", [["democracy", "autocracy"], ["utopia", "dystopia"], ["employed", "unemployed"],
+      ["conformity", "individualism"], ["cooperation", "conflict"]], "Gegensatzpaare helfen beim Argumentieren.")
+tf("A migrant and a refugee are always the same thing.", False,
+   "Falsch. Refugees fliehen vor Krieg oder Verfolgung; migrant ist der allgemeinere Begriff für Menschen, die ihr Land verlassen.")
+tf("The Sustainable Development Goals are meant to be reached by 2030.", True, "Richtig: Agenda 2030 der Vereinten Nationen.")
+tf("Automation only affects factory jobs, not office jobs.", False,
+   "Falsch. Auch Büroarbeit, Übersetzung oder Kundenservice werden durch Software und KI verändert.")
+tf("„Conformity“ means behaving in the same way as most other people in a group.", True, "Richtig. Gegenteil: individualism.")
+for de, en, note in [("Nachhaltigkeit", ["sustainability"], "sustainable – sustainability."),
+                     ("Vielfalt", ["diversity"], "diverse – diversity."),
+                     ("Erderwärmung", ["global warming"], "global warming – Erderwärmung."),
+                     ("Gleichaltrige", ["peers"], "peer pressure = Gruppendruck."),
+                     ("Arbeitsmarkt", ["job market", "labour market", "labor market"], "labour (BE) / labor (AE).")]:
+    spell(f"Translate into English: „{de}“", en, note, "Achte auf die Schreibweise.")
+cloze("Complete: Many young people feel ___ (Druck) to look perfect on social media, which can affect their mental ___ (Gesundheit).",
+      [["pressure"], ["health"]], "pressure = Druck; mental health = psychische Gesundheit.", exact=True)
+free("„Artificial intelligence will create more jobs than it destroys.“ Discuss this statement in 5–6 sentences.",
+     "Some experts believe that AI will create many new jobs, for example in programming, data analysis and the care sector. "
+     "AI can also take over boring tasks, so people have more time for creative work. On the other hand, many routine jobs in "
+     "offices and call centres could disappear. Workers will have to learn new skills, which is not easy for everyone. "
+     "In conclusion, I think AI will change most jobs, and life-long learning will be the key to keeping up.",
+     ["Pro- und Contra-Argumente", "Beispiele aus der Arbeitswelt", "Verknüpfung mit linking words", "begründetes Fazit"])
+mc("What does „to make ends meet“ mean?", ["gerade so mit dem Geld auskommen", "einen Streit beenden", "zwei Straßen verbinden",
+   "eine Arbeit abschließen"], 0, "Viele Menschen mit niedrigem Einkommen müssen schauen, wie sie über die Runden kommen.")
+mc("What is a „work-life balance“?", ["a healthy balance between working time and free time", "a type of salary",
+   "a scale at work", "a job in a gym"], 0, "Gleichgewicht zwischen Beruf und Privatleben.")
+mc("What is the „glass ceiling“?", ["an invisible barrier that stops some groups, e.g. women, from reaching top positions",
+   "a modern office roof", "a window cleaner's job", "a rule against glass bottles"], 0, "Unsichtbare Barriere beim Aufstieg.")
+mc("What does „brain drain“ mean?", ["highly qualified people leaving their country to work abroad", "forgetting things",
+   "a medical condition", "a type of exam"], 0, "Abwanderung von Fachkräften.")
+mc("What is „renewable energy“?", ["energy from sources that do not run out, e.g. wind and sun", "energy from coal",
+   "energy from oil", "energy that is stored in batteries only"], 0, "erneuerbare Energien.")
+mc("What is a „dystopian“ novel by George Orwell?", ["Nineteen Eighty-Four", "Pride and Prejudice", "Oliver Twist", "Macbeth"], 0,
+   "Nineteen Eighty-Four (1949): Big Brother überwacht alle.")
+tf("„Diversity“ means variety of people, e.g. of different backgrounds, cultures and ages.", True, "Richtig.")
+tf("The United Nations peacekeepers are sometimes called „blue helmets“.", True, "Richtig. Wegen ihrer blauen Helme.")
+tf("„Brain drain“ means that a country gains many qualified workers.", False,
+   "Falsch. Brain drain = Abwanderung; der Gewinn heißt brain gain.")
+order("Put the parts of a discussion in the right order.", ["introduce the topic", "arguments for", "arguments against",
+      "weigh the arguments", "give your conclusion"], "Aufbau einer Erörterung (discussion).")
+short("Word formation: Make a noun from „equal“.", ["equality"], "equal – equality.", exact=True)
+
+
 def main(out):
-    pack = {"subject": "englisch", "version": 1, "title": "Englisch Klasse 7/8 (Gymnasium Thüringen)",
-            "source": "Lehrplan Englisch Gymnasium Thüringen (erste Fremdsprache), Erprobungsfassung 2026, Klassenstufen 7/8; "
-                      "Wiederholung aus Klasse 5/6",
+    pack = {"subject": "englisch", "version": 1, "title": "Englisch Klasse 7 bis 12 (Gymnasium Thüringen)",
+            "source": "Lehrplan Englisch Gymnasium Thüringen (erste Fremdsprache), Erprobungsfassung 2026, Klassenstufen 7/8, "
+                      "9, 10 und Qualifikationsphase; Wiederholung aus Klasse 5/6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)

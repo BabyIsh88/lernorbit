@@ -116,6 +116,86 @@
    "zustand",
    "automat",
    "diagramm"
+  ],
+  "formale-sprachen": [
+   "grammatik",
+   "syntax",
+   "semantik",
+   "automat",
+   "sprache",
+   "alphabet",
+   "zustandsdiagramm",
+   "endlich"
+  ],
+  "berechenbarkeit": [
+   "turing",
+   "halteproblem",
+   "berechenbar",
+   "komplexit",
+   "laufzeit",
+   "aufwand",
+   "churchturing",
+   "onotation"
+  ],
+  "zahldarstellung": [
+   "zweierkomplement",
+   "gleitkomma",
+   "festkomma",
+   "neumann",
+   "rechnerarchitektur",
+   "dualzahl",
+   "ueberlauf"
+  ],
+  "digitaltechnik": [
+   "logikgatter",
+   "gatter",
+   "flipflop",
+   "addierer",
+   "schaltung",
+   "schaltnetz",
+   "normalform",
+   "wertetabelle",
+   "wandler"
+  ],
+  "such-sortier-rekursion": [
+   "sortier",
+   "suchalgo",
+   "rekursion",
+   "rekursiv",
+   "bubblesort",
+   "quicksort",
+   "mergesort",
+   "backtracking",
+   "divideconquer"
+  ],
+  "datenstrukturen-oop": [
+   "stapel",
+   "schlange",
+   "graph",
+   "liste",
+   "vererbung",
+   "polymorphie",
+   "klassendiagramm",
+   "objektorient"
+  ],
+  "netze-krypto-sek2": [
+   "schichtenmodell",
+   "routing",
+   "ip-adresse",
+   "asymmetrisch",
+   "symmetrisch",
+   "verschluessel",
+   "signatur"
+  ],
+  "wissen-ki": [
+   "wissensbasiert",
+   "prolog",
+   "inferenz",
+   "kuenstliche",
+   "maschinelles",
+   "klassifikation",
+   "neuronal",
+   "trainingsdaten"
   ]
  }
 }

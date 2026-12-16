@@ -139,6 +139,111 @@
    "musical",
    "operette",
    "theaterberuf"
+  ],
+  "synkope_quinten": [
+   "synkop",
+   "quintenzirkel",
+   "quinte",
+   "vorzeichen",
+   "kadenz",
+   "offbeat",
+   "backbeat",
+   "tonart",
+   "paralleltonart"
+  ],
+  "solokonzert": [
+   "solokonzert",
+   "konzert",
+   "romantik",
+   "virtuos",
+   "kadenz",
+   "solist",
+   "violinkonzert",
+   "klavierkonzert",
+   "orchester"
+  ],
+  "lied_kunstlied": [
+   "kunstlied",
+   "volkslied",
+   "lied",
+   "schubert",
+   "erlkoenig",
+   "liederzyklus",
+   "ballade",
+   "strophenlied",
+   "goethe"
+  ],
+  "werbung": [
+   "werbung",
+   "werbemusik",
+   "jingle",
+   "spot",
+   "slogan",
+   "soundlogo",
+   "ohrwurm",
+   "zielgruppe"
+  ],
+  "musik_digital": [
+   "streaming",
+   "urheberrecht",
+   "digital",
+   "algorithmus",
+   "playlist",
+   "download",
+   "lizenz",
+   "gema",
+   "filterblase"
+  ],
+  "penta_ganzton": [
+   "pentatonik",
+   "ganzton",
+   "polyrhythm",
+   "polyrhythmik",
+   "triole",
+   "hemiole",
+   "ostinato",
+   "tonleiter"
+  ],
+  "impr_expr": [
+   "impressionis",
+   "expressionis",
+   "debussy",
+   "ravel",
+   "schoenberg",
+   "klangfarbe",
+   "atonal",
+   "moderne"
+  ],
+  "zwoelfton": [
+   "zwoelfton",
+   "zwoelftonreihe",
+   "atonal",
+   "reihe",
+   "krebs",
+   "umkehrung",
+   "schoenberg",
+   "serielle"
+  ],
+  "musical": [
+   "musical",
+   "broadway",
+   "westside",
+   "songtext",
+   "choreograf",
+   "buehne",
+   "rollen",
+   "szene"
+  ],
+  "filmmusik": [
+   "filmmusik",
+   "film",
+   "score",
+   "leitmotiv",
+   "soundtrack",
+   "vertonung",
+   "diegetisch",
+   "underscoring",
+   "stummfilm"
   ]
  }
 }

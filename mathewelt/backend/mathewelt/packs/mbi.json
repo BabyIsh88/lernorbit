@@ -1,8 +1,8 @@
 {
  "subject": "mbi",
  "version": 1,
- "title": "Medienbildung und Informatik Klasse 7/8 (Gymnasium Thüringen)",
- "source": "Lehrplan Medienbildung und Informatik Gymnasium Thüringen, Erprobungsfassung 2026/27 (Klassenstufen 5–10); Themen aus Klasse 7/8, Wiederholung aus Klasse 5/6",
+ "title": "Medienbildung und Informatik Klasse 5 bis 10 (Gymnasium Thüringen)",
+ "source": "Lehrplan Medienbildung und Informatik Gymnasium Thüringen, Erprobungsfassung 2026/27 (Klassenstufen 5–10); Themen aus Klasse 7/8, 9 und 10, Wiederholung aus Klasse 5/6",
  "topics": [
   {
    "id": "binaer",
@@ -65,6 +65,41 @@
    "id": "datenbanken",
    "name": "Datenbanken und Datenmodelle",
    "grade": "7/8"
+  },
+  {
+   "id": "texte9",
+   "name": "Komplexe Dokumente und KI-Schreibhilfen",
+   "grade": "9"
+  },
+  {
+   "id": "meinung9",
+   "name": "Meinungsbildung: Filterblasen, Plattformen und KI",
+   "grade": "9"
+  },
+  {
+   "id": "desinfo9",
+   "name": "Desinformation, Hassrede und Quellenprüfung",
+   "grade": "9"
+  },
+  {
+   "id": "spiele10",
+   "name": "Digitale Spielwelten analysieren und gestalten",
+   "grade": "10"
+  },
+  {
+   "id": "netz10",
+   "name": "Netzwerke, Internet und Namensauflösung",
+   "grade": "10"
+  },
+  {
+   "id": "netzsicher10",
+   "name": "Netzsicherheit, Verschlüsselung und virtuelle Räume",
+   "grade": "10"
+  },
+  {
+   "id": "bigdata10",
+   "name": "Große Datenmengen erfassen, auswerten und visualisieren",
+   "grade": "10"
   }
  ],
  "tasks": [
@@ -8093,6 +8128,4726 @@
    "q": "Ein Primärschlüssel darf in einer Tabelle doppelt vorkommen.",
    "answer": false,
    "explain": "Falsch. Er muss jeden Datensatz eindeutig kennzeichnen."
+  },
+  {
+   "id": "mbi-texte9-01",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was ist der Hauptvorteil von Formatvorlagen in einem langen Dokument?",
+   "options": [
+    "Änderungen am Aussehen gelten für alle Absätze dieser Vorlage auf einmal",
+    "Das Dokument wird automatisch kürzer",
+    "Die Rechtschreibung wird nie falsch",
+    "Das Dokument braucht keinen Speicherplatz"
+   ],
+   "answer": 0,
+   "hint": "Denke an ein Dokument mit 40 Überschriften.",
+   "explain": "Ändert man z. B. die Vorlage „Überschrift 1“, passen sich alle Überschriften dieser Ebene an. Das spart Zeit und sorgt für ein einheitliches Aussehen."
+  },
+  {
+   "id": "mbi-texte9-02",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Warum sollte man Überschriften mit Formatvorlagen statt mit Hand-Formatierung (fett, größer) gestalten?",
+   "options": [
+    "Nur so kann das Programm automatisch ein Inhaltsverzeichnis erzeugen",
+    "Fette Schrift ist verboten",
+    "Vorlagen machen die Schrift schöner",
+    "Hand-Formatierung funktioniert nicht beim Drucken"
+   ],
+   "answer": 0,
+   "explain": "Das Inhaltsverzeichnis liest die Überschriftenvorlagen aus. Nur mit Formatvorlagen erkennt das Programm, was eine Überschrift ist."
+  },
+  {
+   "id": "mbi-texte9-03",
+   "topic": "texte9",
+   "format": "match",
+   "q": "Ordne jeder Funktion ihren Zweck zu.",
+   "pairs": [
+    [
+     "Inhaltsverzeichnis",
+     "listet Überschriften mit Seitenzahlen auf"
+    ],
+    [
+     "Fußnote",
+     "Anmerkung oder Quelle unten auf derselben Seite"
+    ],
+    [
+     "Endnote",
+     "Anmerkung oder Quelle gesammelt am Ende des Dokuments"
+    ],
+    [
+     "Textmarke",
+     "benannte Stelle, zu der man per Verweis springen kann"
+    ],
+    [
+     "Seitenumbruch",
+     "erzwingt den Beginn einer neuen Seite"
+    ]
+   ],
+   "explain": "Diese Funktionen automatisieren Arbeit, die man sonst von Hand machen und bei jeder Änderung neu prüfen müsste."
+  },
+  {
+   "id": "mbi-texte9-04",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was geschieht mit einem automatischen Inhaltsverzeichnis, wenn man Überschriften ändert?",
+   "options": [
+    "Man kann es mit „Aktualisieren“ anpassen lassen",
+    "Es ändert sich nie wieder",
+    "Es wird gelöscht",
+    "Es muss komplett neu abgetippt werden"
+   ],
+   "answer": 0,
+   "explain": "Das Verzeichnis ist ein Feld, das neu aus den Überschriften gebaut wird. Vor dem Abgeben sollte man es aktualisieren."
+  },
+  {
+   "id": "mbi-texte9-05",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Ein Inhaltsverzeichnis, das man von Hand mit Leerzeichen und Punkten abtippt, passt sich bei Änderungen automatisch an.",
+   "answer": false,
+   "explain": "Falsch. Nur ein automatisch erzeugtes Verzeichnis kann aktualisiert werden. Ein abgetipptes bleibt starr und wird schnell falsch."
+  },
+  {
+   "id": "mbi-texte9-06",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Welche Dateiendung hat das offene Standardformat für Textdokumente von LibreOffice?",
+   "options": [
+    ".odt",
+    ".mp3",
+    ".png",
+    ".csv"
+   ],
+   "answer": 0,
+   "explain": ".odt steht für OpenDocument Text. Das Format ist offen dokumentiert und nicht an ein einzelnes Programm gebunden."
+  },
+  {
+   "id": "mbi-texte9-07",
+   "topic": "texte9",
+   "format": "match",
+   "q": "Ordne jede Dateiendung dem passenden Format zu.",
+   "pairs": [
+    [
+     ".txt",
+     "reiner Text ohne Formatierung"
+    ],
+    [
+     ".odt",
+     "offenes Textdokument mit Formatierung"
+    ],
+    [
+     ".docx",
+     "Textdokument im Format einer verbreiteten Büro-Software"
+    ],
+    [
+     ".pdf",
+     "Dokument mit festem Layout zum Lesen und Weitergeben"
+    ]
+   ],
+   "explain": "Reiner Text ist sehr klein und universell lesbar, ODT und DOCX speichern Formatierung, PDF friert das Aussehen ein."
+  },
+  {
+   "id": "mbi-texte9-08",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wofür eignet sich das PDF-Format besonders?",
+   "options": [
+    "Das Aussehen eines Dokuments auf allen Geräten gleich zu halten",
+    "Texte gemeinsam live zu bearbeiten",
+    "Bilder zu bearbeiten",
+    "Tabellen zu berechnen"
+   ],
+   "answer": 0,
+   "explain": "PDF speichert Layout, Schriften und Bilder so, dass das Dokument überall gleich aussieht. Bearbeiten ist dagegen umständlich."
+  },
+  {
+   "id": "mbi-texte9-09",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Welches Format ist für eine Textdatei geeignet, die jedes Programm und jedes Betriebssystem öffnen kann?",
+   "options": [
+    ".txt",
+    ".odt",
+    ".pdf",
+    ".docx"
+   ],
+   "answer": 0,
+   "explain": "Reiner Text hat keine Formatierung, deshalb kann ihn praktisch jedes Programm lesen."
+  },
+  {
+   "id": "mbi-texte9-10",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "In einer .txt-Datei kann man Wörter fett oder kursiv speichern.",
+   "answer": false,
+   "explain": "Falsch. Eine reine Textdatei enthält nur Zeichen, keine Angaben zu Schriftart, Größe oder Auszeichnung."
+  },
+  {
+   "id": "mbi-texte9-11",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Du speicherst dieselbe Seite als .txt und als .odt mit Bildern und Tabellen. Welche Datei ist meist kleiner?",
+   "options": [
+    ".txt",
+    ".odt",
+    "beide genau gleich groß",
+    "nicht vorhersagbar, Bilder haben keinen Einfluss"
+   ],
+   "answer": 0,
+   "explain": "Die .txt enthält nur den Text. In der .odt stecken zusätzlich Formatierung, Bilder und Tabellen."
+  },
+  {
+   "id": "mbi-texte9-12",
+   "topic": "texte9",
+   "format": "cloze",
+   "q": "Eine einheitliche Gestaltung von Absätzen erreicht man mit ___.",
+   "gaps": [
+    [
+     "Formatvorlagen",
+     "Formatvorlage",
+     "Absatzvorlagen",
+     "Absatzformatvorlagen"
+    ]
+   ],
+   "explain": "Formatvorlagen legen Schrift, Größe, Abstand und mehr für eine Art von Absatz fest."
+  },
+  {
+   "id": "mbi-texte9-13",
+   "topic": "texte9",
+   "format": "cloze",
+   "q": "Eine Anmerkung unten auf der Seite heißt ___, am Ende des gesamten Dokuments heißt sie Endnote.",
+   "gaps": [
+    [
+     "Fußnote",
+     "Fussnote"
+    ]
+   ],
+   "explain": "Fußnoten stehen am Seitenende, Endnoten gesammelt am Ende."
+  },
+  {
+   "id": "mbi-texte9-14",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Welche Angabe gehört mindestens in ein Quellenverzeichnis?",
+   "options": [
+    "Autor oder Herausgeber, Titel und Jahr bzw. bei Webseiten die Adresse mit Abrufdatum",
+    "nur das Wort „Internet“",
+    "die Farbe des Covers",
+    "die Seitenzahl des Inhaltsverzeichnisses"
+   ],
+   "answer": 0,
+   "explain": "Andere müssen die Quelle wiederfinden können. Bei Webseiten ändert sich der Inhalt, deshalb ist das Abrufdatum wichtig."
+  },
+  {
+   "id": "mbi-texte9-15",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Wenn man einen Satz fast wörtlich aus einer Webseite übernimmt, reicht es, die Quelle nur ins Verzeichnis am Ende zu schreiben.",
+   "answer": false,
+   "explain": "Falsch. Wörtliche Übernahmen müssen im Text als Zitat gekennzeichnet (Anführungszeichen) und mit Quellenangabe versehen werden."
+  },
+  {
+   "id": "mbi-texte9-16",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was versteht man unter Plagiat?",
+   "options": [
+    "fremde Texte oder Ideen als eigene auszugeben",
+    "einen Text korrekt zu zitieren",
+    "einen Text zu übersetzen",
+    "einen Text zu drucken"
+   ],
+   "answer": 0,
+   "explain": "Ein Plagiat ist die Übernahme fremder Leistung ohne Kennzeichnung. In Schule und Studium kann das die Note kosten."
+  },
+  {
+   "id": "mbi-texte9-17",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wie kennzeichnet man ein wörtliches Zitat in einer Facharbeit richtig?",
+   "options": [
+    "in Anführungszeichen setzen und die Quelle angeben",
+    "kursiv schreiben und die Quelle weglassen",
+    "in Klammern setzen ohne Quelle",
+    "gar nicht kennzeichnen, wenn es kurz ist"
+   ],
+   "answer": 0,
+   "explain": "Anführungszeichen zeigen, dass die Worte von jemand anderem stammen, die Quellenangabe nennt wen."
+  },
+  {
+   "id": "mbi-texte9-18",
+   "topic": "texte9",
+   "format": "order",
+   "q": "Ordne die Schritte zum Einfügen eines automatischen Inhaltsverzeichnisses.",
+   "items": [
+    "Überschriften mit Überschriften-Vorlagen formatieren",
+    "Cursor an die gewünschte Stelle setzen",
+    "Einfügen-Menü und Verzeichnis wählen",
+    "Inhaltsverzeichnis erzeugen lassen",
+    "nach Änderungen das Verzeichnis aktualisieren"
+   ],
+   "explain": "Ohne Überschriften-Vorlagen hätte das Programm nichts, woraus es das Verzeichnis bauen kann."
+  },
+  {
+   "id": "mbi-texte9-19",
+   "topic": "texte9",
+   "format": "order",
+   "q": "Ordne die Arbeitsschritte beim Erstellen eines längeren Berichts sinnvoll.",
+   "items": [
+    "Thema und Gliederung festlegen",
+    "Material recherchieren und Quellen notieren",
+    "Text schreiben und Formatvorlagen nutzen",
+    "Verzeichnisse und Seitenzahlen einfügen",
+    "Korrekturlesen und als PDF speichern"
+   ],
+   "explain": "Erst planen, dann schreiben, dann gestalten und prüfen. Quellen notiert man sofort, sonst findet man sie später kaum wieder."
+  },
+  {
+   "id": "mbi-texte9-20",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Mia und Jonas schreiben gleichzeitig am selben Online-Dokument. Wie nennt man das?",
+   "options": [
+    "kollaboratives Arbeiten",
+    "Kompression",
+    "Backup",
+    "Streaming"
+   ],
+   "answer": 0,
+   "explain": "Bei kollaborativer Arbeit bearbeiten mehrere Personen gemeinsam dasselbe Dokument, oft mit Kommentaren und Änderungsverlauf."
+  },
+  {
+   "id": "mbi-texte9-21",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wozu dient die Funktion „Änderungen nachverfolgen“?",
+   "options": [
+    "Sie zeigt, wer was im Dokument geändert hat, und man kann Änderungen annehmen oder ablehnen",
+    "Sie verschlüsselt das Dokument",
+    "Sie druckt das Dokument automatisch",
+    "Sie verkleinert die Datei"
+   ],
+   "answer": 0,
+   "explain": "So bleibt bei Gruppenarbeiten nachvollziehbar, wer welchen Vorschlag gemacht hat."
+  },
+  {
+   "id": "mbi-texte9-22",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wofür sind Kommentare in einem gemeinsamen Dokument gedacht?",
+   "options": [
+    "Hinweise und Fragen an die Mitschreibenden, ohne den Text selbst zu ändern",
+    "um den Text zu löschen",
+    "um die Seitenzahl zu ändern",
+    "um das Dokument zu verschlüsseln"
+   ],
+   "answer": 0,
+   "explain": "Kommentare stehen am Rand und gehören nicht zum eigentlichen Text."
+  },
+  {
+   "id": "mbi-texte9-23",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Bei gemeinsamer Arbeit an einem Dokument sollte man vorher klären, wer welchen Abschnitt übernimmt.",
+   "answer": true,
+   "explain": "Richtig. Klare Absprachen verhindern doppelte Arbeit und widersprüchliche Änderungen."
+  },
+  {
+   "id": "mbi-texte9-24",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was ist ein sinnvoller Dateiname für die dritte Fassung eines Referats von Lea zu Klimaschutz?",
+   "options": [
+    "referat_klimaschutz_lea_v3.odt",
+    "Neues Dokument (7).odt",
+    "asdf.odt",
+    "referat.odt.odt.odt"
+   ],
+   "answer": 0,
+   "explain": "Ein guter Name nennt Inhalt, Person und Version. Er enthält keine Sonderzeichen, die Probleme machen könnten."
+  },
+  {
+   "id": "mbi-texte9-25",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Welche Aufgabe übernimmt eine automatische Rechtschreibprüfung?",
+   "options": [
+    "Sie markiert Wörter, die nicht im Wörterbuch stehen",
+    "Sie versteht den Inhalt des Textes vollständig",
+    "Sie garantiert, dass der Text fehlerfrei ist",
+    "Sie überprüft Quellenangaben"
+   ],
+   "answer": 0,
+   "explain": "Die Prüfung vergleicht Wörter mit einem Wörterbuch und Regeln. Richtig geschriebene, aber falsch gewählte Wörter bemerkt sie oft nicht."
+  },
+  {
+   "id": "mbi-texte9-26",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Ein Text, den die Rechtschreibprüfung nicht beanstandet, ist garantiert fehlerfrei.",
+   "answer": false,
+   "explain": "Falsch. Die Prüfung erkennt nur Wörter, die nicht im Wörterbuch stehen. Verwechslungen wie „das“ und „dass“ oder falsche Aussagen fallen oft nicht auf."
+  },
+  {
+   "id": "mbi-texte9-27",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was ist ein Large Language Model (LLM), wie es in Chatbots genutzt wird?",
+   "options": [
+    "ein KI-Modell, das aus sehr vielen Texten gelernt hat, wahrscheinliche Wortfolgen zu erzeugen",
+    "eine Datenbank mit geprüften Fakten",
+    "eine Suchmaschine",
+    "ein Antivirenprogramm"
+   ],
+   "answer": 0,
+   "explain": "Ein LLM berechnet, welches Wort wahrscheinlich als nächstes folgt. Es „weiß“ nichts im menschlichen Sinn und kann Fehler überzeugend formulieren."
+  },
+  {
+   "id": "mbi-texte9-28",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Ein KI-Chatbot kann Aussagen erfinden, die überzeugend klingen, aber falsch sind.",
+   "answer": true,
+   "explain": "Richtig. Man nennt das „Halluzinieren“. Wichtige Aussagen sollte man deshalb immer in verlässlichen Quellen prüfen."
+  },
+  {
+   "id": "mbi-texte9-29",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wie nennt man es, wenn eine KI erfundene Fakten oder Quellen als Tatsachen ausgibt?",
+   "options": [
+    "Halluzinieren",
+    "Komprimieren",
+    "Streamen",
+    "Debuggen"
+   ],
+   "answer": 0,
+   "explain": "Das Modell erzeugt wahrscheinlich klingenden Text, ohne die Wahrheit zu prüfen."
+  },
+  {
+   "id": "mbi-texte9-30",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Du lässt dir von einer KI ein Zitat samt Quelle nennen. Was ist als Nächstes sinnvoll?",
+   "options": [
+    "die Quelle selbst suchen und das Zitat dort überprüfen",
+    "es unverändert übernehmen",
+    "die Quelle löschen",
+    "das Zitat vorsichtshalber verdoppeln"
+   ],
+   "answer": 0,
+   "explain": "KI-Programme erfinden manchmal Zitate und Literaturangaben, die es gar nicht gibt."
+  },
+  {
+   "id": "mbi-texte9-31",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wofür ist ein KI-Textassistent im Schreibprozess besonders gut geeignet?",
+   "options": [
+    "für Vorschläge zur Formulierung und zur Gliederung, die man selbst prüft",
+    "als Ersatz für das eigene Denken und die Quellensuche",
+    "für verbindliche Rechtsberatung",
+    "um Quellen zu beglaubigen"
+   ],
+   "answer": 0,
+   "explain": "KI kann Anregungen liefern. Verantwortlich bleibt die schreibende Person, die den Text prüft und versteht."
+  },
+  {
+   "id": "mbi-texte9-32",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wie sollte man KI-Hilfe bei einer Schularbeit angeben?",
+   "options": [
+    "offen kennzeichnen, z. B. mit Hinweis auf Werkzeug und Zweck",
+    "gar nicht erwähnen",
+    "nur mündlich nach der Abgabe",
+    "als eigenes Zitat ausgeben"
+   ],
+   "answer": 0,
+   "explain": "Transparenz gehört zum fairen Arbeiten. Welche Hilfe erlaubt ist, legt die Lehrkraft fest."
+  },
+  {
+   "id": "mbi-texte9-33",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Wer KI-generierten Text ungeprüft als eigene Leistung abgibt, kann damit gegen Regeln zur Eigenständigkeit verstoßen.",
+   "answer": true,
+   "explain": "Richtig. Auch ohne Plagiat im klassischen Sinn gilt: Was man abgibt, soll die eigene Leistung sein oder offen als Hilfe gekennzeichnet werden."
+  },
+  {
+   "id": "mbi-texte9-34",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Ben tippt sehr lange und vage Aufträge an die KI und wiederholt sie zehnmal. Welcher Hinweis aus dem Lehrplan zur Nachhaltigkeit passt?",
+   "options": [
+    "Präzise, kurze Anfragen sparen Rechenleistung und damit Energie",
+    "KI braucht nie Energie",
+    "Je länger, desto umweltfreundlicher",
+    "Es spielt keine Rolle, wie oft man fragt"
+   ],
+   "answer": 0,
+   "explain": "Jede KI-Anfrage verbraucht Strom in Rechenzentren. Gut überlegte, gezielte Anfragen sind sparsamer."
+  },
+  {
+   "id": "mbi-texte9-35",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was gehört zu einem sparsamen Umgang mit Papier und Ressourcen beim Arbeiten mit Dokumenten?",
+   "options": [
+    "Dokumente digital austauschen und nur bei Bedarf drucken",
+    "jede Fassung ausdrucken",
+    "alle Dateien doppelt ausdrucken",
+    "Entwürfe immer farbig drucken"
+   ],
+   "answer": 0,
+   "explain": "Digitale Weitergabe spart Papier und Tinte. Vor dem Drucken hilft die Seitenvorschau."
+  },
+  {
+   "id": "mbi-texte9-36",
+   "topic": "texte9",
+   "format": "match",
+   "q": "Ordne den Gestaltungsregeln für einen formellen Brief den Zweck zu.",
+   "pairs": [
+    [
+     "Betreff",
+     "nennt kurz, worum es geht"
+    ],
+    [
+     "Anrede",
+     "spricht die Person passend und höflich an"
+    ],
+    [
+     "Grußformel",
+     "beendet den Brief höflich"
+    ],
+    [
+     "Absender",
+     "sagt, von wem der Brief kommt und wie man antwortet"
+    ]
+   ],
+   "explain": "Ein formeller Brief folgt festen Regeln, damit der Empfänger Inhalt und Absender schnell erfasst."
+  },
+  {
+   "id": "mbi-texte9-37",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Welche Schriftgestaltung passt am besten zu einem formellen Schreiben?",
+   "options": [
+    "gut lesbare Schrift in üblicher Größe, wenige Hervorhebungen",
+    "viele bunte Schriftarten",
+    "sehr kleine Schrift, um Platz zu sparen",
+    "Großbuchstaben im ganzen Text"
+   ],
+   "answer": 0,
+   "explain": "Zu viele Farben und Schriften wirken unruhig. Lesbarkeit ist wichtiger als Effekte."
+  },
+  {
+   "id": "mbi-texte9-38",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Zeilenumbrüche mit der Eingabetaste mitten im Satz sind die beste Art, einen Absatz zu formatieren.",
+   "answer": false,
+   "explain": "Falsch. Absätze und Abstände sollte man über Absatzformate regeln. Feste Umbrüche zerstören das Layout, wenn sich Text oder Seitengröße ändern."
+  },
+  {
+   "id": "mbi-texte9-39",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Warum sollte man Einrückungen nicht mit vielen Leerzeichen erzeugen?",
+   "options": [
+    "Das Layout bricht leicht, besser sind Tabulatoren oder Absatzformate",
+    "Leerzeichen sind verboten",
+    "Das macht die Datei zu klein",
+    "Leerzeichen zählen als Zeichen für Seitenzahlen"
+   ],
+   "answer": 0,
+   "explain": "Mit Leerzeichen zu formatieren ist ungenau und verrutscht schnell. Absatz- oder Tabulatoreinstellungen sind verlässlich."
+  },
+  {
+   "id": "mbi-texte9-40",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Wozu dient eine Dokumentvorlage (Template)?",
+   "options": [
+    "als fertige Grundlage mit Format und Aufbau für neue Dokumente",
+    "als Virenschutz",
+    "zum Verschlüsseln",
+    "zum Komprimieren von Bildern"
+   ],
+   "answer": 0,
+   "explain": "Eine Vorlage spart Zeit, wenn man oft gleichartige Dokumente erstellt, z. B. Briefe oder Protokolle."
+  },
+  {
+   "id": "mbi-texte9-41",
+   "topic": "texte9",
+   "format": "cloze",
+   "q": "Ein Dokument, das nach festen Regeln immer gleich aufgebaut ist, kann man als ___ speichern.",
+   "gaps": [
+    [
+     "Dokumentvorlage",
+     "Vorlage",
+     "Template"
+    ]
+   ],
+   "explain": "Dokumentvorlagen enthalten Seitenformat, Formatvorlagen und Platzhalter."
+  },
+  {
+   "id": "mbi-texte9-42",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Welche Kopf- oder Fußzeilen-Angabe ist sinnvoll in einer Facharbeit?",
+   "options": [
+    "Seitenzahl und Titel",
+    "nur der Hinweis „Seite folgt“",
+    "ein Werbeslogan",
+    "das aktuelle Wetter"
+   ],
+   "answer": 0,
+   "explain": "Seitenzahlen helfen beim Orientieren und Zitieren. Sie sollten automatisch eingefügt werden, nicht von Hand."
+  },
+  {
+   "id": "mbi-texte9-43",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Ein Dokument gilt als barrierearm, wenn es klare Überschriften, gut lesbare Schrift und Alternativtexte für Bilder hat.",
+   "answer": true,
+   "explain": "Richtig. Das hilft Menschen mit Sehbehinderung ebenso wie Vorlese-Programmen und der allgemeinen Verständlichkeit."
+  },
+  {
+   "id": "mbi-texte9-44",
+   "topic": "texte9",
+   "format": "mc",
+   "q": "Was bedeutet automatisiert erstellte Textzusammenfassung im Vergleich zu einer eigenen Zusammenfassung?",
+   "options": [
+    "Sie ist schnell, kann aber Wichtiges auslassen oder verfälschen",
+    "Sie ist immer fehlerfrei",
+    "Sie ist rechtlich geschützt",
+    "Sie ersetzt das Lesen des Originals zuverlässig"
+   ],
+   "answer": 0,
+   "explain": "Automatische Zusammenfassungen sparen Zeit, ersetzen aber keine kritische Prüfung am Original."
+  },
+  {
+   "id": "mbi-texte9-45",
+   "topic": "texte9",
+   "format": "short",
+   "q": "Wie heißt die Funktion, mit der man sich eine Übersicht aller Überschriften mit Seitenzahlen erzeugen lässt?",
+   "answers": [
+    "Inhaltsverzeichnis",
+    "Verzeichnis",
+    "Inhaltsübersicht"
+   ],
+   "explain": "Das Inhaltsverzeichnis wird aus den Überschriftenvorlagen gebaut und lässt sich aktualisieren."
+  },
+  {
+   "id": "mbi-texte9-46",
+   "topic": "texte9",
+   "format": "short",
+   "q": "Wie nennt man die Anmerkungen am unteren Seitenrand, in denen oft Quellen stehen?",
+   "answers": [
+    "Fußnoten",
+    "Fußnote",
+    "Fussnoten",
+    "Fussnote"
+   ],
+   "explain": "Fußnoten stehen auf derselben Seite wie die Stelle, auf die sie sich beziehen."
+  },
+  {
+   "id": "mbi-texte9-47",
+   "topic": "texte9",
+   "format": "short",
+   "q": "Wie nennt man das Übernehmen fremder Texte als eigene?",
+   "answers": [
+    "Plagiat",
+    "Plagiieren",
+    "Plagiarismus"
+   ],
+   "explain": "Plagiate verstoßen gegen die Regeln guten wissenschaftlichen Arbeitens und können Folgen haben."
+  },
+  {
+   "id": "mbi-texte9-48",
+   "topic": "texte9",
+   "format": "short",
+   "q": "Welches Dateiformat speichert das Aussehen eines Dokuments fest, sodass es überall gleich angezeigt wird (Abkürzung)?",
+   "answers": [
+    "PDF",
+    ".pdf"
+   ],
+   "explain": "PDF steht für Portable Document Format."
+  },
+  {
+   "id": "mbi-texte9-49",
+   "topic": "texte9",
+   "format": "tf",
+   "q": "Gemeinsam bearbeitete Online-Dokumente erlauben, dass mehrere Personen sehen, welche Fassung die aktuelle ist.",
+   "answer": true,
+   "explain": "Richtig. Es gibt nur eine zentrale Fassung, oft mit Versionsverlauf, statt vieler E-Mail-Anhänge."
+  },
+  {
+   "id": "mbi-texte9-50",
+   "topic": "texte9",
+   "format": "free",
+   "q": "Beschreibe, wie du eine KI beim Verfassen eines Referats sinnvoll nutzen würdest und wo du sie bewusst nicht einsetzt. Nenne mindestens zwei Beispiele.",
+   "model": "Sinnvoll: Gliederungsvorschläge, Formulierungsvarianten, Verständnisfragen. Nicht sinnvoll: Fakten ohne Prüfung übernehmen, Quellen erfinden lassen, den ganzen Text einfach abgeben. Wichtig: Ergebnisse prüfen, Hilfe kennzeichnen.",
+   "criteria": "Nennt mindestens zwei sinnvolle und eine bewusst nicht gewählte Nutzung; erwähnt Prüfen der Ergebnisse oder Kennzeichnen.",
+   "explain": ""
+  },
+  {
+   "id": "mbi-meinung9-01",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was versteht man unter einer Filterblase?",
+   "options": [
+    "Ein Nutzer sieht vor allem Inhalte, die zu seinen bisherigen Interessen und Ansichten passen",
+    "einen Wasserfilter im Rechenzentrum",
+    "ein Sicherheitsprogramm gegen Viren",
+    "eine Sammlung gesperrter Webseiten"
+   ],
+   "answer": 0,
+   "explain": "Algorithmen wählen aus, was angezeigt wird. Wer nur Passendes sieht, bekommt ein einseitiges Bild von der Welt."
+  },
+  {
+   "id": "mbi-meinung9-02",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was ist eine Echokammer?",
+   "options": [
+    "eine Gruppe, in der sich Gleichgesinnte gegenseitig bestätigen und andere Meinungen kaum vorkommen",
+    "ein Raum mit besonders gutem Ton",
+    "eine Videokonferenz mit Hall",
+    "ein Sprachassistent"
+   ],
+   "answer": 0,
+   "explain": "In der Echokammer „hallt“ die eigene Meinung zurück. Das kann Ansichten verstärken und verhärten."
+  },
+  {
+   "id": "mbi-meinung9-03",
+   "topic": "meinung9",
+   "format": "match",
+   "q": "Ordne die Begriffe ihrer Erklärung zu.",
+   "pairs": [
+    [
+     "Personalisierung",
+     "Anpassen der Inhalte an eine einzelne Person"
+    ],
+    [
+     "Profiling",
+     "Zusammenstellen eines Nutzerprofils aus gesammelten Daten"
+    ],
+    [
+     "Filterblase",
+     "einseitig passende Auswahl an Informationen"
+    ],
+    [
+     "Viralität",
+     "schnelle, starke Verbreitung eines Beitrags"
+    ],
+    [
+     "Reichweite",
+     "Zahl der Menschen, die einen Beitrag sehen"
+    ]
+   ],
+   "explain": "Plattformen sammeln Daten, bilden daraus ein Profil und passen damit Beiträge und Werbung an."
+  },
+  {
+   "id": "mbi-meinung9-04",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Wodurch entsteht Personalisierung auf Social-Media-Plattformen hauptsächlich?",
+   "options": [
+    "durch gesammelte Daten über Klicks, Verweildauer und Likes",
+    "durch Zufall",
+    "durch die Wetterlage",
+    "durch die Größe des Bildschirms"
+   ],
+   "answer": 0,
+   "explain": "Je genauer das Verhalten erfasst wird, desto besser kann der Algorithmus vorhersagen, was Aufmerksamkeit bindet."
+  },
+  {
+   "id": "mbi-meinung9-05",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Ein Empfehlungsalgorithmus zeigt allen Nutzerinnen und Nutzern dieselben Beiträge in derselben Reihenfolge.",
+   "answer": false,
+   "explain": "Falsch. Meist wird die Auswahl auf jede Person zugeschnitten, deshalb sehen zwei Leute nie genau denselben Feed."
+  },
+  {
+   "id": "mbi-meinung9-06",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Warum verdienen Plattformen daran, wenn Nutzer lange bleiben?",
+   "options": [
+    "Sie können mehr Werbung anzeigen",
+    "Sie sparen Strom",
+    "Sie müssen weniger Daten speichern",
+    "Sie brauchen weniger Beiträge"
+   ],
+   "answer": 0,
+   "explain": "Verweildauer bedeutet mehr Werbekontakte. Deshalb sortieren Algorithmen oft nach Inhalten, die stark fesseln."
+  },
+  {
+   "id": "mbi-meinung9-07",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Inhalte verbreiten sich auf vielen Plattformen besonders schnell?",
+   "options": [
+    "emotionale, überraschende oder empörende Beiträge",
+    "ruhige Sachtexte mit Quellen",
+    "lange Tabellen",
+    "technische Handbücher"
+   ],
+   "answer": 0,
+   "explain": "Starke Gefühle führen zu Likes, Kommentaren und Teilen. Das belohnt der Algorithmus oft mit Reichweite."
+  },
+  {
+   "id": "mbi-meinung9-08",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Was auf einer Plattform viele Likes hat, ist deswegen auch wahr.",
+   "answer": false,
+   "explain": "Falsch. Likes zeigen Aufmerksamkeit und Gefallen, nicht Richtigkeit. Auch Falsches kann sich massenhaft verbreiten."
+  },
+  {
+   "id": "mbi-meinung9-09",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Wie kann man aus einer Filterblase herauskommen?",
+   "options": [
+    "bewusst verschiedene Quellen und Sichtweisen nutzen",
+    "nur noch einem Kanal folgen",
+    "alle Kommentare ignorieren",
+    "mehr Likes verteilen"
+   ],
+   "answer": 0,
+   "explain": "Wer aktiv Medien mit unterschiedlichen Haltungen liest, bekommt ein vollständigeres Bild."
+  },
+  {
+   "id": "mbi-meinung9-10",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Maßnahme der Nutzerin hilft, personalisierte Auswahl zu verringern?",
+   "options": [
+    "Tracking einschränken, Verlauf löschen oder chronologische Ansicht wählen",
+    "mehr persönliche Daten angeben",
+    "der Plattform das Passwort geben",
+    "nur noch Videos ansehen"
+   ],
+   "answer": 0,
+   "explain": "Je weniger Daten die Plattform bekommt oder je weniger sie nutzt, desto weniger personalisiert ist die Auswahl."
+  },
+  {
+   "id": "mbi-meinung9-11",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Auch Suchmaschinen können Ergebnisse personalisieren.",
+   "answer": true,
+   "explain": "Richtig. Standort, Sprache und bisherige Suchen können die Reihenfolge der Treffer beeinflussen."
+  },
+  {
+   "id": "mbi-meinung9-12",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welches Ziel verfolgt ein Content-Ranking auf einer Plattform?",
+   "options": [
+    "Beiträge in eine Rangfolge bringen, was zuerst angezeigt wird",
+    "Beiträge zu löschen",
+    "Passwörter zu prüfen",
+    "Bilder zu komprimieren"
+   ],
+   "answer": 0,
+   "explain": "Die Plattform legt mit ihren Regeln fest, was oben steht und was kaum jemand sieht."
+  },
+  {
+   "id": "mbi-meinung9-13",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was sind „Content-Regeln“ (Community-Richtlinien) einer Plattform?",
+   "options": [
+    "Regeln, welche Inhalte erlaubt sind und was gelöscht oder gesperrt wird",
+    "ein Gesetz des Bundestages",
+    "technische Normen für Kabel",
+    "Regeln für Rechenzentren"
+   ],
+   "answer": 0,
+   "explain": "Anbieter setzen diese Regeln selbst. Sie wirken wie ein Hausrecht, ergänzend zu staatlichen Gesetzen."
+  },
+  {
+   "id": "mbi-meinung9-14",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Warum ist es für die Meinungsvielfalt problematisch, wenn wenige große Konzerne die wichtigsten Plattformen betreiben?",
+   "options": [
+    "Sie können mit ihren Regeln und Algorithmen stark beeinflussen, was viele Menschen sehen",
+    "Es gibt dann zu viele Angebote",
+    "Alle Beiträge werden teurer",
+    "Die Internetverbindung wird langsamer"
+   ],
+   "answer": 0,
+   "explain": "Wenn viele Menschen dieselben Dienste nutzen, haben deren Entscheidungen große Wirkung auf die öffentliche Diskussion."
+  },
+  {
+   "id": "mbi-meinung9-15",
+   "topic": "meinung9",
+   "format": "match",
+   "q": "Ordne die Interessen der Beteiligten zu.",
+   "pairs": [
+    [
+     "Plattformbetreiber",
+     "Gewinn durch Werbung und Daten"
+    ],
+    [
+     "Werbetreibende",
+     "Aufmerksamkeit für ihre Produkte"
+    ],
+    [
+     "Nutzende",
+     "Information, Unterhaltung und Kontakt"
+    ],
+    [
+     "Influencer",
+     "Reichweite und Einnahmen durch Kooperationen"
+    ]
+   ],
+   "explain": "Beteiligte verfolgen unterschiedliche Ziele. Das hilft zu verstehen, warum Inhalte so aufbereitet sind, wie sie sind."
+  },
+  {
+   "id": "mbi-meinung9-16",
+   "topic": "meinung9",
+   "format": "cloze",
+   "q": "Verdient eine Plattform durch Werbung, nennt man das ___.",
+   "gaps": [
+    [
+     "Monetarisierung",
+     "Monetarisieren"
+    ]
+   ],
+   "explain": "Monetarisierung bedeutet, Inhalte oder Aufmerksamkeit in Geld umzuwandeln."
+  },
+  {
+   "id": "mbi-meinung9-17",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was versteht man unter einem Deepfake im Zusammenhang mit Meinungsbildung?",
+   "options": [
+    "ein mit KI erzeugtes oder verändertes Bild, Video oder Tonbeispiel, das täuschend echt wirkt",
+    "ein besonders hochauflösendes Foto",
+    "ein verschlüsselter Chat",
+    "eine Datenbank mit Gesichtern"
+   ],
+   "answer": 0,
+   "explain": "Deepfakes entstehen mit Verfahren des maschinellen Lernens. Sie können echte Personen Dinge sagen oder tun lassen, die nie stattgefunden haben."
+  },
+  {
+   "id": "mbi-meinung9-18",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welcher Hinweis spricht bei einem Video eher für eine Fälschung?",
+   "options": [
+    "unnatürliche Mimik, Übergänge am Gesichtsrand oder nicht passende Lippenbewegung",
+    "eine hohe Zahl von Aufrufen",
+    "ein bekannter Hintergrund",
+    "ein kurzes Video"
+   ],
+   "answer": 0,
+   "explain": "Solche Fehler sind Hinweise, aber gute Fälschungen sind kaum zu erkennen. Deshalb zählt zusätzlich die Quelle."
+  },
+  {
+   "id": "mbi-meinung9-19",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Wenn ein Video echt aussieht, ist es auch echt.",
+   "answer": false,
+   "explain": "Falsch. Mit KI lassen sich sehr überzeugende Fälschungen erzeugen. Aussehen allein beweist nichts."
+  },
+  {
+   "id": "mbi-meinung9-20",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Prüfung hilft bei einem verdächtigen Video am meisten?",
+   "options": [
+    "prüfen, ob seriöse Medien oder die Originalquelle es bestätigen",
+    "mehr Likes abwarten",
+    "es sofort weiterleiten",
+    "die Lautstärke ändern"
+   ],
+   "answer": 0,
+   "explain": "Eine zweite, unabhängige Quelle ist das wichtigste Prüfmittel."
+  },
+  {
+   "id": "mbi-meinung9-21",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Gefahr geht von Deepfakes für die Meinungsbildung aus?",
+   "options": [
+    "Man kann Politikerinnen oder Politikern falsche Aussagen unterschieben und Vertrauen untergraben",
+    "Sie machen Videos kleiner",
+    "Sie verbessern die Tonqualität",
+    "Sie beschleunigen das Internet"
+   ],
+   "answer": 0,
+   "explain": "Schon der Zweifel, ob etwas echt ist, kann dazu führen, dass man auch echten Aufnahmen nicht mehr glaubt."
+  },
+  {
+   "id": "mbi-meinung9-22",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Auch Sprachaufnahmen können mit KI nachgeahmt werden.",
+   "answer": true,
+   "explain": "Richtig. Mit wenigen Sekunden Sprachprobe lassen sich Stimmen täuschend ähnlich nachbilden."
+  },
+  {
+   "id": "mbi-meinung9-23",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was bedeutet automatisierte Desinformation?",
+   "options": [
+    "Falschinformationen werden mit Programmen in großer Menge erzeugt und verbreitet",
+    "Nachrichten werden per Post verschickt",
+    "Texte werden korrekturgelesen",
+    "Informationen werden verschlüsselt"
+   ],
+   "answer": 0,
+   "explain": "Mit KI und Bots kann man in kurzer Zeit sehr viele Texte und Konten erstellen, die Stimmung machen sollen."
+  },
+  {
+   "id": "mbi-meinung9-24",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was ist ein Social Bot?",
+   "options": [
+    "ein Programm, das automatisch Beiträge schreibt oder Konten betreibt, als wäre es ein Mensch",
+    "ein Kuscheltier-Roboter",
+    "eine Art Virenscanner",
+    "ein besonders schneller Browser"
+   ],
+   "answer": 0,
+   "explain": "Bots können Beiträge liken, teilen und Trends vortäuschen. Dadurch wirkt eine Meinung verbreiteter, als sie ist."
+  },
+  {
+   "id": "mbi-meinung9-25",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Warum können viele Bot-Konten die Meinungsbildung verzerren?",
+   "options": [
+    "Sie täuschen vor, dass eine Ansicht viele Menschen teilen",
+    "Sie machen Webseiten schneller",
+    "Sie sparen Strom",
+    "Sie ersetzen Passwörter"
+   ],
+   "answer": 0,
+   "explain": "Menschen orientieren sich an dem, was viele andere denken. Bots können diese Wahrnehmung künstlich verändern."
+  },
+  {
+   "id": "mbi-meinung9-26",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Zahlen wie Follower oder Likes lassen sich kaufen und sagen deshalb nicht sicher, wie beliebt etwas wirklich ist.",
+   "answer": true,
+   "explain": "Richtig. Es gibt Anbieter, die gefälschte Follower und Likes verkaufen."
+  },
+  {
+   "id": "mbi-meinung9-27",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche ethische Frage stellt sich beim Einsatz von KI für Nachrichtenempfehlungen?",
+   "options": [
+    "Wer trägt die Verantwortung, wenn Algorithmen bestimmte Gruppen benachteiligen?",
+    "Wie groß ist der Bildschirm?",
+    "Welche Farbe hat das Logo?",
+    "Wie lang ist das Netzkabel?"
+   ],
+   "answer": 0,
+   "explain": "Transparenz, Verantwortung und Diskriminierung sind zentrale Fragen: Wer legt die Regeln fest und wer prüft sie?"
+  },
+  {
+   "id": "mbi-meinung9-28",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was bedeutet algorithmische Verzerrung (Bias)?",
+   "options": [
+    "Das System bevorzugt oder benachteiligt bestimmte Gruppen, weil die Daten oder Regeln einseitig sind",
+    "Das System ist besonders schnell",
+    "Das System braucht wenig Strom",
+    "Das System hat keinen Fehler"
+   ],
+   "answer": 0,
+   "explain": "Lernt eine KI aus einseitigen Daten, übernimmt sie diese Einseitigkeit, ohne dass es jemand will."
+  },
+  {
+   "id": "mbi-meinung9-29",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Ein Algorithmus ist immer neutral, weil er nur rechnet.",
+   "answer": false,
+   "explain": "Falsch. Algorithmen werden von Menschen entworfen und mit Daten trainiert. Ziele und Daten beeinflussen, was herauskommt."
+  },
+  {
+   "id": "mbi-meinung9-30",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was kann Transparenz bei Empfehlungsalgorithmen bedeuten?",
+   "options": [
+    "Nutzende erfahren, nach welchen Kriterien Inhalte angezeigt werden",
+    "Die Plattform ist durchsichtig gestaltet",
+    "Der Quellcode darf nicht gelesen werden",
+    "Es gibt keine Werbung"
+   ],
+   "answer": 0,
+   "explain": "Wer weiß, wie Inhalte ausgewählt werden, kann sie besser einordnen und bewusster entscheiden."
+  },
+  {
+   "id": "mbi-meinung9-31",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was versteht man unter digitaler Teilhabe?",
+   "options": [
+    "die Möglichkeit, digitale Angebote zu nutzen und sich an gesellschaftlichen Prozessen zu beteiligen",
+    "den Besitz möglichst vieler Geräte",
+    "einen schnellen Prozessor",
+    "ein Passwort mit 20 Zeichen"
+   ],
+   "answer": 0,
+   "explain": "Teilhabe bedeutet, Zugang, Fähigkeiten und Möglichkeiten zu haben, online mitzureden, zu lernen und Angebote zu nutzen."
+  },
+  {
+   "id": "mbi-meinung9-32",
+   "topic": "meinung9",
+   "format": "match",
+   "q": "Ordne Beispiele den Formen digitaler Teilhabe zu.",
+   "pairs": [
+    [
+     "Online-Petition unterschreiben",
+     "politische Mitwirkung"
+    ],
+    [
+     "Lernplattform nutzen",
+     "Bildung"
+    ],
+    [
+     "Behördentermin online buchen",
+     "Zugang zu Verwaltung"
+    ],
+    [
+     "Kommentar in einer Debatte schreiben",
+     "Teilnahme an öffentlicher Diskussion"
+    ]
+   ],
+   "explain": "Digitale Angebote erweitern die Möglichkeiten, sich zu beteiligen, wenn alle Zugang und Kompetenz haben."
+  },
+  {
+   "id": "mbi-meinung9-33",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was hindert manche Menschen an digitaler Teilhabe?",
+   "options": [
+    "fehlender Internetzugang, fehlende Geräte oder fehlende Kenntnisse",
+    "zu viele Pixel",
+    "zu lange Passwörter",
+    "zu kurze Kabel"
+   ],
+   "answer": 0,
+   "explain": "Man spricht von einer „digitalen Spaltung“, wenn nicht alle gleiche Chancen haben."
+  },
+  {
+   "id": "mbi-meinung9-34",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Wenn Verwaltungsleistungen nur noch online möglich wären, würde das manche Menschen ausschließen.",
+   "answer": true,
+   "explain": "Richtig. Darum bleiben oft zusätzliche Wege bestehen, etwa persönliche Beratung."
+  },
+  {
+   "id": "mbi-meinung9-35",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen einer redaktionellen Auswahl und einer algorithmischen Auswahl von Nachrichten?",
+   "options": [
+    "Redaktion: Menschen entscheiden nach journalistischen Regeln. Algorithmus: Software wählt nach berechneten Kriterien, oft nach Interesse des Nutzers",
+    "Es gibt keinen Unterschied",
+    "Algorithmen sind immer unabhängig",
+    "Redaktionen arbeiten nur mit Zufall"
+   ],
+   "answer": 0,
+   "explain": "Beide Wege haben Vor- und Nachteile. Redaktionen können selbst Schwerpunkte setzen, Algorithmen zeigen individuell Passendes."
+  },
+  {
+   "id": "mbi-meinung9-36",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Kombination ergibt ein möglichst vollständiges Bild bei einer politischen Frage?",
+   "options": [
+    "mehrere Quellen mit unterschiedlichen Perspektiven vergleichen",
+    "nur die erste Treffer-Seite lesen",
+    "nur Beiträge von Freunden lesen",
+    "nur Videos mit vielen Likes ansehen"
+   ],
+   "answer": 0,
+   "explain": "Unterschiedliche Quellen zeigen unterschiedliche Schwerpunkte. Erst im Vergleich erkennt man, was fehlt."
+  },
+  {
+   "id": "mbi-meinung9-37",
+   "topic": "meinung9",
+   "format": "order",
+   "q": "Ordne die Schritte, wie in einer Filterblase die Auswahl immer einseitiger werden kann.",
+   "items": [
+    "Nutzerin klickt auf Beiträge zu einem Thema",
+    "Plattform speichert das Interesse im Profil",
+    "Algorithmus zeigt mehr ähnliche Beiträge",
+    "Nutzerin sieht kaum noch andere Sichtweisen",
+    "Das Profil verstärkt sich weiter"
+   ],
+   "explain": "Es entsteht eine Rückkopplung: Interesse führt zu mehr Passendem und das wiederum zu mehr Interesse."
+  },
+  {
+   "id": "mbi-meinung9-38",
+   "topic": "meinung9",
+   "format": "cloze",
+   "q": "Wenn zwei Personen bei der gleichen Suchanfrage unterschiedliche Treffer sehen, liegt das oft an der ___ der Ergebnisse.",
+   "gaps": [
+    [
+     "Personalisierung"
+    ]
+   ],
+   "explain": "Die Ergebnisse werden an Standort, Sprache und bisheriges Verhalten angepasst."
+  },
+  {
+   "id": "mbi-meinung9-39",
+   "topic": "meinung9",
+   "format": "cloze",
+   "q": "Ein Programm, das automatisch wie ein Mensch in sozialen Netzwerken schreibt, heißt Social ___.",
+   "gaps": [
+    [
+     "Bot",
+     "Botnetz"
+    ]
+   ],
+   "explain": "Bots können Beiträge in großer Zahl veröffentlichen und Stimmung vortäuschen."
+  },
+  {
+   "id": "mbi-meinung9-40",
+   "topic": "meinung9",
+   "format": "short",
+   "q": "Wie nennt man Bilder, Videos oder Tonaufnahmen, die mit KI täuschend echt gefälscht wurden?",
+   "answers": [
+    "Deepfake",
+    "Deepfakes",
+    "Deep Fake"
+   ],
+   "explain": "Der Name verbindet „Deep Learning“ und „Fake“."
+  },
+  {
+   "id": "mbi-meinung9-41",
+   "topic": "meinung9",
+   "format": "short",
+   "q": "Wie nennt man die schnelle, massenhafte Verbreitung eines Beitrags im Netz?",
+   "answers": [
+    "Viralität",
+    "viral",
+    "Viralität eines Beitrags",
+    "Viral gehen"
+   ],
+   "explain": "Wie ein Virus verbreitet sich der Beitrag, weil viele ihn teilen."
+  },
+  {
+   "id": "mbi-meinung9-42",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Wer Beiträge ohne Prüfung weiterleitet, hilft möglicherweise, Falschinformationen zu verbreiten.",
+   "answer": true,
+   "explain": "Richtig. Jede Weiterleitung vergrößert die Reichweite, auch bei falschen Inhalten."
+  },
+  {
+   "id": "mbi-meinung9-43",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Personalisierte Werbung beruht darauf, dass Daten über das Verhalten einer Person gesammelt und ausgewertet werden.",
+   "answer": true,
+   "explain": "Richtig. Je mehr eine Plattform über Interessen weiß, desto gezielter kann sie Werbung ausspielen."
+  },
+  {
+   "id": "mbi-meinung9-44",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Wie kann Jonas erkennen, ob ein Beitrag emotional inszeniert ist, um Reaktionen zu erzeugen?",
+   "options": [
+    "Auffällige Wörter, Ausrufezeichen, Schreckensbilder und Aufrufe zum sofortigen Teilen",
+    "Der Beitrag enthält Quellenangaben",
+    "Der Beitrag ist ruhig formuliert",
+    "Der Beitrag hat ein Impressum"
+   ],
+   "answer": 0,
+   "explain": "Starke Emotionen sollen schnelle Reaktionen auslösen. Das ist ein Warnsignal, nachzudenken und zu prüfen."
+  },
+  {
+   "id": "mbi-meinung9-45",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Aussage über „Social Media als Nachrichtenquelle“ stimmt?",
+   "options": [
+    "Dort mischen sich geprüfte Nachrichten mit Meinungen, Werbung und Falschmeldungen",
+    "Dort steht nur Geprüftes",
+    "Dort gibt es nie Werbung",
+    "Dort arbeitet immer eine Redaktion"
+   ],
+   "answer": 0,
+   "explain": "Soziale Netzwerke sind ein Verteiler, kein Garant für geprüfte Inhalte."
+  },
+  {
+   "id": "mbi-meinung9-46",
+   "topic": "meinung9",
+   "format": "tf",
+   "q": "Je mehr verschiedene unabhängige Quellen eine Aussage bestätigen, desto eher kann man ihr vertrauen.",
+   "answer": true,
+   "explain": "Richtig. Unabhängige Bestätigung durch mehrere Quellen verringert das Risiko, auf einen Einzelfehler oder eine Fälschung hereinzufallen."
+  },
+  {
+   "id": "mbi-meinung9-47",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Warum ist eine chronologische Anzeige der Beiträge (neueste zuerst) weniger anfällig für Filterblasen?",
+   "options": [
+    "Es wird nicht nach vermutetem Interesse sortiert, sondern nach Zeit",
+    "Sie zeigt nur Werbung",
+    "Sie löscht alte Beiträge",
+    "Sie ist schneller"
+   ],
+   "answer": 0,
+   "explain": "Ohne Personalisierung entscheidet nicht das Profil, was oben steht. Man sieht auch Beiträge, die nicht zu den bisherigen Vorlieben passen."
+  },
+  {
+   "id": "mbi-meinung9-48",
+   "topic": "meinung9",
+   "format": "mc",
+   "q": "Welche Frage hilft, die Absicht hinter einem Online-Beitrag zu erkennen?",
+   "options": [
+    "Wer hat den Beitrag erstellt und was könnte er damit erreichen wollen?",
+    "Wie viele Zeichen hat der Beitrag?",
+    "Welche Farbe hat der Hintergrund?",
+    "Wie spät wurde er hochgeladen?"
+   ],
+   "answer": 0,
+   "explain": "Hinter Beiträgen stehen Interessen wie Information, Werbung oder Einfluss auf Meinungen. Wer sie sucht, kann besser einordnen."
+  },
+  {
+   "id": "mbi-meinung9-49",
+   "topic": "meinung9",
+   "format": "free",
+   "q": "Erkläre mit eigenen Worten, wie eine Filterblase entsteht, und nenne zwei Dinge, die du selbst tun kannst, um dein Bild einer Sache zu erweitern.",
+   "model": "Plattform sammelt Daten über Klicks und Interessen, zeigt mehr Ähnliches, andere Sichtweisen kommen kaum vor. Gegenmaßnahmen: verschiedene Quellen und Medien nutzen, Tracking einschränken, bewusst andere Meinungen lesen, Quellen vergleichen.",
+   "criteria": "Nennt Datensammlung, Personalisierung und Rückkopplung; mindestens zwei sinnvolle eigene Maßnahmen.",
+   "explain": ""
+  },
+  {
+   "id": "mbi-desinfo9-01",
+   "topic": "desinfo9",
+   "format": "match",
+   "q": "Ordne die Begriffe ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "Fehlinformation",
+     "falsche Information, die ohne Absicht verbreitet wird"
+    ],
+    [
+     "Desinformation",
+     "bewusst verbreitete Falschinformation"
+    ],
+    [
+     "Satire",
+     "übertriebene Darstellung zur Kritik oder Unterhaltung"
+    ],
+    [
+     "Gerücht",
+     "unbestätigte Information, die weitererzählt wird"
+    ]
+   ],
+   "explain": "Entscheidend ist die Absicht: Wer bewusst täuscht, betreibt Desinformation, wer sich irrt, verbreitet Fehlinformation."
+  },
+  {
+   "id": "mbi-desinfo9-02",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welches Ziel verfolgt Desinformation häufig?",
+   "options": [
+    "Meinungen beeinflussen, Verunsicherung oder Misstrauen erzeugen",
+    "Bilder verkleinern",
+    "Speicher sparen",
+    "Texte korrigieren"
+   ],
+   "answer": 0,
+   "explain": "Sie soll gezielt Wirkung erzielen, etwa Stimmung machen, Ängste schüren oder Vertrauen in Institutionen schwächen."
+  },
+  {
+   "id": "mbi-desinfo9-03",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was ist ein typisches Merkmal reißerischer Falschmeldungen?",
+   "options": [
+    "starke Gefühle wie Wut oder Angst, aber keine überprüfbaren Quellen",
+    "ein Impressum und Quellenangaben",
+    "sachliche Sprache und Datumsangabe",
+    "mehrere Experten, die sich äußern"
+   ],
+   "answer": 0,
+   "explain": "Emotionen sollen schnelles Teilen auslösen, bevor jemand prüft."
+  },
+  {
+   "id": "mbi-desinfo9-04",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Überschrift ist am ehesten Clickbait?",
+   "options": [
+    "„Das glaubst du nicht! Dieser Trick verändert ALLES!“",
+    "„Stadtrat beschließt neuen Radweg“",
+    "„Wetter am Wochenende: Regen im Norden“",
+    "„Schule eröffnet Bibliothek neu“"
+   ],
+   "answer": 0,
+   "explain": "Clickbait verspricht Spannung, nennt aber keine Information. Der Inhalt enttäuscht oft."
+  },
+  {
+   "id": "mbi-desinfo9-05",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Frage gehört zur Quellenprüfung?",
+   "options": [
+    "Wer hat das veröffentlicht und woher stammen die Angaben?",
+    "Wie bunt ist die Seite?",
+    "Wie viele Anzeigen gibt es?",
+    "Wie groß ist die Schrift?"
+   ],
+   "answer": 0,
+   "explain": "Urheber, Datum, Belege und Interessen sind wichtige Prüfpunkte."
+  },
+  {
+   "id": "mbi-desinfo9-06",
+   "topic": "desinfo9",
+   "format": "order",
+   "q": "Ordne die Schritte beim Überprüfen einer verdächtigen Meldung.",
+   "items": [
+    "Meldung nicht sofort teilen",
+    "Quelle und Datum prüfen",
+    "mit seriösen Quellen oder Faktenchecks vergleichen",
+    "Bild oder Video per Rückwärtssuche prüfen",
+    "erst dann entscheiden, ob man teilt oder meldet"
+   ],
+   "explain": "Erst prüfen, dann teilen. Jede zusätzliche Quelle erhöht die Sicherheit."
+  },
+  {
+   "id": "mbi-desinfo9-07",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was kann eine Rückwärts-Bildersuche zeigen?",
+   "options": [
+    "wo und wann ein Bild schon früher im Netz erschienen ist",
+    "wie viele Pixel ein Bild hat",
+    "wer das Bild bearbeitet hat, mit Sicherheit",
+    "ob das Bild schön ist"
+   ],
+   "answer": 0,
+   "explain": "Oft stellt sich heraus, dass ein „aktuelles“ Foto in Wahrheit alt ist oder zu einem ganz anderen Ereignis gehört."
+  },
+  {
+   "id": "mbi-desinfo9-08",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Ein altes Foto kann in einem neuen Zusammenhang gezeigt werden, um etwas Falsches zu behaupten.",
+   "answer": true,
+   "explain": "Richtig. Das ist ein häufiger Trick: echtes Bild, falscher Zusammenhang."
+  },
+  {
+   "id": "mbi-desinfo9-09",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was sind Faktencheck-Seiten?",
+   "options": [
+    "Redaktionen oder Organisationen, die Behauptungen überprüfen und ihre Ergebnisse veröffentlichen",
+    "Seiten mit Rezepten",
+    "Anbieter für Videospiele",
+    "Dienste für Passwörter"
+   ],
+   "answer": 0,
+   "explain": "Faktenchecks nennen ihre Belege und Quellen offen. Man kann ihre Arbeit nachvollziehen."
+  },
+  {
+   "id": "mbi-desinfo9-10",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Nur weil eine Webseite professionell gestaltet ist, enthält sie auch zuverlässige Informationen.",
+   "answer": false,
+   "explain": "Falsch. Schöne Gestaltung sagt nichts über die Qualität aus. Entscheidend sind Urheber, Belege und Unabhängigkeit."
+  },
+  {
+   "id": "mbi-desinfo9-11",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was verrät das Impressum einer Webseite?",
+   "options": [
+    "wer für den Inhalt verantwortlich ist",
+    "wie schnell die Seite lädt",
+    "wie viele Besucher sie hat",
+    "welche Farben sie nutzt"
+   ],
+   "answer": 0,
+   "explain": "In Deutschland müssen die meisten Webseiten ein Impressum mit Namen und Anschrift haben. Fehlt es, ist Vorsicht angebracht."
+  },
+  {
+   "id": "mbi-desinfo9-12",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was ist mit „Quellenvielfalt“ gemeint?",
+   "options": [
+    "Man nutzt mehrere unabhängige Quellen mit unterschiedlichen Blickwinkeln",
+    "Man zitiert viele Seiten derselben Firma",
+    "Man liest eine Quelle mehrmals",
+    "Man nutzt nur Videos"
+   ],
+   "answer": 0,
+   "explain": "Mehrere unabhängige Quellen ergeben ein belastbareres Bild."
+  },
+  {
+   "id": "mbi-desinfo9-13",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Mehrere Webseiten, die alle denselben Text abgeschrieben haben, zählen als mehrere unabhängige Quellen.",
+   "answer": false,
+   "explain": "Falsch. Wenn alle von derselben Ursprungsquelle abschreiben, ist es faktisch nur eine Quelle."
+  },
+  {
+   "id": "mbi-desinfo9-14",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Wie prüft man das Interesse hinter einer Quelle?",
+   "options": [
+    "fragen, wer von der Aussage profitiert und wer die Seite finanziert",
+    "die Schriftgröße vergleichen",
+    "die Zahl der Bilder zählen",
+    "den Namen der Domain buchstabieren"
+   ],
+   "answer": 0,
+   "explain": "Auch seriöse Quellen haben Interessen. Wer sie kennt, kann Aussagen besser einordnen."
+  },
+  {
+   "id": "mbi-desinfo9-15",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was bedeutet Primärquelle?",
+   "options": [
+    "ursprüngliches Dokument oder Zeugnis, z. B. Studie, Gesetzestext, Originalrede",
+    "Zusammenfassung durch andere",
+    "ein Kommentar in sozialen Netzen",
+    "eine Bildunterschrift"
+   ],
+   "answer": 0,
+   "explain": "Sekundärquellen berichten über Primärquellen. Je näher man am Ursprung ist, desto weniger Verfälschung gibt es."
+  },
+  {
+   "id": "mbi-desinfo9-16",
+   "topic": "desinfo9",
+   "format": "match",
+   "q": "Ordne jede Quelle ihrer Art zu.",
+   "pairs": [
+    [
+     "Originalstudie einer Universität",
+     "Primärquelle aus der Forschung"
+    ],
+    [
+     "Zeitungsartikel über die Studie",
+     "Sekundärquelle aus den Medien"
+    ],
+    [
+     "Gesetzestext im Bundesgesetzblatt",
+     "Primärquelle aus dem Recht"
+    ],
+    [
+     "Lexikonartikel",
+     "Sekundärquelle als Nachschlagewerk"
+    ]
+   ],
+   "explain": "Primärquellen sind Originale, Sekundärquellen fassen sie zusammen oder deuten sie. Sie sind nützlich, aber ein Schritt vom Original entfernt."
+  },
+  {
+   "id": "mbi-desinfo9-17",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was ist Hatespeech (Hassrede)?",
+   "options": [
+    "Äußerungen, die Menschen wegen ihrer Herkunft, Religion, ihres Geschlechts oder Ähnlichem abwerten oder bedrohen",
+    "eine Form von Satire",
+    "ein Spielmodus",
+    "ein Fehler im Browser"
+   ],
+   "answer": 0,
+   "explain": "Hassrede richtet sich gegen Gruppen oder Personen als Ganzes. Sie kann strafbar sein, z. B. als Volksverhetzung oder Bedrohung."
+  },
+  {
+   "id": "mbi-desinfo9-18",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Beleidigungen und Bedrohungen im Internet können strafbar sein, auch wenn man sie nur schreibt.",
+   "answer": true,
+   "explain": "Richtig. Online gelten dieselben Strafgesetze wie im Alltag."
+  },
+  {
+   "id": "mbi-desinfo9-19",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Du siehst einen hasserfüllten Kommentar unter einem Beitrag. Was ist eine sinnvolle Reaktion?",
+   "options": [
+    "melden, Beweise sichern (z. B. Screenshot) und gegebenenfalls sachlich widersprechen oder Hilfe holen",
+    "mitmachen und noch eins draufsetzen",
+    "ignorieren und weiterteilen",
+    "den Absender mit Beleidigungen antworten"
+   ],
+   "answer": 0,
+   "explain": "Melden und Sichern der Beweise helfen. Auf Beleidigungen mit Beleidigungen zu antworten, verschlimmert die Lage."
+  },
+  {
+   "id": "mbi-desinfo9-20",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was bedeutet Netiquette?",
+   "options": [
+    "Verhaltensregeln für respektvollen Umgang im Internet",
+    "eine Schriftart",
+    "ein Netzwerkkabel",
+    "ein Passwortmanager"
+   ],
+   "answer": 0,
+   "explain": "Netiquette = Netz + Etikette, also höfliche Regeln für Chats, Foren und Kommentare."
+  },
+  {
+   "id": "mbi-desinfo9-21",
+   "topic": "desinfo9",
+   "format": "match",
+   "q": "Ordne den Verstoß der passenden Reaktion zu.",
+   "pairs": [
+    [
+     "Beleidigender Kommentar",
+     "bei der Plattform melden"
+    ],
+    [
+     "Drohung gegen eine Person",
+     "Anzeige bei der Polizei erwägen und Beweise sichern"
+    ],
+    [
+     "Verdächtige Nachricht mit Link",
+     "nicht anklicken und löschen"
+    ],
+    [
+     "Persönliche Beschimpfung im Klassenchat",
+     "Vertrauenslehrkraft informieren"
+    ]
+   ],
+   "explain": "Verschiedene Verstöße brauchen verschiedene Wege. Wichtig ist, nicht allein damit zu bleiben."
+  },
+  {
+   "id": "mbi-desinfo9-22",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Warum ist es sinnvoll, Beweise wie Screenshots zu sichern, bevor man einen Beitrag meldet?",
+   "options": [
+    "Der Beitrag kann später gelöscht werden, und man braucht einen Beleg",
+    "Screenshots sind verboten",
+    "Das verbessert die Reichweite",
+    "Das spart Datenvolumen"
+   ],
+   "answer": 0,
+   "explain": "Ohne Beleg kann man später kaum nachweisen, was geschrieben wurde. Persönliche Daten Dritter sollte man nicht weiterverbreiten."
+  },
+  {
+   "id": "mbi-desinfo9-23",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Cybermobbing hört auf, sobald man das Handy ausschaltet, und hat deshalb kaum Folgen.",
+   "answer": false,
+   "explain": "Falsch. Beiträge können dauerhaft sichtbar sein und sich schnell verbreiten. Betroffene leiden oft stark, auch wenn das Gerät aus ist."
+  },
+  {
+   "id": "mbi-desinfo9-24",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Wo kann ein Kind oder Jugendlicher anonym Hilfe bei Online-Problemen bekommen?",
+   "options": [
+    "bei Beratungsstellen wie der „Nummer gegen Kummer“ oder bei Vertrauenslehrkräften",
+    "nur im Chat der Täter",
+    "bei keinem",
+    "nur bei Werbung"
+   ],
+   "answer": 0,
+   "explain": "Hilfe ist kostenlos und oft anonym. Man sollte nicht schweigen, wenn man betroffen ist oder etwas beobachtet."
+  },
+  {
+   "id": "mbi-desinfo9-25",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Wie kann man als Zuschauer von Mobbing im Netz helfen?",
+   "options": [
+    "Betroffene unterstützen, den Beitrag melden und nicht weiterverbreiten",
+    "Beitrag teilen",
+    "kommentieren und mitlachen",
+    "nichts tun und wegsehen"
+   ],
+   "answer": 0,
+   "explain": "Wer nicht mitmacht und Hilfe holt, verhindert, dass sich die Situation verschärft."
+  },
+  {
+   "id": "mbi-desinfo9-26",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Merkmale zeigt oft politisch motivierte Propaganda?",
+   "options": [
+    "Einfache Feindbilder, starke Emotionen und Aufrufe zum Handeln ohne Belege",
+    "ausgewogene Darstellung mit Quellen",
+    "nüchterne Statistiken",
+    "Hinweise auf Gegenpositionen"
+   ],
+   "answer": 0,
+   "explain": "Propaganda will überzeugen, nicht informieren. Sie vereinfacht stark und blendet Gegenargumente aus."
+  },
+  {
+   "id": "mbi-desinfo9-27",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Gestaltungsmittel nutzen politische Videos häufig, um Wirkung zu erzeugen?",
+   "options": [
+    "Musik, schnelle Schnitte, Symbole und emotionale Bilder",
+    "ein leerer Hintergrund",
+    "Texte in kleiner Schrift",
+    "Fußnoten mit Quellen"
+   ],
+   "answer": 0,
+   "explain": "Bild, Ton und Schnitt wirken auf Gefühle. Wer das erkennt, kann die Botschaft kritischer prüfen."
+  },
+  {
+   "id": "mbi-desinfo9-28",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Bei politischen Videos lohnt es sich zu fragen, wer sie veröffentlicht und welches Ziel er hat.",
+   "answer": true,
+   "explain": "Richtig. Urheber und Absicht entscheiden, wie man Aussagen einordnet."
+  },
+  {
+   "id": "mbi-desinfo9-29",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welcher Zusatz macht eine Statistik besonders verdächtig?",
+   "options": [
+    "Es fehlen Angaben zu Quelle, Zeitraum und Stichprobe",
+    "Die Quelle ist genannt",
+    "Der Zeitraum ist erklärt",
+    "Die Achsen sind beschriftet"
+   ],
+   "answer": 0,
+   "explain": "Ohne diese Angaben kann man die Zahl nicht prüfen. Auch abgeschnittene Achsen können täuschen."
+  },
+  {
+   "id": "mbi-desinfo9-30",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Ein Diagramm, dessen Achse nicht bei 0 beginnt, kann Unterschiede größer aussehen lassen, als sie sind.",
+   "answer": true,
+   "explain": "Richtig. Das ist ein beliebter Trick, um Wirkung zu erzeugen. Deshalb Achsen immer genau ansehen."
+  },
+  {
+   "id": "mbi-desinfo9-31",
+   "topic": "desinfo9",
+   "format": "cloze",
+   "q": "Eine absichtlich verbreitete Falschinformation nennt man ___.",
+   "gaps": [
+    [
+     "Desinformation",
+     "Desinformationen"
+    ]
+   ],
+   "explain": "Fehlinformation ist dagegen unabsichtlich."
+  },
+  {
+   "id": "mbi-desinfo9-32",
+   "topic": "desinfo9",
+   "format": "cloze",
+   "q": "Respektvolle Regeln für das Miteinander im Netz heißen ___.",
+   "gaps": [
+    [
+     "Netiquette"
+    ]
+   ],
+   "explain": "Auch online gilt: Man sollte so schreiben, wie man es persönlich sagen würde."
+  },
+  {
+   "id": "mbi-desinfo9-33",
+   "topic": "desinfo9",
+   "format": "short",
+   "q": "Wie nennt man erfundene oder irreführende Meldungen, die wie echte Nachrichten aussehen (englischer Begriff)?",
+   "answers": [
+    "Fake News",
+    "Fake-News",
+    "Fakenews"
+   ],
+   "explain": "„Fake News“ sollen glaubwürdig wirken, sind aber falsch oder verdreht."
+  },
+  {
+   "id": "mbi-desinfo9-34",
+   "topic": "desinfo9",
+   "format": "short",
+   "q": "Welche Angabe auf einer Webseite nennt die verantwortliche Person oder Organisation (ein Wort)?",
+   "answers": [
+    "Impressum"
+   ],
+   "explain": "Das Impressum ist in Deutschland für viele Seiten vorgeschrieben."
+  },
+  {
+   "id": "mbi-desinfo9-35",
+   "topic": "desinfo9",
+   "format": "short",
+   "q": "Wie nennt man Beleidigungen und Schikane über das Internet, die über längere Zeit gegen eine Person gerichtet sind?",
+   "answers": [
+    "Cybermobbing",
+    "Cyber-Mobbing",
+    "Mobbing"
+   ],
+   "explain": "Cybermobbing findet in Chats, sozialen Netzwerken oder Spielen statt und kann sehr belasten."
+  },
+  {
+   "id": "mbi-desinfo9-36",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Wie erkennt man einen Phishing-Link in einer Nachricht am ehesten?",
+   "options": [
+    "Die Adresse passt nicht zum angeblichen Absender und es wird zu schnellem Handeln gedrängt",
+    "Die Nachricht ist kurz",
+    "Der Absender kennt deinen Vornamen",
+    "Die Nachricht enthält ein Bild"
+   ],
+   "answer": 0,
+   "explain": "Phishing will an Zugangsdaten kommen. Warnzeichen: seltsame Adressen, Zeitdruck, Drohungen oder Gewinnversprechen."
+  },
+  {
+   "id": "mbi-desinfo9-37",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Ein Beitrag behauptet: „Wissenschaftler haben bewiesen …“ ohne Namen. Was ist sinnvoll?",
+   "options": [
+    "nach der konkreten Studie oder Institution suchen",
+    "es sofort glauben",
+    "es anderen weitererzählen",
+    "es für falsch erklären, ohne zu prüfen"
+   ],
+   "answer": 0,
+   "explain": "Vage Berufung auf „Experten“ ist ein Warnzeichen. Gute Quellen nennen Namen, Institut und Veröffentlichung."
+  },
+  {
+   "id": "mbi-desinfo9-38",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Auswirkung kann Desinformation vor Wahlen haben?",
+   "options": [
+    "Sie kann das Vertrauen in Wahlen und demokratische Institutionen schwächen",
+    "Sie verkürzt die Wahlzeit",
+    "Sie macht die Wahl günstiger",
+    "Sie ändert die Wahlkreise"
+   ],
+   "answer": 0,
+   "explain": "Wer falsche Behauptungen glaubt, trifft möglicherweise falsche Entscheidungen oder misstraut dem gesamten Verfahren."
+  },
+  {
+   "id": "mbi-desinfo9-39",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Medienkompetenz heißt auch, sich zu fragen, ob die eigenen Gefühle bei einer Meldung gezielt angesprochen werden.",
+   "answer": true,
+   "explain": "Richtig. Wer starke Reaktionen bemerkt, sollte innehalten und prüfen."
+  },
+  {
+   "id": "mbi-desinfo9-40",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was ist eine sinnvolle Planung für ein eigenes Medienprodukt, z. B. ein Aufklärungsvideo zu Desinformation?",
+   "options": [
+    "Ziel, Zielgruppe, Aussage und Quellen festlegen, dann Drehbuch und Umsetzung",
+    "gleich losfilmen ohne Plan",
+    "nur Musik aussuchen",
+    "das Produkt von einer KI komplett übernehmen lassen"
+   ],
+   "answer": 0,
+   "explain": "Gute Medienprodukte beginnen mit Ziel und Zielgruppe. Danach folgen Planung, Umsetzung, Prüfung und Präsentation."
+  },
+  {
+   "id": "mbi-desinfo9-41",
+   "topic": "desinfo9",
+   "format": "order",
+   "q": "Ordne die Phasen der Entstehung eines Medienprodukts.",
+   "items": [
+    "Idee und Ziel festlegen",
+    "Material und Quellen sammeln",
+    "Entwurf oder Drehbuch erstellen",
+    "Produzieren und gestalten",
+    "Präsentieren und Rückmeldungen auswerten"
+   ],
+   "explain": "Planen, Produzieren und Auswerten bilden den Kreislauf der Projektarbeit."
+  },
+  {
+   "id": "mbi-desinfo9-42",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Was gehört bei einem eigenen Medienprodukt zum Urheberrecht?",
+   "options": [
+    "Bilder, Musik und Texte nur mit Erlaubnis oder freier Lizenz nutzen und Quellen nennen",
+    "alles aus dem Netz frei verwenden",
+    "Quellen weglassen",
+    "Bilder von anderen mit eigenem Namen versehen"
+   ],
+   "answer": 0,
+   "explain": "Fremde Werke sind meist geschützt. Freie Lizenzen wie Creative Commons erlauben Nutzung unter Bedingungen."
+  },
+  {
+   "id": "mbi-desinfo9-43",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Eigenschaft sollte eine Quelle für eine Facharbeit möglichst haben?",
+   "options": [
+    "nachprüfbar, aktuell und von erkennbaren Urhebern",
+    "anonym und ohne Datum",
+    "nur Meinung ohne Belege",
+    "nur Bilder"
+   ],
+   "answer": 0,
+   "explain": "Nachprüfbarkeit ist die Grundlage wissenschaftlichen Arbeitens."
+  },
+  {
+   "id": "mbi-desinfo9-44",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Auch seriöse Medien machen manchmal Fehler und veröffentlichen Korrekturen.",
+   "answer": true,
+   "explain": "Richtig. Seriöse Quellen zeichnen sich dadurch aus, dass sie Fehler öffentlich korrigieren."
+  },
+  {
+   "id": "mbi-desinfo9-45",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Frage gehört nicht zur Prüfung der Glaubwürdigkeit?",
+   "options": [
+    "Wie viele Likes hat der Beitrag?",
+    "Wer ist der Autor?",
+    "Gibt es Belege?",
+    "Wann wurde es veröffentlicht?"
+   ],
+   "answer": 0,
+   "explain": "Likes zeigen Beliebtheit, nicht Wahrheit. Autor, Belege und Datum sind echte Prüfkriterien."
+  },
+  {
+   "id": "mbi-desinfo9-46",
+   "topic": "desinfo9",
+   "format": "tf",
+   "q": "Satire ist keine Desinformation, wenn sie erkennbar übertreibt, kann aber ohne den Zusammenhang für echt gehalten werden.",
+   "answer": true,
+   "explain": "Richtig. Satire will überspitzen und kritisieren. Aus dem Zusammenhang gerissen glauben manche Menschen sie trotzdem."
+  },
+  {
+   "id": "mbi-desinfo9-47",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Welche Aussage über Quellenprüfung mit KI-Chatbots stimmt?",
+   "options": [
+    "Antworten sollte man mit Primär- oder seriösen Quellen gegenprüfen",
+    "Chatbots nennen immer echte Quellen",
+    "Chatbot-Antworten sind amtlich geprüft",
+    "Eine zweite Quelle ist überflüssig"
+   ],
+   "answer": 0,
+   "explain": "Chatbots können Fehler und erfundene Quellen enthalten. Prüfen bleibt Aufgabe der Nutzerin oder des Nutzers."
+  },
+  {
+   "id": "mbi-desinfo9-48",
+   "topic": "desinfo9",
+   "format": "mc",
+   "q": "Warum verbreiten sich Falschmeldungen oft schneller als Richtigstellungen?",
+   "options": [
+    "Sie sind meist überraschender und emotionaler, Richtigstellungen sind sachlicher",
+    "Sie sind kürzer als Richtigstellungen",
+    "Sie werden automatisch bevorzugt, weil sie falsch sind",
+    "Das ist nur Zufall"
+   ],
+   "answer": 0,
+   "explain": "Überraschung und Empörung sorgen für Aufmerksamkeit. Nüchterne Korrekturen erreichen oft weniger Menschen."
+  },
+  {
+   "id": "mbi-desinfo9-49",
+   "topic": "desinfo9",
+   "format": "free",
+   "q": "Wähle eine aktuelle Meldung (oder eine erfundene Beispielmeldung) und beschreibe in fünf Schritten, wie du sie auf Glaubwürdigkeit prüfst.",
+   "model": "Etwa: 1. Wer hat es veröffentlicht? 2. Datum prüfen. 3. Belege und Quellen suchen. 4. Mit anderen unabhängigen Quellen oder Faktencheck vergleichen. 5. Bilder per Rückwärtssuche prüfen und eigene Gefühle beachten.",
+   "criteria": "Mindestens vier nachvollziehbare Prüfschritte (Urheber, Datum, Belege, Vergleich mit weiteren Quellen).",
+   "explain": ""
+  },
+  {
+   "id": "mbi-spiele10-01",
+   "topic": "spiele10",
+   "format": "match",
+   "q": "Ordne die Spielmodi ihrer Beschreibung zu.",
+   "pairs": [
+    [
+     "Einzelspielermodus",
+     "Eine Person spielt allein gegen das Spiel"
+    ],
+    [
+     "Mehrspielermodus",
+     "Mehrere Personen spielen zusammen oder gegeneinander"
+    ],
+    [
+     "kooperativ",
+     "Spielende verfolgen ein gemeinsames Ziel"
+    ],
+    [
+     "kompetitiv",
+     "Spielende treten gegeneinander an"
+    ]
+   ],
+   "explain": "Viele Spiele bieten mehrere Modi. Kooperativ bedeutet zusammenarbeiten, kompetitiv gegeneinander antreten."
+  },
+  {
+   "id": "mbi-spiele10-02",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was bedeutet „online“ bei einem Computerspiel?",
+   "options": [
+    "Das Spiel braucht eine Internetverbindung oder nutzt sie zum Spielen mit anderen",
+    "Das Spiel hat besonders gute Grafik",
+    "Das Spiel läuft nur auf Konsolen",
+    "Das Spiel ist kostenlos"
+   ],
+   "answer": 0,
+   "explain": "Online-Spiele senden Daten über das Netz, etwa für Mehrspielermodus, Updates oder Speicherstände."
+  },
+  {
+   "id": "mbi-spiele10-03",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Welches Spiel kann man in der Regel ohne Internetverbindung spielen?",
+   "options": [
+    "ein Offline-Spiel",
+    "ein reines Online-Spiel",
+    "ein Spiel mit Onlinezwang",
+    "ein Cloud-Spiel"
+   ],
+   "answer": 0,
+   "explain": "Offline-Spiele laufen komplett auf dem Gerät. Bei Onlinezwang muss die Verbindung dauerhaft bestehen."
+  },
+  {
+   "id": "mbi-spiele10-04",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was ist mit „Onlinezwang“ bei Spielen gemeint?",
+   "options": [
+    "Das Spiel funktioniert nur mit bestehender Internetverbindung",
+    "Man muss mindestens eine Stunde täglich spielen",
+    "Man muss Freunde einladen",
+    "Man darf nicht offline sein"
+   ],
+   "answer": 0,
+   "explain": "Das kann für Kopierschutz, Mehrspieler-Funktionen oder Datensammlung genutzt werden und ist für Spielende oft ein Nachteil."
+  },
+  {
+   "id": "mbi-spiele10-05",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was bedeutet „Free-to-play“?",
+   "options": [
+    "Das Spiel kann kostenlos gestartet werden, Einnahmen kommen aus Werbung oder Käufen im Spiel",
+    "Das Spiel ist rechtlich frei",
+    "Das Spiel hat keine Regeln",
+    "Das Spiel kostet immer einmalig Geld"
+   ],
+   "answer": 0,
+   "explain": "Kostenlos heißt nicht ohne Kosten. Viele Anbieter verdienen über Zusatzkäufe, Werbung oder Daten."
+  },
+  {
+   "id": "mbi-spiele10-06",
+   "topic": "spiele10",
+   "format": "match",
+   "q": "Ordne den Geschäftsmodellen die passende Beschreibung zu.",
+   "pairs": [
+    [
+     "Einmalkauf",
+     "Man zahlt einmal und besitzt das Spiel"
+    ],
+    [
+     "Abonnement",
+     "Man zahlt regelmäßig für den Zugang"
+    ],
+    [
+     "In-App-Kauf",
+     "Man zahlt im Spiel für Zusatzinhalte"
+    ],
+    [
+     "Werbefinanzierung",
+     "Der Anbieter verdient an eingeblendeter Werbung"
+    ]
+   ],
+   "explain": "Es gibt viele Wege, mit Spielen Geld zu verdienen. Welcher gewählt wird, beeinflusst auch das Spieldesign."
+  },
+  {
+   "id": "mbi-spiele10-07",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was ist „Pay to win“?",
+   "options": [
+    "Spielvorteile lassen sich mit echtem Geld kaufen, sodass zahlende Spielende im Vorteil sind",
+    "ein Preisausschreiben",
+    "ein Turnier mit Preisen",
+    "ein Zahlungsdienst"
+   ],
+   "answer": 0,
+   "explain": "Das kann Wettbewerb unfair machen, weil nicht Können, sondern Geld entscheidet."
+  },
+  {
+   "id": "mbi-spiele10-08",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was sind Lootboxen?",
+   "options": [
+    "Zufallsbehälter, die man gegen Geld oder Spielwährung öffnet und deren Inhalt vorher unbekannt ist",
+    "Kisten mit Hardware",
+    "Lagerräume für Spielstände",
+    "Werbepakete"
+   ],
+   "answer": 0,
+   "explain": "Der Reiz liegt in der Überraschung. Weil der Gewinn vom Zufall abhängt, werden sie oft mit Glücksspiel verglichen."
+  },
+  {
+   "id": "mbi-spiele10-09",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Lootboxen funktionieren ähnlich wie Glücksspiel, weil man Geld für einen zufälligen Gewinn einsetzt.",
+   "answer": true,
+   "explain": "Richtig. Darum werden sie in manchen Ländern streng reguliert oder diskutiert, besonders wegen des Jugendschutzes."
+  },
+  {
+   "id": "mbi-spiele10-10",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was sind „Streaks“ in Apps und Spielen?",
+   "options": [
+    "Serien täglicher Nutzung, die belohnt werden und bei einer Pause verfallen",
+    "Videos von Spielen",
+    "Fehlermeldungen",
+    "Rabatte"
+   ],
+   "answer": 0,
+   "explain": "Die Angst, die Serie zu verlieren, bindet Spielende. Das kann zu Zwang statt Spaß führen."
+  },
+  {
+   "id": "mbi-spiele10-11",
+   "topic": "spiele10",
+   "format": "match",
+   "q": "Ordne den Mechanismus dem Ziel des Anbieters zu.",
+   "pairs": [
+    [
+     "Tägliche Belohnung",
+     "häufige Rückkehr der Spielenden fördern"
+    ],
+    [
+     "Zeitlich begrenztes Angebot",
+     "schnelle Kaufentscheidung auslösen"
+    ],
+    [
+     "Rangliste",
+     "Vergleich und Wettbewerb anregen"
+    ],
+    [
+     "Fortschrittsbalken",
+     "zum Weiterspielen motivieren"
+    ]
+   ],
+   "explain": "Viele Spielmechaniken sind gezielt darauf angelegt, Aufmerksamkeit und Spielzeit zu erhöhen."
+  },
+  {
+   "id": "mbi-spiele10-12",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Warum können Zeitlimits bei Angeboten („Nur noch 2 Stunden!“) problematisch sein?",
+   "options": [
+    "Sie erzeugen Druck und verleiten zu schnellen Käufen",
+    "Sie sind verboten",
+    "Sie sparen Strom",
+    "Sie verbessern die Grafik"
+   ],
+   "answer": 0,
+   "explain": "Künstliche Verknappung nutzt aus, dass Menschen Angst haben, etwas zu verpassen."
+  },
+  {
+   "id": "mbi-spiele10-13",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Spielwährung wie „Gems“ oder „Coins“ kann dazu führen, dass man den Überblick über echte Geldausgaben verliert.",
+   "answer": true,
+   "explain": "Richtig. Wer erst Geld in Spielwährung umtauscht, rechnet den Preis oft nicht mehr in Euro."
+  },
+  {
+   "id": "mbi-spiele10-14",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Jonas hat in einer App 20-mal je 4,99 € für Spielwährung ausgegeben. Wie viel hat er insgesamt ausgegeben?",
+   "options": [
+    "99,80 €",
+    "24,95 €",
+    "9,98 €",
+    "100,80 €"
+   ],
+   "answer": 0,
+   "hint": "Rechne 20 · 5 € und ziehe 20 · 0,01 € ab.",
+   "explain": "20 · 4,99 € = 99,80 €. Kleine Beträge summieren sich schnell."
+  },
+  {
+   "id": "mbi-spiele10-15",
+   "topic": "spiele10",
+   "format": "short",
+   "q": "Lea gibt im Monat im Spiel durchschnittlich 3,50 € aus. Wie viel Euro sind das in einem Jahr?",
+   "answers": [
+    "42 €"
+   ],
+   "strict": true,
+   "explain": "12 · 3,50 € = 42 €."
+  },
+  {
+   "id": "mbi-spiele10-16",
+   "topic": "spiele10",
+   "format": "short",
+   "q": "In einer Kiste sind mit 2 % Wahrscheinlichkeit ein seltenes Objekt. Wie viele seltene Objekte erwartet man im Durchschnitt bei 200 geöffneten Kisten?",
+   "answers": [
+    "4"
+   ],
+   "strict": true,
+   "explain": "2 % von 200 = 4. Einzelne Spieler können aber deutlich mehr oder weniger bekommen."
+  },
+  {
+   "id": "mbi-spiele10-17",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Welche Risiken können mit exzessivem Computerspielen verbunden sein?",
+   "options": [
+    "Schlafmangel, Vernachlässigung anderer Aktivitäten, im Extremfall Abhängigkeit",
+    "bessere Noten in allen Fächern",
+    "weniger Wasserverbrauch",
+    "mehr freie Zeit"
+   ],
+   "answer": 0,
+   "explain": "Spielen ist für die meisten unproblematisch. Warnzeichen sind Kontrollverlust, Rückzug und Vernachlässigung von Schule und Freunden."
+  },
+  {
+   "id": "mbi-spiele10-18",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Welche Chancen können Computerspiele bieten?",
+   "options": [
+    "Training von Reaktion, Planung und Zusammenarbeit sowie Kontakt mit Gleichgesinnten",
+    "Pflicht zur Werbung",
+    "Ersatz für Schlaf",
+    "bessere Gesundheit ohne Bewegung"
+   ],
+   "answer": 0,
+   "explain": "Spiele können Lernen, Kreativität und soziale Kontakte fördern, wenn die Nutzung bewusst erfolgt."
+  },
+  {
+   "id": "mbi-spiele10-19",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Computerspiele können auch zum Lernen genutzt werden, etwa als Lernspiele oder Simulationen.",
+   "answer": true,
+   "explain": "Richtig. Serious Games und Simulationen vermitteln Wissen spielerisch."
+  },
+  {
+   "id": "mbi-spiele10-20",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was zeigt ein Hinweis auf Abhängigkeit beim Spielen?",
+   "options": [
+    "Man kann nicht aufhören, vernachlässigt Schule und Freunde und ist ohne Spiel gereizt",
+    "Man spielt am Wochenende gelegentlich",
+    "Man spielt gern mit Freunden",
+    "Man spielt ein bestimmtes Genre"
+   ],
+   "answer": 0,
+   "explain": "Entscheidend ist nicht die Stundenzahl allein, sondern der Kontrollverlust und die Folgen für den Alltag."
+  },
+  {
+   "id": "mbi-spiele10-21",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Wer vergibt in Deutschland die Alterskennzeichen für Computerspiele?",
+   "options": [
+    "die USK (Unterhaltungssoftware Selbstkontrolle) mit Prüfern",
+    "die Schulen",
+    "die Spielehersteller allein",
+    "die Eltern"
+   ],
+   "answer": 0,
+   "explain": "Die USK-Kennzeichen sind gesetzlich vorgeschrieben (Jugendschutzgesetz) und zeigen, ab welchem Alter ein Spiel freigegeben ist."
+  },
+  {
+   "id": "mbi-spiele10-22",
+   "topic": "spiele10",
+   "format": "match",
+   "q": "Ordne dem USK-Kennzeichen das Alter zu.",
+   "pairs": [
+    [
+     "USK 0",
+     "ohne Altersbeschränkung"
+    ],
+    [
+     "USK 6",
+     "ab 6 Jahren"
+    ],
+    [
+     "USK 12",
+     "ab 12 Jahren"
+    ],
+    [
+     "USK 16",
+     "ab 16 Jahren"
+    ],
+    [
+     "USK 18",
+     "ab 18 Jahren"
+    ]
+   ],
+   "explain": "Die Kennzeichen sind 0, 6, 12, 16 und 18."
+  },
+  {
+   "id": "mbi-spiele10-23",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was bedeutet USK 16?",
+   "options": [
+    "Freigegeben ab 16 Jahren",
+    "Spiel dauert 16 Stunden",
+    "Das Spiel hat 16 Level",
+    "Das Spiel kostet 16 Euro"
+   ],
+   "answer": 0,
+   "explain": "Die Zahl nennt das Mindestalter."
+  },
+  {
+   "id": "mbi-spiele10-24",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Die Alterskennzeichnung sagt, wie schwer ein Spiel ist.",
+   "answer": false,
+   "explain": "Falsch. Die USK bewertet, ob Inhalte für Kinder und Jugendliche eines Alters geeignet sind, nicht den Schwierigkeitsgrad."
+  },
+  {
+   "id": "mbi-spiele10-25",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was bedeutet die Hinweisangabe „In-Game-Käufe“ bei der Alterskennzeichnung?",
+   "options": [
+    "Es gibt Kaufmöglichkeiten im Spiel",
+    "Das Spiel enthält Gewalt",
+    "Das Spiel ist kostenlos",
+    "Das Spiel hat Musik"
+   ],
+   "answer": 0,
+   "explain": "Solche Zusatzhinweise (Deskriptoren) informieren Eltern und Spielende über Risiken außerhalb des Inhalts."
+  },
+  {
+   "id": "mbi-spiele10-26",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was ist Altersverifikation?",
+   "options": [
+    "eine Prüfung, ob jemand tatsächlich das nötige Alter hat",
+    "die Datensicherung eines Spiels",
+    "ein Update",
+    "eine Übersetzung"
+   ],
+   "answer": 0,
+   "explain": "Einfaches Anklicken „Ich bin 18“ ist keine echte Prüfung. Sicherere Verfahren prüfen z. B. einen Ausweis."
+  },
+  {
+   "id": "mbi-spiele10-27",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Eine Alterskennzeichnung ersetzt die Verantwortung der Erziehenden, mit den Kindern über Spiele zu sprechen.",
+   "answer": false,
+   "explain": "Falsch. Sie ist eine Orientierung, kein Ersatz für Begleitung und Gespräche."
+  },
+  {
+   "id": "mbi-spiele10-28",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Welche Einstellungen helfen, die Nutzung von Spielen im Familienkreis zu begrenzen?",
+   "options": [
+    "Jugendschutzeinstellungen mit Zeitlimit und Kaufsperre",
+    "höhere Auflösung",
+    "bessere Soundkarte",
+    "ein größerer Bildschirm"
+   ],
+   "answer": 0,
+   "explain": "Konsolen und Smartphones bieten Kinderschutz-Funktionen: Spielzeit, Kaufsperre, Kontaktbeschränkungen."
+  },
+  {
+   "id": "mbi-spiele10-29",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Wie nennt man Computerspiele als Teil der Kultur, mit eigenen Gemeinschaften (Fans, Turniere, Videos)?",
+   "options": [
+    "Spielkultur",
+    "Schaltkreis",
+    "Softwarepflege",
+    "Codierung"
+   ],
+   "answer": 0,
+   "explain": "Zur Spielkultur gehören Fanart, Let’s Plays, E-Sport und Gemeinschaften, die sich über Spiele definieren."
+  },
+  {
+   "id": "mbi-spiele10-30",
+   "topic": "spiele10",
+   "format": "match",
+   "q": "Ordne die Begriffe der Spielkultur zu.",
+   "pairs": [
+    [
+     "E-Sport",
+     "wettbewerbsmäßiges Spielen von Computerspielen"
+    ],
+    [
+     "Let’s Play",
+     "Video, in dem jemand ein Spiel kommentiert"
+    ],
+    [
+     "Mod",
+     "von Fans veränderte oder erweiterte Spielversion"
+    ],
+    [
+     "Clan oder Gilde",
+     "feste Spielergemeinschaft"
+    ]
+   ],
+   "explain": "Spielende sind oft auch Gestaltende, die Inhalte erstellen und teilen."
+  },
+  {
+   "id": "mbi-spiele10-31",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Welche Aussage über Geschlechterbilder in Computerspielen stimmt?",
+   "options": [
+    "Manche Spiele zeigen Klischees, andere durchbrechen sie",
+    "Alle Spiele sind frei von Klischees",
+    "In Spielen kommen nur Frauen vor",
+    "Klischees gibt es nur in Büchern"
+   ],
+   "answer": 0,
+   "explain": "Man kann Figuren und Geschichten kritisch betrachten: Wer wird wie dargestellt und warum?"
+  },
+  {
+   "id": "mbi-spiele10-32",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Gewaltdarstellungen in Spielen können unterschiedlich wirken und werden deshalb im Jugendschutz besonders betrachtet.",
+   "answer": true,
+   "explain": "Richtig. Alter, Umfeld und Darstellung spielen eine Rolle. Deshalb gibt es Altersfreigaben."
+  },
+  {
+   "id": "mbi-spiele10-33",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was ist ein sinnvoller Umgang mit Gewaltspielen?",
+   "options": [
+    "Altersfreigaben beachten, Inhalte einordnen und über Eindrücke sprechen",
+    "alles spielen, ohne nachzudenken",
+    "Gewalt als Vorbild nehmen",
+    "nie darüber reden"
+   ],
+   "answer": 0,
+   "explain": "Kritisches Einordnen hilft zu unterscheiden zwischen Spiel und Wirklichkeit."
+  },
+  {
+   "id": "mbi-spiele10-34",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Welche Aufgabe hat das Spielprinzip „Belohnung und Fortschritt“?",
+   "options": [
+    "Es motiviert durch Erfolge, Level und Abzeichen zum Weiterspielen",
+    "Es spart Speicher",
+    "Es verhindert Updates",
+    "Es beendet das Spiel"
+   ],
+   "answer": 0,
+   "explain": "Das Belohnungssystem ist ein Kern vieler Spiele. Es wird auch außerhalb von Spielen eingesetzt."
+  },
+  {
+   "id": "mbi-spiele10-35",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was versteht man unter Gamification?",
+   "options": [
+    "Spielelemente wie Punkte und Level in nicht spielerischen Zusammenhängen, z. B. in Lern-Apps",
+    "Computerspiele zu verbieten",
+    "Spielkonsolen zu reparieren",
+    "Filme zu Spielen zu machen"
+   ],
+   "answer": 0,
+   "explain": "Gamification nutzt Spielprinzipien, um Verhalten zu motivieren, etwa beim Vokabellernen oder Sport."
+  },
+  {
+   "id": "mbi-spiele10-36",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "Punkte, Level und Abzeichen findet man nicht nur in Spielen, sondern auch in Lern-Apps und Fitness-Apps.",
+   "answer": true,
+   "explain": "Richtig. Das ist Gamification, die Übertragung von Spielprinzipien in andere Lebensbereiche."
+  },
+  {
+   "id": "mbi-spiele10-37",
+   "topic": "spiele10",
+   "format": "order",
+   "q": "Ordne die Schritte beim Entwickeln eines einfachen Spiels in einer grafischen Programmierumgebung.",
+   "items": [
+    "Spielidee und Regeln festlegen",
+    "Figuren und Hintergrund gestalten",
+    "Bewegung und Steuerung programmieren",
+    "Punkte und Spielende umsetzen",
+    "testen, Fehler beheben und verbessern"
+   ],
+   "explain": "Man beginnt mit der Idee, baut dann das Spiel Stück für Stück auf und testet immer wieder."
+  },
+  {
+   "id": "mbi-spiele10-38",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "In einem einfachen Spiel soll eine Figur bei Berührung mit einem Hindernis ein Leben verlieren. Welche Struktur wird gebraucht?",
+   "options": [
+    "Eine Verzweigung: wenn Figur Hindernis berührt, dann Leben − 1",
+    "Nur eine Schleife ohne Bedingung",
+    "Eine Tabelle ohne Daten",
+    "Keine Struktur"
+   ],
+   "answer": 0,
+   "explain": "Bedingte Anweisungen (wenn … dann …) prüfen Ereignisse im Spiel."
+  },
+  {
+   "id": "mbi-spiele10-39",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Wozu dient in einem Spiel eine Variable wie „punkte“?",
+   "options": [
+    "Sie speichert einen Wert, der sich im Spielverlauf ändern kann",
+    "Sie legt das Aussehen der Figur fest",
+    "Sie sperrt das Spiel",
+    "Sie sendet Daten ins Internet"
+   ],
+   "answer": 0,
+   "explain": "Variablen merken sich Zustände wie Punkte, Leben oder Zeit."
+  },
+  {
+   "id": "mbi-spiele10-40",
+   "topic": "spiele10",
+   "format": "short",
+   "q": "punkte = 0. Bei jedem gefangenen Stern gilt punkte = punkte + 10. Wie viele Punkte hat man nach 7 Sternen?",
+   "answers": [
+    "70"
+   ],
+   "strict": true,
+   "explain": "7 · 10 = 70."
+  },
+  {
+   "id": "mbi-spiele10-41",
+   "topic": "spiele10",
+   "format": "short",
+   "q": "leben = 3. Bei jedem Treffer gilt leben = leben − 1. Nach wie vielen Treffern ist leben = 0?",
+   "answers": [
+    "3"
+   ],
+   "strict": true,
+   "explain": "3 − 1 − 1 − 1 = 0. Nach drei Treffern endet das Spiel."
+  },
+  {
+   "id": "mbi-spiele10-42",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Wie nennt man in der Programmierung den Ablauf, der ständig wiederholt wird, solange das Spiel läuft?",
+   "options": [
+    "Hauptschleife (Game Loop)",
+    "Datenbank",
+    "Fußnote",
+    "Dokumentvorlage"
+   ],
+   "answer": 0,
+   "explain": "In der Schleife werden Eingaben gelesen, Zustände berechnet und das Bild neu gezeichnet."
+  },
+  {
+   "id": "mbi-spiele10-43",
+   "topic": "spiele10",
+   "format": "tf",
+   "q": "In grafischen Programmierumgebungen wie Scratch setzt man Programme aus Blöcken zusammen.",
+   "answer": true,
+   "explain": "Richtig. Blockbasierte Umgebungen machen die Struktur sichtbar und vermeiden viele Tippfehler."
+  },
+  {
+   "id": "mbi-spiele10-44",
+   "topic": "spiele10",
+   "format": "mc",
+   "q": "Was bedeutet es, ein Spiel zu „modellieren“?",
+   "options": [
+    "Regeln, Objekte und Abläufe vor dem Programmieren beschreiben",
+    "Figuren aus Ton formen",
+    "das Spiel zu verkaufen",
+    "Spielstände zu löschen"
+   ],
+   "answer": 0,
+   "explain": "Ein Modell legt fest, welche Objekte es gibt, welche Eigenschaften sie haben und wie sie sich verhalten."
+  },
+  {
+   "id": "mbi-spiele10-45",
+   "topic": "spiele10",
+   "format": "cloze",
+   "q": "Spielende, die zusammen ein gemeinsames Ziel verfolgen, spielen ___.",
+   "gaps": [
+    [
+     "kooperativ",
+     "kooperativ miteinander",
+     "gemeinsam"
+    ]
+   ],
+   "explain": "Das Gegenteil ist kompetitiv: Spielende treten gegeneinander an."
+  },
+  {
+   "id": "mbi-spiele10-46",
+   "topic": "spiele10",
+   "format": "cloze",
+   "q": "Die Altersfreigabe von Computerspielen in Deutschland vergibt die ___.",
+   "gaps": [
+    [
+     "USK"
+    ]
+   ],
+   "explain": "USK steht für Unterhaltungssoftware Selbstkontrolle."
+  },
+  {
+   "id": "mbi-spiele10-47",
+   "topic": "spiele10",
+   "format": "short",
+   "q": "Wie nennt man den Spielmechanismus, bei dem man Zufallsbelohnungen für Geld öffnet (Anglizismus, ein Wort)?",
+   "answers": [
+    "Lootbox",
+    "Lootboxen",
+    "Loot-Box",
+    "Loot Box"
+   ],
+   "explain": "Der Inhalt ist vorher unbekannt, daher der Vergleich mit Glücksspiel."
+  },
+  {
+   "id": "mbi-spiele10-48",
+   "topic": "spiele10",
+   "format": "short",
+   "q": "Wie nennt man es, wenn Spielelemente wie Punkte und Abzeichen in andere Bereiche übertragen werden?",
+   "answers": [
+    "Gamification",
+    "Gamifizierung",
+    "Spielifizierung"
+   ],
+   "explain": "Gamification soll durch Spielprinzipien motivieren."
+  },
+  {
+   "id": "mbi-spiele10-49",
+   "topic": "spiele10",
+   "format": "free",
+   "q": "Wähle ein Spiel oder eine App, die du kennst, und beschreibe zwei Mechanismen, die zum Weiterspielen motivieren (z. B. Streaks, Belohnungen). Bewerte, wann das hilfreich und wann problematisch sein kann.",
+   "model": "Beispiele: tägliche Belohnung oder Streak; Ranglisten; zeitlich begrenzte Angebote. Hilfreich: Motivation, Lernerfolg. Problematisch: Druck, Zeitverlust, unbedachte Käufe.",
+   "criteria": "Zwei Mechanismen sinnvoll beschrieben und mit Vor- und Nachteil bewertet.",
+   "explain": ""
+  },
+  {
+   "id": "mbi-netz10-01",
+   "topic": "netz10",
+   "format": "match",
+   "q": "Ordne den Netzwerkarten ihre Reichweite zu.",
+   "pairs": [
+    [
+     "LAN",
+     "lokales Netz, z. B. in Schule oder Wohnung"
+    ],
+    [
+     "WAN",
+     "Netz über große Entfernungen, z. B. zwischen Städten"
+    ],
+    [
+     "Internet",
+     "weltweiter Verbund vieler Netze"
+    ],
+    [
+     "WLAN",
+     "drahtloses lokales Netz"
+    ]
+   ],
+   "explain": "LAN = Local Area Network, WAN = Wide Area Network. Das Internet verbindet viele einzelne Netze."
+  },
+  {
+   "id": "mbi-netz10-02",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Wofür steht die Abkürzung LAN?",
+   "options": [
+    "Local Area Network",
+    "Large Access Node",
+    "Long Automatic Net",
+    "Link And Notify"
+   ],
+   "answer": 0,
+   "explain": "Ein LAN ist ein Netz auf kleinem Raum, z. B. in einer Schule."
+  },
+  {
+   "id": "mbi-netz10-03",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was ist ein Router?",
+   "options": [
+    "ein Gerät, das Datenpakete zwischen Netzen weiterleitet, z. B. zwischen Heimnetz und Internet",
+    "ein Speichermedium",
+    "ein Bildschirm",
+    "ein Druckertreiber"
+   ],
+   "answer": 0,
+   "explain": "Der Router wählt für jedes Paket den Weg ins richtige Netz."
+  },
+  {
+   "id": "mbi-netz10-04",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Aufgabe hat ein Switch in einem lokalen Netz?",
+   "options": [
+    "Er verbindet Geräte im selben Netz und leitet Daten gezielt an das Zielgerät",
+    "Er verschlüsselt alle Daten",
+    "Er ersetzt den Router im Internet",
+    "Er speichert Webseiten"
+   ],
+   "answer": 0,
+   "explain": "Ein Switch lernt, welches Gerät an welchem Anschluss hängt, und schickt die Daten nur dorthin."
+  },
+  {
+   "id": "mbi-netz10-05",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Ein WLAN-Router im Haushalt verbindet das Heimnetz mit dem Internet.",
+   "answer": true,
+   "explain": "Richtig. Er ist Übergang zwischen lokalem Netz und dem Netz des Anbieters."
+  },
+  {
+   "id": "mbi-netz10-06",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was ist das Smart-Home-Netz in einer Wohnung?",
+   "options": [
+    "ein lokales Netz, in dem vernetzte Geräte wie Lampen oder Thermostate kommunizieren",
+    "ein Verzeichnis im Internet",
+    "eine Online-Bank",
+    "ein Kabel"
+   ],
+   "answer": 0,
+   "explain": "Smart-Home-Geräte hängen meist im selben lokalen Netz und werden über eine App oder Zentrale gesteuert."
+  },
+  {
+   "id": "mbi-netz10-07",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Eigenschaft unterscheidet das Internet von einem einzelnen LAN?",
+   "options": [
+    "Es besteht aus vielen verbundenen Netzen und gehört keiner einzelnen Person",
+    "Es ist immer kabellos",
+    "Es hat nur einen Server",
+    "Es steht nur in Schulen"
+   ],
+   "answer": 0,
+   "explain": "Das Internet ist ein Netz der Netze, zusammengeschlossen über einheitliche Protokolle."
+  },
+  {
+   "id": "mbi-netz10-08",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Warum brauchen Geräte im Internet gemeinsame Protokolle?",
+   "options": [
+    "Nur mit festgelegten Regeln für den Datenaustausch verstehen sich Geräte verschiedener Hersteller",
+    "Protokolle machen Kabel überflüssig",
+    "Protokolle sind Sitzungsnotizen im Unterricht",
+    "Protokolle zeichnen Bilder"
+   ],
+   "answer": 0,
+   "explain": "Ein Protokoll legt fest, wie Daten aufgebaut sein müssen und wie Sender und Empfänger sich abstimmen."
+  },
+  {
+   "id": "mbi-netz10-09",
+   "topic": "netz10",
+   "format": "match",
+   "q": "Ordne dem Protokoll seinen Zweck zu.",
+   "pairs": [
+    [
+     "HTTP/HTTPS",
+     "Übertragen von Webseiten"
+    ],
+    [
+     "SMTP",
+     "Versenden von E-Mails"
+    ],
+    [
+     "IP",
+     "Adressierung und Weiterleitung von Paketen"
+    ],
+    [
+     "DNS",
+     "Umwandlung von Namen in IP-Adressen"
+    ]
+   ],
+   "explain": "Im Internet arbeiten viele Protokolle zusammen, jedes mit einer klaren Aufgabe."
+  },
+  {
+   "id": "mbi-netz10-10",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was bedeutet Paketvermittlung?",
+   "options": [
+    "Daten werden in kleine Pakete zerlegt, die einzeln und möglicherweise auf verschiedenen Wegen zum Ziel gelangen",
+    "Daten werden per Post verschickt",
+    "Daten werden nur auf CD gespeichert",
+    "Pakete werden verschlüsselt gelöscht"
+   ],
+   "answer": 0,
+   "explain": "Die Zerlegung macht das Netz robust und erlaubt, dass viele Teilnehmer dieselben Leitungen gleichzeitig nutzen."
+  },
+  {
+   "id": "mbi-netz10-11",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Warum werden große Dateien im Internet in Pakete zerlegt?",
+   "options": [
+    "Die Leitungen können so von vielen gleichzeitig genutzt werden, und verlorene Teile lassen sich neu senden",
+    "Damit die Datei kleiner wird",
+    "Damit sie verschlüsselt ist",
+    "Damit sie weniger kostet"
+   ],
+   "answer": 0,
+   "explain": "Geht ein Paket verloren, muss nur dieses neu gesendet werden, nicht die ganze Datei."
+  },
+  {
+   "id": "mbi-netz10-12",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Alle Pakete einer Datei nehmen immer denselben Weg durch das Netz.",
+   "answer": false,
+   "explain": "Falsch. Jedes Paket wird einzeln weitergeleitet und kann einen anderen Weg nehmen. Am Ziel werden sie wieder zusammengesetzt."
+  },
+  {
+   "id": "mbi-netz10-13",
+   "topic": "netz10",
+   "format": "order",
+   "q": "Ordne den Weg einer Nachricht durch das Netz.",
+   "items": [
+    "Nachricht wird in Pakete zerlegt",
+    "Jedes Paket erhält Absender- und Zieladresse",
+    "Router leiten die Pakete Schritt für Schritt weiter",
+    "Pakete kommen beim Ziel an",
+    "Empfänger setzt die Pakete wieder zusammen"
+   ],
+   "explain": "Paketierung, Adressierung, Routing und Zusammensetzen bilden den Kern der Datenübertragung."
+  },
+  {
+   "id": "mbi-netz10-14",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Aufgabe hat die IP-Adresse?",
+   "options": [
+    "Sie kennzeichnet ein Gerät im Netz, damit Pakete ihr Ziel finden",
+    "Sie speichert Passwörter",
+    "Sie bestimmt die Bildqualität",
+    "Sie zeigt die Uhrzeit"
+   ],
+   "answer": 0,
+   "explain": "Wie eine Postanschrift sorgt sie dafür, dass Daten das richtige Gerät erreichen."
+  },
+  {
+   "id": "mbi-netz10-15",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Wie sieht eine IPv4-Adresse aus?",
+   "options": [
+    "vier Zahlen von 0 bis 255, durch Punkte getrennt, z. B. 192.168.0.12",
+    "ein Wort mit Endung .de",
+    "acht Buchstaben",
+    "eine Zahl mit 20 Stellen"
+   ],
+   "answer": 0,
+   "explain": "IPv4-Adressen bestehen aus vier Bytes. Jede Zahl liegt zwischen 0 und 255."
+  },
+  {
+   "id": "mbi-netz10-16",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche der folgenden IPv4-Adressen ist ungültig?",
+   "options": [
+    "192.168.1.300",
+    "10.0.0.1",
+    "172.16.5.9",
+    "8.8.8.8"
+   ],
+   "answer": 0,
+   "explain": "Jede Zahl darf höchstens 255 sein. 300 ist zu groß."
+  },
+  {
+   "id": "mbi-netz10-17",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Wie viele Bit hat eine IPv4-Adresse insgesamt?",
+   "answers": [
+    "32 Bit"
+   ],
+   "strict": true,
+   "explain": "Vier Zahlen zu je 8 Bit (1 Byte) ergeben 4 · 8 = 32 Bit."
+  },
+  {
+   "id": "mbi-netz10-18",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Wie viele verschiedene Werte kann eine einzelne Zahl einer IPv4-Adresse annehmen (0 bis 255)?",
+   "answers": [
+    "256"
+   ],
+   "strict": true,
+   "explain": "Mit 8 Bit gibt es 2⁸ = 256 Werte."
+  },
+  {
+   "id": "mbi-netz10-19",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Warum wurde IPv6 eingeführt?",
+   "options": [
+    "weil es nicht mehr genug IPv4-Adressen für alle Geräte gibt",
+    "weil IPv4 zu schnell ist",
+    "weil IPv4 kein Internet erlaubt",
+    "weil IPv6 ohne Router auskommt"
+   ],
+   "answer": 0,
+   "explain": "IPv4 hat etwa 4,3 Milliarden Adressen. IPv6 hat einen riesigen Adressraum."
+  },
+  {
+   "id": "mbi-netz10-20",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Private IP-Adressen wie 192.168.x.x werden im lokalen Netz verwendet und sind von außen nicht direkt erreichbar.",
+   "answer": true,
+   "explain": "Richtig. Der Router tauscht sie beim Zugriff auf das Internet gegen eine öffentliche Adresse aus."
+  },
+  {
+   "id": "mbi-netz10-21",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was ist eine MAC-Adresse?",
+   "options": [
+    "eine fest in der Netzwerkkarte hinterlegte Hardware-Adresse für das lokale Netz",
+    "die Internetadresse einer Webseite",
+    "ein Passwort",
+    "eine E-Mail-Adresse"
+   ],
+   "answer": 0,
+   "explain": "Die MAC-Adresse identifiziert die Netzwerkschnittstelle im lokalen Netz. Die IP-Adresse dagegen regelt die Zuordnung im Internet."
+  },
+  {
+   "id": "mbi-netz10-22",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Aufgabe hat das Client-Server-Modell?",
+   "options": [
+    "Clients fragen Dienste an, Server stellen sie bereit",
+    "Alle Geräte sind gleichberechtigt",
+    "Der Server fragt den Client, was er will",
+    "Es gibt nur einen Computer"
+   ],
+   "answer": 0,
+   "explain": "Beim Abruf einer Webseite ist der Browser der Client, der Webserver liefert die Seite."
+  },
+  {
+   "id": "mbi-netz10-23",
+   "topic": "netz10",
+   "format": "match",
+   "q": "Ordne Anwendungen der Rolle im Client-Server-Modell zu.",
+   "pairs": [
+    [
+     "Browser auf Jonas’ Laptop",
+     "Client, der eine Webseite anfordert"
+    ],
+    [
+     "Webserver einer Zeitung",
+     "Server, der die Seite ausliefert"
+    ],
+    [
+     "Mail-Server der Schule",
+     "Server, der E-Mails bereithält"
+    ],
+    [
+     "Mail-Programm auf dem Handy",
+     "Client, der E-Mails abruft"
+    ]
+   ],
+   "explain": "Clients stellen Anfragen, Server antworten. Ein Gerät kann je nach Dienst beides sein."
+  },
+  {
+   "id": "mbi-netz10-24",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Ein Server ist immer ein riesiger Rechner in einem Rechenzentrum.",
+   "answer": false,
+   "explain": "Falsch. Jeder Computer kann als Server dienen, auch ein kleiner Rechner im Heimnetz. Entscheidend ist die Rolle."
+  },
+  {
+   "id": "mbi-netz10-25",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was ist ein Peer-to-Peer-Netz?",
+   "options": [
+    "Teilnehmer sind gleichberechtigt und tauschen Daten direkt untereinander",
+    "Ein Server steuert alles",
+    "Alle Daten liegen auf einem Rechner",
+    "Es gibt keine Verbindung"
+   ],
+   "answer": 0,
+   "explain": "Es gibt keinen zentralen Server, jeder Teilnehmer kann Daten anbieten und abrufen."
+  },
+  {
+   "id": "mbi-netz10-26",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Aufgabe hat der DNS (Domain Name System)?",
+   "options": [
+    "Er wandelt Domainnamen wie „beispiel.de“ in IP-Adressen um",
+    "Er schützt vor Viren",
+    "Er speichert Webseiten",
+    "Er verschlüsselt E-Mails"
+   ],
+   "answer": 0,
+   "explain": "Menschen merken sich Namen leichter als Zahlen. Der DNS ist wie ein Telefonbuch des Internets."
+  },
+  {
+   "id": "mbi-netz10-27",
+   "topic": "netz10",
+   "format": "order",
+   "q": "Ordne die Schritte der Namensauflösung beim Aufruf von „www.beispiel.de“.",
+   "items": [
+    "Nutzer gibt die Adresse im Browser ein",
+    "Der Browser fragt den DNS-Server nach der IP-Adresse",
+    "Der DNS-Server antwortet mit der IP-Adresse",
+    "Der Browser sendet die Anfrage an diese IP-Adresse",
+    "Der Webserver schickt die Seite zurück"
+   ],
+   "explain": "Erst wird der Name aufgelöst, dann kann der Browser die Seite beim richtigen Server anfordern."
+  },
+  {
+   "id": "mbi-netz10-28",
+   "topic": "netz10",
+   "format": "match",
+   "q": "Ordne die Bestandteile der Adresse „https://www.beispiel.de/seite/info.html“ zu.",
+   "pairs": [
+    [
+     "https",
+     "Protokoll"
+    ],
+    [
+     "www.beispiel.de",
+     "Domain (Rechnername)"
+    ],
+    [
+     "/seite/info.html",
+     "Pfad zur Datei"
+    ],
+    [
+     ".de",
+     "Top-Level-Domain"
+    ]
+   ],
+   "explain": "Eine URL (Uniform Resource Locator) besteht aus Protokoll, Domain und Pfad."
+  },
+  {
+   "id": "mbi-netz10-29",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was bedeutet „URL“?",
+   "options": [
+    "die vollständige Adresse einer Ressource im Netz",
+    "ein Passwort",
+    "ein Dateiformat",
+    "eine Programmiersprache"
+   ],
+   "answer": 0,
+   "explain": "URL = Uniform Resource Locator, z. B. https://www.beispiel.de/seite."
+  },
+  {
+   "id": "mbi-netz10-30",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was ist die Top-Level-Domain in „www.schule-beispiel.de“?",
+   "options": [
+    ".de",
+    "www",
+    "schule-beispiel",
+    "https"
+   ],
+   "answer": 0,
+   "explain": "Die Top-Level-Domain steht ganz rechts, hier „.de“ für Deutschland. Beispiele sind auch .org und .com."
+  },
+  {
+   "id": "mbi-netz10-31",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Zwei verschiedene Domainnamen können auf dieselbe IP-Adresse zeigen.",
+   "answer": true,
+   "explain": "Richtig. Ein Server kann mehrere Webseiten unter verschiedenen Namen anbieten."
+  },
+  {
+   "id": "mbi-netz10-32",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Warum merken wir uns Domainnamen statt IP-Adressen?",
+   "options": [
+    "Namen sind leichter zu merken als Zahlenfolgen",
+    "Weil IP-Adressen verboten sind",
+    "Weil Namen schneller laden",
+    "Weil Zahlen nicht funktionieren"
+   ],
+   "answer": 0,
+   "explain": "Der DNS übersetzt die Namen automatisch."
+  },
+  {
+   "id": "mbi-netz10-33",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was geschieht, wenn der DNS-Server nicht erreichbar ist, die Internetverbindung aber besteht?",
+   "options": [
+    "Webseiten sind per Name oft nicht erreichbar, per IP-Adresse eventuell schon",
+    "Alle Geräte schalten sich ab",
+    "Das Internet ist gelöscht",
+    "Es werden nur Bilder geladen"
+   ],
+   "answer": 0,
+   "explain": "Ohne Namensauflösung kennt der Browser die Ziel-IP-Adresse nicht."
+  },
+  {
+   "id": "mbi-netz10-34",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Was ist mit Routing gemeint?",
+   "options": [
+    "Die Wahl des Weges, über den ein Paket zum Ziel geleitet wird",
+    "Das Verschlüsseln von Paketen",
+    "Das Zerlegen eines Bildes",
+    "Das Löschen von Paketen"
+   ],
+   "answer": 0,
+   "explain": "Router entscheiden an jeder Station, an welchen nächsten Router das Paket weitergegeben wird."
+  },
+  {
+   "id": "mbi-netz10-35",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welchen Nutzen hat die Aufteilung in viele Teilnetze und Router für das Internet?",
+   "options": [
+    "Fällt eine Leitung aus, können Pakete oft über andere Wege laufen",
+    "Das Internet wird dadurch abhörsicher",
+    "Alle Nutzer sehen dieselbe Seite",
+    "Es braucht keine Protokolle mehr"
+   ],
+   "answer": 0,
+   "explain": "Das Netz wurde so entworfen, dass Ausfälle einzelner Teile nicht alles lahmlegen."
+  },
+  {
+   "id": "mbi-netz10-36",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Aus welchem historischen Zusammenhang stammt die Idee des paketvermittelten Netzes (ARPANET, 1960er Jahre)?",
+   "options": [
+    "Es sollte Rechner von Forschungseinrichtungen robust und flexibel verbinden",
+    "Es sollte Videospiele verteilen",
+    "Es sollte Handys vernetzen",
+    "Es sollte Musik verkaufen"
+   ],
+   "answer": 0,
+   "explain": "Das ARPANET gilt als Vorläufer des Internets. Es verband zunächst wenige Forschungseinrichtungen in den USA."
+  },
+  {
+   "id": "mbi-netz10-37",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Das World Wide Web und das Internet sind dasselbe.",
+   "answer": false,
+   "explain": "Falsch. Das Internet ist das weltweite Netzwerk. Das WWW ist ein Dienst, der darauf läuft. Weitere Dienste sind E-Mail oder Messenger."
+  },
+  {
+   "id": "mbi-netz10-38",
+   "topic": "netz10",
+   "format": "match",
+   "q": "Ordne Dienste und Beispiele zu.",
+   "pairs": [
+    [
+     "E-Mail",
+     "Nachrichten an eine Adresse wie name@beispiel.de"
+    ],
+    [
+     "World Wide Web",
+     "Webseiten mit Links im Browser"
+    ],
+    [
+     "Messenger",
+     "Chatnachrichten in Echtzeit"
+    ],
+    [
+     "Videostreaming",
+     "Filme über das Netz ansehen"
+    ]
+   ],
+   "explain": "Alle diese Dienste nutzen das Internet als gemeinsame Grundlage."
+  },
+  {
+   "id": "mbi-netz10-39",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Eine Datei ist 12 MB groß. Die Übertragung läuft mit 4 MB pro Sekunde. Wie viele Sekunden dauert sie?",
+   "answers": [
+    "3 s"
+   ],
+   "strict": true,
+   "explain": "12 MB : 4 MB/s = 3 s."
+  },
+  {
+   "id": "mbi-netz10-40",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Eine Leitung schafft 100 Mbit pro Sekunde. Wie viele Megabyte (MB) sind das pro Sekunde? (8 Bit = 1 Byte)",
+   "answers": [
+    "12,5"
+   ],
+   "strict": true,
+   "hint": "Teile durch 8.",
+   "explain": "100 : 8 = 12,5 MB/s."
+  },
+  {
+   "id": "mbi-netz10-41",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Eine Datei hat 200 MB. Die Übertragungsrate beträgt 20 MB/s. Wie viele Sekunden dauert der Download?",
+   "answers": [
+    "10 s"
+   ],
+   "strict": true,
+   "explain": "200 : 20 = 10 s."
+  },
+  {
+   "id": "mbi-netz10-42",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Eigenschaft beschreibt die Latenz (Ping)?",
+   "options": [
+    "die Verzögerung, bis ein Datenpaket ankommt",
+    "die Menge gespeicherter Daten",
+    "die Lautstärke",
+    "die Anzahl der Nutzer"
+   ],
+   "answer": 0,
+   "explain": "Für Spiele und Videotelefonie ist eine niedrige Latenz wichtig."
+  },
+  {
+   "id": "mbi-netz10-43",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Welche Eigenschaft beschreibt die Bandbreite?",
+   "options": [
+    "die Datenmenge, die pro Sekunde übertragen werden kann",
+    "die Länge des Kabels",
+    "die Zahl der Router",
+    "die Zahl der Pixel"
+   ],
+   "answer": 0,
+   "explain": "Hohe Bandbreite ermöglicht z. B. Videos in hoher Qualität."
+  },
+  {
+   "id": "mbi-netz10-44",
+   "topic": "netz10",
+   "format": "mc",
+   "q": "Ein Netz soll aus vier Computern im Klassenraum bestehen. Was braucht man mindestens, um sie zu verbinden?",
+   "options": [
+    "einen Switch oder WLAN-Zugangspunkt",
+    "einen Drucker",
+    "einen Beamer",
+    "einen Lautsprecher"
+   ],
+   "answer": 0,
+   "explain": "Ein Switch oder Access-Point verbindet die Geräte im lokalen Netz."
+  },
+  {
+   "id": "mbi-netz10-45",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "In einem virtuellen Netzwerkmodell kann man ein Schulnetz planen und testen, ohne Geräte zu kaufen.",
+   "answer": true,
+   "explain": "Richtig. Simulationsprogramme erlauben es, Geräte zu platzieren, zu verbinden und den Datenverkehr zu beobachten."
+  },
+  {
+   "id": "mbi-netz10-46",
+   "topic": "netz10",
+   "format": "cloze",
+   "q": "Der Dienst, der Domainnamen in IP-Adressen umwandelt, heißt ___.",
+   "gaps": [
+    [
+     "DNS",
+     "Domain Name System",
+     "Namensauflösung"
+    ]
+   ],
+   "explain": "Ohne DNS müsste man sich die Zahlenadressen aller Server merken."
+  },
+  {
+   "id": "mbi-netz10-47",
+   "topic": "netz10",
+   "format": "cloze",
+   "q": "Ein Gerät, das Pakete zwischen verschiedenen Netzen weiterleitet, heißt ___.",
+   "gaps": [
+    [
+     "Router"
+    ]
+   ],
+   "explain": "Router verbinden Netze, Switches verbinden Geräte innerhalb eines Netzes."
+  },
+  {
+   "id": "mbi-netz10-48",
+   "topic": "netz10",
+   "format": "cloze",
+   "q": "Beim Abruf einer Webseite stellt der Browser als ___ eine Anfrage an den Webserver.",
+   "gaps": [
+    [
+     "Client"
+    ]
+   ],
+   "explain": "Der Client fordert an, der Server liefert."
+  },
+  {
+   "id": "mbi-netz10-49",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Wie nennt man die weltweite Adresse einer Webseite, z. B. „https://www.beispiel.de“?",
+   "answers": [
+    "URL",
+    "Webadresse",
+    "Internetadresse"
+   ],
+   "explain": "URL steht für Uniform Resource Locator."
+  },
+  {
+   "id": "mbi-netz10-50",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Wie viele Bit hat eine IPv6-Adresse?",
+   "answers": [
+    "128",
+    "128 Bit"
+   ],
+   "explain": "IPv6 verwendet 128 Bit und bietet damit einen enormen Adressraum."
+  },
+  {
+   "id": "mbi-netz10-51",
+   "topic": "netz10",
+   "format": "short",
+   "q": "Wie heißt das Verfahren, bei dem Daten in kleine Einheiten zerlegt und einzeln verschickt werden?",
+   "answers": [
+    "Paketvermittlung",
+    "Paketierung",
+    "Paketvermittelung"
+   ],
+   "explain": "Die Pakete werden am Ziel wieder zusammengesetzt."
+  },
+  {
+   "id": "mbi-netz10-52",
+   "topic": "netz10",
+   "format": "tf",
+   "q": "Hinter dem Namen einer Webseite steht immer genau ein einziger Computer.",
+   "answer": false,
+   "explain": "Falsch. Große Dienste verteilen Anfragen auf viele Server, die unter demselben Namen erreichbar sind."
+  },
+  {
+   "id": "mbi-netz10-53",
+   "topic": "netz10",
+   "format": "free",
+   "q": "Beschreibe in eigenen Worten, was passiert, wenn du in den Browser „www.beispiel.de“ eingibst, bis die Seite erscheint. Nutze die Begriffe DNS, IP-Adresse, Paket und Server.",
+   "model": "Der Browser fragt den DNS-Server nach der IP-Adresse zu „www.beispiel.de“. Mit dieser Adresse sendet er eine Anfrage in Form von Paketen über Router zum Webserver. Der Server antwortet mit Paketen, der Browser setzt sie zusammen und zeigt die Seite.",
+   "criteria": "Nennt Namensauflösung per DNS, Anfrage an den Server mit IP-Adresse, Übertragung in Paketen, Antwort und Anzeige.",
+   "explain": ""
+  },
+  {
+   "id": "mbi-netzsicher10-01",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was macht eine Firewall?",
+   "options": [
+    "Sie filtert Datenverkehr nach festgelegten Regeln und blockiert unerwünschte Verbindungen",
+    "Sie kühlt den Computer",
+    "Sie speichert Passwörter",
+    "Sie beschleunigt das Internet"
+   ],
+   "answer": 0,
+   "explain": "Eine Firewall prüft, welche Verbindungen in ein Netz hinein oder aus ihm heraus erlaubt sind."
+  },
+  {
+   "id": "mbi-netzsicher10-02",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "Eine Firewall allein schützt vollständig vor allen Gefahren im Netz.",
+   "answer": false,
+   "explain": "Falsch. Sie ist ein Baustein. Dazu kommen Updates, sichere Passwörter, Virenschutz und vorsichtiges Verhalten."
+  },
+  {
+   "id": "mbi-netzsicher10-03",
+   "topic": "netzsicher10",
+   "format": "match",
+   "q": "Ordne Sicherheitsmaßnahmen ihrer Wirkung zu.",
+   "pairs": [
+    [
+     "Firewall",
+     "blockiert unerwünschte Verbindungen"
+    ],
+    [
+     "Updates",
+     "schließen bekannte Sicherheitslücken"
+    ],
+    [
+     "Zwei-Faktor-Anmeldung",
+     "zusätzliche Sicherung des Zugangs"
+    ],
+    [
+     "Verschlüsselung",
+     "macht Daten ohne Schlüssel unlesbar"
+    ],
+    [
+     "Backup",
+     "ermöglicht Wiederherstellung nach Datenverlust"
+    ]
+   ],
+   "explain": "Mehrere Schutzmaßnahmen ergänzen sich. Jede deckt einen anderen Teil des Risikos ab."
+  },
+  {
+   "id": "mbi-netzsicher10-04",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was versteht man unter einer Netzsperre?",
+   "options": [
+    "Der Zugriff auf bestimmte Adressen oder Dienste wird technisch blockiert",
+    "Das Kabel wird durchgeschnitten",
+    "Das Netz wird schneller",
+    "Alle Passwörter werden geändert"
+   ],
+   "answer": 0,
+   "explain": "Schulen und Firmen sperren z. B. bestimmte Seiten. Das kann Schutz bieten, schränkt aber auch ein und sollte begründet sein."
+  },
+  {
+   "id": "mbi-netzsicher10-05",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was spricht für eine Netzsperre in einem Schulnetz?",
+   "options": [
+    "Schutz vor schädlichen oder für Kinder ungeeigneten Seiten",
+    "Die Sperre ist nie umgehbar",
+    "Man braucht dann keine Aufsicht mehr",
+    "Man braucht keine Updates"
+   ],
+   "answer": 0,
+   "explain": "Sperren sind eine Schutzmaßnahme. Sie ersetzen aber weder Aufsicht noch Medienbildung."
+  },
+  {
+   "id": "mbi-netzsicher10-06",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was spricht gegen sehr strenge Sperren in einem Schulnetz?",
+   "options": [
+    "Sie können auch sinnvolle Seiten blockieren und das Lernen behindern",
+    "Sie machen das WLAN lauter",
+    "Sie verbrauchen mehr Papier",
+    "Sie verlängern die Ferien"
+   ],
+   "answer": 0,
+   "explain": "Zu viel Sperre kann Recherche und Unterricht stören. Nötig ist eine abgewogene Lösung."
+  },
+  {
+   "id": "mbi-netzsicher10-07",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was ist Verschlüsselung?",
+   "options": [
+    "Umwandlung von Daten in eine unlesbare Form, die nur mit passendem Schlüssel wieder lesbar ist",
+    "Löschen von Daten",
+    "Verkleinern von Daten",
+    "Kopieren von Daten"
+   ],
+   "answer": 0,
+   "explain": "So können Nachrichten abgefangen werden, ohne dass Dritte sie lesen können."
+  },
+  {
+   "id": "mbi-netzsicher10-08",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Woran erkennt man im Browser eine verschlüsselte Verbindung?",
+   "options": [
+    "an „https“ am Adressanfang und einem Schloss-Symbol",
+    "an einer roten Schriftfarbe",
+    "an der Länge der Adresse",
+    "an der Zahl der Bilder"
+   ],
+   "answer": 0,
+   "explain": "Das „s“ in https steht für „secure“. Die Verbindung zum Server ist verschlüsselt."
+  },
+  {
+   "id": "mbi-netzsicher10-09",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "HTTPS garantiert, dass der Inhalt einer Webseite vertrauenswürdig ist.",
+   "answer": false,
+   "explain": "Falsch. HTTPS schützt nur die Übertragung. Auch betrügerische Seiten können HTTPS nutzen."
+  },
+  {
+   "id": "mbi-netzsicher10-10",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welchen Vorteil hat HTTPS gegenüber HTTP?",
+   "options": [
+    "Die Daten zwischen Browser und Server können unterwegs nicht einfach mitgelesen werden",
+    "Die Seite lädt immer schneller",
+    "Die Seite hat keine Werbung",
+    "Die Seite ist kostenlos"
+   ],
+   "answer": 0,
+   "explain": "Bei HTTP werden Daten im Klartext übertragen. Wer im selben Netz mithört, könnte sie lesen."
+  },
+  {
+   "id": "mbi-netzsicher10-11",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was ist ein VPN?",
+   "options": [
+    "eine verschlüsselte Verbindung durch ein öffentliches Netz zu einem anderen Netz",
+    "ein Spielmodus",
+    "eine Webseite",
+    "ein Virenscanner"
+   ],
+   "answer": 0,
+   "explain": "Ein virtuelles privates Netz schützt Daten in unsicheren Netzen, z. B. im öffentlichen WLAN."
+  },
+  {
+   "id": "mbi-netzsicher10-12",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "In einem offenen öffentlichen WLAN können andere Nutzer unter Umständen unverschlüsselte Daten mitlesen.",
+   "answer": true,
+   "explain": "Richtig. Man sollte dort möglichst nur HTTPS-Seiten nutzen und keine sensiblen Daten übertragen."
+  },
+  {
+   "id": "mbi-netzsicher10-13",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Wozu dient ein Passwortmanager?",
+   "options": [
+    "ein Programm, das viele lange, zufällige Passwörter sicher speichert",
+    "ein Chef im Büro",
+    "ein Router-Menü",
+    "ein Spiel"
+   ],
+   "answer": 0,
+   "explain": "Man muss sich nur ein starkes Hauptpasswort merken, die anderen verwaltet das Programm."
+  },
+  {
+   "id": "mbi-netzsicher10-14",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welches dieser Passwörter ist am schwersten zu erraten?",
+   "options": [
+    "tK7#mQ9vL2$pX4wZ",
+    "passwort123",
+    "12345678",
+    "mia2010"
+   ],
+   "answer": 0,
+   "explain": "Lange, zufällige Passwörter mit verschiedenen Zeichen sind schwer zu erraten. Namen und Zahlenreihen sind leicht zu knacken."
+  },
+  {
+   "id": "mbi-netzsicher10-15",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Warum sollte man nicht dasselbe Passwort für mehrere Dienste verwenden?",
+   "options": [
+    "Wird eines bekannt, können Angreifer auch die anderen Konten öffnen",
+    "Es würde Speicher verbrauchen",
+    "Das ist gesetzlich verboten",
+    "Die Dienste würden langsamer"
+   ],
+   "answer": 0,
+   "explain": "Datenlecks kommen immer wieder vor. Verschiedene Passwörter begrenzen den Schaden."
+  },
+  {
+   "id": "mbi-netzsicher10-16",
+   "topic": "netzsicher10",
+   "format": "short",
+   "q": "Ein Passwort besteht aus 4 Ziffern. Wie viele verschiedene Passwörter sind möglich?",
+   "answers": [
+    "10000"
+   ],
+   "strict": true,
+   "explain": "10 · 10 · 10 · 10 = 10 000."
+  },
+  {
+   "id": "mbi-netzsicher10-17",
+   "topic": "netzsicher10",
+   "format": "short",
+   "q": "Ein Code besteht aus 2 Kleinbuchstaben (26 Möglichkeiten je Stelle). Wie viele verschiedene Codes gibt es?",
+   "answers": [
+    "676"
+   ],
+   "strict": true,
+   "explain": "26 · 26 = 676. Jede weitere Stelle multipliziert die Zahl mit 26, deshalb sind lange Passwörter so viel sicherer."
+  },
+  {
+   "id": "mbi-netzsicher10-18",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Wie ändert sich die Zahl der möglichen Passwörter, wenn man ein Zeichen mehr (aus 70 möglichen) hinzufügt?",
+   "options": [
+    "Sie wird mit 70 multipliziert",
+    "Sie wird um 70 größer",
+    "Sie bleibt gleich",
+    "Sie halbiert sich"
+   ],
+   "answer": 0,
+   "explain": "Jede zusätzliche Stelle multipliziert die Möglichkeiten mit der Zeichenanzahl. Länge schlägt Komplexität."
+  },
+  {
+   "id": "mbi-netzsicher10-19",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was ist eine Brute-Force-Attacke?",
+   "options": [
+    "Das systematische Ausprobieren sehr vieler Passwörter",
+    "Das Abhören eines Kabels",
+    "Ein Wurm im Netz",
+    "Das Verändern von Bildern"
+   ],
+   "answer": 0,
+   "explain": "Mit schnellen Computern lassen sich kurze Passwörter in kurzer Zeit durchprobieren."
+  },
+  {
+   "id": "mbi-netzsicher10-20",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was versteht man bei Betrugsmaschen im Netz unter Phishing?",
+   "options": [
+    "Betrugsversuch, bei dem man mit gefälschten Nachrichten oder Webseiten an Zugangsdaten kommen will",
+    "ein Hobby",
+    "ein Programm zum Fischen",
+    "eine Netzwerkart"
+   ],
+   "answer": 0,
+   "explain": "Die Nachrichten sehen aus wie von Banken oder Diensten und fordern zum Eingeben von Daten auf."
+  },
+  {
+   "id": "mbi-netzsicher10-21",
+   "topic": "netzsicher10",
+   "format": "match",
+   "q": "Ordne die Schadsoftware ihrer Eigenschaft zu.",
+   "pairs": [
+    [
+     "Virus",
+     "heftet sich an Dateien und verbreitet sich beim Öffnen"
+    ],
+    [
+     "Wurm",
+     "verbreitet sich selbstständig über Netzwerke"
+    ],
+    [
+     "Trojaner",
+     "tarnt sich als nützliches Programm"
+    ],
+    [
+     "Ransomware",
+     "verschlüsselt Daten und fordert Lösegeld"
+    ]
+   ],
+   "explain": "Der Oberbegriff lautet Malware. Die Arten unterscheiden sich darin, wie sie verbreitet werden und was sie tun."
+  },
+  {
+   "id": "mbi-netzsicher10-22",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Wie schützt man sich am besten vor Ransomware-Schäden?",
+   "options": [
+    "regelmäßige Backups, die nicht dauerhaft am Rechner hängen",
+    "mehr Bildschirmhelligkeit",
+    "längere Kabel",
+    "bunte Hintergründe"
+   ],
+   "answer": 0,
+   "explain": "Mit einem aktuellen Backup lassen sich die Daten wiederherstellen, ohne zu zahlen."
+  },
+  {
+   "id": "mbi-netzsicher10-23",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "Updates für Betriebssystem und Programme sind auch aus Sicherheitsgründen wichtig.",
+   "answer": true,
+   "explain": "Richtig. Updates schließen entdeckte Sicherheitslücken, die sonst ausgenutzt werden können."
+  },
+  {
+   "id": "mbi-netzsicher10-24",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was tut man, wenn man einen unbekannten USB-Stick findet?",
+   "options": [
+    "nicht an den eigenen Rechner anschließen und abgeben",
+    "sofort anschließen",
+    "auf mehreren Geräten ausprobieren",
+    "den Inhalt verschicken"
+   ],
+   "answer": 0,
+   "explain": "Solche Sticks können Schadsoftware enthalten."
+  },
+  {
+   "id": "mbi-netzsicher10-25",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was bedeutet das CIA-Dreieck der IT-Sicherheit (Vertraulichkeit, Integrität, Verfügbarkeit)?",
+   "options": [
+    "Daten sollen geheim bleiben, unverändert sein und bei Bedarf nutzbar sein",
+    "Ein Dreieck aus drei Kabeln",
+    "Eine Geheimdienstorganisation",
+    "Ein Spielbrett"
+   ],
+   "answer": 0,
+   "explain": "Vertraulichkeit, Integrität und Verfügbarkeit sind die drei Schutzziele."
+  },
+  {
+   "id": "mbi-netzsicher10-26",
+   "topic": "netzsicher10",
+   "format": "match",
+   "q": "Ordne den Schutzzielen eine Bedrohung zu.",
+   "pairs": [
+    [
+     "Vertraulichkeit",
+     "Unbefugte lesen private Daten mit"
+    ],
+    [
+     "Integrität",
+     "Daten werden unbemerkt verändert"
+    ],
+    [
+     "Verfügbarkeit",
+     "Ein Dienst fällt durch Überlastung aus"
+    ]
+   ],
+   "explain": "Je nach Ziel braucht man andere Schutzmaßnahmen, z. B. Verschlüsselung, Prüfsummen oder Ersatzsysteme."
+  },
+  {
+   "id": "mbi-netzsicher10-27",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was ist ein DDoS-Angriff?",
+   "options": [
+    "Ein Dienst wird mit Massenanfragen überlastet, sodass er nicht mehr erreichbar ist",
+    "Ein Passwort wird geraten",
+    "Eine E-Mail wird verschlüsselt",
+    "Ein Bild wird bearbeitet"
+   ],
+   "answer": 0,
+   "explain": "Viele Geräte schicken gleichzeitig Anfragen. Dadurch wird die Verfügbarkeit angegriffen."
+  },
+  {
+   "id": "mbi-netzsicher10-28",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welche Rolle hat ein Administrator in einem Netzwerk oder Chatraum?",
+   "options": [
+    "Er verwaltet Rechte und Regeln und kann Mitglieder verwalten",
+    "Er repariert Kabel allein",
+    "Er schreibt alle Nachrichten",
+    "Er verkauft Werbung"
+   ],
+   "answer": 0,
+   "explain": "Administratorinnen und Administratoren bestimmen, wer was darf, z. B. Gäste, Mitglieder und Moderation."
+  },
+  {
+   "id": "mbi-netzsicher10-29",
+   "topic": "netzsicher10",
+   "format": "match",
+   "q": "Ordne die Rollen in einem virtuellen Raum zu.",
+   "pairs": [
+    [
+     "Administration",
+     "legt Regeln und Rechte fest"
+    ],
+    [
+     "Moderation",
+     "achtet auf Einhaltung der Regeln im Alltag"
+    ],
+    [
+     "Mitglied",
+     "darf nach den vergebenen Rechten teilnehmen"
+    ],
+    [
+     "Gast",
+     "hat eingeschränkte Rechte"
+    ]
+   ],
+   "explain": "Virtuelle Räume wie Gruppenchats sind gestaltete Räume. Wer Rechte vergibt, prägt, wie dort miteinander umgegangen wird."
+  },
+  {
+   "id": "mbi-netzsicher10-30",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "In einem Gruppenchat kann die Administration festlegen, wer Mitglieder hinzufügen oder Nachrichten löschen darf.",
+   "answer": true,
+   "explain": "Richtig. Rechte lassen sich meist fein einstellen."
+  },
+  {
+   "id": "mbi-netzsicher10-31",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welche Regel kann einen Klassenchat freundlicher machen?",
+   "options": [
+    "Gemeinsam festgelegte Verhaltensregeln und eine Ansprechperson bei Konflikten",
+    "Möglichst viele Mitglieder ohne Prüfung",
+    "Keine Regeln",
+    "Nur anonyme Konten"
+   ],
+   "answer": 0,
+   "explain": "Eigene Regeln und klare Zuständigkeiten helfen, Streit und Mobbing vorzubeugen."
+  },
+  {
+   "id": "mbi-netzsicher10-32",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welcher Unterschied besteht zwischen einem öffentlichen und einem privaten Gruppenchat?",
+   "options": [
+    "Öffentliche Gruppen kann jeder finden und betreten, private nur mit Einladung",
+    "Private sind immer größer",
+    "Öffentliche sind verschlüsselt",
+    "Es gibt keinen Unterschied"
+   ],
+   "answer": 0,
+   "explain": "Je nach Ziel und Zielgruppe wählt man die passende Zugangsart."
+  },
+  {
+   "id": "mbi-netzsicher10-33",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "Virtuelle Räume sind nicht neutral, weil ihre Gestalter Ziele, Zielgruppen und Regeln festlegen.",
+   "answer": true,
+   "explain": "Richtig. Wer eine Plattform gestaltet, entscheidet mit, was dort möglich und erwünscht ist."
+  },
+  {
+   "id": "mbi-netzsicher10-34",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welche Maßnahme gehört zur Sicherheit beim Admin-Zugang zu einem Netzwerk?",
+   "options": [
+    "das Standardpasswort des Routers ändern",
+    "das Standardpasswort behalten",
+    "das Passwort auf den Router kleben, sodass alle es sehen",
+    "den Router ohne Updates lassen"
+   ],
+   "answer": 0,
+   "explain": "Standardpasswörter sind bekannt und werden von Angreifern gezielt ausprobiert."
+  },
+  {
+   "id": "mbi-netzsicher10-35",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welche WLAN-Verschlüsselung ist heute zu bevorzugen?",
+   "options": [
+    "WPA2 oder WPA3",
+    "keine Verschlüsselung",
+    "WEP",
+    "ein einfaches Netzwerkpasswort 1234"
+   ],
+   "answer": 0,
+   "explain": "WEP gilt als unsicher. WPA2 und WPA3 bieten deutlich besseren Schutz."
+  },
+  {
+   "id": "mbi-netzsicher10-36",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Was bedeutet SSID im WLAN?",
+   "options": [
+    "der Name des WLAN-Netzes",
+    "das Passwort",
+    "die Geschwindigkeit",
+    "die Adresse des Routers"
+   ],
+   "answer": 0,
+   "explain": "Die SSID wird in der Liste verfügbarer Netze angezeigt."
+  },
+  {
+   "id": "mbi-netzsicher10-37",
+   "topic": "netzsicher10",
+   "format": "order",
+   "q": "Ordne die Schritte, um ein WLAN sicherer zu machen.",
+   "items": [
+    "Zugang zum Router-Menü öffnen",
+    "Standard-Zugangspasswort ändern",
+    "Verschlüsselung WPA2 oder WPA3 aktivieren",
+    "starkes WLAN-Passwort setzen",
+    "Router-Firmware aktualisieren"
+   ],
+   "explain": "Diese Schritte verhindern, dass Fremde ins Netz kommen oder Geräte übernehmen."
+  },
+  {
+   "id": "mbi-netzsicher10-38",
+   "topic": "netzsicher10",
+   "format": "cloze",
+   "q": "Eine Software, die Datenverkehr nach Regeln filtert, heißt ___.",
+   "gaps": [
+    [
+     "Firewall",
+     "Brandmauer"
+    ]
+   ],
+   "explain": "Sie schützt Netze und einzelne Geräte vor unerwünschten Verbindungen."
+  },
+  {
+   "id": "mbi-netzsicher10-39",
+   "topic": "netzsicher10",
+   "format": "cloze",
+   "q": "Beim ___ werden Nutzer mit gefälschten Nachrichten dazu gebracht, Zugangsdaten preiszugeben.",
+   "gaps": [
+    [
+     "Phishing"
+    ]
+   ],
+   "explain": "Phishing zielt auf Passwörter und Bankdaten."
+  },
+  {
+   "id": "mbi-netzsicher10-40",
+   "topic": "netzsicher10",
+   "format": "cloze",
+   "q": "Daten in eine unlesbare Form umzuwandeln, nennt man ___.",
+   "gaps": [
+    [
+     "Verschlüsselung",
+     "verschlüsseln",
+     "Verschlüsseln"
+    ]
+   ],
+   "explain": "Nur mit dem richtigen Schlüssel lassen sie sich wieder lesen."
+  },
+  {
+   "id": "mbi-netzsicher10-41",
+   "topic": "netzsicher10",
+   "format": "short",
+   "q": "Wie heißt der Oberbegriff für Viren, Würmer und Trojaner?",
+   "answers": [
+    "Malware",
+    "Schadsoftware",
+    "Schadprogramme"
+   ],
+   "explain": "Malware ist die Abkürzung für „malicious software“."
+  },
+  {
+   "id": "mbi-netzsicher10-42",
+   "topic": "netzsicher10",
+   "format": "short",
+   "q": "Wofür steht das „s“ in https?",
+   "answers": [
+    "secure",
+    "sicher",
+    "Secure",
+    "security"
+   ],
+   "explain": "https = Hypertext Transfer Protocol Secure. Die Verbindung wird verschlüsselt."
+  },
+  {
+   "id": "mbi-netzsicher10-43",
+   "topic": "netzsicher10",
+   "format": "short",
+   "q": "Wie nennt man ein Programm, das Passwörter sicher speichert und verwaltet (zusammengesetztes Wort)?",
+   "answers": [
+    "Passwortmanager",
+    "Passwort-Manager",
+    "Passwort Manager"
+   ],
+   "explain": "Es erzeugt auch zufällige Passwörter."
+  },
+  {
+   "id": "mbi-netzsicher10-44",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "Zwei-Faktor-Authentifizierung kombiniert zwei unterschiedliche Nachweise, z. B. Passwort und Code auf dem Handy.",
+   "answer": true,
+   "explain": "Richtig. Selbst wenn das Passwort bekannt wird, braucht ein Angreifer noch den zweiten Faktor."
+  },
+  {
+   "id": "mbi-netzsicher10-45",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welche Kombination gilt als Zwei-Faktor-Anmeldung?",
+   "options": [
+    "Passwort und einmaliger Code aus einer App",
+    "zwei Passwörter, die man sich merkt",
+    "dasselbe Passwort zweimal",
+    "Benutzername und E-Mail-Adresse"
+   ],
+   "answer": 0,
+   "explain": "Wissen (Passwort) und Besitz (Gerät) sind zwei verschiedene Faktoren."
+  },
+  {
+   "id": "mbi-netzsicher10-46",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Wie handelt Mia richtig, wenn sie eine E-Mail ihrer „Bank“ mit Link und der Aufforderung zur Kontobestätigung bekommt?",
+   "options": [
+    "Nicht auf den Link klicken, sondern die Bank über die bekannte Webseite oder App direkt kontaktieren",
+    "Den Link anklicken und Daten eingeben",
+    "Die Mail an Freunde weiterleiten",
+    "Auf die Mail mit dem Passwort antworten"
+   ],
+   "answer": 0,
+   "explain": "Seriöse Banken fragen Zugangsdaten nicht per Link-Mail ab."
+  },
+  {
+   "id": "mbi-netzsicher10-47",
+   "topic": "netzsicher10",
+   "format": "tf",
+   "q": "Ein sicheres Passwort sollte möglichst lang sein und nicht aus Wörtern oder Namen bestehen, die man leicht erraten kann.",
+   "answer": true,
+   "explain": "Richtig. Länge und Zufälligkeit machen Passwörter stark."
+  },
+  {
+   "id": "mbi-netzsicher10-48",
+   "topic": "netzsicher10",
+   "format": "mc",
+   "q": "Welche der Aussagen zum Datenschutz im Netzwerk ist richtig?",
+   "options": [
+    "Persönliche Daten sollten nur so weit gespeichert und weitergegeben werden, wie es nötig ist",
+    "Alle Daten dürfen unbegrenzt gespeichert werden",
+    "Datenschutz gilt nur offline",
+    "Datenschutz gilt nur für Firmen"
+   ],
+   "answer": 0,
+   "explain": "Datensparsamkeit ist ein Grundprinzip des Datenschutzes."
+  },
+  {
+   "id": "mbi-netzsicher10-49",
+   "topic": "netzsicher10",
+   "format": "free",
+   "q": "Du sollst für eine Schulklasse einen Gruppenchat einrichten. Beschreibe vier Einstellungen oder Regeln, die den Chat sicher und respektvoll machen, und begründe sie.",
+   "model": "Z. B.: Beitritt nur per Einladung (keine Fremden); Administration mit Lehrkraft und Klassensprecher; Regeln zu Umgangston und Bildern; Meldeweg bei Verstößen; keine persönlichen Daten teilen; Zwei-Faktor-Anmeldung empfehlen.",
+   "criteria": "Vier sinnvolle Maßnahmen mit knapper Begründung (Zugang, Rechte, Regeln, Umgang mit Verstößen).",
+   "explain": ""
+  },
+  {
+   "id": "mbi-bigdata10-01",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was versteht man unter „Big Data“?",
+   "options": [
+    "sehr große, schnell wachsende und vielfältige Datenmengen, die man mit besonderen Verfahren auswertet",
+    "eine besonders große Festplatte",
+    "eine Programmiersprache",
+    "ein Dateiformat"
+   ],
+   "answer": 0,
+   "explain": "Es geht um Datenmengen, die zu groß oder zu komplex für einfache Auswertung von Hand sind."
+  },
+  {
+   "id": "mbi-bigdata10-02",
+   "topic": "bigdata10",
+   "format": "match",
+   "q": "Ordne Anwendungsfälle den Zielen der Datenauswertung zu.",
+   "pairs": [
+    [
+     "Wettervorhersage",
+     "Muster aus Messdaten für Prognosen"
+    ],
+    [
+     "Verkehrsstau-Meldung",
+     "Positionsdaten vieler Fahrzeuge zusammenführen"
+    ],
+    [
+     "Personalisierte Werbung",
+     "Interessen aus Nutzerdaten ableiten"
+    ],
+    [
+     "Forschung zur Pflanzenentwicklung",
+     "Sensordaten über Wochen vergleichen"
+    ]
+   ],
+   "explain": "Daten werden in Wissenschaft, Verkehr, Wirtschaft und vielen anderen Bereichen gesammelt und ausgewertet."
+  },
+  {
+   "id": "mbi-bigdata10-03",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welche Daten sind Messdaten?",
+   "options": [
+    "Temperaturwerte eines Sensors",
+    "Ein Freundeskreis",
+    "Ein Gedicht",
+    "Ein Wunsch"
+   ],
+   "answer": 0,
+   "explain": "Messdaten entstehen, wenn Sensoren physikalische Größen erfassen, z. B. Temperatur, Licht oder Bewegung."
+  },
+  {
+   "id": "mbi-bigdata10-04",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welche Daten gehören zu den personenbezogenen Daten?",
+   "options": [
+    "Name, Standort und Kaufverlauf einer Person",
+    "Wetterdaten eines Gebirges",
+    "Zahlen einer Tabelle über Planeten",
+    "Der Pi-Wert"
+   ],
+   "answer": 0,
+   "explain": "Personenbezogen sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen."
+  },
+  {
+   "id": "mbi-bigdata10-05",
+   "topic": "bigdata10",
+   "format": "match",
+   "q": "Ordne die Methode der Datenerfassung zu.",
+   "pairs": [
+    [
+     "Sensor",
+     "misst physikalische Größen automatisch"
+    ],
+    [
+     "Crawling",
+     "Programm durchsucht Webseiten und sammelt Inhalte"
+    ],
+    [
+     "Tracking",
+     "Verhalten von Nutzenden wird aufgezeichnet"
+    ],
+    [
+     "Umfrage",
+     "Menschen werden gezielt befragt"
+    ]
+   ],
+   "explain": "Je nach Ziel werden Daten unterschiedlich erhoben."
+  },
+  {
+   "id": "mbi-bigdata10-06",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was macht ein Webcrawler?",
+   "options": [
+    "Er durchsucht und indexiert automatisch Webseiten, indem er Links folgt",
+    "Er repariert Kabel",
+    "Er zeichnet Bilder",
+    "Er löscht Cookies"
+   ],
+   "answer": 0,
+   "explain": "Suchmaschinen setzen Crawler ein, um Webseiten zu finden und zu erfassen."
+  },
+  {
+   "id": "mbi-bigdata10-07",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was ist Tracking im Internet?",
+   "options": [
+    "das Verfolgen und Aufzeichnen des Nutzungsverhaltens, z. B. mit Cookies",
+    "das Reparieren von Geräten",
+    "eine Art Programmieren",
+    "ein Kompressionsverfahren"
+   ],
+   "answer": 0,
+   "explain": "Tracking dient oft Werbung und Analyse. Es greift in die Privatsphäre ein und braucht meist eine Einwilligung."
+  },
+  {
+   "id": "mbi-bigdata10-08",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was sind Metadaten?",
+   "options": [
+    "Daten über Daten, z. B. Aufnahmedatum und Ort eines Fotos",
+    "Daten, die gelöscht wurden",
+    "besonders große Daten",
+    "verschlüsselte Daten"
+   ],
+   "answer": 0,
+   "explain": "Metadaten beschreiben Eigenschaften einer Datei oder Nachricht, ohne den Inhalt zu enthalten. Auch sie können viel verraten."
+  },
+  {
+   "id": "mbi-bigdata10-09",
+   "topic": "bigdata10",
+   "format": "tf",
+   "q": "Auch ohne Inhalt einer Nachricht verraten Metadaten wie Zeit und Gesprächspartner viel über eine Person.",
+   "answer": true,
+   "explain": "Richtig. Aus Metadaten lassen sich Gewohnheiten und Beziehungen ableiten."
+  },
+  {
+   "id": "mbi-bigdata10-10",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welche Metadaten kann ein Handyfoto enthalten?",
+   "options": [
+    "Aufnahmezeit, Gerätetyp und oft den Aufnahmeort",
+    "das Passwort des Besitzers",
+    "den Namen der Freunde im Hintergrund",
+    "den Kontostand"
+   ],
+   "answer": 0,
+   "explain": "Beim Teilen von Fotos können Ortsangaben mitgeschickt werden. Das lässt sich in den Einstellungen abschalten."
+  },
+  {
+   "id": "mbi-bigdata10-11",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Wie entstehen Sensordaten?",
+   "options": [
+    "Ein Sensor misst und ein Programm speichert die Werte, meist mit Zeitstempel",
+    "Man tippt sie von Hand",
+    "Sie entstehen durch Zufall",
+    "Sie werden gekauft"
+   ],
+   "answer": 0,
+   "explain": "Zeitstempel sind wichtig, um Messwerte später in zeitlicher Folge auszuwerten."
+  },
+  {
+   "id": "mbi-bigdata10-12",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welche Frage steht am Anfang einer Datenauswertung?",
+   "options": [
+    "Was will ich herausfinden?",
+    "Wie bunt wird das Diagramm?",
+    "Welche Schrift nehme ich?",
+    "Wie groß wird der Bildschirm?"
+   ],
+   "answer": 0,
+   "explain": "Ohne klare Fragestellung weiß man nicht, welche Daten man braucht und wie man sie auswertet."
+  },
+  {
+   "id": "mbi-bigdata10-13",
+   "topic": "bigdata10",
+   "format": "order",
+   "q": "Ordne die Schritte einer automatisierten Datenanalyse.",
+   "items": [
+    "Fragestellung formulieren",
+    "Daten erfassen und speichern",
+    "Daten bereinigen und aufbereiten",
+    "Daten auswerten (z. B. Mittelwert, Vergleich)",
+    "Ergebnisse visualisieren und deuten"
+   ],
+   "explain": "Aufbereiten und Prüfen der Daten kostet oft den größten Teil der Arbeit."
+  },
+  {
+   "id": "mbi-bigdata10-14",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was bedeutet Datenbereinigung?",
+   "options": [
+    "fehlerhafte, doppelte oder unvollständige Einträge entfernen oder korrigieren",
+    "Daten verschlüsseln",
+    "Daten kopieren",
+    "Daten drucken"
+   ],
+   "answer": 0,
+   "explain": "Falsche oder fehlende Werte verfälschen Ergebnisse, wenn man sie nicht beachtet."
+  },
+  {
+   "id": "mbi-bigdata10-15",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Ein Temperatursensor liefert plötzlich den Wert −999. Was ist am wahrscheinlichsten?",
+   "options": [
+    "ein Messfehler oder Platzhalter, der vor der Auswertung bereinigt werden muss",
+    "ein Rekord-Kälteeinbruch",
+    "ein Zeichen für besonders genaue Messung",
+    "ein Zeichen für schönes Wetter"
+   ],
+   "answer": 0,
+   "explain": "Solche Werte sind oft Fehlercodes. Ungeprüft verfälschen sie Mittelwert und Diagramm."
+  },
+  {
+   "id": "mbi-bigdata10-16",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Messwerte: 12, 15, 11, 14, 18. Wie groß ist der Mittelwert?",
+   "answers": [
+    "14"
+   ],
+   "strict": true,
+   "explain": "Summe 70, geteilt durch 5 = 14."
+  },
+  {
+   "id": "mbi-bigdata10-17",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Messwerte: 3, 9, 4, 7, 5. Wie groß ist der Median? (Werte der Größe nach ordnen, mittlerer Wert)",
+   "answers": [
+    "5"
+   ],
+   "strict": true,
+   "explain": "Geordnet: 3, 4, 5, 7, 9. In der Mitte steht 5."
+  },
+  {
+   "id": "mbi-bigdata10-18",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Messwerte: 2, 8, 3, 6. Wie groß ist der Median?",
+   "answers": [
+    "4,5"
+   ],
+   "strict": true,
+   "explain": "Geordnet: 2, 3, 6, 8. Bei gerader Anzahl: Mittelwert der beiden mittleren Werte (3 + 6) : 2 = 4,5."
+  },
+  {
+   "id": "mbi-bigdata10-19",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Messwerte: 4, 9, 6, 13, 8. Wie groß ist die Spannweite (größter minus kleinster Wert)?",
+   "answers": [
+    "9"
+   ],
+   "strict": true,
+   "explain": "13 − 4 = 9."
+  },
+  {
+   "id": "mbi-bigdata10-20",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Welcher Wert kommt in der Reihe 5, 7, 5, 9, 5, 7 am häufigsten vor (Modalwert)?",
+   "answers": [
+    "5"
+   ],
+   "strict": true,
+   "explain": "Die 5 kommt dreimal vor, die 7 zweimal, die 9 einmal."
+  },
+  {
+   "id": "mbi-bigdata10-21",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Eine Reihe hat die Werte 1, 2, 3, 4, 100. Welcher Kennwert beschreibt die „Mitte“ hier besser?",
+   "options": [
+    "der Median 3, weil der Ausreißer 100 ihn nicht verzerrt",
+    "der Mittelwert 22, weil er genauer ist",
+    "die Spannweite",
+    "der größte Wert"
+   ],
+   "answer": 0,
+   "explain": "Der Mittelwert ist hier 22 und wird durch den Ausreißer stark nach oben gezogen. Der Median bleibt bei 3."
+  },
+  {
+   "id": "mbi-bigdata10-22",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was ist ein Ausreißer?",
+   "options": [
+    "ein Messwert, der stark von den übrigen Werten abweicht",
+    "ein Programmfehler",
+    "ein Sensortyp",
+    "ein Diagrammtyp"
+   ],
+   "answer": 0,
+   "explain": "Ausreißer können echte Besonderheiten oder Fehler sein. Man sollte sie prüfen, nicht automatisch löschen."
+  },
+  {
+   "id": "mbi-bigdata10-23",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Wozu dienen String-Operationen in der Datenanalyse?",
+   "options": [
+    "zum Bearbeiten und Durchsuchen von Texten, z. B. Teile abschneiden oder zählen",
+    "zum Zeichnen von Kreisen",
+    "zum Löschen von Dateien",
+    "zum Verschlüsseln von Kabeln"
+   ],
+   "answer": 0,
+   "explain": "Texte sind Zeichenketten (Strings). Mit Operationen wie Zerlegen, Suchen und Zählen werden sie ausgewertet."
+  },
+  {
+   "id": "mbi-bigdata10-24",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Wie viele Zeichen hat das Wort „Datenanalyse“ (ohne Anführungszeichen)?",
+   "answers": [
+    "12"
+   ],
+   "strict": true,
+   "explain": "D-a-t-e-n-a-n-a-l-y-s-e: 12 Buchstaben."
+  },
+  {
+   "id": "mbi-bigdata10-25",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Wie oft kommt der Buchstabe „a“ im Wort „Datenanalyse“ vor?",
+   "answers": [
+    "3"
+   ],
+   "strict": true,
+   "explain": "D-a-t-e-n-a-n-a-l-y-s-e: a an Stelle 2, 6 und 8."
+  },
+  {
+   "id": "mbi-bigdata10-26",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "In der Zeichenkette „2024-05-17“ steht das Jahr in den ersten vier Zeichen. Wie viel ist das Jahr plus 1?",
+   "answers": [
+    "2025"
+   ],
+   "strict": true,
+   "explain": "„2024“ als Zahl ist 2024. Plus 1 ergibt 2025."
+  },
+  {
+   "id": "mbi-bigdata10-27",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welche Zeichenkette ergibt sich, wenn man aus „Medienbildung“ die ersten fünf Zeichen nimmt?",
+   "options": [
+    "Medie",
+    "Medi",
+    "Mediens",
+    "bildung"
+   ],
+   "answer": 0,
+   "explain": "M-e-d-i-e sind die ersten fünf Zeichen."
+  },
+  {
+   "id": "mbi-bigdata10-28",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was liefert die Textanalyse, wenn man in einem Text zählt, wie oft jedes Wort vorkommt?",
+   "options": [
+    "eine Häufigkeitsverteilung der Wörter",
+    "eine Verschlüsselung",
+    "eine Bildgröße",
+    "eine IP-Adresse"
+   ],
+   "answer": 0,
+   "explain": "Häufigkeiten zeigen, welche Begriffe im Text dominieren. Das nutzt man z. B. bei der Auswertung von Kommentaren."
+  },
+  {
+   "id": "mbi-bigdata10-29",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welches Diagramm eignet sich am besten, um die Temperatur über 24 Stunden darzustellen?",
+   "options": [
+    "Liniendiagramm",
+    "Kreisdiagramm",
+    "Piktogramm ohne Achse",
+    "Tabelle ohne Zeit"
+   ],
+   "answer": 0,
+   "explain": "Die Linie zeigt den Verlauf über die Zeit und macht Anstiege und Rückgänge erkennbar."
+  },
+  {
+   "id": "mbi-bigdata10-30",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welches Diagramm zeigt gut Anteile an einem Ganzen?",
+   "options": [
+    "Kreisdiagramm",
+    "Liniendiagramm",
+    "Streudiagramm",
+    "Histogramm für Zeitverlauf"
+   ],
+   "answer": 0,
+   "explain": "Ein Kreisdiagramm zeigt, wie sich ein Ganzes in Teile aufteilt, z. B. Anteile verschiedener Apps an der Nutzungszeit."
+  },
+  {
+   "id": "mbi-bigdata10-31",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welches Diagramm zeigt gut den Zusammenhang zwischen zwei Messgrößen (z. B. Lernzeit und Note)?",
+   "options": [
+    "Streudiagramm (Punktdiagramm)",
+    "Kreisdiagramm",
+    "Torte",
+    "Textfeld"
+   ],
+   "answer": 0,
+   "explain": "Im Streudiagramm steht jeder Punkt für ein Messwertpaar. So erkennt man Muster oder fehlende Zusammenhänge."
+  },
+  {
+   "id": "mbi-bigdata10-32",
+   "topic": "bigdata10",
+   "format": "tf",
+   "q": "Zwei Größen, die gleichzeitig zunehmen, hängen deshalb auch ursächlich zusammen.",
+   "answer": false,
+   "explain": "Falsch. Korrelation ist nicht Kausalität. Z. B. steigen Eisverkäufe und Sonnenbrände im Sommer gemeinsam, weil beide mit dem Wetter zusammenhängen."
+  },
+  {
+   "id": "mbi-bigdata10-33",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Eine Studie zeigt: Wo mehr Störche leben, werden mehr Kinder geboren. Was ist die beste Deutung?",
+   "options": [
+    "Es gibt eine gemeinsame Ursache oder Zufall, Störche bringen keine Babys",
+    "Störche bringen die Kinder",
+    "Kinder locken Störche an",
+    "Das ist unmöglich"
+   ],
+   "answer": 0,
+   "explain": "Ein Zusammenhang in Daten beweist keine Ursache. Hier hängt beides z. B. mit ländlichen Regionen zusammen."
+  },
+  {
+   "id": "mbi-bigdata10-34",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was kann bei einer Datenauswertung die Aussagekraft einschränken?",
+   "options": [
+    "zu kleine oder einseitige Stichprobe und fehlerhafte Messungen",
+    "ein buntes Diagramm",
+    "eine große Schrift",
+    "ein langer Dateiname"
+   ],
+   "answer": 0,
+   "explain": "Nur wenn die Daten zur Fragestellung passen und genug Fälle enthalten, lassen sich verlässliche Aussagen treffen."
+  },
+  {
+   "id": "mbi-bigdata10-35",
+   "topic": "bigdata10",
+   "format": "tf",
+   "q": "Eine Umfrage nur unter Mitgliedern eines Fußballvereins zeigt, wie alle Jugendlichen in Deutschland über Fußball denken.",
+   "answer": false,
+   "explain": "Falsch. Die Stichprobe ist nicht repräsentativ, sie besteht nur aus Menschen, die Fußball ohnehin mögen."
+  },
+  {
+   "id": "mbi-bigdata10-36",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Wie kann man mit Diagrammen manipulieren?",
+   "options": [
+    "mit abgeschnittenen Achsen oder ungewöhnlichen Maßstäben",
+    "mit sauber beschrifteten Achsen",
+    "mit Angaben zur Quelle",
+    "mit Legende"
+   ],
+   "answer": 0,
+   "explain": "Ein stark gekürzter Achsenabschnitt lässt Unterschiede riesig wirken. Deshalb immer auf Achsenbeschriftung achten."
+  },
+  {
+   "id": "mbi-bigdata10-37",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Warum ist es wichtig, die Datenquelle zu kennen?",
+   "options": [
+    "Man kann dann einschätzen, wie verlässlich und aktuell die Daten sind",
+    "Sie macht das Diagramm bunter",
+    "Sie verkürzt die Rechenzeit",
+    "Sie verhindert Rechenfehler"
+   ],
+   "answer": 0,
+   "explain": "Ohne Quelle weiß man nicht, wer die Daten erhoben hat, wie und wofür."
+  },
+  {
+   "id": "mbi-bigdata10-38",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welcher Zusammenhang besteht zwischen Datenerfassung und Datenschutz?",
+   "options": [
+    "Bei personenbezogenen Daten sind Einwilligung, Zweckbindung und Sparsamkeit zu beachten",
+    "Es gibt keinen Zusammenhang",
+    "Datenschutz gilt nur für Messdaten",
+    "Datenschutz verbietet jede Auswertung"
+   ],
+   "answer": 0,
+   "explain": "Datenerfassung ist nicht beliebig erlaubt. Es gelten Regeln, z. B. aus der Datenschutz-Grundverordnung (DSGVO)."
+  },
+  {
+   "id": "mbi-bigdata10-39",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Was bedeutet Anonymisierung von Daten?",
+   "options": [
+    "Angaben werden so verändert, dass man keine Person mehr erkennen kann",
+    "Daten werden gelöscht",
+    "Daten werden verschlüsselt, aber bleiben erkennbar",
+    "Daten werden gedruckt"
+   ],
+   "answer": 0,
+   "explain": "Echte Anonymisierung verhindert die Zuordnung zu einer Person. Bei kleinen Gruppen ist das schwierig."
+  },
+  {
+   "id": "mbi-bigdata10-40",
+   "topic": "bigdata10",
+   "format": "tf",
+   "q": "Wenn man nur den Namen aus einem Datensatz entfernt, ist er automatisch anonym.",
+   "answer": false,
+   "explain": "Falsch. Aus Kombinationen wie Geburtsdatum, Wohnort und Schule lässt sich oft eine Person erkennen."
+  },
+  {
+   "id": "mbi-bigdata10-41",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Welche Gefahr besteht beim Zusammenführen vieler Datenquellen über eine Person?",
+   "options": [
+    "Es entsteht ein genaues Profil, das Privatsphäre und Selbstbestimmung bedroht",
+    "Das Profil wird kleiner",
+    "Es entsteht ein Backup",
+    "Es entsteht Strom"
+   ],
+   "answer": 0,
+   "explain": "Einzelne Angaben wirken harmlos, zusammen können sie viel über Gewohnheiten, Gesundheit und Meinungen verraten."
+  },
+  {
+   "id": "mbi-bigdata10-42",
+   "topic": "bigdata10",
+   "format": "match",
+   "q": "Ordne die Verwendung dem Beispiel zu: Nutzen oder Missbrauch von Datenauswertung?",
+   "pairs": [
+    [
+     "Forschung findet Muster in Wetterdaten",
+     "gesellschaftlicher Nutzen"
+    ],
+    [
+     "Sensordaten verbessern die Ernte",
+     "Nutzen für die Landwirtschaft"
+    ],
+    [
+     "Betrüger werten Kontaktdaten für gezielte Täuschung aus",
+     "Missbrauch"
+    ],
+    [
+     "Datenhändler verkaufen heimlich Bewegungsprofile",
+     "Eingriff in die Privatsphäre"
+    ]
+   ],
+   "explain": "Dieselben Methoden können nützen oder schaden. Es kommt auf Zweck, Einwilligung und Regeln an."
+  },
+  {
+   "id": "mbi-bigdata10-43",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "In welchem Fach kann man informatische Datenanalyse besonders gut nutzen?",
+   "options": [
+    "in allen Natur- und Gesellschaftswissenschaften",
+    "nur in Informatik",
+    "nur in Sport",
+    "nur in Kunst"
+   ],
+   "answer": 0,
+   "explain": "Datenanalyse hilft in Biologie, Physik, Geografie, Wirtschaft und vielen Fächern, Muster zu finden."
+  },
+  {
+   "id": "mbi-bigdata10-44",
+   "topic": "bigdata10",
+   "format": "tf",
+   "q": "Ein Programm kann Tausende Messwerte in Sekunden auswerten, für die man von Hand Stunden bräuchte.",
+   "answer": true,
+   "explain": "Richtig. Automatisierung spart Zeit und verringert Rechenfehler, vorausgesetzt das Programm ist richtig geschrieben."
+  },
+  {
+   "id": "mbi-bigdata10-45",
+   "topic": "bigdata10",
+   "format": "mc",
+   "q": "Wie kann ein Programm die Summe einer Liste von Messwerten berechnen?",
+   "options": [
+    "Mit einer Schleife wird jeder Wert zu einer Variablen addiert",
+    "Mit einer Verzweigung ohne Daten",
+    "Durch Raten",
+    "Durch Löschen aller Werte"
+   ],
+   "answer": 0,
+   "explain": "summe = 0; für jeden Wert: summe = summe + wert. Dann ist die Summe in der Variablen gespeichert."
+  },
+  {
+   "id": "mbi-bigdata10-46",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "summe = 0. Liste = [4, 7, 9]. Für jeden Wert w: summe = summe + w. Welchen Wert hat summe am Ende?",
+   "answers": [
+    "20"
+   ],
+   "strict": true,
+   "explain": "4 + 7 + 9 = 20."
+  },
+  {
+   "id": "mbi-bigdata10-47",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Liste = [3, 9, 12]. mittelwert = summe : Anzahl. Wie groß ist der Mittelwert?",
+   "answers": [
+    "8"
+   ],
+   "strict": true,
+   "explain": "Summe 24, geteilt durch 3 Werte ergibt 8."
+  },
+  {
+   "id": "mbi-bigdata10-48",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "maximum = 0. Für jeden Wert w in [3, 12, 7, 9]: wenn w > maximum, dann maximum = w. Welchen Wert hat maximum am Ende?",
+   "answers": [
+    "12"
+   ],
+   "strict": true,
+   "explain": "Der größte Wert der Liste ist 12."
+  },
+  {
+   "id": "mbi-bigdata10-49",
+   "topic": "bigdata10",
+   "format": "cloze",
+   "q": "Daten über Daten, z. B. Ort und Zeit einer Aufnahme, heißen ___.",
+   "gaps": [
+    [
+     "Metadaten",
+     "Meta-Daten"
+    ]
+   ],
+   "explain": "Metadaten beschreiben andere Daten."
+  },
+  {
+   "id": "mbi-bigdata10-50",
+   "topic": "bigdata10",
+   "format": "cloze",
+   "q": "Der mittlere Wert einer geordneten Messreihe heißt ___.",
+   "gaps": [
+    [
+     "Median",
+     "Zentralwert"
+    ]
+   ],
+   "explain": "Bei einer geraden Anzahl nimmt man den Mittelwert der beiden mittleren Werte."
+  },
+  {
+   "id": "mbi-bigdata10-51",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Wie nennt man ein Programm, das Webseiten automatisch durchsucht und Daten sammelt?",
+   "answers": [
+    "Crawler",
+    "Webcrawler",
+    "Web-Crawler",
+    "Spider"
+   ],
+   "explain": "Suchmaschinen nutzen Crawler, um das Netz zu durchsuchen."
+  },
+  {
+   "id": "mbi-bigdata10-52",
+   "topic": "bigdata10",
+   "format": "short",
+   "q": "Wie nennt man einen Messwert, der stark vom Rest der Werte abweicht?",
+   "answers": [
+    "Ausreißer",
+    "Ausreisser"
+   ],
+   "explain": "Ausreißer sollte man prüfen, bevor man sie bei der Auswertung berücksichtigt."
+  },
+  {
+   "id": "mbi-bigdata10-53",
+   "topic": "bigdata10",
+   "format": "tf",
+   "q": "Eine Datenauswertung kann so gestaltet werden, dass sie ein gewünschtes Ergebnis stützt, indem man Daten auswählt oder Diagramme manipuliert.",
+   "answer": true,
+   "explain": "Richtig. Deshalb sind Offenlegung der Methode und kritisches Prüfen so wichtig."
+  },
+  {
+   "id": "mbi-bigdata10-54",
+   "topic": "bigdata10",
+   "format": "free",
+   "q": "Beschreibe ein Beispiel (z. B. Raumtemperatur in der Schule messen), wie man mit Sensoren Daten erfasst, automatisch auswertet und darstellt. Nenne zwei Punkte, die die Aussagekraft beeinflussen könnten.",
+   "model": "Sensor misst alle 10 Minuten die Temperatur und speichert sie mit Zeitstempel. Programm berechnet Mittelwert pro Tag, Maximum und Minimum und zeichnet ein Liniendiagramm. Einflüsse: Standort des Sensors (nahe Heizung oder Fenster), Messfehler, zu kurzer Zeitraum.",
+   "criteria": "Erfassung, Speicherung, Auswertung und Darstellung sind sinnvoll beschrieben; zwei Einflussfaktoren auf die Aussagekraft genannt.",
+   "explain": ""
   }
  ]
 }
