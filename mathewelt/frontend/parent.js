@@ -1076,7 +1076,8 @@ export async function pSettings(root) {
   const wd = h("input", { type: "text", value: s.workday_entity || "", placeholder: "z. B. binary_sensor.workday_sensor" });
   root.append(settingCard("Lernfreie Tage", "Ferien und Feiertage aus Home Assistant werden automatisch lernfrei. Einzelne Tage markierst du im Mathe-Wochenplan.",
     h("div", {}, h("label", { class: "inline eb-check" }, hol, "Schulferien und Feiertage sind lernfrei"),
-      field("Ferien-Sensoren", ents, "Mehrere mit Komma trennen. Zustand „an“ = Ferien."),
+      field("Ferien-Sensoren", ents, "Mehrere mit Komma trennen. Zustand „an“ = Ferien."
+        + ((c.holiday_auto || []).length ? ` Leer gelassen, gefunden und genutzt: ${c.holiday_auto.join(", ")}.` : " Leer gelassen, sucht Lernorbit selbst einen Schulferien-Sensor.")),
       field("Arbeitstag-Sensor", wd, "Zustand „aus“ an einem Werktag = Feiertag.")),
     btn("Speichern", put(() => ({ holidays_free: hol.checked, holiday_entities: ents.value.split(",").map((x) => x.trim()).filter(Boolean), workday_entity: wd.value.trim() })))));
   const lse = h("input", { type: "text", value: s.lehrstoff_entity || "", placeholder: "input_text.mathewelt_lehrstoff" });
