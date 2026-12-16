@@ -71,6 +71,15 @@ class HAClient:
             log.warning("Status %s nicht lesbar: %s", entity_id, exc)
         return None
 
+    def entity_ids(self, domain: str) -> list[str] | None:
+        """Alle Entitäten einer Domäne (für die automatische Suche nach dem Ferien-Sensor). None = nicht lesbar."""
+        try:
+            rows = self._request("GET", "/states") or []
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            log.warning("Entitäten nicht lesbar: %s", exc)
+            return None
+        return sorted(r["entity_id"] for r in rows if str(r.get("entity_id", "")).startswith(domain + "."))
+
     def set_state(self, entity_id: str, state, attributes: dict) -> None:
         self._enqueue("POST", f"/states/{entity_id}", {"state": str(state), "attributes": attributes})
 

@@ -505,6 +505,7 @@ def p_config(u: User = Depends(parent_only)):
     m = mw()
     return {"catalog": m.topic_catalog(), "config": m.latest_config(), "versions": m.config_versions(),
             "generators": m.generators(), "settings": m.settings, "lehrstoff_auto": _kb().math_auto_on(m),
+            "holiday_auto": [] if m.settings.get("holiday_entities") else m.auto_holiday_entities(),
             "effective": {mode: m.effective_date(mode).isoformat() for mode in ("immediate", "next_day", "next_week")}}
 
 
