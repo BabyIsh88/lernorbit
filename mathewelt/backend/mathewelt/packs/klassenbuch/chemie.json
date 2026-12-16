@@ -114,13 +114,12 @@
   ],
   "saeure_base_gg": [
    "puffer",
-   "saeure",
-   "basen",
    "protolyse",
    "autoprotolyse",
    "ampholyt",
-   "saeurekonstante",
-   "bronsted"
+   "bronsted",
+   "pks",
+   "ph-wert"
   ],
   "titration": [
    "titration",
