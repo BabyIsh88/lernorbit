@@ -192,6 +192,90 @@
    "petersburg",
    "sibirien",
    "persoenlichkeit"
+  ],
+  "partizip": [
+   "partizip",
+   "partizipial",
+   "partizipien",
+   "partizipialkonstruktion",
+   "passivpartizip",
+   "aktivpartizip",
+   "adjektivpartizip"
+  ],
+  "deepr": [
+   "adverbialpartizip",
+   "gerundium",
+   "satzverkuerzung",
+   "nebenhandlung",
+   "gleichzeitig",
+   "vorzeitig"
+  ],
+  "pref": [
+   "praefix",
+   "praefigiert",
+   "bewegungsverb",
+   "verben der bewegung",
+   "ankommen",
+   "weggehen",
+   "aspektpaar"
+  ],
+  "praep": [
+   "praeposition",
+   "praepositionen",
+   "kasus",
+   "genitiv",
+   "dativ",
+   "instrumental",
+   "rektion",
+   "kasusgebrauch"
+  ],
+  "werte": [
+   "menschenrecht",
+   "demokratie",
+   "freiheit",
+   "toleranz",
+   "migration",
+   "integration",
+   "engagement",
+   "ehrenamt",
+   "solidaritaet",
+   "fluechtling"
+  ],
+  "beziehungen": [
+   "beziehungen",
+   "nachkriegs",
+   "wiedervereinigung",
+   "sowjetunion",
+   "mauer",
+   "partnerstadt",
+   "schueleraustausch",
+   "russlanddeutsch",
+   "zusammenarbeit",
+   "ostpolitik"
+  ],
+  "arbeit": [
+   "arbeitswelt",
+   "beruf",
+   "bewerbung",
+   "lebenslauf",
+   "studium",
+   "wissenschaft",
+   "forschung",
+   "technik",
+   "praktikum",
+   "stipendium"
+  ],
+  "epochen": [
+   "epoche",
+   "romantik",
+   "realismus",
+   "impressionismus",
+   "naturalismus",
+   "literatur",
+   "malerei",
+   "dichter",
+   "schriftsteller",
+   "roman"
   ]
  }
 }

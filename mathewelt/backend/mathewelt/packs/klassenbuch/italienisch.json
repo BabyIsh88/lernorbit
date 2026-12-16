@@ -225,6 +225,82 @@
    "renaissance",
    "wissenschaft",
    "musik"
+  ],
+  "q_remoto": [
+   "remoto",
+   "trapassato",
+   "concordanza",
+   "congiuntivo"
+  ],
+  "q_irreale": [
+   "congiuntivo",
+   "imperfetto",
+   "trapassato",
+   "ipotetico",
+   "irreal",
+   "bedingung"
+  ],
+  "q_sintassi": [
+   "gerundio",
+   "partizip",
+   "relativ",
+   "konnektor",
+   "connettiv",
+   "passiv",
+   "satzbau",
+   "nebensatz",
+   "infinito"
+  ],
+  "q_giovani": [
+   "giovani",
+   "maturit",
+   "zukunft",
+   "jugend",
+   "universit",
+   "studium",
+   "erasmus",
+   "freundschaft",
+   "volontariat",
+   "ehrenamt"
+  ],
+  "q_valori": [
+   "diritti",
+   "menschenrecht",
+   "demokratie",
+   "costituzione",
+   "verfassung",
+   "migration",
+   "integration",
+   "toleranz",
+   "solidari",
+   "religion"
+  ],
+  "q_europa": [
+   "risorgimento",
+   "europa",
+   "wirtschaft",
+   "wissenschaft",
+   "goethe"
+  ],
+  "q_cultura": [
+   "rinascimento",
+   "renaissance",
+   "kunst",
+   "dante",
+   "literatur",
+   "neorealismo",
+   "musik"
+  ],
+  "q_globale": [
+   "globali",
+   "nachhaltig",
+   "klima",
+   "umwelt",
+   "medien",
+   "social",
+   "datenschutz",
+   "arbeitsmarkt",
+   "digital"
   ]
  }
 }

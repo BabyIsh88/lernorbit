@@ -1514,6 +1514,618 @@ free("Schreibe auf Russisch 4–5 Sätze über eine Stadt oder Region im postsow
 # <<<END geografie
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# <<<BEGIN partizip
+TOPICS.append({"id": "partizip", "name": "Partizipien und Partizipialkonstruktionen", "grade": "11/12"})
+topic("partizip")
+PZ_H = "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form."
+for q, a, ex in [
+    ("Девочка, ___ книгу, сидит у окна. (читать, Partizip Präsens Aktiv, weiblich)", "читающая", "читать (I): читают → читающ-: читающая. Das Partizip richtet sich nach девочка (weiblich, Nominativ)."),
+    ("Студент, ___ в библиотеке, готовится к экзамену. (работать, männlich)", "работающий", "работают → работающий (I-Konjugation: -ющ-)."),
+    ("Люди, ___ в этом доме, очень дружные. (жить, Plural)", "живущие", "живут → живущие. Bei der I-Konjugation steht -ущ-/-ющ-."),
+    ("Ребёнок, ___ музыку, улыбается. (слушать, männlich)", "слушающий", "слушают → слушающий."),
+    ("Учитель, ___ новую тему, пишет на доске. (объяснять, männlich)", "объясняющий", "объясняют → объясняющий."),
+    ("Мальчик, ___ у окна, — мой друг. (стоять, männlich)", "стоящий", "стоять gehört zur II-Konjugation: стоят → стоящий (-ящ-)."),
+    ("Девочка, ___ по улице, поёт. (идти, weiblich)", "идущая", "идти (I): идут → идущая."),
+    ("Ученик, ___ из Москвы, рассказал о поездке. (вернуться, Partizip Präteritum Aktiv, männlich)", "вернувшийся", "Das Partizip Präteritum Aktiv hat -вш-; bei reflexiven Verben bleibt -ся: вернувшийся."),
+    ("Девочка, ___ письмо, улыбается. (получить, Partizip Präteritum Aktiv, weiblich)", "получившая", "получить → получивший, получившая (-вш- nach Vokal)."),
+    ("Автор, ___ эту книгу, живёт в Санкт-Петербурге. (написать, männlich)", "написавший", "написать → написавший (Suffix -вш-)."),
+    ("Студенты, ___ экзамен, радуются. (сдать, Plural)", "сдавшие", "сдать → сдавший, Plural сдавшие."),
+    ("Письмо, ___ вчера, лежит на столе. (написать, Partizip Präteritum Passiv, Neutrum)", "написанное", "письмо ist Neutrum: написанное (Suffix -нн-)."),
+    ("Книга, ___ Мией, очень интересная. (прочитать, Partizip Präteritum Passiv, weiblich)", "прочитанная", "прочитать → прочитанный, прочитанная. Der Handelnde steht im Instrumental: Мией."),
+    ("Картина, ___ известным художником, висит в музее. (нарисовать, weiblich)", "нарисованная", "Verben auf -ать/-ять bilden das Partizip mit -нн-: нарисованная."),
+    ("Дом, ___ в прошлом году, очень красивый. (построить, männlich)", "построенный", "Verben auf -ить bilden das Partizip mit -енн-: построенный."),
+    ("Окно, ___ ветром, скрипит. (открыть, Neutrum)", "открытое", "Verben auf -ыть bilden das Partizip mit -т-: открытое."),
+    ("Дверь, ___ на ключ, не открывается. (закрыть, weiblich)", "закрытая", "закрыть → закрытый, закрытая (Suffix -т-)."),
+    ("Проблема, ___ нашим классом, важна для всех. (обсуждать, Partizip Präsens Passiv, weiblich)", "обсуждаемая", "Das Partizip Präsens Passiv hat -ем-/-им-: обсуждаемая. Es kommt fast nur bei unvollendeten Verben vor."),
+    ("Это мой ___ певец. (любить, Partizip Präsens Passiv, männlich: Lieblings-)", "любимый", "любимый (von любить) ist zum Adjektiv geworden: Lieblings-."),
+]:
+    cloze(q, [[a]], ex, PZ_H)
+for q, a, ex in [
+    ("Дом ___ в 1990 году. (построить, Kurzform, männlich)", "построен", "Die Kurzform des Partizips hat keinen Kasus und steht als Prädikat: дом построен."),
+    ("Книга ___ известным писателем. (написать, Kurzform, weiblich)", "написана", "Kurzform weiblich: написана."),
+    ("Магазин ___ на ремонт. (закрыть, Kurzform, männlich)", "закрыт", "Kurzform männlich: закрыт (ohne Endung)."),
+    ("Окна ___. (открыть, Kurzform, Plural)", "открыты", "Kurzform Plural: открыты."),
+]:
+    cloze(q, [[a]], ex, "Die Kurzform wird wie eine Kurzform des Adjektivs gebildet: ohne Endung, -а, -о, -ы.")
+mc("Welches Suffix kennzeichnet das Partizip Präsens Aktiv bei Verben der I-Konjugation?", ["-ущ-/-ющ-", "-ащ-/-ящ-", "-вш-/-ш-", "-нн-/-енн-"], 0, "I-Konjugation: -ущ-/-ющ- (читающий). II-Konjugation: -ащ-/-ящ- (говорящий).")
+mc("Welches Suffix kennzeichnet das Partizip Präsens Aktiv bei Verben der II-Konjugation?", ["-ащ-/-ящ-", "-ущ-/-ющ-", "-ем-/-им-", "-т-"], 0, "говорить → говорящий, спать → спящий.")
+mc("Welches Suffix zeigt das Partizip Präteritum Aktiv?", ["-вш-/-ш-", "-ущ-/-ющ-", "-ем-/-им-", "-енн-"], 0, "написавший, принёсший: Zeit Vergangenheit, Handelnder ist das Bezugswort.")
+mc("Welche Suffixe bilden das Partizip Präteritum Passiv?", ["-нн-, -енн-, -т-", "-вш-, -ш-", "-ущ-, -ющ-", "-ем-, -им-"], 0, "Beispiele: прочитанный, построенный, открытый.")
+mc("Welche Form passt? „Я вижу девочку, ___ книгу.“ (читать, Akkusativ)", ["читающую", "читающая", "читающей", "читающим"], 0, "Das Partizip stimmt in Genus, Zahl und Kasus mit девочку überein: Akkusativ Singular weiblich → читающую.")
+mc("Wodurch lässt sich „который“ im Relativsatz „Девочка, которая читает книгу, …“ ersetzen?", ["Девочка, читающая книгу, …", "Девочка, читавшая книгу, …", "Девочка, читаемая книгу, …", "Девочка, читая книгу, …"], 0, "Gleichzeitig, Aktiv, weiblich Nominativ: читающая. читая wäre ein unveränderliches Adverbialpartizip.")
+mc("Welcher Satz ist richtig gezeichnet? Die Partizipialgruppe steht nach dem Bezugswort.", ["Книга, написанная Леей, лежит на столе.", "Книга написанная Леей лежит на столе.", "Книга, написанная Леей лежит на столе.", "Книга написанная Леей, лежит на столе."], 0, "Eine Partizipialgruppe nach dem Bezugswort wird von Kommas eingeschlossen.")
+mc("Welcher Satz ist richtig gezeichnet? Die Partizipialgruppe steht vor dem Bezugswort.", ["Написанное Леей письмо лежит на столе.", "Написанное Леей, письмо лежит на столе.", "Написанное, Леей письмо лежит на столе.", "Написанное Леей письмо, лежит на столе."], 0, "Steht die Partizipialgruppe vor dem Bezugswort, setzt man keine Kommas.")
+mc("Welches Partizip gehört zum vollendeten Verb „решить“ (Passiv, männlich)?", ["решённый", "решающий", "решаемый", "решивший"], 0, "решить → решённый (Passiv Präteritum). решающий ist Aktiv Präsens (vom Verb решать).")
+mc("Was unterscheidet das Partizip vom Adverbialpartizip?", ["Das Partizip richtet sich nach dem Bezugswort, das Adverbialpartizip ist unveränderlich.", "Das Partizip ist unveränderlich, das Adverbialpartizip wird dekliniert.", "Beide verändern sich nach Genus und Kasus.", "Es gibt keinen Unterschied."], 0, "читающий мальчик, читающая девочка – aber immer читая (unveränderlich).")
+mc("Welches Partizip gehört zu „писать“ (Präsens Aktiv, männlich)?", ["пишущий", "писающий", "писавший", "писанный"], 0, "я пишу, они пишут → пишущий (Konsonantenwechsel der Verbform bleibt).")
+tf("Das Partizip Präsens Passiv wird meist von vollendeten Verben gebildet.", False, "Falsch. Es wird fast nur von unvollendeten Verben gebildet (читаемый, любимый).")
+tf("Die Kurzform des Partizips Passiv wird nicht dekliniert.", True, "Richtig. Sie hat nur Genus und Zahl: построен, построена, построено, построены.")
+tf("Ein Partizip stimmt mit seinem Bezugswort in Genus, Zahl und Kasus überein.", True, "Richtig, es verhält sich wie ein Adjektiv.")
+tf("In „Книга, прочитанная Мией, …“ steht Мией im Genitiv.", False, "Falsch. Der Handelnde beim Passivpartizip steht im Instrumental.")
+tf("Reflexive Verben verlieren im Partizip das -ся.", False, "Falsch. Das -ся bleibt immer, auch nach Vokal: вернувшийся, учащийся.")
+match("Ordne dem Verb das Partizip Präsens Aktiv (männlich) zu.", [["делать", "делающий"], ["говорить", "говорящий"], ["думать", "думающий"], ["спать", "спящий"], ["видеть", "видящий"]], "Man nimmt die 3. Person Plural und ersetzt -т durch -щий.")
+match("Ordne dem vollendeten Verb das Partizip Präteritum Passiv (männlich) zu.", [["купить", "купленный"], ["забыть", "забытый"], ["прочитать", "прочитанный"], ["построить", "построенный"], ["открыть", "открытый"]], "-ить → -енный, -ать → -анный, -ыть → -тый.")
+match("Ordne dem deutschen Partizip das russische zu.", [["lesend", "читающий"], ["geschrieben", "написанный"], ["gebaut", "построенный"], ["sprechend", "говорящий"], ["geöffnet", "открытый"]], "Aktiv-Partizipien tun etwas, Passiv-Partizipien erleiden etwas.")
+order("Bringe die Wörter in die richtige Reihenfolge: Der Student, der ein Buch liest, sitzt in der Bibliothek.", ["Студент,", "читающий книгу,", "сидит", "в библиотеке."], "Студент, читающий книгу, сидит в библиотеке.")
+order("Bringe die Wörter in die richtige Reihenfolge: Der von Lea geschriebene Brief kam gestern an.", ["Письмо,", "написанное Леей,", "пришло", "вчера."], "Письмо, написанное Леей, пришло вчера.")
+order("Bringe die Wörter in die richtige Reihenfolge: Der Junge, der aus Moskau zurückgekehrt ist, hat von der Reise erzählt.", ["Мальчик,", "вернувшийся из Москвы,", "рассказал", "о поездке."], "Мальчик, вернувшийся из Москвы, рассказал о поездке.")
+multi("Welche Wörter sind Partizipien?", ["читающий", "читая", "прочитанный", "читать", "чтение"], [0, 2], "читая ist ein Adverbialpartizip, читать der Infinitiv, чтение ein Substantiv.")
+multi("Welche Formen sind Partizipien Präteritum Passiv?", ["написанный", "построенный", "пишущий", "закрытый", "читавший"], [0, 1, 3], "пишущий ist Präsens Aktiv, читавший Präteritum Aktiv.")
+ru("Sag auf Russisch: das gelesene Buch", ["прочитанная книга"], "книга ist weiblich, deshalb прочитанная.", "Partizip Passiv, weiblich.")
+ru("Schreib das Partizip Präteritum Aktiv von „прийти“ (männlich).", ["пришедший"], "прийти → пришедший (Stamm приш-).")
+ru("Schreib das Partizip Präteritum Aktiv von „вырасти“ (männlich).", ["выросший"], "вырасти → выросший.")
+ru("Schreib das Partizip Präsens Aktiv von „расти“ (männlich).", ["растущий"], "растут → растущий.")
+ru("Schreib das Partizip Präsens Passiv von „изучать“ (männlich).", ["изучаемый"], "изучать → изучаемый: -ем- bei I-Konjugation.")
+free("Schreibe auf Russisch 4–5 Sätze mit mindestens zwei Partizipialkonstruktionen (z. B. „Студент, читающий …“, „Книга, написанная …“) über eine Person oder ein Buch, die dich beeindruckt haben.",
+     "Я хочу рассказать о писателе, написавшем известный роман. Книга, прочитанная мной летом, мне очень понравилась. Девочка, живущая в этом романе, мечтает о путешествиях. Люди, читающие эту книгу, часто думают о дружбе.",
+     ["mindestens zwei Partizipialkonstruktionen", "Kommas richtig gesetzt", "Endungen stimmen mit dem Bezugswort überein", "kyrillisch geschrieben"])
+# <<<END partizip
+
+# <<<BEGIN deepr
+TOPICS.append({"id": "deepr", "name": "Adverbialpartizip (деепричастие) und Satzverkürzung", "grade": "11/12"})
+topic("deepr")
+DP_H = "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись)."
+for q, a, ex in [
+    ("___ книгу, Мия слушала музыку. (читать)", "читая", "читать → читают → читая. Gleichzeitig zur Haupthandlung, unvollendetes Verb."),
+    ("___ по парку, Бен слушал музыку. (гулять)", "гуляя", "гуляют → гуляя."),
+    ("___ домой, Лея купила хлеб. (возвращаться)", "возвращаясь", "Reflexive Verben bekommen -сь nach dem Vokal: возвращаясь."),
+    ("Он ответил, ___. (улыбаться)", "улыбаясь", "улыбаться → улыбаясь (gleichzeitig)."),
+    ("Они шли по улице и ___. (смеяться)", "смеясь", "смеются → смеясь."),
+    ("Бен читает, ___ на диване. (лежать)", "лёжа", "Seltene Form: лежать → лёжа (mit ё)."),
+    ("___ на стуле, Мия пишет письмо. (сидеть)", "сидя", "сидеть → сидя. Nach -ж-, -ч-, -ш-, -щ- steht -а statt -я (лёжа)."),
+    ("___ в Германии, он выучил немецкий язык. (жить)", "живя", "жить → живут → живя."),
+    ("___ новые слова, Лея пользуется словарём. (изучать)", "изучая", "изучают → изучая."),
+    ("___ задание, Бен позвонил другу. (сделать)", "сделав", "Vollendetes Verb: сделать → сделав (-ть fällt weg, -в kommt dazu). Die Handlung ist vorher abgeschlossen."),
+    ("___ письмо, Мия пошла на почту. (написать)", "написав", "написать → написав."),
+    ("___ из школы, Лея пошла в кино. (вернуться)", "вернувшись", "Reflexive vollendete Verben: -вшись: вернувшись."),
+    ("___ в Москву, Джонас остановился в гостинице. (приехать)", "приехав", "приехать → приехав."),
+    ("___ домой, Мия сразу села за уроки. (прийти)", "придя", "Verben auf -ти bilden das vollendete Adverbialpartizip mit -я: прийти → придя."),
+    ("___ книгу, Бен вышел из библиотеки. (взять)", "взяв", "взять → взяв."),
+    ("___ завтрак, они пошли в школу. (закончить)", "закончив", "закончить → закончив."),
+    ("___ рано, Лея успела на поезд. (встать)", "встав", "встать → встав."),
+    ("Хорошо ___, Бен ответил на вопрос. (подумать)", "подумав", "подумать → подумав."),
+    ("Не ___ ответа, Бен молчал. (знать)", "зная", "Nicht + Adverbialpartizip schreibt man getrennt: не зная."),
+    ("___ экзамен, они радовались. (сдать)", "сдав", "сдать → сдав."),
+    ("___ по мосту, Лея фотографировала реку. (идти)", "идя", "идти → идут → идя."),
+    ("___ рано, Бен всегда приходит вовремя. (вставать)", "вставая", "Bei Verben auf -вать bleibt -ва-: вставать → вставая."),
+    ("___ к дому, Мия увидела друга. (подходить)", "подходя", "подходят → подходя."),
+    ("Лея слушает радио, ___ зарядку. (делать)", "делая", "делают → делая."),
+]:
+    cloze(q, [[a]], ex, DP_H)
+mc("Was drückt das Adverbialpartizip der unvollendeten Verben (читая) aus?", ["eine gleichzeitige Nebenhandlung", "eine Handlung vor der Haupthandlung", "eine Handlung in der Zukunft", "einen Wunsch"], 0, "Unvollendet = gleichzeitig: Читая, она слушала музыку.")
+mc("Was drückt das Adverbialpartizip der vollendeten Verben (прочитав) aus?", ["eine Handlung, die vor der Haupthandlung abgeschlossen ist", "eine gleichzeitige Handlung", "eine andauernde Handlung", "eine Bedingung"], 0, "Vollendet = vorzeitig: Прочитав книгу, он лёг спать.")
+mc("Welcher Satz ist grammatisch richtig?", ["Читая книгу, Мия слушала музыку.", "Читая книгу, музыка играла.", "Читая книгу, дождь шёл.", "Читая книгу, было тихо."], 0, "Das Adverbialpartizip gehört zum Subjekt des Hauptsatzes. Nur Мия kann lesen.")
+mc("Wie ersetzt man „Когда Лея вернулась домой, она села за уроки.“ durch ein Adverbialpartizip?", ["Вернувшись домой, Лея села за уроки.", "Возвращаясь домой, Лея села за уроки.", "Вернувшая домой, Лея села за уроки.", "Вернувшийся домой, Лея села за уроки."], 0, "Die Handlung ist abgeschlossen (vollendet), also -вшись.")
+mc("Wie ersetzt man „Когда Мия идёт в школу, она слушает музыку.“?", ["Идя в школу, Мия слушает музыку.", "Пойдя в школу, Мия слушает музыку.", "Идущая в школу, Мия слушает музыку.", "Шедшая в школу, Мия слушает музыку."], 0, "Gleichzeitigkeit: unvollendet: идя.")
+mc("Welche Form ist richtig? „von lesen“ (Adverbialpartizip, unvollendet)", ["читая", "читав", "читающий", "читаю"], 0, "читать → читая.")
+mc("Wie schreibt man „ohne zu wissen“ als Adverbialpartizip?", ["не зная", "незная", "не знав", "не знающий"], 0, "Nicht wird mit dem Adverbialpartizip meist getrennt geschrieben: не зная.")
+mc("Wie wird das Adverbialpartizip im Satz abgetrennt?", ["Es wird durch Kommas abgetrennt.", "Es wird nie abgetrennt.", "Es steht in Klammern.", "Es steht nach einem Doppelpunkt."], 0, "Адвербиальные обороты werden mit Kommas abgetrennt: Мия, улыбаясь, вошла.")
+mc("Welche Form ist das Adverbialpartizip von „проснуться“?", ["проснувшись", "просыпаясь", "проснувшийся", "проснувся"], 0, "Vollendet und reflexiv: проснувшись.")
+mc("Welche Form ist das Adverbialpartizip von „готовить“?", ["готовя", "готовая", "готовав", "готовящий"], 0, "готовят → готовя.")
+tf("Das Adverbialpartizip verändert sich nach Genus, Zahl und Kasus.", False, "Falsch. Es ist unveränderlich.")
+tf("Subjekt von Haupt- und Adverbialpartizipialsatz müssen dasselbe sein.", True, "Richtig. Sonst entstehen Fehler wie „Читая книгу, зазвонил телефон.“")
+tf("Von vollendeten Verben bildet man das Adverbialpartizip mit -я/-а.", False, "Falsch. Vollendete Verben bilden es meist mit -в/-вши(сь) (прочитав), unvollendete mit -я/-а.")
+tf("Das Adverbialpartizip „улыбаясь“ hat die Reflexivpartikel -сь.", True, "Richtig: nach Vokal -сь.")
+tf("„Смотря“ und „идя“ gehören beide zu unvollendeten Verben.", True, "Richtig: смотреть und идти sind unvollendet; deshalb gleichzeitig.")
+match("Ordne dem Verb das Adverbialpartizip (unvollendet) zu.", [["читать", "читая"], ["делать", "делая"], ["говорить", "говоря"], ["слушать", "слушая"], ["жить", "живя"]], "Stamm der 3. Person Plural + -я.")
+match("Ordne dem vollendeten Verb das Adverbialpartizip zu.", [["прочитать", "прочитав"], ["написать", "написав"], ["увидеть", "увидев"], ["закончить", "закончив"], ["купить", "купив"]], "Infinitiv ohne -ть + -в.")
+match("Ordne dem reflexiven Verb das Adverbialpartizip zu.", [["вернуться", "вернувшись"], ["одеться", "одевшись"], ["проснуться", "проснувшись"], ["остановиться", "остановившись"], ["улыбаться", "улыбаясь"]], "Vollendet: -вшись; unvollendet: -ясь.")
+order("Bringe die Wörter in die richtige Reihenfolge: Als Mia nach Hause zurückkehrte, kochte sie Tee.", ["Вернувшись", "домой,", "Мия", "заварила", "чай."], "Вернувшись домой, Мия заварила чай.")
+order("Bringe die Wörter in die richtige Reihenfolge: Jonas ging und hörte Musik.", ["Бен", "шёл,", "слушая", "музыку."], "Бен шёл, слушая музыку.")
+order("Bringe die Wörter in die richtige Reihenfolge: Nachdem Lea das Buch gelesen hatte, gab sie es zurück.", ["Прочитав", "книгу,", "Лея", "вернула", "её."], "Прочитав книгу, Лея вернула её.")
+multi("Welche Wörter sind Adverbialpartizipien?", ["читая", "прочитав", "читающий", "читал", "вернувшись"], [0, 1, 4], "читающий ist ein Partizip, читал eine Präteritumform.")
+multi("In welchen Sätzen passt das Adverbialpartizip zum Subjekt?", ["Улыбаясь, Мия вошла в класс.", "Открыв окно, в комнате стало свежо.", "Сдав экзамен, Бен пошёл домой.", "Идя по улице, начался дождь."], [0, 2], "In 2 und 4 fehlt ein passendes Subjekt für die Nebenhandlung.")
+ru("Schreib das Adverbialpartizip von „помогать“.", ["помогая"], "помогать → помогая.")
+ru("Schreib das Adverbialpartizip von „принести“ (vollendet).", ["принеся"], "принести → принеся.")
+ru("Schreib das Adverbialpartizip von „одеться“ (vollendet).", ["одевшись"], "одеться → одевшись.")
+ru("Sag auf Russisch: lächelnd (von улыбаться)", ["улыбаясь"], "улыбаться → улыбаясь.")
+ru("Sag auf Russisch: Nachdem sie das Buch gelesen hatte, schlief Mia ein. (Adverbialpartizip)", ["Прочитав книгу, Мия заснула.", "Прочитав книгу, Мия уснула."], "Прочитав = vorzeitig, vollendet.", "Gebrauche прочитав.")
+free("Schreibe auf Russisch 4–5 Sätze über deinen Schulweg oder einen Ausflug. Benutze mindestens zwei Adverbialpartizipien (z. B. „слушая музыку“, „вернувшись домой“).",
+     "Идя в школу, я слушаю музыку. Приехав на вокзал, я встречаю друзей. Разговаривая, мы идём к автобусу. Вернувшись домой, я сразу делаю уроки.",
+     ["mindestens zwei Adverbialpartizipien", "gleiches Subjekt in beiden Teilsätzen", "Kommas richtig gesetzt", "kyrillisch geschrieben"])
+# <<<END deepr
+
+# <<<BEGIN pref
+TOPICS.append({"id": "pref", "name": "Präfigierte Verben der Bewegung", "grade": "11/12"})
+topic("pref")
+PF_H = "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet."
+for q, a, ex in [
+    ("Вчера Мия ___ в Москву. (приехать, weiblich)", "приехала", "при- = Ankunft: приехать, приехала."),
+    ("Каждый день Бен ___ в школу в восемь часов. (приходить, 3. Person)", "приходит", "Regelmäßige Handlung → unvollendet: приходит."),
+    ("Завтра мы ___ из Берлина. (уехать, 1. Person Plural)", "уедем", "у- = Weggehen/Wegfahren: уехать → уедем."),
+    ("Бен ___ в комнату, и все замолчали. (войти, männlich)", "вошёл", "в- = hinein: войти → вошёл."),
+    ("Лея ___ из дома в семь часов. (выйти, weiblich)", "вышла", "вы- = heraus: выйти → вышла."),
+    ("Он ___ к окну и посмотрел на улицу. (подойти, männlich)", "подошёл", "под- = sich nähern: подойти → подошёл (mit к + Dativ)."),
+    ("Мы ___ через мост. (перейти, Plural)", "перешли", "пере- = hinüber: перейти → перешли."),
+    ("Автобус ___ мимо школы. (проехать, männlich)", "проехал", "про- = vorbei/durch: проехать → проехал (мимо + Genitiv)."),
+    ("Мия ___ до вокзала пешком. (дойти, weiblich)", "дошла", "до- = bis zu einem Ziel: дойти → дошла (до + Genitiv)."),
+    ("Автобус ___ к остановке. (подъехать, männlich)", "подъехал", "Vor е steht ъ: подъехать → подъехал."),
+    ("Каждое лето мы ___ к бабушке. (приезжать, 1. Person Plural)", "приезжаем", "ехать-Verben bilden das Imperfektiv mit -езжать: приезжаем."),
+    ("Мои соседи ___ в другой город. (переехать, Plural, Präteritum)", "переехали", "переехать heißt hier „umziehen“."),
+    ("Мальчик ___ из комнаты. (выбежать, männlich)", "выбежал", "вы- + бежать → выбежал."),
+    ("Бен часто ___ ко мне после школы. (заходить, 3. Person)", "заходит", "за- = kurz vorbeischauen: заходить, захожу, заходит."),
+    ("Мама ___ с работы в шесть часов. (приходить, 3. Person)", "приходит", "Regelmäßig → приходит."),
+    ("Лея ___ из автобуса на следующей остановке. (выходить, 3. Person)", "выходит", "выходить = aussteigen/hinausgehen (unvollendet)."),
+    ("Туристы ___ в отель вечером. (приехать, Plural, Präteritum)", "приехали", "приехать, приехали."),
+    ("Мия ___ ко мне на день рождения. (прийти, weiblich)", "пришла", "прийти (Präteritum): пришёл, пришла, пришло, пришли."),
+    ("Вы уже ___ до центра? (доехать, Plural, Präteritum)", "доехали", "доехать = ankommen bis …: доехали до центра."),
+    ("Урок закончился, и ученики ___ из класса. (выйти, Plural)", "вышли", "выйти → вышли."),
+    ("Мальчик ___ от окна. (отойти, männlich)", "отошёл", "от- = sich entfernen: отойти → отошёл."),
+    ("Туристы ___ через площадь. (пройти, Plural)", "прошли", "пройти → прошли."),
+]:
+    cloze(q, [[a]], ex, PF_H)
+for q, a, ex in [
+    ("Бен вышел ___ дома. (Präposition)", "из", "вы- verlangt из + Genitiv: вышел из дома."),
+    ("Мы подошли ___ музею. (Präposition)", "к", "под- verlangt к + Dativ: подошли к музею."),
+    ("Автобус проехал ___ школы. (Präposition)", "мимо", "про- passt zu мимо + Genitiv."),
+    ("Лея дошла ___ парка. (Präposition)", "до", "до- verlangt до + Genitiv."),
+    ("Они пришли ___ нам. (Präposition)", "к", "К Personen sagt man при- + к + Dativ: пришли к нам."),
+    ("Мы перешли ___ улицу. (Präposition)", "через", "пере- passt zu через + Akkusativ."),
+]:
+    cloze(q, [[a]], ex, "Das Präfix und die Präposition passen zusammen.")
+mc("Welches Präfix bezeichnet eine Ankunft?", ["при-", "у-", "вы-", "от-"], 0, "при-: прийти, приехать.")
+mc("Welches Präfix bezeichnet das Weggehen?", ["у-", "при-", "в-", "до-"], 0, "у-: уйти, уехать.")
+mc("Wie sagt man „hinausgehen“?", ["выйти", "войти", "уйти", "пройти"], 0, "вы- = hinaus. войти = hineingehen.")
+mc("Wie sagt man „die Straße überqueren“?", ["перейти улицу", "пройти улицу", "дойти улицу", "зайти улицу"], 0, "пере- = hinüber; перейти улицу / через улицу.")
+mc("Welches Verb passt: „Der Bus fährt am Haus vorbei“?", ["Автобус проезжает мимо дома.", "Автобус приезжает мимо дома.", "Автобус уезжает мимо дома.", "Автобус въезжает мимо дома."], 0, "про- + мимо: проезжать мимо дома.")
+mc("Was ist der Unterschied zwischen „Он вышел из дома“ und „Он ушёл из дома“?", ["вышел = ging hinaus (kann zurückkehren), ушёл = ging weg", "Beide Verben sind identisch", "вышел = ist angekommen, ушёл = ist hineingegangen", "ушёл bedeutet „hinaufgehen“"], 0, "выйти betont die Richtung nach draußen, уйти das Weggehen von einem Ort.")
+mc("Welche Form ist das unvollendete Verb zu „приехать“?", ["приезжать", "приезжить", "приезжаться", "приехивать"], 0, "ехать-Verben: -езжать.")
+mc("Welche Form ist das unvollendete Verb zu „уйти“?", ["уходить", "уйдить", "уходать", "уходеть"], 0, "-йти (vollendet) ↔ -ходить (unvollendet).")
+mc("Was bedeutet „зайти“ in „Я зайду к тебе вечером“?", ["kurz vorbeischauen", "weit weggehen", "umziehen", "ausruhen"], 0, "заходить/зайти: kurz hineingehen oder vorbeikommen.")
+mc("Wie schreibt man das Präteritum von „въехать“ (männlich) richtig?", ["въехал", "вьехал", "вехал", "въэхал"], 0, "Vor е, ё, ю, я steht nach hartem Präfix ein ъ: въехал, подъехал.")
+tf("Bei Verben mit Präfix ist -йти vollendet (прийти), -ходить unvollendet (приходить).", True, "Richtig. So entstehen die Aspektpaare.")
+tf("Das Verb „уходить“ ist ein vollendetes Verb.", False, "Falsch. уходить ist unvollendet, vollendet ist уйти.")
+tf("Nach пере- steht oft через + Akkusativ.", True, "Richtig: перейти через дорогу.")
+tf("„приезжать“ und „приехать“ bilden ein Aspektpaar.", True, "приезжать (unvollendet), приехать (vollendet).")
+tf("„Дойти до вокзала“ bedeutet, am Bahnhof vorbeizugehen.", False, "Falsch. Das heißt, bis zum Bahnhof zu gehen; Vorbeigehen wäre пройти мимо.")
+match("Ordne dem Präfix die Grundbedeutung zu.", [["при-", "Ankommen"], ["у-", "Weggehen"], ["в-", "Hineingehen"], ["вы-", "Hinausgehen"], ["пере-", "Überqueren"], ["про-", "Vorbeigehen"]], "Die Präfixe geben die Richtung der Bewegung an.")
+match("Ordne dem Verb die deutsche Bedeutung zu.", [["подойти", "herangehen"], ["отойти", "sich entfernen"], ["дойти", "bis zum Ziel gelangen"], ["зайти", "vorbeischauen"], ["въехать", "hineinfahren"]], "Das Präfix ändert die Richtung.")
+match("Ordne dem vollendeten Verb das unvollendete zu.", [["прийти", "приходить"], ["уехать", "уезжать"], ["выйти", "выходить"], ["перейти", "переходить"], ["подъехать", "подъезжать"]], "Vollendet = Ergebnis, unvollendet = Wiederholung oder Prozess.")
+order("Bringe die Wörter in die richtige Reihenfolge: Mia kam gestern in Moskau an.", ["Вчера", "Мия", "приехала", "в Москву."], "Вчера Мия приехала в Москву.")
+order("Bringe die Wörter in die richtige Reihenfolge: Jonas überquerte vorsichtig die Straße.", ["Бен", "перешёл", "через дорогу", "осторожно."], "Бен перешёл через дорогу осторожно.")
+order("Bringe die Wörter in die richtige Reihenfolge: Lea ging um sieben aus dem Haus.", ["Лея", "вышла", "из дома", "в семь часов."], "Лея вышла из дома в семь часов.")
+multi("Welche dieser Verben der Bewegung sind vollendet?", ["прийти", "приходить", "уехать", "уезжать", "выйти"], [0, 2, 4], "приходить und уезжать sind unvollendet.")
+multi("Welche Verben passen zu „из + Genitiv“?", ["выйти", "уйти", "уехать", "выехать", "подойти"], [0, 1, 2, 3], "подойти verlangt к + Dativ.")
+ru("Sag auf Russisch: Er ist gekommen. (zu Fuß, männlich)", ["Он пришёл."], "прийти → пришёл.")
+ru("Sag auf Russisch: Sie ist weggefahren. (weiblich)", ["Она уехала."], "уехать → уехала.")
+ru("Schreib das unvollendete Verb zu „выйти“.", ["выходить"], "выйти – выходить.")
+ru("Schreib das unvollendete Verb zu „приехать“.", ["приезжать"], "приехать – приезжать.")
+ru("Schreib das unvollendete Verb zu „перейти“.", ["переходить"], "перейти – переходить.")
+ru("Sag auf Russisch: Wir sind in Weimar angekommen.", ["Мы приехали в Веймар."], "приехать + в + Akkusativ.")
+ru("Sag auf Russisch: Er ging am Haus vorbei.", ["Он прошёл мимо дома."], "пройти мимо + Genitiv.")
+free("Schreibe 4–5 Sätze auf Russisch über eine Reise oder einen Ausflug und verwende mindestens vier präfigierte Verben der Bewegung (z. B. приехать, выйти, подойти, перейти).",
+     "Летом мы приехали в Санкт-Петербург. Мы вышли из поезда и пошли к метро. Мы подошли к реке и перешли через мост. Потом мы зашли в музей. Вечером мы уехали домой.",
+     ["mindestens vier passende Verben", "Präpositionen und Kasus stimmen", "Aspekt passt zur Situation", "kyrillisch geschrieben"])
+# <<<END pref
+
+# <<<BEGIN praep
+TOPICS.append({"id": "praep", "name": "Präpositionen und Kasus sicher gebrauchen", "grade": "11/12"})
+topic("praep")
+PR_H = "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus."
+for q, a, ex in [
+    ("Мия поехала ___ Москву.", "в", "Wohin? в + Akkusativ: в Москву."),
+    ("Бен приехал ___ Москвы.", "из", "Woher? из + Genitiv: из Москвы."),
+    ("Мы отдыхали ___ Урале.", "на", "Mit Gebirgen und Regionen wie Урал, Кавказ, Алтай steht на."),
+    ("Он вернулся ___ работы.", "с", "Das Gegenteil von на ist с: на работе – с работы."),
+    ("Я иду ___ другу.", "к", "Zu einer Person: к + Dativ."),
+    ("Мы гуляем ___ парку.", "по", "Bewegung durch einen Raum: по + Dativ."),
+    ("___ меня есть брат.", "У", "Besitz: у меня есть …"),
+    ("Подарок ___ мамы.", "от", "Von einer Person: от + Genitiv."),
+    ("Книга лежит ___ столом.", "под", "Wo? под + Instrumental: unter dem Tisch."),
+    ("Лампа висит ___ столом.", "над", "над + Instrumental: über dem Tisch."),
+    ("___ уроком мы повторили слова.", "Перед", "перед + Instrumental: vor dem Unterricht."),
+    ("Магазин находится ___ банком и школой.", "между", "между + Instrumental: zwischen Bank und Schule."),
+    ("Мы опоздали ___ дождя.", "из-за", "из-за + Genitiv nennt einen (meist negativen) Grund."),
+    ("___ дождь мы пошли гулять. (trotz)", "несмотря на", "несмотря на + Akkusativ: trotz des Regens."),
+    ("___ помощи друга Мия сдала экзамен. (dank)", "благодаря", "благодаря + Dativ nennt einen positiven Grund."),
+    ("___ урока мы пошли домой.", "после", "после + Genitiv: nach der Stunde."),
+    ("___ каникул я читал много книг. (während)", "во время", "во время + Genitiv: während der Ferien."),
+    ("Я купил подарок ___ мамы.", "для", "для + Genitiv: für die Mutter."),
+    ("Мы говорим ___ книге.", "о", "о + Präpositiv: über das Buch."),
+    ("Все пришли, ___ Бена. (außer)", "кроме", "кроме + Genitiv: außer Jonas."),
+    ("Он купил молоко ___ сока. (anstelle von)", "вместо", "вместо + Genitiv."),
+    ("Мы приехали ___ вокзал.", "на", "на вокзал – на вокзале – с вокзала: Bahnhof gehört zu den на-Wörtern."),
+    ("Дети играют ___ площадке.", "на", "Spielplatz: на площадке."),
+    ("Мия и Лея сидят ___ диване.", "на", "Auf einer Oberfläche: на + Präpositiv."),
+]:
+    cloze(q, [[a]], ex, PR_H)
+for q, a, ex in [
+    ("Мы говорим о ___. (книга)", "книге", "о + Präpositiv: о книге."),
+    ("Я иду к ___. (друг)", "другу", "к + Dativ: к другу."),
+    ("Он поехал в Берлин без ___. (деньги)", "денег", "без + Genitiv; Genitiv Plural von деньги: денег."),
+    ("Бен стоит перед ___. (дом)", "домом", "перед + Instrumental."),
+    ("Мы гуляем по ___. (город)", "городу", "по + Dativ."),
+    ("Из-за ___ мы остались дома. (дождь)", "дождя", "из-за + Genitiv."),
+    ("После ___ мы пошли в кино. (урок)", "урока", "после + Genitiv."),
+    ("Во время ___ я много читал. (каникулы)", "каникул", "Genitiv Plural: каникул."),
+    ("Мия купила подарок для ___. (сестра)", "сестры", "для + Genitiv."),
+    ("Я скучаю по ___. (дом)", "дому", "скучать по + Dativ: по дому."),
+    ("Лея мечтает о ___. (путешествие)", "путешествии", "о + Präpositiv; Wörter auf -ие haben -ии."),
+    ("Мы встретились у ___. (театр)", "театра", "у + Genitiv: beim Theater."),
+    ("Мы приехали благодаря ___ друга. (помощь)", "помощи", "Dativ von помощь: помощи."),
+    ("Они пошли на ___. (концерт)", "концерт", "на + Akkusativ bei Bewegung: на концерт."),
+]:
+    cloze(q, [[a]], ex, "Frage nach dem Kasus der Präposition.")
+mc("Welchen Kasus verlangt „благодаря“?", ["Dativ", "Genitiv", "Akkusativ", "Instrumental"], 0, "благодаря помощи, благодаря тебе.")
+mc("Welchen Kasus verlangt „несмотря на“?", ["Akkusativ", "Dativ", "Genitiv", "Präpositiv"], 0, "несмотря на дождь, несмотря на трудности.")
+mc("Welchen Kasus verlangt „из-за“?", ["Genitiv", "Dativ", "Akkusativ", "Instrumental"], 0, "из-за погоды, из-за тебя.")
+mc("Veranstaltung: Welcher Satz ist richtig?", ["Я был на концерте.", "Я был в концерте.", "Я был на концерту.", "Я был в концерту."], 0, "Veranstaltungen verlangen на + Präpositiv: на концерте, на уроке, на выставке.")
+mc("Richtung: Welcher Satz ist richtig?", ["Мы едем на Кавказ.", "Мы едем в Кавказ.", "Мы едем в Кавказе.", "Мы едем на Кавказе."], 0, "Wohin? на + Akkusativ: на Кавказ.")
+mc("Lage zwischen zwei Orten: Welcher Satz ist richtig?", ["Он стоит между школой и парком.", "Он стоит между школу и парк.", "Он стоит между школе и парке.", "Он стоит между школы и парка."], 0, "между + Instrumental.")
+mc("Welche Form ist richtig? „Wir sprechen über diese Frage.“", ["Мы говорим об этом вопросе.", "Мы говорим о этом вопросе.", "Мы говорим об этот вопрос.", "Мы говорим о этот вопрос."], 0, "Vor Vokalen (э, а, и, о, у) steht об: об этом.")
+mc("Welche Präposition passt? „Ich gehe zu meiner Oma.“", ["к бабушке", "в бабушку", "на бабушку", "у бабушке"], 0, "Zu Personen: к + Dativ.")
+tf("Благодаря verlangt den Genitiv.", False, "Falsch. благодаря + Dativ.")
+tf("Из-за + Genitiv nennt oft einen negativen Grund.", True, "Richtig. Für einen positiven Grund nimmt man благодаря.")
+tf("Vor Wörtern mit Anfangsvokal wird о zu об.", True, "Richtig: об этом, об истории, aber о книге.")
+tf("Die Präposition „по“ verlangt in „по городу“ den Dativ.", True, "Richtig: ходить по городу.")
+match("Ordne der Präposition den Kasus zu.", [["после", "Genitiv"], ["благодаря", "Dativ"], ["несмотря на", "Akkusativ"], ["над", "Instrumental"], ["при", "Präpositiv"]], "Ein fester Kasus gehört zu jeder dieser Präpositionen.")
+match("Ordne der Präposition die deutsche Bedeutung zu.", [["вместо", "anstelle von"], ["кроме", "außer"], ["во время", "während"], ["перед", "vor"], ["между", "zwischen"]], "Die Bedeutung bestimmt die Präposition.")
+match("Ordne das Satzglied der deutschen Bedeutung zu.", [["из-за погоды", "wegen des Wetters"], ["несмотря на холод", "trotz der Kälte"], ["благодаря тебе", "dank dir"], ["без сахара", "ohne Zucker"], ["для друзей", "für Freunde"]], "Jeweils Präposition und Kasus lernen.")
+order("Bringe die Wörter in die richtige Reihenfolge: Dank der Hilfe des Freundes hat Mia die Prüfung bestanden.", ["Благодаря", "помощи", "друга", "Мия", "сдала", "экзамен."], "Благодаря помощи друга Мия сдала экзамен.")
+order("Bringe die Wörter in die richtige Reihenfolge: Trotz des Regens gingen wir spazieren.", ["Несмотря на", "дождь,", "мы", "пошли", "гулять."], "Несмотря на дождь, мы пошли гулять.")
+order("Bringe die Wörter in die richtige Reihenfolge: Nach dem Unterricht gingen wir nach Hause.", ["После", "урока", "мы", "пошли", "домой."], "После урока мы пошли домой.")
+multi("Welche Präpositionen verlangen den Genitiv?", ["без", "для", "из-за", "после", "к"], [0, 1, 2, 3], "к verlangt den Dativ.")
+multi("Welche Präpositionen verlangen den Dativ?", ["к", "благодаря", "по", "над", "перед"], [0, 1, 2], "над und перед verlangen den Instrumental.")
+ru("Sag auf Russisch: wegen des Wetters", ["из-за погоды"], "из-за + Genitiv: погоды.")
+ru("Sag auf Russisch: trotz der Kälte", ["несмотря на холод"], "несмотря на + Akkusativ: холод.")
+ru("Sag auf Russisch: während des Unterrichts", ["во время урока"], "во время + Genitiv: урока.")
+ru("Sag auf Russisch: statt Tee", ["вместо чая"], "вместо + Genitiv: чая.")
+free("Schreibe 4–5 Sätze auf Russisch über deinen Schultag. Verwende mindestens vier verschiedene Präpositionen (z. B. после, перед, во время, благодаря, из-за).",
+     "Перед уроком я встречаю друзей. Во время урока мы работаем в группах. После школы я иду к другу. Благодаря помощи друга я быстро делаю уроки. Из-за дождя мы часто сидим дома.",
+     ["mindestens vier Präpositionen", "passende Kasus", "Satzbau verständlich", "kyrillisch geschrieben"])
+# <<<END praep
+
+# <<<BEGIN werte
+TOPICS.append({"id": "werte", "name": "Werte, Menschenrechte, Migration und Engagement", "grade": "11/12"})
+topic("werte")
+vocab([("права человека", "Menschenrechte", []), ("свобода", "Freiheit", []), ("демократия", "Demokratie", []),
+       ("равенство", "Gleichheit", ["Gleichberechtigung"]), ("уважение", "Respekt", ["Achtung"]),
+       ("солидарность", "Solidarität", []), ("ответственность", "Verantwortung", []), ("обязанность", "Pflicht", []),
+       ("право", "Recht", []), ("мигрант", "Migrant", ["Migrantin"]), ("беженец", "Flüchtling", []),
+       ("интеграция", "Integration", []), ("толерантность", "Toleranz", []),
+       ("доброволец", "Freiwilliger", ["Freiwillige", "Ehrenamtlicher", "Freiwilliger Helfer"]),
+       ("выборы", "Wahlen", ["Wahl"]), ("дискриминация", "Diskriminierung", [])], "Gesellschaft und Werte")
+for q, a, ex in [
+    ("Мы уважаем права ___. (человек)", "человека", "права человека: Genitiv Singular nach права."),
+    ("Каждый человек имеет право ___ образование.", "на", "иметь право на + Akkusativ."),
+    ("Волонтёры помогают ___. (беженцы, Dativ)", "беженцам", "помогать + Dativ: беженцам."),
+    ("Мия участвует ___ школьных выборах.", "в", "участвовать в + Präpositiv: в выборах."),
+    ("Я не согласен ___ этим мнением.", "с", "соглашаться/быть согласным с + Instrumental."),
+    ("Нужно бороться ___ равенство.", "за", "бороться за + Akkusativ."),
+    ("Мы отвечаем ___ свои поступки.", "за", "отвечать за + Akkusativ."),
+    ("Уважение ___ другим людям важно для общества.", "к", "уважение к + Dativ."),
+    ("Бен заботится ___ старших соседях.", "о", "заботиться о + Präpositiv."),
+    ("Мы живём в ___ обществе. (демократический)", "демократическом", "в + Präpositiv, Neutrum: в демократическом обществе."),
+    ("Все люди ___ перед законом. (равный, Kurzform Plural)", "равны", "Kurzform Plural: равны."),
+    ("Свобода слова — одно из основных ___. (право, Genitiv Plural)", "прав", "Genitiv Plural: прав."),
+    ("Все люди рождаются ___ и равными. (свободный, Instrumental Plural)", "свободными", "рождаться + Instrumental: свободными и равными."),
+    ("Лея гордится своим ___. (друг, Instrumental)", "другом", "гордиться + Instrumental."),
+]:
+    cloze(q, [[a]], ex, "Beachte, welchen Kasus das Verb oder die Präposition verlangt.")
+mc("Was bedeutet „демократия“?", ["Herrschaft des Volkes", "Herrschaft eines Einzelnen", "Herrschaft des Reichtums", "Herrschaft der Armee"], 0, "Demokratie kommt aus dem Griechischen: demos = Volk, kratos = Herrschaft.")
+mc("Welcher Satz beschreibt Migration am besten?", ["Menschen verlegen ihren Wohnsitz in ein anderes Land oder eine andere Region.", "Menschen besuchen ein Museum.", "Menschen wechseln innerhalb einer Firma das Büro.", "Menschen machen eine kurze Wanderung."], 0, "Миграция = Wechsel des Wohnorts über größere Entfernungen oder Grenzen.")
+mc("Was bedeutet „интеграция“ in der Gesellschaft?", ["Aufnahme und gleichberechtigte Teilhabe", "Trennung von Gruppen", "Verbot von Sprachen", "Verlassen des Landes"], 0, "Integration meint Teilhabe an Bildung, Arbeit und Gesellschaft.")
+mc("Welche Konstruktion mit „helfen“ ist richtig?", ["помогать беженцам", "помогать беженцев", "помогать беженцами", "помогать о беженцах"], 0, "помогать verlangt den Dativ.")
+mc("Welche Konstruktion mit „respektieren“ ist richtig?", ["уважать мнение других", "уважать мнению других", "уважать о мнении других", "уважать с мнением других"], 0, "уважать + Akkusativ.")
+mc("Wie widerspricht man höflich?", ["Я с вами не совсем согласен.", "Я полностью согласен.", "Это не моё дело.", "Мне всё равно."], 0, "Höflich widersprechen: не совсем согласен, на мой взгляд …")
+mc("Welche Wendung bedeutet „sich ehrenamtlich engagieren“?", ["заниматься волонтёрской работой", "получать зарплату", "сдавать экзамен", "готовить обед"], 0, "Волонтёрская работа ist freiwillig und meist unbezahlt.")
+mc("Was ist ein „закон“?", ["eine allgemein verbindliche Regel des Staates", "ein privater Wunsch", "eine Meinung im Internet", "ein Tagebucheintrag"], 0, "Закон = Gesetz.")
+tf("„Беженец“ bezeichnet einen Menschen, der vor Krieg oder Verfolgung flieht.", True, "Richtig.")
+tf("„Право“ und „обязанность“ bedeuten dasselbe.", False, "Falsch. право = Recht, обязанность = Pflicht.")
+tf("Das Verb „уважать“ steht mit dem Dativ.", False, "Falsch. уважать кого? что? (Akkusativ).")
+tf("Das Verb „помогать“ verlangt den Dativ.", True, "Richtig: помогать кому?")
+tf("Wer ehrenamtlich arbeitet, arbeitet meist freiwillig und unbezahlt.", True, "Richtig. Freiwilligenarbeit lebt vom Engagement.")
+tf("In einer Demokratie wählen die Bürger ihre Vertreter in Wahlen.", True, "Richtig.")
+match("Ordne dem Verb ein passendes Beispiel zu.", [["помогать", "помогать людям"], ["уважать", "уважать мнение"], ["заботиться", "заботиться о семье"], ["гордиться", "гордиться другом"], ["бороться", "бороться за равенство"]], "Jedes Verb verlangt einen anderen Kasus oder eine feste Präposition.")
+match("Ordne dem Nomen das Gegenteil zu.", [["свобода", "несвобода"], ["равенство", "неравенство"], ["толерантность", "нетерпимость"], ["право", "обязанность"], ["война", "мир"]], "Gegenteile helfen beim Behalten.")
+order("Bringe die Wörter in die richtige Reihenfolge: Jeder Mensch hat ein Recht auf Freiheit.", ["Каждый человек", "имеет право", "на свободу."], "Каждый человек имеет право на свободу.")
+order("Bringe die Wörter in die richtige Reihenfolge: Die Freiwilligen helfen den Flüchtlingen in unserer Stadt.", ["Волонтёры", "помогают", "беженцам", "в нашем городе."], "Волонтёры помогают беженцам в нашем городе.")
+order("Bringe die Wörter in die richtige Reihenfolge: Respekt vor anderen ist die Grundlage der Demokratie.", ["Уважение", "к другим —", "основа", "демократии."], "Уважение к другим — основа демократии.")
+multi("Welche Wörter bezeichnen Personen oder Personengruppen?", ["мигрант", "беженец", "доброволец", "свобода", "закон"], [0, 1, 2], "свобода und закон sind abstrakte Begriffe.")
+multi("Welche Nomen enden auf -ость?", ["солидарность", "ответственность", "толерантность", "свобода", "обязанность"], [0, 1, 2, 4], "свобода endet auf -а.")
+ru("Sag auf Russisch: Jeder hat das Recht auf Bildung.", ["Каждый имеет право на образование.", "Каждый человек имеет право на образование."], "иметь право на + Akkusativ.")
+ru("Sag auf Russisch: Ich helfe Flüchtlingen.", ["Я помогаю беженцам."], "помогать + Dativ.")
+ru("Sag auf Russisch: Wir respektieren die Meinung anderer.", ["Мы уважаем мнение других."], "уважать + Akkusativ; других: Genitiv Plural.")
+ru("Sag auf Russisch: Ich bin damit nicht einverstanden. (männlich)", ["Я с этим не согласен.", "Я не согласен с этим."], "согласен с + Instrumental.")
+ru("Sag auf Russisch: Ich arbeite ehrenamtlich als Freiwilliger.", ["Я работаю волонтёром.", "Я работаю добровольцем.", "Я занимаюсь волонтёрской работой.", "Я занимаюсь волонтёрством."], "работать + Instrumental der Funktion: волонтёром.")
+free("Schreibe 5–6 Sätze auf Russisch: Warum ist ehrenamtliches Engagement für eine Gesellschaft wichtig? Gib mindestens zwei Gründe an.",
+     "Я думаю, что волонтёрская работа очень важна. Во-первых, волонтёры помогают людям, которым нужна помощь. Во-вторых, молодые люди учатся ответственности и солидарности. Кроме того, такая работа объединяет людей из разных стран. Поэтому я считаю, что каждый может участвовать.",
+     ["Meinung formuliert", "mindestens zwei Gründe", "Redemittel (во-первых, потому что …)", "kyrillisch geschrieben"])
+# <<<END werte
+
+# <<<BEGIN beziehungen
+TOPICS.append({"id": "beziehungen", "name": "Deutschland und die postsowjetischen Länder: Geschichte und Zusammenarbeit", "grade": "11/12"})
+topic("beziehungen")
+vocab([("сотрудничество", "Zusammenarbeit", ["Kooperation"]), ("договор", "Vertrag", []),
+       ("объединение", "Vereinigung", ["Wiedervereinigung", "Einigung"]), ("холодная война", "Kalter Krieg", []),
+       ("Советский Союз", "Sowjetunion", []), ("распад", "Zerfall", ["Auflösung"]),
+       ("переселенец", "Aussiedler", ["Umsiedler", "Übersiedler", "Spätaussiedler"]), ("примирение", "Versöhnung", []),
+       ("взаимопонимание", "Verständigung", ["gegenseitiges Verständnis", "Völkerverständigung"]),
+       ("город-побратим", "Partnerstadt", ["Partnerstädte"]), ("посольство", "Botschaft", []), ("стена", "Mauer", ["Wand"]),
+       ("обмен", "Austausch", []), ("дружба", "Freundschaft", []), ("отношения", "Beziehungen", ["Verhältnis"]),
+       ("двусторонний", "bilateral", ["zweiseitig"])], "Beziehungen und Geschichte")
+for q, a, ex in [
+    ("Вторая мировая война в Европе закончилась в ___ году. (Jahreszahl)", "1945", "Am 8./9. Mai 1945 endete der Krieg in Europa."),
+    ("Берлинская стена пала в ___ году. (Jahreszahl)", "1989", "Am 9. November 1989 öffnete sich die Mauer."),
+    ("Германия объединилась в ___ году. (Jahreszahl)", "1990", "Der Tag der Deutschen Einheit ist der 3. Oktober 1990."),
+    ("Советский Союз распался в ___ году. (Jahreszahl)", "1991", "Ende 1991 entstanden unabhängige Staaten."),
+    ("Германия была разделена на ФРГ и ГДР в ___ году. (Jahreszahl)", "1949", "1949 entstanden die Bundesrepublik und die DDR."),
+    ("Берлинскую стену построили в ___ году. (Jahreszahl)", "1961", "Der Bau begann am 13. August 1961."),
+    ("Канцлер ___ подписал в 1970 году Московский договор. (Nachname)", "Брандт", "Willy Brandt prägte die „Neue Ostpolitik“."),
+    ("Михаил ___ начал политику перестройки. (Nachname)", "Горбачёв", "Gorbatschow (1931–2022) leitete Reformen ein; 1990 erhielt er den Friedensnobelpreis."),
+    ("Гамбург и ___ — города-побратимы. (Stadt)", "Санкт-Петербург", "Die Städtepartnerschaft besteht seit 1957."),
+    ("Столица Беларуси — ___.", "Минск", "Hauptstadt von Belarus."),
+    ("Столица Казахстана — ___.", "Астана", "Hauptstadt von Kasachstan."),
+    ("Столица Грузии — ___.", "Тбилиси", "Hauptstadt von Georgien."),
+    ("Столица Армении — ___.", "Ереван", "Hauptstadt von Armenien."),
+    ("Столица Азербайджана — ___.", "Баку", "Hauptstadt von Aserbaidschan."),
+    ("Столица Латвии — ___.", "Рига", "Hauptstadt von Lettland."),
+    ("Столица Литвы — ___.", "Вильнюс", "Hauptstadt von Litauen."),
+    ("Германия сотрудничает ___ многими странами. (Präposition)", "с", "сотрудничать с + Instrumental."),
+    ("Школьный обмен помогает лучше понимать ___ ___. (einander)", "друг друга", "друг друга: einander (Akkusativ)."),
+    ("Многие переселенцы приехали ___ Казахстана. (Präposition)", "из", "приехать из + Genitiv."),
+]:
+    if q.count("___") == 2:
+        cloze(q, [["друг"], ["друга"]], ex, "Merke dir друг друга als feste Wendung.")
+    else:
+        cloze(q, [[a]], ex, "Überlege, welche Epoche oder welches Land gemeint ist.")
+mc("Wann endete der Zweite Weltkrieg in Europa?", ["1945", "1939", "1949", "1961"], 0, "1945; 1939 war der Beginn des Krieges.")
+mc("Wann fiel die Berliner Mauer?", ["1989", "1961", "1990", "1949"], 0, "9. November 1989. 1961 begann der Bau.")
+mc("Welches Land war nicht Teil der Sowjetunion?", ["Polen", "Estland", "Georgien", "Armenien"], 0, "Polen war ein Nachbarstaat, aber keine Sowjetrepublik.")
+mc("Was bedeutete „перестройка“ in der Politik Gorbatschows?", ["Umgestaltung, Umbau", "Wiedervereinigung", "Weltraumfahrt", "Währungsunion"], 0, "Перестройка = Umbau; гласность = Offenheit.")
+mc("Wer war Katharina II. (Екатерина Вторая)?", ["eine deutsche Prinzessin, die Zarin Russlands wurde", "eine Opernsängerin", "die erste Frau im All", "eine Naturforscherin"], 0, "Sophie von Anhalt-Zerbst regierte Russland von 1762 bis 1796.")
+mc("Wer bereiste 1829 den Ural und Sibirien?", ["Alexander von Humboldt", "Johann Wolfgang von Goethe", "Bertolt Brecht", "Friedrich Schiller"], 0, "Humboldt unternahm eine Forschungsreise durch das Russische Reich.")
+mc("Was ist ein „город-побратим“?", ["eine Partnerstadt", "eine Hauptstadt", "ein Dorf", "eine Grenzstadt"], 0, "Städtepartnerschaften fördern den Austausch von Schulen, Vereinen und Bürgern.")
+mc("Wer sind „российские немцы“?", ["Menschen deutscher Herkunft, deren Vorfahren in Russland siedelten", "Touristen aus Deutschland", "Diplomaten", "Studierende in Moskau"], 0, "Viele von ihnen kamen seit den 1990er-Jahren als Spätaussiedler nach Deutschland.")
+mc("Welcher Satz drückt aus, dass der Austausch nützlich ist?", ["Школьный обмен помогает взаимопониманию.", "Школьный обмен запрещает дружбу.", "Школьный обмен закрывает границу.", "Школьный обмен не нужен."], 0, "помогать + Dativ: помогает взаимопониманию.")
+tf("Die Berliner Mauer fiel am 9. November 1989.", True, "Richtig.")
+tf("Deutschland wurde im Jahr 1949 wiedervereinigt.", False, "Falsch. 1949 entstanden BRD und DDR, die Wiedervereinigung war 1990.")
+tf("Die Sowjetunion löste sich 1991 auf.", True, "Richtig.")
+tf("Hamburg und Sankt Petersburg sind seit 1957 Partnerstädte.", True, "Richtig.")
+tf("Russisch ist die einzige Amtssprache aller postsowjetischen Länder.", False, "Falsch. Viele Länder haben eigene Staatssprachen, Russisch ist dort oft Verkehrssprache.")
+tf("Schüleraustausche können zur Verständigung zwischen Ländern beitragen.", True, "Richtig.")
+match("Ordne dem Jahr das Ereignis zu.", [["1945", "Ende des Zweiten Weltkriegs in Europa"], ["1949", "Gründung von BRD und DDR"], ["1961", "Bau der Berliner Mauer"], ["1989", "Fall der Berliner Mauer"], ["1990", "Deutsche Einheit"], ["1991", "Auflösung der Sowjetunion"]], "Merke dir die großen Jahreszahlen der Nachkriegsgeschichte.")
+match("Ordne dem Land die Hauptstadt zu.", [["Беларусь", "Минск"], ["Грузия", "Тбилиси"], ["Армения", "Ереван"], ["Казахстан", "Астана"], ["Азербайджан", "Баку"]], "Hauptstädte kann man kyrillisch lesen üben.")
+match("Ordne der Person ihre Bedeutung zu.", [["Вилли Брандт", "Bundeskanzler der Neuen Ostpolitik"], ["Михаил Горбачёв", "Politiker der Perestroika"], ["Екатерина Вторая", "Zarin deutscher Herkunft"], ["Александр фон Гумбольдт", "Forschungsreise durch Russland 1829"], ["Дмитрий Шостакович", "Komponist, schrieb in Sachsen ein Streichquartett"]], "Bedeutende Persönlichkeiten verbinden die Länder.")
+order("Bringe die Ereignisse in zeitliche Reihenfolge.", ["Ende des Zweiten Weltkriegs", "Bau der Berliner Mauer", "Fall der Berliner Mauer", "Deutsche Einheit", "Auflösung der Sowjetunion"], "1945, 1961, 1989, 1990, 1991.")
+order("Bringe die Wörter in die richtige Reihenfolge: Der Schüleraustausch fördert die Verständigung.", ["Школьный обмен", "помогает", "взаимопониманию."], "Школьный обмен помогает взаимопониманию.")
+order("Bringe die Wörter in die richtige Reihenfolge: Hamburg und Sankt Petersburg sind Partnerstädte.", ["Гамбург и Санкт-Петербург", "—", "города-побратимы."], "Гамбург и Санкт-Петербург — города-побратимы.")
+multi("Welche Sprachen gehören zu den ostslawischen Sprachen?", ["русский", "украинский", "белорусский", "польский", "чешский"], [0, 1, 2], "Polnisch und Tschechisch sind westslawisch.")
+multi("Welche Städte sind Hauptstädte ehemaliger Sowjetrepubliken?", ["Минск", "Тбилиси", "Варшава", "Ереван", "Прага"], [0, 1, 3], "Warschau und Prag liegen in Polen und Tschechien.")
+ru("Sag auf Russisch: Die Berliner Mauer", ["Берлинская стена"], "стена ist weiblich: Берлинская стена.")
+ru("Sag auf Russisch: die deutsche Wiedervereinigung", ["объединение Германии", "воссоединение Германии"], "объединение + Genitiv: Германии.")
+ru("Sag auf Russisch: Wir arbeiten zusammen.", ["Мы сотрудничаем."], "сотрудничать, сотрудничаем.")
+ru("Sag auf Russisch: Schüleraustausch", ["школьный обмен", "обмен школьниками"], "обмен: Austausch.")
+free("Schreibe 5–6 Sätze auf Russisch: Warum sind Schüleraustausch oder Städtepartnerschaften für Länder wichtig? Nenne mindestens zwei Vorteile.",
+     "Школьный обмен очень важен. Ученики знакомятся с жизнью в другой стране и узнают новую культуру. Они улучшают язык и находят друзей. Города-побратимы организуют концерты, выставки и встречи. Такое сотрудничество помогает взаимопониманию.",
+     ["mindestens zwei Vorteile", "passender Wortschatz (обмен, сотрудничество …)", "verständliche Sätze", "kyrillisch geschrieben"])
+# <<<END beziehungen
+
+# <<<BEGIN arbeit
+TOPICS.append({"id": "arbeit", "name": "Arbeitswelt, Studium, Wissenschaft und Technik", "grade": "11/12"})
+topic("arbeit")
+vocab([("резюме", "Lebenslauf", ["Bewerbungsunterlagen"]), ("собеседование", "Vorstellungsgespräch", ["Bewerbungsgespräch"]),
+       ("работодатель", "Arbeitgeber", []), ("сотрудник", "Mitarbeiter", ["Mitarbeiterin", "Angestellter"]),
+       ("безработица", "Arbeitslosigkeit", []), ("зарплата", "Gehalt", ["Lohn"]), ("стипендия", "Stipendium", []),
+       ("специальность", "Fachrichtung", ["Studienfach", "Spezialgebiet", "Fach"]), ("диплом", "Diplom", ["Abschluss", "Abschlusszeugnis"]),
+       ("исследование", "Forschung", ["Untersuchung"]), ("изобретение", "Erfindung", []), ("открытие", "Entdeckung", []),
+       ("учёный", "Wissenschaftler", ["Wissenschaftlerin", "Gelehrter", "Forscher"]), ("рабочее место", "Arbeitsplatz", []),
+       ("удалённая работа", "Homeoffice", ["Fernarbeit", "Arbeit von zu Hause", "Home-Office"]), ("вуз", "Hochschule", ["Universität", "Hochschulen"])],
+      "Arbeit und Wissenschaft")
+for q, a, ex in [
+    ("После школы Мия хочет ___ в университет. (поступить)", "поступить", "Nach хочет steht der Infinitiv; поступить (vollendet) = aufgenommen werden."),
+    ("Бен хочет стать ___. (врач, Instrumental)", "врачом", "стать + Instrumental: врачом."),
+    ("Лея работает ___. (программист, Instrumental)", "программистом", "работать + Instrumental der Berufsbezeichnung."),
+    ("Мия мечтает стать ___. (учёный, Instrumental)", "учёным", "учёный wird wie ein Adjektiv dekliniert: учёным."),
+    ("Он интересуется ___. (физика, Instrumental)", "физикой", "интересоваться + Instrumental."),
+    ("Я хочу изучать ___. (медицина, Akkusativ)", "медицину", "изучать + Akkusativ: медицину."),
+    ("Мы поступаем ___ университет.", "в", "поступать в + Akkusativ."),
+    ("Учёные работают ___ новым лекарством.", "над", "работать над + Instrumental."),
+    ("Робот помогает ___ в работе. (человек, Dativ)", "человеку", "помогать + Dativ."),
+    ("Мы подаём заявление ___ работу.", "на", "подавать заявление на + Akkusativ."),
+    ("Она получила стипендию ___ хорошие оценки.", "за", "получить что-то за + Akkusativ."),
+    ("Зарплата зависит ___ профессии.", "от", "зависеть от + Genitiv."),
+    ("Многие студенты работают ___ учёбы. (während)", "во время", "во время + Genitiv."),
+    ("Когда я окончу школу, я ___ в университет. (поступить, 1. Person Singular, Futur)", "поступлю", "Vollendet: я поступлю."),
+    ("Бен ___ практику в июле. (проходить, 3. Person Singular)", "проходит", "проходить практику = ein Praktikum absolvieren."),
+    ("Вчера Мия ___ на собеседование. (пойти, weiblich)", "пошла", "пойти → пошёл, пошла, пошли."),
+    ("Она ___ новую работу. (найти, weiblich, Präteritum)", "нашла", "найти → нашёл, нашла."),
+    ("Он уже ___ диплом. (получить, männlich, Präteritum)", "получил", "получить, получил."),
+    ("Лея ___ в университете. (учиться, 3. Person Singular)", "учится", "-тся nach der Frage что делает?"),
+    ("Через пять лет я ___ инженером. (стать, 1. Person Singular, Futur)", "стану", "стать, стану, станешь, станет."),
+    ("Изобретение ___ изменило мир. (компьютер, Genitiv)", "компьютера", "Genitiv Singular von компьютер: компьютера."),
+    ("Московский университет основал в 1755 году Михаил ___. (Nachname)", "Ломоносов", "Lomonossow (1711–1765) war Gelehrter und Dichter."),
+    ("Первый искусственный спутник Земли запустили в ___ году. (Jahreszahl)", "1957", "„Sputnik 1“ startete am 4. Oktober 1957."),
+    ("Искусственный интеллект помогает ___. (врачи, Dativ)", "врачам", "помогать + Dativ Plural: врачам."),
+]:
+    cloze(q, [[a]], ex, "Überlege: Welche Wortform oder Präposition verlangt das Verb?")
+mc("Welches Dokument beschreibt Ausbildung und Berufserfahrung?", ["резюме", "диплом", "стипендия", "собеседование"], 0, "Das резюме wird einer Bewerbung beigefügt.")
+mc("Welcher Satz ist richtig? „Ich möchte Ärztin werden.“", ["Я хочу стать врачом.", "Я хочу стать врач.", "Я хочу стать врача.", "Я хочу стать врачу."], 0, "стать + Instrumental.")
+mc("Welcher Satz mit „arbeiten an“ ist richtig?", ["Учёные работают над проектом.", "Учёные работают на проект.", "Учёные работают о проекте.", "Учёные работают с проектом над."], 0, "работать над + Instrumental.")
+mc("Was bedeutet „удалённая работа“?", ["Arbeit von zu Hause oder von einem anderen Ort aus", "Arbeit im Ausland", "Nachtschicht", "Ferienjob"], 0, "удалённый = entfernt.")
+mc("Wofür steht „вуз“?", ["höhere Bildungseinrichtung", "Vorstellungsgespräch", "Wirtschaftsverband", "Berufsschule"], 0, "вуз = высшее учебное заведение.")
+mc("Welche Person gilt als Mathematikerin und war eine der ersten Professorinnen Europas?", ["Софья Ковалевская", "Анна Ахматова", "Валентина Терешкова", "Мария Кюри"], 0, "Sofja Kowalewskaja (1850–1891) lehrte in Stockholm.")
+mc("Wer gilt als Pionier der Raumfahrttheorie?", ["Константин Циолковский", "Иван Павлов", "Антон Чехов", "Пётр Чайковский"], 0, "Ziolkowski (1857–1935) entwickelte grundlegende Ideen zur Raketentechnik.")
+mc("Welchen Satz sagt man bei einer Bewerbung?", ["Я подаю заявление на эту работу.", "Я нашёл эту работу вчера.", "Я не люблю работу.", "Я закончил университет."], 0, "подавать заявление = sich bewerben/einen Antrag stellen.")
+tf("Ein Stipendium ist eine finanzielle Unterstützung für Studierende oder Schüler.", True, "Richtig: стипендия.")
+tf("„Безработица“ bedeutet, dass viele Menschen eine feste Arbeit haben.", False, "Falsch. безработица = Arbeitslosigkeit.")
+tf("Nach „работать над“ steht der Genitiv.", False, "Falsch. работать над + Instrumental.")
+tf("Nach „стать“ steht meist der Instrumental.", True, "Richtig: стать врачом.")
+tf("Michail Lomonossow gilt als Gründer der Moskauer Universität (1755).", True, "Richtig.")
+tf("Der erste Satellit hieß „Sputnik“.", True, "Richtig. спутник = Begleiter/Satellit.")
+match("Ordne dem Beruf die Tätigkeit zu.", [["врач", "лечит людей"], ["учитель", "учит детей"], ["программист", "пишет программы"], ["журналист", "пишет статьи"], ["архитектор", "проектирует здания"]], "Berufe und Tätigkeiten gehören zusammen.")
+match("Ordne der Person ihre wissenschaftliche Leistung zu.", [["Ломоносов", "Moskauer Universität 1755"], ["Циолковский", "Theorie der Raumfahrt"], ["Королёв", "Konstrukteur sowjetischer Raketen"], ["Ковалевская", "Mathematikerin und Professorin"], ["Павлов", "Nobelpreis für Physiologie 1904"]], "Wissenschaftler aus Russland haben die Welt geprägt.")
+match("Ordne dem Verb die typische Wendung zu.", [["работать над", "работать над проектом"], ["поступить", "поступить в университет"], ["заниматься", "заниматься наукой"], ["интересоваться", "интересоваться техникой"], ["зависеть", "зависеть от опыта"]], "Die Rektion muss man als Wendung lernen.")
+order("Bringe die Wörter in die richtige Reihenfolge: Mia hat sich um ein Praktikum beworben.", ["Мия", "подала", "заявление", "на практику."], "Мия подала заявление на практику.")
+order("Bringe die Wörter in die richtige Reihenfolge: Die Wissenschaftler arbeiten an einem neuen Medikament.", ["Учёные", "работают", "над новым", "лекарством."], "Учёные работают над новым лекарством.")
+order("Bringe die Wörter in die richtige Reihenfolge: Nach der Schule möchte Jonas Informatik studieren.", ["После школы", "Бен", "хочет", "изучать", "информатику."], "После школы Бен хочет изучать информатику.")
+multi("Welche Wörter bezeichnen Berufe?", ["врач", "программист", "учёный", "диплом", "зарплата"], [0, 1, 2], "диплом und зарплата sind keine Berufe.")
+multi("Welche Wörter gehören zum Bereich Wissenschaft?", ["исследование", "открытие", "изобретение", "зарплата", "собеседование"], [0, 1, 2], "зарплата und собеседование gehören zur Arbeitswelt.")
+ru("Sag auf Russisch: Ich möchte Ärztin werden.", ["Я хочу стать врачом."], "стать + Instrumental.")
+ru("Sag auf Russisch: Er arbeitet als Ingenieur.", ["Он работает инженером."], "работать + Instrumental.")
+ru("Sag auf Russisch: Ich schreibe einen Lebenslauf.", ["Я пишу резюме."], "резюме ist unveränderlich (Neutrum).")
+ru("Sag auf Russisch: Ich interessiere mich für Technik.", ["Я интересуюсь техникой."], "интересоваться + Instrumental.")
+ru("Sag auf Russisch: Er hat ein Vorstellungsgespräch.", ["У него собеседование."], "У него + Nominativ des Besitzes.")
+free("Schreibe 5–6 Sätze auf Russisch: Welchen Beruf oder welches Studium kannst du dir vorstellen? Nenne mindestens zwei Gründe.",
+     "После школы я хочу изучать информатику. Мне нравится работать с компьютером. Я хочу стать программистом, потому что эта профессия интересная и хорошо оплачивается. Кроме того, программисты могут работать удалённо. Сначала я хочу пройти практику в компании.",
+     ["Berufs- oder Studienwunsch genannt", "mindestens zwei Gründe", "passende Kasus (стать + Instrumental)", "kyrillisch geschrieben"])
+# <<<END arbeit
+
+# <<<BEGIN epochen
+TOPICS.append({"id": "epochen", "name": "Epochen der Kunst und Literatur: Romantik, Realismus, Impressionismus", "grade": "11/12"})
+topic("epochen")
+vocab([("роман", "Roman", []), ("рассказ", "Erzählung", ["Kurzgeschichte"]), ("сюжет", "Handlung", ["Sujet", "Plot"]),
+       ("поэт", "Dichter", ["Dichterin"]), ("писатель", "Schriftsteller", ["Schriftstellerin", "Autor"]),
+       ("скульптор", "Bildhauer", ["Bildhauerin"]), ("портрет", "Porträt", ["Portrait"]),
+       ("произведение", "Werk", ["Kunstwerk"]), ("герой", "Held", ["Figur", "Hauptfigur"]), ("эпоха", "Epoche", ["Zeitalter"]),
+       ("впечатление", "Eindruck", []), ("пейзаж", "Landschaft", ["Landschaftsbild"]), ("жанр", "Genre", []),
+       ("направление", "Richtung", ["Strömung", "Stilrichtung"]), ("драматург", "Dramatiker", ["Dramatikerin"]),
+       ("реализм", "Realismus", [])], "Kunst und Literatur")
+for q, a, ex in [
+    ("«Евгений Онегин» написал Александр ___. (Nachname)", "Пушкин", "Puschkin (1799–1837) gilt als Begründer der modernen russischen Literatursprache."),
+    ("«Война и мир» написал Лев ___. (Nachname)", "Толстой", "Tolstoi (1828–1910), der Roman erschien 1869."),
+    ("«Преступление и наказание» написал Фёдор ___. (Nachname)", "Достоевский", "Dostojewski (1821–1881), psychologischer Realismus."),
+    ("«Отцы и дети» написал Иван ___. (Nachname)", "Тургенев", "Turgenew (1818–1883), Roman von 1862."),
+    ("«Вишнёвый сад» написал Антон ___. (Nachname)", "Чехов", "Tschechow (1860–1904) war Arzt und Schriftsteller."),
+    ("«Герой нашего времени» написал Михаил ___. (Nachname)", "Лермонтов", "Lermontow (1814–1841), ein Dichter der Romantik."),
+    ("«Мёртвые души» написал Николай ___. (Nachname)", "Гоголь", "Gogol (1809–1852)."),
+    ("«Бурлаки на Волге» нарисовал Илья ___. (Nachname)", "Репин", "Repin (1844–1930) gehörte zu den Realisten."),
+    ("«Девятый вал» нарисовал Иван ___. (Nachname)", "Айвазовский", "Aiwasowski (1817–1900) war ein Marinemaler der Romantik."),
+    ("Балет «Лебединое озеро» написал Пётр ___. (Nachname)", "Чайковский", "Tschaikowski (1840–1893), Komponist der Romantik."),
+    ("«Картинки с выставки» написал Модест ___. (Nachname)", "Мусоргский", "Mussorgski (1839–1881)."),
+    ("«Девочку с персиками» нарисовал Валентин ___. (Nachname)", "Серов", "Serow (1865–1911), das Bild von 1887 zeigt impressionistische Einflüsse."),
+    ("Константин ___ — русский импрессионист. (Nachname)", "Коровин", "Korowin (1861–1939) malte Licht und Stimmung."),
+    ("Пушкин родился в ___ году. (Jahreszahl)", "1799", "Puschkin wurde 1799 in Moskau geboren."),
+    ("Толстой написал «Войну и мир» в девятнадцатом ___. (Jahrhundert, Präpositiv)", "веке", "в веке: Präpositiv von век."),
+    ("Реалисты изображают жизнь такой, ___ она есть. (wie)", "какая", "такой, какая она есть."),
+    ("Чайковский — известный русский ___. (Beruf)", "композитор", "композитор = Komponist."),
+    ("Мия любит читать ___ Чехова. (рассказ, Akkusativ Plural)", "рассказы", "Akkusativ Plural unbelebt: рассказы."),
+    ("Картина ___ известным художником. (нарисовать, Kurzform, weiblich)", "нарисована", "Kurzform weiblich: нарисована."),
+    ("Роман ___ в 1869 году. (написать, Kurzform, männlich)", "написан", "Kurzform männlich: написан."),
+    ("Лея интересуется ___. (живопись, Instrumental)", "живописью", "интересоваться + Instrumental: живописью."),
+    ("Мы смотрим картины ___ художников. (русский, Genitiv Plural)", "русских", "Genitiv Plural: русских."),
+    ("Бен читает книгу ___ Достоевском. (о)", "о", "о + Präpositiv: о Достоевском."),
+    ("Музей находится ___ Санкт-Петербурге. (в)", "в", "в + Präpositiv: в Санкт-Петербурге."),
+]:
+    cloze(q, [[a]], ex, "Denke an den Autor, das Werk oder die Epoche.")
+mc("Welche Epoche betont Gefühl, Natur und die Sehnsucht des Einzelnen?", ["Romantik", "Realismus", "Naturalismus", "Klassizismus"], 0, "Romantik (романтизм): Gefühl, Fantasie, Natur.")
+mc("Welche Epoche will die Wirklichkeit möglichst genau darstellen?", ["Realismus", "Romantik", "Impressionismus", "Barock"], 0, "Реализм zeigt Alltag und Gesellschaft wirklichkeitsnah.")
+mc("Was ist typisch für den Impressionismus?", ["flüchtige Licht- und Stimmungseindrücke", "genaue Details ohne Licht", "streng geometrische Formen", "nur religiöse Themen"], 0, "Impressionisten malten den Augenblick, oft im Freien.")
+mc("Was ist typisch für den Naturalismus?", ["Milieu und Vererbung bestimmen den Menschen; schonungslose Darstellung", "Flucht in Märchenwelten", "strenge Verse und antike Götter", "nur Landschaftsbilder"], 0, "Натурализм schildert soziale Not und Umstände sehr nüchtern, z. B. in Gorkis „На дне“.")
+mc("Wer starb 1837 nach einem Duell?", ["Александр Пушкин", "Лев Толстой", "Антон Чехов", "Фёдор Достоевский"], 0, "Puschkin wurde in einem Duell verwundet.")
+mc("Welcher Autor war von Beruf Arzt?", ["Антон Чехов", "Николай Гоголь", "Иван Тургенев", "Лев Толстой"], 0, "Tschechow praktizierte als Arzt und schrieb nebenbei.")
+mc("Warum beginnt „Война и мир“ mit französischen Sätzen?", ["Der Adel sprach im 19. Jahrhundert oft Französisch.", "Tolstoi konnte nicht Russisch.", "Der Roman wurde in Paris gedruckt.", "Es war ein Fehler im Druck."], 0, "Die westeuropäische, vor allem französische Kultur prägte die Oberschicht.")
+mc("Welche Stadt ließ Peter I. als „Fenster nach Europa“ gründen?", ["Санкт-Петербург", "Казань", "Новосибирск", "Сочи"], 0, "Sankt Petersburg entstand ab 1703.")
+mc("Wer malte „Утро в сосновом лесу“?", ["Иван Шишкин", "Илья Репин", "Валентин Серов", "Василий Кандинский"], 0, "Schischkin (1832–1898) war ein Meister der Waldlandschaft.")
+mc("Welcher Komponist schuf „Картинки с выставки“?", ["Модест Мусоргский", "Пётр Чайковский", "Сергей Рахманинов", "Дмитрий Шостакович"], 0, "Das Klavierwerk von 1874 erinnert an Bilder eines Freundes.")
+mc("Wer sind die „передвижники“?", ["Maler, die ihre Ausstellungen durch das Land schickten", "Eisenbahnarbeiter", "Wanderschauspieler", "Zirkuskünstler"], 0, "Передвижники (die Wanderer) zeigten realistische Gemälde in vielen Städten.")
+mc("Welcher Satz mit „gefallen“ ist richtig?", ["Мне нравится картина этого художника.", "Мне нравится картину этого художника.", "Я нравится картина этого художника.", "Мне нравятся картина этого художника."], 0, "Das Subjekt картина steht im Nominativ, die Person im Dativ: мне.")
+tf("Der Realismus will die Wirklichkeit möglichst genau darstellen.", True, "Richtig.")
+tf("Impressionisten malen vor allem flüchtige Eindrücke von Licht und Stimmung.", True, "Richtig.")
+tf("Tschaikowski war ein berühmter Maler.", False, "Falsch. Tschaikowski war Komponist.")
+tf("Puschkin gilt als Begründer der modernen russischen Literatursprache.", True, "Richtig.")
+tf("Dostojewski schrieb das Theaterstück „Der Kirschgarten“.", False, "Falsch. Das schrieb Tschechow.")
+tf("Westeuropäische Kulturen beeinflussten Kunst und Alltag in Russland.", True, "Richtig, z. B. Architektur, Sprache, Mode, Musik.")
+match("Ordne dem Werk den Autor zu.", [["Евгений Онегин", "Пушкин"], ["Война и мир", "Толстой"], ["Отцы и дети", "Тургенев"], ["Вишнёвый сад", "Чехов"], ["Преступление и наказание", "Достоевский"], ["На дне", "Горький"]], "Die großen Werke des 19. und frühen 20. Jahrhunderts.")
+match("Ordne der Epoche das Merkmal zu.", [["романтизм", "Gefühl, Natur, Sehnsucht"], ["реализм", "wirklichkeitsgetreue Darstellung"], ["импрессионизм", "Licht und flüchtiger Eindruck"], ["натурализм", "Milieu und Vererbung bestimmen das Leben"]], "Jede Epoche setzt andere Schwerpunkte.")
+match("Ordne dem Künstler sein bekanntes Werk oder Genre zu.", [["Репин", "Gemälde „Treidler an der Wolga“"], ["Чайковский", "Ballett „Schwanensee“"], ["Мусоргский", "„Bilder einer Ausstellung“"], ["Айвазовский", "Meeresmalerei"], ["Серов", "Porträtmalerei"]], "Künstler und Werke einprägen.")
+order("Bringe die Wörter in die richtige Reihenfolge: Puschkin schrieb den Roman „Eugen Onegin“.", ["Пушкин", "написал", "роман", "«Евгений Онегин»."], "Пушкин написал роман «Евгений Онегин».")
+order("Bringe die Wörter in die richtige Reihenfolge: Mia liest gern Erzählungen von Tschechow.", ["Мия", "любит", "читать", "рассказы", "Чехова."], "Мия любит читать рассказы Чехова.")
+order("Bringe die Wörter in die richtige Reihenfolge: Die Realisten zeigen das Leben, wie es ist.", ["Реалисты", "показывают", "жизнь", "такой,", "какая она есть."], "Реалисты показывают жизнь такой, какая она есть.")
+multi("Welche Autoren gehören zur russischen Literatur des 19. Jahrhunderts?", ["Пушкин", "Толстой", "Достоевский", "Чехов", "Шекспир"], [0, 1, 2, 3], "Shakespeare lebte im 16./17. Jahrhundert in England.")
+multi("Welche Namen gehören zu Komponisten?", ["Чайковский", "Мусоргский", "Рахманинов", "Репин", "Пушкин"], [0, 1, 2], "Repin war Maler, Puschkin Dichter.")
+ru("Sag auf Russisch: Mein Lieblingsschriftsteller ist Tschechow.", ["Мой любимый писатель — Чехов.", "Мой любимый писатель - Чехов.", "Мой любимый писатель Чехов."], "писатель ist männlich: мой любимый писатель.")
+ru("Sag auf Russisch: Das Bild gefällt mir.", ["Картина мне нравится.", "Мне нравится картина.", "Эта картина мне нравится.", "Мне нравится эта картина."], "нравиться + Dativ: мне.")
+ru("Sag auf Russisch: Ich lese einen Roman.", ["Я читаю роман."], "читать + Akkusativ: роман.")
+ru("Schreib das russische Wort für „Impressionismus“.", ["импрессионизм"], "импрессионизм schreibt man mit doppeltem с und einem н.")
+ru("Schreib das russische Wort für „Romantik“ (Epoche).", ["романтизм"], "романтизм endet auf -изм.")
+free("Schreibe 5–6 Sätze auf Russisch über ein Buch, ein Gemälde oder ein Musikstück aus dem russischsprachigen Raum, das du kennst oder kennenlernen möchtest. Nenne Epoche oder Stil und eine eigene Meinung.",
+     "Я хочу рассказать о романе «Война и мир» Льва Толстого. Это произведение эпохи реализма. В романе описаны жизнь людей и война с Наполеоном. Мне кажется, что герои очень живые. Я думаю, что эту книгу интересно читать и сегодня.",
+     ["Werk und Autor genannt", "Epoche oder Stil genannt", "eigene Meinung", "kyrillisch geschrieben"])
+# <<<END epochen
+
+
 def main(out):
     qs = [json.dumps({k: v for k, v in t.items() if k not in ("id", "explain", "hint")}, sort_keys=True) for t in T]
     dup = {q for q in qs if qs.count(q) > 1}
@@ -1521,7 +2133,7 @@ def main(out):
     qq = [t["q"] for t in T]
     dq = {q for q in qq if qq.count(q) > 1}
     assert not dq, dq
-    pack = {"subject": "russisch", "version": 1, "title": "Russisch Klasse 6 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "russisch", "version": 1, "title": "Russisch Klasse 6 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Russisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; "
                       "Wiederholung aus Klasse 6",
             "topics": TOPICS, "tasks": T}

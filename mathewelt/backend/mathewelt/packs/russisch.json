@@ -1,7 +1,7 @@
 {
  "subject": "russisch",
  "version": 1,
- "title": "Russisch Klasse 6 bis 10 (Gymnasium Thüringen)",
+ "title": "Russisch Klasse 6 bis 12 (Gymnasium Thüringen)",
  "source": "Lehrplan Russisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; Wiederholung aus Klasse 6",
  "topics": [
   {
@@ -110,6 +110,46 @@
    "id": "geografie",
    "name": "Geografie, Städte und bedeutende Persönlichkeiten",
    "grade": "9/10"
+  },
+  {
+   "id": "partizip",
+   "name": "Partizipien und Partizipialkonstruktionen",
+   "grade": "11/12"
+  },
+  {
+   "id": "deepr",
+   "name": "Adverbialpartizip (деепричастие) und Satzverkürzung",
+   "grade": "11/12"
+  },
+  {
+   "id": "pref",
+   "name": "Präfigierte Verben der Bewegung",
+   "grade": "11/12"
+  },
+  {
+   "id": "praep",
+   "name": "Präpositionen und Kasus sicher gebrauchen",
+   "grade": "11/12"
+  },
+  {
+   "id": "werte",
+   "name": "Werte, Menschenrechte, Migration und Engagement",
+   "grade": "11/12"
+  },
+  {
+   "id": "beziehungen",
+   "name": "Deutschland und die postsowjetischen Länder: Geschichte und Zusammenarbeit",
+   "grade": "11/12"
+  },
+  {
+   "id": "arbeit",
+   "name": "Arbeitswelt, Studium, Wissenschaft und Technik",
+   "grade": "11/12"
+  },
+  {
+   "id": "epochen",
+   "name": "Epochen der Kunst und Literatur: Romantik, Realismus, Impressionismus",
+   "grade": "11/12"
   }
  ],
  "tasks": [
@@ -17822,6 +17862,7446 @@
     "Stadt benannt und beschrieben",
     "Sehenswürdigkeiten",
     "Begründung",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-partizip-01",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Девочка, ___ книгу, сидит у окна. (читать, Partizip Präsens Aktiv, weiblich)",
+   "gaps": [
+    [
+     "читающая",
+     "Читающая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "читать (I): читают → читающ-: читающая. Das Partizip richtet sich nach девочка (weiblich, Nominativ)."
+  },
+  {
+   "id": "rus-partizip-02",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Студент, ___ в библиотеке, готовится к экзамену. (работать, männlich)",
+   "gaps": [
+    [
+     "работающий",
+     "Работающий"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "работают → работающий (I-Konjugation: -ющ-)."
+  },
+  {
+   "id": "rus-partizip-03",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Люди, ___ в этом доме, очень дружные. (жить, Plural)",
+   "gaps": [
+    [
+     "живущие",
+     "Живущие"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "живут → живущие. Bei der I-Konjugation steht -ущ-/-ющ-."
+  },
+  {
+   "id": "rus-partizip-04",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Ребёнок, ___ музыку, улыбается. (слушать, männlich)",
+   "gaps": [
+    [
+     "слушающий",
+     "Слушающий"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "слушают → слушающий."
+  },
+  {
+   "id": "rus-partizip-05",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Учитель, ___ новую тему, пишет на доске. (объяснять, männlich)",
+   "gaps": [
+    [
+     "объясняющий",
+     "Объясняющий"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "объясняют → объясняющий."
+  },
+  {
+   "id": "rus-partizip-06",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Мальчик, ___ у окна, — мой друг. (стоять, männlich)",
+   "gaps": [
+    [
+     "стоящий",
+     "Стоящий"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "стоять gehört zur II-Konjugation: стоят → стоящий (-ящ-)."
+  },
+  {
+   "id": "rus-partizip-07",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Девочка, ___ по улице, поёт. (идти, weiblich)",
+   "gaps": [
+    [
+     "идущая",
+     "Идущая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "идти (I): идут → идущая."
+  },
+  {
+   "id": "rus-partizip-08",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Ученик, ___ из Москвы, рассказал о поездке. (вернуться, Partizip Präteritum Aktiv, männlich)",
+   "gaps": [
+    [
+     "вернувшийся",
+     "Вернувшийся"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "Das Partizip Präteritum Aktiv hat -вш-; bei reflexiven Verben bleibt -ся: вернувшийся."
+  },
+  {
+   "id": "rus-partizip-09",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Девочка, ___ письмо, улыбается. (получить, Partizip Präteritum Aktiv, weiblich)",
+   "gaps": [
+    [
+     "получившая",
+     "Получившая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "получить → получивший, получившая (-вш- nach Vokal)."
+  },
+  {
+   "id": "rus-partizip-10",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Автор, ___ эту книгу, живёт в Санкт-Петербурге. (написать, männlich)",
+   "gaps": [
+    [
+     "написавший",
+     "Написавший"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "написать → написавший (Suffix -вш-)."
+  },
+  {
+   "id": "rus-partizip-11",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Студенты, ___ экзамен, радуются. (сдать, Plural)",
+   "gaps": [
+    [
+     "сдавшие",
+     "Сдавшие"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "сдать → сдавший, Plural сдавшие."
+  },
+  {
+   "id": "rus-partizip-12",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Письмо, ___ вчера, лежит на столе. (написать, Partizip Präteritum Passiv, Neutrum)",
+   "gaps": [
+    [
+     "написанное",
+     "Написанное"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "письмо ist Neutrum: написанное (Suffix -нн-)."
+  },
+  {
+   "id": "rus-partizip-13",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Книга, ___ Мией, очень интересная. (прочитать, Partizip Präteritum Passiv, weiblich)",
+   "gaps": [
+    [
+     "прочитанная",
+     "Прочитанная"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "прочитать → прочитанный, прочитанная. Der Handelnde steht im Instrumental: Мией."
+  },
+  {
+   "id": "rus-partizip-14",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Картина, ___ известным художником, висит в музее. (нарисовать, weiblich)",
+   "gaps": [
+    [
+     "нарисованная",
+     "Нарисованная"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "Verben auf -ать/-ять bilden das Partizip mit -нн-: нарисованная."
+  },
+  {
+   "id": "rus-partizip-15",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Дом, ___ в прошлом году, очень красивый. (построить, männlich)",
+   "gaps": [
+    [
+     "построенный",
+     "Построенный"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "Verben auf -ить bilden das Partizip mit -енн-: построенный."
+  },
+  {
+   "id": "rus-partizip-16",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Окно, ___ ветром, скрипит. (открыть, Neutrum)",
+   "gaps": [
+    [
+     "открытое",
+     "Открытое"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "Verben auf -ыть bilden das Partizip mit -т-: открытое."
+  },
+  {
+   "id": "rus-partizip-17",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Дверь, ___ на ключ, не открывается. (закрыть, weiblich)",
+   "gaps": [
+    [
+     "закрытая",
+     "Закрытая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "закрыть → закрытый, закрытая (Suffix -т-)."
+  },
+  {
+   "id": "rus-partizip-18",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Проблема, ___ нашим классом, важна для всех. (обсуждать, Partizip Präsens Passiv, weiblich)",
+   "gaps": [
+    [
+     "обсуждаемая",
+     "Обсуждаемая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "Das Partizip Präsens Passiv hat -ем-/-им-: обсуждаемая. Es kommt fast nur bei unvollendeten Verben vor."
+  },
+  {
+   "id": "rus-partizip-19",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Это мой ___ певец. (любить, Partizip Präsens Passiv, männlich: Lieblings-)",
+   "gaps": [
+    [
+     "любимый",
+     "Любимый"
+    ]
+   ],
+   "exact": true,
+   "hint": "Erst Aktiv oder Passiv, dann Zeitstufe: Das Suffix verrät die Form.",
+   "explain": "любимый (von любить) ist zum Adjektiv geworden: Lieblings-."
+  },
+  {
+   "id": "rus-partizip-20",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Дом ___ в 1990 году. (построить, Kurzform, männlich)",
+   "gaps": [
+    [
+     "построен",
+     "Построен"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Kurzform wird wie eine Kurzform des Adjektivs gebildet: ohne Endung, -а, -о, -ы.",
+   "explain": "Die Kurzform des Partizips hat keinen Kasus und steht als Prädikat: дом построен."
+  },
+  {
+   "id": "rus-partizip-21",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Книга ___ известным писателем. (написать, Kurzform, weiblich)",
+   "gaps": [
+    [
+     "написана",
+     "Написана"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Kurzform wird wie eine Kurzform des Adjektivs gebildet: ohne Endung, -а, -о, -ы.",
+   "explain": "Kurzform weiblich: написана."
+  },
+  {
+   "id": "rus-partizip-22",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Магазин ___ на ремонт. (закрыть, Kurzform, männlich)",
+   "gaps": [
+    [
+     "закрыт",
+     "Закрыт"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Kurzform wird wie eine Kurzform des Adjektivs gebildet: ohne Endung, -а, -о, -ы.",
+   "explain": "Kurzform männlich: закрыт (ohne Endung)."
+  },
+  {
+   "id": "rus-partizip-23",
+   "topic": "partizip",
+   "format": "cloze",
+   "q": "Окна ___. (открыть, Kurzform, Plural)",
+   "gaps": [
+    [
+     "открыты",
+     "Открыты"
+    ]
+   ],
+   "exact": true,
+   "hint": "Die Kurzform wird wie eine Kurzform des Adjektivs gebildet: ohne Endung, -а, -о, -ы.",
+   "explain": "Kurzform Plural: открыты."
+  },
+  {
+   "id": "rus-partizip-24",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welches Suffix kennzeichnet das Partizip Präsens Aktiv bei Verben der I-Konjugation?",
+   "options": [
+    "-ущ-/-ющ-",
+    "-ащ-/-ящ-",
+    "-вш-/-ш-",
+    "-нн-/-енн-"
+   ],
+   "answer": 0,
+   "explain": "I-Konjugation: -ущ-/-ющ- (читающий). II-Konjugation: -ащ-/-ящ- (говорящий)."
+  },
+  {
+   "id": "rus-partizip-25",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welches Suffix kennzeichnet das Partizip Präsens Aktiv bei Verben der II-Konjugation?",
+   "options": [
+    "-ащ-/-ящ-",
+    "-ущ-/-ющ-",
+    "-ем-/-им-",
+    "-т-"
+   ],
+   "answer": 0,
+   "explain": "говорить → говорящий, спать → спящий."
+  },
+  {
+   "id": "rus-partizip-26",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welches Suffix zeigt das Partizip Präteritum Aktiv?",
+   "options": [
+    "-вш-/-ш-",
+    "-ущ-/-ющ-",
+    "-ем-/-им-",
+    "-енн-"
+   ],
+   "answer": 0,
+   "explain": "написавший, принёсший: Zeit Vergangenheit, Handelnder ist das Bezugswort."
+  },
+  {
+   "id": "rus-partizip-27",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welche Suffixe bilden das Partizip Präteritum Passiv?",
+   "options": [
+    "-нн-, -енн-, -т-",
+    "-вш-, -ш-",
+    "-ущ-, -ющ-",
+    "-ем-, -им-"
+   ],
+   "answer": 0,
+   "explain": "Beispiele: прочитанный, построенный, открытый."
+  },
+  {
+   "id": "rus-partizip-28",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welche Form passt? „Я вижу девочку, ___ книгу.“ (читать, Akkusativ)",
+   "options": [
+    "читающую",
+    "читающая",
+    "читающей",
+    "читающим"
+   ],
+   "answer": 0,
+   "explain": "Das Partizip stimmt in Genus, Zahl und Kasus mit девочку überein: Akkusativ Singular weiblich → читающую."
+  },
+  {
+   "id": "rus-partizip-29",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Wodurch lässt sich „который“ im Relativsatz „Девочка, которая читает книгу, …“ ersetzen?",
+   "options": [
+    "Девочка, читающая книгу, …",
+    "Девочка, читавшая книгу, …",
+    "Девочка, читаемая книгу, …",
+    "Девочка, читая книгу, …"
+   ],
+   "answer": 0,
+   "explain": "Gleichzeitig, Aktiv, weiblich Nominativ: читающая. читая wäre ein unveränderliches Adverbialpartizip."
+  },
+  {
+   "id": "rus-partizip-30",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig gezeichnet? Die Partizipialgruppe steht nach dem Bezugswort.",
+   "options": [
+    "Книга, написанная Леей, лежит на столе.",
+    "Книга написанная Леей лежит на столе.",
+    "Книга, написанная Леей лежит на столе.",
+    "Книга написанная Леей, лежит на столе."
+   ],
+   "answer": 0,
+   "explain": "Eine Partizipialgruppe nach dem Bezugswort wird von Kommas eingeschlossen."
+  },
+  {
+   "id": "rus-partizip-31",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig gezeichnet? Die Partizipialgruppe steht vor dem Bezugswort.",
+   "options": [
+    "Написанное Леей письмо лежит на столе.",
+    "Написанное Леей, письмо лежит на столе.",
+    "Написанное, Леей письмо лежит на столе.",
+    "Написанное Леей письмо, лежит на столе."
+   ],
+   "answer": 0,
+   "explain": "Steht die Partizipialgruppe vor dem Bezugswort, setzt man keine Kommas."
+  },
+  {
+   "id": "rus-partizip-32",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welches Partizip gehört zum vollendeten Verb „решить“ (Passiv, männlich)?",
+   "options": [
+    "решённый",
+    "решающий",
+    "решаемый",
+    "решивший"
+   ],
+   "answer": 0,
+   "explain": "решить → решённый (Passiv Präteritum). решающий ist Aktiv Präsens (vom Verb решать)."
+  },
+  {
+   "id": "rus-partizip-33",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Was unterscheidet das Partizip vom Adverbialpartizip?",
+   "options": [
+    "Das Partizip richtet sich nach dem Bezugswort, das Adverbialpartizip ist unveränderlich.",
+    "Das Partizip ist unveränderlich, das Adverbialpartizip wird dekliniert.",
+    "Beide verändern sich nach Genus und Kasus.",
+    "Es gibt keinen Unterschied."
+   ],
+   "answer": 0,
+   "explain": "читающий мальчик, читающая девочка – aber immer читая (unveränderlich)."
+  },
+  {
+   "id": "rus-partizip-34",
+   "topic": "partizip",
+   "format": "mc",
+   "q": "Welches Partizip gehört zu „писать“ (Präsens Aktiv, männlich)?",
+   "options": [
+    "пишущий",
+    "писающий",
+    "писавший",
+    "писанный"
+   ],
+   "answer": 0,
+   "explain": "я пишу, они пишут → пишущий (Konsonantenwechsel der Verbform bleibt)."
+  },
+  {
+   "id": "rus-partizip-35",
+   "topic": "partizip",
+   "format": "tf",
+   "q": "Das Partizip Präsens Passiv wird meist von vollendeten Verben gebildet.",
+   "answer": false,
+   "explain": "Falsch. Es wird fast nur von unvollendeten Verben gebildet (читаемый, любимый)."
+  },
+  {
+   "id": "rus-partizip-36",
+   "topic": "partizip",
+   "format": "tf",
+   "q": "Die Kurzform des Partizips Passiv wird nicht dekliniert.",
+   "answer": true,
+   "explain": "Richtig. Sie hat nur Genus und Zahl: построен, построена, построено, построены."
+  },
+  {
+   "id": "rus-partizip-37",
+   "topic": "partizip",
+   "format": "tf",
+   "q": "Ein Partizip stimmt mit seinem Bezugswort in Genus, Zahl und Kasus überein.",
+   "answer": true,
+   "explain": "Richtig, es verhält sich wie ein Adjektiv."
+  },
+  {
+   "id": "rus-partizip-38",
+   "topic": "partizip",
+   "format": "tf",
+   "q": "In „Книга, прочитанная Мией, …“ steht Мией im Genitiv.",
+   "answer": false,
+   "explain": "Falsch. Der Handelnde beim Passivpartizip steht im Instrumental."
+  },
+  {
+   "id": "rus-partizip-39",
+   "topic": "partizip",
+   "format": "tf",
+   "q": "Reflexive Verben verlieren im Partizip das -ся.",
+   "answer": false,
+   "explain": "Falsch. Das -ся bleibt immer, auch nach Vokal: вернувшийся, учащийся."
+  },
+  {
+   "id": "rus-partizip-40",
+   "topic": "partizip",
+   "format": "match",
+   "q": "Ordne dem Verb das Partizip Präsens Aktiv (männlich) zu.",
+   "pairs": [
+    [
+     "делать",
+     "делающий"
+    ],
+    [
+     "говорить",
+     "говорящий"
+    ],
+    [
+     "думать",
+     "думающий"
+    ],
+    [
+     "спать",
+     "спящий"
+    ],
+    [
+     "видеть",
+     "видящий"
+    ]
+   ],
+   "explain": "Man nimmt die 3. Person Plural und ersetzt -т durch -щий."
+  },
+  {
+   "id": "rus-partizip-41",
+   "topic": "partizip",
+   "format": "match",
+   "q": "Ordne dem vollendeten Verb das Partizip Präteritum Passiv (männlich) zu.",
+   "pairs": [
+    [
+     "купить",
+     "купленный"
+    ],
+    [
+     "забыть",
+     "забытый"
+    ],
+    [
+     "прочитать",
+     "прочитанный"
+    ],
+    [
+     "построить",
+     "построенный"
+    ],
+    [
+     "открыть",
+     "открытый"
+    ]
+   ],
+   "explain": "-ить → -енный, -ать → -анный, -ыть → -тый."
+  },
+  {
+   "id": "rus-partizip-42",
+   "topic": "partizip",
+   "format": "match",
+   "q": "Ordne dem deutschen Partizip das russische zu.",
+   "pairs": [
+    [
+     "lesend",
+     "читающий"
+    ],
+    [
+     "geschrieben",
+     "написанный"
+    ],
+    [
+     "gebaut",
+     "построенный"
+    ],
+    [
+     "sprechend",
+     "говорящий"
+    ],
+    [
+     "geöffnet",
+     "открытый"
+    ]
+   ],
+   "explain": "Aktiv-Partizipien tun etwas, Passiv-Partizipien erleiden etwas."
+  },
+  {
+   "id": "rus-partizip-43",
+   "topic": "partizip",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Der Student, der ein Buch liest, sitzt in der Bibliothek.",
+   "items": [
+    "Студент,",
+    "читающий книгу,",
+    "сидит",
+    "в библиотеке."
+   ],
+   "explain": "Студент, читающий книгу, сидит в библиотеке."
+  },
+  {
+   "id": "rus-partizip-44",
+   "topic": "partizip",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Der von Lea geschriebene Brief kam gestern an.",
+   "items": [
+    "Письмо,",
+    "написанное Леей,",
+    "пришло",
+    "вчера."
+   ],
+   "explain": "Письмо, написанное Леей, пришло вчера."
+  },
+  {
+   "id": "rus-partizip-45",
+   "topic": "partizip",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Der Junge, der aus Moskau zurückgekehrt ist, hat von der Reise erzählt.",
+   "items": [
+    "Мальчик,",
+    "вернувшийся из Москвы,",
+    "рассказал",
+    "о поездке."
+   ],
+   "explain": "Мальчик, вернувшийся из Москвы, рассказал о поездке."
+  },
+  {
+   "id": "rus-partizip-46",
+   "topic": "partizip",
+   "format": "multi",
+   "q": "Welche Wörter sind Partizipien?",
+   "options": [
+    "читающий",
+    "читая",
+    "прочитанный",
+    "читать",
+    "чтение"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "читая ist ein Adverbialpartizip, читать der Infinitiv, чтение ein Substantiv."
+  },
+  {
+   "id": "rus-partizip-47",
+   "topic": "partizip",
+   "format": "multi",
+   "q": "Welche Formen sind Partizipien Präteritum Passiv?",
+   "options": [
+    "написанный",
+    "построенный",
+    "пишущий",
+    "закрытый",
+    "читавший"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "explain": "пишущий ist Präsens Aktiv, читавший Präteritum Aktiv."
+  },
+  {
+   "id": "rus-partizip-48",
+   "topic": "partizip",
+   "format": "short",
+   "q": "Sag auf Russisch: das gelesene Buch",
+   "answers": [
+    "прочитанная книга",
+    "Прочитанная книга"
+   ],
+   "exact": true,
+   "hint": "Partizip Passiv, weiblich.",
+   "explain": "книга ist weiblich, deshalb прочитанная."
+  },
+  {
+   "id": "rus-partizip-49",
+   "topic": "partizip",
+   "format": "short",
+   "q": "Schreib das Partizip Präteritum Aktiv von „прийти“ (männlich).",
+   "answers": [
+    "пришедший",
+    "Пришедший"
+   ],
+   "exact": true,
+   "explain": "прийти → пришедший (Stamm приш-)."
+  },
+  {
+   "id": "rus-partizip-50",
+   "topic": "partizip",
+   "format": "short",
+   "q": "Schreib das Partizip Präteritum Aktiv von „вырасти“ (männlich).",
+   "answers": [
+    "выросший",
+    "Выросший"
+   ],
+   "exact": true,
+   "explain": "вырасти → выросший."
+  },
+  {
+   "id": "rus-partizip-51",
+   "topic": "partizip",
+   "format": "short",
+   "q": "Schreib das Partizip Präsens Aktiv von „расти“ (männlich).",
+   "answers": [
+    "растущий",
+    "Растущий"
+   ],
+   "exact": true,
+   "explain": "растут → растущий."
+  },
+  {
+   "id": "rus-partizip-52",
+   "topic": "partizip",
+   "format": "short",
+   "q": "Schreib das Partizip Präsens Passiv von „изучать“ (männlich).",
+   "answers": [
+    "изучаемый",
+    "Изучаемый"
+   ],
+   "exact": true,
+   "explain": "изучать → изучаемый: -ем- bei I-Konjugation."
+  },
+  {
+   "id": "rus-partizip-53",
+   "topic": "partizip",
+   "format": "free",
+   "q": "Schreibe auf Russisch 4–5 Sätze mit mindestens zwei Partizipialkonstruktionen (z. B. „Студент, читающий …“, „Книга, написанная …“) über eine Person oder ein Buch, die dich beeindruckt haben.",
+   "model": "Я хочу рассказать о писателе, написавшем известный роман. Книга, прочитанная мной летом, мне очень понравилась. Девочка, живущая в этом романе, мечтает о путешествиях. Люди, читающие эту книгу, часто думают о дружбе.",
+   "criteria": [
+    "mindestens zwei Partizipialkonstruktionen",
+    "Kommas richtig gesetzt",
+    "Endungen stimmen mit dem Bezugswort überein",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-deepr-01",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ книгу, Мия слушала музыку. (читать)",
+   "gaps": [
+    [
+     "читая",
+     "Читая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "читать → читают → читая. Gleichzeitig zur Haupthandlung, unvollendetes Verb."
+  },
+  {
+   "id": "rus-deepr-02",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ по парку, Бен слушал музыку. (гулять)",
+   "gaps": [
+    [
+     "гуляя",
+     "Гуляя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "гуляют → гуляя."
+  },
+  {
+   "id": "rus-deepr-03",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ домой, Лея купила хлеб. (возвращаться)",
+   "gaps": [
+    [
+     "возвращаясь",
+     "Возвращаясь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Reflexive Verben bekommen -сь nach dem Vokal: возвращаясь."
+  },
+  {
+   "id": "rus-deepr-04",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "Он ответил, ___. (улыбаться)",
+   "gaps": [
+    [
+     "улыбаясь",
+     "Улыбаясь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "улыбаться → улыбаясь (gleichzeitig)."
+  },
+  {
+   "id": "rus-deepr-05",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "Они шли по улице и ___. (смеяться)",
+   "gaps": [
+    [
+     "смеясь",
+     "Смеясь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "смеются → смеясь."
+  },
+  {
+   "id": "rus-deepr-06",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "Бен читает, ___ на диване. (лежать)",
+   "gaps": [
+    [
+     "лёжа",
+     "Лёжа",
+     "лежа",
+     "Лежа"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Seltene Form: лежать → лёжа (mit ё)."
+  },
+  {
+   "id": "rus-deepr-07",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ на стуле, Мия пишет письмо. (сидеть)",
+   "gaps": [
+    [
+     "сидя",
+     "Сидя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "сидеть → сидя. Nach -ж-, -ч-, -ш-, -щ- steht -а statt -я (лёжа)."
+  },
+  {
+   "id": "rus-deepr-08",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ в Германии, он выучил немецкий язык. (жить)",
+   "gaps": [
+    [
+     "живя",
+     "Живя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "жить → живут → живя."
+  },
+  {
+   "id": "rus-deepr-09",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ новые слова, Лея пользуется словарём. (изучать)",
+   "gaps": [
+    [
+     "изучая",
+     "Изучая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "изучают → изучая."
+  },
+  {
+   "id": "rus-deepr-10",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ задание, Бен позвонил другу. (сделать)",
+   "gaps": [
+    [
+     "сделав",
+     "Сделав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Vollendetes Verb: сделать → сделав (-ть fällt weg, -в kommt dazu). Die Handlung ist vorher abgeschlossen."
+  },
+  {
+   "id": "rus-deepr-11",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ письмо, Мия пошла на почту. (написать)",
+   "gaps": [
+    [
+     "написав",
+     "Написав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "написать → написав."
+  },
+  {
+   "id": "rus-deepr-12",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ из школы, Лея пошла в кино. (вернуться)",
+   "gaps": [
+    [
+     "вернувшись",
+     "Вернувшись"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Reflexive vollendete Verben: -вшись: вернувшись."
+  },
+  {
+   "id": "rus-deepr-13",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ в Москву, Джонас остановился в гостинице. (приехать)",
+   "gaps": [
+    [
+     "приехав",
+     "Приехав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "приехать → приехав."
+  },
+  {
+   "id": "rus-deepr-14",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ домой, Мия сразу села за уроки. (прийти)",
+   "gaps": [
+    [
+     "придя",
+     "Придя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Verben auf -ти bilden das vollendete Adverbialpartizip mit -я: прийти → придя."
+  },
+  {
+   "id": "rus-deepr-15",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ книгу, Бен вышел из библиотеки. (взять)",
+   "gaps": [
+    [
+     "взяв",
+     "Взяв"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "взять → взяв."
+  },
+  {
+   "id": "rus-deepr-16",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ завтрак, они пошли в школу. (закончить)",
+   "gaps": [
+    [
+     "закончив",
+     "Закончив"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "закончить → закончив."
+  },
+  {
+   "id": "rus-deepr-17",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ рано, Лея успела на поезд. (встать)",
+   "gaps": [
+    [
+     "встав",
+     "Встав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "встать → встав."
+  },
+  {
+   "id": "rus-deepr-18",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "Хорошо ___, Бен ответил на вопрос. (подумать)",
+   "gaps": [
+    [
+     "подумав",
+     "Подумав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "подумать → подумав."
+  },
+  {
+   "id": "rus-deepr-19",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "Не ___ ответа, Бен молчал. (знать)",
+   "gaps": [
+    [
+     "зная",
+     "Зная"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Nicht + Adverbialpartizip schreibt man getrennt: не зная."
+  },
+  {
+   "id": "rus-deepr-20",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ экзамен, они радовались. (сдать)",
+   "gaps": [
+    [
+     "сдав",
+     "Сдав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "сдать → сдав."
+  },
+  {
+   "id": "rus-deepr-21",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ по мосту, Лея фотографировала реку. (идти)",
+   "gaps": [
+    [
+     "идя",
+     "Идя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "идти → идут → идя."
+  },
+  {
+   "id": "rus-deepr-22",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ рано, Бен всегда приходит вовремя. (вставать)",
+   "gaps": [
+    [
+     "вставая",
+     "Вставая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "Bei Verben auf -вать bleibt -ва-: вставать → вставая."
+  },
+  {
+   "id": "rus-deepr-23",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "___ к дому, Мия увидела друга. (подходить)",
+   "gaps": [
+    [
+     "подходя",
+     "Подходя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "подходят → подходя."
+  },
+  {
+   "id": "rus-deepr-24",
+   "topic": "deepr",
+   "format": "cloze",
+   "q": "Лея слушает радио, ___ зарядку. (делать)",
+   "gaps": [
+    [
+     "делая",
+     "Делая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Unvollendet: Stamm der 3. Person Plural + -я. Vollendet: Infinitiv ohne -ть + -в (reflexiv: -вшись).",
+   "explain": "делают → делая."
+  },
+  {
+   "id": "rus-deepr-25",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Was drückt das Adverbialpartizip der unvollendeten Verben (читая) aus?",
+   "options": [
+    "eine gleichzeitige Nebenhandlung",
+    "eine Handlung vor der Haupthandlung",
+    "eine Handlung in der Zukunft",
+    "einen Wunsch"
+   ],
+   "answer": 0,
+   "explain": "Unvollendet = gleichzeitig: Читая, она слушала музыку."
+  },
+  {
+   "id": "rus-deepr-26",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Was drückt das Adverbialpartizip der vollendeten Verben (прочитав) aus?",
+   "options": [
+    "eine Handlung, die vor der Haupthandlung abgeschlossen ist",
+    "eine gleichzeitige Handlung",
+    "eine andauernde Handlung",
+    "eine Bedingung"
+   ],
+   "answer": 0,
+   "explain": "Vollendet = vorzeitig: Прочитав книгу, он лёг спать."
+  },
+  {
+   "id": "rus-deepr-27",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Welcher Satz ist grammatisch richtig?",
+   "options": [
+    "Читая книгу, Мия слушала музыку.",
+    "Читая книгу, музыка играла.",
+    "Читая книгу, дождь шёл.",
+    "Читая книгу, было тихо."
+   ],
+   "answer": 0,
+   "explain": "Das Adverbialpartizip gehört zum Subjekt des Hauptsatzes. Nur Мия kann lesen."
+  },
+  {
+   "id": "rus-deepr-28",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Wie ersetzt man „Когда Лея вернулась домой, она села за уроки.“ durch ein Adverbialpartizip?",
+   "options": [
+    "Вернувшись домой, Лея села за уроки.",
+    "Возвращаясь домой, Лея села за уроки.",
+    "Вернувшая домой, Лея села за уроки.",
+    "Вернувшийся домой, Лея села за уроки."
+   ],
+   "answer": 0,
+   "explain": "Die Handlung ist abgeschlossen (vollendet), also -вшись."
+  },
+  {
+   "id": "rus-deepr-29",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Wie ersetzt man „Когда Мия идёт в школу, она слушает музыку.“?",
+   "options": [
+    "Идя в школу, Мия слушает музыку.",
+    "Пойдя в школу, Мия слушает музыку.",
+    "Идущая в школу, Мия слушает музыку.",
+    "Шедшая в школу, Мия слушает музыку."
+   ],
+   "answer": 0,
+   "explain": "Gleichzeitigkeit: unvollendet: идя."
+  },
+  {
+   "id": "rus-deepr-30",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „von lesen“ (Adverbialpartizip, unvollendet)",
+   "options": [
+    "читая",
+    "читав",
+    "читающий",
+    "читаю"
+   ],
+   "answer": 0,
+   "explain": "читать → читая."
+  },
+  {
+   "id": "rus-deepr-31",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Wie schreibt man „ohne zu wissen“ als Adverbialpartizip?",
+   "options": [
+    "не зная",
+    "незная",
+    "не знав",
+    "не знающий"
+   ],
+   "answer": 0,
+   "explain": "Nicht wird mit dem Adverbialpartizip meist getrennt geschrieben: не зная."
+  },
+  {
+   "id": "rus-deepr-32",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Wie wird das Adverbialpartizip im Satz abgetrennt?",
+   "options": [
+    "Es wird durch Kommas abgetrennt.",
+    "Es wird nie abgetrennt.",
+    "Es steht in Klammern.",
+    "Es steht nach einem Doppelpunkt."
+   ],
+   "answer": 0,
+   "explain": "Адвербиальные обороты werden mit Kommas abgetrennt: Мия, улыбаясь, вошла."
+  },
+  {
+   "id": "rus-deepr-33",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Welche Form ist das Adverbialpartizip von „проснуться“?",
+   "options": [
+    "проснувшись",
+    "просыпаясь",
+    "проснувшийся",
+    "проснувся"
+   ],
+   "answer": 0,
+   "explain": "Vollendet und reflexiv: проснувшись."
+  },
+  {
+   "id": "rus-deepr-34",
+   "topic": "deepr",
+   "format": "mc",
+   "q": "Welche Form ist das Adverbialpartizip von „готовить“?",
+   "options": [
+    "готовя",
+    "готовая",
+    "готовав",
+    "готовящий"
+   ],
+   "answer": 0,
+   "explain": "готовят → готовя."
+  },
+  {
+   "id": "rus-deepr-35",
+   "topic": "deepr",
+   "format": "tf",
+   "q": "Das Adverbialpartizip verändert sich nach Genus, Zahl und Kasus.",
+   "answer": false,
+   "explain": "Falsch. Es ist unveränderlich."
+  },
+  {
+   "id": "rus-deepr-36",
+   "topic": "deepr",
+   "format": "tf",
+   "q": "Subjekt von Haupt- und Adverbialpartizipialsatz müssen dasselbe sein.",
+   "answer": true,
+   "explain": "Richtig. Sonst entstehen Fehler wie „Читая книгу, зазвонил телефон.“"
+  },
+  {
+   "id": "rus-deepr-37",
+   "topic": "deepr",
+   "format": "tf",
+   "q": "Von vollendeten Verben bildet man das Adverbialpartizip mit -я/-а.",
+   "answer": false,
+   "explain": "Falsch. Vollendete Verben bilden es meist mit -в/-вши(сь) (прочитав), unvollendete mit -я/-а."
+  },
+  {
+   "id": "rus-deepr-38",
+   "topic": "deepr",
+   "format": "tf",
+   "q": "Das Adverbialpartizip „улыбаясь“ hat die Reflexivpartikel -сь.",
+   "answer": true,
+   "explain": "Richtig: nach Vokal -сь."
+  },
+  {
+   "id": "rus-deepr-39",
+   "topic": "deepr",
+   "format": "tf",
+   "q": "„Смотря“ und „идя“ gehören beide zu unvollendeten Verben.",
+   "answer": true,
+   "explain": "Richtig: смотреть und идти sind unvollendet; deshalb gleichzeitig."
+  },
+  {
+   "id": "rus-deepr-40",
+   "topic": "deepr",
+   "format": "match",
+   "q": "Ordne dem Verb das Adverbialpartizip (unvollendet) zu.",
+   "pairs": [
+    [
+     "читать",
+     "читая"
+    ],
+    [
+     "делать",
+     "делая"
+    ],
+    [
+     "говорить",
+     "говоря"
+    ],
+    [
+     "слушать",
+     "слушая"
+    ],
+    [
+     "жить",
+     "живя"
+    ]
+   ],
+   "explain": "Stamm der 3. Person Plural + -я."
+  },
+  {
+   "id": "rus-deepr-41",
+   "topic": "deepr",
+   "format": "match",
+   "q": "Ordne dem vollendeten Verb das Adverbialpartizip zu.",
+   "pairs": [
+    [
+     "прочитать",
+     "прочитав"
+    ],
+    [
+     "написать",
+     "написав"
+    ],
+    [
+     "увидеть",
+     "увидев"
+    ],
+    [
+     "закончить",
+     "закончив"
+    ],
+    [
+     "купить",
+     "купив"
+    ]
+   ],
+   "explain": "Infinitiv ohne -ть + -в."
+  },
+  {
+   "id": "rus-deepr-42",
+   "topic": "deepr",
+   "format": "match",
+   "q": "Ordne dem reflexiven Verb das Adverbialpartizip zu.",
+   "pairs": [
+    [
+     "вернуться",
+     "вернувшись"
+    ],
+    [
+     "одеться",
+     "одевшись"
+    ],
+    [
+     "проснуться",
+     "проснувшись"
+    ],
+    [
+     "остановиться",
+     "остановившись"
+    ],
+    [
+     "улыбаться",
+     "улыбаясь"
+    ]
+   ],
+   "explain": "Vollendet: -вшись; unvollendet: -ясь."
+  },
+  {
+   "id": "rus-deepr-43",
+   "topic": "deepr",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Als Mia nach Hause zurückkehrte, kochte sie Tee.",
+   "items": [
+    "Вернувшись",
+    "домой,",
+    "Мия",
+    "заварила",
+    "чай."
+   ],
+   "explain": "Вернувшись домой, Мия заварила чай."
+  },
+  {
+   "id": "rus-deepr-44",
+   "topic": "deepr",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Jonas ging und hörte Musik.",
+   "items": [
+    "Бен",
+    "шёл,",
+    "слушая",
+    "музыку."
+   ],
+   "explain": "Бен шёл, слушая музыку."
+  },
+  {
+   "id": "rus-deepr-45",
+   "topic": "deepr",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Nachdem Lea das Buch gelesen hatte, gab sie es zurück.",
+   "items": [
+    "Прочитав",
+    "книгу,",
+    "Лея",
+    "вернула",
+    "её."
+   ],
+   "explain": "Прочитав книгу, Лея вернула её."
+  },
+  {
+   "id": "rus-deepr-46",
+   "topic": "deepr",
+   "format": "multi",
+   "q": "Welche Wörter sind Adverbialpartizipien?",
+   "options": [
+    "читая",
+    "прочитав",
+    "читающий",
+    "читал",
+    "вернувшись"
+   ],
+   "answer": [
+    0,
+    1,
+    4
+   ],
+   "explain": "читающий ist ein Partizip, читал eine Präteritumform."
+  },
+  {
+   "id": "rus-deepr-47",
+   "topic": "deepr",
+   "format": "multi",
+   "q": "In welchen Sätzen passt das Adverbialpartizip zum Subjekt?",
+   "options": [
+    "Улыбаясь, Мия вошла в класс.",
+    "Открыв окно, в комнате стало свежо.",
+    "Сдав экзамен, Бен пошёл домой.",
+    "Идя по улице, начался дождь."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "In 2 und 4 fehlt ein passendes Subjekt für die Nebenhandlung."
+  },
+  {
+   "id": "rus-deepr-48",
+   "topic": "deepr",
+   "format": "short",
+   "q": "Schreib das Adverbialpartizip von „помогать“.",
+   "answers": [
+    "помогая",
+    "Помогая"
+   ],
+   "exact": true,
+   "explain": "помогать → помогая."
+  },
+  {
+   "id": "rus-deepr-49",
+   "topic": "deepr",
+   "format": "short",
+   "q": "Schreib das Adverbialpartizip von „принести“ (vollendet).",
+   "answers": [
+    "принеся",
+    "Принеся"
+   ],
+   "exact": true,
+   "explain": "принести → принеся."
+  },
+  {
+   "id": "rus-deepr-50",
+   "topic": "deepr",
+   "format": "short",
+   "q": "Schreib das Adverbialpartizip von „одеться“ (vollendet).",
+   "answers": [
+    "одевшись",
+    "Одевшись"
+   ],
+   "exact": true,
+   "explain": "одеться → одевшись."
+  },
+  {
+   "id": "rus-deepr-51",
+   "topic": "deepr",
+   "format": "short",
+   "q": "Sag auf Russisch: lächelnd (von улыбаться)",
+   "answers": [
+    "улыбаясь",
+    "Улыбаясь"
+   ],
+   "exact": true,
+   "explain": "улыбаться → улыбаясь."
+  },
+  {
+   "id": "rus-deepr-52",
+   "topic": "deepr",
+   "format": "short",
+   "q": "Sag auf Russisch: Nachdem sie das Buch gelesen hatte, schlief Mia ein. (Adverbialpartizip)",
+   "answers": [
+    "Прочитав книгу, Мия заснула.",
+    "прочитав книгу, Мия заснула.",
+    "Прочитав книгу, Мия заснула",
+    "прочитав книгу, Мия заснула",
+    "Прочитав книгу Мия заснула.",
+    "прочитав книгу Мия заснула.",
+    "Прочитав книгу Мия заснула",
+    "прочитав книгу Мия заснула",
+    "Прочитав книгу, Мия уснула.",
+    "прочитав книгу, Мия уснула.",
+    "Прочитав книгу, Мия уснула",
+    "прочитав книгу, Мия уснула",
+    "Прочитав книгу Мия уснула.",
+    "прочитав книгу Мия уснула.",
+    "Прочитав книгу Мия уснула",
+    "прочитав книгу Мия уснула"
+   ],
+   "exact": true,
+   "hint": "Gebrauche прочитав.",
+   "explain": "Прочитав = vorzeitig, vollendet."
+  },
+  {
+   "id": "rus-deepr-53",
+   "topic": "deepr",
+   "format": "free",
+   "q": "Schreibe auf Russisch 4–5 Sätze über deinen Schulweg oder einen Ausflug. Benutze mindestens zwei Adverbialpartizipien (z. B. „слушая музыку“, „вернувшись домой“).",
+   "model": "Идя в школу, я слушаю музыку. Приехав на вокзал, я встречаю друзей. Разговаривая, мы идём к автобусу. Вернувшись домой, я сразу делаю уроки.",
+   "criteria": [
+    "mindestens zwei Adverbialpartizipien",
+    "gleiches Subjekt in beiden Teilsätzen",
+    "Kommas richtig gesetzt",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-pref-01",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Вчера Мия ___ в Москву. (приехать, weiblich)",
+   "gaps": [
+    [
+     "приехала",
+     "Приехала"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "при- = Ankunft: приехать, приехала."
+  },
+  {
+   "id": "rus-pref-02",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Каждый день Бен ___ в школу в восемь часов. (приходить, 3. Person)",
+   "gaps": [
+    [
+     "приходит",
+     "Приходит"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "Regelmäßige Handlung → unvollendet: приходит."
+  },
+  {
+   "id": "rus-pref-03",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Завтра мы ___ из Берлина. (уехать, 1. Person Plural)",
+   "gaps": [
+    [
+     "уедем",
+     "Уедем"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "у- = Weggehen/Wegfahren: уехать → уедем."
+  },
+  {
+   "id": "rus-pref-04",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Бен ___ в комнату, и все замолчали. (войти, männlich)",
+   "gaps": [
+    [
+     "вошёл",
+     "Вошёл",
+     "вошел",
+     "Вошел"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "в- = hinein: войти → вошёл."
+  },
+  {
+   "id": "rus-pref-05",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Лея ___ из дома в семь часов. (выйти, weiblich)",
+   "gaps": [
+    [
+     "вышла",
+     "Вышла"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "вы- = heraus: выйти → вышла."
+  },
+  {
+   "id": "rus-pref-06",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Он ___ к окну и посмотрел на улицу. (подойти, männlich)",
+   "gaps": [
+    [
+     "подошёл",
+     "Подошёл",
+     "подошел",
+     "Подошел"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "под- = sich nähern: подойти → подошёл (mit к + Dativ)."
+  },
+  {
+   "id": "rus-pref-07",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мы ___ через мост. (перейти, Plural)",
+   "gaps": [
+    [
+     "перешли",
+     "Перешли"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "пере- = hinüber: перейти → перешли."
+  },
+  {
+   "id": "rus-pref-08",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Автобус ___ мимо школы. (проехать, männlich)",
+   "gaps": [
+    [
+     "проехал",
+     "Проехал"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "про- = vorbei/durch: проехать → проехал (мимо + Genitiv)."
+  },
+  {
+   "id": "rus-pref-09",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мия ___ до вокзала пешком. (дойти, weiblich)",
+   "gaps": [
+    [
+     "дошла",
+     "Дошла"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "до- = bis zu einem Ziel: дойти → дошла (до + Genitiv)."
+  },
+  {
+   "id": "rus-pref-10",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Автобус ___ к остановке. (подъехать, männlich)",
+   "gaps": [
+    [
+     "подъехал",
+     "Подъехал"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "Vor е steht ъ: подъехать → подъехал."
+  },
+  {
+   "id": "rus-pref-11",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Каждое лето мы ___ к бабушке. (приезжать, 1. Person Plural)",
+   "gaps": [
+    [
+     "приезжаем",
+     "Приезжаем"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "ехать-Verben bilden das Imperfektiv mit -езжать: приезжаем."
+  },
+  {
+   "id": "rus-pref-12",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мои соседи ___ в другой город. (переехать, Plural, Präteritum)",
+   "gaps": [
+    [
+     "переехали",
+     "Переехали"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "переехать heißt hier „umziehen“."
+  },
+  {
+   "id": "rus-pref-13",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мальчик ___ из комнаты. (выбежать, männlich)",
+   "gaps": [
+    [
+     "выбежал",
+     "Выбежал"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "вы- + бежать → выбежал."
+  },
+  {
+   "id": "rus-pref-14",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Бен часто ___ ко мне после школы. (заходить, 3. Person)",
+   "gaps": [
+    [
+     "заходит",
+     "Заходит"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "за- = kurz vorbeischauen: заходить, захожу, заходит."
+  },
+  {
+   "id": "rus-pref-15",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мама ___ с работы в шесть часов. (приходить, 3. Person)",
+   "gaps": [
+    [
+     "приходит",
+     "Приходит"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "Regelmäßig → приходит."
+  },
+  {
+   "id": "rus-pref-16",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Лея ___ из автобуса на следующей остановке. (выходить, 3. Person)",
+   "gaps": [
+    [
+     "выходит",
+     "Выходит"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "выходить = aussteigen/hinausgehen (unvollendet)."
+  },
+  {
+   "id": "rus-pref-17",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Туристы ___ в отель вечером. (приехать, Plural, Präteritum)",
+   "gaps": [
+    [
+     "приехали",
+     "Приехали"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "приехать, приехали."
+  },
+  {
+   "id": "rus-pref-18",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мия ___ ко мне на день рождения. (прийти, weiblich)",
+   "gaps": [
+    [
+     "пришла",
+     "Пришла"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "прийти (Präteritum): пришёл, пришла, пришло, пришли."
+  },
+  {
+   "id": "rus-pref-19",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Вы уже ___ до центра? (доехать, Plural, Präteritum)",
+   "gaps": [
+    [
+     "доехали",
+     "Доехали"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "доехать = ankommen bis …: доехали до центра."
+  },
+  {
+   "id": "rus-pref-20",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Урок закончился, и ученики ___ из класса. (выйти, Plural)",
+   "gaps": [
+    [
+     "вышли",
+     "Вышли"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "выйти → вышли."
+  },
+  {
+   "id": "rus-pref-21",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мальчик ___ от окна. (отойти, männlich)",
+   "gaps": [
+    [
+     "отошёл",
+     "Отошёл",
+     "отошел",
+     "Отошел"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "от- = sich entfernen: отойти → отошёл."
+  },
+  {
+   "id": "rus-pref-22",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Туристы ___ через площадь. (пройти, Plural)",
+   "gaps": [
+    [
+     "прошли",
+     "Прошли"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf das Präfix (Richtung), die Zeit und den Aspekt: -ходить/-езжать = unvollendet, -йти/-ехать = vollendet.",
+   "explain": "пройти → прошли."
+  },
+  {
+   "id": "rus-pref-23",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Бен вышел ___ дома. (Präposition)",
+   "gaps": [
+    [
+     "из",
+     "Из"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Präfix und die Präposition passen zusammen.",
+   "explain": "вы- verlangt из + Genitiv: вышел из дома."
+  },
+  {
+   "id": "rus-pref-24",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мы подошли ___ музею. (Präposition)",
+   "gaps": [
+    [
+     "к",
+     "К"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Präfix und die Präposition passen zusammen.",
+   "explain": "под- verlangt к + Dativ: подошли к музею."
+  },
+  {
+   "id": "rus-pref-25",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Автобус проехал ___ школы. (Präposition)",
+   "gaps": [
+    [
+     "мимо",
+     "Мимо"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Präfix und die Präposition passen zusammen.",
+   "explain": "про- passt zu мимо + Genitiv."
+  },
+  {
+   "id": "rus-pref-26",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Лея дошла ___ парка. (Präposition)",
+   "gaps": [
+    [
+     "до",
+     "До"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Präfix und die Präposition passen zusammen.",
+   "explain": "до- verlangt до + Genitiv."
+  },
+  {
+   "id": "rus-pref-27",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Они пришли ___ нам. (Präposition)",
+   "gaps": [
+    [
+     "к",
+     "К"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Präfix und die Präposition passen zusammen.",
+   "explain": "К Personen sagt man при- + к + Dativ: пришли к нам."
+  },
+  {
+   "id": "rus-pref-28",
+   "topic": "pref",
+   "format": "cloze",
+   "q": "Мы перешли ___ улицу. (Präposition)",
+   "gaps": [
+    [
+     "через",
+     "Через"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das Präfix und die Präposition passen zusammen.",
+   "explain": "пере- passt zu через + Akkusativ."
+  },
+  {
+   "id": "rus-pref-29",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Welches Präfix bezeichnet eine Ankunft?",
+   "options": [
+    "при-",
+    "у-",
+    "вы-",
+    "от-"
+   ],
+   "answer": 0,
+   "explain": "при-: прийти, приехать."
+  },
+  {
+   "id": "rus-pref-30",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Welches Präfix bezeichnet das Weggehen?",
+   "options": [
+    "у-",
+    "при-",
+    "в-",
+    "до-"
+   ],
+   "answer": 0,
+   "explain": "у-: уйти, уехать."
+  },
+  {
+   "id": "rus-pref-31",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Wie sagt man „hinausgehen“?",
+   "options": [
+    "выйти",
+    "войти",
+    "уйти",
+    "пройти"
+   ],
+   "answer": 0,
+   "explain": "вы- = hinaus. войти = hineingehen."
+  },
+  {
+   "id": "rus-pref-32",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Wie sagt man „die Straße überqueren“?",
+   "options": [
+    "перейти улицу",
+    "пройти улицу",
+    "дойти улицу",
+    "зайти улицу"
+   ],
+   "answer": 0,
+   "explain": "пере- = hinüber; перейти улицу / через улицу."
+  },
+  {
+   "id": "rus-pref-33",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Welches Verb passt: „Der Bus fährt am Haus vorbei“?",
+   "options": [
+    "Автобус проезжает мимо дома.",
+    "Автобус приезжает мимо дома.",
+    "Автобус уезжает мимо дома.",
+    "Автобус въезжает мимо дома."
+   ],
+   "answer": 0,
+   "explain": "про- + мимо: проезжать мимо дома."
+  },
+  {
+   "id": "rus-pref-34",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen „Он вышел из дома“ und „Он ушёл из дома“?",
+   "options": [
+    "вышел = ging hinaus (kann zurückkehren), ушёл = ging weg",
+    "Beide Verben sind identisch",
+    "вышел = ist angekommen, ушёл = ist hineingegangen",
+    "ушёл bedeutet „hinaufgehen“"
+   ],
+   "answer": 0,
+   "explain": "выйти betont die Richtung nach draußen, уйти das Weggehen von einem Ort."
+  },
+  {
+   "id": "rus-pref-35",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Welche Form ist das unvollendete Verb zu „приехать“?",
+   "options": [
+    "приезжать",
+    "приезжить",
+    "приезжаться",
+    "приехивать"
+   ],
+   "answer": 0,
+   "explain": "ехать-Verben: -езжать."
+  },
+  {
+   "id": "rus-pref-36",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Welche Form ist das unvollendete Verb zu „уйти“?",
+   "options": [
+    "уходить",
+    "уйдить",
+    "уходать",
+    "уходеть"
+   ],
+   "answer": 0,
+   "explain": "-йти (vollendet) ↔ -ходить (unvollendet)."
+  },
+  {
+   "id": "rus-pref-37",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Was bedeutet „зайти“ in „Я зайду к тебе вечером“?",
+   "options": [
+    "kurz vorbeischauen",
+    "weit weggehen",
+    "umziehen",
+    "ausruhen"
+   ],
+   "answer": 0,
+   "explain": "заходить/зайти: kurz hineingehen oder vorbeikommen."
+  },
+  {
+   "id": "rus-pref-38",
+   "topic": "pref",
+   "format": "mc",
+   "q": "Wie schreibt man das Präteritum von „въехать“ (männlich) richtig?",
+   "options": [
+    "въехал",
+    "вьехал",
+    "вехал",
+    "въэхал"
+   ],
+   "answer": 0,
+   "explain": "Vor е, ё, ю, я steht nach hartem Präfix ein ъ: въехал, подъехал."
+  },
+  {
+   "id": "rus-pref-39",
+   "topic": "pref",
+   "format": "tf",
+   "q": "Bei Verben mit Präfix ist -йти vollendet (прийти), -ходить unvollendet (приходить).",
+   "answer": true,
+   "explain": "Richtig. So entstehen die Aspektpaare."
+  },
+  {
+   "id": "rus-pref-40",
+   "topic": "pref",
+   "format": "tf",
+   "q": "Das Verb „уходить“ ist ein vollendetes Verb.",
+   "answer": false,
+   "explain": "Falsch. уходить ist unvollendet, vollendet ist уйти."
+  },
+  {
+   "id": "rus-pref-41",
+   "topic": "pref",
+   "format": "tf",
+   "q": "Nach пере- steht oft через + Akkusativ.",
+   "answer": true,
+   "explain": "Richtig: перейти через дорогу."
+  },
+  {
+   "id": "rus-pref-42",
+   "topic": "pref",
+   "format": "tf",
+   "q": "„приезжать“ und „приехать“ bilden ein Aspektpaar.",
+   "answer": true,
+   "explain": "приезжать (unvollendet), приехать (vollendet)."
+  },
+  {
+   "id": "rus-pref-43",
+   "topic": "pref",
+   "format": "tf",
+   "q": "„Дойти до вокзала“ bedeutet, am Bahnhof vorbeizugehen.",
+   "answer": false,
+   "explain": "Falsch. Das heißt, bis zum Bahnhof zu gehen; Vorbeigehen wäre пройти мимо."
+  },
+  {
+   "id": "rus-pref-44",
+   "topic": "pref",
+   "format": "match",
+   "q": "Ordne dem Präfix die Grundbedeutung zu.",
+   "pairs": [
+    [
+     "при-",
+     "Ankommen"
+    ],
+    [
+     "у-",
+     "Weggehen"
+    ],
+    [
+     "в-",
+     "Hineingehen"
+    ],
+    [
+     "вы-",
+     "Hinausgehen"
+    ],
+    [
+     "пере-",
+     "Überqueren"
+    ],
+    [
+     "про-",
+     "Vorbeigehen"
+    ]
+   ],
+   "explain": "Die Präfixe geben die Richtung der Bewegung an."
+  },
+  {
+   "id": "rus-pref-45",
+   "topic": "pref",
+   "format": "match",
+   "q": "Ordne dem Verb die deutsche Bedeutung zu.",
+   "pairs": [
+    [
+     "подойти",
+     "herangehen"
+    ],
+    [
+     "отойти",
+     "sich entfernen"
+    ],
+    [
+     "дойти",
+     "bis zum Ziel gelangen"
+    ],
+    [
+     "зайти",
+     "vorbeischauen"
+    ],
+    [
+     "въехать",
+     "hineinfahren"
+    ]
+   ],
+   "explain": "Das Präfix ändert die Richtung."
+  },
+  {
+   "id": "rus-pref-46",
+   "topic": "pref",
+   "format": "match",
+   "q": "Ordne dem vollendeten Verb das unvollendete zu.",
+   "pairs": [
+    [
+     "прийти",
+     "приходить"
+    ],
+    [
+     "уехать",
+     "уезжать"
+    ],
+    [
+     "выйти",
+     "выходить"
+    ],
+    [
+     "перейти",
+     "переходить"
+    ],
+    [
+     "подъехать",
+     "подъезжать"
+    ]
+   ],
+   "explain": "Vollendet = Ergebnis, unvollendet = Wiederholung oder Prozess."
+  },
+  {
+   "id": "rus-pref-47",
+   "topic": "pref",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Mia kam gestern in Moskau an.",
+   "items": [
+    "Вчера",
+    "Мия",
+    "приехала",
+    "в Москву."
+   ],
+   "explain": "Вчера Мия приехала в Москву."
+  },
+  {
+   "id": "rus-pref-48",
+   "topic": "pref",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Jonas überquerte vorsichtig die Straße.",
+   "items": [
+    "Бен",
+    "перешёл",
+    "через дорогу",
+    "осторожно."
+   ],
+   "explain": "Бен перешёл через дорогу осторожно."
+  },
+  {
+   "id": "rus-pref-49",
+   "topic": "pref",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Lea ging um sieben aus dem Haus.",
+   "items": [
+    "Лея",
+    "вышла",
+    "из дома",
+    "в семь часов."
+   ],
+   "explain": "Лея вышла из дома в семь часов."
+  },
+  {
+   "id": "rus-pref-50",
+   "topic": "pref",
+   "format": "multi",
+   "q": "Welche dieser Verben der Bewegung sind vollendet?",
+   "options": [
+    "прийти",
+    "приходить",
+    "уехать",
+    "уезжать",
+    "выйти"
+   ],
+   "answer": [
+    0,
+    2,
+    4
+   ],
+   "explain": "приходить und уезжать sind unvollendet."
+  },
+  {
+   "id": "rus-pref-51",
+   "topic": "pref",
+   "format": "multi",
+   "q": "Welche Verben passen zu „из + Genitiv“?",
+   "options": [
+    "выйти",
+    "уйти",
+    "уехать",
+    "выехать",
+    "подойти"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "подойти verlangt к + Dativ."
+  },
+  {
+   "id": "rus-pref-52",
+   "topic": "pref",
+   "format": "short",
+   "q": "Sag auf Russisch: Er ist gekommen. (zu Fuß, männlich)",
+   "answers": [
+    "Он пришёл.",
+    "он пришёл.",
+    "Он пришёл",
+    "он пришёл",
+    "Он пришел.",
+    "он пришел.",
+    "Он пришел",
+    "он пришел"
+   ],
+   "exact": true,
+   "explain": "прийти → пришёл."
+  },
+  {
+   "id": "rus-pref-53",
+   "topic": "pref",
+   "format": "short",
+   "q": "Sag auf Russisch: Sie ist weggefahren. (weiblich)",
+   "answers": [
+    "Она уехала.",
+    "она уехала.",
+    "Она уехала",
+    "она уехала"
+   ],
+   "exact": true,
+   "explain": "уехать → уехала."
+  },
+  {
+   "id": "rus-pref-54",
+   "topic": "pref",
+   "format": "short",
+   "q": "Schreib das unvollendete Verb zu „выйти“.",
+   "answers": [
+    "выходить",
+    "Выходить"
+   ],
+   "exact": true,
+   "explain": "выйти – выходить."
+  },
+  {
+   "id": "rus-pref-55",
+   "topic": "pref",
+   "format": "short",
+   "q": "Schreib das unvollendete Verb zu „приехать“.",
+   "answers": [
+    "приезжать",
+    "Приезжать"
+   ],
+   "exact": true,
+   "explain": "приехать – приезжать."
+  },
+  {
+   "id": "rus-pref-56",
+   "topic": "pref",
+   "format": "short",
+   "q": "Schreib das unvollendete Verb zu „перейти“.",
+   "answers": [
+    "переходить",
+    "Переходить"
+   ],
+   "exact": true,
+   "explain": "перейти – переходить."
+  },
+  {
+   "id": "rus-pref-57",
+   "topic": "pref",
+   "format": "short",
+   "q": "Sag auf Russisch: Wir sind in Weimar angekommen.",
+   "answers": [
+    "Мы приехали в Веймар.",
+    "мы приехали в Веймар.",
+    "Мы приехали в Веймар",
+    "мы приехали в Веймар"
+   ],
+   "exact": true,
+   "explain": "приехать + в + Akkusativ."
+  },
+  {
+   "id": "rus-pref-58",
+   "topic": "pref",
+   "format": "short",
+   "q": "Sag auf Russisch: Er ging am Haus vorbei.",
+   "answers": [
+    "Он прошёл мимо дома.",
+    "он прошёл мимо дома.",
+    "Он прошёл мимо дома",
+    "он прошёл мимо дома",
+    "Он прошел мимо дома.",
+    "он прошел мимо дома.",
+    "Он прошел мимо дома",
+    "он прошел мимо дома"
+   ],
+   "exact": true,
+   "explain": "пройти мимо + Genitiv."
+  },
+  {
+   "id": "rus-pref-59",
+   "topic": "pref",
+   "format": "free",
+   "q": "Schreibe 4–5 Sätze auf Russisch über eine Reise oder einen Ausflug und verwende mindestens vier präfigierte Verben der Bewegung (z. B. приехать, выйти, подойти, перейти).",
+   "model": "Летом мы приехали в Санкт-Петербург. Мы вышли из поезда и пошли к метро. Мы подошли к реке и перешли через мост. Потом мы зашли в музей. Вечером мы уехали домой.",
+   "criteria": [
+    "mindestens vier passende Verben",
+    "Präpositionen und Kasus stimmen",
+    "Aspekt passt zur Situation",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-praep-01",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мия поехала ___ Москву.",
+   "gaps": [
+    [
+     "в",
+     "В"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Wohin? в + Akkusativ: в Москву."
+  },
+  {
+   "id": "rus-praep-02",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Бен приехал ___ Москвы.",
+   "gaps": [
+    [
+     "из",
+     "Из"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Woher? из + Genitiv: из Москвы."
+  },
+  {
+   "id": "rus-praep-03",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы отдыхали ___ Урале.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Mit Gebirgen und Regionen wie Урал, Кавказ, Алтай steht на."
+  },
+  {
+   "id": "rus-praep-04",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Он вернулся ___ работы.",
+   "gaps": [
+    [
+     "с",
+     "С"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Das Gegenteil von на ist с: на работе – с работы."
+  },
+  {
+   "id": "rus-praep-05",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Я иду ___ другу.",
+   "gaps": [
+    [
+     "к",
+     "К"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Zu einer Person: к + Dativ."
+  },
+  {
+   "id": "rus-praep-06",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы гуляем ___ парку.",
+   "gaps": [
+    [
+     "по",
+     "По"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Bewegung durch einen Raum: по + Dativ."
+  },
+  {
+   "id": "rus-praep-07",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "___ меня есть брат.",
+   "gaps": [
+    [
+     "У",
+     "у"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Besitz: у меня есть …"
+  },
+  {
+   "id": "rus-praep-08",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Подарок ___ мамы.",
+   "gaps": [
+    [
+     "от",
+     "От"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Von einer Person: от + Genitiv."
+  },
+  {
+   "id": "rus-praep-09",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Книга лежит ___ столом.",
+   "gaps": [
+    [
+     "под",
+     "Под"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Wo? под + Instrumental: unter dem Tisch."
+  },
+  {
+   "id": "rus-praep-10",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Лампа висит ___ столом.",
+   "gaps": [
+    [
+     "над",
+     "Над"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "над + Instrumental: über dem Tisch."
+  },
+  {
+   "id": "rus-praep-11",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "___ уроком мы повторили слова.",
+   "gaps": [
+    [
+     "Перед",
+     "перед"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "перед + Instrumental: vor dem Unterricht."
+  },
+  {
+   "id": "rus-praep-12",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Магазин находится ___ банком и школой.",
+   "gaps": [
+    [
+     "между",
+     "Между"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "между + Instrumental: zwischen Bank und Schule."
+  },
+  {
+   "id": "rus-praep-13",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы опоздали ___ дождя.",
+   "gaps": [
+    [
+     "из-за",
+     "Из-за"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "из-за + Genitiv nennt einen (meist negativen) Grund."
+  },
+  {
+   "id": "rus-praep-14",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "___ дождь мы пошли гулять. (trotz)",
+   "gaps": [
+    [
+     "несмотря на",
+     "Несмотря на"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "несмотря на + Akkusativ: trotz des Regens."
+  },
+  {
+   "id": "rus-praep-15",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "___ помощи друга Мия сдала экзамен. (dank)",
+   "gaps": [
+    [
+     "благодаря",
+     "Благодаря"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "благодаря + Dativ nennt einen positiven Grund."
+  },
+  {
+   "id": "rus-praep-16",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "___ урока мы пошли домой.",
+   "gaps": [
+    [
+     "после",
+     "После"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "после + Genitiv: nach der Stunde."
+  },
+  {
+   "id": "rus-praep-17",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "___ каникул я читал много книг. (während)",
+   "gaps": [
+    [
+     "во время",
+     "Во время"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "во время + Genitiv: während der Ferien."
+  },
+  {
+   "id": "rus-praep-18",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Я купил подарок ___ мамы.",
+   "gaps": [
+    [
+     "для",
+     "Для"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "для + Genitiv: für die Mutter."
+  },
+  {
+   "id": "rus-praep-19",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы говорим ___ книге.",
+   "gaps": [
+    [
+     "о",
+     "О"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "о + Präpositiv: über das Buch."
+  },
+  {
+   "id": "rus-praep-20",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Все пришли, ___ Бена. (außer)",
+   "gaps": [
+    [
+     "кроме",
+     "Кроме"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "кроме + Genitiv: außer Jonas."
+  },
+  {
+   "id": "rus-praep-21",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Он купил молоко ___ сока. (anstelle von)",
+   "gaps": [
+    [
+     "вместо",
+     "Вместо"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "вместо + Genitiv."
+  },
+  {
+   "id": "rus-praep-22",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы приехали ___ вокзал.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "на вокзал – на вокзале – с вокзала: Bahnhof gehört zu den на-Wörtern."
+  },
+  {
+   "id": "rus-praep-23",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Дети играют ___ площадке.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Spielplatz: на площадке."
+  },
+  {
+   "id": "rus-praep-24",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мия и Лея сидят ___ диване.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage zuerst: Wo? Wohin? Woher? Dann wählst du Präposition und Kasus.",
+   "explain": "Auf einer Oberfläche: на + Präpositiv."
+  },
+  {
+   "id": "rus-praep-25",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы говорим о ___. (книга)",
+   "gaps": [
+    [
+     "книге",
+     "Книге"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "о + Präpositiv: о книге."
+  },
+  {
+   "id": "rus-praep-26",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Я иду к ___. (друг)",
+   "gaps": [
+    [
+     "другу",
+     "Другу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "к + Dativ: к другу."
+  },
+  {
+   "id": "rus-praep-27",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Он поехал в Берлин без ___. (деньги)",
+   "gaps": [
+    [
+     "денег",
+     "Денег"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "без + Genitiv; Genitiv Plural von деньги: денег."
+  },
+  {
+   "id": "rus-praep-28",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Бен стоит перед ___. (дом)",
+   "gaps": [
+    [
+     "домом",
+     "Домом"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "перед + Instrumental."
+  },
+  {
+   "id": "rus-praep-29",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы гуляем по ___. (город)",
+   "gaps": [
+    [
+     "городу",
+     "Городу"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "по + Dativ."
+  },
+  {
+   "id": "rus-praep-30",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Из-за ___ мы остались дома. (дождь)",
+   "gaps": [
+    [
+     "дождя",
+     "Дождя"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "из-за + Genitiv."
+  },
+  {
+   "id": "rus-praep-31",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "После ___ мы пошли в кино. (урок)",
+   "gaps": [
+    [
+     "урока",
+     "Урока"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "после + Genitiv."
+  },
+  {
+   "id": "rus-praep-32",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Во время ___ я много читал. (каникулы)",
+   "gaps": [
+    [
+     "каникул",
+     "Каникул"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "Genitiv Plural: каникул."
+  },
+  {
+   "id": "rus-praep-33",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мия купила подарок для ___. (сестра)",
+   "gaps": [
+    [
+     "сестры",
+     "Сестры"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "для + Genitiv."
+  },
+  {
+   "id": "rus-praep-34",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Я скучаю по ___. (дом)",
+   "gaps": [
+    [
+     "дому",
+     "Дому"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "скучать по + Dativ: по дому."
+  },
+  {
+   "id": "rus-praep-35",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Лея мечтает о ___. (путешествие)",
+   "gaps": [
+    [
+     "путешествии",
+     "Путешествии"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "о + Präpositiv; Wörter auf -ие haben -ии."
+  },
+  {
+   "id": "rus-praep-36",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы встретились у ___. (театр)",
+   "gaps": [
+    [
+     "театра",
+     "Театра"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "у + Genitiv: beim Theater."
+  },
+  {
+   "id": "rus-praep-37",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Мы приехали благодаря ___ друга. (помощь)",
+   "gaps": [
+    [
+     "помощи",
+     "Помощи"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "Dativ von помощь: помощи."
+  },
+  {
+   "id": "rus-praep-38",
+   "topic": "praep",
+   "format": "cloze",
+   "q": "Они пошли на ___. (концерт)",
+   "gaps": [
+    [
+     "концерт",
+     "Концерт"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Kasus der Präposition.",
+   "explain": "на + Akkusativ bei Bewegung: на концерт."
+  },
+  {
+   "id": "rus-praep-39",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Welchen Kasus verlangt „благодаря“?",
+   "options": [
+    "Dativ",
+    "Genitiv",
+    "Akkusativ",
+    "Instrumental"
+   ],
+   "answer": 0,
+   "explain": "благодаря помощи, благодаря тебе."
+  },
+  {
+   "id": "rus-praep-40",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Welchen Kasus verlangt „несмотря на“?",
+   "options": [
+    "Akkusativ",
+    "Dativ",
+    "Genitiv",
+    "Präpositiv"
+   ],
+   "answer": 0,
+   "explain": "несмотря на дождь, несмотря на трудности."
+  },
+  {
+   "id": "rus-praep-41",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Welchen Kasus verlangt „из-за“?",
+   "options": [
+    "Genitiv",
+    "Dativ",
+    "Akkusativ",
+    "Instrumental"
+   ],
+   "answer": 0,
+   "explain": "из-за погоды, из-за тебя."
+  },
+  {
+   "id": "rus-praep-42",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Veranstaltung: Welcher Satz ist richtig?",
+   "options": [
+    "Я был на концерте.",
+    "Я был в концерте.",
+    "Я был на концерту.",
+    "Я был в концерту."
+   ],
+   "answer": 0,
+   "explain": "Veranstaltungen verlangen на + Präpositiv: на концерте, на уроке, на выставке."
+  },
+  {
+   "id": "rus-praep-43",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Richtung: Welcher Satz ist richtig?",
+   "options": [
+    "Мы едем на Кавказ.",
+    "Мы едем в Кавказ.",
+    "Мы едем в Кавказе.",
+    "Мы едем на Кавказе."
+   ],
+   "answer": 0,
+   "explain": "Wohin? на + Akkusativ: на Кавказ."
+  },
+  {
+   "id": "rus-praep-44",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Lage zwischen zwei Orten: Welcher Satz ist richtig?",
+   "options": [
+    "Он стоит между школой и парком.",
+    "Он стоит между школу и парк.",
+    "Он стоит между школе и парке.",
+    "Он стоит между школы и парка."
+   ],
+   "answer": 0,
+   "explain": "между + Instrumental."
+  },
+  {
+   "id": "rus-praep-45",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Wir sprechen über diese Frage.“",
+   "options": [
+    "Мы говорим об этом вопросе.",
+    "Мы говорим о этом вопросе.",
+    "Мы говорим об этот вопрос.",
+    "Мы говорим о этот вопрос."
+   ],
+   "answer": 0,
+   "explain": "Vor Vokalen (э, а, и, о, у) steht об: об этом."
+  },
+  {
+   "id": "rus-praep-46",
+   "topic": "praep",
+   "format": "mc",
+   "q": "Welche Präposition passt? „Ich gehe zu meiner Oma.“",
+   "options": [
+    "к бабушке",
+    "в бабушку",
+    "на бабушку",
+    "у бабушке"
+   ],
+   "answer": 0,
+   "explain": "Zu Personen: к + Dativ."
+  },
+  {
+   "id": "rus-praep-47",
+   "topic": "praep",
+   "format": "tf",
+   "q": "Благодаря verlangt den Genitiv.",
+   "answer": false,
+   "explain": "Falsch. благодаря + Dativ."
+  },
+  {
+   "id": "rus-praep-48",
+   "topic": "praep",
+   "format": "tf",
+   "q": "Из-за + Genitiv nennt oft einen negativen Grund.",
+   "answer": true,
+   "explain": "Richtig. Für einen positiven Grund nimmt man благодаря."
+  },
+  {
+   "id": "rus-praep-49",
+   "topic": "praep",
+   "format": "tf",
+   "q": "Vor Wörtern mit Anfangsvokal wird о zu об.",
+   "answer": true,
+   "explain": "Richtig: об этом, об истории, aber о книге."
+  },
+  {
+   "id": "rus-praep-50",
+   "topic": "praep",
+   "format": "tf",
+   "q": "Die Präposition „по“ verlangt in „по городу“ den Dativ.",
+   "answer": true,
+   "explain": "Richtig: ходить по городу."
+  },
+  {
+   "id": "rus-praep-51",
+   "topic": "praep",
+   "format": "match",
+   "q": "Ordne der Präposition den Kasus zu.",
+   "pairs": [
+    [
+     "после",
+     "Genitiv"
+    ],
+    [
+     "благодаря",
+     "Dativ"
+    ],
+    [
+     "несмотря на",
+     "Akkusativ"
+    ],
+    [
+     "над",
+     "Instrumental"
+    ],
+    [
+     "при",
+     "Präpositiv"
+    ]
+   ],
+   "explain": "Ein fester Kasus gehört zu jeder dieser Präpositionen."
+  },
+  {
+   "id": "rus-praep-52",
+   "topic": "praep",
+   "format": "match",
+   "q": "Ordne der Präposition die deutsche Bedeutung zu.",
+   "pairs": [
+    [
+     "вместо",
+     "anstelle von"
+    ],
+    [
+     "кроме",
+     "außer"
+    ],
+    [
+     "во время",
+     "während"
+    ],
+    [
+     "перед",
+     "vor"
+    ],
+    [
+     "между",
+     "zwischen"
+    ]
+   ],
+   "explain": "Die Bedeutung bestimmt die Präposition."
+  },
+  {
+   "id": "rus-praep-53",
+   "topic": "praep",
+   "format": "match",
+   "q": "Ordne das Satzglied der deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "из-за погоды",
+     "wegen des Wetters"
+    ],
+    [
+     "несмотря на холод",
+     "trotz der Kälte"
+    ],
+    [
+     "благодаря тебе",
+     "dank dir"
+    ],
+    [
+     "без сахара",
+     "ohne Zucker"
+    ],
+    [
+     "для друзей",
+     "für Freunde"
+    ]
+   ],
+   "explain": "Jeweils Präposition und Kasus lernen."
+  },
+  {
+   "id": "rus-praep-54",
+   "topic": "praep",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Dank der Hilfe des Freundes hat Mia die Prüfung bestanden.",
+   "items": [
+    "Благодаря",
+    "помощи",
+    "друга",
+    "Мия",
+    "сдала",
+    "экзамен."
+   ],
+   "explain": "Благодаря помощи друга Мия сдала экзамен."
+  },
+  {
+   "id": "rus-praep-55",
+   "topic": "praep",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Trotz des Regens gingen wir spazieren.",
+   "items": [
+    "Несмотря на",
+    "дождь,",
+    "мы",
+    "пошли",
+    "гулять."
+   ],
+   "explain": "Несмотря на дождь, мы пошли гулять."
+  },
+  {
+   "id": "rus-praep-56",
+   "topic": "praep",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Nach dem Unterricht gingen wir nach Hause.",
+   "items": [
+    "После",
+    "урока",
+    "мы",
+    "пошли",
+    "домой."
+   ],
+   "explain": "После урока мы пошли домой."
+  },
+  {
+   "id": "rus-praep-57",
+   "topic": "praep",
+   "format": "multi",
+   "q": "Welche Präpositionen verlangen den Genitiv?",
+   "options": [
+    "без",
+    "для",
+    "из-за",
+    "после",
+    "к"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "к verlangt den Dativ."
+  },
+  {
+   "id": "rus-praep-58",
+   "topic": "praep",
+   "format": "multi",
+   "q": "Welche Präpositionen verlangen den Dativ?",
+   "options": [
+    "к",
+    "благодаря",
+    "по",
+    "над",
+    "перед"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "над und перед verlangen den Instrumental."
+  },
+  {
+   "id": "rus-praep-59",
+   "topic": "praep",
+   "format": "short",
+   "q": "Sag auf Russisch: wegen des Wetters",
+   "answers": [
+    "из-за погоды",
+    "Из-за погоды"
+   ],
+   "exact": true,
+   "explain": "из-за + Genitiv: погоды."
+  },
+  {
+   "id": "rus-praep-60",
+   "topic": "praep",
+   "format": "short",
+   "q": "Sag auf Russisch: trotz der Kälte",
+   "answers": [
+    "несмотря на холод",
+    "Несмотря на холод"
+   ],
+   "exact": true,
+   "explain": "несмотря на + Akkusativ: холод."
+  },
+  {
+   "id": "rus-praep-61",
+   "topic": "praep",
+   "format": "short",
+   "q": "Sag auf Russisch: während des Unterrichts",
+   "answers": [
+    "во время урока",
+    "Во время урока"
+   ],
+   "exact": true,
+   "explain": "во время + Genitiv: урока."
+  },
+  {
+   "id": "rus-praep-62",
+   "topic": "praep",
+   "format": "short",
+   "q": "Sag auf Russisch: statt Tee",
+   "answers": [
+    "вместо чая",
+    "Вместо чая"
+   ],
+   "exact": true,
+   "explain": "вместо + Genitiv: чая."
+  },
+  {
+   "id": "rus-praep-63",
+   "topic": "praep",
+   "format": "free",
+   "q": "Schreibe 4–5 Sätze auf Russisch über deinen Schultag. Verwende mindestens vier verschiedene Präpositionen (z. B. после, перед, во время, благодаря, из-за).",
+   "model": "Перед уроком я встречаю друзей. Во время урока мы работаем в группах. После школы я иду к другу. Благодаря помощи друга я быстро делаю уроки. Из-за дождя мы часто сидим дома.",
+   "criteria": [
+    "mindestens vier Präpositionen",
+    "passende Kasus",
+    "Satzbau verständlich",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-werte-01",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Menschenrechte“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "права человека",
+    "Права человека"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Menschenrechte“ heißt auf Russisch „права человека“."
+  },
+  {
+   "id": "rus-werte-02",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „свобода“ auf Deutsch?",
+   "answers": [
+    "Freiheit"
+   ],
+   "explain": "„свобода“ bedeutet „Freiheit“."
+  },
+  {
+   "id": "rus-werte-03",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Demokratie“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "демократия",
+    "Демократия"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Demokratie“ heißt auf Russisch „демократия“."
+  },
+  {
+   "id": "rus-werte-04",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „равенство“ auf Deutsch?",
+   "answers": [
+    "Gleichheit",
+    "Gleichberechtigung"
+   ],
+   "explain": "„равенство“ bedeutet „Gleichheit“."
+  },
+  {
+   "id": "rus-werte-05",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Respekt“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "уважение",
+    "Уважение"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Respekt“ heißt auf Russisch „уважение“."
+  },
+  {
+   "id": "rus-werte-06",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „солидарность“ auf Deutsch?",
+   "answers": [
+    "Solidarität"
+   ],
+   "explain": "„солидарность“ bedeutet „Solidarität“."
+  },
+  {
+   "id": "rus-werte-07",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Verantwortung“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "ответственность",
+    "Ответственность"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Verantwortung“ heißt auf Russisch „ответственность“."
+  },
+  {
+   "id": "rus-werte-08",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „обязанность“ auf Deutsch?",
+   "answers": [
+    "Pflicht"
+   ],
+   "explain": "„обязанность“ bedeutet „Pflicht“."
+  },
+  {
+   "id": "rus-werte-09",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Recht“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "право",
+    "Право"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Recht“ heißt auf Russisch „право“."
+  },
+  {
+   "id": "rus-werte-10",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „мигрант“ auf Deutsch?",
+   "answers": [
+    "Migrant",
+    "Migrantin"
+   ],
+   "explain": "„мигрант“ bedeutet „Migrant“."
+  },
+  {
+   "id": "rus-werte-11",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Flüchtling“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "беженец",
+    "Беженец"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Flüchtling“ heißt auf Russisch „беженец“."
+  },
+  {
+   "id": "rus-werte-12",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „интеграция“ auf Deutsch?",
+   "answers": [
+    "Integration"
+   ],
+   "explain": "„интеграция“ bedeutet „Integration“."
+  },
+  {
+   "id": "rus-werte-13",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Toleranz“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "толерантность",
+    "Толерантность"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Toleranz“ heißt auf Russisch „толерантность“."
+  },
+  {
+   "id": "rus-werte-14",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „доброволец“ auf Deutsch?",
+   "answers": [
+    "Freiwilliger",
+    "Freiwillige",
+    "Ehrenamtlicher",
+    "Freiwilliger Helfer"
+   ],
+   "explain": "„доброволец“ bedeutet „Freiwilliger“."
+  },
+  {
+   "id": "rus-werte-15",
+   "topic": "werte",
+   "format": "short",
+   "q": "Wie heißt „Wahlen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "выборы",
+    "Выборы"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Wahlen“ heißt auf Russisch „выборы“."
+  },
+  {
+   "id": "rus-werte-16",
+   "topic": "werte",
+   "format": "short",
+   "q": "Was bedeutet „дискриминация“ auf Deutsch?",
+   "answers": [
+    "Diskriminierung"
+   ],
+   "explain": "„дискриминация“ bedeutet „Diskriminierung“."
+  },
+  {
+   "id": "rus-werte-17",
+   "topic": "werte",
+   "format": "match",
+   "q": "Gesellschaft und Werte, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "права человека",
+     "Menschenrechte"
+    ],
+    [
+     "свобода",
+     "Freiheit"
+    ],
+    [
+     "демократия",
+     "Demokratie"
+    ],
+    [
+     "равенство",
+     "Gleichheit"
+    ],
+    [
+     "уважение",
+     "Respekt"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-werte-18",
+   "topic": "werte",
+   "format": "match",
+   "q": "Gesellschaft und Werte, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "солидарность",
+     "Solidarität"
+    ],
+    [
+     "ответственность",
+     "Verantwortung"
+    ],
+    [
+     "обязанность",
+     "Pflicht"
+    ],
+    [
+     "право",
+     "Recht"
+    ],
+    [
+     "мигрант",
+     "Migrant"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-werte-19",
+   "topic": "werte",
+   "format": "match",
+   "q": "Gesellschaft und Werte, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "беженец",
+     "Flüchtling"
+    ],
+    [
+     "интеграция",
+     "Integration"
+    ],
+    [
+     "толерантность",
+     "Toleranz"
+    ],
+    [
+     "доброволец",
+     "Freiwilliger"
+    ],
+    [
+     "выборы",
+     "Wahlen"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-werte-20",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Мы уважаем права ___. (человек)",
+   "gaps": [
+    [
+     "человека",
+     "Человека"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "права человека: Genitiv Singular nach права."
+  },
+  {
+   "id": "rus-werte-21",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Каждый человек имеет право ___ образование.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "иметь право на + Akkusativ."
+  },
+  {
+   "id": "rus-werte-22",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Волонтёры помогают ___. (беженцы, Dativ)",
+   "gaps": [
+    [
+     "беженцам",
+     "Беженцам"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "помогать + Dativ: беженцам."
+  },
+  {
+   "id": "rus-werte-23",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Мия участвует ___ школьных выборах.",
+   "gaps": [
+    [
+     "в",
+     "В"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "участвовать в + Präpositiv: в выборах."
+  },
+  {
+   "id": "rus-werte-24",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Я не согласен ___ этим мнением.",
+   "gaps": [
+    [
+     "с",
+     "С"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "соглашаться/быть согласным с + Instrumental."
+  },
+  {
+   "id": "rus-werte-25",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Нужно бороться ___ равенство.",
+   "gaps": [
+    [
+     "за",
+     "За"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "бороться за + Akkusativ."
+  },
+  {
+   "id": "rus-werte-26",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Мы отвечаем ___ свои поступки.",
+   "gaps": [
+    [
+     "за",
+     "За"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "отвечать за + Akkusativ."
+  },
+  {
+   "id": "rus-werte-27",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Уважение ___ другим людям важно для общества.",
+   "gaps": [
+    [
+     "к",
+     "К"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "уважение к + Dativ."
+  },
+  {
+   "id": "rus-werte-28",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Бен заботится ___ старших соседях.",
+   "gaps": [
+    [
+     "о",
+     "О"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "заботиться о + Präpositiv."
+  },
+  {
+   "id": "rus-werte-29",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Мы живём в ___ обществе. (демократический)",
+   "gaps": [
+    [
+     "демократическом",
+     "Демократическом"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "в + Präpositiv, Neutrum: в демократическом обществе."
+  },
+  {
+   "id": "rus-werte-30",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Все люди ___ перед законом. (равный, Kurzform Plural)",
+   "gaps": [
+    [
+     "равны",
+     "Равны"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "Kurzform Plural: равны."
+  },
+  {
+   "id": "rus-werte-31",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Свобода слова — одно из основных ___. (право, Genitiv Plural)",
+   "gaps": [
+    [
+     "прав",
+     "Прав"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "Genitiv Plural: прав."
+  },
+  {
+   "id": "rus-werte-32",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Все люди рождаются ___ и равными. (свободный, Instrumental Plural)",
+   "gaps": [
+    [
+     "свободными",
+     "Свободными"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "рождаться + Instrumental: свободными и равными."
+  },
+  {
+   "id": "rus-werte-33",
+   "topic": "werte",
+   "format": "cloze",
+   "q": "Лея гордится своим ___. (друг, Instrumental)",
+   "gaps": [
+    [
+     "другом",
+     "Другом"
+    ]
+   ],
+   "exact": true,
+   "hint": "Beachte, welchen Kasus das Verb oder die Präposition verlangt.",
+   "explain": "гордиться + Instrumental."
+  },
+  {
+   "id": "rus-werte-34",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Was bedeutet „демократия“?",
+   "options": [
+    "Herrschaft des Volkes",
+    "Herrschaft eines Einzelnen",
+    "Herrschaft des Reichtums",
+    "Herrschaft der Armee"
+   ],
+   "answer": 0,
+   "explain": "Demokratie kommt aus dem Griechischen: demos = Volk, kratos = Herrschaft."
+  },
+  {
+   "id": "rus-werte-35",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Welcher Satz beschreibt Migration am besten?",
+   "options": [
+    "Menschen verlegen ihren Wohnsitz in ein anderes Land oder eine andere Region.",
+    "Menschen besuchen ein Museum.",
+    "Menschen wechseln innerhalb einer Firma das Büro.",
+    "Menschen machen eine kurze Wanderung."
+   ],
+   "answer": 0,
+   "explain": "Миграция = Wechsel des Wohnorts über größere Entfernungen oder Grenzen."
+  },
+  {
+   "id": "rus-werte-36",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Was bedeutet „интеграция“ in der Gesellschaft?",
+   "options": [
+    "Aufnahme und gleichberechtigte Teilhabe",
+    "Trennung von Gruppen",
+    "Verbot von Sprachen",
+    "Verlassen des Landes"
+   ],
+   "answer": 0,
+   "explain": "Integration meint Teilhabe an Bildung, Arbeit und Gesellschaft."
+  },
+  {
+   "id": "rus-werte-37",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Welche Konstruktion mit „helfen“ ist richtig?",
+   "options": [
+    "помогать беженцам",
+    "помогать беженцев",
+    "помогать беженцами",
+    "помогать о беженцах"
+   ],
+   "answer": 0,
+   "explain": "помогать verlangt den Dativ."
+  },
+  {
+   "id": "rus-werte-38",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Welche Konstruktion mit „respektieren“ ist richtig?",
+   "options": [
+    "уважать мнение других",
+    "уважать мнению других",
+    "уважать о мнении других",
+    "уважать с мнением других"
+   ],
+   "answer": 0,
+   "explain": "уважать + Akkusativ."
+  },
+  {
+   "id": "rus-werte-39",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Wie widerspricht man höflich?",
+   "options": [
+    "Я с вами не совсем согласен.",
+    "Я полностью согласен.",
+    "Это не моё дело.",
+    "Мне всё равно."
+   ],
+   "answer": 0,
+   "explain": "Höflich widersprechen: не совсем согласен, на мой взгляд …"
+  },
+  {
+   "id": "rus-werte-40",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Welche Wendung bedeutet „sich ehrenamtlich engagieren“?",
+   "options": [
+    "заниматься волонтёрской работой",
+    "получать зарплату",
+    "сдавать экзамен",
+    "готовить обед"
+   ],
+   "answer": 0,
+   "explain": "Волонтёрская работа ist freiwillig und meist unbezahlt."
+  },
+  {
+   "id": "rus-werte-41",
+   "topic": "werte",
+   "format": "mc",
+   "q": "Was ist ein „закон“?",
+   "options": [
+    "eine allgemein verbindliche Regel des Staates",
+    "ein privater Wunsch",
+    "eine Meinung im Internet",
+    "ein Tagebucheintrag"
+   ],
+   "answer": 0,
+   "explain": "Закон = Gesetz."
+  },
+  {
+   "id": "rus-werte-42",
+   "topic": "werte",
+   "format": "tf",
+   "q": "„Беженец“ bezeichnet einen Menschen, der vor Krieg oder Verfolgung flieht.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-werte-43",
+   "topic": "werte",
+   "format": "tf",
+   "q": "„Право“ und „обязанность“ bedeuten dasselbe.",
+   "answer": false,
+   "explain": "Falsch. право = Recht, обязанность = Pflicht."
+  },
+  {
+   "id": "rus-werte-44",
+   "topic": "werte",
+   "format": "tf",
+   "q": "Das Verb „уважать“ steht mit dem Dativ.",
+   "answer": false,
+   "explain": "Falsch. уважать кого? что? (Akkusativ)."
+  },
+  {
+   "id": "rus-werte-45",
+   "topic": "werte",
+   "format": "tf",
+   "q": "Das Verb „помогать“ verlangt den Dativ.",
+   "answer": true,
+   "explain": "Richtig: помогать кому?"
+  },
+  {
+   "id": "rus-werte-46",
+   "topic": "werte",
+   "format": "tf",
+   "q": "Wer ehrenamtlich arbeitet, arbeitet meist freiwillig und unbezahlt.",
+   "answer": true,
+   "explain": "Richtig. Freiwilligenarbeit lebt vom Engagement."
+  },
+  {
+   "id": "rus-werte-47",
+   "topic": "werte",
+   "format": "tf",
+   "q": "In einer Demokratie wählen die Bürger ihre Vertreter in Wahlen.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-werte-48",
+   "topic": "werte",
+   "format": "match",
+   "q": "Ordne dem Verb ein passendes Beispiel zu.",
+   "pairs": [
+    [
+     "помогать",
+     "помогать людям"
+    ],
+    [
+     "уважать",
+     "уважать мнение"
+    ],
+    [
+     "заботиться",
+     "заботиться о семье"
+    ],
+    [
+     "гордиться",
+     "гордиться другом"
+    ],
+    [
+     "бороться",
+     "бороться за равенство"
+    ]
+   ],
+   "explain": "Jedes Verb verlangt einen anderen Kasus oder eine feste Präposition."
+  },
+  {
+   "id": "rus-werte-49",
+   "topic": "werte",
+   "format": "match",
+   "q": "Ordne dem Nomen das Gegenteil zu.",
+   "pairs": [
+    [
+     "свобода",
+     "несвобода"
+    ],
+    [
+     "равенство",
+     "неравенство"
+    ],
+    [
+     "толерантность",
+     "нетерпимость"
+    ],
+    [
+     "право",
+     "обязанность"
+    ],
+    [
+     "война",
+     "мир"
+    ]
+   ],
+   "explain": "Gegenteile helfen beim Behalten."
+  },
+  {
+   "id": "rus-werte-50",
+   "topic": "werte",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Jeder Mensch hat ein Recht auf Freiheit.",
+   "items": [
+    "Каждый человек",
+    "имеет право",
+    "на свободу."
+   ],
+   "explain": "Каждый человек имеет право на свободу."
+  },
+  {
+   "id": "rus-werte-51",
+   "topic": "werte",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Die Freiwilligen helfen den Flüchtlingen in unserer Stadt.",
+   "items": [
+    "Волонтёры",
+    "помогают",
+    "беженцам",
+    "в нашем городе."
+   ],
+   "explain": "Волонтёры помогают беженцам в нашем городе."
+  },
+  {
+   "id": "rus-werte-52",
+   "topic": "werte",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Respekt vor anderen ist die Grundlage der Demokratie.",
+   "items": [
+    "Уважение",
+    "к другим —",
+    "основа",
+    "демократии."
+   ],
+   "explain": "Уважение к другим — основа демократии."
+  },
+  {
+   "id": "rus-werte-53",
+   "topic": "werte",
+   "format": "multi",
+   "q": "Welche Wörter bezeichnen Personen oder Personengruppen?",
+   "options": [
+    "мигрант",
+    "беженец",
+    "доброволец",
+    "свобода",
+    "закон"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "свобода und закон sind abstrakte Begriffe."
+  },
+  {
+   "id": "rus-werte-54",
+   "topic": "werte",
+   "format": "multi",
+   "q": "Welche Nomen enden auf -ость?",
+   "options": [
+    "солидарность",
+    "ответственность",
+    "толерантность",
+    "свобода",
+    "обязанность"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "explain": "свобода endet auf -а."
+  },
+  {
+   "id": "rus-werte-55",
+   "topic": "werte",
+   "format": "short",
+   "q": "Sag auf Russisch: Jeder hat das Recht auf Bildung.",
+   "answers": [
+    "Каждый имеет право на образование.",
+    "каждый имеет право на образование.",
+    "Каждый имеет право на образование",
+    "каждый имеет право на образование",
+    "Каждый человек имеет право на образование.",
+    "каждый человек имеет право на образование.",
+    "Каждый человек имеет право на образование",
+    "каждый человек имеет право на образование"
+   ],
+   "exact": true,
+   "explain": "иметь право на + Akkusativ."
+  },
+  {
+   "id": "rus-werte-56",
+   "topic": "werte",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich helfe Flüchtlingen.",
+   "answers": [
+    "Я помогаю беженцам.",
+    "я помогаю беженцам.",
+    "Я помогаю беженцам",
+    "я помогаю беженцам"
+   ],
+   "exact": true,
+   "explain": "помогать + Dativ."
+  },
+  {
+   "id": "rus-werte-57",
+   "topic": "werte",
+   "format": "short",
+   "q": "Sag auf Russisch: Wir respektieren die Meinung anderer.",
+   "answers": [
+    "Мы уважаем мнение других.",
+    "мы уважаем мнение других.",
+    "Мы уважаем мнение других",
+    "мы уважаем мнение других"
+   ],
+   "exact": true,
+   "explain": "уважать + Akkusativ; других: Genitiv Plural."
+  },
+  {
+   "id": "rus-werte-58",
+   "topic": "werte",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich bin damit nicht einverstanden. (männlich)",
+   "answers": [
+    "Я с этим не согласен.",
+    "я с этим не согласен.",
+    "Я с этим не согласен",
+    "я с этим не согласен",
+    "Я не согласен с этим.",
+    "я не согласен с этим.",
+    "Я не согласен с этим",
+    "я не согласен с этим"
+   ],
+   "exact": true,
+   "explain": "согласен с + Instrumental."
+  },
+  {
+   "id": "rus-werte-59",
+   "topic": "werte",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich arbeite ehrenamtlich als Freiwilliger.",
+   "answers": [
+    "Я работаю волонтёром.",
+    "я работаю волонтёром.",
+    "Я работаю волонтёром",
+    "я работаю волонтёром",
+    "Я работаю волонтером.",
+    "я работаю волонтером.",
+    "Я работаю волонтером",
+    "я работаю волонтером",
+    "Я работаю добровольцем.",
+    "я работаю добровольцем.",
+    "Я работаю добровольцем",
+    "я работаю добровольцем",
+    "Я занимаюсь волонтёрской работой.",
+    "я занимаюсь волонтёрской работой.",
+    "Я занимаюсь волонтёрской работой",
+    "я занимаюсь волонтёрской работой",
+    "Я занимаюсь волонтерской работой.",
+    "я занимаюсь волонтерской работой.",
+    "Я занимаюсь волонтерской работой",
+    "я занимаюсь волонтерской работой",
+    "Я занимаюсь волонтёрством.",
+    "я занимаюсь волонтёрством.",
+    "Я занимаюсь волонтёрством",
+    "я занимаюсь волонтёрством",
+    "Я занимаюсь волонтерством.",
+    "я занимаюсь волонтерством.",
+    "Я занимаюсь волонтерством",
+    "я занимаюсь волонтерством"
+   ],
+   "exact": true,
+   "explain": "работать + Instrumental der Funktion: волонтёром."
+  },
+  {
+   "id": "rus-werte-60",
+   "topic": "werte",
+   "format": "free",
+   "q": "Schreibe 5–6 Sätze auf Russisch: Warum ist ehrenamtliches Engagement für eine Gesellschaft wichtig? Gib mindestens zwei Gründe an.",
+   "model": "Я думаю, что волонтёрская работа очень важна. Во-первых, волонтёры помогают людям, которым нужна помощь. Во-вторых, молодые люди учатся ответственности и солидарности. Кроме того, такая работа объединяет людей из разных стран. Поэтому я считаю, что каждый может участвовать.",
+   "criteria": [
+    "Meinung formuliert",
+    "mindestens zwei Gründe",
+    "Redemittel (во-первых, потому что …)",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-beziehungen-01",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Zusammenarbeit“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "сотрудничество",
+    "Сотрудничество"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Zusammenarbeit“ heißt auf Russisch „сотрудничество“."
+  },
+  {
+   "id": "rus-beziehungen-02",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „договор“ auf Deutsch?",
+   "answers": [
+    "Vertrag"
+   ],
+   "explain": "„договор“ bedeutet „Vertrag“."
+  },
+  {
+   "id": "rus-beziehungen-03",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Vereinigung“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "объединение",
+    "Объединение"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Vereinigung“ heißt auf Russisch „объединение“."
+  },
+  {
+   "id": "rus-beziehungen-04",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „холодная война“ auf Deutsch?",
+   "answers": [
+    "Kalter Krieg"
+   ],
+   "explain": "„холодная война“ bedeutet „Kalter Krieg“."
+  },
+  {
+   "id": "rus-beziehungen-05",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Sowjetunion“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "Советский Союз",
+    "советский Союз"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Sowjetunion“ heißt auf Russisch „Советский Союз“."
+  },
+  {
+   "id": "rus-beziehungen-06",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „распад“ auf Deutsch?",
+   "answers": [
+    "Zerfall",
+    "Auflösung"
+   ],
+   "explain": "„распад“ bedeutet „Zerfall“."
+  },
+  {
+   "id": "rus-beziehungen-07",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Aussiedler“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "переселенец",
+    "Переселенец"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Aussiedler“ heißt auf Russisch „переселенец“."
+  },
+  {
+   "id": "rus-beziehungen-08",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „примирение“ auf Deutsch?",
+   "answers": [
+    "Versöhnung"
+   ],
+   "explain": "„примирение“ bedeutet „Versöhnung“."
+  },
+  {
+   "id": "rus-beziehungen-09",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Verständigung“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "взаимопонимание",
+    "Взаимопонимание"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Verständigung“ heißt auf Russisch „взаимопонимание“."
+  },
+  {
+   "id": "rus-beziehungen-10",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „город-побратим“ auf Deutsch?",
+   "answers": [
+    "Partnerstadt",
+    "Partnerstädte"
+   ],
+   "explain": "„город-побратим“ bedeutet „Partnerstadt“."
+  },
+  {
+   "id": "rus-beziehungen-11",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Botschaft“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "посольство",
+    "Посольство"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Botschaft“ heißt auf Russisch „посольство“."
+  },
+  {
+   "id": "rus-beziehungen-12",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „стена“ auf Deutsch?",
+   "answers": [
+    "Mauer",
+    "Wand"
+   ],
+   "explain": "„стена“ bedeutet „Mauer“."
+  },
+  {
+   "id": "rus-beziehungen-13",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Austausch“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "обмен",
+    "Обмен"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Austausch“ heißt auf Russisch „обмен“."
+  },
+  {
+   "id": "rus-beziehungen-14",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „дружба“ auf Deutsch?",
+   "answers": [
+    "Freundschaft"
+   ],
+   "explain": "„дружба“ bedeutet „Freundschaft“."
+  },
+  {
+   "id": "rus-beziehungen-15",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Wie heißt „Beziehungen“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "отношения",
+    "Отношения"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Beziehungen“ heißt auf Russisch „отношения“."
+  },
+  {
+   "id": "rus-beziehungen-16",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Was bedeutet „двусторонний“ auf Deutsch?",
+   "answers": [
+    "bilateral",
+    "zweiseitig"
+   ],
+   "explain": "„двусторонний“ bedeutet „bilateral“."
+  },
+  {
+   "id": "rus-beziehungen-17",
+   "topic": "beziehungen",
+   "format": "match",
+   "q": "Beziehungen und Geschichte, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "сотрудничество",
+     "Zusammenarbeit"
+    ],
+    [
+     "договор",
+     "Vertrag"
+    ],
+    [
+     "объединение",
+     "Vereinigung"
+    ],
+    [
+     "холодная война",
+     "Kalter Krieg"
+    ],
+    [
+     "Советский Союз",
+     "Sowjetunion"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-beziehungen-18",
+   "topic": "beziehungen",
+   "format": "match",
+   "q": "Beziehungen und Geschichte, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "распад",
+     "Zerfall"
+    ],
+    [
+     "переселенец",
+     "Aussiedler"
+    ],
+    [
+     "примирение",
+     "Versöhnung"
+    ],
+    [
+     "взаимопонимание",
+     "Verständigung"
+    ],
+    [
+     "город-побратим",
+     "Partnerstadt"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-beziehungen-19",
+   "topic": "beziehungen",
+   "format": "match",
+   "q": "Beziehungen und Geschichte, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "посольство",
+     "Botschaft"
+    ],
+    [
+     "стена",
+     "Mauer"
+    ],
+    [
+     "обмен",
+     "Austausch"
+    ],
+    [
+     "дружба",
+     "Freundschaft"
+    ],
+    [
+     "отношения",
+     "Beziehungen"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-beziehungen-20",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Вторая мировая война в Европе закончилась в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1945"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Am 8./9. Mai 1945 endete der Krieg in Europa."
+  },
+  {
+   "id": "rus-beziehungen-21",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Берлинская стена пала в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1989"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Am 9. November 1989 öffnete sich die Mauer."
+  },
+  {
+   "id": "rus-beziehungen-22",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Германия объединилась в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1990"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Der Tag der Deutschen Einheit ist der 3. Oktober 1990."
+  },
+  {
+   "id": "rus-beziehungen-23",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Советский Союз распался в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1991"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Ende 1991 entstanden unabhängige Staaten."
+  },
+  {
+   "id": "rus-beziehungen-24",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Германия была разделена на ФРГ и ГДР в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1949"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "1949 entstanden die Bundesrepublik und die DDR."
+  },
+  {
+   "id": "rus-beziehungen-25",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Берлинскую стену построили в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1961"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Der Bau begann am 13. August 1961."
+  },
+  {
+   "id": "rus-beziehungen-26",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Канцлер ___ подписал в 1970 году Московский договор. (Nachname)",
+   "gaps": [
+    [
+     "Брандт",
+     "брандт"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Willy Brandt prägte die „Neue Ostpolitik“."
+  },
+  {
+   "id": "rus-beziehungen-27",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Михаил ___ начал политику перестройки. (Nachname)",
+   "gaps": [
+    [
+     "Горбачёв",
+     "горбачёв",
+     "Горбачев",
+     "горбачев"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Gorbatschow (1931–2022) leitete Reformen ein; 1990 erhielt er den Friedensnobelpreis."
+  },
+  {
+   "id": "rus-beziehungen-28",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Гамбург и ___ — города-побратимы. (Stadt)",
+   "gaps": [
+    [
+     "Санкт-Петербург",
+     "санкт-Петербург"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Die Städtepartnerschaft besteht seit 1957."
+  },
+  {
+   "id": "rus-beziehungen-29",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Беларуси — ___.",
+   "gaps": [
+    [
+     "Минск",
+     "минск"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Belarus."
+  },
+  {
+   "id": "rus-beziehungen-30",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Казахстана — ___.",
+   "gaps": [
+    [
+     "Астана",
+     "астана"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Kasachstan."
+  },
+  {
+   "id": "rus-beziehungen-31",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Грузии — ___.",
+   "gaps": [
+    [
+     "Тбилиси",
+     "тбилиси"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Georgien."
+  },
+  {
+   "id": "rus-beziehungen-32",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Армении — ___.",
+   "gaps": [
+    [
+     "Ереван",
+     "ереван"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Armenien."
+  },
+  {
+   "id": "rus-beziehungen-33",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Азербайджана — ___.",
+   "gaps": [
+    [
+     "Баку",
+     "баку"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Aserbaidschan."
+  },
+  {
+   "id": "rus-beziehungen-34",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Латвии — ___.",
+   "gaps": [
+    [
+     "Рига",
+     "рига"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Lettland."
+  },
+  {
+   "id": "rus-beziehungen-35",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Столица Литвы — ___.",
+   "gaps": [
+    [
+     "Вильнюс",
+     "вильнюс"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "Hauptstadt von Litauen."
+  },
+  {
+   "id": "rus-beziehungen-36",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Германия сотрудничает ___ многими странами. (Präposition)",
+   "gaps": [
+    [
+     "с",
+     "С"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "сотрудничать с + Instrumental."
+  },
+  {
+   "id": "rus-beziehungen-37",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Школьный обмен помогает лучше понимать ___ ___. (einander)",
+   "gaps": [
+    [
+     "друг",
+     "Друг"
+    ],
+    [
+     "друга",
+     "Друга"
+    ]
+   ],
+   "exact": true,
+   "hint": "Merke dir друг друга als feste Wendung.",
+   "explain": "друг друга: einander (Akkusativ)."
+  },
+  {
+   "id": "rus-beziehungen-38",
+   "topic": "beziehungen",
+   "format": "cloze",
+   "q": "Многие переселенцы приехали ___ Казахстана. (Präposition)",
+   "gaps": [
+    [
+     "из",
+     "Из"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege, welche Epoche oder welches Land gemeint ist.",
+   "explain": "приехать из + Genitiv."
+  },
+  {
+   "id": "rus-beziehungen-39",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Wann endete der Zweite Weltkrieg in Europa?",
+   "options": [
+    "1945",
+    "1939",
+    "1949",
+    "1961"
+   ],
+   "answer": 0,
+   "explain": "1945; 1939 war der Beginn des Krieges."
+  },
+  {
+   "id": "rus-beziehungen-40",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Wann fiel die Berliner Mauer?",
+   "options": [
+    "1989",
+    "1961",
+    "1990",
+    "1949"
+   ],
+   "answer": 0,
+   "explain": "9. November 1989. 1961 begann der Bau."
+  },
+  {
+   "id": "rus-beziehungen-41",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Welches Land war nicht Teil der Sowjetunion?",
+   "options": [
+    "Polen",
+    "Estland",
+    "Georgien",
+    "Armenien"
+   ],
+   "answer": 0,
+   "explain": "Polen war ein Nachbarstaat, aber keine Sowjetrepublik."
+  },
+  {
+   "id": "rus-beziehungen-42",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Was bedeutete „перестройка“ in der Politik Gorbatschows?",
+   "options": [
+    "Umgestaltung, Umbau",
+    "Wiedervereinigung",
+    "Weltraumfahrt",
+    "Währungsunion"
+   ],
+   "answer": 0,
+   "explain": "Перестройка = Umbau; гласность = Offenheit."
+  },
+  {
+   "id": "rus-beziehungen-43",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Wer war Katharina II. (Екатерина Вторая)?",
+   "options": [
+    "eine deutsche Prinzessin, die Zarin Russlands wurde",
+    "eine Opernsängerin",
+    "die erste Frau im All",
+    "eine Naturforscherin"
+   ],
+   "answer": 0,
+   "explain": "Sophie von Anhalt-Zerbst regierte Russland von 1762 bis 1796."
+  },
+  {
+   "id": "rus-beziehungen-44",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Wer bereiste 1829 den Ural und Sibirien?",
+   "options": [
+    "Alexander von Humboldt",
+    "Johann Wolfgang von Goethe",
+    "Bertolt Brecht",
+    "Friedrich Schiller"
+   ],
+   "answer": 0,
+   "explain": "Humboldt unternahm eine Forschungsreise durch das Russische Reich."
+  },
+  {
+   "id": "rus-beziehungen-45",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Was ist ein „город-побратим“?",
+   "options": [
+    "eine Partnerstadt",
+    "eine Hauptstadt",
+    "ein Dorf",
+    "eine Grenzstadt"
+   ],
+   "answer": 0,
+   "explain": "Städtepartnerschaften fördern den Austausch von Schulen, Vereinen und Bürgern."
+  },
+  {
+   "id": "rus-beziehungen-46",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Wer sind „российские немцы“?",
+   "options": [
+    "Menschen deutscher Herkunft, deren Vorfahren in Russland siedelten",
+    "Touristen aus Deutschland",
+    "Diplomaten",
+    "Studierende in Moskau"
+   ],
+   "answer": 0,
+   "explain": "Viele von ihnen kamen seit den 1990er-Jahren als Spätaussiedler nach Deutschland."
+  },
+  {
+   "id": "rus-beziehungen-47",
+   "topic": "beziehungen",
+   "format": "mc",
+   "q": "Welcher Satz drückt aus, dass der Austausch nützlich ist?",
+   "options": [
+    "Школьный обмен помогает взаимопониманию.",
+    "Школьный обмен запрещает дружбу.",
+    "Школьный обмен закрывает границу.",
+    "Школьный обмен не нужен."
+   ],
+   "answer": 0,
+   "explain": "помогать + Dativ: помогает взаимопониманию."
+  },
+  {
+   "id": "rus-beziehungen-48",
+   "topic": "beziehungen",
+   "format": "tf",
+   "q": "Die Berliner Mauer fiel am 9. November 1989.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-beziehungen-49",
+   "topic": "beziehungen",
+   "format": "tf",
+   "q": "Deutschland wurde im Jahr 1949 wiedervereinigt.",
+   "answer": false,
+   "explain": "Falsch. 1949 entstanden BRD und DDR, die Wiedervereinigung war 1990."
+  },
+  {
+   "id": "rus-beziehungen-50",
+   "topic": "beziehungen",
+   "format": "tf",
+   "q": "Die Sowjetunion löste sich 1991 auf.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-beziehungen-51",
+   "topic": "beziehungen",
+   "format": "tf",
+   "q": "Hamburg und Sankt Petersburg sind seit 1957 Partnerstädte.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-beziehungen-52",
+   "topic": "beziehungen",
+   "format": "tf",
+   "q": "Russisch ist die einzige Amtssprache aller postsowjetischen Länder.",
+   "answer": false,
+   "explain": "Falsch. Viele Länder haben eigene Staatssprachen, Russisch ist dort oft Verkehrssprache."
+  },
+  {
+   "id": "rus-beziehungen-53",
+   "topic": "beziehungen",
+   "format": "tf",
+   "q": "Schüleraustausche können zur Verständigung zwischen Ländern beitragen.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-beziehungen-54",
+   "topic": "beziehungen",
+   "format": "match",
+   "q": "Ordne dem Jahr das Ereignis zu.",
+   "pairs": [
+    [
+     "1945",
+     "Ende des Zweiten Weltkriegs in Europa"
+    ],
+    [
+     "1949",
+     "Gründung von BRD und DDR"
+    ],
+    [
+     "1961",
+     "Bau der Berliner Mauer"
+    ],
+    [
+     "1989",
+     "Fall der Berliner Mauer"
+    ],
+    [
+     "1990",
+     "Deutsche Einheit"
+    ],
+    [
+     "1991",
+     "Auflösung der Sowjetunion"
+    ]
+   ],
+   "explain": "Merke dir die großen Jahreszahlen der Nachkriegsgeschichte."
+  },
+  {
+   "id": "rus-beziehungen-55",
+   "topic": "beziehungen",
+   "format": "match",
+   "q": "Ordne dem Land die Hauptstadt zu.",
+   "pairs": [
+    [
+     "Беларусь",
+     "Минск"
+    ],
+    [
+     "Грузия",
+     "Тбилиси"
+    ],
+    [
+     "Армения",
+     "Ереван"
+    ],
+    [
+     "Казахстан",
+     "Астана"
+    ],
+    [
+     "Азербайджан",
+     "Баку"
+    ]
+   ],
+   "explain": "Hauptstädte kann man kyrillisch lesen üben."
+  },
+  {
+   "id": "rus-beziehungen-56",
+   "topic": "beziehungen",
+   "format": "match",
+   "q": "Ordne der Person ihre Bedeutung zu.",
+   "pairs": [
+    [
+     "Вилли Брандт",
+     "Bundeskanzler der Neuen Ostpolitik"
+    ],
+    [
+     "Михаил Горбачёв",
+     "Politiker der Perestroika"
+    ],
+    [
+     "Екатерина Вторая",
+     "Zarin deutscher Herkunft"
+    ],
+    [
+     "Александр фон Гумбольдт",
+     "Forschungsreise durch Russland 1829"
+    ],
+    [
+     "Дмитрий Шостакович",
+     "Komponist, schrieb in Sachsen ein Streichquartett"
+    ]
+   ],
+   "explain": "Bedeutende Persönlichkeiten verbinden die Länder."
+  },
+  {
+   "id": "rus-beziehungen-57",
+   "topic": "beziehungen",
+   "format": "order",
+   "q": "Bringe die Ereignisse in zeitliche Reihenfolge.",
+   "items": [
+    "Ende des Zweiten Weltkriegs",
+    "Bau der Berliner Mauer",
+    "Fall der Berliner Mauer",
+    "Deutsche Einheit",
+    "Auflösung der Sowjetunion"
+   ],
+   "explain": "1945, 1961, 1989, 1990, 1991."
+  },
+  {
+   "id": "rus-beziehungen-58",
+   "topic": "beziehungen",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Der Schüleraustausch fördert die Verständigung.",
+   "items": [
+    "Школьный обмен",
+    "помогает",
+    "взаимопониманию."
+   ],
+   "explain": "Школьный обмен помогает взаимопониманию."
+  },
+  {
+   "id": "rus-beziehungen-59",
+   "topic": "beziehungen",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Hamburg und Sankt Petersburg sind Partnerstädte.",
+   "items": [
+    "Гамбург и Санкт-Петербург",
+    "—",
+    "города-побратимы."
+   ],
+   "explain": "Гамбург и Санкт-Петербург — города-побратимы."
+  },
+  {
+   "id": "rus-beziehungen-60",
+   "topic": "beziehungen",
+   "format": "multi",
+   "q": "Welche Sprachen gehören zu den ostslawischen Sprachen?",
+   "options": [
+    "русский",
+    "украинский",
+    "белорусский",
+    "польский",
+    "чешский"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Polnisch und Tschechisch sind westslawisch."
+  },
+  {
+   "id": "rus-beziehungen-61",
+   "topic": "beziehungen",
+   "format": "multi",
+   "q": "Welche Städte sind Hauptstädte ehemaliger Sowjetrepubliken?",
+   "options": [
+    "Минск",
+    "Тбилиси",
+    "Варшава",
+    "Ереван",
+    "Прага"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "explain": "Warschau und Prag liegen in Polen und Tschechien."
+  },
+  {
+   "id": "rus-beziehungen-62",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Sag auf Russisch: Die Berliner Mauer",
+   "answers": [
+    "Берлинская стена",
+    "берлинская стена"
+   ],
+   "exact": true,
+   "explain": "стена ist weiblich: Берлинская стена."
+  },
+  {
+   "id": "rus-beziehungen-63",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Sag auf Russisch: die deutsche Wiedervereinigung",
+   "answers": [
+    "объединение Германии",
+    "Объединение Германии",
+    "воссоединение Германии",
+    "Воссоединение Германии"
+   ],
+   "exact": true,
+   "explain": "объединение + Genitiv: Германии."
+  },
+  {
+   "id": "rus-beziehungen-64",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Sag auf Russisch: Wir arbeiten zusammen.",
+   "answers": [
+    "Мы сотрудничаем.",
+    "мы сотрудничаем.",
+    "Мы сотрудничаем",
+    "мы сотрудничаем"
+   ],
+   "exact": true,
+   "explain": "сотрудничать, сотрудничаем."
+  },
+  {
+   "id": "rus-beziehungen-65",
+   "topic": "beziehungen",
+   "format": "short",
+   "q": "Sag auf Russisch: Schüleraustausch",
+   "answers": [
+    "школьный обмен",
+    "Школьный обмен",
+    "обмен школьниками",
+    "Обмен школьниками"
+   ],
+   "exact": true,
+   "explain": "обмен: Austausch."
+  },
+  {
+   "id": "rus-beziehungen-66",
+   "topic": "beziehungen",
+   "format": "free",
+   "q": "Schreibe 5–6 Sätze auf Russisch: Warum sind Schüleraustausch oder Städtepartnerschaften für Länder wichtig? Nenne mindestens zwei Vorteile.",
+   "model": "Школьный обмен очень важен. Ученики знакомятся с жизнью в другой стране и узнают новую культуру. Они улучшают язык и находят друзей. Города-побратимы организуют концерты, выставки и встречи. Такое сотрудничество помогает взаимопониманию.",
+   "criteria": [
+    "mindestens zwei Vorteile",
+    "passender Wortschatz (обмен, сотрудничество …)",
+    "verständliche Sätze",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-arbeit-01",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Lebenslauf“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "резюме",
+    "Резюме"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Lebenslauf“ heißt auf Russisch „резюме“."
+  },
+  {
+   "id": "rus-arbeit-02",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „собеседование“ auf Deutsch?",
+   "answers": [
+    "Vorstellungsgespräch",
+    "Bewerbungsgespräch"
+   ],
+   "explain": "„собеседование“ bedeutet „Vorstellungsgespräch“."
+  },
+  {
+   "id": "rus-arbeit-03",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Arbeitgeber“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "работодатель",
+    "Работодатель"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Arbeitgeber“ heißt auf Russisch „работодатель“."
+  },
+  {
+   "id": "rus-arbeit-04",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „сотрудник“ auf Deutsch?",
+   "answers": [
+    "Mitarbeiter",
+    "Mitarbeiterin",
+    "Angestellter"
+   ],
+   "explain": "„сотрудник“ bedeutet „Mitarbeiter“."
+  },
+  {
+   "id": "rus-arbeit-05",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Arbeitslosigkeit“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "безработица",
+    "Безработица"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Arbeitslosigkeit“ heißt auf Russisch „безработица“."
+  },
+  {
+   "id": "rus-arbeit-06",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „зарплата“ auf Deutsch?",
+   "answers": [
+    "Gehalt",
+    "Lohn"
+   ],
+   "explain": "„зарплата“ bedeutet „Gehalt“."
+  },
+  {
+   "id": "rus-arbeit-07",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Stipendium“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "стипендия",
+    "Стипендия"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Stipendium“ heißt auf Russisch „стипендия“."
+  },
+  {
+   "id": "rus-arbeit-08",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „специальность“ auf Deutsch?",
+   "answers": [
+    "Fachrichtung",
+    "Studienfach",
+    "Spezialgebiet",
+    "Fach"
+   ],
+   "explain": "„специальность“ bedeutet „Fachrichtung“."
+  },
+  {
+   "id": "rus-arbeit-09",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Diplom“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "диплом",
+    "Диплом"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Diplom“ heißt auf Russisch „диплом“."
+  },
+  {
+   "id": "rus-arbeit-10",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „исследование“ auf Deutsch?",
+   "answers": [
+    "Forschung",
+    "Untersuchung"
+   ],
+   "explain": "„исследование“ bedeutet „Forschung“."
+  },
+  {
+   "id": "rus-arbeit-11",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Erfindung“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "изобретение",
+    "Изобретение"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Erfindung“ heißt auf Russisch „изобретение“."
+  },
+  {
+   "id": "rus-arbeit-12",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „открытие“ auf Deutsch?",
+   "answers": [
+    "Entdeckung"
+   ],
+   "explain": "„открытие“ bedeutet „Entdeckung“."
+  },
+  {
+   "id": "rus-arbeit-13",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Wissenschaftler“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "учёный",
+    "Учёный",
+    "ученый",
+    "Ученый"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Wissenschaftler“ heißt auf Russisch „учёный“."
+  },
+  {
+   "id": "rus-arbeit-14",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „рабочее место“ auf Deutsch?",
+   "answers": [
+    "Arbeitsplatz"
+   ],
+   "explain": "„рабочее место“ bedeutet „Arbeitsplatz“."
+  },
+  {
+   "id": "rus-arbeit-15",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Wie heißt „Homeoffice“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "удалённая работа",
+    "Удалённая работа",
+    "удаленная работа",
+    "Удаленная работа"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Homeoffice“ heißt auf Russisch „удалённая работа“."
+  },
+  {
+   "id": "rus-arbeit-16",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Was bedeutet „вуз“ auf Deutsch?",
+   "answers": [
+    "Hochschule",
+    "Universität",
+    "Hochschulen"
+   ],
+   "explain": "„вуз“ bedeutet „Hochschule“."
+  },
+  {
+   "id": "rus-arbeit-17",
+   "topic": "arbeit",
+   "format": "match",
+   "q": "Arbeit und Wissenschaft, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "резюме",
+     "Lebenslauf"
+    ],
+    [
+     "собеседование",
+     "Vorstellungsgespräch"
+    ],
+    [
+     "работодатель",
+     "Arbeitgeber"
+    ],
+    [
+     "сотрудник",
+     "Mitarbeiter"
+    ],
+    [
+     "безработица",
+     "Arbeitslosigkeit"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-arbeit-18",
+   "topic": "arbeit",
+   "format": "match",
+   "q": "Arbeit und Wissenschaft, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "зарплата",
+     "Gehalt"
+    ],
+    [
+     "стипендия",
+     "Stipendium"
+    ],
+    [
+     "специальность",
+     "Fachrichtung"
+    ],
+    [
+     "диплом",
+     "Diplom"
+    ],
+    [
+     "исследование",
+     "Forschung"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-arbeit-19",
+   "topic": "arbeit",
+   "format": "match",
+   "q": "Arbeit und Wissenschaft, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "изобретение",
+     "Erfindung"
+    ],
+    [
+     "открытие",
+     "Entdeckung"
+    ],
+    [
+     "учёный",
+     "Wissenschaftler"
+    ],
+    [
+     "рабочее место",
+     "Arbeitsplatz"
+    ],
+    [
+     "удалённая работа",
+     "Homeoffice"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-arbeit-20",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "После школы Мия хочет ___ в университет. (поступить)",
+   "gaps": [
+    [
+     "поступить",
+     "Поступить"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "Nach хочет steht der Infinitiv; поступить (vollendet) = aufgenommen werden."
+  },
+  {
+   "id": "rus-arbeit-21",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Бен хочет стать ___. (врач, Instrumental)",
+   "gaps": [
+    [
+     "врачом",
+     "Врачом"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "стать + Instrumental: врачом."
+  },
+  {
+   "id": "rus-arbeit-22",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Лея работает ___. (программист, Instrumental)",
+   "gaps": [
+    [
+     "программистом",
+     "Программистом"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "работать + Instrumental der Berufsbezeichnung."
+  },
+  {
+   "id": "rus-arbeit-23",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Мия мечтает стать ___. (учёный, Instrumental)",
+   "gaps": [
+    [
+     "учёным",
+     "Учёным",
+     "ученым",
+     "Ученым"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "учёный wird wie ein Adjektiv dekliniert: учёным."
+  },
+  {
+   "id": "rus-arbeit-24",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Он интересуется ___. (физика, Instrumental)",
+   "gaps": [
+    [
+     "физикой",
+     "Физикой"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "интересоваться + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-25",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Я хочу изучать ___. (медицина, Akkusativ)",
+   "gaps": [
+    [
+     "медицину",
+     "Медицину"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "изучать + Akkusativ: медицину."
+  },
+  {
+   "id": "rus-arbeit-26",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Мы поступаем ___ университет.",
+   "gaps": [
+    [
+     "в",
+     "В"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "поступать в + Akkusativ."
+  },
+  {
+   "id": "rus-arbeit-27",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Учёные работают ___ новым лекарством.",
+   "gaps": [
+    [
+     "над",
+     "Над"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "работать над + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-28",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Робот помогает ___ в работе. (человек, Dativ)",
+   "gaps": [
+    [
+     "человеку",
+     "Человеку"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "помогать + Dativ."
+  },
+  {
+   "id": "rus-arbeit-29",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Мы подаём заявление ___ работу.",
+   "gaps": [
+    [
+     "на",
+     "На"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "подавать заявление на + Akkusativ."
+  },
+  {
+   "id": "rus-arbeit-30",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Она получила стипендию ___ хорошие оценки.",
+   "gaps": [
+    [
+     "за",
+     "За"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "получить что-то за + Akkusativ."
+  },
+  {
+   "id": "rus-arbeit-31",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Зарплата зависит ___ профессии.",
+   "gaps": [
+    [
+     "от",
+     "От"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "зависеть от + Genitiv."
+  },
+  {
+   "id": "rus-arbeit-32",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Многие студенты работают ___ учёбы. (während)",
+   "gaps": [
+    [
+     "во время",
+     "Во время"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "во время + Genitiv."
+  },
+  {
+   "id": "rus-arbeit-33",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Когда я окончу школу, я ___ в университет. (поступить, 1. Person Singular, Futur)",
+   "gaps": [
+    [
+     "поступлю",
+     "Поступлю"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "Vollendet: я поступлю."
+  },
+  {
+   "id": "rus-arbeit-34",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Бен ___ практику в июле. (проходить, 3. Person Singular)",
+   "gaps": [
+    [
+     "проходит",
+     "Проходит"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "проходить практику = ein Praktikum absolvieren."
+  },
+  {
+   "id": "rus-arbeit-35",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Вчера Мия ___ на собеседование. (пойти, weiblich)",
+   "gaps": [
+    [
+     "пошла",
+     "Пошла"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "пойти → пошёл, пошла, пошли."
+  },
+  {
+   "id": "rus-arbeit-36",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Она ___ новую работу. (найти, weiblich, Präteritum)",
+   "gaps": [
+    [
+     "нашла",
+     "Нашла"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "найти → нашёл, нашла."
+  },
+  {
+   "id": "rus-arbeit-37",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Он уже ___ диплом. (получить, männlich, Präteritum)",
+   "gaps": [
+    [
+     "получил",
+     "Получил"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "получить, получил."
+  },
+  {
+   "id": "rus-arbeit-38",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Лея ___ в университете. (учиться, 3. Person Singular)",
+   "gaps": [
+    [
+     "учится",
+     "Учится"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "-тся nach der Frage что делает?"
+  },
+  {
+   "id": "rus-arbeit-39",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Через пять лет я ___ инженером. (стать, 1. Person Singular, Futur)",
+   "gaps": [
+    [
+     "стану",
+     "Стану"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "стать, стану, станешь, станет."
+  },
+  {
+   "id": "rus-arbeit-40",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Изобретение ___ изменило мир. (компьютер, Genitiv)",
+   "gaps": [
+    [
+     "компьютера",
+     "Компьютера"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "Genitiv Singular von компьютер: компьютера."
+  },
+  {
+   "id": "rus-arbeit-41",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Московский университет основал в 1755 году Михаил ___. (Nachname)",
+   "gaps": [
+    [
+     "Ломоносов",
+     "ломоносов"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "Lomonossow (1711–1765) war Gelehrter und Dichter."
+  },
+  {
+   "id": "rus-arbeit-42",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Первый искусственный спутник Земли запустили в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1957"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "„Sputnik 1“ startete am 4. Oktober 1957."
+  },
+  {
+   "id": "rus-arbeit-43",
+   "topic": "arbeit",
+   "format": "cloze",
+   "q": "Искусственный интеллект помогает ___. (врачи, Dativ)",
+   "gaps": [
+    [
+     "врачам",
+     "Врачам"
+    ]
+   ],
+   "exact": true,
+   "hint": "Überlege: Welche Wortform oder Präposition verlangt das Verb?",
+   "explain": "помогать + Dativ Plural: врачам."
+  },
+  {
+   "id": "rus-arbeit-44",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Welches Dokument beschreibt Ausbildung und Berufserfahrung?",
+   "options": [
+    "резюме",
+    "диплом",
+    "стипендия",
+    "собеседование"
+   ],
+   "answer": 0,
+   "explain": "Das резюме wird einer Bewerbung beigefügt."
+  },
+  {
+   "id": "rus-arbeit-45",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Welcher Satz ist richtig? „Ich möchte Ärztin werden.“",
+   "options": [
+    "Я хочу стать врачом.",
+    "Я хочу стать врач.",
+    "Я хочу стать врача.",
+    "Я хочу стать врачу."
+   ],
+   "answer": 0,
+   "explain": "стать + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-46",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Welcher Satz mit „arbeiten an“ ist richtig?",
+   "options": [
+    "Учёные работают над проектом.",
+    "Учёные работают на проект.",
+    "Учёные работают о проекте.",
+    "Учёные работают с проектом над."
+   ],
+   "answer": 0,
+   "explain": "работать над + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-47",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Was bedeutet „удалённая работа“?",
+   "options": [
+    "Arbeit von zu Hause oder von einem anderen Ort aus",
+    "Arbeit im Ausland",
+    "Nachtschicht",
+    "Ferienjob"
+   ],
+   "answer": 0,
+   "explain": "удалённый = entfernt."
+  },
+  {
+   "id": "rus-arbeit-48",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Wofür steht „вуз“?",
+   "options": [
+    "höhere Bildungseinrichtung",
+    "Vorstellungsgespräch",
+    "Wirtschaftsverband",
+    "Berufsschule"
+   ],
+   "answer": 0,
+   "explain": "вуз = высшее учебное заведение."
+  },
+  {
+   "id": "rus-arbeit-49",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Welche Person gilt als Mathematikerin und war eine der ersten Professorinnen Europas?",
+   "options": [
+    "Софья Ковалевская",
+    "Анна Ахматова",
+    "Валентина Терешкова",
+    "Мария Кюри"
+   ],
+   "answer": 0,
+   "explain": "Sofja Kowalewskaja (1850–1891) lehrte in Stockholm."
+  },
+  {
+   "id": "rus-arbeit-50",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Wer gilt als Pionier der Raumfahrttheorie?",
+   "options": [
+    "Константин Циолковский",
+    "Иван Павлов",
+    "Антон Чехов",
+    "Пётр Чайковский"
+   ],
+   "answer": 0,
+   "explain": "Ziolkowski (1857–1935) entwickelte grundlegende Ideen zur Raketentechnik."
+  },
+  {
+   "id": "rus-arbeit-51",
+   "topic": "arbeit",
+   "format": "mc",
+   "q": "Welchen Satz sagt man bei einer Bewerbung?",
+   "options": [
+    "Я подаю заявление на эту работу.",
+    "Я нашёл эту работу вчера.",
+    "Я не люблю работу.",
+    "Я закончил университет."
+   ],
+   "answer": 0,
+   "explain": "подавать заявление = sich bewerben/einen Antrag stellen."
+  },
+  {
+   "id": "rus-arbeit-52",
+   "topic": "arbeit",
+   "format": "tf",
+   "q": "Ein Stipendium ist eine finanzielle Unterstützung für Studierende oder Schüler.",
+   "answer": true,
+   "explain": "Richtig: стипендия."
+  },
+  {
+   "id": "rus-arbeit-53",
+   "topic": "arbeit",
+   "format": "tf",
+   "q": "„Безработица“ bedeutet, dass viele Menschen eine feste Arbeit haben.",
+   "answer": false,
+   "explain": "Falsch. безработица = Arbeitslosigkeit."
+  },
+  {
+   "id": "rus-arbeit-54",
+   "topic": "arbeit",
+   "format": "tf",
+   "q": "Nach „работать над“ steht der Genitiv.",
+   "answer": false,
+   "explain": "Falsch. работать над + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-55",
+   "topic": "arbeit",
+   "format": "tf",
+   "q": "Nach „стать“ steht meist der Instrumental.",
+   "answer": true,
+   "explain": "Richtig: стать врачом."
+  },
+  {
+   "id": "rus-arbeit-56",
+   "topic": "arbeit",
+   "format": "tf",
+   "q": "Michail Lomonossow gilt als Gründer der Moskauer Universität (1755).",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-arbeit-57",
+   "topic": "arbeit",
+   "format": "tf",
+   "q": "Der erste Satellit hieß „Sputnik“.",
+   "answer": true,
+   "explain": "Richtig. спутник = Begleiter/Satellit."
+  },
+  {
+   "id": "rus-arbeit-58",
+   "topic": "arbeit",
+   "format": "match",
+   "q": "Ordne dem Beruf die Tätigkeit zu.",
+   "pairs": [
+    [
+     "врач",
+     "лечит людей"
+    ],
+    [
+     "учитель",
+     "учит детей"
+    ],
+    [
+     "программист",
+     "пишет программы"
+    ],
+    [
+     "журналист",
+     "пишет статьи"
+    ],
+    [
+     "архитектор",
+     "проектирует здания"
+    ]
+   ],
+   "explain": "Berufe und Tätigkeiten gehören zusammen."
+  },
+  {
+   "id": "rus-arbeit-59",
+   "topic": "arbeit",
+   "format": "match",
+   "q": "Ordne der Person ihre wissenschaftliche Leistung zu.",
+   "pairs": [
+    [
+     "Ломоносов",
+     "Moskauer Universität 1755"
+    ],
+    [
+     "Циолковский",
+     "Theorie der Raumfahrt"
+    ],
+    [
+     "Королёв",
+     "Konstrukteur sowjetischer Raketen"
+    ],
+    [
+     "Ковалевская",
+     "Mathematikerin und Professorin"
+    ],
+    [
+     "Павлов",
+     "Nobelpreis für Physiologie 1904"
+    ]
+   ],
+   "explain": "Wissenschaftler aus Russland haben die Welt geprägt."
+  },
+  {
+   "id": "rus-arbeit-60",
+   "topic": "arbeit",
+   "format": "match",
+   "q": "Ordne dem Verb die typische Wendung zu.",
+   "pairs": [
+    [
+     "работать над",
+     "работать над проектом"
+    ],
+    [
+     "поступить",
+     "поступить в университет"
+    ],
+    [
+     "заниматься",
+     "заниматься наукой"
+    ],
+    [
+     "интересоваться",
+     "интересоваться техникой"
+    ],
+    [
+     "зависеть",
+     "зависеть от опыта"
+    ]
+   ],
+   "explain": "Die Rektion muss man als Wendung lernen."
+  },
+  {
+   "id": "rus-arbeit-61",
+   "topic": "arbeit",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Mia hat sich um ein Praktikum beworben.",
+   "items": [
+    "Мия",
+    "подала",
+    "заявление",
+    "на практику."
+   ],
+   "explain": "Мия подала заявление на практику."
+  },
+  {
+   "id": "rus-arbeit-62",
+   "topic": "arbeit",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Die Wissenschaftler arbeiten an einem neuen Medikament.",
+   "items": [
+    "Учёные",
+    "работают",
+    "над новым",
+    "лекарством."
+   ],
+   "explain": "Учёные работают над новым лекарством."
+  },
+  {
+   "id": "rus-arbeit-63",
+   "topic": "arbeit",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Nach der Schule möchte Jonas Informatik studieren.",
+   "items": [
+    "После школы",
+    "Бен",
+    "хочет",
+    "изучать",
+    "информатику."
+   ],
+   "explain": "После школы Бен хочет изучать информатику."
+  },
+  {
+   "id": "rus-arbeit-64",
+   "topic": "arbeit",
+   "format": "multi",
+   "q": "Welche Wörter bezeichnen Berufe?",
+   "options": [
+    "врач",
+    "программист",
+    "учёный",
+    "диплом",
+    "зарплата"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "диплом und зарплата sind keine Berufe."
+  },
+  {
+   "id": "rus-arbeit-65",
+   "topic": "arbeit",
+   "format": "multi",
+   "q": "Welche Wörter gehören zum Bereich Wissenschaft?",
+   "options": [
+    "исследование",
+    "открытие",
+    "изобретение",
+    "зарплата",
+    "собеседование"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "зарплата und собеседование gehören zur Arbeitswelt."
+  },
+  {
+   "id": "rus-arbeit-66",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich möchte Ärztin werden.",
+   "answers": [
+    "Я хочу стать врачом.",
+    "я хочу стать врачом.",
+    "Я хочу стать врачом",
+    "я хочу стать врачом"
+   ],
+   "exact": true,
+   "explain": "стать + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-67",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Er arbeitet als Ingenieur.",
+   "answers": [
+    "Он работает инженером.",
+    "он работает инженером.",
+    "Он работает инженером",
+    "он работает инженером"
+   ],
+   "exact": true,
+   "explain": "работать + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-68",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich schreibe einen Lebenslauf.",
+   "answers": [
+    "Я пишу резюме.",
+    "я пишу резюме.",
+    "Я пишу резюме",
+    "я пишу резюме"
+   ],
+   "exact": true,
+   "explain": "резюме ist unveränderlich (Neutrum)."
+  },
+  {
+   "id": "rus-arbeit-69",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich interessiere mich für Technik.",
+   "answers": [
+    "Я интересуюсь техникой.",
+    "я интересуюсь техникой.",
+    "Я интересуюсь техникой",
+    "я интересуюсь техникой"
+   ],
+   "exact": true,
+   "explain": "интересоваться + Instrumental."
+  },
+  {
+   "id": "rus-arbeit-70",
+   "topic": "arbeit",
+   "format": "short",
+   "q": "Sag auf Russisch: Er hat ein Vorstellungsgespräch.",
+   "answers": [
+    "У него собеседование.",
+    "у него собеседование.",
+    "У него собеседование",
+    "у него собеседование"
+   ],
+   "exact": true,
+   "explain": "У него + Nominativ des Besitzes."
+  },
+  {
+   "id": "rus-arbeit-71",
+   "topic": "arbeit",
+   "format": "free",
+   "q": "Schreibe 5–6 Sätze auf Russisch: Welchen Beruf oder welches Studium kannst du dir vorstellen? Nenne mindestens zwei Gründe.",
+   "model": "После школы я хочу изучать информатику. Мне нравится работать с компьютером. Я хочу стать программистом, потому что эта профессия интересная и хорошо оплачивается. Кроме того, программисты могут работать удалённо. Сначала я хочу пройти практику в компании.",
+   "criteria": [
+    "Berufs- oder Studienwunsch genannt",
+    "mindestens zwei Gründe",
+    "passende Kasus (стать + Instrumental)",
+    "kyrillisch geschrieben"
+   ]
+  },
+  {
+   "id": "rus-epochen-01",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Roman“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "роман",
+    "Роман"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Roman“ heißt auf Russisch „роман“."
+  },
+  {
+   "id": "rus-epochen-02",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „рассказ“ auf Deutsch?",
+   "answers": [
+    "Erzählung",
+    "Kurzgeschichte"
+   ],
+   "explain": "„рассказ“ bedeutet „Erzählung“."
+  },
+  {
+   "id": "rus-epochen-03",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Handlung“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "сюжет",
+    "Сюжет"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Handlung“ heißt auf Russisch „сюжет“."
+  },
+  {
+   "id": "rus-epochen-04",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „поэт“ auf Deutsch?",
+   "answers": [
+    "Dichter",
+    "Dichterin"
+   ],
+   "explain": "„поэт“ bedeutet „Dichter“."
+  },
+  {
+   "id": "rus-epochen-05",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Schriftsteller“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "писатель",
+    "Писатель"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Schriftsteller“ heißt auf Russisch „писатель“."
+  },
+  {
+   "id": "rus-epochen-06",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „скульптор“ auf Deutsch?",
+   "answers": [
+    "Bildhauer",
+    "Bildhauerin"
+   ],
+   "explain": "„скульптор“ bedeutet „Bildhauer“."
+  },
+  {
+   "id": "rus-epochen-07",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Porträt“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "портрет",
+    "Портрет"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Porträt“ heißt auf Russisch „портрет“."
+  },
+  {
+   "id": "rus-epochen-08",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „произведение“ auf Deutsch?",
+   "answers": [
+    "Werk",
+    "Kunstwerk"
+   ],
+   "explain": "„произведение“ bedeutet „Werk“."
+  },
+  {
+   "id": "rus-epochen-09",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Held“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "герой",
+    "Герой"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Held“ heißt auf Russisch „герой“."
+  },
+  {
+   "id": "rus-epochen-10",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „эпоха“ auf Deutsch?",
+   "answers": [
+    "Epoche",
+    "Zeitalter"
+   ],
+   "explain": "„эпоха“ bedeutet „Epoche“."
+  },
+  {
+   "id": "rus-epochen-11",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Eindruck“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "впечатление",
+    "Впечатление"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Eindruck“ heißt auf Russisch „впечатление“."
+  },
+  {
+   "id": "rus-epochen-12",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „пейзаж“ auf Deutsch?",
+   "answers": [
+    "Landschaft",
+    "Landschaftsbild"
+   ],
+   "explain": "„пейзаж“ bedeutet „Landschaft“."
+  },
+  {
+   "id": "rus-epochen-13",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Genre“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "жанр",
+    "Жанр"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Genre“ heißt auf Russisch „жанр“."
+  },
+  {
+   "id": "rus-epochen-14",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „направление“ auf Deutsch?",
+   "answers": [
+    "Richtung",
+    "Strömung",
+    "Stilrichtung"
+   ],
+   "explain": "„направление“ bedeutet „Richtung“."
+  },
+  {
+   "id": "rus-epochen-15",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Wie heißt „Dramatiker“ auf Russisch? Schreib in kyrillischen Buchstaben.",
+   "answers": [
+    "драматург",
+    "Драматург"
+   ],
+   "exact": true,
+   "hint": "Betonungszeichen musst du nicht schreiben.",
+   "explain": "„Dramatiker“ heißt auf Russisch „драматург“."
+  },
+  {
+   "id": "rus-epochen-16",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Was bedeutet „реализм“ auf Deutsch?",
+   "answers": [
+    "Realismus"
+   ],
+   "explain": "„реализм“ bedeutet „Realismus“."
+  },
+  {
+   "id": "rus-epochen-17",
+   "topic": "epochen",
+   "format": "match",
+   "q": "Kunst und Literatur, Teil 1: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "роман",
+     "Roman"
+    ],
+    [
+     "рассказ",
+     "Erzählung"
+    ],
+    [
+     "сюжет",
+     "Handlung"
+    ],
+    [
+     "поэт",
+     "Dichter"
+    ],
+    [
+     "писатель",
+     "Schriftsteller"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-epochen-18",
+   "topic": "epochen",
+   "format": "match",
+   "q": "Kunst und Literatur, Teil 2: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "скульптор",
+     "Bildhauer"
+    ],
+    [
+     "портрет",
+     "Porträt"
+    ],
+    [
+     "произведение",
+     "Werk"
+    ],
+    [
+     "герой",
+     "Held"
+    ],
+    [
+     "эпоха",
+     "Epoche"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-epochen-19",
+   "topic": "epochen",
+   "format": "match",
+   "q": "Kunst und Literatur, Teil 3: Ordne die russischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "впечатление",
+     "Eindruck"
+    ],
+    [
+     "пейзаж",
+     "Landschaft"
+    ],
+    [
+     "жанр",
+     "Genre"
+    ],
+    [
+     "направление",
+     "Richtung"
+    ],
+    [
+     "драматург",
+     "Dramatiker"
+    ]
+   ],
+   "explain": "Lerne neue Wörter am besten laut: Lesen, Sprechen und Schreiben zusammen hilft beim Merken."
+  },
+  {
+   "id": "rus-epochen-20",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Евгений Онегин» написал Александр ___. (Nachname)",
+   "gaps": [
+    [
+     "Пушкин",
+     "пушкин"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Puschkin (1799–1837) gilt als Begründer der modernen russischen Literatursprache."
+  },
+  {
+   "id": "rus-epochen-21",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Война и мир» написал Лев ___. (Nachname)",
+   "gaps": [
+    [
+     "Толстой",
+     "толстой"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Tolstoi (1828–1910), der Roman erschien 1869."
+  },
+  {
+   "id": "rus-epochen-22",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Преступление и наказание» написал Фёдор ___. (Nachname)",
+   "gaps": [
+    [
+     "Достоевский",
+     "достоевский"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Dostojewski (1821–1881), psychologischer Realismus."
+  },
+  {
+   "id": "rus-epochen-23",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Отцы и дети» написал Иван ___. (Nachname)",
+   "gaps": [
+    [
+     "Тургенев",
+     "тургенев"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Turgenew (1818–1883), Roman von 1862."
+  },
+  {
+   "id": "rus-epochen-24",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Вишнёвый сад» написал Антон ___. (Nachname)",
+   "gaps": [
+    [
+     "Чехов",
+     "чехов"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Tschechow (1860–1904) war Arzt und Schriftsteller."
+  },
+  {
+   "id": "rus-epochen-25",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Герой нашего времени» написал Михаил ___. (Nachname)",
+   "gaps": [
+    [
+     "Лермонтов",
+     "лермонтов"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Lermontow (1814–1841), ein Dichter der Romantik."
+  },
+  {
+   "id": "rus-epochen-26",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Мёртвые души» написал Николай ___. (Nachname)",
+   "gaps": [
+    [
+     "Гоголь",
+     "гоголь"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Gogol (1809–1852)."
+  },
+  {
+   "id": "rus-epochen-27",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Бурлаки на Волге» нарисовал Илья ___. (Nachname)",
+   "gaps": [
+    [
+     "Репин",
+     "репин"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Repin (1844–1930) gehörte zu den Realisten."
+  },
+  {
+   "id": "rus-epochen-28",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Девятый вал» нарисовал Иван ___. (Nachname)",
+   "gaps": [
+    [
+     "Айвазовский",
+     "айвазовский"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Aiwasowski (1817–1900) war ein Marinemaler der Romantik."
+  },
+  {
+   "id": "rus-epochen-29",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Балет «Лебединое озеро» написал Пётр ___. (Nachname)",
+   "gaps": [
+    [
+     "Чайковский",
+     "чайковский"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Tschaikowski (1840–1893), Komponist der Romantik."
+  },
+  {
+   "id": "rus-epochen-30",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Картинки с выставки» написал Модест ___. (Nachname)",
+   "gaps": [
+    [
+     "Мусоргский",
+     "мусоргский"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Mussorgski (1839–1881)."
+  },
+  {
+   "id": "rus-epochen-31",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "«Девочку с персиками» нарисовал Валентин ___. (Nachname)",
+   "gaps": [
+    [
+     "Серов",
+     "серов"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Serow (1865–1911), das Bild von 1887 zeigt impressionistische Einflüsse."
+  },
+  {
+   "id": "rus-epochen-32",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Константин ___ — русский импрессионист. (Nachname)",
+   "gaps": [
+    [
+     "Коровин",
+     "коровин"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Korowin (1861–1939) malte Licht und Stimmung."
+  },
+  {
+   "id": "rus-epochen-33",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Пушкин родился в ___ году. (Jahreszahl)",
+   "gaps": [
+    [
+     "1799"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Puschkin wurde 1799 in Moskau geboren."
+  },
+  {
+   "id": "rus-epochen-34",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Толстой написал «Войну и мир» в девятнадцатом ___. (Jahrhundert, Präpositiv)",
+   "gaps": [
+    [
+     "веке",
+     "Веке"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "в веке: Präpositiv von век."
+  },
+  {
+   "id": "rus-epochen-35",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Реалисты изображают жизнь такой, ___ она есть. (wie)",
+   "gaps": [
+    [
+     "какая",
+     "Какая"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "такой, какая она есть."
+  },
+  {
+   "id": "rus-epochen-36",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Чайковский — известный русский ___. (Beruf)",
+   "gaps": [
+    [
+     "композитор",
+     "Композитор"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "композитор = Komponist."
+  },
+  {
+   "id": "rus-epochen-37",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Мия любит читать ___ Чехова. (рассказ, Akkusativ Plural)",
+   "gaps": [
+    [
+     "рассказы",
+     "Рассказы"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Akkusativ Plural unbelebt: рассказы."
+  },
+  {
+   "id": "rus-epochen-38",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Картина ___ известным художником. (нарисовать, Kurzform, weiblich)",
+   "gaps": [
+    [
+     "нарисована",
+     "Нарисована"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Kurzform weiblich: нарисована."
+  },
+  {
+   "id": "rus-epochen-39",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Роман ___ в 1869 году. (написать, Kurzform, männlich)",
+   "gaps": [
+    [
+     "написан",
+     "Написан"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Kurzform männlich: написан."
+  },
+  {
+   "id": "rus-epochen-40",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Лея интересуется ___. (живопись, Instrumental)",
+   "gaps": [
+    [
+     "живописью",
+     "Живописью"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "интересоваться + Instrumental: живописью."
+  },
+  {
+   "id": "rus-epochen-41",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Мы смотрим картины ___ художников. (русский, Genitiv Plural)",
+   "gaps": [
+    [
+     "русских",
+     "Русских"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "Genitiv Plural: русских."
+  },
+  {
+   "id": "rus-epochen-42",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Бен читает книгу ___ Достоевском. (о)",
+   "gaps": [
+    [
+     "о",
+     "О"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "о + Präpositiv: о Достоевском."
+  },
+  {
+   "id": "rus-epochen-43",
+   "topic": "epochen",
+   "format": "cloze",
+   "q": "Музей находится ___ Санкт-Петербурге. (в)",
+   "gaps": [
+    [
+     "в",
+     "В"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an den Autor, das Werk oder die Epoche.",
+   "explain": "в + Präpositiv: в Санкт-Петербурге."
+  },
+  {
+   "id": "rus-epochen-44",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Welche Epoche betont Gefühl, Natur und die Sehnsucht des Einzelnen?",
+   "options": [
+    "Romantik",
+    "Realismus",
+    "Naturalismus",
+    "Klassizismus"
+   ],
+   "answer": 0,
+   "explain": "Romantik (романтизм): Gefühl, Fantasie, Natur."
+  },
+  {
+   "id": "rus-epochen-45",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Welche Epoche will die Wirklichkeit möglichst genau darstellen?",
+   "options": [
+    "Realismus",
+    "Romantik",
+    "Impressionismus",
+    "Barock"
+   ],
+   "answer": 0,
+   "explain": "Реализм zeigt Alltag und Gesellschaft wirklichkeitsnah."
+  },
+  {
+   "id": "rus-epochen-46",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Was ist typisch für den Impressionismus?",
+   "options": [
+    "flüchtige Licht- und Stimmungseindrücke",
+    "genaue Details ohne Licht",
+    "streng geometrische Formen",
+    "nur religiöse Themen"
+   ],
+   "answer": 0,
+   "explain": "Impressionisten malten den Augenblick, oft im Freien."
+  },
+  {
+   "id": "rus-epochen-47",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Was ist typisch für den Naturalismus?",
+   "options": [
+    "Milieu und Vererbung bestimmen den Menschen; schonungslose Darstellung",
+    "Flucht in Märchenwelten",
+    "strenge Verse und antike Götter",
+    "nur Landschaftsbilder"
+   ],
+   "answer": 0,
+   "explain": "Натурализм schildert soziale Not und Umstände sehr nüchtern, z. B. in Gorkis „На дне“."
+  },
+  {
+   "id": "rus-epochen-48",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Wer starb 1837 nach einem Duell?",
+   "options": [
+    "Александр Пушкин",
+    "Лев Толстой",
+    "Антон Чехов",
+    "Фёдор Достоевский"
+   ],
+   "answer": 0,
+   "explain": "Puschkin wurde in einem Duell verwundet."
+  },
+  {
+   "id": "rus-epochen-49",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Welcher Autor war von Beruf Arzt?",
+   "options": [
+    "Антон Чехов",
+    "Николай Гоголь",
+    "Иван Тургенев",
+    "Лев Толстой"
+   ],
+   "answer": 0,
+   "explain": "Tschechow praktizierte als Arzt und schrieb nebenbei."
+  },
+  {
+   "id": "rus-epochen-50",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Warum beginnt „Война и мир“ mit französischen Sätzen?",
+   "options": [
+    "Der Adel sprach im 19. Jahrhundert oft Französisch.",
+    "Tolstoi konnte nicht Russisch.",
+    "Der Roman wurde in Paris gedruckt.",
+    "Es war ein Fehler im Druck."
+   ],
+   "answer": 0,
+   "explain": "Die westeuropäische, vor allem französische Kultur prägte die Oberschicht."
+  },
+  {
+   "id": "rus-epochen-51",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Welche Stadt ließ Peter I. als „Fenster nach Europa“ gründen?",
+   "options": [
+    "Санкт-Петербург",
+    "Казань",
+    "Новосибирск",
+    "Сочи"
+   ],
+   "answer": 0,
+   "explain": "Sankt Petersburg entstand ab 1703."
+  },
+  {
+   "id": "rus-epochen-52",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Wer malte „Утро в сосновом лесу“?",
+   "options": [
+    "Иван Шишкин",
+    "Илья Репин",
+    "Валентин Серов",
+    "Василий Кандинский"
+   ],
+   "answer": 0,
+   "explain": "Schischkin (1832–1898) war ein Meister der Waldlandschaft."
+  },
+  {
+   "id": "rus-epochen-53",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Welcher Komponist schuf „Картинки с выставки“?",
+   "options": [
+    "Модест Мусоргский",
+    "Пётр Чайковский",
+    "Сергей Рахманинов",
+    "Дмитрий Шостакович"
+   ],
+   "answer": 0,
+   "explain": "Das Klavierwerk von 1874 erinnert an Bilder eines Freundes."
+  },
+  {
+   "id": "rus-epochen-54",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Wer sind die „передвижники“?",
+   "options": [
+    "Maler, die ihre Ausstellungen durch das Land schickten",
+    "Eisenbahnarbeiter",
+    "Wanderschauspieler",
+    "Zirkuskünstler"
+   ],
+   "answer": 0,
+   "explain": "Передвижники (die Wanderer) zeigten realistische Gemälde in vielen Städten."
+  },
+  {
+   "id": "rus-epochen-55",
+   "topic": "epochen",
+   "format": "mc",
+   "q": "Welcher Satz mit „gefallen“ ist richtig?",
+   "options": [
+    "Мне нравится картина этого художника.",
+    "Мне нравится картину этого художника.",
+    "Я нравится картина этого художника.",
+    "Мне нравятся картина этого художника."
+   ],
+   "answer": 0,
+   "explain": "Das Subjekt картина steht im Nominativ, die Person im Dativ: мне."
+  },
+  {
+   "id": "rus-epochen-56",
+   "topic": "epochen",
+   "format": "tf",
+   "q": "Der Realismus will die Wirklichkeit möglichst genau darstellen.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-epochen-57",
+   "topic": "epochen",
+   "format": "tf",
+   "q": "Impressionisten malen vor allem flüchtige Eindrücke von Licht und Stimmung.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-epochen-58",
+   "topic": "epochen",
+   "format": "tf",
+   "q": "Tschaikowski war ein berühmter Maler.",
+   "answer": false,
+   "explain": "Falsch. Tschaikowski war Komponist."
+  },
+  {
+   "id": "rus-epochen-59",
+   "topic": "epochen",
+   "format": "tf",
+   "q": "Puschkin gilt als Begründer der modernen russischen Literatursprache.",
+   "answer": true,
+   "explain": "Richtig."
+  },
+  {
+   "id": "rus-epochen-60",
+   "topic": "epochen",
+   "format": "tf",
+   "q": "Dostojewski schrieb das Theaterstück „Der Kirschgarten“.",
+   "answer": false,
+   "explain": "Falsch. Das schrieb Tschechow."
+  },
+  {
+   "id": "rus-epochen-61",
+   "topic": "epochen",
+   "format": "tf",
+   "q": "Westeuropäische Kulturen beeinflussten Kunst und Alltag in Russland.",
+   "answer": true,
+   "explain": "Richtig, z. B. Architektur, Sprache, Mode, Musik."
+  },
+  {
+   "id": "rus-epochen-62",
+   "topic": "epochen",
+   "format": "match",
+   "q": "Ordne dem Werk den Autor zu.",
+   "pairs": [
+    [
+     "Евгений Онегин",
+     "Пушкин"
+    ],
+    [
+     "Война и мир",
+     "Толстой"
+    ],
+    [
+     "Отцы и дети",
+     "Тургенев"
+    ],
+    [
+     "Вишнёвый сад",
+     "Чехов"
+    ],
+    [
+     "Преступление и наказание",
+     "Достоевский"
+    ],
+    [
+     "На дне",
+     "Горький"
+    ]
+   ],
+   "explain": "Die großen Werke des 19. und frühen 20. Jahrhunderts."
+  },
+  {
+   "id": "rus-epochen-63",
+   "topic": "epochen",
+   "format": "match",
+   "q": "Ordne der Epoche das Merkmal zu.",
+   "pairs": [
+    [
+     "романтизм",
+     "Gefühl, Natur, Sehnsucht"
+    ],
+    [
+     "реализм",
+     "wirklichkeitsgetreue Darstellung"
+    ],
+    [
+     "импрессионизм",
+     "Licht und flüchtiger Eindruck"
+    ],
+    [
+     "натурализм",
+     "Milieu und Vererbung bestimmen das Leben"
+    ]
+   ],
+   "explain": "Jede Epoche setzt andere Schwerpunkte."
+  },
+  {
+   "id": "rus-epochen-64",
+   "topic": "epochen",
+   "format": "match",
+   "q": "Ordne dem Künstler sein bekanntes Werk oder Genre zu.",
+   "pairs": [
+    [
+     "Репин",
+     "Gemälde „Treidler an der Wolga“"
+    ],
+    [
+     "Чайковский",
+     "Ballett „Schwanensee“"
+    ],
+    [
+     "Мусоргский",
+     "„Bilder einer Ausstellung“"
+    ],
+    [
+     "Айвазовский",
+     "Meeresmalerei"
+    ],
+    [
+     "Серов",
+     "Porträtmalerei"
+    ]
+   ],
+   "explain": "Künstler und Werke einprägen."
+  },
+  {
+   "id": "rus-epochen-65",
+   "topic": "epochen",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Puschkin schrieb den Roman „Eugen Onegin“.",
+   "items": [
+    "Пушкин",
+    "написал",
+    "роман",
+    "«Евгений Онегин»."
+   ],
+   "explain": "Пушкин написал роман «Евгений Онегин»."
+  },
+  {
+   "id": "rus-epochen-66",
+   "topic": "epochen",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Mia liest gern Erzählungen von Tschechow.",
+   "items": [
+    "Мия",
+    "любит",
+    "читать",
+    "рассказы",
+    "Чехова."
+   ],
+   "explain": "Мия любит читать рассказы Чехова."
+  },
+  {
+   "id": "rus-epochen-67",
+   "topic": "epochen",
+   "format": "order",
+   "q": "Bringe die Wörter in die richtige Reihenfolge: Die Realisten zeigen das Leben, wie es ist.",
+   "items": [
+    "Реалисты",
+    "показывают",
+    "жизнь",
+    "такой,",
+    "какая она есть."
+   ],
+   "explain": "Реалисты показывают жизнь такой, какая она есть."
+  },
+  {
+   "id": "rus-epochen-68",
+   "topic": "epochen",
+   "format": "multi",
+   "q": "Welche Autoren gehören zur russischen Literatur des 19. Jahrhunderts?",
+   "options": [
+    "Пушкин",
+    "Толстой",
+    "Достоевский",
+    "Чехов",
+    "Шекспир"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Shakespeare lebte im 16./17. Jahrhundert in England."
+  },
+  {
+   "id": "rus-epochen-69",
+   "topic": "epochen",
+   "format": "multi",
+   "q": "Welche Namen gehören zu Komponisten?",
+   "options": [
+    "Чайковский",
+    "Мусоргский",
+    "Рахманинов",
+    "Репин",
+    "Пушкин"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Repin war Maler, Puschkin Dichter."
+  },
+  {
+   "id": "rus-epochen-70",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Sag auf Russisch: Mein Lieblingsschriftsteller ist Tschechow.",
+   "answers": [
+    "Мой любимый писатель — Чехов.",
+    "мой любимый писатель — Чехов.",
+    "Мой любимый писатель — Чехов",
+    "мой любимый писатель — Чехов",
+    "Мой любимый писатель - Чехов.",
+    "мой любимый писатель - Чехов.",
+    "Мой любимый писатель - Чехов",
+    "мой любимый писатель - Чехов",
+    "Мой любимый писатель Чехов.",
+    "мой любимый писатель Чехов.",
+    "Мой любимый писатель Чехов",
+    "мой любимый писатель Чехов"
+   ],
+   "exact": true,
+   "explain": "писатель ist männlich: мой любимый писатель."
+  },
+  {
+   "id": "rus-epochen-71",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Sag auf Russisch: Das Bild gefällt mir.",
+   "answers": [
+    "Картина мне нравится.",
+    "картина мне нравится.",
+    "Картина мне нравится",
+    "картина мне нравится",
+    "Мне нравится картина.",
+    "мне нравится картина.",
+    "Мне нравится картина",
+    "мне нравится картина",
+    "Эта картина мне нравится.",
+    "эта картина мне нравится.",
+    "Эта картина мне нравится",
+    "эта картина мне нравится",
+    "Мне нравится эта картина.",
+    "мне нравится эта картина.",
+    "Мне нравится эта картина",
+    "мне нравится эта картина"
+   ],
+   "exact": true,
+   "explain": "нравиться + Dativ: мне."
+  },
+  {
+   "id": "rus-epochen-72",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Sag auf Russisch: Ich lese einen Roman.",
+   "answers": [
+    "Я читаю роман.",
+    "я читаю роман.",
+    "Я читаю роман",
+    "я читаю роман"
+   ],
+   "exact": true,
+   "explain": "читать + Akkusativ: роман."
+  },
+  {
+   "id": "rus-epochen-73",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Impressionismus“.",
+   "answers": [
+    "импрессионизм",
+    "Импрессионизм"
+   ],
+   "exact": true,
+   "explain": "импрессионизм schreibt man mit doppeltem с und einem н."
+  },
+  {
+   "id": "rus-epochen-74",
+   "topic": "epochen",
+   "format": "short",
+   "q": "Schreib das russische Wort für „Romantik“ (Epoche).",
+   "answers": [
+    "романтизм",
+    "Романтизм"
+   ],
+   "exact": true,
+   "explain": "романтизм endet auf -изм."
+  },
+  {
+   "id": "rus-epochen-75",
+   "topic": "epochen",
+   "format": "free",
+   "q": "Schreibe 5–6 Sätze auf Russisch über ein Buch, ein Gemälde oder ein Musikstück aus dem russischsprachigen Raum, das du kennst oder kennenlernen möchtest. Nenne Epoche oder Stil und eine eigene Meinung.",
+   "model": "Я хочу рассказать о романе «Война и мир» Льва Толстого. Это произведение эпохи реализма. В романе описаны жизнь людей и война с Наполеоном. Мне кажется, что герои очень живые. Я думаю, что эту книгу интересно читать и сегодня.",
+   "criteria": [
+    "Werk und Autor genannt",
+    "Epoche oder Stil genannt",
+    "eigene Meinung",
     "kyrillisch geschrieben"
    ]
   }

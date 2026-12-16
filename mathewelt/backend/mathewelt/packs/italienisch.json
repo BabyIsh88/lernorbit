@@ -110,6 +110,46 @@
    "id": "arte",
    "name": "Kunst, Kultur, Persönlichkeiten und Wissenschaft",
    "grade": "9/10"
+  },
+  {
+   "id": "q_remoto",
+   "name": "Literarische Zeiten: passato remoto, trapassato remoto und concordanza dei tempi",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_irreale",
+   "name": "congiuntivo imperfetto und trapassato, Irreales und Wünsche",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_sintassi",
+   "name": "Satzbau und Textverknüpfung: Gerundio, Partizip, Relativsätze, Konnektoren, Passiv",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_giovani",
+   "name": "Jugend im Wandel: Bildung, Zukunftspläne, Beziehungen und Engagement",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_valori",
+   "name": "Werte und Normen: Menschenrechte, Demokratie, Migration und Zusammenleben",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_europa",
+   "name": "Italien und Deutschland in Europa: Geschichte, Regionen, Wirtschaft und Wissenschaft",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_cultura",
+   "name": "Kunst und Kultur: Rinascimento, Literatur, Neorealismo, Musik und Sport",
+   "grade": "11/12"
+  },
+  {
+   "id": "q_globale",
+   "name": "Globalisierung, Nachhaltigkeit, Arbeitswelt und Medien im digitalen Zeitalter",
+   "grade": "11/12"
   }
  ],
  "tasks": [
@@ -17347,6 +17387,6983 @@
     ]
    ],
    "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_remoto-01",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: io – parlare",
+   "answers": [
+    "parlai",
+    "Parlai"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono."
+  },
+  {
+   "id": "ita-q_remoto-02",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: lui – parlare",
+   "answers": [
+    "parlò",
+    "Parlò"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "Die 3. Person Singular der -are-Verben endet auf -ò (mit Akzent)."
+  },
+  {
+   "id": "ita-q_remoto-03",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: io – finire",
+   "answers": [
+    "finii",
+    "Finii"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "-ire: finii, finisti, finì, finimmo, finiste, finirono."
+  },
+  {
+   "id": "ita-q_remoto-04",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: loro – finire",
+   "answers": [
+    "finirono",
+    "Finirono"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "3. Person Plural: -irono."
+  },
+  {
+   "id": "ita-q_remoto-05",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: io – essere",
+   "answers": [
+    "fui",
+    "Fui"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "essere: fui, fosti, fu, fummo, foste, furono."
+  },
+  {
+   "id": "ita-q_remoto-06",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: loro – essere",
+   "answers": [
+    "furono",
+    "Furono"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "essere: furono."
+  },
+  {
+   "id": "ita-q_remoto-07",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: lui – avere",
+   "answers": [
+    "ebbe",
+    "Ebbe"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "avere: ebbi, avesti, ebbe, avemmo, aveste, ebbero."
+  },
+  {
+   "id": "ita-q_remoto-08",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: io – avere",
+   "answers": [
+    "ebbi",
+    "Ebbi"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "avere: ebbi."
+  },
+  {
+   "id": "ita-q_remoto-09",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: io – fare",
+   "answers": [
+    "feci",
+    "Feci"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "fare: feci, facesti, fece, facemmo, faceste, fecero."
+  },
+  {
+   "id": "ita-q_remoto-10",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: loro – fare",
+   "answers": [
+    "fecero",
+    "Fecero"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "fare: fecero."
+  },
+  {
+   "id": "ita-q_remoto-11",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: lui – dire",
+   "answers": [
+    "disse",
+    "Disse"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "dire: dissi, dicesti, disse, dicemmo, diceste, dissero."
+  },
+  {
+   "id": "ita-q_remoto-12",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: loro – dire",
+   "answers": [
+    "dissero",
+    "Dissero"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "dire: dissero."
+  },
+  {
+   "id": "ita-q_remoto-13",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: io – vedere",
+   "answers": [
+    "vidi",
+    "Vidi"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "vedere: vidi, vedesti, vide, vedemmo, vedeste, videro."
+  },
+  {
+   "id": "ita-q_remoto-14",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto: lei – vedere",
+   "answers": [
+    "vide",
+    "Vide"
+   ],
+   "exact": true,
+   "hint": "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.",
+   "explain": "vedere: vide."
+  },
+  {
+   "id": "ita-q_remoto-15",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): io – venire",
+   "answers": [
+    "venni",
+    "Venni"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "venire: venni, venisti, venne, venimmo, veniste, vennero."
+  },
+  {
+   "id": "ita-q_remoto-16",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – venire",
+   "answers": [
+    "venne",
+    "Venne"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "venire: venne."
+  },
+  {
+   "id": "ita-q_remoto-17",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): io – scrivere",
+   "answers": [
+    "scrissi",
+    "Scrissi"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "scrivere: scrissi, scrivesti, scrisse, scrivemmo, scriveste, scrissero."
+  },
+  {
+   "id": "ita-q_remoto-18",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – prendere",
+   "answers": [
+    "prese",
+    "Prese"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "prendere: presi, prendesti, prese, prendemmo, prendeste, presero."
+  },
+  {
+   "id": "ita-q_remoto-19",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): io – leggere",
+   "answers": [
+    "lessi",
+    "Lessi"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "leggere: lessi, leggesti, lesse, leggemmo, leggeste, lessero."
+  },
+  {
+   "id": "ita-q_remoto-20",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – mettere",
+   "answers": [
+    "mise",
+    "Mise"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "mettere: misi, mettesti, mise, mettemmo, metteste, misero."
+  },
+  {
+   "id": "ita-q_remoto-21",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – nascere",
+   "answers": [
+    "nacque",
+    "Nacque"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "nascere: nacqui, nascesti, nacque, nascemmo, nasceste, nacquero."
+  },
+  {
+   "id": "ita-q_remoto-22",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – vivere",
+   "answers": [
+    "visse",
+    "Visse"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "vivere: vissi, vivesti, visse, vivemmo, viveste, vissero."
+  },
+  {
+   "id": "ita-q_remoto-23",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): io – volere",
+   "answers": [
+    "volli",
+    "Volli"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "volere: volli, volesti, volle, volemmo, voleste, vollero."
+  },
+  {
+   "id": "ita-q_remoto-24",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – sapere",
+   "answers": [
+    "seppe",
+    "Seppe"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "sapere: seppi, sapesti, seppe, sapemmo, sapeste, seppero."
+  },
+  {
+   "id": "ita-q_remoto-25",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): io – rimanere",
+   "answers": [
+    "rimasi",
+    "Rimasi"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "rimanere: rimasi, rimanesti, rimase, rimanemmo, rimaneste, rimasero."
+  },
+  {
+   "id": "ita-q_remoto-26",
+   "topic": "q_remoto",
+   "format": "short",
+   "q": "Bilde das passato remoto (unregelmäßig): lui – chiedere",
+   "answers": [
+    "chiese",
+    "Chiese"
+   ],
+   "exact": true,
+   "hint": "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.",
+   "explain": "chiedere: chiesi, chiedesti, chiese, chiedemmo, chiedeste, chiesero."
+  },
+  {
+   "id": "ita-q_remoto-27",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist das passato remoto von „andare“ (io)?",
+   "options": [
+    "andai",
+    "andò",
+    "andavo",
+    "sono andato"
+   ],
+   "answer": 0,
+   "explain": "andare ist regelmäßig: andai, andasti, andò, andammo, andaste, andarono."
+  },
+  {
+   "id": "ita-q_remoto-28",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wo wird das passato remoto im heutigen Italienisch vor allem verwendet?",
+   "options": [
+    "in Romanen, Märchen und Geschichtstexten",
+    "in SMS-Nachrichten",
+    "in Wegbeschreibungen",
+    "bei Befehlen"
+   ],
+   "answer": 0,
+   "explain": "Das passato remoto gehört vor allem zur Schriftsprache (Literatur, Geschichte). Im Süden Italiens wird es auch gesprochen, im Norden meist durch das passato prossimo ersetzt."
+  },
+  {
+   "id": "ita-q_remoto-29",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Was drückt das passato remoto aus?",
+   "options": [
+    "eine abgeschlossene Handlung, die für den Sprecher weit zurückliegt",
+    "eine Handlung, die gerade passiert",
+    "eine Handlung in der Zukunft",
+    "eine Gewohnheit in der Vergangenheit"
+   ],
+   "answer": 0,
+   "explain": "Es betont das Abgeschlossene und Entfernte. Gewohnheiten und Hintergrund stehen im imperfetto."
+  },
+  {
+   "id": "ita-q_remoto-30",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welcher Satz ist ein typischer Satz aus einem Roman?",
+   "options": [
+    "Il conte aprì la porta e vide una donna.",
+    "Il conte apre la porta e vede una donna.",
+    "Il conte aprirà la porta e vedrà una donna.",
+    "Il conte aprirebbe la porta."
+   ],
+   "answer": 0,
+   "explain": "aprì und vide sind passato remoto: Handlungsfolge in einer Erzählung."
+  },
+  {
+   "id": "ita-q_remoto-31",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Aussage über „Dante nacque a Firenze nel 1265“ stimmt?",
+   "options": [
+    "nacque ist passato remoto von nascere.",
+    "nacque ist imperfetto.",
+    "nacque ist congiuntivo.",
+    "nacque ist ein Partizip."
+   ],
+   "answer": 0,
+   "explain": "nascere → nacque (3. Person Singular, passato remoto)."
+  },
+  {
+   "id": "ita-q_remoto-32",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welches Wort passt zum passato remoto: „Nel 1861 l'Italia ___ unita.“",
+   "options": [
+    "fu",
+    "era stata",
+    "è",
+    "sarebbe"
+   ],
+   "answer": 0,
+   "explain": "Historische Fakten, die abgeschlossen sind, stehen im passato remoto: fu."
+  },
+  {
+   "id": "ita-q_remoto-33",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie lautet der Infinitiv zu „fecero“?",
+   "options": [
+    "fare",
+    "fecere",
+    "ficare",
+    "fermare"
+   ],
+   "answer": 0,
+   "explain": "fecero = 3. Person Plural passato remoto von fare."
+  },
+  {
+   "id": "ita-q_remoto-34",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie lautet der Infinitiv zu „vennero“?",
+   "options": [
+    "venire",
+    "vendere",
+    "vedere",
+    "vincere"
+   ],
+   "answer": 0,
+   "explain": "vennero = 3. Person Plural von venire. Verwechsle es nicht mit vendere (verkaufen)."
+  },
+  {
+   "id": "ita-q_remoto-35",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie lautet der Infinitiv zu „seppe“?",
+   "options": [
+    "sapere",
+    "sedere",
+    "seppellire",
+    "stare"
+   ],
+   "answer": 0,
+   "explain": "seppe = 3. Person Singular passato remoto von sapere."
+  },
+  {
+   "id": "ita-q_remoto-36",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Reihe der passato-remoto-Formen von „dire“ ist falsch?",
+   "options": [
+    "io dissi, tu dicesti, lei dicette",
+    "io dissi, tu dicesti, lei disse",
+    "io feci, tu facesti, lei fece",
+    "io fui, tu fosti, lei fu"
+   ],
+   "answer": 0,
+   "explain": "Die 3. Person Singular von dire heißt disse, nicht „dicette“."
+  },
+  {
+   "id": "ita-q_remoto-37",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Endung hat die 2. Person Singular im passato remoto regelmäßiger Verben?",
+   "options": [
+    "-sti",
+    "-ste",
+    "-sse",
+    "-ti"
+   ],
+   "answer": 0,
+   "explain": "tu parlasti, credesti, finisti: immer -sti."
+  },
+  {
+   "id": "ita-q_remoto-38",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Quando Mia ___ (arrivare), la festa era già finita.",
+   "gaps": [
+    [
+     "arrivò",
+     "Arrivò"
+    ]
+   ],
+   "exact": true,
+   "explain": "arrivare → arrivò (3. Person Singular)."
+  },
+  {
+   "id": "ita-q_remoto-39",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): I Romani ___ (costruire) strade in tutta l'Europa.",
+   "gaps": [
+    [
+     "costruirono",
+     "Costruirono"
+    ]
+   ],
+   "exact": true,
+   "explain": "costruire → costruirono."
+  },
+  {
+   "id": "ita-q_remoto-40",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Garibaldi ___ (sbarcare) in Sicilia nel 1860.",
+   "gaps": [
+    [
+     "sbarcò",
+     "Sbarcò"
+    ]
+   ],
+   "exact": true,
+   "explain": "sbarcare → sbarcò; die Landung der „Mille“ bei Marsala 1860."
+  },
+  {
+   "id": "ita-q_remoto-41",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Noi ___ (rimanere) a casa tutta la sera.",
+   "gaps": [
+    [
+     "rimanemmo",
+     "Rimanemmo"
+    ]
+   ],
+   "exact": true,
+   "explain": "rimanere: noi rimanemmo (regelmäßige Form in der 1. Person Plural)."
+  },
+  {
+   "id": "ita-q_remoto-42",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Voi ___ (essere) molto gentili con noi.",
+   "gaps": [
+    [
+     "foste",
+     "Foste"
+    ]
+   ],
+   "exact": true,
+   "explain": "essere: voi foste."
+  },
+  {
+   "id": "ita-q_remoto-43",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Lorenzo ___ (volere) subito partire.",
+   "gaps": [
+    [
+     "volle",
+     "Volle"
+    ]
+   ],
+   "exact": true,
+   "explain": "volere → volle."
+  },
+  {
+   "id": "ita-q_remoto-44",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie bildet man das trapassato remoto?",
+   "options": [
+    "passato remoto von avere/essere + Partizip",
+    "imperfetto von avere/essere + Partizip",
+    "presente von avere/essere + Partizip",
+    "condizionale von avere/essere + Partizip"
+   ],
+   "answer": 0,
+   "explain": "Beispiel: ebbi mangiato, fui partito. Es drückt die Vorzeitigkeit zum passato remoto aus."
+  },
+  {
+   "id": "ita-q_remoto-45",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welcher Satz enthält ein trapassato remoto?",
+   "options": [
+    "Appena ebbe finito, uscì.",
+    "Appena aveva finito, usciva.",
+    "Appena finì, uscì.",
+    "Appena avrà finito, uscirà."
+   ],
+   "answer": 0,
+   "explain": "ebbe finito = trapassato remoto (passato remoto von avere + Partizip)."
+  },
+  {
+   "id": "ita-q_remoto-46",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wann steht das trapassato remoto meist?",
+   "options": [
+    "nach dopo che, appena, quando, sobald im Hauptsatz das passato remoto steht",
+    "in Wünschen",
+    "in Befehlen",
+    "in Fragen im Präsens"
+   ],
+   "answer": 0,
+   "explain": "Es steht fast nur in Nebensätzen mit Zeitbezug, deren Hauptsatz im passato remoto steht."
+  },
+  {
+   "id": "ita-q_remoto-47",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist das trapassato remoto von „partire“ (lui)?",
+   "options": [
+    "fu partito",
+    "era partito",
+    "sarà partito",
+    "è partito"
+   ],
+   "answer": 0,
+   "explain": "essere im passato remoto (fu) + Partizip, das sich dem Subjekt anpasst."
+  },
+  {
+   "id": "ita-q_remoto-48",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie heißt das trapassato remoto von „vedere“ (io)?",
+   "options": [
+    "ebbi veduto/visto",
+    "avevo visto",
+    "vidi",
+    "avrei visto"
+   ],
+   "answer": 0,
+   "explain": "avere im passato remoto (ebbi) + Partizip: ebbi visto."
+  },
+  {
+   "id": "ita-q_remoto-49",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze: Dopo che ___ (finire, lui) di mangiare, uscì. Schreib das trapassato remoto.",
+   "gaps": [
+    [
+     "ebbe finito",
+     "Ebbe finito"
+    ]
+   ],
+   "exact": true,
+   "explain": "avere im passato remoto + Partizip: ebbe finito."
+  },
+  {
+   "id": "ita-q_remoto-50",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze: Appena ___ (arrivare, loro), cominciò a piovere. Schreib das trapassato remoto.",
+   "gaps": [
+    [
+     "furono arrivati",
+     "Furono arrivati"
+    ]
+   ],
+   "exact": true,
+   "explain": "essere im passato remoto + Partizip: furono arrivati (Plural angepasst)."
+  },
+  {
+   "id": "ita-q_remoto-51",
+   "topic": "q_remoto",
+   "format": "tf",
+   "q": "Das trapassato remoto drückt eine Handlung aus, die VOR einer Handlung im passato remoto geschehen ist.",
+   "answer": true,
+   "explain": "Es ist die Vorzeitigkeit in der Vergangenheit der literarischen Zeitstufe."
+  },
+  {
+   "id": "ita-q_remoto-52",
+   "topic": "q_remoto",
+   "format": "tf",
+   "q": "Im Satz „Dopo che ebbe mangiato, andò a letto.“ ist „andò“ die frühere Handlung.",
+   "answer": false,
+   "explain": "Zuerst aß er (ebbe mangiato), dann ging er zu Bett (andò)."
+  },
+  {
+   "id": "ita-q_remoto-53",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Penso che Lea ___ a casa.“ (jetzt)",
+   "options": [
+    "sia",
+    "fosse",
+    "sarebbe",
+    "è stata"
+   ],
+   "answer": 0,
+   "explain": "Hauptsatz im Präsens, gleichzeitig: congiuntivo presente."
+  },
+  {
+   "id": "ita-q_remoto-54",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Pensavo che Lea ___ a casa.“ (damals gleichzeitig)",
+   "options": [
+    "fosse",
+    "sia",
+    "è",
+    "sarà"
+   ],
+   "answer": 0,
+   "explain": "Hauptsatz in der Vergangenheit, gleichzeitig: congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_remoto-55",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Credo che Jonas ___ già ___.“ (vorzeitig)",
+   "options": [
+    "sia / partito",
+    "fosse / partito",
+    "è / partito",
+    "sarebbe / partito"
+   ],
+   "answer": 0,
+   "explain": "Hauptsatz Präsens, vorzeitig: congiuntivo passato (sia partito)."
+  },
+  {
+   "id": "ita-q_remoto-56",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Credevo che Jonas ___ già ___.“ (vorzeitig)",
+   "options": [
+    "fosse / partito",
+    "sia / partito",
+    "era / partito",
+    "sarebbe / partito"
+   ],
+   "answer": 0,
+   "explain": "Hauptsatz Vergangenheit, vorzeitig: congiuntivo trapassato (fosse partito)."
+  },
+  {
+   "id": "ita-q_remoto-57",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Ha detto che ___ il giorno dopo.“ (Nachzeitigkeit)",
+   "options": [
+    "sarebbe venuto",
+    "è venuto",
+    "sia venuto",
+    "venisse"
+   ],
+   "answer": 0,
+   "explain": "Nach einem Hauptsatz in der Vergangenheit steht für Nachzeitigkeit das condizionale passato: sarebbe venuto."
+  },
+  {
+   "id": "ita-q_remoto-58",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welcher Satz zeigt die richtige Zeitenfolge nach einem Hauptsatz in der Vergangenheit?",
+   "options": [
+    "Sperava che il treno arrivasse in orario.",
+    "Sperava che il treno arrivi in orario.",
+    "Spera che il treno arrivasse in orario.",
+    "Sperò che il treno arriva in orario."
+   ],
+   "answer": 0,
+   "explain": "Hauptsatz in der Vergangenheit + congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_remoto-59",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welcher Satz mit „se“ ist richtig gebildet?",
+   "options": [
+    "Se avessi tempo, verrei.",
+    "Se avrei tempo, verrei.",
+    "Se ho avuto tempo, verrei.",
+    "Se avessi avuto tempo, vengo."
+   ],
+   "answer": 0,
+   "explain": "Periodo ipotetico der Möglichkeit: se + congiuntivo imperfetto, condizionale presente."
+  },
+  {
+   "id": "ita-q_remoto-60",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie wird „Er sagte, er werde bald kommen“ in der indirekten Rede der Vergangenheit ausgedrückt?",
+   "options": [
+    "Disse che sarebbe venuto presto.",
+    "Disse che verrà presto.",
+    "Disse che viene presto.",
+    "Disse che sia venuto presto."
+   ],
+   "answer": 0,
+   "explain": "Nachzeitigkeit in der Vergangenheit: condizionale passato (sarebbe venuto)."
+  },
+  {
+   "id": "ita-q_remoto-61",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wie wird „Er sagte, er habe schon gegessen“ ausgedrückt?",
+   "options": [
+    "Disse che aveva già mangiato.",
+    "Disse che ha già mangiato.",
+    "Disse che avrebbe già mangiato.",
+    "Disse che mangiò già."
+   ],
+   "answer": 0,
+   "explain": "Vorzeitigkeit in der Vergangenheit: trapassato prossimo (aveva mangiato)."
+  },
+  {
+   "id": "ita-q_remoto-62",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze: Dubitavo che Ben ___ (dire) la verità.",
+   "gaps": [
+    [
+     "dicesse",
+     "Dicesse"
+    ]
+   ],
+   "exact": true,
+   "explain": "Vergangenheit + gleichzeitig: congiuntivo imperfetto von dire: dicesse."
+  },
+  {
+   "id": "ita-q_remoto-63",
+   "topic": "q_remoto",
+   "format": "cloze",
+   "q": "Ergänze: Mia pensa che Ben e Lea ___ (partire) già. Schreib das congiuntivo passato.",
+   "gaps": [
+    [
+     "siano già partiti",
+     "Siano già partiti",
+     "siano partiti",
+     "Siano partiti"
+    ]
+   ],
+   "exact": true,
+   "explain": "Vorzeitigkeit nach penso che: congiuntivo passato = siano partiti."
+  },
+  {
+   "id": "ita-q_remoto-64",
+   "topic": "q_remoto",
+   "format": "order",
+   "q": "Ordne den Satz: Er dachte, dass sie schon abgereist seien.",
+   "items": [
+    "Pensava",
+    "che",
+    "fossero",
+    "già",
+    "partiti."
+   ],
+   "explain": "Hauptsatz Vergangenheit, Vorzeitigkeit: congiuntivo trapassato (fossero partiti)."
+  },
+  {
+   "id": "ita-q_remoto-65",
+   "topic": "q_remoto",
+   "format": "order",
+   "q": "Ordne den Satz: Sobald er gegangen war, begann sie zu arbeiten.",
+   "items": [
+    "Appena",
+    "fu",
+    "uscito,",
+    "lei",
+    "cominciò",
+    "a",
+    "lavorare."
+   ],
+   "explain": "Appena + trapassato remoto, Hauptsatz im passato remoto."
+  },
+  {
+   "id": "ita-q_remoto-66",
+   "topic": "q_remoto",
+   "format": "match",
+   "q": "Ordne die Zeitverhältnisse den Formen zu (Hauptsatz: „Pensavo che …“).",
+   "pairs": [
+    [
+     "gleichzeitig",
+     "fosse a casa"
+    ],
+    [
+     "vorzeitig",
+     "fosse stato a casa"
+    ],
+    [
+     "nachzeitig (Möglichkeit)",
+     "sarebbe stato a casa"
+    ]
+   ],
+   "explain": "Nach einem Vergangenheitstempus im Hauptsatz: congiuntivo imperfetto (gleichzeitig), congiuntivo trapassato (vorzeitig)."
+  },
+  {
+   "id": "ita-q_remoto-67",
+   "topic": "q_remoto",
+   "format": "match",
+   "q": "Ordne den Infinitiv der Form des passato remoto zu.",
+   "pairs": [
+    [
+     "leggere",
+     "lesse"
+    ],
+    [
+     "mettere",
+     "mise"
+    ],
+    [
+     "chiedere",
+     "chiese"
+    ],
+    [
+     "vivere",
+     "visse"
+    ],
+    [
+     "rispondere",
+     "rispose"
+    ]
+   ],
+   "explain": "Viele Verben auf -ere sind in der 1. und 3. Person Singular unregelmäßig und tragen -s-: lesse, mise, chiese, visse, rispose."
+  },
+  {
+   "id": "ita-q_remoto-68",
+   "topic": "q_remoto",
+   "format": "match",
+   "q": "Ordne die Personen den Formen von „essere“ im passato remoto zu.",
+   "pairs": [
+    [
+     "io",
+     "fui"
+    ],
+    [
+     "tu",
+     "fosti"
+    ],
+    [
+     "lui/lei",
+     "fu"
+    ],
+    [
+     "noi",
+     "fummo"
+    ],
+    [
+     "loro",
+     "furono"
+    ]
+   ],
+   "explain": "essere: fui, fosti, fu, fummo, foste, furono."
+  },
+  {
+   "id": "ita-q_remoto-69",
+   "topic": "q_remoto",
+   "format": "tf",
+   "q": "„Mussolini fu capo del governo“ ist ein Satz im passato remoto.",
+   "answer": true,
+   "explain": "fu = passato remoto von essere."
+  },
+  {
+   "id": "ita-q_remoto-70",
+   "topic": "q_remoto",
+   "format": "tf",
+   "q": "Das passato remoto wird mit essere/avere + Partizip gebildet.",
+   "answer": false,
+   "explain": "Das ist das passato prossimo. Das passato remoto ist eine einfache Form mit eigenen Endungen."
+  },
+  {
+   "id": "ita-q_remoto-71",
+   "topic": "q_remoto",
+   "format": "free",
+   "q": "Schreibe eine kurze Erzählung (5 bis 6 Sätze) im passato remoto über eine historische Person oder eine erfundene Märchenfigur.",
+   "model": "Il re Carlo nacque in un piccolo castello. Da giovane viaggiò in molti paesi e imparò molte lingue. Un giorno incontrò una donna saggia, che gli diede un consiglio. Dopo che ebbe ascoltato le sue parole, tornò a casa e governò con giustizia. Il popolo lo amò per molti anni.",
+   "criteria": [
+    "passato remoto korrekt gebildet",
+    "mindestens ein trapassato remoto",
+    "zusammenhängende Erzählung",
+    "unregelmäßige Formen richtig"
+   ]
+  },
+  {
+   "id": "ita-q_remoto-72",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Wann verließ Pietro das Dorf?",
+   "options": [
+    "an einem Wintermorgen",
+    "an einem Sommerabend",
+    "mitten in der Nacht",
+    "an einem Frühlingsnachmittag"
+   ],
+   "answer": 0,
+   "text": "Il giovane Pietro lasciò il paese una mattina d'inverno. Camminò per molte ore e, quando giunse alla città, era stanco. Appena ebbe trovato una locanda, si addormentò. Il giorno dopo vide per la prima volta il mare.",
+   "explain": "„una mattina d'inverno“."
+  },
+  {
+   "id": "ita-q_remoto-73",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Was tat Pietro, nachdem er eine Herberge gefunden hatte?",
+   "options": [
+    "Er schlief ein.",
+    "Er ging ans Meer.",
+    "Er schrieb einen Brief.",
+    "Er aß ein Eis."
+   ],
+   "answer": 0,
+   "text": "Il giovane Pietro lasciò il paese una mattina d'inverno. Camminò per molte ore e, quando giunse alla città, era stanco. Appena ebbe trovato una locanda, si addormentò. Il giorno dopo vide per la prima volta il mare.",
+   "explain": "„si addormentò“."
+  },
+  {
+   "id": "ita-q_remoto-74",
+   "topic": "q_remoto",
+   "format": "mc",
+   "q": "Welche Zeitform ist „ebbe trovato“?",
+   "options": [
+    "trapassato remoto",
+    "passato remoto",
+    "trapassato prossimo",
+    "congiuntivo passato"
+   ],
+   "answer": 0,
+   "text": "Il giovane Pietro lasciò il paese una mattina d'inverno. Camminò per molte ore e, quando giunse alla città, era stanco. Appena ebbe trovato una locanda, si addormentò. Il giorno dopo vide per la prima volta il mare.",
+   "explain": "avere im passato remoto + Partizip."
+  },
+  {
+   "id": "ita-q_remoto-75",
+   "topic": "q_remoto",
+   "format": "tf",
+   "q": "Pietro sah am nächsten Tag zum ersten Mal das Meer.",
+   "answer": true,
+   "text": "Il giovane Pietro lasciò il paese una mattina d'inverno. Camminò per molte ore e, quando giunse alla città, era stanco. Appena ebbe trovato una locanda, si addormentò. Il giorno dopo vide per la prima volta il mare.",
+   "explain": "„Il giorno dopo vide per la prima volta il mare.“"
+  },
+  {
+   "id": "ita-q_irreale-01",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che io – parlare",
+   "answers": [
+    "parlassi",
+    "Parlassi"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "-are: parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero."
+  },
+  {
+   "id": "ita-q_irreale-02",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che lui – credere",
+   "answers": [
+    "credesse",
+    "Credesse"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "-ere: credessi, credessi, credesse, credessimo, credeste, credessero."
+  },
+  {
+   "id": "ita-q_irreale-03",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che noi – finire",
+   "answers": [
+    "finissimo",
+    "Finissimo"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "-ire: finissi, finissi, finisse, finissimo, finiste, finissero."
+  },
+  {
+   "id": "ita-q_irreale-04",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che loro – partire",
+   "answers": [
+    "partissero",
+    "Partissero"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "-ire: partissero."
+  },
+  {
+   "id": "ita-q_irreale-05",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che io – essere",
+   "answers": [
+    "fossi",
+    "Fossi"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "essere: fossi, fossi, fosse, fossimo, foste, fossero."
+  },
+  {
+   "id": "ita-q_irreale-06",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che lui – essere",
+   "answers": [
+    "fosse",
+    "Fosse"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "essere: fosse."
+  },
+  {
+   "id": "ita-q_irreale-07",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che tu – avere",
+   "answers": [
+    "avessi",
+    "Avessi"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "avere ist regelmäßig: avessi, avessi, avesse, avessimo, aveste, avessero."
+  },
+  {
+   "id": "ita-q_irreale-08",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che io – fare",
+   "answers": [
+    "facessi",
+    "Facessi"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "fare → fac-: facessi, facessi, facesse, facessimo, faceste, facessero."
+  },
+  {
+   "id": "ita-q_irreale-09",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che lui – dire",
+   "answers": [
+    "dicesse",
+    "Dicesse"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "dire → dic-: dicessi, dicessi, dicesse, dicessimo, diceste, dicessero."
+  },
+  {
+   "id": "ita-q_irreale-10",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che loro – bere",
+   "answers": [
+    "bevessero",
+    "Bevessero"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "bere → bev-: bevessi … bevessero."
+  },
+  {
+   "id": "ita-q_irreale-11",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che io – dare",
+   "answers": [
+    "dessi",
+    "Dessi"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "dare: dessi, dessi, desse, dessimo, deste, dessero."
+  },
+  {
+   "id": "ita-q_irreale-12",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che lui – stare",
+   "answers": [
+    "stesse",
+    "Stesse"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "stare: stessi, stessi, stesse, stessimo, steste, stessero."
+  },
+  {
+   "id": "ita-q_irreale-13",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che voi – tradurre",
+   "answers": [
+    "traduceste",
+    "Traduceste"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "tradurre → traduc-: traducessi … traduceste, traducessero."
+  },
+  {
+   "id": "ita-q_irreale-14",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che noi – andare",
+   "answers": [
+    "andassimo",
+    "Andassimo"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "andare ist regelmäßig: andassi … andassimo."
+  },
+  {
+   "id": "ita-q_irreale-15",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo imperfetto: che lei – uscire",
+   "answers": [
+    "uscisse",
+    "Uscisse"
+   ],
+   "exact": true,
+   "hint": "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.",
+   "explain": "uscire: uscissi, uscissi, uscisse …"
+  },
+  {
+   "id": "ita-q_irreale-16",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo trapassato: che io – mangiare",
+   "answers": [
+    "avessi mangiato",
+    "Avessi mangiato"
+   ],
+   "exact": true,
+   "hint": "avere oder essere im congiuntivo imperfetto + Partizip.",
+   "explain": "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an."
+  },
+  {
+   "id": "ita-q_irreale-17",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo trapassato: che lui – partire",
+   "answers": [
+    "fosse partito",
+    "Fosse partito"
+   ],
+   "exact": true,
+   "hint": "avere oder essere im congiuntivo imperfetto + Partizip.",
+   "explain": "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an."
+  },
+  {
+   "id": "ita-q_irreale-18",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo trapassato: che noi – vedere",
+   "answers": [
+    "avessimo visto",
+    "Avessimo visto"
+   ],
+   "exact": true,
+   "hint": "avere oder essere im congiuntivo imperfetto + Partizip.",
+   "explain": "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an."
+  },
+  {
+   "id": "ita-q_irreale-19",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo trapassato: che loro – arrivare",
+   "answers": [
+    "fossero arrivati",
+    "Fossero arrivati"
+   ],
+   "exact": true,
+   "hint": "avere oder essere im congiuntivo imperfetto + Partizip.",
+   "explain": "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an."
+  },
+  {
+   "id": "ita-q_irreale-20",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo trapassato: che tu – fare",
+   "answers": [
+    "avessi fatto",
+    "Avessi fatto"
+   ],
+   "exact": true,
+   "hint": "avere oder essere im congiuntivo imperfetto + Partizip.",
+   "explain": "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an."
+  },
+  {
+   "id": "ita-q_irreale-21",
+   "topic": "q_irreale",
+   "format": "short",
+   "q": "Bilde das congiuntivo trapassato: che lei – venire",
+   "answers": [
+    "fosse venuta",
+    "Fosse venuta"
+   ],
+   "exact": true,
+   "hint": "avere oder essere im congiuntivo imperfetto + Partizip.",
+   "explain": "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an."
+  },
+  {
+   "id": "ita-q_irreale-22",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz drückt eine unwahrscheinliche Bedingung in der Gegenwart aus?",
+   "options": [
+    "Se vincessi alla lotteria, comprerei una casa.",
+    "Se vinco alla lotteria, compro una casa.",
+    "Se avessi vinto alla lotteria, avrei comprato una casa.",
+    "Se vincerò alla lotteria, comprerò una casa."
+   ],
+   "answer": 0,
+   "explain": "Der irreale Fall der Gegenwart: se + congiuntivo imperfetto, Hauptsatz im condizionale presente."
+  },
+  {
+   "id": "ita-q_irreale-23",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz drückt eine nicht erfüllte Bedingung in der Vergangenheit aus?",
+   "options": [
+    "Se avessi studiato di più, avrei passato l'esame.",
+    "Se studiassi di più, passerei l'esame.",
+    "Se studio di più, passo l'esame.",
+    "Se studierò di più, passerò l'esame."
+   ],
+   "answer": 0,
+   "explain": "Der irreale Fall der Vergangenheit: se + congiuntivo trapassato, Hauptsatz im condizionale passato."
+  },
+  {
+   "id": "ita-q_irreale-24",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Form ergänzt? „Se io ___ più tempo, leggerei di più.“",
+   "options": [
+    "avessi",
+    "avrei",
+    "ho",
+    "avrò"
+   ],
+   "answer": 0,
+   "explain": "Nach se steht im irrealen Satz niemals das condizionale, sondern das congiuntivo imperfetto: avessi."
+  },
+  {
+   "id": "ita-q_irreale-25",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Form ergänzt? „Se Mia ___ più studiato, avrebbe preso un voto migliore.“",
+   "options": [
+    "avesse",
+    "avrebbe",
+    "aveva",
+    "ha"
+   ],
+   "answer": 0,
+   "explain": "congiuntivo trapassato: avesse studiato."
+  },
+  {
+   "id": "ita-q_irreale-26",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz ist falsch?",
+   "options": [
+    "Se avrei tempo, verrei.",
+    "Se avessi tempo, verrei.",
+    "Se avessi avuto tempo, sarei venuto.",
+    "Se ho tempo, vengo."
+   ],
+   "answer": 0,
+   "explain": "Nach se darf im Bedingungssatz kein condizionale stehen. Richtig: Se avessi tempo, verrei."
+  },
+  {
+   "id": "ita-q_irreale-27",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Konstruktion ist ein Satz der Möglichkeit (Typ 1)?",
+   "options": [
+    "Se piove, restiamo a casa.",
+    "Se piovesse, resteremmo a casa.",
+    "Se fosse piovuto, saremmo rimasti a casa.",
+    "Se piovesse, rimarremmo a casa."
+   ],
+   "answer": 0,
+   "explain": "Reale Bedingung: se + Indikativ Präsens, Hauptsatz im Präsens oder Futur."
+  },
+  {
+   "id": "ita-q_irreale-28",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Antwort passt zum Ratschlag „Se fossi in te, ___ “?",
+   "options": [
+    "parlerei con lui",
+    "parlo con lui",
+    "ho parlato con lui",
+    "parlavo con lui"
+   ],
+   "answer": 0,
+   "explain": "Se fossi in te + condizionale presente: Ratschlag."
+  },
+  {
+   "id": "ita-q_irreale-29",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Form passt? „Vorrei che tu ___ subito.“",
+   "options": [
+    "venissi",
+    "vieni",
+    "venga",
+    "verrai"
+   ],
+   "answer": 0,
+   "explain": "Nach dem condizionale im Hauptsatz (vorrei che) steht das congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_irreale-30",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz bedeutet „Er tut so, als ob er alles wüsste“?",
+   "options": [
+    "Fa come se sapesse tutto.",
+    "Fa come se sa tutto.",
+    "Fa come se saprebbe tutto.",
+    "Fa come se saprà tutto."
+   ],
+   "answer": 0,
+   "explain": "come se verlangt das congiuntivo imperfetto (Gleichzeitigkeit) oder trapassato."
+  },
+  {
+   "id": "ita-q_irreale-31",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz bedeutet „Er sah aus, als wäre er krank gewesen“?",
+   "options": [
+    "Sembrava che fosse stato malato.",
+    "Sembrava che è stato malato.",
+    "Sembra che sia malato.",
+    "Sembrava che sarebbe malato."
+   ],
+   "answer": 0,
+   "explain": "Vorzeitigkeit nach einem Vergangenheitstempus: congiuntivo trapassato (fosse stato)."
+  },
+  {
+   "id": "ita-q_irreale-32",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Wie drückt man den Wunsch „Wenn ich doch mehr Zeit hätte!“ aus?",
+   "options": [
+    "Magari avessi più tempo!",
+    "Magari ho più tempo!",
+    "Magari avrò più tempo!",
+    "Magari avrei più tempo!"
+   ],
+   "answer": 0,
+   "explain": "Magari + congiuntivo imperfetto drückt einen (kaum erfüllbaren) Wunsch aus."
+  },
+  {
+   "id": "ita-q_irreale-33",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz drückt ein Bedauern über die Vergangenheit aus?",
+   "options": [
+    "Magari fossi venuto!",
+    "Magari vengo!",
+    "Magari verrò!",
+    "Magari venissi sempre!"
+   ],
+   "answer": 0,
+   "explain": "Magari + congiuntivo trapassato: „Wäre ich doch gekommen!“"
+  },
+  {
+   "id": "ita-q_irreale-34",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Form passt? „Speravo che tu ___ presto.“",
+   "options": [
+    "tornassi",
+    "torni",
+    "tornerai",
+    "sia tornato"
+   ],
+   "answer": 0,
+   "explain": "Hauptsatz in der Vergangenheit, Gleichzeitigkeit oder Nachzeitigkeit: congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_irreale-35",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Form passt? „Non pensavo che lui ___ già ___.“ (partire)",
+   "options": [
+    "fosse / partito",
+    "sia / partito",
+    "è / partito",
+    "sarebbe / partito"
+   ],
+   "answer": 0,
+   "explain": "Vorzeitigkeit in der Vergangenheit: congiuntivo trapassato."
+  },
+  {
+   "id": "ita-q_irreale-36",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Konjunktion verlangt das congiuntivo imperfetto in „___ fosse tardi, siamo usciti“?",
+   "options": [
+    "Sebbene",
+    "Perché (weil)",
+    "Dopo che",
+    "Mentre"
+   ],
+   "answer": 0,
+   "explain": "sebbene (obwohl) verlangt immer das congiuntivo; nach dem passato prossimo im Hauptsatz kann es imperfetto sein."
+  },
+  {
+   "id": "ita-q_irreale-37",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz ist ein Mischtyp (Bedingung in der Vergangenheit, Folge in der Gegenwart)?",
+   "options": [
+    "Se avessi studiato medicina, ora sarei dottore.",
+    "Se studiassi medicina, sarei dottore.",
+    "Se studio medicina, sarò dottore.",
+    "Se avessi studiato medicina, avrei studiato."
+   ],
+   "answer": 0,
+   "explain": "Gemischter Typ: congiuntivo trapassato (Vergangenheit) + condizionale presente (Folge im Jetzt)."
+  },
+  {
+   "id": "ita-q_irreale-38",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welche Aussage über „se“-Sätze ist richtig?",
+   "options": [
+    "Nach „se“ steht im irrealen Satz das congiuntivo, nie das condizionale.",
+    "Nach „se“ steht immer das Futur.",
+    "Nach „se“ steht immer das passato remoto.",
+    "Nach „se“ steht im Italienischen immer das condizionale."
+   ],
+   "answer": 0,
+   "explain": "Das ist die Hauptregel: se + congiuntivo imperfetto/trapassato."
+  },
+  {
+   "id": "ita-q_irreale-39",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se Ben ___ (avere) più soldi, viaggerebbe in tutto il mondo.",
+   "gaps": [
+    [
+     "avesse",
+     "Avesse"
+    ]
+   ],
+   "exact": true,
+   "explain": "Irrealer Satz der Gegenwart: se + congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_irreale-40",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se noi ___ (partire) prima, saremmo arrivati in tempo.",
+   "gaps": [
+    [
+     "fossimo partiti",
+     "Fossimo partiti"
+    ]
+   ],
+   "exact": true,
+   "explain": "Irrealer Satz der Vergangenheit: se + congiuntivo trapassato: fossimo partiti."
+  },
+  {
+   "id": "ita-q_irreale-41",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se Lea ___ (sapere) la verità, sarebbe molto arrabbiata.",
+   "gaps": [
+    [
+     "sapesse",
+     "Sapesse"
+    ]
+   ],
+   "exact": true,
+   "explain": "se + congiuntivo imperfetto von sapere: sapesse."
+  },
+  {
+   "id": "ita-q_irreale-42",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se io ___ (essere) te, direi tutto ai genitori.",
+   "gaps": [
+    [
+     "fossi",
+     "Fossi"
+    ]
+   ],
+   "exact": true,
+   "explain": "Se io fossi te … (Ratschlag, irreal)."
+  },
+  {
+   "id": "ita-q_irreale-43",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se tu mi ___ (chiamare), sarei venuto subito.",
+   "gaps": [
+    [
+     "avessi chiamato",
+     "Avessi chiamato"
+    ]
+   ],
+   "exact": true,
+   "explain": "congiuntivo trapassato von chiamare."
+  },
+  {
+   "id": "ita-q_irreale-44",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se ___ (fare) bel tempo, andremmo al mare. (Gegenwart, unwahrscheinlich)",
+   "gaps": [
+    [
+     "facesse",
+     "Facesse"
+    ]
+   ],
+   "exact": true,
+   "explain": "se + congiuntivo imperfetto von fare: facesse."
+  },
+  {
+   "id": "ita-q_irreale-45",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Se Mia non ___ (perdere) il treno, sarebbe arrivata puntuale.",
+   "gaps": [
+    [
+     "avesse perso",
+     "Avesse perso",
+     "avesse perduto",
+     "Avesse perduto"
+    ]
+   ],
+   "exact": true,
+   "explain": "perdere hat zwei Partizipien: perso und perduto."
+  },
+  {
+   "id": "ita-q_irreale-46",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze das condizionale: Se avessi tempo, ___ (leggere) un romanzo.",
+   "gaps": [
+    [
+     "leggerei",
+     "Leggerei"
+    ]
+   ],
+   "exact": true,
+   "explain": "Hauptsatz im condizionale presente: leggerei."
+  },
+  {
+   "id": "ita-q_irreale-47",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze das condizionale passato: Se avessi saputo, ___ (restare, io) a casa.",
+   "gaps": [
+    [
+     "sarei rimasto",
+     "Sarei rimasto",
+     "sarei rimasta",
+     "Sarei rimasta"
+    ]
+   ],
+   "exact": true,
+   "explain": "condizionale passato: sarei rimasto/rimasta."
+  },
+  {
+   "id": "ita-q_irreale-48",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Vorrei che voi ___ (capire) il problema.",
+   "gaps": [
+    [
+     "capiste",
+     "Capiste"
+    ]
+   ],
+   "exact": true,
+   "explain": "congiuntivo imperfetto von capire: capissi, capissi, capisse, capissimo, capiste, capissero."
+  },
+  {
+   "id": "ita-q_irreale-49",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Mi sembrava che ___ (nevicare). (gleichzeitig)",
+   "gaps": [
+    [
+     "nevicasse",
+     "Nevicasse"
+    ]
+   ],
+   "exact": true,
+   "explain": "congiuntivo imperfetto von nevicare."
+  },
+  {
+   "id": "ita-q_irreale-50",
+   "topic": "q_irreale",
+   "format": "cloze",
+   "q": "Ergänze: Penso che, se Jonas ___ (dire) la verità, tutto sarebbe diverso.",
+   "gaps": [
+    [
+     "dicesse",
+     "Dicesse"
+    ]
+   ],
+   "exact": true,
+   "explain": "se + congiuntivo imperfetto von dire."
+  },
+  {
+   "id": "ita-q_irreale-51",
+   "topic": "q_irreale",
+   "format": "tf",
+   "q": "Im Satz „Se avrei tempo, verrei“ ist die Zeitenfolge richtig.",
+   "answer": false,
+   "explain": "Nach se steht nicht das condizionale. Richtig: Se avessi tempo, verrei."
+  },
+  {
+   "id": "ita-q_irreale-52",
+   "topic": "q_irreale",
+   "format": "tf",
+   "q": "„Come se“ verlangt im Italienischen das congiuntivo.",
+   "answer": true,
+   "explain": "Fa come se non capisse = Er tut so, als ob er nicht verstünde."
+  },
+  {
+   "id": "ita-q_irreale-53",
+   "topic": "q_irreale",
+   "format": "tf",
+   "q": "„Se fossi in te“ bedeutet „Wenn ich du wäre“.",
+   "answer": true,
+   "explain": "Typische Ratschlagsformel."
+  },
+  {
+   "id": "ita-q_irreale-54",
+   "topic": "q_irreale",
+   "format": "tf",
+   "q": "Das congiuntivo trapassato wird mit dem Indikativ Imperfekt von avere/essere gebildet.",
+   "answer": false,
+   "explain": "Es wird mit dem congiuntivo imperfetto von avere/essere + Partizip gebildet: avessi mangiato."
+  },
+  {
+   "id": "ita-q_irreale-55",
+   "topic": "q_irreale",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Wenn ich mehr Zeit hätte, würde ich mehr lesen.",
+   "items": [
+    "Se",
+    "avessi",
+    "più",
+    "tempo,",
+    "leggerei",
+    "di",
+    "più."
+   ],
+   "explain": "se + congiuntivo imperfetto, condizionale presente."
+  },
+  {
+   "id": "ita-q_irreale-56",
+   "topic": "q_irreale",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Hätte ich es gewusst, wäre ich gekommen.",
+   "items": [
+    "Se",
+    "l'avessi",
+    "saputo,",
+    "sarei",
+    "venuto."
+   ],
+   "explain": "se + congiuntivo trapassato, condizionale passato."
+  },
+  {
+   "id": "ita-q_irreale-57",
+   "topic": "q_irreale",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Ich wünschte, du würdest bleiben.",
+   "items": [
+    "Vorrei",
+    "che",
+    "tu",
+    "restassi."
+   ],
+   "explain": "vorrei che + congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_irreale-58",
+   "topic": "q_irreale",
+   "format": "match",
+   "q": "Ordne die Formen den Typen zu.",
+   "pairs": [
+    [
+     "Se piove, resto a casa.",
+     "reale Bedingung"
+    ],
+    [
+     "Se piovesse, resterei a casa.",
+     "unwahrscheinliche Bedingung in der Gegenwart"
+    ],
+    [
+     "Se fosse piovuto, sarei rimasto a casa.",
+     "nicht erfüllte Bedingung in der Vergangenheit"
+    ]
+   ],
+   "explain": "Drei Typen: Indikativ, congiuntivo imperfetto + condizionale presente, congiuntivo trapassato + condizionale passato."
+  },
+  {
+   "id": "ita-q_irreale-59",
+   "topic": "q_irreale",
+   "format": "match",
+   "q": "Ordne den Infinitiv der Form des congiuntivo imperfetto zu.",
+   "pairs": [
+    [
+     "essere",
+     "fosse"
+    ],
+    [
+     "fare",
+     "facesse"
+    ],
+    [
+     "dire",
+     "dicesse"
+    ],
+    [
+     "bere",
+     "bevesse"
+    ],
+    [
+     "dare",
+     "desse"
+    ]
+   ],
+   "explain": "Unregelmäßig sind besonders essere, dare, stare; fare, dire, bere und tradurre nehmen den alten Stamm fac-, dic-, bev-."
+  },
+  {
+   "id": "ita-q_irreale-60",
+   "topic": "q_irreale",
+   "format": "match",
+   "q": "Ordne den Wunsch dem Satz zu.",
+   "pairs": [
+    [
+     "Wunsch (Gegenwart, kaum erfüllbar)",
+     "Magari fossi più alto!"
+    ],
+    [
+     "Bedauern (Vergangenheit)",
+     "Magari fossi rimasto!"
+    ],
+    [
+     "Ratschlag",
+     "Se fossi in te, aspetterei."
+    ],
+    [
+     "höfliche Bitte",
+     "Vorrei che tu mi aiutassi."
+    ]
+   ],
+   "explain": "Magari + congiuntivo, Se fossi in te + condizionale und Vorrei che + congiuntivo imperfetto: vier typische Verwendungen."
+  },
+  {
+   "id": "ita-q_irreale-61",
+   "topic": "q_irreale",
+   "format": "tf",
+   "q": "„Sembra che Lea sia stanca.“ und „Sembrava che Lea fosse stanca.“ unterscheiden sich in der Zeitstufe des Hauptsatzes.",
+   "answer": true,
+   "explain": "Präsens → congiuntivo presente, Vergangenheit → congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_irreale-62",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welches Verb steht im congiuntivo trapassato?",
+   "options": [
+    "Pensavo che fossero già usciti.",
+    "Pensavo che sarebbero usciti.",
+    "Penso che siano usciti.",
+    "Pensavo che uscivano."
+   ],
+   "answer": 0,
+   "explain": "fossero usciti = congiuntivo trapassato."
+  },
+  {
+   "id": "ita-q_irreale-63",
+   "topic": "q_irreale",
+   "format": "mc",
+   "q": "Welcher Satz mit „sebbene“ ist korrekt?",
+   "options": [
+    "Sebbene fosse stanco, ha continuato a lavorare.",
+    "Sebbene era stanco, ha continuato a lavorare.",
+    "Sebbene sarebbe stanco, ha continuato a lavorare.",
+    "Sebbene sarà stanco, ha continuato a lavorare."
+   ],
+   "answer": 0,
+   "explain": "sebbene + congiuntivo."
+  },
+  {
+   "id": "ita-q_irreale-64",
+   "topic": "q_irreale",
+   "format": "free",
+   "q": "Schreibe 5 Sätze: Was würdest du tun, wenn du ein Jahr lang im Ausland leben könntest? Nutze se + congiuntivo imperfetto und das condizionale.",
+   "model": "Se potessi vivere un anno in Italia, andrei a Torino. Se abitassi lì, frequenterei una scuola italiana e imparerei meglio la lingua. Se avessi tempo libero, visiterei i musei. Se fossi in Italia d'estate, farei il bagno nel mare ogni giorno. Sarei molto contento se i miei amici venissero a trovarmi.",
+   "criteria": [
+    "se + congiuntivo imperfetto korrekt",
+    "condizionale presente im Hauptsatz",
+    "mindestens 4 Bedingungssätze",
+    "verständlich und zusammenhängend"
+   ]
+  },
+  {
+   "id": "ita-q_irreale-65",
+   "topic": "q_irreale",
+   "format": "free",
+   "q": "Beschreibe in 4 bis 5 Sätzen, was du in der Schulzeit anders gemacht hättest (Typ 3).",
+   "model": "Se avessi studiato di più in prima media, avrei avuto voti migliori. Se avessi iniziato prima a imparare l'italiano, adesso parlerei meglio. Se fossi andato più spesso in biblioteca, avrei letto più libri. Se avessi chiesto aiuto, non avrei avuto tanti problemi.",
+   "criteria": [
+    "congiuntivo trapassato korrekt",
+    "condizionale passato im Hauptsatz",
+    "mindestens 3 Sätze",
+    "Formen von avere/essere passend"
+   ]
+  },
+  {
+   "id": "ita-q_sintassi-01",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Was drückt das gerundio in „Camminando, ascolto la musica“ aus?",
+   "options": [
+    "Gleichzeitigkeit",
+    "Vorzeitigkeit",
+    "Nachzeitigkeit",
+    "einen Wunsch"
+   ],
+   "answer": 0,
+   "explain": "Das gerundio presente beschreibt eine Handlung, die gleichzeitig zur Haupthandlung geschieht."
+  },
+  {
+   "id": "ita-q_sintassi-02",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz bedeutet „Weil ich krank war, blieb ich zu Hause“?",
+   "options": [
+    "Essendo malato, sono rimasto a casa.",
+    "Essere malato, sono rimasto a casa.",
+    "Malato essendo, rimasto a casa.",
+    "Sono stato malato, rimasto a casa."
+   ],
+   "answer": 0,
+   "explain": "Das gerundio kann einen Grund ausdrücken (kausal): Essendo malato = Poiché ero malato."
+  },
+  {
+   "id": "ita-q_sintassi-03",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Wie bildet man das gerundio passato?",
+   "options": [
+    "avendo/essendo + Partizip",
+    "avere/essere + gerundio",
+    "stando + Partizip",
+    "ando/endo + Partizip"
+   ],
+   "answer": 0,
+   "explain": "Avendo finito il lavoro, Mia è uscita. Essendo arrivati tardi, …"
+  },
+  {
+   "id": "ita-q_sintassi-04",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz verwendet das gerundio richtig als Bedingung?",
+   "options": [
+    "Studiando di più, potresti migliorare.",
+    "Studiare di più, potresti migliorare.",
+    "Studiato di più, potresti migliorare.",
+    "Studi di più, potresti migliorare."
+   ],
+   "answer": 0,
+   "explain": "Studiando di più = Se studiassi di più."
+  },
+  {
+   "id": "ita-q_sintassi-05",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Was ist die Bedeutung von „Avendo finito i compiti, Jonas è uscito“?",
+   "options": [
+    "Nachdem Jonas die Hausaufgaben beendet hatte, ging er hinaus.",
+    "Weil Jonas hinausging, beendete er die Hausaufgaben.",
+    "Während Jonas die Hausaufgaben machte, ging er hinaus.",
+    "Obwohl Jonas die Hausaufgaben beendet hatte, ging er hinaus."
+   ],
+   "answer": 0,
+   "explain": "gerundio passato: Vorzeitigkeit."
+  },
+  {
+   "id": "ita-q_sintassi-06",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz verwendet das Partizip als Verkürzung eines Nebensatzes?",
+   "options": [
+    "Finito il film, siamo usciti.",
+    "Finendo il film, siamo usciti.",
+    "Finire il film, siamo usciti.",
+    "Finiscono il film, siamo usciti."
+   ],
+   "answer": 0,
+   "explain": "Partizipialkonstruktion: Finito il film = Dopo che il film era finito."
+  },
+  {
+   "id": "ita-q_sintassi-07",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Form passt? „___ la lettera, Lea la spedì.“ (nachdem sie geschrieben hatte)",
+   "options": [
+    "Scritta",
+    "Scrivendo",
+    "Scrivere",
+    "Scrisse"
+   ],
+   "answer": 0,
+   "explain": "Das Partizip stimmt mit dem Bezugswort (la lettera) überein: scritta."
+  },
+  {
+   "id": "ita-q_sintassi-08",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Infinitivkonstruktion drückt Vorzeitigkeit aus?",
+   "options": [
+    "Dopo aver mangiato, sono uscito.",
+    "Prima di mangiare, sono uscito.",
+    "Per mangiare, sono uscito.",
+    "Senza mangiare, sono uscito."
+   ],
+   "answer": 0,
+   "explain": "dopo + infinito passato (aver mangiato / essere partito)."
+  },
+  {
+   "id": "ita-q_sintassi-09",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Was bedeutet „Prima di uscire, spegni la luce“?",
+   "options": [
+    "Bevor du hinausgehst, mach das Licht aus.",
+    "Nachdem du hinausgegangen bist, mach das Licht aus.",
+    "Weil du hinausgehst, mach das Licht aus.",
+    "Wenn du das Licht ausmachst, gehst du hinaus."
+   ],
+   "answer": 0,
+   "explain": "prima di + Infinitiv, wenn beide Handlungen dasselbe Subjekt haben."
+  },
+  {
+   "id": "ita-q_sintassi-10",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Form ist richtig? „Prima che tu ___, ti chiamo.“",
+   "options": [
+    "parta",
+    "parti",
+    "partirai",
+    "partissi"
+   ],
+   "answer": 0,
+   "explain": "prima che (+ anderes Subjekt) verlangt immer das congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-11",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz mit „senza“ ist richtig?",
+   "options": [
+    "Sono uscito senza salutare.",
+    "Sono uscito senza che salutare.",
+    "Sono uscito senza salutando.",
+    "Sono uscito senza ho salutato."
+   ],
+   "answer": 0,
+   "explain": "senza + Infinitiv bei gleichem Subjekt; bei verschiedenen Subjekten senza che + congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-12",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Relativsatz ist richtig? „La ragazza ___ parlo è italiana.“",
+   "options": [
+    "con cui",
+    "che",
+    "il quale",
+    "cui con"
+   ],
+   "answer": 0,
+   "explain": "Nach einer Präposition steht cui (oder il quale mit Artikel): la ragazza con cui parlo."
+  },
+  {
+   "id": "ita-q_sintassi-13",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welches Relativpronomen drückt Besitz aus („dessen/deren“)?",
+   "options": [
+    "il cui",
+    "che",
+    "quale",
+    "dove"
+   ],
+   "answer": 0,
+   "explain": "Il ragazzo il cui padre è medico = der Junge, dessen Vater Arzt ist. Der Artikel richtet sich nach dem Besitztum (padre)."
+  },
+  {
+   "id": "ita-q_sintassi-14",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz mit „cui“ ist richtig?",
+   "options": [
+    "L'autrice, la cui opera ho letto, vive a Roma.",
+    "L'autrice, che opera ho letto, vive a Roma.",
+    "L'autrice, cui la opera ho letto, vive a Roma.",
+    "L'autrice, dove opera ho letto, vive a Roma."
+   ],
+   "answer": 0,
+   "explain": "la cui opera: der Artikel richtet sich nach dem Besitztum (l'opera → la)."
+  },
+  {
+   "id": "ita-q_sintassi-15",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welches Pronomen steht für „das, was“?",
+   "options": [
+    "quello che / ciò che",
+    "chi",
+    "cui",
+    "dove"
+   ],
+   "answer": 0,
+   "explain": "Ciò che dici è vero = Das, was du sagst, ist wahr."
+  },
+  {
+   "id": "ita-q_sintassi-16",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Bedeutung hat „chi“ in „Chi studia, impara“?",
+   "options": [
+    "Wer",
+    "Welcher",
+    "Dessen",
+    "Wo"
+   ],
+   "answer": 0,
+   "explain": "chi = wer / derjenige, der (ohne Bezugswort)."
+  },
+  {
+   "id": "ita-q_sintassi-17",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Form passt? „Il libro ___ ti ho parlato è bellissimo.“",
+   "options": [
+    "di cui",
+    "che",
+    "quale",
+    "dove"
+   ],
+   "answer": 0,
+   "explain": "parlare di qualcosa → di cui."
+  },
+  {
+   "id": "ita-q_sintassi-18",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Form passt? „La città ___ sono nato è piccola.“",
+   "options": [
+    "in cui",
+    "che",
+    "il cui",
+    "chi"
+   ],
+   "answer": 0,
+   "explain": "nascere in: la città in cui sono nato."
+  },
+  {
+   "id": "ita-q_sintassi-19",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz steht im Passiv?",
+   "options": [
+    "La lettera è stata scritta da Mia.",
+    "Mia ha scritto la lettera.",
+    "Mia scrive una lettera.",
+    "Mia scrisse la lettera."
+   ],
+   "answer": 0,
+   "explain": "essere + Partizip (+ da + Handelnder)."
+  },
+  {
+   "id": "ita-q_sintassi-20",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welches Hilfsverb kann im Passiv des Präsens/Imperfekts ersatzweise stehen?",
+   "options": [
+    "venire",
+    "avere",
+    "stare",
+    "fare"
+   ],
+   "answer": 0,
+   "explain": "Il libro viene letto da molti = Il libro è letto da molti."
+  },
+  {
+   "id": "ita-q_sintassi-21",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Was drückt „andare + Partizip“ oft aus?",
+   "options": [
+    "Notwendigkeit („muss … werden“)",
+    "Wunsch",
+    "Vergangenheit",
+    "Zufall"
+   ],
+   "answer": 0,
+   "explain": "Il lavoro va finito domani = Die Arbeit muss morgen beendet werden."
+  },
+  {
+   "id": "ita-q_sintassi-22",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Wie lautet der Aktivsatz zu „La casa è stata costruita dai Romani“?",
+   "options": [
+    "I Romani hanno costruito la casa.",
+    "I Romani costruiscono la casa.",
+    "I Romani costruirono casa.",
+    "La casa costruì i Romani."
+   ],
+   "answer": 0,
+   "explain": "Passiv im passato prossimo ↔ Aktiv im passato prossimo."
+  },
+  {
+   "id": "ita-q_sintassi-23",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Konjunktion drückt einen Gegensatz („wohingegen“) aus?",
+   "options": [
+    "mentre",
+    "perché",
+    "affinché",
+    "quindi"
+   ],
+   "answer": 0,
+   "explain": "mentre kann zeitlich („während“) oder adversativ („wohingegen“) sein."
+  },
+  {
+   "id": "ita-q_sintassi-24",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Konjunktion drückt eine Folge aus?",
+   "options": [
+    "perciò",
+    "sebbene",
+    "nonostante",
+    "purché"
+   ],
+   "answer": 0,
+   "explain": "perciò, quindi, di conseguenza = deshalb."
+  },
+  {
+   "id": "ita-q_sintassi-25",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Konjunktion verlangt das congiuntivo (Bedingung)?",
+   "options": [
+    "purché",
+    "perché (weil)",
+    "quando",
+    "poiché"
+   ],
+   "answer": 0,
+   "explain": "purché (vorausgesetzt dass), benché, sebbene, nonostante (che), a meno che verlangen das congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-26",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Konjunktion drückt einen Grund aus?",
+   "options": [
+    "siccome",
+    "benché",
+    "affinché",
+    "tuttavia"
+   ],
+   "answer": 0,
+   "explain": "siccome, poiché, dato che = weil/da."
+  },
+  {
+   "id": "ita-q_sintassi-27",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Satz verwendet „nonostante“ richtig?",
+   "options": [
+    "Nonostante piovesse, siamo usciti.",
+    "Nonostante pioveva, siamo usciti.",
+    "Nonostante pioverebbe, siamo usciti.",
+    "Nonostante pioverà, siamo usciti."
+   ],
+   "answer": 0,
+   "explain": "nonostante (che) + congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-28",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Was bedeutet „tuttavia“?",
+   "options": [
+    "dennoch, trotzdem",
+    "deshalb",
+    "außerdem",
+    "zuerst"
+   ],
+   "answer": 0,
+   "explain": "tuttavia, comunque, eppure sind adversative Konnektoren."
+  },
+  {
+   "id": "ita-q_sintassi-29",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Konnektor passt zu einem Beispiel?",
+   "options": [
+    "ad esempio",
+    "invece",
+    "infine",
+    "nonostante"
+   ],
+   "answer": 0,
+   "explain": "ad esempio / per esempio = zum Beispiel."
+  },
+  {
+   "id": "ita-q_sintassi-30",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Konnektor leitet den Schluss eines Textes ein?",
+   "options": [
+    "in conclusione",
+    "per prima cosa",
+    "all'inizio",
+    "da un lato"
+   ],
+   "answer": 0,
+   "explain": "in conclusione, infine, per concludere = zum Schluss."
+  },
+  {
+   "id": "ita-q_sintassi-31",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welcher Konnektor drückt eine zusätzliche Information aus?",
+   "options": [
+    "inoltre",
+    "tuttavia",
+    "invece",
+    "altrimenti"
+   ],
+   "answer": 0,
+   "explain": "inoltre, per di più, oltre a ciò = außerdem."
+  },
+  {
+   "id": "ita-q_sintassi-32",
+   "topic": "q_sintassi",
+   "format": "mc",
+   "q": "Welche Aussage über „si passivante“ ist richtig?",
+   "options": [
+    "In „Qui si parlano due lingue“ richtet sich das Verb nach dem Nomen.",
+    "Das Verb steht immer im Singular.",
+    "Es gibt kein Passiv mit si.",
+    "Es kann nur bei essere stehen."
+   ],
+   "answer": 0,
+   "explain": "si + 3. Person, Verb stimmt mit dem Bezugswort überein: si parla italiano, si parlano due lingue."
+  },
+  {
+   "id": "ita-q_sintassi-33",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das gerundio: ___ (leggere) il giornale, ho scoperto una notizia interessante.",
+   "gaps": [
+    [
+     "Leggendo",
+     "leggendo"
+    ]
+   ],
+   "exact": true,
+   "explain": "-ere → -endo: leggendo."
+  },
+  {
+   "id": "ita-q_sintassi-34",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das gerundio passato: ___ (finire) l'esame, Ben era felice.",
+   "gaps": [
+    [
+     "Avendo finito",
+     "avendo finito"
+    ]
+   ],
+   "exact": true,
+   "explain": "avendo + Partizip."
+  },
+  {
+   "id": "ita-q_sintassi-35",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das gerundio passato: ___ (arrivare) in ritardo, Mia ha perso l'inizio del film.",
+   "gaps": [
+    [
+     "Essendo arrivata",
+     "essendo arrivata"
+    ]
+   ],
+   "exact": true,
+   "explain": "essendo + Partizip (angepasst)."
+  },
+  {
+   "id": "ita-q_sintassi-36",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das Relativpronomen: L'amico ___ ti ho presentato è di Torino.",
+   "gaps": [
+    [
+     "che",
+     "Che"
+    ]
+   ],
+   "exact": true,
+   "explain": "Direktes Objekt → che."
+  },
+  {
+   "id": "ita-q_sintassi-37",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das Relativpronomen: La scuola ___ studio è molto vecchia.",
+   "gaps": [
+    [
+     "in cui",
+     "In cui",
+     "dove",
+     "Dove"
+    ]
+   ],
+   "exact": true,
+   "explain": "Ortsangabe: in cui oder dove."
+  },
+  {
+   "id": "ita-q_sintassi-38",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das Relativpronomen: Il motivo per ___ ti scrivo è importante.",
+   "gaps": [
+    [
+     "cui",
+     "Cui"
+    ]
+   ],
+   "exact": true,
+   "explain": "per cui = weshalb / aus dem."
+  },
+  {
+   "id": "ita-q_sintassi-39",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das Passiv: Il castello ___ (costruire) nel 1200. Nutze essere im passato prossimo, 3. Person Singular.",
+   "gaps": [
+    [
+     "è stato costruito",
+     "È stato costruito"
+    ]
+   ],
+   "exact": true,
+   "explain": "essere + stato + Partizip, an il castello angepasst."
+  },
+  {
+   "id": "ita-q_sintassi-40",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze das Passiv: Le foto ___ (fare) da Lea. Nutze essere im passato prossimo.",
+   "gaps": [
+    [
+     "sono state fatte",
+     "Sono state fatte"
+    ]
+   ],
+   "exact": true,
+   "explain": "Weibliches Plural-Subjekt: state fatte."
+  },
+  {
+   "id": "ita-q_sintassi-41",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze mit venire: Il giornale ___ (leggere) da molte persone. Nutze venire im Präsens.",
+   "gaps": [
+    [
+     "viene letto",
+     "Viene letto"
+    ]
+   ],
+   "exact": true,
+   "explain": "venire + Partizip."
+  },
+  {
+   "id": "ita-q_sintassi-42",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze: ___ che piova, usciamo comunque. (obwohl)",
+   "gaps": [
+    [
+     "Benché",
+     "benché",
+     "Sebbene",
+     "sebbene",
+     "Nonostante",
+     "nonostante"
+    ]
+   ],
+   "exact": true,
+   "explain": "benché/sebbene/nonostante + congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-43",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze: Ti presto il libro, ___ tu me lo renda presto. (vorausgesetzt dass)",
+   "gaps": [
+    [
+     "purché",
+     "Purché",
+     "a patto che",
+     "A patto che"
+    ]
+   ],
+   "exact": true,
+   "explain": "purché + congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-44",
+   "topic": "q_sintassi",
+   "format": "cloze",
+   "q": "Ergänze: Lea studia molto, ___ ha ottenuto un ottimo voto. (deshalb)",
+   "gaps": [
+    [
+     "perciò",
+     "Perciò",
+     "quindi",
+     "Quindi",
+     "così",
+     "Così"
+    ]
+   ],
+   "exact": true,
+   "explain": "perciò/quindi: Folge."
+  },
+  {
+   "id": "ita-q_sintassi-45",
+   "topic": "q_sintassi",
+   "format": "tf",
+   "q": "Das gerundio kann im Italienischen auch Grund und Bedingung ausdrücken.",
+   "answer": true,
+   "explain": "Neben Gleichzeitigkeit auch kausal (essendo stanco) und konditional (studiando di più)."
+  },
+  {
+   "id": "ita-q_sintassi-46",
+   "topic": "q_sintassi",
+   "format": "tf",
+   "q": "Der Artikel in „il cui“ richtet sich nach dem Bezugswort (dem Besitzer).",
+   "answer": false,
+   "explain": "Er richtet sich nach dem Besitztum (dem Nomen nach cui): la ragazza il cui libro, il ragazzo la cui madre."
+  },
+  {
+   "id": "ita-q_sintassi-47",
+   "topic": "q_sintassi",
+   "format": "tf",
+   "q": "Die Passivform „Il libro è stato letto“ verlangt das Hilfsverb essere im passato prossimo.",
+   "answer": true,
+   "explain": "è stato letto."
+  },
+  {
+   "id": "ita-q_sintassi-48",
+   "topic": "q_sintassi",
+   "format": "tf",
+   "q": "„Dopo aver mangiato“ drückt aus, dass das Essen nach der anderen Handlung geschah.",
+   "answer": false,
+   "explain": "Es drückt Vorzeitigkeit aus: Das Essen geschah zuerst."
+  },
+  {
+   "id": "ita-q_sintassi-49",
+   "topic": "q_sintassi",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Nachdem sie angekommen war, rief Lea ihre Mutter an.",
+   "items": [
+    "Dopo",
+    "essere",
+    "arrivata,",
+    "Lea",
+    "ha",
+    "chiamato",
+    "sua",
+    "madre."
+   ],
+   "explain": "dopo + infinito passato."
+  },
+  {
+   "id": "ita-q_sintassi-50",
+   "topic": "q_sintassi",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Das Buch, dessen Autor ich kenne, ist sehr spannend.",
+   "items": [
+    "Il",
+    "libro,",
+    "il",
+    "cui",
+    "autore",
+    "conosco,",
+    "è",
+    "molto",
+    "avvincente."
+   ],
+   "explain": "il cui + Nomen: Der Artikel richtet sich nach dem Besitztum (autore → il)."
+  },
+  {
+   "id": "ita-q_sintassi-51",
+   "topic": "q_sintassi",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Obwohl es spät war, arbeitete er weiter.",
+   "items": [
+    "Benché",
+    "fosse",
+    "tardi,",
+    "continuò",
+    "a",
+    "lavorare."
+   ],
+   "explain": "benché + congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-52",
+   "topic": "q_sintassi",
+   "format": "match",
+   "q": "Ordne den Konnektor seiner Funktion zu.",
+   "pairs": [
+    [
+     "inoltre",
+     "Ergänzung"
+    ],
+    [
+     "tuttavia",
+     "Gegensatz"
+    ],
+    [
+     "perciò",
+     "Folge"
+    ],
+    [
+     "siccome",
+     "Grund"
+    ],
+    [
+     "ad esempio",
+     "Beispiel"
+    ]
+   ],
+   "explain": "Konnektoren machen aus einzelnen Sätzen einen zusammenhängenden Text."
+  },
+  {
+   "id": "ita-q_sintassi-53",
+   "topic": "q_sintassi",
+   "format": "match",
+   "q": "Ordne die Bedeutung dem Konnektor zu.",
+   "pairs": [
+    [
+     "obwohl",
+     "benché"
+    ],
+    [
+     "damit",
+     "affinché"
+    ],
+    [
+     "bevor",
+     "prima che"
+    ],
+    [
+     "ohne dass",
+     "senza che"
+    ],
+    [
+     "vorausgesetzt dass",
+     "purché"
+    ]
+   ],
+   "explain": "Alle diese Konjunktionen verlangen das congiuntivo."
+  },
+  {
+   "id": "ita-q_sintassi-54",
+   "topic": "q_sintassi",
+   "format": "match",
+   "q": "Ordne Satz und Konstruktion zu.",
+   "pairs": [
+    [
+     "Essendo stanco, è andato a letto.",
+     "gerundio"
+    ],
+    [
+     "Finito il lavoro, è uscito.",
+     "Partizip"
+    ],
+    [
+     "Dopo aver mangiato, è uscito.",
+     "infinito passato"
+    ],
+    [
+     "La casa viene venduta.",
+     "Passiv mit venire"
+    ]
+   ],
+   "explain": "Vier Möglichkeiten, Nebensätze zu verkürzen oder umzuformen."
+  },
+  {
+   "id": "ita-q_sintassi-55",
+   "topic": "q_sintassi",
+   "format": "match",
+   "q": "Ordne die Relativpronomen zu.",
+   "pairs": [
+    [
+     "Objekt (direkt)",
+     "che"
+    ],
+    [
+     "mit Präposition",
+     "cui"
+    ],
+    [
+     "Besitz",
+     "il cui"
+    ],
+    [
+     "ohne Bezugswort",
+     "chi"
+    ]
+   ],
+   "explain": "Die vier Grundmuster der Relativsätze."
+  },
+  {
+   "id": "ita-q_sintassi-56",
+   "topic": "q_sintassi",
+   "format": "free",
+   "q": "Schreibe einen kurzen zusammenhängenden Text (5 bis 6 Sätze) über Vor- und Nachteile von Smartphones in der Schule. Nutze mindestens drei Konnektoren und einen Relativsatz.",
+   "model": "Gli smartphone sono molto utili a scuola, perché permettono di cercare informazioni velocemente. Inoltre, gli studenti possono usare app che aiutano a imparare le lingue. Tuttavia, il telefono può anche distrarre, e spesso gli alunni controllano i messaggi invece di ascoltare. Per questo motivo molte scuole, in cui si usano i tablet, vietano il cellulare in classe. In conclusione, credo che il telefono sia utile, purché venga usato con attenzione.",
+   "criteria": [
+    "mindestens drei Konnektoren",
+    "Relativsatz korrekt",
+    "congiuntivo oder gerundio sinnvoll",
+    "klare Gliederung (Einleitung, Argumente, Schluss)"
+   ]
+  },
+  {
+   "id": "ita-q_giovani-01",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „die Zukunft“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il futuro",
+    "Il futuro"
+   ],
+   "exact": true,
+   "explain": "„die Zukunft“ heißt auf Italienisch „il futuro“."
+  },
+  {
+   "id": "ita-q_giovani-02",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „la maturità“ auf Deutsch?",
+   "answers": [
+    "das Abitur (Italien)",
+    "Abitur",
+    "Abschlussprüfung",
+    "Reifeprüfung"
+   ],
+   "explain": "„la maturità“ bedeutet „das Abitur (Italien)“."
+  },
+  {
+   "id": "ita-q_giovani-03",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „die Universität“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'università",
+    "L'università",
+    "l’università",
+    "L’università"
+   ],
+   "exact": true,
+   "explain": "„die Universität“ heißt auf Italienisch „l'università“."
+  },
+  {
+   "id": "ita-q_giovani-04",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „la laurea“ auf Deutsch?",
+   "answers": [
+    "der Hochschulabschluss",
+    "Hochschulabschluss",
+    "Studienabschluss",
+    "Abschluss",
+    "Universitätsabschluss"
+   ],
+   "explain": "„la laurea“ bedeutet „der Hochschulabschluss“."
+  },
+  {
+   "id": "ita-q_giovani-05",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „das Stipendium“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la borsa di studio",
+    "La borsa di studio"
+   ],
+   "exact": true,
+   "explain": "„das Stipendium“ heißt auf Italienisch „la borsa di studio“."
+  },
+  {
+   "id": "ita-q_giovani-06",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „il tirocinio“ auf Deutsch?",
+   "answers": [
+    "das Praktikum",
+    "Praktikum"
+   ],
+   "explain": "„il tirocinio“ bedeutet „das Praktikum“."
+  },
+  {
+   "id": "ita-q_giovani-07",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „die Freundschaft“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'amicizia",
+    "L'amicizia",
+    "l’amicizia",
+    "L’amicizia"
+   ],
+   "exact": true,
+   "explain": "„die Freundschaft“ heißt auf Italienisch „l'amicizia“."
+  },
+  {
+   "id": "ita-q_giovani-08",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „la fiducia“ auf Deutsch?",
+   "answers": [
+    "das Vertrauen",
+    "Vertrauen"
+   ],
+   "explain": "„la fiducia“ bedeutet „das Vertrauen“."
+  },
+  {
+   "id": "ita-q_giovani-09",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „das Ehrenamt, die ehrenamtliche Arbeit“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il volontariato",
+    "Il volontariato"
+   ],
+   "exact": true,
+   "explain": "„das Ehrenamt, die ehrenamtliche Arbeit“ heißt auf Italienisch „il volontariato“."
+  },
+  {
+   "id": "ita-q_giovani-10",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „l'adolescente“ auf Deutsch?",
+   "answers": [
+    "der Jugendliche, die Jugendliche",
+    "Jugendlicher",
+    "Jugendliche",
+    "Teenager"
+   ],
+   "explain": "„l'adolescente“ bedeutet „der Jugendliche, die Jugendliche“."
+  },
+  {
+   "id": "ita-q_giovani-11",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „die Unabhängigkeit, Selbstständigkeit“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'indipendenza",
+    "L'indipendenza",
+    "l’indipendenza",
+    "L’indipendenza"
+   ],
+   "exact": true,
+   "explain": "„die Unabhängigkeit, Selbstständigkeit“ heißt auf Italienisch „l'indipendenza“."
+  },
+  {
+   "id": "ita-q_giovani-12",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „la scelta“ auf Deutsch?",
+   "answers": [
+    "die Wahl, die Entscheidung",
+    "Wahl",
+    "Entscheidung"
+   ],
+   "explain": "„la scelta“ bedeutet „die Wahl, die Entscheidung“."
+  },
+  {
+   "id": "ita-q_giovani-13",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Wie heißt „der Gleichaltrige“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il coetaneo",
+    "Il coetaneo"
+   ],
+   "exact": true,
+   "explain": "„der Gleichaltrige“ heißt auf Italienisch „il coetaneo“."
+  },
+  {
+   "id": "ita-q_giovani-14",
+   "topic": "q_giovani",
+   "format": "short",
+   "q": "Was bedeutet „il rapporto“ auf Deutsch?",
+   "answers": [
+    "die Beziehung, das Verhältnis",
+    "Beziehung",
+    "Verhältnis"
+   ],
+   "explain": "„il rapporto“ bedeutet „die Beziehung, das Verhältnis“."
+  },
+  {
+   "id": "ita-q_giovani-15",
+   "topic": "q_giovani",
+   "format": "match",
+   "q": "Wortschatz Jugend und Zukunft, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il futuro",
+     "die Zukunft"
+    ],
+    [
+     "la maturità",
+     "das Abitur (Italien)"
+    ],
+    [
+     "l'università",
+     "die Universität"
+    ],
+    [
+     "la laurea",
+     "der Hochschulabschluss"
+    ],
+    [
+     "la borsa di studio",
+     "das Stipendium"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_giovani-16",
+   "topic": "q_giovani",
+   "format": "match",
+   "q": "Wortschatz Jugend und Zukunft, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il tirocinio",
+     "das Praktikum"
+    ],
+    [
+     "l'amicizia",
+     "die Freundschaft"
+    ],
+    [
+     "la fiducia",
+     "das Vertrauen"
+    ],
+    [
+     "il volontariato",
+     "das Ehrenamt, die ehrenamtliche Arbeit"
+    ],
+    [
+     "l'adolescente",
+     "der Jugendliche, die Jugendliche"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_giovani-17",
+   "topic": "q_giovani",
+   "format": "match",
+   "q": "Wortschatz Jugend und Zukunft, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "l'indipendenza",
+     "die Unabhängigkeit, Selbstständigkeit"
+    ],
+    [
+     "la scelta",
+     "die Wahl, die Entscheidung"
+    ],
+    [
+     "il coetaneo",
+     "der Gleichaltrige"
+    ],
+    [
+     "il rapporto",
+     "die Beziehung, das Verhältnis"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_giovani-18",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Wie heißt die Abschlussprüfung am Ende der italienischen Oberschule?",
+   "options": [
+    "l'esame di maturità",
+    "la licenza media",
+    "la laurea",
+    "il concorso"
+   ],
+   "answer": 0,
+   "explain": "Die maturità schließt nach fünf Jahren die scuola secondaria di secondo grado ab (meist mit 18 oder 19 Jahren)."
+  },
+  {
+   "id": "ita-q_giovani-19",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Wie lange dauert in Italien der Besuch der Oberschule (scuola secondaria di secondo grado) normalerweise?",
+   "options": [
+    "fünf Jahre",
+    "drei Jahre",
+    "sieben Jahre",
+    "acht Jahre"
+   ],
+   "answer": 0,
+   "explain": "Fünf Jahre, etwa von 14 bis 19 Jahren."
+  },
+  {
+   "id": "ita-q_giovani-20",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welcher Abschluss folgt in Italien auf die „laurea triennale“?",
+   "options": [
+    "la laurea magistrale",
+    "la maturità",
+    "la licenza media",
+    "l'apprendistato"
+   ],
+   "answer": 0,
+   "explain": "Das Studium ist gestuft: laurea triennale (3 Jahre), laurea magistrale (2 Jahre)."
+  },
+  {
+   "id": "ita-q_giovani-21",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Was ist das Programm „Erasmus“?",
+   "options": [
+    "ein Austauschprogramm für Studierende in Europa",
+    "eine italienische Partei",
+    "ein Fußballverein",
+    "eine Sprachprüfung"
+   ],
+   "answer": 0,
+   "explain": "Erasmus ermöglicht ein Auslandssemester an einer Partneruniversität."
+  },
+  {
+   "id": "ita-q_giovani-22",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welcher Satz drückt einen Studienwunsch für die Zukunft aus?",
+   "options": [
+    "Dopo la maturità vorrei studiare medicina.",
+    "Ieri ho studiato medicina.",
+    "Studiavo medicina da piccola.",
+    "Avrei studiato medicina."
+   ],
+   "answer": 0,
+   "explain": "vorrei + Infinitiv: höflicher Wunsch für die Zukunft."
+  },
+  {
+   "id": "ita-q_giovani-23",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Antwort passt auf „Che cosa farai dopo il liceo?“",
+   "options": [
+    "Credo che andrò a studiare all'estero.",
+    "Sono andata al mare.",
+    "Ho fatto l'esame ieri.",
+    "Studiavo molto."
+   ],
+   "answer": 0,
+   "explain": "Frage im Futur, Antwort im Futur (andrò)."
+  },
+  {
+   "id": "ita-q_giovani-24",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Form passt? „Se potessi, ___ un anno all'estero.“",
+   "options": [
+    "passerei",
+    "passo",
+    "passai",
+    "passerò"
+   ],
+   "answer": 0,
+   "explain": "Irreale Bedingung → condizionale presente."
+  },
+  {
+   "id": "ita-q_giovani-25",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welcher Ausdruck bedeutet „volljährig werden“?",
+   "options": [
+    "diventare maggiorenne",
+    "diventare minorenne",
+    "diventare anziano",
+    "diventare studente"
+   ],
+   "answer": 0,
+   "explain": "In Italien ist man mit 18 Jahren maggiorenne."
+  },
+  {
+   "id": "ita-q_giovani-26",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welches Wort passt zu „un amico su cui si può contare“?",
+   "options": [
+    "fidato",
+    "sconosciuto",
+    "lontano",
+    "assente"
+   ],
+   "answer": 0,
+   "explain": "un amico fidato = ein vertrauenswürdiger Freund."
+  },
+  {
+   "id": "ita-q_giovani-27",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Was bedeutet „essere al passo con i tempi“?",
+   "options": [
+    "mit der Zeit gehen",
+    "zu spät kommen",
+    "viel Zeit haben",
+    "die Zeit vertreiben"
+   ],
+   "answer": 0,
+   "explain": "Redewendung: sich auf dem neuesten Stand halten."
+  },
+  {
+   "id": "ita-q_giovani-28",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welcher Ausdruck beschreibt ein wachsendes Gefühl von Unabhängigkeit?",
+   "options": [
+    "sentirsi più autonomi",
+    "sentirsi più stanchi",
+    "sentirsi più piccoli",
+    "sentirsi più soli"
+   ],
+   "answer": 0,
+   "explain": "autonomo = selbstständig."
+  },
+  {
+   "id": "ita-q_giovani-29",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welcher Satz formuliert eine Meinung höflich?",
+   "options": [
+    "A mio avviso, i giovani hanno più possibilità di prima.",
+    "Tu sbagli sempre.",
+    "Non mi importa niente.",
+    "Zitto!"
+   ],
+   "answer": 0,
+   "explain": "a mio avviso, secondo me, mi sembra che … leiten Meinungen ein."
+  },
+  {
+   "id": "ita-q_giovani-30",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welches Verb passt? „I giovani d'oggi ___ molte più informazioni di una volta.“",
+   "options": [
+    "hanno",
+    "avevano avuto",
+    "avranno avuto",
+    "avessero"
+   ],
+   "answer": 0,
+   "explain": "Feststellung im Präsens: avere."
+  },
+  {
+   "id": "ita-q_giovani-31",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Aussage passt zu „una volta“ im Satz „Una volta si scriveva a mano“?",
+   "options": [
+    "früher",
+    "einmal im Jahr",
+    "manchmal",
+    "bald"
+   ],
+   "answer": 0,
+   "explain": "una volta bedeutet hier „früher“; dazu passt das imperfetto."
+  },
+  {
+   "id": "ita-q_giovani-32",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Zeit passt für Gewohnheiten in der Vergangenheit („früher“)?",
+   "options": [
+    "imperfetto",
+    "passato remoto",
+    "futuro",
+    "congiuntivo presente"
+   ],
+   "answer": 0,
+   "explain": "I nonni vivevano in campagna e andavano a scuola a piedi."
+  },
+  {
+   "id": "ita-q_giovani-33",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welches Wort bedeutet „Generation“?",
+   "options": [
+    "la generazione",
+    "la regione",
+    "la religione",
+    "la relazione"
+   ],
+   "answer": 0,
+   "explain": "Achtung auf ähnlich klingende Wörter."
+  },
+  {
+   "id": "ita-q_giovani-34",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Aussage über das Zusammenleben der Generationen in Italien trifft häufig zu?",
+   "options": [
+    "Viele junge Erwachsene wohnen lange bei den Eltern.",
+    "Alle ziehen mit 16 Jahren aus.",
+    "Es gibt keine Großeltern.",
+    "Familien leben nie zusammen."
+   ],
+   "answer": 0,
+   "explain": "Wegen Studium, Wohnungspreisen und Arbeitsmarkt ziehen viele Italienerinnen und Italiener spät aus; das gilt als Tendenz, nicht als Regel."
+  },
+  {
+   "id": "ita-q_giovani-35",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Was bedeutet „il servizio civile“?",
+   "options": [
+    "ein freiwilliger Dienst für die Gemeinschaft",
+    "der Militärdienst",
+    "die Steuererklärung",
+    "ein Amt für Pässe"
+   ],
+   "answer": 0,
+   "explain": "Junge Menschen können sich für ein Jahr im sozialen oder kulturellen Bereich engagieren."
+  },
+  {
+   "id": "ita-q_giovani-36",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Formulierung drückt ein Engagement aus?",
+   "options": [
+    "Mi impegno per l'ambiente.",
+    "Mi annoio molto.",
+    "Mi lamento sempre.",
+    "Mi dimentico tutto."
+   ],
+   "answer": 0,
+   "explain": "impegnarsi per = sich einsetzen für."
+  },
+  {
+   "id": "ita-q_giovani-37",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Dopo la maturità mi ___ (iscrivere) all'università.",
+   "gaps": [
+    [
+     "iscriverò",
+     "Iscriverò"
+    ]
+   ],
+   "exact": true,
+   "explain": "Futur semplice: iscriverò."
+  },
+  {
+   "id": "ita-q_giovani-38",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Se avessi più tempo, ___ (fare) volontariato.",
+   "gaps": [
+    [
+     "farei",
+     "Farei"
+    ]
+   ],
+   "exact": true,
+   "explain": "Irreal: condizionale presente von fare: farei."
+  },
+  {
+   "id": "ita-q_giovani-39",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Mia ha deciso di ___ (andare) a studiare in Spagna.",
+   "gaps": [
+    [
+     "andare",
+     "Andare"
+    ]
+   ],
+   "exact": true,
+   "explain": "decidere di + Infinitiv."
+  },
+  {
+   "id": "ita-q_giovani-40",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Penso che i giovani ___ (essere) più indipendenti di una volta.",
+   "gaps": [
+    [
+     "siano",
+     "Siano"
+    ]
+   ],
+   "exact": true,
+   "explain": "penso che + congiuntivo presente: siano."
+  },
+  {
+   "id": "ita-q_giovani-41",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Quando ___ (avere) quindici anni, Ben suonava la chitarra in una band.",
+   "gaps": [
+    [
+     "aveva",
+     "Aveva"
+    ]
+   ],
+   "exact": true,
+   "explain": "Gewohnheit/Zustand in der Vergangenheit: imperfetto."
+  },
+  {
+   "id": "ita-q_giovani-42",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Non so ancora che cosa ___ (fare) dopo la scuola.",
+   "gaps": [
+    [
+     "farò",
+     "Farò"
+    ]
+   ],
+   "exact": true,
+   "explain": "Futur: farò."
+  },
+  {
+   "id": "ita-q_giovani-43",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: È importante che i giovani ___ (potere) scegliere liberamente il proprio futuro.",
+   "gaps": [
+    [
+     "possano",
+     "Possano"
+    ]
+   ],
+   "exact": true,
+   "explain": "è importante che + congiuntivo: possano."
+  },
+  {
+   "id": "ita-q_giovani-44",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: I miei genitori vorrebbero che io ___ (studiare) diritto.",
+   "gaps": [
+    [
+     "studiassi",
+     "Studiassi"
+    ]
+   ],
+   "exact": true,
+   "explain": "vorrebbero che + congiuntivo imperfetto."
+  },
+  {
+   "id": "ita-q_giovani-45",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze mit dem Partizip: Ho ___ (scegliere) di fare un tirocinio.",
+   "gaps": [
+    [
+     "scelto",
+     "Scelto"
+    ]
+   ],
+   "exact": true,
+   "explain": "scegliere → scelto."
+  },
+  {
+   "id": "ita-q_giovani-46",
+   "topic": "q_giovani",
+   "format": "cloze",
+   "q": "Ergänze: Il tirocinio mi ha ___ (permettere) di conoscere il mondo del lavoro.",
+   "gaps": [
+    [
+     "permesso",
+     "Permesso"
+    ]
+   ],
+   "exact": true,
+   "explain": "permettere → permesso."
+  },
+  {
+   "id": "ita-q_giovani-47",
+   "topic": "q_giovani",
+   "format": "tf",
+   "q": "In Italien beginnt man die Oberschule meist mit etwa 14 Jahren.",
+   "answer": true,
+   "explain": "Nach der scuola secondaria di primo grado (11 bis 14) beginnt die Oberschule."
+  },
+  {
+   "id": "ita-q_giovani-48",
+   "topic": "q_giovani",
+   "format": "tf",
+   "q": "„La maturità“ ist in Italien der Abschluss der Grundschule.",
+   "answer": false,
+   "explain": "Die maturità ist die Abschlussprüfung der Oberschule."
+  },
+  {
+   "id": "ita-q_giovani-49",
+   "topic": "q_giovani",
+   "format": "tf",
+   "q": "Mit dem Wort „coetanei“ sind die eigenen Großeltern gemeint.",
+   "answer": false,
+   "explain": "coetanei = Gleichaltrige."
+  },
+  {
+   "id": "ita-q_giovani-50",
+   "topic": "q_giovani",
+   "format": "tf",
+   "q": "Man verwendet das condizionale, um Zukunftswünsche höflich und vorsichtig auszudrücken.",
+   "answer": true,
+   "explain": "Mi piacerebbe lavorare in un museo."
+  },
+  {
+   "id": "ita-q_giovani-51",
+   "topic": "q_giovani",
+   "format": "tf",
+   "q": "„Mi impegno nel volontariato“ bedeutet „Ich engagiere mich ehrenamtlich“.",
+   "answer": true,
+   "explain": "impegnarsi = sich engagieren."
+  },
+  {
+   "id": "ita-q_giovani-52",
+   "topic": "q_giovani",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Nach dem Abitur möchte ich ein Jahr im Ausland verbringen.",
+   "items": [
+    "Dopo",
+    "la",
+    "maturità",
+    "vorrei",
+    "passare",
+    "un",
+    "anno",
+    "all'estero."
+   ],
+   "explain": "dopo + Nomen, vorrei + Infinitiv."
+  },
+  {
+   "id": "ita-q_giovani-53",
+   "topic": "q_giovani",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Früher schrieben die Jugendlichen mehr Briefe.",
+   "items": [
+    "Una",
+    "volta",
+    "i",
+    "giovani",
+    "scrivevano",
+    "più",
+    "lettere."
+   ],
+   "explain": "Gewohnheit in der Vergangenheit: imperfetto."
+  },
+  {
+   "id": "ita-q_giovani-54",
+   "topic": "q_giovani",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Ich glaube, dass Freundschaft wichtiger ist als Geld.",
+   "items": [
+    "Credo",
+    "che",
+    "l'amicizia",
+    "sia",
+    "più",
+    "importante",
+    "dei",
+    "soldi."
+   ],
+   "explain": "credo che + congiuntivo; più … di."
+  },
+  {
+   "id": "ita-q_giovani-55",
+   "topic": "q_giovani",
+   "format": "match",
+   "q": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "il liceo",
+     "Gymnasium"
+    ],
+    [
+     "la laurea",
+     "Hochschulabschluss"
+    ],
+    [
+     "il tirocinio",
+     "Praktikum"
+    ],
+    [
+     "la borsa di studio",
+     "Stipendium"
+    ],
+    [
+     "il corso di lingua",
+     "Sprachkurs"
+    ]
+   ],
+   "explain": "Wichtiger Wortschatz zu Bildung und Ausbildung."
+  },
+  {
+   "id": "ita-q_giovani-56",
+   "topic": "q_giovani",
+   "format": "match",
+   "q": "Ordne die Aussagen den Bereichen zu.",
+   "pairs": [
+    [
+     "Mi piacerebbe vivere da solo.",
+     "Selbstständigkeit"
+    ],
+    [
+     "Ho molti amici fidati.",
+     "Freundschaft"
+    ],
+    [
+     "Aiuto in una mensa per i poveri.",
+     "Engagement"
+    ],
+    [
+     "Voglio fare l'università.",
+     "Bildung"
+    ]
+   ],
+   "explain": "Vier Bereiche des Themenfelds „Lebensgewohnheiten im Wandel“."
+  },
+  {
+   "id": "ita-q_giovani-57",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Aussage trifft auf „Generazione Z“ zu?",
+   "options": [
+    "Sie wuchs mit dem Internet und Smartphones auf.",
+    "Sie wurde vor 1950 geboren.",
+    "Sie lebte ohne Technik.",
+    "Sie besteht aus Senioren."
+   ],
+   "answer": 0,
+   "explain": "Die Generation Z (etwa ab 1997) gilt als „digital native“."
+  },
+  {
+   "id": "ita-q_giovani-58",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Meinung ist formal korrekt formuliert?",
+   "options": [
+    "Secondo me, è giusto che i giovani partecipino alla vita politica.",
+    "Secondo me, è giusto che i giovani partecipano alla vita politica.",
+    "Secondo me è giusto che i giovani parteciperebbero.",
+    "Secondo me è giusto che i giovani hanno partecipato."
+   ],
+   "answer": 0,
+   "explain": "è giusto che + congiuntivo presente: partecipino."
+  },
+  {
+   "id": "ita-q_giovani-59",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Form passt? „Mi sembra che i miei amici ___ molto impegnati.“",
+   "options": [
+    "siano",
+    "sono stati",
+    "saranno",
+    "fossero stati"
+   ],
+   "answer": 0,
+   "explain": "mi sembra che + congiuntivo: siano."
+  },
+  {
+   "id": "ita-q_giovani-60",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Was kann „un anno sabbatico“ („Gap Year“) sein?",
+   "options": [
+    "ein Jahr Pause zwischen Schule und Studium",
+    "ein Jahr Ferien im Sommer",
+    "eine Jahresprüfung",
+    "ein Schuljahr im Ausland"
+   ],
+   "answer": 0,
+   "explain": "Viele Jugendliche reisen, arbeiten oder engagieren sich in diesem Jahr."
+  },
+  {
+   "id": "ita-q_giovani-61",
+   "topic": "q_giovani",
+   "format": "mc",
+   "q": "Welche Aussage über Beziehungen ist ein Argument für Toleranz?",
+   "options": [
+    "Ognuno ha il diritto di essere diverso.",
+    "Chi è diverso deve cambiare.",
+    "Gli altri non contano.",
+    "Solo l'opinione della maggioranza vale."
+   ],
+   "answer": 0,
+   "explain": "diritto = Recht; Toleranz gehört zu den Werten Europas."
+  },
+  {
+   "id": "ita-q_giovani-62",
+   "topic": "q_giovani",
+   "format": "free",
+   "q": "Schreibe 5 bis 6 Sätze: Wie stellst du dir dein Leben in zehn Jahren vor? (Beruf, Wohnort, Familie, Freizeit)",
+   "model": "Tra dieci anni vorrei lavorare come ingegnere in una grande città. Probabilmente abiterò in un appartamento con i miei amici e viaggerò spesso. Spero che il mio lavoro sia interessante e che io abbia abbastanza tempo libero. Mi piacerebbe fare volontariato nel fine settimana. Non so ancora se avrò una famiglia, ma credo che l'amicizia sarà sempre importante per me.",
+   "criteria": [
+    "Futur und condizionale richtig",
+    "congiuntivo nach spero/credo",
+    "mindestens 4 verschiedene Bereiche",
+    "klar gegliedert"
+   ]
+  },
+  {
+   "id": "ita-q_giovani-63",
+   "topic": "q_giovani",
+   "format": "free",
+   "q": "Vergleiche in einem kurzen Text (5 bis 6 Sätze) das Leben der Jugendlichen früher und heute (Kommunikation, Freizeit, Schule).",
+   "model": "Una volta i ragazzi si incontravano in piazza e si scrivevano lettere. Oggi comunicano soprattutto con lo smartphone e le app. I nonni raccontano che giocavano spesso all'aperto, mentre oggi molti giovani passano tanto tempo davanti allo schermo. A scuola, una volta, si usavano soltanto libri e quaderni; oggi si usano anche i tablet. Secondo me, non tutto è cambiato in meglio, ma i giovani hanno più possibilità di prima.",
+   "criteria": [
+    "imperfetto für früher",
+    "presente für heute",
+    "Vergleiche mit mentre / più di",
+    "eigene Meinung"
+   ]
+  },
+  {
+   "id": "ita-q_valori-01",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „die Menschenrechte“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "i diritti umani",
+    "I diritti umani"
+   ],
+   "exact": true,
+   "explain": "„die Menschenrechte“ heißt auf Italienisch „i diritti umani“."
+  },
+  {
+   "id": "ita-q_valori-02",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „la libertà“ auf Deutsch?",
+   "answers": [
+    "die Freiheit",
+    "Freiheit"
+   ],
+   "explain": "„la libertà“ bedeutet „die Freiheit“."
+  },
+  {
+   "id": "ita-q_valori-03",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „die Gleichheit, die Gleichberechtigung“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'uguaglianza",
+    "L'uguaglianza",
+    "l’uguaglianza",
+    "L’uguaglianza"
+   ],
+   "exact": true,
+   "explain": "„die Gleichheit, die Gleichberechtigung“ heißt auf Italienisch „l'uguaglianza“."
+  },
+  {
+   "id": "ita-q_valori-04",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „la solidarietà“ auf Deutsch?",
+   "answers": [
+    "die Solidarität",
+    "Solidarität"
+   ],
+   "explain": "„la solidarietà“ bedeutet „die Solidarität“."
+  },
+  {
+   "id": "ita-q_valori-05",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „die Toleranz“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la tolleranza",
+    "La tolleranza"
+   ],
+   "exact": true,
+   "explain": "„die Toleranz“ heißt auf Italienisch „la tolleranza“."
+  },
+  {
+   "id": "ita-q_valori-06",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „il rispetto“ auf Deutsch?",
+   "answers": [
+    "der Respekt, die Achtung",
+    "Respekt",
+    "Achtung"
+   ],
+   "explain": "„il rispetto“ bedeutet „der Respekt, die Achtung“."
+  },
+  {
+   "id": "ita-q_valori-07",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „die Demokratie“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la democrazia",
+    "La democrazia"
+   ],
+   "exact": true,
+   "explain": "„die Demokratie“ heißt auf Italienisch „la democrazia“."
+  },
+  {
+   "id": "ita-q_valori-08",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „l'elezione“ auf Deutsch?",
+   "answers": [
+    "die Wahl",
+    "Wahl",
+    "Wahlen"
+   ],
+   "explain": "„l'elezione“ bedeutet „die Wahl“."
+  },
+  {
+   "id": "ita-q_valori-09",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „der Migrant, die Migrantin“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il migrante",
+    "Il migrante"
+   ],
+   "exact": true,
+   "explain": "„der Migrant, die Migrantin“ heißt auf Italienisch „il migrante“."
+  },
+  {
+   "id": "ita-q_valori-10",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „l'integrazione“ auf Deutsch?",
+   "answers": [
+    "die Integration",
+    "Integration"
+   ],
+   "explain": "„l'integrazione“ bedeutet „die Integration“."
+  },
+  {
+   "id": "ita-q_valori-11",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „die Aufnahme, der Empfang“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "l'accoglienza",
+    "L'accoglienza",
+    "l’accoglienza",
+    "L’accoglienza"
+   ],
+   "exact": true,
+   "explain": "„die Aufnahme, der Empfang“ heißt auf Italienisch „l'accoglienza“."
+  },
+  {
+   "id": "ita-q_valori-12",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „la discriminazione“ auf Deutsch?",
+   "answers": [
+    "die Diskriminierung",
+    "Diskriminierung"
+   ],
+   "explain": "„la discriminazione“ bedeutet „die Diskriminierung“."
+  },
+  {
+   "id": "ita-q_valori-13",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Wie heißt „die Staatsbürgerschaft“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la cittadinanza",
+    "La cittadinanza"
+   ],
+   "exact": true,
+   "explain": "„die Staatsbürgerschaft“ heißt auf Italienisch „la cittadinanza“."
+  },
+  {
+   "id": "ita-q_valori-14",
+   "topic": "q_valori",
+   "format": "short",
+   "q": "Was bedeutet „la pace“ auf Deutsch?",
+   "answers": [
+    "der Frieden",
+    "Frieden"
+   ],
+   "explain": "„la pace“ bedeutet „der Frieden“."
+  },
+  {
+   "id": "ita-q_valori-15",
+   "topic": "q_valori",
+   "format": "match",
+   "q": "Wortschatz Werte und Normen, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "i diritti umani",
+     "die Menschenrechte"
+    ],
+    [
+     "la libertà",
+     "die Freiheit"
+    ],
+    [
+     "l'uguaglianza",
+     "die Gleichheit, die Gleichberechtigung"
+    ],
+    [
+     "la solidarietà",
+     "die Solidarität"
+    ],
+    [
+     "la tolleranza",
+     "die Toleranz"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_valori-16",
+   "topic": "q_valori",
+   "format": "match",
+   "q": "Wortschatz Werte und Normen, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "il rispetto",
+     "der Respekt, die Achtung"
+    ],
+    [
+     "la democrazia",
+     "die Demokratie"
+    ],
+    [
+     "l'elezione",
+     "die Wahl"
+    ],
+    [
+     "il migrante",
+     "der Migrant, die Migrantin"
+    ],
+    [
+     "l'integrazione",
+     "die Integration"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_valori-17",
+   "topic": "q_valori",
+   "format": "match",
+   "q": "Wortschatz Werte und Normen, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "l'accoglienza",
+     "die Aufnahme, der Empfang"
+    ],
+    [
+     "la discriminazione",
+     "die Diskriminierung"
+    ],
+    [
+     "la cittadinanza",
+     "die Staatsbürgerschaft"
+    ],
+    [
+     "la pace",
+     "der Frieden"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_valori-18",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "In welchem Jahr trat die italienische Verfassung (Costituzione) in Kraft?",
+   "options": [
+    "1948",
+    "1861",
+    "1946",
+    "1957"
+   ],
+   "answer": 0,
+   "explain": "Die Verfassung der Italienischen Republik gilt seit dem 1. Januar 1948."
+  },
+  {
+   "id": "ita-q_valori-19",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Was legt Artikel 1 der italienischen Verfassung fest?",
+   "options": [
+    "Italien ist eine demokratische, auf die Arbeit gegründete Republik.",
+    "Italien ist eine Monarchie.",
+    "Italien ist ein Bundesstaat.",
+    "Italien ist ein Einheitsstaat ohne Parlament."
+   ],
+   "answer": 0,
+   "explain": "„L'Italia è una Repubblica democratica, fondata sul lavoro.“"
+  },
+  {
+   "id": "ita-q_valori-20",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Staatsform entschied sich in Italien durch das Referendum vom 2. Juni 1946?",
+   "options": [
+    "die Republik",
+    "die Monarchie",
+    "die Diktatur",
+    "der Bundesstaat"
+   ],
+   "answer": 0,
+   "explain": "Beim Referendum 1946 stimmte eine Mehrheit für die Republik. Zum ersten Mal durften auch Frauen landesweit wählen."
+  },
+  {
+   "id": "ita-q_valori-21",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Wer ist in Italien das Staatsoberhaupt?",
+   "options": [
+    "il Presidente della Repubblica",
+    "il Presidente del Consiglio",
+    "il Papa",
+    "il sindaco di Roma"
+   ],
+   "answer": 0,
+   "explain": "Der Staatspräsident wird vom Parlament gewählt; der Presidente del Consiglio leitet die Regierung."
+  },
+  {
+   "id": "ita-q_valori-22",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Aus welchen beiden Kammern besteht das italienische Parlament?",
+   "options": [
+    "Camera dei deputati und Senato",
+    "Bundestag und Bundesrat",
+    "Camera dei lord und Senato",
+    "Consiglio e Regione"
+   ],
+   "answer": 0,
+   "explain": "Beide Kammern haben in Italien gleiche Rechte (perfetto bicameralismo)."
+  },
+  {
+   "id": "ita-q_valori-23",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Was sagt Artikel 3 der Verfassung im Kern?",
+   "options": [
+    "Alle Bürger haben die gleiche gesellschaftliche Würde und sind vor dem Gesetz gleich.",
+    "Alle Bürger müssen dieselbe Religion haben.",
+    "Nur Männer dürfen wählen.",
+    "Gesetze gelten nur im Norden."
+   ],
+   "answer": 0,
+   "explain": "Der Gleichheitsgrundsatz verbietet Diskriminierung wegen Geschlecht, Herkunft, Sprache, Religion, Meinung."
+  },
+  {
+   "id": "ita-q_valori-24",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welches Wort bedeutet „Meinungsfreiheit“?",
+   "options": [
+    "la libertà di opinione",
+    "la libertà di parcheggio",
+    "la libertà di pagamento",
+    "la libertà di cucina"
+   ],
+   "answer": 0,
+   "explain": "Auch „libertà di espressione“ = Meinungsäußerungsfreiheit."
+  },
+  {
+   "id": "ita-q_valori-25",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Was ist die „Dichiarazione universale dei diritti umani“?",
+   "options": [
+    "die Allgemeine Erklärung der Menschenrechte von 1948",
+    "ein Gesetz von 1990",
+    "ein Fußballverband",
+    "das italienische Strafgesetzbuch"
+   ],
+   "answer": 0,
+   "explain": "Die UN verabschiedete sie am 10. Dezember 1948."
+  },
+  {
+   "id": "ita-q_valori-26",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welcher Wert steht in „Tutti gli esseri umani nascono liberi ed eguali in dignità e diritti“?",
+   "options": [
+    "die Gleichheit und Würde",
+    "der Handel",
+    "der Sport",
+    "der Verkehr"
+   ],
+   "answer": 0,
+   "explain": "Das ist Artikel 1 der Erklärung der Menschenrechte."
+  },
+  {
+   "id": "ita-q_valori-27",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Wie nennt man Menschen, die ihr Heimatland verlassen, um anderswo zu leben?",
+   "options": [
+    "migranti",
+    "turisti",
+    "pendolari",
+    "studenti"
+   ],
+   "answer": 0,
+   "explain": "migrare = wandern, auswandern/einwandern."
+  },
+  {
+   "id": "ita-q_valori-28",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welcher Begriff beschreibt den Prozess, sich in eine neue Gesellschaft einzufinden?",
+   "options": [
+    "l'integrazione",
+    "la separazione",
+    "la partenza",
+    "la competizione"
+   ],
+   "answer": 0,
+   "explain": "Integration verlangt Bemühungen von beiden Seiten: von den Zugewanderten und von der Aufnahmegesellschaft."
+  },
+  {
+   "id": "ita-q_valori-29",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welcher Satz drückt Toleranz aus?",
+   "options": [
+    "Rispetto le opinioni degli altri, anche se non le condivido.",
+    "Chi non è d'accordo con me ha torto.",
+    "Ignoro tutti quelli che sono diversi.",
+    "Voglio che tutti pensino come me."
+   ],
+   "answer": 0,
+   "explain": "Toleranz heißt, andere Meinungen auszuhalten und zu respektieren."
+  },
+  {
+   "id": "ita-q_valori-30",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Form passt? „Bisogna che tutti ___ i diritti degli altri.“",
+   "options": [
+    "rispettino",
+    "rispettano",
+    "rispetteranno",
+    "rispettassero"
+   ],
+   "answer": 0,
+   "explain": "bisogna che + congiuntivo presente."
+  },
+  {
+   "id": "ita-q_valori-31",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Form passt? „Mi auguro che la pace ___ in tutto il mondo.“",
+   "options": [
+    "regni",
+    "regna",
+    "regnerà",
+    "regnasse"
+   ],
+   "answer": 0,
+   "explain": "mi auguro che + congiuntivo presente: regni."
+  },
+  {
+   "id": "ita-q_valori-32",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Form passt? „Se ci fosse più solidarietà, il mondo ___ migliore.“",
+   "options": [
+    "sarebbe",
+    "è",
+    "sarà",
+    "fosse"
+   ],
+   "answer": 0,
+   "explain": "se + congiuntivo imperfetto, condizionale presente."
+  },
+  {
+   "id": "ita-q_valori-33",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welches Wort ist das Gegenteil von „inclusione“?",
+   "options": [
+    "l'esclusione",
+    "l'integrazione",
+    "l'accoglienza",
+    "l'unità"
+   ],
+   "answer": 0,
+   "explain": "includere ↔ escludere."
+  },
+  {
+   "id": "ita-q_valori-34",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Aussage passt zu „Italia è un Paese di emigrazione e immigrazione“?",
+   "options": [
+    "Viele Italiener wanderten ins Ausland aus, heute kommen auch viele Menschen nach Italien.",
+    "Es gab nie Auswanderung.",
+    "Niemand zieht nach Italien.",
+    "Italien ist unbewohnt."
+   ],
+   "answer": 0,
+   "explain": "Um 1900 und nach 1945 wanderten viele Italiener aus (auch nach Deutschland); seit den 1990er-Jahren ist Italien auch Einwanderungsland."
+  },
+  {
+   "id": "ita-q_valori-35",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "In welchem Jahr schlossen Italien und Deutschland das Anwerbeabkommen für Arbeitskräfte?",
+   "options": [
+    "1955",
+    "1861",
+    "1990",
+    "2002"
+   ],
+   "answer": 0,
+   "explain": "Das Anwerbeabkommen von 1955 brachte viele „Gastarbeiter“ aus Italien nach Deutschland."
+  },
+  {
+   "id": "ita-q_valori-36",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Was bedeutet „il vicino di casa“?",
+   "options": [
+    "der Nachbar",
+    "der Hausmeister",
+    "der Mieter",
+    "der Gast"
+   ],
+   "answer": 0,
+   "explain": "Gute Nachbarschaft gehört zum Zusammenleben."
+  },
+  {
+   "id": "ita-q_valori-37",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Religion hat in Italien historisch die größte Zahl an Gläubigen?",
+   "options": [
+    "das Christentum (katholisch)",
+    "der Buddhismus",
+    "der Hinduismus",
+    "keine"
+   ],
+   "answer": 0,
+   "explain": "In Italien leben aber auch Protestanten, Orthodoxe, Muslime, Juden und viele Menschen ohne Konfession. Der Staat ist laut Verfassung laizistisch (Art. 7 und 8)."
+  },
+  {
+   "id": "ita-q_valori-38",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Was bedeutet „laico“ im Zusammenhang mit dem Staat?",
+   "options": [
+    "religiös neutral, nicht an eine Kirche gebunden",
+    "streng katholisch",
+    "ohne Verfassung",
+    "ohne Wahlen"
+   ],
+   "answer": 0,
+   "explain": "Staat und Kirche sind getrennt; alle Religionen sind vor dem Gesetz gleich."
+  },
+  {
+   "id": "ita-q_valori-39",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welcher Ausdruck beschreibt eine Gesellschaft mit vielen Kulturen?",
+   "options": [
+    "una società multiculturale",
+    "una società monoculturale",
+    "una società antica",
+    "una società isolata"
+   ],
+   "answer": 0,
+   "explain": "multi- = viele."
+  },
+  {
+   "id": "ita-q_valori-40",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welches Recht gehört zur Demokratie?",
+   "options": [
+    "il diritto di voto",
+    "il diritto di silenzio per tutti",
+    "il divieto di parlare",
+    "il controllo dei pensieri"
+   ],
+   "answer": 0,
+   "explain": "Freie und geheime Wahlen sind ein Kern der Demokratie."
+  },
+  {
+   "id": "ita-q_valori-41",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Ab welchem Alter darf man in Italien bei Parlamentswahlen wählen?",
+   "options": [
+    "ab 18 Jahren",
+    "ab 14 Jahren",
+    "ab 16 Jahren",
+    "ab 25 Jahren"
+   ],
+   "answer": 0,
+   "explain": "Das aktive Wahlrecht beginnt mit 18 Jahren; seit 2021 gilt das für beide Kammern."
+  },
+  {
+   "id": "ita-q_valori-42",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: Tutti i cittadini hanno gli stessi ___ (Rechte).",
+   "gaps": [
+    [
+     "diritti",
+     "Diritti"
+    ]
+   ],
+   "exact": true,
+   "explain": "il diritto, i diritti."
+  },
+  {
+   "id": "ita-q_valori-43",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: Dobbiamo ___ (rispettare) le differenze culturali.",
+   "gaps": [
+    [
+     "rispettare",
+     "Rispettare"
+    ]
+   ],
+   "exact": true,
+   "explain": "dobbiamo + Infinitiv."
+  },
+  {
+   "id": "ita-q_valori-44",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: Voglio che tutti ___ (potere) esprimere liberamente la propria opinione.",
+   "gaps": [
+    [
+     "possano",
+     "Possano"
+    ]
+   ],
+   "exact": true,
+   "explain": "volere che + congiuntivo: possano."
+  },
+  {
+   "id": "ita-q_valori-45",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: È necessario che i governi ___ (garantire) la libertà di stampa.",
+   "gaps": [
+    [
+     "garantiscano",
+     "Garantiscano"
+    ]
+   ],
+   "exact": true,
+   "explain": "è necessario che + congiuntivo; garantire hat -isc-: garantiscano."
+  },
+  {
+   "id": "ita-q_valori-46",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: Benché ___ (essere) diversi, sono diventati ottimi amici.",
+   "gaps": [
+    [
+     "siano",
+     "Siano"
+    ]
+   ],
+   "exact": true,
+   "explain": "benché + congiuntivo: siano."
+  },
+  {
+   "id": "ita-q_valori-47",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: Nel 1946 le donne ___ (votare) per la prima volta a livello nazionale. Nutze das passato prossimo.",
+   "gaps": [
+    [
+     "hanno votato",
+     "Hanno votato"
+    ]
+   ],
+   "exact": true,
+   "explain": "votare → hanno votato."
+  },
+  {
+   "id": "ita-q_valori-48",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: Quando ___ (arrivare, lui) in Germania, non parlava ancora tedesco. Nutze das passato remoto.",
+   "gaps": [
+    [
+     "arrivò",
+     "Arrivò"
+    ]
+   ],
+   "exact": true,
+   "explain": "arrivare → arrivò."
+  },
+  {
+   "id": "ita-q_valori-49",
+   "topic": "q_valori",
+   "format": "cloze",
+   "q": "Ergänze: La Costituzione ___ (essere) approvata nel 1947. Nutze das passato prossimo.",
+   "gaps": [
+    [
+     "è stata",
+     "È stata"
+    ]
+   ],
+   "exact": true,
+   "explain": "Passiv: è stata approvata."
+  },
+  {
+   "id": "ita-q_valori-50",
+   "topic": "q_valori",
+   "format": "tf",
+   "q": "Das Wort „accoglienza“ bedeutet „Aufnahme / freundlicher Empfang“.",
+   "answer": true,
+   "explain": "accogliere = aufnehmen, empfangen."
+  },
+  {
+   "id": "ita-q_valori-51",
+   "topic": "q_valori",
+   "format": "tf",
+   "q": "Die Menschenrechte gelten laut der Erklärung der Vereinten Nationen nur für Bürger bestimmter Staaten.",
+   "answer": false,
+   "explain": "Sie gelten für alle Menschen, überall."
+  },
+  {
+   "id": "ita-q_valori-52",
+   "topic": "q_valori",
+   "format": "tf",
+   "q": "In Italien darf jeder Staatsbürger ab 18 Jahren wählen.",
+   "answer": true,
+   "explain": "Das Wahlrecht ist ein Grundrecht der Verfassung."
+  },
+  {
+   "id": "ita-q_valori-53",
+   "topic": "q_valori",
+   "format": "tf",
+   "q": "„Discriminare“ bedeutet, Menschen wegen ihrer Herkunft, ihres Geschlechts oder ihrer Religion schlechter zu behandeln.",
+   "answer": true,
+   "explain": "discriminare = benachteiligen."
+  },
+  {
+   "id": "ita-q_valori-54",
+   "topic": "q_valori",
+   "format": "tf",
+   "q": "Die italienische Verfassung stammt aus dem Jahr 1861.",
+   "answer": false,
+   "explain": "Sie trat 1948 in Kraft; 1861 wurde das Königreich Italien ausgerufen."
+  },
+  {
+   "id": "ita-q_valori-55",
+   "topic": "q_valori",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Jeder hat das Recht, seine Meinung frei zu äußern.",
+   "items": [
+    "Ognuno",
+    "ha",
+    "il",
+    "diritto",
+    "di",
+    "esprimere",
+    "liberamente",
+    "la",
+    "propria",
+    "opinione."
+   ],
+   "explain": "diritto di + Infinitiv."
+  },
+  {
+   "id": "ita-q_valori-56",
+   "topic": "q_valori",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Ich finde, dass man Vielfalt als Reichtum sehen sollte.",
+   "items": [
+    "Penso",
+    "che",
+    "si",
+    "debba",
+    "vedere",
+    "la",
+    "diversità",
+    "come",
+    "una",
+    "ricchezza."
+   ],
+   "explain": "Penso che + congiuntivo; si debba = man sollte."
+  },
+  {
+   "id": "ita-q_valori-57",
+   "topic": "q_valori",
+   "format": "match",
+   "q": "Ordne die deutschen Begriffe den italienischen zu.",
+   "pairs": [
+    [
+     "die Freiheit",
+     "la libertà"
+    ],
+    [
+     "die Gleichheit",
+     "l'uguaglianza"
+    ],
+    [
+     "die Pflicht",
+     "il dovere"
+    ],
+    [
+     "das Recht",
+     "il diritto"
+    ],
+    [
+     "die Gerechtigkeit",
+     "la giustizia"
+    ]
+   ],
+   "explain": "Grundbegriffe der Demokratie."
+  },
+  {
+   "id": "ita-q_valori-58",
+   "topic": "q_valori",
+   "format": "match",
+   "q": "Ordne Institution und Aufgabe zu.",
+   "pairs": [
+    [
+     "il Parlamento",
+     "macht Gesetze"
+    ],
+    [
+     "il Governo",
+     "führt die Gesetze aus"
+    ],
+    [
+     "la magistratura",
+     "spricht Recht"
+    ],
+    [
+     "il Presidente della Repubblica",
+     "ist Staatsoberhaupt"
+    ]
+   ],
+   "explain": "Gewaltenteilung: Legislative, Exekutive, Judikative; dazu das Staatsoberhaupt."
+  },
+  {
+   "id": "ita-q_valori-59",
+   "topic": "q_valori",
+   "format": "match",
+   "q": "Ordne die Personengruppen ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "l'immigrato",
+     "wer in ein Land einwandert"
+    ],
+    [
+     "l'emigrato",
+     "wer sein Land verlässt"
+    ],
+    [
+     "il rifugiato",
+     "wer vor Krieg oder Verfolgung flieht"
+    ],
+    [
+     "il cittadino",
+     "wer die Staatsangehörigkeit besitzt"
+    ]
+   ],
+   "explain": "Wichtige Wörter in der Debatte um Migration."
+  },
+  {
+   "id": "ita-q_valori-60",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welche Aussage über Italien und die EU ist richtig?",
+   "options": [
+    "Italien gehört zu den Gründerstaaten der Europäischen Gemeinschaft (Römische Verträge, 1957).",
+    "Italien trat erst 2004 bei.",
+    "Italien war nie in der EU.",
+    "Italien gründete die EU allein."
+   ],
+   "answer": 0,
+   "explain": "Gründerstaaten: Belgien, Deutschland, Frankreich, Italien, Luxemburg, Niederlande."
+  },
+  {
+   "id": "ita-q_valori-61",
+   "topic": "q_valori",
+   "format": "mc",
+   "q": "Welches Argument spricht für Meinungsfreiheit?",
+   "options": [
+    "Nur wenn man offen diskutieren darf, entsteht eine freie Gesellschaft.",
+    "Sie schadet jeder Demokratie.",
+    "Sie ist verboten.",
+    "Sie betrifft nur Politiker."
+   ],
+   "answer": 0,
+   "explain": "Meinungsfreiheit ist die Grundlage von Pressefreiheit und politischer Teilhabe."
+  },
+  {
+   "id": "ita-q_valori-62",
+   "topic": "q_valori",
+   "format": "free",
+   "q": "Schreibe 5 bis 6 Sätze: Warum sind Toleranz und Respekt in der Schule wichtig? Gib mindestens ein Beispiel.",
+   "model": "In una classe ci sono ragazzi con interessi, culture e opinioni diverse. Penso che il rispetto sia importante, perché senza rispetto non si può lavorare insieme. Per esempio, se un compagno ha un'altra religione, dobbiamo accettarlo e non prenderlo in giro. La tolleranza non significa che tutti la pensino allo stesso modo, ma che ognuno possa esprimersi liberamente. Inoltre, una scuola solidale aiuta chi ha difficoltà. In conclusione, un buon clima in classe rende tutti più felici.",
+   "criteria": [
+    "eigene Position klar",
+    "mindestens ein Beispiel",
+    "congiuntivo nach penso che / perché",
+    "Konnektoren"
+   ]
+  },
+  {
+   "id": "ita-q_valori-63",
+   "topic": "q_valori",
+   "format": "free",
+   "q": "Erkläre in 4 bis 5 Sätzen, was für dich Demokratie bedeutet und wie sich Jugendliche beteiligen können.",
+   "model": "Per me la democrazia significa che i cittadini possono scegliere i propri rappresentanti con elezioni libere. Ognuno ha il diritto di esprimere la propria opinione. I giovani possono partecipare nel consiglio degli studenti, nelle associazioni o nei dibattiti online. Penso che sia importante informarsi bene prima di votare. Quando si vota, si assume una responsabilità.",
+   "criteria": [
+    "Begriff Demokratie erklärt",
+    "Beteiligungsmöglichkeiten",
+    "congiuntivo oder condizionale passend",
+    "verständlich geschrieben"
+   ]
+  },
+  {
+   "id": "ita-q_europa-01",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "In welchem Jahr wurde das Königreich Italien ausgerufen?",
+   "options": [
+    "1861",
+    "1815",
+    "1914",
+    "1948"
+   ],
+   "answer": 0,
+   "explain": "Am 17. März 1861 wurde Vittorio Emanuele II. König von Italien; das war der Höhepunkt des Risorgimento."
+  },
+  {
+   "id": "ita-q_europa-02",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wie nennt man die Epoche der italienischen Einigungsbewegung im 19. Jahrhundert?",
+   "options": [
+    "il Risorgimento",
+    "il Rinascimento",
+    "il Barocco",
+    "il Neorealismo"
+   ],
+   "answer": 0,
+   "explain": "Risorgimento = „Wiedererstehen“. Wichtige Persönlichkeiten: Cavour, Garibaldi, Mazzini, Vittorio Emanuele II."
+  },
+  {
+   "id": "ita-q_europa-03",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wer führte 1860 den „Zug der Tausend“ nach Sizilien?",
+   "options": [
+    "Giuseppe Garibaldi",
+    "Camillo Cavour",
+    "Napoleone",
+    "Giuseppe Verdi"
+   ],
+   "answer": 0,
+   "explain": "Garibaldi eroberte mit rund tausend Freiwilligen Sizilien und Süditalien."
+  },
+  {
+   "id": "ita-q_europa-04",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Stadt wurde 1871 Hauptstadt des geeinten Italien?",
+   "options": [
+    "Roma",
+    "Torino",
+    "Firenze",
+    "Milano"
+   ],
+   "answer": 0,
+   "explain": "Turin (1861) und Florenz (1865–71) waren vorher Hauptstädte."
+  },
+  {
+   "id": "ita-q_europa-05",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "In welchem Jahr wurde das Deutsche Reich gegründet?",
+   "options": [
+    "1871",
+    "1861",
+    "1848",
+    "1914"
+   ],
+   "answer": 0,
+   "explain": "Auch Deutschland wurde im 19. Jahrhundert ein Nationalstaat; die Einheit Italiens (1861) und Deutschlands (1871) kamen fast gleichzeitig."
+  },
+  {
+   "id": "ita-q_europa-06",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wer war „Il Duce“ im Italien der 1920er- bis 1940er-Jahre?",
+   "options": [
+    "Benito Mussolini",
+    "Alcide De Gasperi",
+    "Giuseppe Garibaldi",
+    "Aldo Moro"
+   ],
+   "answer": 0,
+   "explain": "Mussolini regierte von 1922 bis 1943 als faschistischer Diktator."
+  },
+  {
+   "id": "ita-q_europa-07",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Was feiert man in Italien am 25. April?",
+   "options": [
+    "die Befreiung vom Faschismus und von der deutschen Besatzung (1945)",
+    "die Gründung Roms",
+    "den Tag der Arbeit",
+    "das Ende der Monarchie"
+   ],
+   "answer": 0,
+   "explain": "Festa della Liberazione: Erinnerung an die Resistenza und das Kriegsende in Italien."
+  },
+  {
+   "id": "ita-q_europa-08",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Was bedeutet „la Resistenza“ in der italienischen Geschichte?",
+   "options": [
+    "der Widerstand gegen Faschismus und Besatzung (1943–45)",
+    "eine Sportart",
+    "ein Zugnetz",
+    "ein Gesetz von 1861"
+   ],
+   "answer": 0,
+   "explain": "Partisanen und Zivilisten kämpften in Norditalien gegen die Besatzung."
+  },
+  {
+   "id": "ita-q_europa-09",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wer gilt als einer der „Gründerväter Europas“ aus Italien?",
+   "options": [
+    "Alcide De Gasperi",
+    "Silvio Berlusconi",
+    "Cavour",
+    "Mazzini"
+   ],
+   "answer": 0,
+   "explain": "De Gasperi, Adenauer, Schuman und Monnet prägten die Anfänge der europäischen Einigung."
+  },
+  {
+   "id": "ita-q_europa-10",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wo wurden 1957 die Verträge zur Gründung der Europäischen Wirtschaftsgemeinschaft unterzeichnet?",
+   "options": [
+    "in Rom",
+    "in Berlin",
+    "in Paris",
+    "in Brüssel"
+   ],
+   "answer": 0,
+   "explain": "Die „Römischen Verträge“ von 1957."
+  },
+  {
+   "id": "ita-q_europa-11",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Seit wann gilt der Euro als Bargeld in Italien und Deutschland?",
+   "options": [
+    "2002",
+    "1957",
+    "1990",
+    "2010"
+   ],
+   "answer": 0,
+   "explain": "Am 1. Januar 2002 wurden Euro-Münzen und -Scheine eingeführt."
+  },
+  {
+   "id": "ita-q_europa-12",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wer schrieb die „Italienische Reise“ (1786–88)?",
+   "options": [
+    "Johann Wolfgang von Goethe",
+    "Thomas Mann",
+    "Friedrich Schiller",
+    "Heinrich Heine"
+   ],
+   "answer": 0,
+   "explain": "Goethe reiste nach Rom, Neapel und Sizilien. Seine Reise prägte das deutsche Italienbild."
+  },
+  {
+   "id": "ita-q_europa-13",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Regionen Italiens sind zweisprachig?",
+   "options": [
+    "Trentino-Alto Adige/Südtirol und Valle d'Aosta",
+    "Sicilia und Sardegna",
+    "Lazio und Campania",
+    "Veneto und Friuli"
+   ],
+   "answer": 0,
+   "explain": "In Südtirol gelten Deutsch und Italienisch, im Aostatal Italienisch und Französisch."
+  },
+  {
+   "id": "ita-q_europa-14",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welcher große Unterschied wird oft zwischen Nord- und Süditalien genannt?",
+   "options": [
+    "Der Norden ist wirtschaftlich stärker entwickelt.",
+    "Der Süden hat mehr Industrie.",
+    "Der Norden hat kein Meer.",
+    "Der Süden ist größer als Deutschland."
+   ],
+   "answer": 0,
+   "explain": "Das Wirtschaftsgefälle heißt „questione meridionale“; es hat historische Gründe (Einigung 1861, Landwirtschaft, Infrastruktur)."
+  },
+  {
+   "id": "ita-q_europa-15",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wie nennt man das Wirtschaftswachstum Italiens zwischen 1950 und 1963?",
+   "options": [
+    "il miracolo economico",
+    "la crisi",
+    "il Risorgimento",
+    "l'autunno caldo"
+   ],
+   "answer": 0,
+   "explain": "In dieser Zeit entwickelte sich Italien vom Agrarland zur Industrienation (Fiat, Olivetti, Vespa)."
+  },
+  {
+   "id": "ita-q_europa-16",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wofür steht „Made in Italy“?",
+   "options": [
+    "für Qualität bei Mode, Design, Lebensmitteln und Maschinen",
+    "für Billigprodukte",
+    "für eine Reisebehörde",
+    "für ein Bankensystem"
+   ],
+   "answer": 0,
+   "explain": "Das Label verbindet Handwerk, Design und Tradition."
+  },
+  {
+   "id": "ita-q_europa-17",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Was sind „le piccole e medie imprese (PMI)“?",
+   "options": [
+    "kleine und mittlere Unternehmen",
+    "große Konzerne",
+    "staatliche Schulen",
+    "Banken"
+   ],
+   "answer": 0,
+   "explain": "Die italienische Wirtschaft besteht überwiegend aus Familienunternehmen und Mittelstand."
+  },
+  {
+   "id": "ita-q_europa-18",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "In welcher Branche arbeiten in Italien besonders viele Menschen?",
+   "options": [
+    "im Dienstleistungssektor (z. B. Tourismus)",
+    "in der Raumfahrt",
+    "im Bergbau",
+    "in der Ölförderung"
+   ],
+   "answer": 0,
+   "explain": "Tourismus ist ein wichtiger Wirtschaftszweig (Kunststädte, Küsten, Berge)."
+  },
+  {
+   "id": "ita-q_europa-19",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welcher Staat ist Italiens wichtigster Handelspartner in Europa?",
+   "options": [
+    "la Germania",
+    "la Norvegia",
+    "l'Islanda",
+    "la Grecia"
+   ],
+   "answer": 0,
+   "explain": "Deutschland und Italien sind eng wirtschaftlich verflochten (Autos, Maschinen, Lebensmittel)."
+  },
+  {
+   "id": "ita-q_europa-20",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welcher Physiker erhielt 1938 den Nobelpreis und leitete das erste Kernreaktor-Experiment 1942 in Chicago?",
+   "options": [
+    "Enrico Fermi",
+    "Galileo Galilei",
+    "Guglielmo Marconi",
+    "Alessandro Volta"
+   ],
+   "answer": 0,
+   "explain": "Fermi (1901–1954) emigrierte 1938 in die USA."
+  },
+  {
+   "id": "ita-q_europa-21",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Frau erforschte den Nervenwachstumsfaktor und erhielt 1986 den Nobelpreis für Medizin?",
+   "options": [
+    "Rita Levi-Montalcini",
+    "Maria Montessori",
+    "Margherita Hack",
+    "Grazia Deledda"
+   ],
+   "answer": 0,
+   "explain": "Sie wurde 101 Jahre alt und war Senatorin auf Lebenszeit."
+  },
+  {
+   "id": "ita-q_europa-22",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Astrophysikerin leitete jahrelang die Sternwarte von Triest?",
+   "options": [
+    "Margherita Hack",
+    "Rita Levi-Montalcini",
+    "Maria Montessori",
+    "Oriana Fallaci"
+   ],
+   "answer": 0,
+   "explain": "Margherita Hack (1922–2013) wurde auch durch Bücher und Fernsehauftritte bekannt."
+  },
+  {
+   "id": "ita-q_europa-23",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Pädagogin entwickelte eine nach ihr benannte Methode des selbstständigen Lernens?",
+   "options": [
+    "Maria Montessori",
+    "Rita Levi-Montalcini",
+    "Margherita Hack",
+    "Grazia Deledda"
+   ],
+   "answer": 0,
+   "explain": "Die Montessori-Pädagogik (ab 1907) wird bis heute weltweit angewandt."
+  },
+  {
+   "id": "ita-q_europa-24",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Schriftstellerin erhielt 1926 den Literaturnobelpreis?",
+   "options": [
+    "Grazia Deledda",
+    "Elsa Morante",
+    "Natalia Ginzburg",
+    "Elena Ferrante"
+   ],
+   "answer": 0,
+   "explain": "Grazia Deledda stammte aus Sardinien."
+  },
+  {
+   "id": "ita-q_europa-25",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Was ist die ESA-Mission, an der Samantha Cristoforetti teilnahm?",
+   "options": [
+    "Langzeitaufenthalte auf der Internationalen Raumstation",
+    "eine Mondlandung",
+    "ein Mars-Flug",
+    "ein U-Boot-Projekt"
+   ],
+   "answer": 0,
+   "explain": "Sie war 2014/15 und 2022 auf der ISS und gehört zu den Astronautinnen der ESA."
+  },
+  {
+   "id": "ita-q_europa-26",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welche Aussage über die EU-Förderung für Süditalien stimmt?",
+   "options": [
+    "Mit EU-Mitteln werden Infrastruktur, Bildung und Umweltprojekte unterstützt.",
+    "Die EU fördert nur den Norden.",
+    "Es gibt keine Fonds.",
+    "Italien zahlt nichts."
+   ],
+   "answer": 0,
+   "explain": "Strukturfonds und der Wiederaufbaufonds sollen regionale Unterschiede verringern."
+  },
+  {
+   "id": "ita-q_europa-27",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Wie heißen die italienischen Autonomieregionen mit Sonderstatut?",
+   "options": [
+    "Sicilia, Sardegna, Valle d'Aosta, Trentino-Alto Adige, Friuli-Venezia Giulia",
+    "Lazio, Umbria, Marche",
+    "Piemonte und Liguria",
+    "Puglia und Basilicata"
+   ],
+   "answer": 0,
+   "explain": "Fünf Regionen haben wegen Geschichte, Sprache oder Lage besondere Rechte."
+  },
+  {
+   "id": "ita-q_europa-28",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Nel 1861 Vittorio Emanuele II ___ (diventare) re d'Italia.",
+   "gaps": [
+    [
+     "diventò",
+     "Diventò"
+    ]
+   ],
+   "exact": true,
+   "explain": "diventare → diventò."
+  },
+  {
+   "id": "ita-q_europa-29",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze (passato remoto): Garibaldi ___ (essere) uno dei protagonisti del Risorgimento.",
+   "gaps": [
+    [
+     "fu",
+     "Fu"
+    ]
+   ],
+   "exact": true,
+   "explain": "essere → fu."
+  },
+  {
+   "id": "ita-q_europa-30",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze: Dopo la guerra l'Italia ___ (diventare) una repubblica. Nutze das passato prossimo.",
+   "gaps": [
+    [
+     "è diventata",
+     "È diventata"
+    ]
+   ],
+   "exact": true,
+   "explain": "diventare mit essere: è diventata."
+  },
+  {
+   "id": "ita-q_europa-31",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze: Il Trattato di Roma ___ (firmare) nel 1957. Nutze das Passiv im passato prossimo.",
+   "gaps": [
+    [
+     "è stato firmato",
+     "È stato firmato"
+    ]
+   ],
+   "exact": true,
+   "explain": "Passiv: è stato firmato."
+  },
+  {
+   "id": "ita-q_europa-32",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze: Se non ___ (esserci) l'Unione Europea, il viaggio tra Italia e Germania sarebbe più complicato.",
+   "gaps": [
+    [
+     "ci fosse",
+     "Ci fosse"
+    ]
+   ],
+   "exact": true,
+   "explain": "Irreal: se + congiuntivo imperfetto: ci fosse."
+  },
+  {
+   "id": "ita-q_europa-33",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze: Il nord Italia è ___ (più industrializzato) del sud. Schreib die Form mit dem Komparativ.",
+   "gaps": [
+    [
+     "più industrializzato",
+     "Più industrializzato"
+    ]
+   ],
+   "exact": true,
+   "explain": "più + Adjektiv + di/del."
+  },
+  {
+   "id": "ita-q_europa-34",
+   "topic": "q_europa",
+   "format": "cloze",
+   "q": "Ergänze: Credo che Goethe ___ (restare) affascinato dall'Italia.",
+   "gaps": [
+    [
+     "sia rimasto",
+     "Sia rimasto",
+     "sia restato",
+     "Sia restato"
+    ]
+   ],
+   "exact": true,
+   "explain": "Vorzeitig: congiuntivo passato: sia rimasto."
+  },
+  {
+   "id": "ita-q_europa-35",
+   "topic": "q_europa",
+   "format": "tf",
+   "q": "Der Risorgimento führte 1861 zur Gründung des Königreichs Italien.",
+   "answer": true,
+   "explain": "1861 wurde Vittorio Emanuele II. zum ersten König von Italien proklamiert."
+  },
+  {
+   "id": "ita-q_europa-36",
+   "topic": "q_europa",
+   "format": "tf",
+   "q": "Italien ist seit 1861 durchgehend eine Republik.",
+   "answer": false,
+   "explain": "Bis 1946 war Italien ein Königreich; die Republik folgte nach dem Referendum."
+  },
+  {
+   "id": "ita-q_europa-37",
+   "topic": "q_europa",
+   "format": "tf",
+   "q": "Die Römischen Verträge von 1957 begründeten die Europäische Wirtschaftsgemeinschaft.",
+   "answer": true,
+   "explain": "Italien und Deutschland waren beide Gründerstaaten."
+  },
+  {
+   "id": "ita-q_europa-38",
+   "topic": "q_europa",
+   "format": "tf",
+   "q": "Südtirol gehört zu Österreich.",
+   "answer": false,
+   "explain": "Südtirol (Alto Adige) gehört seit 1919 zu Italien und hat eine eigene Autonomie."
+  },
+  {
+   "id": "ita-q_europa-39",
+   "topic": "q_europa",
+   "format": "tf",
+   "q": "Italienische Gastarbeiter kamen ab 1955 nach Deutschland.",
+   "answer": true,
+   "explain": "Das Anwerbeabkommen vom 20. Dezember 1955 war das erste dieser Art."
+  },
+  {
+   "id": "ita-q_europa-40",
+   "topic": "q_europa",
+   "format": "order",
+   "q": "Bringe in die richtige Zeitfolge (vom frühesten zum spätesten Ereignis).",
+   "items": [
+    "1861: Gründung des Königreichs Italien",
+    "1871: Rom wird Hauptstadt",
+    "1946: Referendum für die Republik",
+    "1957: Römische Verträge",
+    "2002: Einführung des Euro-Bargelds"
+   ],
+   "explain": "Eine kurze Zeitleiste der neueren italienischen Geschichte."
+  },
+  {
+   "id": "ita-q_europa-41",
+   "topic": "q_europa",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Italien und Deutschland sind wichtige Handelspartner.",
+   "items": [
+    "L'Italia",
+    "e",
+    "la",
+    "Germania",
+    "sono",
+    "importanti",
+    "partner",
+    "commerciali."
+   ],
+   "explain": "Grundsatz mit Verbindung durch e."
+  },
+  {
+   "id": "ita-q_europa-42",
+   "topic": "q_europa",
+   "format": "match",
+   "q": "Ordne die Person ihrem Beitrag zu.",
+   "pairs": [
+    [
+     "Alessandro Volta",
+     "Batterie"
+    ],
+    [
+     "Guglielmo Marconi",
+     "drahtlose Telegrafie"
+    ],
+    [
+     "Enrico Fermi",
+     "Kernphysik"
+    ],
+    [
+     "Rita Levi-Montalcini",
+     "Neurobiologie"
+    ],
+    [
+     "Maria Montessori",
+     "Pädagogik"
+    ]
+   ],
+   "explain": "Italienische Beiträge zu Wissenschaft und Technik."
+  },
+  {
+   "id": "ita-q_europa-43",
+   "topic": "q_europa",
+   "format": "match",
+   "q": "Ordne die Region ihrer Hauptstadt zu.",
+   "pairs": [
+    [
+     "Piemonte",
+     "Torino"
+    ],
+    [
+     "Lombardia",
+     "Milano"
+    ],
+    [
+     "Sicilia",
+     "Palermo"
+    ],
+    [
+     "Campania",
+     "Napoli"
+    ],
+    [
+     "Toscana",
+     "Firenze"
+    ]
+   ],
+   "explain": "Fünf Regionen und ihre Hauptstädte (capoluoghi)."
+  },
+  {
+   "id": "ita-q_europa-44",
+   "topic": "q_europa",
+   "format": "match",
+   "q": "Ordne das Ereignis dem Jahr zu.",
+   "pairs": [
+    [
+     "Einigung Italiens",
+     "1861"
+    ],
+    [
+     "Italienische Verfassung",
+     "1948"
+    ],
+    [
+     "Römische Verträge",
+     "1957"
+    ],
+    [
+     "Euro-Bargeld",
+     "2002"
+    ]
+   ],
+   "explain": "Zentrale Daten der italienisch-europäischen Geschichte."
+  },
+  {
+   "id": "ita-q_europa-45",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Was ist ein Beispiel für eine deutsch-italienische Städtepartnerschaft-Aktivität?",
+   "options": [
+    "ein Schüleraustausch zwischen Schulen",
+    "ein Wirtschaftsboykott",
+    "eine Grenzschließung",
+    "ein Handelsverbot"
+   ],
+   "answer": 0,
+   "explain": "Städte- und Schulpartnerschaften fördern Sprachen und gegenseitiges Verständnis."
+  },
+  {
+   "id": "ita-q_europa-46",
+   "topic": "q_europa",
+   "format": "mc",
+   "q": "Welches Argument spricht für Mehrsprachigkeit in Europa?",
+   "options": [
+    "Sie erleichtert Austausch, Arbeit und Verständnis zwischen Kulturen.",
+    "Sie macht Kommunikation unmöglich.",
+    "Sie wurde verboten.",
+    "Sie ist nur für Touristen."
+   ],
+   "answer": 0,
+   "explain": "Das Ziel der EU: Muttersprache plus zwei weitere Sprachen."
+  },
+  {
+   "id": "ita-q_europa-47",
+   "topic": "q_europa",
+   "format": "free",
+   "q": "Schreibe 5 bis 6 Sätze: Was verbindet Deutschland und Italien historisch und heute? Nenne mindestens drei Beispiele.",
+   "model": "La Germania e l'Italia sono entrambe Stati fondatori della Comunità Europea. Dalla metà del Novecento molti italiani sono venuti in Germania per lavorare, e oggi milioni di tedeschi vanno in vacanza in Italia. Le due economie sono strettamente collegate, per esempio nel settore automobilistico e nella meccanica. Inoltre, molte città hanno gemellaggi e le scuole organizzano scambi. Per me questi rapporti sono importanti perché favoriscono la comprensione reciproca.",
+   "criteria": [
+    "mindestens drei Beispiele",
+    "Verbindung von Geschichte und Gegenwart",
+    "korrekte Zeiten",
+    "eigene Einschätzung"
+   ]
+  },
+  {
+   "id": "ita-q_europa-48",
+   "topic": "q_europa",
+   "format": "free",
+   "q": "Stelle eine italienische Wissenschaftlerin oder einen Wissenschaftler vor (5 Sätze): Wer war die Person, was hat sie geleistet?",
+   "model": "Rita Levi-Montalcini è nata a Torino nel 1909. Ha studiato medicina e ha fatto ricerche sul sistema nervoso. Nel 1986 ha ricevuto il premio Nobel per la medicina insieme a Stanley Cohen. Era anche senatrice a vita e ha sostenuto la formazione delle ragazze in Africa. Penso che sia un esempio per molte giovani donne.",
+   "criteria": [
+    "Person und Leistung beschrieben",
+    "Vergangenheitsformen korrekt",
+    "mindestens 4 Sätze",
+    "persönliche Einschätzung"
+   ]
+  },
+  {
+   "id": "ita-q_cultura-01",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welche Epoche beginnt im 15. Jahrhundert in Florenz und prägt Kunst und Denken Europas?",
+   "options": [
+    "il Rinascimento",
+    "il Medioevo",
+    "il Barocco",
+    "il Neorealismo"
+   ],
+   "answer": 0,
+   "explain": "Rinascimento = „Wiedergeburt“ der Antike: Humanismus, Perspektive, Naturstudium."
+  },
+  {
+   "id": "ita-q_cultura-02",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wer malte „Das Abendmahl“ (L'Ultima Cena) in Mailand?",
+   "options": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Raffaello",
+    "Botticelli"
+   ],
+   "answer": 0,
+   "explain": "Das Wandgemälde (um 1495–98) befindet sich in Santa Maria delle Grazie."
+  },
+  {
+   "id": "ita-q_cultura-03",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wer schuf die Fresken der Sixtinischen Kapelle (Decke, ab 1508)?",
+   "options": [
+    "Michelangelo",
+    "Leonardo",
+    "Caravaggio",
+    "Giotto"
+   ],
+   "answer": 0,
+   "explain": "Michelangelo Buonarroti war Maler, Bildhauer und Architekt."
+  },
+  {
+   "id": "ita-q_cultura-04",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welches Werk stammt von Raffaello Sanzio?",
+   "options": [
+    "La scuola di Atene",
+    "La nascita di Venere",
+    "Il David",
+    "La Pietà"
+   ],
+   "answer": 0,
+   "explain": "Das Fresko in den Stanzen des Vatikans zeigt antike Philosophen."
+  },
+  {
+   "id": "ita-q_cultura-05",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welches Werk malte Sandro Botticelli?",
+   "options": [
+    "La primavera und La nascita di Venere",
+    "Il Giudizio Universale",
+    "La Cena in Emmaus",
+    "Le Tre Grazie"
+   ],
+   "answer": 0,
+   "explain": "Beide Bilder hängen in den Uffizien in Florenz."
+  },
+  {
+   "id": "ita-q_cultura-06",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Für welchen Stil ist Caravaggio bekannt?",
+   "options": [
+    "starke Hell-Dunkel-Kontraste (Barock)",
+    "flächige Goldgründe",
+    "abstrakte Formen",
+    "Pointillismus"
+   ],
+   "answer": 0,
+   "explain": "Caravaggio (1571–1610) setzte Licht und Schatten dramatisch ein."
+  },
+  {
+   "id": "ita-q_cultura-07",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welches Werk gehört zur Zeit des Futurismus (um 1909–1915)?",
+   "options": [
+    "Bilder und Skulpturen von Umberto Boccioni über Bewegung",
+    "Fresken in der Sixtinischen Kapelle",
+    "Mosaike von Ravenna",
+    "Fassaden des Barock"
+   ],
+   "answer": 0,
+   "explain": "Der Futurismus feierte Technik, Geschwindigkeit und Bewegung."
+  },
+  {
+   "id": "ita-q_cultura-08",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wer ist der Autor der „Divina Commedia“?",
+   "options": [
+    "Dante Alighieri",
+    "Petrarca",
+    "Boccaccio",
+    "Manzoni"
+   ],
+   "answer": 0,
+   "explain": "Dante (1265–1321) schrieb sie in der Volkssprache; sie gilt als Grundlage des modernen Italienisch."
+  },
+  {
+   "id": "ita-q_cultura-09",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Aus welchen drei Teilen besteht die „Divina Commedia“?",
+   "options": [
+    "Inferno, Purgatorio, Paradiso",
+    "Amore, Morte, Vita",
+    "Nord, Süd, Mitte",
+    "Prima, Seconda, Terza"
+   ],
+   "answer": 0,
+   "explain": "Hölle, Läuterungsberg, Paradies."
+  },
+  {
+   "id": "ita-q_cultura-10",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wer schrieb das „Decameron“, eine Sammlung von 100 Novellen?",
+   "options": [
+    "Giovanni Boccaccio",
+    "Dante Alighieri",
+    "Francesco Petrarca",
+    "Ludovico Ariosto"
+   ],
+   "answer": 0,
+   "explain": "Zehn junge Menschen erzählen sich während der Pest in Florenz (1348) Geschichten."
+  },
+  {
+   "id": "ita-q_cultura-11",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welches ist der bekannteste historische Roman des 19. Jahrhunderts von Alessandro Manzoni?",
+   "options": [
+    "I promessi sposi",
+    "Il Gattopardo",
+    "Il nome della rosa",
+    "La coscienza di Zeno"
+   ],
+   "answer": 0,
+   "explain": "Der Roman (1827, überarbeitet 1840–42) spielt im 17. Jahrhundert in der Lombardei."
+  },
+  {
+   "id": "ita-q_cultura-12",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Autor schrieb „Il nome della rosa“ (1980)?",
+   "options": [
+    "Umberto Eco",
+    "Italo Calvino",
+    "Primo Levi",
+    "Alberto Moravia"
+   ],
+   "answer": 0,
+   "explain": "Ein Kriminalroman im Mittelalter, auch bekannt als „Der Name der Rose“."
+  },
+  {
+   "id": "ita-q_cultura-13",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Autor ist für das Stück „Sei personaggi in cerca d'autore“ bekannt?",
+   "options": [
+    "Luigi Pirandello",
+    "Eugenio Montale",
+    "Giacomo Leopardi",
+    "Gabriele D'Annunzio"
+   ],
+   "answer": 0,
+   "explain": "Pirandello erhielt 1934 den Nobelpreis für Literatur."
+  },
+  {
+   "id": "ita-q_cultura-14",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Dichter schrieb „L'infinito“ (1819)?",
+   "options": [
+    "Giacomo Leopardi",
+    "Giosuè Carducci",
+    "Giuseppe Ungaretti",
+    "Salvatore Quasimodo"
+   ],
+   "answer": 0,
+   "explain": "Das Gedicht „L'infinito“ von Leopardi besteht aus 15 Versen ohne Reim."
+  },
+  {
+   "id": "ita-q_cultura-15",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Was versteht man unter dem „Neorealismo“?",
+   "options": [
+    "eine Strömung in Film und Literatur nach 1945, die das einfache Leben realistisch zeigt",
+    "eine Stilrichtung im 15. Jahrhundert",
+    "eine Form der Oper",
+    "eine Gartenkunst"
+   ],
+   "answer": 0,
+   "explain": "Beispiele: Rossellini, De Sica, Visconti; Literatur von Levi, Calvino, Pavese."
+  },
+  {
+   "id": "ita-q_cultura-16",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Film von Vittorio De Sica (1948) gilt als Meisterwerk des Neorealismus?",
+   "options": [
+    "Ladri di biciclette",
+    "La dolce vita",
+    "Il gattopardo",
+    "La vita è bella"
+   ],
+   "answer": 0,
+   "explain": "Ein Vater sucht in Rom sein gestohlenes Fahrrad, das er für seine Arbeit braucht."
+  },
+  {
+   "id": "ita-q_cultura-17",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Regisseur drehte „La dolce vita“ (1960)?",
+   "options": [
+    "Federico Fellini",
+    "Roberto Rossellini",
+    "Pier Paolo Pasolini",
+    "Sergio Leone"
+   ],
+   "answer": 0,
+   "explain": "Der Film gewann 1960 die Goldene Palme in Cannes."
+  },
+  {
+   "id": "ita-q_cultura-18",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Komponist schrieb die Opern „La traviata“ und „Aida“?",
+   "options": [
+    "Giuseppe Verdi",
+    "Giacomo Puccini",
+    "Gioachino Rossini",
+    "Antonio Vivaldi"
+   ],
+   "answer": 0,
+   "explain": "Verdi (1813–1901) ist ein Symbol des Risorgimento."
+  },
+  {
+   "id": "ita-q_cultura-19",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Komponist schrieb „La bohème“ und „Tosca“?",
+   "options": [
+    "Giacomo Puccini",
+    "Giuseppe Verdi",
+    "Claudio Monteverdi",
+    "Gaetano Donizetti"
+   ],
+   "answer": 0,
+   "explain": "Puccini (1858–1924) prägte die italienische Oper um 1900."
+  },
+  {
+   "id": "ita-q_cultura-20",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welches Musikstück ist von Antonio Vivaldi?",
+   "options": [
+    "Le quattro stagioni",
+    "La Traviata",
+    "Il barbiere di Siviglia",
+    "Nessun dorma"
+   ],
+   "answer": 0,
+   "explain": "Die „Vier Jahreszeiten“ (1725) sind vier Violinkonzerte."
+  },
+  {
+   "id": "ita-q_cultura-21",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "In welcher Stadt steht das berühmte Opernhaus „La Scala“?",
+   "options": [
+    "Milano",
+    "Roma",
+    "Napoli",
+    "Venezia"
+   ],
+   "answer": 0,
+   "explain": "Das Teatro alla Scala wurde 1778 eröffnet."
+  },
+  {
+   "id": "ita-q_cultura-22",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wie heißt das berühmteste Radrennen Italiens?",
+   "options": [
+    "il Giro d'Italia",
+    "il Tour de France",
+    "la Vuelta",
+    "la Parigi-Roubaix"
+   ],
+   "answer": 0,
+   "explain": "Der Giro findet jedes Jahr im Mai statt; das Führungstrikot ist rosa (maglia rosa)."
+  },
+  {
+   "id": "ita-q_cultura-23",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wie viele Weltmeistertitel im Männerfußball hat Italien gewonnen?",
+   "options": [
+    "vier",
+    "zwei",
+    "sechs",
+    "keinen"
+   ],
+   "answer": 0,
+   "explain": "1934, 1938, 1982 und 2006."
+  },
+  {
+   "id": "ita-q_cultura-24",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Wie heißt die höchste Fußballliga Italiens?",
+   "options": [
+    "la Serie A",
+    "la Bundesliga",
+    "la Liga",
+    "la Ligue 1"
+   ],
+   "answer": 0,
+   "explain": "Bekannte Clubs: Juventus, Inter, Milan, Roma, Napoli."
+  },
+  {
+   "id": "ita-q_cultura-25",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welche Bedeutung hat der Ausdruck „calcio storico“?",
+   "options": [
+    "ein historisches Ballspiel in Florenz",
+    "ein Rugbyspiel",
+    "ein Wintersport",
+    "ein Autorennen"
+   ],
+   "answer": 0,
+   "explain": "Das „Calcio fiorentino“ wird seit dem 16. Jahrhundert in Florenz gespielt."
+  },
+  {
+   "id": "ita-q_cultura-26",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Dante ___ (scrivere) la Divina Commedia in italiano e non in latino. Nutze das passato remoto.",
+   "gaps": [
+    [
+     "scrisse",
+     "Scrisse"
+    ]
+   ],
+   "exact": true,
+   "explain": "scrivere → scrisse."
+  },
+  {
+   "id": "ita-q_cultura-27",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Leonardo ___ (dipingere) la Gioconda. Nutze das passato remoto.",
+   "gaps": [
+    [
+     "dipinse",
+     "Dipinse"
+    ]
+   ],
+   "exact": true,
+   "explain": "dipingere → dipinse."
+  },
+  {
+   "id": "ita-q_cultura-28",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Michelangelo ___ (essere) scultore, pittore e architetto. Nutze das passato remoto.",
+   "gaps": [
+    [
+     "fu",
+     "Fu"
+    ]
+   ],
+   "exact": true,
+   "explain": "essere → fu."
+  },
+  {
+   "id": "ita-q_cultura-29",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Il film ___ (girare) a Roma nel 1948. Nutze das Passiv im passato prossimo.",
+   "gaps": [
+    [
+     "è stato girato",
+     "È stato girato"
+    ]
+   ],
+   "exact": true,
+   "explain": "è stato girato."
+  },
+  {
+   "id": "ita-q_cultura-30",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Il romanzo che ___ (leggere, io) ieri è molto bello. Nutze das passato prossimo.",
+   "gaps": [
+    [
+     "ho letto",
+     "Ho letto"
+    ]
+   ],
+   "exact": true,
+   "explain": "leggere → ho letto."
+  },
+  {
+   "id": "ita-q_cultura-31",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Penso che il Neorealismo ___ (essere) molto importante per il cinema italiano.",
+   "gaps": [
+    [
+     "sia stato",
+     "Sia stato",
+     "sia",
+     "Sia"
+    ]
+   ],
+   "exact": true,
+   "explain": "congiuntivo passato oder presente: sia stato / sia."
+  },
+  {
+   "id": "ita-q_cultura-32",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Se Dante non ___ (scrivere) in volgare, l'italiano sarebbe forse diverso.",
+   "gaps": [
+    [
+     "avesse scritto",
+     "Avesse scritto"
+    ]
+   ],
+   "exact": true,
+   "explain": "Irreal: se + congiuntivo trapassato, hier mit Folge im condizionale presente."
+  },
+  {
+   "id": "ita-q_cultura-33",
+   "topic": "q_cultura",
+   "format": "cloze",
+   "q": "Ergänze: Mi piacerebbe ___ (vedere) l'opera alla Scala.",
+   "gaps": [
+    [
+     "vedere",
+     "Vedere"
+    ]
+   ],
+   "exact": true,
+   "explain": "mi piacerebbe + Infinitiv."
+  },
+  {
+   "id": "ita-q_cultura-34",
+   "topic": "q_cultura",
+   "format": "tf",
+   "q": "Das Rinascimento begann im 15. Jahrhundert in Florenz.",
+   "answer": true,
+   "explain": "Florenz war unter der Familie Medici ein Zentrum der Kunst."
+  },
+  {
+   "id": "ita-q_cultura-35",
+   "topic": "q_cultura",
+   "format": "tf",
+   "q": "„Il David“ von Michelangelo steht heute in der Galleria dell'Accademia in Florenz.",
+   "answer": true,
+   "explain": "Der Marmor-David (1501–1504) wurde 1873 vom Platz in die Accademia gebracht; auf der Piazza steht eine Kopie."
+  },
+  {
+   "id": "ita-q_cultura-36",
+   "topic": "q_cultura",
+   "format": "tf",
+   "q": "Manzonis „I promessi sposi“ ist eine Oper von Verdi.",
+   "answer": false,
+   "explain": "Es ist ein Roman von Alessandro Manzoni."
+  },
+  {
+   "id": "ita-q_cultura-37",
+   "topic": "q_cultura",
+   "format": "tf",
+   "q": "Der Neorealismus zeigte vor allem das Leben einfacher Menschen nach dem Zweiten Weltkrieg.",
+   "answer": true,
+   "explain": "Typisch: Laiendarsteller, Drehorte auf der Straße."
+  },
+  {
+   "id": "ita-q_cultura-38",
+   "topic": "q_cultura",
+   "format": "tf",
+   "q": "Die „maglia rosa“ trägt der Führende beim Giro d'Italia.",
+   "answer": true,
+   "explain": "Das Trikot ist rosa wie die Farbe der Zeitung „La Gazzetta dello Sport“."
+  },
+  {
+   "id": "ita-q_cultura-39",
+   "topic": "q_cultura",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Die Divina Commedia beschreibt eine Reise durch drei Reiche.",
+   "items": [
+    "La",
+    "Divina",
+    "Commedia",
+    "descrive",
+    "un",
+    "viaggio",
+    "attraverso",
+    "tre",
+    "regni."
+   ],
+   "explain": "descrivere un viaggio attraverso."
+  },
+  {
+   "id": "ita-q_cultura-40",
+   "topic": "q_cultura",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Der Film hat mir sehr gut gefallen, weil die Geschichte bewegend ist.",
+   "items": [
+    "Il",
+    "film",
+    "mi",
+    "è",
+    "piaciuto",
+    "molto",
+    "perché",
+    "la",
+    "storia",
+    "è",
+    "commovente."
+   ],
+   "explain": "piacere mit essere: è piaciuto."
+  },
+  {
+   "id": "ita-q_cultura-41",
+   "topic": "q_cultura",
+   "format": "order",
+   "q": "Bringe in die richtige zeitliche Reihenfolge der Epochen.",
+   "items": [
+    "il Medioevo",
+    "il Rinascimento",
+    "il Barocco",
+    "il Risorgimento",
+    "il Neorealismo"
+   ],
+   "explain": "Medioevo (bis ca. 1400), Rinascimento (15./16. Jh.), Barocco (17. Jh.), Risorgimento (19. Jh.), Neorealismo (nach 1945)."
+  },
+  {
+   "id": "ita-q_cultura-42",
+   "topic": "q_cultura",
+   "format": "match",
+   "q": "Ordne den Künstler seinem Werk zu.",
+   "pairs": [
+    [
+     "Leonardo da Vinci",
+     "L'Ultima Cena"
+    ],
+    [
+     "Michelangelo",
+     "Il David"
+    ],
+    [
+     "Botticelli",
+     "La nascita di Venere"
+    ],
+    [
+     "Caravaggio",
+     "La vocazione di san Matteo"
+    ],
+    [
+     "Raffaello",
+     "La scuola di Atene"
+    ]
+   ],
+   "explain": "Fünf Meisterwerke der italienischen Kunst."
+  },
+  {
+   "id": "ita-q_cultura-43",
+   "topic": "q_cultura",
+   "format": "match",
+   "q": "Ordne den Autor seinem Werk zu.",
+   "pairs": [
+    [
+     "Dante",
+     "Divina Commedia"
+    ],
+    [
+     "Boccaccio",
+     "Decameron"
+    ],
+    [
+     "Manzoni",
+     "I promessi sposi"
+    ],
+    [
+     "Calvino",
+     "Il barone rampante"
+    ],
+    [
+     "Eco",
+     "Il nome della rosa"
+    ]
+   ],
+   "explain": "Klassiker der italienischen Literatur."
+  },
+  {
+   "id": "ita-q_cultura-44",
+   "topic": "q_cultura",
+   "format": "match",
+   "q": "Ordne den Komponisten seinem Werk zu.",
+   "pairs": [
+    [
+     "Verdi",
+     "Aida"
+    ],
+    [
+     "Puccini",
+     "Tosca"
+    ],
+    [
+     "Rossini",
+     "Il barbiere di Siviglia"
+    ],
+    [
+     "Vivaldi",
+     "Le quattro stagioni"
+    ]
+   ],
+   "explain": "Italien ist die Heimat der Oper."
+  },
+  {
+   "id": "ita-q_cultura-45",
+   "topic": "q_cultura",
+   "format": "match",
+   "q": "Ordne die Gattung dem Beispiel zu.",
+   "pairs": [
+    [
+     "il romanzo",
+     "I promessi sposi"
+    ],
+    [
+     "la poesia",
+     "L'infinito"
+    ],
+    [
+     "il dramma",
+     "Sei personaggi in cerca d'autore"
+    ],
+    [
+     "l'opera lirica",
+     "La traviata"
+    ]
+   ],
+   "explain": "Vier literarische und musikalische Gattungen."
+  },
+  {
+   "id": "ita-q_cultura-46",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welches Adjektiv beschreibt am besten die Wirkung der Sixtinischen Decke?",
+   "options": [
+    "monumentale",
+    "banale",
+    "trascurato",
+    "provvisorio"
+   ],
+   "answer": 0,
+   "explain": "monumentale = gewaltig, großartig."
+  },
+  {
+   "id": "ita-q_cultura-47",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welcher Ausdruck leitet eine Interpretation ein?",
+   "options": [
+    "Secondo me, l'autore vuole dire che …",
+    "Ieri ho comprato …",
+    "Domani vado a …",
+    "Se avessi un euro …"
+   ],
+   "answer": 0,
+   "explain": "Interpretation: secondo me, a mio avviso, il testo sembra suggerire che …"
+  },
+  {
+   "id": "ita-q_cultura-48",
+   "topic": "q_cultura",
+   "format": "mc",
+   "q": "Welche Aussage über das italienische Kino ist richtig?",
+   "options": [
+    "Es hat mit dem Neorealismus und der „Commedia all'italiana“ internationale Bedeutung erlangt.",
+    "Es entstand erst nach dem Jahr 2000.",
+    "Es produziert nur Stummfilme.",
+    "Es beschränkt sich auf Dokumentationen."
+   ],
+   "answer": 0,
+   "explain": "Auch Regisseure wie Fellini, Visconti, Leone und Sorrentino prägen es."
+  },
+  {
+   "id": "ita-q_cultura-49",
+   "topic": "q_cultura",
+   "format": "free",
+   "q": "Beschreibe in 5 bis 6 Sätzen ein Kunstwerk, ein Buch oder einen Film aus Italien, das/der dich interessiert. Erkläre, warum.",
+   "model": "Il mio quadro preferito è «La nascita di Venere» di Botticelli. Mostra la dea che arriva a riva su una conchiglia, spinta dal vento. I colori sono delicati e la figura è molto elegante. Penso che il quadro rappresenti l'ideale di bellezza del Rinascimento. Mi piace perché è calmo e armonioso. Lo vorrei vedere dal vivo agli Uffizi a Firenze.",
+   "criteria": [
+    "Werk benannt und beschrieben",
+    "Meinung mit Begründung",
+    "Sprachliche Mittel für Beschreibung",
+    "5 bis 6 verständliche Sätze"
+   ]
+  },
+  {
+   "id": "ita-q_cultura-50",
+   "topic": "q_cultura",
+   "format": "free",
+   "q": "Vergleiche in 4 bis 5 Sätzen Fußball in Italien und Deutschland (Bedeutung, bekannte Vereine, Fans).",
+   "model": "In Italia e in Germania il calcio è lo sport più popolare. In Italia la Serie A è molto seguita; le squadre più famose sono la Juventus, l'Inter e il Milan. In Germania la Bundesliga ha stadi pieni e tifosi molto appassionati. Entrambi i Paesi hanno vinto quattro Mondiali. Secondo me, la differenza maggiore è l'atmosfera nello stadio.",
+   "criteria": [
+    "Vergleich mit Gemeinsamkeit und Unterschied",
+    "bekannte Vereine genannt",
+    "Sprache korrekt",
+    "eigene Einschätzung"
+   ]
+  },
+  {
+   "id": "ita-q_globale-01",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „die Globalisierung“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la globalizzazione",
+    "La globalizzazione"
+   ],
+   "exact": true,
+   "explain": "„die Globalisierung“ heißt auf Italienisch „la globalizzazione“."
+  },
+  {
+   "id": "ita-q_globale-02",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „lo sviluppo sostenibile“ auf Deutsch?",
+   "answers": [
+    "die nachhaltige Entwicklung",
+    "nachhaltige Entwicklung",
+    "Nachhaltigkeit"
+   ],
+   "explain": "„lo sviluppo sostenibile“ bedeutet „die nachhaltige Entwicklung“."
+  },
+  {
+   "id": "ita-q_globale-03",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „der Klimawandel“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il cambiamento climatico",
+    "Il cambiamento climatico"
+   ],
+   "exact": true,
+   "explain": "„der Klimawandel“ heißt auf Italienisch „il cambiamento climatico“."
+  },
+  {
+   "id": "ita-q_globale-04",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „il riscaldamento globale“ auf Deutsch?",
+   "answers": [
+    "die globale Erwärmung",
+    "globale Erwärmung",
+    "Erderwärmung"
+   ],
+   "explain": "„il riscaldamento globale“ bedeutet „die globale Erwärmung“."
+  },
+  {
+   "id": "ita-q_globale-05",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „die erneuerbaren Energien“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "le energie rinnovabili",
+    "Le energie rinnovabili"
+   ],
+   "exact": true,
+   "explain": "„die erneuerbaren Energien“ heißt auf Italienisch „le energie rinnovabili“."
+  },
+  {
+   "id": "ita-q_globale-06",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „lo smaltimento“ auf Deutsch?",
+   "answers": [
+    "die Entsorgung",
+    "Entsorgung"
+   ],
+   "explain": "„lo smaltimento“ bedeutet „die Entsorgung“."
+  },
+  {
+   "id": "ita-q_globale-07",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „der Arbeitsmarkt“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il mercato del lavoro",
+    "Il mercato del lavoro"
+   ],
+   "exact": true,
+   "explain": "„der Arbeitsmarkt“ heißt auf Italienisch „il mercato del lavoro“."
+  },
+  {
+   "id": "ita-q_globale-08",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „la disoccupazione“ auf Deutsch?",
+   "answers": [
+    "die Arbeitslosigkeit",
+    "Arbeitslosigkeit"
+   ],
+   "explain": "„la disoccupazione“ bedeutet „die Arbeitslosigkeit“."
+  },
+  {
+   "id": "ita-q_globale-09",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „die prekäre Beschäftigung“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "il precariato",
+    "Il precariato"
+   ],
+   "exact": true,
+   "explain": "„die prekäre Beschäftigung“ heißt auf Italienisch „il precariato“."
+  },
+  {
+   "id": "ita-q_globale-10",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „la rete“ auf Deutsch?",
+   "answers": [
+    "das Netz, das Internet",
+    "Netz",
+    "Internet"
+   ],
+   "explain": "„la rete“ bedeutet „das Netz, das Internet“."
+  },
+  {
+   "id": "ita-q_globale-11",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „die Privatsphäre, der Datenschutz“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la privacy",
+    "La privacy"
+   ],
+   "exact": true,
+   "explain": "„die Privatsphäre, der Datenschutz“ heißt auf Italienisch „la privacy“."
+  },
+  {
+   "id": "ita-q_globale-12",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „la notizia falsa“ auf Deutsch?",
+   "answers": [
+    "die Falschmeldung",
+    "Falschmeldung",
+    "Fake News"
+   ],
+   "explain": "„la notizia falsa“ bedeutet „die Falschmeldung“."
+  },
+  {
+   "id": "ita-q_globale-13",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Wie heißt „die Presse“ auf Italienisch? Schreib den Artikel mit.",
+   "answers": [
+    "la stampa",
+    "La stampa"
+   ],
+   "exact": true,
+   "explain": "„die Presse“ heißt auf Italienisch „la stampa“."
+  },
+  {
+   "id": "ita-q_globale-14",
+   "topic": "q_globale",
+   "format": "short",
+   "q": "Was bedeutet „il social“ auf Deutsch?",
+   "answers": [
+    "das soziale Netzwerk",
+    "soziales Netzwerk",
+    "Social Media",
+    "Netzwerk"
+   ],
+   "explain": "„il social“ bedeutet „das soziale Netzwerk“."
+  },
+  {
+   "id": "ita-q_globale-15",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Wortschatz Globalisierung und Medien, Teil 1: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la globalizzazione",
+     "die Globalisierung"
+    ],
+    [
+     "lo sviluppo sostenibile",
+     "die nachhaltige Entwicklung"
+    ],
+    [
+     "il cambiamento climatico",
+     "der Klimawandel"
+    ],
+    [
+     "il riscaldamento globale",
+     "die globale Erwärmung"
+    ],
+    [
+     "le energie rinnovabili",
+     "die erneuerbaren Energien"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_globale-16",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Wortschatz Globalisierung und Medien, Teil 2: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "lo smaltimento",
+     "die Entsorgung"
+    ],
+    [
+     "il mercato del lavoro",
+     "der Arbeitsmarkt"
+    ],
+    [
+     "la disoccupazione",
+     "die Arbeitslosigkeit"
+    ],
+    [
+     "il precariato",
+     "die prekäre Beschäftigung"
+    ],
+    [
+     "la rete",
+     "das Netz, das Internet"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_globale-17",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Wortschatz Globalisierung und Medien, Teil 3: Ordne die italienischen Wörter ihrer deutschen Bedeutung zu.",
+   "pairs": [
+    [
+     "la privacy",
+     "die Privatsphäre, der Datenschutz"
+    ],
+    [
+     "la notizia falsa",
+     "die Falschmeldung"
+    ],
+    [
+     "la stampa",
+     "die Presse"
+    ],
+    [
+     "il social",
+     "das soziale Netzwerk"
+    ]
+   ],
+   "explain": "Lerne Nomen immer mit Artikel, dann weißt du auch das Genus."
+  },
+  {
+   "id": "ita-q_globale-18",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welches Ziel verfolgt „lo sviluppo sostenibile“?",
+   "options": [
+    "Bedürfnisse der Gegenwart erfüllen, ohne künftigen Generationen zu schaden",
+    "möglichst schnelles Wachstum um jeden Preis",
+    "den Verbrauch von Rohstoffen erhöhen",
+    "Städte vergrößern"
+   ],
+   "answer": 0,
+   "explain": "Der Begriff stammt aus dem Brundtland-Bericht von 1987."
+  },
+  {
+   "id": "ita-q_globale-19",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was ist eine Folge des Klimawandels?",
+   "options": [
+    "Gletscher schmelzen und der Meeresspiegel steigt.",
+    "Die Temperaturen sinken überall.",
+    "Es gibt weniger Wetterextreme.",
+    "Das Meer wird kleiner."
+   ],
+   "answer": 0,
+   "explain": "Folgen: Hitzewellen, Dürren, Starkregen, steigender Meeresspiegel."
+  },
+  {
+   "id": "ita-q_globale-20",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Alpenregion Italiens ist besonders vom Gletscherrückgang betroffen?",
+   "options": [
+    "die Dolomiten und die Westalpen",
+    "Sizilien",
+    "Apulien",
+    "Sardinien"
+   ],
+   "answer": 0,
+   "explain": "Der Gletscher Marmolada ist ein bekanntes Beispiel für den Rückgang."
+  },
+  {
+   "id": "ita-q_globale-21",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welches Wort gehört zu den erneuerbaren Energien?",
+   "options": [
+    "l'energia solare",
+    "il carbone",
+    "il petrolio",
+    "il gas naturale"
+   ],
+   "answer": 0,
+   "explain": "Solar, Wind, Wasserkraft, Geothermie (Italien nutzt Erdwärme in der Toskana, Larderello)."
+  },
+  {
+   "id": "ita-q_globale-22",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Organisation setzt sich in Italien (und weltweit) für Umweltschutz ein?",
+   "options": [
+    "Legambiente und WWF",
+    "FIFA",
+    "Confindustria",
+    "Banca d'Italia"
+   ],
+   "answer": 0,
+   "explain": "Legambiente (gegründet 1980) und WWF Italia führen Kampagnen und Aufräumaktionen durch."
+  },
+  {
+   "id": "ita-q_globale-23",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welches Datum ist der Welt-Umwelttag der UNO?",
+   "options": [
+    "5. Juni",
+    "1. Januar",
+    "25. Dezember",
+    "2. Juni"
+   ],
+   "answer": 0,
+   "explain": "Am 5. Juni (Giornata mondiale dell'ambiente) finden weltweit Aktionen statt."
+  },
+  {
+   "id": "ita-q_globale-24",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was bedeutet „riciclare“?",
+   "options": [
+    "wiederverwerten",
+    "wegwerfen",
+    "verbrennen",
+    "vergraben"
+   ],
+   "answer": 0,
+   "explain": "la raccolta differenziata = Mülltrennung."
+  },
+  {
+   "id": "ita-q_globale-25",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Aussage passt zu „la fast fashion“?",
+   "options": [
+    "billige, schnell wechselnde Mode mit hohem Ressourcenverbrauch",
+    "teure Maßanfertigung",
+    "Mode aus Naturmaterial ohne Folgen",
+    "ein Sportereignis"
+   ],
+   "answer": 0,
+   "explain": "Kritik: Wasserverbrauch, Textilabfall und Arbeitsbedingungen."
+  },
+  {
+   "id": "ita-q_globale-26",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welcher Begriff beschreibt Arbeit, die von zu Hause aus erledigt wird?",
+   "options": [
+    "il lavoro da remoto / lo smart working",
+    "il lavoro nero",
+    "il turno di notte",
+    "la cassa integrazione"
+   ],
+   "answer": 0,
+   "explain": "Smart working hat sich seit 2020 in Italien stark verbreitet."
+  },
+  {
+   "id": "ita-q_globale-27",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was bedeutet „il lavoro nero“?",
+   "options": [
+    "Schwarzarbeit",
+    "Nachtarbeit",
+    "Arbeit im Bergwerk",
+    "ehrenamtliche Arbeit"
+   ],
+   "answer": 0,
+   "explain": "lavoro nero = Arbeit ohne Vertrag, ohne Sozialabgaben."
+  },
+  {
+   "id": "ita-q_globale-28",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Aussage über den Arbeitsmarkt in Italien ist häufig zu hören?",
+   "options": [
+    "Viele junge Menschen finden nur befristete Stellen.",
+    "Es gibt keine Arbeitslosigkeit.",
+    "Alle haben unbefristete Verträge.",
+    "Es gibt keinen Dienstleistungssektor."
+   ],
+   "answer": 0,
+   "explain": "Jugendarbeitslosigkeit und befristete Verträge (contratti a tempo determinato) sind Themen der Debatte; die Lage unterscheidet sich zwischen Nord und Süd."
+  },
+  {
+   "id": "ita-q_globale-29",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was bedeutet „la fuga dei cervelli“?",
+   "options": [
+    "die Abwanderung gut ausgebildeter Fachkräfte",
+    "ein Schachturnier",
+    "eine Gehirnoperation",
+    "ein Quiz"
+   ],
+   "answer": 0,
+   "explain": "Brain Drain: Hochqualifizierte verlassen ihr Land, weil sie im Ausland bessere Chancen sehen."
+  },
+  {
+   "id": "ita-q_globale-30",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welcher Vorteil der Globalisierung wird oft genannt?",
+   "options": [
+    "größere Auswahl an Produkten und kultureller Austausch",
+    "weniger Kontakt zwischen Ländern",
+    "höhere Zölle auf alles",
+    "Abschaffung des Handels"
+   ],
+   "answer": 0,
+   "explain": "Globalisierung = weltweite Vernetzung von Wirtschaft, Kultur und Kommunikation."
+  },
+  {
+   "id": "ita-q_globale-31",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welcher Nachteil der Globalisierung wird oft kritisiert?",
+   "options": [
+    "Arbeitsbedingungen und Umweltbelastung in Produktionsländern",
+    "die Verkürzung von Reisezeiten",
+    "mehr Sprachkenntnisse",
+    "die Zunahme von Austauschprogrammen"
+   ],
+   "answer": 0,
+   "explain": "Auch Konkurrenz für lokale Betriebe wird genannt."
+  },
+  {
+   "id": "ita-q_globale-32",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was bedeutet „la catena di approvvigionamento“?",
+   "options": [
+    "die Lieferkette",
+    "die Sicherheitskette",
+    "die Fahrradkette",
+    "die Speisekarte"
+   ],
+   "answer": 0,
+   "explain": "Lieferketten verbinden Rohstoffe, Produktion und Handel weltweit."
+  },
+  {
+   "id": "ita-q_globale-33",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welches Wort bedeutet „Nachhaltigkeit“?",
+   "options": [
+    "la sostenibilità",
+    "la sensibilità",
+    "la responsabilità",
+    "la possibilità"
+   ],
+   "answer": 0,
+   "explain": "sostenibile = nachhaltig, tragfähig."
+  },
+  {
+   "id": "ita-q_globale-34",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welcher Satz drückt Verantwortung aus?",
+   "options": [
+    "Ognuno di noi deve fare la propria parte per proteggere l'ambiente.",
+    "Questo non mi riguarda.",
+    "Lascio fare agli altri.",
+    "Non è un mio problema."
+   ],
+   "answer": 0,
+   "explain": "fare la propria parte = seinen Beitrag leisten."
+  },
+  {
+   "id": "ita-q_globale-35",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Form passt? „Se tutti ___ meno plastica, i mari sarebbero più puliti.“",
+   "options": [
+    "usassero",
+    "usano",
+    "useranno",
+    "avrebbero usato"
+   ],
+   "answer": 0,
+   "explain": "se + congiuntivo imperfetto, condizionale presente."
+  },
+  {
+   "id": "ita-q_globale-36",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Form passt? „Bisogna che i governi ___ misure più efficaci.“",
+   "options": [
+    "adottino",
+    "adottano",
+    "adotteranno",
+    "adottassero"
+   ],
+   "answer": 0,
+   "explain": "bisogna che + congiuntivo presente: adottino."
+  },
+  {
+   "id": "ita-q_globale-37",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Aufgabe haben die Medien in einer Demokratie?",
+   "options": [
+    "Information, Kontrolle der Macht und Meinungsbildung",
+    "nur Unterhaltung",
+    "Zensur",
+    "Werbung für den Staat"
+   ],
+   "answer": 0,
+   "explain": "Die Presse wird als „quarto potere“ (vierte Gewalt) bezeichnet."
+  },
+  {
+   "id": "ita-q_globale-38",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was ist die „libertà di stampa“?",
+   "options": [
+    "die Pressefreiheit",
+    "die Steuerfreiheit",
+    "die Druckerpresse",
+    "die Reisefreiheit"
+   ],
+   "answer": 0,
+   "explain": "Sie ist in Art. 21 der italienischen Verfassung verankert."
+  },
+  {
+   "id": "ita-q_globale-39",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welches Wort bedeutet „Falschinformation, die gezielt verbreitet wird“?",
+   "options": [
+    "la disinformazione",
+    "l'informazione",
+    "la formazione",
+    "la riforma"
+   ],
+   "answer": 0,
+   "explain": "Die „fake news“ sind ein zentrales Problem der sozialen Medien."
+  },
+  {
+   "id": "ita-q_globale-40",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Was sollte man prüfen, bevor man eine Nachricht teilt?",
+   "options": [
+    "die Quelle und das Datum",
+    "nur die Anzahl der Likes",
+    "nur die Überschrift",
+    "nur das Bild"
+   ],
+   "answer": 0,
+   "explain": "Faktencheck: Quelle, Datum, zweite Quelle, Belege."
+  },
+  {
+   "id": "ita-q_globale-41",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Aussage ist ein Argument für den Datenschutz?",
+   "options": [
+    "Persönliche Daten gehören den Menschen, die sie erzeugen.",
+    "Daten sind wertlos.",
+    "Jeder muss alles veröffentlichen.",
+    "Privatsphäre ist unwichtig."
+   ],
+   "answer": 0,
+   "explain": "Die DSGVO (GDPR, in Italien „regolamento generale sulla protezione dei dati“) gilt seit 2018 in der EU."
+  },
+  {
+   "id": "ita-q_globale-42",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Gefahr kann bei sozialen Netzwerken entstehen?",
+   "options": [
+    "il cyberbullismo",
+    "il diritto di voto",
+    "la maturità",
+    "il tirocinio"
+   ],
+   "answer": 0,
+   "explain": "Cyberbullismo = Mobbing im Internet."
+  },
+  {
+   "id": "ita-q_globale-43",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welcher Ausdruck passt zu „le notizie false“?",
+   "options": [
+    "verificare le fonti",
+    "copiare tutto",
+    "credere a tutto",
+    "condividere subito"
+   ],
+   "answer": 0,
+   "explain": "Quellen prüfen schützt vor Falschmeldungen."
+  },
+  {
+   "id": "ita-q_globale-44",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Dobbiamo ridurre ___ (le emissioni, Schadstoffausstoß) di CO2.",
+   "gaps": [
+    [
+     "le emissioni",
+     "Le emissioni"
+    ]
+   ],
+   "exact": true,
+   "explain": "l'emissione, le emissioni."
+  },
+  {
+   "id": "ita-q_globale-45",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Benché ___ (esserci) molte campagne, il problema resta grave.",
+   "gaps": [
+    [
+     "ci siano",
+     "Ci siano"
+    ]
+   ],
+   "exact": true,
+   "explain": "benché + congiuntivo: ci siano."
+  },
+  {
+   "id": "ita-q_globale-46",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Se non ___ (inquinare) tanto, l'aria sarebbe più pulita.",
+   "gaps": [
+    [
+     "inquinassimo",
+     "Inquinassimo"
+    ]
+   ],
+   "exact": true,
+   "explain": "Irreal: se + congiuntivo imperfetto: inquinassimo."
+  },
+  {
+   "id": "ita-q_globale-47",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Credo che i social ___ (avere) vantaggi e svantaggi.",
+   "gaps": [
+    [
+     "abbiano",
+     "Abbiano"
+    ]
+   ],
+   "exact": true,
+   "explain": "credo che + congiuntivo: abbiano."
+  },
+  {
+   "id": "ita-q_globale-48",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: È importante che i giovani ___ (imparare) a riconoscere le notizie false.",
+   "gaps": [
+    [
+     "imparino",
+     "Imparino"
+    ]
+   ],
+   "exact": true,
+   "explain": "è importante che + congiuntivo: imparino."
+  },
+  {
+   "id": "ita-q_globale-49",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Il pianeta ___ (riscaldarsi) negli ultimi decenni. Nutze das passato prossimo.",
+   "gaps": [
+    [
+     "si è riscaldato",
+     "Si è riscaldato"
+    ]
+   ],
+   "exact": true,
+   "explain": "riscaldarsi ist reflexiv: si è riscaldato."
+  },
+  {
+   "id": "ita-q_globale-50",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Molte persone ___ (perdere) il lavoro durante la crisi. Nutze das passato prossimo.",
+   "gaps": [
+    [
+     "hanno perso",
+     "Hanno perso",
+     "hanno perduto",
+     "Hanno perduto"
+    ]
+   ],
+   "exact": true,
+   "explain": "perdere → perso/perduto mit avere."
+  },
+  {
+   "id": "ita-q_globale-51",
+   "topic": "q_globale",
+   "format": "cloze",
+   "q": "Ergänze: Prima di ___ (condividere) un post, controllo le fonti.",
+   "gaps": [
+    [
+     "condividere",
+     "Condividere"
+    ]
+   ],
+   "exact": true,
+   "explain": "prima di + Infinitiv."
+  },
+  {
+   "id": "ita-q_globale-52",
+   "topic": "q_globale",
+   "format": "tf",
+   "q": "„Lo smart working“ bezeichnet Arbeiten von einem anderen Ort als dem Büro aus.",
+   "answer": true,
+   "explain": "Oft von zu Hause; die Bezeichnung ist im Italienischen ein Anglizismus."
+  },
+  {
+   "id": "ita-q_globale-53",
+   "topic": "q_globale",
+   "format": "tf",
+   "q": "Erneuerbare Energien erschöpfen sich schnell und sind nach kurzer Zeit verbraucht.",
+   "answer": false,
+   "explain": "Wind, Sonne und Wasserkraft stehen dauerhaft zur Verfügung."
+  },
+  {
+   "id": "ita-q_globale-54",
+   "topic": "q_globale",
+   "format": "tf",
+   "q": "Die Pressefreiheit gehört zu den Grundrechten in der italienischen Verfassung.",
+   "answer": true,
+   "explain": "Art. 21: Jeder hat das Recht, seine Gedanken frei zu äußern."
+  },
+  {
+   "id": "ita-q_globale-55",
+   "topic": "q_globale",
+   "format": "tf",
+   "q": "Die Globalisierung betrifft nur die Wirtschaft, nicht die Kultur.",
+   "answer": false,
+   "explain": "Sie betrifft auch Sprache, Musik, Mode, Essen und Medien."
+  },
+  {
+   "id": "ita-q_globale-56",
+   "topic": "q_globale",
+   "format": "tf",
+   "q": "Mit „raccolta differenziata“ ist die getrennte Müllsammlung gemeint.",
+   "answer": true,
+   "explain": "Typisch: Papier, Plastik, Glas, Bio-Abfall."
+  },
+  {
+   "id": "ita-q_globale-57",
+   "topic": "q_globale",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Wir müssen weniger Plastik verwenden.",
+   "items": [
+    "Dobbiamo",
+    "usare",
+    "meno",
+    "plastica."
+   ],
+   "explain": "dobbiamo + Infinitiv."
+  },
+  {
+   "id": "ita-q_globale-58",
+   "topic": "q_globale",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Ich denke, dass soziale Medien sowohl Chancen als auch Risiken haben.",
+   "items": [
+    "Penso",
+    "che",
+    "i",
+    "social",
+    "abbiano",
+    "sia",
+    "opportunità",
+    "sia",
+    "rischi."
+   ],
+   "explain": "sia … sia = sowohl … als auch."
+  },
+  {
+   "id": "ita-q_globale-59",
+   "topic": "q_globale",
+   "format": "order",
+   "q": "Bringe in die richtige Reihenfolge: Obwohl es viele Informationen gibt, ist es schwierig, die Wahrheit zu erkennen.",
+   "items": [
+    "Benché",
+    "ci",
+    "siano",
+    "molte",
+    "informazioni,",
+    "è",
+    "difficile",
+    "riconoscere",
+    "la",
+    "verità."
+   ],
+   "explain": "benché + congiuntivo."
+  },
+  {
+   "id": "ita-q_globale-60",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Ordne die Maßnahme ihrem Bereich zu.",
+   "pairs": [
+    [
+     "Solarpaneele installieren",
+     "Energie"
+    ],
+    [
+     "Mülltrennung",
+     "Abfall"
+    ],
+    [
+     "Bus und Bahn nutzen",
+     "Mobilität"
+    ],
+    [
+     "Quellen prüfen",
+     "Medien"
+    ],
+    [
+     "Secondhand kaufen",
+     "Konsum"
+    ]
+   ],
+   "explain": "Nachhaltigkeit betrifft viele Lebensbereiche."
+  },
+  {
+   "id": "ita-q_globale-61",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Ordne die Begriffe ihrer Bedeutung zu.",
+   "pairs": [
+    [
+     "la disoccupazione",
+     "Arbeitslosigkeit"
+    ],
+    [
+     "il contratto",
+     "Vertrag"
+    ],
+    [
+     "lo stipendio",
+     "Gehalt"
+    ],
+    [
+     "il sindacato",
+     "Gewerkschaft"
+    ],
+    [
+     "l'azienda",
+     "Unternehmen"
+    ]
+   ],
+   "explain": "Wortschatz Arbeitswelt."
+  },
+  {
+   "id": "ita-q_globale-62",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Ordne das Wort der Medienart zu.",
+   "pairs": [
+    [
+     "il quotidiano",
+     "Tageszeitung"
+    ],
+    [
+     "il telegiornale",
+     "Fernsehnachrichten"
+    ],
+    [
+     "il podcast",
+     "Audioformat im Netz"
+    ],
+    [
+     "il blog",
+     "Online-Tagebuch"
+    ]
+   ],
+   "explain": "Medienarten im digitalen Zeitalter."
+  },
+  {
+   "id": "ita-q_globale-63",
+   "topic": "q_globale",
+   "format": "match",
+   "q": "Ordne den Fachbegriff zu.",
+   "pairs": [
+    [
+     "l'effetto serra",
+     "Treibhauseffekt"
+    ],
+    [
+     "la siccità",
+     "Dürre"
+    ],
+    [
+     "l'alluvione",
+     "Überschwemmung"
+    ],
+    [
+     "l'incendio boschivo",
+     "Waldbrand"
+    ]
+   ],
+   "explain": "Folgen und Erscheinungen des Klimawandels."
+  },
+  {
+   "id": "ita-q_globale-64",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Welche Formulierung verwendet man, um in einem Text eine Gegenmeinung einzuführen?",
+   "options": [
+    "D'altra parte, si potrebbe obiettare che …",
+    "Per prima cosa …",
+    "Grazie mille!",
+    "Alla prossima!"
+   ],
+   "answer": 0,
+   "explain": "d'altra parte, d'altro canto, tuttavia leiten Gegenargumente ein."
+  },
+  {
+   "id": "ita-q_globale-65",
+   "topic": "q_globale",
+   "format": "mc",
+   "q": "Wie beginnt man eine Erörterung (Einleitung)?",
+   "options": [
+    "Oggi si discute molto di … Ma che cosa significa davvero?",
+    "In conclusione …",
+    "Per concludere …",
+    "Grazie per l'attenzione."
+   ],
+   "answer": 0,
+   "explain": "Einleitung: Thema vorstellen, Frage aufwerfen."
+  },
+  {
+   "id": "ita-q_globale-66",
+   "topic": "q_globale",
+   "format": "free",
+   "q": "Schreibe eine Stellungnahme (6 bis 8 Sätze): „Sollen Smartphones in der Schule erlaubt sein?“ Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+   "model": "Oggi si discute molto se gli smartphone debbano essere permessi a scuola. Da un lato, il telefono è uno strumento utile: si possono cercare informazioni e usare dizionari. Dall'altro lato, molti alunni si distraggono con i social e non ascoltano. Inoltre, c'è il rischio di cyberbullismo. Secondo me, il telefono dovrebbe essere permesso solo a scopo didattico, e solo se l'insegnante lo decide. In conclusione, è importante imparare a usare i media con responsabilità.",
+   "criteria": [
+    "Einleitung mit Thema",
+    "mindestens je ein Pro- und Kontra-Argument",
+    "Konnektoren",
+    "klares Fazit",
+    "congiuntivo oder condizionale passend"
+   ]
+  },
+  {
+   "id": "ita-q_globale-67",
+   "topic": "q_globale",
+   "format": "free",
+   "q": "Schreibe 5 bis 6 Sätze: Was kann jede und jeder im Alltag für den Klimaschutz tun?",
+   "model": "Penso che ognuno possa fare qualcosa per l'ambiente. Per esempio, si può usare la bicicletta invece dell'auto e separare i rifiuti. Bisogna anche che compriamo meno vestiti nuovi e che mangiamo meno carne. Se tutti facessero un piccolo gesto, il risultato sarebbe grande. È importante che le scuole e i governi aiutino i giovani a sensibilizzarsi.",
+   "criteria": [
+    "konkrete Beispiele",
+    "congiuntivo/condizionale korrekt",
+    "klare Struktur",
+    "verständlich"
+   ]
   }
  ]
 }

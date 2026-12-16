@@ -154,6 +154,14 @@ TOPICS = [
     {"id": "ambiente", "name": "Natur, Umwelt, Wetter und Leben in Stadt und Land", "grade": "9/10"},
     {"id": "media_societa", "name": "Medien, Werte, Zusammenleben und Traditionen", "grade": "9/10"},
     {"id": "arte", "name": "Kunst, Kultur, Persönlichkeiten und Wissenschaft", "grade": "9/10"},
+    {"id": "q_remoto", "name": "Literarische Zeiten: passato remoto, trapassato remoto und concordanza dei tempi", "grade": "11/12"},
+    {"id": "q_irreale", "name": "congiuntivo imperfetto und trapassato, Irreales und Wünsche", "grade": "11/12"},
+    {"id": "q_sintassi", "name": "Satzbau und Textverknüpfung: Gerundio, Partizip, Relativsätze, Konnektoren, Passiv", "grade": "11/12"},
+    {"id": "q_giovani", "name": "Jugend im Wandel: Bildung, Zukunftspläne, Beziehungen und Engagement", "grade": "11/12"},
+    {"id": "q_valori", "name": "Werte und Normen: Menschenrechte, Demokratie, Migration und Zusammenleben", "grade": "11/12"},
+    {"id": "q_europa", "name": "Italien und Deutschland in Europa: Geschichte, Regionen, Wirtschaft und Wissenschaft", "grade": "11/12"},
+    {"id": "q_cultura", "name": "Kunst und Kultur: Rinascimento, Literatur, Neorealismo, Musik und Sport", "grade": "11/12"},
+    {"id": "q_globale", "name": "Globalisierung, Nachhaltigkeit, Arbeitswelt und Medien im digitalen Zeitalter", "grade": "11/12"},
     # === TOPICS-ENDE ===
 ]
 
@@ -1644,6 +1652,584 @@ vocab([("la galleria", "die Galerie, die Kunstgalerie", ["Galerie", "Kunstgaleri
        ("l'attore", "der Schauspieler", ["Schauspieler", "Darsteller"]), ("il romanzo", "der Roman", ["Roman"]), ("lo scrittore", "der Schriftsteller", ["Schriftsteller", "Autor"]),
        ("il concerto", "das Konzert", ["Konzert"]), ("il teatro", "das Theater", ["Theater"]), ("la canzone", "das Lied", ["Lied", "Song"]), ("lo scienziato", "der Wissenschaftler", ["Wissenschaftler", "Wissenschaftlerin", "Forscher"])],
       "Kunst und Kultur")
+
+
+# ---- BEGIN q_remoto
+topic("q_remoto")
+# passato remoto: Formen
+PR = [("parlare", "io", "parlai", "-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono."),
+      ("parlare", "lui", "parlò", "Die 3. Person Singular der -are-Verben endet auf -ò (mit Akzent)."),
+      ("finire", "io", "finii", "-ire: finii, finisti, finì, finimmo, finiste, finirono."),
+      ("finire", "loro", "finirono", "3. Person Plural: -irono."),
+      ("essere", "io", "fui", "essere: fui, fosti, fu, fummo, foste, furono."),
+      ("essere", "loro", "furono", "essere: furono."),
+      ("avere", "lui", "ebbe", "avere: ebbi, avesti, ebbe, avemmo, aveste, ebbero."),
+      ("avere", "io", "ebbi", "avere: ebbi."),
+      ("fare", "io", "feci", "fare: feci, facesti, fece, facemmo, faceste, fecero."),
+      ("fare", "loro", "fecero", "fare: fecero."),
+      ("dire", "lui", "disse", "dire: dissi, dicesti, disse, dicemmo, diceste, dissero."),
+      ("dire", "loro", "dissero", "dire: dissero."),
+      ("vedere", "io", "vidi", "vedere: vidi, vedesti, vide, vedemmo, vedeste, videro."),
+      ("vedere", "lei", "vide", "vedere: vide."),
+      ("venire", "io", "venni", "venire: venni, venisti, venne, venimmo, veniste, vennero."),
+      ("venire", "lui", "venne", "venire: venne."),
+      ("scrivere", "io", "scrissi", "scrivere: scrissi, scrivesti, scrisse, scrivemmo, scriveste, scrissero."),
+      ("prendere", "lui", "prese", "prendere: presi, prendesti, prese, prendemmo, prendeste, presero."),
+      ("leggere", "io", "lessi", "leggere: lessi, leggesti, lesse, leggemmo, leggeste, lessero."),
+      ("mettere", "lui", "mise", "mettere: misi, mettesti, mise, mettemmo, metteste, misero."),
+      ("nascere", "lui", "nacque", "nascere: nacqui, nascesti, nacque, nascemmo, nasceste, nacquero."),
+      ("vivere", "lui", "visse", "vivere: vissi, vivesti, visse, vivemmo, viveste, vissero."),
+      ("volere", "io", "volli", "volere: volli, volesti, volle, volemmo, voleste, vollero."),
+      ("sapere", "lui", "seppe", "sapere: seppi, sapesti, seppe, sapemmo, sapeste, seppero."),
+      ("rimanere", "io", "rimasi", "rimanere: rimasi, rimanesti, rimase, rimanemmo, rimaneste, rimasero."),
+      ("chiedere", "lui", "chiese", "chiedere: chiesi, chiedesti, chiese, chiedemmo, chiedeste, chiesero."),
+      ("bere", "io", "bevvi", "bere: bevvi (auch bevetti), bevesti, bevve, bevemmo, beveste, bevvero.")]
+for v, p, a, e in PR[:14]:
+    it(f"Bilde das passato remoto: {p} – {v}", [a], e, "Das passato remoto steht in Erzählungen über Abgeschlossenes, besonders in der Literatur.", strict=True)
+for v, p, a, e in PR[14:26]:
+    it(f"Bilde das passato remoto (unregelmäßig): {p} – {v}", [a], e, "Unregelmäßige Verben sind meist nur in der 1. und 3. Person Singular und der 3. Person Plural unregelmäßig.", strict=True)
+mc("Welche Form ist das passato remoto von „andare“ (io)?", ["andai", "andò", "andavo", "sono andato"], 0, "andare ist regelmäßig: andai, andasti, andò, andammo, andaste, andarono.")
+mc("Wo wird das passato remoto im heutigen Italienisch vor allem verwendet?", ["in Romanen, Märchen und Geschichtstexten", "in SMS-Nachrichten", "in Wegbeschreibungen", "bei Befehlen"], 0,
+   "Das passato remoto gehört vor allem zur Schriftsprache (Literatur, Geschichte). Im Süden Italiens wird es auch gesprochen, im Norden meist durch das passato prossimo ersetzt.")
+mc("Was drückt das passato remoto aus?", ["eine abgeschlossene Handlung, die für den Sprecher weit zurückliegt", "eine Handlung, die gerade passiert", "eine Handlung in der Zukunft", "eine Gewohnheit in der Vergangenheit"], 0,
+   "Es betont das Abgeschlossene und Entfernte. Gewohnheiten und Hintergrund stehen im imperfetto.")
+mc("Welcher Satz ist ein typischer Satz aus einem Roman?", ["Il conte aprì la porta e vide una donna.", "Il conte apre la porta e vede una donna.", "Il conte aprirà la porta e vedrà una donna.", "Il conte aprirebbe la porta."], 0,
+   "aprì und vide sind passato remoto: Handlungsfolge in einer Erzählung.")
+mc("Welche Aussage über „Dante nacque a Firenze nel 1265“ stimmt?", ["nacque ist passato remoto von nascere.", "nacque ist imperfetto.", "nacque ist congiuntivo.", "nacque ist ein Partizip."], 0,
+   "nascere → nacque (3. Person Singular, passato remoto).")
+mc("Welches Wort passt zum passato remoto: „Nel 1861 l'Italia ___ unita.“", ["fu", "era stata", "è", "sarebbe"], 0, "Historische Fakten, die abgeschlossen sind, stehen im passato remoto: fu.")
+mc("Wie lautet der Infinitiv zu „fecero“?", ["fare", "fecere", "ficare", "fermare"], 0, "fecero = 3. Person Plural passato remoto von fare.")
+mc("Wie lautet der Infinitiv zu „vennero“?", ["venire", "vendere", "vedere", "vincere"], 0, "vennero = 3. Person Plural von venire. Verwechsle es nicht mit vendere (verkaufen).")
+mc("Wie lautet der Infinitiv zu „seppe“?", ["sapere", "sedere", "seppellire", "stare"], 0, "seppe = 3. Person Singular passato remoto von sapere.")
+mc("Welche Reihe der passato-remoto-Formen von „dire“ ist falsch?", ["io dissi, tu dicesti, lei dicette", "io dissi, tu dicesti, lei disse", "io feci, tu facesti, lei fece", "io fui, tu fosti, lei fu"], 0,
+   "Die 3. Person Singular von dire heißt disse, nicht „dicette“.")
+mc("Welche Endung hat die 2. Person Singular im passato remoto regelmäßiger Verben?", ["-sti", "-ste", "-sse", "-ti"], 0, "tu parlasti, credesti, finisti: immer -sti.")
+cloze("Ergänze (passato remoto): Quando Mia ___ (arrivare), la festa era già finita.", [["arrivò"]], "arrivare → arrivò (3. Person Singular).", strict=True)
+cloze("Ergänze (passato remoto): I Romani ___ (costruire) strade in tutta l'Europa.", [["costruirono"]], "costruire → costruirono.", strict=True)
+cloze("Ergänze (passato remoto): Garibaldi ___ (sbarcare) in Sicilia nel 1860.", [["sbarcò"]], "sbarcare → sbarcò; die Landung der „Mille“ bei Marsala 1860.", strict=True)
+cloze("Ergänze (passato remoto): Noi ___ (rimanere) a casa tutta la sera.", [["rimanemmo"]], "rimanere: noi rimanemmo (regelmäßige Form in der 1. Person Plural).", strict=True)
+cloze("Ergänze (passato remoto): Voi ___ (essere) molto gentili con noi.", [["foste"]], "essere: voi foste.", strict=True)
+cloze("Ergänze (passato remoto): Lorenzo ___ (volere) subito partire.", [["volle"]], "volere → volle.", strict=True)
+# trapassato remoto
+mc("Wie bildet man das trapassato remoto?", ["passato remoto von avere/essere + Partizip", "imperfetto von avere/essere + Partizip", "presente von avere/essere + Partizip", "condizionale von avere/essere + Partizip"], 0,
+   "Beispiel: ebbi mangiato, fui partito. Es drückt die Vorzeitigkeit zum passato remoto aus.")
+mc("Welcher Satz enthält ein trapassato remoto?", ["Appena ebbe finito, uscì.", "Appena aveva finito, usciva.", "Appena finì, uscì.", "Appena avrà finito, uscirà."], 0,
+   "ebbe finito = trapassato remoto (passato remoto von avere + Partizip).")
+mc("Wann steht das trapassato remoto meist?", ["nach dopo che, appena, quando, sobald im Hauptsatz das passato remoto steht", "in Wünschen", "in Befehlen", "in Fragen im Präsens"], 0,
+   "Es steht fast nur in Nebensätzen mit Zeitbezug, deren Hauptsatz im passato remoto steht.")
+mc("Welche Form ist das trapassato remoto von „partire“ (lui)?", ["fu partito", "era partito", "sarà partito", "è partito"], 0, "essere im passato remoto (fu) + Partizip, das sich dem Subjekt anpasst.")
+mc("Wie heißt das trapassato remoto von „vedere“ (io)?", ["ebbi veduto/visto", "avevo visto", "vidi", "avrei visto"], 0, "avere im passato remoto (ebbi) + Partizip: ebbi visto.")
+cloze("Ergänze: Dopo che ___ (finire, lui) di mangiare, uscì. Schreib das trapassato remoto.", [["ebbe finito"]], "avere im passato remoto + Partizip: ebbe finito.", strict=True)
+cloze("Ergänze: Appena ___ (arrivare, loro), cominciò a piovere. Schreib das trapassato remoto.", [["furono arrivati"]], "essere im passato remoto + Partizip: furono arrivati (Plural angepasst).", strict=True)
+tf("Das trapassato remoto drückt eine Handlung aus, die VOR einer Handlung im passato remoto geschehen ist.", True, "Es ist die Vorzeitigkeit in der Vergangenheit der literarischen Zeitstufe.")
+tf("Im Satz „Dopo che ebbe mangiato, andò a letto.“ ist „andò“ die frühere Handlung.", False, "Zuerst aß er (ebbe mangiato), dann ging er zu Bett (andò).")
+# concordanza
+mc("Welche Form ist richtig? „Penso che Lea ___ a casa.“ (jetzt)", ["sia", "fosse", "sarebbe", "è stata"], 0, "Hauptsatz im Präsens, gleichzeitig: congiuntivo presente.")
+mc("Welche Form ist richtig? „Pensavo che Lea ___ a casa.“ (damals gleichzeitig)", ["fosse", "sia", "è", "sarà"], 0, "Hauptsatz in der Vergangenheit, gleichzeitig: congiuntivo imperfetto.")
+mc("Welche Form ist richtig? „Credo che Jonas ___ già ___.“ (vorzeitig)", ["sia / partito", "fosse / partito", "è / partito", "sarebbe / partito"], 0, "Hauptsatz Präsens, vorzeitig: congiuntivo passato (sia partito).")
+mc("Welche Form ist richtig? „Credevo che Jonas ___ già ___.“ (vorzeitig)", ["fosse / partito", "sia / partito", "era / partito", "sarebbe / partito"], 0, "Hauptsatz Vergangenheit, vorzeitig: congiuntivo trapassato (fosse partito).")
+mc("Welche Form ist richtig? „Ha detto che ___ il giorno dopo.“ (Nachzeitigkeit)", ["sarebbe venuto", "è venuto", "sia venuto", "venisse"], 0,
+   "Nach einem Hauptsatz in der Vergangenheit steht für Nachzeitigkeit das condizionale passato: sarebbe venuto.")
+mc("Welcher Satz zeigt die richtige Zeitenfolge nach einem Hauptsatz in der Vergangenheit?", ["Sperava che il treno arrivasse in orario.", "Sperava che il treno arrivi in orario.", "Spera che il treno arrivasse in orario.", "Sperò che il treno arriva in orario."], 0,
+   "Hauptsatz in der Vergangenheit + congiuntivo imperfetto.")
+mc("Welcher Satz mit „se“ ist richtig gebildet?", ["Se avessi tempo, verrei.", "Se avrei tempo, verrei.", "Se ho avuto tempo, verrei.", "Se avessi avuto tempo, vengo."], 0, "Periodo ipotetico der Möglichkeit: se + congiuntivo imperfetto, condizionale presente.")
+mc("Wie wird „Er sagte, er werde bald kommen“ in der indirekten Rede der Vergangenheit ausgedrückt?", ["Disse che sarebbe venuto presto.", "Disse che verrà presto.", "Disse che viene presto.", "Disse che sia venuto presto."], 0, "Nachzeitigkeit in der Vergangenheit: condizionale passato (sarebbe venuto).")
+mc("Wie wird „Er sagte, er habe schon gegessen“ ausgedrückt?", ["Disse che aveva già mangiato.", "Disse che ha già mangiato.", "Disse che avrebbe già mangiato.", "Disse che mangiò già."], 0, "Vorzeitigkeit in der Vergangenheit: trapassato prossimo (aveva mangiato).")
+cloze("Ergänze: Dubitavo che Ben ___ (dire) la verità.", [["dicesse"]], "Vergangenheit + gleichzeitig: congiuntivo imperfetto von dire: dicesse.", strict=True)
+cloze("Ergänze: Mia pensa che Ben e Lea ___ (partire) già. Schreib das congiuntivo passato.", [["siano già partiti", "siano partiti"]], "Vorzeitigkeit nach penso che: congiuntivo passato = siano partiti.", strict=True)
+order("Ordne den Satz: Er dachte, dass sie schon abgereist seien.", ["Pensava", "che", "fossero", "già", "partiti."], "Hauptsatz Vergangenheit, Vorzeitigkeit: congiuntivo trapassato (fossero partiti).")
+order("Ordne den Satz: Sobald er gegangen war, begann sie zu arbeiten.", ["Appena", "fu", "uscito,", "lei", "cominciò", "a", "lavorare."], "Appena + trapassato remoto, Hauptsatz im passato remoto.")
+match("Ordne die Zeitverhältnisse den Formen zu (Hauptsatz: „Pensavo che …“).",
+      [["gleichzeitig", "fosse a casa"], ["vorzeitig", "fosse stato a casa"], ["nachzeitig (Möglichkeit)", "sarebbe stato a casa"]],
+      "Nach einem Vergangenheitstempus im Hauptsatz: congiuntivo imperfetto (gleichzeitig), congiuntivo trapassato (vorzeitig).")
+match("Ordne den Infinitiv der Form des passato remoto zu.",
+      [["leggere", "lesse"], ["mettere", "mise"], ["chiedere", "chiese"], ["vivere", "visse"], ["rispondere", "rispose"]],
+      "Viele Verben auf -ere sind in der 1. und 3. Person Singular unregelmäßig und tragen -s-: lesse, mise, chiese, visse, rispose.")
+match("Ordne die Personen den Formen von „essere“ im passato remoto zu.",
+      [["io", "fui"], ["tu", "fosti"], ["lui/lei", "fu"], ["noi", "fummo"], ["loro", "furono"]], "essere: fui, fosti, fu, fummo, foste, furono.")
+tf("„Mussolini fu capo del governo“ ist ein Satz im passato remoto.", True, "fu = passato remoto von essere.")
+tf("Das passato remoto wird mit essere/avere + Partizip gebildet.", False, "Das ist das passato prossimo. Das passato remoto ist eine einfache Form mit eigenen Endungen.")
+free("Schreibe eine kurze Erzählung (5 bis 6 Sätze) im passato remoto über eine historische Person oder eine erfundene Märchenfigur.",
+     "Il re Carlo nacque in un piccolo castello. Da giovane viaggiò in molti paesi e imparò molte lingue. Un giorno incontrò una donna saggia, che gli diede un consiglio. "
+     "Dopo che ebbe ascoltato le sue parole, tornò a casa e governò con giustizia. Il popolo lo amò per molti anni.",
+     ["passato remoto korrekt gebildet", "mindestens ein trapassato remoto", "zusammenhängende Erzählung", "unregelmäßige Formen richtig"])
+PRT = ("Il giovane Pietro lasciò il paese una mattina d'inverno. Camminò per molte ore e, quando giunse alla città, era stanco. "
+       "Appena ebbe trovato una locanda, si addormentò. Il giorno dopo vide per la prima volta il mare.")
+mc("Wann verließ Pietro das Dorf?", ["an einem Wintermorgen", "an einem Sommerabend", "mitten in der Nacht", "an einem Frühlingsnachmittag"], 0, "„una mattina d'inverno“.", text=PRT)
+mc("Was tat Pietro, nachdem er eine Herberge gefunden hatte?", ["Er schlief ein.", "Er ging ans Meer.", "Er schrieb einen Brief.", "Er aß ein Eis."], 0, "„si addormentò“.", text=PRT)
+mc("Welche Zeitform ist „ebbe trovato“?", ["trapassato remoto", "passato remoto", "trapassato prossimo", "congiuntivo passato"], 0, "avere im passato remoto + Partizip.", text=PRT)
+tf("Pietro sah am nächsten Tag zum ersten Mal das Meer.", True, "„Il giorno dopo vide per la prima volta il mare.“", text=PRT)
+# ---- END q_remoto
+
+# ---- BEGIN q_irreale
+topic("q_irreale")
+CI = [("io", "parlare", "parlassi", "-are: parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero."),
+      ("lui", "credere", "credesse", "-ere: credessi, credessi, credesse, credessimo, credeste, credessero."),
+      ("noi", "finire", "finissimo", "-ire: finissi, finissi, finisse, finissimo, finiste, finissero."),
+      ("loro", "partire", "partissero", "-ire: partissero."),
+      ("io", "essere", "fossi", "essere: fossi, fossi, fosse, fossimo, foste, fossero."),
+      ("lui", "essere", "fosse", "essere: fosse."),
+      ("tu", "avere", "avessi", "avere ist regelmäßig: avessi, avessi, avesse, avessimo, aveste, avessero."),
+      ("io", "fare", "facessi", "fare → fac-: facessi, facessi, facesse, facessimo, faceste, facessero."),
+      ("lui", "dire", "dicesse", "dire → dic-: dicessi, dicessi, dicesse, dicessimo, diceste, dicessero."),
+      ("loro", "bere", "bevessero", "bere → bev-: bevessi … bevessero."),
+      ("io", "dare", "dessi", "dare: dessi, dessi, desse, dessimo, deste, dessero."),
+      ("lui", "stare", "stesse", "stare: stessi, stessi, stesse, stessimo, steste, stessero."),
+      ("voi", "tradurre", "traduceste", "tradurre → traduc-: traducessi … traduceste, traducessero."),
+      ("noi", "andare", "andassimo", "andare ist regelmäßig: andassi … andassimo."),
+      ("lei", "uscire", "uscisse", "uscire: uscissi, uscissi, uscisse …")]
+for p, v, a, e in CI:
+    it(f"Bilde das congiuntivo imperfetto: che {p} – {v}", [a], e, "Stamm des Imperfekts + -ssi, -ssi, -sse, -ssimo, -ste, -ssero.", strict=True)
+CT = [("io", "mangiare", "avessi mangiato"), ("lui", "partire", "fosse partito"), ("noi", "vedere", "avessimo visto"), ("loro", "arrivare", "fossero arrivati"),
+      ("tu", "fare", "avessi fatto"), ("lei", "venire", "fosse venuta")]
+for p, v, a in CT:
+    it(f"Bilde das congiuntivo trapassato: che {p} – {v}", [a], "Congiuntivo imperfetto von avere/essere + Partizip. Bei essere passt sich das Partizip an das Subjekt an.", "avere oder essere im congiuntivo imperfetto + Partizip.", strict=True)
+mc("Welcher Satz drückt eine unwahrscheinliche Bedingung in der Gegenwart aus?", ["Se vincessi alla lotteria, comprerei una casa.", "Se vinco alla lotteria, compro una casa.", "Se avessi vinto alla lotteria, avrei comprato una casa.", "Se vincerò alla lotteria, comprerò una casa."], 0,
+   "Der irreale Fall der Gegenwart: se + congiuntivo imperfetto, Hauptsatz im condizionale presente.")
+mc("Welcher Satz drückt eine nicht erfüllte Bedingung in der Vergangenheit aus?", ["Se avessi studiato di più, avrei passato l'esame.", "Se studiassi di più, passerei l'esame.", "Se studio di più, passo l'esame.", "Se studierò di più, passerò l'esame."], 0,
+   "Der irreale Fall der Vergangenheit: se + congiuntivo trapassato, Hauptsatz im condizionale passato.")
+mc("Welche Form ergänzt? „Se io ___ più tempo, leggerei di più.“", ["avessi", "avrei", "ho", "avrò"], 0, "Nach se steht im irrealen Satz niemals das condizionale, sondern das congiuntivo imperfetto: avessi.")
+mc("Welche Form ergänzt? „Se Mia ___ più studiato, avrebbe preso un voto migliore.“", ["avesse", "avrebbe", "aveva", "ha"], 0, "congiuntivo trapassato: avesse studiato.")
+mc("Welcher Satz ist falsch?", ["Se avrei tempo, verrei.", "Se avessi tempo, verrei.", "Se avessi avuto tempo, sarei venuto.", "Se ho tempo, vengo."], 0,
+   "Nach se darf im Bedingungssatz kein condizionale stehen. Richtig: Se avessi tempo, verrei.")
+mc("Welche Konstruktion ist ein Satz der Möglichkeit (Typ 1)?", ["Se piove, restiamo a casa.", "Se piovesse, resteremmo a casa.", "Se fosse piovuto, saremmo rimasti a casa.", "Se piovesse, rimarremmo a casa."], 0,
+   "Reale Bedingung: se + Indikativ Präsens, Hauptsatz im Präsens oder Futur.")
+mc("Welche Antwort passt zum Ratschlag „Se fossi in te, ___ “?", ["parlerei con lui", "parlo con lui", "ho parlato con lui", "parlavo con lui"], 0, "Se fossi in te + condizionale presente: Ratschlag.")
+mc("Welche Form passt? „Vorrei che tu ___ subito.“", ["venissi", "vieni", "venga", "verrai"], 0, "Nach dem condizionale im Hauptsatz (vorrei che) steht das congiuntivo imperfetto.")
+mc("Welcher Satz bedeutet „Er tut so, als ob er alles wüsste“?", ["Fa come se sapesse tutto.", "Fa come se sa tutto.", "Fa come se saprebbe tutto.", "Fa come se saprà tutto."], 0, "come se verlangt das congiuntivo imperfetto (Gleichzeitigkeit) oder trapassato.")
+mc("Welcher Satz bedeutet „Er sah aus, als wäre er krank gewesen“?", ["Sembrava che fosse stato malato.", "Sembrava che è stato malato.", "Sembra che sia malato.", "Sembrava che sarebbe malato."], 0,
+   "Vorzeitigkeit nach einem Vergangenheitstempus: congiuntivo trapassato (fosse stato).")
+mc("Wie drückt man den Wunsch „Wenn ich doch mehr Zeit hätte!“ aus?", ["Magari avessi più tempo!", "Magari ho più tempo!", "Magari avrò più tempo!", "Magari avrei più tempo!"], 0, "Magari + congiuntivo imperfetto drückt einen (kaum erfüllbaren) Wunsch aus.")
+mc("Welcher Satz drückt ein Bedauern über die Vergangenheit aus?", ["Magari fossi venuto!", "Magari vengo!", "Magari verrò!", "Magari venissi sempre!"], 0, "Magari + congiuntivo trapassato: „Wäre ich doch gekommen!“")
+mc("Welche Form passt? „Speravo che tu ___ presto.“", ["tornassi", "torni", "tornerai", "sia tornato"], 0, "Hauptsatz in der Vergangenheit, Gleichzeitigkeit oder Nachzeitigkeit: congiuntivo imperfetto.")
+mc("Welche Form passt? „Non pensavo che lui ___ già ___.“ (partire)", ["fosse / partito", "sia / partito", "è / partito", "sarebbe / partito"], 0, "Vorzeitigkeit in der Vergangenheit: congiuntivo trapassato.")
+mc("Welche Konjunktion verlangt das congiuntivo imperfetto in „___ fosse tardi, siamo usciti“?", ["Sebbene", "Perché (weil)", "Dopo che", "Mentre"], 0, "sebbene (obwohl) verlangt immer das congiuntivo; nach dem passato prossimo im Hauptsatz kann es imperfetto sein.")
+mc("Welcher Satz ist ein Mischtyp (Bedingung in der Vergangenheit, Folge in der Gegenwart)?", ["Se avessi studiato medicina, ora sarei dottore.", "Se studiassi medicina, sarei dottore.", "Se studio medicina, sarò dottore.", "Se avessi studiato medicina, avrei studiato."], 0,
+   "Gemischter Typ: congiuntivo trapassato (Vergangenheit) + condizionale presente (Folge im Jetzt).")
+mc("Welche Aussage über „se“-Sätze ist richtig?", ["Nach „se“ steht im irrealen Satz das congiuntivo, nie das condizionale.", "Nach „se“ steht immer das Futur.", "Nach „se“ steht immer das passato remoto.", "Nach „se“ steht im Italienischen immer das condizionale."], 0, "Das ist die Hauptregel: se + congiuntivo imperfetto/trapassato.")
+cloze("Ergänze: Se Ben ___ (avere) più soldi, viaggerebbe in tutto il mondo.", [["avesse"]], "Irrealer Satz der Gegenwart: se + congiuntivo imperfetto.", strict=True)
+cloze("Ergänze: Se noi ___ (partire) prima, saremmo arrivati in tempo.", [["fossimo partiti"]], "Irrealer Satz der Vergangenheit: se + congiuntivo trapassato: fossimo partiti.", strict=True)
+cloze("Ergänze: Se Lea ___ (sapere) la verità, sarebbe molto arrabbiata.", [["sapesse"]], "se + congiuntivo imperfetto von sapere: sapesse.", strict=True)
+cloze("Ergänze: Se io ___ (essere) te, direi tutto ai genitori.", [["fossi"]], "Se io fossi te … (Ratschlag, irreal).", strict=True)
+cloze("Ergänze: Se tu mi ___ (chiamare), sarei venuto subito.", [["avessi chiamato"]], "congiuntivo trapassato von chiamare.", strict=True)
+cloze("Ergänze: Se ___ (fare) bel tempo, andremmo al mare. (Gegenwart, unwahrscheinlich)", [["facesse"]], "se + congiuntivo imperfetto von fare: facesse.", strict=True)
+cloze("Ergänze: Se Mia non ___ (perdere) il treno, sarebbe arrivata puntuale.", [["avesse perso", "avesse perduto"]], "perdere hat zwei Partizipien: perso und perduto.", strict=True)
+cloze("Ergänze das condizionale: Se avessi tempo, ___ (leggere) un romanzo.", [["leggerei"]], "Hauptsatz im condizionale presente: leggerei.", strict=True)
+cloze("Ergänze das condizionale passato: Se avessi saputo, ___ (restare, io) a casa.", [["sarei rimasto", "sarei rimasta"]], "condizionale passato: sarei rimasto/rimasta.", strict=True)
+cloze("Ergänze: Vorrei che voi ___ (capire) il problema.", [["capiste"]], "congiuntivo imperfetto von capire: capissi, capissi, capisse, capissimo, capiste, capissero.", strict=True)
+cloze("Ergänze: Mi sembrava che ___ (nevicare). (gleichzeitig)", [["nevicasse"]], "congiuntivo imperfetto von nevicare.", strict=True)
+cloze("Ergänze: Penso che, se Jonas ___ (dire) la verità, tutto sarebbe diverso.", [["dicesse"]], "se + congiuntivo imperfetto von dire.", strict=True)
+tf("Im Satz „Se avrei tempo, verrei“ ist die Zeitenfolge richtig.", False, "Nach se steht nicht das condizionale. Richtig: Se avessi tempo, verrei.")
+tf("„Come se“ verlangt im Italienischen das congiuntivo.", True, "Fa come se non capisse = Er tut so, als ob er nicht verstünde.")
+tf("„Se fossi in te“ bedeutet „Wenn ich du wäre“.", True, "Typische Ratschlagsformel.")
+tf("Das congiuntivo trapassato wird mit dem Indikativ Imperfekt von avere/essere gebildet.", False, "Es wird mit dem congiuntivo imperfetto von avere/essere + Partizip gebildet: avessi mangiato.")
+order("Bringe in die richtige Reihenfolge: Wenn ich mehr Zeit hätte, würde ich mehr lesen.", ["Se", "avessi", "più", "tempo,", "leggerei", "di", "più."], "se + congiuntivo imperfetto, condizionale presente.")
+order("Bringe in die richtige Reihenfolge: Hätte ich es gewusst, wäre ich gekommen.", ["Se", "l'avessi", "saputo,", "sarei", "venuto."], "se + congiuntivo trapassato, condizionale passato.")
+order("Bringe in die richtige Reihenfolge: Ich wünschte, du würdest bleiben.", ["Vorrei", "che", "tu", "restassi."], "vorrei che + congiuntivo imperfetto.")
+match("Ordne die Formen den Typen zu.", [["Se piove, resto a casa.", "reale Bedingung"], ["Se piovesse, resterei a casa.", "unwahrscheinliche Bedingung in der Gegenwart"],
+                                         ["Se fosse piovuto, sarei rimasto a casa.", "nicht erfüllte Bedingung in der Vergangenheit"]], "Drei Typen: Indikativ, congiuntivo imperfetto + condizionale presente, congiuntivo trapassato + condizionale passato.")
+match("Ordne den Infinitiv der Form des congiuntivo imperfetto zu.", [["essere", "fosse"], ["fare", "facesse"], ["dire", "dicesse"], ["bere", "bevesse"], ["dare", "desse"]],
+      "Unregelmäßig sind besonders essere, dare, stare; fare, dire, bere und tradurre nehmen den alten Stamm fac-, dic-, bev-.")
+match("Ordne den Wunsch dem Satz zu.", [["Wunsch (Gegenwart, kaum erfüllbar)", "Magari fossi più alto!"], ["Bedauern (Vergangenheit)", "Magari fossi rimasto!"], ["Ratschlag", "Se fossi in te, aspetterei."], ["höfliche Bitte", "Vorrei che tu mi aiutassi."]],
+      "Magari + congiuntivo, Se fossi in te + condizionale und Vorrei che + congiuntivo imperfetto: vier typische Verwendungen.")
+tf("„Sembra che Lea sia stanca.“ und „Sembrava che Lea fosse stanca.“ unterscheiden sich in der Zeitstufe des Hauptsatzes.", True, "Präsens → congiuntivo presente, Vergangenheit → congiuntivo imperfetto.")
+mc("Welches Verb steht im congiuntivo trapassato?", ["Pensavo che fossero già usciti.", "Pensavo che sarebbero usciti.", "Penso che siano usciti.", "Pensavo che uscivano."], 0, "fossero usciti = congiuntivo trapassato.")
+mc("Welcher Satz mit „sebbene“ ist korrekt?", ["Sebbene fosse stanco, ha continuato a lavorare.", "Sebbene era stanco, ha continuato a lavorare.", "Sebbene sarebbe stanco, ha continuato a lavorare.", "Sebbene sarà stanco, ha continuato a lavorare."], 0, "sebbene + congiuntivo.")
+free("Schreibe 5 Sätze: Was würdest du tun, wenn du ein Jahr lang im Ausland leben könntest? Nutze se + congiuntivo imperfetto und das condizionale.",
+     "Se potessi vivere un anno in Italia, andrei a Torino. Se abitassi lì, frequenterei una scuola italiana e imparerei meglio la lingua. "
+     "Se avessi tempo libero, visiterei i musei. Se fossi in Italia d'estate, farei il bagno nel mare ogni giorno. Sarei molto contento se i miei amici venissero a trovarmi.",
+     ["se + congiuntivo imperfetto korrekt", "condizionale presente im Hauptsatz", "mindestens 4 Bedingungssätze", "verständlich und zusammenhängend"])
+free("Beschreibe in 4 bis 5 Sätzen, was du in der Schulzeit anders gemacht hättest (Typ 3).",
+     "Se avessi studiato di più in prima media, avrei avuto voti migliori. Se avessi iniziato prima a imparare l'italiano, adesso parlerei meglio. "
+     "Se fossi andato più spesso in biblioteca, avrei letto più libri. Se avessi chiesto aiuto, non avrei avuto tanti problemi.",
+     ["congiuntivo trapassato korrekt", "condizionale passato im Hauptsatz", "mindestens 3 Sätze", "Formen von avere/essere passend"])
+# ---- END q_irreale
+
+
+# ---- BEGIN q_sintassi
+topic("q_sintassi")
+mc("Was drückt das gerundio in „Camminando, ascolto la musica“ aus?", ["Gleichzeitigkeit", "Vorzeitigkeit", "Nachzeitigkeit", "einen Wunsch"], 0, "Das gerundio presente beschreibt eine Handlung, die gleichzeitig zur Haupthandlung geschieht.")
+mc("Welcher Satz bedeutet „Weil ich krank war, blieb ich zu Hause“?", ["Essendo malato, sono rimasto a casa.", "Essere malato, sono rimasto a casa.", "Malato essendo, rimasto a casa.", "Sono stato malato, rimasto a casa."], 0, "Das gerundio kann einen Grund ausdrücken (kausal): Essendo malato = Poiché ero malato.")
+mc("Wie bildet man das gerundio passato?", ["avendo/essendo + Partizip", "avere/essere + gerundio", "stando + Partizip", "ando/endo + Partizip"], 0, "Avendo finito il lavoro, Mia è uscita. Essendo arrivati tardi, …")
+mc("Welcher Satz verwendet das gerundio richtig als Bedingung?", ["Studiando di più, potresti migliorare.", "Studiare di più, potresti migliorare.", "Studiato di più, potresti migliorare.", "Studi di più, potresti migliorare."], 0, "Studiando di più = Se studiassi di più.")
+mc("Was ist die Bedeutung von „Avendo finito i compiti, Jonas è uscito“?", ["Nachdem Jonas die Hausaufgaben beendet hatte, ging er hinaus.", "Weil Jonas hinausging, beendete er die Hausaufgaben.", "Während Jonas die Hausaufgaben machte, ging er hinaus.", "Obwohl Jonas die Hausaufgaben beendet hatte, ging er hinaus."], 0, "gerundio passato: Vorzeitigkeit.")
+mc("Welcher Satz verwendet das Partizip als Verkürzung eines Nebensatzes?", ["Finito il film, siamo usciti.", "Finendo il film, siamo usciti.", "Finire il film, siamo usciti.", "Finiscono il film, siamo usciti."], 0, "Partizipialkonstruktion: Finito il film = Dopo che il film era finito.")
+mc("Welche Form passt? „___ la lettera, Lea la spedì.“ (nachdem sie geschrieben hatte)", ["Scritta", "Scrivendo", "Scrivere", "Scrisse"], 0, "Das Partizip stimmt mit dem Bezugswort (la lettera) überein: scritta.")
+mc("Welche Infinitivkonstruktion drückt Vorzeitigkeit aus?", ["Dopo aver mangiato, sono uscito.", "Prima di mangiare, sono uscito.", "Per mangiare, sono uscito.", "Senza mangiare, sono uscito."], 0, "dopo + infinito passato (aver mangiato / essere partito).")
+mc("Was bedeutet „Prima di uscire, spegni la luce“?", ["Bevor du hinausgehst, mach das Licht aus.", "Nachdem du hinausgegangen bist, mach das Licht aus.", "Weil du hinausgehst, mach das Licht aus.", "Wenn du das Licht ausmachst, gehst du hinaus."], 0, "prima di + Infinitiv, wenn beide Handlungen dasselbe Subjekt haben.")
+mc("Welche Form ist richtig? „Prima che tu ___, ti chiamo.“", ["parta", "parti", "partirai", "partissi"], 0, "prima che (+ anderes Subjekt) verlangt immer das congiuntivo.")
+mc("Welcher Satz mit „senza“ ist richtig?", ["Sono uscito senza salutare.", "Sono uscito senza che salutare.", "Sono uscito senza salutando.", "Sono uscito senza ho salutato."], 0, "senza + Infinitiv bei gleichem Subjekt; bei verschiedenen Subjekten senza che + congiuntivo.")
+mc("Welcher Relativsatz ist richtig? „La ragazza ___ parlo è italiana.“", ["con cui", "che", "il quale", "cui con"], 0, "Nach einer Präposition steht cui (oder il quale mit Artikel): la ragazza con cui parlo.")
+mc("Welches Relativpronomen drückt Besitz aus („dessen/deren“)?", ["il cui", "che", "quale", "dove"], 0, "Il ragazzo il cui padre è medico = der Junge, dessen Vater Arzt ist. Der Artikel richtet sich nach dem Besitztum (padre).")
+mc("Welcher Satz mit „cui“ ist richtig?", ["L'autrice, la cui opera ho letto, vive a Roma.", "L'autrice, che opera ho letto, vive a Roma.", "L'autrice, cui la opera ho letto, vive a Roma.", "L'autrice, dove opera ho letto, vive a Roma."], 0, "la cui opera: der Artikel richtet sich nach dem Besitztum (l'opera → la).")
+mc("Welches Pronomen steht für „das, was“?", ["quello che / ciò che", "chi", "cui", "dove"], 0, "Ciò che dici è vero = Das, was du sagst, ist wahr.")
+mc("Welche Bedeutung hat „chi“ in „Chi studia, impara“?", ["Wer", "Welcher", "Dessen", "Wo"], 0, "chi = wer / derjenige, der (ohne Bezugswort).")
+mc("Welche Form passt? „Il libro ___ ti ho parlato è bellissimo.“", ["di cui", "che", "quale", "dove"], 0, "parlare di qualcosa → di cui.")
+mc("Welche Form passt? „La città ___ sono nato è piccola.“", ["in cui", "che", "il cui", "chi"], 0, "nascere in: la città in cui sono nato.")
+mc("Welcher Satz steht im Passiv?", ["La lettera è stata scritta da Mia.", "Mia ha scritto la lettera.", "Mia scrive una lettera.", "Mia scrisse la lettera."], 0, "essere + Partizip (+ da + Handelnder).")
+mc("Welches Hilfsverb kann im Passiv des Präsens/Imperfekts ersatzweise stehen?", ["venire", "avere", "stare", "fare"], 0, "Il libro viene letto da molti = Il libro è letto da molti.")
+mc("Was drückt „andare + Partizip“ oft aus?", ["Notwendigkeit („muss … werden“)", "Wunsch", "Vergangenheit", "Zufall"], 0, "Il lavoro va finito domani = Die Arbeit muss morgen beendet werden.")
+mc("Wie lautet der Aktivsatz zu „La casa è stata costruita dai Romani“?", ["I Romani hanno costruito la casa.", "I Romani costruiscono la casa.", "I Romani costruirono casa.", "La casa costruì i Romani."], 0, "Passiv im passato prossimo ↔ Aktiv im passato prossimo.")
+mc("Welche Konjunktion drückt einen Gegensatz („wohingegen“) aus?", ["mentre", "perché", "affinché", "quindi"], 0, "mentre kann zeitlich („während“) oder adversativ („wohingegen“) sein.")
+mc("Welche Konjunktion drückt eine Folge aus?", ["perciò", "sebbene", "nonostante", "purché"], 0, "perciò, quindi, di conseguenza = deshalb.")
+mc("Welche Konjunktion verlangt das congiuntivo (Bedingung)?", ["purché", "perché (weil)", "quando", "poiché"], 0, "purché (vorausgesetzt dass), benché, sebbene, nonostante (che), a meno che verlangen das congiuntivo.")
+mc("Welche Konjunktion drückt einen Grund aus?", ["siccome", "benché", "affinché", "tuttavia"], 0, "siccome, poiché, dato che = weil/da.")
+mc("Welcher Satz verwendet „nonostante“ richtig?", ["Nonostante piovesse, siamo usciti.", "Nonostante pioveva, siamo usciti.", "Nonostante pioverebbe, siamo usciti.", "Nonostante pioverà, siamo usciti."], 0, "nonostante (che) + congiuntivo.")
+mc("Was bedeutet „tuttavia“?", ["dennoch, trotzdem", "deshalb", "außerdem", "zuerst"], 0, "tuttavia, comunque, eppure sind adversative Konnektoren.")
+mc("Welcher Konnektor passt zu einem Beispiel?", ["ad esempio", "invece", "infine", "nonostante"], 0, "ad esempio / per esempio = zum Beispiel.")
+mc("Welcher Konnektor leitet den Schluss eines Textes ein?", ["in conclusione", "per prima cosa", "all'inizio", "da un lato"], 0, "in conclusione, infine, per concludere = zum Schluss.")
+mc("Welcher Konnektor drückt eine zusätzliche Information aus?", ["inoltre", "tuttavia", "invece", "altrimenti"], 0, "inoltre, per di più, oltre a ciò = außerdem.")
+mc("Welche Aussage über „si passivante“ ist richtig?", ["In „Qui si parlano due lingue“ richtet sich das Verb nach dem Nomen.", "Das Verb steht immer im Singular.", "Es gibt kein Passiv mit si.", "Es kann nur bei essere stehen."], 0, "si + 3. Person, Verb stimmt mit dem Bezugswort überein: si parla italiano, si parlano due lingue.")
+cloze("Ergänze das gerundio: ___ (leggere) il giornale, ho scoperto una notizia interessante.", [["Leggendo"]], "-ere → -endo: leggendo.", strict=True)
+cloze("Ergänze das gerundio passato: ___ (finire) l'esame, Ben era felice.", [["Avendo finito"]], "avendo + Partizip.", strict=True)
+cloze("Ergänze das gerundio passato: ___ (arrivare) in ritardo, Mia ha perso l'inizio del film.", [["Essendo arrivata"]], "essendo + Partizip (angepasst).", strict=True)
+cloze("Ergänze das Relativpronomen: L'amico ___ ti ho presentato è di Torino.", [["che"]], "Direktes Objekt → che.", strict=True)
+cloze("Ergänze das Relativpronomen: La scuola ___ studio è molto vecchia.", [["in cui", "dove"]], "Ortsangabe: in cui oder dove.", strict=True)
+cloze("Ergänze das Relativpronomen: Il motivo per ___ ti scrivo è importante.", [["cui"]], "per cui = weshalb / aus dem.", strict=True)
+cloze("Ergänze das Passiv: Il castello ___ (costruire) nel 1200. Nutze essere im passato prossimo, 3. Person Singular.", [["è stato costruito"]], "essere + stato + Partizip, an il castello angepasst.", strict=True)
+cloze("Ergänze das Passiv: Le foto ___ (fare) da Lea. Nutze essere im passato prossimo.", [["sono state fatte"]], "Weibliches Plural-Subjekt: state fatte.", strict=True)
+cloze("Ergänze mit venire: Il giornale ___ (leggere) da molte persone. Nutze venire im Präsens.", [["viene letto"]], "venire + Partizip.", strict=True)
+cloze("Ergänze: ___ che piova, usciamo comunque. (obwohl)", [["Benché", "Sebbene", "Nonostante"]], "benché/sebbene/nonostante + congiuntivo.", strict=True)
+cloze("Ergänze: Ti presto il libro, ___ tu me lo renda presto. (vorausgesetzt dass)", [["purché", "a patto che"]], "purché + congiuntivo.", strict=True)
+cloze("Ergänze: Lea studia molto, ___ ha ottenuto un ottimo voto. (deshalb)", [["perciò", "quindi", "così"]], "perciò/quindi: Folge.", strict=True)
+tf("Das gerundio kann im Italienischen auch Grund und Bedingung ausdrücken.", True, "Neben Gleichzeitigkeit auch kausal (essendo stanco) und konditional (studiando di più).")
+tf("Der Artikel in „il cui“ richtet sich nach dem Bezugswort (dem Besitzer).", False, "Er richtet sich nach dem Besitztum (dem Nomen nach cui): la ragazza il cui libro, il ragazzo la cui madre.")
+tf("Die Passivform „Il libro è stato letto“ verlangt das Hilfsverb essere im passato prossimo.", True, "è stato letto.")
+tf("„Dopo aver mangiato“ drückt aus, dass das Essen nach der anderen Handlung geschah.", False, "Es drückt Vorzeitigkeit aus: Das Essen geschah zuerst.")
+order("Bringe in die richtige Reihenfolge: Nachdem sie angekommen war, rief Lea ihre Mutter an.", ["Dopo", "essere", "arrivata,", "Lea", "ha", "chiamato", "sua", "madre."], "dopo + infinito passato.")
+order("Bringe in die richtige Reihenfolge: Das Buch, dessen Autor ich kenne, ist sehr spannend.", ["Il", "libro,", "il", "cui", "autore", "conosco,", "è", "molto", "avvincente."], "il cui + Nomen: Der Artikel richtet sich nach dem Besitztum (autore → il).")
+order("Bringe in die richtige Reihenfolge: Obwohl es spät war, arbeitete er weiter.", ["Benché", "fosse", "tardi,", "continuò", "a", "lavorare."], "benché + congiuntivo.")
+match("Ordne den Konnektor seiner Funktion zu.", [["inoltre", "Ergänzung"], ["tuttavia", "Gegensatz"], ["perciò", "Folge"], ["siccome", "Grund"], ["ad esempio", "Beispiel"]], "Konnektoren machen aus einzelnen Sätzen einen zusammenhängenden Text.")
+match("Ordne die Bedeutung dem Konnektor zu.", [["obwohl", "benché"], ["damit", "affinché"], ["bevor", "prima che"], ["ohne dass", "senza che"], ["vorausgesetzt dass", "purché"]], "Alle diese Konjunktionen verlangen das congiuntivo.")
+match("Ordne Satz und Konstruktion zu.", [["Essendo stanco, è andato a letto.", "gerundio"], ["Finito il lavoro, è uscito.", "Partizip"], ["Dopo aver mangiato, è uscito.", "infinito passato"], ["La casa viene venduta.", "Passiv mit venire"]], "Vier Möglichkeiten, Nebensätze zu verkürzen oder umzuformen.")
+match("Ordne die Relativpronomen zu.", [["Objekt (direkt)", "che"], ["mit Präposition", "cui"], ["Besitz", "il cui"], ["ohne Bezugswort", "chi"]], "Die vier Grundmuster der Relativsätze.")
+free("Schreibe einen kurzen zusammenhängenden Text (5 bis 6 Sätze) über Vor- und Nachteile von Smartphones in der Schule. Nutze mindestens drei Konnektoren und einen Relativsatz.",
+     "Gli smartphone sono molto utili a scuola, perché permettono di cercare informazioni velocemente. Inoltre, gli studenti possono usare app che aiutano a imparare le lingue. "
+     "Tuttavia, il telefono può anche distrarre, e spesso gli alunni controllano i messaggi invece di ascoltare. Per questo motivo molte scuole, in cui si usano i tablet, vietano il cellulare in classe. "
+     "In conclusione, credo che il telefono sia utile, purché venga usato con attenzione.",
+     ["mindestens drei Konnektoren", "Relativsatz korrekt", "congiuntivo oder gerundio sinnvoll", "klare Gliederung (Einleitung, Argumente, Schluss)"])
+# ---- END q_sintassi
+
+
+# ---- BEGIN q_giovani
+topic("q_giovani")
+vocab([("il futuro", "die Zukunft", ["Zukunft"]), ("la maturità", "das Abitur (Italien)", ["Abitur", "Abschlussprüfung", "Reifeprüfung"]), ("l'università", "die Universität", ["Universität", "Uni", "Hochschule"]),
+       ("la laurea", "der Hochschulabschluss", ["Hochschulabschluss", "Studienabschluss", "Abschluss", "Universitätsabschluss"]), ("la borsa di studio", "das Stipendium", ["Stipendium"]),
+       ("il tirocinio", "das Praktikum", ["Praktikum"]), ("l'amicizia", "die Freundschaft", ["Freundschaft"]), ("la fiducia", "das Vertrauen", ["Vertrauen"]),
+       ("il volontariato", "das Ehrenamt, die ehrenamtliche Arbeit", ["Ehrenamt", "ehrenamtliche Arbeit", "Freiwilligenarbeit"]), ("l'adolescente", "der Jugendliche, die Jugendliche", ["Jugendlicher", "Jugendliche", "Teenager"]),
+       ("l'indipendenza", "die Unabhängigkeit, Selbstständigkeit", ["Unabhängigkeit", "Selbstständigkeit"]), ("la scelta", "die Wahl, die Entscheidung", ["Wahl", "Entscheidung"]),
+       ("il coetaneo", "der Gleichaltrige", ["Gleichaltriger", "Gleichaltrige"]), ("il rapporto", "die Beziehung, das Verhältnis", ["Beziehung", "Verhältnis"])],
+      "Jugend und Zukunft")
+mc("Wie heißt die Abschlussprüfung am Ende der italienischen Oberschule?", ["l'esame di maturità", "la licenza media", "la laurea", "il concorso"], 0, "Die maturità schließt nach fünf Jahren die scuola secondaria di secondo grado ab (meist mit 18 oder 19 Jahren).")
+mc("Wie lange dauert in Italien der Besuch der Oberschule (scuola secondaria di secondo grado) normalerweise?", ["fünf Jahre", "drei Jahre", "sieben Jahre", "acht Jahre"], 0, "Fünf Jahre, etwa von 14 bis 19 Jahren.")
+mc("Welcher Abschluss folgt in Italien auf die „laurea triennale“?", ["la laurea magistrale", "la maturità", "la licenza media", "l'apprendistato"], 0, "Das Studium ist gestuft: laurea triennale (3 Jahre), laurea magistrale (2 Jahre).")
+mc("Was ist das Programm „Erasmus“?", ["ein Austauschprogramm für Studierende in Europa", "eine italienische Partei", "ein Fußballverein", "eine Sprachprüfung"], 0, "Erasmus ermöglicht ein Auslandssemester an einer Partneruniversität.")
+mc("Welcher Satz drückt einen Studienwunsch für die Zukunft aus?", ["Dopo la maturità vorrei studiare medicina.", "Ieri ho studiato medicina.", "Studiavo medicina da piccola.", "Avrei studiato medicina."], 0, "vorrei + Infinitiv: höflicher Wunsch für die Zukunft.")
+mc("Welche Antwort passt auf „Che cosa farai dopo il liceo?“", ["Credo che andrò a studiare all'estero.", "Sono andata al mare.", "Ho fatto l'esame ieri.", "Studiavo molto."], 0, "Frage im Futur, Antwort im Futur (andrò).")
+mc("Welche Form passt? „Se potessi, ___ un anno all'estero.“", ["passerei", "passo", "passai", "passerò"], 0, "Irreale Bedingung → condizionale presente.")
+mc("Welcher Ausdruck bedeutet „volljährig werden“?", ["diventare maggiorenne", "diventare minorenne", "diventare anziano", "diventare studente"], 0, "In Italien ist man mit 18 Jahren maggiorenne.")
+mc("Welches Wort passt zu „un amico su cui si può contare“?", ["fidato", "sconosciuto", "lontano", "assente"], 0, "un amico fidato = ein vertrauenswürdiger Freund.")
+mc("Was bedeutet „essere al passo con i tempi“?", ["mit der Zeit gehen", "zu spät kommen", "viel Zeit haben", "die Zeit vertreiben"], 0, "Redewendung: sich auf dem neuesten Stand halten.")
+mc("Welcher Ausdruck beschreibt ein wachsendes Gefühl von Unabhängigkeit?", ["sentirsi più autonomi", "sentirsi più stanchi", "sentirsi più piccoli", "sentirsi più soli"], 0, "autonomo = selbstständig.")
+mc("Welcher Satz formuliert eine Meinung höflich?", ["A mio avviso, i giovani hanno più possibilità di prima.", "Tu sbagli sempre.", "Non mi importa niente.", "Zitto!"], 0, "a mio avviso, secondo me, mi sembra che … leiten Meinungen ein.")
+mc("Welches Verb passt? „I giovani d'oggi ___ molte più informazioni di una volta.“", ["hanno", "avevano avuto", "avranno avuto", "avessero"], 0, "Feststellung im Präsens: avere.")
+mc("Welche Aussage passt zu „una volta“ im Satz „Una volta si scriveva a mano“?", ["früher", "einmal im Jahr", "manchmal", "bald"], 0, "una volta bedeutet hier „früher“; dazu passt das imperfetto.")
+mc("Welche Zeit passt für Gewohnheiten in der Vergangenheit („früher“)?", ["imperfetto", "passato remoto", "futuro", "congiuntivo presente"], 0, "I nonni vivevano in campagna e andavano a scuola a piedi.")
+mc("Welches Wort bedeutet „Generation“?", ["la generazione", "la regione", "la religione", "la relazione"], 0, "Achtung auf ähnlich klingende Wörter.")
+mc("Welche Aussage über das Zusammenleben der Generationen in Italien trifft häufig zu?", ["Viele junge Erwachsene wohnen lange bei den Eltern.", "Alle ziehen mit 16 Jahren aus.", "Es gibt keine Großeltern.", "Familien leben nie zusammen."], 0, "Wegen Studium, Wohnungspreisen und Arbeitsmarkt ziehen viele Italienerinnen und Italiener spät aus; das gilt als Tendenz, nicht als Regel.")
+mc("Was bedeutet „il servizio civile“?", ["ein freiwilliger Dienst für die Gemeinschaft", "der Militärdienst", "die Steuererklärung", "ein Amt für Pässe"], 0, "Junge Menschen können sich für ein Jahr im sozialen oder kulturellen Bereich engagieren.")
+mc("Welche Formulierung drückt ein Engagement aus?", ["Mi impegno per l'ambiente.", "Mi annoio molto.", "Mi lamento sempre.", "Mi dimentico tutto."], 0, "impegnarsi per = sich einsetzen für.")
+cloze("Ergänze: Dopo la maturità mi ___ (iscrivere) all'università.", [["iscriverò"]], "Futur semplice: iscriverò.", strict=True)
+cloze("Ergänze: Se avessi più tempo, ___ (fare) volontariato.", [["farei"]], "Irreal: condizionale presente von fare: farei.", strict=True)
+cloze("Ergänze: Mia ha deciso di ___ (andare) a studiare in Spagna.", [["andare"]], "decidere di + Infinitiv.", strict=True)
+cloze("Ergänze: Penso che i giovani ___ (essere) più indipendenti di una volta.", [["siano"]], "penso che + congiuntivo presente: siano.", strict=True)
+cloze("Ergänze: Quando ___ (avere) quindici anni, Ben suonava la chitarra in una band.", [["aveva"]], "Gewohnheit/Zustand in der Vergangenheit: imperfetto.", strict=True)
+cloze("Ergänze: Non so ancora che cosa ___ (fare) dopo la scuola.", [["farò"]], "Futur: farò.", strict=True)
+cloze("Ergänze: È importante che i giovani ___ (potere) scegliere liberamente il proprio futuro.", [["possano"]], "è importante che + congiuntivo: possano.", strict=True)
+cloze("Ergänze: I miei genitori vorrebbero che io ___ (studiare) diritto.", [["studiassi"]], "vorrebbero che + congiuntivo imperfetto.", strict=True)
+cloze("Ergänze mit dem Partizip: Ho ___ (scegliere) di fare un tirocinio.", [["scelto"]], "scegliere → scelto.", strict=True)
+cloze("Ergänze: Il tirocinio mi ha ___ (permettere) di conoscere il mondo del lavoro.", [["permesso"]], "permettere → permesso.", strict=True)
+tf("In Italien beginnt man die Oberschule meist mit etwa 14 Jahren.", True, "Nach der scuola secondaria di primo grado (11 bis 14) beginnt die Oberschule.")
+tf("„La maturità“ ist in Italien der Abschluss der Grundschule.", False, "Die maturità ist die Abschlussprüfung der Oberschule.")
+tf("Mit dem Wort „coetanei“ sind die eigenen Großeltern gemeint.", False, "coetanei = Gleichaltrige.")
+tf("Man verwendet das condizionale, um Zukunftswünsche höflich und vorsichtig auszudrücken.", True, "Mi piacerebbe lavorare in un museo.")
+tf("„Mi impegno nel volontariato“ bedeutet „Ich engagiere mich ehrenamtlich“.", True, "impegnarsi = sich engagieren.")
+order("Bringe in die richtige Reihenfolge: Nach dem Abitur möchte ich ein Jahr im Ausland verbringen.", ["Dopo", "la", "maturità", "vorrei", "passare", "un", "anno", "all'estero."], "dopo + Nomen, vorrei + Infinitiv.")
+order("Bringe in die richtige Reihenfolge: Früher schrieben die Jugendlichen mehr Briefe.", ["Una", "volta", "i", "giovani", "scrivevano", "più", "lettere."], "Gewohnheit in der Vergangenheit: imperfetto.")
+order("Bringe in die richtige Reihenfolge: Ich glaube, dass Freundschaft wichtiger ist als Geld.", ["Credo", "che", "l'amicizia", "sia", "più", "importante", "dei", "soldi."], "credo che + congiuntivo; più … di.")
+match("Ordne die Begriffe zu.", [["il liceo", "Gymnasium"], ["la laurea", "Hochschulabschluss"], ["il tirocinio", "Praktikum"], ["la borsa di studio", "Stipendium"], ["il corso di lingua", "Sprachkurs"]], "Wichtiger Wortschatz zu Bildung und Ausbildung.")
+match("Ordne die Aussagen den Bereichen zu.", [["Mi piacerebbe vivere da solo.", "Selbstständigkeit"], ["Ho molti amici fidati.", "Freundschaft"], ["Aiuto in una mensa per i poveri.", "Engagement"], ["Voglio fare l'università.", "Bildung"]], "Vier Bereiche des Themenfelds „Lebensgewohnheiten im Wandel“.")
+mc("Welche Aussage trifft auf „Generazione Z“ zu?", ["Sie wuchs mit dem Internet und Smartphones auf.", "Sie wurde vor 1950 geboren.", "Sie lebte ohne Technik.", "Sie besteht aus Senioren."], 0, "Die Generation Z (etwa ab 1997) gilt als „digital native“.")
+mc("Welche Meinung ist formal korrekt formuliert?", ["Secondo me, è giusto che i giovani partecipino alla vita politica.", "Secondo me, è giusto che i giovani partecipano alla vita politica.", "Secondo me è giusto che i giovani parteciperebbero.", "Secondo me è giusto che i giovani hanno partecipato."], 0, "è giusto che + congiuntivo presente: partecipino.")
+mc("Welche Form passt? „Mi sembra che i miei amici ___ molto impegnati.“", ["siano", "sono stati", "saranno", "fossero stati"], 0, "mi sembra che + congiuntivo: siano.")
+mc("Was kann „un anno sabbatico“ („Gap Year“) sein?", ["ein Jahr Pause zwischen Schule und Studium", "ein Jahr Ferien im Sommer", "eine Jahresprüfung", "ein Schuljahr im Ausland"], 0, "Viele Jugendliche reisen, arbeiten oder engagieren sich in diesem Jahr.")
+mc("Welche Aussage über Beziehungen ist ein Argument für Toleranz?", ["Ognuno ha il diritto di essere diverso.", "Chi è diverso deve cambiare.", "Gli altri non contano.", "Solo l'opinione della maggioranza vale."], 0, "diritto = Recht; Toleranz gehört zu den Werten Europas.")
+free("Schreibe 5 bis 6 Sätze: Wie stellst du dir dein Leben in zehn Jahren vor? (Beruf, Wohnort, Familie, Freizeit)",
+     "Tra dieci anni vorrei lavorare come ingegnere in una grande città. Probabilmente abiterò in un appartamento con i miei amici e viaggerò spesso. "
+     "Spero che il mio lavoro sia interessante e che io abbia abbastanza tempo libero. Mi piacerebbe fare volontariato nel fine settimana. Non so ancora se avrò una famiglia, ma credo che l'amicizia sarà sempre importante per me.",
+     ["Futur und condizionale richtig", "congiuntivo nach spero/credo", "mindestens 4 verschiedene Bereiche", "klar gegliedert"])
+free("Vergleiche in einem kurzen Text (5 bis 6 Sätze) das Leben der Jugendlichen früher und heute (Kommunikation, Freizeit, Schule).",
+     "Una volta i ragazzi si incontravano in piazza e si scrivevano lettere. Oggi comunicano soprattutto con lo smartphone e le app. "
+     "I nonni raccontano che giocavano spesso all'aperto, mentre oggi molti giovani passano tanto tempo davanti allo schermo. A scuola, una volta, si usavano soltanto libri e quaderni; oggi si usano anche i tablet. "
+     "Secondo me, non tutto è cambiato in meglio, ma i giovani hanno più possibilità di prima.",
+     ["imperfetto für früher", "presente für heute", "Vergleiche mit mentre / più di", "eigene Meinung"])
+# ---- END q_giovani
+
+
+# ---- BEGIN q_valori
+topic("q_valori")
+vocab([("i diritti umani", "die Menschenrechte", ["Menschenrechte"]), ("la libertà", "die Freiheit", ["Freiheit"]), ("l'uguaglianza", "die Gleichheit, die Gleichberechtigung", ["Gleichheit", "Gleichberechtigung"]),
+       ("la solidarietà", "die Solidarität", ["Solidarität"]), ("la tolleranza", "die Toleranz", ["Toleranz"]), ("il rispetto", "der Respekt, die Achtung", ["Respekt", "Achtung"]),
+       ("la democrazia", "die Demokratie", ["Demokratie"]), ("l'elezione", "die Wahl", ["Wahl", "Wahlen"]), ("il migrante", "der Migrant, die Migrantin", ["Migrant", "Migrantin"]),
+       ("l'integrazione", "die Integration", ["Integration"]), ("l'accoglienza", "die Aufnahme, der Empfang", ["Aufnahme", "Empfang"]), ("la discriminazione", "die Diskriminierung", ["Diskriminierung"]),
+       ("la cittadinanza", "die Staatsbürgerschaft", ["Staatsbürgerschaft", "Bürgerschaft"]), ("la pace", "der Frieden", ["Frieden"])],
+      "Werte und Normen")
+mc("In welchem Jahr trat die italienische Verfassung (Costituzione) in Kraft?", ["1948", "1861", "1946", "1957"], 0, "Die Verfassung der Italienischen Republik gilt seit dem 1. Januar 1948.")
+mc("Was legt Artikel 1 der italienischen Verfassung fest?", ["Italien ist eine demokratische, auf die Arbeit gegründete Republik.", "Italien ist eine Monarchie.", "Italien ist ein Bundesstaat.", "Italien ist ein Einheitsstaat ohne Parlament."], 0, "„L'Italia è una Repubblica democratica, fondata sul lavoro.“")
+mc("Welche Staatsform entschied sich in Italien durch das Referendum vom 2. Juni 1946?", ["die Republik", "die Monarchie", "die Diktatur", "der Bundesstaat"], 0, "Beim Referendum 1946 stimmte eine Mehrheit für die Republik. Zum ersten Mal durften auch Frauen landesweit wählen.")
+mc("Wer ist in Italien das Staatsoberhaupt?", ["il Presidente della Repubblica", "il Presidente del Consiglio", "il Papa", "il sindaco di Roma"], 0, "Der Staatspräsident wird vom Parlament gewählt; der Presidente del Consiglio leitet die Regierung.")
+mc("Aus welchen beiden Kammern besteht das italienische Parlament?", ["Camera dei deputati und Senato", "Bundestag und Bundesrat", "Camera dei lord und Senato", "Consiglio e Regione"], 0, "Beide Kammern haben in Italien gleiche Rechte (perfetto bicameralismo).")
+mc("Was sagt Artikel 3 der Verfassung im Kern?", ["Alle Bürger haben die gleiche gesellschaftliche Würde und sind vor dem Gesetz gleich.", "Alle Bürger müssen dieselbe Religion haben.", "Nur Männer dürfen wählen.", "Gesetze gelten nur im Norden."], 0, "Der Gleichheitsgrundsatz verbietet Diskriminierung wegen Geschlecht, Herkunft, Sprache, Religion, Meinung.")
+mc("Welches Wort bedeutet „Meinungsfreiheit“?", ["la libertà di opinione", "la libertà di parcheggio", "la libertà di pagamento", "la libertà di cucina"], 0, "Auch „libertà di espressione“ = Meinungsäußerungsfreiheit.")
+mc("Was ist die „Dichiarazione universale dei diritti umani“?", ["die Allgemeine Erklärung der Menschenrechte von 1948", "ein Gesetz von 1990", "ein Fußballverband", "das italienische Strafgesetzbuch"], 0, "Die UN verabschiedete sie am 10. Dezember 1948.")
+mc("Welcher Wert steht in „Tutti gli esseri umani nascono liberi ed eguali in dignità e diritti“?", ["die Gleichheit und Würde", "der Handel", "der Sport", "der Verkehr"], 0, "Das ist Artikel 1 der Erklärung der Menschenrechte.")
+mc("Wie nennt man Menschen, die ihr Heimatland verlassen, um anderswo zu leben?", ["migranti", "turisti", "pendolari", "studenti"], 0, "migrare = wandern, auswandern/einwandern.")
+mc("Welcher Begriff beschreibt den Prozess, sich in eine neue Gesellschaft einzufinden?", ["l'integrazione", "la separazione", "la partenza", "la competizione"], 0, "Integration verlangt Bemühungen von beiden Seiten: von den Zugewanderten und von der Aufnahmegesellschaft.")
+mc("Welcher Satz drückt Toleranz aus?", ["Rispetto le opinioni degli altri, anche se non le condivido.", "Chi non è d'accordo con me ha torto.", "Ignoro tutti quelli che sono diversi.", "Voglio che tutti pensino come me."], 0, "Toleranz heißt, andere Meinungen auszuhalten und zu respektieren.")
+mc("Welche Form passt? „Bisogna che tutti ___ i diritti degli altri.“", ["rispettino", "rispettano", "rispetteranno", "rispettassero"], 0, "bisogna che + congiuntivo presente.")
+mc("Welche Form passt? „Mi auguro che la pace ___ in tutto il mondo.“", ["regni", "regna", "regnerà", "regnasse"], 0, "mi auguro che + congiuntivo presente: regni.")
+mc("Welche Form passt? „Se ci fosse più solidarietà, il mondo ___ migliore.“", ["sarebbe", "è", "sarà", "fosse"], 0, "se + congiuntivo imperfetto, condizionale presente.")
+mc("Welches Wort ist das Gegenteil von „inclusione“?", ["l'esclusione", "l'integrazione", "l'accoglienza", "l'unità"], 0, "includere ↔ escludere.")
+mc("Welche Aussage passt zu „Italia è un Paese di emigrazione e immigrazione“?", ["Viele Italiener wanderten ins Ausland aus, heute kommen auch viele Menschen nach Italien.", "Es gab nie Auswanderung.", "Niemand zieht nach Italien.", "Italien ist unbewohnt."], 0, "Um 1900 und nach 1945 wanderten viele Italiener aus (auch nach Deutschland); seit den 1990er-Jahren ist Italien auch Einwanderungsland.")
+mc("In welchem Jahr schlossen Italien und Deutschland das Anwerbeabkommen für Arbeitskräfte?", ["1955", "1861", "1990", "2002"], 0, "Das Anwerbeabkommen von 1955 brachte viele „Gastarbeiter“ aus Italien nach Deutschland.")
+mc("Was bedeutet „il vicino di casa“?", ["der Nachbar", "der Hausmeister", "der Mieter", "der Gast"], 0, "Gute Nachbarschaft gehört zum Zusammenleben.")
+mc("Welche Religion hat in Italien historisch die größte Zahl an Gläubigen?", ["das Christentum (katholisch)", "der Buddhismus", "der Hinduismus", "keine"], 0, "In Italien leben aber auch Protestanten, Orthodoxe, Muslime, Juden und viele Menschen ohne Konfession. Der Staat ist laut Verfassung laizistisch (Art. 7 und 8).")
+mc("Was bedeutet „laico“ im Zusammenhang mit dem Staat?", ["religiös neutral, nicht an eine Kirche gebunden", "streng katholisch", "ohne Verfassung", "ohne Wahlen"], 0, "Staat und Kirche sind getrennt; alle Religionen sind vor dem Gesetz gleich.")
+mc("Welcher Ausdruck beschreibt eine Gesellschaft mit vielen Kulturen?", ["una società multiculturale", "una società monoculturale", "una società antica", "una società isolata"], 0, "multi- = viele.")
+mc("Welches Recht gehört zur Demokratie?", ["il diritto di voto", "il diritto di silenzio per tutti", "il divieto di parlare", "il controllo dei pensieri"], 0, "Freie und geheime Wahlen sind ein Kern der Demokratie.")
+mc("Ab welchem Alter darf man in Italien bei Parlamentswahlen wählen?", ["ab 18 Jahren", "ab 14 Jahren", "ab 16 Jahren", "ab 25 Jahren"], 0, "Das aktive Wahlrecht beginnt mit 18 Jahren; seit 2021 gilt das für beide Kammern.")
+cloze("Ergänze: Tutti i cittadini hanno gli stessi ___ (Rechte).", [["diritti"]], "il diritto, i diritti.", strict=True)
+cloze("Ergänze: Dobbiamo ___ (rispettare) le differenze culturali.", [["rispettare"]], "dobbiamo + Infinitiv.", strict=True)
+cloze("Ergänze: Voglio che tutti ___ (potere) esprimere liberamente la propria opinione.", [["possano"]], "volere che + congiuntivo: possano.", strict=True)
+cloze("Ergänze: È necessario che i governi ___ (garantire) la libertà di stampa.", [["garantiscano"]], "è necessario che + congiuntivo; garantire hat -isc-: garantiscano.", strict=True)
+cloze("Ergänze: Benché ___ (essere) diversi, sono diventati ottimi amici.", [["siano"]], "benché + congiuntivo: siano.", strict=True)
+cloze("Ergänze: Nel 1946 le donne ___ (votare) per la prima volta a livello nazionale. Nutze das passato prossimo.", [["hanno votato"]], "votare → hanno votato.", strict=True)
+cloze("Ergänze: Quando ___ (arrivare, lui) in Germania, non parlava ancora tedesco. Nutze das passato remoto.", [["arrivò"]], "arrivare → arrivò.", strict=True)
+cloze("Ergänze: La Costituzione ___ (essere) approvata nel 1947. Nutze das passato prossimo.", [["è stata"]], "Passiv: è stata approvata.", strict=True)
+tf("Das Wort „accoglienza“ bedeutet „Aufnahme / freundlicher Empfang“.", True, "accogliere = aufnehmen, empfangen.")
+tf("Die Menschenrechte gelten laut der Erklärung der Vereinten Nationen nur für Bürger bestimmter Staaten.", False, "Sie gelten für alle Menschen, überall.")
+tf("In Italien darf jeder Staatsbürger ab 18 Jahren wählen.", True, "Das Wahlrecht ist ein Grundrecht der Verfassung.")
+tf("„Discriminare“ bedeutet, Menschen wegen ihrer Herkunft, ihres Geschlechts oder ihrer Religion schlechter zu behandeln.", True, "discriminare = benachteiligen.")
+tf("Die italienische Verfassung stammt aus dem Jahr 1861.", False, "Sie trat 1948 in Kraft; 1861 wurde das Königreich Italien ausgerufen.")
+order("Bringe in die richtige Reihenfolge: Jeder hat das Recht, seine Meinung frei zu äußern.", ["Ognuno", "ha", "il", "diritto", "di", "esprimere", "liberamente", "la", "propria", "opinione."], "diritto di + Infinitiv.")
+order("Bringe in die richtige Reihenfolge: Ich finde, dass man Vielfalt als Reichtum sehen sollte.", ["Penso", "che", "si", "debba", "vedere", "la", "diversità", "come", "una", "ricchezza."], "Penso che + congiuntivo; si debba = man sollte.")
+match("Ordne die deutschen Begriffe den italienischen zu.", [["die Freiheit", "la libertà"], ["die Gleichheit", "l'uguaglianza"], ["die Pflicht", "il dovere"], ["das Recht", "il diritto"], ["die Gerechtigkeit", "la giustizia"]], "Grundbegriffe der Demokratie.")
+match("Ordne Institution und Aufgabe zu.", [["il Parlamento", "macht Gesetze"], ["il Governo", "führt die Gesetze aus"], ["la magistratura", "spricht Recht"], ["il Presidente della Repubblica", "ist Staatsoberhaupt"]], "Gewaltenteilung: Legislative, Exekutive, Judikative; dazu das Staatsoberhaupt.")
+match("Ordne die Personengruppen ihrer Bedeutung zu.", [["l'immigrato", "wer in ein Land einwandert"], ["l'emigrato", "wer sein Land verlässt"], ["il rifugiato", "wer vor Krieg oder Verfolgung flieht"], ["il cittadino", "wer die Staatsangehörigkeit besitzt"]], "Wichtige Wörter in der Debatte um Migration.")
+mc("Welche Aussage über Italien und die EU ist richtig?", ["Italien gehört zu den Gründerstaaten der Europäischen Gemeinschaft (Römische Verträge, 1957).", "Italien trat erst 2004 bei.", "Italien war nie in der EU.", "Italien gründete die EU allein."], 0, "Gründerstaaten: Belgien, Deutschland, Frankreich, Italien, Luxemburg, Niederlande.")
+mc("Welches Argument spricht für Meinungsfreiheit?", ["Nur wenn man offen diskutieren darf, entsteht eine freie Gesellschaft.", "Sie schadet jeder Demokratie.", "Sie ist verboten.", "Sie betrifft nur Politiker."], 0, "Meinungsfreiheit ist die Grundlage von Pressefreiheit und politischer Teilhabe.")
+free("Schreibe 5 bis 6 Sätze: Warum sind Toleranz und Respekt in der Schule wichtig? Gib mindestens ein Beispiel.",
+     "In una classe ci sono ragazzi con interessi, culture e opinioni diverse. Penso che il rispetto sia importante, perché senza rispetto non si può lavorare insieme. "
+     "Per esempio, se un compagno ha un'altra religione, dobbiamo accettarlo e non prenderlo in giro. La tolleranza non significa che tutti la pensino allo stesso modo, ma che ognuno possa esprimersi liberamente. "
+     "Inoltre, una scuola solidale aiuta chi ha difficoltà. In conclusione, un buon clima in classe rende tutti più felici.",
+     ["eigene Position klar", "mindestens ein Beispiel", "congiuntivo nach penso che / perché", "Konnektoren"])
+free("Erkläre in 4 bis 5 Sätzen, was für dich Demokratie bedeutet und wie sich Jugendliche beteiligen können.",
+     "Per me la democrazia significa che i cittadini possono scegliere i propri rappresentanti con elezioni libere. Ognuno ha il diritto di esprimere la propria opinione. "
+     "I giovani possono partecipare nel consiglio degli studenti, nelle associazioni o nei dibattiti online. Penso che sia importante informarsi bene prima di votare. Quando si vota, si assume una responsabilità.",
+     ["Begriff Demokratie erklärt", "Beteiligungsmöglichkeiten", "congiuntivo oder condizionale passend", "verständlich geschrieben"])
+# ---- END q_valori
+
+
+# ---- BEGIN q_europa
+topic("q_europa")
+mc("In welchem Jahr wurde das Königreich Italien ausgerufen?", ["1861", "1815", "1914", "1948"], 0, "Am 17. März 1861 wurde Vittorio Emanuele II. König von Italien; das war der Höhepunkt des Risorgimento.")
+mc("Wie nennt man die Epoche der italienischen Einigungsbewegung im 19. Jahrhundert?", ["il Risorgimento", "il Rinascimento", "il Barocco", "il Neorealismo"], 0, "Risorgimento = „Wiedererstehen“. Wichtige Persönlichkeiten: Cavour, Garibaldi, Mazzini, Vittorio Emanuele II.")
+mc("Wer führte 1860 den „Zug der Tausend“ nach Sizilien?", ["Giuseppe Garibaldi", "Camillo Cavour", "Napoleone", "Giuseppe Verdi"], 0, "Garibaldi eroberte mit rund tausend Freiwilligen Sizilien und Süditalien.")
+mc("Welche Stadt wurde 1871 Hauptstadt des geeinten Italien?", ["Roma", "Torino", "Firenze", "Milano"], 0, "Turin (1861) und Florenz (1865–71) waren vorher Hauptstädte.")
+mc("In welchem Jahr wurde das Deutsche Reich gegründet?", ["1871", "1861", "1848", "1914"], 0, "Auch Deutschland wurde im 19. Jahrhundert ein Nationalstaat; die Einheit Italiens (1861) und Deutschlands (1871) kamen fast gleichzeitig.")
+mc("Wer war „Il Duce“ im Italien der 1920er- bis 1940er-Jahre?", ["Benito Mussolini", "Alcide De Gasperi", "Giuseppe Garibaldi", "Aldo Moro"], 0, "Mussolini regierte von 1922 bis 1943 als faschistischer Diktator.")
+mc("Was feiert man in Italien am 25. April?", ["die Befreiung vom Faschismus und von der deutschen Besatzung (1945)", "die Gründung Roms", "den Tag der Arbeit", "das Ende der Monarchie"], 0, "Festa della Liberazione: Erinnerung an die Resistenza und das Kriegsende in Italien.")
+mc("Was bedeutet „la Resistenza“ in der italienischen Geschichte?", ["der Widerstand gegen Faschismus und Besatzung (1943–45)", "eine Sportart", "ein Zugnetz", "ein Gesetz von 1861"], 0, "Partisanen und Zivilisten kämpften in Norditalien gegen die Besatzung.")
+mc("Wer gilt als einer der „Gründerväter Europas“ aus Italien?", ["Alcide De Gasperi", "Silvio Berlusconi", "Cavour", "Mazzini"], 0, "De Gasperi, Adenauer, Schuman und Monnet prägten die Anfänge der europäischen Einigung.")
+mc("Wo wurden 1957 die Verträge zur Gründung der Europäischen Wirtschaftsgemeinschaft unterzeichnet?", ["in Rom", "in Berlin", "in Paris", "in Brüssel"], 0, "Die „Römischen Verträge“ von 1957.")
+mc("Seit wann gilt der Euro als Bargeld in Italien und Deutschland?", ["2002", "1957", "1990", "2010"], 0, "Am 1. Januar 2002 wurden Euro-Münzen und -Scheine eingeführt.")
+mc("Wer schrieb die „Italienische Reise“ (1786–88)?", ["Johann Wolfgang von Goethe", "Thomas Mann", "Friedrich Schiller", "Heinrich Heine"], 0, "Goethe reiste nach Rom, Neapel und Sizilien. Seine Reise prägte das deutsche Italienbild.")
+mc("Welche Regionen Italiens sind zweisprachig?", ["Trentino-Alto Adige/Südtirol und Valle d'Aosta", "Sicilia und Sardegna", "Lazio und Campania", "Veneto und Friuli"], 0, "In Südtirol gelten Deutsch und Italienisch, im Aostatal Italienisch und Französisch.")
+mc("Welcher große Unterschied wird oft zwischen Nord- und Süditalien genannt?", ["Der Norden ist wirtschaftlich stärker entwickelt.", "Der Süden hat mehr Industrie.", "Der Norden hat kein Meer.", "Der Süden ist größer als Deutschland."], 0, "Das Wirtschaftsgefälle heißt „questione meridionale“; es hat historische Gründe (Einigung 1861, Landwirtschaft, Infrastruktur).")
+mc("Wie nennt man das Wirtschaftswachstum Italiens zwischen 1950 und 1963?", ["il miracolo economico", "la crisi", "il Risorgimento", "l'autunno caldo"], 0, "In dieser Zeit entwickelte sich Italien vom Agrarland zur Industrienation (Fiat, Olivetti, Vespa).")
+mc("Wofür steht „Made in Italy“?", ["für Qualität bei Mode, Design, Lebensmitteln und Maschinen", "für Billigprodukte", "für eine Reisebehörde", "für ein Bankensystem"], 0, "Das Label verbindet Handwerk, Design und Tradition.")
+mc("Was sind „le piccole e medie imprese (PMI)“?", ["kleine und mittlere Unternehmen", "große Konzerne", "staatliche Schulen", "Banken"], 0, "Die italienische Wirtschaft besteht überwiegend aus Familienunternehmen und Mittelstand.")
+mc("In welcher Branche arbeiten in Italien besonders viele Menschen?", ["im Dienstleistungssektor (z. B. Tourismus)", "in der Raumfahrt", "im Bergbau", "in der Ölförderung"], 0, "Tourismus ist ein wichtiger Wirtschaftszweig (Kunststädte, Küsten, Berge).")
+mc("Welcher Staat ist Italiens wichtigster Handelspartner in Europa?", ["la Germania", "la Norvegia", "l'Islanda", "la Grecia"], 0, "Deutschland und Italien sind eng wirtschaftlich verflochten (Autos, Maschinen, Lebensmittel).")
+mc("Welcher Physiker erhielt 1938 den Nobelpreis und leitete das erste Kernreaktor-Experiment 1942 in Chicago?", ["Enrico Fermi", "Galileo Galilei", "Guglielmo Marconi", "Alessandro Volta"], 0, "Fermi (1901–1954) emigrierte 1938 in die USA.")
+mc("Welche Frau erforschte den Nervenwachstumsfaktor und erhielt 1986 den Nobelpreis für Medizin?", ["Rita Levi-Montalcini", "Maria Montessori", "Margherita Hack", "Grazia Deledda"], 0, "Sie wurde 101 Jahre alt und war Senatorin auf Lebenszeit.")
+mc("Welche Astrophysikerin leitete jahrelang die Sternwarte von Triest?", ["Margherita Hack", "Rita Levi-Montalcini", "Maria Montessori", "Oriana Fallaci"], 0, "Margherita Hack (1922–2013) wurde auch durch Bücher und Fernsehauftritte bekannt.")
+mc("Welche Pädagogin entwickelte eine nach ihr benannte Methode des selbstständigen Lernens?", ["Maria Montessori", "Rita Levi-Montalcini", "Margherita Hack", "Grazia Deledda"], 0, "Die Montessori-Pädagogik (ab 1907) wird bis heute weltweit angewandt.")
+mc("Welche Schriftstellerin erhielt 1926 den Literaturnobelpreis?", ["Grazia Deledda", "Elsa Morante", "Natalia Ginzburg", "Elena Ferrante"], 0, "Grazia Deledda stammte aus Sardinien.")
+mc("Was ist die ESA-Mission, an der Samantha Cristoforetti teilnahm?", ["Langzeitaufenthalte auf der Internationalen Raumstation", "eine Mondlandung", "ein Mars-Flug", "ein U-Boot-Projekt"], 0, "Sie war 2014/15 und 2022 auf der ISS und gehört zu den Astronautinnen der ESA.")
+mc("Welche Aussage über die EU-Förderung für Süditalien stimmt?", ["Mit EU-Mitteln werden Infrastruktur, Bildung und Umweltprojekte unterstützt.", "Die EU fördert nur den Norden.", "Es gibt keine Fonds.", "Italien zahlt nichts."], 0, "Strukturfonds und der Wiederaufbaufonds sollen regionale Unterschiede verringern.")
+mc("Wie heißen die italienischen Autonomieregionen mit Sonderstatut?", ["Sicilia, Sardegna, Valle d'Aosta, Trentino-Alto Adige, Friuli-Venezia Giulia", "Lazio, Umbria, Marche", "Piemonte und Liguria", "Puglia und Basilicata"], 0, "Fünf Regionen haben wegen Geschichte, Sprache oder Lage besondere Rechte.")
+cloze("Ergänze (passato remoto): Nel 1861 Vittorio Emanuele II ___ (diventare) re d'Italia.", [["diventò"]], "diventare → diventò.", strict=True)
+cloze("Ergänze (passato remoto): Garibaldi ___ (essere) uno dei protagonisti del Risorgimento.", [["fu"]], "essere → fu.", strict=True)
+cloze("Ergänze: Dopo la guerra l'Italia ___ (diventare) una repubblica. Nutze das passato prossimo.", [["è diventata"]], "diventare mit essere: è diventata.", strict=True)
+cloze("Ergänze: Il Trattato di Roma ___ (firmare) nel 1957. Nutze das Passiv im passato prossimo.", [["è stato firmato"]], "Passiv: è stato firmato.", strict=True)
+cloze("Ergänze: Se non ___ (esserci) l'Unione Europea, il viaggio tra Italia e Germania sarebbe più complicato.", [["ci fosse"]], "Irreal: se + congiuntivo imperfetto: ci fosse.", strict=True)
+cloze("Ergänze: Il nord Italia è ___ (più industrializzato) del sud. Schreib die Form mit dem Komparativ.", [["più industrializzato"]], "più + Adjektiv + di/del.", strict=True)
+cloze("Ergänze: Credo che Goethe ___ (restare) affascinato dall'Italia.", [["sia rimasto", "sia restato"]], "Vorzeitig: congiuntivo passato: sia rimasto.", strict=True)
+tf("Der Risorgimento führte 1861 zur Gründung des Königreichs Italien.", True, "1861 wurde Vittorio Emanuele II. zum ersten König von Italien proklamiert.")
+tf("Italien ist seit 1861 durchgehend eine Republik.", False, "Bis 1946 war Italien ein Königreich; die Republik folgte nach dem Referendum.")
+tf("Die Römischen Verträge von 1957 begründeten die Europäische Wirtschaftsgemeinschaft.", True, "Italien und Deutschland waren beide Gründerstaaten.")
+tf("Südtirol gehört zu Österreich.", False, "Südtirol (Alto Adige) gehört seit 1919 zu Italien und hat eine eigene Autonomie.")
+tf("Italienische Gastarbeiter kamen ab 1955 nach Deutschland.", True, "Das Anwerbeabkommen vom 20. Dezember 1955 war das erste dieser Art.")
+order("Bringe in die richtige Zeitfolge (vom frühesten zum spätesten Ereignis).", ["1861: Gründung des Königreichs Italien", "1871: Rom wird Hauptstadt", "1946: Referendum für die Republik", "1957: Römische Verträge", "2002: Einführung des Euro-Bargelds"],
+      "Eine kurze Zeitleiste der neueren italienischen Geschichte.")
+order("Bringe in die richtige Reihenfolge: Italien und Deutschland sind wichtige Handelspartner.", ["L'Italia", "e", "la", "Germania", "sono", "importanti", "partner", "commerciali."], "Grundsatz mit Verbindung durch e.")
+match("Ordne die Person ihrem Beitrag zu.", [["Alessandro Volta", "Batterie"], ["Guglielmo Marconi", "drahtlose Telegrafie"], ["Enrico Fermi", "Kernphysik"], ["Rita Levi-Montalcini", "Neurobiologie"], ["Maria Montessori", "Pädagogik"]], "Italienische Beiträge zu Wissenschaft und Technik.")
+match("Ordne die Region ihrer Hauptstadt zu.", [["Piemonte", "Torino"], ["Lombardia", "Milano"], ["Sicilia", "Palermo"], ["Campania", "Napoli"], ["Toscana", "Firenze"]], "Fünf Regionen und ihre Hauptstädte (capoluoghi).")
+match("Ordne das Ereignis dem Jahr zu.", [["Einigung Italiens", "1861"], ["Italienische Verfassung", "1948"], ["Römische Verträge", "1957"], ["Euro-Bargeld", "2002"]], "Zentrale Daten der italienisch-europäischen Geschichte.")
+mc("Was ist ein Beispiel für eine deutsch-italienische Städtepartnerschaft-Aktivität?", ["ein Schüleraustausch zwischen Schulen", "ein Wirtschaftsboykott", "eine Grenzschließung", "ein Handelsverbot"], 0, "Städte- und Schulpartnerschaften fördern Sprachen und gegenseitiges Verständnis.")
+mc("Welches Argument spricht für Mehrsprachigkeit in Europa?", ["Sie erleichtert Austausch, Arbeit und Verständnis zwischen Kulturen.", "Sie macht Kommunikation unmöglich.", "Sie wurde verboten.", "Sie ist nur für Touristen."], 0, "Das Ziel der EU: Muttersprache plus zwei weitere Sprachen.")
+free("Schreibe 5 bis 6 Sätze: Was verbindet Deutschland und Italien historisch und heute? Nenne mindestens drei Beispiele.",
+     "La Germania e l'Italia sono entrambe Stati fondatori della Comunità Europea. Dalla metà del Novecento molti italiani sono venuti in Germania per lavorare, e oggi milioni di tedeschi vanno in vacanza in Italia. "
+     "Le due economie sono strettamente collegate, per esempio nel settore automobilistico e nella meccanica. Inoltre, molte città hanno gemellaggi e le scuole organizzano scambi. "
+     "Per me questi rapporti sono importanti perché favoriscono la comprensione reciproca.",
+     ["mindestens drei Beispiele", "Verbindung von Geschichte und Gegenwart", "korrekte Zeiten", "eigene Einschätzung"])
+free("Stelle eine italienische Wissenschaftlerin oder einen Wissenschaftler vor (5 Sätze): Wer war die Person, was hat sie geleistet?",
+     "Rita Levi-Montalcini è nata a Torino nel 1909. Ha studiato medicina e ha fatto ricerche sul sistema nervoso. Nel 1986 ha ricevuto il premio Nobel per la medicina insieme a Stanley Cohen. "
+     "Era anche senatrice a vita e ha sostenuto la formazione delle ragazze in Africa. Penso che sia un esempio per molte giovani donne.",
+     ["Person und Leistung beschrieben", "Vergangenheitsformen korrekt", "mindestens 4 Sätze", "persönliche Einschätzung"])
+# ---- END q_europa
+
+
+# ---- BEGIN q_cultura
+topic("q_cultura")
+mc("Welche Epoche beginnt im 15. Jahrhundert in Florenz und prägt Kunst und Denken Europas?", ["il Rinascimento", "il Medioevo", "il Barocco", "il Neorealismo"], 0, "Rinascimento = „Wiedergeburt“ der Antike: Humanismus, Perspektive, Naturstudium.")
+mc("Wer malte „Das Abendmahl“ (L'Ultima Cena) in Mailand?", ["Leonardo da Vinci", "Michelangelo", "Raffaello", "Botticelli"], 0, "Das Wandgemälde (um 1495–98) befindet sich in Santa Maria delle Grazie.")
+mc("Wer schuf die Fresken der Sixtinischen Kapelle (Decke, ab 1508)?", ["Michelangelo", "Leonardo", "Caravaggio", "Giotto"], 0, "Michelangelo Buonarroti war Maler, Bildhauer und Architekt.")
+mc("Welches Werk stammt von Raffaello Sanzio?", ["La scuola di Atene", "La nascita di Venere", "Il David", "La Pietà"], 0, "Das Fresko in den Stanzen des Vatikans zeigt antike Philosophen.")
+mc("Welches Werk malte Sandro Botticelli?", ["La primavera und La nascita di Venere", "Il Giudizio Universale", "La Cena in Emmaus", "Le Tre Grazie"], 0, "Beide Bilder hängen in den Uffizien in Florenz.")
+mc("Für welchen Stil ist Caravaggio bekannt?", ["starke Hell-Dunkel-Kontraste (Barock)", "flächige Goldgründe", "abstrakte Formen", "Pointillismus"], 0, "Caravaggio (1571–1610) setzte Licht und Schatten dramatisch ein.")
+mc("Welches Werk gehört zur Zeit des Futurismus (um 1909–1915)?", ["Bilder und Skulpturen von Umberto Boccioni über Bewegung", "Fresken in der Sixtinischen Kapelle", "Mosaike von Ravenna", "Fassaden des Barock"], 0, "Der Futurismus feierte Technik, Geschwindigkeit und Bewegung.")
+mc("Wer ist der Autor der „Divina Commedia“?", ["Dante Alighieri", "Petrarca", "Boccaccio", "Manzoni"], 0, "Dante (1265–1321) schrieb sie in der Volkssprache; sie gilt als Grundlage des modernen Italienisch.")
+mc("Aus welchen drei Teilen besteht die „Divina Commedia“?", ["Inferno, Purgatorio, Paradiso", "Amore, Morte, Vita", "Nord, Süd, Mitte", "Prima, Seconda, Terza"], 0, "Hölle, Läuterungsberg, Paradies.")
+mc("Wer schrieb das „Decameron“, eine Sammlung von 100 Novellen?", ["Giovanni Boccaccio", "Dante Alighieri", "Francesco Petrarca", "Ludovico Ariosto"], 0, "Zehn junge Menschen erzählen sich während der Pest in Florenz (1348) Geschichten.")
+mc("Welches ist der bekannteste historische Roman des 19. Jahrhunderts von Alessandro Manzoni?", ["I promessi sposi", "Il Gattopardo", "Il nome della rosa", "La coscienza di Zeno"], 0, "Der Roman (1827, überarbeitet 1840–42) spielt im 17. Jahrhundert in der Lombardei.")
+mc("Welcher Autor schrieb „Il nome della rosa“ (1980)?", ["Umberto Eco", "Italo Calvino", "Primo Levi", "Alberto Moravia"], 0, "Ein Kriminalroman im Mittelalter, auch bekannt als „Der Name der Rose“.")
+mc("Welcher Autor ist für das Stück „Sei personaggi in cerca d'autore“ bekannt?", ["Luigi Pirandello", "Eugenio Montale", "Giacomo Leopardi", "Gabriele D'Annunzio"], 0, "Pirandello erhielt 1934 den Nobelpreis für Literatur.")
+mc("Welcher Dichter schrieb „L'infinito“ (1819)?", ["Giacomo Leopardi", "Giosuè Carducci", "Giuseppe Ungaretti", "Salvatore Quasimodo"], 0, "Das Gedicht „L'infinito“ von Leopardi besteht aus 15 Versen ohne Reim.")
+mc("Was versteht man unter dem „Neorealismo“?", ["eine Strömung in Film und Literatur nach 1945, die das einfache Leben realistisch zeigt", "eine Stilrichtung im 15. Jahrhundert", "eine Form der Oper", "eine Gartenkunst"], 0, "Beispiele: Rossellini, De Sica, Visconti; Literatur von Levi, Calvino, Pavese.")
+mc("Welcher Film von Vittorio De Sica (1948) gilt als Meisterwerk des Neorealismus?", ["Ladri di biciclette", "La dolce vita", "Il gattopardo", "La vita è bella"], 0, "Ein Vater sucht in Rom sein gestohlenes Fahrrad, das er für seine Arbeit braucht.")
+mc("Welcher Regisseur drehte „La dolce vita“ (1960)?", ["Federico Fellini", "Roberto Rossellini", "Pier Paolo Pasolini", "Sergio Leone"], 0, "Der Film gewann 1960 die Goldene Palme in Cannes.")
+mc("Welcher Komponist schrieb die Opern „La traviata“ und „Aida“?", ["Giuseppe Verdi", "Giacomo Puccini", "Gioachino Rossini", "Antonio Vivaldi"], 0, "Verdi (1813–1901) ist ein Symbol des Risorgimento.")
+mc("Welcher Komponist schrieb „La bohème“ und „Tosca“?", ["Giacomo Puccini", "Giuseppe Verdi", "Claudio Monteverdi", "Gaetano Donizetti"], 0, "Puccini (1858–1924) prägte die italienische Oper um 1900.")
+mc("Welches Musikstück ist von Antonio Vivaldi?", ["Le quattro stagioni", "La Traviata", "Il barbiere di Siviglia", "Nessun dorma"], 0, "Die „Vier Jahreszeiten“ (1725) sind vier Violinkonzerte.")
+mc("In welcher Stadt steht das berühmte Opernhaus „La Scala“?", ["Milano", "Roma", "Napoli", "Venezia"], 0, "Das Teatro alla Scala wurde 1778 eröffnet.")
+mc("Wie heißt das berühmteste Radrennen Italiens?", ["il Giro d'Italia", "il Tour de France", "la Vuelta", "la Parigi-Roubaix"], 0, "Der Giro findet jedes Jahr im Mai statt; das Führungstrikot ist rosa (maglia rosa).")
+mc("Wie viele Weltmeistertitel im Männerfußball hat Italien gewonnen?", ["vier", "zwei", "sechs", "keinen"], 0, "1934, 1938, 1982 und 2006.")
+mc("Wie heißt die höchste Fußballliga Italiens?", ["la Serie A", "la Bundesliga", "la Liga", "la Ligue 1"], 0, "Bekannte Clubs: Juventus, Inter, Milan, Roma, Napoli.")
+mc("Welche Bedeutung hat der Ausdruck „calcio storico“?", ["ein historisches Ballspiel in Florenz", "ein Rugbyspiel", "ein Wintersport", "ein Autorennen"], 0, "Das „Calcio fiorentino“ wird seit dem 16. Jahrhundert in Florenz gespielt.")
+cloze("Ergänze: Dante ___ (scrivere) la Divina Commedia in italiano e non in latino. Nutze das passato remoto.", [["scrisse"]], "scrivere → scrisse.", strict=True)
+cloze("Ergänze: Leonardo ___ (dipingere) la Gioconda. Nutze das passato remoto.", [["dipinse"]], "dipingere → dipinse.", strict=True)
+cloze("Ergänze: Michelangelo ___ (essere) scultore, pittore e architetto. Nutze das passato remoto.", [["fu"]], "essere → fu.", strict=True)
+cloze("Ergänze: Il film ___ (girare) a Roma nel 1948. Nutze das Passiv im passato prossimo.", [["è stato girato"]], "è stato girato.", strict=True)
+cloze("Ergänze: Il romanzo che ___ (leggere, io) ieri è molto bello. Nutze das passato prossimo.", [["ho letto"]], "leggere → ho letto.", strict=True)
+cloze("Ergänze: Penso che il Neorealismo ___ (essere) molto importante per il cinema italiano.", [["sia stato", "sia"]], "congiuntivo passato oder presente: sia stato / sia.", strict=True)
+cloze("Ergänze: Se Dante non ___ (scrivere) in volgare, l'italiano sarebbe forse diverso.", [["avesse scritto"]], "Irreal: se + congiuntivo trapassato, hier mit Folge im condizionale presente.", strict=True)
+cloze("Ergänze: Mi piacerebbe ___ (vedere) l'opera alla Scala.", [["vedere"]], "mi piacerebbe + Infinitiv.", strict=True)
+tf("Das Rinascimento begann im 15. Jahrhundert in Florenz.", True, "Florenz war unter der Familie Medici ein Zentrum der Kunst.")
+tf("„Il David“ von Michelangelo steht heute in der Galleria dell'Accademia in Florenz.", True, "Der Marmor-David (1501–1504) wurde 1873 vom Platz in die Accademia gebracht; auf der Piazza steht eine Kopie.")
+tf("Manzonis „I promessi sposi“ ist eine Oper von Verdi.", False, "Es ist ein Roman von Alessandro Manzoni.")
+tf("Der Neorealismus zeigte vor allem das Leben einfacher Menschen nach dem Zweiten Weltkrieg.", True, "Typisch: Laiendarsteller, Drehorte auf der Straße.")
+tf("Die „maglia rosa“ trägt der Führende beim Giro d'Italia.", True, "Das Trikot ist rosa wie die Farbe der Zeitung „La Gazzetta dello Sport“.")
+order("Bringe in die richtige Reihenfolge: Die Divina Commedia beschreibt eine Reise durch drei Reiche.", ["La", "Divina", "Commedia", "descrive", "un", "viaggio", "attraverso", "tre", "regni."], "descrivere un viaggio attraverso.")
+order("Bringe in die richtige Reihenfolge: Der Film hat mir sehr gut gefallen, weil die Geschichte bewegend ist.", ["Il", "film", "mi", "è", "piaciuto", "molto", "perché", "la", "storia", "è", "commovente."], "piacere mit essere: è piaciuto.")
+order("Bringe in die richtige zeitliche Reihenfolge der Epochen.", ["il Medioevo", "il Rinascimento", "il Barocco", "il Risorgimento", "il Neorealismo"], "Medioevo (bis ca. 1400), Rinascimento (15./16. Jh.), Barocco (17. Jh.), Risorgimento (19. Jh.), Neorealismo (nach 1945).")
+match("Ordne den Künstler seinem Werk zu.", [["Leonardo da Vinci", "L'Ultima Cena"], ["Michelangelo", "Il David"], ["Botticelli", "La nascita di Venere"], ["Caravaggio", "La vocazione di san Matteo"], ["Raffaello", "La scuola di Atene"]], "Fünf Meisterwerke der italienischen Kunst.")
+match("Ordne den Autor seinem Werk zu.", [["Dante", "Divina Commedia"], ["Boccaccio", "Decameron"], ["Manzoni", "I promessi sposi"], ["Calvino", "Il barone rampante"], ["Eco", "Il nome della rosa"]], "Klassiker der italienischen Literatur.")
+match("Ordne den Komponisten seinem Werk zu.", [["Verdi", "Aida"], ["Puccini", "Tosca"], ["Rossini", "Il barbiere di Siviglia"], ["Vivaldi", "Le quattro stagioni"]], "Italien ist die Heimat der Oper.")
+match("Ordne die Gattung dem Beispiel zu.", [["il romanzo", "I promessi sposi"], ["la poesia", "L'infinito"], ["il dramma", "Sei personaggi in cerca d'autore"], ["l'opera lirica", "La traviata"]], "Vier literarische und musikalische Gattungen.")
+mc("Welches Adjektiv beschreibt am besten die Wirkung der Sixtinischen Decke?", ["monumentale", "banale", "trascurato", "provvisorio"], 0, "monumentale = gewaltig, großartig.")
+mc("Welcher Ausdruck leitet eine Interpretation ein?", ["Secondo me, l'autore vuole dire che …", "Ieri ho comprato …", "Domani vado a …", "Se avessi un euro …"], 0, "Interpretation: secondo me, a mio avviso, il testo sembra suggerire che …")
+mc("Welche Aussage über das italienische Kino ist richtig?", ["Es hat mit dem Neorealismus und der „Commedia all'italiana“ internationale Bedeutung erlangt.", "Es entstand erst nach dem Jahr 2000.", "Es produziert nur Stummfilme.", "Es beschränkt sich auf Dokumentationen."], 0, "Auch Regisseure wie Fellini, Visconti, Leone und Sorrentino prägen es.")
+free("Beschreibe in 5 bis 6 Sätzen ein Kunstwerk, ein Buch oder einen Film aus Italien, das/der dich interessiert. Erkläre, warum.",
+     "Il mio quadro preferito è «La nascita di Venere» di Botticelli. Mostra la dea che arriva a riva su una conchiglia, spinta dal vento. "
+     "I colori sono delicati e la figura è molto elegante. Penso che il quadro rappresenti l'ideale di bellezza del Rinascimento. Mi piace perché è calmo e armonioso. "
+     "Lo vorrei vedere dal vivo agli Uffizi a Firenze.",
+     ["Werk benannt und beschrieben", "Meinung mit Begründung", "Sprachliche Mittel für Beschreibung", "5 bis 6 verständliche Sätze"])
+free("Vergleiche in 4 bis 5 Sätzen Fußball in Italien und Deutschland (Bedeutung, bekannte Vereine, Fans).",
+     "In Italia e in Germania il calcio è lo sport più popolare. In Italia la Serie A è molto seguita; le squadre più famose sono la Juventus, l'Inter e il Milan. "
+     "In Germania la Bundesliga ha stadi pieni e tifosi molto appassionati. Entrambi i Paesi hanno vinto quattro Mondiali. Secondo me, la differenza maggiore è l'atmosfera nello stadio.",
+     ["Vergleich mit Gemeinsamkeit und Unterschied", "bekannte Vereine genannt", "Sprache korrekt", "eigene Einschätzung"])
+# ---- END q_cultura
+
+
+# ---- BEGIN q_globale
+topic("q_globale")
+vocab([("la globalizzazione", "die Globalisierung", ["Globalisierung"]), ("lo sviluppo sostenibile", "die nachhaltige Entwicklung", ["nachhaltige Entwicklung", "Nachhaltigkeit"]), ("il cambiamento climatico", "der Klimawandel", ["Klimawandel"]),
+       ("il riscaldamento globale", "die globale Erwärmung", ["globale Erwärmung", "Erderwärmung"]), ("le energie rinnovabili", "die erneuerbaren Energien", ["erneuerbare Energien"]), ("lo smaltimento", "die Entsorgung", ["Entsorgung"]),
+       ("il mercato del lavoro", "der Arbeitsmarkt", ["Arbeitsmarkt"]), ("la disoccupazione", "die Arbeitslosigkeit", ["Arbeitslosigkeit"]), ("il precariato", "die prekäre Beschäftigung", ["prekäre Beschäftigung", "Prekariat"]),
+       ("la rete", "das Netz, das Internet", ["Netz", "Internet"]), ("la privacy", "die Privatsphäre, der Datenschutz", ["Privatsphäre", "Datenschutz"]), ("la notizia falsa", "die Falschmeldung", ["Falschmeldung", "Fake News"]),
+       ("la stampa", "die Presse", ["Presse"]), ("il social", "das soziale Netzwerk", ["soziales Netzwerk", "Social Media", "Netzwerk"])],
+      "Globalisierung und Medien")
+mc("Welches Ziel verfolgt „lo sviluppo sostenibile“?", ["Bedürfnisse der Gegenwart erfüllen, ohne künftigen Generationen zu schaden", "möglichst schnelles Wachstum um jeden Preis", "den Verbrauch von Rohstoffen erhöhen", "Städte vergrößern"], 0, "Der Begriff stammt aus dem Brundtland-Bericht von 1987.")
+mc("Was ist eine Folge des Klimawandels?", ["Gletscher schmelzen und der Meeresspiegel steigt.", "Die Temperaturen sinken überall.", "Es gibt weniger Wetterextreme.", "Das Meer wird kleiner."], 0, "Folgen: Hitzewellen, Dürren, Starkregen, steigender Meeresspiegel.")
+mc("Welche Alpenregion Italiens ist besonders vom Gletscherrückgang betroffen?", ["die Dolomiten und die Westalpen", "Sizilien", "Apulien", "Sardinien"], 0, "Der Gletscher Marmolada ist ein bekanntes Beispiel für den Rückgang.")
+mc("Welches Wort gehört zu den erneuerbaren Energien?", ["l'energia solare", "il carbone", "il petrolio", "il gas naturale"], 0, "Solar, Wind, Wasserkraft, Geothermie (Italien nutzt Erdwärme in der Toskana, Larderello).")
+mc("Welche Organisation setzt sich in Italien (und weltweit) für Umweltschutz ein?", ["Legambiente und WWF", "FIFA", "Confindustria", "Banca d'Italia"], 0, "Legambiente (gegründet 1980) und WWF Italia führen Kampagnen und Aufräumaktionen durch.")
+mc("Welches Datum ist der Welt-Umwelttag der UNO?", ["5. Juni", "1. Januar", "25. Dezember", "2. Juni"], 0, "Am 5. Juni (Giornata mondiale dell'ambiente) finden weltweit Aktionen statt.")
+mc("Was bedeutet „riciclare“?", ["wiederverwerten", "wegwerfen", "verbrennen", "vergraben"], 0, "la raccolta differenziata = Mülltrennung.")
+mc("Welche Aussage passt zu „la fast fashion“?", ["billige, schnell wechselnde Mode mit hohem Ressourcenverbrauch", "teure Maßanfertigung", "Mode aus Naturmaterial ohne Folgen", "ein Sportereignis"], 0, "Kritik: Wasserverbrauch, Textilabfall und Arbeitsbedingungen.")
+mc("Welcher Begriff beschreibt Arbeit, die von zu Hause aus erledigt wird?", ["il lavoro da remoto / lo smart working", "il lavoro nero", "il turno di notte", "la cassa integrazione"], 0, "Smart working hat sich seit 2020 in Italien stark verbreitet.")
+mc("Was bedeutet „il lavoro nero“?", ["Schwarzarbeit", "Nachtarbeit", "Arbeit im Bergwerk", "ehrenamtliche Arbeit"], 0, "lavoro nero = Arbeit ohne Vertrag, ohne Sozialabgaben.")
+mc("Welche Aussage über den Arbeitsmarkt in Italien ist häufig zu hören?", ["Viele junge Menschen finden nur befristete Stellen.", "Es gibt keine Arbeitslosigkeit.", "Alle haben unbefristete Verträge.", "Es gibt keinen Dienstleistungssektor."], 0, "Jugendarbeitslosigkeit und befristete Verträge (contratti a tempo determinato) sind Themen der Debatte; die Lage unterscheidet sich zwischen Nord und Süd.")
+mc("Was bedeutet „la fuga dei cervelli“?", ["die Abwanderung gut ausgebildeter Fachkräfte", "ein Schachturnier", "eine Gehirnoperation", "ein Quiz"], 0, "Brain Drain: Hochqualifizierte verlassen ihr Land, weil sie im Ausland bessere Chancen sehen.")
+mc("Welcher Vorteil der Globalisierung wird oft genannt?", ["größere Auswahl an Produkten und kultureller Austausch", "weniger Kontakt zwischen Ländern", "höhere Zölle auf alles", "Abschaffung des Handels"], 0, "Globalisierung = weltweite Vernetzung von Wirtschaft, Kultur und Kommunikation.")
+mc("Welcher Nachteil der Globalisierung wird oft kritisiert?", ["Arbeitsbedingungen und Umweltbelastung in Produktionsländern", "die Verkürzung von Reisezeiten", "mehr Sprachkenntnisse", "die Zunahme von Austauschprogrammen"], 0, "Auch Konkurrenz für lokale Betriebe wird genannt.")
+mc("Was bedeutet „la catena di approvvigionamento“?", ["die Lieferkette", "die Sicherheitskette", "die Fahrradkette", "die Speisekarte"], 0, "Lieferketten verbinden Rohstoffe, Produktion und Handel weltweit.")
+mc("Welches Wort bedeutet „Nachhaltigkeit“?", ["la sostenibilità", "la sensibilità", "la responsabilità", "la possibilità"], 0, "sostenibile = nachhaltig, tragfähig.")
+mc("Welcher Satz drückt Verantwortung aus?", ["Ognuno di noi deve fare la propria parte per proteggere l'ambiente.", "Questo non mi riguarda.", "Lascio fare agli altri.", "Non è un mio problema."], 0, "fare la propria parte = seinen Beitrag leisten.")
+mc("Welche Form passt? „Se tutti ___ meno plastica, i mari sarebbero più puliti.“", ["usassero", "usano", "useranno", "avrebbero usato"], 0, "se + congiuntivo imperfetto, condizionale presente.")
+mc("Welche Form passt? „Bisogna che i governi ___ misure più efficaci.“", ["adottino", "adottano", "adotteranno", "adottassero"], 0, "bisogna che + congiuntivo presente: adottino.")
+mc("Welche Aufgabe haben die Medien in einer Demokratie?", ["Information, Kontrolle der Macht und Meinungsbildung", "nur Unterhaltung", "Zensur", "Werbung für den Staat"], 0, "Die Presse wird als „quarto potere“ (vierte Gewalt) bezeichnet.")
+mc("Was ist die „libertà di stampa“?", ["die Pressefreiheit", "die Steuerfreiheit", "die Druckerpresse", "die Reisefreiheit"], 0, "Sie ist in Art. 21 der italienischen Verfassung verankert.")
+mc("Welches Wort bedeutet „Falschinformation, die gezielt verbreitet wird“?", ["la disinformazione", "l'informazione", "la formazione", "la riforma"], 0, "Die „fake news“ sind ein zentrales Problem der sozialen Medien.")
+mc("Was sollte man prüfen, bevor man eine Nachricht teilt?", ["die Quelle und das Datum", "nur die Anzahl der Likes", "nur die Überschrift", "nur das Bild"], 0, "Faktencheck: Quelle, Datum, zweite Quelle, Belege.")
+mc("Welche Aussage ist ein Argument für den Datenschutz?", ["Persönliche Daten gehören den Menschen, die sie erzeugen.", "Daten sind wertlos.", "Jeder muss alles veröffentlichen.", "Privatsphäre ist unwichtig."], 0, "Die DSGVO (GDPR, in Italien „regolamento generale sulla protezione dei dati“) gilt seit 2018 in der EU.")
+mc("Welche Gefahr kann bei sozialen Netzwerken entstehen?", ["il cyberbullismo", "il diritto di voto", "la maturità", "il tirocinio"], 0, "Cyberbullismo = Mobbing im Internet.")
+mc("Welcher Ausdruck passt zu „le notizie false“?", ["verificare le fonti", "copiare tutto", "credere a tutto", "condividere subito"], 0, "Quellen prüfen schützt vor Falschmeldungen.")
+cloze("Ergänze: Dobbiamo ridurre ___ (le emissioni, Schadstoffausstoß) di CO2.", [["le emissioni"]], "l'emissione, le emissioni.", strict=True)
+cloze("Ergänze: Benché ___ (esserci) molte campagne, il problema resta grave.", [["ci siano"]], "benché + congiuntivo: ci siano.", strict=True)
+cloze("Ergänze: Se non ___ (inquinare) tanto, l'aria sarebbe più pulita.", [["inquinassimo"]], "Irreal: se + congiuntivo imperfetto: inquinassimo.", strict=True)
+cloze("Ergänze: Credo che i social ___ (avere) vantaggi e svantaggi.", [["abbiano"]], "credo che + congiuntivo: abbiano.", strict=True)
+cloze("Ergänze: È importante che i giovani ___ (imparare) a riconoscere le notizie false.", [["imparino"]], "è importante che + congiuntivo: imparino.", strict=True)
+cloze("Ergänze: Il pianeta ___ (riscaldarsi) negli ultimi decenni. Nutze das passato prossimo.", [["si è riscaldato"]], "riscaldarsi ist reflexiv: si è riscaldato.", strict=True)
+cloze("Ergänze: Molte persone ___ (perdere) il lavoro durante la crisi. Nutze das passato prossimo.", [["hanno perso", "hanno perduto"]], "perdere → perso/perduto mit avere.", strict=True)
+cloze("Ergänze: Prima di ___ (condividere) un post, controllo le fonti.", [["condividere"]], "prima di + Infinitiv.", strict=True)
+tf("„Lo smart working“ bezeichnet Arbeiten von einem anderen Ort als dem Büro aus.", True, "Oft von zu Hause; die Bezeichnung ist im Italienischen ein Anglizismus.")
+tf("Erneuerbare Energien erschöpfen sich schnell und sind nach kurzer Zeit verbraucht.", False, "Wind, Sonne und Wasserkraft stehen dauerhaft zur Verfügung.")
+tf("Die Pressefreiheit gehört zu den Grundrechten in der italienischen Verfassung.", True, "Art. 21: Jeder hat das Recht, seine Gedanken frei zu äußern.")
+tf("Die Globalisierung betrifft nur die Wirtschaft, nicht die Kultur.", False, "Sie betrifft auch Sprache, Musik, Mode, Essen und Medien.")
+tf("Mit „raccolta differenziata“ ist die getrennte Müllsammlung gemeint.", True, "Typisch: Papier, Plastik, Glas, Bio-Abfall.")
+order("Bringe in die richtige Reihenfolge: Wir müssen weniger Plastik verwenden.", ["Dobbiamo", "usare", "meno", "plastica."], "dobbiamo + Infinitiv.")
+order("Bringe in die richtige Reihenfolge: Ich denke, dass soziale Medien sowohl Chancen als auch Risiken haben.", ["Penso", "che", "i", "social", "abbiano", "sia", "opportunità", "sia", "rischi."], "sia … sia = sowohl … als auch.")
+order("Bringe in die richtige Reihenfolge: Obwohl es viele Informationen gibt, ist es schwierig, die Wahrheit zu erkennen.", ["Benché", "ci", "siano", "molte", "informazioni,", "è", "difficile", "riconoscere", "la", "verità."], "benché + congiuntivo.")
+match("Ordne die Maßnahme ihrem Bereich zu.", [["Solarpaneele installieren", "Energie"], ["Mülltrennung", "Abfall"], ["Bus und Bahn nutzen", "Mobilität"], ["Quellen prüfen", "Medien"], ["Secondhand kaufen", "Konsum"]], "Nachhaltigkeit betrifft viele Lebensbereiche.")
+match("Ordne die Begriffe ihrer Bedeutung zu.", [["la disoccupazione", "Arbeitslosigkeit"], ["il contratto", "Vertrag"], ["lo stipendio", "Gehalt"], ["il sindacato", "Gewerkschaft"], ["l'azienda", "Unternehmen"]], "Wortschatz Arbeitswelt.")
+match("Ordne das Wort der Medienart zu.", [["il quotidiano", "Tageszeitung"], ["il telegiornale", "Fernsehnachrichten"], ["il podcast", "Audioformat im Netz"], ["il blog", "Online-Tagebuch"]], "Medienarten im digitalen Zeitalter.")
+match("Ordne den Fachbegriff zu.", [["l'effetto serra", "Treibhauseffekt"], ["la siccità", "Dürre"], ["l'alluvione", "Überschwemmung"], ["l'incendio boschivo", "Waldbrand"]], "Folgen und Erscheinungen des Klimawandels.")
+mc("Welche Formulierung verwendet man, um in einem Text eine Gegenmeinung einzuführen?", ["D'altra parte, si potrebbe obiettare che …", "Per prima cosa …", "Grazie mille!", "Alla prossima!"], 0, "d'altra parte, d'altro canto, tuttavia leiten Gegenargumente ein.")
+mc("Wie beginnt man eine Erörterung (Einleitung)?", ["Oggi si discute molto di … Ma che cosa significa davvero?", "In conclusione …", "Per concludere …", "Grazie per l'attenzione."], 0, "Einleitung: Thema vorstellen, Frage aufwerfen.")
+free("Schreibe eine Stellungnahme (6 bis 8 Sätze): „Sollen Smartphones in der Schule erlaubt sein?“ Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+     "Oggi si discute molto se gli smartphone debbano essere permessi a scuola. Da un lato, il telefono è uno strumento utile: si possono cercare informazioni e usare dizionari. "
+     "Dall'altro lato, molti alunni si distraggono con i social e non ascoltano. Inoltre, c'è il rischio di cyberbullismo. Secondo me, il telefono dovrebbe essere permesso solo a scopo didattico, e solo se l'insegnante lo decide. "
+     "In conclusione, è importante imparare a usare i media con responsabilità.",
+     ["Einleitung mit Thema", "mindestens je ein Pro- und Kontra-Argument", "Konnektoren", "klares Fazit", "congiuntivo oder condizionale passend"])
+free("Schreibe 5 bis 6 Sätze: Was kann jede und jeder im Alltag für den Klimaschutz tun?",
+     "Penso che ognuno possa fare qualcosa per l'ambiente. Per esempio, si può usare la bicicletta invece dell'auto e separare i rifiuti. "
+     "Bisogna anche che compriamo meno vestiti nuovi e che mangiamo meno carne. Se tutti facessero un piccolo gesto, il risultato sarebbe grande. "
+     "È importante che le scuole e i governi aiutino i giovani a sensibilizzarsi.",
+     ["konkrete Beispiele", "congiuntivo/condizionale korrekt", "klare Struktur", "verständlich"])
+# ---- END q_globale
 
 # === NEU-ENDE ===
 
