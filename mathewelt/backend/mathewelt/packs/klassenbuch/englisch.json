@@ -123,6 +123,164 @@
    "school",
    "great britain",
    "word formation"
+  ],
+  "tenses9": [
+   "zeitform",
+   "tenses",
+   "progressiv",
+   "verlaufsform",
+   "duration",
+   "dauer"
+  ],
+  "passive9": [
+   "passiv",
+   "causative",
+   "veranlass",
+   "personal",
+   "modalpassiv"
+  ],
+  "cond3": [
+   "conditional",
+   "bedingungssatz",
+   "bedingung",
+   "mixed",
+   "wish",
+   "irreal",
+   "third"
+  ],
+  "participle": [
+   "participle",
+   "partizip",
+   "partizipial",
+   "satzverkuerz",
+   "dangling",
+   "construction",
+   "konstruktion"
+  ],
+  "infinitive": [
+   "infinitiv",
+   "infinitive",
+   "pattern",
+   "verbmuster",
+   "bare"
+  ],
+  "reported9": [
+   "reporting",
+   "aufforderung",
+   "command",
+   "question",
+   "berichtsverb",
+   "indirekt"
+  ],
+  "linking": [
+   "linking",
+   "connective",
+   "konnektor",
+   "conjunction",
+   "konjunktion",
+   "adverbialsatz",
+   "although",
+   "argument"
+  ],
+  "vocab910": [
+   "bewerbung",
+   "application",
+   "lebenslauf",
+   "covering",
+   "letter",
+   "career",
+   "beruf",
+   "interview",
+   "formal"
+  ],
+  "stylistic": [
+   "stilmittel",
+   "stylistic",
+   "device",
+   "rhetor",
+   "metaphor",
+   "speech",
+   "analys"
+  ],
+  "literature": [
+   "literatur",
+   "narrat",
+   "erzaehl",
+   "kurzgeschicht",
+   "short",
+   "drama",
+   "gedicht",
+   "poem",
+   "shakespeare",
+   "charakteris"
+  ],
+  "writing12": [
+   "operator",
+   "summary",
+   "comment",
+   "mediation",
+   "sprachmittlung",
+   "textsort",
+   "register",
+   "klausur",
+   "writing"
+  ],
+  "advgram": [
+   "inversion",
+   "cleft",
+   "emphasis",
+   "nominalstil",
+   "deduction",
+   "grammatik",
+   "vertief"
+  ],
+  "usa": [
+   "amerika",
+   "america",
+   "dream",
+   "civil",
+   "constitution",
+   "verfassung",
+   "declaration",
+   "immigration",
+   "slavery",
+   "president"
+  ],
+  "uk": [
+   "grossbritannien",
+   "empire",
+   "commonwealth",
+   "colonial",
+   "kolonial",
+   "elizabeth",
+   "india",
+   "parliament",
+   "brexit",
+   "monarch"
+  ],
+  "media12": [
+   "medien",
+   "fake",
+   "advertis",
+   "werbung",
+   "manipulat",
+   "journalis",
+   "surveillance",
+   "deepfake",
+   "press",
+   "kuenstliche"
+  ],
+  "society12": [
+   "society",
+   "gesellschaft",
+   "identit",
+   "globalis",
+   "sustainab",
+   "nachhaltig",
+   "migration",
+   "dystop",
+   "utopi",
+   "science"
   ]
  }
 }
