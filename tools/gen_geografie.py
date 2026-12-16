@@ -125,7 +125,7 @@ TOPICS = [
     {"id": "demografie", "name": "Demografischer Wandel, Raumplanung und Mobilität", "grade": "9/10"},
     {"id": "klimawandel", "name": "Klimawandel: Ursachen, Folgen und Klimaschutz", "grade": "11/12"},
     {"id": "zirkulation", "name": "Atmosphärische und ozeanische Zirkulation (Passat, Monsun, El Niño)", "grade": "11/12"},
-    {"id": "geooekosysteme", "name": "Landschaftszonen und Geoökosysteme (Tropen, Hochgebirge)", "grade": "11/12"},
+    {"id": "geooekosysteme", "name": "Landschaftszonen und Geoökosysteme im Vergleich", "grade": "11/12"},
     {"id": "stadtentwicklung", "name": "Stadtentwicklung: Megacities, Segregation und Schrumpfung", "grade": "11/12"},
     {"id": "ressourcen", "name": "Natürliche Ressourcen: Reichweite, Industrieminerale und Seltene Erden", "grade": "11/12"},
     {"id": "wasser", "name": "Süßwasser, virtuelles Wasser und Wasserkonflikte", "grade": "11/12"},

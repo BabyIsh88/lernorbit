@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.49-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.50-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -44,8 +44,8 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Auf einen Blick | |
 |---|---|
 | Lehrplan | Thüringen, Gymnasium, Klasse 5–12 (Regelschule und weitere Bundesländer geplant) |
-| Fächer | 20 Fächer: Mathematik (Klasse 5–12); Deutsch, Englisch, Französisch, Latein, Russisch, Spanisch, Italienisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben für Klasse 7/8); Mensch – Natur – Technik (5/6); Sozialkunde, Wirtschaft und Recht, Informatik (ab 9). Es erscheinen nur die Fächer der eingestellten Klasse |
-| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 10.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
+| Fächer | 20 Fächer: Mathematik (Klasse 5–12); Deutsch, Englisch, Französisch, Latein, Russisch, Spanisch, Italienisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben bis Klasse 12, Musik und MBI bis 10); Mensch – Natur – Technik (5/6); Sozialkunde, Wirtschaft und Recht, Informatik (9 bis 12). Es erscheinen nur die Fächer der eingestellten Klasse |
+| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 24.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -66,7 +66,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je freiwilligem Fach als Bonusziel so viele Sterne, wie der Lernplan Tage hat) und 77 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
-- **20 Fächer, viel Abwechslung.** Über 10.000 geprüfte Aufgaben von Deutsch und Englisch über Latein, Französisch, Geschichte und Chemie bis Informatik, mit Karten, Bildern und eigenen Lesetexten. Angezeigt werden nur die Fächer, die zur Klasse passen. Dazu 51 Aufgabenarten mit Zufallswerten wie in Mathe (Dichte, Ohmsches Gesetz, molare Masse, Maßstab, Ortszeit, Leitformen, Konjunktiv und mehr), die jedes Mal neue Zahlen oder Wörter bringen. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
+- **20 Fächer, viel Abwechslung.** Über 24.000 geprüfte Aufgaben von Deutsch und Englisch über Latein, Französisch, Geschichte und Chemie bis Informatik, mit Karten, Bildern und eigenen Lesetexten. Angezeigt werden nur die Fächer, die zur Klasse passen. Dazu 51 Aufgabenarten mit Zufallswerten wie in Mathe (Dichte, Ohmsches Gesetz, molare Masse, Maßstab, Ortszeit, Leitformen, Konjunktiv und mehr), die jedes Mal neue Zahlen oder Wörter bringen. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 149 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das bekommt einen festen Teil des Tagestrainings (Standard ein Viertel, einstellbar).
@@ -174,9 +174,33 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 ## Themen
 
 Mathe erzeugt die Aufgaben jedes Mal neu, mit drei Schwierigkeitsstufen. Die anderen Fächer haben geprüfte
-Aufgabenpakete (Gymnasium Thüringen): die meisten für Klasse 7/8 mit ein paar Wiederholungsthemen aus Klasse 5/6,
-Sozialkunde, Wirtschaft und Recht sowie Informatik für Klasse 9/10 und Mensch – Natur – Technik für Klasse 5/6. Dort sind alle
+Aufgabenpakete (Gymnasium Thüringen): von Klasse 5 bzw. 7 bis Klasse 12 (Musik und MBI bis 10),
+Sozialkunde, Wirtschaft und Recht sowie Informatik für Klasse 9 bis 12 und Mensch – Natur – Technik für Klasse 5/6. Dort sind alle
 Themen zuerst aus; die Eltern schalten im Aufgabenkatalog frei, was gerade im Unterricht dran ist.
+
+
+Seit 0.1.50 reichen die Fächer **bis Klasse 12** (Musik und MBI bis Klasse 10, so wie der Lehrplan). Dazu kamen 263 Themen mit 13.892 Aufgaben, wie immer zuerst ausgeschaltet. Ein Thema „9/10“ erscheint ab Klasse 9, eines für „11/12“ ab Klasse 11; frühere Themen bleiben als Wiederholung. In Klammern die Zahl der Aufgaben.
+
+| Fach | Neue Themen Klasse 9 bis 12 (0.1.50) |
+|---|---|
+| Deutsch | **9:** Bewerbung, Lebenslauf und Vorstellungsgespräch (51); **9/10:** Literarische Epochen im Überblick (54), Goethe und Schiller (52), Drama: Aufbau und Fachbegriffe (51), Roman, Parabel und Satire (50), Gedanken-, Liebes- und politische Lyrik (50), Erörtern und Argumentieren (50), Rechtschreibung und Zeichensetzung festigen (55); **11/12:** Kommunikationsmodelle (50), Epochen vertieft: Aufklärung bis Romantik (52), Epochen vertieft: Vormärz bis Gegenwart (53), Epik, Drama und Lyrik interpretieren (50), Sachtextanalyse und materialgestütztes Schreiben (51), Rhetorik und Redeanalyse (50), Sprache, Denken und Wirklichkeit (50) |
+| Geografie | **9/10:** USA: Naturraum und Naturgefahren (50), Amerika: Bevölkerung, Migration und Städte (49), Amerika: Wirtschaft und Handel (BIP, BNE, Export, Import) (49), Nord- und Zentralasien, Australien: Ressourcen und Konflikte (50), Aralsee-Syndrom und Wassernutzung (50), Böden: Bodenbildung und Bodentypen (50), Wetter und Wetterkarten (49), Landschaft, Geoökosysteme und Naturschutz in Thüringen (49), Demografischer Wandel, Raumplanung und Mobilität (50); **11/12:** Klimawandel: Ursachen, Folgen und Klimaschutz (49), Atmosphärische und ozeanische Zirkulation (Passat, Monsun, El Niño) (49), Landschaftszonen und Geoökosysteme im Vergleich (49), Stadtentwicklung: Megacities, Segregation und Schrumpfung (49), Natürliche Ressourcen: Reichweite, Industrieminerale und Seltene Erden (49), Süßwasser, virtuelles Wasser und Wasserkonflikte (49), Globalisierung, Wertschöpfungsketten und Welthandel (49), Strukturwandel, Energiewirtschaft und EU-Wirtschaft (49) |
+| Chemie | **9:** Kohlenstoff und Kohlenstoffoxide (52), Molares Volumen und stöchiometrisches Rechnen (53), Alkane: homologe Reihe, Namen und Reaktionen (54), Alkene, Alkine und Kunststoffe (51); **10:** Alkohole: Ethanol und Alkanole (50), Carbonsäuren: Ethansäure und ihre Verwandten (49), Ammoniak und Säure-Base-Reaktionen nach Brønsted (50), Redoxreaktionen, Oxidationszahlen und Daniell-Element (51), Verlauf chemischer Reaktionen: Reaktionsgeschwindigkeit (49); **11/12:** Orbitale, Bindungen und zwischenmolekulare Kräfte (55), Energetik: Enthalpie, Kalorimetrie und Satz von Hess (50), Kinetik, chemisches Gleichgewicht und Löslichkeit (51), Säure-Base-Gleichgewichte, pH-Wert und Puffer (51), Säure-Base-Titration und Konzentrationsbestimmung (50), Redoxgleichgewichte, galvanische Elemente und Elektrolyse (52), Organische Chemie: Stoffklassen, Nomenklatur und Reaktionstypen (49), Proteine, Kohlenhydrate und Kunststoffe (49) |
+| Physik und Astronomie | **9:** Induktion, Generator und Transformator (51), Halbleiter, elektrische Leistung und Energieversorgung (49), Bewegungen beschreiben: gleichförmig, beschleunigt, Kreis und Wurf (49), Kraft als Ursache für Bewegungen (Newton) (49), Gravitation und Kepler (Sonnensystem II) (49); **10:** Atomkern, Radioaktivität und Strahlenschutz (49), Die Sonne, Sternentwicklung und das Universum (49), Erhaltungssätze: Arbeit, Energie und Impuls (50), Mechanische Schwingungen und Wellen (49), Elektromagnetisches Spektrum und Strahlungshaushalt der Erde (49); **11/12:** Elektrisches Feld und Kondensator (54), Magnetfeld, Lorentzkraft und Induktion (54), Harmonische Schwingungen, Wellen und Interferenz (55), Quantenphysik: Photoeffekt, Photonen und Materiewellen (51), Atomhülle, Energieniveaus und Spektren (49), Kernphysik: Bindungsenergie, Zerfallsgesetz und Kernreaktionen (50), Spezielle Relativitätstheorie (48), Thermodynamik: ideales Gas, Hauptsätze und Wärmekraftmaschinen (54) |
+| Biologie | **9:** Sprosspflanze: Bau und Stofftransport (52), Fotosynthese (50), Zellatmung, Gärung und Pilze (51), Umweltfaktoren und Wechselbeziehungen (49), Ökosysteme, Stoffkreislauf und Nachhaltigkeit (49); **10:** DNA, Chromosomen, Mitose und Meiose (48), Mendelsche Regeln und Erbgänge (48), Genetischer Code und Proteinbiosynthese (49), Mutationen, Humangenetik und Gentechnik (49), Evolution und Evolution des Menschen (49); **11/12:** Cytologie: Zelle, Biomembran und Stofftransport (50), Enzymatik (51), Fotosynthese: Licht- und Dunkelreaktion (51), Zellatmung, Gärungen und Stoffwechsel (51), Neurobiologie: Neuron, Potenziale und Synapse (52), Ökologie: Populationen, Stoffkreisläufe und Sukzession (58), Molekulargenetik, Genregulation und Gentechnik (64), Immunbiologie (52) |
+| Englisch | **9:** Zeitformen: present perfect progressive und past perfect (progressive) (53), Passiv in allen Zeitformen, mit Modalverben und have something done (53), Bedingungssätze Typ III, Mischformen und wish (52), Partizipialkonstruktionen und Präposition + Gerund (52); **9/10:** Infinitivkonstruktionen: to-infinitive, Infinitiv ohne to oder -ing (54), Indirekte Rede: Fragen, Aufforderungen und reporting verbs (53), Adverbialsätze und Konnektoren (linking words) (52), Wortschatz: Bewerbung, Arbeitswelt, Medien und Gesellschaft (52); **11/12:** Textanalyse: Stilmittel (stylistic devices) und ihre Wirkung (53), Literarische Texte: Erzähltechnik, Figuren, Drama und Lyrik (53), Operatoren, Textsorten, Register und Mediation (52), Grammatik vertieft: modal perfect, future perfect, Inversion, cleft sentences (52), USA: American ideals and realities (Geschichte und Politik) (53), Großbritannien: Elizabethan Age, Empire, Commonwealth und Politik (53), The Media: Medienlandschaft, Fake News, KI und Werbung (52), Individuum, Arbeitswelt und globale Herausforderungen (52) |
+| Spanisch | **9:** Erzählen in der Vergangenheit: imperfecto, perfecto und pluscuamperfecto (58), Subjuntivo nach Wünschen und Willen (querer que, esperar que, ojalá, para que) (50), Bejahter und verneinter Imperativ (tú, vosotros, usted) mit Pronomen (52), Medien: Internet, soziale Netzwerke, Chancen und Risiken (51), Spanien und Lateinamerika: Geografie, Städte, reconquista und conquista (51); **9/10:** Feste und Traditionen, Zusammenleben und Meinungen begründen (50); **10:** futuro simple, condicional simple und Bedingungssätze mit si (52), Subjuntivo nach Gefühlen, Zweifeln und unpersönlichen Ausdrücken (Umwelt) (51), Passiv: ser + Partizip, pasiva refleja mit se und Geschichte und Gegenwart (50), Arbeitswelt: Berufe, Praktikum, Bewerbung und formelle Briefe (50); **11/12:** Imperfecto de subjuntivo und Bedingungssätze (60), Vergangenheitszeiten im Kontrast: perfecto, indefinido, imperfecto, pluscuamperfecto (50), Objektpronomen, Relativsätze und Satzverknüpfung (48), Geschichte: von den Hochkulturen bis zur Transición (49), Spanien und Deutschland in Europa: Autonomien, Sprachen und Zusammenleben (50), Kunst und Kultur: Malerei, Architektur, Literatur und Musik (50), Globalisierung, Klimawandel und Arbeitswelt (51), Medien im digitalen Zeitalter: Meinungsfreiheit, Datenschutz und Verantwortung (49) |
+| Geschichte | **9:** Europa und die Welt in der Zwischenkriegszeit (57), Weimarer Republik: Revolution, Verfassung und Krisenjahre 1918–1923 (50), Weimarer Republik: Goldene Zwanziger, Krise und Untergang 1924–1933 (50), NS-Diktatur: Machtübernahme, Ideologie, Propaganda und Terror (50), Verfolgung, Holocaust und Widerstand (50), NS-Außenpolitik und Zweiter Weltkrieg (50); **10:** Deutschland nach 1945: Besatzungszeit und doppelte Staatsgründung (49), Kalter Krieg: Supermächte zwischen Konfrontation und Entspannung (50), Zwei deutsche Staaten 1949–1989: Demokratie und Diktatur im Vergleich (50), Friedliche Revolution 1989/90 und Deutsche Einheit (48); **11/12:** Aufklärung, Revolution und Reform: Europa auf dem Weg in die Moderne (49), Nation und Nationalismus im „langen 19. Jahrhundert“: von 1815 bis zur Reichsgründung und zum Kaiserreich (49), Imperialismus, Erster Weltkrieg und Neuordnung 1919: Ursachen, Verlauf und Folgen (49), Weimarer Republik: Chancen, Belastungen und Scheitern der ersten deutschen Demokratie (49), Demokratie und Diktatur im 20. Jahrhundert: Sowjetunion, Faschismus in Italien und Totalitarismustheorien (49), Nationalsozialistische Herrschaft, Holocaust, Widerstand und Erinnerungskultur (49), Kalter Krieg und bipolare Weltordnung: von 1945 bis zum Ende des Ost-West-Konflikts (48), Zwei deutsche Staaten, Friedliche Revolution und Transformation nach 1990 (49) |
+| Ethik | **9/10:** Zeit, Tradition und Fortschritt (57), Sterben, Tod und Trauer (53), Glück und Tugend: antike Glücksethiken (49), Pflicht und Nutzen: Kant und der Utilitarismus (50), Menschenbilder und Gesellschaftsmodelle (51), Hinduismus und Buddhismus (50), Chinesisches Denken und Gemeinsamkeiten der Religionen (50), Menschenwürde, Menschenrechte und Begründungen der Ethik (50), Suche nach Wahrheit: Vorsokratiker und Sokrates (51), Gerechtigkeit in der einen Welt (50); **11/12:** Was kann ich wissen? Erkenntnistheorie (48), Wahrheit, Argumentation und Wissenschaftskritik (48), Was soll ich tun? Freiheit und Determination (48), Verantwortung, Gerechtigkeit und Demokratie (48), Ökonomie, Wissenschaft und Nachhaltigkeit (48), Was darf ich hoffen? Religionsphilosophie (48), Was ist der Mensch? Philosophische Anthropologie (48), Mensch und Technik der Zukunft: Bioethik, KI und Enhancement (48) |
+| Musik | **9/10:** Synkopen und Quintenzirkel (53), Solokonzert und Musik der Romantik (49), Volkslied und Kunstlied (50), Musik und Werbung (51), Musiknutzung im digitalen Raum (48), Pentatonik, Ganztonleiter und Polyrhythmik (51), Impressionismus und Expressionismus: Aufbruch in die Moderne (50), Von der Tonalität zur Atonalität: Zwölftontechnik (50), Musical: Aufbau, Figuren und musikalische Mittel (49), Filmmusik: Funktionen, Techniken und Bild-Ton-Beziehung (49) |
+| Medienbildung und Informatik (MBI) | **9:** Komplexe Dokumente und KI-Schreibhilfen (50), Meinungsbildung: Filterblasen, Plattformen und KI (49), Desinformation, Hassrede und Quellenprüfung (49); **10:** Digitale Spielwelten analysieren und gestalten (49), Netzwerke, Internet und Namensauflösung (53), Netzsicherheit, Verschlüsselung und virtuelle Räume (49), Große Datenmengen erfassen, auswerten und visualisieren (54) |
+| Französisch | **9:** Zukunft: futur simple und si-Sätze (Typ I) (56); **9/10:** Erzählen in der Vergangenheit: imparfait, passé composé und plus-que-parfait (62), Wünsche, Vorschläge und Hypothesen: conditionnel und si-Sätze (Typ II) (51), Pronomen y und en, Relativpronomen dont und lequel, mise en relief (51), Fragen und Wiedergabe: Inversionsfrage, indirekte Frage und indirekte Rede (49), Medien, soziale Netzwerke und KI: Meinung äußern und argumentieren (50), Geschichte und Gegenwart: Revolution, Résistance, Dekolonisation, Deutschland und Frankreich in Europa (53); **10:** subjonctif présent: il faut que, Wünsche und Gefühle (52); **11/12:** Modes de vie en transformation: Beziehungen, Engagement, Wohnen, Weltbild; subjonctif, gérondif, Passiv (50), Valeurs: Menschenrechte, Laizität, Migration und Integration; subjonctif nach Meinungsausdrücken (50), La France et l'Allemagne au cœur de l'Europe: Versöhnung, Einigung, Persönlichkeiten (57), La France et la francophonie: Regionen, Frankophonie, koloniales Erbe, politisches System (54), L'individu dans la société: Traditionen, Kunst, Musik, Literatur und Sport; si-Sätze Typ III (52), Le monde du travail: Berufsorientierung, Bewerbung, Arbeitsmarkt, Arbeitsbedingungen; conditionnel und si-Sätze (50), Les médias: Rolle der Medien, Desinformation, Datenschutz, KI und soziale Netzwerke (50), Les enjeux de la mondialisation: Klimawandel, Nachhaltigkeit, Umwelt und Globalisierung (49) |
+| Latein | **9:** Konjunktiv: Formen und Funktionen (48), nd-Formen: Gerundium und Gerundivum (48), Steigerung und verba anomala (velle, nolle, malle, ferre, fieri, ire) (48); **9/10:** Deponentien und Semideponentien (48), Ablativus absolutus, Partizip und Infinitiv Futur (48); **11/12:** Konjunktiv im Haupt- und Nebensatz (51), Consecutio temporum und Oratio obliqua (51), Partizipialkonstruktionen, Infinitiv Futur und nd-Formen (52), Deponentien, verba anomala, Pronomina und Komparation (52), Stilmittel, Rhetorik und Metrik (50), Autoren, Gattungen und Texterschließung (49), Rom: Gesellschaft, Politik, Religion, Mythologie und Topografie (50), Stoa, Christentum, Fortleben der Antike und Wortschatz (49) |
+| Russisch | **9/10:** Verbalaspekt: unvollendet und vollendet (56), Reflexive Verben und Kurzform des Passivpartizips (62), Personen beschreiben und vergleichen: Komparativ und Superlativ (67), Satzgefüge: что, чтобы, если (бы) und который (50), Verben der Bewegung, Wege und Reisen (50), Meinung äußern, argumentieren und diskutieren (62), Medien, soziale Netzwerke und künstliche Intelligenz (62), Natur, Wetter und Umweltschutz (71), Berufe, Praktikum und Zukunftspläne (63), Kunst, Literatur, Musik und Feste (66), Geografie, Städte und bedeutende Persönlichkeiten (66); **11/12:** Partizipien und Partizipialkonstruktionen (53), Adverbialpartizip (деепричастие) und Satzverkürzung (53), Präfigierte Verben der Bewegung (59), Präpositionen und Kasus sicher gebrauchen (63), Werte, Menschenrechte, Migration und Engagement (60), Deutschland und die postsowjetischen Länder: Geschichte und Zusammenarbeit (66), Arbeitswelt, Studium, Wissenschaft und Technik (71), Epochen der Kunst und Literatur: Romantik, Realismus, Impressionismus (75) |
+| Italienisch | **9/10:** Zeiten: imperfetto, trapassato prossimo, futuro semplice (58), Wünsche und Bedingungen: condizionale und Konditionalsätze (60), congiuntivo: Meinung, Wunsch, Hoffnung, Zweifel (59), Pronomen: Objektpronomen, ci/ne, kombinierte Pronomen, Relativ- und Indefinitpronomen (64), Passiv, si impersonale, indirekte Rede und Adverbien (62), Wortbildung, Adjektive, Ordnungszahlen, Brüche und Prozente (64), Schule, Ausbildung, Berufe und Arbeitswelt (61), Reisen, Tourismus und Dienstleistungssituationen (59), Natur, Umwelt, Wetter und Leben in Stadt und Land (58), Medien, Werte, Zusammenleben und Traditionen (60), Kunst, Kultur, Persönlichkeiten und Wissenschaft (67); **11/12:** Literarische Zeiten: passato remoto, trapassato remoto und concordanza dei tempi (75), congiuntivo imperfetto und trapassato, Irreales und Wünsche (65), Satzbau und Textverknüpfung: Gerundio, Partizip, Relativsätze, Konnektoren, Passiv (56), Jugend im Wandel: Bildung, Zukunftspläne, Beziehungen und Engagement (63), Werte und Normen: Menschenrechte, Demokratie, Migration und Zusammenleben (63), Italien und Deutschland in Europa: Geschichte, Regionen, Wirtschaft und Wissenschaft (48), Kunst und Kultur: Rinascimento, Literatur, Neorealismo, Musik und Sport (50), Globalisierung, Nachhaltigkeit, Arbeitswelt und Medien im digitalen Zeitalter (67) |
+| Sozialkunde | **11/12:** Sozialisation, Identität und soziale Rollen (48), Sozialer Wandel und Transformation moderner Gesellschaften (50), Soziale Ungleichheit und Sozialstruktur (52), Sozialpolitik, Gerechtigkeit und Sozialstaat im Vergleich (49), Herrschaftsformen, Demokratietheorien und politische Grundströmungen (48), Regierungssysteme, Wahlsysteme, Partizipation und Medien (50), Die Europäische Union: Institutionen, Politik und Zukunft (51), Internationale Beziehungen: Konflikte, UNO, NATO und globale Herausforderungen (53) |
+| Wirtschaft und Recht | **11/12:** Soziale Marktwirtschaft, Wirtschaftsziele und Zielbeziehungen (51), Strukturwandel, Marktversagen und Nachhaltigkeit (49), Kreislaufmodell, Bruttoinlandsprodukt und Multiplikator (53), Konjunktur, Wirtschaftspolitik und Staatshaushalt (52), Unternehmen, Rechtsformen, Kosten und Gewinnschwelle (55), Marketing, Marktformen und Preisbildung (50), Investition, Finanzierung, Bilanz und Erfolg (59), Vertragslehre und Pflichtverletzungen beim Kauf (64) |
+| Informatik | **11/12:** Formale Sprachen, Grammatiken und endliche Automaten (72), Turingmaschine, Berechenbarkeit und Komplexität (59), Rechnerarchitektur und Zahldarstellung (67), Digitaltechnik: Logikgatter, Flipflops und Addierwerke (81), Such- und Sortieralgorithmen, Rekursion (59), Dynamische Datenstrukturen, Graphen und Objektorientierung (64), Schichtenmodell, Routing und moderne Verschlüsselung (66), Wissensbasierte Systeme und maschinelles Lernen (66) |
 
 Seit 0.1.43 haben viele Themen zusätzlich **Zufallsaufgaben**: Ein Generator baut die Aufgabe bei jedem Stellen mit
 neuen Werten, geprüft wird genau wie in Mathe. Im Aufgabenkatalog stehen sie mit einem Beispiel und lassen sich
@@ -220,7 +244,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 11–12 | Wahrscheinlichkeitsrechnung | Laplace, Baumdiagramm, Binomialkoeffizient, Binomialverteilung |
 | 12 | Integralrechnung | Stammfunktionen, bestimmte Integrale, Flächen |
 
-### Deutsch (480 Aufgaben)
+### Deutsch (1.249 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -244,7 +268,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Schreiben: Inhaltsangabe, Bericht, Erörterung | 24 |
 | 7–8 | Texte lesen und verstehen | 24 |
 
-### Geografie (408 Aufgaben)
+### Geografie (1.246 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -265,7 +289,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Afrika, Lateinamerika und Asien auf der Karte | 24 |
 | 7–8 | Nachhaltigkeit, Wald und Klimaschutz | 48 |
 
-### Chemie (432 Aufgaben)
+### Chemie (1.298 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -288,7 +312,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Salze | 24 |
 | 7–8 | Teilchen, Bindungen und Stoffgruppen | 24 |
 
-### Physik und Astronomie (529 Aufgaben)
+### Physik und Astronomie (1.437 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -311,7 +335,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Magnetismus und Elektromotor | 24 |
 | 7–8 | Experimente und Versuchsprotokoll | 49 |
 
-### Biologie (312 Aufgaben)
+### Biologie (1.235 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -328,7 +352,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Ernährung und Verdauung | 24 |
 | 7–8 | Pubertät, Sexualität und Verhütung | 24 |
 
-### Englisch (721 Aufgaben)
+### Englisch (1.562 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -347,7 +371,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | -ing-Formen: Gerund und present participle | 51 |
 | 7–8 | Wortschatz: Schule, Medien, Umwelt, UK und USA | 57 |
 
-### Spanisch (2. Fremdsprache) (489 Aufgaben)
+### Spanisch (2. Fremdsprache) (1.411 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -362,7 +386,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Pläne und Pflichten: ir a, tener que, estar + gerundio | 48 |
 | 7–8 | Vergangenheit: pretérito indefinido | 49 |
 
-### Geschichte (586 Aufgaben)
+### Geschichte (1.481 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -379,7 +403,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Reichsgründung und Deutsches Kaiserreich | 48 |
 | 7–8 | Imperialismus und Erster Weltkrieg | 49 |
 
-### Ethik (591 Aufgaben)
+### Ethik (1.486 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -396,7 +420,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Umweltethik und Verantwortung für die Natur | 49 |
 | 7–8 | Wahrnehmung, Urteile und Vorurteile | 49 |
 
-### Musik (616 Aufgaben)
+### Musik (1.116 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -413,7 +437,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Wiener Klassik | 48 |
 | 7–8 | Musiktheater und Opernhaus | 49 |
 
-### Medienbildung und Informatik (MBI) (602 Aufgaben)
+### Medienbildung und Informatik (MBI) (955 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -429,7 +453,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Eingebettete Systeme: Sensoren und Aktoren | 49 |
 | 7–8 | Algorithmen und Struktogramme | 49 |
 | 7–8 | Datenbanken und Datenmodelle | 49 |
-### Französisch (2. Fremdsprache) (621 Aufgaben)
+### Französisch (2. Fremdsprache) (1.457 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -446,7 +470,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Adjektive: Angleichung, Komparativ und Superlativ | 54 |
 | 7–8 | Landeskunde: Frankreich und Frankophonie | 52 |
 
-### Latein (634 Aufgaben)
+### Latein (1.278 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -463,7 +487,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Rom: Republik, Kaiserzeit und Imperium | 49 |
 | 7–8 | Römischer Alltag, Religion und Mythen | 49 |
 
-### Russisch (2. Fremdsprache) (536 Aufgaben)
+### Russisch (2. Fremdsprache) (1.711 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -478,7 +502,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Zahlen, Alter, Uhrzeit und Wochentage | 49 |
 | 7–8 | Vergangenheit und Zukunft | 49 |
 
-### Italienisch (2. Fremdsprache) (522 Aufgaben)
+### Italienisch (2. Fremdsprache) (1.681 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -493,7 +517,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Vergangenheit: passato prossimo | 50 |
 | 7–8 | Landeskunde Italien: Städte, Geografie, Feste, Persönlichkeiten | 51 |
 
-### Sozialkunde (ab Klasse 9) (551 Aufgaben)
+### Sozialkunde (ab Klasse 9) (952 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -509,7 +533,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 9–10 | Die Europäische Union | 49 |
 | 9–10 | Sozialstaat und sozialer Wandel | 50 |
 
-### Wirtschaft und Recht (ab Klasse 9) (492 Aufgaben)
+### Wirtschaft und Recht (ab Klasse 9) (925 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -524,7 +548,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 10 | Wirtschaftsordnungen und soziale Marktwirtschaft | 49 |
 | 10 | Konjunktur, EU und Globalisierung | 49 |
 
-### Informatik (ab Klasse 9) (496 Aufgaben)
+### Informatik (ab Klasse 9) (1.030 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -621,7 +645,7 @@ Noch nicht. Eine App-Installation ist für ein Kind gedacht.
 Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen dazu gern als Issue.
 
 - **Regelschule** (Hauptschul- und Realschulabschluss) mit eigenen Lehrplänen
-- **Weitere Klassenstufen je Fach**: Aufgaben für Klasse 5/6 und 9–12 in allen Fächern (Lehrpläne liegen vor)
+- **Klasse 5/6 in allen Fächern**: eigene Themen für Klasse 5/6 (bis Klasse 12 gibt es sie seit 0.1.50)
 - **Weitere Bundesländer**: Themen und Aufgaben nach den Lehrplänen weiterer Länder, auswählbar in den Einstellungen. Zurzeit gilt alles für das Gymnasium in Thüringen
 - **Lernsträhne** auf der Startseite: „7 Lerntage am Stück“, Wochenenden und Ferien unterbrechen sie nicht
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier

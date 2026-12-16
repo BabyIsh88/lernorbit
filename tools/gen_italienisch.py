@@ -2244,7 +2244,7 @@ def main(out):
     qt = [(t["q"], t.get("text", "")) for t in T]
     dupq = {q for q in qt if qt.count(q) > 1}
     assert not dupq, dupq
-    pack = {"subject": "italienisch", "version": 1, "title": "Italienisch Klasse 6 bis 10 (Gymnasium Thüringen)",
+    pack = {"subject": "italienisch", "version": 1, "title": "Italienisch Klasse 6 bis 12 (Gymnasium Thüringen)",
             "source": "Lehrplan Italienisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; "
                       "Wiederholung aus Klasse 6; Klassen 9/10",
             "topics": TOPICS, "tasks": T}

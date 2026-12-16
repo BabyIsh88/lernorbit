@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.50
+- **Alle Fächer bis Klasse 12** (Gymnasium Thüringen, nach den Lehrplänen): 263 neue Themen mit rund 13.900 Aufgaben,
+  mindestens 48 je Thema, alle Texte selbst geschrieben, starten ausgeschaltet.
+  - Deutsch und Englisch: Klasse 9/10 und 11/12.
+  - Geschichte, Ethik, Geografie, Biologie, Chemie, Physik, Spanisch, Französisch, Latein, Russisch, Italienisch:
+    Klasse 9/10 und 11/12 (Qualifikationsphase).
+  - Sozialkunde, Wirtschaft und Recht, Informatik: zusätzlich Klasse 11/12.
+  - Musik und Medienbildung und Informatik: Klasse 9/10 (der Lehrplan endet mit Klasse 10).
+  - Damit über 24.000 Aufgaben außerhalb von Mathe.
+- Klassenbuch: neue Stichwörter für alle neuen Themen. Passen zwei Themen gleich gut, gewinnt das Thema der früheren
+  Klassenstufe (Grundlagen zuerst).
+- Antwortprüfung: Zahlen mit Leerzeichen als Tausendertrenner („3 200 €“) werden als richtig erkannt.
+
 ## 0.1.49
 - **Schulferien ohne Einrichtung:** Ist in den Einstellungen kein Ferien-Sensor eingetragen, sucht Lernorbit einmal am
   Tag selbst einen Schulferien-Sensor in Home Assistant (binary_sensor mit „schulferien“ oder „school_holiday“ im
