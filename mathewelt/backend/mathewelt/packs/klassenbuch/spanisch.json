@@ -118,6 +118,101 @@
    "ayer",
    "fin de semana pasado",
    "vacaciones"
+  ],
+  "pluscuamperfecto": [
+   "pluscuamperfecto",
+   "plusquamperfekt",
+   "imperfecto",
+   "vorvergangenheit",
+   "participio",
+   "partizip",
+   "habia",
+   "erzaehl"
+  ],
+  "subjuntivo_deseo": [
+   "subjuntivo",
+   "subjunt",
+   "ojala",
+   "deseo",
+   "voluntad",
+   "wunsch",
+   "para que",
+   "querer que"
+  ],
+  "imperativo": [
+   "imperativ",
+   "imperativo",
+   "befehl",
+   "aufforderung",
+   "verneint",
+   "negativo"
+  ],
+  "medios": [
+   "medio",
+   "medien",
+   "redes sociales",
+   "internet",
+   "soziale netzwerke",
+   "movil",
+   "handy",
+   "noticia"
+  ],
+  "mundo_hispano": [
+   "latinoamerica",
+   "lateinamerika",
+   "geograf",
+   "reconquista",
+   "conquista",
+   "hispan",
+   "capital",
+   "landeskunde"
+  ],
+  "futuro_condicional": [
+   "futuro",
+   "futur",
+   "condicional",
+   "konditional",
+   "bedingungssatz",
+   "si-satz",
+   "zukunft"
+  ],
+  "subjuntivo_emociones": [
+   "sentimiento",
+   "emocion",
+   "gefuehl",
+   "impersonal",
+   "medio ambiente",
+   "umwelt",
+   "duda",
+   "zweifel"
+  ],
+  "voz_pasiva": [
+   "pasiva",
+   "passiv",
+   "voz pasiva",
+   "pasiva refleja",
+   "pasivo",
+   "leideform"
+  ],
+  "trabajo": [
+   "trabajo",
+   "beruf",
+   "profesion",
+   "bewerbung",
+   "praktikum",
+   "practicas",
+   "carta formal",
+   "arbeitswelt"
+  ],
+  "fiestas_sociedad": [
+   "fiesta",
+   "fest",
+   "tradicion",
+   "tradition",
+   "brauch",
+   "konnektor",
+   "convivencia",
+   "migracion"
   ]
  }
 }

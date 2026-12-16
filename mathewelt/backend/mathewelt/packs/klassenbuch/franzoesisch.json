@@ -123,6 +123,78 @@
    "frankophon",
    "region",
    "civilisation"
+  ],
+  "recit": [
+   "imparfait",
+   "plus-que-parfait",
+   "plusquamperfekt",
+   "recit",
+   "erzaehlen",
+   "raconter",
+   "erzaehltempus"
+  ],
+  "futur_simple": [
+   "futur simple",
+   "futur i",
+   "si-satz",
+   "bedingungssatz",
+   "avenir",
+   "prognose"
+  ],
+  "conditionnel": [
+   "conditionnel",
+   "konditional",
+   "irreal",
+   "hypothese",
+   "hoeflichkeit",
+   "ratschlag"
+  ],
+  "subjonctif": [
+   "subjonctif",
+   "subjonktiv",
+   "il faut que",
+   "volonte",
+   "bien que",
+   "sentiment"
+  ],
+  "pronoms_plus": [
+   "adverbialpronomen",
+   "dont",
+   "lequel",
+   "laquelle",
+   "mise en relief",
+   "hervorhebung"
+  ],
+  "discours": [
+   "discours indirect",
+   "indirekte rede",
+   "indirekte frage",
+   "inversion",
+   "question indirecte",
+   "redewiedergabe",
+   "fragebildung"
+  ],
+  "medias": [
+   "medien",
+   "media",
+   "reseaux sociaux",
+   "soziale netzwerke",
+   "internet",
+   "argumentation",
+   "stellungnahme",
+   "konnektor",
+   "meinung"
+  ],
+  "histoire": [
+   "histoire",
+   "geschichte",
+   "revolution",
+   "resistance",
+   "decolonisation",
+   "elysee",
+   "deutsch-franzoesisch",
+   "europe",
+   "union europeenne"
   ]
  }
 }

@@ -1,4 +1,4 @@
-"""Erzeugt mathewelt/backend/mathewelt/packs/franzoesisch.json (Französisch, Gymnasium Thüringen, Klasse 7/8).
+"""Erzeugt mathewelt/backend/mathewelt/packs/franzoesisch.json (Französisch, Gymnasium Thüringen, Klasse 6 bis 10).
 
 Aufruf: python tools/gen_franzoesisch.py mathewelt/backend/mathewelt/packs/franzoesisch.json
 
@@ -8,7 +8,10 @@ Klasse 6 unterrichtet. Dieses Paket folgt der zweiten Fremdsprache (Kapitel 3): 
 Alltag, Schule, Wohn- und Lebensraum, Natur und Umwelt, Lebensweise, Frankreich und Frankophonie) und die Tabelle
 „Sprachliche Mittel, Klassenstufe 7/8“ (passé composé, futur proche, Possessivbegleiter, Komparativ und Superlativ,
 Objekt- und Relativpronomen). Zwei Themen wiederholen Klasse 6 (Artikel, Plural, Zahlen, Präsens, ne … pas,
-est-ce que). Alle Sätze sind für Lernorbit selbst geschrieben.
+est-ce que). Klasse 9/10 folgt den Tabellen „Klassenstufe 9“ und „Klassenstufe 10“ (imparfait und plus-que-parfait,
+futur simple, conditionnel, si-Sätze Typ I und II, subjonctif nach il faut que / il est important que, Relativsätze mit
+dont und lequel, mise en relief, Inversionsfrage, indirekte Frage und Rede, Konnektoren zum Argumentieren) und den
+Themenfeldern Medien sowie Geschichte und Gegenwart. Alle Sätze sind für Lernorbit selbst geschrieben.
 
 Französische Antworten nutzen exact=True (keine Tippfehler-Toleranz). variants() ergänzt dabei:
 - den ersten Buchstaben groß und klein (Satzanfang zählt nicht),
@@ -156,6 +159,15 @@ TOPICS = [
     {"id": "pronoms", "name": "Objektpronomen und Relativpronomen", "grade": "7/8"},
     {"id": "adjectifs", "name": "Adjektive: Angleichung, Komparativ und Superlativ", "grade": "7/8"},
     {"id": "france", "name": "Landeskunde: Frankreich und Frankophonie", "grade": "7/8"},
+    {"id": "recit", "name": "Erzählen in der Vergangenheit: imparfait, passé composé und plus-que-parfait", "grade": "9/10"},
+    {"id": "futur_simple", "name": "Zukunft: futur simple und si-Sätze (Typ I)", "grade": "9"},
+    {"id": "conditionnel", "name": "Wünsche, Vorschläge und Hypothesen: conditionnel und si-Sätze (Typ II)", "grade": "9/10"},
+    {"id": "subjonctif", "name": "subjonctif présent: il faut que, Wünsche und Gefühle", "grade": "10"},
+    {"id": "pronoms_plus", "name": "Pronomen y und en, Relativpronomen dont und lequel, mise en relief", "grade": "9/10"},
+    {"id": "discours", "name": "Fragen und Wiedergabe: Inversionsfrage, indirekte Frage und indirekte Rede", "grade": "9/10"},
+    {"id": "medias", "name": "Medien, soziale Netzwerke und KI: Meinung äußern und argumentieren", "grade": "9/10"},
+    {"id": "histoire", "name": "Geschichte und Gegenwart: Revolution, Résistance, Dekolonisation, Deutschland und Frankreich in Europa",
+     "grade": "9/10"},
 ]
 
 # ------------------------------------------------------------------ Grundlagen (Klasse 6)
@@ -945,6 +957,878 @@ free("Stell auf Französisch eine Stadt in Frankreich vor (4 Sätze): Wo liegt s
      "beaucoup de plages. Je voudrais visiter le Vieux-Port.",
      ["Lage der Stadt", "mindestens zwei Sehenswürdigkeiten mit il y a", "ein Wunsch mit je voudrais", "Sätze verständlich"])
 
+# ====================================================================== Klasse 9/10
+# ------------------------------------------------------------------ Erzählen in der Vergangenheit (Kl. 9/10)
+topic("recit")
+for subj, inf, ans, ex in [
+    ("je", "parler", "je parlais", "imparfait: Stamm der nous-Form (parl-ons) + -ais."),
+    ("tu", "finir", "tu finissais", "nous finissons → Stamm finiss- + -ais."),
+    ("il", "faire", "il faisait", "nous faisons → Stamm fais- + -ait."),
+    ("nous", "chanter", "nous chantions", "nous-Form im imparfait: -ions."),
+    ("vous", "avoir", "vous aviez", "nous avons → Stamm av- + -iez."),
+    ("ils", "être", "ils étaient", "être hat im imparfait den Sonderstamm ét-: ils étaient."),
+    ("elle", "prendre", "elle prenait", "nous prenons → Stamm pren- + -ait."),
+    ("on", "aller", "on allait", "nous allons → Stamm all- + -ait (on wie il)."),
+    ("je", "manger", "je mangeais", "Vor -ais bleibt das e, damit das g weich klingt: je mangeais."),
+    ("je", "commencer", "je commençais", "Vor a wird c zu ç: je commençais."),
+    ("nous", "lire", "nous lisions", "nous lisons → Stamm lis- + -ions."),
+    ("elles", "vouloir", "elles voulaient", "nous voulons → Stamm voul- + -aient."),
+    ("tu", "pouvoir", "tu pouvais", "nous pouvons → Stamm pouv- + -ais."),
+    ("nous", "étudier", "nous étudiions", "Stamm étudi- + -ions: Deshalb schreibt man zwei i: nous étudiions."),
+    ("vous", "dire", "vous disiez", "nous disons → Stamm dis- + -iez."),
+    ("ils", "boire", "ils buvaient", "nous buvons → Stamm buv- + -aient."),
+]:
+    alt = ans.split(" ", 1)[1]
+    fr(f"Bilde das imparfait: {subj} ({inf})", [ans, alt], ex, "Stamm der nous-Form im Präsens + Endung", strict=True)
+fr("Bilde das imparfait: je (être)", ["j'étais", "étais"], "être: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.",
+   "Sonderstamm ét-", strict=True)
+fr("Bilde das imparfait: il (pleuvoir)", ["il pleuvait", "pleuvait"], "pleuvoir → il pleuvait (es regnete).", strict=True)
+mc("Wie bildet man den Stamm des imparfait?", ["nous-Form des Präsens ohne -ons", "Infinitiv ohne -er/-ir/-re",
+                                                "Partizip ohne Endung", "je-Form des Präsens"], 0,
+   "Beispiel: nous finissons → finiss- → je finissais. Einzige Ausnahme: être (ét-).")
+match("Ordne die Endungen des imparfait zu.", [["je", "-ais"], ["il / elle / on", "-ait"], ["nous", "-ions"], ["vous", "-iez"],
+                                                ["ils / elles", "-aient"]],
+      "je und tu haben beide -ais. -ais, -ait und -aient klingen gleich.")
+tf("Die Formen „je parlais“, „il parlait“ und „ils parlaient“ klingen gleich.", True,
+   "Richtig. Man hört überall [ɛ] am Ende; nur die Schreibung unterscheidet sich.")
+mc("Wofür benutzt man das imparfait?", ["für Beschreibungen, Zustände und Gewohnheiten in der Vergangenheit",
+                                        "für einmalige, abgeschlossene Handlungen", "nur für die Zukunft",
+                                        "nur für Befehle"], 0,
+   "Das imparfait malt den Hintergrund (Wie war es? Was war üblich?). Das passé composé erzählt die Ereignisse.")
+mc("Welche Zeitform passt? „Quand j'étais petit, je ___ souvent chez ma grand-mère.“ (aller)",
+   ["allais", "suis allé", "vais", "irai"], 0, "souvent und eine Gewohnheit in der Kindheit → imparfait.")
+mc("Welche Zeitform passt? „Soudain, quelqu'un ___ à la porte.“ (frapper)", ["a frappé", "frappait", "frappe", "frappera"], 0,
+   "soudain (plötzlich) leitet ein einmaliges Ereignis ein → passé composé.")
+mc("Welche Zeitform passt? „Il ___ froid et la neige tombait.“ (faire)", ["faisait", "a fait", "fera", "fait"], 0,
+   "Wetter als Hintergrund einer Erzählung → imparfait.")
+multi("Welche Signalwörter deuten eher auf das imparfait hin?", ["d'habitude", "tous les jours", "souvent", "soudain", "tout à coup"],
+      [0, 1, 2], "soudain und tout à coup (plötzlich) leiten einmalige Ereignisse ein → passé composé.")
+multi("Welche Ausdrücke leiten eher ein einmaliges Ereignis (passé composé) ein?", ["un jour", "tout à coup", "à ce moment-là",
+                                                                                     "chaque été", "autrefois"], [0, 1, 2],
+      "chaque été (jeden Sommer) und autrefois (früher) beschreiben Gewohnheiten → imparfait.")
+cloze("Setze die Verben ein: Je ___ (regarder) un film quand le téléphone ___ (sonner).", [["regardais"], ["a sonné"]],
+      "Die laufende Handlung (Hintergrund) steht im imparfait, die neu einsetzende Handlung im passé composé.",
+      "Was lief schon, was kam dazu?")
+cloze("Setze die Verben ein: Quand nous ___ (arriver) à la plage, il ___ (pleuvoir).", [["sommes arrivés", "sommes arrivées"], ["pleuvait"]],
+      "Ankommen ist ein einmaliges Ereignis (passé composé mit être), das Wetter ist Hintergrund (imparfait).")
+cloze("Setze die Verben ein: Autrefois, Lea ___ (habiter) à Erfurt. En 2024, elle ___ (déménager) à Lyon.", [["habitait"], ["a déménagé"]],
+      "autrefois → Zustand (imparfait); en 2024 → einmaliger Umzug (passé composé).")
+cloze("Setze das Verb im imparfait ein: Pendant que Ben ___ (faire) ses devoirs, sa sœur jouait du piano.", [["faisait"]],
+      "pendant que (während) verbindet zwei gleichzeitig ablaufende Handlungen → beide im imparfait.")
+cloze("Setze das Verb ein: Chaque samedi, nous ___ (aller) au marché.", [["allions"]], "chaque samedi = Gewohnheit → imparfait.")
+cloze("Setze das Verb ein: Hier soir, Jonas ___ (rentrer) à minuit.", [["est rentré"]],
+      "hier soir + einmalige Handlung → passé composé; rentrer bildet es mit être.")
+tf("In einer Erzählung beschreibt das imparfait oft den Hintergrund, das passé composé die Handlung im Vordergrund.", True,
+   "Richtig. Man fragt: Wie war die Situation? (imparfait) – Was ist dann passiert? (passé composé)")
+tf("„Il était une fois …“ ist der typische Anfang französischer Märchen und steht im imparfait.", True,
+   "Richtig. Il était une fois … = Es war einmal …")
+tf("Nach „soudain“ steht meistens das imparfait.", False, "Falsch. soudain leitet ein plötzliches Ereignis ein → passé composé.")
+mc("Was bedeutet „Quand j'avais dix ans, je voulais devenir pilote.“?", ["Als ich zehn war, wollte ich Pilot werden.",
+                                                                        "Mit zehn bin ich Pilot geworden.",
+                                                                        "Wenn ich zehn bin, will ich Pilot werden.",
+                                                                        "Ich war zehn, als ich Pilot wurde."], 0,
+   "avais und voulais sind imparfait: Zustand und Wunsch in der Vergangenheit.")
+fr("Übersetze: Als ich klein war, wohnte ich in Gera.", ["Quand j'étais petit, j'habitais à Gera.",
+                                                       "Quand j'étais petite, j'habitais à Gera.",
+                                                       "Quand j'étais petit j'habitais à Gera.",
+                                                       "Quand j'étais petite j'habitais à Gera."],
+   "Zustand und Wohnen in der Vergangenheit → imparfait.", "quand + imparfait")
+fr("Übersetze: Früher spielten wir oft Karten.", ["Autrefois, nous jouions souvent aux cartes.", "Avant, nous jouions souvent aux cartes.",
+                                                  "Autrefois, on jouait souvent aux cartes.", "Avant, on jouait souvent aux cartes.",
+                                                  "Autrefois nous jouions souvent aux cartes.", "Avant nous jouions souvent aux cartes."],
+   "Gewohnheit → imparfait. jouer à + les cartes → aux cartes.", "autrefois / avant")
+VACANCES = ("L'été dernier, Mia était en vacances en Bretagne avec ses parents. Il faisait beau et la mer était calme. "
+            "Tous les matins, Mia allait à la plage et elle nageait. Un jour, elle a trouvé un petit chien sur la plage. "
+            "Il était seul et il avait faim. Mia lui a donné un morceau de pain et elle a appelé le numéro sur son collier. "
+            "Une heure plus tard, la propriétaire est arrivée. Elle était très contente.")
+mc("Wo war Mia im Urlaub?", ["in der Bretagne", "in der Provence", "in Paris", "in Belgien"], 0, "Mia était en vacances en Bretagne.",
+   text=VACANCES)
+tf("Mia ging jeden Morgen an den Strand.", True, "Tous les matins, Mia allait à la plage – eine Gewohnheit im imparfait.", text=VACANCES)
+mc("Was hat Mia eines Tages gefunden?", ["einen kleinen Hund", "eine Katze", "ein Handy", "einen Geldbeutel"], 0,
+   "Un jour, elle a trouvé un petit chien – ein einmaliges Ereignis im passé composé.", text=VACANCES)
+multi("Welche Verben im Text stehen im imparfait?", ["faisait", "allait", "avait", "a trouvé", "est arrivée"], [0, 1, 2],
+      "a trouvé und est arrivée sind passé composé (Ereignisse).", text=VACANCES)
+mc("Warum steht „elle a appelé“ im passé composé?", ["weil es eine einmalige Handlung in der Geschichte ist",
+                                                     "weil es eine Gewohnheit ist", "weil es das Wetter beschreibt",
+                                                     "weil es in der Zukunft liegt"], 0,
+   "Anrufen ist ein abgeschlossener Schritt der Handlung.", text=VACANCES)
+for subj, ans, ex in [
+    ("j' (manger)", ["j'avais mangé", "avais mangé"], "plus-que-parfait = imparfait von avoir + Partizip: j'avais mangé."),
+    ("elle (partir)", ["elle était partie", "était partie"], "partir bildet es mit être, Angleichung: elle était partie."),
+    ("nous (finir)", ["nous avions fini", "avions fini"], "nous avions + fini."),
+    ("ils (arriver)", ["ils étaient arrivés", "étaient arrivés"], "arriver mit être, Plural maskulin: ils étaient arrivés."),
+    ("tu (oublier)", ["tu avais oublié", "avais oublié"], "tu avais + oublié."),
+    ("vous (voir)", ["vous aviez vu", "aviez vu"], "voir → vu: vous aviez vu."),
+]:
+    fr(f"Bilde das plus-que-parfait: {subj}", ans, ex, "imparfait von avoir/être + Partizip", strict=True)
+mc("Wie bildet man das plus-que-parfait?", ["imparfait von avoir oder être + Partizip", "Präsens von avoir oder être + Partizip",
+                                            "Präsens von aller + Infinitiv", "Infinitiv + Endungen -ais, -ait"], 0,
+   "Wie das passé composé, nur steht das Hilfsverb im imparfait: j'avais vu, j'étais venu(e).")
+tf("Das plus-que-parfait drückt aus, dass etwas vor einem anderen Ereignis in der Vergangenheit passiert war.", True,
+   "Richtig. Es entspricht dem deutschen Plusquamperfekt (ich hatte gesehen).")
+cloze("Setze das plus-que-parfait ein: Quand je suis arrivé à la gare, le train ___ déjà ___ (partir).", [["était"], ["parti"]],
+      "Der Zug fuhr vor meiner Ankunft ab → plus-que-parfait mit être.", "Was geschah zuerst?")
+cloze("Setze das plus-que-parfait ein: Ben n'avait pas faim parce qu'il ___ déjà ___ (manger).", [["avait"], ["mangé"]],
+      "Das Essen lag vor dem Zeitpunkt der Erzählung → avait mangé.")
+mc("Was bedeutet „Elle avait oublié ses clés.“?", ["Sie hatte ihre Schlüssel vergessen.", "Sie vergaß ihre Schlüssel.",
+                                                  "Sie hat ihre Schlüssel vergessen.", "Sie wird ihre Schlüssel vergessen."], 0,
+   "avait oublié = plus-que-parfait = hatte vergessen.")
+match("Ordne die Zeitformen zu.", [["je jouais", "imparfait"], ["j'ai joué", "passé composé"], ["j'avais joué", "plus-que-parfait"],
+                                   ["je vais jouer", "futur composé"], ["je joue", "présent"]],
+      "Achte auf das Hilfsverb und seine Zeitform.")
+order("Bring die Ereignisse in die zeitliche Reihenfolge (zuerst geschehen zuerst).",
+      ["Jonas avait acheté des billets.", "Il est allé au concert avec Lea.", "Après le concert, ils ont mangé une pizza."],
+      "avait acheté (plus-que-parfait) liegt vor den Ereignissen im passé composé.")
+order("Bring die Erzählung in eine sinnvolle Reihenfolge.", ["Il était une fois un roi qui vivait dans un grand château.",
+                                                             "Un jour, une jeune fille est arrivée au château.",
+                                                             "Elle a demandé à parler au roi.",
+                                                             "Finalement, le roi l'a aidée."],
+      "Erst der Hintergrund (imparfait), dann die Ereignisse (passé composé), am Schluss finalement.")
+match("Ordne die Erzähl-Konnektoren zu.", [["d'abord", "zuerst"], ["ensuite", "danach"], ["tout à coup", "plötzlich"],
+                                           ["finalement", "schließlich"], ["pendant que", "während"]],
+      "Mit diesen Wörtern gliedert man eine Erzählung.")
+mc("Welcher Satz ist richtig?", ["Hier, il faisait beau et nous sommes allés au parc.", "Hier, il a fait beau et nous allions au parc une fois.",
+                                 "Hier, il faisait beau et nous allons au parc.", "Hier, il fait beau et nous sommes allés au parc."], 0,
+   "Wetter als Hintergrund → imparfait; einmaliger Ausflug → passé composé.")
+fr("Übersetze: Ich las, als meine Mutter nach Hause kam.", ["Je lisais quand ma mère est rentrée.",
+                                                          "Je lisais quand ma mère est rentrée à la maison.",
+                                                          "Je lisais quand ma mère est arrivée à la maison.",
+                                                          "Je lisais quand ma mère est arrivée."],
+   "laufende Handlung → imparfait (lisais); neue Handlung → passé composé (est rentrée).", "imparfait + passé composé")
+free("Erzähle auf Französisch ein Erlebnis aus deiner Kindheit (5–6 Sätze). Beschreibe den Hintergrund im imparfait und die Ereignisse im passé composé.",
+     "Quand j'avais huit ans, j'habitais dans un petit village. Il y avait une rivière derrière notre maison. Un jour, je suis tombé "
+     "dans l'eau. Mon frère m'a aidé à sortir. J'avais très peur, mais après, nous avons beaucoup ri.",
+     ["Hintergrund und Zustände im imparfait", "Ereignisse im passé composé", "Hilfsverb und Partizip richtig",
+      "Konnektoren (un jour, après, finalement)", "verständlicher Zusammenhang"])
+
+# ------------------------------------------------------------------ futur simple und si-Sätze Typ I (Kl. 9)
+topic("futur_simple")
+for subj, inf, ans, ex in [
+    ("je", "parler", "je parlerai", "Regelmäßig: Infinitiv + Endung: parler + -ai."),
+    ("tu", "finir", "tu finiras", "finir + -as."),
+    ("il", "vendre", "il vendra", "Bei -re-Verben fällt das e weg: vendr- + -a."),
+    ("nous", "jouer", "nous jouerons", "jouer + -ons."),
+    ("vous", "choisir", "vous choisirez", "choisir + -ez."),
+    ("ils", "prendre", "ils prendront", "prendr- + -ont."),
+    ("elle", "écrire", "elle écrira", "écrir- + -a."),
+    ("nous", "partir", "nous partirons", "partir + -ons."),
+    ("je", "être", "je serai", "être hat den Stamm ser-: je serai."),
+    ("tu", "avoir", "tu auras", "avoir hat den Stamm aur-: tu auras."),
+    ("il", "aller", "il ira", "aller hat den Stamm ir-: il ira."),
+    ("nous", "faire", "nous ferons", "faire hat den Stamm fer-: nous ferons."),
+    ("elles", "venir", "elles viendront", "venir hat den Stamm viendr-: elles viendront."),
+    ("je", "pouvoir", "je pourrai", "pouvoir → pourr- (zwei r)."),
+    ("vous", "voir", "vous verrez", "voir → verr- (zwei r)."),
+    ("tu", "vouloir", "tu voudras", "vouloir → voudr-."),
+    ("ils", "savoir", "ils sauront", "savoir → saur-."),
+    ("je", "devoir", "je devrai", "devoir → devr-."),
+    ("il", "falloir", "il faudra", "falloir gibt es nur mit il: il faudra (man wird … müssen)."),
+    ("j'", "envoyer", "j'enverrai", "envoyer → enverr-: j'enverrai."),
+    ("j'", "acheter", "j'achèterai", "acheter bekommt einen accent grave: j'achèterai."),
+    ("tu", "appeler", "tu appelleras", "appeler verdoppelt das l: tu appelleras."),
+]:
+    alt = ans.split("'", 1)[1] if ans.startswith("j'") else ans.split(" ", 1)[1]
+    fr(f"Bilde das futur simple: {subj} ({inf})", [ans, alt], ex, "Stamm + -ai, -as, -a, -ons, -ez, -ont", strict=True)
+match("Ordne die Endungen des futur simple zu.", [["je", "-ai"], ["tu", "-as"], ["il / elle / on", "-a"], ["nous", "-ons"],
+                                                  ["vous", "-ez"], ["ils / elles", "-ont"]],
+      "Die Endungen sehen aus wie das Präsens von avoir: ai, as, a, (av)ons, (av)ez, ont.")
+match("Ordne den Stamm im futur simple zu.", [["être", "ser-"], ["avoir", "aur-"], ["aller", "ir-"], ["faire", "fer-"], ["venir", "viendr-"]],
+      "Diese unregelmäßigen Stämme musst du auswendig lernen. Die Endungen bleiben immer gleich.")
+mc("Woraus bildet man das futur simple regelmäßiger Verben?", ["aus dem Infinitiv (bei -re ohne e) + Endung",
+                                                               "aus der nous-Form des Präsens + Endung",
+                                                               "aus avoir + Partizip", "aus aller + Infinitiv"], 0,
+   "parler → je parlerai, finir → je finirai, prendre → je prendrai.")
+tf("Im futur simple hört man vor der Endung immer ein r.", True,
+   "Richtig: je parlerai, je serai, j'irai. Das r ist das Erkennungszeichen des futur simple.")
+mc("Welche Form ist das futur simple von „aller“ (nous)?", ["nous irons", "nous allerons", "nous allons", "nous irions"], 0,
+   "aller → ir-: nous irons. nous irions wäre conditionnel.")
+mc("Welche Form ist richtig?", ["Demain, il fera beau.", "Demain, il faira beau.", "Demain, il fairera beau.", "Demain, il fera-t-il beau."], 0,
+   "faire → fer-: il fera.")
+tf("Das futur simple drückt eher feste Vorhersagen und spätere Ereignisse aus, das futur composé eher Pläne in naher Zukunft.", True,
+   "Richtig. Im Alltag sind beide oft austauschbar: Je vais partir / Je partirai.")
+cloze("Setze das futur simple ein: Dans vingt ans, nous ___ (habiter) peut-être sur Mars.", [["habiterons"]], "habiter + -ons.")
+cloze("Setze das futur simple ein: L'année prochaine, Mia ___ (avoir) seize ans.", [["aura"]], "avoir → aur- + -a.")
+cloze("Setze das futur simple ein: Je te ___ (téléphoner) ce soir.", [["téléphonerai"]], "téléphoner + -ai.")
+cloze("Setze das futur simple ein: Vous ___ (être) les bienvenus !", [["serez"]], "être → ser- + -ez.")
+mc("Welche Zeitformen stehen im si-Satz Typ I (reale Bedingung)?", ["si + présent, Hauptsatz im futur simple",
+                                                                     "si + futur simple, Hauptsatz im présent",
+                                                                     "si + imparfait, Hauptsatz im conditionnel",
+                                                                     "si + futur simple, Hauptsatz im futur simple"], 0,
+   "Beispiel: S'il pleut, je resterai à la maison.")
+tf("Nach „si“ (wenn, falls) steht im Französischen nie das futur simple.", True,
+   "Richtig: Si tu viens … (nicht: Si tu viendras …).")
+for q, gaps, ex in [
+    ("Si tu ___ (venir), nous ___ (faire) une fête.", [["viens"], ["ferons"]], "si + présent (viens), Hauptsatz im futur (ferons)."),
+    ("S'il ___ (pleuvoir) demain, je ___ (rester) à la maison.", [["pleut"], ["resterai"]], "si + présent (pleut), Folge im futur (resterai)."),
+    ("Si vous ___ (travailler) bien, vous ___ (réussir) l'examen.", [["travaillez"], ["réussirez"]], "Präsens im si-Satz, futur im Hauptsatz."),
+    ("Si nous ___ (prendre) le train, nous ___ (arriver) plus vite.", [["prenons"], ["arriverons"]], "prendre: nous prenons; arriver → arriverons."),
+    ("Si Ben ___ (avoir) le temps, il ___ (aller) au concert.", [["a"], ["ira"]], "avoir: il a; aller → ira."),
+    ("Je t'___ (aider) si tu ___ (vouloir).", [["aiderai"], ["veux"]], "Der si-Satz kann auch hinten stehen: futur – si + présent."),
+]:
+    cloze("Ergänze den si-Satz (Typ I): " + q, gaps, ex, "si + présent → futur simple")
+mc("Welcher Satz ist richtig?", ["Si tu as faim, je préparerai des pâtes.", "Si tu auras faim, je préparerai des pâtes.",
+                                 "Si tu as faim, je préparais des pâtes.", "Si tu auras faim, je prépare des pâtes."], 0,
+   "si + présent, Hauptsatz im futur simple.")
+tf("Nach „quand“ steht im Französischen das futur simple, wenn die Handlung in der Zukunft liegt: Quand je serai grand, …", True,
+   "Richtig. Anders als im Deutschen („Wenn ich groß bin …“) steht nach quand das futur.")
+fr("Übersetze: Wenn ich groß bin, werde ich Ärztin. (quand)", ["Quand je serai grande, je serai médecin.",
+                                                              "Quand je serai grande, je deviendrai médecin.",
+                                                              "Quand je serai grande je serai médecin."],
+   "Nach quand mit Zukunftsbezug steht das futur simple. Berufe ohne Artikel: je serai médecin.", "quand + futur simple")
+fr("Übersetze: Wenn es morgen schön ist, gehen wir an den Strand. (futur simple)", ["S'il fait beau demain, nous irons à la plage.",
+                                                                                   "S'il fait beau demain, on ira à la plage.",
+                                                                                   "Si il fait beau demain, nous irons à la plage.",
+                                                                                   "S'il fait beau demain nous irons à la plage."],
+   "si + il → s'il; si + présent, Hauptsatz im futur simple.", "S'il fait beau …")
+tf("Vor „il“ und „ils“ wird „si“ zu „s'“.", True, "Richtig: s'il, s'ils. Aber: si elle, si on.")
+mc("Welche Form passt? „___ elle vient, on ira au cinéma.“", ["Si", "S'", "Se", "Ce"], 0, "Nur vor il/ils wird si zu s'. Vor elle bleibt si.")
+AVENIR = ("Dans dix ans, Jonas aura vingt-cinq ans. Il espère qu'il travaillera comme ingénieur dans une entreprise d'énergie solaire. "
+          "Il habitera peut-être au Canada, parce qu'il aime la nature et qu'il veut parler français tous les jours. "
+          "S'il gagne assez d'argent, il achètera une petite maison au bord d'un lac. Mais d'abord, il devra passer son bac !")
+mc("Welchen Beruf möchte Jonas haben?", ["Ingenieur", "Lehrer", "Koch", "Pilot"], 0, "Il travaillera comme ingénieur.", text=AVENIR)
+mc("Warum möchte Jonas vielleicht in Kanada leben?", ["weil er die Natur mag und jeden Tag Französisch sprechen will",
+                                                      "weil seine Familie dort wohnt", "weil es dort warm ist",
+                                                      "weil er dort studieren muss"], 0,
+   "… parce qu'il aime la nature et qu'il veut parler français tous les jours.", text=AVENIR)
+tf("Jonas hat sein Abitur schon bestanden.", False, "Falsch: Mais d'abord, il devra passer son bac !", text=AVENIR)
+multi("Welche Verben im Text stehen im futur simple?", ["aura", "travaillera", "habitera", "aime", "gagne"], [0, 1, 2],
+      "aime und gagne stehen im Präsens (gagne im si-Satz).", text=AVENIR)
+mc("Was bedeutet „Il faudra être patient.“?", ["Man wird geduldig sein müssen.", "Er wird geduldig sein.",
+                                              "Man musste geduldig sein.", "Er ist nie geduldig."], 0, "il faudra = futur von il faut.")
+match("Ordne die Zeitangaben für die Zukunft zu.", [["dans dix ans", "in zehn Jahren"], ["l'année prochaine", "nächstes Jahr"],
+                                                    ["un jour", "eines Tages"], ["plus tard", "später"], ["à l'avenir", "in Zukunft"]],
+      "Diese Ausdrücke stehen oft mit dem futur simple.")
+order("Bring die Wörter in die richtige Reihenfolge.", ["Si", "tu", "viens", "nous", "irons", "au cinéma"],
+      "si + Subjekt + présent, dann Subjekt + futur simple.")
+fr("Übersetze: Ich werde dir eine Nachricht schicken.", ["Je t'enverrai un message."], "envoyer → enverr-; te → t' vor Vokal.",
+   "envoyer, Pronomen vor dem Verb")
+free("Wie stellst du dir dein Leben in 15 Jahren vor? Schreib 5 Sätze im futur simple, davon mindestens einen si-Satz.",
+     "Dans quinze ans, j'aurai trente ans. J'habiterai dans une grande ville. Je travaillerai comme architecte. "
+     "J'aurai peut-être un chien. Si j'ai assez d'argent, je ferai le tour du monde.",
+     ["Verben im futur simple richtig", "unregelmäßige Stämme (aurai, serai, ferai …)", "ein si-Satz mit présent + futur",
+      "Zeitangaben für die Zukunft"])
+
+# ------------------------------------------------------------------ conditionnel und si-Sätze Typ II (Kl. 9/10)
+topic("conditionnel")
+for subj, inf, ans, ex in [
+    ("je", "vouloir", "je voudrais", "conditionnel = Stamm des futur simple (voudr-) + Endungen des imparfait (-ais)."),
+    ("tu", "pouvoir", "tu pourrais", "pourr- + -ais."),
+    ("il", "aimer", "il aimerait", "aimer + -ait."),
+    ("nous", "faire", "nous ferions", "fer- + -ions."),
+    ("vous", "devoir", "vous devriez", "devr- + -iez."),
+    ("ils", "être", "ils seraient", "ser- + -aient."),
+    ("elle", "aller", "elle irait", "ir- + -ait."),
+    ("on", "pouvoir", "on pourrait", "pourr- + -ait: on pourrait = man könnte / wir könnten."),
+    ("nous", "venir", "nous viendrions", "viendr- + -ions."),
+    ("tu", "prendre", "tu prendrais", "prendr- + -ais."),
+    ("vous", "savoir", "vous sauriez", "saur- + -iez."),
+    ("il", "falloir", "il faudrait", "faudr- + -ait: il faudrait = man müsste / man sollte."),
+    ("elles", "finir", "elles finiraient", "finir + -aient."),
+    ("je", "préférer", "je préférerais", "préférer + -ais. Die Akzente des Infinitivs bleiben."),
+]:
+    fr(f"Bilde das conditionnel présent: {subj} ({inf})", [ans, ans.split(" ", 1)[1]], ex, "Stamm des futur + -ais, -ait, -ions …",
+       strict=True)
+fr("Bilde das conditionnel présent: j' (avoir)", ["j'aurais", "aurais"], "aur- + -ais: j'aurais.", strict=True)
+mc("Wie bildet man das conditionnel présent?", ["Stamm des futur simple + Endungen des imparfait",
+                                                "Stamm des imparfait + Endungen des futur simple",
+                                                "avoir + Partizip", "Infinitiv + Endungen des Präsens"], 0,
+   "je parlerais = parler- (futur) + -ais (imparfait).")
+mc("Welche Form ist conditionnel (nicht futur)?", ["je serais", "je serai", "je suis", "j'étais"], 0,
+   "je serai (futur) endet auf -ai, je serais (conditionnel) auf -ais.")
+mc("Welche Form ist futur simple (nicht conditionnel)?", ["nous irons", "nous irions", "nous allions", "nous allons"], 0,
+   "nous irons (futur) – nous irions (conditionnel) – nous allions (imparfait) – nous allons (présent).")
+match("Wofür benutzt man das conditionnel? Ordne die Beispiele zu.", [["Je voudrais un café, s'il vous plaît.", "höfliche Bitte"],
+                                                                     ["Tu devrais dormir plus.", "Ratschlag"],
+                                                                     ["On pourrait aller au cinéma ?", "Vorschlag"],
+                                                                     ["J'aimerais visiter le Québec.", "Wunsch"],
+                                                                     ["Si j'avais le temps, je lirais plus.", "irreale Bedingung"]],
+      "Das conditionnel macht Aussagen höflicher, vorsichtiger oder hypothetisch.")
+mc("Wie bittest du eine fremde Person am höflichsten um Hilfe?", ["Pourriez-vous m'aider, s'il vous plaît ?", "Aide-moi !",
+                                                                  "Tu m'aides ?", "Vous m'aidez !"], 0,
+   "pourriez-vous (conditionnel von pouvoir) + s'il vous plaît ist sehr höflich.")
+fr("Gib einen Ratschlag mit „devoir“ im conditionnel: Du solltest mehr Wasser trinken.", ["Tu devrais boire plus d'eau.",
+                                                                                      "Tu devrais boire davantage d'eau."],
+   "tu devrais = du solltest. Nach plus steht de: plus d'eau.", "tu devrais + Infinitiv")
+fr("Mach einen Vorschlag: Wir könnten ins Museum gehen. (mit on)", ["On pourrait aller au musée.", "On pourrait aller au musée ?"],
+   "on pourrait + Infinitiv ist ein typischer Vorschlag.", "on pourrait")
+fr("Übersetze höflich: Ich hätte gern eine Fahrkarte nach Lyon.", ["Je voudrais un billet pour Lyon.", "J'aimerais un billet pour Lyon.",
+                                                                 "Je voudrais un billet pour Lyon, s'il vous plaît.",
+                                                                 "J'aimerais un billet pour Lyon, s'il vous plaît."],
+   "je voudrais / j'aimerais = ich hätte gern.", "je voudrais")
+mc("Welche Zeitformen stehen im si-Satz Typ II (unwahrscheinliche oder irreale Bedingung)?",
+   ["si + imparfait, Hauptsatz im conditionnel présent", "si + présent, Hauptsatz im futur simple",
+    "si + conditionnel, Hauptsatz im imparfait", "si + futur simple, Hauptsatz im conditionnel"], 0,
+   "Beispiel: Si j'étais riche, je voyagerais partout.")
+tf("Nach „si“ steht nie das conditionnel.", True, "Richtig: Si j'avais … (nicht: Si j'aurais …).")
+for q, gaps, ex in [
+    ("Si j'___ (avoir) plus de temps, je ___ (faire) du théâtre.", [["avais"], ["ferais"]], "si + imparfait (avais), Folge im conditionnel (ferais)."),
+    ("Si nous ___ (être) en vacances, nous ___ (aller) à la mer.", [["étions"], ["irions"]], "étions (imparfait) – irions (conditionnel)."),
+    ("Si tu ___ (parler) plus lentement, je te ___ (comprendre) mieux.", [["parlais"], ["comprendrais"]], "parlais – comprendrais."),
+    ("Si Lea ___ (pouvoir), elle ___ (adopter) un chien.", [["pouvait"], ["adopterait"]], "pouvait – adopterait."),
+    ("Qu'est-ce que vous ___ (faire) si vous ___ (gagner) au loto ?", [["feriez"], ["gagniez"]], "Hauptsatz vorn: feriez (conditionnel) – si gagniez (imparfait)."),
+    ("S'il ___ (faire) beau, on ___ (pouvoir) faire un pique-nique.", [["faisait"], ["pourrait"]], "faisait – pourrait."),
+    ("Si j'___ (être) ministre de l'Environnement, je ___ (protéger) les forêts.", [["étais"], ["protégerais"]], "étais – protégerais."),
+]:
+    cloze("Ergänze den si-Satz (Typ II): " + q, gaps, ex, "si + imparfait → conditionnel")
+mc("Welcher Satz ist richtig?", ["Si j'étais toi, je partirais.", "Si je serais toi, je partirais.", "Si j'étais toi, je partirai.",
+                                 "Si je serais toi, je partais."], 0, "si + imparfait, Hauptsatz im conditionnel.")
+mc("Was bedeutet „Si j'avais un vélo, j'irais à l'école à vélo.“?", ["Wenn ich ein Fahrrad hätte, würde ich mit dem Rad zur Schule fahren.",
+                                                                   "Wenn ich ein Fahrrad habe, fahre ich mit dem Rad zur Schule.",
+                                                                   "Als ich ein Fahrrad hatte, fuhr ich mit dem Rad zur Schule.",
+                                                                   "Ich werde ein Fahrrad haben und zur Schule fahren."], 0,
+   "si + imparfait + conditionnel = irreale Bedingung (hätte … würde).")
+tf("„S'il pleut, je resterai à la maison.“ ist ein si-Satz vom Typ II.", False,
+   "Falsch. si + présent + futur ist Typ I (reale Bedingung). Typ II: S'il pleuvait, je resterais à la maison.")
+match("Ordne die si-Sätze ihrem Typ zu.", [["Si tu viens, je serai content.", "Typ I: wahrscheinlich, reale Bedingung"],
+                                          ["Si tu venais, je serais content.", "Typ II: unwahrscheinlich oder irreal"],
+                                          ["Si tu veux, viens !", "si + présent + Imperativ"]],
+      "Typ I: présent + futur (oder Imperativ). Typ II: imparfait + conditionnel.")
+fr("Übersetze: Wenn ich reich wäre, würde ich um die Welt reisen.", ["Si j'étais riche, je ferais le tour du monde.",
+                                                                   "Si j'étais riche, je voyagerais autour du monde.",
+                                                                   "Si j'étais riche, je voyagerais dans le monde entier.",
+                                                                   "Si j'étais riche je ferais le tour du monde."],
+   "si + imparfait (étais), conditionnel (ferais / voyagerais). faire le tour du monde = um die Welt reisen.", "Si j'étais …")
+fr("Übersetze: Was würdest du an meiner Stelle machen?", ["Qu'est-ce que tu ferais à ma place ?", "Que ferais-tu à ma place ?",
+                                                          "Tu ferais quoi à ma place ?"],
+   "à ma place = an meiner Stelle; faire im conditionnel: tu ferais.", "à ma place")
+cloze("Ergänze (au cas où + conditionnel): Prends un parapluie au cas où il ___ (pleuvoir).", [["pleuvrait"]],
+      "au cas où (falls) steht mit dem conditionnel: au cas où il pleuvrait.")
+tf("Nach „au cas où“ (falls) steht das conditionnel.", True, "Richtig: au cas où tu aurais besoin d'aide …")
+mc("Was bedeutet „Il faudrait protéger la planète.“?", ["Man müsste den Planeten schützen.", "Man muss den Planeten nicht schützen.",
+                                                       "Man hat den Planeten geschützt.", "Der Planet wird geschützt."], 0,
+   "il faudrait = man müsste / man sollte (conditionnel von il faut).")
+REVE = ("Si Ben pouvait choisir, il vivrait à Montréal. Il ferait du hockey sur glace en hiver et du canoë en été. "
+        "Il parlerait français et anglais tous les jours. Ses parents, eux, préféreraient rester en Thuringe, "
+        "parce qu'ils aiment leur travail et leurs amis.")
+mc("Wo würde Ben gern leben?", ["in Montréal", "in Québec", "in Paris", "in Thüringen"], 0, "il vivrait à Montréal.", text=REVE)
+multi("Was würde Ben in Kanada machen?", ["Eishockey spielen", "Kanu fahren", "Französisch und Englisch sprechen", "Ski springen"],
+      [0, 1, 2], "hockey sur glace, canoë, français et anglais.", text=REVE)
+tf("Bens Eltern würden lieber in Thüringen bleiben.", True, "Ses parents préféreraient rester en Thuringe.", text=REVE)
+mc("Warum stehen die Verben im Text im conditionnel?", ["weil Ben sich ein Leben vorstellt, das nicht real ist",
+                                                       "weil Ben schon in Montréal lebt", "weil es ein Befehl ist",
+                                                       "weil die Geschichte in der Vergangenheit spielt"], 0,
+   "Si Ben pouvait choisir … – eine Vorstellung, also conditionnel.", text=REVE)
+order("Bring die Wörter in die richtige Reihenfolge.", ["Si", "j'avais", "le temps", "j'apprendrais", "l'espagnol"],
+      "si + imparfait, dann conditionnel.")
+match("Ordne die Ausdrücke zu.", [["je voudrais", "ich möchte / ich hätte gern"], ["j'aimerais", "ich würde gern"],
+                                  ["tu devrais", "du solltest"], ["on pourrait", "wir könnten"], ["il faudrait", "man müsste"]],
+      "Wichtige Ausdrücke im conditionnel.")
+cloze("Ergänze das conditionnel: Tu ___ (pouvoir) fermer la fenêtre, s'il te plaît ?", [["pourrais"]],
+      "Eine Bitte klingt mit dem conditionnel freundlicher: tu pourrais.")
+mc("Welche Antwort passt? „Tu viens au match samedi ?“ – „J'___ bien, mais je dois travailler.“", ["aimerais", "aimerai", "aime", "aimais"], 0,
+   "j'aimerais bien = ich würde gern (aber es geht nicht) → conditionnel.")
+tf("„je parlerais“ und „je parlerai“ unterscheiden sich in der Schreibung nur durch das s am Ende.", True,
+   "Richtig. conditionnel: -ais, futur: -ai. Achte beim Schreiben genau darauf.")
+free("Was würdest du machen, wenn du einen Tag lang Bürgermeisterin oder Bürgermeister deiner Stadt wärst? Schreib 4–5 Sätze.",
+     "Si j'étais maire de ma ville pendant un jour, je construirais une grande piste cyclable. Je ferais un parc pour les jeunes. "
+     "Il y aurait des concerts gratuits le samedi. On pourrait aussi planter beaucoup d'arbres.",
+     ["si-Satz mit imparfait", "Folgen im conditionnel", "unregelmäßige Stämme (ferais, aurait, pourrait …)", "mindestens drei Ideen"])
+
+# ------------------------------------------------------------------ subjonctif présent (Kl. 10)
+topic("subjonctif")
+for subj, inf, ans, ex in [
+    ("que je", "parler", "que je parle", "Stamm der ils-Form (ils parl-ent) + -e."),
+    ("que tu", "finir", "que tu finisses", "ils finiss-ent → que tu finisses."),
+    ("qu'il", "vendre", "qu'il vende", "ils vend-ent → qu'il vende."),
+    ("que nous", "partir", "que nous partions", "nous- und vous-Form sehen aus wie das imparfait: que nous partions."),
+    ("que vous", "lire", "que vous lisiez", "que vous lisiez (wie imparfait)."),
+    ("qu'ils", "écrire", "qu'ils écrivent", "ils écriv-ent → qu'ils écrivent."),
+    ("que je", "prendre", "que je prenne", "ils prenn-ent → que je prenne."),
+    ("que tu", "venir", "que tu viennes", "ils vienn-ent → que tu viennes."),
+    ("qu'elle", "dormir", "qu'elle dorme", "ils dorm-ent → qu'elle dorme."),
+    ("que je", "mettre", "que je mette", "ils mett-ent → que je mette."),
+    ("que tu", "être", "que tu sois", "être: que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient."),
+    ("que nous", "être", "que nous soyons", "être: que nous soyons (mit y)."),
+    ("qu'il", "avoir", "qu'il ait", "avoir: que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient."),
+    ("que vous", "avoir", "que vous ayez", "avoir: que vous ayez."),
+    ("que tu", "aller", "que tu ailles", "aller: que j'aille, que tu ailles, qu'il aille, que nous allions …"),
+    ("que je", "faire", "que je fasse", "faire: que je fasse, que nous fassions."),
+    ("qu'on", "pouvoir", "qu'on puisse", "pouvoir: que je puisse, qu'on puisse."),
+    ("que vous", "savoir", "que vous sachiez", "savoir: que je sache, que vous sachiez."),
+    ("qu'ils", "vouloir", "qu'ils veuillent", "vouloir: que je veuille, qu'ils veuillent."),
+]:
+    verb = ans.split(" ", 2)[-1] if not ans.startswith("qu'") else ans.split(" ", 1)[1]
+    fr(f"Bilde den subjonctif présent: {subj} … ({inf})", [ans, verb], ex, "Stamm der ils-Form + -e, -es, -e, -ions, -iez, -ent",
+       strict=True)
+fr("Bilde den subjonctif présent: que j' … (avoir)", ["que j'aie", "aie"], "avoir: que j'aie (mit e am Ende).", strict=True)
+mc("Woraus bildet man den subjonctif regelmäßiger Verben?", ["aus dem Stamm der ils-Form im Präsens",
+                                                             "aus dem Infinitiv", "aus dem Partizip", "aus dem Stamm des futur simple"], 0,
+   "ils parlent → que je parle; ils finissent → que je finisse.")
+match("Ordne die Endungen des subjonctif zu.", [["que je", "-e"], ["que tu", "-es"], ["qu'il / qu'elle", "-e (gleich wie je)"],
+                                                ["que nous", "-ions"], ["que vous", "-iez"], ["qu'ils / qu'elles", "-ent"]],
+      "Bei -er-Verben sehen je, tu, il und ils oft aus wie im Präsens: que je parle.")
+mc("Nach welchem Ausdruck steht der subjonctif?", ["il faut que", "je pense que", "parce que", "il est sûr que"], 0,
+   "il faut que (es ist nötig, dass) verlangt den subjonctif. Nach je pense que, parce que und il est sûr que steht der Indikativ.")
+multi("Nach welchen Ausdrücken steht der subjonctif?", ["il faut que", "il est important que", "je veux que", "je suis content que",
+                                                        "je sais que", "après que"], [0, 1, 2, 3],
+      "Notwendigkeit, Wille und Gefühl lösen den subjonctif aus. Nach je sais que und après que steht der Indikativ.")
+multi("Nach welchen Konjunktionen steht der subjonctif?", ["pour que", "bien que", "avant que", "parce que", "pendant que"], [0, 1, 2],
+      "pour que (damit), bien que (obwohl), avant que (bevor) + subjonctif; parce que und pendant que + Indikativ.")
+tf("Nach „je pense que“ steht im bejahten Satz der Indikativ: Je pense qu'il a raison.", True,
+   "Richtig. Meinung im bejahten Satz → Indikativ.")
+tf("„Je veux que je parte.“ ist ein richtiger Satz.", False,
+   "Falsch. Bei gleichem Subjekt steht der Infinitiv: Je veux partir. Der subjonctif steht nur bei verschiedenen Subjekten: Je veux que tu partes.")
+for q, g, ex in [
+    ("Il faut que tu ___ (faire) tes devoirs.", ["fasses"], "il faut que + subjonctif: que tu fasses."),
+    ("Il est important que nous ___ (être) à l'heure.", ["soyons"], "il est important que + subjonctif: que nous soyons."),
+    ("Mes parents veulent que je ___ (rentrer) avant minuit.", ["rentre"], "vouloir que + subjonctif: que je rentre."),
+    ("Je suis contente que tu ___ (venir) à ma fête.", ["viennes"], "Gefühl (être content que) + subjonctif: que tu viennes."),
+    ("Le prof parle lentement pour que les élèves ___ (comprendre).", ["comprennent"], "pour que + subjonctif: qu'ils comprennent."),
+    ("Bien qu'il ___ (pleuvoir), nous faisons une randonnée.", ["pleuve"], "bien que (obwohl) + subjonctif: qu'il pleuve."),
+    ("Il faut qu'on ___ (aller) à la gare tout de suite.", ["aille"], "aller: qu'on aille."),
+    ("J'ai peur que mon frère ___ (avoir) un accident.", ["ait"], "avoir peur que + subjonctif: qu'il ait."),
+    ("Il est nécessaire que vous ___ (lire) ce texte.", ["lisiez"], "il est nécessaire que + subjonctif: que vous lisiez."),
+    ("Je voudrais que tu me ___ (dire) la vérité.", ["dises"], "dire: ils disent → que tu dises."),
+]:
+    cloze("Setze den subjonctif ein: " + q, [g], ex, "Was löst den subjonctif aus?")
+mc("Welche Form passt? „Je pense qu'elle ___ raison.“", ["a", "ait", "ayons", "avoir"], 0,
+   "je pense que (bejaht) + Indikativ: elle a raison.")
+mc("Welche Form passt? „Il faut que vous ___ patients.“", ["soyez", "êtes", "serez", "étiez"], 0, "il faut que + subjonctif: que vous soyez.")
+mc("Welche Form passt? „Je sais qu'il ___ demain.“", ["vient", "vienne", "venir", "viennes"], 0, "je sais que + Indikativ: il vient.")
+mc("Was bedeutet „Il faut que je parte.“?", ["Ich muss gehen.", "Ich will gehen.", "Ich bin gegangen.", "Man muss nicht gehen."], 0,
+   "il faut que je … = ich muss …")
+fr("Übersetze mit „il faut que“: Du musst dich beeilen.", ["Il faut que tu te dépêches."], "se dépêcher: que tu te dépêches.",
+   "il faut que tu …")
+fr("Übersetze: Ich möchte, dass du mir hilfst.", ["Je voudrais que tu m'aides.", "Je veux que tu m'aides.", "J'aimerais que tu m'aides."],
+   "Verschiedene Subjekte (ich – du) → que + subjonctif.", "vouloir que")
+fr("Übersetze: Es ist wichtig, dass wir die Umwelt schützen.", ["Il est important que nous protégions l'environnement.",
+                                                              "Il est important qu'on protège l'environnement."],
+   "il est important que + subjonctif: que nous protégions.", "il est important que")
+VOYAGE = ("Chers élèves, pour notre voyage à Strasbourg, il faut que vous soyez à la gare à 7 heures. "
+          "Il est important que chacun ait sa carte d'identité. Je voudrais que vous preniez un pique-nique pour le train. "
+          "Il ne faut pas que vous oubliiez vos devoirs de vacances ! Bien que le programme soit chargé, nous aurons du temps libre. "
+          "Mme Lefèvre")
+mc("Um wie viel Uhr sollen die Schüler am Bahnhof sein?", ["um 7 Uhr", "um 8 Uhr", "um 6 Uhr", "um 9 Uhr"], 0,
+   "il faut que vous soyez à la gare à 7 heures.", text=VOYAGE)
+multi("Was sollen die Schüler mitnehmen?", ["den Personalausweis", "ein Picknick für den Zug", "ein Fahrrad", "einen Schlafsack"], [0, 1],
+      "carte d'identité = Personalausweis; un pique-nique pour le train.", text=VOYAGE)
+tf("Weil das Programm voll ist, gibt es keine Freizeit.", False,
+   "Falsch: Bien que le programme soit chargé, nous aurons du temps libre (obwohl … werden wir Freizeit haben).", text=VOYAGE)
+multi("Welche Verben im Brief stehen im subjonctif?", ["soyez", "ait", "preniez", "aurons"], [0, 1, 2],
+      "aurons ist futur simple.", text=VOYAGE)
+match("Ordne die Auslöser des subjonctif zu.", [["il faut que", "Notwendigkeit"], ["je veux que", "Wille"],
+                                               ["je suis triste que", "Gefühl"], ["bien que", "Einräumung (obwohl)"],
+                                               ["pour que", "Zweck (damit)"]],
+      "Der subjonctif steht nach Ausdrücken, die keine reine Tatsache feststellen.")
+order("Bring die Wörter in die richtige Reihenfolge.", ["Il faut", "que", "nous", "fassions", "attention"],
+      "il faut que + Subjekt + subjonctif + Ergänzung. faire attention = aufpassen.")
+mc("Welcher Satz ist richtig?", ["Je suis heureux que tu sois là.", "Je suis heureux que tu es là.", "Je suis heureux que tu seras là.",
+                                 "Je suis heureux que tu être là."], 0, "Gefühl + que → subjonctif: que tu sois.")
+free("Ein Austauschschüler kommt an deine Schule. Schreib ihm 4 Regeln oder Tipps mit „il faut que“ oder „il est important que“.",
+     "Il faut que tu sois à l'école à 7 h 30. Il est important que tu aies toujours ta carte de cantine. Il faut que tu fasses tes "
+     "devoirs tous les jours. Il est important que tu parles avec les autres élèves.",
+     ["vier Sätze mit il faut que / il est important que", "Verben im subjonctif richtig", "unregelmäßige Formen (sois, aies, fasses)",
+      "Tipps passen zur Situation"])
+
+# ------------------------------------------------------------------ y, en, dont, lequel, mise en relief (Kl. 9/10)
+topic("pronoms_plus")
+for s, ans, ex in [
+    ("Tu vas À PARIS ? – Oui, je vais à Paris.", ["Oui, j'y vais."], "à + Ort → y: j'y vais."),
+    ("Vous habitez EN FRANCE ? – Non, nous n'habitons pas en France.", ["Non, nous n'y habitons pas."],
+     "en France ist eine Ortsangabe → y. Mit Verneinung: n'y … pas."),
+    ("Tu penses À TON EXAMEN ? – Oui, je pense à mon examen.", ["Oui, j'y pense."], "penser à + Sache → y."),
+    ("Elle joue AU TENNIS ? – Oui, elle joue au tennis.", ["Oui, elle y joue."], "jouer à + Sache → y."),
+    ("Tu as DES FRÈRES ? – Oui, j'ai deux frères.", ["Oui, j'en ai deux."], "Mengenangabe: en + Zahl am Ende: j'en ai deux."),
+    ("Tu manges DE LA VIANDE ? – Non, je ne mange pas de viande.", ["Non, je n'en mange pas."], "de + Nomen (Teilungsartikel) → en."),
+    ("Il boit DU CAFÉ ? – Oui, il boit beaucoup de café.", ["Oui, il en boit beaucoup."], "Mengenwort bleibt am Ende: il en boit beaucoup."),
+    ("Vous parlez DE VOS VACANCES ? – Oui, nous parlons de nos vacances.", ["Oui, nous en parlons."], "parler de + Sache → en."),
+    ("Tu reviens DE LA PISCINE ? – Oui, je reviens de la piscine.", ["Oui, j'en reviens."], "de + Ort (woher) → en."),
+    ("On va AU CINÉMA ce soir ? – Oui, on va au cinéma ce soir.", ["Oui, on y va ce soir."], "à + Ort → y: on y va."),
+]:
+    fr("Ersetze das großgeschriebene Satzglied durch y oder en und schreib die Antwort neu: " + s,
+       ans + [a.split(", ", 1)[1] for a in ans], ex, "à … → y, de … → en")
+mc("Welches Pronomen ersetzt eine Ortsangabe mit „à“, „en“ oder „dans“?", ["y", "en", "le", "lui"], 0, "Je vais à Lyon. → J'y vais.")
+mc("Welches Pronomen ersetzt „de + Nomen“ (z. B. bei Mengen)?", ["en", "y", "les", "leur"], 0, "Je mange des pommes. → J'en mange.")
+mc("Tu as combien de cousins ? – J'___ ai trois.", ["en", "y", "les", "leur"], 0, "Mengenangabe mit Zahl → en: j'en ai trois.")
+mc("Tu vas souvent à la bibliothèque ? – Oui, j'___ vais le mercredi.", ["y", "en", "la", "lui"], 0, "à la bibliothèque (Ort) → y.")
+tf("„y“ ersetzt im Normalfall keine Personen. Statt „Je pense à Lea → J'y pense“ sagt man „Je pense à elle“.", True,
+   "Richtig. Bei Personen nach penser à steht à + betontes Pronomen: à elle, à lui.")
+tf("In „Il y a du pain ? – Oui, il y en a.“ stehen y und en zusammen.", True, "Richtig: il y en a = es gibt (davon).")
+mc("Was bedeutet „Vas-y !“?", ["Los, mach schon! / Geh hin!", "Komm her!", "Hör auf!", "Pass auf!"], 0,
+   "Vas-y = Los! (wörtlich: Geh dorthin!). Vor y bekommt der Imperativ von aller ein s.")
+mc("Was bedeutet „J'en ai marre !“?", ["Ich habe die Nase voll!", "Ich habe Hunger!", "Ich habe genug Geld!", "Ich bin müde!"], 0,
+   "en avoir marre (umgangssprachlich) = genug haben, die Nase voll haben.")
+for q, g, ex in [
+    ("C'est le livre ___ je t'ai parlé.", "dont", "parler de qc → dont (von dem)."),
+    ("Voilà la fille ___ le père est pilote.", "dont", "dont ersetzt de + Nomen: le père de la fille → dont le père."),
+    ("C'est un projet ___ nous sommes fiers.", "dont", "être fier de qc → dont."),
+    ("Le stylo ___ j'ai besoin est sur la table.", "dont", "avoir besoin de qc → dont."),
+    ("L'élève ___ parle est nouveau.", "qui", "Subjekt des Relativsatzes → qui."),
+    ("Le film ___ tu regardes est en VO.", "que", "direktes Objekt → que."),
+    ("La ville ___ je suis née s'appelle Suhl.", "où", "Ort → où."),
+    ("Ce sont des amis ___ je me souviens bien.", "dont", "se souvenir de qn → dont."),
+]:
+    cloze("Ergänze das Relativpronomen (qui, que, où oder dont): " + q, [[g]], ex, "Welche Präposition verlangt das Verb?")
+mc("Wann benutzt man das Relativpronomen „dont“?", ["wenn das Verb oder Nomen mit „de“ angeschlossen wird",
+                                                    "wenn es Subjekt ist", "immer bei Orten", "wenn das Verb mit „à“ angeschlossen wird"], 0,
+   "parler de, avoir besoin de, être content de, se souvenir de … → dont.")
+fr("Verbinde mit „dont“: J'ai un ami. Le frère de cet ami joue au PSG.", ["J'ai un ami dont le frère joue au PSG."],
+   "le frère de cet ami → dont le frère.", "de + Nomen → dont")
+fr("Verbinde mit „dont“: Voilà le livre. J'ai besoin de ce livre.", ["Voilà le livre dont j'ai besoin."], "avoir besoin de → dont.")
+for q, g, ex in [
+    ("Voici la table sur ___ j'ai posé mon sac.", "laquelle", "Präposition + Sache, feminin Singular → laquelle."),
+    ("C'est le stylo avec ___ j'écris.", "lequel", "Präposition + Sache, maskulin Singular → lequel."),
+    ("Ce sont les raisons pour ___ je suis venu.", "lesquelles", "les raisons ist feminin Plural → lesquelles."),
+    ("Les amis avec ___ je pars en vacances sont sympas.", "lesquels", "Bei Personen nach Präposition geht auch qui: avec qui. Hier: maskulin Plural → lesquels."),
+]:
+    cloze("Ergänze die richtige Form von lequel: " + q, [[g]], ex, "Genus und Zahl des Bezugswortes")
+match("Ordne die Formen von „lequel“ zu.", [["lequel", "maskulin Singular"], ["laquelle", "feminin Singular"],
+                                            ["lesquels", "maskulin Plural"], ["lesquelles", "feminin Plural"]],
+      "lequel richtet sich nach dem Bezugswort und steht nach Präpositionen (avec, pour, sur, dans …).")
+mc("Welche Form passt? „La raison pour ___ il est parti reste un mystère.“", ["laquelle", "lequel", "lesquels", "dont"], 0,
+   "la raison ist feminin Singular → pour laquelle.")
+for s, ans, ex in [
+    ("Lea a gagné le concours. (Hebe „Lea“ hervor.)", ["C'est Lea qui a gagné le concours.", "C'est Léa qui a gagné le concours."],
+     "Subjekt hervorheben: C'est … qui …"),
+    ("J'aime surtout le chocolat. (Hebe „le chocolat“ hervor.)", ["C'est le chocolat que j'aime surtout.", "C'est surtout le chocolat que j'aime."],
+     "Objekt hervorheben: C'est … que …"),
+    ("Nous partons demain. (Hebe „demain“ hervor.)", ["C'est demain que nous partons."], "Zeitangabe hervorheben: C'est … que …"),
+    ("Mes parents ont organisé la fête. (Hebe „mes parents“ hervor.)", ["Ce sont mes parents qui ont organisé la fête.",
+                                                                       "C'est mes parents qui ont organisé la fête."],
+     "Im Plural heißt es in der Schriftsprache ce sont … qui; umgangssprachlich auch c'est."),
+]:
+    fr("Mise en relief: " + s, ans, ex, "C'est … qui / C'est … que")
+tf("Bei der mise en relief „C'est moi qui …“ richtet sich das Verb nach „moi“: C'est moi qui ai raison.", True,
+   "Richtig. Das Verb nach qui richtet sich nach der hervorgehobenen Person: c'est moi qui ai, c'est toi qui as.")
+mc("Welcher Satz hebt das Objekt hervor?", ["C'est ce film que je veux voir.", "C'est moi qui veux voir ce film.",
+                                            "Je veux voir ce film.", "Ce film, il est bien."], 0,
+   "C'est … que hebt ein Objekt hervor, C'est … qui das Subjekt.")
+cloze("Ergänze qui oder que: C'est toi ___ as cassé le vase ?", [["qui"]], "Danach folgt das Verb (as) → qui (Subjekt).")
+cloze("Ergänze ce qui oder ce que: ___ me plaît, c'est la musique.", [["Ce qui"]], "Subjekt des Satzes (… gefällt mir) → ce qui.",
+      "Was gefällt? → Subjekt")
+cloze("Ergänze ce qui oder ce que: ___ je préfère, ce sont les vacances.", [["Ce que"]], "je ist das Subjekt, also Objekt → ce que.")
+fr("Ersetze das großgeschriebene Satzglied durch y oder en und schreib die Antwort neu: Tu t'intéresses À LA POLITIQUE ? – "
+   "Oui, je m'intéresse à la politique.", ["Oui, je m'y intéresse.", "Je m'y intéresse."], "s'intéresser à + Sache → y; y steht nach m'.", "à … → y")
+fr("Ersetze das großgeschriebene Satzglied durch y oder en und schreib die Antwort neu: Elle a acheté DES POMMES ? – "
+   "Oui, elle a acheté des pommes.", ["Oui, elle en a acheté.", "Elle en a acheté."],
+   "Im passé composé steht en vor dem Hilfsverb. Das Partizip wird nach en nicht angeglichen.", "de … → en")
+mc("Welcher Satz ist richtig? (Ich bin dort gewesen / hingegangen.)", ["J'y suis allé.", "Je suis y allé.", "Je suis allé y.", "Y je suis allé."], 0,
+   "Im passé composé stehen y und en vor dem Hilfsverb: j'y suis allé, j'en ai mangé.")
+match("Ordne die Sätze ihrer Bedeutung zu.", [["J'y vais.", "Ich gehe hin."], ["J'en ai deux.", "Ich habe zwei davon."],
+                                              ["J'y pense.", "Ich denke daran."], ["J'en parle.", "Ich spreche darüber."],
+                                              ["Je n'en veux pas.", "Ich will nichts davon."]],
+      "y steht für à + Sache/Ort, en für de + Sache oder Menge.")
+fr("Übersetze: Das ist das Mädchen, dessen Bruder in meiner Klasse ist.", ["C'est la fille dont le frère est dans ma classe."],
+   "dessen / deren → dont: la fille dont le frère …", "dont")
+order("Bring die Wörter in die richtige Reihenfolge.", ["C'est", "le livre", "dont", "j'ai", "besoin"], "C'est + Nomen + dont + Relativsatz.")
+order("Bring die Wörter in die richtige Reihenfolge.", ["Je", "n'", "y", "vais", "pas"], "ne – y – Verb – pas.")
+
+# ------------------------------------------------------------------ Fragen, indirekte Frage und Rede (Kl. 9/10)
+topic("discours")
+for s, ans, ex in [
+    ("Tu viens ce soir ?", ["Viens-tu ce soir ?"], "Inversion: Verb und Subjektpronomen tauschen den Platz, dazwischen ein Bindestrich."),
+    ("Vous parlez anglais ?", ["Parlez-vous anglais ?"], "Parlez-vous …? ist die gehobene Form der Frage."),
+    ("Il aime le jazz ?", ["Aime-t-il le jazz ?"], "Treffen zwei Vokale aufeinander (aime – il), schiebt man -t- ein: aime-t-il."),
+    ("Elle a fini ses devoirs ?", ["A-t-elle fini ses devoirs ?"], "Im passé composé wird das Hilfsverb umgestellt: a-t-elle fini."),
+    ("Où tu habites ?", ["Où habites-tu ?"], "Fragewort + Verb + Pronomen: Où habites-tu ?"),
+    ("Quand vous partez ?", ["Quand partez-vous ?"], "Quand partez-vous ?"),
+    ("Lea est malade ?", ["Lea est-elle malade ?", "Léa est-elle malade ?"],
+     "Bei einem Nomen als Subjekt bleibt es vorn und wird als Pronomen wiederholt: Lea est-elle …?"),
+    ("On va au cinéma ?", ["Va-t-on au cinéma ?"], "va + on: zwei Vokale → va-t-on."),
+    ("Pourquoi tu ris ?", ["Pourquoi ris-tu ?"], "Pourquoi + Verb + Pronomen."),
+]:
+    fr("Bilde eine Inversionsfrage: " + s, ans, ex, "Verb-Subjekt mit Bindestrich, ggf. -t-")
+match("Ordne die Fragen dem Sprachregister zu.", [["Tu viens ?", "Intonationsfrage: familiär, gesprochen"],
+                                                  ["Est-ce que tu viens ?", "est-ce que: neutral"],
+                                                  ["Viens-tu ?", "Inversion: gehoben, oft geschrieben"]],
+      "Alle drei Fragen bedeuten „Kommst du?“. Sie unterscheiden sich im Register.")
+tf("Bei der Inversion schiebt man ein -t- ein, wenn das Verb auf einen Vokal endet und das Pronomen mit einem Vokal beginnt.", True,
+   "Richtig: parle-t-il, a-t-elle, va-t-on. Aber: est-il, font-ils (Verb endet auf Konsonant).")
+mc("Welche Inversionsfrage ist richtig?", ["Mange-t-elle de la viande ?", "Mange-elle de la viande ?", "Mange-t'elle de la viande ?",
+                                           "Elle mange-t-elle de la viande ?"], 0, "mange + elle → mange-t-elle.")
+mc("Welche Frage ist am höflichsten und formellsten?", ["Pourriez-vous m'indiquer la gare ?", "Elle est où, la gare ?",
+                                                        "La gare, c'est où ?", "Tu sais où est la gare ?"], 0,
+   "Inversion + conditionnel + vous wirkt sehr höflich.")
+for s, ans, ex in [
+    ("Mia demande : « Tu viens à la fête ? »", ["Mia demande si je viens à la fête."], "Ja/Nein-Frage → si. tu wird aus Sicht des Erzählers zu je."),
+    ("Ben demande : « Qu'est-ce que tu fais ? »", ["Ben demande ce que je fais."], "qu'est-ce que → ce que."),
+    ("Lea demande : « Qu'est-ce qui se passe ? »", ["Lea demande ce qui se passe."], "qu'est-ce qui → ce qui."),
+    ("Le prof demande : « Où habitez-vous ? »", ["Le prof demande où nous habitons.", "Le prof demande où j'habite."],
+     "Fragewörter wie où bleiben. In der indirekten Frage gibt es keine Inversion."),
+    ("Jonas demande : « Quand est-ce que le film commence ? »", ["Jonas demande quand le film commence."],
+     "Fragewort bleibt, est-ce que fällt weg."),
+    ("Ma mère demande : « Est-ce que tu as faim ? »", ["Ma mère demande si j'ai faim."], "est-ce que (Ja/Nein) → si; tu → je."),
+    ("Il demande : « Pourquoi est-ce que tu es triste ? »", ["Il demande pourquoi je suis triste."], "pourquoi bleibt; tu es → je suis."),
+]:
+    fr("Forme in eine indirekte Frage um (Einleitung im Präsens): " + s, ans, ex, "si / ce que / ce qui / Fragewort")
+match("Was wird in der indirekten Frage daraus? Ordne zu.", [["Est-ce que …? (Ja/Nein-Frage)", "si"],
+                                                            ["Qu'est-ce que …?", "ce que"], ["Qu'est-ce qui …?", "ce qui"],
+                                                            ["Où …?", "où"], ["Comment …?", "comment"]],
+      "Fragewörter wie où, quand, comment, pourquoi bleiben unverändert.")
+for q, g, ex in [
+    ("Je voudrais savoir ___ tu as compris.", "si", "Ja/Nein-Frage → si."),
+    ("Dis-moi ___ tu veux pour ton anniversaire.", "ce que", "Objekt (Was willst du?) → ce que."),
+    ("Je ne sais pas ___ est arrivé.", "ce qui", "Subjekt (Was ist passiert?) → ce qui."),
+    ("Elle me demande ___ je vais en vacances.", "où", "Ort → où."),
+]:
+    cloze("Ergänze si, ce que, ce qui oder où: " + q, [[g]], ex, "Welche direkte Frage steckt dahinter?")
+tf("In der indirekten Frage steht keine Inversion und kein „est-ce que“.", True,
+   "Richtig: Il demande où tu habites (nicht: où habites-tu).")
+fr("Übersetze höflich: Ich würde gern wissen, ob der Zug Verspätung hat.", ["Je voudrais savoir si le train a du retard.",
+                                                                          "J'aimerais savoir si le train a du retard.",
+                                                                          "Je voudrais savoir si le train est en retard.",
+                                                                          "J'aimerais savoir si le train est en retard."],
+   "je voudrais savoir si … = ich würde gern wissen, ob …", "je voudrais savoir si")
+for s, ans, ex in [
+    ("Mia dit : « Je suis fatiguée. »", ["Mia dit qu'elle est fatiguée."], "je → elle; que vor Vokal → qu'."),
+    ("Ben dit : « J'ai perdu mon portable. »", ["Ben dit qu'il a perdu son portable."], "je → il, mon → son."),
+    ("Les élèves disent : « Nous aimons notre école. »", ["Les élèves disent qu'ils aiment leur école."], "nous → ils, notre → leur."),
+    ("Le prof dit : « Fermez vos livres ! »", ["Le prof dit de fermer nos livres.", "Le prof nous dit de fermer nos livres.",
+                                              "Le prof dit de fermer les livres."],
+     "Aus einem Imperativ wird de + Infinitiv: Il dit de fermer …"),
+    ("Lea me dit : « Viens avec moi ! »", ["Lea me dit de venir avec elle."], "Imperativ → de + Infinitiv; moi → elle."),
+]:
+    fr("Gib in indirekter Rede wieder (Einleitung im Präsens): " + s, ans, ex, "que + Pronomen und Begleiter anpassen")
+mc("Was ändert sich, wenn die Einleitung im passé composé steht? „Il a dit : « Je suis malade. »“",
+   ["Il a dit qu'il était malade.", "Il a dit qu'il est malade.", "Il a dit qu'il sera malade.", "Il a dit qu'il a été malade."], 0,
+   "Nach einer Einleitung in der Vergangenheit wird présent zu imparfait (Zeitenfolge).")
+match("Zeitenfolge nach einer Einleitung in der Vergangenheit: Ordne zu.", [["présent", "→ imparfait"], ["passé composé", "→ plus-que-parfait"],
+                                                                          ["futur simple", "→ conditionnel présent"],
+                                                                          ["futur composé", "→ allait + Infinitiv"]],
+      "Nach il a dit / il disait verschieben sich die Zeiten in die Vergangenheit.")
+cloze("Setze in die indirekte Rede: Elle a dit : « J'ai raté le bus. » → Elle a dit qu'elle ___ ___ le bus.", [["avait"], ["raté"]],
+      "passé composé → plus-que-parfait: avait raté.")
+cloze("Setze in die indirekte Rede: Il a dit : « Je viendrai demain. » → Il a dit qu'il ___ le lendemain.", [["viendrait"]],
+      "futur simple → conditionnel: viendrait. demain → le lendemain (am nächsten Tag).")
+cloze("Setze in die indirekte Rede: Ils ont dit : « Nous sommes contents. » → Ils ont dit qu'ils ___ contents.", [["étaient"]],
+      "présent → imparfait: ils étaient.")
+tf("Steht die Einleitung im Präsens (il dit que …), bleibt die Zeitform der direkten Rede gleich.", True,
+   "Richtig: Il dit : « Je suis là. » → Il dit qu'il est là.")
+match("Ordne die Verben des Sagens zu.", [["affirmer", "behaupten"], ["expliquer", "erklären"], ["répondre", "antworten"],
+                                          ["raconter", "erzählen"], ["ajouter", "hinzufügen"]],
+      "Mit verschiedenen Verben des Sagens wird eine Wiedergabe abwechslungsreicher.")
+mc("Welches Verb leitet eine indirekte Frage ein?", ["se demander", "affirmer", "raconter", "ajouter"], 0,
+   "se demander si … = sich fragen, ob …")
+order("Bring die Wörter in die richtige Reihenfolge (indirekte Frage).", ["Je", "me demande", "pourquoi", "il", "ne répond pas"],
+      "Einleitung – Fragewort – Subjekt – Verb (keine Inversion).")
+fr("Bilde eine Inversionsfrage: Ils font du sport ?", ["Font-ils du sport ?"],
+   "font endet auf t, deshalb braucht man kein zusätzliches -t-: font-ils.", "Verb-Subjekt mit Bindestrich")
+tf("„Comment vas-tu ?“ ist eine Inversionsfrage.", True, "Richtig: Verb (vas) vor dem Pronomen (tu). Familiär: Comment tu vas ?")
+mc("Wie lautet die indirekte Frage? Il m'a demandé : « Tu as fini ? »", ["Il m'a demandé si j'avais fini.", "Il m'a demandé si j'ai fini.",
+                                                                        "Il m'a demandé si tu avais fini.", "Il m'a demandé que j'avais fini."], 0,
+   "Ja/Nein-Frage → si; Einleitung in der Vergangenheit: passé composé → plus-que-parfait; tu → je.")
+cloze("Setze in die indirekte Frage: Il m'a demandé : « Où vas-tu ? » → Il m'a demandé où j'___ .", [["allais"]],
+      "Einleitung im passé composé: présent → imparfait (j'allais).")
+INTERVIEW = ("Journaliste : Pourquoi avez-vous créé cette application ?\nSarah : Parce que beaucoup de jeunes jettent de la nourriture. "
+             "Avec l'application, on peut donner ce qu'on ne mange pas.\nJournaliste : Combien de personnes l'utilisent ?\n"
+             "Sarah : Environ deux mille, surtout des étudiants.")
+mc("Wie gibt man die erste Frage des Journalisten indirekt wieder?", ["Le journaliste demande pourquoi elle a créé cette application.",
+                                                                     "Le journaliste demande pourquoi a-t-elle créé cette application.",
+                                                                     "Le journaliste demande si elle a créé cette application pourquoi.",
+                                                                     "Le journaliste demande ce qu'elle a créé cette application."], 0,
+   "Fragewort bleibt, keine Inversion, vous → elle.", text=INTERVIEW)
+mc("Was sagt Sarah über die Nutzer?", ["Es sind etwa 2000, vor allem Studierende.", "Es sind etwa 200 Schüler.",
+                                       "Niemand nutzt die App.", "Es sind vor allem Restaurants."], 0,
+   "Environ deux mille, surtout des étudiants.", text=INTERVIEW)
+fr("Gib den ersten Satz von Sarahs Antwort in indirekter Rede wieder. Beginne mit „Sarah explique que …“.",
+   ["Sarah explique que beaucoup de jeunes jettent de la nourriture."], "Einleitung im Präsens → Zeitform bleibt.", text=INTERVIEW)
+free("Gib ein kurzes Gespräch aus deinem Alltag in indirekter Rede wieder (4 Sätze). Benutze mindestens eine indirekte Frage.",
+     "Ce matin, ma mère m'a demandé si j'avais pris mon sac de sport. J'ai répondu que je l'avais oublié. Elle m'a dit d'aller le chercher. "
+     "Mon frère a demandé ce qui se passait.",
+     ["Einleitung mit demander / dire / répondre", "mindestens eine indirekte Frage (si, ce que, où …)",
+      "Pronomen angepasst", "Zeitenfolge beachtet, falls die Einleitung in der Vergangenheit steht"])
+
+# ------------------------------------------------------------------ Medien und Argumentieren (Kl. 9/10)
+topic("medias")
+vocab([
+    ("les réseaux sociaux", "die sozialen Netzwerke", ["soziale Netzwerke", "die sozialen Medien", "soziale Medien", "Social Media"]),
+    ("l'écran", "der Bildschirm", []), ("le portable", "das Handy", ["das Smartphone", "das Mobiltelefon"]),
+    ("l'appli", "die App", ["die Anwendung"]), ("la publicité", "die Werbung", ["die Reklame"]),
+    ("l'information", "die Information", ["die Nachricht"]),
+    ("la fausse information", "die Falschmeldung", ["die Fake News", "die Falschinformation"]),
+    ("l'intelligence artificielle", "die künstliche Intelligenz", ["KI", "künstliche Intelligenz", "die KI"]),
+    ("le harcèlement", "die Belästigung", ["das Mobbing", "Cybermobbing"]), ("la vie privée", "die Privatsphäre", ["das Privatleben"]),
+    ("le mot de passe", "das Passwort", ["das Kennwort"]), ("télécharger", "herunterladen", ["downloaden"]),
+    ("partager", "teilen", []), ("publier", "veröffentlichen", ["posten"]), ("s'abonner", "abonnieren", ["folgen"]),
+    ("la source", "die Quelle", []), ("le journal", "die Zeitung", ["die Nachrichtensendung", "das Tagebuch"]),
+    ("l'émission", "die Sendung", ["die Fernsehsendung", "die Radiosendung"]), ("dépendant", "abhängig", ["süchtig"]),
+    ("fiable", "zuverlässig", ["verlässlich", "glaubwürdig", "vertrauenswürdig"]),
+], tip="Wortschatz Medien: Lerne die Nomen mit Artikel.")
+match("Ordne die Konnektoren ihrer Funktion zu.", [["d'abord", "erstens / zuerst (Einleitung)"], ["en outre", "außerdem (Ergänzung)"],
+                                                   ["cependant", "jedoch (Gegensatz)"], ["donc", "also (Folge)"],
+                                                   ["en conclusion", "abschließend (Schluss)"]],
+      "Konnektoren gliedern einen argumentierenden Text.")
+match("Ordne die Ausdrücke zur Meinungsäußerung zu.", [["à mon avis", "meiner Meinung nach"], ["il me semble que", "mir scheint, dass"],
+                                                       ["je ne suis pas convaincu", "ich bin nicht überzeugt"],
+                                                       ["au contraire", "im Gegenteil"], ["selon moi", "für mich / nach meiner Ansicht"]],
+      "So kannst du deine Meinung abwechslungsreich ausdrücken.")
+for q, g, ex in [
+    ("Les réseaux sociaux sont utiles. ___, ils peuvent rendre dépendant. (jedoch)", ["Cependant", "Pourtant", "Toutefois"],
+     "Gegensatz: cependant, pourtant, toutefois = jedoch."),
+    ("Je passe trop de temps sur mon portable, ___ je vais limiter mon temps d'écran. (deshalb)", ["c'est pourquoi", "donc", "alors"],
+     "Folge: c'est pourquoi, donc, alors."),
+    ("___ part, Internet permet de s'informer ; d'autre part, il y a beaucoup de fausses informations. (einerseits)", ["D'une"],
+     "d'une part … d'autre part = einerseits … andererseits."),
+    ("Il faut vérifier les sources ___ certaines informations sont fausses. (denn)", ["car", "parce que"], "Begründung: car / parce que."),
+    ("___, je pense que les avantages sont plus importants que les inconvénients. (abschließend)", ["En conclusion", "Pour conclure", "Finalement"],
+     "Schluss: en conclusion, pour conclure."),
+    ("Beaucoup de jeunes utilisent l'IA pour leurs devoirs, ___ pour traduire des textes. (zum Beispiel)", ["par exemple"],
+     "Beispiel: par exemple."),
+]:
+    cloze("Ergänze den passenden Konnektor: " + q, [g], ex, "Welche Funktion hat die Stelle?", strict=False)
+mc("Welcher Konnektor drückt einen Gegensatz aus?", ["pourtant", "donc", "ensuite", "car"], 0,
+   "pourtant = dennoch, trotzdem. donc = also, ensuite = danach, car = denn.")
+mc("Welcher Konnektor drückt eine Folge aus?", ["c'est pourquoi", "bien que", "d'abord", "par exemple"], 0,
+   "c'est pourquoi = deshalb.")
+mc("Welcher Ausdruck passt NICHT, um Zustimmung auszudrücken?", ["Je ne suis pas du tout d'accord.", "Tu as raison.", "Je suis d'accord avec toi.",
+                                                                  "C'est vrai."], 0, "Je ne suis pas du tout d'accord = Ich bin überhaupt nicht einverstanden.")
+order("Bring die Teile einer Argumentation in eine sinnvolle Reihenfolge.",
+      ["Aujourd'hui, presque tous les jeunes ont un portable.", "D'une part, le portable permet de rester en contact avec ses amis.",
+       "D'autre part, il peut nous empêcher de dormir assez.", "En conclusion, il faut l'utiliser de manière raisonnable."],
+      "Einleitung – Argument – Gegenargument – Schluss.")
+fr("Übersetze: Meiner Meinung nach sollte man die Quellen überprüfen.", ["À mon avis, on devrait vérifier les sources.",
+                                                                       "À mon avis, il faudrait vérifier les sources.",
+                                                                       "Selon moi, on devrait vérifier les sources.",
+                                                                       "À mon avis on devrait vérifier les sources."],
+   "à mon avis = meiner Meinung nach; on devrait = man sollte.", "à mon avis + on devrait")
+fr("Übersetze: Ich glaube, dass das eine gute Idee ist.", ["Je crois que c'est une bonne idée.", "Je pense que c'est une bonne idée."],
+   "je crois que / je pense que + Indikativ (bejaht).", "je crois que")
+ECRANS = ("Selon une étude, les adolescents français de 13 à 17 ans passent en moyenne plus de quatre heures par jour devant un écran, "
+          "en dehors de l'école. Beaucoup regardent des vidéos courtes ou discutent avec leurs amis. Les médecins conseillent de ne pas "
+          "utiliser son portable une heure avant de dormir, car la lumière de l'écran peut perturber le sommeil. Certains collèges "
+          "interdisent le portable pendant toute la journée. D'autres préfèrent apprendre aux élèves à l'utiliser de façon responsable.")
+mc("Wie viel Zeit verbringen die Jugendlichen laut Text täglich vor einem Bildschirm (außerhalb der Schule)?",
+   ["im Durchschnitt mehr als vier Stunden", "genau eine Stunde", "weniger als zwei Stunden", "zehn Stunden"], 0,
+   "plus de quatre heures par jour en moyenne.", text=ECRANS)
+mc("Was raten die Ärzte?", ["eine Stunde vor dem Schlafen das Handy nicht zu benutzen", "das Handy ganz abzuschaffen",
+                            "nur kurze Videos zu schauen", "mehr mit Freunden zu chatten"], 0,
+   "… de ne pas utiliser son portable une heure avant de dormir.", text=ECRANS)
+mc("Warum soll man vor dem Schlafen kein Handy benutzen?", ["weil das Licht des Bildschirms den Schlaf stören kann",
+                                                           "weil das Handy zu laut ist", "weil es zu teuer ist", "weil die Schule es verbietet"], 0,
+   "car la lumière de l'écran peut perturber le sommeil.", text=ECRANS)
+tf("Alle Schulen verbieten laut Text das Handy den ganzen Tag.", False,
+   "Falsch: Certains collèges l'interdisent, d'autres préfèrent un usage responsable.", text=ECRANS)
+multi("Welche dieser Wörter kommen im Text vor?", ["car", "selon", "cependant", "donc"], [0, 1],
+      "car (denn) begründet, selon (laut) nennt eine Quelle. cependant und donc kommen nicht vor.", text=ECRANS)
+tf("Texte, die eine künstliche Intelligenz (IA) schreibt, können Fehler enthalten und sollten überprüft werden.", True,
+   "Richtig. Eine IA kann sich irren oder Quellen erfinden. Auf Französisch: L'IA peut se tromper.")
+mc("Was bedeutet „Je suis plutôt contre.“?", ["Ich bin eher dagegen.", "Ich bin völlig dafür.", "Ich bin unentschieden.", "Ich bin dafür."], 0,
+   "être pour = dafür sein, être contre = dagegen sein, plutôt = eher.")
+tf("Eine „fausse information“ (fake news) erkennt man oft daran, dass keine zuverlässige Quelle genannt wird.", True,
+   "Richtig. Man sollte prüfen: Wer hat das veröffentlicht? Gibt es andere Quellen?")
+multi("Wie kann man eine Information überprüfen?", ["die Quelle suchen", "andere seriöse Medien vergleichen", "das Datum prüfen",
+                                                     "sie sofort teilen"], [0, 1, 2], "Erst prüfen, dann teilen.")
+mc("Was bedeutet „Il ne faut pas croire tout ce qu'on lit sur Internet.“?", ["Man darf nicht alles glauben, was man im Internet liest.",
+                                                                            "Man muss alles glauben, was im Internet steht.",
+                                                                            "Man darf nichts im Internet lesen.",
+                                                                            "Man liest im Internet nur die Wahrheit."], 0,
+   "il ne faut pas = man darf nicht; tout ce qu'on lit = alles, was man liest.")
+cloze("Ergänze (ça me + Verb des Gefühls): Les publicités sur les vidéos, ça m'___ ! (nerven)", [["énerve"]],
+      "ça m'énerve = das nervt mich. Muster aus dem Lehrplan: ça me choque / ça m'agace / ça me fait plaisir.")
+free("Sollte das Handy in der Schule verboten werden? Schreib eine kurze Stellungnahme (5–6 Sätze) mit Argumenten, Gegenargumenten und Schluss.",
+     "Aujourd'hui, beaucoup d'écoles discutent de l'interdiction du portable. D'une part, sans portable, les élèves se concentrent mieux "
+     "et ils se parlent davantage pendant la récré. D'autre part, le portable peut être utile pour chercher des informations en cours. "
+     "Cependant, il faut des règles claires. À mon avis, le portable devrait rester dans le sac, sauf si le professeur l'autorise. "
+     "En conclusion, je suis pour une interdiction partielle.",
+     ["Einleitung zum Thema", "mindestens ein Argument und ein Gegenargument", "Konnektoren (d'une part, cependant, donc …)",
+      "eigene Meinung mit à mon avis / je pense que", "Schlusssatz"])
+
+# ------------------------------------------------------------------ Geschichte und Gegenwart (Kl. 9/10)
+topic("histoire")
+vocab([
+    ("la guerre", "der Krieg", []), ("la paix", "der Frieden", []), ("le roi", "der König", []), ("la liberté", "die Freiheit", []),
+    ("l'égalité", "die Gleichheit", ["die Gleichberechtigung"]), ("le citoyen", "der Bürger", ["der Staatsbürger"]),
+    ("les droits de l'homme", "die Menschenrechte", []), ("l'occupation", "die Besatzung", ["die Besetzung"]),
+    ("la résistance", "der Widerstand", []), ("l'indépendance", "die Unabhängigkeit", []), ("la colonie", "die Kolonie", []),
+    ("le traité", "der Vertrag", []), ("l'amitié", "die Freundschaft", []), ("l'Union européenne", "die Europäische Union", ["EU", "die EU"]),
+    ("la réconciliation", "die Versöhnung", []),
+], tip="Wortschatz Geschichte: Viele Wörter ähneln dem Deutschen oder Englischen.")
+mc("In welchem Jahr begann die Französische Revolution?", ["1789", "1815", "1848", "1871"], 0,
+   "Am 14. Juli 1789 stürmten Pariserinnen und Pariser die Bastille, ein Gefängnis und Symbol der Königsmacht.")
+mc("Was wurde im August 1789 verkündet?", ["die Erklärung der Menschen- und Bürgerrechte", "die Abschaffung des Euro",
+                                          "der Élysée-Vertrag", "das Frauenwahlrecht"], 0,
+   "La Déclaration des droits de l'homme et du citoyen (26. August 1789).")
+DECL = "« Les hommes naissent et demeurent libres et égaux en droits. » (Déclaration des droits de l'homme et du citoyen, 1789, article 1)"
+mc("Was bedeutet dieser Satz?", ["Die Menschen werden frei und gleich an Rechten geboren und bleiben es.",
+                                 "Alle Menschen müssen dem König gehorchen.", "Nur Bürger haben Rechte.",
+                                 "Die Menschen sind von Geburt an verschieden."], 0,
+   "naître = geboren werden, demeurer = bleiben, égaux en droits = gleich an Rechten.", text=DECL)
+cloze("Ergänze das Wort aus dem Text: Les hommes naissent et demeurent libres et ___ en droits.", [["égaux"]],
+      "égal → Plural maskulin: égaux (-al → -aux).", text=DECL)
+tf("König Ludwig XVI. (Louis XVI) wurde während der Revolution 1793 hingerichtet.", True,
+   "Richtig. 1792 wurde Frankreich zur Republik erklärt, 1793 wurde der König hingerichtet.")
+mc("Wer krönte sich 1804 zum Kaiser der Franzosen?", ["Napoléon Bonaparte", "Louis XIV", "Charles de Gaulle", "Jeanne d'Arc"], 0,
+   "Napoléon führte auch den Code civil (1804) ein, ein Gesetzbuch, das bis heute nachwirkt.")
+tf("Olympe de Gouges veröffentlichte 1791 eine Erklärung der Rechte der Frau und Bürgerin.", True,
+   "Richtig. Sie forderte gleiche Rechte für Frauen und wurde 1793 hingerichtet.")
+order("Bring die Ereignisse in die zeitliche Reihenfolge.", ["Sturm auf die Bastille", "Erklärung der Menschen- und Bürgerrechte",
+                                                             "Hinrichtung Ludwigs XVI.", "Kaiserkrönung Napoleons"],
+      "1789 (Juli) – 1789 (August) – 1793 – 1804.")
+mc("Seit wann war Frankreich im Zweiten Weltkrieg größtenteils von der deutschen Wehrmacht besetzt?", ["seit 1940", "seit 1914", "seit 1933", "seit 1945"], 0,
+   "Im Juni 1940 wurde Frankreich besiegt. Der Norden und die Atlantikküste wurden besetzt, im Süden regierte zunächst das Vichy-Regime unter Pétain; ab 1942 besetzte die Wehrmacht auch den Süden.")
+mc("Was war „la Résistance“?", ["der französische Widerstand gegen die deutsche Besatzung", "eine französische Zeitung",
+                                "die Regierung in Vichy", "ein Friedensvertrag"], 0,
+   "Frauen und Männer der Résistance sabotierten, versteckten Verfolgte und verbreiteten Informationen.")
+mc("Von wo aus rief Charles de Gaulle am 18. Juni 1940 im Radio zum Widerstand auf?", ["aus London", "aus Paris", "aus Algier", "aus Berlin"], 0,
+   "L'appel du 18 juin wurde über die BBC gesendet.")
+tf("Jean Moulin war ein wichtiger Anführer der Résistance, der die Widerstandsgruppen vereinigte.", True,
+   "Richtig. Er wurde 1943 verhaftet und starb an den Folgen der Folter.")
+mc("Wann landeten die Alliierten in der Normandie (le Débarquement)?", ["am 6. Juni 1944", "am 14. Juli 1789", "am 8. Mai 1945",
+                                                                     "am 11. November 1918"], 0,
+   "Der D-Day leitete die Befreiung Frankreichs ein. Paris wurde im August 1944 befreit.")
+tf("Französinnen durften 1945 zum ersten Mal landesweit wählen.", True,
+   "Richtig. Das Frauenwahlrecht wurde 1944 eingeführt, 1945 wählten Frauen zum ersten Mal.")
+mc("Was bedeutet „la décolonisation“?", ["die Unabhängigkeit ehemaliger Kolonien", "die Gründung neuer Kolonien",
+                                         "der Bau von Kolonialstädten", "eine Wirtschaftskrise"], 0,
+   "Nach 1945 wurden die meisten französischen Kolonien unabhängig.")
+mc("In welchem Jahr wurden viele afrikanische Kolonien Frankreichs, z. B. Senegal und Mali, unabhängig?", ["1960", "1919", "1945", "1989"], 0,
+   "1960 wird oft „das Afrikanische Jahr“ genannt.")
+mc("Welches Land wurde 1962 nach einem langen Krieg von Frankreich unabhängig?", ["Algerien", "Kanada", "Belgien", "Vietnam"], 0,
+   "Der Algerienkrieg dauerte von 1954 bis 1962.")
+tf("Französisch ist in vielen afrikanischen Ländern bis heute Amtssprache, weil sie früher französische Kolonien waren.", True,
+   "Richtig, z. B. in Senegal oder der Elfenbeinküste. Daneben werden dort viele afrikanische Sprachen gesprochen.")
+mc("Wer verkündete am 9. Mai 1950 den Plan einer Montanunion, der als Beginn der europäischen Einigung gilt?",
+   ["Robert Schuman", "Napoléon", "Victor Hugo", "Louis Pasteur"], 0,
+   "Der 9. Mai ist heute Europatag. 1951 entstand die Europäische Gemeinschaft für Kohle und Stahl.")
+multi("Welche Länder gründeten 1957 mit den Römischen Verträgen die Europäische Wirtschaftsgemeinschaft?",
+      ["Frankreich", "Bundesrepublik Deutschland", "Italien", "Großbritannien", "Spanien"], [0, 1, 2],
+      "Gründerstaaten: Frankreich, BR Deutschland, Italien, Belgien, Niederlande und Luxemburg.")
+mc("Welche Organisation fördert seit 1963 Begegnungen und Austausch junger Deutscher und Franzosen?",
+   ["das Deutsch-Französische Jugendwerk (DFJW / OFAJ)", "die NATO", "die UNESCO", "der Europarat"], 0,
+   "Das DFJW (Office franco-allemand pour la Jeunesse) entstand nach dem Élysée-Vertrag.")
+tf("2019 unterzeichneten Deutschland und Frankreich in Aachen einen neuen Freundschaftsvertrag.", True,
+   "Richtig. Der Vertrag von Aachen ergänzt den Élysée-Vertrag von 1963.")
+mc("Was ist „Arte“?", ["ein deutsch-französischer Kultursender", "eine französische Automarke", "ein Museum in Paris",
+                       "ein Gesetz über Kunst"], 0, "Arte sendet seit 1992 Programme auf Deutsch und Französisch.")
+tf("1984 reichten sich François Mitterrand und Helmut Kohl in Verdun die Hände, um an die Toten der Weltkriege zu erinnern.", True,
+   "Richtig. Das Bild gilt als Symbol der deutsch-französischen Versöhnung.")
+mc("Welche Französin erhielt als erster Mensch zwei Nobelpreise (Physik 1903, Chemie 1911)?", ["Marie Curie", "Simone Veil",
+                                                                                                "Olympe de Gouges", "Jeanne d'Arc"], 0,
+   "Marie Curie (geboren in Warschau) forschte in Paris zur Radioaktivität.")
+mc("Wer wurde 1979 erste Präsidentin des direkt gewählten Europäischen Parlaments?", ["Simone Veil", "Marie Curie", "Coco Chanel",
+                                                                                      "Édith Piaf"], 0,
+   "Simone Veil überlebte als Jugendliche das Konzentrationslager Auschwitz und setzte sich später für Europa ein.")
+mc("Welcher Wissenschaftler entwickelte 1885 eine Impfung gegen Tollwut?", ["Louis Pasteur", "Jules Verne", "Victor Hugo", "Robert Schuman"], 0,
+   "Nach ihm ist auch das Pasteurisieren (Haltbarmachen durch Erhitzen) benannt.")
+mc("Welchen Roman schrieb Victor Hugo?", ["Les Misérables", "Le Petit Prince", "Le Tour du monde en quatre-vingts jours",
+                                          "Les Trois Mousquetaires"], 0, "Les Misérables (Die Elenden) erschien 1862.")
+tf("Das Gesetz von 1905 trennte in Frankreich Kirche und Staat (laïcité).", True,
+   "Richtig. Der Staat ist seitdem religiös neutral, die Religionsfreiheit ist garantiert.")
+mc("Seit welchem Jahr gilt die Verfassung der Fünften Republik (Ve République)?", ["1958", "1789", "1918", "2002"], 0,
+   "Sie entstand unter Charles de Gaulle und stärkt die Rolle des Präsidenten.")
+match("Ordne die Daten den Ereignissen zu.", [["1789", "Beginn der Französischen Revolution"], ["1944", "Befreiung von Paris"],
+                                              ["1962", "Unabhängigkeit Algeriens"], ["1963", "Élysée-Vertrag"], ["2002", "Euro-Bargeld in Frankreich"]],
+      "Ein Zeitstrahl hilft, Ereignisse zu ordnen.")
+match("Ordne die Persönlichkeiten zu.", [["Jeanne d'Arc", "Heldin im Hundertjährigen Krieg (15. Jh.)"],
+                                         ["Louis XIV", "der „Sonnenkönig“, ließ Versailles ausbauen"],
+                                         ["Marie Curie", "Physikerin und Chemikerin, zwei Nobelpreise"],
+                                         ["Jean Moulin", "Anführer der Résistance"], ["Simone Veil", "Politikerin, Präsidentin des Europaparlaments"]],
+      "Bedeutende Persönlichkeiten der französischen Geschichte.")
+fr("Übersetze: Die Französische Revolution begann 1789.", ["La Révolution française a commencé en 1789.",
+                                                         "La Révolution française commence en 1789."],
+   "commencer im passé composé (a commencé) oder als historisches Präsens. Jahreszahlen: en 1789.", "en + Jahreszahl")
+fr("Übersetze: Deutschland und Frankreich sind heute befreundet.", ["L'Allemagne et la France sont amies aujourd'hui.",
+                                                                 "Aujourd'hui, l'Allemagne et la France sont amies.",
+                                                                 "Aujourd'hui, la France et l'Allemagne sont amies.",
+                                                                 "La France et l'Allemagne sont amies aujourd'hui."],
+   "Ländernamen haben einen Artikel: l'Allemagne, la France. Beide sind feminin: amies.", "Länder mit Artikel")
+free("Stell auf Französisch eine Persönlichkeit oder ein Ereignis aus der französischen Geschichte vor (4–5 Sätze).",
+     "Marie Curie est née en 1867 à Varsovie. Elle a fait ses études à Paris. Avec son mari Pierre, elle a découvert le radium. "
+     "Elle a reçu deux prix Nobel. Pour moi, c'est une femme très courageuse.",
+     ["Daten und Orte richtig", "Vergangenheitszeiten richtig (passé composé / imparfait)", "eine eigene Bewertung", "verständliche Sätze"])
+
+# @@NEU@@
+
 
 def main(out):
     for t in T:
@@ -957,9 +1841,9 @@ def main(out):
     qs = [json.dumps({k: v for k, v in t.items() if k not in ("id", "explain", "hint")}, sort_keys=True) for t in T]
     dup = {q for q in qs if qs.count(q) > 1}
     assert not dup, dup
-    pack = {"subject": "franzoesisch", "version": 1, "title": "Französisch Klasse 7/8 (Gymnasium Thüringen)",
+    pack = {"subject": "franzoesisch", "version": 1, "title": "Französisch Klasse 6 bis 10 (Gymnasium Thüringen)",
             "source": "Lehrplan Französisch (zweite Fremdsprache ab Klasse 6) Gymnasium Thüringen, Erprobungsfassung 2026; "
-                      "Wiederholung aus Klasse 6",
+                      "Klassenstufen 7/8, 9 und 10; Wiederholung aus Klasse 6",
             "topics": TOPICS, "tasks": T}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(pack, f, ensure_ascii=False, indent=1)
