@@ -866,6 +866,64 @@ def _deu_comma(rng):
 
 # ================================================================ Zuordnung zu den Katalogthemen
 
+# ================================================================ Musik (0.1.53)
+# Notenbilder aus tools/gen_schulstoff_bilder.py: noten_<v|b><Nr>[k|b], Nr 4 = unterste Linie, jede Nummer eine Tonstufe
+
+TONES = "CDEFGAH"
+STAFF_POS = {-2: "auf der ersten Hilfslinie unter dem System", -1: "direkt unter der untersten Linie",
+             9: "direkt über der obersten Linie", 10: "auf der ersten Hilfslinie über dem System"}
+
+
+def _staff_pos(step: int) -> str:
+    if step in STAFF_POS:
+        return STAFF_POS[step]
+    n = step // 2 + 1
+    return f"auf der {n}. Linie von unten" if step % 2 == 0 else f"im {n}. Zwischenraum von unten"
+
+
+def _tone(clef: str, step: int) -> str:
+    return TONES[(step + (2 if clef == "v" else 4)) % 7]
+
+
+def _mus_note(rng, clef: str, name: str, anchor: str) -> dict:
+    step = rng.randint(-2, 10)
+    n = _tone(clef, step)
+    q = f"Wie heißt diese Note im {name}?"
+    explain, hint = f"Die Note liegt {_staff_pos(step)}. Im {name} ist das ein {n}.", f"{anchor} Zähle von dort weiter."
+    if rng.random() < 0.5:
+        t = {"format": "short", "q": q + " (nur der Buchstabe)", "answers": [n], "explain": explain, "hint": hint, "strict": True}
+    else:
+        t = mc(q, n, rng.sample([x for x in TONES if x != n], 3), explain, hint)
+    return {**t, "image": f"noten_{clef}{step + 4:02d}"}
+
+
+@gen("mus.note_violin", "musik", "Note im Violinschlüssel lesen")
+def _mus_violin(rng):
+    return _mus_note(rng, "v", "Violinschlüssel", "Das g' liegt auf der 2. Linie von unten.")
+
+
+@gen("mus.note_bass", "musik", "Note im Bassschlüssel lesen")
+def _mus_bass(rng):
+    return _mus_note(rng, "b", "Bassschlüssel", "Das f liegt auf der 4. Linie von unten.")
+
+
+SHARPS = {t: t.lower() + "is" for t in TONES}
+FLATS = {"C": "ces", "D": "des", "E": "es", "F": "fes", "G": "ges", "A": "as", "H": "b"}
+
+
+@gen("mus.note_vorzeichen", "musik", "Note mit Vorzeichen lesen")
+def _mus_accidental(rng):
+    step, acc = rng.randint(-2, 8), pick(rng, "kb")
+    n = _tone("v", step)
+    r = (SHARPS if acc == "k" else FLATS)[n]
+    sign = "Das Kreuz erhöht den Ton um einen Halbton" if acc == "k" else "Das b erniedrigt den Ton um einen Halbton"
+    extra = " Das erniedrigte H heißt im Deutschen B." if r == "b" else ""
+    return {"format": "short", "q": "Wie heißt diese Note mit Vorzeichen im Violinschlüssel?", "answers": [r],
+            "explain": f"Der Stammton ist {n}. {sign}: {r}.{extra}", "strict": True,
+            "hint": "Bestimme erst den Stammton. Ein Kreuz (♯) erhöht, ein b (♭) erniedrigt.",
+            "image": f"noten_v{step + 4:02d}{acc}"}
+
+
 TOPICS = {
     "phy.dichte": "masse_dichte", "phy.dichte_masse": "masse_dichte", "phy.dichte_volumen": "masse_dichte",
     "phy.geschwindigkeit": "bewegung", "phy.weg": "bewegung", "phy.zeit": "bewegung", "phy.kmh_ms": "bewegung",
@@ -884,6 +942,7 @@ TOPICS = {
     "deu.konjunktiv1": "konjunktiv", "deu.konjunktiv2": "konjunktiv", "deu.steigerung": "wortarten",
     "deu.passiv": "aktiv_passiv", "deu.satzglieder": "satzglieder", "deu.wortart": "wortarten",
     "deu.pronomen": "pronomen", "deu.komma": "komma",
+    "mus.note_violin": "notennamen", "mus.note_bass": "notennamen", "mus.note_vorzeichen": "notennamen",
 }
 
 

@@ -77,6 +77,26 @@
    "grade": "7/8"
   },
   {
+   "id": "pictures",
+   "name": "Describing pictures: Bilder beschreiben",
+   "grade": "7/8"
+  },
+  {
+   "id": "restaurant",
+   "name": "At the restaurant: Dialoge führen",
+   "grade": "7/8"
+  },
+  {
+   "id": "fitness",
+   "name": "Fitness and sports: Texte lesen und Wortschatz",
+   "grade": "7/8"
+  },
+  {
+   "id": "correcting",
+   "name": "Correcting mistakes: Fehler finden und verbessern",
+   "grade": "7/8"
+  },
+  {
    "id": "tenses9",
    "name": "Zeitformen: present perfect progressive und past perfect (progressive)",
    "grade": "9"
@@ -22583,6 +22603,3005 @@
    ],
    "exact": true,
    "explain": "equal – equality."
+  },
+  {
+   "id": "eng-pictures-01",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Fill in the preposition: „___ the foreground there is a dog.“",
+   "gaps": [
+    [
+     "In",
+     "in"
+    ]
+   ],
+   "exact": true,
+   "hint": "Im Deutschen heißt es auch „im“ Vordergrund.",
+   "explain": "Man sagt in the foreground (im Vordergrund) und in the background (im Hintergrund)."
+  },
+  {
+   "id": "eng-pictures-02",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Fill in the preposition: „There is a tree ___ the left.“",
+   "gaps": [
+    [
+     "on"
+    ]
+   ],
+   "exact": true,
+   "hint": "Nicht „in“, nicht „at“.",
+   "explain": "on the left = links, on the right = rechts. Im Deutschen gibt es hier keine Präposition."
+  },
+  {
+   "id": "eng-pictures-03",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Fill in the preposition: „There is a lamp ___ the middle of the room.“",
+   "gaps": [
+    [
+     "in"
+    ]
+   ],
+   "exact": true,
+   "hint": "Genau wie im Deutschen „in der Mitte“.",
+   "explain": "in the middle of = in der Mitte von."
+  },
+  {
+   "id": "eng-pictures-04",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Fill in the preposition: „___ the top of the picture you can see the sky.“",
+   "gaps": [
+    [
+     "At",
+     "at"
+    ]
+   ],
+   "exact": true,
+   "hint": "Bei oben und unten im Bild steht dieselbe Präposition wie in „at the bottom“.",
+   "explain": "at the top = oben, at the bottom = unten."
+  },
+  {
+   "id": "eng-pictures-05",
+   "topic": "pictures",
+   "format": "match",
+   "q": "Match the phrases with their German meaning.",
+   "pairs": [
+    [
+     "in the foreground",
+     "im Vordergrund"
+    ],
+    [
+     "in the background",
+     "im Hintergrund"
+    ],
+    [
+     "on the left",
+     "links"
+    ],
+    [
+     "on the right",
+     "rechts"
+    ],
+    [
+     "in the middle",
+     "in der Mitte"
+    ]
+   ],
+   "hint": "back = hinten",
+   "explain": "Mit diesen Angaben weiß jeder, wo er im Bild suchen muss."
+  },
+  {
+   "id": "eng-pictures-06",
+   "topic": "pictures",
+   "format": "match",
+   "q": "Match the prepositions of place.",
+   "pairs": [
+    [
+     "next to",
+     "neben"
+    ],
+    [
+     "behind",
+     "hinter"
+    ],
+    [
+     "in front of",
+     "vor"
+    ],
+    [
+     "between",
+     "zwischen"
+    ],
+    [
+     "under",
+     "unter"
+    ]
+   ],
+   "hint": "in front of besteht aus drei Wörtern, die deutsche Übersetzung ist kurz.",
+   "explain": "Mit Präpositionen beschreibst du, wo etwas ist."
+  },
+  {
+   "id": "eng-pictures-07",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Which tense do you use to say what people are doing in a picture?",
+   "options": [
+    "present progressive",
+    "simple past",
+    "will-future",
+    "past perfect"
+   ],
+   "answer": 0,
+   "hint": "Es passiert „gerade jetzt“ im Bild.",
+   "explain": "Auf einem Bild passiert etwas gerade: The girl is running. Dafür nimmt man das present progressive."
+  },
+  {
+   "id": "eng-pictures-08",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Which sentence describes a picture correctly?",
+   "options": [
+    "The man is reading a newspaper.",
+    "The man reads yesterday a newspaper.",
+    "The man reading a newspaper.",
+    "The man is read a newspaper."
+   ],
+   "answer": 0,
+   "hint": "Du brauchst eine Form von be und -ing.",
+   "explain": "Das present progressive bildet man mit am/is/are + Verb mit -ing."
+  },
+  {
+   "id": "eng-pictures-09",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Put the verb into the present progressive: „The children ___ (play) football.“",
+   "gaps": [
+    [
+     "are playing",
+     "'re playing",
+     "’re playing"
+    ]
+   ],
+   "exact": true,
+   "hint": "Mehrzahl: are",
+   "explain": "children ist Mehrzahl, deshalb are + playing."
+  },
+  {
+   "id": "eng-pictures-10",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Put the verb into the present progressive: „A girl ___ (ride) her bike.“",
+   "gaps": [
+    [
+     "is riding",
+     "'s riding",
+     "’s riding"
+    ]
+   ],
+   "exact": true,
+   "hint": "Das stumme -e fällt vor -ing weg.",
+   "explain": "Bei ride fällt das stumme -e weg: riding."
+  },
+  {
+   "id": "eng-pictures-11",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Put the verb into the present progressive: „The boy ___ (sit) on the wall.“",
+   "gaps": [
+    [
+     "is sitting",
+     "'s sitting",
+     "’s sitting"
+    ]
+   ],
+   "exact": true,
+   "hint": "Denke an die Verdopplung.",
+   "explain": "Nach kurzem Vokal wird der Konsonant verdoppelt: sitting."
+  },
+  {
+   "id": "eng-pictures-12",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "„There ___ two birds in the sky.“ (is/are)",
+   "gaps": [
+    [
+     "are"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wie viele Vögel sind es?",
+   "explain": "two birds ist Mehrzahl: There are two birds."
+  },
+  {
+   "id": "eng-pictures-13",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "„There ___ a cat on the bed.“ (is/are)",
+   "gaps": [
+    [
+     "is",
+     "'s",
+     "’s"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wie viele Katzen sind es?",
+   "explain": "a cat ist Einzahl: There is a cat."
+  },
+  {
+   "id": "eng-pictures-14",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "How do you start a picture description?",
+   "options": [
+    "The picture shows a park.",
+    "The picture is showing me yesterday.",
+    "In the end there is a park.",
+    "Dear picture,"
+   ],
+   "answer": 0,
+   "hint": "Der erste Satz gibt den Überblick.",
+   "explain": "Zuerst sagst du in einem Satz, was insgesamt zu sehen ist: The picture shows …"
+  },
+  {
+   "id": "eng-pictures-15",
+   "topic": "pictures",
+   "format": "order",
+   "q": "Put the steps of a picture description in the right order.",
+   "items": [
+    "Say what the picture shows in general.",
+    "Describe the foreground, the middle and the background.",
+    "Say what the people are doing and how they may feel.",
+    "Give your own opinion about the picture."
+   ],
+   "hint": "Die Meinung steht am Ende.",
+   "explain": "Vom Allgemeinen zum Einzelnen. Die eigene Meinung kommt zum Schluss."
+  },
+  {
+   "id": "eng-pictures-16",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "You are not sure what the man's job is. What do you say?",
+   "options": [
+    "He might be a teacher.",
+    "He must to be a teacher.",
+    "He is never a teacher.",
+    "He be a teacher."
+   ],
+   "answer": 0,
+   "hint": "Suche den Ausdruck für „könnte“.",
+   "explain": "might be = könnte sein. So drückst du eine Vermutung aus."
+  },
+  {
+   "id": "eng-pictures-17",
+   "topic": "pictures",
+   "format": "multi",
+   "q": "Which phrases show that you are guessing?",
+   "options": [
+    "Perhaps …",
+    "Maybe …",
+    "I think …",
+    "There are two …",
+    "On the left …"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Zwei Ausdrücke sagen nur, wo oder wie viel.",
+   "explain": "Perhaps, maybe und I think zeigen eine Vermutung. Die anderen beschreiben, was man sieht."
+  },
+  {
+   "id": "eng-pictures-18",
+   "topic": "pictures",
+   "format": "short",
+   "q": "What is the English word for „Vordergrund“?",
+   "answers": [
+    "foreground"
+   ],
+   "hint": "fore… + ground",
+   "explain": "foreground = Vordergrund, background = Hintergrund."
+  },
+  {
+   "id": "eng-pictures-19",
+   "topic": "pictures",
+   "format": "short",
+   "q": "What is the English word for „Hintergrund“?",
+   "answers": [
+    "background"
+   ],
+   "hint": "back… + ground",
+   "explain": "background = Hintergrund. back heißt hinten."
+  },
+  {
+   "id": "eng-pictures-20",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "„In the picture there is a girl who wears a red jacket now.“ This is the best way to say what she has on.",
+   "answer": false,
+   "hint": "Was sie gerade trägt: is wearing.",
+   "explain": "Falsch. Besser: She is wearing a red jacket. Für das, was jemand gerade anhat, steht das present progressive."
+  },
+  {
+   "id": "eng-pictures-21",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "„The woman is ___ (wear) a blue dress.“",
+   "gaps": [
+    [
+     "wearing"
+    ]
+   ],
+   "exact": true,
+   "hint": "is + -ing",
+   "explain": "is wearing = trägt gerade (Kleidung)."
+  },
+  {
+   "id": "eng-pictures-22",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What can you see in the foreground?",
+   "options": [
+    "a dog with a ball",
+    "a bench",
+    "mountains",
+    "a church"
+   ],
+   "answer": 0,
+   "hint": "foreground = vorne im Bild",
+   "explain": "Im Vordergrund, also ganz vorne, sind der Hund und der Ball: In the foreground there is a dog with a ball.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-23",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What is the man doing?",
+   "options": [
+    "He is reading a newspaper.",
+    "He is sleeping under a tree.",
+    "He is playing with the dog.",
+    "He is riding a bike."
+   ],
+   "answer": 0,
+   "hint": "Schau rechts auf die Bank.",
+   "explain": "The man is sitting on the bench and reading a newspaper.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-24",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. Where is the tree?",
+   "options": [
+    "on the left",
+    "on the right",
+    "in the sky",
+    "behind the mountains"
+   ],
+   "answer": 0,
+   "hint": "left = links",
+   "explain": "The tree is on the left. Das heißt: links.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-25",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "Look at the picture. „There are mountains in the background.“",
+   "answer": true,
+   "hint": "background = hinten",
+   "explain": "Richtig. Die Berge sind hinten: in the background.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-26",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Look at the picture. „The girl is ___ (fly) a kite.“",
+   "gaps": [
+    [
+     "flying"
+    ]
+   ],
+   "exact": true,
+   "hint": "Nur -ing anhängen, das y bleibt.",
+   "explain": "to fly a kite = einen Drachen steigen lassen. fly wird zu flying.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-27",
+   "topic": "pictures",
+   "format": "short",
+   "q": "Look at the picture. What colour is the ball?",
+   "answers": [
+    "red",
+    "it's red",
+    "it’s red",
+    "it is red"
+   ],
+   "hint": "Auf Deutsch: rot",
+   "explain": "The ball is red.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-28",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "Look at the picture. „The man is standing next to the bench.“",
+   "answer": false,
+   "hint": "Steht oder sitzt er?",
+   "explain": "Falsch. He is sitting on the bench. sit = sitzen, stand = stehen.",
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-29",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What is the boy doing?",
+   "options": [
+    "He is building a sandcastle.",
+    "He is swimming in the sea.",
+    "He is eating ice cream.",
+    "He is sailing a boat."
+   ],
+   "answer": 0,
+   "hint": "Was steht neben dem Jungen im Sand?",
+   "explain": "to build a sandcastle = eine Sandburg bauen.",
+   "image": "szene_strand"
+  },
+  {
+   "id": "eng-pictures-30",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What can you see in the background?",
+   "options": [
+    "a sailing boat on the sea",
+    "a crab",
+    "a beach umbrella",
+    "a sandcastle"
+   ],
+   "answer": 0,
+   "hint": "Schau auf das Meer.",
+   "explain": "In the background there is a sailing boat. Der Krebs ist im Vordergrund.",
+   "image": "szene_strand"
+  },
+  {
+   "id": "eng-pictures-31",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Look at the picture. „The umbrella is ___ the left.“",
+   "gaps": [
+    [
+     "on"
+    ]
+   ],
+   "exact": true,
+   "hint": "Dieselbe Präposition wie bei „___ the right“.",
+   "explain": "on the left = links.",
+   "image": "szene_strand"
+  },
+  {
+   "id": "eng-pictures-32",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "Look at the picture. „There is a crab in the foreground.“",
+   "answer": true,
+   "hint": "crab = Krebs",
+   "explain": "Richtig. Der Krebs (crab) ist ganz vorne im Bild.",
+   "image": "szene_strand"
+  },
+  {
+   "id": "eng-pictures-33",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "Look at the picture. „It is raining at the beach.“",
+   "answer": false,
+   "hint": "Schau an den Himmel.",
+   "explain": "Falsch. The sun is shining. Man sieht die Sonne am Himmel.",
+   "image": "szene_strand"
+  },
+  {
+   "id": "eng-pictures-34",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What is lying under the umbrella?",
+   "options": [
+    "a towel",
+    "a dog",
+    "a book",
+    "a boat"
+   ],
+   "answer": 0,
+   "hint": "Man trocknet sich damit ab.",
+   "explain": "There is a towel under the umbrella. towel = Handtuch.",
+   "image": "szene_strand"
+  },
+  {
+   "id": "eng-pictures-35",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. Where is the cat?",
+   "options": [
+    "It is on the bed.",
+    "It is under the desk.",
+    "It is in front of the window.",
+    "It is behind the door."
+   ],
+   "answer": 0,
+   "hint": "Schau links im Bild.",
+   "explain": "The cat is on the bed. on = auf.",
+   "image": "szene_zimmer"
+  },
+  {
+   "id": "eng-pictures-36",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What is on the desk?",
+   "options": [
+    "a laptop and a lamp",
+    "a cat",
+    "a skateboard",
+    "a football"
+   ],
+   "answer": 0,
+   "hint": "Der Schreibtisch (desk) steht rechts.",
+   "explain": "There is a laptop and a lamp on the desk.",
+   "image": "szene_zimmer"
+  },
+  {
+   "id": "eng-pictures-37",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Look at the picture. „The skateboard is in the ___.“ (Vordergrund)",
+   "gaps": [
+    [
+     "foreground"
+    ]
+   ],
+   "exact": true,
+   "hint": "Vorne: fore…",
+   "explain": "in the foreground = im Vordergrund.",
+   "image": "szene_zimmer"
+  },
+  {
+   "id": "eng-pictures-38",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "Look at the picture. „The window is between the bed and the desk.“",
+   "answer": true,
+   "hint": "between = zwischen",
+   "explain": "Richtig. between = zwischen. Links steht das Bett, rechts der Schreibtisch.",
+   "image": "szene_zimmer"
+  },
+  {
+   "id": "eng-pictures-39",
+   "topic": "pictures",
+   "format": "short",
+   "q": "Look at the picture. What is the cat doing? „It is …“ (one word)",
+   "answers": [
+    "sleeping",
+    "asleep"
+   ],
+   "hint": "schlafen = sleep",
+   "explain": "The cat is sleeping. Ihre Augen sind geschlossen.",
+   "image": "szene_zimmer"
+  },
+  {
+   "id": "eng-pictures-40",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What is the weather like outside?",
+   "options": [
+    "It is raining.",
+    "It is snowing.",
+    "The sun is shining.",
+    "It is very windy."
+   ],
+   "answer": 0,
+   "hint": "Schau durch das Fenster.",
+   "explain": "Man sieht Regentropfen im Fenster: It is raining.",
+   "image": "szene_zimmer"
+  },
+  {
+   "id": "eng-pictures-41",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What can you see in the middle?",
+   "options": [
+    "a red bus",
+    "a green car",
+    "a blue train",
+    "a yellow taxi"
+   ],
+   "answer": 0,
+   "hint": "Es ist ein großes Fahrzeug.",
+   "explain": "In the middle of the picture there is a red bus.",
+   "image": "szene_strasse"
+  },
+  {
+   "id": "eng-pictures-42",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What is the boy in the foreground doing?",
+   "options": [
+    "He is riding a skateboard.",
+    "He is waiting for the bus.",
+    "He is buying a newspaper.",
+    "He is carrying an umbrella."
+   ],
+   "answer": 0,
+   "hint": "Was hat er unter den Füßen?",
+   "explain": "The boy is riding a skateboard. to ride a skateboard = Skateboard fahren.",
+   "image": "szene_strasse"
+  },
+  {
+   "id": "eng-pictures-43",
+   "topic": "pictures",
+   "format": "cloze",
+   "q": "Look at the picture. „The woman on the right is ___ (hold) an umbrella.“",
+   "gaps": [
+    [
+     "holding"
+    ]
+   ],
+   "exact": true,
+   "hint": "hold + -ing",
+   "explain": "is holding = hält gerade.",
+   "image": "szene_strasse"
+  },
+  {
+   "id": "eng-pictures-44",
+   "topic": "pictures",
+   "format": "tf",
+   "q": "Look at the picture. „There are tall buildings in the background.“",
+   "answer": true,
+   "hint": "tall = hoch",
+   "explain": "Richtig. Hinter dem Bus stehen hohe Häuser: tall buildings.",
+   "image": "szene_strasse"
+  },
+  {
+   "id": "eng-pictures-45",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Look at the picture. What colour is the traffic light?",
+   "options": [
+    "green",
+    "red",
+    "yellow",
+    "blue"
+   ],
+   "answer": 0,
+   "hint": "Welches Licht leuchtet, oben oder unten?",
+   "explain": "The traffic light is green. traffic light = Ampel.",
+   "image": "szene_strasse"
+  },
+  {
+   "id": "eng-pictures-46",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "What does „The people look happy“ mean?",
+   "options": [
+    "Die Leute sehen glücklich aus.",
+    "Die Leute schauen nach Glück.",
+    "Die Leute suchen etwas.",
+    "Die Leute sind Schauspieler."
+   ],
+   "answer": 0,
+   "hint": "look hat hier nichts mit „hinschauen“ zu tun.",
+   "explain": "look + Adjektiv = aussehen: They look happy / tired / surprised."
+  },
+  {
+   "id": "eng-pictures-47",
+   "topic": "pictures",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "She looks tired.",
+    "She looks tiredly.",
+    "She look tired.",
+    "She is look tired."
+   ],
+   "answer": 0,
+   "hint": "Adjektiv oder Adverb?",
+   "explain": "Nach look (aussehen) steht ein Adjektiv, kein Adverb. Bei she kommt ein -s dazu."
+  },
+  {
+   "id": "eng-pictures-48",
+   "topic": "pictures",
+   "format": "short",
+   "q": "Translate into English: „Auf der linken Seite gibt es ein Haus.“ Begin with „On the left …“",
+   "answers": [
+    "On the left there is a house",
+    "On the left there's a house",
+    "On the left there’s a house",
+    "On the left is a house",
+    "On the left, there is a house"
+   ],
+   "hint": "es gibt (Einzahl) = there is",
+   "explain": "On the left there is a house. „Es gibt“ heißt there is."
+  },
+  {
+   "id": "eng-pictures-49",
+   "topic": "pictures",
+   "format": "order",
+   "q": "Put the words in the right order.",
+   "items": [
+    "In the background",
+    "there",
+    "are",
+    "two",
+    "trees",
+    "."
+   ],
+   "hint": "Der Satz beginnt mit der Ortsangabe.",
+   "explain": "Erst die Ortsangabe, dann there are, dann die Sache."
+  },
+  {
+   "id": "eng-pictures-50",
+   "topic": "pictures",
+   "format": "free",
+   "q": "Describe the picture in five sentences. Say what is in the foreground, in the background, on the left and on the right and what the people are doing.",
+   "model": "The picture shows a park. In the foreground there is a dog with a red ball. On the left there is a big tree. On the right an old man is sitting on a bench and reading a newspaper. In the middle a girl is flying a kite, and in the background you can see mountains.",
+   "criteria": [
+    "at least five sentences",
+    "in the foreground/background, on the left/right are used correctly",
+    "present progressive for what the people are doing"
+   ],
+   "image": "szene_park"
+  },
+  {
+   "id": "eng-pictures-51",
+   "topic": "pictures",
+   "format": "free",
+   "q": "Describe the picture in five sentences. Say how the people may feel and give a reason.",
+   "model": "The picture shows a street in a big city. In the middle there is a red bus. In the foreground a boy is riding a skateboard. On the right a woman is holding a green umbrella. I think the boy is happy because he is smiling.",
+   "criteria": [
+    "at least five sentences",
+    "present progressive",
+    "one guess with I think, maybe or perhaps and a reason"
+   ],
+   "image": "szene_strasse"
+  },
+  {
+   "id": "eng-restaurant-01",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "Du möchtest zahlen: „Could I have the ___, please?“",
+   "gaps": [
+    [
+     "bill",
+     "check"
+    ]
+   ],
+   "exact": true,
+   "hint": "Vier Buchstaben, beginnt mit b.",
+   "explain": "the bill = die Rechnung (in den USA: the check)."
+  },
+  {
+   "id": "eng-restaurant-02",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„Could I see the ___, please?“ (Speisekarte)",
+   "gaps": [
+    [
+     "menu"
+    ]
+   ],
+   "exact": true,
+   "hint": "Es klingt ähnlich wie „Menü“.",
+   "explain": "menu = Speisekarte. Vorsicht: Das deutsche „Menü“ heißt set meal."
+  },
+  {
+   "id": "eng-restaurant-03",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„I'd ___ the soup, please.“",
+   "gaps": [
+    [
+     "like"
+    ]
+   ],
+   "exact": true,
+   "hint": "Ich hätte gern: I'd …",
+   "explain": "I'd like = I would like = ich hätte gern."
+  },
+  {
+   "id": "eng-restaurant-04",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„I'll ___ the fish and chips, please.“",
+   "gaps": [
+    [
+     "have",
+     "take",
+     "try"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wörtlich: „Ich werde … haben.“",
+   "explain": "Beim Bestellen sagt man I'll have …"
+  },
+  {
+   "id": "eng-restaurant-05",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Which sentence is the most polite?",
+   "options": [
+    "Could I have some water, please?",
+    "Give me water!",
+    "I want water.",
+    "Water, now."
+   ],
+   "answer": 0,
+   "hint": "Achte auf please und could.",
+   "explain": "Mit Could I have … please? bestellst du höflich. I want klingt unhöflich."
+  },
+  {
+   "id": "eng-restaurant-06",
+   "topic": "restaurant",
+   "format": "match",
+   "q": "Who says it?",
+   "pairs": [
+    [
+     "Are you ready to order?",
+     "the waiter: He asks for the order."
+    ],
+    [
+     "I'd like the soup, please.",
+     "the guest: He orders food."
+    ]
+   ],
+   "hint": "ready to order = bereit zu bestellen",
+   "explain": "Der Kellner (waiter) nimmt die Bestellung auf, der Gast (guest) bestellt."
+  },
+  {
+   "id": "eng-restaurant-07",
+   "topic": "restaurant",
+   "format": "match",
+   "q": "Match the parts of a meal.",
+   "pairs": [
+    [
+     "starter",
+     "Vorspeise"
+    ],
+    [
+     "main course",
+     "Hauptgericht"
+    ],
+    [
+     "dessert",
+     "Nachtisch"
+    ],
+    [
+     "drink",
+     "Getränk"
+    ]
+   ],
+   "hint": "start = anfangen",
+   "explain": "Diese Überschriften stehen auf fast jeder englischen Speisekarte."
+  },
+  {
+   "id": "eng-restaurant-08",
+   "topic": "restaurant",
+   "format": "match",
+   "q": "Match the people and things.",
+   "pairs": [
+    [
+     "waiter",
+     "Kellner"
+    ],
+    [
+     "waitress",
+     "Kellnerin"
+    ],
+    [
+     "bill",
+     "Rechnung"
+    ],
+    [
+     "tip",
+     "Trinkgeld"
+    ],
+    [
+     "order",
+     "Bestellung"
+    ]
+   ],
+   "hint": "-ess ist oft die weibliche Form.",
+   "explain": "Mit diesen Wörtern verstehst du jeden Restaurantdialog."
+  },
+  {
+   "id": "eng-restaurant-09",
+   "topic": "restaurant",
+   "format": "order",
+   "q": "Put the dialogue in the right order.",
+   "items": [
+    "Good evening. A table for two, please.",
+    "Of course. Here is the menu.",
+    "I'd like the chicken curry, please.",
+    "Could I have the bill, please?"
+   ],
+   "hint": "Wann bezahlt man?",
+   "explain": "Erst der Tisch, dann die Karte, dann die Bestellung und zum Schluss die Rechnung."
+  },
+  {
+   "id": "eng-restaurant-10",
+   "topic": "restaurant",
+   "format": "order",
+   "q": "Put the steps of a visit to a restaurant in the right order.",
+   "items": [
+    "You sit down at a table.",
+    "You read the menu.",
+    "You order your meal.",
+    "You eat.",
+    "You pay the bill."
+   ],
+   "hint": "Zuerst brauchst du einen Platz.",
+   "explain": "sit down, read the menu, order, eat, pay."
+  },
+  {
+   "id": "eng-restaurant-11",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "The waiter says: „Anything to drink?“ What do you answer?",
+   "options": [
+    "An orange juice, please.",
+    "Yes, I am hungry.",
+    "The bill is on the table.",
+    "I'm from Germany."
+   ],
+   "answer": 0,
+   "hint": "drink = trinken",
+   "explain": "Er fragt, ob du etwas trinken möchtest."
+  },
+  {
+   "id": "eng-restaurant-12",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "The waiter says: „Here you are.“ What does he mean?",
+   "options": [
+    "Bitte schön, hier ist es.",
+    "Hier bist du.",
+    "Wo sind Sie?",
+    "Sie müssen gehen."
+   ],
+   "answer": 0,
+   "hint": "Er stellt gerade das Essen auf den Tisch.",
+   "explain": "Here you are sagt man, wenn man jemandem etwas gibt."
+  },
+  {
+   "id": "eng-restaurant-13",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "What do you say when somebody says „Thank you“?",
+   "options": [
+    "You're welcome.",
+    "Please.",
+    "Here is please.",
+    "Thanks you too."
+   ],
+   "answer": 0,
+   "hint": "Nicht „please“.",
+   "explain": "„Bitte“ nach einem Danke heißt You're welcome. please steht nur bei Bitten."
+  },
+  {
+   "id": "eng-restaurant-14",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "What do you say before a meal?",
+   "options": [
+    "Enjoy your meal!",
+    "Good appetite meal!",
+    "Have a good eat!",
+    "Cheers to food!"
+   ],
+   "answer": 0,
+   "hint": "enjoy = genießen",
+   "explain": "Enjoy your meal! = Guten Appetit!"
+  },
+  {
+   "id": "eng-restaurant-15",
+   "topic": "restaurant",
+   "format": "tf",
+   "q": "In English you say „I become a pizza“ when you order.",
+   "answer": false,
+   "hint": "become ist ein falscher Freund.",
+   "explain": "Falsch. become heißt „werden“. Richtig: I'd like a pizza oder Can I have a pizza?"
+  },
+  {
+   "id": "eng-restaurant-16",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "What does „I become a soup“ really mean?",
+   "options": [
+    "Ich werde eine Suppe.",
+    "Ich bekomme eine Suppe.",
+    "Ich bestelle eine Suppe.",
+    "Ich mag Suppe."
+   ],
+   "answer": 0,
+   "hint": "become ist nicht „bekommen“.",
+   "explain": "become = werden. „bekommen“ heißt get oder beim Bestellen have."
+  },
+  {
+   "id": "eng-restaurant-17",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Look at the menu. How much is the tomato soup?",
+   "options": [
+    "£3.50",
+    "£2.80",
+    "£3.90",
+    "£7.50"
+   ],
+   "answer": 0,
+   "text": "THE GREEN APPLE\n\nStarters\nTomato soup £3.50\nGarlic bread £2.80\n\nMain courses\nFish and chips £8.90\nVegetable pizza £7.50\nChicken curry with rice £9.20\n\nDesserts\nApple pie with cream £3.90\nIce cream (two scoops) £2.60\n\nDrinks\nOrange juice £2.20\nMineral water £1.50",
+   "hint": "Suche unter Starters.",
+   "explain": "Tomato soup steht bei den starters und kostet £3.50."
+  },
+  {
+   "id": "eng-restaurant-18",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Look at the menu. Which main course has no meat and no fish?",
+   "options": [
+    "vegetable pizza",
+    "fish and chips",
+    "chicken curry with rice",
+    "apple pie"
+   ],
+   "answer": 0,
+   "text": "THE GREEN APPLE\n\nStarters\nTomato soup £3.50\nGarlic bread £2.80\n\nMain courses\nFish and chips £8.90\nVegetable pizza £7.50\nChicken curry with rice £9.20\n\nDesserts\nApple pie with cream £3.90\nIce cream (two scoops) £2.60\n\nDrinks\nOrange juice £2.20\nMineral water £1.50",
+   "hint": "vegetable = Gemüse",
+   "explain": "Vegetable pizza ist die Pizza mit Gemüse. Apple pie ist kein Hauptgericht, sondern ein Nachtisch."
+  },
+  {
+   "id": "eng-restaurant-19",
+   "topic": "restaurant",
+   "format": "short",
+   "q": "Look at the menu. You order fish and chips and a mineral water. How much is it? (£…)",
+   "answers": [
+    "£10.40",
+    "10.40 £",
+    "10.40 pounds"
+   ],
+   "strict": true,
+   "text": "THE GREEN APPLE\n\nStarters\nTomato soup £3.50\nGarlic bread £2.80\n\nMain courses\nFish and chips £8.90\nVegetable pizza £7.50\nChicken curry with rice £9.20\n\nDesserts\nApple pie with cream £3.90\nIce cream (two scoops) £2.60\n\nDrinks\nOrange juice £2.20\nMineral water £1.50",
+   "hint": "Addiere £8.90 und £1.50.",
+   "explain": "£8.90 + £1.50 = £10.40."
+  },
+  {
+   "id": "eng-restaurant-20",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Look at the menu. Which dessert is cheaper?",
+   "options": [
+    "ice cream",
+    "apple pie with cream",
+    "garlic bread",
+    "tomato soup"
+   ],
+   "answer": 0,
+   "text": "THE GREEN APPLE\n\nStarters\nTomato soup £3.50\nGarlic bread £2.80\n\nMain courses\nFish and chips £8.90\nVegetable pizza £7.50\nChicken curry with rice £9.20\n\nDesserts\nApple pie with cream £3.90\nIce cream (two scoops) £2.60\n\nDrinks\nOrange juice £2.20\nMineral water £1.50",
+   "hint": "cheaper = billiger",
+   "explain": "Ice cream kostet £2.60, apple pie £3.90. Die anderen beiden sind keine desserts."
+  },
+  {
+   "id": "eng-restaurant-21",
+   "topic": "restaurant",
+   "format": "tf",
+   "q": "Look at the menu. „You can get the apple pie with cream.“",
+   "answer": true,
+   "text": "THE GREEN APPLE\n\nStarters\nTomato soup £3.50\nGarlic bread £2.80\n\nMain courses\nFish and chips £8.90\nVegetable pizza £7.50\nChicken curry with rice £9.20\n\nDesserts\nApple pie with cream £3.90\nIce cream (two scoops) £2.60\n\nDrinks\nOrange juice £2.20\nMineral water £1.50",
+   "hint": "Suche unter Desserts.",
+   "explain": "Richtig. Auf der Karte steht: Apple pie with cream. cream = Sahne."
+  },
+  {
+   "id": "eng-restaurant-22",
+   "topic": "restaurant",
+   "format": "multi",
+   "q": "Look at the menu. Which dishes are starters?",
+   "options": [
+    "tomato soup",
+    "garlic bread",
+    "chicken curry",
+    "ice cream"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "text": "THE GREEN APPLE\n\nStarters\nTomato soup £3.50\nGarlic bread £2.80\n\nMain courses\nFish and chips £8.90\nVegetable pizza £7.50\nChicken curry with rice £9.20\n\nDesserts\nApple pie with cream £3.90\nIce cream (two scoops) £2.60\n\nDrinks\nOrange juice £2.20\nMineral water £1.50",
+   "hint": "Suche die Überschrift Starters.",
+   "explain": "Starters sind Vorspeisen. Curry ist ein Hauptgericht, Eis ein Nachtisch."
+  },
+  {
+   "id": "eng-restaurant-23",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Read the dialogue. How many people want to eat?",
+   "options": [
+    "two",
+    "one",
+    "three",
+    "five"
+   ],
+   "answer": 0,
+   "text": "Waiter: Good evening. Do you have a reservation?\nMia: Yes, a table for two. The name is Miller.\nWaiter: This way, please. Here is the menu.\n(five minutes later)\nWaiter: Are you ready to order?\nMia: Yes, I'd like the vegetable pizza, please.\nBen: And I'll have the chicken curry. Is it very spicy?\nWaiter: No, it's quite mild. Anything to drink?\nBen: Two orange juices, please.",
+   "hint": "Lies Mias ersten Satz.",
+   "explain": "Mia sagt: a table for two."
+  },
+  {
+   "id": "eng-restaurant-24",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Read the dialogue. What does Mia order?",
+   "options": [
+    "the vegetable pizza",
+    "the chicken curry",
+    "the soup",
+    "nothing"
+   ],
+   "answer": 0,
+   "text": "Waiter: Good evening. Do you have a reservation?\nMia: Yes, a table for two. The name is Miller.\nWaiter: This way, please. Here is the menu.\n(five minutes later)\nWaiter: Are you ready to order?\nMia: Yes, I'd like the vegetable pizza, please.\nBen: And I'll have the chicken curry. Is it very spicy?\nWaiter: No, it's quite mild. Anything to drink?\nBen: Two orange juices, please.",
+   "hint": "Suche den Satz mit „I'd like“.",
+   "explain": "Mia: I'd like the vegetable pizza, please."
+  },
+  {
+   "id": "eng-restaurant-25",
+   "topic": "restaurant",
+   "format": "tf",
+   "q": "Read the dialogue. „The curry is very spicy.“",
+   "answer": false,
+   "text": "Waiter: Good evening. Do you have a reservation?\nMia: Yes, a table for two. The name is Miller.\nWaiter: This way, please. Here is the menu.\n(five minutes later)\nWaiter: Are you ready to order?\nMia: Yes, I'd like the vegetable pizza, please.\nBen: And I'll have the chicken curry. Is it very spicy?\nWaiter: No, it's quite mild. Anything to drink?\nBen: Two orange juices, please.",
+   "hint": "Was antwortet der Kellner Ben?",
+   "explain": "Falsch. Der Kellner sagt: No, it's quite mild. mild ist das Gegenteil von spicy (scharf)."
+  },
+  {
+   "id": "eng-restaurant-26",
+   "topic": "restaurant",
+   "format": "short",
+   "q": "Read the dialogue. What do they want to drink? (two words)",
+   "answers": [
+    "orange juice",
+    "orange juices",
+    "two orange juices"
+   ],
+   "text": "Waiter: Good evening. Do you have a reservation?\nMia: Yes, a table for two. The name is Miller.\nWaiter: This way, please. Here is the menu.\n(five minutes later)\nWaiter: Are you ready to order?\nMia: Yes, I'd like the vegetable pizza, please.\nBen: And I'll have the chicken curry. Is it very spicy?\nWaiter: No, it's quite mild. Anything to drink?\nBen: Two orange juices, please.",
+   "hint": "Lies die letzte Zeile.",
+   "explain": "Ben bestellt two orange juices."
+  },
+  {
+   "id": "eng-restaurant-27",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "Read the dialogue. Why does the waiter ask for the name?",
+   "options": [
+    "Because they have a reservation.",
+    "Because he knows Mia.",
+    "Because it is Mia's birthday.",
+    "Because the restaurant is closed."
+   ],
+   "answer": 0,
+   "text": "Waiter: Good evening. Do you have a reservation?\nMia: Yes, a table for two. The name is Miller.\nWaiter: This way, please. Here is the menu.\n(five minutes later)\nWaiter: Are you ready to order?\nMia: Yes, I'd like the vegetable pizza, please.\nBen: And I'll have the chicken curry. Is it very spicy?\nWaiter: No, it's quite mild. Anything to drink?\nBen: Two orange juices, please.",
+   "hint": "Was fragt der Kellner ganz am Anfang?",
+   "explain": "Mia hat einen Tisch reserviert. reservation = Reservierung."
+  },
+  {
+   "id": "eng-restaurant-28",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„A table ___ four, please.“",
+   "gaps": [
+    [
+     "for"
+    ]
+   ],
+   "exact": true,
+   "hint": "für = …",
+   "explain": "a table for four = ein Tisch für vier Personen."
+  },
+  {
+   "id": "eng-restaurant-29",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„Are you ready ___ order?“",
+   "gaps": [
+    [
+     "to"
+    ]
+   ],
+   "exact": true,
+   "hint": "ready + … + Verb",
+   "explain": "ready to + Verb: bereit, etwas zu tun."
+  },
+  {
+   "id": "eng-restaurant-30",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„What ___ you like to drink?“",
+   "gaps": [
+    [
+     "would"
+    ]
+   ],
+   "exact": true,
+   "hint": "Höfliche Form: … you like",
+   "explain": "What would you like? = Was möchten Sie? would you like ist höflicher als do you want."
+  },
+  {
+   "id": "eng-restaurant-31",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "„Can I ___ your order?“",
+   "gaps": [
+    [
+     "take"
+    ]
+   ],
+   "exact": true,
+   "hint": "Der Kellner „nimmt“ sie auf.",
+   "explain": "to take an order = eine Bestellung aufnehmen."
+  },
+  {
+   "id": "eng-restaurant-32",
+   "topic": "restaurant",
+   "format": "match",
+   "q": "Match the questions and answers.",
+   "pairs": [
+    [
+     "How would you like your steak?",
+     "Medium, please."
+    ],
+    [
+     "Still or sparkling water?",
+     "Sparkling, please."
+    ],
+    [
+     "Would you like a dessert?",
+     "No, thank you. I'm full."
+    ],
+    [
+     "Can I pay by card?",
+     "Yes, of course."
+    ]
+   ],
+   "hint": "Achte auf das Stichwort in jeder Frage.",
+   "explain": "still = ohne Kohlensäure, sparkling = mit Kohlensäure."
+  },
+  {
+   "id": "eng-restaurant-33",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "You can't eat nuts. What do you say?",
+   "options": [
+    "I'm allergic to nuts.",
+    "I'm nuts.",
+    "I like nuts very much.",
+    "Nuts are allergic to me."
+   ],
+   "answer": 0,
+   "hint": "allergisch gegen = allergic to",
+   "explain": "to be allergic to = allergisch sein gegen. I'm nuts bedeutet „Ich bin verrückt“."
+  },
+  {
+   "id": "eng-restaurant-34",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "The soup is cold. What do you say politely?",
+   "options": [
+    "Excuse me, I'm afraid my soup is cold.",
+    "Hey, cold soup!",
+    "You are a bad cook.",
+    "I don't pay, bye."
+   ],
+   "answer": 0,
+   "hint": "Höflich beginnt man mit Excuse me.",
+   "explain": "Mit Excuse me und I'm afraid klingt eine Beschwerde höflich. I'm afraid heißt hier „leider“."
+  },
+  {
+   "id": "eng-restaurant-35",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "What does „I'm afraid we don't have any pizza today“ mean?",
+   "options": [
+    "Leider haben wir heute keine Pizza.",
+    "Ich habe Angst vor Pizza.",
+    "Wir haben heute nur Pizza.",
+    "Die Pizza ist gefährlich."
+   ],
+   "answer": 0,
+   "hint": "Der Kellner hat keine Angst.",
+   "explain": "I'm afraid leitet eine schlechte Nachricht höflich ein: leider."
+  },
+  {
+   "id": "eng-restaurant-36",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "What is a vegetarian?",
+   "options": [
+    "a person who doesn't eat meat",
+    "a person who sells vegetables",
+    "a doctor for animals",
+    "a kind of soup"
+   ],
+   "answer": 0,
+   "hint": "vegetable = Gemüse",
+   "explain": "Vegetarier essen kein Fleisch und keinen Fisch. Ein Tierarzt ist ein vet."
+  },
+  {
+   "id": "eng-restaurant-37",
+   "topic": "restaurant",
+   "format": "multi",
+   "q": "Which sentences does a guest say?",
+   "options": [
+    "Could we have the bill, please?",
+    "Is there any meat in this dish?",
+    "We'd like a table by the window.",
+    "May I take your order?",
+    "Here is your menu, sir."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "guest = Gast",
+   "explain": "May I take your order? und Here is your menu sagt der Kellner."
+  },
+  {
+   "id": "eng-restaurant-38",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "Fill in some or any: „Would you like ___ bread with your soup?“",
+   "gaps": [
+    [
+     "some"
+    ]
+   ],
+   "exact": true,
+   "hint": "Es ist ein Angebot.",
+   "explain": "Bei höflichen Angeboten steht some, auch in einer Frage."
+  },
+  {
+   "id": "eng-restaurant-39",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "Fill in some or any: „We don't have ___ fish today.“",
+   "gaps": [
+    [
+     "any"
+    ]
+   ],
+   "exact": true,
+   "hint": "Der Satz ist verneint.",
+   "explain": "In verneinten Sätzen steht any."
+  },
+  {
+   "id": "eng-restaurant-40",
+   "topic": "restaurant",
+   "format": "cloze",
+   "q": "Fill in much or many: „How ___ is the pizza?“",
+   "gaps": [
+    [
+     "much"
+    ]
+   ],
+   "exact": true,
+   "hint": "Frage nach dem Preis",
+   "explain": "Nach dem Preis fragt man mit How much."
+  },
+  {
+   "id": "eng-restaurant-41",
+   "topic": "restaurant",
+   "format": "short",
+   "q": "Translate into English: „Ich hätte gern eine Suppe, bitte.“",
+   "answers": [
+    "I'd like a soup, please",
+    "I’d like a soup, please",
+    "I would like a soup, please",
+    "I'd like some soup, please",
+    "I’d like some soup, please",
+    "I would like some soup, please",
+    "I'd like soup, please",
+    "I’d like soup, please"
+   ],
+   "hint": "Beginne mit I'd …",
+   "explain": "ich hätte gern = I'd like (I would like)."
+  },
+  {
+   "id": "eng-restaurant-42",
+   "topic": "restaurant",
+   "format": "short",
+   "q": "Translate into English: „Die Rechnung, bitte.“",
+   "answers": [
+    "The bill, please",
+    "The check, please",
+    "Could I have the bill, please",
+    "Can I have the bill, please"
+   ],
+   "hint": "Rechnung = b…",
+   "explain": "Rechnung = bill (britisch) oder check (amerikanisch)."
+  },
+  {
+   "id": "eng-restaurant-43",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "In Britain you see „Service not included“ on the bill. What does it mean?",
+   "options": [
+    "Das Trinkgeld ist noch nicht im Preis enthalten.",
+    "Es gibt keine Bedienung.",
+    "Das Essen ist kostenlos.",
+    "Man darf nicht mit Karte zahlen."
+   ],
+   "answer": 0,
+   "hint": "not included = nicht enthalten",
+   "explain": "service = Bedienung, included = enthalten. Oft gibt man dann etwa 10 Prozent tip."
+  },
+  {
+   "id": "eng-restaurant-44",
+   "topic": "restaurant",
+   "format": "match",
+   "q": "Match the opposites.",
+   "pairs": [
+    [
+     "hot",
+     "cold"
+    ],
+    [
+     "sweet",
+     "sour"
+    ],
+    [
+     "cheap",
+     "expensive"
+    ],
+    [
+     "full",
+     "hungry"
+    ]
+   ],
+   "hint": "cheap = billig",
+   "explain": "Diese Adjektive brauchst du, um Essen und Preise zu beschreiben."
+  },
+  {
+   "id": "eng-restaurant-45",
+   "topic": "restaurant",
+   "format": "mc",
+   "q": "What does „What do you recommend?“ mean?",
+   "options": [
+    "Was empfehlen Sie?",
+    "Was kostet das?",
+    "Was ist das?",
+    "Wann öffnen Sie?"
+   ],
+   "answer": 0,
+   "hint": "Man fragt nach einem Tipp.",
+   "explain": "to recommend = empfehlen. So fragst du nach einem Tipp des Kellners."
+  },
+  {
+   "id": "eng-restaurant-46",
+   "topic": "restaurant",
+   "format": "order",
+   "q": "Put the words in the right order.",
+   "items": [
+    "Could",
+    "we",
+    "have",
+    "a table",
+    "by the window",
+    "?"
+   ],
+   "hint": "Es ist eine Frage.",
+   "explain": "Bei Fragen mit could steht could am Anfang, dann das Subjekt."
+  },
+  {
+   "id": "eng-restaurant-47",
+   "topic": "restaurant",
+   "format": "free",
+   "q": "Write a dialogue at a restaurant: The waiter says hello, you order a meal and a drink, and you pay at the end. Write at least eight lines.",
+   "model": "Waiter: Good evening. Can I help you?\nMe: A table for one, please.\nWaiter: Here is the menu.\nMe: Thank you. I'd like the fish and chips, please.\nWaiter: Anything to drink?\nMe: A mineral water, please.\nWaiter: Here you are. Enjoy your meal!\nMe: Thank you. Could I have the bill, please?",
+   "criteria": [
+    "at least eight lines",
+    "polite phrases (I'd like, Could I have, please)",
+    "greeting, order and bill are there"
+   ]
+  },
+  {
+   "id": "eng-restaurant-48",
+   "topic": "restaurant",
+   "format": "free",
+   "q": "Something is wrong with your meal. Write what you say and what the waiter answers (at least four lines). Be polite.",
+   "model": "Me: Excuse me, I'm afraid this is the wrong meal. I ordered the vegetable pizza.\nWaiter: Oh, I'm very sorry. I'll change it at once.\nMe: Thank you very much.\nWaiter: You're welcome. Would you like a free drink?",
+   "criteria": [
+    "the problem is clear",
+    "polite phrases like Excuse me, I'm afraid, sorry",
+    "at least four lines"
+   ]
+  },
+  {
+   "id": "eng-fitness-01",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "How often does Tom go swimming?",
+   "options": [
+    "twice a week",
+    "once a week",
+    "three times a week",
+    "every day"
+   ],
+   "answer": 0,
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Zähle die Tage im zweiten Satz.",
+   "explain": "On Mondays and Thursdays, das sind zwei Tage: twice a week."
+  },
+  {
+   "id": "eng-fitness-02",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "When does Tom go swimming?",
+   "options": [
+    "before school",
+    "after school",
+    "at the weekend",
+    "at night"
+   ],
+   "answer": 0,
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Suche „swimming“ im Text.",
+   "explain": "Im Text steht: he goes swimming before school. before = vor."
+  },
+  {
+   "id": "eng-fitness-03",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "Why doesn't Tom do sport on Fridays?",
+   "options": [
+    "He has guitar lessons.",
+    "He is tired.",
+    "He plays basketball.",
+    "The pool is closed."
+   ],
+   "answer": 0,
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Suche das Wort because.",
+   "explain": "because he has guitar lessons. Nach because steht der Grund."
+  },
+  {
+   "id": "eng-fitness-04",
+   "topic": "fitness",
+   "format": "tf",
+   "q": "Tom goes running every weekend.",
+   "answer": false,
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Achte auf das Häufigkeitswort.",
+   "explain": "Falsch. Im Text steht sometimes (manchmal), nicht every weekend."
+  },
+  {
+   "id": "eng-fitness-05",
+   "topic": "fitness",
+   "format": "short",
+   "q": "Who does Tom go running with? (with his …)",
+   "answers": [
+    "mum",
+    "his mum",
+    "with his mum",
+    "mother"
+   ],
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Lies den vorletzten Satz über das Wochenende.",
+   "explain": "He sometimes goes running with his mum."
+  },
+  {
+   "id": "eng-fitness-06",
+   "topic": "fitness",
+   "format": "short",
+   "q": "Where does Tom play basketball? (in the …)",
+   "answers": [
+    "park",
+    "in the park",
+    "the park"
+   ],
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Suche „basketball“ im Text.",
+   "explain": "He plays basketball with his friends in the park."
+  },
+  {
+   "id": "eng-fitness-07",
+   "topic": "fitness",
+   "format": "order",
+   "q": "Put Tom's week in the right order.",
+   "items": [
+    "swimming (first time)",
+    "basketball",
+    "swimming (second time)",
+    "guitar lessons",
+    "running with his mum"
+   ],
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Schreibe dir die Wochentage dazu.",
+   "explain": "Montag, Mittwoch, Donnerstag, Freitag, Wochenende."
+  },
+  {
+   "id": "eng-fitness-08",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What does Tom say about his sleep?",
+   "options": [
+    "He sleeps well after training.",
+    "He can't sleep after training.",
+    "He sleeps in the park.",
+    "He never sleeps well."
+   ],
+   "answer": 0,
+   "text": "Tom is thirteen and loves sports. On Mondays and Thursdays he goes swimming before school. On Wednesdays he plays basketball with his friends in the park. He doesn't do any sport on Fridays because he has guitar lessons. At the weekend he sometimes goes running with his mum. „I always sleep well after training,“ he says.",
+   "hint": "Lies den letzten Satz.",
+   "explain": "I always sleep well after training. well = gut."
+  },
+  {
+   "id": "eng-fitness-09",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "When is the gym closed?",
+   "options": [
+    "on Sundays",
+    "on Saturdays",
+    "on Mondays",
+    "on Fridays"
+   ],
+   "answer": 0,
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "closed = geschlossen",
+   "explain": "closed on Sundays = sonntags geschlossen."
+  },
+  {
+   "id": "eng-fitness-10",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "Can a ten-year-old join the gym?",
+   "options": [
+    "No, you must be at least twelve.",
+    "Yes, everybody can join.",
+    "Yes, but only on Tuesdays.",
+    "No, you must be eighteen."
+   ],
+   "answer": 0,
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "Suche die Zeile Age.",
+   "explain": "Age: 12 to 17. Mit zehn Jahren ist man zu jung."
+  },
+  {
+   "id": "eng-fitness-11",
+   "topic": "fitness",
+   "format": "short",
+   "q": "How much is one month at the gym? (£…)",
+   "answers": [
+    "£15",
+    "15 £",
+    "15 pounds"
+   ],
+   "strict": true,
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "Suche die Zeile Price.",
+   "explain": "£15 a month = 15 Pfund im Monat."
+  },
+  {
+   "id": "eng-fitness-12",
+   "topic": "fitness",
+   "format": "tf",
+   "q": "You have to pay for your first visit.",
+   "answer": false,
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "free = kostenlos",
+   "explain": "Falsch. first visit free = der erste Besuch ist kostenlos."
+  },
+  {
+   "id": "eng-fitness-13",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "On which day can you go climbing?",
+   "options": [
+    "Wednesday",
+    "Tuesday",
+    "Friday",
+    "Saturday"
+   ],
+   "answer": 0,
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "Suche die Zeile Courses.",
+   "explain": "climbing (Wednesday). climbing = Klettern."
+  },
+  {
+   "id": "eng-fitness-14",
+   "topic": "fitness",
+   "format": "multi",
+   "q": "What should you bring?",
+   "options": [
+    "a towel",
+    "clean trainers",
+    "a bottle of water",
+    "a yoga mat",
+    "your school bag"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "Lies die letzte Zeile.",
+   "explain": "Please bring clean trainers, a towel and a bottle of water."
+  },
+  {
+   "id": "eng-fitness-15",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What are „trainers“ in this text?",
+   "options": [
+    "sports shoes",
+    "people who train you",
+    "trains",
+    "towels"
+   ],
+   "answer": 0,
+   "text": "FIT4TEENS – the youth gym\n\nOpen: Monday to Friday 2 pm – 8 pm, Saturday 10 am – 4 pm, closed on Sundays\nAge: 12 to 17\nPrice: £15 a month, first visit free\nCourses: yoga (Tuesday), climbing (Wednesday), dance (Friday)\nPlease bring clean trainers, a towel and a bottle of water.",
+   "hint": "Man soll sie „clean“ mitbringen.",
+   "explain": "trainers sind im britischen Englisch Turnschuhe. Den Trainer nennt man coach."
+  },
+  {
+   "id": "eng-fitness-16",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What did Zoe do before she started climbing?",
+   "options": [
+    "She spent her afternoons on the sofa.",
+    "She played football.",
+    "She went swimming.",
+    "She worked in a climbing hall."
+   ],
+   "answer": 0,
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "Lies den ersten Satz.",
+   "explain": "used to spend = verbrachte früher immer. Früher saß Zoe jeden Nachmittag auf dem Sofa."
+  },
+  {
+   "id": "eng-fitness-17",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "How did Zoe feel at first?",
+   "options": [
+    "She was scared.",
+    "She was bored.",
+    "She was angry.",
+    "She was proud."
+   ],
+   "answer": 0,
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "at first = zuerst",
+   "explain": "At first Zoe was scared. scared = ängstlich."
+  },
+  {
+   "id": "eng-fitness-18",
+   "topic": "fitness",
+   "format": "tf",
+   "q": "Zoe gave up after the first time.",
+   "answer": false,
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "Was tat sie jede Woche?",
+   "explain": "Falsch. But she went back every week. Sie ging jede Woche wieder hin. to give up = aufgeben."
+  },
+  {
+   "id": "eng-fitness-19",
+   "topic": "fitness",
+   "format": "short",
+   "q": "How high is the wall Zoe can climb now? (… metres)",
+   "answers": [
+    "12",
+    "12 metres",
+    "twelve",
+    "twelve metres",
+    "12 m"
+   ],
+   "strict": true,
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "Suche eine Zahl im Text.",
+   "explain": "a wall of twelve metres = eine zwölf Meter hohe Wand."
+  },
+  {
+   "id": "eng-fitness-20",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What is the best thing for Zoe?",
+   "options": [
+    "She believes in herself.",
+    "She has a new sofa.",
+    "She has won a competition.",
+    "Her arms hurt."
+   ],
+   "answer": 0,
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "Lies, was Zoe selbst sagt.",
+   "explain": "the best thing is that I believe in myself = Sie glaubt an sich."
+  },
+  {
+   "id": "eng-fitness-21",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What will happen next month?",
+   "options": [
+    "Zoe will take part in a competition.",
+    "Zoe will stop climbing.",
+    "Amy will move away.",
+    "The hall will close."
+   ],
+   "answer": 0,
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "Lies den letzten Satz.",
+   "explain": "to take part in = teilnehmen an, competition = Wettkampf."
+  },
+  {
+   "id": "eng-fitness-22",
+   "topic": "fitness",
+   "format": "order",
+   "q": "Put the events in the right order.",
+   "items": [
+    "Zoe spent every afternoon on the sofa.",
+    "Amy took her to a climbing hall.",
+    "Her arms hurt the next day.",
+    "Zoe can climb a wall of twelve metres.",
+    "Zoe will take part in a competition."
+   ],
+   "text": "Zoe used to spend every afternoon on the sofa. Last year her friend Amy took her to a climbing hall. At first Zoe was scared and her arms hurt the next day. But she went back every week. Now she can climb a wall of twelve metres. „I'm stronger, but the best thing is that I believe in myself,“ Zoe says. Next month she will take part in her first competition.",
+   "hint": "Achte auf last year, next day, now und next month.",
+   "explain": "Früher, letztes Jahr, am nächsten Tag, jetzt, nächsten Monat."
+  },
+  {
+   "id": "eng-fitness-23",
+   "topic": "fitness",
+   "format": "match",
+   "q": "Match the sports with their German names.",
+   "pairs": [
+    [
+     "swimming",
+     "Schwimmen"
+    ],
+    [
+     "climbing",
+     "Klettern"
+    ],
+    [
+     "rowing",
+     "Rudern"
+    ],
+    [
+     "cycling",
+     "Radfahren"
+    ],
+    [
+     "horse riding",
+     "Reiten"
+    ]
+   ],
+   "hint": "horse = Pferd",
+   "explain": "Viele Sportarten enden im Englischen auf -ing."
+  },
+  {
+   "id": "eng-fitness-24",
+   "topic": "fitness",
+   "format": "match",
+   "q": "Match the equipment with the sport.",
+   "pairs": [
+    [
+     "racket",
+     "tennis"
+    ],
+    [
+     "goggles",
+     "swimming"
+    ],
+    [
+     "helmet",
+     "cycling"
+    ],
+    [
+     "boxing gloves",
+     "boxing"
+    ]
+   ],
+   "hint": "goggles schützen die Augen.",
+   "explain": "racket = Schläger, goggles = Schwimmbrille, helmet = Helm, gloves = Handschuhe."
+  },
+  {
+   "id": "eng-fitness-25",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "Which word fits: „Let's ___ judo.“?",
+   "options": [
+    "do",
+    "play",
+    "go",
+    "make"
+   ],
+   "answer": 0,
+   "hint": "Weder ein Ballspiel noch ein Wort auf -ing.",
+   "explain": "do steht bei Kampfsport und Übungen: do judo, do yoga, do gymnastics."
+  },
+  {
+   "id": "eng-fitness-26",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "play, do or go? „They ___ football every Tuesday.“",
+   "gaps": [
+    [
+     "play"
+    ]
+   ],
+   "exact": true,
+   "hint": "Es ist ein Ballspiel.",
+   "explain": "play steht bei Ballspielen und Spielen mit Mannschaften."
+  },
+  {
+   "id": "eng-fitness-27",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "play, do or go? „I ___ swimming on Mondays.“",
+   "gaps": [
+    [
+     "go"
+    ]
+   ],
+   "exact": true,
+   "hint": "Achte auf die Endung -ing.",
+   "explain": "go steht bei Sportarten auf -ing: go swimming, go running, go climbing."
+  },
+  {
+   "id": "eng-fitness-28",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "play, do or go? „We ___ yoga in the morning.“",
+   "gaps": [
+    [
+     "do"
+    ]
+   ],
+   "exact": true,
+   "hint": "Wie bei gymnastics.",
+   "explain": "do yoga. do steht bei Übungen ohne Ball und ohne -ing."
+  },
+  {
+   "id": "eng-fitness-29",
+   "topic": "fitness",
+   "format": "match",
+   "q": "play, do or go? Match the sports.",
+   "pairs": [
+    [
+     "play",
+     "basketball"
+    ],
+    [
+     "do",
+     "gymnastics"
+    ],
+    [
+     "go",
+     "skiing"
+    ]
+   ],
+   "hint": "Welches Wort endet auf -ing?",
+   "explain": "play + Ballspiel, do + Übung oder Kampfsport, go + -ing-Form."
+  },
+  {
+   "id": "eng-fitness-30",
+   "topic": "fitness",
+   "format": "short",
+   "q": "What is the English word for „Mannschaft“?",
+   "answers": [
+    "team"
+   ],
+   "hint": "Das Wort benutzt man auch im Deutschen.",
+   "explain": "team = Mannschaft. to be in a team = in einer Mannschaft sein."
+  },
+  {
+   "id": "eng-fitness-31",
+   "topic": "fitness",
+   "format": "short",
+   "q": "What is the English word for „gesund“?",
+   "answers": [
+    "healthy"
+   ],
+   "hint": "Beginnt mit h.",
+   "explain": "healthy = gesund, unhealthy = ungesund. health = Gesundheit."
+  },
+  {
+   "id": "eng-fitness-32",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "Which breakfast is the healthiest?",
+   "options": [
+    "muesli with fruit and milk",
+    "crisps and cola",
+    "three chocolate bars",
+    "nothing at all"
+   ],
+   "answer": 0,
+   "hint": "fruit = Obst",
+   "explain": "Müsli mit Obst gibt lange Energie und enthält Vitamine. healthiest = am gesündesten."
+  },
+  {
+   "id": "eng-fitness-33",
+   "topic": "fitness",
+   "format": "multi",
+   "q": "What is good for your fitness?",
+   "options": [
+    "getting enough sleep",
+    "drinking water",
+    "taking the stairs",
+    "sitting all day",
+    "skipping breakfast every day"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Womit bewegst du dich oder erholst dich?",
+   "explain": "Schlaf, Wasser und Bewegung helfen. to take the stairs = die Treppe nehmen, to skip = auslassen."
+  },
+  {
+   "id": "eng-fitness-34",
+   "topic": "fitness",
+   "format": "order",
+   "q": "Put the parts of a training in the right order.",
+   "items": [
+    "warm up",
+    "do the main exercises",
+    "cool down and stretch",
+    "have a shower"
+   ],
+   "hint": "Was macht man, bevor man richtig anfängt?",
+   "explain": "Zuerst aufwärmen (warm up), dann die Übungen, dann abkühlen und dehnen (stretch)."
+  },
+  {
+   "id": "eng-fitness-35",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "Why should you warm up before sport?",
+   "options": [
+    "You don't get hurt so easily.",
+    "You sleep better in the lesson.",
+    "You are faster at home.",
+    "You don't need water."
+   ],
+   "answer": 0,
+   "hint": "Denke an deine Muskeln.",
+   "explain": "Warme Muskeln verletzen sich nicht so leicht. to get hurt = sich verletzen."
+  },
+  {
+   "id": "eng-fitness-36",
+   "topic": "fitness",
+   "format": "match",
+   "q": "Match the body parts.",
+   "pairs": [
+    [
+     "knee",
+     "Knie"
+    ],
+    [
+     "shoulder",
+     "Schulter"
+    ],
+    [
+     "stomach",
+     "Bauch, Magen"
+    ],
+    [
+     "ankle",
+     "Fußgelenk"
+    ],
+    [
+     "wrist",
+     "Handgelenk"
+    ]
+   ],
+   "hint": "Beginne mit dem Wort, das fast wie im Deutschen klingt.",
+   "explain": "Bei knee spricht man das k nicht aus."
+  },
+  {
+   "id": "eng-fitness-37",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What does „to work out“ mean?",
+   "options": [
+    "trainieren",
+    "draußen arbeiten",
+    "Hausaufgaben machen",
+    "ausgehen"
+   ],
+   "answer": 0,
+   "hint": "Das macht man im Fitnessstudio.",
+   "explain": "to work out = trainieren, a workout = eine Trainingseinheit."
+  },
+  {
+   "id": "eng-fitness-38",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "Fill in the comparative: „Running is ___ (tiring) than walking.“",
+   "gaps": [
+    [
+     "more tiring"
+    ]
+   ],
+   "exact": true,
+   "hint": "more oder -er?",
+   "explain": "Längere Adjektive steigert man mit more."
+  },
+  {
+   "id": "eng-fitness-39",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "Fill in the superlative: „She is the ___ (fast) runner in our class.“",
+   "gaps": [
+    [
+     "fastest"
+    ]
+   ],
+   "exact": true,
+   "hint": "the + -est",
+   "explain": "Kurze Adjektive: fast, faster, the fastest."
+  },
+  {
+   "id": "eng-fitness-40",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "„He plays football very well.“ Why „well“ and not „good“?",
+   "options": [
+    "because it describes how he plays (adverb)",
+    "because football is a noun",
+    "because he is a boy",
+    "good is always wrong"
+   ],
+   "answer": 0,
+   "hint": "Wie spielt er? Das fragt nach einem Adverb.",
+   "explain": "well ist das Adverb zu good. Es beschreibt das Verb plays."
+  },
+  {
+   "id": "eng-fitness-41",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "Put in the adverb: „She swims ___ (quick).“",
+   "gaps": [
+    [
+     "quickly"
+    ]
+   ],
+   "exact": true,
+   "hint": "Adjektiv + -ly",
+   "explain": "Das Adverb bildet man meist mit -ly: quick wird zu quickly."
+  },
+  {
+   "id": "eng-fitness-42",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "What is a „referee“?",
+   "options": [
+    "the person who makes sure everyone follows the rules",
+    "the best player",
+    "a kind of ball",
+    "a person who watches the match at home"
+   ],
+   "answer": 0,
+   "hint": "Diese Person hat eine Pfeife.",
+   "explain": "referee = Schiedsrichter."
+  },
+  {
+   "id": "eng-fitness-43",
+   "topic": "fitness",
+   "format": "match",
+   "q": "Match win, beat, lose and draw.",
+   "pairs": [
+    [
+     "to win a match",
+     "ein Spiel gewinnen"
+    ],
+    [
+     "to beat a team",
+     "eine Mannschaft besiegen"
+    ],
+    [
+     "to lose a match",
+     "ein Spiel verlieren"
+    ],
+    [
+     "to draw",
+     "unentschieden spielen"
+    ]
+   ],
+   "hint": "beat steht mit dem Gegner.",
+   "explain": "win + Spiel oder Preis, beat + Gegner."
+  },
+  {
+   "id": "eng-fitness-44",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "We beat the other team 3–1.",
+    "We won the other team 3–1.",
+    "We winned the other team.",
+    "We did beat to the other team."
+   ],
+   "answer": 0,
+   "hint": "win a match, beat a …",
+   "explain": "Einen Gegner „besiegt“ man: beat. Ein Spiel „gewinnt“ man: win a match."
+  },
+  {
+   "id": "eng-fitness-45",
+   "topic": "fitness",
+   "format": "cloze",
+   "q": "Fill in the missing words: „I go ___ (laufen) three ___ a week.“",
+   "gaps": [
+    [
+     "running",
+     "jogging"
+    ],
+    [
+     "times"
+    ]
+   ],
+   "hint": "dreimal = three …",
+   "explain": "go running und three times a week = dreimal pro Woche."
+  },
+  {
+   "id": "eng-fitness-46",
+   "topic": "fitness",
+   "format": "mc",
+   "q": "How do you find information quickly in a text?",
+   "options": [
+    "You look for key words like names, numbers and days.",
+    "You translate every word.",
+    "You read only the title.",
+    "You start to guess."
+   ],
+   "answer": 0,
+   "hint": "Du musst nicht jedes Wort verstehen.",
+   "explain": "Das heißt scanning: den Text gezielt nach Stichwörtern absuchen."
+  },
+  {
+   "id": "eng-fitness-47",
+   "topic": "fitness",
+   "format": "free",
+   "q": "Write a short text (at least six sentences) about your sports week or about a sport you would like to try.",
+   "model": "I like sports. On Tuesdays I go swimming with my friend. We always warm up before we start. On Saturdays I sometimes play badminton with my dad. He plays better than me, but I'm faster. Next year I would like to try climbing because it looks exciting.",
+   "criteria": [
+    "at least six sentences",
+    "play, do and go are used correctly",
+    "at least two time phrases like on Tuesdays, sometimes, twice a week"
+   ]
+  },
+  {
+   "id": "eng-fitness-48",
+   "topic": "fitness",
+   "format": "free",
+   "q": "Give a friend five tips for a fit and healthy life. Use should or shouldn't.",
+   "model": "You should sleep at least nine hours. You should drink enough water. You should go to school by bike. You shouldn't eat too many sweets. You shouldn't look at your phone in bed.",
+   "criteria": [
+    "five tips",
+    "should or shouldn't + infinitive"
+   ]
+  },
+  {
+   "id": "eng-correcting-01",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „She don't like pizza.“",
+   "answers": [
+    "She doesn't like pizza",
+    "She does not like pizza",
+    "She doesn’t like pizza"
+   ],
+   "strict": true,
+   "hint": "he, she, it: das s muss mit.",
+   "explain": "Bei he, she, it steht doesn't, nicht don't."
+  },
+  {
+   "id": "eng-correcting-02",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „He go to school by bus.“",
+   "answers": [
+    "He goes to school by bus"
+   ],
+   "strict": true,
+   "hint": "Schau dir das Verb an.",
+   "explain": "he + Verb mit -s: goes (bei go mit -es)."
+  },
+  {
+   "id": "eng-correcting-03",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „I am going to school yesterday.“",
+   "answers": [
+    "I went to school yesterday",
+    "Yesterday I went to school"
+   ],
+   "strict": true,
+   "hint": "yesterday = gestern",
+   "explain": "yesterday verlangt das simple past: went."
+  },
+  {
+   "id": "eng-correcting-04",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „We was at home.“",
+   "answers": [
+    "We were at home"
+   ],
+   "strict": true,
+   "hint": "was oder were?",
+   "explain": "we, you, they + were. was steht nur bei I, he, she, it."
+  },
+  {
+   "id": "eng-correcting-05",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „There is three cats.“",
+   "answers": [
+    "There are three cats"
+   ],
+   "strict": true,
+   "hint": "Einzahl oder Mehrzahl?",
+   "explain": "three cats ist Mehrzahl: There are."
+  },
+  {
+   "id": "eng-correcting-06",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „He can to swim.“",
+   "answers": [
+    "He can swim"
+   ],
+   "strict": true,
+   "hint": "Ein kleines Wort ist zu viel.",
+   "explain": "Nach can steht die Grundform ohne to."
+  },
+  {
+   "id": "eng-correcting-07",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „Does he plays tennis?“",
+   "answers": [
+    "Does he play tennis?"
+   ],
+   "strict": true,
+   "hint": "Das -s darf nur einmal vorkommen.",
+   "explain": "Das -s steckt schon in does. Danach kommt die Grundform."
+  },
+  {
+   "id": "eng-correcting-08",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „I didn't saw him.“",
+   "answers": [
+    "I didn't see him",
+    "I did not see him",
+    "I didn’t see him"
+   ],
+   "strict": true,
+   "hint": "Die Vergangenheit steckt schon in didn't.",
+   "explain": "Nach didn't steht die Grundform: see."
+  },
+  {
+   "id": "eng-correcting-09",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „She is more older than me.“",
+   "answers": [
+    "She is older than me",
+    "She's older than me",
+    "She’s older than me",
+    "She is older than I am"
+   ],
+   "strict": true,
+   "hint": "Ein Wort ist zu viel.",
+   "explain": "older ist schon gesteigert. more und -er zusammen ist doppelt."
+  },
+  {
+   "id": "eng-correcting-10",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „My brother is taller then me.“",
+   "answers": [
+    "My brother is taller than me",
+    "My brother is taller than I am"
+   ],
+   "strict": true,
+   "hint": "Ein Buchstabe ist falsch.",
+   "explain": "than = als (Vergleich), then = dann."
+  },
+  {
+   "id": "eng-correcting-11",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „They are play football now.“",
+   "answers": [
+    "They are playing football now",
+    "They're playing football now",
+    "They’re playing football now"
+   ],
+   "strict": true,
+   "hint": "Es fehlt eine Endung.",
+   "explain": "now verlangt das present progressive: are + playing."
+  },
+  {
+   "id": "eng-correcting-12",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the sentence: „I have a informations for you.“ Begin with „I have some …“",
+   "answers": [
+    "I have some information for you"
+   ],
+   "strict": true,
+   "hint": "information bleibt immer in der Einzahl.",
+   "explain": "information hat im Englischen keine Mehrzahl und kein a."
+  },
+  {
+   "id": "eng-correcting-13",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the plural: „two childs“",
+   "answers": [
+    "two children",
+    "children"
+   ],
+   "strict": true,
+   "hint": "Die Mehrzahl ist unregelmäßig.",
+   "explain": "child, children ist eine unregelmäßige Mehrzahl."
+  },
+  {
+   "id": "eng-correcting-14",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the spelling: „I recieve a letter.“",
+   "answers": [
+    "I receive a letter"
+   ],
+   "strict": true,
+   "hint": "Vertausche zwei Buchstaben.",
+   "explain": "receive schreibt man mit ei nach dem c."
+  },
+  {
+   "id": "eng-correcting-15",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the spelling: „tommorow“",
+   "answers": [
+    "tomorrow"
+   ],
+   "strict": true,
+   "hint": "Ein m, zwei r.",
+   "explain": "tomorrow: ein m, zwei r."
+  },
+  {
+   "id": "eng-correcting-16",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the spelling: „becouse“",
+   "answers": [
+    "because"
+   ],
+   "strict": true,
+   "hint": "be + cause",
+   "explain": "because schreibt man mit au."
+  },
+  {
+   "id": "eng-correcting-17",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Find the mistake: „My sister like chocolate.“",
+   "options": [
+    "like muss likes heißen.",
+    "My muss I heißen.",
+    "chocolate muss chocolates heißen.",
+    "Der Satz ist richtig."
+   ],
+   "answer": 0,
+   "hint": "Ersetze my sister durch she.",
+   "explain": "my sister = she, also likes."
+  },
+  {
+   "id": "eng-correcting-18",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Find the mistake: „Yesterday we go to the cinema.“",
+   "options": [
+    "go muss went heißen.",
+    "cinema muss cinemas heißen.",
+    "we muss us heißen.",
+    "Der Satz ist richtig."
+   ],
+   "answer": 0,
+   "hint": "Achte auf das Zeitwort am Anfang.",
+   "explain": "Yesterday zeigt die Vergangenheit: went."
+  },
+  {
+   "id": "eng-correcting-19",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "I don't have any money.",
+    "I don't have no money.",
+    "I haven't no money.",
+    "I no have money."
+   ],
+   "answer": 0,
+   "hint": "Im Englischen verneint man nur einmal.",
+   "explain": "Eine Verneinung reicht. Nach don't steht any."
+  },
+  {
+   "id": "eng-correcting-20",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "He is good at maths.",
+    "He is good in maths.",
+    "He is well at maths.",
+    "He goods maths."
+   ],
+   "answer": 0,
+   "hint": "Die Präposition ist anders als im Deutschen.",
+   "explain": "good at = gut in."
+  },
+  {
+   "id": "eng-correcting-21",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "I have been to London.",
+    "I have be to London.",
+    "I has been to London.",
+    "I have went to London."
+   ],
+   "answer": 0,
+   "hint": "Die dritte Form von be ist gesucht.",
+   "explain": "present perfect: have + 3. Form. be, was/were, been."
+  },
+  {
+   "id": "eng-correcting-22",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "She speaks English very well.",
+    "She speaks very well English.",
+    "She very well speaks English.",
+    "She speak English very well."
+   ],
+   "answer": 0,
+   "hint": "Verb und Objekt bleiben zusammen.",
+   "explain": "Zwischen Verb und Objekt darf nichts stehen: speaks English. Die Angabe „wie“ kommt danach."
+  },
+  {
+   "id": "eng-correcting-23",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Which sentence is correct?",
+   "options": [
+    "We often play tennis.",
+    "We play often tennis.",
+    "Often play we tennis.",
+    "We tennis often play."
+   ],
+   "answer": 0,
+   "hint": "Häufigkeitswörter stehen vor dem Verb.",
+   "explain": "often steht vor dem Vollverb."
+  },
+  {
+   "id": "eng-correcting-24",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "Which sentence has a mistake?",
+   "options": [
+    "He doesn't likes milk.",
+    "He doesn't like milk.",
+    "He likes milk.",
+    "Does he like milk?"
+   ],
+   "answer": 0,
+   "hint": "Zähle, wie oft das -s vorkommt.",
+   "explain": "Nach doesn't steht die Grundform: like."
+  },
+  {
+   "id": "eng-correcting-25",
+   "topic": "correcting",
+   "format": "tf",
+   "q": "This sentence is correct: „I'm agree with you.“",
+   "answer": false,
+   "hint": "„zustimmen“ ist ein Verb.",
+   "explain": "Falsch. agree ist ein Verb: I agree with you."
+  },
+  {
+   "id": "eng-correcting-26",
+   "topic": "correcting",
+   "format": "tf",
+   "q": "This sentence is correct: „There are a lot of people.“",
+   "answer": true,
+   "hint": "people = Leute",
+   "explain": "Richtig. people ist Mehrzahl, deshalb there are."
+  },
+  {
+   "id": "eng-correcting-27",
+   "topic": "correcting",
+   "format": "tf",
+   "q": "This sentence is correct: „She has got a new bike.“",
+   "answer": true,
+   "hint": "she has, I have",
+   "explain": "Richtig. she + has got."
+  },
+  {
+   "id": "eng-correcting-28",
+   "topic": "correcting",
+   "format": "tf",
+   "q": "This sentence is correct: „How old have you?“",
+   "answer": false,
+   "hint": "Man sagt auch I am twelve.",
+   "explain": "Falsch. Das Alter fragt man mit be: How old are you?"
+  },
+  {
+   "id": "eng-correcting-29",
+   "topic": "correcting",
+   "format": "cloze",
+   "q": "Make it negative: „I like fish.“ „I ___ like fish.“",
+   "gaps": [
+    [
+     "don't",
+     "do not",
+     "don’t"
+    ]
+   ],
+   "exact": true,
+   "hint": "do + not",
+   "explain": "Bei I, you, we, they verneint man mit don't."
+  },
+  {
+   "id": "eng-correcting-30",
+   "topic": "correcting",
+   "format": "cloze",
+   "q": "Make it negative: „He plays chess.“ „He ___ play chess.“",
+   "gaps": [
+    [
+     "doesn't",
+     "does not",
+     "doesn’t"
+    ]
+   ],
+   "exact": true,
+   "hint": "does + not",
+   "explain": "Bei he, she, it verneint man mit doesn't. Das Verb verliert sein -s."
+  },
+  {
+   "id": "eng-correcting-31",
+   "topic": "correcting",
+   "format": "cloze",
+   "q": "Make it negative: „They went home.“ „They ___ go home.“",
+   "gaps": [
+    [
+     "didn't",
+     "did not",
+     "didn’t"
+    ]
+   ],
+   "exact": true,
+   "hint": "did + not",
+   "explain": "Im simple past verneint man mit didn't + Grundform."
+  },
+  {
+   "id": "eng-correcting-32",
+   "topic": "correcting",
+   "format": "cloze",
+   "q": "Make it negative: „She is happy.“ „She ___ happy.“",
+   "gaps": [
+    [
+     "isn't",
+     "is not",
+     "isn’t"
+    ]
+   ],
+   "exact": true,
+   "hint": "Kein do bei be.",
+   "explain": "Bei be hängt man not direkt an: isn't."
+  },
+  {
+   "id": "eng-correcting-33",
+   "topic": "correcting",
+   "format": "cloze",
+   "q": "Make it negative: „We can come.“ „We ___ come.“",
+   "gaps": [
+    [
+     "can't",
+     "can not",
+     "can’t",
+     "cannot"
+    ]
+   ],
+   "exact": true,
+   "hint": "Kein do bei can.",
+   "explain": "can verneint man mit can't (cannot), ohne do."
+  },
+  {
+   "id": "eng-correcting-34",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Make this sentence negative: „Mia plays the piano.“",
+   "answers": [
+    "Mia doesn't play the piano",
+    "Mia does not play the piano",
+    "Mia doesn’t play the piano"
+   ],
+   "strict": true,
+   "hint": "Das -s wandert vom Verb zu does.",
+   "explain": "doesn't + Grundform: Mia doesn't play the piano."
+  },
+  {
+   "id": "eng-correcting-35",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Make this sentence negative: „They were late.“",
+   "answers": [
+    "They weren't late",
+    "They were not late",
+    "They weren’t late"
+   ],
+   "strict": true,
+   "hint": "Kein did bei were.",
+   "explain": "were + not = weren't. Bei be braucht man kein didn't."
+  },
+  {
+   "id": "eng-correcting-36",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Make this sentence positive: „He doesn't eat meat.“",
+   "answers": [
+    "He eats meat"
+   ],
+   "strict": true,
+   "hint": "he, she, it: das s muss mit.",
+   "explain": "Ohne doesn't kommt das -s zurück ans Verb: eats."
+  },
+  {
+   "id": "eng-correcting-37",
+   "topic": "correcting",
+   "format": "match",
+   "q": "Positive or negative? Match.",
+   "pairs": [
+    [
+     "I have never been to Rome.",
+     "negative statement"
+    ],
+    [
+     "We always eat at six.",
+     "positive statement"
+    ]
+   ],
+   "hint": "never = nie",
+   "explain": "never (nie) macht einen Satz negativ, auch ohne not."
+  },
+  {
+   "id": "eng-correcting-38",
+   "topic": "correcting",
+   "format": "match",
+   "q": "Match the mistakes with the rules.",
+   "pairs": [
+    [
+     "He play football.",
+     "he/she/it braucht ein -s"
+    ],
+    [
+     "Yesterday I see him.",
+     "yesterday braucht das simple past"
+    ],
+    [
+     "two mouses",
+     "unregelmäßige Mehrzahl"
+    ],
+    [
+     "bigger then you",
+     "than statt then"
+    ]
+   ],
+   "hint": "Suche zuerst das Zeitwort yesterday.",
+   "explain": "Wer die Regel kennt, findet den Fehler schneller."
+  },
+  {
+   "id": "eng-correcting-39",
+   "topic": "correcting",
+   "format": "match",
+   "q": "Match the false friends with their real meaning.",
+   "pairs": [
+    [
+     "become",
+     "werden"
+    ],
+    [
+     "gift",
+     "Geschenk"
+    ],
+    [
+     "chef",
+     "Koch"
+    ],
+    [
+     "handy",
+     "praktisch"
+    ]
+   ],
+   "hint": "Ein chef arbeitet in der Küche.",
+   "explain": "Falsche Freunde sehen aus wie deutsche Wörter, bedeuten aber etwas anderes."
+  },
+  {
+   "id": "eng-correcting-40",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the false friend: „My chef is angry.“ (Gemeint ist: Mein Vorgesetzter ist wütend.)",
+   "answers": [
+    "My boss is angry"
+   ],
+   "strict": true,
+   "hint": "Vorgesetzter = b…",
+   "explain": "chef = Koch. Der Vorgesetzte heißt boss."
+  },
+  {
+   "id": "eng-correcting-41",
+   "topic": "correcting",
+   "format": "short",
+   "q": "Correct the false friend: „I lost my handy.“ (Gemeint ist: Ich habe mein Handy verloren.)",
+   "answers": [
+    "I lost my mobile phone",
+    "I lost my phone",
+    "I lost my mobile",
+    "I lost my cell phone",
+    "I lost my smartphone"
+   ],
+   "strict": true,
+   "hint": "Mit einem … ruft man an.",
+   "explain": "handy heißt „praktisch“. Das Handy ist ein mobile phone oder phone."
+  },
+  {
+   "id": "eng-correcting-42",
+   "topic": "correcting",
+   "format": "multi",
+   "q": "Which words are spelled correctly?",
+   "options": [
+    "friend",
+    "Wednesday",
+    "beautiful",
+    "definitly",
+    "writting"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Zwei Wörter sind falsch geschrieben.",
+   "explain": "Richtig wären definitely und writing (nur ein t)."
+  },
+  {
+   "id": "eng-correcting-43",
+   "topic": "correcting",
+   "format": "multi",
+   "q": "Which sentences are correct?",
+   "options": [
+    "She isn't here.",
+    "Do you like tea?",
+    "It rained last night.",
+    "He don't know.",
+    "I seen it."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Prüfe das Verb in jedem Satz.",
+   "explain": "Richtig wären: He doesn't know. I saw it. oder I have seen it."
+  },
+  {
+   "id": "eng-correcting-44",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "„its“ or „it's“? „The dog is looking for ___ ball.“",
+   "options": [
+    "its",
+    "it's",
+    "its'",
+    "it is"
+   ],
+   "answer": 0,
+   "hint": "Kannst du „it is“ einsetzen?",
+   "explain": "its = sein (Besitz). it's = it is."
+  },
+  {
+   "id": "eng-correcting-45",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "„your“ or „you're“? „___ very funny!“",
+   "options": [
+    "You're",
+    "Your",
+    "Yours",
+    "You"
+   ],
+   "answer": 0,
+   "hint": "Setze „you are“ ein und prüfe, ob es passt.",
+   "explain": "You're = You are. your = dein."
+  },
+  {
+   "id": "eng-correcting-46",
+   "topic": "correcting",
+   "format": "mc",
+   "q": "„there“, „their“ or „they're“? „The girls forgot ___ books.“",
+   "options": [
+    "their",
+    "there",
+    "they're",
+    "them"
+   ],
+   "answer": 0,
+   "hint": "Wem gehören die Bücher?",
+   "explain": "their = ihre (Besitz), there = dort, they're = they are."
+  },
+  {
+   "id": "eng-correcting-47",
+   "topic": "correcting",
+   "format": "order",
+   "q": "How do you check your own text? Put the steps in the right order.",
+   "items": [
+    "Write your text.",
+    "Leave it for some minutes.",
+    "Read it again and look for one kind of mistake at a time.",
+    "Write down the corrected sentences."
+   ],
+   "hint": "Eine kleine Pause hilft.",
+   "explain": "Mit etwas Abstand und Schritt für Schritt findest du mehr Fehler."
+  },
+  {
+   "id": "eng-correcting-48",
+   "topic": "correcting",
+   "format": "multi",
+   "q": "What should you check in an English text?",
+   "options": [
+    "the -s with he, she and it",
+    "the tense",
+    "the spelling",
+    "the colour of your pen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Was verändert die Sprache?",
+   "explain": "Eine Checkliste mit typischen Fehlern hilft beim Verbessern."
+  },
+  {
+   "id": "eng-correcting-49",
+   "topic": "correcting",
+   "format": "free",
+   "q": "Find and correct the five mistakes: „My name is Ben. I has two sisters. Yesterday we go to the zoo. There was many animals. My sister don't like snakes. We was very tired.“",
+   "model": "I have two sisters. Yesterday we went to the zoo. There were many animals. My sister doesn't like snakes. We were very tired.",
+   "criteria": [
+    "have statt has",
+    "went statt go",
+    "were statt was (zweimal)",
+    "doesn't statt don't"
+   ]
   }
  ]
 }

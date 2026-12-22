@@ -82,6 +82,7 @@ TOPICS = [
     {"id": "eingebettet", "name": "Eingebettete Systeme: Sensoren und Aktoren", "grade": "7/8"},
     {"id": "algorithmen", "name": "Algorithmen und Struktogramme", "grade": "7/8"},
     {"id": "datenbanken", "name": "Datenbanken und Datenmodelle", "grade": "7/8"},
+    {"id": "verzeichnisse", "name": "Verzeichnisstrukturen: Dateien, Ordner und Pfade", "grade": "7/8"},
 ]
 
 
@@ -2226,6 +2227,66 @@ free("Beschreibe ein Beispiel (z. B. Raumtemperatur in der Schule messen), wie m
 
 
 # <<< NEU 9/10
+
+# 0.1.53: Verzeichnisstrukturen (Klassenbuch)
+def mit_bild(name, fn, *a, **k):
+    """Aufgabe mit Zeichnung über der Frage."""
+    fn(*a, **k)
+    T[-1]["image"] = name
+
+
+topic("verzeichnisse")
+BAUM1, BAUM2 = "mbi_ordner_schule", "mbi_ordner_fotos"
+short("In welchem Ordner liegt die Datei „Schule/Musik/referat.docx“?", ["Musik", "im Ordner Musik", "Schule/Musik"], "Der Pfad liest sich von links nach rechts: Ordner Schule, darin Ordner Musik, darin die Datei.", "Schau auf den Namen direkt vor der Datei.")
+mc("Was ist ein Verzeichnis?", ["ein Ordner, in dem Dateien und weitere Ordner liegen können", "ein einzelnes Bild", "ein Virus", "ein Kabel"], 0, "Verzeichnis und Ordner bedeuten dasselbe.", "Im Alltag sagt man „Ordner“ dazu.")
+match("Ordne die Begriffe zu.", [["Datei", "gespeicherte Daten unter einem Namen, zum Beispiel ein Text"], ["Ordner", "Behälter für Dateien und andere Ordner"], ["Pfad", "Weg durch die Ordner bis zu einer Datei"], ["Wurzelverzeichnis", "oberste Ebene, von der alles ausgeht"]], "Mit diesen vier Begriffen kannst du jede Ordnerstruktur beschreiben.", "Ein Pfad ist ein Weg.")
+mc("Warum nennt man eine Ordnerstruktur auch „Baum“?", ["Von einer Wurzel verzweigt sie sich in immer mehr Äste.", "Sie wächst jeden Tag von selbst.", "Sie ist grün.", "Sie besteht aus Papier."], 0, "Das oberste Verzeichnis heißt Wurzel, die Unterordner sind die Äste.", "Denke an Wurzel und Äste.")
+short("Wie heißt ein Ordner, der in einem anderen Ordner liegt?", ["Unterordner", "Unterverzeichnis"], "Ordner kann man ineinander verschachteln. Der innere heißt Unterordner.", "Er liegt eine Ebene darunter.")
+mc("Was ist die Dateiendung von „ferien.jpg“?", ["jpg", "ferien", "ferien.", "Bild"], 0, "Die Endung steht hinter dem letzten Punkt und verrät den Dateityp.", "Sie steht nach dem Punkt.")
+match("Welche Endung passt zu welcher Art von Datei?", [["jpg", "Foto"], ["mp3", "Musik"], ["mp4", "Video"], ["docx", "Textdokument"], ["zip", "gepacktes Archiv"]], "An der Endung erkennt der Computer, mit welchem Programm er die Datei öffnet.", "Beginne mit der Musikdatei.")
+multi("Welche dieser Dateien sind Bilder?", ["klasse.png", "tier.jpg", "lied.mp3", "referat.docx"], [0, 1], "png und jpg sind Bildformate, mp3 ist Ton, docx ist Text.", "Achte auf die Endungen.")
+mit_bild(BAUM1, mc, "Sieh dir den Ordnerbaum an. In welchem Ordner liegt „lied.mp3“?", ["Musik", "Mathe", "Deutsch", "Fotos"], 0, "Die Linie führt von lied.mp3 zum Ordner Musik.", "Folge der Linie von der Datei nach oben.")
+mit_bild(BAUM1, mc, "Sieh dir den Ordnerbaum an. Wie lautet der Pfad von „uebung.pdf“?", ["Schule/Mathe/uebung.pdf", "Mathe/Schule/uebung.pdf", "Schule/uebung.pdf", "uebung.pdf/Mathe/Schule"], 0, "Man beginnt beim obersten Ordner: Schule, dann Mathe, dann die Datei.", "Beginne ganz oben.")
+mit_bild(BAUM1, short, "Sieh dir den Ordnerbaum an. Wie viele Unterordner hat der Ordner „Schule“ direkt?", ["3", "drei"], "Deutsch, Mathe und Musik liegen direkt in Schule.", "Zähle nur Ordner, keine Dateien.")
+mit_bild(BAUM1, tf, "Sieh dir den Ordnerbaum an. „aufsatz.docx liegt im Ordner Mathe.“", False, "Falsch. aufsatz.docx liegt im Ordner Deutsch.", "Folge der Linie von aufsatz.docx.")
+mit_bild(BAUM1, mc, "Sieh dir den Ordnerbaum an. Welcher Ordner ist das Wurzelverzeichnis dieser Zeichnung?", ["Schule", "Musik", "Deutsch", "Mathe"], 0, "Schule steht ganz oben, alle anderen Ordner liegen darin.", "Es ist der oberste Ordner.")
+mit_bild(BAUM2, mc, "Sieh dir den Ordnerbaum an. Wie lautet der Pfad von „strand.jpg“?", ["Bilder/Ferien/Ostsee/strand.jpg", "Bilder/Ostsee/strand.jpg", "Ferien/Bilder/strand.jpg", "Bilder/Ferien/strand.jpg"], 0, "Der Ordner Ostsee liegt in Ferien, und Ferien liegt in Bilder.", "Schreibe jeden Ordner auf, durch den du gehst.")
+mit_bild(BAUM2, mc, "Sieh dir den Ordnerbaum an. Welcher Ordner liegt direkt über „Ostsee“?", ["Ferien", "Bilder", "Geburtstag", "Harz"], 0, "Ostsee ist ein Unterordner von Ferien. Der Ordner darüber heißt übergeordnetes Verzeichnis.", "Gehe eine Ebene nach oben.")
+mit_bild(BAUM2, multi, "Sieh dir den Ordnerbaum an. Welche Ordner liegen in „Ferien“?", ["Ostsee", "Harz", "Geburtstag", "Bilder"], [0, 1], "Geburtstag liegt neben Ferien, nicht darin. Bilder liegt darüber.", "Suche die Linien, die von Ferien nach unten führen.")
+mit_bild(BAUM2, tf, "Sieh dir den Ordnerbaum an. „torte.jpg und strand.jpg liegen im selben Ordner.“", False, "Falsch. torte.jpg liegt in Geburtstag, strand.jpg in Ostsee.", "Vergleiche die Ordner über den beiden Dateien.")
+mit_bild(BAUM2, short, "Sieh dir den Ordnerbaum an. Du bist im Ordner „Ostsee“ und gehst zwei Ebenen nach oben. In welchem Ordner bist du?", ["Bilder", "im Ordner Bilder"], "Eine Ebene höher ist Ferien, noch eine höher ist Bilder.", "Erst zu Ferien, dann weiter.")
+mc("Welcher Pfad führt zur Datei „plan.pdf“ im Ordner „Verein“, der im Ordner „Privat“ liegt?", ["Privat/Verein/plan.pdf", "Verein/Privat/plan.pdf", "plan.pdf/Verein/Privat", "Privat/plan.pdf/Verein"], 0, "Außen beginnt man: Privat, dann Verein, dann die Datei.", "Der äußere Ordner steht zuerst.")
+order("Setze den Pfad zusammen: Die Datei „kuchen.txt“ liegt in „Backen“, das liegt in „Rezepte“, das liegt in „Dokumente“.", ["Dokumente", "Rezepte", "Backen", "kuchen.txt"], "Dokumente/Rezepte/Backen/kuchen.txt", "Der äußerste Ordner kommt zuerst.")
+short("Wie heißt die Datei im Pfad „Sport/Laufen/zeiten.xlsx“? (mit Endung)", ["zeiten.xlsx"], "Die Datei steht am Ende des Pfads, hier zeiten.xlsx.", "Sie hat einen Punkt im Namen.")
+short("Wie viele Ordner kommen im Pfad „Schule/Geografie/Karten/europa.png“ vor?", ["3", "drei"], "Schule, Geografie und Karten sind Ordner, europa.png ist die Datei.", "Zähle die Datei nicht mit.")
+mc("Welches Zeichen trennt unter Windows die Ordner in einem Pfad?", ["der umgekehrte Schrägstrich \\", "das Fragezeichen ?", "das Pluszeichen +", "das Rautezeichen #"], 0, "Windows zeigt zum Beispiel C:\\Schule\\Musik. Linux, macOS und Webadressen nutzen den normalen Schrägstrich /.", "Es sieht aus wie ein nach hinten geneigter Strich.")
+mc("Wofür steht „C:“ in „C:\\Schule\\Musik“?", ["für ein Laufwerk", "für eine Datei", "für einen Computervirus", "für das Copyright"], 0, "Unter Windows bekommen Laufwerke Buchstaben. C: ist meist die eingebaute Festplatte.", "Ein USB-Stick bekommt zum Beispiel E:.")
+mc("Was ist ein absoluter Pfad?", ["ein Pfad, der ganz oben beim Laufwerk oder bei der Wurzel beginnt", "ein Pfad ohne Ordner", "ein Pfad, der immer kürzer wird", "ein Pfad, den nur Lehrkräfte sehen"], 0, "Ein absoluter Pfad ist vollständig, zum Beispiel C:\\Schule\\Musik\\referat.docx.", "Er ist vollständig, egal wo man gerade ist.")
+mc("Was ist ein relativer Pfad?", ["ein Pfad, der beim aktuellen Ordner beginnt", "ein Pfad zu einem Verwandten", "ein falscher Pfad", "ein Pfad mit genau drei Ordnern"], 0, "Bist du schon im Ordner Schule, reicht der relative Pfad Musik/referat.docx.", "Er hängt davon ab, wo man gerade ist.")
+mc("Du bist im Ordner „Schule/Musik“. Was bedeutet „..“ in einem Pfad?", ["eine Ebene nach oben, also zu „Schule“", "die Datei wird gelöscht", "der Ordner ist leer", "zwei Ebenen nach unten"], 0, "Zwei Punkte stehen für das übergeordnete Verzeichnis.", "Es führt aus dem Ordner heraus.")
+short("Du bist im Ordner „Schule/Deutsch“. Der relative Pfad „../Musik/lied.mp3“ führt zu einer Datei. In welchem Ordner liegt sie?", ["Musik", "Schule/Musik", "im Ordner Musik"], "Mit .. geht es zu Schule, von dort in den Ordner Musik.", "Gehe erst eine Ebene nach oben.")
+match("Absoluter oder relativer Pfad?", [["C:\\Schule\\Musik\\lied.mp3", "absoluter Pfad"], ["Musik\\lied.mp3", "relativer Pfad"]], "Der absolute Pfad beginnt mit dem Laufwerk.", "Welcher Pfad ist vollständig?")
+mc("Was passiert, wenn du eine Datei kopierst und an einem anderen Ort einfügst?", ["Es gibt sie danach zweimal.", "Sie verschwindet am alten Ort.", "Sie wird gelöscht.", "Sie bekommt einen Virus."], 0, "Beim Kopieren bleibt das Original erhalten.", "Denke an eine Fotokopie.")
+mc("Was passiert, wenn du eine Datei ausschneidest und an einem anderen Ort einfügst?", ["Sie wird verschoben und ist nur noch am neuen Ort.", "Es gibt sie danach zweimal.", "Sie wird kleiner.", "Sie ändert ihre Endung."], 0, "Ausschneiden und Einfügen bedeutet verschieben.", "Der alte Platz ist danach leer.")
+match("Welche Tastenkombination gehört zu welcher Aktion (Windows)?", [["Strg + C", "kopieren"], ["Strg + X", "ausschneiden"], ["Strg + V", "einfügen"], ["Strg + Z", "rückgängig machen"]], "Mit diesen Kürzeln arbeitest du schneller. Am Mac nimmt man die Befehlstaste statt Strg.", "C wie copy")
+tf("In einem Ordner dürfen zwei Dateien mit genau demselben Namen und derselben Endung liegen.", False, "Falsch. Der Computer könnte sie nicht unterscheiden. Er fragt nach, ob er ersetzen oder umbenennen soll.", "Wie sollte der Computer sie auseinanderhalten?")
+tf("In zwei verschiedenen Ordnern dürfen Dateien mit demselben Namen liegen.", True, "Richtig. Ihre Pfade sind verschieden, zum Beispiel Mathe/test.pdf und Bio/test.pdf.", "Vergleiche die vollständigen Pfade.")
+mc("Welcher Dateiname ist am besten für ein Bio-Referat?", ["bio_referat_einzeller_2026-12.docx", "neu.docx", "asdf.docx", "dokument1(2)neu_neu.docx"], 0, "Ein guter Name sagt, worum es geht und von wann die Datei ist.", "Welche Datei würdest du in einem Jahr wiederfinden?")
+multi("Welche Zeichen darf ein Dateiname unter Windows nicht enthalten?", ["?", "*", ":", "_", "-"], [0, 1, 2], "Fragezeichen, Stern und Doppelpunkt haben für das System eine besondere Bedeutung. Unterstrich und Bindestrich sind erlaubt.", "Zwei der Zeichen siehst du oft in Dateinamen.")
+mc("Dateien heißen „2026-09-01_mathe“ und „2026-12-10_mathe“. Warum ist das Datum in dieser Form praktisch?", ["Nach Namen sortiert stehen sie auch zeitlich in der richtigen Reihenfolge.", "Die Dateien werden dadurch kleiner.", "Nur so kann man sie öffnen.", "Der Computer löscht dann alte Dateien."], 0, "Jahr, Monat, Tag: So stimmt die alphabetische Reihenfolge mit der zeitlichen überein.", "Was passiert beim Sortieren nach Namen?")
+multi("Was macht eine gute Ordnerstruktur aus?", ["klare Ordnernamen", "Ordner nach Themen oder Fächern", "nicht zu viele Ebenen", "alles auf dem Desktop", "Namen wie „Neuer Ordner (7)“"], [0, 1, 2], "Eine gute Struktur ist übersichtlich und für andere verständlich.", "Wo findest du etwas schnell wieder?")
+order("Du willst deine Schuldateien ordnen. Bringe die Schritte in die richtige Reihenfolge.", ["überlegen, welche Themen es gibt", "Hauptordner „Schule“ anlegen", "Unterordner für die Fächer anlegen", "Dateien in die passenden Ordner verschieben"], "Erst planen, dann von oben nach unten anlegen und zuletzt einsortieren.", "Dateien kann man erst einsortieren, wenn die Ordner da sind.")
+mc("Du findest eine Datei nicht mehr. Was hilft am schnellsten?", ["die Suchfunktion mit einem Teil des Dateinamens", "den Computer neu kaufen", "alle Dateien löschen", "den Bildschirm heller stellen"], 0, "Im Datei-Explorer kann man nach Namen, Datum oder Endung suchen.", "Dafür gibt es eine Lupe.")
+mc("Wo landet eine gelöschte Datei auf dem Computer meistens zuerst?", ["im Papierkorb", "im Internet", "auf dem Drucker", "im Wurzelverzeichnis der Schule"], 0, "Aus dem Papierkorb lässt sie sich wiederherstellen, bis er geleert wird.", "Auch auf dem Schreibtisch steht oft so ein Behälter.")
+tf("Löscht man einen Ordner, bleiben alle Dateien darin an ihrem Platz.", False, "Falsch. Mit dem Ordner werden auch alle Dateien und Unterordner darin gelöscht.", "Was passiert mit dem Inhalt, wenn du einen Karton wegwirfst?")
+mc("Was ist ein Backup?", ["eine Sicherungskopie an einem anderen Ort", "ein schneller Ordner", "ein gelöschter Ordner", "ein Programm zum Zeichnen"], 0, "Geht das Gerät kaputt, hat man die Daten noch, zum Beispiel auf einer externen Festplatte.", "back up = sichern")
+short("Welches Wort bedeutet dasselbe wie „Verzeichnis“ und wird im Alltag am häufigsten benutzt?", ["Ordner"], "Ordner und Verzeichnis meinen dasselbe. Auf Englisch heißt es folder oder directory.", "Es steht auch im Regal und hat Ringe.")
+cloze("Der Weg zu einer Datei heißt ___, die Endung hinter dem Punkt zeigt den ___.", [["Pfad", "Dateipfad"], ["Dateityp", "Typ", "Dateiformat", "Format"]], "Pfad: wo die Datei liegt. Dateityp: was für eine Datei es ist.", "Der erste Begriff bedeutet auch „kleiner Weg“.")
+mc("Eine Datei heißt „tabelle.xlsx“. Mit welcher Art Programm öffnet man sie?", ["mit einer Tabellenkalkulation", "mit einem Musikplayer", "mit einem Zeichenprogramm", "mit einem Spiel"], 0, "xlsx ist das Format von Excel. Auch LibreOffice Calc kann es öffnen.", "Der Name der Datei hilft.")
+mc("Du änderst nur die Endung von „foto.jpg“ in „foto.mp3“. Was passiert?", ["Aus dem Bild wird keine Musik, die Datei lässt sich nur nicht mehr richtig öffnen.", "Das Bild wird zu einem Lied.", "Die Datei wird größer.", "Die Datei wird automatisch gelöscht."], 0, "Die Endung ist nur ein Hinweis für das Betriebssystem. Der Inhalt bleibt gleich.", "Ändert sich der Inhalt durch einen neuen Namen?")
+mc("Auf dem Schulserver gibt es die Ordner „Tausch“ (alle) und „Eigene Dateien“ (nur du). Wo speicherst du deine unfertige Hausarbeit?", ["in „Eigene Dateien“", "in „Tausch“", "im Papierkorb", "in beiden, unter dem Namen einer Freundin"], 0, "Im Tauschordner können andere die Datei sehen, ändern oder löschen.", "Wer soll sie sehen können?")
+free("Entwirf eine Ordnerstruktur für deine Schulsachen. Schreibe mindestens einen Hauptordner, vier Unterordner und zwei vollständige Pfade zu Dateien auf.", "Hauptordner Schule mit den Unterordnern Deutsch, Mathe, Biologie und Musik. Beispiele für Pfade: Schule/Biologie/einzeller.docx und Schule/Mathe/uebung_terme.pdf", ["Ein Hauptordner und mindestens vier sinnvolle Unterordner", "Zwei richtige Pfade mit Dateinamen und Endung"])
+free("Erkläre jemandem ohne Computererfahrung den Unterschied zwischen Datei, Ordner und Pfad. Nutze einen Vergleich.", "Ein Ordner ist wie ein Schrankfach, eine Datei wie ein Blatt Papier darin. Der Pfad ist die Wegbeschreibung: Schrank, zweites Fach, blaue Mappe, Blatt.", ["Alle drei Begriffe sind richtig erklärt.", "Ein passender Vergleich ist genannt."])
 
 
 def main(out):

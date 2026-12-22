@@ -281,6 +281,41 @@
    "dystop",
    "utopi",
    "science"
+  ],
+  "pictures": [
+   "describing pictures",
+   "picture description",
+   "bildbeschreibung",
+   "foreground",
+   "background"
+  ],
+  "restaurant": [
+   "restaurant",
+   "dialogue",
+   "menu",
+   "ordering food",
+   "waiter"
+  ],
+  "fitness": [
+   "fitness",
+   "sports",
+   "workout"
+  ],
+  "correcting": [
+   "correcting mistakes",
+   "mistake",
+   "fehlerkorrektur",
+   "negative statements",
+   "verneinung"
+  ]
+ },
+ "review": {
+  "words": [
+   "revision"
+  ],
+  "topics": [
+   "present",
+   "comparison"
   ]
  }
 }

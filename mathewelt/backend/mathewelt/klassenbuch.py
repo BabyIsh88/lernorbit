@@ -17,6 +17,7 @@ import json
 import logging
 import re
 import threading
+import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -91,9 +92,13 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
     },
     "chemie": {
         "labor": ["labor", "laborfuehrerschein", "belehrung", "sicherheit", "brenner", "laborgeraete", "gasbrenner"],
+        "trennverfahren": ["trennverfahren", "stofftrennung", "filtrieren", "filtration", "destillation", "destillieren",
+                           "chromatografie", "sedimentieren", "dekantieren", "eindampfen"],
     },
     "biologie": {
         "kennzeichen": ["merkmale des lebens", "kennzeichen", "lebewesen", "lebendig"],
+        "einzeller": ["einzeller", "pantoffeltierchen", "amoebe", "euglena", "augentierchen", "wimpertierchen",
+                      "geisseltierchen", "protozoen"],
     },
     "deutsch": {
         "komma": ["komma", "kommasetzung", "satzzeichen", "zeichensetzung"],
@@ -107,6 +112,12 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
 }
 
 
+# 0.1.53: Fach -> {"words": [...], "topics": [...]}: allgemeine Wiederholung („Repaso“) zählt für die Grundlagenthemen
+REVIEW: dict[str, dict] = {}
+# 0.1.53: (Wort, Fach): eindeutiger Stoff, der auch dann zu diesem Fach zählt, wenn er unter einem anderen eingetragen ist
+ANYWHERE: list[tuple[str, str]] = []
+
+
 def _load_extra_subjects() -> None:
     """0.1.44: Fachnamen und Stichwörter der neuen Fächer stehen neben den Paketen in packs/klassenbuch/<fach>.json."""
     import json
@@ -118,6 +129,10 @@ def _load_extra_subjects() -> None:
             if (w, sid) not in SUBJECT_WORDS:
                 SUBJECT_WORDS.append((w, sid))
         KEYWORDS.setdefault(sid, {}).update(d.get("keywords", {}))
+        if d.get("review"):
+            REVIEW[sid] = d["review"]
+        for w in d.get("anywhere", []):
+            ANYWHERE.append((w, sid))
 
 
 _load_extra_subjects()
@@ -131,6 +146,12 @@ STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", 
 # Lehrstoff ohne Übungsaufgaben: Lektüre (Buch lesen) und Organisatorisches
 LEKTUERE_WORDS = ("kapitel", "lektuere", "lesetagebuch", "buchvorstellung")
 ORGA_WORDS = ("arbeitsplan", "organisatorisches", "klassenleiter", "wandertag", "exkursion", "projekttag", "zeugnis")
+# 0.1.53: gelten nur, wenn kein Thema passt (sonst zählt der Unterrichtsstoff im selben Eintrag)
+ORGA_SOFT = ("schulball", "vergleichen der aufgaben", "besprechung", "wahlaufgaben", "exercise grid", "wissenstand",
+             "wissensstand", "einfuehrung ap", "materialien", "weihnacht", "christmas", "halloween", "techn. zeichnen",
+             "technisches zeichnen", "spontaneinfuehrung")
+TEST_RE = re.compile(r"\b(?:lk|lzk|ka|test|tests|kurztest|kurzkontrolle|lernkontrolle|leistungskontrolle|"
+                     r"lernzielkontrolle|klassenarbeit|vokabeltest)\d*\b")
 
 
 # ------------------------------------------------------------------ Hilfen
@@ -139,7 +160,8 @@ def _fold(s: str) -> str:
     s = (s or "").lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
         s = s.replace(a, b)
-    return s
+    s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))   # „números“ -> „numeros“
+    return re.sub(r"([a-z])\1{2,}", r"\1\1", s)   # Tippfehler „Verzeichnissstruktur“
 
 
 def _stem(w: str) -> str:
@@ -182,6 +204,39 @@ def map_subject(name: str) -> str | None:
     return max(hits)[2] if hits else None
 
 
+def lesson_subject(subject: str, curriculum: str) -> str | None:
+    """Fach einer Stunde. Eindeutiger Stoff, der im falschen Fach steht, zählt zu seinem richtigen Fach."""
+    sid = map_subject(subject)
+    if sid:
+        t = _fold(curriculum)
+        for w, other in ANYWHERE:
+            if w in t:
+                return other
+    return sid
+
+
+def timetable_subjects(m) -> set[str]:
+    """Fächer, die in den letzten vier Wochen im EduPage-Stundenplan standen."""
+    since = (m.clock.today() - timedelta(days=PLAN_DAYS)).isoformat()
+    return {map_subject(r["subject"]) for r in m.db.q("SELECT DISTINCT subject FROM kb_lessons WHERE day>=?",
+                                                      (since,))} - {None}
+
+
+def fits_grade(m, sid: str, timetable: set[str] | None = None) -> bool:
+    """Passt das Fach zur Klasse? 0.1.53: Auch ja, wenn die Schule es früher unterrichtet als der Lehrplan
+    (Fach steht im Stundenplan) und es Themen für diese Klasse gibt, z. B. Sozialkunde in Klasse 7."""
+    from .subjects import in_grade, topic_in_grade
+    grade = m.settings.get("child_grade")
+    if in_grade(sid, grade):
+        return True
+    if sid not in (timetable_subjects(m) if timetable is None else timetable):
+        return False
+    from . import katalog
+    katalog.sync(m)
+    return any(topic_in_grade(r["grade"], grade)
+               for r in m.db.q("SELECT grade FROM subject_topics WHERE subject_id=?", (sid,)))
+
+
 # ------------------------------------------------------------------ Zuordnung
 
 def _targets(m, subject: str) -> list[dict]:
@@ -213,12 +268,19 @@ def _grade_lo(t: dict | None) -> int:
 
 
 def match(m, subject: str, curriculum: str) -> dict | None:
-    """Bestes Thema (und bei Mathe Unterthema) zu einem Lehrstoff-Eintrag oder None."""
+    """Bestes Thema (und bei Mathe Unterthema) zu einem Lehrstoff-Eintrag oder None.
+
+    0.1.53: Themen über der eingestellten Klasse kommen nicht in Frage, für sie gäbe es keine Aufgaben.
+    """
+    from .subjects import topic_in_grade
     words = _words(clean(curriculum))
     if not words:
         return None
     best, score = None, 0
+    grade = m.settings.get("child_grade")
     for t in _targets(m, subject):
+        if not topic_in_grade(t.get("grade", ""), grade):
+            continue
         s = _hits(words, t["keys"])
         s = s + 0.5 * _hits(words, t["name_keys"]) if s else 0
         if s > score or (s and s == score and _grade_lo(t) < _grade_lo(best)):
@@ -237,6 +299,18 @@ def match(m, subject: str, curriculum: str) -> dict | None:
     if sub_best and not tie:
         out.update(sub=sub_best["id"], sub_name=sub_best["name"])
     return out
+
+
+def match_all(m, subject: str, curriculum: str) -> list[dict]:
+    """Wie match(), aber eine allgemeine Wiederholung („Repaso“, „Revision“) gehört zu allen Grundlagenthemen."""
+    mt = match(m, subject, curriculum)
+    if mt:
+        return [mt]
+    rv = REVIEW.get(subject)
+    if not rv or not set(re.findall(r"[a-z]+", _fold(clean(curriculum)))) & set(rv["words"]):
+        return []
+    names = {t["id"]: t["name"] for t in _targets(m, subject)}
+    return [{"topic": t, "topic_name": names[t], "sub": None, "sub_name": None} for t in rv["topics"] if t in names]
 
 
 def _target_id(subject: str, mt: dict) -> str:
@@ -440,35 +514,38 @@ def topics(m) -> list[dict]:
     cfg = m.latest_config()
     names = {r["id"]: r["name"] for r in m.db.q("SELECT id, name FROM subjects")}
     groups: dict[tuple, dict] = {}
-    cache: dict[tuple, dict | None] = {}
+    cache: dict[tuple, list[dict]] = {}
     rows = [r for r in m.db.q("SELECT * FROM kb_lessons WHERE day>=? ORDER BY day", (since,)) if map_subject(r["subject"])]
     books = _book_words(rows)
     for r in rows:
-        sid = map_subject(r["subject"])
+        sid = lesson_subject(r["subject"], r["curriculum"])
         kind = _no_tasks(sid, r["curriculum"], books)
         key = (sid, r["curriculum"])
         if key not in cache:
-            cache[key] = None if kind else match(m, sid, r["curriculum"])
-        mt = cache[key]
-        if kind:
-            gk = (sid, f"#{kind}:{books.get(sid, {}).get('title', '') if kind == 'lektuere' else ''}")
-        else:
-            gk = (sid, _target_id(sid, mt)) if mt else (sid, "?" + clean(r["curriculum"]))
-        g = groups.get(gk)
-        if not g:
-            g = groups[gk] = {"subject_id": sid, "subject_name": names.get(sid, sid), "count": 0, "first": r["day"],
-                              "last": r["day"], "examples": [], "match": None, "status": kind or "unbekannt",
-                              "book": books.get(sid, {}).get("title", "").capitalize() if kind == "lektuere" else None}
-            if mt:
-                g["match"] = {**mt, "target": gk[1],
-                              "label": f"{mt['topic_name']} → {mt['sub_name']}" if mt["sub"] else mt["topic_name"]}
-                g["status"] = ("frei" if _is_active(m, sid, mt, cfg)
-                               else "abgelehnt" if gk in dismissed else "neu")
-        g["count"] += 1
-        g["last"] = r["day"]
-        if r["curriculum"] not in g["examples"]:
-            g["examples"].append(r["curriculum"])
-    order = {"neu": 0, "unbekannt": 1, "frei": 2, "abgelehnt": 3, "lektuere": 4, "orga": 5}
+            cache[key] = [] if kind else match_all(m, sid, r["curriculum"])
+        mts = cache[key]
+        if not mts and not kind:
+            kind = _no_topic_kind(r["curriculum"])
+        for mt in mts or [None]:
+            if kind:
+                gk = (sid, f"#{kind}:{books.get(sid, {}).get('title', '') if kind == 'lektuere' else ''}")
+            else:
+                gk = (sid, _target_id(sid, mt)) if mt else (sid, "?" + clean(r["curriculum"]))
+            g = groups.get(gk)
+            if not g:
+                g = groups[gk] = {"subject_id": sid, "subject_name": names.get(sid, sid), "count": 0, "first": r["day"],
+                                  "last": r["day"], "examples": [], "match": None, "status": kind or "unbekannt",
+                                  "book": books.get(sid, {}).get("title", "").capitalize() if kind == "lektuere" else None}
+                if mt:
+                    g["match"] = {**mt, "target": gk[1],
+                                  "label": f"{mt['topic_name']} → {mt['sub_name']}" if mt["sub"] else mt["topic_name"]}
+                    g["status"] = ("frei" if _is_active(m, sid, mt, cfg)
+                                   else "abgelehnt" if gk in dismissed else "neu")
+            g["count"] += 1
+            g["last"] = r["day"]
+            if r["curriculum"] not in g["examples"]:
+                g["examples"].append(r["curriculum"])
+    order = {"neu": 0, "unbekannt": 1, "frei": 2, "abgelehnt": 3, "lektuere": 4, "orga": 5, "test": 6}
     out = sorted(groups.values(), key=lambda g: g["last"], reverse=True)
     for g in out:
         g["examples"] = g["examples"][-4:]
@@ -505,6 +582,14 @@ def _no_tasks(sid: str, curriculum: str, books: dict) -> str | None:
     return None
 
 
+def _no_topic_kind(curriculum: str) -> str | None:
+    """Eintrag ohne passendes Thema: „test“ (LK, Kurzkontrolle …), „orga“ oder None (hier fehlt wirklich ein Thema)."""
+    t = _fold(clean(curriculum))
+    if TEST_RE.search(t):
+        return "test"
+    return "orga" if any(w in t for w in ORGA_SOFT) else None
+
+
 # ------------------------------------------------------------------ Gewichtung (außer Mathe)
 
 WEIGHT_MAX, WEIGHT_HALF_DAYS = 4.0, 21  # gerade dran: 4-mal so oft; der Vorsprung halbiert sich alle 3 Wochen
@@ -521,7 +606,7 @@ def class_weight(last: str | None, today: date) -> float:
 def _last_in_class(m, groups=None) -> dict[tuple, str]:
     out: dict[tuple, str] = {}
     for g in groups if groups is not None else topics(m):
-        if g["subject_id"] != "mathe" and g["match"] and g["status"] not in ("lektuere", "orga"):
+        if g["subject_id"] != "mathe" and g["match"] and g["status"] not in ("lektuere", "orga", "test"):
             k = (g["subject_id"], g["match"]["target"])
             out[k] = max(out.get(k, ""), g["last"])
     return out
@@ -1022,10 +1107,9 @@ def plan_proposal(m) -> list[dict]:
             days.setdefault(sid, set()).add(wd)
     week = proposal_week(today)
     out = []
-    from .subjects import in_grade
     for row in m.db.q("SELECT id, name, enabled FROM subjects WHERE archived=0 AND id!='mathe' ORDER BY sort, id"):
         sid = row["id"]
-        if sid not in days or not (row["enabled"] or in_grade(sid, m.settings.get("child_grade"))):
+        if sid not in days or not (row["enabled"] or fits_grade(m, sid, set(days))):
             continue
         practice = {(wd + 1) % 5 if wd < 4 else 0 for wd in days[sid]}
         current = lernwelt.plan_for(m, sid, week)
@@ -1049,11 +1133,8 @@ def auto_subjects(m, user: str = "Klassenbuch", notify: bool = True) -> list[str
     Solange kein Thema zum Unterrichtsstoff passt, wartet das Fach auf den nächsten Abruf.
     """
     from . import lernwelt
-    from .subjects import in_grade
     done_before = set(m.db.get_meta("kb_faecher_auto") or [])
-    since = (m.clock.today() - timedelta(days=PLAN_DAYS)).isoformat()
-    in_plan = {map_subject(r["subject"]) for r in m.db.q("SELECT DISTINCT subject FROM kb_lessons WHERE day>=?", (since,))}
-    grade = m.settings.get("child_grade")
+    in_plan = timetable_subjects(m)
     rows = {r["id"]: r for r in m.db.q("SELECT id, name, enabled FROM subjects WHERE archived=0 AND id!='mathe'")}
     handled = set(done_before)
     for sid, r in rows.items():
@@ -1063,8 +1144,8 @@ def auto_subjects(m, user: str = "Klassenbuch", notify: bool = True) -> list[str
         d = json.loads(a["details"] or "{}")
         if d.get("enabled") is False:
             handled.add(d.get("subject"))   # von Hand ausgeschaltet: bleibt aus
-    todo = [sid for sid in sorted(in_plan - {None, "mathe"}) if sid in rows and sid not in handled
-            and in_grade(sid, grade)]
+    todo = [sid for sid in sorted(in_plan - {"mathe"}) if sid in rows and sid not in handled
+            and fits_grade(m, sid, in_plan)]
     out: list[str] = []
     if todo:
         new_topics = [g for g in topics(m) if g["status"] == "neu" and g["subject_id"] in todo]

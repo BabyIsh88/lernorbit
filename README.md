@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.52-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.53-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -45,7 +45,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 |---|---|
 | Lehrplan | Thüringen, Gymnasium, Klasse 5–12 (Regelschule und weitere Bundesländer geplant) |
 | Fächer | 20 Fächer: Mathematik (Klasse 5–12); Deutsch, Englisch, Französisch, Latein, Russisch, Spanisch, Italienisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben bis Klasse 12, Musik und MBI bis 10); Mensch – Natur – Technik (5/6); Sozialkunde, Wirtschaft und Recht, Informatik (9 bis 12). Es erscheinen nur die Fächer der eingestellten Klasse |
-| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 24.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 51 Aufgabenarten mit Zufallswerten |
+| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 24.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 54 Aufgabenarten mit Zufallswerten |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -158,7 +158,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Bildhilfen | Zum Hinweis Bruchkreise und -streifen, Punktefeld beim Einmaleins, Zahlenstrahl bei negativen Zahlen |
 | Fehlerheft | Was beim ersten Versuch falsch war, kommt nach 1, 3 und 7 Tagen wieder: in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten. Erst nach drei richtigen Runden ausgebügelt, bei einem Fehler wieder von vorn, nach 3 Fehlversuchen gibt die App auf, ebenso nach 4 Wochen, wenn es noch nie geklappt hat (spätestens nach 8 Wochen). Fast Ausgebügeltes kommt zuerst dran (bis 4 pro Tag und Fach, einstellbar; fällige Einträge kommen auch, wenn ihr Thema heute nicht im Plan steht) |
 | Lehrstoff der Woche | Unterthemen nennen (z. B. `Ausmultiplizieren:leicht, Zusammenfassen`): sie werden eingeschaltet und bekommen einen festen Anteil des Mathe-Tagestrainings (Standard 25 %, mindestens 2 Aufgaben, höchstens die Hälfte; einstellbar 0–50 %, ein eigener Tagesplan hat Vorrang). Optional aus einem `input_text`-Helfer in Home Assistant |
-| Klassenbuch (EduPage) | Optional: Lehrstoff aus EduPage (Schüler- oder Elternkonto) für das ganze Schuljahr, danach werktags ab 15 Uhr. Zuordnung zu Thema bzw. Mathe-Unterthema, je Thema „wie oft, zuletzt“. Vorschlag mit Knopf oder automatisch freischalten (Ereignis `mathewelt_klassenbuch`). **Fächer automatisch** (ab 0.1.47, Standard, abschaltbar): Ein Fach, das in den letzten vier Wochen im Stundenplan stand und zur Klasse passt, wird nach dem Abruf eingeschaltet, mit den Themen, die schon dran waren, und einem Lernplan am Tag nach der Stunde. Jedes Fach nur einmal: Schaltest du es danach aus, bleibt es aus. **Mathe automatisch** (Standard, abschaltbar): Nach jedem Abruf wird der Mathe-Stoff der letzten 7 Tage ohne Freigabe Lehrstoff der Woche, mit Festigen und Wiederholung wie im Wochenvorschlag (Ereignis `mathewelt_klassenbuch_mathe`); ohne Mathe-Stoff (Ferien) bleibt alles, wie es ist, und Lehrstoff von Hand oder aus dem Textfeld ist dann aus. Ausgeschaltet gilt der **Mathe-Wochenvorschlag** freitags nach dem Abruf: Schwerpunkt (Stoff der letzten Woche, dreifach), Festigen (Unterrichtsstoff des ganzen Schuljahrs, bei dem von den letzten 15 Aufgaben unter 80 % beim ersten Versuch richtig waren, 1,5- bis 2,5-fach, höchstens 6, die unsichersten zuerst; älterer Stoff nur, wenn eingeschaltet; fällt weg, sobald es sitzt) und Wiederholung (vor 2–4 Wochen), neue Unterthemen auf „leicht“; einzeln abwählbar, Stufe wählbar, gilt erst nach „Übernehmen“ (Ereignis `mathewelt_klassenbuch_vorschlag`). **Auch unter der Woche**: Nach „Jetzt abrufen“ oder mit „Mathe-Vorschlag auch unter der Woche“ kommt bei neuem Mathe-Stoff ein Vorschlag für die laufende Woche, neue Themen markiert, gilt nach „Übernehmen“ sofort. **Lernplan nach Stundenplan**: jedes Fach am Schultag nach der Stunde, mit einem Knopf übernehmen. In den anderen Fächern zählt, wie lange ein Thema her ist: gerade dran etwa viermal so oft wie altes oder nie eingetragenes, der Vorsprung halbiert sich alle drei Wochen; Unterrichtsstoff des ganzen Schuljahrs mit vielen Fehlern kommt zusätzlich 1,5- bis 2,5-mal so oft, bis er sitzt (abschaltbar), Anteil je Thema sichtbar |
+| Klassenbuch (EduPage) | Optional: Lehrstoff aus EduPage (Schüler- oder Elternkonto) für das ganze Schuljahr, danach werktags ab 15 Uhr. Zuordnung zu Thema bzw. Mathe-Unterthema, je Thema „wie oft, zuletzt“. Vorschlag mit Knopf oder automatisch freischalten (Ereignis `mathewelt_klassenbuch`). **Fächer automatisch** (ab 0.1.47, Standard, abschaltbar): Ein Fach, das in den letzten vier Wochen im Stundenplan stand und zur Klasse passt, wird nach dem Abruf eingeschaltet, mit den Themen, die schon dran waren, und einem Lernplan am Tag nach der Stunde. Jedes Fach nur einmal: Schaltest du es danach aus, bleibt es aus. **Mathe automatisch** (Standard, abschaltbar): Nach jedem Abruf wird der Mathe-Stoff der letzten 7 Tage ohne Freigabe Lehrstoff der Woche, mit Festigen und Wiederholung wie im Wochenvorschlag (Ereignis `mathewelt_klassenbuch_mathe`); ohne Mathe-Stoff (Ferien) bleibt alles, wie es ist, und Lehrstoff von Hand oder aus dem Textfeld ist dann aus. Ausgeschaltet gilt der **Mathe-Wochenvorschlag** freitags nach dem Abruf: Schwerpunkt (Stoff der letzten Woche, dreifach), Festigen (Unterrichtsstoff des ganzen Schuljahrs, bei dem von den letzten 15 Aufgaben unter 80 % beim ersten Versuch richtig waren, 1,5- bis 2,5-fach, höchstens 6, die unsichersten zuerst; älterer Stoff nur, wenn eingeschaltet; fällt weg, sobald es sitzt) und Wiederholung (vor 2–4 Wochen), neue Unterthemen auf „leicht“; einzeln abwählbar, Stufe wählbar, gilt erst nach „Übernehmen“ (Ereignis `mathewelt_klassenbuch_vorschlag`). **Auch unter der Woche**: Nach „Jetzt abrufen“ oder mit „Mathe-Vorschlag auch unter der Woche“ kommt bei neuem Mathe-Stoff ein Vorschlag für die laufende Woche, neue Themen markiert, gilt nach „Übernehmen“ sofort. **Lernplan nach Stundenplan**: jedes Fach am Schultag nach der Stunde, mit einem Knopf übernehmen. In den anderen Fächern zählt, wie lange ein Thema her ist: gerade dran etwa viermal so oft wie altes oder nie eingetragenes, der Vorsprung halbiert sich alle drei Wochen; Unterrichtsstoff des ganzen Schuljahrs mit vielen Fehlern kommt zusätzlich 1,5- bis 2,5-mal so oft, bis er sitzt (abschaltbar), Anteil je Thema sichtbar Ab 0.1.53: keine Themen über der eingestellten Klasse, Tests (LK, Kurzkontrolle …) und Organisatorisches gelten nicht als Lücke, und „Fehlende Themen kopieren“ gibt alle Einträge ohne passendes Thema als Text aus. |
 | Fehlerarten | Erkannte Muster wie Zahlendreher, Vorzeichen, Minus vor der Klammer, Komma verschoben, mit echten Beispielen und einem Tipp für zu Hause |
 | Abzeichen | 77 Abzeichen mit eigener Grafik plus „Profi“ je Thema (Sterne, Serien, Lerntage, Wochenende, Fehlerheft, Blitzrunde, Probearbeit, Wochenziele, Allrounder, Gipfelstürmer, Vielseitig, Universalgenie, Volltreffer mit allen 6 Fächern an einem Tag, Alleskönner, Alles erledigt, Sterne aller Fächer, Ein Jahr dabei, Themen-Sammler, Abzeichen-Sammler …). Je eingeschaltetem Fach zehn eigene: erster Stern, 10, 25, 50 und 100 Sterne, eine Serie fehlerfrei, 3 und 6 Themen entdeckt, 3 Profi-Themen, 5 Fehler ausgebügelt. „Profi“ gibt es für 10 richtige hintereinander in einem Thema, in jedem Fach. Fehlerheft und „Fleißig“ zählen alle Fächer; ohne Einfluss auf Sterne |
 | Probe-Klassenarbeit | Freiwillig, Thema wählen: 10 Aufgaben (3 leicht, 4 mittel, 3 schwer), 20 Minuten, ein Versuch pro Aufgabe, keine Hilfe und keine Rückmeldung während der Arbeit. Danach Note, Auswertung pro Unterthema und Fehler mit Lösungsweg. Keine Sterne, kein Einfluss auf die Stufen |
@@ -203,9 +203,13 @@ Seit 0.1.50 reichen die Fächer **bis Klasse 12** (Musik und MBI bis Klasse 10, 
 | Wirtschaft und Recht | **11/12:** Soziale Marktwirtschaft, Wirtschaftsziele und Zielbeziehungen (51), Strukturwandel, Marktversagen und Nachhaltigkeit (49), Kreislaufmodell, Bruttoinlandsprodukt und Multiplikator (53), Konjunktur, Wirtschaftspolitik und Staatshaushalt (52), Unternehmen, Rechtsformen, Kosten und Gewinnschwelle (55), Marketing, Marktformen und Preisbildung (50), Investition, Finanzierung, Bilanz und Erfolg (59), Vertragslehre und Pflichtverletzungen beim Kauf (64) |
 | Informatik | **11/12:** Formale Sprachen, Grammatiken und endliche Automaten (72), Turingmaschine, Berechenbarkeit und Komplexität (59), Rechnerarchitektur und Zahldarstellung (67), Digitaltechnik: Logikgatter, Flipflops und Addierwerke (81), Such- und Sortieralgorithmen, Rekursion (59), Dynamische Datenstrukturen, Graphen und Objektorientierung (64), Schichtenmodell, Routing und moderne Verschlüsselung (66), Wissensbasierte Systeme und maschinelles Lernen (66) |
 
+Seit 0.1.53 gibt es außerdem **elf Themen direkt aus dem Schulalltag** in Klasse 7 (zusammen 546 Aufgaben): Fallanalyse,
+Regeln und gemeinsames Entscheiden (Sozialkunde), Bilder beschreiben, Restaurant-Dialoge, Sporttexte und Fehlerkorrektur
+(Englisch), Einzeller (Biologie), Notennamen mit Notenbild (Musik), Verzeichnisstrukturen (MBI) und Entscheidungen (Ethik).
+
 Seit 0.1.43 haben viele Themen zusätzlich **Zufallsaufgaben**: Ein Generator baut die Aufgabe bei jedem Stellen mit
 neuen Werten, geprüft wird genau wie in Mathe. Im Aufgabenkatalog stehen sie mit einem Beispiel und lassen sich
-einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
+einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11, Musik 3 (ab 0.1.53).
 
 | Fach | Zufallsaufgaben (0.1.43) |
 |---|---|
@@ -214,6 +218,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | Geografie | Maßstab (beide Richtungen), Ortszeit über Längengrade, Lage im Gradnetz, Klimadaten auswerten, Temperatur in der Höhe, Bevölkerungsdichte, natürliches Wachstum |
 | Biologie | Vergrößerung am Mikroskop, Beine von Insekten und Spinnen, Vermehrung von Bakterien, Energiegehalt von Lebensmitteln, Herz und Blut |
 | Deutsch | Präteritum, Perfekt/Plusquamperfekt/Futur I, Leitformen, Konjunktiv I und II, Steigerung, Aktiv → Passiv, Satzglieder, Wortarten, Personalpronomen, Komma bei Nebensätzen |
+| Musik | Noten im Violin- und Bassschlüssel lesen, auch mit Hilfslinien und Vorzeichen (0.1.53) |
 
 ### Mathematik (149 Aufgabentypen)
 
@@ -336,7 +341,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Magnetismus und Elektromotor | 24 |
 | 7–8 | Experimente und Versuchsprotokoll | 49 |
 
-### Biologie (1.235 Aufgaben)
+### Biologie (1.286 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -352,8 +357,9 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Sinnesorgane und Nervensystem | 24 |
 | 7–8 | Ernährung und Verdauung | 24 |
 | 7–8 | Pubertät, Sexualität und Verhütung | 24 |
+| 7–8 | Einzeller: Pantoffeltierchen, Amöbe, Euglena | 51 |
 
-### Englisch (1.562 Aufgaben)
+### Englisch (1.758 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -371,6 +377,10 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Frageanhängsel (question tags) | 50 |
 | 7–8 | -ing-Formen: Gerund und present participle | 51 |
 | 7–8 | Wortschatz: Schule, Medien, Umwelt, UK und USA | 57 |
+| 7–8 | Describing pictures: Bilder beschreiben | 51 |
+| 7–8 | At the restaurant: Dialoge führen | 48 |
+| 7–8 | Fitness and sports: Texte lesen und Wortschatz | 48 |
+| 7–8 | Correcting mistakes: Fehler finden und verbessern | 49 |
 
 ### Spanisch (2. Fremdsprache) (1.411 Aufgaben)
 
@@ -404,7 +414,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Reichsgründung und Deutsches Kaiserreich | 48 |
 | 7–8 | Imperialismus und Erster Weltkrieg | 49 |
 
-### Ethik (1.486 Aufgaben)
+### Ethik (1.537 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -420,8 +430,9 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Mensch, Natur und Technik | 49 |
 | 7–8 | Umweltethik und Verantwortung für die Natur | 49 |
 | 7–8 | Wahrnehmung, Urteile und Vorurteile | 49 |
+| 7–8 | Entscheidungen treffen: von Gewohnheit bis Gewissensfrage | 51 |
 
-### Musik (1.116 Aufgaben)
+### Musik (1.166 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -437,8 +448,9 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Barock: Bach und das Concerto grosso | 48 |
 | 7–8 | Wiener Klassik | 48 |
 | 7–8 | Musiktheater und Opernhaus | 49 |
+| 7–8 | Notennamen lesen und erweitern | 50 |
 
-### Medienbildung und Informatik (MBI) (955 Aufgaben)
+### Medienbildung und Informatik (MBI) (1.005 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
@@ -454,6 +466,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Eingebettete Systeme: Sensoren und Aktoren | 49 |
 | 7–8 | Algorithmen und Struktogramme | 49 |
 | 7–8 | Datenbanken und Datenmodelle | 49 |
+| 7–8 | Verzeichnisstrukturen: Dateien, Ordner und Pfade | 50 |
 ### Französisch (2. Fremdsprache) (1.457 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
@@ -518,10 +531,13 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11.
 | 7–8 | Vergangenheit: passato prossimo | 50 |
 | 7–8 | Landeskunde Italien: Städte, Geografie, Feste, Persönlichkeiten | 51 |
 
-### Sozialkunde (ab Klasse 9) (952 Aufgaben)
+### Sozialkunde (ab Klasse 9, drei Themen ab Klasse 7) (1.100 Aufgaben)
 
 | Klasse | Thema | Aufgaben |
 |---|---|---|
+| 7–8 | Fallanalyse: einen Fall Schritt für Schritt untersuchen | 50 |
+| 7–8 | Regeln und ihre Funktionen | 48 |
+| 7–8 | Gemeinsam entscheiden: Interessen, Abstimmung, Kompromiss | 50 |
 | 9–10 | Grundgesetz und Grundrechte | 54 |
 | 9–10 | Demokratie und Verfassungsprinzipien | 51 |
 | 9–10 | Wahlen in Deutschland | 50 |

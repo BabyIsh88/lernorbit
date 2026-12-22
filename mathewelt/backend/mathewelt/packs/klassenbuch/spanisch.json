@@ -19,7 +19,8 @@
    "numero",
    "zahlen",
    "vorstellen",
-   "begruess"
+   "begruess",
+   "numeros"
   ],
   "presente": [
    "presente",
@@ -43,7 +44,9 @@
    "ropa",
    "kleidung",
    "comparac",
-   "vergleich"
+   "vergleich",
+   "amigo",
+   "amigos"
   ],
   "escuela": [
    "escuela",
@@ -304,6 +307,15 @@
    "cybermobbing",
    "pressefreiheit",
    "kuenstliche intelligenz"
+  ]
+ },
+ "review": {
+  "words": [
+   "repaso"
+  ],
+  "topics": [
+   "grundlagen",
+   "presente"
   ]
  }
 }
