@@ -23,6 +23,7 @@ from .db import Database
 from .subjects import MATH
 from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, generator_fits_grade, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
 from . import badges as abzeichen
+from . import ferien
 from . import review as fehlerheft
 from .planner import allocate
 
@@ -82,6 +83,7 @@ DEFAULT_SETTINGS = {
     "etappen": 3,  # 0.1.36: Mathe-Tagestraining in so viele Etappen teilen (0 = aus)
     "review_per_day": 4,  # Fehlerheft (0.1.31: 4 statt 3): höchstens so viele Wiederholungen pro Tagestraining (0 = aus)
     "ferien_fitness": True,  # 0.1.37: freiwillige Ferien-Fitness an Ferientagen Mo–Fr (ohne Stern, mit Abzeichen)
+    "ferien_einstimmen": 2,  # 0.1.51: so viele letzte Ferientage (Mo–Fr) sind wieder normale Lerntage (0 = aus)
     "ferien_minuten": 10,  # 0.1.37: so lange etwa (5, 10 oder 15 Minuten)
 }
 
@@ -149,7 +151,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.50"
+APP_VERSION = "0.1.51"
 
 
 class MathError(Exception):
@@ -383,7 +385,7 @@ class Mathewelt:
     def update_settings(self, changes: dict, user: str) -> dict:
         allowed = {"holidays_free", "holiday_entities", "workday_entity", "lehrstoff_entity", "blitz_seconds", "blitz_levels", "names",
                    "reward_name", "child_grade", "review_previous", "review_per_day", "klassenbuch_auto", "klassenbuch_faecher_auto", "klassenbuch_gewichtung", "klassenbuch_mathe_taeglich", "klassenbuch_mathe_auto", "fach_anzahl_auto", "mathe_anzahl_auto",
-                   "eltern_wort", "ha_praefix", "lehrstoff_anteil", "etappen", "ferien_fitness", "ferien_minuten"}
+                   "eltern_wort", "ha_praefix", "lehrstoff_anteil", "etappen", "ferien_fitness", "ferien_minuten", "ferien_einstimmen"}
         bad = set(changes) - allowed
         if bad:
             raise MathError(f"Diese Einstellungen können nicht geändert werden: {', '.join(sorted(bad))}")
@@ -393,6 +395,8 @@ class Mathewelt:
             changes = {**changes, "ferien_fitness": bool(changes["ferien_fitness"])}
         if "ferien_minuten" in changes and changes["ferien_minuten"] not in (5, 10, 15):
             raise MathError("Ferien-Fitness dauert 5, 10 oder 15 Minuten.")
+        if "ferien_einstimmen" in changes and changes["ferien_einstimmen"] not in (0, 1, 2, 3, 4, 5):
+            raise MathError("Einstimmen auf die Schule: 0 bis 5 Tage.")
         if "blitz_levels" in changes and changes["blitz_levels"] not in ("klein", "gross"):
             raise MathError("Blitzrunde: kleines oder großes Einmaleins wählen.")
         grade_changed = False
@@ -2945,6 +2949,14 @@ class Mathewelt:
         self.db.set_meta("holiday_auto", {"day": today, "entities": found})
         return found
 
+    def einstimm_tage(self, state: dict | None) -> list[date]:
+        """0.1.51: letzte Ferientage, an denen wieder gelernt wird (aus den Daten des Ferien-Sensors)."""
+        span = ferien.zeitraum(state)
+        if not span:
+            return []
+        frei = {date.fromisoformat(r["day"]) for r in self.free_days(*span) if r["source"] == "manual"}
+        return ferien.einstimm_tage(*span, int(self.settings.get("ferien_einstimmen") or 0), frei)
+
     def sync_holidays(self) -> None:
         """Ferien/Feiertag für heute aus HA übernehmen (C1: lernfrei)."""
         if not self.ha:
@@ -2957,7 +2969,7 @@ class Mathewelt:
             st = self.ha.get_state(ent)
             if st is None or st.get("state") in ("unknown", "unavailable"):
                 complete = False
-            elif st.get("state") == "on":
+            elif st.get("state") == "on" and today not in self.einstimm_tage(st):
                 reasons.append("Schulferien")
         wd_ent = s.get("workday_entity")
         if wd_ent and today.weekday() < 5:
@@ -2968,6 +2980,8 @@ class Mathewelt:
                 reasons.append("Feiertag")
         if not reasons and not complete:
             return
+        if self.db.one("SELECT 1 FROM free_days WHERE day=? AND source='manual'", (today.isoformat(),)):
+            return  # 0.1.51: ein selbst eingetragener freier Tag bleibt, wie er ist
         if reasons:
             self.set_free_day(today, True, " und ".join(dict.fromkeys(reasons)), "system", "ha")
         else:
