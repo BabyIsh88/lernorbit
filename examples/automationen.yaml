@@ -159,7 +159,7 @@
     - action: notify.mobile_app_ELTERN
       data:
         title: "Mathewelt: noch nicht im Unterricht"
-        message: "Gemeldet: {{ trigger.event.data.unterthema }}. Freigeben im Elternbereich unter Übersicht."
+        message: "Gemeldet: {{ trigger.event.data.unterthema }}. Freigeben im Elternbereich unter Heute."
 
 # ---------------------------------------------------------------- Lernorbit: alle Fächer (ab 0.1.7)
 

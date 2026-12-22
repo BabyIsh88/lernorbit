@@ -7,25 +7,26 @@ import { boardAnswerText } from "./board.js";
 
 const kidGen = () => gen(names.child) || "den";
 
+// 0.1.52: vier Reiter, darunter die zugehörigen Seiten. Alle bisherigen Adressen gelten weiter.
 const TABS = [
-  ["uebersicht", "🏠", "Übersicht"], ["faecher", "📚", "Fächer & Lernplan"], ["ergebnisse", "📊", "Ergebnisse"],
-  ["sterne", "⭐", "Sterne & Belohnungen"], ["berichte", "📝", "Wochenberichte"], ["noten", "🎓", "Schulnoten"], ["einstellungen", "⚙️", "Einstellungen"],
+  ["🏠", "Heute", [["uebersicht", "Überblick"], ["sterne", "Sterne & Belohnungen"]]],
+  ["📅", "Planen", [["kalender", "Kalender"], ["faecher", "Fächer & Lernplan"], ["themen", "Mathe-Themen"]]],
+  ["📊", "Auswertung", [["ergebnisse", "Ergebnisse"], ["berichte", "Wochenberichte"], ["noten", "Schulnoten"]]],
+  ["⚙️", "Einstellungen", [["einstellungen", "Einstellungen"]]],
 ];
 const LEVEL = { auto: "automatisch", 1: "leicht", 2: "mittel", 3: "schwer" };
 
 export function parentNav(active) {
   const nav = h("nav", { class: "ptabs eb-tabs", "aria-label": "Elternbereich" },
-    TABS.map(([id, ico, label]) => h("a", { href: `#/eltern/${id}`, class: id === active ? "on" : "", "aria-current": id === active ? "page" : null },
-      h("span", { class: "eb-tab-ico", "aria-hidden": "true" }, ico), label)));
-  // Auf dem Handy passt die Leiste nicht ganz: den aktiven Reiter in die Mitte schieben, sobald sie angezeigt wird.
-  let tries = 0;
-  const center = () => {
-    const on = nav.querySelector("a.on");
-    if (!nav.isConnected || !on) { if (++tries < 120) requestAnimationFrame(center); return; }
-    if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
-  };
-  requestAnimationFrame(center);
-  return nav;
+    TABS.map(([ico, label, pages]) => {
+      const on = pages.some(([id]) => id === active);
+      return h("a", { href: `#/eltern/${pages[0][0]}`, class: on ? "on" : "", "aria-current": on ? "page" : null },
+        h("span", { class: "eb-tab-ico", "aria-hidden": "true" }, ico), label);
+    }));
+  const pages = (TABS.find(([, , list]) => list.some(([id]) => id === active)) || TABS[0])[2];
+  const sub = pages.length > 1 ? h("nav", { class: "eb-subnav", "aria-label": "Seiten in diesem Bereich" }, pages.map(([id, label]) =>
+    h("a", { href: `#/eltern/${id}`, class: id === active ? "on" : "", "aria-current": id === active ? "page" : null }, label))) : null;
+  return sub ? [nav, sub] : [nav];
 }
 
 // ---------------------------------------------------------------- Bausteine
@@ -52,7 +53,7 @@ function section(title, intro, id) {
 }
 
 /** Eingabefeld mit Beschriftung darüber und kurzer Erklärung darunter. */
-function field(label, input, hint) {
+export function field(label, input, hint) {
   return h("label", { class: "eb-field" }, h("span", { class: "eb-label" }, label), input, hint ? h("span", { class: "eb-hint" }, hint) : null);
 }
 
@@ -60,7 +61,7 @@ function field(label, input, hint) {
  * Führt die Aktion eines Knopfs aus: Der Knopf ist währenddessen gesperrt und zeigt danach kurz „✓ …“.
  * fn darf false liefern (abgebrochen) oder einen Text für die Meldung.
  */
-async function run(btn, fn, done = "Gespeichert") {
+export async function run(btn, fn, done = "Gespeichert") {
   if (!btn || btn.disabled) return;
   const label = btn.textContent;
   btn.disabled = true;
@@ -80,7 +81,7 @@ async function run(btn, fn, done = "Gespeichert") {
   }
 }
 
-const btn = (label, fn, opts = {}) => h("button", { class: `btn sm ${opts.kind || ""}`.trim(), type: "button",
+export const btn = (label, fn, opts = {}) => h("button", { class: `btn sm ${opts.kind || ""}`.trim(), type: "button",
   onclick: (e) => run(e.currentTarget, fn, opts.done) }, label);
 
 const rate = (a, b) => (b ? `${pct(a, b)} %` : "–");
@@ -121,7 +122,7 @@ function topicTable(stats) {
     h("tbody", {}, rows)));
 }
 
-// ---------------------------------------------------------------- Übersicht
+// ---------------------------------------------------------------- Heute
 
 export async function pOverview(root) {
   const [o, kb] = await Promise.all([api("parent/overview"), api("parent/klassenbuch").catch(() => null)]);
@@ -134,31 +135,15 @@ export async function pOverview(root) {
 
   root.append(summaryTiles(o, main, todayText), todoCard(o, kb));
 
-  root.append(section("Heute und diese Woche"));
-  if (o.lernwelt) root.append(todayCard(o.lernwelt));
-  if (o.goals) root.append(goalsCard(o.goals, "Wochenziele"));
-  root.append(h("div", { class: "card" }, h("h2", {}, "Diese Woche"),
-    h("p", { class: "small muted" }, "Jede Serie mit Ergebnis. „Erstversuch“ zählt, was gleich beim ersten Mal richtig war. Tippe auf den Tag für alle Aufgaben."),
-    sessionTable(o.week)));
-
-  root.append(section("Lernplan steuern", "Was gerade in der Schule dran ist und was pausiert ist. Weitere Stellschrauben findest du unter „Fächer & Lernplan“."));
-  root.append(lehrstoffCard(o.lehrstoff || {}));
+  // Pausierte Themen brauchen eine Entscheidung und stehen deshalb direkt unter „Wartet auf dich“
   root.append(h("div", { id: "eb-pausiert" },
     o.not_taught && o.not_taught.length ? notTaughtCard(o.not_taught) : null,
     o.fach_not_taught && o.fach_not_taught.length ? fachNotTaughtCard(o.fach_not_taught) : null));
-
-  root.append(section("Lernstand", `Wo ${kid(false)} sicher ist und wo es noch hakt.`));
-  if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft, o.fach_fehlerheft));
-  root.append(h("div", { class: "card" }, h("h2", {}, "Themen der letzten 4 Wochen"),
-    h("p", { class: "small muted" }, "Erfolgsquote im ersten Versuch und nach der Nachbearbeitung. Der Trend vergleicht mit den 4 Wochen davor."),
-    topicTable(o.stats_4w)));
-  root.append(errorTypesCard(o.error_types_4w || [], "Fehlerarten (4 Wochen)"));
-  if (o.badges) {
-    root.append(h("div", { class: "card" }, h("h2", {}, "Abzeichen"),
-      o.badges.length ? h("div", { class: "badge-strip" }, o.badges.map((b) => h("div", { class: "badge-item", title: b.how, style: { width: "96px" } },
-        badgeSVG(b, 48), h("div", { class: "bname" }, b.name), h("div", { class: "bhow" }, fmtDate(b.earned_at.slice(0, 10))))))
-        : empty("🏅", `${kid()} hat noch keine Abzeichen.`, "Das erste gibt es für den ersten Stern.")));
-  }
+  if (o.lernwelt) root.append(todayCard(o.lernwelt));
+  root.append(h("div", { class: "card" }, h("h2", {}, "Diese Woche"),
+    h("p", { class: "small muted" }, "„Erstversuch“ zählt, was gleich beim ersten Mal richtig war. Tippe auf den Tag für alle Aufgaben."),
+    sessionTable(o.week)));
+  if (o.goals) root.append(goalsCard(o.goals, "Wochenziele"));
   root.append(h("p", { class: "eb-status small muted" },
     h("span", { class: "eb-dot " + (o.ha_connected ? "ok" : "off"), "aria-hidden": "true" }),
     o.ha_connected ? "Home Assistant verbunden: Sensoren und Benachrichtigungen sind aktiv." : "Home Assistant nicht verbunden (Vorschau oder Entwicklung): keine Sensoren und Benachrichtigungen."));
@@ -205,7 +190,7 @@ function todoCard(o, kb) {
   if (o.reviews) items.push(["✍️", `${o.reviews} freie Antwort${o.reviews === 1 ? "" : "en"} zu prüfen`, "Erst danach zählt die Serie.", "#/eltern/pruefen", "Jetzt prüfen"]);
   const paused = (o.not_taught || []).length + (o.fach_not_taught || []).length;
   if (paused) items.push(["⏸️", `${paused} ${paused === 1 ? "Thema" : "Themen"} pausiert`, `${kid()} hat „Hatten wir noch nicht“ gemeldet. Freigeben, sobald es im Unterricht dran war.`, "#eb-pausiert", "Ansehen"]);
-  if (o.lehrstoff && o.lehrstoff.error) items.push(["⚠️", "Lehrstoff aus Home Assistant nicht übernommen", o.lehrstoff.error, "#eb-lehrstoff", "Ansehen"]);
+  if (o.lehrstoff && o.lehrstoff.error) items.push(["⚠️", "Lehrstoff aus Home Assistant nicht übernommen", o.lehrstoff.error, "#/eltern/kalender", "Ansehen"]);
   if (kb && kb.configured) {
     if (kb.math_proposal && kb.math_proposal.status === "offen") items.push(["🧮", "Mathe-Wochenvorschlag aus dem Klassenbuch", "Wartet auf deine Entscheidung.", "#/eltern/faecher", "Ansehen"]);
     const fresh = (kb.topics || []).filter((g) => g.status === "neu").length;
@@ -249,7 +234,7 @@ function errorTypesCard(types, title) {
 const LEVEL_WORD = { 1: "leicht", 2: "mittel", 3: "schwer", auto: "automatisch" };
 
 /** Lehrstoff der Woche: was gerade in der Schule dran ist, kommt öfter (und auf Wunsch auf einer festen Stufe). */
-function lehrstoffCard(l) {
+export function lehrstoffCard(l) {
   if (l.auto) return lehrstoffAutoCard(l);   // 0.1.33: kommt aus dem EduPage-Klassenbuch, nichts von Hand
   const input = h("input", { type: "text", value: l.text || "", placeholder: "z. B. Ausmultiplizieren:leicht, Zusammenfassen", style: { width: "100%" } });
   const info = h("div", {});
@@ -387,7 +372,8 @@ export async function pResults(root) {
       h("p", { class: "small muted" }, "„Erstversuch“: gleich richtig. „Nach Nachbearbeitung“: am Ende richtig. Die Stufe zeigt, wie schwer die Aufgaben gerade sind."), topicTable(stats.topics)));
     box.append(errorTypesCard(stats.error_types || [], "Fehlerarten"));
   }
-  await load();
+  const [, o] = await Promise.all([load(), api("parent/overview")]);
+  if (o.fehlerheft) root.append(fehlerheftCard(o.fehlerheft, o.fach_fehlerheft));
   root.append(await blitzCardParent());
 }
 
@@ -395,7 +381,7 @@ async function blitzCardParent() {
   const b = await api("parent/blitz");
   const card = h("div", { class: "card" }, h("h2", {}, "⚡ Blitzrunde Einmaleins"),
     h("p", { class: "small muted" }, `Freiwillig, ohne Sterne, ${b.seconds} Sekunden. Rekord: ${b.best ? b.best.correct + " richtig (" + fmtDate(b.best.day, true) + ")" : "noch keiner"}.`));
-  if (!b.rounds.length) { card.append(empty("⚡", `${kid()} hat noch keine Blitzrunde gespielt.`, "Die Blitzrunde ist freiwillig und erscheint beim Kind unter „Blitzrunde“.")); return card; }
+  if (!b.rounds.length) { card.append(empty("⚡", `${kid()} hat noch keine Blitzrunde gespielt.`, "Die Blitzrunde ist freiwillig und erscheint beim Kind unter „Üben“.")); return card; }
   if (b.weeks.length) {
     card.append(h("h3", {}, "Pro Woche"), h("div", { class: "scroll" }, stack(h("table", {},
       h("thead", {}, h("tr", {}, ["Woche ab", "Runden", "Bestes Ergebnis", "Durchschnitt"].map((x) => h("th", {}, x)))),
@@ -656,138 +642,7 @@ export async function pTopics(root) {
   function rerender() { root.innerHTML = ""; pTopics(root); }
 }
 
-// ---------------------------------------------------------------- Wochenplan
-
-export async function pPlan(root, weekStart) {
-  const today = localToday();
-  let mon = weekStart || mondayOf(today);
-  const box = h("div", {});
-  root.append(box);
-  const cfg = await api("parent/config");
-  const topics = cfg.catalog.filter((t) => !t.archived && t.supported);
-
-  async function load() {
-    box.innerHTML = "";
-    const fri = addDays(mon, 4);
-    const [p, auto, done] = await Promise.all([api(`parent/plans?start=${mon}&end=${addDays(mon, 6)}`), api(`parent/plans/preview?start=${mon}`),
-      api(`parent/days?start=${mon}&end=${addDays(mon, 6)}`)]);
-    const names = Object.fromEntries(cfg.catalog.map((t) => [t.id, t.name]));
-    const subNames = Object.fromEntries(cfg.catalog.flatMap((t) => t.subtopics.map((s) => [s.id, s.name])));
-    box.append(h("div", { class: "card" },
-      h("div", { class: "row", style: { flexWrap: "nowrap" } },
-        h("button", { class: "btn ghost sm", "aria-label": "Vorige Woche", onclick: () => { mon = addDays(mon, -7); load(); } }, "←"),
-        h("strong", { style: { flex: "1", textAlign: "center" } }, `Woche ${fmtDate(mon, true)} bis ${fmtDate(fri, true)}`),
-        h("button", { class: "btn ghost sm", "aria-label": "Nächste Woche", onclick: () => { mon = addDays(mon, 7); load(); } }, "→")),
-      h("div", { class: "row", style: { marginTop: "10px", justifyContent: "center" } },
-        h("button", { class: "btn soft sm", type: "button", title: "Übernimmt den eigenen Tagesplan vom Montag für Dienstag bis Donnerstag", onclick: (e) => run(e.currentTarget, copyWeek, "Übertragen") }, "Montag-Plan auf Di–Do übertragen"))));
-    box.append(h("div", { class: "card" }, h("h2", {}, auto.auto ? "Automatischer Wochenplan" : "Wochenplan"),
-      h("p", { class: "small muted" }, auto.auto
-        ? `Die App stellt jeden Tag nach ${kidGen()} Ergebnissen zusammen: Unsicheres öfter, Sicheres seltener, lange nicht Geübtes kommt wieder. Ein eigener Tagesplan unten geht vor. Die Vorschau zeigt den heutigen Stand und ändert sich mit jedem Ergebnis.`
-        : "Die Automatik ist aus (Mathe-Themen → Automatischer Plan). Es gilt die feste Gewichtung."),
-      needsTable(auto.needs)));
-    for (const d of p.days.slice(0, 5)) {
-      const plan = p.plans[d.day];
-      const prev = auto.days.find((x) => x.day === d.day);
-      const free = p.free.find((f) => f.day === d.day);
-      const weights = {};
-      for (const t of topics) weights[t.id] = plan?.weights?.[t.id] ?? 0;
-      const counts = {};
-      for (const t of topics) counts[t.id] = plan?.counts?.[t.id] ?? "";
-      const card = h("div", { class: "card" });
-      const practiced = done.find((x) => x.day === d.day && (x.kind === "daily" || x.kind === "friday"));
-      if (practiced) {
-        // Vergangene bzw. begonnene Tage: zeigen, was wirklich geübt wurde, statt einer Vorschau
-        const r = practiced.result || {};
-        card.append(h("div", { class: "row" },
-          h("h3", { style: { margin: 0 } }, longDate(d.day).replace(/\.\d{4}$/, ".")),
-          h("span", { class: "badge brand" }, KIND[practiced.kind]),
-          practiced.status === "open" ? h("span", { class: "badge" }, `in Arbeit: ${practiced.done} von ${practiced.total}`)
-            : r.success === true ? h("span", { class: "badge ok" }, "Stern") : r.success === false ? h("span", { class: "badge warn" }, "kein Stern") : null,
-          h("span", { class: "spacer" }),
-          h("a", { class: "btn ghost sm", href: `#/eltern/serie/${practiced.id}` }, "Details")));
-        const pt = practiced.plan || {};
-        card.append(h("div", { class: "plan-preview" },
-          h("div", {}, h("strong", {}, practiced.status === "open" ? "Aufgaben: " : "Geübt: "), Object.entries(pt.topics || {}).filter(([, v]) => v).map(([k, v]) => `${names[k] || k} ${v}`).join(" · ")),
-          Object.entries(pt.subtopics || {}).map(([tid, subs]) => h("div", { class: "small muted" },
-            h("span", { style: { fontWeight: 600 } }, `${names[tid] || tid}: `),
-            Object.entries(subs).filter(([, n]) => n).map(([sid, n]) => `${subNames[sid] || sid} ${n}`).join(", ")))));
-        if (practiced.status === "open") {
-          // 0.1.38: aus Versehen angefangen? Der Tag lässt sich trotzdem lernfrei machen (ohne Stern, ohne Erinnerung).
-          const unfreeP = free && free.source === "manual";
-          const reasonP = h("input", { type: "text", placeholder: "Grund, z. B. krank, Ausflug", value: free?.reason || "", "aria-label": "Grund für lernfrei" });
-          card.append(h("div", { class: "row" },
-            free ? h("span", { class: "badge warn" }, `lernfrei: ${free.reason || "ja"}`) : null,
-            h("div", { class: "eb-free" }, unfreeP ? null : reasonP,
-              h("button", { class: "btn ghost sm", type: "button", onclick: (e) => run(e.currentTarget, async () => {
-                await api(`parent/free/${d.day}`, { method: "PUT", body: { free: !free || free.source === "ha", reason: reasonP.value || "lernfrei" } }); setTimeout(load, 700);
-                return unfreeP ? "Wieder ein Lerntag" : "Als lernfrei markiert";
-              }, unfreeP ? "Aufgehoben" : "Markiert") }, unfreeP ? "Lernfrei aufheben" : "Trotzdem lernfrei machen"))),
-            h("p", { class: "small muted" }, "Das angefangene Training wird dann nicht weitergeführt und zählt nicht als ausgefallen."));
-        }
-        box.append(card);
-        continue;
-      }
-      const past = d.day < today;
-      const reason = h("input", { type: "text", placeholder: "Grund, z. B. krank, Ausflug", value: free?.reason || "", "aria-label": "Grund für lernfrei" });
-      const unfree = free && free.source === "manual";
-      card.append(h("div", { class: "row" },
-        h("h3", { style: { margin: 0 } }, longDate(d.day).replace(/\.\d{4}$/, ".")),
-        d.weekday === 4 ? h("span", { class: "badge brand" }, "Lernzielkontrolle") : null,
-        free ? h("span", { class: "badge warn" }, `lernfrei: ${free.reason || "ja"}${free.source === "ha" ? " (aus Home Assistant)" : ""}`) : null),
-        h("div", { class: "eb-free" }, unfree ? null : reason,
-          h("button", { class: "btn ghost sm", type: "button", onclick: (e) => run(e.currentTarget, async () => {
-            await api(`parent/free/${d.day}`, { method: "PUT", body: { free: !free || free.source === "ha", reason: reason.value || "lernfrei" } }); setTimeout(load, 700);
-            return unfree ? "Wieder ein Lerntag" : "Als lernfrei markiert";
-          }, unfree ? "Aufgehoben" : "Markiert") }, unfree ? "Lernfrei aufheben" : "Als lernfrei markieren")));
-      if (past) {
-        if (!free) card.append(h("p", { class: "small muted" }, "An diesem Tag wurde nicht geübt."));
-      } else if (prev && prev.topics) {
-        card.append(h("div", { class: "plan-preview" },
-          h("div", {}, h("strong", {}, plan ? "Mit deinem Tagesplan: " : d.weekday === 4 ? "Voraussichtlich: " : "Automatisch: "),
-            Object.entries(prev.topics).map(([k, v]) => `${names[k] || k} ${v}`).join(" · ")),
-          Object.entries(prev.subtopics).map(([tid, subs]) => h("div", { class: "small muted" },
-            h("span", { style: { fontWeight: 600 } }, `${names[tid] || tid}: `),
-            Object.entries(subs).map(([sid, n]) => `${subNames[sid] || sid} ${n}`).join(", "))),
-          h("details", {}, h("summary", { class: "small" }, "Warum so?"), h("ul", { class: "small" }, prev.explain.map((x) => h("li", {}, x))))));
-      } else if (prev && prev.error) {
-        card.append(h("p", { class: "err small" }, prev.error));
-      }
-      if (past) {
-        // kein Tagesplan mehr für vergangene Tage
-      } else if (d.weekday < 4) {
-        const inputs = topics.map((t) => h("div", { class: "eb-planrow" }, h("strong", {}, t.name),
-          h("label", { class: "inline small" }, "Gewicht ", h("input", { type: "number", min: 0, step: 5, value: weights[t.id], title: "Gewicht", onchange: (e) => { weights[t.id] = Number(e.target.value) || 0; } })),
-          h("label", { class: "inline small" }, "oder fest ", h("input", { type: "number", min: 0, max: 15, value: counts[t.id], placeholder: "–", title: "feste Anzahl", onchange: (e) => { counts[t.id] = e.target.value; } }))));
-        card.append(h("details", plan ? { open: true } : {}, h("summary", { class: "small" }, plan ? "Eigener Plan für diesen Tag" : "Eigenen Tagesplan festlegen (überschreibt die Automatik)"),
-          h("p", { class: "small muted" }, "Gewicht = Anteil im Vergleich zu den anderen Themen, eine feste Anzahl geht vor. 0 oder leer = Thema an diesem Tag nicht."),
-          h("div", {}, inputs),
-          h("div", { class: "actions" },
-            btn("Tagesplan speichern", async () => {
-              const c = Object.fromEntries(Object.entries(counts).filter(([, v]) => v !== "" && Number(v) > 0).map(([k, v]) => [k, Number(v)]));
-              const w = Object.fromEntries(Object.entries(weights).filter(([, v]) => v > 0));
-              await api(`parent/plans/${d.day}`, { method: "PUT", body: { plan: { weights: w, counts: c } } }); setTimeout(load, 900); return "Tagesplan gespeichert";
-            }),
-            plan ? btn("Zurück zur Automatik", async () => { await api(`parent/plans/${d.day}`, { method: "PUT", body: { plan: null } }); setTimeout(load, 900); return "Tagesplan entfernt"; }, { kind: "ghost", done: "Entfernt" }) : null)));
-      } else {
-        card.append(h("p", { class: "small muted" }, "Inhalte der Freitagskontrolle stellst du unter „Mathe-Themen“ ein."));
-      }
-      box.append(card);
-    }
-  }
-
-  async function copyWeek() {
-    const p = await api(`parent/plans?start=${mon}&end=${mon}`);
-    const plan = p.plans[mon];
-    if (!plan) { toast("Für Montag gibt es keinen eigenen Plan. Lege ihn zuerst beim Montag fest."); return false; }
-    for (let i = 1; i <= 3; i++) await api(`parent/plans/${addDays(mon, i)}`, { method: "PUT", body: { plan: { weights: plan.weights, counts: plan.counts } } });
-    setTimeout(load, 900);
-    return "Plan auf Dienstag bis Donnerstag übertragen";
-  }
-
-  await load();
-}
-
-function needsTable(needs) {
+export function needsTable(needs) {
   if (!needs.length) return empty("🧩", "Noch keine aktiven Themen.", "Schalte unter „Mathe-Themen“ ein, was geübt werden soll.");
   const label = (f) => f >= 2.5 ? h("span", { class: "badge bad" }, "viel üben") : f >= 1.5 ? h("span", { class: "badge warn" }, "öfter") : f < 1 ? h("span", { class: "badge ok" }, "seltener") : h("span", { class: "badge" }, "normal");
   return h("details", {}, h("summary", {}, "Übungsbedarf pro Unterthema"),
@@ -864,13 +719,20 @@ export async function pStars(root) {
   }
   root.append(rw);
 
-  if (subs.length > 1) {
+  const accounts = subs.filter((x) => x.enabled || x.balance);
+  if (accounts.length > 1) {
     root.append(h("div", { class: "card" }, h("h2", {}, "Sternenkonten je Fach"),
-      h("p", { class: "small muted" }, "Jedes Fach hat ein eigenes Konto. Pro Fach gibt es höchstens einen Stern am Tag, 5 Sterne im selben Fach ergeben eine Belohnung. Fächer, die noch aus sind, bekommen erst Aufgaben, wenn du sie einschaltest."),
-      h("div", { class: "eb-accounts" }, subs.map((x) => h("div", { class: "eb-account" + (x.enabled ? "" : " off"), style: { borderLeftColor: x.color } },
+      h("p", { class: "small muted" }, "Jedes Fach hat ein eigenes Konto. Pro Fach gibt es höchstens einen Stern am Tag, 5 Sterne im selben Fach ergeben eine Belohnung."),
+      h("div", { class: "eb-accounts" }, accounts.map((x) => h("div", { class: "eb-account" + (x.enabled ? "" : " off"), style: { borderLeftColor: x.color } },
         h("strong", {}, x.subject_name), h("span", { class: "eb-account-n" }, `${x.balance} ${x.balance === 1 ? "Stern" : "Sterne"}`),
         h("span", { class: "small muted" }, x.enabled ? x.text : "Fach noch aus"))))));
   }
+
+  const got = ((await api("child/badges")).badges || []).filter((b) => b.earned);
+  root.append(h("div", { class: "card" }, h("h2", {}, "Abzeichen"),
+    got.length ? h("div", { class: "badge-strip" }, got.map((b) => h("div", { class: "badge-item", title: b.how, style: { width: "96px" } },
+      badgeSVG(b, 48), h("div", { class: "bname" }, b.name), h("div", { class: "bhow" }, fmtDate(b.earned_at.slice(0, 10))))))
+      : empty("🏅", `${kid()} hat noch keine Abzeichen.`, "Das erste gibt es für den ersten Stern.")));
 
   const delta = h("input", { type: "number", value: 1, min: -20, max: 20 });
   const reason = h("input", { type: "text", placeholder: "z. B. Extra-Übung am Wochenende" });
@@ -955,7 +817,7 @@ function subjectsReport(f) {
     if (w.needs.length) card.append(h("p", {}, h("strong", {}, "Mehr Übung: "), w.needs.join(", ")));
     if (w.wrong.length) card.append(h("details", {}, h("summary", {}, `Falsch gelöst (${w.wrong.length})`),
       h("ul", {}, w.wrong.map((x) => h("li", {}, h("span", { class: "muted" }, `${x.topic}: `), x.q)))));
-    if (w.review_open) card.append(h("p", { class: "small muted" }, `${w.review_open} Serie wartet noch auf deine Prüfung (Übersicht → „Jetzt prüfen“).`));
+    if (w.review_open) card.append(h("p", { class: "small muted" }, `${w.review_open} Serie wartet noch auf deine Prüfung (Heute → „Jetzt prüfen“).`));
     wrap.append(card);
   }
   return wrap;
@@ -1075,7 +937,7 @@ export async function pSettings(root) {
   const einst = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.ferien_einstimmen ?? 2) === x }, x === 0 ? "aus" : x === 1 ? "letzter Ferientag" : `letzte ${x} Ferientage`)));
   const ents = h("input", { type: "text", value: (s.holiday_entities || []).join(", "), placeholder: "z. B. calendar.schulferien" });
   const wd = h("input", { type: "text", value: s.workday_entity || "", placeholder: "z. B. binary_sensor.workday_sensor" });
-  root.append(settingCard("Lernfreie Tage", "Ferien und Feiertage aus Home Assistant werden automatisch lernfrei. Einzelne Tage markierst du im Mathe-Wochenplan.",
+  root.append(settingCard("Lernfreie Tage", "Ferien und Feiertage aus Home Assistant werden automatisch lernfrei. Einzelne Tage trägst du unter Planen → Kalender ein.",
     h("div", {}, h("label", { class: "inline eb-check" }, hol, "Schulferien und Feiertage sind lernfrei"),
       field("Ferien-Sensoren", ents, "Mehrere mit Komma trennen. Zustand „an“ = Ferien."
         + ((c.holiday_auto || []).length ? ` Leer gelassen, gefunden und genutzt: ${c.holiday_auto.join(", ")}.` : " Leer gelassen, sucht Lernorbit selbst einen Schulferien-Sensor.")),

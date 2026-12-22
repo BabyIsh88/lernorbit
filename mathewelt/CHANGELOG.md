@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.52
+- **Ruhigere Kinderseite:** Nur eingeschaltete Fächer sind zu sehen (Start und Meine Sterne). Die Mathe-Zwischenseite
+  entfällt, „Los geht's“ führt direkt in die Aufgaben. Blitzrunde und Probe-Klassenarbeit stehen im neuen Reiter „Üben“,
+  freigegebene Zusatzübungen auch auf der Startseite.
+- **Abzeichen kurz:** die drei nächsten mit Fortschritt, darunter die verdienten; alle übrigen zum Aufklappen.
+- **Elternbereich mit vier Reitern:** Heute, Planen, Auswertung, Einstellungen, darunter die zugehörigen Seiten. Alte
+  Adressen (z. B. in Benachrichtigungen) funktionieren weiter. Fehlerheft und Themenquoten stehen jetzt unter Auswertung,
+  der Lehrstoff der Woche unter Planen, die Abzeichen bei Sterne & Belohnungen.
+- **Kalender zum Planen** (ersetzt den Mathe-Wochenplan): Tag antippen und dort lernfrei (auch mehrere Tage am Stück),
+  Umfang (neu: Aufgabenzahl nur für diesen Tag) und Themen festlegen, auf Wunsch für die restliche Woche.
+- **Fächer & Lernplan:** eine Zeile je Fach mit Schalter, Einzelheiten beim Antippen. Ausgeschaltete Fächer sind
+  eingeklappt und stehen nicht mehr in der Lernplan-Tabelle; ihre Pläne bleiben gespeichert.
+
 ## 0.1.51
 - **Einstimmen auf die Schule:** Die letzten zwei Ferientage sind wieder normale Lerntage mit Stern. Gezählt wird Montag
   bis Freitag ohne Feiertage, Heiligabend und Silvester; Wochenenden bleiben frei. Einstellbar von „aus“ bis 5 Tage unter Einstellungen →

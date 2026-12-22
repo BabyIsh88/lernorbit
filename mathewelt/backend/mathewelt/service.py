@@ -151,7 +151,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.51"
+APP_VERSION = "0.1.52"
 
 
 class MathError(Exception):
@@ -749,16 +749,27 @@ class Mathewelt:
             return
         weights = {k: float(v) for k, v in (plan.get("weights") or {}).items() if float(v) > 0}
         counts = {k: int(v) for k, v in (plan.get("counts") or {}).items() if v not in (None, "") and int(v) > 0}
+        total = plan.get("total")   # 0.1.52: Umfang nur für diesen Tag
+        if total in (None, "", 0):
+            total = None
+        else:
+            try:
+                total = int(total)
+            except (TypeError, ValueError):
+                raise MathError("Die Aufgabenzahl muss eine ganze Zahl sein.")
+            if not self.MATH_DAILY_MIN <= total <= self.MATH_DAILY_MAX:
+                raise MathError(f"Aufgabenzahl zwischen {self.MATH_DAILY_MIN} und {self.MATH_DAILY_MAX}.")
         known = {r["id"] for r in self.db.q("SELECT id FROM topics")}
         if not (set(weights) | set(counts)) <= known:
             raise MathError("Unbekanntes Thema im Plan")
-        if not weights and not counts:
-            raise MathError("Der Plan braucht mindestens ein Thema.")
+        if not weights and not counts and not total:
+            raise MathError("Der Plan braucht mindestens ein Thema oder einen Umfang.")
+        data = {"weights": weights, "counts": counts, **({"total": total} if total else {})}
         self.db.x("INSERT INTO day_plans(day,data,note,updated_at,updated_by) VALUES(?,?,?,?,?) "
                   "ON CONFLICT(day) DO UPDATE SET data=excluded.data, note=excluded.note, "
                   "updated_at=excluded.updated_at, updated_by=excluded.updated_by",
-                  (day.isoformat(), _j({"weights": weights, "counts": counts}), note, self.clock.iso(), user))
-        self.audit(user, "day_plan", {"day": day.isoformat(), "weights": weights, "counts": counts})
+                  (day.isoformat(), _j(data), note, self.clock.iso(), user))
+        self.audit(user, "day_plan", {"day": day.isoformat(), **data})
 
     def day_plans(self, start: date, end: date) -> dict:
         rows = self.db.q("SELECT * FROM day_plans WHERE day BETWEEN ? AND ?", (start.isoformat(), end.isoformat()))
@@ -910,6 +921,11 @@ class Mathewelt:
         30 Minuten aufgefüllt, langsame auf 45 Minuten begrenzt.
         """
         day = day or self.clock.today()
+        own = (self.day_plans(day, day).get(day.isoformat()) or {}).get("total")
+        if own:   # 0.1.52: Umfang im Kalender für diesen Tag festgelegt
+            sec, _ = self.math_seconds_per_task(day)
+            return {"count": int(own), "auto": False, "reason": "von den Eltern für diesen Tag festgelegt", "rate": None,
+                    "seconds": round(sec), "minutes": max(1, round(own * sec / 60))}
         if not self.settings.get("mathe_anzahl_auto", True):
             n = int(self.settings["daily_count"])
             return {"count": n, "auto": False, "reason": "feste Zahl", "rate": None, "seconds": None, "minutes": None}
@@ -1089,6 +1105,10 @@ class Mathewelt:
             explain += ex
         else:
             plan = self.day_plans(day, day).get(day.isoformat())
+            if plan and plan.get("total"):
+                explain.append(f"Umfang für diesen Tag: {plan['total']} Aufgaben.")
+            if plan and not plan.get("weights") and not plan.get("counts"):
+                plan = None   # nur der Umfang ist festgelegt, die Themen bleiben automatisch
             if plan:
                 weights = {k: v for k, v in plan.get("weights", {}).items() if k in usable}
                 fixed = {k: v for k, v in plan.get("counts", {}).items() if k in usable}
@@ -1213,7 +1233,7 @@ class Mathewelt:
                 cfg = cfg_cache.setdefault(d, self.config_for(d))
                 try:
                     p = self.plan_for(d, info["kind"], cfg)
-                    entry.update({"topics": p["topics"], "subtopics": {k: {s: n for s, n in v.items() if n}
+                    entry.update({"total": p["total"], "topics": p["topics"], "subtopics": {k: {s: n for s, n in v.items() if n}
                                                                          for k, v in p["subtopics"].items()},
                                   "explain": p["explain"]})
                 except MathError as exc:

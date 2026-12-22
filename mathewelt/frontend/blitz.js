@@ -12,28 +12,24 @@ function bestText(best) {
   return best ? `${best.correct} richtig` : "noch keiner";
 }
 
-export async function viewBlitz(root) {
+// 0.1.52: Karte im Reiter „Üben“ (vorher eigene Seite)
+export function blitzCard(d) {
   stopTimer();
-  const d = await api("child/blitz");
-  root.append(h("div", { class: "hero blitz-hero" },
-    h("h2", {}, "⚡ Blitzrunde Einmaleins"),
-    h("p", {}, `${d.seconds} Sekunden. So viele Aufgaben wie möglich. Schaffst du einen neuen Rekord?`)));
-  root.append(h("div", { class: "card center" },
-    h("div", { class: "muted" }, "Dein Rekord"),
-    h("div", { class: "blitz-record" }, bestText(d.best)),
-    h("p", { class: "small muted" }, "Freiwillig und ohne Sterne. Rechne im Kopf und tippe schnell."),
-    h("button", { class: "btn big", onclick: async (e) => {
-      e.target.disabled = true;
-      try { const v = await api("child/blitz", { method: "POST" }); location.hash = `#/blitz/${v.id}`; }
-      catch (err) { toast(err.message); e.target.disabled = false; }
-    } }, "Los!")));
-  if (d.rounds.length) {
-    root.append(h("div", { class: "card" }, h("h2", {}, "Deine letzten Runden"),
+  return h("div", { class: "card" },
+    h("h2", {}, "Blitzrunde Einmaleins"),
+    h("p", { class: "muted" }, `So viele Aufgaben wie möglich in ${d.seconds} Sekunden.`),
+    h("div", { class: "row" },
+      h("button", { class: "btn", onclick: async (e) => {
+        e.target.disabled = true;
+        try { const v = await api("child/blitz", { method: "POST" }); location.hash = `#/blitz/${v.id}`; }
+        catch (err) { toast(err.message); e.target.disabled = false; }
+      } }, "Blitzrunde starten"),
+      h("span", {}, "Dein Rekord: ", h("strong", {}, bestText(d.best)))),
+    d.rounds.length ? h("details", { class: "errtype" }, h("summary", {}, "Letzte Runden"),
       h("table", {}, h("tbody", {}, d.rounds.map((r) => h("tr", {},
         h("td", {}, fmtDate(r.day)), h("td", {}, `${r.correct} richtig`),
         h("td", { class: "muted small" }, r.wrong ? `${r.wrong} falsch` : ""),
-        h("td", {}, r.record ? h("span", { class: "badge ok" }, "Rekord") : "")))))));
-  }
+        h("td", {}, r.record ? h("span", { class: "badge ok" }, "Rekord") : "")))))) : null);
 }
 
 export async function viewBlitzRound(root, id) {
