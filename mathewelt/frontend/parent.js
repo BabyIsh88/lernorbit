@@ -1072,14 +1072,16 @@ export async function pSettings(root) {
   // ---- Home Assistant
   root.append(group("ha", "🏡 Home Assistant", "Optional: Verbindung zu Sensoren und Helfern in Home Assistant. Ohne diese Angaben funktioniert Lernorbit genauso."));
   const hol = h("input", { type: "checkbox", checked: s.holidays_free });
+  const einst = h("select", {}, [0, 1, 2, 3, 4, 5].map((x) => h("option", { value: x, selected: (s.ferien_einstimmen ?? 2) === x }, x === 0 ? "aus" : x === 1 ? "letzter Ferientag" : `letzte ${x} Ferientage`)));
   const ents = h("input", { type: "text", value: (s.holiday_entities || []).join(", "), placeholder: "z. B. calendar.schulferien" });
   const wd = h("input", { type: "text", value: s.workday_entity || "", placeholder: "z. B. binary_sensor.workday_sensor" });
   root.append(settingCard("Lernfreie Tage", "Ferien und Feiertage aus Home Assistant werden automatisch lernfrei. Einzelne Tage markierst du im Mathe-Wochenplan.",
     h("div", {}, h("label", { class: "inline eb-check" }, hol, "Schulferien und Feiertage sind lernfrei"),
       field("Ferien-Sensoren", ents, "Mehrere mit Komma trennen. Zustand „an“ = Ferien."
         + ((c.holiday_auto || []).length ? ` Leer gelassen, gefunden und genutzt: ${c.holiday_auto.join(", ")}.` : " Leer gelassen, sucht Lernorbit selbst einen Schulferien-Sensor.")),
+      field("Vor Schulbeginn wieder lernen", einst, "Diese Ferientage sind normale Lerntage mit Stern, zum Einstimmen auf die Schule. Gezählt wird Montag bis Freitag ohne Feiertage, Heiligabend und Silvester, nur in Ferien ab 5 Werktagen und wenn der Ferien-Sensor ein Enddatum liefert."),
       field("Arbeitstag-Sensor", wd, "Zustand „aus“ an einem Werktag = Feiertag.")),
-    btn("Speichern", put(() => ({ holidays_free: hol.checked, holiday_entities: ents.value.split(",").map((x) => x.trim()).filter(Boolean), workday_entity: wd.value.trim() })))));
+    btn("Speichern", put(() => ({ holidays_free: hol.checked, ferien_einstimmen: Number(einst.value), holiday_entities: ents.value.split(",").map((x) => x.trim()).filter(Boolean), workday_entity: wd.value.trim() })))));
   const lse = h("input", { type: "text", value: s.lehrstoff_entity || "", placeholder: "input_text.mathewelt_lehrstoff" });
   const hpre = h("input", { type: "text", maxlength: 20, value: s.ha_praefix || "", placeholder: "z. B. mia" });
   const hpreHint = () => { const p = hpre.value.trim().toLowerCase().replace(/^_+|_+$/g, ""); return `Sensoren: sensor.${p ? p + "_" : ""}lernwelt_heute, sensor.${p ? p + "_" : ""}mathewelt_heute … Ereignisse: ${p ? p + "_" : ""}mathewelt_…`; };
@@ -1175,7 +1177,7 @@ const AUDIT_KEYS = {
   child_grade: "Klasse", review_previous: "Vorklasse wiederholen", reward_name: "Belohnung", eltern_wort: "Anrede der Eltern", ha_praefix: "Präfix in Home Assistant", weights: "Gewichte",
   counts: "Anzahl", free: "lernfrei", session: "Serie", holiday_entities: "Ferien-Sensoren", workday_entity: "Arbeitstag-Sensor", lehrstoff_entity: "Lehrstoff-Textfeld", text: "Text", unknown: "nicht erkannt",
   holidays_free: "Ferien lernfrei", names: "Namen", blitz_seconds: "Blitzrunde Sekunden", blitz_mode: "Blitzrunde Aufgaben",
-  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", etappen: "Etappen", ferien_fitness: "Ferien-Fitness", ferien_minuten: "Ferien-Fitness Minuten", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
+  title: "", schulnote: "Note", review_per_day: "Fehlerheft pro Tag", lehrstoff_anteil: "Lehrstoff-Anteil", etappen: "Etappen", ferien_fitness: "Ferien-Fitness", ferien_minuten: "Ferien-Fitness Minuten", ferien_einstimmen: "Vor Schulbeginn wieder lernen", keep_stars: "Sterne behalten", sessions: "Serien", tasks: "Aufgaben",
 };
 const AUDIT_VALUES = {
   immediate: "sofort", next_day: "ab dem nächsten Lerntag", next_week: "ab der nächsten Woche",
