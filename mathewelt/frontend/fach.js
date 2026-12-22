@@ -291,7 +291,7 @@ export async function pKatalog(root, subject) {
     root.innerHTML = "";
     root.append(h("div", { class: "card" },
       h("div", { class: "row" }, h("h2", { style: { margin: 0 } }, `${emoji(subject)} Aufgabenkatalog ${d.name}`), h("span", { class: "spacer" }),
-        h("a", { class: "btn sm soft", href: "#/eltern/faecher" }, "Zurück zu Fächer & Lernplan")),
+        h("a", { class: "btn sm soft", href: "#/eltern/faecher" }, "← Fächer & Lernplan")),
       h("p", { class: "small muted" }, "Schalte die Themen ein, die schon im Unterricht dran waren. Nur Aufgaben aus eingeschalteten Themen werden gestellt. Einzelne Aufgaben kannst du sperren. Danach das Fach unter „Fächer & Lernplan“ einschalten und im Lernplan Aufgaben eintragen."),
       h("p", {}, h("strong", {}, `${d.available} Aufgaben freigegeben`), d.enabled ? " · Fach ist eingeschaltet" : " · Fach ist noch aus")));
     for (const t of d.topics) {

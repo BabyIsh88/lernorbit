@@ -7,7 +7,8 @@ import { viewLearn, viewProgress, viewUeben } from "./child.js";
 import { viewBlitzRound } from "./blitz.js";
 import { pSubjects, viewLernwelt, viewStarsAll } from "./lernwelt.js";
 import { pKatalog, pReviews, viewFach } from "./fach.js";
-import { pGrades, pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
+import { pCalendar } from "./kalender.js";
+import { pGrades, pOverview, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
 
 const app = document.getElementById("app");
 let me = null;
@@ -55,15 +56,10 @@ async function renderChild(parts, root) {
 async function renderParent(parts, root) {
   const [, page = "uebersicht", arg] = parts;
   root.append(header("Lernorbit Elternbereich"));
-  const tab = page === "serie" ? "ergebnisse" : ["katalog", "pruefen", "themen", "wochenplan"].includes(page) ? "faecher" : page;
-  root.append(parentNav(tab));
+  const tab = { serie: "ergebnisse", katalog: "faecher", pruefen: "uebersicht", wochenplan: "kalender" }[page] || page;
+  root.append(...parentNav(tab));
   const main = h("main");
   root.append(main);
-  if (page === "themen" || page === "wochenplan") {
-    main.append(h("div", { class: "row", style: { marginBottom: "12px" } }, h("a", { class: "btn ghost sm", href: "#/eltern/faecher" }, "← Fächer & Lernplan"),
-      h("a", { class: "btn sm " + (page === "themen" ? "" : "soft"), href: "#/eltern/themen" }, "Mathe-Themen"),
-      h("a", { class: "btn sm " + (page === "wochenplan" ? "" : "soft"), href: "#/eltern/wochenplan" }, "Mathe-Wochenplan")));
-  }
   switch (page) {
     case "ergebnisse": return pResults(main);
     case "serie": return pSession(main, Number(arg));
@@ -71,7 +67,7 @@ async function renderParent(parts, root) {
     case "katalog": return pKatalog(main, arg);
     case "pruefen": return pReviews(main);
     case "themen": return pTopics(main);
-    case "wochenplan": return pPlan(main, arg);
+    case "kalender": case "wochenplan": return pCalendar(main, arg);
     case "sterne": return pStars(main);
     case "berichte": return pReports(main, arg);
     case "noten": return pGrades(main);

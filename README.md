@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.51-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.52-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -76,26 +76,26 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 <table>
   <tr>
     <td width="50%"><img src="docs/bilder/aufgabe-bildhilfe.png" alt="Aufgabe mit Bruchstreifen als Bildhilfe"></td>
-    <td width="50%"><img src="docs/bilder/abzeichen.png" alt="Abzeichen unter Meine Sterne"></td>
+    <td width="50%"><img src="docs/bilder/abzeichen.png" alt="Meine Sterne: die nächsten Abzeichen mit Fortschritt"></td>
   </tr>
   <tr>
     <td><b>Bildhilfen:</b> Zum Hinweis gibt es Bruchstreifen und -kreise, ein Punktefeld beim Einmaleins und einen Zahlenstrahl bei negativen Zahlen.</td>
     <td><b>Abzeichen:</b> 77 Medaillen mit eigener Grafik, eigene Abzeichen je Fach und ein Profi-Abzeichen je Thema. Sie zeigen Fortschritt, ohne an den Sternen etwas zu ändern.</td>
   </tr>
   <tr>
-    <td><img src="docs/bilder/kind-start.png" alt="Startseite des Kindes mit neuen Abzeichen"></td>
+    <td><img src="docs/bilder/kind-start.png" alt="Startseite des Kindes"></td>
     <td><img src="docs/bilder/fortschritt.png" alt="Mein Fortschritt mit Kalender und Wochenbalken"></td>
   </tr>
   <tr>
-    <td><b>Startseite:</b> Was heute dran ist, die Sterne bis zur Belohnung und neue Abzeichen auf einen Blick.</td>
+    <td><b>Startseite:</b> Was heute dran ist und die Sterne bis zur Belohnung auf einen Blick, nur mit den eingeschalteten Fächern.</td>
     <td><b>Mein Fortschritt:</b> Kalender mit Sternen, Wochenbalken und wie gut jedes Thema läuft.</td>
   </tr>
   <tr>
-    <td><img src="docs/bilder/eltern-uebersicht.png" alt="Elternbereich Übersicht mit Fehlerheft und Abzeichen"></td>
+    <td><img src="docs/bilder/eltern-kalender.png" alt="Elternbereich: Kalender zum Planen"></td>
     <td><img src="docs/bilder/schulnoten.png" alt="Schulnoten im Vergleich mit dem App-Lernstand"></td>
   </tr>
   <tr>
-    <td><b>Elternbereich:</b> Heute, Sterne, Fehlerheft, Abzeichen, Wochentabelle und Themen mit Trend.</td>
+    <td><b>Kalender zum Planen:</b> Tag antippen und dort lernfrei, Umfang und Themen festlegen.</td>
     <td><b>Schulnoten:</b> Noten aus Klassenarbeiten eintragen und sehen, ob sie zum Lernstand in der App passen.</td>
   </tr>
   <tr>
@@ -166,11 +166,11 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Wochenrückblick für das Kind | Ab Freitag nach der Lernzielkontrolle und am Wochenende auf der Startseite: Lerntage Mo–Fr (Stern, geschafft, ausgefallen, frei), Aufgaben und Sterne der Woche, Ergebnis der Kontrolle, was besser geworden ist (mind. 15 Prozentpunkte zur Vorwoche), was schon richtig gut klappt, was nächste Woche weiter geübt wird, neue Abzeichen. Keine Noten, nur Ermutigung; in Ferienwochen ohne Übung nicht sichtbar ([Bild](docs/bilder/wochenrueckblick-vorschau.png)) |
 | Ziehen und Setzen | Aufgaben zum Anfassen: Zahlen auf dem Zahlenstrahl setzen, Punkte im Koordinatensystem setzen, spiegeln und verschieben, Winkel mit einem drehbaren Geodreieck messen und zeichnen. Erkennt typische Fehler (x und y vertauscht, falsche Skala am Geodreieck) und zeigt danach die richtige Lage |
 | Ferien-Fitness | An Ferientagen Mo–Fr eine freiwillige Mini-Runde Mathe (Standard 10 Minuten, einstellbar 5/10/15 oder aus), teils aus dem Fehlerheft. Kein Stern, keine Pflicht, eigene Abzeichen |
-| Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne |
+| Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne; mit der Probe-Klassenarbeit im Reiter „Üben“ |
 | Wochenstreifen | An Lerntagen in der Begrüßung: Mo–Fr mit Stern, Haken, heute, ausgefallen oder frei, dazu die Mathesterne und wie viele noch bis zur Belohnung fehlen. Freitags nach der Kontrolle und am Wochenende übernimmt der Wochenrückblick ([Bild](docs/bilder/wochenstreifen-wunschtag.png)) |
 | Etappen | Das Mathe-Tagestraining ist in Etappen geteilt (Standard 3, einstellbar aus/2/3/4, ab 8 Aufgaben). Nach jeder Etappe „Etappe geschafft!“ mit „Weiter“ oder 2 Minuten Pause; die Pause zählt nicht als Übungszeit ([Bild](docs/bilder/etappe.png)) |
 | Wunschtag | Bei einer verdienten Belohnung wünscht sich das Kind einen der nächsten Samstage oder Sonntage. Die Eltern sehen den Wunsch vorausgewählt und genehmigen mit einem Tipp; festlegen und einlösen bleibt bei den Eltern |
-| Elternbereich | Übersicht mit Lehrstoff der Woche, Fehlerarten, Fehlerheft und Abzeichen, Ergebnisse mit allen Eingaben und Bearbeitungszeit, Mathe-Themen (Gewicht, Anzahl, Schwierigkeit) und Mathe-Wochenplan als Knöpfe unter Fächer & Lernplan, Sterne & Belohnungen, Wochenberichte (nur die jeweilige Woche, die laufende Woche immer aktuell; Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand, Einstellungen, Sicherung/Wiederherstellung |
+| Elternbereich | Vier Reiter. **Heute:** was auf dich wartet, heutige Fächer, diese Woche, Sterne & Belohnungen. **Planen:** Kalender (Tag antippen: lernfrei, Umfang, Themen), Lehrstoff der Woche, Fächer & Lernplan, Mathe-Themen (Gewicht, Anzahl, Schwierigkeit). **Auswertung:** Ergebnisse mit allen Eingaben und Bearbeitungszeit, Fehlerarten, Fehlerheft, Wochenberichte (nur die jeweilige Woche, die laufende Woche immer aktuell; Mathe ausführlich, dazu je Fach Themen, Quote und falsch gelöste Aufgaben), Schulnoten mit Vergleich zum App-Lernstand. **Einstellungen:** auch Sicherung/Wiederherstellung |
 
 ## Themen
 
@@ -609,7 +609,7 @@ Nutzt die Schule EduPage, geht es auch automatisch: Mit den Zugangsdaten in der 
 das Klassenbuch des ganzen Schuljahrs und schlägt die passenden Themen vor (Fächer & Lernplan → Klassenbuch).
 
 **Was ist, wenn ein Thema in der Schule noch gar nicht dran war?**
-Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das geht in jedem Fach. Das Unterthema pausiert, bis die Eltern es in der Übersicht oder im Aufgabenkatalog wieder freigeben.
+Mit „Hatten wir noch nicht“ wird die Aufgabe ersetzt und zählt nicht. Das geht in jedem Fach. Das Unterthema pausiert, bis die Eltern es unter „Heute“ oder im Aufgabenkatalog wieder freigeben.
 Im Tagestraining geht das bis zu dreimal pro Serie, im Einstufungstest ohne Grenze.
 
 **Gilt das für mein Bundesland?**

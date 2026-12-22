@@ -241,7 +241,6 @@ export async function pSubjects(root) {
       root.append(h("div", { class: "banner info" }, `${v.reviews} freie Antwort${v.reviews === 1 ? "" : "en"} warten auf deine Bewertung. `,
         h("a", { class: "btn sm", href: "#/eltern/pruefen" }, "Jetzt prüfen")));
     }
-    root.append(todayCard(v.today));
     const kb = h("div", { class: "card" });
     root.append(kb);
     klassenbuchCard(kb);
@@ -268,7 +267,7 @@ export async function pSubjects(root) {
           h("div", { class: "row" },
             s.has_catalog ? h("a", { class: "btn sm soft", href: `#/eltern/katalog/${s.id}` }, "Aufgabenkatalog") : null,
             s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
-            s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
+            s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/kalender" }, "Kalender") : null),
           s.fixed ? h("p", { class: "small muted" }, "Montag bis Donnerstag wählt Lernorbit die Zahl nach Lernstand (meist 30 bis 45 Minuten, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).") : null,
           h("div", { class: "row small" },
             s.fixed ? null : h("label", {}, "Stern ab ", pctIn, " % richtig"),
