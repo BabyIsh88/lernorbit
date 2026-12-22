@@ -75,7 +75,7 @@ damit die erlaubte Antwort exakt stimmt. Das Thema steht in `TOPICS`. Beim Start
 Generator 200-mal und prüft Paketregeln, eindeutige Auswahlantworten und dass die Musterlösung als richtig erkannt wird.
 
 ## Thema ohne Programmierung
-Elternbereich → Fächer & Lernplan → Mathe-Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
+Elternbereich → Planen → Mathe-Themen → „Neues Thema“. Ein neues Thema bzw. Unterthema wird erst in Übungen genutzt,
 wenn ihm ein geprüfter Aufgabentyp zugeordnet ist. Sonst steht dort „noch nicht unterstützt“.
 
 ## Neuer Aufgabentyp (Code)

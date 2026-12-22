@@ -1,129 +1,36 @@
-// Ansicht des Kindes: Start, Lernen, Meine Sterne, Mein Fortschritt, Wochenende.
+// Ansicht des Kindes: Üben, Lernen, Mein Fortschritt. Startseite und Sterne stehen in lernwelt.js.
 
-import { WD, api, goalsCard, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
-import { badgeGrid, newBadgesPopup, reviewCard, visualSVG } from "./visual.js";
+import { WD, api, kindLabel, comma, eltern, fmtDate, h, inputPreviewHTML, math, termPreviewHTML, mathHTML, names, pct, starRow, toast, writtenGrid } from "./core.js";
+import { newBadgesPopup, visualSVG } from "./visual.js";
 import { markablePrompt, wantsMarker } from "./marker.js";
-import { wishBox } from "./lernwelt.js";
+import { blitzCard } from "./blitz.js";
 import { boardView } from "./board.js";
 import { icon } from "./icons.js";
 
 const learn = { session: null, sending: false };
 
-function greeting() {
-  const hr = new Date().getHours();
-  return hr < 5 ? "Hallo" : hr < 11 ? "Guten Morgen" : hr < 17 ? "Hallo" : hr < 22 ? "Guten Abend" : "Hallo";
+// ---------------------------------------------------------------- Üben (0.1.52)
+
+// Alles Freiwillige an einer Stelle: Zusatzübungen, Blitzrunde und Probearbeit. Vorher lag das auf der
+// Mathe-Zwischenseite, die Knopf, Sterne und Wochenziele der Startseite nur wiederholt hat.
+export async function viewUeben(root) {
+  const [data, blitz] = await Promise.all([api("child/home"), api("child/blitz")]);
+  root.append(h("div", { class: "page-head" }, h("h2", {}, "Üben"),
+    h("p", { class: "muted" }, "Alles hier ist freiwillig und ohne Sterne.")));
+  extrasCard(root, data.today);
+  root.append(blitzCard(blitz));
+  probeCard(root, data.today, data.probe_topics);
 }
 
-function rewardBanner(stars) {
-  const open = stars.open_rewards || [];
-  if (!open.length) return null;
-  const approved = open.filter((r) => r.status === "approved");
-  return h("div", { class: "banner reward" },
-    `Super gemacht${comma(names.me)}! Du hast dir einen ${names.reward} verdient!`,
-    approved.length
-      ? h("div", { class: "small" }, `Dein ${names.reward}: ` + approved.map((r) => fmtDate(r.reward_day, true)).join(", "))
-      : null,
-    open.filter((r) => r.status === "earned").map((r) => wishBox(r)));   // 0.1.36: Wunschtag
-}
-
-function starCard(stars) {
-  return h("div", { class: "card center" },
-    h("h2", {}, "Meine Mathesterne"),
-    starRow(stars.progress, stars.goal),
-    h("div", { class: "starnum" }, stars.text),
-    h("div", { class: "muted small" }, `Insgesamt gesammelt: ${stars.balance} Stern${stars.balance === 1 ? "" : "e"}`));
-}
-
-// ---------------------------------------------------------------- Start
-
-export async function viewStart(root) {
-  const data = await api("child/home");
-  const t = data.today;
-  const s = data.stars;
-  root.append(rewardBanner(s) || "");
-  newBadgesPopup(data.badges_unseen, true);
-  if (t.carry) {
-    const wkCarry = t.carry.until === "sunday";
-    root.append(h("div", { class: "card" },
-      h("h3", {}, wkCarry ? "Deine Lernzielkontrolle vom Freitag ist noch offen" : "Von gestern ist noch etwas offen"),
-      h("p", {}, `Du hast schon ${t.carry.done} von ${t.carry.total} Aufgaben geschafft. ` +
-        (wkCarry ? "Bis Sonntagabend kannst du sie noch fertig machen. Ab 16 richtigen gibt es einen Stern."
-                 : "Bis 1 Uhr kannst du sie noch fertig machen.")),
-      h("a", { class: "btn big", href: `#/lernen/${t.carry.id}` }, "Fertig machen")));
-  }
-
-  if (!t.kind) {
-    const wk = t.free_reason === "weekend";
-    root.append(h("div", { class: "hero" },
-      h("h2", {}, wk ? `Schönes Wochenende${comma(names.me)}! Du hast heute lernfrei!` : `Heute ist lernfrei${comma(names.me)}!`),
-      h("p", {}, wk ? "Erhol dich gut. Deine Sterne und Belohnungen bleiben dir erhalten." : `Grund: ${t.free_label}. Genieß den Tag!`)));
-    const fc = ferienCard(data.ferien);
-    if (fc) root.append(fc);
-    if (data.rueckblick) root.append(reviewCard(data.rueckblick));
-    root.append(starCard(s));
-    if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
-    extrasCard(root, t);
-    probeCard(root, t, data.probe_topics);
-    blitzCard(root);
-    return;
-  }
-
-  const main = t.sessions.find((x) => x.kind === t.kind);
-  let title, text, btn;
-  if (t.placement_open || t.placement_required) {
-    title = "Erst einmal schauen, was du schon kannst";
-    text = "Ein kurzer Einstufungstest mit 12 Aufgaben. Ohne Note und ohne Druck. Danach passen deine Übungen besser zu dir.";
-    btn = t.placement_open ? "Einstufung fortsetzen" : "Einstufung starten";
-  } else if (!main) {
-    title = t.kind === "friday" ? "Heute ist Lernzielkontrolle" : "Deine Übungen für heute";
-    text = t.kind === "friday"
-      ? "20 Aufgaben zu dem, was du diese Woche geübt hast. Ab 16 richtigen gibt es einen Stern."
-      : (() => { const dp = t.daily_plan || { count: 15, minutes: 25 };
-          const need = Math.ceil(dp.count * 0.8);
-          return `${dp.count} Aufgaben${dp.minutes ? `, etwa ${dp.minutes} Minuten` : ""}. Ab ${need} richtigen gibt es einen Stern.`; })();
-    btn = "Los geht's";
-  } else if (main.status === "open") {
-    title = "Weiter geht's!";
-    text = `Du hast schon ${main.done} von ${main.total} Aufgaben geschafft.`;
-    btn = "Weitermachen";
-  } else {
-    const r = main.result || {};
-    title = r.success ? "Für heute geschafft!" : "Heute fertig gerechnet";
-    text = r.success
-      ? `${r.final_correct} von ${r.total} richtig. Super! Dein Stern für heute ist da.`
-      : `${r.final_correct} von ${r.total} richtig. Mit der Nachbearbeitung kannst du es noch schaffen.`;
-    btn = null;
-  }
-  root.append(h("div", { class: "hero" },
-    h("h2", {}, `${greeting()}${comma(names.me)}!`),
-    h("p", {}, `${t.weekday}: ${title}`)));
-  const card = h("div", { class: "card today-card" }, h("p", {}, text));
-  if (main && main.status === "completed") {
-    card.append(h("div", { class: "actions" },
-      h("a", { class: "btn soft", href: `#/lernen/${main.id}` }, "Ergebnis ansehen")));
-  }
-  if (main && main.status !== "completed") {
-    card.prepend(h("div", { class: "progress", "aria-hidden": "true" },
-      Array.from({ length: main.total }, (_, i) => h("span", { class: i < main.done ? "ok" : "" }))));
-  }
-  if (btn) {
-    card.append(h("button", {
-      class: "btn big", onclick: async (e) => {
-        e.target.disabled = true;
-        try {
-          const v = await api("child/start", { method: "POST" });
-          location.hash = `#/lernen/${v.id}`;
-        } catch (err) { toast(err.message); e.target.disabled = false; }
-      },
-    }, btn));
-  }
-  root.append(card);
-  if (data.rueckblick) root.append(reviewCard(data.rueckblick));
-  root.append(starCard(s));
-  if (data.goals && data.goals.total) root.append(goalsCard(data.goals, "Meine Wochenziele"));
-  extrasCard(root, t);
-  probeCard(root, t, data.probe_topics);
-  blitzCard(root);
+// 0.1.52: Angefangenes von gestern oder vom Freitag, steht auf der Startseite ganz oben
+export function carryCard(c) {
+  const wk = c.until === "sunday";
+  return h("div", { class: "card" },
+    h("h3", {}, wk ? "Deine Lernzielkontrolle vom Freitag ist noch offen" : "Von gestern ist noch etwas offen"),
+    h("p", {}, `Du hast schon ${c.done} von ${c.total} Aufgaben geschafft. ` +
+      (wk ? "Bis Sonntagabend kannst du sie noch fertig machen. Ab 16 richtigen gibt es einen Stern."
+          : "Bis 1 Uhr kannst du sie noch fertig machen.")),
+    h("a", { class: "btn big", href: `#/lernen/${c.id}` }, "Fertig machen"));
 }
 
 // Probe-Klassenarbeit: freiwillig, 20 Minuten, ohne Hilfe, am Ende eine Note als Einschätzung.
@@ -138,7 +45,7 @@ function probeCard(root, t, topics) {
   if (!topics || !topics.length) return;
   const sel = h("select", { id: "probe-topic", "aria-label": "Thema der Probearbeit" }, topics.map((x) => h("option", { value: x.id }, x.name)));
   root.append(h("div", { class: "card" }, h("h2", {}, "Probe-Klassenarbeit"),
-    h("p", { class: "muted" }, "Wie eine echte Arbeit: 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten Zeit. Keine Hilfe, ein Versuch pro Aufgabe, am Ende bekommst du eine Note. Freiwillig und ohne Sterne."),
+    h("p", { class: "muted" }, "Wie eine echte Arbeit: 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten Zeit. Keine Hilfe, ein Versuch pro Aufgabe, am Ende bekommst du eine Note."),
     h("div", { class: "row" }, sel,
       h("button", { class: "btn", onclick: async (e) => {
         e.target.disabled = true;
@@ -147,13 +54,6 @@ function probeCard(root, t, topics) {
           location.hash = `#/lernen/${r.session_id}`;
         } catch (err) { toast(err.message); e.target.disabled = false; }
       } }, "Probearbeit starten"))));
-}
-
-function blitzCard(root) {
-  root.append(h("a", { class: "card blitz-teaser", href: "#/blitz" },
-    h("span", { class: "big-ico", "aria-hidden": "true" }, "⚡"),
-    h("span", {}, h("strong", {}, "Blitzrunde Einmaleins"), h("br"),
-      h("span", { class: "small muted" }, "Wie viele schaffst du in einer Minute? Freiwillig, ohne Sterne."))));
 }
 
 // 0.1.37: Ferien-Fitness. Freiwillig an Ferientagen, ohne Stern, mit eigenem Abzeichen.
@@ -185,7 +85,7 @@ export function ferienCard(f) {
   return card;
 }
 
-function extrasCard(root, t) {
+export function extrasCard(root, t) {
   t = { ...t, extras: (t.extras || []).filter((x) => x.mode !== "probe" && x.mode !== "ferien") };
   if (!t.extras.length) return;
   root.append(h("div", { class: "card" }, h("h2", {}, "Zusatzübungen"),
@@ -747,37 +647,6 @@ function renderSummary(root, s) {
         h("ol", { class: "steps" }, t.steps.map((x) => h("li", { html: mathHTML(x) }))),
         h("p", {}, h("strong", {}, "Lösung: "), math(t.solution))))));
   }
-}
-
-// ---------------------------------------------------------------- Sterne
-
-export async function viewStars(root) {
-  const s = await api("child/stars");
-  root.append(rewardBanner(s) || "");
-  root.append(starCard(s));
-  const card = h("div", { class: "card" }, h("h2", {}, "Meine Belohnungen"));
-  if (!s.open_rewards.length && !s.redeemed.length) {
-    card.append(h("p", { class: "muted" }, `Bei 5 Sternen bekommst du einen ${names.reward}. ${eltern("nom", true)} suchen dafür einen Samstag oder Sonntag aus.`));
-  }
-  for (const r of s.open_rewards) {
-    card.append(h("div", { class: "row" }, h("span", { style: { fontSize: "1.6rem" } }, "🎮"),
-      h("span", {}, r.status === "approved" ? `${names.reward} am ${fmtDate(r.reward_day, true)}` : `Verdient! Wartet auf ${eltern("akk")}.`),
-      h("span", { class: "badge " + (r.status === "approved" ? "ok" : "warn") }, r.status === "approved" ? "geplant" : "verdient")));
-  }
-  if (s.redeemed.length) {
-    card.append(h("h3", {}, "Schon eingelöst"));
-    for (const r of s.redeemed) card.append(h("div", { class: "row small" }, "✓ ", `${names.reward} am ${fmtDate(r.reward_day, true)}`));
-  }
-  card.append(h("p", { class: "small muted" }, `Den Belohnungstag geben ${eltern("nom")} frei. Die gewohnten Regeln für Sicherheit und Schlafenszeit gelten weiter.`));
-  root.append(card);
-  try {
-    const b = await api("child/badges");
-    const got = b.badges.filter((x) => x.earned).length;
-    root.append(h("div", { class: "card" }, h("h2", {}, "Meine Abzeichen"),
-      h("p", { class: "muted" }, got ? `${got} von ${b.badges.length} gesammelt. Die grauen kannst du noch bekommen.` : "Hier sammelst du Abzeichen. Wie du sie bekommst, steht darunter."),
-      badgeGrid(b.badges)));
-    if (b.badges.some((x) => x.earned && !x.seen)) api("child/badges/seen", { method: "POST" }).catch(() => {});
-  } catch { /* Abzeichen sind nur Zugabe */ }
 }
 
 // ---------------------------------------------------------------- Fortschritt
