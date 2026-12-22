@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -45 260 220" role="img" aria-label="Notensystem mit einer Note">
+<rect x="0" y="-45" width="260" height="220" rx="10" fill="#fff"/>
+<path d="M20 20H240" stroke="#20242c" stroke-width="2"/>
+<path d="M20 40H240" stroke="#20242c" stroke-width="2"/>
+<path d="M20 60H240" stroke="#20242c" stroke-width="2"/>
+<path d="M20 80H240" stroke="#20242c" stroke-width="2"/>
+<path d="M20 100H240" stroke="#20242c" stroke-width="2"/>
+<path d="M53 88 C43 85 42 70 54 69 C70 68 73 96 54 100 C32 103 25 80 40 63 C54 48 67 40 66 14 C65 0 55 2 51 18 C48 36 57 84 61 114 C63 130 46 134 42 122" fill="none" stroke="#20242c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="121" r="5.5" fill="#20242c"/>
+<g transform="translate(126 110)"><path d="M-5 -17V19M5 -19V17M-10 -4L10 -9M-10 9L10 4" stroke="#20242c" stroke-width="3" fill="none"/></g>
+<ellipse cx="160" cy="110" rx="13" ry="9.5" transform="rotate(-20 160 110)" fill="#20242c"/>
+<path d="M172 107V48" stroke="#20242c" stroke-width="3"/>
+</svg>

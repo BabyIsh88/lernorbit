@@ -359,7 +359,24 @@ export async function pSubjects(root) {
 
 // Klassenbuch (EduPage): was im Schuljahr dran war, je Thema zusammengefasst
 const KB_STATUS = { neu: ["neu", "warn"], frei: ["frei", "ok"], abgelehnt: ["passt nicht", ""],
-  unbekannt: ["kein passendes Thema", ""], lektuere: ["Lektüre, keine Aufgaben", ""], orga: ["Organisatorisches", ""] };
+  unbekannt: ["kein passendes Thema", ""], lektuere: ["Lektüre, keine Aufgaben", ""], orga: ["ohne Aufgaben", ""], test: ["Test, keine Aufgaben", ""] };
+const KB_QUIET = ["frei", "abgelehnt", "lektuere", "orga", "test"];
+
+// In die Zwischenablage; klappt das im eingebetteten Fenster nicht, steht der Text markiert zum Kopieren bereit
+async function copyText(text, card) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Kopiert");
+  } catch {
+    card.querySelector(".kb-copy")?.remove();
+    const box = h("textarea", { class: "kb-copy", readonly: true, rows: 8, style: { width: "100%" } });
+    box.value = text;
+    card.querySelector("h2").after(box);
+    box.focus();
+    box.select();
+    toast(document.execCommand("copy") ? "Kopiert" : "Text ist markiert, bitte von Hand kopieren");
+  }
+}
 
 async function klassenbuchCard(card, data = null) {
   let d = data;
@@ -430,7 +447,12 @@ async function klassenbuchCard(card, data = null) {
     try { const nd = await api("parent/klassenbuch/alle-freischalten", { method: "POST" }); toast("Freigeschaltet"); klassenbuchCard(card, nd); }
     catch (e) { toast(e.message); }
   };
-  card.append(h("div", { class: "row small" }, fetchBtn, allBtn,
+  // 0.1.53: Einträge ohne passendes Thema als Text, z. B. zum Weitergeben
+  const missing = groups.filter((g) => g.status === "unbekannt");
+  const copyBtn = missing.length ? h("button", { class: "btn sm soft", title: "Kopiert Fach, Datum und Eintrag aller Stunden, zu denen es noch kein Thema gibt." },
+    `Fehlende Themen kopieren (${missing.length})`) : null;
+  if (copyBtn) copyBtn.onclick = () => copyText(missing.map((g) => `${g.subject_name}: ${g.examples.join(" · ")} (${fmtDate(g.last)}${g.count > 1 ? `, ${g.count}×` : ""})`).join("\n"), card);
+  card.append(h("div", { class: "row small" }, fetchBtn, allBtn, copyBtn,
     h("label", { title: "Nach jedem Abruf: Ein Fach, das im Stundenplan steht und zur Klasse passt, wird eingeschaltet, mit den Themen, die schon dran waren, und einem Lernplan am Tag nach der Stunde. Schaltest du es danach aus, bleibt es aus." }, fauto, " Fächer aus dem Stundenplan automatisch einschalten"),
     h("label", {}, auto, " passende Themen automatisch freischalten (außer Mathe)"),
     h("label", { title: "Gilt für alle Fächer außer Mathe. Mathe verteilt seine Aufgaben schon selbst nach dem Lernstand." }, weigh, " neuer Stoff öfter, älterer seltener (außer Mathe)"),
@@ -450,9 +472,9 @@ async function klassenbuchCard(card, data = null) {
     } catch (err) { toast(err.message); }
   };
   const list = h("div", { class: "kb-list" });
-  const quiet = (g) => ["frei", "abgelehnt", "lektuere", "orga"].includes(g.status);
+  const quiet = (g) => KB_QUIET.includes(g.status);
   const doneGroups = groups.filter(quiet);
-  const more = h("details", {}, h("summary", { class: "small" }, `Schon frei, abgelehnt, Lektüre oder Organisatorisches (${doneGroups.length})`));
+  const more = h("details", {}, h("summary", { class: "small" }, `Schon frei, abgelehnt oder ohne Aufgaben (${doneGroups.length})`));
   for (const g of groups) {
     const target = quiet(g) ? more : list;
     const [txt, cls] = KB_STATUS[g.status] || [g.status, ""];

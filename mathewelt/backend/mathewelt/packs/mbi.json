@@ -67,6 +67,11 @@
    "grade": "7/8"
   },
   {
+   "id": "verzeichnisse",
+   "name": "Verzeichnisstrukturen: Dateien, Ordner und Pfade",
+   "grade": "7/8"
+  },
+  {
    "id": "texte9",
    "name": "Komplexe Dokumente und KI-Schreibhilfen",
    "grade": "9"
@@ -12847,6 +12852,765 @@
    "q": "Beschreibe ein Beispiel (z. B. Raumtemperatur in der Schule messen), wie man mit Sensoren Daten erfasst, automatisch auswertet und darstellt. Nenne zwei Punkte, die die Aussagekraft beeinflussen könnten.",
    "model": "Sensor misst alle 10 Minuten die Temperatur und speichert sie mit Zeitstempel. Programm berechnet Mittelwert pro Tag, Maximum und Minimum und zeichnet ein Liniendiagramm. Einflüsse: Standort des Sensors (nahe Heizung oder Fenster), Messfehler, zu kurzer Zeitraum.",
    "criteria": "Erfassung, Speicherung, Auswertung und Darstellung sind sinnvoll beschrieben; zwei Einflussfaktoren auf die Aussagekraft genannt.",
+   "explain": ""
+  },
+  {
+   "id": "mbi-verzeichnisse-01",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "In welchem Ordner liegt die Datei „Schule/Musik/referat.docx“?",
+   "answers": [
+    "Musik",
+    "im Ordner Musik",
+    "Schule/Musik"
+   ],
+   "hint": "Schau auf den Namen direkt vor der Datei.",
+   "explain": "Der Pfad liest sich von links nach rechts: Ordner Schule, darin Ordner Musik, darin die Datei."
+  },
+  {
+   "id": "mbi-verzeichnisse-02",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was ist ein Verzeichnis?",
+   "options": [
+    "ein Ordner, in dem Dateien und weitere Ordner liegen können",
+    "ein einzelnes Bild",
+    "ein Virus",
+    "ein Kabel"
+   ],
+   "answer": 0,
+   "hint": "Im Alltag sagt man „Ordner“ dazu.",
+   "explain": "Verzeichnis und Ordner bedeuten dasselbe."
+  },
+  {
+   "id": "mbi-verzeichnisse-03",
+   "topic": "verzeichnisse",
+   "format": "match",
+   "q": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "Datei",
+     "gespeicherte Daten unter einem Namen, zum Beispiel ein Text"
+    ],
+    [
+     "Ordner",
+     "Behälter für Dateien und andere Ordner"
+    ],
+    [
+     "Pfad",
+     "Weg durch die Ordner bis zu einer Datei"
+    ],
+    [
+     "Wurzelverzeichnis",
+     "oberste Ebene, von der alles ausgeht"
+    ]
+   ],
+   "hint": "Ein Pfad ist ein Weg.",
+   "explain": "Mit diesen vier Begriffen kannst du jede Ordnerstruktur beschreiben."
+  },
+  {
+   "id": "mbi-verzeichnisse-04",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Warum nennt man eine Ordnerstruktur auch „Baum“?",
+   "options": [
+    "Von einer Wurzel verzweigt sie sich in immer mehr Äste.",
+    "Sie wächst jeden Tag von selbst.",
+    "Sie ist grün.",
+    "Sie besteht aus Papier."
+   ],
+   "answer": 0,
+   "hint": "Denke an Wurzel und Äste.",
+   "explain": "Das oberste Verzeichnis heißt Wurzel, die Unterordner sind die Äste."
+  },
+  {
+   "id": "mbi-verzeichnisse-05",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Wie heißt ein Ordner, der in einem anderen Ordner liegt?",
+   "answers": [
+    "Unterordner",
+    "Unterverzeichnis"
+   ],
+   "hint": "Er liegt eine Ebene darunter.",
+   "explain": "Ordner kann man ineinander verschachteln. Der innere heißt Unterordner."
+  },
+  {
+   "id": "mbi-verzeichnisse-06",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was ist die Dateiendung von „ferien.jpg“?",
+   "options": [
+    "jpg",
+    "ferien",
+    "ferien.",
+    "Bild"
+   ],
+   "answer": 0,
+   "hint": "Sie steht nach dem Punkt.",
+   "explain": "Die Endung steht hinter dem letzten Punkt und verrät den Dateityp."
+  },
+  {
+   "id": "mbi-verzeichnisse-07",
+   "topic": "verzeichnisse",
+   "format": "match",
+   "q": "Welche Endung passt zu welcher Art von Datei?",
+   "pairs": [
+    [
+     "jpg",
+     "Foto"
+    ],
+    [
+     "mp3",
+     "Musik"
+    ],
+    [
+     "mp4",
+     "Video"
+    ],
+    [
+     "docx",
+     "Textdokument"
+    ],
+    [
+     "zip",
+     "gepacktes Archiv"
+    ]
+   ],
+   "hint": "Beginne mit der Musikdatei.",
+   "explain": "An der Endung erkennt der Computer, mit welchem Programm er die Datei öffnet."
+  },
+  {
+   "id": "mbi-verzeichnisse-08",
+   "topic": "verzeichnisse",
+   "format": "multi",
+   "q": "Welche dieser Dateien sind Bilder?",
+   "options": [
+    "klasse.png",
+    "tier.jpg",
+    "lied.mp3",
+    "referat.docx"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "Achte auf die Endungen.",
+   "explain": "png und jpg sind Bildformate, mp3 ist Ton, docx ist Text."
+  },
+  {
+   "id": "mbi-verzeichnisse-09",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Sieh dir den Ordnerbaum an. In welchem Ordner liegt „lied.mp3“?",
+   "options": [
+    "Musik",
+    "Mathe",
+    "Deutsch",
+    "Fotos"
+   ],
+   "answer": 0,
+   "hint": "Folge der Linie von der Datei nach oben.",
+   "explain": "Die Linie führt von lied.mp3 zum Ordner Musik.",
+   "image": "mbi_ordner_schule"
+  },
+  {
+   "id": "mbi-verzeichnisse-10",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Sieh dir den Ordnerbaum an. Wie lautet der Pfad von „uebung.pdf“?",
+   "options": [
+    "Schule/Mathe/uebung.pdf",
+    "Mathe/Schule/uebung.pdf",
+    "Schule/uebung.pdf",
+    "uebung.pdf/Mathe/Schule"
+   ],
+   "answer": 0,
+   "hint": "Beginne ganz oben.",
+   "explain": "Man beginnt beim obersten Ordner: Schule, dann Mathe, dann die Datei.",
+   "image": "mbi_ordner_schule"
+  },
+  {
+   "id": "mbi-verzeichnisse-11",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Sieh dir den Ordnerbaum an. Wie viele Unterordner hat der Ordner „Schule“ direkt?",
+   "answers": [
+    "3",
+    "drei"
+   ],
+   "hint": "Zähle nur Ordner, keine Dateien.",
+   "explain": "Deutsch, Mathe und Musik liegen direkt in Schule.",
+   "image": "mbi_ordner_schule"
+  },
+  {
+   "id": "mbi-verzeichnisse-12",
+   "topic": "verzeichnisse",
+   "format": "tf",
+   "q": "Sieh dir den Ordnerbaum an. „aufsatz.docx liegt im Ordner Mathe.“",
+   "answer": false,
+   "hint": "Folge der Linie von aufsatz.docx.",
+   "explain": "Falsch. aufsatz.docx liegt im Ordner Deutsch.",
+   "image": "mbi_ordner_schule"
+  },
+  {
+   "id": "mbi-verzeichnisse-13",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Sieh dir den Ordnerbaum an. Welcher Ordner ist das Wurzelverzeichnis dieser Zeichnung?",
+   "options": [
+    "Schule",
+    "Musik",
+    "Deutsch",
+    "Mathe"
+   ],
+   "answer": 0,
+   "hint": "Es ist der oberste Ordner.",
+   "explain": "Schule steht ganz oben, alle anderen Ordner liegen darin.",
+   "image": "mbi_ordner_schule"
+  },
+  {
+   "id": "mbi-verzeichnisse-14",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Sieh dir den Ordnerbaum an. Wie lautet der Pfad von „strand.jpg“?",
+   "options": [
+    "Bilder/Ferien/Ostsee/strand.jpg",
+    "Bilder/Ostsee/strand.jpg",
+    "Ferien/Bilder/strand.jpg",
+    "Bilder/Ferien/strand.jpg"
+   ],
+   "answer": 0,
+   "hint": "Schreibe jeden Ordner auf, durch den du gehst.",
+   "explain": "Der Ordner Ostsee liegt in Ferien, und Ferien liegt in Bilder.",
+   "image": "mbi_ordner_fotos"
+  },
+  {
+   "id": "mbi-verzeichnisse-15",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Sieh dir den Ordnerbaum an. Welcher Ordner liegt direkt über „Ostsee“?",
+   "options": [
+    "Ferien",
+    "Bilder",
+    "Geburtstag",
+    "Harz"
+   ],
+   "answer": 0,
+   "hint": "Gehe eine Ebene nach oben.",
+   "explain": "Ostsee ist ein Unterordner von Ferien. Der Ordner darüber heißt übergeordnetes Verzeichnis.",
+   "image": "mbi_ordner_fotos"
+  },
+  {
+   "id": "mbi-verzeichnisse-16",
+   "topic": "verzeichnisse",
+   "format": "multi",
+   "q": "Sieh dir den Ordnerbaum an. Welche Ordner liegen in „Ferien“?",
+   "options": [
+    "Ostsee",
+    "Harz",
+    "Geburtstag",
+    "Bilder"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "Suche die Linien, die von Ferien nach unten führen.",
+   "explain": "Geburtstag liegt neben Ferien, nicht darin. Bilder liegt darüber.",
+   "image": "mbi_ordner_fotos"
+  },
+  {
+   "id": "mbi-verzeichnisse-17",
+   "topic": "verzeichnisse",
+   "format": "tf",
+   "q": "Sieh dir den Ordnerbaum an. „torte.jpg und strand.jpg liegen im selben Ordner.“",
+   "answer": false,
+   "hint": "Vergleiche die Ordner über den beiden Dateien.",
+   "explain": "Falsch. torte.jpg liegt in Geburtstag, strand.jpg in Ostsee.",
+   "image": "mbi_ordner_fotos"
+  },
+  {
+   "id": "mbi-verzeichnisse-18",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Sieh dir den Ordnerbaum an. Du bist im Ordner „Ostsee“ und gehst zwei Ebenen nach oben. In welchem Ordner bist du?",
+   "answers": [
+    "Bilder",
+    "im Ordner Bilder"
+   ],
+   "hint": "Erst zu Ferien, dann weiter.",
+   "explain": "Eine Ebene höher ist Ferien, noch eine höher ist Bilder.",
+   "image": "mbi_ordner_fotos"
+  },
+  {
+   "id": "mbi-verzeichnisse-19",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Welcher Pfad führt zur Datei „plan.pdf“ im Ordner „Verein“, der im Ordner „Privat“ liegt?",
+   "options": [
+    "Privat/Verein/plan.pdf",
+    "Verein/Privat/plan.pdf",
+    "plan.pdf/Verein/Privat",
+    "Privat/plan.pdf/Verein"
+   ],
+   "answer": 0,
+   "hint": "Der äußere Ordner steht zuerst.",
+   "explain": "Außen beginnt man: Privat, dann Verein, dann die Datei."
+  },
+  {
+   "id": "mbi-verzeichnisse-20",
+   "topic": "verzeichnisse",
+   "format": "order",
+   "q": "Setze den Pfad zusammen: Die Datei „kuchen.txt“ liegt in „Backen“, das liegt in „Rezepte“, das liegt in „Dokumente“.",
+   "items": [
+    "Dokumente",
+    "Rezepte",
+    "Backen",
+    "kuchen.txt"
+   ],
+   "hint": "Der äußerste Ordner kommt zuerst.",
+   "explain": "Dokumente/Rezepte/Backen/kuchen.txt"
+  },
+  {
+   "id": "mbi-verzeichnisse-21",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Wie heißt die Datei im Pfad „Sport/Laufen/zeiten.xlsx“? (mit Endung)",
+   "answers": [
+    "zeiten.xlsx"
+   ],
+   "hint": "Sie hat einen Punkt im Namen.",
+   "explain": "Die Datei steht am Ende des Pfads, hier zeiten.xlsx."
+  },
+  {
+   "id": "mbi-verzeichnisse-22",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Wie viele Ordner kommen im Pfad „Schule/Geografie/Karten/europa.png“ vor?",
+   "answers": [
+    "3",
+    "drei"
+   ],
+   "hint": "Zähle die Datei nicht mit.",
+   "explain": "Schule, Geografie und Karten sind Ordner, europa.png ist die Datei."
+  },
+  {
+   "id": "mbi-verzeichnisse-23",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Welches Zeichen trennt unter Windows die Ordner in einem Pfad?",
+   "options": [
+    "der umgekehrte Schrägstrich \\",
+    "das Fragezeichen ?",
+    "das Pluszeichen +",
+    "das Rautezeichen #"
+   ],
+   "answer": 0,
+   "hint": "Es sieht aus wie ein nach hinten geneigter Strich.",
+   "explain": "Windows zeigt zum Beispiel C:\\Schule\\Musik. Linux, macOS und Webadressen nutzen den normalen Schrägstrich /."
+  },
+  {
+   "id": "mbi-verzeichnisse-24",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Wofür steht „C:“ in „C:\\Schule\\Musik“?",
+   "options": [
+    "für ein Laufwerk",
+    "für eine Datei",
+    "für einen Computervirus",
+    "für das Copyright"
+   ],
+   "answer": 0,
+   "hint": "Ein USB-Stick bekommt zum Beispiel E:.",
+   "explain": "Unter Windows bekommen Laufwerke Buchstaben. C: ist meist die eingebaute Festplatte."
+  },
+  {
+   "id": "mbi-verzeichnisse-25",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was ist ein absoluter Pfad?",
+   "options": [
+    "ein Pfad, der ganz oben beim Laufwerk oder bei der Wurzel beginnt",
+    "ein Pfad ohne Ordner",
+    "ein Pfad, der immer kürzer wird",
+    "ein Pfad, den nur Lehrkräfte sehen"
+   ],
+   "answer": 0,
+   "hint": "Er ist vollständig, egal wo man gerade ist.",
+   "explain": "Ein absoluter Pfad ist vollständig, zum Beispiel C:\\Schule\\Musik\\referat.docx."
+  },
+  {
+   "id": "mbi-verzeichnisse-26",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was ist ein relativer Pfad?",
+   "options": [
+    "ein Pfad, der beim aktuellen Ordner beginnt",
+    "ein Pfad zu einem Verwandten",
+    "ein falscher Pfad",
+    "ein Pfad mit genau drei Ordnern"
+   ],
+   "answer": 0,
+   "hint": "Er hängt davon ab, wo man gerade ist.",
+   "explain": "Bist du schon im Ordner Schule, reicht der relative Pfad Musik/referat.docx."
+  },
+  {
+   "id": "mbi-verzeichnisse-27",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Du bist im Ordner „Schule/Musik“. Was bedeutet „..“ in einem Pfad?",
+   "options": [
+    "eine Ebene nach oben, also zu „Schule“",
+    "die Datei wird gelöscht",
+    "der Ordner ist leer",
+    "zwei Ebenen nach unten"
+   ],
+   "answer": 0,
+   "hint": "Es führt aus dem Ordner heraus.",
+   "explain": "Zwei Punkte stehen für das übergeordnete Verzeichnis."
+  },
+  {
+   "id": "mbi-verzeichnisse-28",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Du bist im Ordner „Schule/Deutsch“. Der relative Pfad „../Musik/lied.mp3“ führt zu einer Datei. In welchem Ordner liegt sie?",
+   "answers": [
+    "Musik",
+    "Schule/Musik",
+    "im Ordner Musik"
+   ],
+   "hint": "Gehe erst eine Ebene nach oben.",
+   "explain": "Mit .. geht es zu Schule, von dort in den Ordner Musik."
+  },
+  {
+   "id": "mbi-verzeichnisse-29",
+   "topic": "verzeichnisse",
+   "format": "match",
+   "q": "Absoluter oder relativer Pfad?",
+   "pairs": [
+    [
+     "C:\\Schule\\Musik\\lied.mp3",
+     "absoluter Pfad"
+    ],
+    [
+     "Musik\\lied.mp3",
+     "relativer Pfad"
+    ]
+   ],
+   "hint": "Welcher Pfad ist vollständig?",
+   "explain": "Der absolute Pfad beginnt mit dem Laufwerk."
+  },
+  {
+   "id": "mbi-verzeichnisse-30",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was passiert, wenn du eine Datei kopierst und an einem anderen Ort einfügst?",
+   "options": [
+    "Es gibt sie danach zweimal.",
+    "Sie verschwindet am alten Ort.",
+    "Sie wird gelöscht.",
+    "Sie bekommt einen Virus."
+   ],
+   "answer": 0,
+   "hint": "Denke an eine Fotokopie.",
+   "explain": "Beim Kopieren bleibt das Original erhalten."
+  },
+  {
+   "id": "mbi-verzeichnisse-31",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was passiert, wenn du eine Datei ausschneidest und an einem anderen Ort einfügst?",
+   "options": [
+    "Sie wird verschoben und ist nur noch am neuen Ort.",
+    "Es gibt sie danach zweimal.",
+    "Sie wird kleiner.",
+    "Sie ändert ihre Endung."
+   ],
+   "answer": 0,
+   "hint": "Der alte Platz ist danach leer.",
+   "explain": "Ausschneiden und Einfügen bedeutet verschieben."
+  },
+  {
+   "id": "mbi-verzeichnisse-32",
+   "topic": "verzeichnisse",
+   "format": "match",
+   "q": "Welche Tastenkombination gehört zu welcher Aktion (Windows)?",
+   "pairs": [
+    [
+     "Strg + C",
+     "kopieren"
+    ],
+    [
+     "Strg + X",
+     "ausschneiden"
+    ],
+    [
+     "Strg + V",
+     "einfügen"
+    ],
+    [
+     "Strg + Z",
+     "rückgängig machen"
+    ]
+   ],
+   "hint": "C wie copy",
+   "explain": "Mit diesen Kürzeln arbeitest du schneller. Am Mac nimmt man die Befehlstaste statt Strg."
+  },
+  {
+   "id": "mbi-verzeichnisse-33",
+   "topic": "verzeichnisse",
+   "format": "tf",
+   "q": "In einem Ordner dürfen zwei Dateien mit genau demselben Namen und derselben Endung liegen.",
+   "answer": false,
+   "hint": "Wie sollte der Computer sie auseinanderhalten?",
+   "explain": "Falsch. Der Computer könnte sie nicht unterscheiden. Er fragt nach, ob er ersetzen oder umbenennen soll."
+  },
+  {
+   "id": "mbi-verzeichnisse-34",
+   "topic": "verzeichnisse",
+   "format": "tf",
+   "q": "In zwei verschiedenen Ordnern dürfen Dateien mit demselben Namen liegen.",
+   "answer": true,
+   "hint": "Vergleiche die vollständigen Pfade.",
+   "explain": "Richtig. Ihre Pfade sind verschieden, zum Beispiel Mathe/test.pdf und Bio/test.pdf."
+  },
+  {
+   "id": "mbi-verzeichnisse-35",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Welcher Dateiname ist am besten für ein Bio-Referat?",
+   "options": [
+    "bio_referat_einzeller_2026-12.docx",
+    "neu.docx",
+    "asdf.docx",
+    "dokument1(2)neu_neu.docx"
+   ],
+   "answer": 0,
+   "hint": "Welche Datei würdest du in einem Jahr wiederfinden?",
+   "explain": "Ein guter Name sagt, worum es geht und von wann die Datei ist."
+  },
+  {
+   "id": "mbi-verzeichnisse-36",
+   "topic": "verzeichnisse",
+   "format": "multi",
+   "q": "Welche Zeichen darf ein Dateiname unter Windows nicht enthalten?",
+   "options": [
+    "?",
+    "*",
+    ":",
+    "_",
+    "-"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Zwei der Zeichen siehst du oft in Dateinamen.",
+   "explain": "Fragezeichen, Stern und Doppelpunkt haben für das System eine besondere Bedeutung. Unterstrich und Bindestrich sind erlaubt."
+  },
+  {
+   "id": "mbi-verzeichnisse-37",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Dateien heißen „2026-09-01_mathe“ und „2026-12-10_mathe“. Warum ist das Datum in dieser Form praktisch?",
+   "options": [
+    "Nach Namen sortiert stehen sie auch zeitlich in der richtigen Reihenfolge.",
+    "Die Dateien werden dadurch kleiner.",
+    "Nur so kann man sie öffnen.",
+    "Der Computer löscht dann alte Dateien."
+   ],
+   "answer": 0,
+   "hint": "Was passiert beim Sortieren nach Namen?",
+   "explain": "Jahr, Monat, Tag: So stimmt die alphabetische Reihenfolge mit der zeitlichen überein."
+  },
+  {
+   "id": "mbi-verzeichnisse-38",
+   "topic": "verzeichnisse",
+   "format": "multi",
+   "q": "Was macht eine gute Ordnerstruktur aus?",
+   "options": [
+    "klare Ordnernamen",
+    "Ordner nach Themen oder Fächern",
+    "nicht zu viele Ebenen",
+    "alles auf dem Desktop",
+    "Namen wie „Neuer Ordner (7)“"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wo findest du etwas schnell wieder?",
+   "explain": "Eine gute Struktur ist übersichtlich und für andere verständlich."
+  },
+  {
+   "id": "mbi-verzeichnisse-39",
+   "topic": "verzeichnisse",
+   "format": "order",
+   "q": "Du willst deine Schuldateien ordnen. Bringe die Schritte in die richtige Reihenfolge.",
+   "items": [
+    "überlegen, welche Themen es gibt",
+    "Hauptordner „Schule“ anlegen",
+    "Unterordner für die Fächer anlegen",
+    "Dateien in die passenden Ordner verschieben"
+   ],
+   "hint": "Dateien kann man erst einsortieren, wenn die Ordner da sind.",
+   "explain": "Erst planen, dann von oben nach unten anlegen und zuletzt einsortieren."
+  },
+  {
+   "id": "mbi-verzeichnisse-40",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Du findest eine Datei nicht mehr. Was hilft am schnellsten?",
+   "options": [
+    "die Suchfunktion mit einem Teil des Dateinamens",
+    "den Computer neu kaufen",
+    "alle Dateien löschen",
+    "den Bildschirm heller stellen"
+   ],
+   "answer": 0,
+   "hint": "Dafür gibt es eine Lupe.",
+   "explain": "Im Datei-Explorer kann man nach Namen, Datum oder Endung suchen."
+  },
+  {
+   "id": "mbi-verzeichnisse-41",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Wo landet eine gelöschte Datei auf dem Computer meistens zuerst?",
+   "options": [
+    "im Papierkorb",
+    "im Internet",
+    "auf dem Drucker",
+    "im Wurzelverzeichnis der Schule"
+   ],
+   "answer": 0,
+   "hint": "Auch auf dem Schreibtisch steht oft so ein Behälter.",
+   "explain": "Aus dem Papierkorb lässt sie sich wiederherstellen, bis er geleert wird."
+  },
+  {
+   "id": "mbi-verzeichnisse-42",
+   "topic": "verzeichnisse",
+   "format": "tf",
+   "q": "Löscht man einen Ordner, bleiben alle Dateien darin an ihrem Platz.",
+   "answer": false,
+   "hint": "Was passiert mit dem Inhalt, wenn du einen Karton wegwirfst?",
+   "explain": "Falsch. Mit dem Ordner werden auch alle Dateien und Unterordner darin gelöscht."
+  },
+  {
+   "id": "mbi-verzeichnisse-43",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Was ist ein Backup?",
+   "options": [
+    "eine Sicherungskopie an einem anderen Ort",
+    "ein schneller Ordner",
+    "ein gelöschter Ordner",
+    "ein Programm zum Zeichnen"
+   ],
+   "answer": 0,
+   "hint": "back up = sichern",
+   "explain": "Geht das Gerät kaputt, hat man die Daten noch, zum Beispiel auf einer externen Festplatte."
+  },
+  {
+   "id": "mbi-verzeichnisse-44",
+   "topic": "verzeichnisse",
+   "format": "short",
+   "q": "Welches Wort bedeutet dasselbe wie „Verzeichnis“ und wird im Alltag am häufigsten benutzt?",
+   "answers": [
+    "Ordner"
+   ],
+   "hint": "Es steht auch im Regal und hat Ringe.",
+   "explain": "Ordner und Verzeichnis meinen dasselbe. Auf Englisch heißt es folder oder directory."
+  },
+  {
+   "id": "mbi-verzeichnisse-45",
+   "topic": "verzeichnisse",
+   "format": "cloze",
+   "q": "Der Weg zu einer Datei heißt ___, die Endung hinter dem Punkt zeigt den ___.",
+   "gaps": [
+    [
+     "Pfad",
+     "Dateipfad"
+    ],
+    [
+     "Dateityp",
+     "Typ",
+     "Dateiformat",
+     "Format"
+    ]
+   ],
+   "hint": "Der erste Begriff bedeutet auch „kleiner Weg“.",
+   "explain": "Pfad: wo die Datei liegt. Dateityp: was für eine Datei es ist."
+  },
+  {
+   "id": "mbi-verzeichnisse-46",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Eine Datei heißt „tabelle.xlsx“. Mit welcher Art Programm öffnet man sie?",
+   "options": [
+    "mit einer Tabellenkalkulation",
+    "mit einem Musikplayer",
+    "mit einem Zeichenprogramm",
+    "mit einem Spiel"
+   ],
+   "answer": 0,
+   "hint": "Der Name der Datei hilft.",
+   "explain": "xlsx ist das Format von Excel. Auch LibreOffice Calc kann es öffnen."
+  },
+  {
+   "id": "mbi-verzeichnisse-47",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Du änderst nur die Endung von „foto.jpg“ in „foto.mp3“. Was passiert?",
+   "options": [
+    "Aus dem Bild wird keine Musik, die Datei lässt sich nur nicht mehr richtig öffnen.",
+    "Das Bild wird zu einem Lied.",
+    "Die Datei wird größer.",
+    "Die Datei wird automatisch gelöscht."
+   ],
+   "answer": 0,
+   "hint": "Ändert sich der Inhalt durch einen neuen Namen?",
+   "explain": "Die Endung ist nur ein Hinweis für das Betriebssystem. Der Inhalt bleibt gleich."
+  },
+  {
+   "id": "mbi-verzeichnisse-48",
+   "topic": "verzeichnisse",
+   "format": "mc",
+   "q": "Auf dem Schulserver gibt es die Ordner „Tausch“ (alle) und „Eigene Dateien“ (nur du). Wo speicherst du deine unfertige Hausarbeit?",
+   "options": [
+    "in „Eigene Dateien“",
+    "in „Tausch“",
+    "im Papierkorb",
+    "in beiden, unter dem Namen einer Freundin"
+   ],
+   "answer": 0,
+   "hint": "Wer soll sie sehen können?",
+   "explain": "Im Tauschordner können andere die Datei sehen, ändern oder löschen."
+  },
+  {
+   "id": "mbi-verzeichnisse-49",
+   "topic": "verzeichnisse",
+   "format": "free",
+   "q": "Entwirf eine Ordnerstruktur für deine Schulsachen. Schreibe mindestens einen Hauptordner, vier Unterordner und zwei vollständige Pfade zu Dateien auf.",
+   "model": "Hauptordner Schule mit den Unterordnern Deutsch, Mathe, Biologie und Musik. Beispiele für Pfade: Schule/Biologie/einzeller.docx und Schule/Mathe/uebung_terme.pdf",
+   "criteria": [
+    "Ein Hauptordner und mindestens vier sinnvolle Unterordner",
+    "Zwei richtige Pfade mit Dateinamen und Endung"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "mbi-verzeichnisse-50",
+   "topic": "verzeichnisse",
+   "format": "free",
+   "q": "Erkläre jemandem ohne Computererfahrung den Unterschied zwischen Datei, Ordner und Pfad. Nutze einen Vergleich.",
+   "model": "Ein Ordner ist wie ein Schrankfach, eine Datei wie ein Blatt Papier darin. Der Pfad ist die Wegbeschreibung: Schrank, zweites Fach, blaue Mappe, Blatt.",
+   "criteria": [
+    "Alle drei Begriffe sind richtig erklärt.",
+    "Ein passender Vergleich ist genannt."
+   ],
    "explain": ""
   }
  ]

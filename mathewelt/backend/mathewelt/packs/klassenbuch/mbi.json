@@ -212,6 +212,16 @@
    "datenanalyse",
    "visualisier",
    "string"
+  ],
+  "verzeichnisse": [
+   "verzeichnis",
+   "verzeichnisstruktur",
+   "ordnerstruktur",
+   "dateipfad",
+   "dateiverwaltung"
   ]
- }
+ },
+ "anywhere": [
+  "verzeichnisstruktur"
+ ]
 }

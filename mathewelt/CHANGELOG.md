@@ -1,5 +1,18 @@
 # Änderungen
 
+## 0.1.53
+- **Elf neue Themen für Klasse 7/8** mit 546 Aufgaben, abgeleitet aus Klassenbuch-Einträgen ohne passendes Thema:
+  - Sozialkunde: Fallanalyse, Regeln und ihre Funktionen, Gemeinsam entscheiden
+  - Englisch: Describing pictures (mit gezeichneten Szenen), At the restaurant, Fitness and sports, Correcting mistakes
+  - Biologie: Einzeller · Musik: Notennamen mit Notenbild und wechselnden Noten · Medienbildung: Verzeichnisstrukturen ·
+    Ethik: Entscheidungen treffen
+- **Klassenbuch ordnet besser zu:** keine Themen über der eingestellten Klasse mehr, neue Stichwörter (z. B. Los números,
+  Notenlehre, Filtrieren), Akzente und kleine Tippfehler stören nicht. „Repaso“ und „Revision“ zählen für die Grundlagenthemen.
+- Tests (LK, LZK, Kurzkontrolle, Kurztest) und Organisatorisches stehen nicht mehr als „kein passendes Thema“ da.
+- Neuer Knopf **„Fehlende Themen kopieren“** in der Klassenbuch-Karte.
+- Ein Fach, das die Schule früher unterrichtet als der Lehrplan (z. B. Sozialkunde in Klasse 7), erscheint, wenn es im
+  EduPage-Stundenplan steht und es Themen für die Klasse gibt.
+
 ## 0.1.52
 - **Ruhigere Kinderseite:** Nur eingeschaltete Fächer sind zu sehen (Start und Meine Sterne). Die Mathe-Zwischenseite
   entfällt, „Los geht's“ führt direkt in die Aufgaben. Blitzrunde und Probe-Klassenarbeit stehen im neuen Reiter „Üben“,

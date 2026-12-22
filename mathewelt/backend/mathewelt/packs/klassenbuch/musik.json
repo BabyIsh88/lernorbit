@@ -18,7 +18,8 @@
    "bassschl",
    "versetzung",
    "dynamik",
-   "klaviatur"
+   "klaviatur",
+   "notenlehre"
   ],
   "instrumente": [
    "instrument",
@@ -244,6 +245,12 @@
    "diegetisch",
    "underscoring",
    "stummfilm"
+  ],
+  "notennamen": [
+   "notennamen",
+   "notenname",
+   "hilfslinie",
+   "noten lesen"
   ]
  }
 }

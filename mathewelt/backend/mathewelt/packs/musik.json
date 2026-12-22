@@ -67,6 +67,11 @@
    "grade": "7/8"
   },
   {
+   "id": "notennamen",
+   "name": "Notennamen lesen und erweitern",
+   "grade": "7/8"
+  },
+  {
    "id": "synkope_quinten",
    "name": "Synkopen und Quintenzirkel",
    "grade": "9/10"
@@ -16823,6 +16828,726 @@
     "Film und Szene sinnvoll gewählt",
     "mindestens zwei musikalische Mittel genannt",
     "Funktion der Musik erklärt"
+   ]
+  },
+  {
+   "id": "mus-notennamen-01",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt die Note auf der untersten Linie im Violinschlüssel?",
+   "options": [
+    "e'",
+    "g'",
+    "f'",
+    "c'"
+   ],
+   "answer": 0,
+   "hint": "Zähle vom g' auf der zweiten Linie zwei Töne abwärts.",
+   "explain": "Die unterste Linie im Violinschlüssel ist das e' (eingestrichenes e). Die fünf Linien heißen von unten e', g', h', d'', f''.",
+   "image": "noten_v04"
+  },
+  {
+   "id": "mus-notennamen-02",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "G"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der zweiten Linie von unten. Im Violinschlüssel ist das ein G.",
+   "image": "noten_v06"
+  },
+  {
+   "id": "mus-notennamen-03",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "A"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt im zweiten Zwischenraum von unten. Im Violinschlüssel ist das ein A.",
+   "image": "noten_v07"
+  },
+  {
+   "id": "mus-notennamen-04",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "D"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der vierten Linie von unten. Im Violinschlüssel ist das ein D.",
+   "image": "noten_v10"
+  },
+  {
+   "id": "mus-notennamen-05",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "E"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt im obersten Zwischenraum. Im Violinschlüssel ist das ein E.",
+   "image": "noten_v11"
+  },
+  {
+   "id": "mus-notennamen-06",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "F"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt im ersten Zwischenraum von unten. Im Violinschlüssel ist das ein F.",
+   "image": "noten_v05"
+  },
+  {
+   "id": "mus-notennamen-07",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Violinschlüssel?",
+   "options": [
+    "H",
+    "C",
+    "A",
+    "E"
+   ],
+   "answer": 0,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der mittleren Linie. Im Violinschlüssel ist das ein H.",
+   "image": "noten_v08"
+  },
+  {
+   "id": "mus-notennamen-08",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Violinschlüssel?",
+   "options": [
+    "C",
+    "D",
+    "H",
+    "F"
+   ],
+   "answer": 0,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt im dritten Zwischenraum von unten. Im Violinschlüssel ist das ein C.",
+   "image": "noten_v09"
+  },
+  {
+   "id": "mus-notennamen-09",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Violinschlüssel?",
+   "options": [
+    "F",
+    "G",
+    "E",
+    "H"
+   ],
+   "answer": 0,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der obersten Linie. Im Violinschlüssel ist das ein F.",
+   "image": "noten_v12"
+  },
+  {
+   "id": "mus-notennamen-10",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Violinschlüssel?",
+   "options": [
+    "C",
+    "D",
+    "H",
+    "F"
+   ],
+   "answer": 0,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der ersten Hilfslinie unter dem System. Im Violinschlüssel ist das ein C.",
+   "image": "noten_v02"
+  },
+  {
+   "id": "mus-notennamen-11",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "G"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt direkt über der obersten Linie. Im Violinschlüssel ist das ein G.",
+   "image": "noten_v13"
+  },
+  {
+   "id": "mus-notennamen-12",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Violinschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "A"
+   ],
+   "strict": true,
+   "hint": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der ersten Hilfslinie über dem System. Im Violinschlüssel ist das ein A.",
+   "image": "noten_v14"
+  },
+  {
+   "id": "mus-notennamen-13",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Bassschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "G"
+   ],
+   "strict": true,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der untersten Linie. Im Bassschlüssel ist das ein G.",
+   "image": "noten_b04"
+  },
+  {
+   "id": "mus-notennamen-14",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Bassschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "H"
+   ],
+   "strict": true,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der zweiten Linie von unten. Im Bassschlüssel ist das ein H.",
+   "image": "noten_b06"
+  },
+  {
+   "id": "mus-notennamen-15",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Bassschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "D"
+   ],
+   "strict": true,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der mittleren Linie. Im Bassschlüssel ist das ein D.",
+   "image": "noten_b08"
+  },
+  {
+   "id": "mus-notennamen-16",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note im Bassschlüssel? (nur der Buchstabe)",
+   "answers": [
+    "F"
+   ],
+   "strict": true,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der vierten Linie von unten. Im Bassschlüssel ist das ein F.",
+   "image": "noten_b10"
+  },
+  {
+   "id": "mus-notennamen-17",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Bassschlüssel?",
+   "options": [
+    "A",
+    "H",
+    "G",
+    "D"
+   ],
+   "answer": 0,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt im ersten Zwischenraum von unten. Im Bassschlüssel ist das ein A.",
+   "image": "noten_b05"
+  },
+  {
+   "id": "mus-notennamen-18",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Bassschlüssel?",
+   "options": [
+    "C",
+    "D",
+    "H",
+    "F"
+   ],
+   "answer": 0,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt im zweiten Zwischenraum von unten. Im Bassschlüssel ist das ein C.",
+   "image": "noten_b07"
+  },
+  {
+   "id": "mus-notennamen-19",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Bassschlüssel?",
+   "options": [
+    "A",
+    "H",
+    "G",
+    "D"
+   ],
+   "answer": 0,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der obersten Linie. Im Bassschlüssel ist das ein A.",
+   "image": "noten_b12"
+  },
+  {
+   "id": "mus-notennamen-20",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt diese Note im Bassschlüssel?",
+   "options": [
+    "C",
+    "D",
+    "H",
+    "F"
+   ],
+   "answer": 0,
+   "hint": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter.",
+   "explain": "Die Note liegt auf der ersten Hilfslinie über dem System. Im Bassschlüssel ist das ein C.",
+   "image": "noten_b14"
+  },
+  {
+   "id": "mus-notennamen-21",
+   "topic": "notennamen",
+   "format": "order",
+   "q": "Ordne die Stammtöne aufwärts, beginne mit C.",
+   "items": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "H"
+   ],
+   "hint": "Nach dem G geht es wieder mit A los, dann kommt das H.",
+   "explain": "Die sieben Stammtöne heißen C, D, E, F, G, A, H. Danach beginnt es wieder mit C."
+  },
+  {
+   "id": "mus-notennamen-22",
+   "topic": "notennamen",
+   "format": "order",
+   "q": "Ordne die Linien im Violinschlüssel von unten nach oben.",
+   "items": [
+    "E",
+    "G",
+    "H",
+    "D",
+    "F"
+   ],
+   "hint": "Merksatz: Es geht hurtig durch Fleiß.",
+   "explain": "Merksatz: Es geht hurtig durch Fleiß."
+  },
+  {
+   "id": "mus-notennamen-23",
+   "topic": "notennamen",
+   "format": "order",
+   "q": "Ordne die Zwischenräume im Violinschlüssel von unten nach oben.",
+   "items": [
+    "F",
+    "A",
+    "C",
+    "E"
+   ],
+   "hint": "Es ergibt ein englisches Wort für Gesicht.",
+   "explain": "Die Zwischenräume heißen F, A, C, E. Das ergibt das englische Wort face (Gesicht)."
+  },
+  {
+   "id": "mus-notennamen-24",
+   "topic": "notennamen",
+   "format": "order",
+   "q": "Ordne die Linien im Bassschlüssel von unten nach oben.",
+   "items": [
+    "G",
+    "H",
+    "D",
+    "F",
+    "A"
+   ],
+   "hint": "Von Linie zu Linie wird immer ein Ton übersprungen.",
+   "explain": "Die Linien im Bassschlüssel heißen G, H, d, f, a."
+  },
+  {
+   "id": "mus-notennamen-25",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Welcher Ton liegt im Violinschlüssel auf der Linie, um die sich der Schlüssel windet? (nur der Buchstabe)",
+   "answers": [
+    "G"
+   ],
+   "strict": true,
+   "hint": "Der Schlüssel hat noch einen zweiten Namen mit diesem Buchstaben.",
+   "explain": "Der Violinschlüssel heißt auch G-Schlüssel, weil er die Linie des g' zeigt."
+  },
+  {
+   "id": "mus-notennamen-26",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Welcher Ton liegt im Bassschlüssel zwischen den beiden Punkten? (nur der Buchstabe)",
+   "answers": [
+    "F"
+   ],
+   "strict": true,
+   "hint": "Der Schlüssel hat noch einen zweiten Namen mit diesem Buchstaben.",
+   "explain": "Der Bassschlüssel heißt auch F-Schlüssel. Die Punkte umrahmen die Linie des kleinen f."
+  },
+  {
+   "id": "mus-notennamen-27",
+   "topic": "notennamen",
+   "format": "match",
+   "q": "Ordne den Schlüsseln ihren zweiten Namen zu.",
+   "pairs": [
+    [
+     "Violinschlüssel",
+     "G-Schlüssel"
+    ],
+    [
+     "Bassschlüssel",
+     "F-Schlüssel"
+    ]
+   ],
+   "hint": "Der Violinschlüssel windet sich um die zweite Linie.",
+   "explain": "Der Schlüssel legt fest, auf welcher Linie das g' oder das f liegt."
+  },
+  {
+   "id": "mus-notennamen-28",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wozu braucht man Hilfslinien?",
+   "options": [
+    "für Noten, die über oder unter das Notensystem hinausgehen",
+    "um den Takt zu zeigen",
+    "um die Lautstärke anzugeben",
+    "um Fehler durchzustreichen"
+   ],
+   "answer": 0,
+   "hint": "Fünf Linien reichen nicht für alle Töne.",
+   "explain": "Ein Notensystem hat nur fünf Linien. Für höhere und tiefere Töne ergänzt man kurze Linien."
+  },
+  {
+   "id": "mus-notennamen-29",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wo liegt das c' (eingestrichenes c) im Violinschlüssel?",
+   "options": [
+    "auf der ersten Hilfslinie unter dem System",
+    "auf der mittleren Linie",
+    "im obersten Zwischenraum",
+    "auf der obersten Linie"
+   ],
+   "answer": 0,
+   "hint": "Es liegt tiefer als das e' auf der untersten Linie.",
+   "explain": "Das c' liegt knapp unter dem Violinsystem und knapp über dem Basssystem, genau dazwischen."
+  },
+  {
+   "id": "mus-notennamen-30",
+   "topic": "notennamen",
+   "format": "tf",
+   "q": "Das c' liegt im Bassschlüssel auf der ersten Hilfslinie über dem System.",
+   "answer": true,
+   "hint": "Zähle vom f auf der vierten Linie weiter: g, a, h, c'.",
+   "explain": "Richtig. Im Violinschlüssel liegt derselbe Ton auf der ersten Hilfslinie darunter."
+  },
+  {
+   "id": "mus-notennamen-31",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Aus wie vielen Linien besteht ein Notensystem?",
+   "answers": [
+    "5",
+    "fünf"
+   ],
+   "hint": "So viele Finger hat eine Hand.",
+   "explain": "Fünf Linien und vier Zwischenräume."
+  },
+  {
+   "id": "mus-notennamen-32",
+   "topic": "notennamen",
+   "format": "match",
+   "q": "Was bewirken die Vorzeichen?",
+   "pairs": [
+    [
+     "Kreuz (♯)",
+     "einen Halbton höher"
+    ],
+    [
+     "b (♭)",
+     "einen Halbton tiefer"
+    ],
+    [
+     "Auflösungszeichen (♮)",
+     "hebt das Vorzeichen auf"
+    ]
+   ],
+   "hint": "Ein Kreuz erhöht.",
+   "explain": "Das Vorzeichen steht vor der Note auf derselben Höhe."
+  },
+  {
+   "id": "mus-notennamen-33",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton C mit einem Kreuz (♯)?",
+   "answers": [
+    "cis"
+   ],
+   "strict": true,
+   "hint": "Hänge an den Stammton die Silbe für „erhöht“ an.",
+   "explain": "Ein Kreuz erhöht um einen Halbton, an den Namen kommt -is: C wird zu cis."
+  },
+  {
+   "id": "mus-notennamen-34",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton D mit einem Kreuz (♯)?",
+   "answers": [
+    "dis"
+   ],
+   "strict": true,
+   "hint": "Hänge an den Stammton die Silbe für „erhöht“ an.",
+   "explain": "Ein Kreuz erhöht um einen Halbton, an den Namen kommt -is: D wird zu dis."
+  },
+  {
+   "id": "mus-notennamen-35",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton F mit einem Kreuz (♯)?",
+   "answers": [
+    "fis"
+   ],
+   "strict": true,
+   "hint": "Hänge an den Stammton die Silbe für „erhöht“ an.",
+   "explain": "Ein Kreuz erhöht um einen Halbton, an den Namen kommt -is: F wird zu fis."
+  },
+  {
+   "id": "mus-notennamen-36",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton G mit einem Kreuz (♯)?",
+   "answers": [
+    "gis"
+   ],
+   "strict": true,
+   "hint": "Hänge an den Stammton die Silbe für „erhöht“ an.",
+   "explain": "Ein Kreuz erhöht um einen Halbton, an den Namen kommt -is: G wird zu gis."
+  },
+  {
+   "id": "mus-notennamen-37",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton H mit einem b (♭)?",
+   "answers": [
+    "b"
+   ],
+   "strict": true,
+   "hint": "Es ist eine Ausnahme und nur ein Buchstabe.",
+   "explain": "Die Ausnahme: Das erniedrigte H heißt im Deutschen einfach B, nicht „hes“."
+  },
+  {
+   "id": "mus-notennamen-38",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton E mit einem b (♭)?",
+   "answers": [
+    "es"
+   ],
+   "strict": true,
+   "hint": "Nur zwei Buchstaben.",
+   "explain": "Bei Vokalen fällt das e der Silbe weg: Es statt „ees“."
+  },
+  {
+   "id": "mus-notennamen-39",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton A mit einem b (♭)?",
+   "answers": [
+    "as"
+   ],
+   "strict": true,
+   "hint": "Nur zwei Buchstaben.",
+   "explain": "Bei Vokalen fällt das e der Silbe weg: As statt „aes“."
+  },
+  {
+   "id": "mus-notennamen-40",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt der Ton D mit einem b (♭)?",
+   "answers": [
+    "des"
+   ],
+   "strict": true,
+   "hint": "Hänge -es an.",
+   "explain": "Ein b erniedrigt um einen Halbton, an den Namen kommt -es."
+  },
+  {
+   "id": "mus-notennamen-41",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note mit Vorzeichen im Violinschlüssel?",
+   "answers": [
+    "fis"
+   ],
+   "strict": true,
+   "hint": "Bestimme erst den Stammton, dann das Vorzeichen.",
+   "explain": "Die Note liegt im ersten Zwischenraum von unten. F mit Kreuz: fis.",
+   "image": "noten_v05k"
+  },
+  {
+   "id": "mus-notennamen-42",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note mit Vorzeichen im Violinschlüssel?",
+   "answers": [
+    "cis"
+   ],
+   "strict": true,
+   "hint": "Bestimme erst den Stammton, dann das Vorzeichen.",
+   "explain": "Die Note liegt im dritten Zwischenraum von unten. C mit Kreuz: cis.",
+   "image": "noten_v09k"
+  },
+  {
+   "id": "mus-notennamen-43",
+   "topic": "notennamen",
+   "format": "short",
+   "q": "Wie heißt diese Note mit Vorzeichen im Violinschlüssel?",
+   "answers": [
+    "b"
+   ],
+   "strict": true,
+   "hint": "Bestimme erst den Stammton, dann das Vorzeichen.",
+   "explain": "Die Note liegt auf der mittleren Linie. H mit b heißt B, das ist die Ausnahme.",
+   "image": "noten_v08b"
+  },
+  {
+   "id": "mus-notennamen-44",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Welche beiden Namen gehören auf dem Klavier zur selben schwarzen Taste?",
+   "options": [
+    "fis und ges",
+    "fis und as",
+    "cis und es",
+    "gis und b"
+   ],
+   "answer": 0,
+   "hint": "Die Taste liegt zwischen F und G.",
+   "explain": "Fis liegt einen Halbton über F, Ges einen Halbton unter G: dieselbe Taste. Man nennt das enharmonische Verwechslung."
+  },
+  {
+   "id": "mus-notennamen-45",
+   "topic": "notennamen",
+   "format": "multi",
+   "q": "Zwischen welchen Stammtönen liegt nur ein Halbton, also keine schwarze Taste?",
+   "options": [
+    "E und F",
+    "H und C",
+    "C und D",
+    "F und G",
+    "A und H"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "Stell dir die Klaviatur vor: Wo fehlt die schwarze Taste?",
+   "explain": "Zwischen E und F sowie H und C gibt es auf dem Klavier keine schwarze Taste."
+  },
+  {
+   "id": "mus-notennamen-46",
+   "topic": "notennamen",
+   "format": "mc",
+   "q": "Wie heißt ein Ton, der acht Tonstufen höher denselben Namen trägt?",
+   "options": [
+    "Oktave",
+    "Terz",
+    "Quinte",
+    "Sekunde"
+   ],
+   "answer": 0,
+   "hint": "octo ist lateinisch und heißt acht.",
+   "explain": "Von c' bis c'' ist es eine Oktave. Beide Töne heißen C."
+  },
+  {
+   "id": "mus-notennamen-47",
+   "topic": "notennamen",
+   "format": "match",
+   "q": "Ordne die Schreibweise der Oktavlage zu.",
+   "pairs": [
+    [
+     "C",
+     "großes C"
+    ],
+    [
+     "c",
+     "kleines c"
+    ],
+    [
+     "c'",
+     "eingestrichenes c"
+    ],
+    [
+     "c''",
+     "zweigestrichenes c"
+    ]
+   ],
+   "hint": "Zähle die Striche.",
+   "explain": "Jeder Strich bedeutet eine Oktave höher."
+  },
+  {
+   "id": "mus-notennamen-48",
+   "topic": "notennamen",
+   "format": "multi",
+   "q": "Welche Namen gehören zu Linien im Violinschlüssel?",
+   "options": [
+    "E",
+    "G",
+    "H",
+    "A",
+    "C"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Denke an den Merksatz „Es geht hurtig durch Fleiß“.",
+   "explain": "Auf den Linien stehen E, G, H, D, F. A und C liegen in den Zwischenräumen."
+  },
+  {
+   "id": "mus-notennamen-49",
+   "topic": "notennamen",
+   "format": "cloze",
+   "q": "Der Notenschlüssel für tiefe Töne heißt ___.",
+   "gaps": [
+    [
+     "Bassschlüssel",
+     "Bass-Schlüssel",
+     "F-Schlüssel"
+    ]
+   ],
+   "hint": "Er heißt wie eine tiefe Männerstimme.",
+   "explain": "Im Bassschlüssel schreibt man zum Beispiel Kontrabass, Tuba und die linke Hand am Klavier."
+  },
+  {
+   "id": "mus-notennamen-50",
+   "topic": "notennamen",
+   "format": "free",
+   "q": "Erkläre, wie du den Namen einer unbekannten Note im Violinschlüssel herausfindest.",
+   "model": "Ich schaue zuerst auf den Schlüssel. Der Violinschlüssel zeigt mir das g' auf der zweiten Linie. Von dort zähle ich Linie, Zwischenraum, Linie weiter und sage dabei die Stammtöne: g, a, h, c, d. Steht ein Vorzeichen davor, ändere ich den Namen, zum Beispiel f zu fis.",
+   "criteria": [
+    "Der Schlüssel als Ausgangspunkt ist genannt.",
+    "Linien und Zwischenräume werden abwechselnd gezählt.",
+    "Vorzeichen sind erwähnt."
    ]
   }
  ]

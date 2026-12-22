@@ -12,7 +12,7 @@ from mathewelt.service import MathError
 from test_abschluss import HP, client  # noqa: F401
 
 LESSONS = [
-    {"day": "2026-11-09", "period": "1", "subject": "Englisch", "curriculum": "mdl. Lk Dialogues"},
+    {"day": "2026-11-09", "period": "1", "subject": "Englisch", "curriculum": "Unit 3 Listening"},
     {"day": "2026-11-09", "period": "5", "subject": "Mathematik", "curriculum": "Terme ausklammern"},
     {"day": "2026-11-06", "period": "2", "subject": "Biologie", "curriculum": "Der Regenwurm"},
     {"day": "2026-11-06", "period": "3", "subject": "Physik", "curriculum": ""},
@@ -79,7 +79,7 @@ def test_abruf_und_vorschlaege(mw, edupage):
     assert e["Terme ausklammern"]["status"] == "neu"
     assert e["Terme ausklammern"]["match"]["label"] == "Terme → Ausklammern"
     assert e["Der Regenwurm"]["status"] == "neu" and e["Der Regenwurm"]["match"]["target"] == "ringelwuermer"
-    assert e["mdl. Lk Dialogues"]["subject_id"] == "englisch" and "Brüche" not in e  # Förderunterricht: nicht zugeordnet
+    assert e["Unit 3 Listening"]["subject_id"] == "englisch" and "Brüche" not in e  # Förderunterricht: nicht zugeordnet
     assert ov["applied"] == []                                            # Standard: nur Vorschlag
     klassenbuch.fetch(mw)                                                 # zweiter Abruf: kürzer, keine Doppelten
     assert len(edupage[1][1]) == 7

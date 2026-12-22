@@ -151,7 +151,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.52"
+APP_VERSION = "0.1.53"
 
 
 class MathError(Exception):
@@ -2363,12 +2363,12 @@ class Mathewelt:
         }
 
     def subjects(self, include_disabled: bool = True) -> list[dict]:
-        from .subjects import in_grade
+        from . import klassenbuch
         w = "" if include_disabled else " WHERE enabled=1"
-        g = self.settings.get("child_grade")
-        # in_grade: passt zur eingestellten Klasse (0.1.44); ein eingeschaltetes Fach gilt immer als passend
+        plan = klassenbuch.timetable_subjects(self)
+        # in_grade: passt zur eingestellten Klasse (0.1.44) oder steht im Stundenplan (0.1.53); ein eingeschaltetes Fach gilt immer als passend
         return [{**dict(r), "rules": json.loads(r["rules"] or "{}"),
-                 "in_grade": bool(r["enabled"]) or in_grade(r["id"], g)}
+                 "in_grade": bool(r["enabled"]) or klassenbuch.fits_grade(self, r["id"], plan)}
                 for r in self.db.q(f"SELECT * FROM subjects{w} ORDER BY sort, name")]
 
     def stars_all(self) -> list[dict]:
