@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.51
+- **Einstimmen auf die Schule:** Die letzten zwei Ferientage sind wieder normale Lerntage mit Stern. Gezählt wird Montag
+  bis Freitag ohne Feiertage, Heiligabend und Silvester; Wochenenden bleiben frei. Einstellbar von „aus“ bis 5 Tage unter Einstellungen →
+  Lernfreie Tage. Nur in Ferien ab 5 Werktagen und wenn der Ferien-Sensor das Ferienende kennt.
+- Ein selbst eingetragener lernfreier Tag wird vom Ferien-Sensor nicht mehr überschrieben.
+
 ## 0.1.50
 - **Alle Fächer bis Klasse 12** (Gymnasium Thüringen, nach den Lehrplänen): 263 neue Themen mit rund 13.900 Aufgaben,
   mindestens 48 je Thema, alle Texte selbst geschrieben, starten ausgeschaltet.
