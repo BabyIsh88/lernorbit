@@ -5,11 +5,12 @@
 import { api, comma, eltern, fmtDate, h, names, starRow, toast } from "./core.js";
 import { SUBJECT_EMOJI } from "./lernwelt.js";
 import { newBadgesCard } from "./visual.js";
+import { reportButton } from "./melden.js";
 
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
 const svgCache = {};
 
-async function loadSvg(name) {
+export async function loadSvg(name) {
   if (!svgCache[name]) {
     const r = await fetch(`static/bilder/${encodeURIComponent(name)}.svg`);
     svgCache[name] = r.ok ? await r.text() : "";
@@ -156,6 +157,7 @@ function runSession(root, s) {
       actions.innerHTML = "";
       actions.append(h("button", { class: "btn big", onclick: () => { feedback = null; render(); } }, "Nochmal versuchen"));
     }
+    actions.append(reportButton("fach", t.id));   // 0.1.54
     card.append(actions);
     return card;
   }

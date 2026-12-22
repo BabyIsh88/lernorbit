@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.53-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.54-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -65,7 +65,8 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Fehler kommen wieder, bis sie sitzen.** Das Fehlerheft holt knifflige Aufgaben nach 1, 3 und 7 Tagen zurück, in Mathe mit neuen Zahlen, in den anderen Fächern mit neu gemischten Antworten.
 - **Probe-Klassenarbeit.** 10 Aufgaben zu einem Thema, von leicht bis schwer, 20 Minuten, ohne Hilfe. Am Ende eine Note als Einschätzung.
 - **Wochenziele und Abzeichen in allen Fächern.** Kleine Ziele für jede Woche (je freiwilligem Fach als Bonusziel so viele Sterne, wie der Lernplan Tage hat) und 77 Abzeichen, dazu je Fach „Start“, „Fan“, „Experte“, „Meister“, „Legende“, „Entdecker“, „Forscher“, „Ass“, „Fehlerjäger“ und „fehlerfrei“ sowie „Profi“ je Thema.
-- **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen.
+- **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen. Terme und Gleichungen gehen Zeile für Zeile, die App zeigt, in welcher Zeile etwas nicht mehr stimmt.
+- **Üben auf Papier.** Zu jedem Thema ein Arbeitsblatt mit Lösungsseite drucken oder als PDF speichern.
 - **20 Fächer, viel Abwechslung.** Über 24.000 geprüfte Aufgaben von Deutsch und Englisch über Latein, Französisch, Geschichte und Chemie bis Informatik, mit Karten, Bildern und eigenen Lesetexten. Angezeigt werden nur die Fächer, die zur Klasse passen. Dazu 51 Aufgabenarten mit Zufallswerten wie in Mathe (Dichte, Ohmsches Gesetz, molare Masse, Maßstab, Ortszeit, Leitformen, Konjunktiv und mehr), die jedes Mal neue Zahlen oder Wörter bringen. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
 - **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 149 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
@@ -123,6 +124,14 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
     <td><b>Trennverfahren:</b> Filtrieren, Eindampfen, Destillieren und Dekantieren erkennen. Die Bilder verraten keine Namen.</td>
   </tr>
   <tr>
+    <td><b>Rechenweg eintippen:</b> Bei Gleichungen und Termen prüft die App jede Zeile und zeigt die erste, in der etwas nicht mehr stimmt.</td>
+    <td><b>Arbeitsblatt:</b> Aufgaben zum Drucken, mit Rechenkästchen und eigener Lösungsseite.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/bilder/rechenweg-zeilen.png" alt="Term Zeile für Zeile umgeformt, die erste falsche Zeile ist rot markiert"></td>
+    <td><img src="docs/bilder/arbeitsblatt.png" alt="Arbeitsblatt mit zehn Gleichungen und Rechenkästchen"></td>
+  </tr>
+  <tr>
     <td><img src="docs/bilder/deutsch-lesetext.png" alt="Deutsch: Lesetext im Kasten über der Frage"></td>
     <td><b>Deutsch:</b> Kurze, eigens geschriebene Lesetexte, Gedichte und Zeitungsmeldungen stehen über der Frage. So bleibt der Text beim Antworten sichtbar.</td>
   </tr>
@@ -153,6 +162,9 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
 | Rechenkästchen | Schriftliche Aufgaben selbst im Kästchenraster rechnen. „Kästchen prüfen“ zählt nicht als Versuch und markiert nur das erste falsche Kästchen |
+| Rechenweg Zeile für Zeile | Freiwillig bei neun Aufgabentypen zu Termen und Gleichungen: jeden Schritt in eine Zeile tippen, bis 12 Zeilen. „Rechenweg prüfen“ zählt nicht als Versuch und markiert nur die erste Zeile, in der etwas nicht mehr stimmt, mit einem Tipp. Ob das Endergebnis stimmt, sagt vor dem ersten Versuch nur „Antwort prüfen“. In der Probe-Klassenarbeit nicht verfügbar. Die Eltern sehen die Zeilen in den Ergebnissen |
+| Arbeitsblatt | Eltern wählen Fach, Thema, in Mathe auch Unterthema und Schwierigkeit, und 1 bis 30 Aufgaben; gedruckt wird mit eigener Lösungsseite, auf Wunsch mit Rechenkästchen und Rechenwegen. Zählt nicht für Sterne oder Lernstand und wird nicht gespeichert. Aufgaben zum Ziehen und Setzen sind nicht dabei |
+| Aufgabe stimmt nicht | Das Kind meldet eine Aufgabe mit Grund und kurzer Notiz (bis 20 am Tag). Die Eltern sehen sie mit Lösung und Antwort und entscheiden: „Aufgabe stimmt“ oder Fehler, außer in Mathe auch mit Sperre. Ergebnis und Sterne ändern sich dadurch nicht (Ereignis `mathewelt_aufgabe_gemeldet`) |
 | Textmarker | Bei Sachaufgaben und längeren Texten Wörter in Gelb, Grün oder Blau markieren (tippen oder wischen), mit Radierer. Bleibt auf dem Gerät gespeichert |
 | Anpassung | Stufe steigt bei ≥ 85 %, sinkt bei ≤ 40 %; automatischer Wochenplan nach Übungsbedarf (abschaltbar) |
 | Bildhilfen | Zum Hinweis Bruchkreise und -streifen, Punktefeld beim Einmaleins, Zahlenstrahl bei negativen Zahlen |
@@ -633,6 +645,13 @@ Zurzeit richtet sich Lernorbit nach den Lehrplänen für das Gymnasium in Thüri
 Reihenfolge und Klassenstufen können abweichen. Themen schaltest du im Elternbereich passend zum Unterricht ein und aus.
 Weitere Bundesländer mit ihren eigenen Lehrplänen sind geplant.
 
+**Was ist, wenn eine Aufgabe einen Fehler hat?**
+Das Kind tippt auf „Aufgabe stimmt nicht“, die Aufgabe steht dann bei den Eltern unter „Wartet auf dich“. „Meldung
+kopieren“ legt sie als Text in die Zwischenablage, damit du sie als [Issue](https://github.com/BabyIsh88/lernorbit/issues/new/choose) schicken kannst.
+
+**Das Druckfenster öffnet sich nicht. Was tun?**
+Die Home-Assistant-App auf Handy und Tablet öffnet es oft nicht. Am Computer im Browser geht es, dort auch „Als PDF speichern“.
+
 **Wiederholen sich die Aufgaben nicht ständig?**
 In Mathe werden die Zahlen jedes Mal neu erzeugt, in den anderen Fächern bei den Zufallsaufgaben auch. In den anderen Fächern hat jedes Thema mindestens 24 Aufgaben (neue Themen 48), und
 die App nimmt zuerst die, die das Kind noch nie oder am längsten nicht gesehen hat. Bei zwei freigegebenen Themen und
@@ -668,7 +687,7 @@ Ideen für die nächsten Versionen, ohne feste Reihenfolge. Wünsche und Stimmen
 - **Zeichenblock** unter der Aufgabe zum Rechnen mit Finger oder Stift, ohne Papier
 - **Vorlesen** von Textaufgaben mit der Stimme des Geräts
 - **Klassenarbeit-Training**: Datum eintragen, die Woche davor übt genau diese Themen (die Probearbeit gibt es schon)
-- **Druckansicht**: Lernzielkontrolle oder Übungsblatt als PDF
+- **Druckansicht der Lernzielkontrolle** (Arbeitsblätter gibt es seit 0.1.54)
 - **Abend-Hinweis an die Eltern**, wenn um 19 Uhr noch nicht angefangen wurde
 - **Mehrere Kinder** in einer Installation
 
@@ -723,7 +742,7 @@ Optional mit Vorsilbe (Einstellungen → Namen in Home Assistant): aus „mia“
 - `sensor.lernwelt_<fach>` (mathe, deutsch, geografie, chemie, physik, biologie): Sternenstand des Fachs; Attribute heute, heute_text, aufgaben_heute, pflicht, eingeschaltet, fortschritt, ziel, offene_belohnungen
 - `sensor.lernwelt_heute`: Zahl der heute geschafften Fächer; Attribute geplant, offen, pflicht_offen, alles_geschafft, lernfrei, faecher, sterne, text
 - `sensor.mathewelt_woche`: erreichte Wochenziele (ohne Bonusziele); Attribute ziele (Liste mit ✓/○, Bonusziele mit „Bonus:“), ziele_gesamt, alle_geschafft, bonus_ziele, bonus_geschafft, abzeichen, neuestes_abzeichen, fehlerheft_offen, fehlerheft_faellig, lehrstoff, probearbeit (letzte Note), probearbeit_tag
-- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_wunsch` (id, day, fach, fach_name; das Kind hat sich einen Tag gewünscht), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht` (mit fach, fach_name, unterthema, aufgabe), `mathewelt_abzeichen`, `mathewelt_klassenbuch` (freigeschaltet), `mathewelt_klassenbuch_mathe` (schwerpunkt, festigen, wiederholung; Mathe-Lehrstoff automatisch aus dem Klassenbuch gesetzt), `mathewelt_klassenbuch_vorschlag` (woche, schwerpunkt, wiederholung; unter der Woche zusätzlich unter_der_woche und neu), `mathewelt_kontrolle_offen` (day, done, total, angefangen, bis; Freitag bis Sonntag ab 19 Uhr, solange die Lernzielkontrolle offen ist)
+- Ereignisse: `mathewelt_serie_abgeschlossen`, `mathewelt_fach_serie_abgeschlossen` (fach, fach_name, richtig, gesamt, stern), `mathewelt_belohnung_verdient` (mit fach), `mathewelt_belohnung_wunsch` (id, day, fach, fach_name; das Kind hat sich einen Tag gewünscht), `mathewelt_belohnung_genehmigt`, `mathewelt_wochenbericht` (mit faecher und gesamt), `mathewelt_alles_geschafft` (einmal am Tag, wenn alle geplanten Fächer erledigt sind), `mathewelt_nicht_im_unterricht` (mit fach, fach_name, unterthema, aufgabe), `mathewelt_aufgabe_gemeldet` (fach, fach_name, thema, aufgabe, grund, notiz), `mathewelt_abzeichen`, `mathewelt_klassenbuch` (freigeschaltet), `mathewelt_klassenbuch_mathe` (schwerpunkt, festigen, wiederholung; Mathe-Lehrstoff automatisch aus dem Klassenbuch gesetzt), `mathewelt_klassenbuch_vorschlag` (woche, schwerpunkt, wiederholung; unter der Woche zusätzlich unter_der_woche und neu), `mathewelt_kontrolle_offen` (day, done, total, angefangen, bis; Freitag bis Sonntag ab 19 Uhr, solange die Lernzielkontrolle offen ist)
 
 Vorlagen für Benachrichtigungen (Erinnerung an offene Pflichtaufgaben, Fach geschafft, alles geschafft, Wochenbericht) stehen in [examples/automationen.yaml](examples/automationen.yaml), eine Kachel mit allen Fächern in [examples/dashboard_kachel.yaml](examples/dashboard_kachel.yaml).
 

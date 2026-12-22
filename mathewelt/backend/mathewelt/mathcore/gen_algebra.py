@@ -5,7 +5,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .algebra import Poly, p_add, p_const, p_mul, p_var, poly_text, term_value
-from .build import dec_expr, expr_task, number_task
+from .build import dec_expr, expr_task, number_task, with_lines
 from .numbers import F, fm, eur, genitive, num, paren, person
 from .registry import generator
 
@@ -71,7 +71,8 @@ def zusammenfassen(rng, level):
         else:
             steps.append(f"   {label}: {_raw_sum(terms)} = {_mono(total, terms[0][1]) if total else '0'}")
     steps.append(f"Zusammengefasst: {poly_text(poly)}")
-    return expr_task(f"Fasse zusammen: {prompt_t}", res, hints, steps, f"tz:{prompt_t}", form="simplified")
+    return with_lines(expr_task(f"Fasse zusammen: {prompt_t}", res, hints, steps, f"tz:{prompt_t}", form="simplified"),
+                      prompt_t)
 
 
 def _xpow(d: int) -> Poly:
@@ -210,7 +211,7 @@ def ausmultiplizieren(rng, level):
     task.reveal = 1  # vor dem letzten Versuch nur die Anleitung, nicht die Teilprodukte
     want = term_value(res)
     task.answer["misconceptions"] = [m for m in misc if term_value(m["value"]) != want]
-    return task
+    return with_lines(task, shown)
 
 
 @generator("term.binomisch", TT, "Binomische Formeln", "Binomische Formeln anwenden",
@@ -233,8 +234,8 @@ def binomisch(rng, level):
     if kind != 3:
         steps.append(f"   2ab = 2 · {ax} · {b} = {2 * a * b}x")
     steps += [f"   b² = {b}² = {b * b}", f"Ergebnis: {poly_text(poly)}"]
-    return expr_task(f"Löse mit einer binomischen Formel auf: {shown}", poly_text(poly, ascii_=True),
-                     hints, steps, f"tb:{res}", form="simplified")
+    return with_lines(expr_task(f"Löse mit einer binomischen Formel auf: {shown}", poly_text(poly, ascii_=True),
+                                hints, steps, f"tb:{res}", form="simplified"), shown)
 
 
 @generator("term.ausklammern", TT, "Ausklammern", "Gemeinsamen Faktor ausklammern",
@@ -262,8 +263,8 @@ def ausklammern(rng, level):
     poly = term_value(res)
     hints = ["Suche den größten Faktor, der in jedem Glied steckt (Zahl und x).",
              "Teile jedes Glied durch diesen Faktor, das Ergebnis kommt in die Klammer."]
-    return expr_task(f"Klammere so viel wie möglich aus: {poly_text(poly)}", res, hints, steps,
-                     f"tk:{res}", form="factored", sample=sample)
+    return with_lines(expr_task(f"Klammere so viel wie möglich aus: {poly_text(poly)}", res, hints, steps,
+                                f"tk:{res}", form="factored", sample=sample), poly_text(poly))
 
 
 @generator("term.einsetzen", TT, "Termwert", "Termwert berechnen", "Eine Zahl für x einsetzen")
@@ -327,8 +328,8 @@ def gl_einfach(rng, level):
     prompt = f"Löse die Gleichung: {lin(a, b)} = {fm(c)}"
     if level == 3:  # x ist hier ein Bruch wie 9/4 oder −8/3: als Dezimalzahl nicht genau eingebbar
         prompt = f"Löse die Gleichung {lin(a, b)} = {fm(c)}. Gib x als Bruch an (Zähler/Nenner)."
-    return number_task(prompt, x, hints, steps,
-                       f"ge:{a}:{b}:{c}", expr=dec_expr(F(x)))
+    return with_lines(number_task(prompt, x, hints, steps, f"ge:{a}:{b}:{c}", expr=dec_expr(F(x))),
+                      f"{lin(a, b)} = {fm(c)}")
 
 
 @generator("gl.beidseitig", TG, "x auf beiden Seiten", "ax + b = cx + d",
@@ -344,8 +345,8 @@ def gl_beidseitig(rng, level):
     hints = ["Sammle alle x auf einer Seite und alle Zahlen auf der anderen.",
              "Was du links machst, musst du auch rechts machen."]
     steps = _eq_steps(a, b, c, d, x)
-    return number_task(f"Löse die Gleichung: {lin(a, b)} = {lin(c, d)}", x, hints, steps,
-                       f"gb:{a}:{b}:{c}:{d}", expr=str(x))
+    return with_lines(number_task(f"Löse die Gleichung: {lin(a, b)} = {lin(c, d)}", x, hints, steps,
+                                  f"gb:{a}:{b}:{c}:{d}", expr=str(x)), f"{lin(a, b)} = {lin(c, d)}")
 
 
 @generator("gl.klammern", TG, "Gleichungen mit Klammern", "Erst Klammern auflösen, dann lösen",
@@ -361,8 +362,8 @@ def gl_klammern(rng, level):
     right = lin(c, d) if c else num(d)
     hints = [f"Multipliziere zuerst die Klammer aus: {k} · jedes Glied.", "Danach wie gewohnt: x auf eine Seite."]
     steps = [f"Klammer auflösen: {lin(k * a, k * b)} = {right}"] + _eq_steps(k * a, k * b, c, d, x)
-    return number_task(f"Löse die Gleichung: {left} = {right}", x, hints, steps,
-                       f"gk:{k}:{a}:{b}:{c}:{d}", expr=str(x))
+    return with_lines(number_task(f"Löse die Gleichung: {left} = {right}", x, hints, steps,
+                                  f"gk:{k}:{a}:{b}:{c}:{d}", expr=str(x)), f"{left} = {right}")
 
 
 @generator("gl.sach", TG, "Zahlenrätsel und Sachaufgaben", "Gleichung aufstellen und lösen",

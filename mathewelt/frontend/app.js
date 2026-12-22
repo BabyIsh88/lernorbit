@@ -8,6 +8,8 @@ import { viewBlitzRound } from "./blitz.js";
 import { pSubjects, viewLernwelt, viewStarsAll } from "./lernwelt.js";
 import { pKatalog, pReviews, viewFach } from "./fach.js";
 import { pCalendar } from "./kalender.js";
+import { pMeldungen } from "./melden.js";
+import { pArbeitsblatt } from "./arbeitsblatt.js";
 import { pGrades, pOverview, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
 
 const app = document.getElementById("app");
@@ -56,7 +58,7 @@ async function renderChild(parts, root) {
 async function renderParent(parts, root) {
   const [, page = "uebersicht", arg] = parts;
   root.append(header("Lernorbit Elternbereich"));
-  const tab = { serie: "ergebnisse", katalog: "faecher", pruefen: "uebersicht", wochenplan: "kalender" }[page] || page;
+  const tab = { serie: "ergebnisse", katalog: "faecher", pruefen: "uebersicht", meldungen: "uebersicht", wochenplan: "kalender" }[page] || page;
   root.append(...parentNav(tab));
   const main = h("main");
   root.append(main);
@@ -66,6 +68,8 @@ async function renderParent(parts, root) {
     case "faecher": return pSubjects(main);
     case "katalog": return pKatalog(main, arg);
     case "pruefen": return pReviews(main);
+    case "meldungen": return pMeldungen(main);
+    case "arbeitsblatt": return pArbeitsblatt(main);
     case "themen": return pTopics(main);
     case "kalender": case "wochenplan": return pCalendar(main, arg);
     case "sterne": return pStars(main);

@@ -309,6 +309,51 @@ async def child_grid(tid: int, request: Request, u: User = Depends(child_or_pare
     return mw().check_grid(tid, body.get("cells", []))
 
 
+@app.post("/api/child/task/{tid}/lines")
+async def child_lines(tid: int, request: Request, u: User = Depends(child_or_parent)):
+    """0.1.54: Rechenweg Zeile für Zeile prüfen, zählt nicht als Versuch."""
+    body = await _body(request)
+    return mw().check_lines(tid, body.get("lines"))
+
+
+@app.post("/api/child/melden/{area}/{tid}")
+async def child_report(area: str, tid: int, request: Request, u: User = Depends(child_or_parent)):
+    """0.1.54: „Aufgabe stimmt nicht“ an die Eltern melden (area: mathe oder fach)."""
+    from . import meldungen
+    if area not in ("mathe", "fach"):
+        raise HTTPException(404, "Aufgabe nicht gefunden")
+    body = await _body(request)
+    return meldungen.report(mw(), area, tid, str(body.get("reason", "")), body.get("note"))
+
+
+@app.get("/api/parent/meldungen")
+def p_reports_tasks(u: User = Depends(parent_only)):
+    from . import meldungen
+    return meldungen.listing(mw())
+
+
+@app.post("/api/parent/meldungen/{rid}")
+async def p_reports_resolve(rid: int, request: Request, u: User = Depends(parent_only)):
+    from . import meldungen
+    b = await _body(request)
+    return meldungen.resolve(mw(), rid, bool(b.get("faulty")), bool(b.get("lock")), u.label)
+
+
+@app.get("/api/parent/arbeitsblatt")
+def p_sheet_options(u: User = Depends(parent_only)):
+    from . import arbeitsblatt
+    return arbeitsblatt.options(mw())
+
+
+@app.post("/api/parent/arbeitsblatt")
+async def p_sheet(request: Request, u: User = Depends(parent_only)):
+    """0.1.54: Aufgaben für ein Arbeitsblatt, mit Lösungen (deshalb nur für Eltern). Wird nicht gespeichert."""
+    from . import arbeitsblatt
+    b = await _body(request)
+    return arbeitsblatt.build(mw(), str(b.get("subject") or "mathe"), str(b.get("topic") or ""),
+                              str(b["subtopic"]) if b.get("subtopic") else None, b.get("level"), b.get("count", 10))
+
+
 @app.post("/api/child/probe")
 async def child_probe(request: Request, u: User = Depends(child_or_parent)):
     body = await _body(request)
@@ -426,9 +471,9 @@ def p_overview(u: User = Depends(parent_only)):
     m = mw()
     today = m.clock.today()
     mon = week_monday(today)
-    from . import katalog, lernwelt
+    from . import katalog, lernwelt, meldungen
     return {"today": m.today_state(), "stars": m.stars_summary(), "lernwelt": lernwelt.today_plan(m),
-            "reviews": len(katalog.pending_reviews(m)),
+            "reviews": len(katalog.pending_reviews(m)), "meldungen": meldungen.open_count(m),
             "subjects": m.stars_all(),
             "week": m.day_results(mon, mon + timedelta(days=6)),
             "stats_week": m.topic_stats(mon, mon + timedelta(days=6)),

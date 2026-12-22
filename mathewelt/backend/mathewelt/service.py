@@ -22,6 +22,7 @@ from .clock import Clock, iso_week, parse_week, week_monday
 from .db import Database
 from .subjects import MATH
 from .mathcore import DEFAULT_ACTIVE, SCHOOL_GRADES, generator_fits_grade, LEVEL_NAMES, REGISTRY, TOPICS, check, generate, topics_for_grade
+from .mathcore import rechenweg
 from . import badges as abzeichen
 from . import ferien
 from . import review as fehlerheft
@@ -151,7 +152,7 @@ ERROR_TIPS = {
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.53"
+APP_VERSION = "0.1.54"
 
 
 class MathError(Exception):
@@ -257,6 +258,18 @@ def _answer_text(ans: dict) -> str:
     if "deg" in ans:
         return f"{ans['deg']}°"
     return str(ans.get("choice", ""))
+
+
+def _work(data: dict, attempts: list[dict]) -> dict | None:
+    """Rechenweg aus dem letzten Versuch, in dem einer dabei war, mit der ersten falschen Zeile."""
+    if not data.get("lines"):
+        return None
+    for a in reversed(attempts):
+        lines = a["answer"].get("lines")
+        if lines:
+            r = rechenweg.check_lines(data["lines"], data["answer"].get("form", "any"), lines, judge_final=True)
+            return {"n": a["n"], "lines": lines, **{k: r[k] for k in ("status", "bad", "marks", "message")}}
+    return None
 
 
 def _board_solution(data: dict) -> dict | None:
@@ -1750,6 +1763,10 @@ class Mathewelt:
             # 0.1.37: Zeichnung zum Ziehen und Setzen; die richtige Stelle erst, wenn die Aufgabe fertig ist
             "board": data.get("board"),
             "board_solution": _board_solution(data) if done or reveal else None,
+            # 0.1.54: Rechenweg Zeile für Zeile: Startzeile und die zuletzt abgegebenen Zeilen mit Ergebnis der Prüfung
+            "lines": {"kind": data["lines"]["kind"], "start": data["lines"]["start"],
+                      "vars": rechenweg.variables(data["lines"])} if data.get("lines") else None,
+            "work": _work(data, attempts),
         }
         if not done and not reveal and out["steps"]:
             # Noch ein Versuch offen: Rechenweg ohne den letzten Schritt (dort steht das Ergebnis)
@@ -1829,7 +1846,7 @@ class Mathewelt:
             for t in out["tasks"]:
                 for k in ("first_correct", "final_correct", "solution", "history"):
                     t[k] = None if k != "history" else []
-                t["steps"], t["written"] = [], None
+                t["steps"], t["written"], t["work"] = [], None, None
             if out["current"]:
                 out["current"]["max_attempts"] = 1
                 out["current"]["hints_total"] = 0
@@ -2016,7 +2033,12 @@ class Mathewelt:
                 return {"result": None, "duplicate": True, "task": self._task_public(t),
                         "session": self._session_summary(s)}
             data = json.loads(t["data"])
+            payload = dict(payload) if isinstance(payload, dict) else {}
+            lines = rechenweg.clean_lines(payload.pop("lines", None)) if data.get("lines") else []
+            payload.pop("lines", None)
             res = _safe_check(data["answer"], payload)
+            if lines:   # 0.1.54: der Rechenweg wird mit der Antwort gespeichert, zählt aber nicht für richtig oder falsch
+                payload["lines"] = lines
             if not res.counts:
                 return {"result": res.as_dict(), "task": self._task_public(t), "session": self._session_summary(s)}
             n = t["attempts"] + 1
@@ -2188,6 +2210,20 @@ class Mathewelt:
                 raise MathError("In jedes Kästchen gehört genau eine Ziffer.")
             filled[(r, c)] = v
         return check_grid(w, data["steps"], filled)
+
+    def check_lines(self, task_id: int, lines) -> dict:
+        """0.1.54: Rechenweg Zeile für Zeile prüfen (zählt nicht als Versuch).
+
+        Vor dem ersten Versuch bleibt offen, ob das fertige Ergebnis stimmt: Das zeigt nur „Antwort prüfen“.
+        """
+        t, s = self._load_task_for_child(task_id)
+        if self._is_probe(s):
+            raise MathError("In der Probearbeit prüft niemand nach, wie in einer echten Klassenarbeit.", 409)
+        data = json.loads(t["data"])
+        if t["status"] == "done" or not data.get("lines"):
+            raise MathError("Für diese Aufgabe gibt es keine Rechenweg-Prüfung.", 409)
+        return rechenweg.check_lines(data["lines"], data["answer"].get("form", "any"), rechenweg.clean_lines(lines),
+                                     judge_final=t["attempts"] > 0)
 
     def _finish_session(self, session_id: int, timeout: bool = False) -> dict:
         s = self.db.one("SELECT * FROM sessions WHERE id=?", (session_id,))

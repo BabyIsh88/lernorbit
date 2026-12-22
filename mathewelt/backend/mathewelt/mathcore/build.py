@@ -152,6 +152,13 @@ def expr_task(prompt: str, answer_ascii: str, hints, steps, signature, form: str
                 sample={"text": sample or poly_text(poly, ascii_=True)})
 
 
+def with_lines(task: Task, start: str) -> Task:
+    """0.1.54: Rechenweg Zeile für Zeile anbieten. ``start`` ist der Term oder die Gleichung aus der Aufgabe."""
+    from .rechenweg import for_equation, for_term
+    task.lines = for_equation(start) if "=" in start else for_term(start)
+    return task
+
+
 def set_task(prompt: str, values, hints, steps, signature, ordered: bool = False, solution: str = "") -> Task:
     """Mehrere Zahlen als Antwort, getrennt durch ';'."""
     vals = [F(v) for v in values]

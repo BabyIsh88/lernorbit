@@ -4,13 +4,14 @@ import { KIND, goalsCard, kindLabel, WDL, addDays, api, fmtDate, gen, h, kid, lo
 import { badgeSVG } from "./visual.js";
 import { todayCard } from "./lernwelt.js";
 import { boardAnswerText } from "./board.js";
+import { workView } from "./rechenweg.js";
 
 const kidGen = () => gen(names.child) || "den";
 
 // 0.1.52: vier Reiter, darunter die zugehörigen Seiten. Alle bisherigen Adressen gelten weiter.
 const TABS = [
   ["🏠", "Heute", [["uebersicht", "Überblick"], ["sterne", "Sterne & Belohnungen"]]],
-  ["📅", "Planen", [["kalender", "Kalender"], ["faecher", "Fächer & Lernplan"], ["themen", "Mathe-Themen"]]],
+  ["📅", "Planen", [["kalender", "Kalender"], ["faecher", "Fächer & Lernplan"], ["themen", "Mathe-Themen"], ["arbeitsblatt", "Arbeitsblatt"]]],
   ["📊", "Auswertung", [["ergebnisse", "Ergebnisse"], ["berichte", "Wochenberichte"], ["noten", "Schulnoten"]]],
   ["⚙️", "Einstellungen", [["einstellungen", "Einstellungen"]]],
 ];
@@ -188,6 +189,7 @@ function todoCard(o, kb) {
         : "genehmigt, nach dem Belohnungstag als eingelöst markieren", "#/eltern/sterne", wait ? "Genehmigen" : "Ansehen"]);
   }
   if (o.reviews) items.push(["✍️", `${o.reviews} freie Antwort${o.reviews === 1 ? "" : "en"} zu prüfen`, "Erst danach zählt die Serie.", "#/eltern/pruefen", "Jetzt prüfen"]);
+  if (o.meldungen) items.push(["🚩", o.meldungen === 1 ? "1 Aufgabe gemeldet" : `${o.meldungen} Aufgaben gemeldet`, `${kid()} meint, dass da etwas nicht stimmt.`, "#/eltern/meldungen", "Ansehen"]);
   const paused = (o.not_taught || []).length + (o.fach_not_taught || []).length;
   if (paused) items.push(["⏸️", `${paused} ${paused === 1 ? "Thema" : "Themen"} pausiert`, `${kid()} hat „Hatten wir noch nicht“ gemeldet. Freigeben, sobald es im Unterricht dran war.`, "#eb-pausiert", "Ansehen"]);
   if (o.lehrstoff && o.lehrstoff.error) items.push(["⚠️", "Lehrstoff aus Home Assistant nicht übernommen", o.lehrstoff.error, "#/eltern/kalender", "Ansehen"]);
@@ -418,7 +420,8 @@ export async function pSession(root, id) {
     h("tbody", {}, s.tasks.map((t) => h("tr", {},
       h("td", {}, t.retry_of ? `N${t.pos + 1}` : t.pos + 1),
       h("td", { class: "small" }, t.topic_name, h("br"), h("span", { class: "muted" }, `${t.subtopic_name} · ${t.level_name}`)),
-      h("td", { html: mathHTML(t.prompt) }),
+      h("td", {}, h("div", { html: mathHTML(t.prompt) }),
+        t.work ? h("details", { class: "eb-help" }, h("summary", {}, t.work.bad === null ? "Rechenweg" : `Rechenweg: Fehler in Zeile ${t.work.bad + 1}`), workView(t.work, t.lines && t.lines.start)) : null),
       h("td", {}, math(t.solution || "")),
       h("td", { class: "small" }, t.history.length ? null : h("span", { class: "muted" }, "nicht bearbeitet"),
         t.history.map((a) => h("div", {}, `${a.n}. `, fmtAnswer(a.answer), " ", h("span", { class: "badge " + (a.status === "correct" ? "ok" : "bad") }, a.status === "correct" ? "richtig" : a.status === "form" ? "Form" : "falsch"))),
@@ -1028,7 +1031,7 @@ const AUDIT_LABELS = {
   free_day: "Lernfreier Tag", extra_release: "Zusatzübung freigegeben", day_plan_delete: "Tagesplan gelöscht",
   day_plan: "Tagesplan", config: "Konfiguration", import: "Sicherung wiederhergestellt", export: "Sicherung heruntergeladen",
   school_grade: "Schulnote eingetragen", school_grade_delete: "Schulnote gelöscht", reset_progress: "Neu angefangen",
-  lehrstoff: "Lehrstoff der Woche",
+  lehrstoff: "Lehrstoff der Woche", meldung_erledigt: "Gemeldete Aufgabe erledigt",
 };
 
 // Details aus dem Protokoll lesbar machen: {"mode": "immediate", "effective_from": "2026-11-04"} → sofort · gilt ab Mi 04.11.

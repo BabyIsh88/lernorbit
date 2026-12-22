@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.54
+- **Rechenweg Zeile für Zeile:** Bei Termen und Gleichungen (neun Aufgabentypen) kann das Kind jeden Schritt eintippen.
+  „Rechenweg prüfen“ zeigt die erste Zeile, in der etwas nicht mehr stimmt, mit einem Tipp, und zählt nicht als Versuch.
+  Ob das Endergebnis stimmt, sagt vor dem ersten Versuch nur „Antwort prüfen“. Die Eltern sehen den Rechenweg in den
+  Ergebnissen.
+- **Arbeitsblatt drucken** (Planen → Arbeitsblatt): Fach, Thema, bei Mathe auch Unterthema und Schwierigkeit wählen,
+  1 bis 30 Aufgaben, dazu eine eigene Lösungsseite. Zählt nicht für Sterne und Lernstand.
+- **„Aufgabe stimmt nicht“:** Das Kind meldet eine Aufgabe, die Eltern sehen sie unter „Wartet auf dich“ mit Lösung und
+  Antwort und entscheiden. In allen Fächern außer Mathe lässt sich die Aufgabe dabei sperren. Neues Ereignis
+  `mathewelt_aufgabe_gemeldet`. An Ergebnis und Sternen ändert eine Meldung nichts.
+
 ## 0.1.53
 - **Elf neue Themen für Klasse 7/8** mit 546 Aufgaben, abgeleitet aus Klassenbuch-Einträgen ohne passendes Thema:
   - Sozialkunde: Fallanalyse, Regeln und ihre Funktionen, Gemeinsam entscheiden

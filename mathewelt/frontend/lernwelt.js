@@ -363,7 +363,7 @@ const KB_STATUS = { neu: ["neu", "warn"], frei: ["frei", "ok"], abgelehnt: ["pas
 const KB_QUIET = ["frei", "abgelehnt", "lektuere", "orga", "test"];
 
 // In die Zwischenablage; klappt das im eingebetteten Fenster nicht, steht der Text markiert zum Kopieren bereit
-async function copyText(text, card) {
+export async function copyText(text, card) {
   try {
     await navigator.clipboard.writeText(text);
     toast("Kopiert");
