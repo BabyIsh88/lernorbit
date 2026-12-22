@@ -49,6 +49,8 @@ class Task:
     #   {"kind": "angle", "deg": 65, "rot": 20, "tool": "fixed"}  Winkel messen mit Geodreieck
     #   {"kind": "angle_draw", "rot": 20, "tool": "vertex"}       Winkel zeichnen
     board: dict | None = None
+    # 0.1.54: Rechenweg Zeile für Zeile (rechenweg.py): {"kind": "term" | "equation", "start": "3x + 4 = 10"}
+    lines: dict | None = None
 
     def as_dict(self) -> dict:
         return asdict(self)

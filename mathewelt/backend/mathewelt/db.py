@@ -365,6 +365,24 @@ CREATE TABLE IF NOT EXISTS kb_lessons (
     fetched_at TEXT NOT NULL,
     UNIQUE (day, period, subject)
 );
+-- 0.1.54: „Aufgabe stimmt nicht“: vom Kind gemeldete Aufgaben, mit Inhalt zum Zeitpunkt der Meldung
+CREATE TABLE IF NOT EXISTS task_reports (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id  TEXT NOT NULL REFERENCES subjects(id),
+    task_id     INTEGER NOT NULL,          -- tasks.id (Mathe) oder lw_tasks.id
+    source      TEXT NOT NULL,             -- Aufgabentyp (Mathe) oder Kennung in task_bank
+    topic       TEXT NOT NULL,
+    prompt      TEXT NOT NULL,
+    solution    TEXT NOT NULL,
+    given       TEXT NOT NULL DEFAULT '',  -- letzte Antwort des Kindes
+    reason      TEXT NOT NULL,
+    note        TEXT NOT NULL DEFAULT '',
+    status      TEXT NOT NULL DEFAULT 'open',  -- open | ok (Aufgabe stimmt) | bad (Fehler bestätigt)
+    created_at  TEXT NOT NULL,
+    resolved_at TEXT,
+    resolved_by TEXT,
+    UNIQUE (subject_id, task_id)
+);
 CREATE TABLE IF NOT EXISTS kb_dismissed (
     subject_id TEXT NOT NULL,
     target     TEXT NOT NULL,

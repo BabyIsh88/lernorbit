@@ -6,6 +6,8 @@ import { markablePrompt, wantsMarker } from "./marker.js";
 import { blitzCard } from "./blitz.js";
 import { boardView } from "./board.js";
 import { icon } from "./icons.js";
+import { openReport, reportButton } from "./melden.js";
+import { workLines, workView } from "./rechenweg.js";
 
 const learn = { session: null, sending: false };
 
@@ -254,11 +256,12 @@ function renderTask(root, task, lastResult = null, probe = false) {
     isRetry ? h("span", { class: "badge warn" }, "Nachbearbeitung") : null,
     task.review ? h("span", { class: "badge review", title: "Diese Art Aufgabe war vor Kurzem knifflig. Sie kommt noch ein paarmal wieder, bis sie sitzt." }, "Aus deinem Fehlerheft") : null,
     // 0.1.29: „Hatten wir noch nicht“ steckt im Menü, damit man es nicht aus Versehen statt „Hilfe“ antippt
-    task.status !== "done" && !task.retry_of && !probe ? h("span", { class: "spacer" }) : null,
-    task.status !== "done" && !task.retry_of && !probe ? h("details", { class: "task-more" },
+    h("span", { class: "spacer" }),
+    h("details", { class: "task-more" },
       h("summary", { "aria-label": "Mehr" }, "⋯"),
       h("div", { class: "task-more-menu" },
-        h("button", { class: "btn ghost sm", onclick: () => notTaught() }, "🙋 Hatten wir noch nicht"))) : null));
+        task.status !== "done" && !task.retry_of && !probe ? h("button", { class: "btn ghost sm", onclick: () => notTaught() }, "🙋 Hatten wir noch nicht") : null,
+        h("button", { class: "btn ghost sm", onclick: (e) => { e.currentTarget.closest("details").open = false; openReport("mathe", task.id); } }, "🚩 Aufgabe stimmt nicht")))));
   const long = task.prompt.length > 70;
   const taskCls = "task" + (long ? " long" : "");
   left.append(wantsMarker(task) ? markablePrompt(task, taskCls) : h("div", { class: taskCls, html: mathHTML(task.prompt) }));
@@ -343,6 +346,11 @@ function renderTask(root, task, lastResult = null, probe = false) {
   const fb = h("div", { "aria-live": "polite", class: "fb-slot" });
   left.append(fb);
   if (task.grid_blank && !done) left.append(selfGrid(task, probe));
+  // 0.1.54: Rechenweg Zeile für Zeile bei Termen und Gleichungen
+  const work = task.lines && !done && mainInput ? workLines(task, { probe, answerInput: mainInput,
+    setAnswer: (v) => { st.text = v.replace(/−/g, "-"); mainInput.value = v.replace(/-/g, "−"); upd(); } }) : null;
+  if (work) left.append(work.el);
+  else if (done && task.work) left.append(h("div", { class: "worklines" }, h("h3", {}, "Dein Rechenweg"), workView(task.work, task.lines.start)));
 
   // Tastenfeld
   if (task.input !== "compare" && !onBoard && !done) {
@@ -380,6 +388,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
       }, k === "␣" ? "Leer" : k));
     }
     left.append(pad);
+    if (work) work.attachPad(pad);
   }
 
   const checkBtn = h("button", { class: "btn big", disabled: true, onclick: () => submit() }, "Antwort prüfen");
@@ -387,7 +396,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   const nextBtn = h("button", { class: "btn ok big", onclick: () => next() }, "Nächste Aufgabe", h("span", { class: "ico", "aria-hidden": "true" }, "→"));
   const actions = h("div", { class: "actions learn-actions" });
   if (probe) checkBtn.textContent = "Antwort abgeben";
-  if (done) actions.append(nextBtn); else { actions.append(checkBtn); if (!probe) actions.append(helpBtn); }
+  if (done) { actions.append(nextBtn); if (!task.final_correct) actions.append(reportButton("mathe", task.id)); } else { actions.append(checkBtn); if (!probe) actions.append(helpBtn); }
   left.append(actions);
   ready = true;
   upd();
@@ -434,7 +443,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
     if (learn.sending) return;
     learn.sending = true;
     checkBtn.disabled = true;
-    const answer = onBoard ? st.board : textual ? { text: st.text } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
+    const answer = onBoard ? st.board : textual ? { text: st.text, ...(work && work.lines().length ? { lines: work.lines() } : {}) } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
     try {
       const r = await api(`child/task/${task.id}/answer`, { method: "POST", body: { answer, attempt_no: task.attempts + 1 } });
       if (r.duplicate) { await reload(); return; }

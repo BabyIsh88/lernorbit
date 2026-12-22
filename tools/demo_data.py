@@ -26,6 +26,8 @@ def wrong(task):
         return {"text": str(Fraction(a["value"]) + 7)}
     if a["type"] == "remainder":
         return {"q": str(a["q"] + 1), "r": "0"}
+    if a["type"] != "compare":  # Terme, Zahlenstrahl, Punkte, Winkel
+        return {"text": "999", "tick": 0, "points": {}, "deg": 1}
     return {"choice": {"<": ">", ">": "=", "=": "<"}[a["value"]]}
 
 

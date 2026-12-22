@@ -134,6 +134,12 @@ dass der Weg vor dem letzten Versuch genau davor endet. Ohne `reveal` wird nur d
   Kästchen, in welchem Schritt die Ziffer geschrieben wird (`at`), pro Schritt die Kästchen, mit denen gerechnet wird
   (`focus`), und `reveal`. Das Frontend (`writtenGrid` in `frontend/core.js`) baut daraus das wachsende Raster.
 
+## Rechenweg selbst eintippen (ab 0.1.54)
+`with_lines(task, start)` (build.py) bietet bei Termen und linearen Gleichungen das Eintippen Zeile für Zeile an.
+`start` ist die Ausgangszeile, z. B. `with_lines(expr_task(...), "3(x+2)-x")` oder `"4(x+3)=3x+11"`. Geprüft wird in
+`mathcore/rechenweg.py`: Terme müssen gleich bleiben, Gleichungen dieselbe Lösung behalten. `tests/test_0154.py` prüft,
+dass Startzeile und Lösung jedes solchen Aufgabentyps zusammenpassen.
+
 ## Textmarker
 `frontend/marker.js`. Erscheint bei Unterthemen mit „sach“ im Namen und bei Aufgabentexten ab 12 Wörtern.
 Rechen-Markup wie `{{f:3/4}}` bleibt beim Markieren ein Wort. Gespeichert wird im Browser (`localStorage`) pro Aufgabe.

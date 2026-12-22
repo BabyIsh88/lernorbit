@@ -14,7 +14,7 @@ from __future__ import annotations
 from math import gcd
 
 from .algebra import poly_text, term_value
-from .build import expr_task, number_task, set_task
+from .build import expr_task, number_task, set_task, with_lines
 from .numbers import F, eur, fm, num, paren, person
 from .registry import TOPICS, generator
 
@@ -955,7 +955,7 @@ def term_gleichartig(rng, level):
     t = expr_task(f"Fasse zusammen: {_sum_text(terms)}", poly_text(poly, ascii_=True), hints, steps,
                   f"tg:{terms}", form="simplified")
     t.reveal = 1
-    return t
+    return with_lines(t, _sum_text(terms))
 
 
 @generator("term.minusklammer", TT, "Minusklammer auflösen", "Plus- und Minusklammern auflösen",
@@ -1000,8 +1000,8 @@ def term_minusklammer(rng, level):
     if level == 3:
         hints.append("Steht eine Zahl mit Minus vor der Klammer, multiplizierst du jedes Glied mit dieser negativen Zahl.")
     steps = [f"Ohne Klammern: {_sum_text(flat)}", f"Zusammengefasst: {poly_text(poly)}"]
-    return expr_task(f"Löse die Klammern auf und fasse zusammen: {prompt_t}", poly_text(poly, ascii_=True), hints,
-                     steps, f"tm:{prompt_t}", form="simplified")
+    return with_lines(expr_task(f"Löse die Klammern auf und fasse zusammen: {prompt_t}", poly_text(poly, ascii_=True),
+                                hints, steps, f"tm:{prompt_t}", form="simplified"), prompt_t)
 
 
 _VIELFACH = {2: "Doppelte", 3: "Dreifache", 4: "Vierfache", 5: "Fünffache", 6: "Sechsfache"}

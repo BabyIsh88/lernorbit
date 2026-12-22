@@ -1240,3 +1240,81 @@ h1, h2, h3, .kpi, .btn, .tabbar a { letter-spacing: -.015em; }
 .cal-sec { border-top: 1px solid var(--line); padding: 4px 0; }
 .cal-sec > summary { padding: 12px 0; cursor: pointer; font-weight: 600; color: var(--brand); }
 @media (max-width: 600px) { .cal-grid { gap: 4px; } .cal-day { min-height: 60px; } .cal-day .cal-word { display: none; } .eb-subnav { gap: 2px 14px; margin: -4px 0 10px; } .eb-subnav a { font-size: .92rem; } .eb-tabs .eb-tab-ico { display: none; } }
+
+/* 0.1.54: Rechenweg Zeile für Zeile */
+[hidden] { display: none !important; }
+.wl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wl-list li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 1.6em; align-items: center; gap: 8px; border-radius: 12px; }
+.wl-no { color: var(--muted); font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
+.wl-text { font-size: 1.2rem; padding: 4px 12px; overflow-wrap: anywhere; }
+.wl-start .wl-text { font-weight: 700; }
+.wl-input { width: 100%; min-width: 0; min-height: 50px; padding: 6px 12px; font: inherit; font-size: 1.3rem; color: var(--ink); background: var(--card);
+  border: 2px solid var(--line); border-radius: 12px; }
+.wl-input::placeholder { font-size: 1rem; color: var(--muted); opacity: .8; }
+.wl-input:focus { outline: none; border-color: var(--brand); }
+.wl-mark { font-weight: 800; font-size: 1.2rem; text-align: center; }
+.wl-list li.ok .wl-mark { color: var(--ok); }
+.wl-list li.bad .wl-mark { color: var(--bad); }
+.wl-list li.open .wl-mark { color: var(--muted); }
+.wl-list li.bad .wl-input { border-color: var(--bad); background: var(--bad-soft); }
+.wl-list li.ok .wl-input { border-color: var(--ok); }
+.wl-view .wl-list li.bad .wl-text { background: var(--bad-soft); border-radius: 8px; }
+.wl-view .wl-list { gap: 2px; }
+.wl-msg { font-size: 1rem; padding: 12px 14px; margin: 10px 0 0; }
+.keypad.wl-keys { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.keypad.wl-keys button { min-height: 52px; font-size: 1.35rem; }
+.keypad.wl-keys .wl-enter { grid-column: 1 / -1; font-size: 1rem; }
+@media (max-width: 480px) { .keypad.wl-keys { gap: 6px; } .keypad.wl-keys button { min-height: 46px; font-size: 1.2rem; } .keypad.wl-keys .wl-enter { font-size: .9rem; } }
+
+/* 0.1.54: Aufgabe melden */
+.report-btn { color: var(--muted); }
+.report-popup .choices { margin-bottom: 12px; }
+.report-popup .answer-text { width: 100%; }
+.report-text { white-space: pre-wrap; font-size: 1.1rem; margin: 8px 0; }
+
+/* 0.1.54: Arbeitsblatt. Papier bleibt weiß, auch im dunklen Design */
+.sheet { --ink: #000; --card: #fff; --muted: #444; --line: #999; --brand: #333; --brand-soft: #f2f2f2; color-scheme: light;
+  background: #fff; color: #000; padding: 28px; border-radius: 12px; box-shadow: var(--shadow); font-size: 16px; line-height: 1.4; }
+.sheet h1 { font-size: 1.4rem; margin: 0; color: #000; }
+.sheet-head { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 16px; }
+.sheet-meta { display: grid; gap: 6px; justify-items: end; white-space: nowrap; }
+.sheet-line { display: inline-block; border-bottom: 1px solid #000; min-width: 9em; height: 1.3em; vertical-align: baseline; }
+.sheet-line.mini { min-width: 3em; }
+.sheet-line.full { display: block; width: 100%; height: 2.2em; }
+.sheet-tasks, .sheet-sol { margin: 0; padding-left: 1.8em; }
+.sheet-tasks > li { break-inside: avoid; margin-bottom: 22px; padding-left: 4px; }
+.sheet-tasks > li::marker, .sheet-sol > li::marker { font-weight: 700; }
+.sheet-tasks.two, .sheet-sol.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.6em; }
+.sheet-q { font-size: 1.08rem; margin-bottom: 8px; }
+.sheet-q.cloze { line-height: 2; }
+.sheet-text { white-space: pre-wrap; border-left: 3px solid #999; padding-left: 12px; margin-bottom: 8px; }
+.sheet-a { margin-top: 8px; }
+.sheet-note { font-size: .88rem; color: #444; margin-top: 4px; }
+.sheet-grid { height: 25mm; border: 1px solid #b9c4d0; background-image: linear-gradient(to right, #cfd8e3 1px, transparent 1px), linear-gradient(to bottom, #cfd8e3 1px, transparent 1px);
+  background-size: 5mm 5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet-grid.tall { height: 50mm; }
+.sheet-img { max-width: 110mm; margin: 6px 0; }
+.sheet-img .zoom-tools { display: none; }
+.sheet-img .image-wrap { overflow: visible; max-height: none; }
+.sheet-choices { display: grid; gap: 4px; }
+.sheet-choices.inline { display: flex; gap: 24px; }
+.sheet-box { display: inline-block; width: 1em; height: 1em; border: 1.5px solid #000; border-radius: 2px; margin-right: 8px; vertical-align: -.12em; }
+.sheet-box.wide { width: 1.6em; height: 1.3em; }
+.sheet-match { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sheet-match > div { display: grid; gap: 6px; align-content: start; }
+.sheet-solutions { margin-top: 32px; padding-top: 24px; border-top: 2px dashed #999; }
+.sheet-sol > li { break-inside: avoid; margin-bottom: 8px; padding-left: 4px; }
+.sheet-steps { font-size: .92rem; color: #333; }
+@media (max-width: 600px) { .sheet { padding: 16px; } .sheet-head { flex-direction: column; } .sheet-meta { justify-items: start; } .sheet-tasks.two, .sheet-sol.two { grid-template-columns: 1fr; } }
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  body::before, body::after { display: none !important; }
+  .top, .ptabs, .eb-subnav, .devbar, .app-version, .toast, .no-print { display: none !important; }
+  .app { max-width: none; padding: 0; }
+  .sheet { padding: 0; box-shadow: none; border-radius: 0; font-size: 11.5pt; }
+  .sheet-tasks.two, .sheet-sol.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet-head { flex-direction: row; }
+  .sheet-meta { justify-items: end; }
+  .sheet-solutions { break-before: page; margin: 0; padding: 0; border: 0; }
+}

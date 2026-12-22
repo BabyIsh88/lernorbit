@@ -254,3 +254,17 @@
           {% if trigger.event.data.neu is defined %}Neu: {{ trigger.event.data.neu | join(', ') }}. {% endif %}Schwerpunkt: {{ trigger.event.data.schwerpunkt | join(', ') or '–' }}.
           Wiederholung: {{ trigger.event.data.wiederholung | join(', ') or '–' }}.
           Bitte im Elternbereich übernehmen oder ablehnen.
+
+- alias: "Lernorbit: Aufgabe gemeldet"
+  description: "Das Kind meint, dass eine Aufgabe nicht stimmt. Ansehen unter Heute → Wartet auf dich."
+  mode: queued
+  triggers:
+    - trigger: event
+      event_type: mathewelt_aufgabe_gemeldet
+  actions:
+    - action: notify.mobile_app_ELTERN
+      data:
+        title: "Lernorbit: Aufgabe gemeldet ({{ trigger.event.data.fach_name }})"
+        message: >-
+          {{ trigger.event.data.grund }}: {{ trigger.event.data.aufgabe }}
+          {%- if trigger.event.data.notiz %} Notiz: {{ trigger.event.data.notiz }}{% endif %}
