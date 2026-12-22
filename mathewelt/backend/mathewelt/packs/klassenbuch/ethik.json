@@ -62,7 +62,8 @@
    "zivilcourage",
    "perspektivwechsel",
    "schuld",
-   "reue"
+   "reue",
+   "innerer gerichtshof"
   ],
   "liebe": [
    "liebe",
@@ -332,6 +333,11 @@
    "datenschutz",
    "algorithmus",
    "technikethik"
+  ],
+  "entscheidungen": [
+   "entscheidung",
+   "gewohnheit",
+   "entscheidungsebene"
   ]
  }
 }

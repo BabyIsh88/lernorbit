@@ -180,6 +180,7 @@ TOPICS = [
     {"id": "barock", "name": "Barock: Bach und das Concerto grosso", "grade": "7/8"},
     {"id": "klassik", "name": "Wiener Klassik", "grade": "7/8"},
     {"id": "musiktheater", "name": "Musiktheater und Opernhaus", "grade": "7/8"},
+    {"id": "notennamen", "name": "Notennamen lesen und erweitern", "grade": "7/8"},
 ]
 
 # ================================================================== Notenschrift, Stammtöne, Vorzeichen (5/6)
@@ -2550,6 +2551,87 @@ free("Beschreibe in vier bis fünf Sätzen, wie Musik in einer Filmszene deiner 
      "Musik und Bild bilden eine Einheit, und das Publikum weiß schon vor dem Angriff, dass Gefahr droht. Das Motiv ist ein Leitmotiv und erfüllt die Funktion, Spannung aufzubauen.",
      ["Film und Szene sinnvoll gewählt", "mindestens zwei musikalische Mittel genannt", "Funktion der Musik erklärt"])
 # <<< t10
+
+# 0.1.53: Notennamen lesen (Klassenbuch). Notenbilder: noten_<v|b><Stufe>[k|b], Stufe 00 = tiefster gezeichneter Ton
+def notenbild(clef, step, acc=""):
+    """Bildname. step 0 = unterste Linie, 1 = erster Zwischenraum … (Hilfslinien: kleiner 0, größer 8)."""
+    return f"noten_{clef}{step + 4:02d}{acc}"
+
+
+STAMM = "CDEFGAH"
+LAGE = {-2: "auf der ersten Hilfslinie unter dem System", -1: "direkt unter der untersten Linie",
+        0: "auf der untersten Linie", 1: "im ersten Zwischenraum von unten", 2: "auf der zweiten Linie von unten",
+        3: "im zweiten Zwischenraum von unten", 4: "auf der mittleren Linie", 5: "im dritten Zwischenraum von unten",
+        6: "auf der vierten Linie von unten", 7: "im obersten Zwischenraum", 8: "auf der obersten Linie",
+        9: "direkt über der obersten Linie", 10: "auf der ersten Hilfslinie über dem System"}
+
+
+def notenname(clef, step):
+    """Stammton ohne Oktave: Violinschlüssel unterste Linie e', Bassschlüssel G."""
+    return STAMM[(step + (2 if clef == "v" else 4)) % 7]
+
+
+SCHL = {"v": "Violinschlüssel", "b": "Bassschlüssel"}
+MERK = {"v": "Im Violinschlüssel liegt das g' auf der zweiten Linie von unten. Zähle von dort weiter.",
+        "b": "Im Bassschlüssel liegt das f auf der vierten Linie von unten. Zähle von dort weiter."}
+
+
+def note_short(clef, step):
+    n = notenname(clef, step)
+    short(f"Wie heißt diese Note im {SCHL[clef]}? (nur der Buchstabe)", [n], f"Die Note liegt {LAGE[step]}. Im {SCHL[clef]} ist das ein {n}.", MERK[clef], strict=True)
+    T[-1]["image"] = notenbild(clef, step)
+
+
+def note_mc(clef, step):
+    n = notenname(clef, step)
+    i = STAMM.index(n)
+    mc(f"Wie heißt diese Note im {SCHL[clef]}?", [n, STAMM[(i + 1) % 7], STAMM[(i - 1) % 7], STAMM[(i + 3) % 7]], 0,
+       f"Die Note liegt {LAGE[step]}. Im {SCHL[clef]} ist das ein {n}.", MERK[clef])
+    T[-1]["image"] = notenbild(clef, step)
+
+
+topic("notennamen")
+mc("Wie heißt die Note auf der untersten Linie im Violinschlüssel?", ["e'", "g'", "f'", "c'"], 0, "Die unterste Linie im Violinschlüssel ist das e' (eingestrichenes e). Die fünf Linien heißen von unten e', g', h', d'', f''.", "Zähle vom g' auf der zweiten Linie zwei Töne abwärts.")
+T[-1]["image"] = notenbild("v", 0)
+for _s in (2, 3, 6, 7, 1):
+    note_short("v", _s)
+for _s in (4, 5, 8, -2):
+    note_mc("v", _s)
+for _s in (9, 10):
+    note_short("v", _s)
+for _s in (0, 2, 4, 6):
+    note_short("b", _s)
+for _s in (1, 3, 8, 10):
+    note_mc("b", _s)
+order("Ordne die Stammtöne aufwärts, beginne mit C.", ["C", "D", "E", "F", "G", "A", "H"], "Die sieben Stammtöne heißen C, D, E, F, G, A, H. Danach beginnt es wieder mit C.", "Nach dem G geht es wieder mit A los, dann kommt das H.")
+order("Ordne die Linien im Violinschlüssel von unten nach oben.", ["E", "G", "H", "D", "F"], "Merksatz: Es geht hurtig durch Fleiß.", "Merksatz: Es geht hurtig durch Fleiß.")
+order("Ordne die Zwischenräume im Violinschlüssel von unten nach oben.", ["F", "A", "C", "E"], "Die Zwischenräume heißen F, A, C, E. Das ergibt das englische Wort face (Gesicht).", "Es ergibt ein englisches Wort für Gesicht.")
+order("Ordne die Linien im Bassschlüssel von unten nach oben.", ["G", "H", "D", "F", "A"], "Die Linien im Bassschlüssel heißen G, H, d, f, a.", "Von Linie zu Linie wird immer ein Ton übersprungen.")
+short("Welcher Ton liegt im Violinschlüssel auf der Linie, um die sich der Schlüssel windet? (nur der Buchstabe)", ["G"], "Der Violinschlüssel heißt auch G-Schlüssel, weil er die Linie des g' zeigt.", "Der Schlüssel hat noch einen zweiten Namen mit diesem Buchstaben.", strict=True)
+short("Welcher Ton liegt im Bassschlüssel zwischen den beiden Punkten? (nur der Buchstabe)", ["F"], "Der Bassschlüssel heißt auch F-Schlüssel. Die Punkte umrahmen die Linie des kleinen f.", "Der Schlüssel hat noch einen zweiten Namen mit diesem Buchstaben.", strict=True)
+match("Ordne den Schlüsseln ihren zweiten Namen zu.", [["Violinschlüssel", "G-Schlüssel"], ["Bassschlüssel", "F-Schlüssel"]], "Der Schlüssel legt fest, auf welcher Linie das g' oder das f liegt.", "Der Violinschlüssel windet sich um die zweite Linie.")
+mc("Wozu braucht man Hilfslinien?", ["für Noten, die über oder unter das Notensystem hinausgehen", "um den Takt zu zeigen", "um die Lautstärke anzugeben", "um Fehler durchzustreichen"], 0, "Ein Notensystem hat nur fünf Linien. Für höhere und tiefere Töne ergänzt man kurze Linien.", "Fünf Linien reichen nicht für alle Töne.")
+mc("Wo liegt das c' (eingestrichenes c) im Violinschlüssel?", ["auf der ersten Hilfslinie unter dem System", "auf der mittleren Linie", "im obersten Zwischenraum", "auf der obersten Linie"], 0, "Das c' liegt knapp unter dem Violinsystem und knapp über dem Basssystem, genau dazwischen.", "Es liegt tiefer als das e' auf der untersten Linie.")
+tf("Das c' liegt im Bassschlüssel auf der ersten Hilfslinie über dem System.", True, "Richtig. Im Violinschlüssel liegt derselbe Ton auf der ersten Hilfslinie darunter.", "Zähle vom f auf der vierten Linie weiter: g, a, h, c'.")
+short("Aus wie vielen Linien besteht ein Notensystem?", ["5", "fünf"], "Fünf Linien und vier Zwischenräume.", "So viele Finger hat eine Hand.")
+match("Was bewirken die Vorzeichen?", [["Kreuz (♯)", "einen Halbton höher"], ["b (♭)", "einen Halbton tiefer"], ["Auflösungszeichen (♮)", "hebt das Vorzeichen auf"]], "Das Vorzeichen steht vor der Note auf derselben Höhe.", "Ein Kreuz erhöht.")
+for _n, _k, _b in (("C", "cis", "ces"), ("D", "dis", "des"), ("F", "fis", "fes"), ("G", "gis", "ges")):
+    short(f"Wie heißt der Ton {_n} mit einem Kreuz (♯)?", [_k], f"Ein Kreuz erhöht um einen Halbton, an den Namen kommt -is: {_n} wird zu {_k}.", "Hänge an den Stammton die Silbe für „erhöht“ an.", strict=True)
+short("Wie heißt der Ton H mit einem b (♭)?", ["b"], "Die Ausnahme: Das erniedrigte H heißt im Deutschen einfach B, nicht „hes“.", "Es ist eine Ausnahme und nur ein Buchstabe.", strict=True)
+short("Wie heißt der Ton E mit einem b (♭)?", ["es"], "Bei Vokalen fällt das e der Silbe weg: Es statt „ees“.", "Nur zwei Buchstaben.", strict=True)
+short("Wie heißt der Ton A mit einem b (♭)?", ["as"], "Bei Vokalen fällt das e der Silbe weg: As statt „aes“.", "Nur zwei Buchstaben.", strict=True)
+short("Wie heißt der Ton D mit einem b (♭)?", ["des"], "Ein b erniedrigt um einen Halbton, an den Namen kommt -es.", "Hänge -es an.", strict=True)
+for _s, _a, _n, _e in ((1, "k", "fis", "F mit Kreuz: fis"), (5, "k", "cis", "C mit Kreuz: cis"), (4, "b", "b", "H mit b heißt B, das ist die Ausnahme")):
+    short("Wie heißt diese Note mit Vorzeichen im Violinschlüssel?", [_n], f"Die Note liegt {LAGE[_s]}. {_e}.", "Bestimme erst den Stammton, dann das Vorzeichen.", strict=True)
+    T[-1]["image"] = notenbild("v", _s, _a)
+mc("Welche beiden Namen gehören auf dem Klavier zur selben schwarzen Taste?", ["fis und ges", "fis und as", "cis und es", "gis und b"], 0, "Fis liegt einen Halbton über F, Ges einen Halbton unter G: dieselbe Taste. Man nennt das enharmonische Verwechslung.", "Die Taste liegt zwischen F und G.")
+multi("Zwischen welchen Stammtönen liegt nur ein Halbton, also keine schwarze Taste?", ["E und F", "H und C", "C und D", "F und G", "A und H"], [0, 1], "Zwischen E und F sowie H und C gibt es auf dem Klavier keine schwarze Taste.", "Stell dir die Klaviatur vor: Wo fehlt die schwarze Taste?")
+mc("Wie heißt ein Ton, der acht Tonstufen höher denselben Namen trägt?", ["Oktave", "Terz", "Quinte", "Sekunde"], 0, "Von c' bis c'' ist es eine Oktave. Beide Töne heißen C.", "octo ist lateinisch und heißt acht.")
+match("Ordne die Schreibweise der Oktavlage zu.", [["C", "großes C"], ["c", "kleines c"], ["c'", "eingestrichenes c"], ["c''", "zweigestrichenes c"]], "Jeder Strich bedeutet eine Oktave höher.", "Zähle die Striche.")
+
+multi("Welche Namen gehören zu Linien im Violinschlüssel?", ["E", "G", "H", "A", "C"], [0, 1, 2], "Auf den Linien stehen E, G, H, D, F. A und C liegen in den Zwischenräumen.", "Denke an den Merksatz „Es geht hurtig durch Fleiß“.")
+cloze("Der Notenschlüssel für tiefe Töne heißt ___.", [["Bassschlüssel", "Bass-Schlüssel", "F-Schlüssel"]], "Im Bassschlüssel schreibt man zum Beispiel Kontrabass, Tuba und die linke Hand am Klavier.", "Er heißt wie eine tiefe Männerstimme.")
+free("Erkläre, wie du den Namen einer unbekannten Note im Violinschlüssel herausfindest.", "Ich schaue zuerst auf den Schlüssel. Der Violinschlüssel zeigt mir das g' auf der zweiten Linie. Von dort zähle ich Linie, Zwischenraum, Linie weiter und sage dabei die Stammtöne: g, a, h, c, d. Steht ein Vorzeichen davor, ändere ich den Namen, zum Beispiel f zu fis.", ["Der Schlüssel als Ausgangspunkt ist genannt.", "Linien und Zwischenräume werden abwechselnd gezählt.", "Vorzeichen sind erwähnt."])
 
 
 def main(out):

@@ -67,6 +67,11 @@
    "grade": "7/8"
   },
   {
+   "id": "entscheidungen",
+   "name": "Entscheidungen treffen: von Gewohnheit bis Gewissensfrage",
+   "grade": "7/8"
+  },
+  {
    "id": "zeit",
    "name": "Zeit, Tradition und Fortschritt",
    "grade": "9/10"
@@ -22452,6 +22457,787 @@
    "answer": false,
    "hint": "Zwei mögliche Verwendungen.",
    "explain": "Falsch. Gerade nützliche Technik kann auch für Schaden eingesetzt werden. Deshalb sind Regeln und Aufmerksamkeit wichtig."
+  },
+  {
+   "id": "eth-entscheidungen-01",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Du findest ein Portemonnaie und überlegst, ob du es abgibst. Was für eine Entscheidung ist das?",
+   "options": [
+    "eine Gewissensfrage",
+    "eine Gewohnheit",
+    "ein Reflex",
+    "eine Geschmacksfrage"
+   ],
+   "answer": 0,
+   "hint": "Wer hätte einen Schaden, wenn du es behältst?",
+   "explain": "Es geht um richtig und falsch und um eine andere Person. Deshalb ist es eine Gewissensfrage."
+  },
+  {
+   "id": "eth-entscheidungen-02",
+   "topic": "entscheidungen",
+   "format": "match",
+   "q": "Ordne die Beispiele der passenden Ebene zu.",
+   "pairs": [
+    [
+     "Du ziehst die Hand von der heißen Herdplatte.",
+     "Reflex"
+    ],
+    [
+     "Du putzt dir jeden Morgen die Zähne.",
+     "Gewohnheit"
+    ],
+    [
+     "Du wählst zwischen Erdbeer- und Vanilleeis.",
+     "Geschmacksfrage"
+    ],
+    [
+     "Du überlegst, ob du einen Diebstahl meldest.",
+     "Gewissensfrage"
+    ]
+   ],
+   "hint": "Beginne mit dem, was ganz ohne Nachdenken passiert.",
+   "explain": "Vom Reflex bis zur Gewissensfrage wird immer mehr nachgedacht."
+  },
+  {
+   "id": "eth-entscheidungen-03",
+   "topic": "entscheidungen",
+   "format": "order",
+   "q": "Ordne von „ganz ohne Nachdenken“ bis „sehr gründlich überlegt“.",
+   "items": [
+    "Reflex",
+    "Gewohnheit",
+    "einfache Alltagsentscheidung",
+    "Gewissensentscheidung"
+   ],
+   "hint": "Bei einem Reflex reagiert der Körper von allein.",
+   "explain": "Je mehr Folgen eine Entscheidung für andere hat, desto gründlicher sollte man nachdenken."
+  },
+  {
+   "id": "eth-entscheidungen-04",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Warum ist ein Reflex keine Entscheidung?",
+   "options": [
+    "Man hat keine Wahl, der Körper reagiert von selbst.",
+    "Er dauert zu lange.",
+    "Er ist immer falsch.",
+    "Er kommt nur bei Tieren vor."
+   ],
+   "answer": 0,
+   "hint": "Kannst du den Lidschlagreflex planen?",
+   "explain": "Zu einer Entscheidung gehört, dass man zwischen Möglichkeiten wählen kann."
+  },
+  {
+   "id": "eth-entscheidungen-05",
+   "topic": "entscheidungen",
+   "format": "short",
+   "q": "Etwas, das man oft und fast automatisch tut, nennt man …",
+   "answers": [
+    "Gewohnheit",
+    "eine Gewohnheit",
+    "Routine"
+   ],
+   "hint": "Es hat mit „gewöhnt sein“ zu tun.",
+   "explain": "Gewohnheiten sparen Kraft: Man muss nicht jedes Mal neu überlegen."
+  },
+  {
+   "id": "eth-entscheidungen-06",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welchen Vorteil haben Gewohnheiten?",
+   "options": [
+    "Man muss nicht über jede Kleinigkeit nachdenken.",
+    "Sie sind immer gut.",
+    "Man kann sie nie ändern.",
+    "Sie ersetzen das Gewissen."
+   ],
+   "answer": 0,
+   "hint": "Stell dir vor, du müsstest beim Zähneputzen jede Bewegung planen.",
+   "explain": "Das Gehirn hat dann mehr Kraft für wichtige Entscheidungen."
+  },
+  {
+   "id": "eth-entscheidungen-07",
+   "topic": "entscheidungen",
+   "format": "tf",
+   "q": "Auch eine Gewohnheit kann man hinterfragen und ändern.",
+   "answer": true,
+   "hint": "Hast du schon einmal etwas an dir geändert?",
+   "explain": "Richtig. Zum Beispiel kann man sich abgewöhnen, beim Essen aufs Handy zu schauen."
+  },
+  {
+   "id": "eth-entscheidungen-08",
+   "topic": "entscheidungen",
+   "format": "multi",
+   "q": "Welche Beispiele sind Gewohnheiten?",
+   "options": [
+    "immer am selben Platz sitzen",
+    "vor dem Schlafen lesen",
+    "nach dem Aufstehen das Handy anschauen",
+    "sich für einen Beruf entscheiden",
+    "ein Geheimnis verraten oder nicht"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Was läuft jeden Tag gleich ab?",
+   "explain": "Beruf und Geheimnis verlangen echtes Nachdenken und haben größere Folgen."
+  },
+  {
+   "id": "eth-entscheidungen-09",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Was gehört zu jeder echten Entscheidung?",
+   "options": [
+    "mindestens zwei Möglichkeiten",
+    "ein Vertrag",
+    "eine Strafe",
+    "ein Publikum"
+   ],
+   "answer": 0,
+   "hint": "Ohne Wahl keine …",
+   "explain": "Nur wer zwischen Möglichkeiten wählen kann, entscheidet."
+  },
+  {
+   "id": "eth-entscheidungen-10",
+   "topic": "entscheidungen",
+   "format": "order",
+   "q": "Bringe die Schritte einer überlegten Entscheidung in die richtige Reihenfolge.",
+   "items": [
+    "Situation klären",
+    "Möglichkeiten sammeln",
+    "Folgen für alle abwägen",
+    "sich entscheiden",
+    "Verantwortung für das Ergebnis übernehmen"
+   ],
+   "hint": "Erst verstehen, worum es geht.",
+   "explain": "Nach der Entscheidung ist es nicht vorbei: Man steht zu dem, was man getan hat."
+  },
+  {
+   "id": "eth-entscheidungen-11",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Was bedeutet „Verantwortung übernehmen“?",
+   "options": [
+    "für die Folgen des eigenen Handelns einstehen",
+    "anderen die Schuld geben",
+    "immer recht haben",
+    "keine Fehler machen"
+   ],
+   "answer": 0,
+   "hint": "In dem Wort steckt „Antwort“.",
+   "explain": "Wer verantwortlich handelt, bedenkt die Folgen und steht auch zu Fehlern."
+  },
+  {
+   "id": "eth-entscheidungen-12",
+   "topic": "entscheidungen",
+   "format": "short",
+   "q": "Die innere Stimme, die uns sagt, ob etwas richtig oder falsch ist, heißt …",
+   "answers": [
+    "Gewissen",
+    "das Gewissen"
+   ],
+   "hint": "Man kann ein gutes oder ein schlechtes haben.",
+   "explain": "Das Gewissen meldet sich oft als gutes oder schlechtes Gefühl, bevor oder nachdem man handelt."
+  },
+  {
+   "id": "eth-entscheidungen-13",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Woran merkt man oft, dass eine Entscheidung eine Gewissensfrage ist?",
+   "options": [
+    "Man hat ein ungutes Gefühl, weil man jemandem schaden könnte.",
+    "Sie kostet genau zehn Euro.",
+    "Man entscheidet in einer Sekunde.",
+    "Niemand ist davon betroffen."
+   ],
+   "answer": 0,
+   "hint": "Denke an das „schlechte Gewissen“.",
+   "explain": "Bei Gewissensfragen geht es um Werte wie Ehrlichkeit, Gerechtigkeit oder Hilfsbereitschaft."
+  },
+  {
+   "id": "eth-entscheidungen-14",
+   "topic": "entscheidungen",
+   "format": "match",
+   "q": "Geschmacksfrage oder Gewissensfrage?",
+   "pairs": [
+    [
+     "Trage ich den blauen oder den roten Pulli?",
+     "Geschmacksfrage"
+    ],
+    [
+     "Sage ich die Wahrheit, obwohl ich Ärger bekomme?",
+     "Gewissensfrage"
+    ]
+   ],
+   "hint": "Wo geht es um einen Wert?",
+   "explain": "Beim Pulli gibt es kein richtig oder falsch. Bei der Wahrheit geht es um Ehrlichkeit."
+  },
+  {
+   "id": "eth-entscheidungen-15",
+   "topic": "entscheidungen",
+   "format": "multi",
+   "q": "Welche Entscheidungen sind Gewissensfragen?",
+   "options": [
+    "Verrate ich, dass mein Freund abgeschrieben hat?",
+    "Helfe ich jemandem, der ausgelacht wird?",
+    "Behalte ich zu viel Wechselgeld?",
+    "Nehme ich Pommes oder Reis?",
+    "Sitze ich links oder rechts?"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wo könnte jemand einen Nachteil haben?",
+   "explain": "In den ersten drei Fällen geht es um Ehrlichkeit, Hilfe und Gerechtigkeit."
+  },
+  {
+   "id": "eth-entscheidungen-16",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Die Kassiererin gibt dir 10 Euro zu viel zurück. Welcher Wert spricht dafür, es zu sagen?",
+   "options": [
+    "Ehrlichkeit",
+    "Schnelligkeit",
+    "Bequemlichkeit",
+    "Sparsamkeit"
+   ],
+   "answer": 0,
+   "hint": "Es geht um Wahrheit.",
+   "explain": "Das Geld gehört dir nicht, und am Abend fehlt es in der Kasse."
+  },
+  {
+   "id": "eth-entscheidungen-17",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Lina soll ein Geheimnis bewahren. Dann erfährt sie, dass ihre Freundin in Gefahr ist. Vor welchem Konflikt steht sie?",
+   "options": [
+    "Versprechen halten oder Hilfe holen",
+    "Hausaufgaben machen oder spielen",
+    "Tee oder Kakao trinken",
+    "früh oder spät schlafen"
+   ],
+   "answer": 0,
+   "hint": "Welche beiden Werte stehen sich gegenüber?",
+   "explain": "Zwei Werte stehen gegeneinander: Verlässlichkeit und Schutz. Bei Gefahr geht der Schutz vor."
+  },
+  {
+   "id": "eth-entscheidungen-18",
+   "topic": "entscheidungen",
+   "format": "short",
+   "q": "Eine Lage, in der zwei Werte gegeneinanderstehen und jede Lösung einen Nachteil hat, heißt …",
+   "answers": [
+    "Dilemma",
+    "ein Dilemma",
+    "Wertekonflikt"
+   ],
+   "hint": "Man nennt es auch Zwickmühle.",
+   "explain": "Dilemma kommt aus dem Griechischen und bedeutet etwa „zwei Annahmen“, eine Zwickmühle."
+  },
+  {
+   "id": "eth-entscheidungen-19",
+   "topic": "entscheidungen",
+   "format": "tf",
+   "q": "Bei Gefahr für Leib und Leben darf und soll man auch ein versprochenes Geheimnis einem Erwachsenen anvertrauen.",
+   "answer": true,
+   "hint": "Was ist wichtiger, das Schweigen oder der Schutz?",
+   "explain": "Richtig. Der Schutz eines Menschen ist wichtiger als das Schweigen. Das ist kein Verrat, sondern Hilfe."
+  },
+  {
+   "id": "eth-entscheidungen-20",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welche Frage hilft bei einer schwierigen Entscheidung am meisten?",
+   "options": [
+    "Welche Folgen hat das für mich und für andere?",
+    "Was ist am bequemsten?",
+    "Wer schaut gerade zu?",
+    "Was ist am lautesten?"
+   ],
+   "answer": 0,
+   "hint": "Denke an die Betroffenen.",
+   "explain": "Wer an die Folgen für alle denkt, entscheidet verantwortungsvoll."
+  },
+  {
+   "id": "eth-entscheidungen-21",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welche Regel heißt „Goldene Regel“?",
+   "options": [
+    "Behandle andere so, wie du selbst behandelt werden willst.",
+    "Gold ist wertvoller als Silber.",
+    "Wer zuerst kommt, mahlt zuerst.",
+    "Auge um Auge, Zahn um Zahn."
+   ],
+   "answer": 0,
+   "hint": "Es geht darum, wie du behandelt werden möchtest.",
+   "explain": "Die Goldene Regel gibt es in vielen Religionen und Kulturen. Sie hilft, sich in andere hineinzuversetzen."
+  },
+  {
+   "id": "eth-entscheidungen-22",
+   "topic": "entscheidungen",
+   "format": "cloze",
+   "q": "Was du nicht willst, dass man dir tu, das füg auch keinem ___ zu.",
+   "gaps": [
+    [
+     "anderen",
+     "andern",
+     "Anderen"
+    ]
+   ],
+   "hint": "Es reimt sich nicht auf „tu“, gesucht ist das Wort davor.",
+   "explain": "Das ist die Goldene Regel in Reimform."
+  },
+  {
+   "id": "eth-entscheidungen-23",
+   "topic": "entscheidungen",
+   "format": "match",
+   "q": "Was beeinflusst die Entscheidung?",
+   "pairs": [
+    [
+     "Alle in der Gruppe machen es.",
+     "Gruppendruck"
+    ],
+    [
+     "Meine Eltern haben es so beigebracht.",
+     "Erziehung"
+    ],
+    [
+     "Ich bin gerade sehr wütend.",
+     "Gefühl"
+    ],
+    [
+     "Es ist verboten.",
+     "Regel"
+    ]
+   ],
+   "hint": "Wut ist ein …",
+   "explain": "Wer weiß, was ihn beeinflusst, kann freier entscheiden."
+  },
+  {
+   "id": "eth-entscheidungen-24",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Deine Freunde überreden dich, jemanden auszuschließen. Wie nennt man diesen Einfluss?",
+   "options": [
+    "Gruppendruck",
+    "Gewissen",
+    "Reflex",
+    "Toleranz"
+   ],
+   "answer": 0,
+   "hint": "Die Gruppe macht …",
+   "explain": "Man macht mit, um dazuzugehören. Das Gewissen kann dabei etwas anderes sagen."
+  },
+  {
+   "id": "eth-entscheidungen-25",
+   "topic": "entscheidungen",
+   "format": "multi",
+   "q": "Was hilft gegen Gruppendruck?",
+   "options": [
+    "kurz innehalten und nachdenken",
+    "offen Nein sagen",
+    "sich Verbündete suchen",
+    "einfach mitmachen",
+    "so tun, als hätte man keine Meinung"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wobei bleibst du dir treu?",
+   "explain": "Eine Pause und Verbündete machen es leichter, zur eigenen Meinung zu stehen."
+  },
+  {
+   "id": "eth-entscheidungen-26",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Warum ist es oft klug, eine wichtige Entscheidung nicht im Zorn zu treffen?",
+   "options": [
+    "Starke Gefühle verdecken die Folgen.",
+    "Zorn ist verboten.",
+    "Im Zorn kann man nicht sprechen.",
+    "Entscheidungen sind abends immer besser."
+   ],
+   "answer": 0,
+   "hint": "Was übersieht man, wenn man wütend ist?",
+   "explain": "Mit Abstand sieht man die Lage klarer. „Eine Nacht darüber schlafen“ hilft oft."
+  },
+  {
+   "id": "eth-entscheidungen-27",
+   "topic": "entscheidungen",
+   "format": "tf",
+   "q": "Auch wer nichts tut, trifft manchmal eine Entscheidung.",
+   "answer": true,
+   "hint": "Denke an Menschen, die bei Mobbing zusehen.",
+   "explain": "Richtig. Wer wegschaut, wenn jemand Hilfe braucht, hat sich gegen das Helfen entschieden."
+  },
+  {
+   "id": "eth-entscheidungen-28",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Im Bus wird ein Kind beschimpft. Was ist eine mutige und zugleich sichere Entscheidung?",
+   "options": [
+    "den Busfahrer oder andere Erwachsene um Hilfe bitten",
+    "selbst zuschlagen",
+    "filmen und ins Netz stellen",
+    "mitlachen"
+   ],
+   "answer": 0,
+   "hint": "Wer kann schnell und sicher eingreifen?",
+   "explain": "Zivilcourage heißt helfen, ohne sich selbst in Gefahr zu bringen."
+  },
+  {
+   "id": "eth-entscheidungen-29",
+   "topic": "entscheidungen",
+   "format": "short",
+   "q": "Mut, sich für andere und für Werte einzusetzen, obwohl es unbequem ist, heißt …",
+   "answers": [
+    "Zivilcourage",
+    "Courage"
+   ],
+   "hint": "Es beginnt mit „Zivil…“.",
+   "explain": "courage ist französisch und bedeutet Mut."
+  },
+  {
+   "id": "eth-entscheidungen-30",
+   "topic": "entscheidungen",
+   "format": "match",
+   "q": "Kurzfristig oder langfristig? Ordne die Folgen zu.",
+   "pairs": [
+    [
+     "Ich lerne heute nicht und habe jetzt frei.",
+     "kurzfristige Folge"
+    ],
+    [
+     "Mir fehlt der Stoff im nächsten Schuljahr.",
+     "langfristige Folge"
+    ]
+   ],
+   "hint": "Was spürt man sofort?",
+   "explain": "Viele Entscheidungen fühlen sich sofort gut an, haben aber später Nachteile."
+  },
+  {
+   "id": "eth-entscheidungen-31",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Du willst dir ein Handy für 300 Euro kaufen, hast aber 150 Euro. Welche Entscheidung ist am besten überlegt?",
+   "options": [
+    "einen Sparplan machen und Preise vergleichen",
+    "Geld ohne zu fragen nehmen",
+    "sofort das teuerste Modell bestellen",
+    "gar nicht darüber nachdenken"
+   ],
+   "answer": 0,
+   "hint": "Welche Lösung schadet niemandem?",
+   "explain": "Man klärt die Lage, sammelt Möglichkeiten und bedenkt die Folgen."
+  },
+  {
+   "id": "eth-entscheidungen-32",
+   "topic": "entscheidungen",
+   "format": "multi",
+   "q": "Was gehört zu einer Pro-und-Kontra-Liste?",
+   "options": [
+    "Gründe dafür",
+    "Gründe dagegen",
+    "nur die Gründe, die mir gefallen",
+    "der Name der Lehrkraft"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "pro und kontra sind Gegensätze.",
+   "explain": "pro = dafür, kontra = dagegen. Eine ehrliche Liste nennt beide Seiten."
+  },
+  {
+   "id": "eth-entscheidungen-33",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Was bedeutet „kontra“?",
+   "options": [
+    "dagegen",
+    "dafür",
+    "vielleicht",
+    "immer"
+   ],
+   "answer": 0,
+   "hint": "Denke an „Konter“.",
+   "explain": "pro heißt dafür, kontra heißt dagegen."
+  },
+  {
+   "id": "eth-entscheidungen-34",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welche Entscheidung kann man am leichtesten rückgängig machen?",
+   "options": [
+    "welchen Film man heute schaut",
+    "ein Tattoo stechen lassen",
+    "ein Geheimnis verraten",
+    "einen Baum fällen"
+   ],
+   "answer": 0,
+   "hint": "Bei welcher bleiben keine dauerhaften Spuren?",
+   "explain": "Einen anderen Film kann man morgen schauen. Die anderen Folgen bleiben lange oder für immer."
+  },
+  {
+   "id": "eth-entscheidungen-35",
+   "topic": "entscheidungen",
+   "format": "tf",
+   "q": "Je größer und dauerhafter die Folgen sind, desto gründlicher sollte man überlegen.",
+   "answer": true,
+   "hint": "Vergleiche Eissorte und Berufswahl.",
+   "explain": "Richtig. Für die Eissorte braucht man keine Liste, für die Berufswahl schon eher."
+  },
+  {
+   "id": "eth-entscheidungen-36",
+   "topic": "entscheidungen",
+   "format": "match",
+   "q": "Welcher Wert steckt hinter der Entscheidung?",
+   "pairs": [
+    [
+     "Ich gebe zu, dass ich die Vase zerbrochen habe.",
+     "Ehrlichkeit"
+    ],
+    [
+     "Ich teile mein Pausenbrot.",
+     "Hilfsbereitschaft"
+    ],
+    [
+     "Ich lasse alle gleich lange spielen.",
+     "Gerechtigkeit"
+    ],
+    [
+     "Ich halte mein Versprechen.",
+     "Verlässlichkeit"
+    ]
+   ],
+   "hint": "Gleich lang bedeutet …",
+   "explain": "Werte sind Vorstellungen davon, was uns wichtig ist. Sie geben Entscheidungen eine Richtung."
+  },
+  {
+   "id": "eth-entscheidungen-37",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Was sind Werte in der Ethik?",
+   "options": [
+    "Vorstellungen davon, was gut und wichtig ist",
+    "Preise im Laden",
+    "Messergebnisse in Physik",
+    "Strafen"
+   ],
+   "answer": 0,
+   "hint": "Es geht nicht um Geld.",
+   "explain": "Werte wie Freiheit, Freundschaft und Gerechtigkeit leiten unser Handeln."
+  },
+  {
+   "id": "eth-entscheidungen-38",
+   "topic": "entscheidungen",
+   "format": "tf",
+   "q": "Zwei Menschen können bei derselben Frage verschieden entscheiden und beide gute Gründe haben.",
+   "answer": true,
+   "hint": "Sind Werte allen gleich wichtig?",
+   "explain": "Richtig. Sie gewichten Werte unterschiedlich. Wichtig ist, dass sie ihre Gründe nennen können."
+  },
+  {
+   "id": "eth-entscheidungen-39",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welcher Satz ist eine Begründung und keine Ausrede?",
+   "options": [
+    "Ich sage ab, weil ich meiner Oma versprochen habe zu helfen.",
+    "Die anderen machen das auch.",
+    "Ich konnte gar nichts dafür.",
+    "Mir hat keiner gesagt, dass es falsch ist."
+   ],
+   "answer": 0,
+   "hint": "Welcher Satz übernimmt Verantwortung?",
+   "explain": "Eine Begründung nennt einen Wert, hier Verlässlichkeit. Ausreden schieben die Verantwortung weg."
+  },
+  {
+   "id": "eth-entscheidungen-40",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen „Ich kann nicht“ und „Ich will nicht“?",
+   "options": [
+    "Bei „Ich will nicht“ habe ich eine Wahl getroffen.",
+    "Es gibt keinen.",
+    "„Ich kann nicht“ ist unhöflich.",
+    "„Ich will nicht“ ist immer falsch."
+   ],
+   "answer": 0,
+   "hint": "Wann gibt es wirklich keine Möglichkeit?",
+   "explain": "Wer „Ich will nicht“ sagt, übernimmt Verantwortung für seine Entscheidung."
+  },
+  {
+   "id": "eth-entscheidungen-41",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welche Entscheidung dürfen Kinder mit 12 Jahren in Deutschland nicht allein treffen?",
+   "options": [
+    "einen Handyvertrag abschließen",
+    "welches Buch sie lesen",
+    "wen sie mögen",
+    "welches Hobby sie interessiert"
+   ],
+   "answer": 0,
+   "hint": "Wo entstehen monatliche Kosten?",
+   "explain": "Kinder von 7 bis 17 sind beschränkt geschäftsfähig. Für einen Vertrag mit laufenden Kosten müssen die Eltern zustimmen."
+  },
+  {
+   "id": "eth-entscheidungen-42",
+   "topic": "entscheidungen",
+   "format": "multi",
+   "q": "Wer kann bei einer schweren Entscheidung ein guter Ratgeber sein?",
+   "options": [
+    "eine Vertrauensperson in der Familie",
+    "eine Lehrkraft oder Schulsozialarbeit",
+    "eine Freundin, die ehrlich ist",
+    "ein anonymes Konto im Netz, das Geld verlangt"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wem kannst du vertrauen?",
+   "explain": "Gute Ratgeber hören zu und wollen dir nicht schaden. Entscheiden musst du am Ende oft selbst."
+  },
+  {
+   "id": "eth-entscheidungen-43",
+   "topic": "entscheidungen",
+   "format": "tf",
+   "q": "Einen Rat anzuhören heißt, dass man nicht mehr selbst entscheidet.",
+   "answer": false,
+   "hint": "Wer handelt am Ende?",
+   "explain": "Falsch. Ein Rat zeigt andere Sichtweisen. Die Entscheidung und die Verantwortung bleiben bei dir."
+  },
+  {
+   "id": "eth-entscheidungen-44",
+   "topic": "entscheidungen",
+   "format": "order",
+   "q": "Paul hat ein schlechtes Gewissen, weil er gelogen hat. Ordne die Schritte, mit denen er es wieder in Ordnung bringt.",
+   "items": [
+    "den Fehler vor sich selbst zugeben",
+    "die Wahrheit sagen",
+    "sich entschuldigen",
+    "es beim nächsten Mal anders machen"
+   ],
+   "hint": "Zuerst muss Paul selbst einsehen, was falsch war.",
+   "explain": "Ein schlechtes Gewissen kann helfen, etwas wiedergutzumachen und dazuzulernen."
+  },
+  {
+   "id": "eth-entscheidungen-45",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Wozu ist ein schlechtes Gewissen gut?",
+   "options": [
+    "Es zeigt, dass ein eigener Wert verletzt wurde.",
+    "Es hat keinen Sinn.",
+    "Es macht immer krank.",
+    "Es ist eine Strafe vom Gericht."
+   ],
+   "answer": 0,
+   "hint": "Denke an eine Warnlampe.",
+   "explain": "Es ist wie eine Warnlampe und kann dazu führen, dass man etwas ändert."
+  },
+  {
+   "id": "eth-entscheidungen-46",
+   "topic": "entscheidungen",
+   "format": "match",
+   "q": "Welche Ebene betrifft die Entscheidung vor allem?",
+   "pairs": [
+    [
+     "Welche Socken ziehe ich an?",
+     "nur mich"
+    ],
+    [
+     "Wer übernimmt welchen Dienst zu Hause?",
+     "meine Familie"
+    ],
+    [
+     "Welche Regeln geben wir uns im Klassenraum?",
+     "meine Klasse"
+    ],
+    [
+     "Welche Gesetze sollen gelten?",
+     "die ganze Gesellschaft"
+    ]
+   ],
+   "hint": "Wie viele Menschen sind betroffen?",
+   "explain": "Je mehr Menschen betroffen sind, desto mehr sollten mitreden."
+  },
+  {
+   "id": "eth-entscheidungen-47",
+   "topic": "entscheidungen",
+   "format": "order",
+   "q": "Ordne die Entscheidungen danach, wie viele Menschen betroffen sind, von wenigen zu vielen.",
+   "items": [
+    "Ich lese heute Abend ein Buch.",
+    "Meine Familie zieht in eine andere Wohnung.",
+    "Die Schule ändert den Stundenplan.",
+    "Der Bundestag beschließt ein Gesetz."
+   ],
+   "hint": "Beginne bei dir selbst.",
+   "explain": "Ich, Familie, Schule, ganzes Land."
+  },
+  {
+   "id": "eth-entscheidungen-48",
+   "topic": "entscheidungen",
+   "format": "cloze",
+   "q": "Wer frei entscheiden kann, trägt auch die ___ für sein Handeln.",
+   "gaps": [
+    [
+     "Verantwortung"
+    ]
+   ],
+   "hint": "In dem gesuchten Wort steckt „Antwort“.",
+   "explain": "Freiheit und Verantwortung gehören zusammen."
+  },
+  {
+   "id": "eth-entscheidungen-49",
+   "topic": "entscheidungen",
+   "format": "mc",
+   "q": "Welche Aussage passt am besten zu Freiheit und Verantwortung?",
+   "options": [
+    "Je freier ich entscheide, desto mehr bin ich verantwortlich.",
+    "Freiheit heißt, dass mir die Folgen egal sind.",
+    "Verantwortung haben nur Erwachsene.",
+    "Wer frei ist, braucht keine Werte."
+   ],
+   "answer": 0,
+   "hint": "Wann kann man jemandem etwas vorwerfen?",
+   "explain": "Wer keine Wahl hat, ist kaum verantwortlich. Wer wählen kann, muss für seine Wahl einstehen."
+  },
+  {
+   "id": "eth-entscheidungen-50",
+   "topic": "entscheidungen",
+   "format": "free",
+   "q": "Beschreibe eine Entscheidung aus deinem Alltag, bei der du länger überlegen musstest. Welche Möglichkeiten gab es und warum hast du dich so entschieden?",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): Ich war am selben Tag zu zwei Geburtstagen eingeladen. Ich konnte zu Emil oder zu Lea gehen. Ich habe Lea zuerst zugesagt und wollte mein Wort halten. Bei Emil habe ich mich entschuldigt und ihn am nächsten Tag besucht.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Mindestens zwei Möglichkeiten sind genannt.",
+    "Die Entscheidung ist begründet.",
+    "Du musst nichts Privates schreiben, ein ausgedachtes Beispiel zählt auch."
+   ]
+  },
+  {
+   "id": "eth-entscheidungen-51",
+   "topic": "entscheidungen",
+   "format": "free",
+   "q": "Dein bester Freund hat bei einer Arbeit abgeschrieben, ein anderes Kind wird dafür verdächtigt. Was tust du? Nenne die Werte, die sich gegenüberstehen.",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): Es stehen sich Freundschaft und Gerechtigkeit gegenüber. Ich rede zuerst mit meinem Freund und bitte ihn, es selbst zuzugeben, denn das andere Kind soll nicht unschuldig bestraft werden.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Zwei Werte sind genannt, zum Beispiel Freundschaft und Gerechtigkeit.",
+    "Die eigene Entscheidung ist begründet."
+   ]
   }
  ]
 }

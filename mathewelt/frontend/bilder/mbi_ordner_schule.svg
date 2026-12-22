@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 326" role="img" aria-label="Ordnerbaum">
+<rect x="0" y="0" width="400" height="326" rx="10" fill="#fff"/>
+<path d="M24 15h11l4 4h13v18h-28z" fill="#f5b942" stroke="#b9831a" stroke-width="1.5"/>
+<text x="60" y="32" font-family="sans-serif" font-size="17" fill="#20242c">Schule</text>
+<path d="M38 39V60H66" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M70 49h11l4 4h13v18h-28z" fill="#f5b942" stroke="#b9831a" stroke-width="1.5"/>
+<text x="106" y="66" font-family="sans-serif" font-size="17" fill="#20242c">Deutsch</text>
+<path d="M84 73V94H112" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M120 82h13l6 6v18h-19z" fill="#eef3ff" stroke="#6b7ea8" stroke-width="1.5"/>
+<text x="152" y="100" font-family="sans-serif" font-size="17" fill="#20242c">aufsatz.docx</text>
+<path d="M38 39V128H66" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M70 117h11l4 4h13v18h-28z" fill="#f5b942" stroke="#b9831a" stroke-width="1.5"/>
+<text x="106" y="134" font-family="sans-serif" font-size="17" fill="#20242c">Mathe</text>
+<path d="M84 141V162H112" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M120 150h13l6 6v18h-19z" fill="#eef3ff" stroke="#6b7ea8" stroke-width="1.5"/>
+<text x="152" y="168" font-family="sans-serif" font-size="17" fill="#20242c">uebung.pdf</text>
+<path d="M84 141V196H112" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M120 184h13l6 6v18h-19z" fill="#eef3ff" stroke="#6b7ea8" stroke-width="1.5"/>
+<text x="152" y="202" font-family="sans-serif" font-size="17" fill="#20242c">formeln.xlsx</text>
+<path d="M38 39V230H66" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M70 219h11l4 4h13v18h-28z" fill="#f5b942" stroke="#b9831a" stroke-width="1.5"/>
+<text x="106" y="236" font-family="sans-serif" font-size="17" fill="#20242c">Musik</text>
+<path d="M84 243V264H112" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M120 252h13l6 6v18h-19z" fill="#eef3ff" stroke="#6b7ea8" stroke-width="1.5"/>
+<text x="152" y="270" font-family="sans-serif" font-size="17" fill="#20242c">lied.mp3</text>
+<path d="M84 243V298H112" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<path d="M120 286h13l6 6v18h-19z" fill="#eef3ff" stroke="#6b7ea8" stroke-width="1.5"/>
+<text x="152" y="304" font-family="sans-serif" font-size="17" fill="#20242c">referat.docx</text>
+</svg>

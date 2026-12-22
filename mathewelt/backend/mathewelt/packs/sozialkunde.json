@@ -1,9 +1,27 @@
 {
  "subject": "sozialkunde",
  "version": 1,
- "title": "Sozialkunde Klasse 9 bis 12 (Gymnasium Thüringen)",
+ "title": "Sozialkunde Klasse 7 bis 12 (Gymnasium Thüringen)",
  "source": "Lehrplan Sozialkunde für den Erwerb der allgemeinen Hochschulreife, Gymnasium Thüringen 2012 (Klassenstufen 9/10) und Lehrplan Sozialkunde Klassenstufen 11/12 (Qualifikationsphase, Erprobungsfassung 2026)",
  "topics": [
+  {
+   "id": "fallanalyse",
+   "name": "Fallanalyse: einen Fall Schritt für Schritt untersuchen",
+   "grade": "7/8",
+   "note": "Im Thüringer Lehrplan beginnt Sozialkunde erst in Klasse 9. Diese Themen passen, wenn die Schule das Fach früher unterrichtet."
+  },
+  {
+   "id": "regeln",
+   "name": "Regeln und ihre Funktionen",
+   "grade": "7/8",
+   "note": "Im Thüringer Lehrplan beginnt Sozialkunde erst in Klasse 9. Diese Themen passen, wenn die Schule das Fach früher unterrichtet."
+  },
+  {
+   "id": "entscheiden",
+   "name": "Gemeinsam entscheiden: Interessen, Abstimmung, Kompromiss",
+   "grade": "7/8",
+   "note": "Im Thüringer Lehrplan beginnt Sozialkunde erst in Klasse 9. Diese Themen passen, wenn die Schule das Fach früher unterrichtet."
+  },
   {
    "id": "grundgesetz",
    "name": "Grundgesetz und Grundrechte",
@@ -13361,6 +13379,2296 @@
     "Drei Möglichkeiten werden genannt.",
     "Die Wirkung wird bewertet."
    ]
+  },
+  {
+   "id": "sok-fallanalyse-01",
+   "topic": "fallanalyse",
+   "format": "order",
+   "q": "Bringe die Schritte einer Fallanalyse in die richtige Reihenfolge.",
+   "items": [
+    "Fall beschreiben",
+    "Beteiligte und Interessen nennen",
+    "Regeln prüfen",
+    "Lösung beurteilen"
+   ],
+   "hint": "Bevor du urteilst, musst du alles andere wissen.",
+   "explain": "Erst muss klar sein, was passiert ist. Dann schaut man auf die Beteiligten, auf die Regeln und bildet sich am Ende ein Urteil."
+  },
+  {
+   "id": "sok-fallanalyse-02",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Womit beginnt jede Fallanalyse?",
+   "options": [
+    "mit der Frage, was genau passiert ist",
+    "mit dem eigenen Urteil",
+    "mit einer Strafe",
+    "mit der Meinung der Mehrheit"
+   ],
+   "answer": 0,
+   "hint": "Denke an eine Detektivin: Was tut sie zuerst?",
+   "explain": "Zuerst klärt man den Sachverhalt, also die Tatsachen. Ein Urteil ohne Tatsachen wäre ein Vorurteil."
+  },
+  {
+   "id": "sok-fallanalyse-03",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Was ist ein „Sachverhalt“?",
+   "options": [
+    "das, was tatsächlich passiert ist",
+    "die Meinung eines Beteiligten",
+    "eine Strafe",
+    "ein Gesetz"
+   ],
+   "answer": 0,
+   "hint": "In dem Wort steckt „Sache“.",
+   "explain": "Der Sachverhalt beschreibt die Tatsachen eines Falls ohne Wertung."
+  },
+  {
+   "id": "sok-fallanalyse-04",
+   "topic": "fallanalyse",
+   "format": "multi",
+   "q": "Welche Fragen helfen, den Sachverhalt zu klären?",
+   "options": [
+    "Wer war beteiligt?",
+    "Was ist passiert?",
+    "Wann und wo war das?",
+    "Wer ist mir sympathischer?",
+    "Welche Strafe fände ich lustig?"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Es sind typische W-Fragen nach Tatsachen.",
+   "explain": "W-Fragen wie wer, was, wann und wo klären die Tatsachen. Sympathie gehört nicht dazu."
+  },
+  {
+   "id": "sok-fallanalyse-05",
+   "topic": "fallanalyse",
+   "format": "tf",
+   "q": "In der Fallbeschreibung soll man schon schreiben, wen man für schuldig hält.",
+   "answer": false,
+   "hint": "Beschreiben und beurteilen sind zwei verschiedene Schritte.",
+   "explain": "Falsch. Die Beschreibung bleibt sachlich. Die Beurteilung kommt erst am Ende."
+  },
+  {
+   "id": "sok-fallanalyse-06",
+   "topic": "fallanalyse",
+   "format": "match",
+   "q": "Ordne jedem Schritt die passende Frage zu.",
+   "pairs": [
+    [
+     "Fall beschreiben",
+     "Was ist passiert?"
+    ],
+    [
+     "Beteiligte und Interessen nennen",
+     "Wer will was und warum?"
+    ],
+    [
+     "Regeln prüfen",
+     "Welche Gesetze oder Absprachen gelten?"
+    ],
+    [
+     "Lösung beurteilen",
+     "Welche Lösung ist gerecht und durchführbar?"
+    ]
+   ],
+   "hint": "Suche in den Fragen nach Wörtern, die zum Schritt passen.",
+   "explain": "Jeder Schritt beantwortet eine eigene Frage."
+  },
+  {
+   "id": "sok-fallanalyse-07",
+   "topic": "fallanalyse",
+   "format": "short",
+   "q": "Wie nennt man das, was eine Person in einem Streit erreichen möchte? (ein Wort, Einzahl)",
+   "answers": [
+    "Interesse",
+    "Ziel",
+    "Anliegen"
+   ],
+   "hint": "Es beginnt mit „Int…“.",
+   "explain": "Interessen sind Wünsche und Ziele, die hinter dem Verhalten stehen."
+  },
+  {
+   "id": "sok-fallanalyse-08",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Wer sind die Beteiligten?",
+   "text": "Fall: Ben leiht Mia sein Fahrrad für den Nachmittag. Mia stellt es ohne Schloss vor den Supermarkt. Als sie zurückkommt, ist es weg. Ben will, dass Mia ihm das Rad ersetzt. Mia sagt: „Ich habe es ja nicht gestohlen.“",
+   "options": [
+    "Ben und Mia",
+    "nur Ben",
+    "der Supermarkt und Ben",
+    "nur der unbekannte Dieb"
+   ],
+   "answer": 0,
+   "hint": "Wer streitet hier mit wem?",
+   "explain": "Ben und Mia streiten miteinander. Der Dieb hat auch etwas getan, ist aber unbekannt und im Streit nicht dabei."
+  },
+  {
+   "id": "sok-fallanalyse-09",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welches Interesse hat Ben?",
+   "text": "Fall: Ben leiht Mia sein Fahrrad für den Nachmittag. Mia stellt es ohne Schloss vor den Supermarkt. Als sie zurückkommt, ist es weg. Ben will, dass Mia ihm das Rad ersetzt. Mia sagt: „Ich habe es ja nicht gestohlen.“",
+   "options": [
+    "Er möchte sein Rad ersetzt bekommen.",
+    "Er möchte Mia ein neues Rad schenken.",
+    "Er möchte den Supermarkt schließen lassen.",
+    "Er möchte künftig nie mehr Rad fahren."
+   ],
+   "answer": 0,
+   "hint": "Lies den Satz, der mit „Ben will“ beginnt.",
+   "explain": "Ben hat sein Rad verloren und möchte einen Ausgleich für den Schaden."
+  },
+  {
+   "id": "sok-fallanalyse-10",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welche Tatsache ist für die Beurteilung besonders wichtig?",
+   "text": "Fall: Ben leiht Mia sein Fahrrad für den Nachmittag. Mia stellt es ohne Schloss vor den Supermarkt. Als sie zurückkommt, ist es weg. Ben will, dass Mia ihm das Rad ersetzt. Mia sagt: „Ich habe es ja nicht gestohlen.“",
+   "options": [
+    "Das Rad war nicht abgeschlossen.",
+    "Es war Nachmittag.",
+    "Der Laden war ein Supermarkt.",
+    "Ben und Mia sind gleich alt."
+   ],
+   "answer": 0,
+   "hint": "Was hätte Mia anders machen können?",
+   "explain": "Wer etwas ausleiht, soll sorgfältig damit umgehen. Ohne Schloss war das Rad leicht zu stehlen."
+  },
+  {
+   "id": "sok-fallanalyse-11",
+   "topic": "fallanalyse",
+   "format": "tf",
+   "q": "Aussage: Der Text nennt die Farbe des Fahrrads.",
+   "text": "Fall: Ben leiht Mia sein Fahrrad für den Nachmittag. Mia stellt es ohne Schloss vor den Supermarkt. Als sie zurückkommt, ist es weg. Ben will, dass Mia ihm das Rad ersetzt. Mia sagt: „Ich habe es ja nicht gestohlen.“",
+   "answer": false,
+   "hint": "Suche im Text nach einer Farbe.",
+   "explain": "Falsch. Davon steht nichts im Fall. In einer Fallanalyse darf man nichts dazuerfinden."
+  },
+  {
+   "id": "sok-fallanalyse-12",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welche Regel passt zu diesem Fall?",
+   "text": "Fall: Ben leiht Mia sein Fahrrad für den Nachmittag. Mia stellt es ohne Schloss vor den Supermarkt. Als sie zurückkommt, ist es weg. Ben will, dass Mia ihm das Rad ersetzt. Mia sagt: „Ich habe es ja nicht gestohlen.“",
+   "options": [
+    "Mit geliehenen Sachen muss man sorgfältig umgehen.",
+    "Wer zuerst kommt, mahlt zuerst.",
+    "In der Schule herrscht Handyverbot.",
+    "Rechts hat Vorfahrt."
+   ],
+   "answer": 0,
+   "hint": "Es geht um eine geliehene Sache.",
+   "explain": "Beim Leihen gilt: Man passt auf die Sache auf und gibt sie zurück. Das steht auch so im Bürgerlichen Gesetzbuch."
+  },
+  {
+   "id": "sok-fallanalyse-13",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welche Lösung nimmt beide Interessen ernst?",
+   "text": "Fall: Ben leiht Mia sein Fahrrad für den Nachmittag. Mia stellt es ohne Schloss vor den Supermarkt. Als sie zurückkommt, ist es weg. Ben will, dass Mia ihm das Rad ersetzt. Mia sagt: „Ich habe es ja nicht gestohlen.“",
+   "options": [
+    "Mia beteiligt sich am Ersatz und sie melden den Diebstahl gemeinsam.",
+    "Ben bekommt nichts und soll still sein.",
+    "Mia muss Ben zehn Räder kaufen.",
+    "Beide reden nie wieder miteinander."
+   ],
+   "answer": 0,
+   "hint": "Suche eine Lösung, mit der beide leben können.",
+   "explain": "Ben bekommt einen Ausgleich, und Mia wird nicht übermäßig belastet. Außerdem kann die Polizei nach dem Rad suchen."
+  },
+  {
+   "id": "sok-fallanalyse-14",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Worum geht es in dem Konflikt?",
+   "text": "Fall: In der großen Pause wollen die 7a und die 7b gleichzeitig auf dem einzigen Fußballplatz spielen. Die 7a war zuerst da. Die 7b sagt, sie habe gestern schon verzichtet. Die Hausordnung sagt: „Spielflächen sind gerecht zu teilen.“",
+   "options": [
+    "um die Nutzung des Fußballplatzes",
+    "um eine schlechte Note",
+    "um ein gestohlenes Fahrrad",
+    "um die Länge der Pause"
+   ],
+   "answer": 0,
+   "hint": "Was wollen beide Klassen haben?",
+   "explain": "Beide Klassen wollen denselben Platz zur selben Zeit nutzen."
+  },
+  {
+   "id": "sok-fallanalyse-15",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Mit welchem Argument begründet die 7a ihren Anspruch?",
+   "text": "Fall: In der großen Pause wollen die 7a und die 7b gleichzeitig auf dem einzigen Fußballplatz spielen. Die 7a war zuerst da. Die 7b sagt, sie habe gestern schon verzichtet. Die Hausordnung sagt: „Spielflächen sind gerecht zu teilen.“",
+   "options": [
+    "Sie war zuerst da.",
+    "Sie hat gestern verzichtet.",
+    "Sie hat mehr Schüler.",
+    "Die Lehrerin hat es erlaubt."
+   ],
+   "answer": 0,
+   "hint": "Achte auf 7a und 7b.",
+   "explain": "Im Text steht: „Die 7a war zuerst da.“ Die anderen Gründe gehören zur 7b oder stehen gar nicht im Text."
+  },
+  {
+   "id": "sok-fallanalyse-16",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Mit welchem Argument begründet die 7b ihren Anspruch?",
+   "text": "Fall: In der großen Pause wollen die 7a und die 7b gleichzeitig auf dem einzigen Fußballplatz spielen. Die 7a war zuerst da. Die 7b sagt, sie habe gestern schon verzichtet. Die Hausordnung sagt: „Spielflächen sind gerecht zu teilen.“",
+   "options": [
+    "Sie hat gestern schon verzichtet.",
+    "Sie war zuerst da.",
+    "Sie spielt besser.",
+    "Der Platz gehört ihr."
+   ],
+   "answer": 0,
+   "hint": "Lies den dritten Satz des Falls.",
+   "explain": "Die 7b verweist auf gestern. Sie findet, heute sei sie an der Reihe."
+  },
+  {
+   "id": "sok-fallanalyse-17",
+   "topic": "fallanalyse",
+   "format": "short",
+   "q": "Wo steht die Regel, die hier gilt? (ein Wort)",
+   "text": "Fall: In der großen Pause wollen die 7a und die 7b gleichzeitig auf dem einzigen Fußballplatz spielen. Die 7a war zuerst da. Die 7b sagt, sie habe gestern schon verzichtet. Die Hausordnung sagt: „Spielflächen sind gerecht zu teilen.“",
+   "answers": [
+    "Hausordnung",
+    "in der Hausordnung"
+   ],
+   "hint": "Es ist eine Ordnung, die für das ganze Schulhaus gilt.",
+   "explain": "Der Fall nennt die Hausordnung: „Spielflächen sind gerecht zu teilen.“"
+  },
+  {
+   "id": "sok-fallanalyse-18",
+   "topic": "fallanalyse",
+   "format": "multi",
+   "q": "Welche Lösungen passen zur Hausordnung?",
+   "text": "Fall: In der großen Pause wollen die 7a und die 7b gleichzeitig auf dem einzigen Fußballplatz spielen. Die 7a war zuerst da. Die 7b sagt, sie habe gestern schon verzichtet. Die Hausordnung sagt: „Spielflächen sind gerecht zu teilen.“",
+   "options": [
+    "Die Klassen wechseln sich täglich ab.",
+    "Jede Klasse spielt die halbe Pause.",
+    "Es werden gemischte Mannschaften gebildet.",
+    "Die stärkere Klasse vertreibt die andere.",
+    "Nur die 7a darf immer spielen."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Bei welchen Lösungen kommen beide Klassen dran?",
+   "explain": "Abwechseln, Zeit teilen oder zusammen spielen ist gerecht. Vertreiben oder ein dauerndes Vorrecht verstößt gegen die Regel."
+  },
+  {
+   "id": "sok-fallanalyse-19",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welches Interesse hat Tom?",
+   "text": "Fall: Lea fotografiert Tom beim Stolpern im Sportunterricht und stellt das Bild in den Klassenchat. Viele lachen. Tom möchte, dass das Bild gelöscht wird. Lea findet: „War doch nur Spaß.“",
+   "options": [
+    "Das Bild soll gelöscht werden.",
+    "Das Bild soll auch andere Klassen erreichen.",
+    "Lea soll noch mehr Bilder machen.",
+    "Der Sportunterricht soll ausfallen."
+   ],
+   "answer": 0,
+   "hint": "Lies den Satz, der mit „Tom möchte“ beginnt.",
+   "explain": "Tom fühlt sich bloßgestellt und möchte, dass das Bild verschwindet."
+  },
+  {
+   "id": "sok-fallanalyse-20",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welches Recht von Tom ist betroffen?",
+   "text": "Fall: Lea fotografiert Tom beim Stolpern im Sportunterricht und stellt das Bild in den Klassenchat. Viele lachen. Tom möchte, dass das Bild gelöscht wird. Lea findet: „War doch nur Spaß.“",
+   "options": [
+    "das Recht am eigenen Bild",
+    "das Wahlrecht",
+    "das Recht auf Eigentum",
+    "das Streikrecht"
+   ],
+   "answer": 0,
+   "hint": "Es geht um ein Foto von ihm.",
+   "explain": "Bilder von Personen darf man grundsätzlich nur mit deren Einwilligung verbreiten. Das nennt man Recht am eigenen Bild."
+  },
+  {
+   "id": "sok-fallanalyse-21",
+   "topic": "fallanalyse",
+   "format": "tf",
+   "q": "Aussage: Weil Lea es als Spaß meinte, ist das Verbreiten des Bildes erlaubt.",
+   "text": "Fall: Lea fotografiert Tom beim Stolpern im Sportunterricht und stellt das Bild in den Klassenchat. Viele lachen. Tom möchte, dass das Bild gelöscht wird. Lea findet: „War doch nur Spaß.“",
+   "answer": false,
+   "hint": "Hat Tom zugestimmt?",
+   "explain": "Falsch. Es kommt auf Toms Einwilligung an. Eine gute Absicht ersetzt sie nicht."
+  },
+  {
+   "id": "sok-fallanalyse-22",
+   "topic": "fallanalyse",
+   "format": "order",
+   "q": "Ordne die Schritte der Fallanalyse.",
+   "text": "Fall: Lea fotografiert Tom beim Stolpern im Sportunterricht und stellt das Bild in den Klassenchat. Viele lachen. Tom möchte, dass das Bild gelöscht wird. Lea findet: „War doch nur Spaß.“",
+   "items": [
+    "Lea stellt ein Foto von Tom in den Chat.",
+    "Tom will das Löschen, Lea meint es als Spaß.",
+    "Das Recht am eigenen Bild schützt Tom.",
+    "Lea löscht das Bild und entschuldigt sich."
+   ],
+   "hint": "Fall, Interessen, Regel, Lösung.",
+   "explain": "Zuerst der Fall, dann die Interessen, dann die Regel und zuletzt die Lösung."
+  },
+  {
+   "id": "sok-fallanalyse-23",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welcher Satz ist eine Tatsache?",
+   "options": [
+    "Das Rad stand ohne Schloss vor dem Laden.",
+    "Mia ist eine schlechte Freundin.",
+    "Ben übertreibt total.",
+    "So etwas macht man einfach nicht."
+   ],
+   "answer": 0,
+   "hint": "Welchen Satz könnte ein Zeuge bestätigen?",
+   "explain": "Eine Tatsache kann man überprüfen. Die anderen Sätze sind Wertungen."
+  },
+  {
+   "id": "sok-fallanalyse-24",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Welcher Satz ist eine Wertung?",
+   "options": [
+    "Das war total unfair.",
+    "Der Streit begann um 9:30 Uhr.",
+    "Drei Schüler waren dabei.",
+    "Der Ball flog gegen die Scheibe."
+   ],
+   "answer": 0,
+   "hint": "Welches Wort drückt eine Meinung aus?",
+   "explain": "„Unfair“ ist ein Urteil. Uhrzeit, Anzahl und Ablauf lassen sich überprüfen."
+  },
+  {
+   "id": "sok-fallanalyse-25",
+   "topic": "fallanalyse",
+   "format": "match",
+   "q": "Tatsache oder Wertung? Ordne zu.",
+   "pairs": [
+    [
+     "Die Scheibe ist zerbrochen.",
+     "Tatsache: kann man überprüfen"
+    ],
+    [
+     "Paul ist immer so rücksichtslos.",
+     "Wertung: drückt eine Meinung aus"
+    ]
+   ],
+   "hint": "Was könnte man auf einem Foto sehen?",
+   "explain": "Der Schaden ist sichtbar. „Rücksichtslos“ ist ein Urteil über Paul."
+  },
+  {
+   "id": "sok-fallanalyse-26",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Warum hört man bei einem Fall immer beide Seiten an?",
+   "options": [
+    "Jede Seite kennt Tatsachen, die der anderen fehlen.",
+    "Damit das Gespräch länger dauert.",
+    "Weil immer beide gleich schuldig sind.",
+    "Damit niemand entscheiden muss."
+   ],
+   "answer": 0,
+   "hint": "Was fehlt, wenn nur einer erzählt?",
+   "explain": "Nur mit beiden Darstellungen bekommt man ein vollständiges Bild. Dieser Grundsatz gilt auch vor Gericht."
+  },
+  {
+   "id": "sok-fallanalyse-27",
+   "topic": "fallanalyse",
+   "format": "cloze",
+   "q": "Eine Person, die einen Vorfall gesehen hat und davon berichten kann, heißt ___.",
+   "gaps": [
+    [
+     "Zeuge",
+     "Zeugin",
+     "Augenzeuge",
+     "Augenzeugin"
+    ]
+   ],
+   "hint": "Es beginnt mit „Z“.",
+   "explain": "Zeuginnen und Zeugen helfen, den Sachverhalt zu klären."
+  },
+  {
+   "id": "sok-fallanalyse-28",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Zwei Zeugen erzählen denselben Unfall unterschiedlich. Was ist am wahrscheinlichsten?",
+   "options": [
+    "Sie haben Verschiedenes gesehen oder sich anders erinnert.",
+    "Einer lügt auf jeden Fall.",
+    "Der Unfall ist nie passiert.",
+    "Beide sind schuld."
+   ],
+   "answer": 0,
+   "hint": "Standen beide an derselben Stelle?",
+   "explain": "Wahrnehmung und Erinnerung sind nie vollständig. Deshalb vergleicht man mehrere Aussagen."
+  },
+  {
+   "id": "sok-fallanalyse-29",
+   "topic": "fallanalyse",
+   "format": "multi",
+   "q": "Was gehört in den Schritt „Regeln prüfen“?",
+   "options": [
+    "Gesetze",
+    "Schulordnung",
+    "Absprachen zwischen den Beteiligten",
+    "die Haarfarbe der Beteiligten",
+    "das Wetter von morgen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Was sagt dir, ob etwas erlaubt ist?",
+   "explain": "Geprüft wird, was erlaubt, verboten oder abgemacht war."
+  },
+  {
+   "id": "sok-fallanalyse-30",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Was bedeutet es, eine Lösung zu „beurteilen“?",
+   "options": [
+    "mit Gründen sagen, ob sie gut und gerecht ist",
+    "sie auswendig lernen",
+    "sie sofort ablehnen",
+    "sie nur abschreiben"
+   ],
+   "answer": 0,
+   "hint": "In dem Wort steckt „Urteil“.",
+   "explain": "Ein Urteil braucht Gründe und Maßstäbe, zum Beispiel Gerechtigkeit und Durchführbarkeit."
+  },
+  {
+   "id": "sok-fallanalyse-31",
+   "topic": "fallanalyse",
+   "format": "multi",
+   "q": "Welche Maßstäbe helfen, eine Lösung zu beurteilen?",
+   "options": [
+    "Ist sie gerecht?",
+    "Hält sie sich an die Regeln?",
+    "Lässt sie sich umsetzen?",
+    "Klingt sie möglichst kompliziert?"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Eine gute Lösung muss nicht kompliziert sein.",
+   "explain": "Gerechtigkeit, Regeltreue und Umsetzbarkeit sind gute Maßstäbe."
+  },
+  {
+   "id": "sok-fallanalyse-32",
+   "topic": "fallanalyse",
+   "format": "tf",
+   "q": "Zu einem Fall kann es mehrere gut begründete Lösungen geben.",
+   "answer": true,
+   "hint": "Denke an den Streit um den Fußballplatz.",
+   "explain": "Richtig. Wichtig ist, dass die Lösung begründet ist und zu Tatsachen und Regeln passt."
+  },
+  {
+   "id": "sok-fallanalyse-33",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Ein Ball zerbricht eine Scheibe. Was untersucht man mit der Frage nach der Absicht?",
+   "options": [
+    "ob es mit Vorsatz oder aus Versehen geschah",
+    "wie teuer die Scheibe war",
+    "wer den Ball gekauft hat",
+    "wie groß die Scheibe war"
+   ],
+   "answer": 0,
+   "hint": "Absicht heißt: Wollte die Person das?",
+   "explain": "Absicht und Versehen werden unterschiedlich beurteilt. Den Schaden muss man trotzdem klären."
+  },
+  {
+   "id": "sok-fallanalyse-34",
+   "topic": "fallanalyse",
+   "format": "short",
+   "q": "Eine Lösung, bei der beide Seiten etwas nachgeben, heißt …",
+   "answers": [
+    "Kompromiss"
+   ],
+   "hint": "Es beginnt mit „Kom…“.",
+   "explain": "Beim Kompromiss bekommt niemand alles, aber jeder etwas."
+  },
+  {
+   "id": "sok-fallanalyse-35",
+   "topic": "fallanalyse",
+   "format": "match",
+   "q": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "Ursache",
+     "warum etwas passiert ist"
+    ],
+    [
+     "Folge",
+     "was danach daraus entsteht"
+    ],
+    [
+     "Interesse",
+     "was jemand erreichen möchte"
+    ],
+    [
+     "Regel",
+     "was erlaubt oder verboten ist"
+    ]
+   ],
+   "hint": "Was kommt vor und was nach dem Ereignis?",
+   "explain": "Mit diesen vier Begriffen lässt sich fast jeder Fall ordnen."
+  },
+  {
+   "id": "sok-fallanalyse-36",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Fall: Jonas kommt dreimal zu spät, weil sein Bus ausfällt. Er bekommt Ärger. Was ist die Ursache für das Zuspätkommen?",
+   "options": [
+    "Der Bus fällt aus.",
+    "Jonas bekommt Ärger.",
+    "Es gibt eine Schulordnung.",
+    "Die Stunde hat begonnen."
+   ],
+   "answer": 0,
+   "hint": "Frage: Warum kommt er zu spät?",
+   "explain": "Die Ursache liegt vor dem Ereignis. Der Ärger ist die Folge."
+  },
+  {
+   "id": "sok-fallanalyse-37",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Fall: Jonas kommt dreimal zu spät, weil sein Bus ausfällt. Er bekommt Ärger. Was ist die Folge?",
+   "options": [
+    "Jonas bekommt Ärger.",
+    "Der Bus fällt aus.",
+    "Jonas wohnt weit weg.",
+    "Der Bus ist alt."
+   ],
+   "answer": 0,
+   "hint": "Was passiert danach?",
+   "explain": "Der Ärger entsteht durch das Zuspätkommen, ist also die Folge."
+  },
+  {
+   "id": "sok-fallanalyse-38",
+   "topic": "fallanalyse",
+   "format": "multi",
+   "q": "Fall: Emma findet in der Umkleide ein Handy und nimmt es mit nach Hause, „um es sicher aufzubewahren“. Welche Fragen sind für die Analyse wichtig?",
+   "options": [
+    "Wollte Emma es zurückgeben?",
+    "Hat sie jemandem davon erzählt?",
+    "Welche Regel gilt für Fundsachen?",
+    "Welche Hülle hat das Handy?",
+    "Mag ich Emma?"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Welche Antworten würden dein Urteil verändern?",
+   "explain": "Absicht, Verhalten und Regeln sind wichtig. Hülle und Sympathie ändern nichts am Fall."
+  },
+  {
+   "id": "sok-fallanalyse-39",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Emma findet in der Schule ein Handy. Was ist der richtige Umgang damit?",
+   "options": [
+    "im Sekretariat oder bei einer Lehrkraft abgeben",
+    "behalten, denn wer findet, dem gehört es",
+    "verkaufen",
+    "liegen lassen und niemandem etwas sagen"
+   ],
+   "answer": 0,
+   "hint": "Wem gehört eine verlorene Sache?",
+   "explain": "Fundsachen gehören weiter der Person, die sie verloren hat. Man gibt sie ab."
+  },
+  {
+   "id": "sok-fallanalyse-40",
+   "topic": "fallanalyse",
+   "format": "tf",
+   "q": "„Wer etwas findet, darf es behalten“ ist eine Regel im deutschen Recht.",
+   "answer": false,
+   "hint": "Gibt es dafür Fundbüros?",
+   "explain": "Falsch. Fundsachen muss man melden oder abgeben. Nur eine Kleinigkeit bis 10 Euro muss man nicht extra beim Amt melden, behalten darf man sie trotzdem nicht einfach."
+  },
+  {
+   "id": "sok-fallanalyse-41",
+   "topic": "fallanalyse",
+   "format": "order",
+   "q": "Ordne den Fall zeitlich.",
+   "items": [
+    "Zwei Schüler schubsen sich im Flur.",
+    "Eine Lehrerin geht dazwischen.",
+    "Beide schildern, was passiert ist.",
+    "Sie vereinbaren eine Wiedergutmachung."
+   ],
+   "hint": "Was muss passiert sein, bevor jemand dazwischengeht?",
+   "explain": "Ein Fall wird in der Reihenfolge beschrieben, in der er passiert ist."
+  },
+  {
+   "id": "sok-fallanalyse-42",
+   "topic": "fallanalyse",
+   "format": "cloze",
+   "q": "Wer sich in die Lage der anderen Person versetzt, wechselt die ___.",
+   "gaps": [
+    [
+     "Perspektive",
+     "Sichtweise",
+     "Sicht"
+    ]
+   ],
+   "hint": "Man sieht den Fall mit anderen Augen.",
+   "explain": "Der Perspektivwechsel hilft, Interessen zu verstehen, auch wenn man sie nicht teilt."
+  },
+  {
+   "id": "sok-fallanalyse-43",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Was ist ein Perspektivwechsel?",
+   "options": [
+    "den Fall aus Sicht der anderen Person betrachten",
+    "den Sitzplatz tauschen",
+    "die eigene Meinung verschweigen",
+    "den Fall vergessen"
+   ],
+   "answer": 0,
+   "hint": "Perspektive heißt Blickwinkel.",
+   "explain": "Wer beide Sichtweisen kennt, findet leichter eine gerechte Lösung."
+  },
+  {
+   "id": "sok-fallanalyse-44",
+   "topic": "fallanalyse",
+   "format": "multi",
+   "q": "Was sollte man in einer Fallanalyse vermeiden?",
+   "options": [
+    "Tatsachen dazuerfinden",
+    "nur eine Seite anhören",
+    "sofort eine Schuld festlegen",
+    "nach Regeln fragen",
+    "Gründe nennen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Zwei der fünf Punkte gehören unbedingt dazu.",
+   "explain": "Erfinden, Einseitigkeit und schnelle Urteile machen eine Analyse ungerecht."
+  },
+  {
+   "id": "sok-fallanalyse-45",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Wer entscheidet bei einem Streit vor Gericht?",
+   "options": [
+    "eine Richterin oder ein Richter",
+    "die Polizei",
+    "die lauteste Partei",
+    "der Bürgermeister"
+   ],
+   "answer": 0,
+   "hint": "Die Person trägt eine Robe.",
+   "explain": "Gerichte entscheiden unabhängig. Die Polizei ermittelt nur, sie spricht kein Urteil."
+  },
+  {
+   "id": "sok-fallanalyse-46",
+   "topic": "fallanalyse",
+   "format": "match",
+   "q": "Ordne jeder Person ihre Aufgabe zu.",
+   "pairs": [
+    [
+     "Polizei",
+     "ermittelt, was passiert ist"
+    ],
+    [
+     "Zeugin",
+     "berichtet, was sie gesehen hat"
+    ],
+    [
+     "Richter",
+     "spricht das Urteil"
+    ],
+    [
+     "Rechtsanwältin",
+     "vertritt eine Seite"
+    ]
+   ],
+   "hint": "Wer war beim Vorfall dabei?",
+   "explain": "Vor Gericht hat jeder eine eigene Aufgabe."
+  },
+  {
+   "id": "sok-fallanalyse-47",
+   "topic": "fallanalyse",
+   "format": "mc",
+   "q": "Fall: In der 7c fehlen 20 Euro aus der Klassenkasse. Alle verdächtigen Max, weil er neu ist. Welcher Fehler passiert hier?",
+   "options": [
+    "Es wird ein Vorurteil statt einer Tatsache benutzt.",
+    "Es werden zu viele Zeugen befragt.",
+    "Die Regeln werden zu genau geprüft.",
+    "Der Fall wird zu sachlich beschrieben."
+   ],
+   "answer": 0,
+   "hint": "Ist „neu sein“ ein Beweis?",
+   "explain": "Dass Max neu ist, beweist nichts. Zuerst müssen Tatsachen gesammelt werden."
+  },
+  {
+   "id": "sok-fallanalyse-48",
+   "topic": "fallanalyse",
+   "format": "tf",
+   "q": "Solange nichts bewiesen ist, gilt jemand vor Gericht als unschuldig.",
+   "answer": true,
+   "hint": "Wer beschuldigt, muss es beweisen.",
+   "explain": "Richtig. Das nennt man Unschuldsvermutung. Sie gilt in Strafverfahren."
+  },
+  {
+   "id": "sok-fallanalyse-49",
+   "topic": "fallanalyse",
+   "format": "free",
+   "q": "Untersuche den Fall in vier Schritten: „Zwei Freundinnen teilen sich ein Referat. Eine hat fast alles gemacht, beide bekommen dieselbe Note.“",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): 1. Fall: Zwei Schülerinnen haben ein Referat gehalten, eine hat fast alles gemacht, beide bekommen dieselbe Note. 2. Interessen: Die eine will, dass ihre Arbeit gesehen wird, die andere will ihre gute Note behalten. 3. Regel: Bei Gruppenarbeit sollen alle mitarbeiten. 4. Lösung: Beide sprechen mit der Lehrkraft, künftig wird aufgeschrieben, wer was macht. Das ist gerecht, weil die Leistung sichtbar wird.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Alle vier Schritte sind erkennbar.",
+    "Beide Interessen sind genannt.",
+    "Die Lösung ist begründet."
+   ]
+  },
+  {
+   "id": "sok-fallanalyse-50",
+   "topic": "fallanalyse",
+   "format": "free",
+   "q": "Denke dir einen kleinen Streitfall aus der Schule aus. Beschreibe ihn sachlich in drei Sätzen, ohne zu werten.",
+   "model": "Beispiel: Anna sitzt seit August am Fenster. Heute setzt sich Luis vor der Stunde auf diesen Platz. Anna fordert ihn auf, aufzustehen, Luis bleibt sitzen.",
+   "criteria": [
+    "Drei Sätze mit Tatsachen",
+    "Keine wertenden Wörter wie „unfair“ oder „gemein“"
+   ]
+  },
+  {
+   "id": "sok-regeln-01",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Im Straßenverkehr gilt an vielen Kreuzungen rechts vor links. Welche Funktion hat die Regel vor allem?",
+   "options": [
+    "Sie gibt Sicherheit und verhindert Unfälle.",
+    "Sie macht das Fahren teurer.",
+    "Sie belohnt schnelle Fahrer.",
+    "Sie sorgt für schöneres Wetter."
+   ],
+   "answer": 0,
+   "hint": "Was würde ohne die Regel an der Kreuzung passieren?",
+   "explain": "Weil alle dieselbe Regel kennen, weiß jeder, wer zuerst fährt."
+  },
+  {
+   "id": "sok-regeln-02",
+   "topic": "regeln",
+   "format": "match",
+   "q": "Ordne jeder Funktion ein Beispiel zu.",
+   "pairs": [
+    [
+     "Schutz",
+     "Helmpflicht auf dem Mofa"
+    ],
+    [
+     "Orientierung",
+     "Man begrüßt sich zu Beginn der Stunde."
+    ],
+    [
+     "Gerechtigkeit",
+     "Jeder bekommt gleich viel Redezeit."
+    ],
+    [
+     "Ordnung",
+     "In der Mensa stellt man sich an."
+    ]
+   ],
+   "hint": "Beginne mit dem Helm.",
+   "explain": "Regeln können verschiedene Aufgaben erfüllen: schützen, orientieren, Gerechtigkeit schaffen und ordnen."
+  },
+  {
+   "id": "sok-regeln-03",
+   "topic": "regeln",
+   "format": "multi",
+   "q": "Welche Funktionen haben Regeln?",
+   "options": [
+    "Sie schützen Menschen.",
+    "Sie geben Orientierung.",
+    "Sie verhindern oder lösen Konflikte.",
+    "Sie machen alle Menschen gleich.",
+    "Sie schaffen jede Freiheit ab."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Zwei Aussagen übertreiben stark.",
+   "explain": "Regeln schützen, orientieren und beugen Streit vor. Sie begrenzen Freiheit, schaffen sie aber nicht ab."
+  },
+  {
+   "id": "sok-regeln-04",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Was ist eine Regel?",
+   "options": [
+    "eine Vorgabe, wie man sich verhalten soll",
+    "ein Wunsch ohne Bedeutung",
+    "ein zufälliges Ereignis",
+    "eine Meinung über andere"
+   ],
+   "answer": 0,
+   "hint": "Denke an Spielregeln.",
+   "explain": "Regeln sagen, was erlaubt, geboten oder verboten ist."
+  },
+  {
+   "id": "sok-regeln-05",
+   "topic": "regeln",
+   "format": "short",
+   "q": "Wie heißt die Folge, wenn jemand gegen eine Regel verstößt? (Fachwort, Einzahl)",
+   "answers": [
+    "Sanktion",
+    "Strafe",
+    "Konsequenz"
+   ],
+   "hint": "Das Fachwort beginnt mit „Sank…“.",
+   "explain": "Eine Sanktion ist eine Reaktion auf einen Regelverstoß, zum Beispiel ein Nachsitzen oder ein Bußgeld."
+  },
+  {
+   "id": "sok-regeln-06",
+   "topic": "regeln",
+   "format": "tf",
+   "q": "Sanktionen können auch positiv sein, zum Beispiel ein Lob.",
+   "answer": true,
+   "hint": "Auf Verhalten kann man auch mit Anerkennung reagieren.",
+   "explain": "Richtig. In der Sozialkunde heißen auch Belohnungen Sanktionen, nämlich positive Sanktionen."
+  },
+  {
+   "id": "sok-regeln-07",
+   "topic": "regeln",
+   "format": "match",
+   "q": "Positive oder negative Sanktion? Ordne zu.",
+   "pairs": [
+    [
+     "Lob vor der Klasse",
+     "positive Sanktion"
+    ],
+    [
+     "Bußgeld für zu schnelles Fahren",
+     "negative Sanktion"
+    ]
+   ],
+   "hint": "Worüber freut man sich?",
+   "explain": "Positive Sanktionen belohnen, negative Sanktionen bestrafen."
+  },
+  {
+   "id": "sok-regeln-08",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Worin unterscheiden sich Gesetze von anderen Regeln?",
+   "options": [
+    "Sie werden vom Staat gemacht und gelten für alle.",
+    "Sie gelten nur in der Familie.",
+    "Man darf sie freiwillig einhalten.",
+    "Sie sind nie aufgeschrieben."
+   ],
+   "answer": 0,
+   "hint": "Wer beschließt Gesetze?",
+   "explain": "Gesetze beschließt ein Parlament. Verstöße kann der Staat verfolgen."
+  },
+  {
+   "id": "sok-regeln-09",
+   "topic": "regeln",
+   "format": "match",
+   "q": "Wo gilt welche Regel?",
+   "pairs": [
+    [
+     "Gesetz",
+     "im ganzen Staat"
+    ],
+    [
+     "Hausordnung",
+     "in einem Gebäude wie der Schule"
+    ],
+    [
+     "Familienregel",
+     "zu Hause"
+    ],
+    [
+     "Spielregel",
+     "während eines Spiels"
+    ]
+   ],
+   "hint": "Der größte Bereich gehört zum Gesetz.",
+   "explain": "Jede Regel hat einen Bereich, in dem sie gilt."
+  },
+  {
+   "id": "sok-regeln-10",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Welche Regel ist ein Gesetz?",
+   "options": [
+    "Diebstahl ist verboten.",
+    "Am Tisch wird nicht geschmatzt.",
+    "Sonntags gibt es Kuchen.",
+    "Wer würfelt, ist dran."
+   ],
+   "answer": 0,
+   "hint": "Bei welchem Verstoß käme die Polizei?",
+   "explain": "Diebstahl steht im Strafgesetzbuch. Die anderen Beispiele sind Bräuche oder Spielregeln."
+  },
+  {
+   "id": "sok-regeln-11",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Welche Regel ist eine Höflichkeitsregel?",
+   "options": [
+    "Man sagt „bitte“ und „danke“.",
+    "Man muss Steuern zahlen.",
+    "Bei Rot bleibt man stehen.",
+    "Man darf nicht stehlen."
+   ],
+   "answer": 0,
+   "hint": "Gegen welche Regel darf man verstoßen, ohne bestraft zu werden?",
+   "explain": "Höflichkeitsregeln stehen in keinem Gesetz, machen das Zusammenleben aber angenehmer."
+  },
+  {
+   "id": "sok-regeln-12",
+   "topic": "regeln",
+   "format": "short",
+   "q": "Regeln, die nirgends stehen und an die sich trotzdem fast alle halten, nennt man … Regeln.",
+   "answers": [
+    "ungeschriebene",
+    "ungeschrieben",
+    "ungeschriebene Regeln"
+   ],
+   "hint": "Das Gegenteil von „geschriebene“.",
+   "explain": "Zum Beispiel: Man drängelt sich nicht vor. Das steht selten irgendwo, ist aber allgemein bekannt."
+  },
+  {
+   "id": "sok-regeln-13",
+   "topic": "regeln",
+   "format": "multi",
+   "q": "Welche Regeln sind meist ungeschrieben?",
+   "options": [
+    "In der Schlange nicht vordrängeln",
+    "Älteren im Bus einen Platz anbieten",
+    "Beim Gähnen die Hand vor den Mund halten",
+    "Höchstgeschwindigkeit 50 in der Stadt",
+    "Schulpflicht"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Was steht in einem Gesetz?",
+   "explain": "Tempolimit und Schulpflicht stehen in Gesetzen und Verordnungen. Die anderen lernt man durch Erziehung."
+  },
+  {
+   "id": "sok-regeln-14",
+   "topic": "regeln",
+   "format": "tf",
+   "q": "Ohne Regeln hätte jeder mehr Freiheit und niemand einen Nachteil.",
+   "answer": false,
+   "hint": "Wer gewinnt einen Streit ohne Regeln?",
+   "explain": "Falsch. Ohne Regeln würden sich oft die Stärkeren durchsetzen. Regeln schützen auch die Freiheit der Schwächeren."
+  },
+  {
+   "id": "sok-regeln-15",
+   "topic": "regeln",
+   "format": "cloze",
+   "q": "Meine Freiheit endet dort, wo die Freiheit der ___ beginnt.",
+   "gaps": [
+    [
+     "anderen",
+     "Anderen",
+     "anderen Menschen"
+    ]
+   ],
+   "hint": "Wer lebt noch mit mir zusammen?",
+   "explain": "Dieser Gedanke erklärt, warum Regeln Freiheit begrenzen und zugleich schützen."
+  },
+  {
+   "id": "sok-regeln-16",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Eine Klasse stellt die Regel auf: „Wer spricht, wird nicht unterbrochen.“ Welche Funktion hat sie vor allem?",
+   "options": [
+    "Alle werden gehört, das ist gerecht.",
+    "Die Stunde wird kürzer.",
+    "Die Lehrkraft muss nichts sagen.",
+    "Nur die Lauten dürfen reden."
+   ],
+   "answer": 0,
+   "hint": "Wem hilft die Regel besonders?",
+   "explain": "Die Regel sichert jedem Redezeit und Respekt."
+  },
+  {
+   "id": "sok-regeln-17",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Warum halten sich Menschen eher an Regeln, die sie mitbestimmt haben?",
+   "options": [
+    "Sie kennen den Sinn und fühlen sich verantwortlich.",
+    "Sie haben dann keine Wahl.",
+    "Mitbestimmte Regeln haben keine Folgen.",
+    "Sie müssen sie auswendig lernen."
+   ],
+   "answer": 0,
+   "hint": "Wie geht es dir mit Klassenregeln, die ihr selbst beschlossen habt?",
+   "explain": "Wer beteiligt ist, versteht die Gründe und akzeptiert die Regel leichter."
+  },
+  {
+   "id": "sok-regeln-18",
+   "topic": "regeln",
+   "format": "multi",
+   "q": "Was macht eine gute Regel aus?",
+   "options": [
+    "Sie ist verständlich.",
+    "Sie gilt für alle gleich.",
+    "Sie hat einen erkennbaren Sinn.",
+    "Sie ist möglichst lang.",
+    "Nur einer kennt sie."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Stell dir vor, du müsstest dich daran halten.",
+   "explain": "Gute Regeln sind klar, gerecht und begründet. Außerdem müssen alle sie kennen."
+  },
+  {
+   "id": "sok-regeln-19",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Welche Klassenregel ist am besten formuliert?",
+   "options": [
+    "Wir lassen andere ausreden.",
+    "Man sollte irgendwie nett sein, wenn es geht.",
+    "Keiner darf nie nicht laut sein.",
+    "Tom muss leise sein, alle anderen nicht."
+   ],
+   "answer": 0,
+   "hint": "Welche Regel versteht man sofort?",
+   "explain": "Sie ist kurz, klar und gilt für alle."
+  },
+  {
+   "id": "sok-regeln-20",
+   "topic": "regeln",
+   "format": "order",
+   "q": "Eine Klasse gibt sich neue Regeln. Ordne die Schritte.",
+   "items": [
+    "Probleme sammeln",
+    "Vorschläge für Regeln machen",
+    "über die Vorschläge abstimmen",
+    "die Regeln aufhängen und einhalten"
+   ],
+   "hint": "Worüber kann man erst abstimmen, wenn es da ist?",
+   "explain": "Zuerst muss klar sein, welches Problem die Regel lösen soll."
+  },
+  {
+   "id": "sok-regeln-21",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Was ist eine Norm?",
+   "options": [
+    "eine allgemein anerkannte Regel für das Verhalten",
+    "ein besonders teures Produkt",
+    "eine Strafe",
+    "eine Gruppe von Menschen"
+   ],
+   "answer": 0,
+   "hint": "„Normal“ kommt vom selben Wort.",
+   "explain": "Normen sind Erwartungen, wie man sich verhalten soll. Gesetze sind besonders strenge Normen."
+  },
+  {
+   "id": "sok-regeln-22",
+   "topic": "regeln",
+   "format": "match",
+   "q": "Wie verbindlich ist die Norm? Ordne zu.",
+   "pairs": [
+    [
+     "Muss-Norm",
+     "Gesetz, zum Beispiel: nicht stehlen"
+    ],
+    [
+     "Soll-Norm",
+     "Sitte, zum Beispiel: pünktlich sein"
+    ],
+    [
+     "Kann-Norm",
+     "Brauch, zum Beispiel: zum Geburtstag gratulieren"
+    ]
+   ],
+   "hint": "Muss, soll und kann sind unterschiedlich streng.",
+   "explain": "Je verbindlicher die Norm, desto strenger die Reaktion auf einen Verstoß."
+  },
+  {
+   "id": "sok-regeln-23",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Welche Norm ist am verbindlichsten?",
+   "options": [
+    "die Muss-Norm",
+    "die Kann-Norm",
+    "die Soll-Norm",
+    "alle sind gleich verbindlich"
+   ],
+   "answer": 0,
+   "hint": "Bei welcher hat man keine Wahl?",
+   "explain": "Muss-Normen sind Gesetze. Verstöße werden vom Staat verfolgt."
+  },
+  {
+   "id": "sok-regeln-24",
+   "topic": "regeln",
+   "format": "tf",
+   "q": "Regeln können sich im Lauf der Zeit ändern.",
+   "answer": true,
+   "hint": "War in der Schule vor 100 Jahren alles wie heute?",
+   "explain": "Richtig. Zum Beispiel durften Lehrkräfte früher Kinder schlagen. Heute haben Kinder ein Recht auf gewaltfreie Erziehung."
+  },
+  {
+   "id": "sok-regeln-25",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Welches Recht haben Kinder in Deutschland seit dem Jahr 2000 ausdrücklich im Gesetz?",
+   "options": [
+    "das Recht auf gewaltfreie Erziehung",
+    "das Recht auf ein eigenes Auto",
+    "das Recht, nicht zur Schule zu gehen",
+    "das Recht, den Bundestag zu wählen"
+   ],
+   "answer": 0,
+   "hint": "Es schützt Kinder zu Hause.",
+   "explain": "Es steht im Bürgerlichen Gesetzbuch. Körperliche Strafen sind unzulässig."
+  },
+  {
+   "id": "sok-regeln-26",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Rot an der Fußgängerampel: Warum soll man stehen bleiben, auch wenn gerade kein Auto kommt?",
+   "options": [
+    "Man könnte sich irren und ist Vorbild für Kinder.",
+    "Weil die Ampel sonst kaputtgeht.",
+    "Weil Autos immer Vorrang haben.",
+    "Es gibt keinen Grund."
+   ],
+   "answer": 0,
+   "hint": "Wer schaut dir vielleicht zu?",
+   "explain": "Die Regel schützt gerade dann, wenn man etwas übersieht. Kleine Kinder ahmen das Verhalten nach."
+  },
+  {
+   "id": "sok-regeln-27",
+   "topic": "regeln",
+   "format": "multi",
+   "q": "Welche Regeln dienen vor allem dem Schutz?",
+   "options": [
+    "Anschnallpflicht im Auto",
+    "Rauchverbot in der Schule",
+    "Badeverbot bei Gewitter",
+    "Beim Skat gibt man links herum.",
+    "Man unterschreibt Briefe mit einem Gruß."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wo geht es um Gesundheit?",
+   "explain": "Sie schützen Leben und Gesundheit. Die anderen ordnen ein Spiel oder zeigen Höflichkeit."
+  },
+  {
+   "id": "sok-regeln-28",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Welche Funktion haben Fußballregeln vor allem?",
+   "options": [
+    "Sie machen ein faires Spiel für beide Mannschaften möglich.",
+    "Sie sorgen dafür, dass immer die Heimmannschaft gewinnt.",
+    "Sie machen das Spiel langsamer.",
+    "Sie ersetzen das Training."
+   ],
+   "answer": 0,
+   "hint": "Denke an den Schiedsrichter.",
+   "explain": "Gleiche Regeln für beide Seiten bedeuten Fairness."
+  },
+  {
+   "id": "sok-regeln-29",
+   "topic": "regeln",
+   "format": "cloze",
+   "q": "Regeln geben ___: Man weiß, was man von anderen erwarten kann.",
+   "gaps": [
+    [
+     "Orientierung",
+     "Sicherheit",
+     "Verlässlichkeit"
+    ]
+   ],
+   "hint": "Auch ein Kompass gibt das.",
+   "explain": "Wer die Regeln kennt, kann das Verhalten anderer einschätzen."
+  },
+  {
+   "id": "sok-regeln-30",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Lara leiht sich Geld und verspricht, es am Montag zurückzugeben. Welche Art Regel ist das?",
+   "options": [
+    "eine Absprache zwischen zwei Personen",
+    "ein Bundesgesetz",
+    "eine Hausordnung",
+    "ein Naturgesetz"
+   ],
+   "answer": 0,
+   "hint": "Wie viele Personen sind beteiligt?",
+   "explain": "Absprachen gelten zwischen denen, die sie getroffen haben. Verlässlichkeit ist dabei wichtig."
+  },
+  {
+   "id": "sok-regeln-31",
+   "topic": "regeln",
+   "format": "tf",
+   "q": "Ein Naturgesetz wie die Schwerkraft ist eine soziale Regel.",
+   "answer": false,
+   "hint": "Kannst du gegen die Schwerkraft verstoßen?",
+   "explain": "Falsch. Naturgesetze gelten immer von selbst. Soziale Regeln machen Menschen, und man kann gegen sie verstoßen."
+  },
+  {
+   "id": "sok-regeln-32",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Wer beschließt die Gesetze für ganz Deutschland?",
+   "options": [
+    "der Bundestag",
+    "die Polizei",
+    "die Gerichte",
+    "die Schulen"
+   ],
+   "answer": 0,
+   "hint": "Das Parlament sitzt in Berlin.",
+   "explain": "Der Bundestag beschließt Bundesgesetze, bei vielen wirkt der Bundesrat mit."
+  },
+  {
+   "id": "sok-regeln-33",
+   "topic": "regeln",
+   "format": "short",
+   "q": "Wie heißt die Verfassung der Bundesrepublik Deutschland?",
+   "answers": [
+    "Grundgesetz",
+    "das Grundgesetz",
+    "GG"
+   ],
+   "hint": "Es ist das Gesetz, auf dem alles gründet.",
+   "explain": "Das Grundgesetz von 1949 steht über allen anderen Gesetzen."
+  },
+  {
+   "id": "sok-regeln-34",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Was passiert, wenn eine Schulregel einem Gesetz widerspricht?",
+   "options": [
+    "Das Gesetz geht vor.",
+    "Die Schulregel geht vor.",
+    "Beide gelten nicht mehr.",
+    "Die Klasse stimmt ab."
+   ],
+   "answer": 0,
+   "hint": "Welche Regel gilt für mehr Menschen?",
+   "explain": "Gesetze stehen über Hausordnungen. Eine Schule darf nichts erlauben, was verboten ist."
+  },
+  {
+   "id": "sok-regeln-35",
+   "topic": "regeln",
+   "format": "order",
+   "q": "Ordne die Regeln nach ihrem Geltungsbereich, vom kleinsten zum größten.",
+   "items": [
+    "Familienregel",
+    "Schulordnung",
+    "Thüringer Schulgesetz",
+    "Grundgesetz"
+   ],
+   "hint": "Beginne zu Hause.",
+   "explain": "Familie, Schule, Land und Bund: Der Bereich wird immer größer."
+  },
+  {
+   "id": "sok-regeln-36",
+   "topic": "regeln",
+   "format": "multi",
+   "q": "Was kann passieren, wenn Regeln dauernd ohne Folgen gebrochen werden?",
+   "options": [
+    "Immer weniger Menschen halten sich daran.",
+    "Das Vertrauen sinkt.",
+    "Es gibt mehr Streit.",
+    "Alle werden automatisch fairer."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Stell dir ein Spiel vor, in dem alle schummeln.",
+   "explain": "Regeln wirken nur, wenn sie beachtet und Verstöße ernst genommen werden."
+  },
+  {
+   "id": "sok-regeln-37",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Mila bricht eine Hausregel, um einem verletzten Kind schnell zu helfen: Sie rennt durch den Flur. Wie beurteilt man das am besten?",
+   "options": [
+    "Hier ist Helfen wichtiger, der Regelbruch hat einen guten Grund.",
+    "Regeln gelten nie.",
+    "Sie muss die Schule verlassen.",
+    "Sie hätte warten sollen, bis die Pause vorbei ist."
+   ],
+   "answer": 0,
+   "hint": "Was ist im Notfall wichtiger?",
+   "explain": "Regeln haben einen Zweck. In Notfällen kann ein wichtigeres Ziel vorgehen."
+  },
+  {
+   "id": "sok-regeln-38",
+   "topic": "regeln",
+   "format": "tf",
+   "q": "Das Rennverbot im Schulflur soll Zusammenstöße und Verletzungen verhindern.",
+   "answer": true,
+   "hint": "Was kann beim Rennen um die Ecke passieren?",
+   "explain": "Richtig. Die Regel hat eine Schutzfunktion."
+  },
+  {
+   "id": "sok-regeln-39",
+   "topic": "regeln",
+   "format": "match",
+   "q": "Welche Regel löst welches Problem?",
+   "pairs": [
+    [
+     "Handys bleiben im Unterricht aus.",
+     "Ablenkung"
+    ],
+    [
+     "Wir melden uns.",
+     "Durcheinanderreden"
+    ],
+    [
+     "Müll kommt in den Eimer.",
+     "Verschmutzung"
+    ],
+    [
+     "Kein Rennen im Flur",
+     "Zusammenstöße"
+    ]
+   ],
+   "hint": "Frage dich: Was passiert ohne die Regel?",
+   "explain": "Hinter jeder sinnvollen Regel steckt ein Problem, das sie lösen soll."
+  },
+  {
+   "id": "sok-regeln-40",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Was ist ein Ritual?",
+   "options": [
+    "eine Handlung, die regelmäßig gleich abläuft",
+    "eine Strafe",
+    "ein Gesetz des Bundestags",
+    "ein Streit"
+   ],
+   "answer": 0,
+   "hint": "Denke an Geburtstage.",
+   "explain": "Rituale wie das Kerzenausblasen am Geburtstag geben Sicherheit und Gemeinschaft."
+  },
+  {
+   "id": "sok-regeln-41",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "In einer WhatsApp-Gruppe gilt: „Keine Nachrichten nach 21 Uhr.“ Wen schützt die Regel?",
+   "options": [
+    "alle, die schlafen oder Ruhe haben wollen",
+    "nur die Person, die die Gruppe gegründet hat",
+    "den Handyhersteller",
+    "niemanden"
+   ],
+   "answer": 0,
+   "hint": "Was machen viele nach 21 Uhr?",
+   "explain": "Die Regel sichert Ruhezeiten und verhindert Streit."
+  },
+  {
+   "id": "sok-regeln-42",
+   "topic": "regeln",
+   "format": "multi",
+   "q": "Welche Folgen sind für einen kleinen Regelverstoß in der Klasse angemessen?",
+   "options": [
+    "ein klärendes Gespräch",
+    "den Schaden wiedergutmachen",
+    "sich entschuldigen",
+    "die Person wochenlang auslachen",
+    "alle bestrafen, die daneben saßen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Was hilft, dass es besser wird?",
+   "explain": "Eine Folge soll zum Verstoß passen und niemanden bloßstellen. Unbeteiligte zu bestrafen ist ungerecht."
+  },
+  {
+   "id": "sok-regeln-43",
+   "topic": "regeln",
+   "format": "short",
+   "q": "Regeln sollen für alle gleich gelten. Welcher Wert steckt dahinter? (ein Wort)",
+   "answers": [
+    "Gerechtigkeit",
+    "Gleichheit",
+    "Gleichberechtigung",
+    "Fairness"
+   ],
+   "hint": "Justitia mit der Waage steht dafür.",
+   "explain": "Wenn Regeln für manche nicht gelten, empfinden das die anderen als ungerecht."
+  },
+  {
+   "id": "sok-regeln-44",
+   "topic": "regeln",
+   "format": "tf",
+   "q": "„Alle Menschen sind vor dem Gesetz gleich“ steht im Grundgesetz.",
+   "answer": true,
+   "hint": "Es ist einer der ersten Artikel.",
+   "explain": "Richtig. Das ist Artikel 3 Absatz 1 des Grundgesetzes."
+  },
+  {
+   "id": "sok-regeln-45",
+   "topic": "regeln",
+   "format": "mc",
+   "q": "Warum gibt es in fast jeder Gruppe Regeln, auch wenn niemand sie aufgeschrieben hat?",
+   "options": [
+    "Weil Menschen wissen wollen, was die anderen erwarten.",
+    "Weil es Pflicht ist, Regeln zu haben.",
+    "Weil sonst niemand sprechen könnte.",
+    "Weil Regeln immer Geld bringen."
+   ],
+   "answer": 0,
+   "hint": "Denke an deine Freundesgruppe.",
+   "explain": "Regeln entstehen von selbst, weil sie das Verhalten vorhersehbar machen."
+  },
+  {
+   "id": "sok-regeln-46",
+   "topic": "regeln",
+   "format": "cloze",
+   "q": "Mit 14 Jahren wird man in Deutschland ___mündig: Ab dann kann man für Straftaten vor Gericht kommen.",
+   "gaps": [
+    [
+     "straf"
+    ]
+   ],
+   "hint": "Es geht um Strafe.",
+   "explain": "Ab 14 gilt das Jugendstrafrecht. Jüngere Kinder können nicht bestraft werden."
+  },
+  {
+   "id": "sok-regeln-47",
+   "topic": "regeln",
+   "format": "free",
+   "q": "Schreibe drei Regeln für eine gute Klassenfahrt auf und erkläre bei jeder, welche Funktion sie hat.",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): 1. Wir gehen nur zu dritt los: Das schützt uns. 2. Ab 22 Uhr ist Ruhe: So können alle schlafen. 3. Jeder hilft beim Aufräumen: Das ist gerecht.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Drei verständliche Regeln",
+    "Zu jeder Regel ist eine Funktion genannt, zum Beispiel Schutz, Ordnung oder Gerechtigkeit."
+   ]
+  },
+  {
+   "id": "sok-regeln-48",
+   "topic": "regeln",
+   "format": "free",
+   "q": "Welche Regel in deinem Alltag findest du besonders sinnvoll und welche würdest du ändern? Begründe beides.",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): Sinnvoll finde ich, dass beim Essen keine Handys am Tisch liegen, weil wir dann miteinander reden. Ändern würde ich die Regel, dass man in der Hofpause immer raus muss, weil es im Winter oft sehr kalt ist.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Beide Regeln sind genannt.",
+    "Zu beiden gibt es eine Begründung."
+   ]
+  },
+  {
+   "id": "sok-entscheiden-01",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Zwei Gruppen geben beide etwas nach und einigen sich. Wie heißt das?",
+   "options": [
+    "Kompromiss",
+    "Mehrheit",
+    "Streik",
+    "Verbot"
+   ],
+   "answer": 0,
+   "hint": "Es beginnt mit „Kom…“.",
+   "explain": "Beim Kompromiss bekommt niemand alles, aber alle bekommen etwas."
+  },
+  {
+   "id": "sok-entscheiden-02",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Was sollte die Gruppe zuerst tun?",
+   "text": "Stell dir vor: Eure Gruppe strandet auf einer einsamen Insel. Es gibt eine Quelle, wenig Holz und Früchte für drei Tage. Einige wollen zuerst ein Floß bauen, andere eine Hütte.",
+   "options": [
+    "klären, was zum Überleben am dringendsten ist",
+    "sofort losstreiten",
+    "alle Früchte auf einmal essen",
+    "sich trennen und nicht mehr reden"
+   ],
+   "answer": 0,
+   "hint": "Was brauchen alle, egal ob Floß oder Hütte?",
+   "explain": "Gemeinsame Ziele und Prioritäten helfen, bevor man über einzelne Vorschläge streitet."
+  },
+  {
+   "id": "sok-entscheiden-03",
+   "topic": "entscheiden",
+   "format": "order",
+   "q": "Ordne die Bedürfnisse nach Dringlichkeit, das wichtigste zuerst.",
+   "text": "Stell dir vor: Eure Gruppe strandet auf einer einsamen Insel. Es gibt eine Quelle, wenig Holz und Früchte für drei Tage. Einige wollen zuerst ein Floß bauen, andere eine Hütte.",
+   "items": [
+    "Trinkwasser",
+    "Essen",
+    "Spiele gegen Langeweile"
+   ],
+   "hint": "Woran stirbt man am schnellsten?",
+   "explain": "Ohne Wasser überlebt man nur wenige Tage, ohne Essen deutlich länger. Spiele sind schön, aber nicht lebensnotwendig."
+  },
+  {
+   "id": "sok-entscheiden-04",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Welcher Vorschlag ist ein Kompromiss?",
+   "text": "Stell dir vor: Eure Gruppe strandet auf einer einsamen Insel. Es gibt eine Quelle, wenig Holz und Früchte für drei Tage. Einige wollen zuerst ein Floß bauen, andere eine Hütte.",
+   "options": [
+    "Erst eine kleine Hütte bauen, dann mit dem restlichen Holz am Floß arbeiten",
+    "Nur das Floß bauen",
+    "Nur die Hütte bauen",
+    "Das Holz verbrennen"
+   ],
+   "answer": 0,
+   "hint": "Wo kommen beide Wünsche vor?",
+   "explain": "Beide Seiten bekommen einen Teil von dem, was sie wollen."
+  },
+  {
+   "id": "sok-entscheiden-05",
+   "topic": "entscheiden",
+   "format": "multi",
+   "q": "Welche Regeln helfen der Gruppe?",
+   "text": "Stell dir vor: Eure Gruppe strandet auf einer einsamen Insel. Es gibt eine Quelle, wenig Holz und Früchte für drei Tage. Einige wollen zuerst ein Floß bauen, andere eine Hütte.",
+   "options": [
+    "Früchte werden gleich verteilt.",
+    "Jeder übernimmt eine Aufgabe.",
+    "Bei Streit reden alle nacheinander.",
+    "Der Stärkste bekommt alles.",
+    "Wer krank ist, bekommt kein Wasser."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Mit welchen Regeln würdest du dort leben wollen?",
+   "explain": "Gerechte Verteilung, geteilte Arbeit und faire Gespräche halten die Gruppe zusammen."
+  },
+  {
+   "id": "sok-entscheiden-06",
+   "topic": "entscheiden",
+   "format": "multi",
+   "q": "Wer hat hier ein eigenes Interesse?",
+   "text": "Ein Dorf hat 50.000 Euro übrig. Die Jugendlichen wünschen sich einen Skaterplatz, die Feuerwehr ein neues Tor und einige Familien einen Spielplatz. In einer Dorfversammlung wird beraten.",
+   "options": [
+    "die Jugendlichen",
+    "die Feuerwehr",
+    "Familien mit Kindern",
+    "ein Dorf in einem anderen Land"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wer wird im Text genannt?",
+   "explain": "Jede Gruppe wünscht sich etwas anderes für dasselbe Geld."
+  },
+  {
+   "id": "sok-entscheiden-07",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Warum gibt es einen Konflikt?",
+   "text": "Ein Dorf hat 50.000 Euro übrig. Die Jugendlichen wünschen sich einen Skaterplatz, die Feuerwehr ein neues Tor und einige Familien einen Spielplatz. In einer Dorfversammlung wird beraten.",
+   "options": [
+    "Das Geld reicht nicht für alle Wünsche.",
+    "Niemand hat einen Wunsch.",
+    "Alle wollen dasselbe Tor.",
+    "Die Versammlung ist verboten."
+   ],
+   "answer": 0,
+   "hint": "50.000 Euro, aber drei Wünsche.",
+   "explain": "Knappes Geld bedeutet, dass man auswählen und Prioritäten setzen muss."
+  },
+  {
+   "id": "sok-entscheiden-08",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Was ist ein gutes Argument für den Spielplatz?",
+   "text": "Ein Dorf hat 50.000 Euro übrig. Die Jugendlichen wünschen sich einen Skaterplatz, die Feuerwehr ein neues Tor und einige Familien einen Spielplatz. In einer Dorfversammlung wird beraten.",
+   "options": [
+    "Er wird von vielen Kindern jeden Tag genutzt.",
+    "Skater sind doof.",
+    "Ich will das einfach.",
+    "Das war schon immer so."
+   ],
+   "answer": 0,
+   "hint": "Welcher Satz nennt einen sachlichen Grund?",
+   "explain": "Ein gutes Argument nennt einen Grund, den andere nachprüfen können."
+  },
+  {
+   "id": "sok-entscheiden-09",
+   "topic": "entscheiden",
+   "format": "order",
+   "q": "Ordne den Ablauf einer Versammlung.",
+   "items": [
+    "Thema vorstellen",
+    "Vorschläge und Argumente sammeln",
+    "über die Vorschläge abstimmen",
+    "das Ergebnis bekannt geben"
+   ],
+   "hint": "Worüber stimmt man ab? Das muss vorher da sein.",
+   "explain": "Erst informieren, dann beraten, dann abstimmen und zuletzt das Ergebnis mitteilen."
+  },
+  {
+   "id": "sok-entscheiden-10",
+   "topic": "entscheiden",
+   "format": "short",
+   "q": "Wie nennt man es, wenn alle ihre Stimme für oder gegen einen Vorschlag abgeben?",
+   "answers": [
+    "Abstimmung",
+    "abstimmen",
+    "Abstimmen"
+   ],
+   "hint": "Darin steckt das Wort „Stimme“.",
+   "explain": "Bei einer Abstimmung wird über eine Sache entschieden, bei einer Wahl über Personen."
+  },
+  {
+   "id": "sok-entscheiden-11",
+   "topic": "entscheiden",
+   "format": "match",
+   "q": "Wahl oder Abstimmung? Ordne zu.",
+   "pairs": [
+    [
+     "Die Klasse bestimmt ihren Klassensprecher.",
+     "Wahl: Es geht um eine Person."
+    ],
+    [
+     "Die Klasse entscheidet über das Ausflugsziel.",
+     "Abstimmung: Es geht um eine Sache."
+    ]
+   ],
+   "hint": "Person oder Sache?",
+   "explain": "Wahlen entscheiden über Personen, Abstimmungen über Sachfragen."
+  },
+  {
+   "id": "sok-entscheiden-12",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "In einer Klasse mit 25 Kindern stimmen 13 für Zoo und 12 für Kino. Welche Mehrheit hat der Zoo?",
+   "options": [
+    "die absolute Mehrheit, mehr als die Hälfte",
+    "keine Mehrheit",
+    "Einstimmigkeit",
+    "eine Zweidrittelmehrheit"
+   ],
+   "answer": 0,
+   "hint": "Rechne: Wie viel ist die Hälfte von 25?",
+   "explain": "Die Hälfte von 25 ist 12,5. Mit 13 Stimmen hat der Zoo mehr als die Hälfte."
+  },
+  {
+   "id": "sok-entscheiden-13",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Zoo 10 Stimmen, Kino 8, Schwimmbad 7. Welche Aussage stimmt?",
+   "options": [
+    "Der Zoo hat die meisten Stimmen, aber nicht mehr als die Hälfte.",
+    "Der Zoo hat die absolute Mehrheit.",
+    "Das Kino hat gewonnen.",
+    "Alle haben gleich viele Stimmen."
+   ],
+   "answer": 0,
+   "hint": "Zähle alle Stimmen zusammen.",
+   "explain": "Von 25 Stimmen wären 13 mehr als die Hälfte. 10 Stimmen sind nur die einfache Mehrheit."
+  },
+  {
+   "id": "sok-entscheiden-14",
+   "topic": "entscheiden",
+   "format": "match",
+   "q": "Ordne die Mehrheiten zu.",
+   "pairs": [
+    [
+     "einfache Mehrheit",
+     "mehr Stimmen als jeder andere Vorschlag"
+    ],
+    [
+     "absolute Mehrheit",
+     "mehr als die Hälfte der Stimmen"
+    ],
+    [
+     "Zweidrittelmehrheit",
+     "mindestens zwei Drittel der Stimmen"
+    ],
+    [
+     "Einstimmigkeit",
+     "alle stimmen zu"
+    ]
+   ],
+   "hint": "Einstimmig heißt: mit einer Stimme.",
+   "explain": "Je wichtiger eine Entscheidung ist, desto größer ist oft die nötige Mehrheit."
+  },
+  {
+   "id": "sok-entscheiden-15",
+   "topic": "entscheiden",
+   "format": "short",
+   "q": "Alle 25 Kinder stimmen für denselben Vorschlag. Die Entscheidung ist …",
+   "answers": [
+    "einstimmig"
+   ],
+   "hint": "Alle sprechen mit einer Stimme.",
+   "explain": "Einstimmig heißt, dass alle dafür sind und niemand dagegen."
+  },
+  {
+   "id": "sok-entscheiden-16",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "30 Personen stimmen ab. Wie viele Stimmen braucht man für eine Zweidrittelmehrheit?",
+   "options": [
+    "20",
+    "15",
+    "16",
+    "10"
+   ],
+   "answer": 0,
+   "hint": "Teile 30 durch 3.",
+   "explain": "Ein Drittel von 30 ist 10, zwei Drittel sind 20."
+  },
+  {
+   "id": "sok-entscheiden-17",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Was bedeutet „Enthaltung“ bei einer Abstimmung?",
+   "options": [
+    "weder dafür noch dagegen stimmen",
+    "zweimal abstimmen",
+    "dagegen stimmen",
+    "das Ergebnis geheim halten"
+   ],
+   "answer": 0,
+   "hint": "Man hält sich heraus.",
+   "explain": "Wer sich enthält, trifft keine Entscheidung für eine Seite."
+  },
+  {
+   "id": "sok-entscheiden-18",
+   "topic": "entscheiden",
+   "format": "tf",
+   "q": "Bei einer geheimen Abstimmung kann man ohne Angst vor den anderen entscheiden.",
+   "answer": true,
+   "hint": "Warum gibt es Wahlkabinen?",
+   "explain": "Richtig. Niemand sieht, wie man gestimmt hat. Das schützt vor Gruppendruck."
+  },
+  {
+   "id": "sok-entscheiden-19",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Welcher Nachteil kann bei Mehrheitsentscheidungen entstehen?",
+   "options": [
+    "Die Wünsche der Minderheit werden übergangen.",
+    "Es gibt nie ein Ergebnis.",
+    "Alle müssen gleicher Meinung sein.",
+    "Es dauert immer Jahre."
+   ],
+   "answer": 0,
+   "hint": "Was ist mit denen, die verloren haben?",
+   "explain": "Deshalb schützt man in einer Demokratie auch die Rechte von Minderheiten."
+  },
+  {
+   "id": "sok-entscheiden-20",
+   "topic": "entscheiden",
+   "format": "short",
+   "q": "Die Gruppe, die bei einer Abstimmung weniger Stimmen hat, heißt …",
+   "answers": [
+    "Minderheit"
+   ],
+   "hint": "Das Gegenteil von „Mehrheit“.",
+   "explain": "Das Gegenteil der Minderheit ist die Mehrheit."
+  },
+  {
+   "id": "sok-entscheiden-21",
+   "topic": "entscheiden",
+   "format": "tf",
+   "q": "Eine Mehrheit darf beschließen, dass ein Kind aus der Klasse nicht mehr mitreden darf.",
+   "answer": false,
+   "hint": "Gibt es Rechte, über die man nicht abstimmen kann?",
+   "explain": "Falsch. Grundrechte und Menschenwürde gelten für alle. Auch eine Mehrheit darf sie nicht abschaffen."
+  },
+  {
+   "id": "sok-entscheiden-22",
+   "topic": "entscheiden",
+   "format": "cloze",
+   "q": "Wer zu einer Minderheit gehört, hat trotzdem die gleichen ___ wie alle anderen.",
+   "gaps": [
+    [
+     "Rechte",
+     "Grundrechte"
+    ]
+   ],
+   "hint": "Sie stehen im Grundgesetz.",
+   "explain": "Demokratie bedeutet Mehrheitsentscheidung und Minderheitenschutz."
+  },
+  {
+   "id": "sok-entscheiden-23",
+   "topic": "entscheiden",
+   "format": "match",
+   "q": "Welche Art zu entscheiden ist das?",
+   "pairs": [
+    [
+     "Eine Person bestimmt allein.",
+     "Befehl"
+    ],
+    [
+     "Alle reden, bis jeder zustimmt.",
+     "Konsens"
+    ],
+    [
+     "Die meisten Stimmen zählen.",
+     "Mehrheitsentscheidung"
+    ],
+    [
+     "Eine Münze wird geworfen.",
+     "Losentscheid"
+    ]
+   ],
+   "hint": "Konsens bedeutet Übereinstimmung.",
+   "explain": "Jede Art hat Vor- und Nachteile. Der Konsens dauert lange, wird aber von allen getragen."
+  },
+  {
+   "id": "sok-entscheiden-24",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Was ist der Unterschied zwischen Konsens und Kompromiss?",
+   "options": [
+    "Beim Konsens stimmen alle überein, beim Kompromiss geben alle etwas nach.",
+    "Es gibt keinen Unterschied.",
+    "Beim Konsens entscheidet das Los.",
+    "Beim Kompromiss gewinnt eine Seite alles."
+   ],
+   "answer": 0,
+   "hint": "Wo muss man auf etwas verzichten?",
+   "explain": "Ein Konsens ist eine Lösung, hinter der wirklich alle stehen. Beim Kompromiss verzichtet jeder auf einen Teil."
+  },
+  {
+   "id": "sok-entscheiden-25",
+   "topic": "entscheiden",
+   "format": "multi",
+   "q": "Welche Vorteile hat ein Kompromiss?",
+   "options": [
+    "Beide Seiten bekommen etwas.",
+    "Der Streit kann enden.",
+    "Man kann weiter zusammenarbeiten.",
+    "Eine Seite bekommt alles."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wie geht es beiden Seiten danach?",
+   "explain": "Bekommt eine Seite alles, ist es kein Kompromiss."
+  },
+  {
+   "id": "sok-entscheiden-26",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Geschwister streiten um eine Orange. Eins braucht die Schale zum Backen, das andere den Saft. Welche Lösung ist am besten?",
+   "options": [
+    "Eins bekommt die Schale, das andere den Saft.",
+    "Die Orange wird halbiert.",
+    "Niemand bekommt etwas.",
+    "Das ältere Kind bekommt alles."
+   ],
+   "answer": 0,
+   "hint": "Wofür brauchen beide die Orange wirklich?",
+   "explain": "Wer nach den Interessen fragt, findet manchmal eine Lösung, bei der beide alles bekommen, was sie brauchen."
+  },
+  {
+   "id": "sok-entscheiden-27",
+   "topic": "entscheiden",
+   "format": "short",
+   "q": "Ein Beispiel zeigt: Beide bekommen, was sie brauchen. Wie nennt man so eine Lösung auf Englisch? „Win-…-Situation“",
+   "answers": [
+    "Win",
+    "Win-Win",
+    "Win-Win-Situation"
+   ],
+   "hint": "Das englische Wort für „gewinnen“ kommt zweimal vor.",
+   "explain": "Win-win heißt: Beide gewinnen."
+  },
+  {
+   "id": "sok-entscheiden-28",
+   "topic": "entscheiden",
+   "format": "match",
+   "q": "Position oder Interesse? Ordne zu.",
+   "pairs": [
+    [
+     "„Ich will das Fenster auf!“",
+     "Position: was jemand fordert"
+    ],
+    [
+     "Ich brauche frische Luft, weil mir schwindlig ist.",
+     "Interesse: warum jemand es will"
+    ]
+   ],
+   "hint": "In welchem Satz steht ein Grund?",
+   "explain": "Hinter jeder Position steckt ein Interesse. Wer es kennt, findet leichter eine Lösung."
+  },
+  {
+   "id": "sok-entscheiden-29",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Eine will das Fenster öffnen, ein anderer friert. Welche Lösung berücksichtigt beide Interessen?",
+   "options": [
+    "Das Fenster im Nebenraum öffnen oder kurz stoßlüften",
+    "Das Fenster bleibt immer offen.",
+    "Das Fenster bleibt immer zu.",
+    "Wer lauter ist, gewinnt."
+   ],
+   "answer": 0,
+   "hint": "Suche einen Weg ohne Verlierer.",
+   "explain": "Es gibt frische Luft, und niemand muss lange frieren."
+  },
+  {
+   "id": "sok-entscheiden-30",
+   "topic": "entscheiden",
+   "format": "multi",
+   "q": "Was gehört zu einer fairen Diskussion?",
+   "options": [
+    "andere ausreden lassen",
+    "Gründe nennen",
+    "nachfragen, wenn man etwas nicht versteht",
+    "persönlich beleidigen",
+    "so laut wie möglich sprechen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Wie möchtest du behandelt werden?",
+   "explain": "Fair heißt: zuhören, begründen, nachfragen und beim Thema bleiben."
+  },
+  {
+   "id": "sok-entscheiden-31",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Was macht eine Gesprächsleitung (Moderation)?",
+   "options": [
+    "Sie erteilt das Wort und achtet auf die Regeln.",
+    "Sie entscheidet allein.",
+    "Sie spricht am meisten.",
+    "Sie schreibt die Noten."
+   ],
+   "answer": 0,
+   "hint": "Denke an eine Talkshow.",
+   "explain": "Die Moderation bleibt neutral und sorgt dafür, dass alle zu Wort kommen."
+  },
+  {
+   "id": "sok-entscheiden-32",
+   "topic": "entscheiden",
+   "format": "tf",
+   "q": "Ein guter Moderator setzt vor allem seine eigene Meinung durch.",
+   "answer": false,
+   "hint": "Neutral heißt: für keine Seite.",
+   "explain": "Falsch. Die Moderation ist neutral und leitet nur das Gespräch."
+  },
+  {
+   "id": "sok-entscheiden-33",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Welcher Satz ist ein begründetes Argument?",
+   "options": [
+    "Wir sollten in den Zoo, weil der Eintritt für Klassen günstiger ist.",
+    "Zoo ist besser, Punkt.",
+    "Ihr habt keine Ahnung.",
+    "Kino war gestern."
+   ],
+   "answer": 0,
+   "hint": "Achte auf ein kleines Wort, das Gründe einleitet.",
+   "explain": "Ein Argument besteht aus einer Behauptung und einer Begründung, oft mit „weil“."
+  },
+  {
+   "id": "sok-entscheiden-34",
+   "topic": "entscheiden",
+   "format": "order",
+   "q": "Ordne die Teile eines guten Arguments.",
+   "items": [
+    "Behauptung: Wir brauchen mehr Fahrradständer.",
+    "Begründung: Viele Räder stehen im Weg.",
+    "Beispiel: Gestern lagen acht Räder am Eingang."
+   ],
+   "hint": "Alle drei Wörter beginnen mit B, das Beispiel kommt zum Schluss.",
+   "explain": "Behauptung, Begründung, Beispiel: So überzeugt ein Argument."
+  },
+  {
+   "id": "sok-entscheiden-35",
+   "topic": "entscheiden",
+   "format": "cloze",
+   "q": "Wer in einer Demokratie Macht bekommt, erhält sie durch ___ auf Zeit.",
+   "gaps": [
+    [
+     "Wahlen",
+     "Wahl",
+     "eine Wahl"
+    ]
+   ],
+   "hint": "Alle vier Jahre passiert das im Bund.",
+   "explain": "Durch regelmäßige Wahlen kann man Entscheidungsträger wieder abwählen."
+  },
+  {
+   "id": "sok-entscheiden-36",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Wer entscheidet in einer Gemeinde normalerweise über einen neuen Spielplatz?",
+   "options": [
+    "der gewählte Gemeinderat",
+    "der Bundestag",
+    "die Polizei",
+    "das Gericht"
+   ],
+   "answer": 0,
+   "hint": "Das Gremium sitzt im Rathaus.",
+   "explain": "Der Gemeinde- oder Stadtrat vertritt die Bürgerinnen und Bürger und beschließt über das Geld der Gemeinde."
+  },
+  {
+   "id": "sok-entscheiden-37",
+   "topic": "entscheiden",
+   "format": "match",
+   "q": "Wer entscheidet worüber?",
+   "pairs": [
+    [
+     "Klassenrat",
+     "Regeln und Ausflüge der Klasse"
+    ],
+    [
+     "Gemeinderat",
+     "Spielplatz im Ort"
+    ],
+    [
+     "Landtag",
+     "Schulgesetz in Thüringen"
+    ],
+    [
+     "Bundestag",
+     "Gesetze für ganz Deutschland"
+    ]
+   ],
+   "hint": "Schule ist in Deutschland Ländersache.",
+   "explain": "Je größer der Bereich, desto höher die Ebene, auf der entschieden wird."
+  },
+  {
+   "id": "sok-entscheiden-38",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Was ist ein Klassenrat?",
+   "options": [
+    "eine Runde, in der die Klasse eigene Themen bespricht und entscheidet",
+    "ein Raum für Lehrkräfte",
+    "eine Klassenarbeit",
+    "ein Elternabend"
+   ],
+   "answer": 0,
+   "hint": "Wer nimmt daran teil? Die Klasse.",
+   "explain": "Im Klassenrat übt man Demokratie: Themen sammeln, diskutieren, abstimmen."
+  },
+  {
+   "id": "sok-entscheiden-39",
+   "topic": "entscheiden",
+   "format": "match",
+   "q": "Ordne die Aufgaben im Klassenrat zu.",
+   "pairs": [
+    [
+     "Leitung",
+     "führt durch die Tagesordnung"
+    ],
+    [
+     "Protokoll",
+     "schreibt Beschlüsse auf"
+    ],
+    [
+     "Zeitwache",
+     "achtet auf die Uhr"
+    ],
+    [
+     "Regelwache",
+     "achtet auf die Gesprächsregeln"
+    ]
+   ],
+   "hint": "Wer schreibt mit?",
+   "explain": "Verteilte Aufgaben machen den Klassenrat erfolgreich."
+  },
+  {
+   "id": "sok-entscheiden-40",
+   "topic": "entscheiden",
+   "format": "tf",
+   "q": "Ein Protokoll hilft, damit später niemand über das Beschlossene streitet.",
+   "answer": true,
+   "hint": "Erinnern sich nach zwei Wochen alle an dasselbe?",
+   "explain": "Richtig. Im Protokoll steht, was beschlossen wurde und wer was erledigt."
+  },
+  {
+   "id": "sok-entscheiden-41",
+   "topic": "entscheiden",
+   "format": "multi",
+   "q": "Eine Klasse entscheidet über ihren Wandertag. Was sollte sie vorher klären?",
+   "options": [
+    "Wie viel darf er kosten?",
+    "Können alle mitmachen?",
+    "Wie kommt man hin?",
+    "Wer ist am beliebtesten?"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Drei Fragen betreffen den Ausflug selbst.",
+   "explain": "Kosten, Teilhabe und Anreise entscheiden, ob ein Vorschlag umsetzbar ist."
+  },
+  {
+   "id": "sok-entscheiden-42",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Ein Vorschlag gewinnt, aber drei Kinder können ihn nicht bezahlen. Was ist fair?",
+   "options": [
+    "gemeinsam nach einer günstigeren Lösung oder Unterstützung suchen",
+    "die drei bleiben eben zu Hause",
+    "die drei auslachen",
+    "nichts sagen"
+   ],
+   "answer": 0,
+   "hint": "Wie bleiben alle dabei?",
+   "explain": "Eine gute Entscheidung berücksichtigt auch die Folgen für Einzelne."
+  },
+  {
+   "id": "sok-entscheiden-43",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Warum ist es sinnvoll, vor der Abstimmung zu diskutieren?",
+   "options": [
+    "Alle kennen dann die Vor- und Nachteile.",
+    "Damit die Abstimmung ausfällt.",
+    "Damit nur einer redet.",
+    "Weil Abstimmen verboten ist."
+   ],
+   "answer": 0,
+   "hint": "Was weiß man nach der Diskussion mehr?",
+   "explain": "Wer die Argumente kennt, entscheidet überlegter und ändert vielleicht seine Meinung."
+  },
+  {
+   "id": "sok-entscheiden-44",
+   "topic": "entscheiden",
+   "format": "order",
+   "q": "Ordne die Schritte einer gemeinsamen Entscheidung.",
+   "items": [
+    "Problem benennen",
+    "Lösungen sammeln",
+    "Vor- und Nachteile abwägen",
+    "entscheiden",
+    "prüfen, ob die Lösung funktioniert"
+   ],
+   "hint": "Am Anfang steht das Problem, am Ende die Kontrolle.",
+   "explain": "Auch nach der Entscheidung schaut man noch einmal, ob sie gut war."
+  },
+  {
+   "id": "sok-entscheiden-45",
+   "topic": "entscheiden",
+   "format": "short",
+   "q": "In einer Demokratie geht alle Staatsgewalt vom … aus.",
+   "answers": [
+    "Volke",
+    "Volk"
+   ],
+   "hint": "„Demos“ ist griechisch für …",
+   "explain": "So steht es in Artikel 20 des Grundgesetzes. Demokratie bedeutet „Herrschaft des Volkes“."
+  },
+  {
+   "id": "sok-entscheiden-46",
+   "topic": "entscheiden",
+   "format": "tf",
+   "q": "Nach einer fairen Abstimmung sollten auch diejenigen das Ergebnis akzeptieren, die verloren haben.",
+   "answer": true,
+   "hint": "Was wäre, wenn sich nur die Gewinner daran hielten?",
+   "explain": "Richtig. Sie dürfen aber weiter für ihre Meinung werben und später neu abstimmen lassen."
+  },
+  {
+   "id": "sok-entscheiden-47",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Auf der Insel bestimmt einer allein und niemand darf widersprechen. Wie nennt man eine solche Herrschaft in einem Staat?",
+   "options": [
+    "Diktatur",
+    "Demokratie",
+    "Klassenrat",
+    "Föderalismus"
+   ],
+   "answer": 0,
+   "hint": "Das Wort hängt mit „diktieren“ zusammen.",
+   "explain": "In einer Diktatur hat eine Person oder kleine Gruppe die ganze Macht, ohne freie Wahlen."
+  },
+  {
+   "id": "sok-entscheiden-48",
+   "topic": "entscheiden",
+   "format": "mc",
+   "q": "Welches Interesse vertreten Umweltschützer am ehesten, wenn ein Wald für eine Straße gefällt werden soll?",
+   "options": [
+    "Der Wald soll erhalten bleiben.",
+    "Die Straße soll breiter werden.",
+    "Der Verkehr soll schneller fließen.",
+    "Es soll mehr Parkplätze geben."
+   ],
+   "answer": 0,
+   "hint": "Was möchten sie schützen?",
+   "explain": "Verschiedene Gruppen haben verschiedene Interessen. Politik muss sie abwägen."
+  },
+  {
+   "id": "sok-entscheiden-49",
+   "topic": "entscheiden",
+   "format": "free",
+   "q": "Das Inselspiel: Deine Gruppe hat nur Platz für fünf Gegenstände auf der Insel. Welche nimmst du mit und wie würdet ihr euch einigen?",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): Ich nehme ein Messer, eine Plane, einen Topf, ein Feuerzeug und Verbandszeug mit. Zuerst schreibt jeder seine Liste, dann begründen wir unsere Wahl und stimmen über die Gegenstände ab, bei denen wir uns nicht einig sind.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Fünf Gegenstände sind genannt.",
+    "Der Weg zur Einigung ist beschrieben, zum Beispiel beraten, begründen, abstimmen."
+   ]
+  },
+  {
+   "id": "sok-entscheiden-50",
+   "topic": "entscheiden",
+   "format": "free",
+   "q": "Mache einen Vorschlag, wie das Dorf das Geld verwenden soll, und begründe ihn.",
+   "model": "Beispiel (andere Meinungen sind genauso möglich): Ich schlage vor, zuerst das Tor der Feuerwehr zu reparieren, weil das für die Sicherheit aller wichtig ist. Mit dem restlichen Geld kann eine gemeinsame Fläche mit Spielgeräten und einer kleinen Rampe entstehen, die Kinder und Jugendliche nutzen.",
+   "criteria": [
+    "Kein Richtig oder Falsch: Jede Meinung zählt, wenn sie klar gesagt und begründet ist.",
+    "Der Vorschlag ist klar.",
+    "Mindestens ein Grund ist genannt.",
+    "Die Interessen von mehr als einer Gruppe kommen vor."
+   ],
+   "text": "Ein Dorf hat 50.000 Euro übrig. Die Jugendlichen wünschen sich einen Skaterplatz, die Feuerwehr ein neues Tor und einige Familien einen Spielplatz. In einer Dorfversammlung wird beraten."
   }
  ]
 }

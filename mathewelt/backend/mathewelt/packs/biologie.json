@@ -67,6 +67,11 @@
    "note": "Sensibles Thema. Erst einschalten, wenn es im Unterricht dran war oder ihr zu Hause darüber gesprochen habt."
   },
   {
+   "id": "einzeller",
+   "name": "Einzeller: Pantoffeltierchen, Amöbe, Euglena",
+   "grade": "7/8"
+  },
+  {
    "id": "pflanze_transport",
    "name": "Sprosspflanze: Bau und Stofftransport",
    "grade": "9"
@@ -17802,6 +17807,801 @@
     "aktiv richtig mit Beispiel",
     "passiv richtig mit Beispiel",
     "Unterschied Gedächtnis/Dauer"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-einzeller-01",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Was ist ein Einzeller?",
+   "options": [
+    "ein Lebewesen, das aus nur einer Zelle besteht",
+    "eine Zelle aus dem Blut des Menschen",
+    "ein Tier mit nur einem Bein",
+    "ein sehr kleines Insekt"
+   ],
+   "answer": 0,
+   "hint": "Das Wort sagt es schon: ein-Zeller.",
+   "explain": "Beim Einzeller übernimmt eine einzige Zelle alle Aufgaben des Lebens."
+  },
+  {
+   "id": "bio-einzeller-02",
+   "topic": "einzeller",
+   "format": "short",
+   "q": "Womit pumpt das Pantoffeltierchen überschüssiges Wasser nach außen? (mit der …)",
+   "answers": [
+    "pulsierenden Vakuole",
+    "pulsierende Vakuole",
+    "mit der pulsierenden Vakuole",
+    "kontraktile Vakuole",
+    "kontraktilen Vakuole"
+   ],
+   "hint": "Es ist eine Vakuole, die sich regelmäßig zusammenzieht.",
+   "explain": "Ständig dringt Süßwasser in die Zelle ein. Die pulsierende Vakuole sammelt es und stößt es aus."
+  },
+  {
+   "id": "bio-einzeller-03",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf die Wimpern des Pantoffeltierchens.",
+   "image": "bio_pantoffeltierchen",
+   "regions": {
+    "wimpern": "Wimpern",
+    "mundfeld": "Mundfeld",
+    "grosskern": "Großkern",
+    "kleinkern": "Kleinkern",
+    "nahrungsvakuole": "Nahrungsvakuole",
+    "pulsierend": "pulsierende Vakuole"
+   },
+   "answer": "wimpern",
+   "hint": "Es sind die feinen Härchen ganz außen.",
+   "explain": "Die Wimpern sitzen rund um die Zelle. Mit ihnen schwimmt das Pantoffeltierchen und strudelt Nahrung herbei."
+  },
+  {
+   "id": "bio-einzeller-04",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf den Großkern des Pantoffeltierchens.",
+   "image": "bio_pantoffeltierchen",
+   "regions": {
+    "wimpern": "Wimpern",
+    "mundfeld": "Mundfeld",
+    "grosskern": "Großkern",
+    "kleinkern": "Kleinkern",
+    "nahrungsvakuole": "Nahrungsvakuole",
+    "pulsierend": "pulsierende Vakuole"
+   },
+   "answer": "grosskern",
+   "hint": "Es gibt zwei Kerne, gesucht ist der größere.",
+   "explain": "Der Großkern steuert die Lebensvorgänge wie Stoffwechsel und Bewegung."
+  },
+  {
+   "id": "bio-einzeller-05",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf den Kleinkern des Pantoffeltierchens.",
+   "image": "bio_pantoffeltierchen",
+   "regions": {
+    "wimpern": "Wimpern",
+    "mundfeld": "Mundfeld",
+    "grosskern": "Großkern",
+    "kleinkern": "Kleinkern",
+    "nahrungsvakuole": "Nahrungsvakuole",
+    "pulsierend": "pulsierende Vakuole"
+   },
+   "answer": "kleinkern",
+   "hint": "Er ist klein und liegt neben dem großen Kern.",
+   "explain": "Der Kleinkern ist für den Austausch von Erbanlagen wichtig. Er liegt direkt am Großkern."
+  },
+  {
+   "id": "bio-einzeller-06",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf das Mundfeld des Pantoffeltierchens.",
+   "image": "bio_pantoffeltierchen",
+   "regions": {
+    "wimpern": "Wimpern",
+    "mundfeld": "Mundfeld",
+    "grosskern": "Großkern",
+    "kleinkern": "Kleinkern",
+    "nahrungsvakuole": "Nahrungsvakuole",
+    "pulsierend": "pulsierende Vakuole"
+   },
+   "answer": "mundfeld",
+   "hint": "Suche die Einbuchtung am Rand der Zelle.",
+   "explain": "Durch das Mundfeld gelangen Bakterien zum Zellmund."
+  },
+  {
+   "id": "bio-einzeller-07",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf eine pulsierende Vakuole.",
+   "image": "bio_pantoffeltierchen",
+   "regions": {
+    "wimpern": "Wimpern",
+    "mundfeld": "Mundfeld",
+    "grosskern": "Großkern",
+    "kleinkern": "Kleinkern",
+    "nahrungsvakuole": "Nahrungsvakuole",
+    "pulsierend": "pulsierende Vakuole"
+   },
+   "answer": "pulsierend",
+   "hint": "Sie sieht aus wie ein kleiner Stern.",
+   "explain": "Man erkennt sie an den strahlenförmigen Kanälen rundherum."
+  },
+  {
+   "id": "bio-einzeller-08",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf eine Nahrungsvakuole.",
+   "image": "bio_pantoffeltierchen",
+   "regions": {
+    "wimpern": "Wimpern",
+    "mundfeld": "Mundfeld",
+    "grosskern": "Großkern",
+    "kleinkern": "Kleinkern",
+    "nahrungsvakuole": "Nahrungsvakuole",
+    "pulsierend": "pulsierende Vakuole"
+   },
+   "answer": "nahrungsvakuole",
+   "hint": "Es sind runde Bläschen mit kleinen Punkten darin.",
+   "explain": "In den Nahrungsvakuolen werden die aufgenommenen Bakterien verdaut."
+  },
+  {
+   "id": "bio-einzeller-09",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf die Geißel von Euglena.",
+   "image": "bio_euglena",
+   "regions": {
+    "geissel": "Geißel",
+    "augenfleck": "Augenfleck",
+    "chloroplast": "Chloroplast",
+    "zellkern": "Zellkern"
+   },
+   "answer": "geissel",
+   "hint": "Sie sitzt vorne und sieht aus wie ein Faden.",
+   "explain": "Die Geißel ist ein langer Faden. Mit ihr zieht sich Euglena durchs Wasser."
+  },
+  {
+   "id": "bio-einzeller-10",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf den Augenfleck von Euglena.",
+   "image": "bio_euglena",
+   "regions": {
+    "geissel": "Geißel",
+    "augenfleck": "Augenfleck",
+    "chloroplast": "Chloroplast",
+    "zellkern": "Zellkern"
+   },
+   "answer": "augenfleck",
+   "hint": "Er ist rot.",
+   "explain": "Mit dem roten Augenfleck kann Euglena die Richtung des Lichts erkennen."
+  },
+  {
+   "id": "bio-einzeller-11",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf einen Chloroplasten von Euglena.",
+   "image": "bio_euglena",
+   "regions": {
+    "geissel": "Geißel",
+    "augenfleck": "Augenfleck",
+    "chloroplast": "Chloroplast",
+    "zellkern": "Zellkern"
+   },
+   "answer": "chloroplast",
+   "hint": "Achte auf die grüne Farbe.",
+   "explain": "In den grünen Chloroplasten findet die Fotosynthese statt."
+  },
+  {
+   "id": "bio-einzeller-12",
+   "topic": "einzeller",
+   "format": "image",
+   "q": "Tippe auf den Zellkern von Euglena.",
+   "image": "bio_euglena",
+   "regions": {
+    "geissel": "Geißel",
+    "augenfleck": "Augenfleck",
+    "chloroplast": "Chloroplast",
+    "zellkern": "Zellkern"
+   },
+   "answer": "zellkern",
+   "hint": "Er ist rund und liegt im hinteren Teil der Zelle.",
+   "explain": "Der Zellkern enthält die Erbinformation und steuert die Zelle."
+  },
+  {
+   "id": "bio-einzeller-13",
+   "topic": "einzeller",
+   "format": "match",
+   "q": "Womit bewegt sich welcher Einzeller?",
+   "pairs": [
+    [
+     "Pantoffeltierchen",
+     "Wimpern"
+    ],
+    [
+     "Amöbe",
+     "Scheinfüßchen"
+    ],
+    [
+     "Euglena",
+     "Geißel"
+    ]
+   ],
+   "hint": "Die Amöbe ändert ständig ihre Form.",
+   "explain": "Drei Einzeller, drei Arten der Fortbewegung: schwimmen mit Wimpern, kriechen mit Scheinfüßchen, schwimmen mit der Geißel."
+  },
+  {
+   "id": "bio-einzeller-14",
+   "topic": "einzeller",
+   "format": "match",
+   "q": "Ordne jedem Zellteil des Pantoffeltierchens seine Aufgabe zu.",
+   "pairs": [
+    [
+     "Wimpern",
+     "Fortbewegung"
+    ],
+    [
+     "Nahrungsvakuole",
+     "Verdauung"
+    ],
+    [
+     "pulsierende Vakuole",
+     "Abgabe von Wasser"
+    ],
+    [
+     "Großkern",
+     "Steuerung der Zelle"
+    ],
+    [
+     "Zellafter",
+     "Ausscheidung von Resten"
+    ]
+   ],
+   "hint": "Der Name verrät oft schon die Aufgabe.",
+   "explain": "Die Zellorganellen arbeiten wie kleine Organe."
+  },
+  {
+   "id": "bio-einzeller-15",
+   "topic": "einzeller",
+   "format": "order",
+   "q": "Ordne den Weg der Nahrung im Pantoffeltierchen.",
+   "items": [
+    "Wimpern strudeln Bakterien herbei.",
+    "Bakterien gelangen durch das Mundfeld zum Zellmund.",
+    "Eine Nahrungsvakuole entsteht.",
+    "Die Nahrung wird verdaut.",
+    "Unverdauliches verlässt die Zelle am Zellafter."
+   ],
+   "hint": "Am Ende steht der Zellafter.",
+   "explain": "Herbeistrudeln, aufnehmen, einschließen, verdauen, ausscheiden."
+  },
+  {
+   "id": "bio-einzeller-16",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wovon ernährt sich das Pantoffeltierchen hauptsächlich?",
+   "options": [
+    "von Bakterien",
+    "von Fischen",
+    "von Salz",
+    "von großen Wasserpflanzen"
+   ],
+   "answer": 0,
+   "hint": "Die Nahrung muss kleiner sein als das Pantoffeltierchen selbst.",
+   "explain": "Es strudelt vor allem Bakterien in sein Mundfeld."
+  },
+  {
+   "id": "bio-einzeller-17",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wo leben Pantoffeltierchen?",
+   "options": [
+    "in Tümpeln, Teichen und Pfützen",
+    "in der trockenen Wüste",
+    "auf Hausdächern in der Sonne",
+    "nur im menschlichen Blut"
+   ],
+   "answer": 0,
+   "hint": "Sie brauchen Wasser.",
+   "explain": "Sie leben im Süßwasser, wo es viele Bakterien gibt."
+  },
+  {
+   "id": "bio-einzeller-18",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wie kann man Pantoffeltierchen für die Schule vermehren?",
+   "options": [
+    "in einem Heuaufguss",
+    "in kochendem Wasser",
+    "in trockenem Sand",
+    "in Speiseöl"
+   ],
+   "answer": 0,
+   "hint": "Man braucht getrocknetes Gras und Wasser.",
+   "explain": "Man übergießt Heu mit Teichwasser und lässt es einige Tage stehen. Darin vermehren sich Bakterien und dann die Einzeller."
+  },
+  {
+   "id": "bio-einzeller-19",
+   "topic": "einzeller",
+   "format": "short",
+   "q": "Wie heißt der Ansatz aus Heu und Teichwasser, in dem sich Einzeller vermehren?",
+   "answers": [
+    "Heuaufguss"
+   ],
+   "hint": "Heu + …",
+   "explain": "Im Heuaufguss vermehren sich zuerst Bakterien, dann Einzeller, die sie fressen."
+  },
+  {
+   "id": "bio-einzeller-20",
+   "topic": "einzeller",
+   "format": "short",
+   "q": "Welches Gerät braucht man, um Einzeller genau zu beobachten?",
+   "answers": [
+    "Mikroskop",
+    "Lichtmikroskop"
+   ],
+   "hint": "Damit vergrößert man Zellen.",
+   "explain": "Pantoffeltierchen sind etwa 0,2 mm groß. Mit bloßem Auge sieht man höchstens helle Pünktchen."
+  },
+  {
+   "id": "bio-einzeller-21",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wie groß ist ein Pantoffeltierchen ungefähr?",
+   "options": [
+    "0,2 mm",
+    "2 cm",
+    "20 cm",
+    "2 m"
+   ],
+   "answer": 0,
+   "hint": "Man braucht ein Mikroskop.",
+   "explain": "Die meisten sind 0,1 bis 0,3 mm lang, also gerade an der Grenze des Sichtbaren."
+  },
+  {
+   "id": "bio-einzeller-22",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Warum heißt das Pantoffeltierchen so?",
+   "options": [
+    "Seine Form erinnert an eine Schuhsohle.",
+    "Es lebt in Hausschuhen.",
+    "Ein Forscher hieß Pantoffel.",
+    "Es frisst Leder."
+   ],
+   "answer": 0,
+   "hint": "Denke an die Form.",
+   "explain": "Die längliche, eingebuchtete Zelle sieht aus wie ein Pantoffel."
+  },
+  {
+   "id": "bio-einzeller-23",
+   "topic": "einzeller",
+   "format": "cloze",
+   "q": "Die Amöbe bewegt sich mit ___ fort.",
+   "gaps": [
+    [
+     "Scheinfüßchen",
+     "Scheinfüsschen",
+     "Pseudopodien"
+    ]
+   ],
+   "hint": "Es sind keine echten Füße, sie sehen nur so aus.",
+   "explain": "Das Zellplasma fließt in eine Richtung und bildet Ausstülpungen, die Scheinfüßchen."
+  },
+  {
+   "id": "bio-einzeller-24",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wie nimmt die Amöbe Nahrung auf?",
+   "options": [
+    "Sie umfließt sie und schließt sie ein.",
+    "Sie beißt sie mit Zähnen ab.",
+    "Sie saugt sie mit einem Rüssel auf.",
+    "Sie nimmt keine Nahrung auf."
+   ],
+   "answer": 0,
+   "hint": "Die Amöbe kann ihre Form verändern.",
+   "explain": "Die Scheinfüßchen umschließen die Beute. So entsteht eine Nahrungsvakuole."
+  },
+  {
+   "id": "bio-einzeller-25",
+   "topic": "einzeller",
+   "format": "order",
+   "q": "Eine Amöbe frisst. Ordne die Schritte.",
+   "items": [
+    "Die Amöbe trifft auf ein Nahrungsteilchen.",
+    "Scheinfüßchen umfließen das Teilchen.",
+    "Eine Nahrungsvakuole entsteht.",
+    "Die Nahrung wird verdaut."
+   ],
+   "hint": "Erst die Begegnung, zuletzt die Verdauung.",
+   "explain": "Umfließen, einschließen, verdauen: So frisst die Amöbe ohne Mund."
+  },
+  {
+   "id": "bio-einzeller-26",
+   "topic": "einzeller",
+   "format": "tf",
+   "q": "Die Amöbe hat eine feste, immer gleiche Form.",
+   "answer": false,
+   "hint": "Ihr anderer Name ist Wechseltierchen.",
+   "explain": "Falsch. Sie ändert ihre Form ständig. Deshalb heißt sie auch Wechseltierchen."
+  },
+  {
+   "id": "bio-einzeller-27",
+   "topic": "einzeller",
+   "format": "short",
+   "q": "Wie heißt die Amöbe mit deutschem Namen?",
+   "answers": [
+    "Wechseltierchen",
+    "Wechseltier"
+   ],
+   "hint": "Sie wechselt ständig ihre Form.",
+   "explain": "Der Name kommt von der ständig wechselnden Form."
+  },
+  {
+   "id": "bio-einzeller-28",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Was ist das Besondere an Euglena?",
+   "options": [
+    "Sie kann Fotosynthese betreiben und auch Nahrung aufnehmen.",
+    "Sie hat zwei Köpfe.",
+    "Sie lebt nur an Land.",
+    "Sie besteht aus vielen Zellen."
+   ],
+   "answer": 0,
+   "hint": "Sie hat Merkmale von Pflanzen und von Tieren.",
+   "explain": "Im Licht stellt sie wie eine Pflanze selbst Nährstoffe her. Im Dunkeln nimmt sie Stoffe aus dem Wasser auf."
+  },
+  {
+   "id": "bio-einzeller-29",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Was macht Euglena im Dunkeln, wenn keine Fotosynthese möglich ist?",
+   "options": [
+    "Sie nimmt Nährstoffe aus dem Wasser auf.",
+    "Sie stirbt sofort.",
+    "Sie wird zu einer Amöbe.",
+    "Sie bildet Blätter."
+   ],
+   "answer": 0,
+   "hint": "Tiere brauchen kein Licht, um sich zu ernähren.",
+   "explain": "Euglena kann ihre Ernährungsweise wechseln. Das ist ein großer Vorteil."
+  },
+  {
+   "id": "bio-einzeller-30",
+   "topic": "einzeller",
+   "format": "short",
+   "q": "Mit welchem Zellbestandteil erkennt Euglena die Richtung des Lichts?",
+   "answers": [
+    "Augenfleck",
+    "mit dem Augenfleck",
+    "dem Augenfleck"
+   ],
+   "hint": "Es ist kein echtes Auge, heißt aber ähnlich.",
+   "explain": "Der rote Augenfleck beschattet eine lichtempfindliche Stelle. So findet Euglena helles Wasser."
+  },
+  {
+   "id": "bio-einzeller-31",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Warum ist es für Euglena nützlich, zum Licht zu schwimmen?",
+   "options": [
+    "Dort kann sie Fotosynthese betreiben.",
+    "Dort ist es immer wärmer als 50 °C.",
+    "Dort gibt es keine Fressfeinde.",
+    "Dort ist das Wasser salziger."
+   ],
+   "answer": 0,
+   "hint": "Was brauchen grüne Pflanzen?",
+   "explain": "Fotosynthese braucht Licht. Je heller, desto mehr Nährstoffe kann sie herstellen."
+  },
+  {
+   "id": "bio-einzeller-32",
+   "topic": "einzeller",
+   "format": "multi",
+   "q": "Welche Merkmale von Euglena erinnern an Pflanzen?",
+   "options": [
+    "Chloroplasten",
+    "Fotosynthese",
+    "Fortbewegung mit einer Geißel",
+    "Aufnahme von Nährstoffen aus dem Wasser im Dunkeln"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "Wozu brauchen Pflanzen Licht?",
+   "explain": "Chloroplasten und Fotosynthese kennt man von Pflanzen. Aktive Fortbewegung erinnert an Tiere."
+  },
+  {
+   "id": "bio-einzeller-33",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Warum besitzt das Pantoffeltierchen im Süßwasser pulsierende Vakuolen?",
+   "options": [
+    "Weil ständig Wasser in die Zelle eindringt.",
+    "Weil es sonst kein Licht sieht.",
+    "Weil es damit atmet wie mit einer Lunge.",
+    "Weil es damit Beute fängt."
+   ],
+   "answer": 0,
+   "hint": "Was würde passieren, wenn immer mehr Wasser hineinkommt?",
+   "explain": "In der Zelle ist mehr gelöst als im Süßwasser. Deshalb strömt Wasser ein. Ohne Abpumpen würde die Zelle platzen."
+  },
+  {
+   "id": "bio-einzeller-34",
+   "topic": "einzeller",
+   "format": "multi",
+   "q": "Welche Kennzeichen des Lebens zeigt auch ein Einzeller?",
+   "options": [
+    "Stoffwechsel",
+    "Bewegung",
+    "Fortpflanzung",
+    "Reizbarkeit",
+    "Er besitzt ein Skelett."
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hint": "Nur eine Aussage nennt einen Körperteil.",
+   "explain": "Auch eine einzelne Zelle erfüllt alle Kennzeichen des Lebens. Ein Skelett gehört nicht dazu."
+  },
+  {
+   "id": "bio-einzeller-35",
+   "topic": "einzeller",
+   "format": "match",
+   "q": "Ordne die Beobachtung am Pantoffeltierchen dem Kennzeichen des Lebens zu.",
+   "pairs": [
+    [
+     "Es weicht einem Hindernis aus.",
+     "Reizbarkeit"
+    ],
+    [
+     "Es teilt sich in zwei Zellen.",
+     "Fortpflanzung"
+    ],
+    [
+     "Es verdaut Bakterien.",
+     "Stoffwechsel"
+    ],
+    [
+     "Eine junge Zelle wird größer.",
+     "Wachstum"
+    ]
+   ],
+   "hint": "Reizbarkeit heißt: auf die Umwelt reagieren.",
+   "explain": "An jedem Kennzeichen kann man prüfen, ob etwas lebt."
+  },
+  {
+   "id": "bio-einzeller-36",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Ein Pantoffeltierchen stößt an ein Hindernis, schwimmt zurück und dann in eine andere Richtung. Was zeigt das?",
+   "options": [
+    "Es reagiert auf Reize.",
+    "Es pflanzt sich fort.",
+    "Es betreibt Fotosynthese.",
+    "Es ist tot."
+   ],
+   "answer": 0,
+   "hint": "Es „merkt“ das Hindernis.",
+   "explain": "Reizbarkeit bedeutet, dass ein Lebewesen auf seine Umwelt reagiert."
+  },
+  {
+   "id": "bio-einzeller-37",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wie vermehrt sich das Pantoffeltierchen ungeschlechtlich?",
+   "options": [
+    "durch Querteilung",
+    "durch Eier",
+    "durch Samen",
+    "durch Knospen mit Blüten"
+   ],
+   "answer": 0,
+   "hint": "Aus einer Zelle werden zwei.",
+   "explain": "Die Zelle schnürt sich in der Mitte quer durch. Es entstehen zwei Tochterzellen."
+  },
+  {
+   "id": "bio-einzeller-38",
+   "topic": "einzeller",
+   "format": "cloze",
+   "q": "Aus einer Zelle werden zwei: Einzeller vermehren sich durch ___.",
+   "gaps": [
+    [
+     "Zellteilung",
+     "Teilung",
+     "Zweiteilung",
+     "Querteilung"
+    ]
+   ],
+   "hint": "Die Zelle … sich.",
+   "explain": "Vor der Teilung wird die Erbinformation im Kern verdoppelt."
+  },
+  {
+   "id": "bio-einzeller-39",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Ein Pantoffeltierchen teilt sich einmal am Tag, alle Nachkommen auch. Wie viele sind es nach 3 Tagen?",
+   "options": [
+    "8",
+    "3",
+    "6",
+    "9"
+   ],
+   "answer": 0,
+   "hint": "Verdopple dreimal.",
+   "explain": "Jeden Tag verdoppelt sich die Zahl: 1, 2, 4, 8."
+  },
+  {
+   "id": "bio-einzeller-40",
+   "topic": "einzeller",
+   "format": "order",
+   "q": "Ordne die Teilung eines Einzellers.",
+   "items": [
+    "Der Zellkern verdoppelt seine Erbinformation.",
+    "Der Kern teilt sich.",
+    "Die Zelle schnürt sich durch.",
+    "Zwei Tochterzellen schwimmen davon."
+   ],
+   "hint": "Zuletzt gibt es zwei Lebewesen.",
+   "explain": "Erst die Erbinformation und der Kern, dann die ganze Zelle."
+  },
+  {
+   "id": "bio-einzeller-41",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Wie nehmen Einzeller Sauerstoff auf?",
+   "options": [
+    "über die ganze Zelloberfläche",
+    "über eine Lunge",
+    "über Kiemen",
+    "über die Nase"
+   ],
+   "answer": 0,
+   "hint": "Sie haben keine Organe.",
+   "explain": "Der im Wasser gelöste Sauerstoff gelangt durch die Zellmembran in die Zelle."
+  },
+  {
+   "id": "bio-einzeller-42",
+   "topic": "einzeller",
+   "format": "tf",
+   "q": "Einzeller haben Organe wie Herz und Lunge, nur sehr kleine.",
+   "answer": false,
+   "hint": "Woraus bestehen Organe?",
+   "explain": "Falsch. Eine Zelle hat keine Organe, sondern Zellorganellen, zum Beispiel Vakuolen und Kerne."
+  },
+  {
+   "id": "bio-einzeller-43",
+   "topic": "einzeller",
+   "format": "short",
+   "q": "Wie heißen die Bestandteile einer Zelle, die ähnlich wie Organe bestimmte Aufgaben haben? (Mehrzahl)",
+   "answers": [
+    "Organellen",
+    "Zellorganellen",
+    "Organelle"
+   ],
+   "hint": "Es klingt fast wie „Organe“.",
+   "explain": "Organellen sind zum Beispiel Zellkern, Vakuole und Chloroplast."
+  },
+  {
+   "id": "bio-einzeller-44",
+   "topic": "einzeller",
+   "format": "multi",
+   "q": "Welche dieser Lebewesen sind Einzeller?",
+   "options": [
+    "Pantoffeltierchen",
+    "Amöbe",
+    "Euglena",
+    "Regenwurm",
+    "Wasserfloh"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Zwei davon haben einen Körper aus vielen Zellen.",
+   "explain": "Der Regenwurm ist ein Ringelwurm, der Wasserfloh ein kleiner Krebs. Beide bestehen aus vielen Zellen."
+  },
+  {
+   "id": "bio-einzeller-45",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Worin unterscheidet sich ein Vielzeller vom Einzeller?",
+   "options": [
+    "Seine Zellen haben verschiedene Aufgaben.",
+    "Er lebt nur im Wasser.",
+    "Er hat keinen Zellkern.",
+    "Er braucht keine Nahrung."
+   ],
+   "answer": 0,
+   "hint": "Denke an deine Muskel- und Nervenzellen.",
+   "explain": "Beim Vielzeller sind Zellen spezialisiert, etwa als Muskel- oder Nervenzellen."
+  },
+  {
+   "id": "bio-einzeller-46",
+   "topic": "einzeller",
+   "format": "tf",
+   "q": "Stirbt eine Hautzelle des Menschen, stirbt der ganze Mensch. Stirbt die Zelle eines Einzellers, stirbt das ganze Lebewesen. Beide Aussagen stimmen.",
+   "answer": false,
+   "hint": "Prüfe jede Aussage einzeln.",
+   "explain": "Falsch. Nur die zweite Aussage stimmt. Der Mensch verliert täglich viele Hautzellen und ersetzt sie."
+  },
+  {
+   "id": "bio-einzeller-47",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Bakterien bestehen auch aus einer Zelle. Was fehlt ihnen im Vergleich zum Pantoffeltierchen?",
+   "options": [
+    "ein echter Zellkern",
+    "die Erbinformation",
+    "die Zellmembran",
+    "das Zellplasma"
+   ],
+   "answer": 0,
+   "hint": "Wo liegt die Erbinformation?",
+   "explain": "Bei Bakterien liegt die Erbinformation frei im Zellplasma. Pantoffeltierchen haben Zellkerne."
+  },
+  {
+   "id": "bio-einzeller-48",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Welche Krankheit wird durch einen Einzeller verursacht?",
+   "options": [
+    "Malaria",
+    "Grippe",
+    "Karies",
+    "Knochenbruch"
+   ],
+   "answer": 0,
+   "hint": "Sie kommt vor allem in den Tropen vor und wird durch Mücken übertragen.",
+   "explain": "Malaria wird durch Plasmodien ausgelöst, die von Anopheles-Mücken übertragen werden. Grippe kommt von Viren, Karies von Bakterien."
+  },
+  {
+   "id": "bio-einzeller-49",
+   "topic": "einzeller",
+   "format": "mc",
+   "q": "Welche Rolle spielen viele Einzeller in Gewässern?",
+   "options": [
+    "Sie fressen Bakterien und sind Nahrung für andere Tiere.",
+    "Sie färben das Wasser immer blau.",
+    "Sie machen das Wasser salzig.",
+    "Sie haben keine Bedeutung."
+   ],
+   "answer": 0,
+   "hint": "Denke an eine Nahrungskette.",
+   "explain": "Sie halten die Zahl der Bakterien klein und werden selbst zum Beispiel von Wasserflöhen gefressen."
+  },
+  {
+   "id": "bio-einzeller-50",
+   "topic": "einzeller",
+   "format": "free",
+   "q": "Erkläre an einem Einzeller deiner Wahl, dass schon eine einzige Zelle alle Kennzeichen des Lebens zeigt.",
+   "model": "Das Pantoffeltierchen bewegt sich mit Wimpern. Es nimmt Bakterien auf und verdaut sie, das ist Stoffwechsel. Es weicht Hindernissen aus, reagiert also auf Reize. Es wächst und vermehrt sich durch Teilung. Es besteht aus einer Zelle und zeigt damit alle Kennzeichen des Lebens.",
+   "criteria": [
+    "Ein Einzeller ist genannt.",
+    "Mindestens vier Kennzeichen des Lebens mit passendem Beispiel"
+   ],
+   "explain": ""
+  },
+  {
+   "id": "bio-einzeller-51",
+   "topic": "einzeller",
+   "format": "free",
+   "q": "Vergleiche Pantoffeltierchen und Euglena. Nenne zwei Gemeinsamkeiten und zwei Unterschiede.",
+   "model": "Beide bestehen aus einer Zelle und leben im Süßwasser. Das Pantoffeltierchen bewegt sich mit Wimpern, Euglena mit einer Geißel. Euglena hat Chloroplasten und kann Fotosynthese betreiben, das Pantoffeltierchen nicht.",
+   "criteria": [
+    "Zwei richtige Gemeinsamkeiten",
+    "Zwei richtige Unterschiede"
    ],
    "explain": ""
   }

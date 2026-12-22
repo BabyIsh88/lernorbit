@@ -62,6 +62,12 @@ keine Aufgaben, bis die Eltern es wieder freigeben.
 3. `packs/klassenbuch/<fach>.json` mit `subject_words` (Teilwörter des EduPage-Fachnamens), `grades` und `keywords` je Thema.
 4. Symbol in `frontend/icons.js`, Emoji in `frontend/lernwelt.js`, Abzeichen-Stil in `badges.SUBJECT_STYLE`.
 
+Weitere Felder in `packs/klassenbuch/<fach>.json` (ab 0.1.53): `review` (`words`, `topics`) ordnet eine allgemeine
+Wiederholung wie „Repaso“ mehreren Grundlagenthemen zu, `anywhere` nennt eindeutige Wörter, die auch dann zu diesem
+Fach zählen, wenn die Stunde unter einem anderen Fach eingetragen ist. Einträge ohne Aufgaben (Tests,
+Organisatorisches) stehen in `klassenbuch.TEST_RE`, `ORGA_WORDS` und `ORGA_SOFT`. `tools/gen_schulstoff_bilder.py`
+zeichnet Notenbilder (`noten_…`), Szenen (`szene_…`), Einzeller und Ordnerbäume.
+
 ## Zufallsaufgaben in den Katalogfächern (ab 0.1.43)
 
 `mathewelt/backend/mathewelt/katgen.py` enthält Generatoren, die bei jedem Stellen eine normale Katalogaufgabe
