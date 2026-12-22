@@ -2,6 +2,7 @@
 const P = {
   start: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
   blitz: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  ueben: '<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20Z"/><path d="m14.5 6 3.5 3.5"/>',
   sterne: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
   fortschritt: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/>',
   mathe: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',

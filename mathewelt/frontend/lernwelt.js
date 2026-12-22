@@ -1,16 +1,18 @@
 // Lernorbit-Rahmen: Startseite mit Tagesplan und Fachkacheln, Meine Sterne je Fach,
 // Fächer und Lernplan im Elternbereich. Die Regeln prüft der Server.
 import { icon } from "./icons.js";
-import { ferienCard } from "./child.js";
+import { carryCard, extrasCard, ferienCard } from "./child.js";
 
 import { api, comma, eltern, fmtDate, goalsCard, h, names, starRow, toast } from "./core.js";
-import { DAY_MARK, badgeGrid, newBadgesPopup, reviewCard } from "./visual.js";
+import { DAY_MARK, badgesCard, newBadgesPopup, reviewCard } from "./visual.js";
 
 export const SUBJECT_EMOJI = { mathe: "🧮", deutsch: "📖", geografie: "🌍", chemie: "⚗️", physik: "⚡", biologie: "🌿",
   englisch: "🇬🇧", spanisch: "🇪🇸", geschichte: "🏰", ethik: "⚖️", musik: "🎵", mbi: "💻",
   franzoesisch: "🇫🇷", latein: "🏛️", russisch: "🇷🇺", italienisch: "🇮🇹", sozialkunde: "🗳️", wirtschaft_recht: "💼",
   informatik: "⌨️", mnt: "🔬" };
 const emoji = (id) => SUBJECT_EMOJI[id] || "📚";
+const openSubjects = new Set(); // aufgeklappte Fächer bleiben nach dem Speichern offen
+let showRest = false;
 let planView = "jetzt"; // Lernplan-Tabelle: "jetzt" oder "naechste" (vorgemerkter Plan)
 
 const STATUS = {
@@ -96,15 +98,17 @@ export async function viewLernwelt(root) {
   const math = p.planned.find((i) => i.subject === "mathe");
   const extras = p.planned.filter((i) => i.subject !== "mathe");
   let line;
-  if (p.free) line = p.free_reason === "weekend" ? "Schönes Wochenende! Heute ist lernfrei." : `Heute ist lernfrei: ${p.free_label}.`;
+  if (p.free) line = p.free_reason === "weekend" ? "Erhol dich gut. Deine Sterne bleiben dir erhalten." : `Heute ist lernfrei: ${p.free_label}.`;
   else if (p.done) line = `${p.weekday}: Alles für heute geschafft. Super!`;
   else if (math && isDone(math)) line = extras.some((i) => !isDone(i))
     ? `${p.weekday}: Mathe ist geschafft! Wenn du magst, sammelst du unten noch Extra-Sterne.`
     : `${p.weekday}: Mathe ist geschafft. Super!`;
   else line = `${p.weekday}: Heute ist Mathe dran.`;
-  root.append(h("div", { class: "hero" }, h("h2", {}, `${greeting()}${comma(names.me)}!`), h("p", {}, line),
+  root.append(h("div", { class: "hero" }, h("h2", {}, p.free && p.free_reason === "weekend"
+    ? `Schönes Wochenende${comma(names.me)}! Du hast heute lernfrei!` : `${greeting()}${comma(names.me)}!`), h("p", {}, line),
     d.woche ? weekStrip(d.woche) : null));
 
+  if (d.mathe.carry) root.append(carryCard(d.mathe.carry));
   if (p.free && d.ferien) { const fc = ferienCard(d.ferien); if (fc) root.append(fc); }   // 0.1.37: Ferien-Fitness
   if (math) root.append(mathCard(math));
   if (extras.length) {
@@ -122,23 +126,25 @@ export async function viewLernwelt(root) {
     root.append(card);
   }
 
+  extrasCard(root, d.mathe);
+
+  // 0.1.52: nur eingeschaltete Fächer. Mathe steht schon groß oben, die Sterne dazu im Wochenstreifen.
   const tiles = h("div", { class: "subject-tiles" });
-  for (const i of p.items) {
+  for (const i of p.items.filter((x) => x.enabled && !(x.subject === "mathe" && math && d.woche))) {
     const s = stars[i.subject] || { progress: 0, goal: 5, text: "" };
     const inner = [
       h("div", { class: "tile-head" }, h("span", { class: "tile-ico", "aria-hidden": "true", html: icon(i.subject) }), h("strong", {}, i.name)),
       starRow(s.progress, s.goal, true),
-      i.enabled ? h("div", { class: "small muted" }, s.text) : null,
-      h("div", { class: "tile-foot" }, i.enabled && i.count && !p.free
+      h("div", { class: "small muted" }, s.text),
+      h("div", { class: "tile-foot" }, i.count && !p.free
         ? [statusBadge(i.status), i.required ? h("span", { class: "badge review" }, "Pflicht") : null]
         : statusBadge(i.status)),
     ];
-    const attrs = { class: "subject-tile" + (i.enabled ? "" : " off"), style: `border-top-color:${i.color};--c:${i.color}` };
-    const href = i.subject === "mathe" ? "#/mathe" : i.enabled ? `#/fach/${i.subject}` : null;
-    tiles.append(href ? h("a", { ...attrs, href }, inner) : h("div", attrs, inner));
+    tiles.append(h("a", { class: "subject-tile", style: `border-top-color:${i.color};--c:${i.color}`,
+      href: i.subject === "mathe" ? "#/sterne" : `#/fach/${i.subject}` }, inner));
   }
   if (d.rueckblick) root.append(reviewCard(d.rueckblick));   // 0.1.35: ab Freitag nach der Kontrolle
-  root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
+  if (tiles.childElementCount) root.append(h("h2", { class: "section-title" }, "Meine Fächer"), tiles);
   if (d.goals && d.goals.total) root.append(goalsCard(d.goals, "Meine Wochenziele"));
 }
 
@@ -149,12 +155,11 @@ function mathCard(i) {
   const total = i.total || i.count;
   let sub;
   if (i.status === "einstufung") sub = "Kurzer Einstufungstest mit 12 Aufgaben, ohne Note.";
-  else if (done) sub = i.status === "geschafft" ? "Geschafft! Dein Stern für heute ist da. ⭐" : "Fertig gerechnet. Schau dir dein Ergebnis an.";
+  else if (done) sub = i.status === "geschafft" ? "Geschafft! Dein Stern für heute ist da. ⭐" : "Fertig gerechnet. Mit der Nachbearbeitung im Ergebnis kannst du den Stern vielleicht noch holen.";
   else if (started) sub = `${i.done} von ${i.total} Aufgaben geschafft. Weiter so!`;
   else sub = [`${total} Aufgaben`, i.minutes ? `etwa ${i.minutes} Minuten` : null,
     `Stern ab ${Math.ceil(total * 0.8)} richtigen`].filter(Boolean).join(" · ");
   const go = async (e) => {
-    if (i.status === "einstufung" && !i.session_id) { location.hash = "#/mathe"; return; }
     if (i.session_id) { location.hash = `#/lernen/${i.session_id}`; return; }
     e.currentTarget.disabled = true;
     try { const v = await api("child/start", { method: "POST" }); location.hash = `#/lernen/${v.id}`; }
@@ -180,10 +185,11 @@ export async function viewStarsAll(root) {
   for (const b of rewardBanners(d.subjects)) root.append(b);
   root.append(h("div", { class: "card" }, h("h2", {}, "Meine Sterne"),
     h("p", { class: "muted" }, `Jedes Fach hat sein eigenes Sternenkonto. Pro Fach gibt es höchstens einen Stern am Tag. Bei 5 Sternen im selben Fach bekommst du einen ${names.reward}.`)));
-  for (const s of d.subjects) {
+  // 0.1.52: ausgeschaltete Fächer nur, wenn dort schon Sterne oder Belohnungen liegen
+  for (const s of d.subjects.filter((x) => x.enabled || x.balance || (x.open_rewards || []).length || x.redeemed.length)) {
     const card = h("div", { class: "card subject-stars" + (s.enabled ? "" : " off"), style: `border-left-color:${s.color};--c:${s.color}` },
       h("div", { class: "row" }, h("span", { class: "tile-ico", "aria-hidden": "true", html: icon(s.subject) }), h("h3", { style: { margin: 0 } }, s.subject_name),
-        h("span", { class: "spacer" }), h("span", { class: "muted small" }, s.enabled ? `${s.balance} Stern${s.balance === 1 ? "" : "e"}` : "kommt bald")),
+        h("span", { class: "spacer" }), h("span", { class: "muted small" }, `${s.balance} Stern${s.balance === 1 ? "" : "e"}${s.enabled ? "" : " · zurzeit aus"}`)),
       starRow(s.progress, s.goal, true),
       h("div", {}, s.text));
     const open = s.open_rewards || [];
@@ -203,10 +209,7 @@ export async function viewStarsAll(root) {
   }
   try {
     const b = await api("child/badges");
-    const got = b.badges.filter((x) => x.earned).length;
-    root.append(h("div", { class: "card" }, h("h2", {}, "Meine Abzeichen"),
-      h("p", { class: "muted" }, got ? `${got} von ${b.badges.length} gesammelt. Die grauen kannst du noch bekommen.` : "Hier sammelst du Abzeichen. Wie du sie bekommst, steht darunter."),
-      badgeGrid(b.badges)));
+    root.append(badgesCard(b));
     if (b.badges.some((x) => x.earned && !x.seen)) api("child/badges/seen", { method: "POST" }).catch(() => {});
   } catch { /* Abzeichen sind nur Zugabe */ }
 }
@@ -243,34 +246,45 @@ export async function pSubjects(root) {
     root.append(kb);
     klassenbuchCard(kb);
 
-    // Fächer
-    const sc = h("div", { class: "card" }, h("h2", {}, "Fächer"),
-      h("p", { class: "small muted" }, "Mathematik ist fest eingestellt. Die anderen Fächer lassen sich einschalten, sobald es für sie geprüfte Aufgaben gibt. Die Erfolgsregel sagt, wie viel Prozent richtig sein müssen, damit es einen Stern gibt."),
-      (v.hidden_by_grade || []).length ? h("p", { class: "small muted" }, `Nicht in dieser Klassenstufe und deshalb ausgeblendet: ${v.hidden_by_grade.join(", ")}. Die Klasse stellst du unter Einstellungen ein.`) : null);
-    for (const s of v.subjects) {
-      const pctIn = h("input", { type: "number", min: 50, max: 100, value: s.rules.success_pct ?? 80, style: { width: "5em" }, disabled: s.fixed });
-      const retry = h("input", { type: "checkbox", checked: s.rules.retry_counts !== false, disabled: s.fixed });
+    // Fächer (0.1.52: eine Zeile je Fach mit Schalter, Einzelheiten erst beim Antippen)
+    const change = async (id, body, msg) => {
+      try { const nv = await api(`parent/subjects/${id}`, { method: "PUT", body }); toast(msg); render(nv); }
+      catch (err) { toast(err.message); render(v); }
+    };
+    const subjectRow = (s) => {
+      const free = `${s.available} ${s.available === 1 ? "Aufgabe" : "Aufgaben"} freigegeben`;
+      const state = s.fixed ? "immer an, Pflicht" : !s.has_catalog ? "noch keine Aufgaben"
+        : !s.available ? "aus · noch kein Thema freigegeben" : s.enabled ? free : `aus · ${free}`;
+      const sw = s.fixed ? null : h("input", { type: "checkbox", role: "switch", class: "eb-switch", checked: s.enabled, disabled: !s.available && !s.enabled,
+        "aria-label": `${s.name} eingeschaltet`, title: s.available || s.enabled ? "" : "Erst im Aufgabenkatalog Themen freigeben",
+        onchange: (e) => { e.target.disabled = true; change(s.id, { enabled: e.target.checked }, `${s.name} ist ${e.target.checked ? "an" : "aus"}`); } });
       const color = h("input", { type: "color", value: s.color });
-      const on = h("input", { type: "checkbox", checked: s.enabled, disabled: s.fixed || (!s.available && !s.enabled),
-        title: s.available || s.enabled ? "" : "Erst im Aufgabenkatalog Themen freigeben" });
-      const save = async () => {
-        const body = { color: color.value, enabled: on.checked };
-        if (!s.fixed) Object.assign(body, { success_pct: Number(pctIn.value), retry_counts: retry.checked });
-        try { const nv = await api(`parent/subjects/${s.id}`, { method: "PUT", body }); toast("Gespeichert"); render(nv); } catch (err) { toast(err.message); }
-      };
-      sc.append(h("div", { class: "topic" },
-        h("div", { class: "row" }, h("span", { class: "subject-dot", style: { background: s.color } }), h("strong", {}, `${emoji(s.id)} ${s.name}`),
-          h("span", { class: "badge " + (s.enabled ? "ok" : "") }, s.enabled ? "an" : s.available ? "aus" : s.has_catalog ? "noch kein Thema freigegeben" : "noch keine Aufgaben"),
-          s.has_catalog ? h("a", { class: "btn sm soft", href: `#/eltern/katalog/${s.id}` }, `Aufgabenkatalog (${s.available} freigegeben)`) : null,
-          s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
-          s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
-        s.fixed
-          ? h("p", { class: "small muted" }, "Immer an und Pflicht. Montag bis Donnerstag wählt Lernorbit die Zahl nach Lernstand (meist 30 bis 45 Minuten, ab 45 Minuten darf das Kind aufhören, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).")
-          : h("div", { class: "row small" }, h("label", {}, on, " eingeschaltet"), h("label", {}, "Stern ab ", pctIn, " % richtig"),
-            h("label", {}, retry, " Nachbearbeitung zählt")),
-        h("div", { class: "row small" }, h("label", {}, "Farbe ", color), h("button", { class: "btn sm soft", onclick: save }, "Speichern"))));
-    }
-    root.append(sc);
+      const pctIn = h("input", { type: "number", min: 50, max: 100, value: s.rules.success_pct ?? 80, style: { width: "5em" } });
+      const retry = h("input", { type: "checkbox", checked: s.rules.retry_counts !== false });
+      const more = h("details", { class: "eb-subject-more", open: openSubjects.has(s.id), ontoggle: (e) => { openSubjects[e.target.open ? "add" : "delete"](s.id); } },
+        h("summary", {}, h("span", { class: "subject-dot", style: { background: s.color } }),
+          h("span", { class: "eb-subject-name" }, h("strong", {}, `${emoji(s.id)} ${s.name}`), h("span", { class: "small muted" }, state))),
+        h("div", { class: "eb-subject-body" },
+          h("div", { class: "row" },
+            s.has_catalog ? h("a", { class: "btn sm soft", href: `#/eltern/katalog/${s.id}` }, "Aufgabenkatalog") : null,
+            s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/themen" }, "Mathe-Themen") : null,
+            s.id === "mathe" ? h("a", { class: "btn sm soft", href: "#/eltern/wochenplan" }, "Mathe-Wochenplan") : null),
+          s.fixed ? h("p", { class: "small muted" }, "Montag bis Donnerstag wählt Lernorbit die Zahl nach Lernstand (meist 30 bis 45 Minuten, Stern ab 80 % richtig), freitags Lernzielkontrolle mit 20 (Stern ab 16).") : null,
+          h("div", { class: "row small" },
+            s.fixed ? null : h("label", {}, "Stern ab ", pctIn, " % richtig"),
+            s.fixed ? null : h("label", {}, retry, " Nachbearbeitung zählt"),
+            h("label", {}, "Farbe ", color),
+            h("button", { class: "btn sm soft", type: "button", onclick: () => change(s.id, s.fixed ? { color: color.value }
+              : { color: color.value, success_pct: Number(pctIn.value), retry_counts: retry.checked }, "Gespeichert") }, "Speichern"))));
+      return h("div", { class: "eb-subject" }, more, sw);
+    };
+    const active = v.subjects.filter((s) => s.enabled), rest = v.subjects.filter((s) => !s.enabled);
+    root.append(h("div", { class: "card" }, h("h2", {}, "Fächer"),
+      h("p", { class: "small muted" }, "Tippe auf ein Fach für Aufgabenkatalog, Sternregel und Farbe."),
+      active.map(subjectRow),
+      rest.length ? h("details", { class: "eb-subject-rest", open: showRest, ontoggle: (e) => { if (e.target.classList.contains("eb-subject-rest")) showRest = e.target.open; } },
+        h("summary", {}, `Weitere Fächer (${rest.length})`), rest.map(subjectRow)) : null,
+      (v.hidden_by_grade || []).length ? h("p", { class: "small muted" }, `Nicht in dieser Klassenstufe: ${v.hidden_by_grade.join(", ")}. Die Klasse stellst du unter Einstellungen ein.`) : null));
 
     // Lernplan: jetzt gültig oder (wenn vorgemerkt) der Plan ab dem nächsten Stichtag
     const nextDay = v.pending.length ? v.pending.map((x) => x.valid_from).sort().slice(-1)[0] : null;
@@ -282,7 +296,8 @@ export async function pSubjects(root) {
     };
     const grid = {};
     const head = h("tr", {}, h("th", {}, "Fach"), v.weekdays.map((w) => h("th", {}, w.slice(0, 2))));
-    const rows = v.subjects.map((s) => {
+    // 0.1.52: nur eingeschaltete Fächer; die Pläne der anderen bleiben gespeichert
+    const rows = active.map((s) => {
       const plan = planOf(s);
       grid[s.id] = plan.map((d) => ({ ...d }));
       const autoLine = s.fixed && s.auto && s.auto.auto
@@ -309,14 +324,15 @@ export async function pSubjects(root) {
       h("option", { value: "morgen" }, "ab morgen"), h("option", { value: "sofort" }, "sofort (heute)"),
       h("option", { value: "naechste_woche", selected: planView === "naechste" }, "ab nächster Woche"));
     const savePlan = async () => {
-      const plans = Object.fromEntries(v.subjects.filter((s) => !s.fixed).map((s) => [s.id, grid[s.id]]));
+      const plans = Object.fromEntries(active.filter((s) => !s.fixed).map((s) => [s.id, grid[s.id]]));
       try { const nv = await api("parent/lernplan", { method: "PUT", body: { plans, ab: ab.value } }); toast("Lernplan gespeichert"); render(nv); } catch (err) { toast(err.message); }
     };
     const pc = h("div", { class: "card scroll" }, h("h2", {}, "Lernplan"),
-      h("p", { class: "small muted" }, (v.auto_count
+      h("p", { class: "small muted" }, "An welchen Wochentagen ein Fach drankommt. Nur Mathe ist Pflicht, alle anderen Fächer bringen freiwillige Extra-Sterne."),
+      h("details", { class: "eb-help" }, h("summary", {}, "Wie wählt Lernorbit die Aufgabenzahl?"), h("p", { class: "small muted" }, (v.auto_count
         ? "An welchen Wochentagen ein Fach drankommt. Wie viele Aufgaben es sind, entscheidet Lernorbit selbst nach dem Lernstand der letzten 4 Wochen: sicher und stabil 4, gut 5, meistens richtig 6, unsicher 8, viele Fehler 10 (zuletzt schwächer +2, viel im Fehlerheft +1, höchstens 12). "
         : "Wie viele Aufgaben an welchem Wochentag kommen. ")
-        + "Nur Mathe ist Pflicht: Montag bis Donnerstag nach Lernstand (mindestens 30, höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest, sicher und stabil 30 Minuten bis viele Fehler 45 Minuten, die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl; wer sicher ist und schnell löst, ist auch früher fertig: dann reichen 15 Aufgaben, bei „klappt gut“ 20; schwache Themen zuerst, sichere zum Warmwerden und zum Schluss), freitags 20 Aufgaben. Alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer kommen erst, wenn sie eingeschaltet sind."),
+        + "Nur Mathe ist Pflicht: Montag bis Donnerstag nach Lernstand (mindestens 30, höchstens 45 Minuten: Der Lernstand legt die Übungszeit fest, sicher und stabil 30 Minuten bis viele Fehler 45 Minuten, die gemessene Zeit je Aufgabe ergibt die Aufgabenzahl; wer sicher ist und schnell löst, ist auch früher fertig: dann reichen 15 Aufgaben, bei „klappt gut“ 20; schwache Themen zuerst, sichere zum Warmwerden und zum Schluss), freitags 20 Aufgaben. Alle anderen Fächer sind freiwillig: Wer sie macht, sammelt dort Extra-Sterne. Für jedes Fach gibt es höchstens einen Stern am Tag. Ausgeschaltete Fächer stehen erst hier, wenn sie eingeschaltet sind.")),
       nextDay ? h("div", { class: "row" },
         h("button", { class: "btn sm " + (planView === "jetzt" ? "" : "soft"), onclick: () => { planView = "jetzt"; render(v); } }, "Gilt jetzt"),
         h("button", { class: "btn sm " + (planView === "naechste" ? "" : "soft"), onclick: () => { planView = "naechste"; render(v); } }, `Ab ${fmtDate(nextDay, true)}`)) : null,
@@ -332,7 +348,7 @@ export async function pSubjects(root) {
           render(await api("parent/lernwelt")); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
         " Mathe Montag bis Donnerstag nach Lernstand (30 bis 45 Minuten)"),
       h("table", { class: "plan-grid" }, h("thead", {}, head), h("tbody", {}, rows)),
-      h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")));
+      active.some((s) => !s.fixed) ? h("div", { class: "row", style: { marginTop: "10px" } }, "Gilt ", ab, h("button", { class: "btn sm", onclick: savePlan }, "Lernplan speichern")) : null);
     if (v.pending.length) {
       const nm = Object.fromEntries(v.subjects.map((s) => [s.id, s.name]));
       pc.append(h("p", { class: "small muted" }, "Vorgemerkt: " + v.pending.map((x) => `${nm[x.subject]} ab ${fmtDate(x.valid_from, true)}`).join(", ")));

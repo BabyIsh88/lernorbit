@@ -251,7 +251,7 @@ def child_badges(u: User = Depends(child_or_parent)):
     from . import badges, review
     m = mw()
     from . import katalog
-    return {"badges": badges.catalog(m), "fehlerheft": review.summary(m), "fach_fehlerheft": katalog.fh_summary(m)}
+    return {"badges": badges.catalog(m), "next": badges.next_up(m), "fehlerheft": review.summary(m), "fach_fehlerheft": katalog.fh_summary(m)}
 
 
 @app.post("/api/child/badges/seen")
@@ -369,7 +369,10 @@ def child_lernwelt(u: User = Depends(child_or_parent)):
     """Startseite von Lernorbit: Tagesplan über alle Fächer und die Sternenkonten."""
     from . import badges, goals, lernwelt, rueckblick
     m = mw()
-    return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(), "name": m.name_for(u.id, u.label),
+    t = m.today_state()
+    return {"plan": lernwelt.today_plan(m), "subjects": m.stars_all(),
+            "mathe": {"carry": t.get("carry"), "extras": t.get("extras") or []},   # 0.1.52: statt der Mathe-Zwischenseite
+            "name": m.name_for(u.id, u.label),
             "badges_unseen": badges.unseen(m), "goals": goals.week_goals(m),
             "rueckblick": rueckblick.week_review(m),   # 0.1.35: Wochenrückblick
             "woche": rueckblick.week_strip(m),         # 0.1.36: Wochenstreifen Mo–Fr

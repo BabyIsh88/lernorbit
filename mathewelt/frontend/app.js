@@ -3,8 +3,8 @@
 
 import { api, h, names } from "./core.js";
 import { icon } from "./icons.js";
-import { viewLearn, viewProgress, viewStart } from "./child.js";
-import { viewBlitz, viewBlitzRound } from "./blitz.js";
+import { viewLearn, viewProgress, viewUeben } from "./child.js";
+import { viewBlitzRound } from "./blitz.js";
 import { pSubjects, viewLernwelt, viewStarsAll } from "./lernwelt.js";
 import { pKatalog, pReviews, viewFach } from "./fach.js";
 import { pGrades, pOverview, pPlan, pReports, pResults, pSession, pSettings, pStars, pTopics, parentNav } from "./parent.js";
@@ -14,7 +14,7 @@ let me = null;
 
 const CHILD_TABS = [
   ["start", "🏠", "Start"],
-  ["blitz", "⚡", "Blitzrunde"],
+  ["ueben", "✏️", "Üben"],
   ["sterne", "⭐", "Meine Sterne"],
   ["fortschritt", "📈", "Mein Fortschritt"],
 ];
@@ -44,13 +44,12 @@ async function renderChild(parts, root) {
   root.append(main);
   if (page === "lernen" && id) await viewLearn(main, Number(id));
   else if (page === "blitz" && id) await viewBlitzRound(main, Number(id));
-  else if (page === "blitz") await viewBlitz(main);
+  else if (page === "ueben" || page === "blitz") await viewUeben(main);
   else if (page === "sterne") await viewStarsAll(main);
   else if (page === "fortschritt") await viewProgress(main);
-  else if (page === "mathe") await viewStart(main);
   else if (page === "fach" && id) await viewFach(main, id);
   else await viewLernwelt(main);
-  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page === "mathe" || page === "fach" ? "start" : page || "start"));
+  if (page !== "lernen" && !(page === "blitz" && id)) root.append(childTabbar(page === "blitz" ? "ueben" : CHILD_TABS.some(([t]) => t === page) ? page : "start"));
 }
 
 async function renderParent(parts, root) {

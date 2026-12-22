@@ -411,6 +411,45 @@ def describe(mw, code: str, row=None) -> dict:
             "seen": bool(row["seen"]) if row else False}
 
 
+# 0.1.52: Abzeichen, die sich zählen lassen: Kennung -> (Wert aus _stats, Ziel). Dieselben Grenzen wie in earned_codes.
+COUNTED: dict[str, tuple[str, int]] = {
+    "erster_stern": ("stars", 1), "sterne_10": ("stars", 10), "sterne_25": ("stars", 25), "sterne_50": ("stars", 50),
+    "sterne_100": ("stars", 100),
+    "serie_3": ("best_streak", 3), "serie_5": ("best_streak", 5), "serie_10": ("best_streak", 10),
+    "serie_20": ("best_streak", 20), "serie_30": ("best_streak", 30), "serie_50": ("best_streak", 50),
+    "fehlerheft_1": ("fixed", 1), "fehlerheft_10": ("fixed", 10), "fehlerheft_25": ("fixed", 25),
+    "fehlerheft_50": ("fixed", 50), "fehlerheft_100": ("fixed", 100),
+    "aufgaben_100": ("solved", 100), "aufgaben_500": ("solved", 500), "aufgaben_2000": ("solved", 2000),
+    "aufgaben_5000": ("solved", 5000), "aufgaben_1000": ("solved_math", 1000),
+    "blitz_15": ("blitz", 15), "blitz_25": ("blitz", 25),
+    "blitz_runden_10": ("rounds", 10), "blitz_runden_25": ("rounds", 25), "blitz_runden_50": ("rounds", 50),
+    "wochenziel_1": ("goal_weeks", 1), "wochenziel_4": ("goal_weeks", 4), "wochenziel_10": ("goal_weeks", 10),
+    "wochenziel_20": ("goal_weeks", 20),
+    "lerntage_10": ("learn_days", 10), "lerntage_30": ("learn_days", 30), "lerntage_100": ("learn_days", 100),
+    "lerntage_200": ("learn_days", 200),
+    "katalog_100": ("solved_cat", 100), "katalog_500": ("solved_cat", 500), "katalog_1000": ("solved_cat", 1000),
+    "probe_1": ("probes", 1), "probe_3": ("probes", 3), "probe_5": ("probes", 5),
+    "fehlerfrei": ("flawless", 1), "fehlerfrei_5": ("flawless", 5),
+}
+
+
+def next_up(mw, limit: int = 3) -> list[dict]:
+    """Die nächsten erreichbaren Abzeichen mit Stand: am weitesten fortgeschritten zuerst, je Art nur eines."""
+    have = {r["code"] for r in mw.db.q("SELECT code FROM badges")}
+    st = _stats(mw)
+    st["best_streak"] = st["streak"]  # der Weg zur nächsten Serie beginnt bei der laufenden, nicht bei der besten
+    best: dict[str, tuple] = {}
+    for pos, (code, (key, goal)) in enumerate(COUNTED.items()):
+        if code in have:
+            continue
+        now = min(int(st[key]), goal - 1)
+        cand = (-now / goal, goal, pos, code, now)
+        if key not in best or cand < best[key]:
+            best[key] = cand
+    return [{**describe(mw, code), "have": now, "goal": goal}
+            for _, goal, _, code, now in sorted(best.values())[:limit]]
+
+
 def catalog(mw) -> list[dict]:
     """Alle Abzeichen: verdiente zuerst, dann die noch offenen (auch Profi für aktive Themen)."""
     rows = {r["code"]: r for r in mw.db.q("SELECT * FROM badges ORDER BY earned_at")}

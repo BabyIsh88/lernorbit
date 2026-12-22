@@ -257,6 +257,24 @@ export function badgeGrid(list) {
     badgeSVG(b, 60), h("div", { class: "bname" }, b.name), h("div", { class: "bhow" }, b.how))));
 }
 
+// 0.1.52: „Meine Abzeichen“ kurz: verdiente (neueste zuerst) und die drei nächsten, der Rest auf Wunsch
+export function badgesCard(d) {
+  const got = d.badges.filter((b) => b.earned).sort((a, b) => (a.earned_at < b.earned_at ? 1 : -1));
+  const next = d.next || [];
+  const codes = new Set(next.map((b) => b.code));
+  const rest = d.badges.filter((b) => !b.earned && !codes.has(b.code));
+  const card = h("div", { class: "card" }, h("h2", {}, "Meine Abzeichen"));
+  if (next.length) {
+    card.append(h("h3", {}, "Das schaffst du als Nächstes"), h("div", { class: "badge-next" }, next.map((b) =>
+      h("div", { class: "badge-new" }, badgeSVG(b, 48), h("div", { class: "bn-text" }, h("strong", {}, b.name), h("div", { class: "small muted" }, b.how),
+        h("div", { class: "row small" }, h("div", { class: "meter" }, h("i", { style: { width: `${Math.round(b.have / b.goal * 100)}%` } })), h("span", {}, `${b.have} von ${b.goal}`)))))));
+  }
+  card.append(h("h3", {}, got.length ? `Schon verdient (${got.length})` : "Schon verdient"),
+    got.length ? badgeGrid(got) : h("p", { class: "muted" }, "Noch keins. Das erste gibt es für deinen ersten Stern."));
+  if (rest.length) card.append(h("details", { class: "errtype" }, h("summary", {}, `Alle weiteren ansehen (${rest.length})`), badgeGrid(rest)));
+  return card;
+}
+
 // 0.1.35: Wochenrückblick ab Freitag nach der Kontrolle und am Wochenende – nur Ermutigung, keine Noten.
 export const DAY_MARK = { stern: ["★", "Stern"], geschafft: ["✓", "geschafft"], ausgefallen: ["–", "ausgefallen"],
   offen: ["·", "offen"], frei: ["☀", "frei"] };

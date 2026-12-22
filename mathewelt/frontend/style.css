@@ -261,8 +261,6 @@ label.inline { display: inline-flex; align-items: center; gap: 8px; }
 /* Blitzrunde */
 .blitz-hero { background: linear-gradient(135deg, #f59e0b, #ef4444); }
 .blitz-record { font-size: 2.4rem; font-weight: 800; margin: 4px 0 8px; }
-.blitz-teaser { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
-.blitz-teaser .big-ico { font-size: 2rem; }
 .blitz-clock { min-width: 64px; text-align: center; font-size: 1.8rem; font-weight: 800; border-radius: 14px;
   padding: 4px 10px; background: var(--brand-soft); color: var(--brand); font-variant-numeric: tabular-nums; }
 .blitz-clock.hurry { background: var(--bad-soft); color: var(--bad); }
@@ -552,7 +550,7 @@ h1, h2, h3 { letter-spacing: -.01em; }
 
 /* Tastatur-Fokus gut sichtbar, aber nicht beim Antippen */
 a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
-:is(.btn, .choice, .keypad button, .compare button, .tabbar a, .subject-tile, .mk-btn, .blitz-teaser, table.written td.cell):focus-visible {
+:is(.btn, .choice, .keypad button, .compare button, .tabbar a, .subject-tile, .mk-btn, table.written td.cell):focus-visible {
   outline: none; box-shadow: var(--focus);
 }
 summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
@@ -586,9 +584,6 @@ a.subject-tile::after { content: "›"; position: absolute; right: 16px; top: 16
 @keyframes star-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
 
 /* Teaser-Karten mit Pfeil */
-.blitz-teaser { transition: transform .15s var(--ease), box-shadow .15s var(--ease); min-height: 76px; }
-.blitz-teaser::after { content: "›"; margin-left: auto; font-size: 1.8rem; color: var(--muted); }
-@media (hover: hover) { .blitz-teaser:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); } }
 .today-card .progress { margin-top: 0; }
 
 /* Lernen: Kopf, Fortschritt, Aufgabe */
@@ -1183,3 +1178,30 @@ h1, h2, h3, .kpi, .btn, .tabbar a { letter-spacing: -.015em; }
   background: var(--card); border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line)); }
 :root[data-role="child"] .keypad button.op { background: color-mix(in srgb, var(--brand) 7%, var(--card)); }
 :root[data-role="child"] .answer { border-radius: 12px; }
+
+/* 0.1.52: Seite „Üben“ und kurze Abzeichenliste */
+.page-head { margin: 4px 4px 14px; }
+.page-head h2, .page-head p { margin: 0 0 4px; }
+.badge-next { display: grid; gap: 12px; margin-bottom: 18px; }
+.badge-next .bn-text { flex: 1; min-width: 0; }
+.badge-next .meter { flex: 1; height: 8px; }
+.badge-next .row { flex-wrap: nowrap; }
+.badge-next .badge-svg { animation: none; }
+
+/* 0.1.52: Fächer im Elternbereich, eine Zeile je Fach */
+.eb-subject { display: flex; align-items: flex-start; gap: 12px; border-top: 1px solid var(--line); }
+.eb-subject-more { flex: 1; min-width: 0; }
+.eb-subject-more > summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 0; cursor: pointer; list-style: none; }
+.eb-subject-more > summary::-webkit-details-marker { display: none; }
+.eb-subject-more > summary::after { content: "›"; margin-left: auto; font-size: 1.4rem; color: var(--muted); transition: transform .15s; }
+.eb-subject-more[open] > summary::after { transform: rotate(90deg); }
+.eb-subject-name { display: flex; flex-direction: column; min-width: 0; }
+.eb-subject-body { padding: 2px 0 14px 22px; }
+.eb-subject-rest { border-top: 1px solid var(--line); }
+.eb-subject-rest > summary { padding: 16px 0; cursor: pointer; color: var(--brand); font-weight: 600; }
+.eb-switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 48px; height: 28px; margin: 14px 0; padding: 0; border: 0; border-radius: 999px; background: var(--muted); cursor: pointer; transition: background .15s; }
+.eb-switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.eb-switch:checked { background: var(--ok); }
+.eb-switch:checked::after { transform: translateX(20px); }
+.eb-switch:disabled { opacity: .35; cursor: not-allowed; }
+.eb-switch:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
