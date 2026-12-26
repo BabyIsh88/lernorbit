@@ -3,6 +3,7 @@
 // oder den zweiten Schenkel ziehen). Geprüft wird immer auf dem Server, hier wird nur gezeichnet.
 
 import { h } from "./core.js";
+import { scaleBoard } from "./waage.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -410,6 +411,7 @@ export function boardView(task, state, onChange, initial = null) {
   try {
     if (b.kind === "numberline") return numberline(b, state, onChange, done, sol);
     if (b.kind === "coord") return coord(b, state, onChange, done, sol);
+    if (b.kind === "scale") return scaleBoard(task, onChange, done, sol);
     if (b.kind === "angle") return angleBoard(b, state, onChange, done, sol, false);
     if (b.kind === "angle_draw") return angleBoard(b, state, onChange, done, sol, true);
   } catch (err) { console.error(err); }

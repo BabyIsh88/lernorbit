@@ -303,7 +303,7 @@ def test_update_einer_017_datenbank_ergaenzt_neue_spalten(tmp_path, clock, ha):
 # ------------------------------------------------------------------ Wiederherstellung
 
 
-def test_wiederherstellung_ueber_die_api(client):
+def test_wiederherstellung_ueber_die_api(schultag, client):
     # Daten anlegen: Fach einschalten, Serie mit einem Fehler, ein Thema pausieren
     m = appmod.state.mw
     m.db.set_meta("placement_required", False)

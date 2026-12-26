@@ -274,6 +274,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   // 0.1.37: Ziehen und Setzen. Die Antwort entsteht direkt in der Zeichnung (Zahlenstrahl, Punkte, Winkel).
   const onBoard = ["numberline", "points", "angle"].includes(task.input);
   let ready = false;
+  const onScale = task.board?.kind === "scale";   // 0.1.55: Gleichungswaage, die Schritte dort sind der Rechenweg
   if (task.board) {
     const hist = task.history || [];
     const prev = hist.length ? hist[hist.length - 1].answer : null;
@@ -347,7 +348,7 @@ function renderTask(root, task, lastResult = null, probe = false) {
   left.append(fb);
   if (task.grid_blank && !done) left.append(selfGrid(task, probe));
   // 0.1.54: Rechenweg Zeile für Zeile bei Termen und Gleichungen
-  const work = task.lines && !done && mainInput ? workLines(task, { probe, answerInput: mainInput,
+  const work = task.lines && !onScale && !done && mainInput ? workLines(task, { probe, answerInput: mainInput,
     setAnswer: (v) => { st.text = v.replace(/−/g, "-"); mainInput.value = v.replace(/-/g, "−"); upd(); } }) : null;
   if (work) left.append(work.el);
   else if (done && task.work) left.append(h("div", { class: "worklines" }, h("h3", {}, "Dein Rechenweg"), workView(task.work, task.lines.start)));
@@ -443,7 +444,8 @@ function renderTask(root, task, lastResult = null, probe = false) {
     if (learn.sending) return;
     learn.sending = true;
     checkBtn.disabled = true;
-    const answer = onBoard ? st.board : textual ? { text: st.text, ...(work && work.lines().length ? { lines: work.lines() } : {}) } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
+    const lines = work ? work.lines() : (onScale && st.board?.lines) || [];
+    const answer = onBoard ? st.board : textual ? { text: st.text, ...(lines.length ? { lines } : {}) } : task.input === "remainder" ? { q: st.q, r: st.r } : { choice: st.choice };
     try {
       const r = await api(`child/task/${task.id}/answer`, { method: "POST", body: { answer, attempt_no: task.attempts + 1 } });
       if (r.duplicate) { await reload(); return; }

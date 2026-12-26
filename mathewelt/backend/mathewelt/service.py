@@ -121,6 +121,9 @@ ERROR_LABELS = {
     "wrong_scale": "falsche Skala am Geodreieck",
     "reflex_inner": "Winkel auf der falschen Seite gemessen",
     "frac_flipped": "Zähler und Nenner vertauscht",
+    # 0.1.55: Gleichungswaage
+    "not_divided": "am Ende nicht geteilt",
+    "not_removed": "Zahl beim x nicht zuerst weggenommen",
 }
 
 # Was hinter einem Fehler meistens steckt und wie man zu Hause helfen kann (Elternübersicht)
@@ -147,12 +150,14 @@ ERROR_TIPS = {
     "wrong_scale": "Am Geodreieck an der falschen Skala abgelesen. Vor dem Ablesen fragen: spitz oder stumpf?",
     "reflex_inner": "Beim überstumpfen Winkel nur die andere Seite gemessen. Danach 360° minus diesen Wert rechnen.",
     "frac_flipped": "Zähler und Nenner vertauscht. Mit einer Pizza erklären: Nenner = Stücke insgesamt, Zähler = genommene Stücke.",
+    "not_divided": "Richtig umgeformt, aber der letzte Schritt fehlt: aus 3x = 6 wird durch Teilen x = 2.",
+    "not_removed": "Zu früh geteilt. Erst auf beiden Seiten die Zahl wegnehmen, die beim x steht, dann teilen.",
 }
 
 GRADES = [(19, "sehr gut"), (16, "gut"), (13, "befriedigend"), (10, "ausreichend"), (6, "mangelhaft"), (0, "ungenügend")]
 
 
-APP_VERSION = "0.1.54"
+APP_VERSION = "0.1.55"
 
 
 class MathError(Exception):
@@ -273,10 +278,12 @@ def _work(data: dict, attempts: list[dict]) -> dict | None:
 
 
 def _board_solution(data: dict) -> dict | None:
-    """Richtige Lösung für die Zeichnung (nur für fertige Aufgaben): Teilstrich, Punkte oder Winkel."""
+    """Richtige Lösung für die Zeichnung (nur für fertige Aufgaben): Teilstrich, Punkte, Winkel oder Paketgewicht."""
     if not data.get("board"):
         return None
     a = data["answer"]
+    if data["board"]["kind"] == "scale":
+        return {"x": int(a["value"])}
     if a["type"] == "numberline":
         return {"tick": int((F(a["value"]) - F(a["min"])) / F(a["step"]))}
     if a["type"] == "points":

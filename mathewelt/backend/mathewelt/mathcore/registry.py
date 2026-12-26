@@ -48,6 +48,7 @@ class Task:
     #   {"kind": "coord", "min": -6, "max": 6, "points": [...], "lines": [["A", "B"]], "place": ["A'"]}
     #   {"kind": "angle", "deg": 65, "rot": 20, "tool": "fixed"}  Winkel messen mit Geodreieck
     #   {"kind": "angle_draw", "rot": 20, "tool": "vertex"}       Winkel zeichnen
+    #   {"kind": "scale", "left": {"x": 3, "n": 4}, "right": {"x": 0, "n": 10}}  Gleichungswaage (gen_waage.py)
     board: dict | None = None
     # 0.1.54: Rechenweg Zeile für Zeile (rechenweg.py): {"kind": "term" | "equation", "start": "3x + 4 = 10"}
     lines: dict | None = None
