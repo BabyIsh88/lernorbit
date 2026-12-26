@@ -14,7 +14,7 @@ from mathewelt.service import MathError
 EQ = {"kind": "equation", "start": "3x + 9 = 18"}
 TERM = {"kind": "term", "start": "2(x + 4) − 3(4x + 6)"}
 LINE_GENS = ("term.zusammenfassen", "term.ausmultiplizieren", "term.binomisch", "term.ausklammern", "term.gleichartig",
-             "term.minusklammer", "gl.einfach", "gl.beidseitig", "gl.klammern")
+             "term.minusklammer", "gl.einfach", "gl.beidseitig", "gl.klammern", "gl.waage")
 
 
 def run(spec, lines, final=True, form="simplified"):
@@ -293,7 +293,7 @@ def test_sheet_rejects(mw, kw):
 
 # ---------------------------------------------------------------- Rechte
 
-def test_child_cannot_open_parent_pages(tmp_path, monkeypatch):
+def test_child_cannot_open_parent_pages(schultag, tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
     from mathewelt import app as appmod, auth
     pid, cid = "a1" * 16, "c3" * 16

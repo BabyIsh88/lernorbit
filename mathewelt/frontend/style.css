@@ -1318,3 +1318,25 @@ h1, h2, h3, .kpi, .btn, .tabbar a { letter-spacing: -.015em; }
   .sheet-meta { justify-items: end; }
   .sheet-solutions { break-before: page; margin: 0; padding: 0; border: 0; }
 }
+
+/* ---------------------------------------------------------------- 0.1.55: Gleichungswaage */
+.board-scale { max-width: 720px; margin: 0 auto; touch-action: manipulation; }
+.scale-plate, .scale-foot { fill: var(--muted); }
+.scale-beam line, .scale-post { stroke: var(--muted); stroke-width: 7; stroke-linecap: round; }
+.scale-box { fill: var(--brand); stroke: var(--card); stroke-width: 1.5; }
+.scale-box-text { fill: #fff; font-size: 20px; font-weight: 800; pointer-events: none; }
+.scale-ball { fill: var(--warn); stroke: var(--card); stroke-width: 1.5; }
+.scale .scale-items { cursor: pointer; }
+.scale-msg { margin: 10px 0; font-weight: 600; min-height: 1.5em; }
+.scale-msg.open, .scale-msg.warn { color: var(--warn); }
+.scale-msg.ok { color: var(--ok); }
+.scale-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.scale-side.all { grid-column: 1 / -1; }
+.scale-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.scale-btns .btn.sm { min-width: 52px; min-height: 44px; }
+.scale-eqs { list-style: none; margin: 14px 0 4px; padding: 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.scale-eqs li { display: flex; gap: 16px; padding: 3px 0; color: var(--muted); }
+.scale-eqs li.now { color: var(--ink); font-weight: 700; font-size: 1.3rem; }
+.scale-eqs li.off { color: var(--warn); }
+.scale-op { color: var(--brand); font-weight: 600; }
+@media (max-width: 520px) { .scale-btns { gap: 6px; } .scale-btns .btn.sm { min-width: 46px; padding-inline: 6px; } }

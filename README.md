@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.54-6d4aff"></a>
+  <a href="mathewelt/CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-0.1.55-6d4aff"></a>
   <a href="LICENSE"><img alt="Lizenz GPL-3.0" src="https://img.shields.io/badge/Lizenz-GPL--3.0-0a7bbb"></a>
   <img alt="Home Assistant App" src="https://img.shields.io/badge/Home%20Assistant-App-41BDF5?logo=homeassistant&amp;logoColor=white">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&amp;logoColor=white">
@@ -45,7 +45,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 |---|---|
 | Lehrplan | Thüringen, Gymnasium, Klasse 5–12 (Regelschule und weitere Bundesländer geplant) |
 | Fächer | 20 Fächer: Mathematik (Klasse 5–12); Deutsch, Englisch, Französisch, Latein, Russisch, Spanisch, Italienisch, Geschichte, Geografie, Ethik, Musik, Medienbildung und Informatik, Chemie, Physik mit Astronomie, Biologie (Aufgaben bis Klasse 12, Musik und MBI bis 10); Mensch – Natur – Technik (5/6); Sozialkunde, Wirtschaft und Recht, Informatik (9 bis 12). Es erscheinen nur die Fächer der eingestellten Klasse |
-| Aufgaben | Mathe: 149 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 24.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 54 Aufgabenarten mit Zufallswerten |
+| Aufgaben | Mathe: 150 Aufgabentypen, jedes Mal neue Zahlen. Andere Fächer: über 24.000 geprüfte Aufgaben, mindestens 24 je Thema, neue Themen 48, dazu 54 Aufgabenarten mit Zufallswerten |
 | Motivation | Sterne je Fach, 5 Sterne = Belohnungstag (nur Eltern genehmigen), Wochenziele, 77 Abzeichen plus je Fach zehn eigene |
 | Unterricht | Lehrstoff der Woche von Hand oder optional aus dem EduPage-Klassenbuch; neuer Stoff bekommt einen festen Teil des Tagestrainings |
 | Eltern | Jede Eingabe, Fehlerarten, Fehlerheft, Wochenberichte, Schulnoten, Sicherung |
@@ -68,7 +68,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 - **Rechnen wie im Heft.** Schriftliches Malnehmen und Teilen direkt im Rechenkästchen, die App zeigt auf Wunsch das erste falsche Kästchen. Terme und Gleichungen gehen Zeile für Zeile, die App zeigt, in welcher Zeile etwas nicht mehr stimmt.
 - **Üben auf Papier.** Zu jedem Thema ein Arbeitsblatt mit Lösungsseite drucken oder als PDF speichern.
 - **20 Fächer, viel Abwechslung.** Über 24.000 geprüfte Aufgaben von Deutsch und Englisch über Latein, Französisch, Geschichte und Chemie bis Informatik, mit Karten, Bildern und eigenen Lesetexten. Angezeigt werden nur die Fächer, die zur Klasse passen. Dazu 51 Aufgabenarten mit Zufallswerten wie in Mathe (Dichte, Ohmsches Gesetz, molare Masse, Maßstab, Ortszeit, Leitformen, Konjunktiv und mehr), die jedes Mal neue Zahlen oder Wörter bringen. Die App nimmt zuerst Aufgaben, die das Kind noch nie oder am längsten nicht gesehen hat.
-- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 149 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
+- **Mathe von Klasse 5 bis 12, passend zum Unterricht.** 150 Aufgabentypen in 26 Themen, je drei Schwierigkeitsstufen, die sich von selbst anpassen.
 - **Eltern sehen, wo es hakt.** Jede Eingabe, jede Bearbeitungszeit, erkannte Fehlermuster mit Beispielen und Tipps, ein Wochenbericht mit allen Fächern und der Vergleich mit den echten Schulnoten.
 - **Passend zum Unterricht.** „Lehrstoff der Woche“ eintragen (im Elternbereich oder über ein Textfeld in Home Assistant), und genau das bekommt einen festen Teil des Tagestrainings (Standard ein Viertel, einstellbar).
 - **Lehrstoff aus dem EduPage-Klassenbuch (optional).** Lernorbit liest, was im Schuljahr im Unterricht dran war, ordnet es den Themen zu und schlägt sie zum Freischalten vor oder schaltet sie selbst frei. In Mathe macht Lernorbit freitags einen Wochenvorschlag (Schwerpunkt und Wiederholung), den die Eltern genehmigen; den Lernplan der anderen Fächer schlägt die App nach dem Stundenplan vor. In den anderen Fächern verteilt Lernorbit die Aufgaben selbst: was gerade dran war, kommt öfter, älterer Stoff seltener. Lektüren und Organisatorisches erkennt die App und macht daraus keine Aufgaben.
@@ -158,7 +158,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Neu anfangen | Eltern können den Lernverlauf löschen (Themen und Einstellungen bleiben, Sterne wahlweise). Danach startet wieder der Einstufungstest, vorher wird automatisch gesichert |
 | Klasse | Eltern wählen die Klasse (5–12), dann sind genau die passenden Themen aktiv, auf Wunsch mit Wiederholung der Vorklasse. Einzelne Themen lassen sich frei dazu- oder abwählen. |
 | Noch nicht im Unterricht | Das Kind kann eine Aufgabe über das Menü „⋯“ als „Hatten wir noch nicht“ melden, in Mathe und in allen anderen Fächern. Sie wird ersetzt und zählt nicht, das Unterthema pausiert, bis die Eltern es wieder freigeben. Im Tagestraining bis zu 3-mal pro Serie, im Einstufungstest ohne Grenze. |
-| Aufgaben | 149 Aufgabentypen in 26 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
+| Aufgaben | 150 Aufgabentypen in 26 Themen, je 3 Schwierigkeitsstufen (siehe unten) |
 | Prüfung | exakt und deterministisch: Brüche, gemischte Zahlen, Dezimalzahlen mit Komma, Terme (3x² − 2x + 1 = 1 − 2x + 3x²), Stammfunktionen mit beliebiger Konstante, mehrere Lösungen und Vektoren (3; −2), gerundete Ergebnisse. Mit Fehlerdiagnose, keine KI-Bewertung |
 | Hilfe | bis 3 Versuche, Hinweis nach dem 1. Fehler, Rechenweg nach dem 2. zum Durchklicken. Schriftliches Malnehmen und Teilen Ziffer für Ziffer im Kästchenraster wie im Heft (mit Merkzahlen, Überträgen, Teilen–Malnehmen–Abziehen–Herunterholen), Brüche und gemischte Zahlen mit jedem Zwischenschritt. Das Ergebnis erscheint erst nach dem letzten Versuch. Nachbearbeitung am selben Tag |
 | Rechenkästchen | Schriftliche Aufgaben selbst im Kästchenraster rechnen. „Kästchen prüfen“ zählt nicht als Versuch und markiert nur das erste falsche Kästchen |
@@ -177,6 +177,7 @@ anderen Fächern die hinterlegte, geprüfte Lösung. Nie eine KI.
 | Wochenziele | Automatisch aus dem Lernstand: Mathe-Sterne der Woche, je eingeschaltetem Fach so viele Sterne wie Lerntage im Plan als Bonusziel (freiwillig, zählt nicht für „alle geschafft“; ab 4 Tagen darf einer fehlen), Fehlerheft-Aufgaben aller Fächer richtig wiederholen, Aufgaben aus dem Lehrstoff der Woche, Blitzrunden. Auf der Startseite, im Elternbereich und als Sensor |
 | Wochenrückblick für das Kind | Ab Freitag nach der Lernzielkontrolle und am Wochenende auf der Startseite: Lerntage Mo–Fr (Stern, geschafft, ausgefallen, frei), Aufgaben und Sterne der Woche, Ergebnis der Kontrolle, was besser geworden ist (mind. 15 Prozentpunkte zur Vorwoche), was schon richtig gut klappt, was nächste Woche weiter geübt wird, neue Abzeichen. Keine Noten, nur Ermutigung; in Ferienwochen ohne Übung nicht sichtbar ([Bild](docs/bilder/wochenrueckblick-vorschau.png)) |
 | Ziehen und Setzen | Aufgaben zum Anfassen: Zahlen auf dem Zahlenstrahl setzen, Punkte im Koordinatensystem setzen, spiegeln und verschieben, Winkel mit einem drehbaren Geodreieck messen und zeichnen. Erkennt typische Fehler (x und y vertauscht, falsche Skala am Geodreieck) und zeigt danach die richtige Lage |
+| Gleichungswaage (ab 0.1.55) | Gleichungen wie 5x + 4 = 2x + 10 liegen als Pakete und Kugeln auf einer Waage. Nimmt das Kind nur auf einer Seite etwas weg, kippt sie, bis auf der anderen Seite dasselbe fehlt; am Ende teilt es beide Seiten. Jeder Schritt steht darunter als Gleichung, geprüft wird die eingetragene Lösung ([Bild](docs/bilder/gleichungswaage.png)) |
 | Ferien-Fitness | An Ferientagen Mo–Fr eine freiwillige Mini-Runde Mathe (Standard 10 Minuten, einstellbar 5/10/15 oder aus), teils aus dem Fehlerheft. Kein Stern, keine Pflicht, eigene Abzeichen |
 | Blitzrunde | freiwilliges Einmaleins auf Zeit, ohne Sterne; mit der Probe-Klassenarbeit im Reiter „Üben“ |
 | Wochenstreifen | An Lerntagen in der Begrüßung: Mo–Fr mit Stern, Haken, heute, ausgefallen oder frei, dazu die Mathesterne und wie viele noch bis zur Belohnung fehlen. Freitags nach der Kontrolle und am Wochenende übernimmt der Wochenrückblick ([Bild](docs/bilder/wochenstreifen-wunschtag.png)) |
@@ -232,7 +233,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11, Musi
 | Deutsch | Präteritum, Perfekt/Plusquamperfekt/Futur I, Leitformen, Konjunktiv I und II, Steigerung, Aktiv → Passiv, Satzglieder, Wortarten, Personalpronomen, Komma bei Nebensätzen |
 | Musik | Noten im Violin- und Bassschlüssel lesen, auch mit Hilfslinien und Vorzeichen (0.1.53) |
 
-### Mathematik (149 Aufgabentypen)
+### Mathematik (150 Aufgabentypen)
 
 | Klasse | Thema | Beispiele |
 |---|---|---|
@@ -247,7 +248,7 @@ einzeln sperren. Physik 17, Chemie 10, Geografie 8, Biologie 5, Deutsch 11, Musi
 | 7 | Zuordnungen | Proportional, antiproportional erkennen, Dreisatz (auch zusammengesetzt), Wertetabellen mit Lücken, Graph, Preisvergleich, Rezepte |
 | 7–8 | Prozentrechnung | Prozentwert, Grundwert, Prozentsatz, Rabatt, Zinsen |
 | 7–8 | Terme | Aufstellen aus Text, Term und Text, Figuren, Wertetabellen, Minusklammer, Zusammenfassen, Ausmultiplizieren, Ausklammern, binomische Formeln (ab 8) |
-| 7–9 | Lineare Gleichungen | ax + b = c, x auf beiden Seiten, Klammern, Zahlenrätsel |
+| 7–9 | Lineare Gleichungen | ax + b = c, x auf beiden Seiten, Klammern, Zahlenrätsel, Gleichungswaage |
 | 8–9 | Lineare Funktionen | Steigung, Funktionswert, Nullstelle, Funktionsgleichung aufstellen |
 | 8–9 | Kreis und Zylinder | Umfang, Fläche, Volumen, Oberfläche |
 | 9–10 | Potenzen und Wurzeln | Potenzgesetze, Zehnerpotenzen, Quadratwurzeln |

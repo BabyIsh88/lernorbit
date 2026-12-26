@@ -42,6 +42,13 @@ def ha():
 
 
 @pytest.fixture
+def schultag(monkeypatch):
+    """Tests über die API: fester Montag, sonst schlagen sie am Wochenende und in den Ferien fehl (lernfrei)."""
+    from mathewelt import app as appmod
+    monkeypatch.setattr(appmod, "Clock", lambda: FixedClock(datetime(2026, 11, 9, 15, 0, tzinfo=TZ)))
+
+
+@pytest.fixture
 def mw(tmp_path, clock, ha):
     db = Database(tmp_path / "test.sqlite")
     m = Mathewelt(db, clock, ha)

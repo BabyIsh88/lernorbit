@@ -13,7 +13,7 @@ from mathewelt.mathcore.algebra import parse_term, term_value
 from mathewelt.mathcore.registry import selftest
 
 NEW = sorted(g for g, i in REGISTRY.items() if i.func.__module__.endswith("gen_klasse7_mehr"))
-LATER = sorted(g for g, i in REGISTRY.items() if i.func.__module__.endswith("gen_board"))  # 0.1.37, gab es damals auch noch nicht
+LATER = sorted(g for g, i in REGISTRY.items() if i.func.__module__.endswith(("gen_board", "gen_waage")))  # 0.1.37/0.1.55, gab es damals auch noch nicht
 
 
 def _tasks(gid, n=60, seed=17):

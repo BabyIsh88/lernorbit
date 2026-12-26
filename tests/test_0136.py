@@ -125,7 +125,7 @@ def test_etappen_setting(mw):
         mw.update_settings({"etappen": 7}, "Papa")
 
 
-def test_etappe_endpoint(client):  # noqa: F811
+def test_etappe_endpoint(schultag, client):  # noqa: F811
     sid = client.post("/api/child/start", headers=HK).json()["id"]
     r = client.post(f"/api/child/session/{sid}/etappe", headers=HK, json={"n": 1})
     assert r.status_code == 200 and (r.json().get("etappen") or {}).get("pending") is None   # nichts offen: keine Änderung

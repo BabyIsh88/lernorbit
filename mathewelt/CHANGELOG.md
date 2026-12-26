@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.55
+- **Gleichungswaage:** neuer Mathe-Aufgabentyp „Waage-Modell“ (`gl.waage`, Thema Lineare Gleichungen, startet
+  ausgeschaltet). Pakete (x) und Kugeln (1) liegen auf einer Waage. Das Kind tippt an, was es wegnimmt; fehlt auf der
+  anderen Seite dasselbe noch, kippt die Waage. Am Ende teilt es beide Seiten durch 2 bis 5. Jeder Schritt steht als
+  Gleichung darunter und bei den Eltern in den Ergebnissen. Leicht: x auf einer Seite, mittel und schwer: x auf beiden.
+- Neue Fehlerarten: „am Ende nicht geteilt“ und „Zahl beim x nicht zuerst weggenommen“.
+- „Schritt zurück“ und „Von vorn“; der Stand der Waage bleibt nach dem Neuladen auf dem Gerät erhalten.
+
 ## 0.1.54
 - **Rechenweg Zeile für Zeile:** Bei Termen und Gleichungen (neun Aufgabentypen) kann das Kind jeden Schritt eintippen.
   „Rechenweg prüfen“ zeigt die erste Zeile, in der etwas nicht mehr stimmt, mit einem Tipp, und zählt nicht als Versuch.

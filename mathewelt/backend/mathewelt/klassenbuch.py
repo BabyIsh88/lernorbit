@@ -51,7 +51,7 @@ KEYWORDS: dict[str, dict[str, list[str]]] = {
         "prozent": ["prozent", "prozentwert", "grundwert", "prozentsatz", "rabatt", "zinsen", "zins"],
         "terme": ["term", "terme", "ausklammern", "ausmultiplizieren", "binomisch", "variable", "termumformung",
                   "zusammenfassen", "klammer"],
-        "gleichungen": ["gleichung", "gleichungen", "aequivalenzumformung", "umformung", "loesungsmenge"],
+        "gleichungen": ["gleichung", "gleichungen", "aequivalenzumformung", "umformung", "loesungsmenge", "waagemodell"],
         "lin_funktionen": ["lineare funktion", "steigung", "geradengleichung", "anstieg"],
         "kreis": ["kreis", "zylinder", "kreiszahl"],
         "potenzen": ["potenz", "wurzel", "quadratwurzel", "zehnerpotenz"],

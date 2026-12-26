@@ -120,6 +120,9 @@ Zum Ziehen und Setzen (ab 0.1.37, Beispiele in `mathcore/gen_board.py`): `task.i
 - `points`: `points` = `{"A'": [x, y]}`; das Kind schickt `{"points": {...}}`. Erkennt `xy_swapped`, `sign`, `partly`.
 - `angle`: `value`, `tol` und `near` (z. B. `wrong_scale` = 180° − Winkel); das Kind schickt `{"deg": d}`.
 - Zahlen mit Toleranz: bei `type: number` `tol` setzen (z. B. Winkel messen auf 2° genau), `near` wie oben.
+- Gleichungswaage (ab 0.1.55, `mathcore/gen_waage.py`, `frontend/waage.js`): `board` mit `kind` = `scale` und
+  `left`/`right` = `{"x": Pakete, "n": Kugeln}`. `task.input` bleibt `number`, geprüft wird die eingetragene Zahl. Die
+  Schritte kommen über `with_lines` als Rechenweg mit.
 Die Lösung (`board_solution`) bekommt das Kind erst, wenn die Aufgabe fertig ist.
 
 ## Rechenweg
